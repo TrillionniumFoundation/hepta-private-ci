@@ -478,3 +478,254 @@ def main():
         selected_raw, selected_row = read_file(SOURCE / "SAVED_INPUTS.json", WORK, 128 << 10)
         input_binding = decode(selected_raw)
         expected_names = input_binding["original_pins"]
+        need(input_binding["schema"] == "hepta.english384.recursive-saved-inputs.v1"
+             and selected_row["pin"] == auth["saved_inputs"]
+             and input_binding["original_output"] == str(ORIGINAL)
+             and input_binding["original_manifest"] == mf_row["pin"]
+             and len(expected_names) == 270
+             and all(original_manifest["members"][name] == row
+                     for name, row in expected_names.items())
+             and sum(row["bytes"] for row in expected_names.values()) == 3385870,
+             "all270 selected original member pins")
+        need(set(input_binding["original_metadata_decimals"]) == set(expected_names)
+             and input_binding["evidence"]["OUTPUT_MANIFEST.json"]["pin"] == mf_row["pin"]
+             and input_binding["evidence"]["RESULT.json"]["pin"] == original_manifest["members"]["RESULT.json"]
+             and input_binding["original_H"]["id"] == RECORD["original_H"]["job_id"]
+             and input_binding["original_H"]["request_digest"] ==
+                 "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e",
+             "original_archive_and_full_H_join")
+        RECORD["original_H"]["request_digest"] = input_binding["original_H"]["request_digest"]
+        RECORD["accepted_archive_publication"] = input_binding["archive"]["publication"]
+        evidence_pins = input_binding["evidence"]
+        RECORD["original_evidence_before"] = original_evidence_snapshot(evidence_pins, WORK)
+        free_observe(initial=True)
+        OUTPUT.mkdir(mode=0o700)
+        made = True
+        fsync_directory(ROOT)
+        # Every application source was fully hashed before any local helper import.
+        sys.path[:] = [str(SOURCE), "/usr/lib/python314.zip", "/usr/lib/python3.14",
+                       "/usr/lib/python3.14/lib-dynload"]
+        from minilm_epoch import MiniLmEpoch
+        from recursive_runtime import FILES, admit_extension, validate_slot
+        original_runtime = binding["runtime"]
+        validate_slot(auth["fractions_extension"])
+        extension_pins = auth["fractions_extension"]["inputs"]
+        extension_raws = {}
+        for name, cap in FILES.items():
+            extension_raws[name], RECORD["fractions_inputs_before"][name] = read_file(
+                AUTH.parent / name, WORK, cap, extension_pins[name])
+        runtime, RECORD["fractions_extension"] = admit_extension(
+            original_runtime, auth["fractions_extension"], extension_raws)
+        expected_old_roots = [str(Path(PYTHON).parent.parent), "/usr/lib", "/usr/bin",
+            "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1",
+            "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1"]
+        need(original_runtime["allowed_roots"] == expected_old_roots,
+             "only_known_future_qualification_source_roots_replaced")
+        runtime["allowed_roots"] = expected_old_roots[:3] + [str(SOURCE)]
+        RECORD["runtime_root_policy_delta"] = {
+            "removed_source_policy_roots": expected_old_roots[3:],
+            "added_source_policy_roots": [str(SOURCE)],
+            "old182_files_versions_aliases_changed": False,
+            "added_approved_files": RECORD["fractions_extension"]["approved_extra_files"]}
+        local = {str(SOURCE / name): item for name, item in freeze["files"].items()}
+        local[str(SOURCE / "SOURCE_FREEZE.json")] = freeze_pin
+        epoch = MiniLmEpoch(SOURCE, OUTPUT, runtime, local, WORK, FINAL)
+        RECORD["runtime"] = epoch.obs
+        epoch.preflight()
+        # Only now may the new helper import fractions and its fully admitted closure.
+        from refit_recursive_critic import run_recursive_fit
+        site = Path(runtime["site"])
+        need(site.resolve(strict=True) == site and site.is_relative_to(Path(PYTHON).parent.parent),
+             "only_observed_venv_site")
+        sys.path.insert(0, str(site))
+        import numpy
+        import numpy.linalg
+        import onnxruntime
+        import tokenizers
+        # Library import/provider inventory is retained for the existing epoch.
+        # No InferenceSession, Tokenizer instance or encoder is constructed.
+        epoch.imports_complete(numpy, onnxruntime, tokenizers)
+        before = epoch.snapshot("before")
+        before_pin = persist("EPOCH_BEFORE.json", before, cap=2 << 20)
+        objective_raw, objective_row = read_file(SOURCE / "REFERENCE_OBJECTIVE.json", WORK, 16384)
+        need(auth["objective"] == objective_row["pin"], "unchanged_reference_objective_pin")
+        recursive_raw, recursive_row = read_file(SOURCE / "RECURSIVE_OBJECTIVE.json", WORK, 16384)
+        recursive_objective = decode(recursive_raw)
+        need(recursive_row["pin"] == auth["recursive_objective"]
+             and recursive_objective["terminal_reference"] == objective_row["pin"]
+             and recursive_objective["objective"] == "hepta.english-pair.refine-y-recursive.v1"
+             and {k: recursive_objective["Phi_implementation"][k] for k in ("bytes", "sha256")} ==
+                 freeze["files"]["english_pair_recursive.py"], "explicit_new_recursive_objective")
+        RECORD["recursive_objective"] = recursive_row["pin"]
+        RECORD["phases"] = {"saved_recursive_pipeline": "running"}
+        def read_original(name, *, after):
+            need(name in expected_names, "only_declared270_original_members")
+            deadline = FINAL if after else WORK
+            raw, row = read_file(ORIGINAL / name, deadline, 1 << 20, expected_names[name])
+            need([str(x) for x in row["metadata"]] == input_binding["original_metadata_decimals"][name],
+                 "exact_retained_transport_metadata:" + name)
+            table = RECORD["saved_inputs_after" if after else "saved_inputs_before"]
+            need(name not in table, "one_original_read_each_phase")
+            table[name] = row
+            if not after and name == "fit.outcomes.jsonl":
+                RECORD["labels_opened"].append({"split": "fit", "name": name,
+                    "full_pin": row["pin"], "parse_count_in_science": True})
+            if after:
+                need(row == RECORD["saved_inputs_before"][name], "original_source_metadata_stable:" + name)
+            return raw
+        current = {"source_freeze": freeze_pin,
+                   "runtime_epoch_before": {k: before_pin[k] for k in ("bytes", "sha256")},
+                   "recursive_objective": recursive_row["pin"]}
+        run_recursive_fit(numpy, expected_names, read_original, persist, tick, RECORD["science"],
+                          final_tick=lambda: clock(FINAL), current_admission=current)
+        RECORD["phases"]["saved_recursive_pipeline"] = "completed"
+        need(RECORD["science"]["complete"] is True
+             and RECORD["science"]["critic_fit_attempts"] == RECORD["science"]["critic_fit_returns"] == 1
+             and RECORD["science"]["actual_encoder_forwards"] ==
+                 RECORD["science"]["task_fits"] == RECORD["science"]["preference_fits"] == 0
+             and len(RECORD["saved_inputs_before"]) == len(RECORD["saved_inputs_after"]) == 270
+             and RECORD["science"]["teacher_attempts"] == RECORD["science"]["teacher_returns"] == 1
+             and RECORD["science"]["phases"]["audit"] == "completed",
+             "one_complete_recursive_teacher_critic_and_audit_no_other_science")
+    except BaseException as exc:
+        error(exc)
+    finally:
+        if epoch is not None and epoch.obs["snapshots"].get("before", {}).get("complete") is True:
+            try:
+                epoch.snapshot("after")
+            except BaseException as exc:
+                error(exc)
+        if extension_pins is not None:
+            for name, first in RECORD["fractions_inputs_before"].items():
+                try:
+                    _, last = read_file(AUTH.parent / name, FINAL, 8 << 20,
+                                        extension_pins[name], False)
+                    RECORD["fractions_inputs_after"][name] = last
+                    need(last == first, "same_full_extension_evidence_after:" + name)
+                except BaseException as exc:
+                    error(exc)
+        if binding is not None:
+            try:
+                RECORD["cpu_after"] = cpu_observation(binding, FINAL)
+                need(RECORD.get("cpu_before", {}).get("capabilities") ==
+                     RECORD["cpu_after"]["capabilities"], "unchanged_CPU_capabilities")
+            except BaseException as exc:
+                error(exc)
+        if evidence_pins is not None:
+            try:
+                RECORD["original_evidence_after"] = original_evidence_snapshot(evidence_pins, FINAL)
+                need(RECORD["original_evidence_before"] == RECORD["original_evidence_after"],
+                     "original_evidence_bytes_and_directory_unchanged")
+            except BaseException as exc:
+                error(exc)
+        if freeze is not None:
+            try:
+                RECORD["source_after"] = source_snapshot(freeze, freeze_pin, FINAL)
+                need(RECORD["source_before"] == RECORD["source_after"], "complete_source_before_after")
+            except BaseException as exc:
+                error(exc)
+        if auth_pin is not None:
+            try:
+                _, RECORD["authority_after"] = read_file(AUTH, FINAL, 65536, auth_pin, False)
+                need(RECORD["authority_before"] == RECORD["authority_after"], "same_authority_after")
+            except BaseException as exc:
+                error(exc)
+        try:
+            if made:
+                free_observe()
+            need(not CLEANUP, "all_explicit_file_cleanup")
+        except BaseException as exc:
+            error(exc)
+        success = (RECORD["first_error"] is None and RECORD["science"].get("complete") is True
+            and epoch is not None and epoch.obs["snapshots"].get("after", {}).get("complete") is True
+            and RECORD["model_load_attempts"] == RECORD["model_load_returns"] == 0
+            and RECORD["actual_forward_attempts"] == RECORD["actual_forward_returns"] == 0
+            and RECORD["fractions_extension"] is not None
+            and RECORD["fractions_extension"]["complete"] is True
+            and len(RECORD["fractions_inputs_before"]) == 3
+            and RECORD["fractions_inputs_before"] == RECORD["fractions_inputs_after"]
+            and RECORD["saved_inputs_before"] == RECORD["saved_inputs_after"]
+            and len(RECORD["saved_inputs_before"]) == 270 and not CLEANUP)
+        RECORD["passed"] = success
+        if made:
+            try:
+                persist("SCIENCE_STATE.json", RECORD["science"], FINAL)
+                persist("EPOCH_OBSERVATIONS.json", None if epoch is None else epoch.obs, FINAL, 4 << 20)
+                # Keep partial files and the first error. A failed write is not
+                # relabelled complete, and does not intentionally suppress RESULT.
+                for name, row in list(CREATED.items()):
+                    try:
+                        if row["complete"]:
+                            _, last = read_file(OUTPUT / name, FINAL, 16 << 20, row["intended"], False)
+                            row["final_observation"] = last
+                            need(last == row["actual"], "output_full_bytes_and_metadata_unchanged")
+                        elif row["created"]:
+                            _, last = read_file(OUTPUT / name, FINAL, 16 << 20, None, False)
+                            row["final_observation"] = last
+                            raise ValueError("incomplete_output_prefix_retained")
+                        else:
+                            raise ValueError("output_creation_failed_prefix_retained")
+                    except BaseException as exc:
+                        error(exc, late=True)
+                        success = False
+                RECORD["passed"] = success
+                RECORD["output_prefix"] = {name: dict(row) for name, row in CREATED.items()}
+                RECORD["cleanup_errors"] = list(CLEANUP)
+                RECORD["io_before_terminal_outputs"] = dict(IO)
+                RECORD["elapsed_seconds_before_terminal_outputs"] = time.monotonic() - STARTED
+                result = persist("RESULT.json", RECORD, FINAL)
+                members = {name: (row.get("final_observation") or row.get("actual"))["pin"]
+                    for name, row in CREATED.items()
+                    if row.get("final_observation") is not None or row.get("actual") is not None}
+                need(members.get("RESULT.json") == {k: result[k] for k in ("bytes", "sha256")},
+                     "terminal_result_full_pin")
+                if success:
+                    need(len(members) == len(CREATED) and all(row["complete"] for row in CREATED.values()),
+                         "complete_successful_terminal_member_set")
+                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.recursive-outputs.v1",
+                    "members": members, "incomplete_names": [name for name, row in CREATED.items()
+                        if not row["complete"]],
+                    "unobserved_names": [name for name in CREATED if name not in members],
+                    "result_requires_terminal_H0_and_stdout": True}, FINAL, 2 << 20)
+                need(not CLEANUP and IO["opens"] == IO["closes"], "no_late_close_or_open_fd")
+                clock(FINAL)
+                free_observe()
+            except BaseException as exc:
+                error(exc, late=True)
+                success = False
+        else:
+            success = False
+        RECORD["passed"] = success
+        summary = {"schema": "hepta.english384.recursive-summary.v1", "passed": success,
+            "first_error": RECORD["first_error"], "late_output_error": RECORD["late_output_error"],
+            "output": str(OUTPUT), "complete_outputs": sum(r["complete"] for r in CREATED.values()),
+            "actual_forward_attempts": RECORD["actual_forward_attempts"],
+            "actual_forward_returns": RECORD["actual_forward_returns"],
+            "constructor_returns": RECORD["model_load_returns"],
+            "operator_checks_replayed": False,
+            "recursive_teacher_attempts": RECORD["science"].get("teacher_attempts", 0),
+            "recursive_teacher_returns": RECORD["science"].get("teacher_returns", 0),
+            "fit_actor_audit_complete": RECORD["science"].get("phases", {}).get("audit") == "completed",
+            "fit_comparison": RECORD["science"].get("comparison"),
+            "critic_fit_attempts": RECORD["science"].get("critic_fit_attempts", 0),
+            "critic_fit_returns": RECORD["science"].get("critic_fit_returns", 0),
+            "critic_completed_updates": RECORD["science"].get("fits", {}).get("critic", {}).get("completed_updates", 0),
+            "typed_heads_complete": sum(name.startswith("CRITIC_") and name.endswith("_HEAD.json") and row["complete"]
+                                        for name, row in CREATED.items()),
+            "task_fits": RECORD["science"].get("task_fits", 0),
+            "preference_fits": RECORD["science"].get("preference_fits", 0),
+            "calibration_rows_consumed": RECORD["science"].get("calibration_rows_read", 0),
+            "test_rows_consumed": RECORD["science"].get("test_rows_read", 0),
+            "fit_outcome_rows_read": RECORD["science"].get("fit_outcome_rows_read", 0),
+            "reference_complete": RECORD["science"].get("complete") is True,
+            "Rust_or_Cell_executed": False, "qualification13_executed": False,
+            "production_adopted": False, "io_after_all_output_readbacks": dict(IO),
+            "cleanup_errors": list(CLEANUP),
+            "final_free_observation": RECORD["free_observations"][-1] if RECORD["free_observations"] else None,
+            "elapsed_seconds": time.monotonic() - STARTED}
+        print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
