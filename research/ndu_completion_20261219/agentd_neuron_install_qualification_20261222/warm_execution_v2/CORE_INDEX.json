@@ -69,3 +69,133 @@
   "parents": {
     "run_agentd_neuron": {
       "blob_sha": "e8de2fad11faba791253890148e7c8dd5a8b5af7",
+      "bytes": 26977,
+      "sha256": "1c060629cf7af5a761111572519e0e25e889d88fe5fa1f1727c51290dd482c6f"
+    },
+    "agentd_checks": {
+      "blob_sha": "2bde3f036b5b6c84637804b2d0998ce1ee10d340",
+      "bytes": 16276,
+      "sha256": "aa596e57716fee78ddb37bf73723fd134183dc865a7ed16ac8844106ff2d62f9"
+    },
+    "qualified_Owner7": {
+      "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    },
+    "original_plan": {
+      "blob_sha": "618dd7d910d8297298b146812882b2a93e712a5b",
+      "bytes": 11415,
+      "sha256": "eb5ba902f64732c5612dd74bd50333d557df77426432e72133a2794a225839fc"
+    }
+  },
+  "patch_verification": {
+    "method": "literal unified-hunk forward and reverse reconstruction, no fuzz, no Python execution",
+    "files": [
+      {
+        "name": "run_agentd_neuron.py",
+        "hunks": 10,
+        "added": 188,
+        "removed": 151,
+        "parent": {
+          "bytes": 26977,
+          "sha256": "1c060629cf7af5a761111572519e0e25e889d88fe5fa1f1727c51290dd482c6f"
+        },
+        "current": {
+          "bytes": 29706,
+          "sha256": "c9df6d40b2214ecbd260c983fb5cfd6ce5be3298dab2481b24fa8a8664f173db"
+        }
+      },
+      {
+        "name": "agentd_checks.py",
+        "hunks": 12,
+        "added": 129,
+        "removed": 20,
+        "parent": {
+          "bytes": 16276,
+          "sha256": "aa596e57716fee78ddb37bf73723fd134183dc865a7ed16ac8844106ff2d62f9"
+        },
+        "current": {
+          "bytes": 21467,
+          "sha256": "2be53384d0544d486dc5afdf47c28e13f29dd3e74f80867d08705e363a070294"
+        }
+      },
+      {
+        "name": "owned_command.py",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "parent": {
+          "bytes": 18154,
+          "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+        },
+        "current": {
+          "bytes": 18154,
+          "sha256": "a41289b932d1b8e72a9c40c071e42591404a5c3741f524f8017c1d37d0de9b97"
+        }
+      }
+    ],
+    "hunks": 23,
+    "added": 318,
+    "removed": 172,
+    "new_helper_lines": 320
+  },
+  "read_only_observer": {
+    "final_index": "d647b0e6d288bf004433b4c79765b00c20c0f7b3",
+    "fix01_peer_index": "4c5c7b33218503878d416fb3cad1eecc6d2bd6aa",
+    "actual": null,
+    "freeze": {
+      "bytes": 2710,
+      "sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea"
+    },
+    "all_3_primitives_reused_without_execution_of_observer_main": true,
+    "late_close_errors_checked_before_Cargo_and_at_terminal": true
+  },
+  "failed_actual": {
+    "publication": "4f9d3ab5a93027bcc8c20094d8726b2d13cd2ba8",
+    "directory": "research/ndu_completion_20261219/agentd_neuron_install_qualification_20261222/failed_actual_v1/",
+    "RESULT": {
+      "blob_sha": "f8f4c2cfc1175971232f0f87cdc02e28c5898601",
+      "bytes": 1301346,
+      "sha256": "fb4e0ee1657fe99d65e4d44c6ad7ad21179c667b3786e67538b8017ca5773962"
+    },
+    "OUTPUT_MANIFEST": {
+      "blob_sha": "11fbf1aa77658057bed06237ec7b46eac3df9c7d",
+      "bytes": 1466,
+      "sha256": "5b43e54de9753aa72ed2ed0a50959070a251f21da8b6ee1ccedc0972074db931"
+    },
+    "complete_11_original_members_read": true,
+    "total_bytes": 8754289,
+    "actual_group_absent": false,
+    "PID": null,
+    "PGID": null
+  },
+  "retained_contracts": {
+    "workspace_source_files": 10492,
+    "workspace_source_bytes": 110705193,
+    "cache_fixed_files": 2268,
+    "cache_fixed_bytes": 343508292,
+    "exact_cases": 8,
+    "exact_Owner_commands": 10,
+    "all_original_numeric_caps_unchanged": true,
+    "source_copy_calls": 0,
+    "cache_copy_calls": 0,
+    "target_reuse_is_conditional_on_actual_observation_and_current_guards": true,
+    "Owner7_close_functions_unchanged_cadence_only_new": true,
+    "full_tree_cadence60_is_not_prequalified_by_old7": true,
+    "preserved_binary_cap": 536870912,
+    "preserved_binary_full_reads": 4,
+    "no_global_writer_absence_proof": true
+  },
+  "pending": [
+    "final freeze/map/AUTH/request support",
+    "successful observation raw full receipts and Root acceptance",
+    "current all-four-tree equality plus bounded process observation",
+    "one new warm H and all eight exact Owner closures"
+  ],
+  "actual": {
+    "observation": null,
+    "H": null,
+    "artifact": null,
+    "eight_cases": null
+  }
+}

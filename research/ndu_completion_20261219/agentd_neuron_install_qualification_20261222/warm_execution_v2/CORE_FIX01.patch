@@ -1,0 +1,15 @@
+--- a/run_agentd_neuron.py
++++ b/run_agentd_neuron.py
+@@ -453,8 +453,10 @@
+             if path.is_dir() and not path.is_symlink():
+                 need(path.name == "execution_artifacts", "only_declared_artifact_copy_directory")
+                 row = None if test_module is None else test_module.OBSERVED["artifact_preservation"]
+-                need(row is not None and all(p.name == Path(row["copy_path"]).name
+-                    for p in path.iterdir()), "only_one_preserved_actual_artifact")
++                need(row is not None, "declared_artifact_preservation_state")
++                expected_names = {Path(row["copy_path"]).name} if row["copy_created"] else set()
++                need({p.name for p in path.iterdir()} == expected_names,
++                     "exact_preserved_artifact_name_set")
+                 continue
+             need(not path.is_symlink(), "ordinary_evidence_file")
+             outputs[path.name] = bio.file_identity(path, FINAL, 32 * 1024 ** 2)

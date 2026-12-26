@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.agentd-warm.core-FIX01.v1",
+  "parent_core_index": "ce89e86924b6b22aa924f12647c041db02efc2b6",
+  "issue": "all(...) accepted an empty artifact directory even after copy_created=true",
+  "path": "run_agentd_neuron.py",
+  "parent": {
+    "blob_sha": "ddcb777454ff0ff04f05f909e92cced6502331fb",
+    "bytes": 29706,
+    "sha256": "c9df6d40b2214ecbd260c983fb5cfd6ce5be3298dab2481b24fa8a8664f173db",
+    "lines": 499
+  },
+  "replacement": {
+    "blob_sha": "32063decddfbbb51225f7423ad37d6490ad798be",
+    "bytes": 29845,
+    "sha256": "339b7b7f495c49cd7d8a0e74ce134daab4633e3d473a30bb1e9322daa122dc48"
+  },
+  "patch": {
+    "blob_sha": "155076ea273a2a54be9d0a814e293c8f2df15d22",
+    "bytes": 986,
+    "sha256": "4976a2757842e6725957f157933db764efab813e801730d974c497e1e24e9d9c"
+  },
+  "delta": {
+    "hunks": 1,
+    "added": 4,
+    "removed": 2
+  },
+  "intended_semantics": {
+    "copy_created_false": "exact empty set; partial preparation preserved",
+    "copy_created_true": "exact singleton basename; empty or extra name rejects",
+    "extra_artifact_content_reads": 0,
+    "Owner_changes": 0,
+    "command_changes": 0,
+    "budget_cap_changes": 0
+  },
+  "verification": "literal forward/reverse equality, no candidate execution",
+  "execution": null
+}
