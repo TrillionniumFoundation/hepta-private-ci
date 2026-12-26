@@ -44,3 +44,14 @@ RESULT 可先于后续写/close/读回失败落盘；Root 必须同时看最终 
 
 ## 预算与权限接合
 
+独立重算父读量加 Owner stdout 预约为 1781326271 B，低于原 8589934592 B；其中命令项 126959616 B 包含两轮双流/回执、一次失败 stdout 以及一次 MANIFEST argv pass（81920 B）。不是全部内核 syscall/动态加载/Cargo I/O 的计量上界。普通 read_block 20000 是保守正常前缀推导，实际硬帽仍 200000。
+
+父输出完整各项上界合计 86130688 B，低于 96 MiB 证据帽；还受原 1 GiB 写帽、新根 2 GiB 逻辑磁盘和实际全扫描约束。每次扫描 20000 目录/60000 文件，最多 96 次；10 秒是完成后阈值，不是连续采样或最大间隔承诺。所列墙钟/内存是拟议上限，未声称本次实际足够。
+
+17 payload + SOURCE_FREEZE 共 18 个 native source、2446888 B，map/freeze/PLAN/AUTH/request 的路径与全 pin 相接。AUTH.approved=false、source_publication=null；request 未派。当前 ROG 原始输入/编译器/运行库仍须实际重新核验，历史可读不等于当前存在。
+
+## 明确排除与下一步
+
+未重新执行旧 live8、PEN science、八个 wire、MiniLM 或已冻结训练；未改变255325。没有新质量、泛化、物理价格或 HIA 原生 F64 结论。当前拟议 CI fallback 不在本索引或本审范围；必须独立固定 CI 源、依赖与实际数值 epoch，不能继承 ROG 当前身份。
+
+Root 可以据本限定无新增源码阻断结论继续其既定准入/审批；本报告不替代真实编译、八例、最终 H 与产物完整收件。

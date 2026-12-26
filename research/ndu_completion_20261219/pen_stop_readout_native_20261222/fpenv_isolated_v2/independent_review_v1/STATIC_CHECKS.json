@@ -1,0 +1,469 @@
+{
+  "schema": "hepta.pnps-fpenv.independent-outer-static-review.v1",
+  "subject": {
+    "blob": "effc218c4c3975d6523a77e887285f329ede620b",
+    "bytes": 22034,
+    "sha256": "f2e57a3815b8679309d66b0a063ed24e5fb88fae90a5bfdeb4c7360581cdd9dc"
+  },
+  "conclusion": "No new definite normal-path blocker found within this stated source-only scope.",
+  "exact_deltas": {
+    "files": [
+      {
+        "path": "pen_prepare.py",
+        "parent": "pnps_outer_parent_pen_prepare.py",
+        "patch": "pnps_outer_patch_pen_prepare.py",
+        "candidate": "pnps_outer_source_pen_prepare.py",
+        "parent_blob": "3222643312cd1ab990c0a66bb807f4faf48b6a14",
+        "candidate_blob": "fe83e101483934a102cc680cb56d516fcaaab494",
+        "patch_blob": "b4f20eed40288776612a406e349fb668fc6f014d",
+        "stats": {
+          "path": "pen_prepare.py",
+          "hunks": 4,
+          "additions": 38,
+          "deletions": 3
+        },
+        "forward_exact": true,
+        "reverse_exact": true,
+        "parent_newline": true,
+        "candidate_newline": true
+      },
+      {
+        "path": "pen_readout_build.py",
+        "parent": "pnps_outer_parent_pen_continuation_build.py",
+        "patch": "pnps_outer_patch_pen_readout_build.py",
+        "candidate": "pnps_outer_source_pen_readout_build.py",
+        "parent_blob": "2096e2356985bdab735fd61d9ae596dd5a0d95e8",
+        "candidate_blob": "a4b8991db66aed2f2b9855fbb3eebff3659b0176",
+        "patch_blob": "9bd7e01f377ece280fa72cc03c9323b18c18d19a",
+        "stats": {
+          "path": "pen_readout_build.py",
+          "hunks": 7,
+          "additions": 26,
+          "deletions": 29
+        },
+        "forward_exact": true,
+        "reverse_exact": true,
+        "parent_newline": true,
+        "candidate_newline": true
+      },
+      {
+        "path": "run_pnps8.py",
+        "parent": "pnps_outer_parent_run_continuation8.py",
+        "patch": "pnps_outer_patch_run_pnps8.py",
+        "candidate": "pnps_outer_source_run_pnps8.py",
+        "parent_blob": "e4cbb5e89ec5c6b3755b93cf91d943c9baa63b15",
+        "candidate_blob": "197e2d768a12abc87ea235da42dded8139dbce81",
+        "patch_blob": "03a1ffce089a09568fcbc4d0b396996521dc1198",
+        "stats": {
+          "path": "run_pnps8.py",
+          "hunks": 5,
+          "additions": 106,
+          "deletions": 44
+        },
+        "forward_exact": true,
+        "reverse_exact": true,
+        "parent_newline": true,
+        "candidate_newline": true
+      }
+    ],
+    "total": {
+      "hunks": 16,
+      "additions": 170,
+      "deletions": 76
+    },
+    "uses_candidate_execution": false
+  },
+  "bundle_map": {
+    "totals": {
+      "base": {
+        "files": 183,
+        "bytes": 1987197
+      },
+      "live8": {
+        "files": 186,
+        "bytes": 2036676
+      },
+      "final": {
+        "files": 192,
+        "bytes": 2101739
+      }
+    },
+    "overlay_rows": [
+      {
+        "path": "codex-rs/Cargo.toml",
+        "source_name": "workspace_Cargo.toml",
+        "base_parent": {
+          "bytes": 1767,
+          "sha256": "3cfaf8392eb85c9162b2c1e02e1c8e4a081f292596d5f0f066f7eac68a2cdc1a",
+          "mode": "100644"
+        },
+        "live8_parent": {
+          "bytes": 1767,
+          "sha256": "3cfaf8392eb85c9162b2c1e02e1c8e4a081f292596d5f0f066f7eac68a2cdc1a",
+          "mode": "100644"
+        },
+        "pin": {
+          "bytes": 1791,
+          "sha256": "f53b3adc9047e8c75ee577a85546e437d301b364816b9cd882bfeedf51e2178d"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/Cargo.lock",
+        "source_name": "Cargo.lock",
+        "base_parent": {
+          "bytes": 5811,
+          "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc",
+          "mode": "100644"
+        },
+        "live8_parent": {
+          "bytes": 5811,
+          "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc",
+          "mode": "100644"
+        },
+        "pin": {
+          "bytes": 5909,
+          "sha256": "3b082df7b56d625caae1b63d6ea51087fcd5519eb7fe9351c6e3ead28ba68399"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/Cargo.toml",
+        "source_name": "neuron_Cargo.toml",
+        "base_parent": {
+          "bytes": 495,
+          "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+          "mode": "100644"
+        },
+        "live8_parent": {
+          "bytes": 495,
+          "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+          "mode": "100644"
+        },
+        "pin": {
+          "bytes": 561,
+          "sha256": "754cd84b625db48f6b8899e0252600a8ec8c9db6354a6a6bb4d5516e84071a89"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+        "source_name": "hepta-pen-pair-experiment.rs",
+        "base_parent": null,
+        "live8_parent": {
+          "bytes": 17380,
+          "sha256": "71034f8d2a95f80c1319f864179d453f4efa69dee4a926c6f3ff50616702b5ba",
+          "mode": "100644"
+        },
+        "pin": {
+          "bytes": 21838,
+          "sha256": "cc8c480328f41a04d63247ca0773d5d66d85efcce1b3e691d26d57bde32dd307"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs",
+        "source_name": "pen_pair_policy.rs",
+        "base_parent": null,
+        "live8_parent": {
+          "bytes": 10020,
+          "sha256": "b364abc62cc89b6c042acd5def644dbb4c342583c562b0aa90464366b69384d2",
+          "mode": "100644"
+        },
+        "pin": {
+          "bytes": 11200,
+          "sha256": "e76b86efe380a03729dc533258d890bd3f7edb29024a6986b3e0dfcdc798de74"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/continuation.rs",
+        "source_name": "continuation.rs",
+        "base_parent": null,
+        "live8_parent": {
+          "bytes": 22079,
+          "sha256": "d452b760d3d8b0f037f9268edeb9b19dc9de2bdfb7037ca0be6b092222f8fb4f",
+          "mode": "100644"
+        },
+        "pin": {
+          "bytes": 22079,
+          "sha256": "d452b760d3d8b0f037f9268edeb9b19dc9de2bdfb7037ca0be6b092222f8fb4f"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs",
+        "source_name": "stop_readout.rs",
+        "base_parent": null,
+        "live8_parent": null,
+        "pin": {
+          "bytes": 19463,
+          "sha256": "ddda18b7d106e4d110608e6c950eb3cdb2dc91e3b5934e8f1aa77e4776ae4203"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout_tests.rs",
+        "source_name": "stop_readout_tests.rs",
+        "base_parent": null,
+        "live8_parent": null,
+        "pin": {
+          "bytes": 18979,
+          "sha256": "41701d497186c6b6a5c1f728068d5d5bafec3661e3b33fc65d426f6b1a0e6f3a"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/fixtures/pen-pair-original-fit-v1.json",
+        "source_name": "pen-pair-original-fit-v1.json",
+        "base_parent": null,
+        "live8_parent": null,
+        "pin": {
+          "bytes": 13686,
+          "sha256": "1311fd2f1b8810d09f8b7096703b5cd370e895ee4e39ab10ac49ca5747c48bde"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/fp_observe.rs",
+        "source_name": "fp_observe.rs",
+        "base_parent": null,
+        "live8_parent": null,
+        "pin": {
+          "bytes": 4770,
+          "sha256": "1163d67e77585d7e1a434ba091f4f486c36c33bfb5b85961fc5a8972d3276f07"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-fpenv-observer/Cargo.toml",
+        "source_name": "observer_Cargo.toml",
+        "base_parent": null,
+        "live8_parent": null,
+        "pin": {
+          "bytes": 258,
+          "sha256": "3a7aea54729bfe82f20aca7e30d69fc3dc3833d7d9ab7a2ad519c4f57ac1a176"
+        },
+        "known_index_pin": true
+      },
+      {
+        "path": "codex-rs/hepta-fpenv-observer/src/lib.rs",
+        "source_name": "observer_lib.rs",
+        "base_parent": null,
+        "live8_parent": null,
+        "pin": {
+          "bytes": 2081,
+          "sha256": "02d1d65a887dcd1c8e73e967ad342b1e05451b8ca67753b19eadaa8e8df5e81f"
+        },
+        "known_index_pin": true
+      }
+    ],
+    "actual_live8_source_map_lossless": true,
+    "frozen17_source_map": true,
+    "plan_core_join": true
+  },
+  "prerequisite": {
+    "checks": [
+      {
+        "name": "live_schema_pass",
+        "passed": true
+      },
+      {
+        "name": "no_model_replay_in_parent",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_RECEIPT.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/INFERENCE.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/RESULT.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/MANIFEST.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/RESULT.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/MANIFEST.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/teacher_00.jsonl",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/commands/teacher.receipt.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/commands/test.receipt.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1/RESULT.json",
+        "passed": true
+      },
+      {
+        "name": "distinct_extra_/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1/MANIFEST.json",
+        "passed": true
+      },
+      {
+        "name": "entry20plus12",
+        "passed": true
+      },
+      {
+        "name": "source_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "inputs_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "compiler_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "config_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "workspace_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "negative_quality_preserved",
+        "passed": true
+      },
+      {
+        "name": "mf_RESULT_pin",
+        "passed": true
+      },
+      {
+        "name": "review_H_AUTH_full_join",
+        "passed": true
+      },
+      {
+        "name": "review_native120",
+        "passed": true
+      },
+      {
+        "name": "two_exact_names",
+        "passed": true
+      },
+      {
+        "name": "compile_continuation_binary_receipt_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "compile_continuation_binary_complete",
+        "passed": true
+      },
+      {
+        "name": "live_continuation8_receipt_full_lossless",
+        "passed": true
+      },
+      {
+        "name": "live_continuation8_complete",
+        "passed": true
+      }
+    ],
+    "unsafe_integer_fields_preserved_as_literals": true,
+    "saved_result_full_bytes": 934254,
+    "saved_four_bytes": 941699,
+    "models_or_Owners_replayed": 0
+  },
+  "metadata_and_budget": {
+    "checks": [
+      {
+        "name": "18_map_exact",
+        "passed": true
+      },
+      {
+        "name": "auth_roots_caps",
+        "passed": true
+      },
+      {
+        "name": "request_exact",
+        "passed": true
+      },
+      {
+        "name": "same_actual4",
+        "passed": true
+      },
+      {
+        "name": "24_registry_exact",
+        "passed": true
+      },
+      {
+        "name": "external31_bytes",
+        "passed": true,
+        "data": {
+          "files": 31,
+          "bytes": 2326690
+        }
+      },
+      {
+        "name": "compile_profiles",
+        "passed": true
+      },
+      {
+        "name": "source_boot_budget",
+        "passed": true,
+        "data": {
+          "source17": 2444340
+        }
+      },
+      {
+        "name": "workspace_vendor",
+        "passed": true
+      },
+      {
+        "name": "artifact_five_passes",
+        "passed": true
+      },
+      {
+        "name": "commands_IO_with_manifest_argv",
+        "passed": true
+      },
+      {
+        "name": "read_sum",
+        "passed": true,
+        "data": {
+          "sum": 1781326271,
+          "remaining": 6808608321
+        }
+      },
+      {
+        "name": "parent_outputs",
+        "passed": true,
+        "data": {
+          "upper_bytes": 86130688
+        }
+      },
+      {
+        "name": "commands460",
+        "passed": true
+      }
+    ],
+    "source_and_metadata_only": true,
+    "new_actual": null,
+    "reviewer_arithmetic_note": "The first local expression omitted the single manifest argv pass (81920 B); the corrected independent upper matches 126959616 B. No candidate execution occurred."
+  },
+  "manifest_join": {
+    "all45_metadata_equal": true,
+    "total_bytes": 2748872,
+    "independent_new_full_reads": 40
