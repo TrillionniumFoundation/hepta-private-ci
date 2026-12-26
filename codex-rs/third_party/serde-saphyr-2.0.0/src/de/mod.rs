@@ -71,6 +71,8 @@ mod commented_deser;
 mod deserializer;
 mod events;
 mod key_nodes;
+mod legacy_scalars;
+mod legacy_value_tags;
 mod spanned_deser;
 mod tagged_deser;
 #[cfg(test)]

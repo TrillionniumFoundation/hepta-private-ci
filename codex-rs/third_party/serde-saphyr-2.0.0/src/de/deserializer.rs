@@ -258,6 +258,8 @@ fn is_serde_content_buffer<V>() -> bool {
 pub struct YamlDeserializer<'de, 'e> {
     pub(super) ev: &'e mut dyn Events<'de>,
     pub(super) cfg: Cfg,
+    /// The current local tag was already delivered to the compatibility visitor.
+    pub(super) legacy_value_tag_consumed: bool,
     /// True when deserializing a map key.
     in_key: bool,
     /// True when Serde entered through `deserialize_struct`.
@@ -435,12 +437,229 @@ impl<'de, 'e> YamlDeserializer<'de, 'e> {
             in_key: false,
             struct_mode: false,
             key_empty_map_node: false,
+            legacy_value_tag_consumed: false,
             pending_comments: Vec::new(),
             pending_value_separator_comments: Vec::new(),
             pending_value_comments: Vec::new(),
 
             #[cfg(any(feature = "garde", feature = "validator"))]
             garde: None,
+        }
+    }
+
+    fn legacy_scalar<V: Visitor<'de>>(
+        &mut self,
+        target: super::legacy_scalars::Target,
+        visitor: V,
+    ) -> Result<V::Value, Error> {
+        let raw_tag = match self.ev.peek()? {
+            Some(Ev::Scalar { raw_tag, .. }) => raw_tag.as_deref().map(str::to_owned),
+            Some(other) => return Err(Error::unexpected("scalar").with_location(other.location())),
+            None => return Err(eof_with_loc(self.ev)),
+        };
+        let view = self.take_scalar_view()?;
+        super::legacy_scalars::visit(
+            view.effective,
+            raw_tag.as_deref(),
+            view.style,
+            view.location,
+            target,
+            visitor,
+        )
+    }
+
+    fn deserialize_any_value<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Error> {
+        if self.cfg.legacy_serde_yaml_scalars && matches!(self.ev.peek()?, Some(Ev::Scalar { .. }))
+        {
+            return self.legacy_scalar(super::legacy_scalars::Target::Any, visitor);
+        }
+        // Only Serde's generic Content buffer needs tagged nodes represented as
+        // synthetic maps. General untyped visitors discard YAML tags, while other
+        // private Serde visitors may attach their own meaning to the original map.
+        if is_serde_content_buffer::<V>()
+            && let Some(events) = capture_simple_tagged_node_as_map_events(self.ev)?
+        {
+            let mut replay = ReplayEvents::new(
+                events,
+                #[cfg(feature = "properties")]
+                self.ev.property_interpolation().clone(),
+            );
+            return YamlDeserializer::new(&mut replay, self.cfg).deserialize_map(visitor);
+        }
+
+        if let Some((value, tag, style, location)) = self.peek_effective_scalar()? {
+            // Explicit scalar types take precedence over implicit null and string inference,
+            // including for quoted and block scalars buffered by Serde's flatten support.
+            match tag {
+                SfTag::Null => {
+                    let _ = self.take_scalar_event()?;
+                    return visitor.visit_unit();
+                }
+                SfTag::Bool => return self.deserialize_bool(visitor),
+                SfTag::Int if yaml_trim(&value).starts_with('-') => {
+                    return self.deserialize_i64(visitor);
+                }
+                SfTag::Int => return self.deserialize_u64(visitor),
+                SfTag::Float => {
+                    let view = self.take_scalar_view()?;
+                    let value = try_parse_float_incl_overflow(
+                        &view.effective,
+                        view.location,
+                        view.tag,
+                        self.cfg.angle_conversions,
+                    )
+                    .ok_or(Error::InvalidScalar {
+                        ty: "floating point",
+                        location: view.location,
+                    })?;
+                    return self.visit_typeless_float(
+                        value,
+                        view.raw.into_owned(),
+                        view.location,
+                        visitor,
+                    );
+                }
+                _ => {}
+            }
+            let is_plain = matches!(style, ScalarStyle::Plain);
+            // String tags (!!str and !) preserve null-like text (null, ~, empty).
+            if scalar_is_null(&tag, &value, &style) {
+                let _ = self.ev.next()?; // consume
+                return visitor.visit_unit();
+            }
+            if !is_plain
+                || !tag.can_parse_into_string()
+                || tag == SfTag::Binary
+                || tag.forces_string()
+            {
+                // For string-ish scalars, rely on the parser's own zero-copy capability:
+                // if the scalar is returned as `Cow::Borrowed`, we can pass it through.
+                // Otherwise we fall back to owning.
+                if tag == SfTag::Binary && !self.cfg.ignore_binary_tag_for_string {
+                    return visitor.visit_string(self.take_string_scalar()?);
+                }
+                if !(tag.can_parse_into_string()
+                    || self.cfg.ignore_binary_tag_for_string && tag == SfTag::Binary)
+                {
+                    return Err(Error::TaggedScalarCannotDeserializeIntoString { location });
+                }
+
+                let (cow, _tag2, _location) = self.take_scalar_cow_event()?;
+                return match cow {
+                    Cow::Borrowed(b) => visitor.visit_borrowed_str(b),
+                    Cow::Owned(s) => visitor.visit_string(s),
+                };
+            }
+
+            // Consume the scalar and attempt typed parses in order: bool -> int -> float.
+            // Parse the effective value, but keep the raw source text for diagnostics.
+            let view = self.take_scalar_view()?;
+            let effective = view.effective;
+            let location = view.location;
+
+            // Try booleans.
+            if self.cfg.strict_booleans {
+                let tt = yaml_trim(&effective);
+                if let Some(value) = parse_strict_bool(tt) {
+                    return visitor.visit_bool(value);
+                }
+                // otherwise not a bool in strict mode; continue to numbers/float/string
+            } else if let Ok(b) = parse_yaml11_bool(&effective) {
+                return visitor.visit_bool(b);
+            }
+
+            // Try integers: signed if leading '-', else unsigned, using 64-bit visitors.
+            let t = yaml_trim(&effective);
+            if t.starts_with('-') {
+                if (!leading_zero_decimal(t) || self.cfg.legacy_octal_numbers)
+                    && let Ok(v) =
+                        parse_int_signed::<i64>(t, "i64", location, self.cfg.legacy_octal_numbers)
+                {
+                    return visitor.visit_i64(v);
+                }
+            } else {
+                if let Ok(v) =
+                    parse_int_unsigned::<u64>(t, "u64", location, self.cfg.legacy_octal_numbers)
+                {
+                    return visitor.visit_u64(v);
+                }
+            }
+
+            // The previous Value deserializer tried 128-bit integers before
+            // floating-point inference. Its Value visitor rejects those outside
+            // 64 bits, whereas a typed i128/u128 visitor can still accept them.
+            // Keep that distinction instead of rejecting every large decimal
+            // or silently rounding a valid integer into an f64.
+            if cfg!(feature = "hepta-legacy-scalars") {
+                if t.starts_with('-') {
+                    if let Ok(value) =
+                        parse_int_signed::<i128>(t, "i128", location, self.cfg.legacy_octal_numbers)
+                    {
+                        return visitor.visit_i128(value);
+                    }
+                } else if let Ok(value) =
+                    parse_int_unsigned::<u128>(t, "u128", location, self.cfg.legacy_octal_numbers)
+                {
+                    return visitor.visit_u128(value);
+                }
+            }
+
+            // Try float per YAML 1.2 forms, treating an f64-overflowing literal (e.g.
+            // `1e999`) as non-finite too, so both shapes are handled consistently below.
+            // The opt-in legacy path keeps leading-zero integers as strings and
+            // uses finite inference; explicit YAML infinities remain supported.
+            let float = if cfg!(feature = "hepta-legacy-scalars")
+                && compatibility_leading_zero_integer(t)
+            {
+                None
+            } else {
+                try_parse_float_incl_overflow(
+                    &effective,
+                    location,
+                    view.tag,
+                    self.cfg.angle_conversions,
+                )
+            };
+            if let Some(v) = float {
+                return self.visit_typeless_float(v, view.raw.into_owned(), location, visitor);
+            }
+
+            // Fallback: treat as string as-is, preserving zero-copy borrowing when the
+            // parser handed us a slice of the original input.
+            return match effective {
+                Cow::Borrowed(b) => visitor.visit_borrowed_str(b),
+                Cow::Owned(s) => visitor.visit_string(s),
+            };
+        }
+
+        match self.ev.peek()? {
+            Some(Ev::SeqStart { .. }) => self.deserialize_seq(visitor),
+            Some(Ev::MapStart { .. }) => self.deserialize_map(visitor),
+            Some(Ev::RecursiveAlias { location, .. }) => {
+                Err(Error::RecursiveReferencesRequireWeakTypes {
+                    location: *location,
+                })
+            }
+            Some(Ev::SeqEnd { location }) => Err(Error::UnexpectedSequenceEnd {
+                location: *location,
+            }),
+            Some(Ev::MapEnd { location }) => Err(Error::UnexpectedMappingEnd {
+                location: *location,
+            }),
+            None => {
+                // When deserializing typeless positions (for example
+                // `serde_json::Value`) a completely empty document should be
+                // treated as YAML null rather than an EOF error. Structured
+                // entry points like `deserialize_map` still surface EOF
+                // through their dedicated `expect_*` helpers.
+                visitor.visit_unit()
+            }
+            Some(Ev::Taken { location }) => {
+                Err(Error::unexpected("consumed event").with_location(*location))
+            }
+            Some(Ev::Scalar { location, .. }) => {
+                Err(Error::unexpected("scalar").with_location(*location))
+            }
         }
     }
 
@@ -505,6 +724,7 @@ impl<'de, 'e> YamlDeserializer<'de, 'e> {
             in_key: false,
             struct_mode: false,
             key_empty_map_node: false,
+            legacy_value_tag_consumed: false,
             pending_comments: Vec::new(),
             pending_value_separator_comments: Vec::new(),
             pending_value_comments: Vec::new(),
@@ -818,194 +1038,23 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     /// Flow: We inspect the next event; scalars are parsed with the heuristic above; containers
     /// delegate to `deserialize_seq`/`deserialize_map`.
     fn deserialize_any<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
-        // Only Serde's generic Content buffer needs tagged nodes represented as
-        // synthetic maps. General untyped visitors discard YAML tags, while other
-        // private Serde visitors may attach their own meaning to the original map.
-        if is_serde_content_buffer::<V>()
-            && let Some(events) = capture_simple_tagged_node_as_map_events(self.ev)?
-        {
-            let mut replay = ReplayEvents::new(
-                events,
-                #[cfg(feature = "properties")]
-                self.ev.property_interpolation().clone(),
-            );
-            return YamlDeserializer::new(&mut replay, self.cfg).deserialize_map(visitor);
-        }
-
-        if let Some((value, tag, style, location)) = self.peek_effective_scalar()? {
-            // Explicit scalar types take precedence over implicit null and string inference,
-            // including for quoted and block scalars buffered by Serde's flatten support.
-            match tag {
-                SfTag::Null => {
-                    let _ = self.take_scalar_event()?;
-                    return visitor.visit_unit();
-                }
-                SfTag::Bool => return self.deserialize_bool(visitor),
-                SfTag::Int if yaml_trim(&value).starts_with('-') => {
-                    return self.deserialize_i64(visitor);
-                }
-                SfTag::Int => return self.deserialize_u64(visitor),
-                SfTag::Float => {
-                    let view = self.take_scalar_view()?;
-                    let value = try_parse_float_incl_overflow(
-                        &view.effective,
-                        view.location,
-                        view.tag,
-                        self.cfg.angle_conversions,
-                    )
-                    .ok_or(Error::InvalidScalar {
-                        ty: "floating point",
-                        location: view.location,
-                    })?;
-                    return self.visit_typeless_float(
-                        value,
-                        view.raw.into_owned(),
-                        view.location,
-                        visitor,
-                    );
-                }
-                _ => {}
-            }
-            let is_plain = matches!(style, ScalarStyle::Plain);
-            // String tags (!!str and !) preserve null-like text (null, ~, empty).
-            if scalar_is_null(&tag, &value, &style) {
-                let _ = self.ev.next()?; // consume
-                return visitor.visit_unit();
-            }
-            if !is_plain
-                || !tag.can_parse_into_string()
-                || tag == SfTag::Binary
-                || tag.forces_string()
-            {
-                // For string-ish scalars, rely on the parser's own zero-copy capability:
-                // if the scalar is returned as `Cow::Borrowed`, we can pass it through.
-                // Otherwise we fall back to owning.
-                if tag == SfTag::Binary && !self.cfg.ignore_binary_tag_for_string {
-                    return visitor.visit_string(self.take_string_scalar()?);
-                }
-                if !(tag.can_parse_into_string()
-                    || self.cfg.ignore_binary_tag_for_string && tag == SfTag::Binary)
-                {
-                    return Err(Error::TaggedScalarCannotDeserializeIntoString { location });
-                }
-
-                let (cow, _tag2, _location) = self.take_scalar_cow_event()?;
-                return match cow {
-                    Cow::Borrowed(b) => visitor.visit_borrowed_str(b),
-                    Cow::Owned(s) => visitor.visit_string(s),
-                };
-            }
-
-            // Consume the scalar and attempt typed parses in order: bool -> int -> float.
-            // Parse the effective value, but keep the raw source text for diagnostics.
-            let view = self.take_scalar_view()?;
-            let effective = view.effective;
-            let location = view.location;
-
-            // Try booleans.
-            if self.cfg.strict_booleans {
-                let tt = yaml_trim(&effective);
-                if let Some(value) = parse_strict_bool(tt) {
-                    return visitor.visit_bool(value);
-                }
-                // otherwise not a bool in strict mode; continue to numbers/float/string
-            } else if let Ok(b) = parse_yaml11_bool(&effective) {
-                return visitor.visit_bool(b);
-            }
-
-            // Try integers: signed if leading '-', else unsigned, using 64-bit visitors.
-            let t = yaml_trim(&effective);
-            if t.starts_with('-') {
-                if (!leading_zero_decimal(t) || self.cfg.legacy_octal_numbers)
-                    && let Ok(v) =
-                        parse_int_signed::<i64>(t, "i64", location, self.cfg.legacy_octal_numbers)
-                {
-                    return visitor.visit_i64(v);
-                }
-            } else {
-                if let Ok(v) =
-                    parse_int_unsigned::<u64>(t, "u64", location, self.cfg.legacy_octal_numbers)
-                {
-                    return visitor.visit_u64(v);
-                }
-            }
-
-            // The previous Value deserializer tried 128-bit integers before
-            // floating-point inference. Its Value visitor rejects those outside
-            // 64 bits, whereas a typed i128/u128 visitor can still accept them.
-            // Keep that distinction instead of rejecting every large decimal
-            // or silently rounding a valid integer into an f64.
-            if cfg!(feature = "hepta-legacy-scalars") {
-                if t.starts_with('-') {
-                    if let Ok(value) =
-                        parse_int_signed::<i128>(t, "i128", location, self.cfg.legacy_octal_numbers)
-                    {
-                        return visitor.visit_i128(value);
-                    }
-                } else if let Ok(value) =
-                    parse_int_unsigned::<u128>(t, "u128", location, self.cfg.legacy_octal_numbers)
-                {
-                    return visitor.visit_u128(value);
-                }
-            }
-
-            // Try float per YAML 1.2 forms, treating an f64-overflowing literal (e.g.
-            // `1e999`) as non-finite too, so both shapes are handled consistently below.
-            // The opt-in legacy path keeps leading-zero integers as strings and
-            // uses finite inference; explicit YAML infinities remain supported.
-            let float = if cfg!(feature = "hepta-legacy-scalars")
-                && compatibility_leading_zero_integer(t)
-            {
-                None
-            } else {
-                try_parse_float_incl_overflow(
-                    &effective,
-                    location,
-                    view.tag,
-                    self.cfg.angle_conversions,
-                )
+        if self.cfg.legacy_serde_yaml_scalars && !self.legacy_value_tag_consumed {
+            let local_tag = match self.ev.peek()? {
+                Some(
+                    Ev::Scalar { raw_tag, .. }
+                    | Ev::SeqStart { raw_tag, .. }
+                    | Ev::MapStart { raw_tag, .. },
+                ) => raw_tag
+                    .as_deref()
+                    .filter(|tag| tag.starts_with('!'))
+                    .map(str::to_owned),
+                _ => None,
             };
-            if let Some(v) = float {
-                return self.visit_typeless_float(v, view.raw.into_owned(), location, visitor);
-            }
-
-            // Fallback: treat as string as-is, preserving zero-copy borrowing when the
-            // parser handed us a slice of the original input.
-            return match effective {
-                Cow::Borrowed(b) => visitor.visit_borrowed_str(b),
-                Cow::Owned(s) => visitor.visit_string(s),
-            };
-        }
-
-        match self.ev.peek()? {
-            Some(Ev::SeqStart { .. }) => self.deserialize_seq(visitor),
-            Some(Ev::MapStart { .. }) => self.deserialize_map(visitor),
-            Some(Ev::RecursiveAlias { location, .. }) => {
-                Err(Error::RecursiveReferencesRequireWeakTypes {
-                    location: *location,
-                })
-            }
-            Some(Ev::SeqEnd { location }) => Err(Error::UnexpectedSequenceEnd {
-                location: *location,
-            }),
-            Some(Ev::MapEnd { location }) => Err(Error::UnexpectedMappingEnd {
-                location: *location,
-            }),
-            None => {
-                // When deserializing typeless positions (for example
-                // `serde_json::Value`) a completely empty document should be
-                // treated as YAML null rather than an EOF error. Structured
-                // entry points like `deserialize_map` still surface EOF
-                // through their dedicated `expect_*` helpers.
-                visitor.visit_unit()
-            }
-            Some(Ev::Taken { location }) => {
-                Err(Error::unexpected("consumed event").with_location(*location))
-            }
-            Some(Ev::Scalar { location, .. }) => {
-                Err(Error::unexpected("scalar").with_location(*location))
+            if let Some(tag) = local_tag {
+                return super::legacy_value_tags::visit(self, tag, visitor);
             }
         }
+        self.deserialize_any_value(visitor)
     }
 
     /// Parse a YAML 1.1 boolean literal into `bool`.
@@ -1013,6 +1062,9 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     /// Caller: Serde when target expects `bool`.
     /// Flow: scalar text → `Visitor::visit_bool`.
     fn deserialize_bool<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_serde_yaml_scalars {
+            return self.legacy_scalar(super::legacy_scalars::Target::Bool, visitor);
+        }
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Bool, "boolean", location)?;
         let s = s.as_ref();
@@ -1074,6 +1126,9 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     }
     /// Parse an unsigned 16-bit integer.
     fn deserialize_u16<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_serde_yaml_scalars {
+            return self.legacy_scalar(super::legacy_scalars::Target::Unsigned, visitor);
+        }
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Int, "u16", location)?;
         let v: u16 =
@@ -1082,6 +1137,9 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     }
     /// Parse an unsigned 32-bit integer.
     fn deserialize_u32<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_serde_yaml_scalars {
+            return self.legacy_scalar(super::legacy_scalars::Target::Unsigned, visitor);
+        }
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Int, "u32", location)?;
         let v: u32 =
@@ -1167,6 +1225,39 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     /// When the target type requires `&str`, that fallback produces a helpful error suggesting
     /// `String` or `Cow<str>`, with a [`TransformReason`] describing why borrowing was impossible.
     fn deserialize_str<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_string_semantics {
+            match self.ev.peek()? {
+                None => return Err(eof_with_loc(self.ev)),
+                // Upstream represents a document with no node using an untagged,
+                // synthetic Null event. A real empty scalar has SfTag::None.
+                Some(Ev::Scalar {
+                    tag: SfTag::Null,
+                    raw_tag: None,
+                    value,
+                    ..
+                }) if value.is_empty() => {
+                    return Err(eof_with_loc(self.ev));
+                }
+                Some(_) => {}
+            }
+            let view = self.take_scalar_view()?;
+            // granit-parser denotes a missing scalar after an explicit document
+            // marker with a zero-length source span and the sentinel "~". Keep
+            // the original event for all budget/replay accounting, but preserve
+            // its empty decoded string for the legacy typed target.
+            if self.cfg.legacy_serde_yaml_node_tags
+                && view.tag == SfTag::None
+                && matches!(view.style, ScalarStyle::Plain)
+                && view.raw == "~"
+                && view.location.span().is_empty()
+            {
+                return visitor.visit_borrowed_str("");
+            }
+            return match view.effective {
+                Cow::Borrowed(value) => visitor.visit_borrowed_str(value),
+                Cow::Owned(value) => visitor.visit_string(value),
+            };
+        }
         let view = match self.peek_scalar_view()? {
             Some(view) => {
                 // Check for null - not valid for string deserialization. A deliberately
@@ -1257,6 +1348,9 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     ///
     /// **From/To:** scalar text (or base64-decoded bytes) → `Visitor::visit_string`.
     fn deserialize_string<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_string_semantics {
+            return self.deserialize_str(visitor);
+        }
         // Reject YAML null when deserializing into String. Allow quoted forms.
         let view = if let Some(view) = self.peek_scalar_view()? {
             // If explicitly tagged as null, or plain null-like, this is not a valid String.
@@ -1398,6 +1492,41 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                 None => return Err(eof_with_loc(self.ev)),
             }
             return visitor.visit_none();
+        }
+
+        if self.cfg.legacy_string_semantics {
+            let is_none = match self.ev.peek()? {
+                None => true,
+                Some(Ev::Scalar {
+                    value,
+                    raw_tag,
+                    style,
+                    location,
+                    ..
+                }) if matches!(style, ScalarStyle::Plain) => {
+                    let explicit_null = matches!(value.as_ref(), "null" | "Null" | "NULL" | "~");
+                    match raw_tag.as_deref() {
+                        None => value.is_empty() || explicit_null,
+                        Some("tag:yaml.org,2002:null") => {
+                            if !explicit_null {
+                                return Err(Error::InvalidScalar {
+                                    ty: "null",
+                                    location: *location,
+                                });
+                            }
+                            true
+                        }
+                        Some(_) => false,
+                    }
+                }
+                Some(_) => false,
+            };
+            return if is_none {
+                let _ = self.ev.next()?;
+                visitor.visit_none()
+            } else {
+                visitor.visit_some(self)
+            };
         }
 
         if let Some((value, tag, style, _location)) = self.peek_effective_scalar()?
@@ -1553,6 +1682,29 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     /// `!!binary` scalar as a byte *sequence* view when the caller expects a
     /// sequence of u8.
     fn deserialize_seq<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_serde_yaml_node_tags {
+            let empty = match self.ev.peek()? {
+                None => true,
+                Some(Ev::Scalar {
+                    value,
+                    style,
+                    tag,
+                    location,
+                    ..
+                }) => {
+                    matches!(style, ScalarStyle::Plain)
+                        && (value.is_empty()
+                            || (*tag == SfTag::None && value == "~" && location.span().is_empty()))
+                }
+                Some(_) => false,
+            };
+            if empty {
+                let _ = self.ev.next()?;
+                return visitor.visit_seq(serde_core::de::value::SeqDeserializer::<_, Error>::new(
+                    std::iter::empty::<u8>(),
+                ));
+            }
+        }
         if let Some((s, tag, style, _location)) = self.peek_effective_scalar()? {
             // Treat null-like scalar as an empty sequence.
             if scalar_is_null(&tag, &s, &style) {
@@ -1764,6 +1916,29 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     /// Caller: Serde field visitors for maps and for Rust structs
     /// (which Serde also requests via `deserialize_map`).
     fn deserialize_map<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_serde_yaml_node_tags {
+            let empty = match self.ev.peek()? {
+                None => true,
+                Some(Ev::Scalar {
+                    value,
+                    style,
+                    tag,
+                    location,
+                    ..
+                }) => {
+                    matches!(style, ScalarStyle::Plain)
+                        && (value.is_empty()
+                            || (*tag == SfTag::None && value == "~" && location.span().is_empty()))
+                }
+                Some(_) => false,
+            };
+            if empty {
+                let _ = self.ev.next()?;
+                return visitor.visit_map(serde_core::de::value::MapDeserializer::<_, Error>::new(
+                    std::iter::empty::<(u8, u8)>(),
+                ));
+            }
+        }
         // Treat null-like scalar as an empty map/struct.
         if let Some((s, tag, style, location)) = self.peek_effective_scalar()?
             && scalar_is_null(&tag, &s, &style)
@@ -2037,6 +2212,7 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                     in_key: true,
                     struct_mode: false,
                     key_empty_map_node: kemn,
+                    legacy_value_tag_consumed: false,
                     pending_comments: Vec::new(),
                     pending_value_separator_comments: Vec::new(),
                     pending_value_comments: Vec::new(),
@@ -2138,7 +2314,7 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                                         continue;
                                     }
                                 }
-                                DuplicateKeyPolicy::LastWins => {}
+                                DuplicateKeyPolicy::LastWins | DuplicateKeyPolicy::PassThrough => {}
                             }
                         }
 
@@ -2279,7 +2455,7 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                                         continue;
                                     }
                                 }
-                                DuplicateKeyPolicy::LastWins => {}
+                                DuplicateKeyPolicy::LastWins | DuplicateKeyPolicy::PassThrough => {}
                             }
 
                             let kemn_direct =
@@ -2569,6 +2745,33 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
         variants: &'static [&'static str],
         visitor: V,
     ) -> Result<V::Value, Self::Error> {
+        if self.cfg.legacy_serde_yaml_scalars {
+            let local_tag = match self.ev.peek()? {
+                Some(
+                    Ev::Scalar { raw_tag, .. }
+                    | Ev::SeqStart { raw_tag, .. }
+                    | Ev::MapStart { raw_tag, .. },
+                ) => raw_tag
+                    .as_deref()
+                    .filter(|tag| tag.starts_with('!'))
+                    .map(str::to_owned),
+                _ => None,
+            };
+            if let Some(tag) = local_tag {
+                let variant = match tag.strip_prefix('!') {
+                    Some("") | None => tag.as_str(),
+                    Some(rest) => rest,
+                }
+                .to_owned();
+                return super::legacy_value_tags::visit(self, variant, visitor);
+            }
+            if matches!(self.ev.peek()?, Some(Ev::Scalar { .. })) {
+                let value = self.take_scalar_view()?.effective.into_owned();
+                return visitor.visit_enum(value.into_deserializer());
+            }
+            return Err(Error::unexpected("a legacy enum scalar or local YAML tag")
+                .with_location(self.ev.last_location()));
+        }
         enum Mode<'de, 'a> {
             Unit(EnumScalarId<'de>),
             Map(String, Location),

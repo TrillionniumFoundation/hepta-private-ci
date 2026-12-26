@@ -17,6 +17,9 @@ pub(crate) struct Cfg {
     pub(crate) legacy_octal_numbers: bool,
     /// If true, only accept exact literals `true`/`false` as booleans.
     pub(crate) strict_booleans: bool,
+    pub(crate) legacy_string_semantics: bool,
+    pub(crate) legacy_serde_yaml_scalars: bool,
+    pub(crate) legacy_serde_yaml_node_tags: bool,
     /// If true, ROS-compliant angle resolver is enabled
     pub(crate) angle_conversions: bool,
     /// Ignore !!binary for string
@@ -42,6 +45,9 @@ impl Cfg {
             merge_keys: options.merge_keys,
             legacy_octal_numbers: options.legacy_octal_numbers,
             strict_booleans: options.strict_booleans,
+            legacy_string_semantics: options.legacy_string_semantics,
+            legacy_serde_yaml_scalars: options.legacy_serde_yaml_scalars,
+            legacy_serde_yaml_node_tags: options.legacy_serde_yaml_node_tags,
             angle_conversions: options.angle_conversions,
             ignore_binary_tag_for_string: options.ignore_binary_tag_for_string,
             no_schema: options.no_schema,

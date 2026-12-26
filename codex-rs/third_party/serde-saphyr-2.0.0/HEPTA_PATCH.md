@@ -78,3 +78,25 @@ Preparation of this candidate performed no host program, formatter, Rust or YAML
 parser, compilation, test, model, optimizer, or CI execution. It establishes no
 new Windows or native qualification; an actual targeted M9B4 verification would
 require its own separately authorized, exact-source receipt.
+
+## Ordinary typed YAML compatibility
+
+The workspace wrapper enables three default-off compatibility switches only for
+its ordinary typed from_str/from_slice entry points. They preserve the original
+consumer contract for raw text and explicit empty documents, unsigned integer
+styles and ranges, unit enum payloads, and empty sequence/map documents. The
+PassThrough duplicate policy delegates ordinary typed mappings to their target
+visitor. It does not change the default Error policy or the existing LastWins
+buffering implementation.
+
+Validation, scalar_mapping, strict_frontmatter_mapping, and strict-tag typed
+entry points keep the previous private Node and strict options. Their duplicate
+rejection, explicit-tag rules, normalized-key checks, recursion/alias/event/scalar
+budgets and parser validation remain active. The scanner, tag validator, retained
+alias events and budget traversal are unchanged. No public Value API is added.
+
+The two compatibility helper modules retain the original branch source. The ten
+original regression functions retain their value, failure and resource-boundary
+assertions; dynamic-value observations use the existing private Node interface.
+All current wrapper tests and projection tests are kept byte-for-byte. This source
+composition is not a claim that Cargo or the native tests have been executed.

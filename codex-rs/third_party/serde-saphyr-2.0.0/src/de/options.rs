@@ -18,6 +18,7 @@ const fn default_emit_comments() -> bool {
 /// YAML integer keys are compared by their parsed integer value, so `0xB` and
 /// `11` are duplicates even when the target key type is `String`. The retained
 /// key preserves its original spelling when deserialized into a string.
+/// PassThrough instead forwards every pair to the target visitor.
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug)]
 #[cfg_attr(
@@ -35,6 +36,20 @@ pub enum DuplicateKeyPolicy {
     /// key requires numeric comparison, then buffer the remaining entries to
     /// retain the last key's original spelling and value.
     LastWins,
+    /// Forward repeated explicit mapping entries to the receiving Serde visitor.
+    ///
+    /// This matches `serde_yaml`'s visitor-driven handling of explicit entries:
+    /// derived structs reject repeated fields, standard maps keep the last value,
+    /// and custom visitors decide whether to reject, replace, or retain duplicates.
+    /// Integer-equivalent keys such as `0xB` and `11` are also forwarded separately.
+    ///
+    /// Merge expansion still follows [`MergeKeyPolicy`] and suppresses overridden
+    /// entries. Repeated keys within a merge source retain the first entry. Use
+    /// [`MergeKeyPolicy::AsOrdinary`] to forward literal `<<` entries as well.
+    ///
+    /// This is a permissive extension: YAML requires unique mapping keys.
+    /// [`Self::Error`] remains the default.
+    PassThrough,
 }
 
 /// Handling of non-finite floats in `deserialize_any`.
@@ -298,6 +313,21 @@ pub struct Options {
     /// YAML 1.1 forms like `yes`/`no`/`on`/`off` will be rejected and not inferred.
     /// Default: false (accept YAML 1.1 boolean forms).
     pub strict_booleans: bool,
+    /// Retain serde_yaml 0.9 typed String and Option scalar handling.
+    /// Strings preserve decoded text irrespective of scalar tags. Only untagged
+    /// plain nulls and valid plain global !!null scalars become Option::None.
+    /// Default: false. This does not claim complete YAML grammar compatibility.
+    #[cfg_attr(feature = "serde_derived_types", serde(default))]
+    pub legacy_string_semantics: bool,
+    /// Retain serde_yaml 0.9 scalar inference plus typed bool, u16, u32 and unit-enum
+    /// conversion rules needed by the compatibility consumers. Default: false.
+    /// This does not change the scanner, aliases, budgets, or other typed targets.
+    #[cfg_attr(feature = "serde_derived_types", serde(default))]
+    pub legacy_serde_yaml_scalars: bool,
+    /// Preserve empty documents as empty sequence/map values for ordinary typed targets.
+    /// Tag validation and the strict entry points keep their existing policies.
+    #[cfg_attr(feature = "serde_derived_types", serde(default))]
+    pub legacy_serde_yaml_node_tags: bool,
     /// When a field marked with the `!!binary` tag is deserialized into a `String`,
     /// `serde-saphyr` normally expects the value to be base64-encoded UTF-8.
     /// If you want to treat the value as a plain string and ignore the `!!binary` tag,
@@ -621,6 +651,9 @@ impl Default for Options {
             alias_limits: AliasLimits::default(),
             legacy_octal_numbers: false,
             strict_booleans: false,
+            legacy_serde_yaml_node_tags: false,
+            legacy_serde_yaml_scalars: false,
+            legacy_string_semantics: false,
             angle_conversions: false,
             ignore_binary_tag_for_string: false,
             no_schema: false,
@@ -665,6 +698,9 @@ impl std::fmt::Debug for Options {
             .field("alias_limits", &self.alias_limits)
             .field("legacy_octal_numbers", &self.legacy_octal_numbers)
             .field("strict_booleans", &self.strict_booleans)
+            .field("legacy_serde_yaml_node_tags", &self.legacy_serde_yaml_node_tags)
+            .field("legacy_serde_yaml_scalars", &self.legacy_serde_yaml_scalars)
+            .field("legacy_string_semantics", &self.legacy_string_semantics)
             .field(
                 "ignore_binary_tag_for_string",
                 &self.ignore_binary_tag_for_string,

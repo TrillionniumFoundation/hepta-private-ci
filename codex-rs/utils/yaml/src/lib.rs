@@ -33,19 +33,32 @@ fn options() -> Options {
     options
 }
 
+fn typed_options() -> Options {
+    let mut options = options();
+    options.duplicate_keys = serde_saphyr::DuplicateKeyPolicy::PassThrough;
+    options.legacy_string_semantics = true;
+    options.legacy_serde_yaml_scalars = true;
+    options.legacy_serde_yaml_node_tags = true;
+    options
+}
+
+fn from_node(input: &str) -> Result<Node, Error> {
+    serde_saphyr::from_str_with_options(input, options())
+}
+
 /// Deserialize a typed YAML document using the shared compatibility options.
 pub fn from_str<'de, T: Deserialize<'de>>(input: &'de str) -> Result<T, Error> {
-    serde_saphyr::from_str_with_options(input, options())
+    serde_saphyr::from_str_with_options(input, typed_options())
 }
 
 /// Deserialize a UTF-8 YAML document using the same options as [`from_str`].
 pub fn from_slice<'de, T: Deserialize<'de>>(input: &'de [u8]) -> Result<T, Error> {
-    serde_saphyr::from_slice_with_options(input, options())
+    serde_saphyr::from_slice_with_options(input, typed_options())
 }
 
 /// Deserialize typed metadata while rejecting unsupported explicit YAML tags.
-/// Scalar resolution, standard tags, anchors, and merge handling retain the
-/// shared compatibility options used by [`from_str`].
+/// Standard tags, anchors, scalar validation, and duplicate rejection retain
+/// the strict options independently of ordinary typed compatibility.
 pub fn from_str_with_strict_tags<'de, T: Deserialize<'de>>(input: &'de str) -> Result<T, Error> {
     serde_saphyr::from_str_with_options(input, strict_tag_options())
 }
@@ -63,7 +76,7 @@ fn strict_tag_options() -> Options {
 
 /// Validate a complete YAML value, including nested mappings and non-string keys.
 pub fn validate(input: &str) -> Result<(), Error> {
-    from_str::<Node>(input).map(|_| ())
+    from_node(input).map(|_| ())
 }
 
 /// Extract string-keyed scalar frontmatter while accepting other valid YAML.
@@ -71,7 +84,7 @@ pub fn validate(input: &str) -> Result<(), Error> {
 /// key tags are transparent, as in the previous Value accessors. Application
 /// tags on values are retained as non-scalar values, rather than silently lost.
 pub fn scalar_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
-    let root: Node = from_str(input)?;
+    let root = from_node(input)?;
     let Kind::Mapping(entries) = root.kind else {
         return Ok(None);
     };
@@ -101,7 +114,7 @@ pub fn scalar_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
 /// non-string keys otherwise retain the shared compatibility behavior.
 /// Consumers must reject collisions after normalizing field names.
 pub fn strict_frontmatter_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
-    let root: Node = from_str(input)?;
+    let root = from_node(input)?;
     if root.explicit_tag {
         return Err(serde::de::Error::custom(
             "frontmatter must not have an explicit YAML tag",
@@ -250,3 +263,6 @@ impl<'de> Visitor<'de> for NodeVisitor {
 #[cfg(test)]
 #[path = "yaml_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod legacy_typed_tests;
