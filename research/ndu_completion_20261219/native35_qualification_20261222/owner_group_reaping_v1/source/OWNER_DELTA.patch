@@ -101,3 +101,113 @@ index add9c9520cfbf54fa8cacab0e5a03dda94cb9120..f63107c6786ada223029e7ea0a572b5e
 +                    child_pid, status = os.waitpid(-pid, os.WNOHANG)
 +                except ChildProcessError:
 +                    child_pid = 0
++                    row["ECHILD_observations"] += 1
++                else:
++                    if child_pid:
++                        item = {"pid": child_pid, "raw_wait_status": status,
++                            "exited": os.WIFEXITED(status), "signaled": os.WIFSIGNALED(status)}
++                        row["reaped"].append(item)
++                        require(child_pid != pid and (item["exited"] or item["signaled"]),
++                                "direct_child_already_waited_and_terminal_descendant")
++                        item["exit_code"] = os.waitstatus_to_exitcode(status)
++                    else:
++                        row["zero_returns"] += 1
++                row["group_probes"] += 1
++                if group_absent(pid):
++                    row["complete"] = True
++                    return True
++                remaining = limit - time.monotonic()
++                if remaining <= 0:
++                    row["deadline_reached"] = True
++                    return False
++                if not child_pid:
++                    row["sleep_calls"] += 1
++                    time.sleep(min(SUBREAPER_POLL_SECONDS, remaining))
++        except BaseException as exc:
++            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
++            raise
++        finally:
++            row["finished_ns"] = time.monotonic_ns()
++
++    def leave(self):
++        try:
++            previous = self.record["prior_flag"]
++            if previous is not None:
++                if self._get() != previous:
++                    self._call(36, previous)
++                self.record["restored_flag"] = self._get()
++                require(self.record["restored_flag"] == previous, "subreaper_prior_flag_restored")
++            self.record["restored"] = True
++        finally:
++            if self.locked:
++                self.locked = False
++                _SUBREAPER_LOCK.release()
++
++
+ def group_absent(pid):
+     try:
+         os.killpg(pid, 0)
+@@ -54,6 +182,7 @@
+     logs, outputs = {}, {}
+     first = cleanup = None
+     child = None
++    subreaper = _LinuxSubreaper()
+     started = time.monotonic_ns()
+     selector = selectors.DefaultSelector()
+     last_disk_sample = getattr(disk_measure, "last_completed_ns", None)
+@@ -107,6 +236,7 @@
+                 logs[key] = (logroot / (name + "." + key + ".bin")).open("xb")
+         if free_check is not None:
+             free_check(deadline, "owner_before_spawn", force=True)
++        subreaper.enter(deadline)
+         with input_path.open("rb") as input_stream:
+             child = subprocess.Popen(command, cwd=str(cwd), env=env, stdin=input_stream,
+                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+@@ -151,7 +281,10 @@
+         waited = True
+         require(child.returncode == 0, "child_exit_nonzero")
+         require(all(eof.values()), "child_both_eof")
++        natural_deadline = min(deadline, time.monotonic() + SUBREAPER_GRACE_SECONDS)
++        pulse = None if free_check is None else lambda: free_check(deadline, "owner_group_wait")
++        require(subreaper.settle(child.pid, natural_deadline, "natural", pulse),
++                "child_group_not_empty")
+-        require(group_absent(child.pid), "child_group_not_empty")
+         if sink is not None:
+             sink.finish()
+         if free_check is not None:
+@@ -178,9 +311,14 @@
+                     os.waitpid(child.pid, os.WNOHANG)
+                 except ChildProcessError:
+                     echild = True
++                absent = subreaper.settle(child.pid, close_deadline, "cleanup")
++                require(absent, "child_group_cleanup_incomplete")
+-                absent = group_absent(child.pid)
+             except BaseException as exc:
+                 cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
++        try:
++            subreaper.leave()
++        except BaseException as exc:
++            cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+         for item in list(selector.get_map().values()):
+             try:
+                 item.fileobj.close()
+@@ -215,13 +353,16 @@
+             "free_space_sampling": {"enabled": free_check is not None,
+                 "meter_attempts_before": free_attempts_before,
+                 "meter_attempts_after": getattr(disk_measure, "free_attempted", None)},
++            "owner_successor": "hepta.native35.linux-subreaper.v1",
++            "owner_parent_sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d",
++            "linux_subreaper": subreaper.record,
+-            "owner_successor": "hepta.native35.free-space-hook.v1",
+-            "owner_parent_sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+             "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+             "disk_measurement": None if disk_measure is None else disk_measure.report(),
+             "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+             "passed": child is not None and child.returncode == 0 and all(eof.values())
++                      and waited and echild and absent and first is None and cleanup is None
++                      and subreaper.enabled and subreaper.record["restored"]
++                      and subreaper.record["phases"].get("natural", {}).get("complete") is True}
+-                      and waited and echild and absent and first is None and cleanup is None}
+         try:
+             write_json(logroot / (name + ".receipt.json"), report)
+         except BaseException as exc:
