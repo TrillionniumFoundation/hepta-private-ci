@@ -16,3 +16,12 @@ class Bins(TestCase):
         x=r.prior.possible(4096,-1860,450,[-5560,31324])
         for value in (-5560,31324):
             self.assertEqual(sum(int(y>=value) for y in [j*450-(4096-j)*1860 for j in x]),4 if value<0 else 2)
+
+    def test_payload(self):
+        labels=r.audit.read("fit")
+        expected=r.audit.read("../student_teacher_separate/fit")["cuts"]
+        blob=bytes.fromhex(labels["packet"])
+        self.assertEqual(r.edges(blob,labels["score"]),expected)
+        for bad in (blob[:-1],b"\x01"+blob[1:],blob[:-1]+bytes([blob[-1]^1])):
+            with self.assertRaises(ArithmeticError):
+                r.edges(bad,labels["score"])

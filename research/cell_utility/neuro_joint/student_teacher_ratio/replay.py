@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import json
+import struct
 import sys
 
 from . import device as d
@@ -19,6 +20,13 @@ FILES=("PLAN.md","device.py","test_device.py","receiver.cc","replay.py","test_re
 
 def identity():
     return {k:sha256((HERE/k).read_bytes()).hexdigest() for k in FILES}
+
+
+def edges(payload,scores):
+    check(type(payload)==bytes and len(payload)==142)
+    x=struct.unpack("<7H64h",payload)
+    check(list(x[7:])==scores and x[0]==0 and x[6]==2139 and sorted(x[:7])==list(x[:7]))
+    return [v-1070 for v in x[:7]]
 
 
 def classify(words,edges):
@@ -139,7 +147,7 @@ def run(packet,raw):
     scores=profile["score"]
     with d.compiled() as (dll,meta):
         reverse,keys=prior.reverse(dll,packet)
-        states=classify(keys,profile["cuts"])
+        states=classify(keys,edges(payload,scores))
         examples,timing=corners(dll,packet,tables,keys,states,scores,controls)
         full=scan(dll,packet,tables["166"],keys,states,scores,controls["166"])
         old=archive(dll,packet,tables["166"],ranks[before:],tags[before:],reverse,states,scores,controls["166"])
