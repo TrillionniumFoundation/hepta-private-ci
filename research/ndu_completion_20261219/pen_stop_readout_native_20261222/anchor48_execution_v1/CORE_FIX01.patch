@@ -1,0 +1,15 @@
+diff --git a/codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48.rs b/codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48.rs
+--- a/codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48.rs
++++ b/codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48.rs
+@@ -136,6 +136,11 @@
+             &&view.paid_mask==3 && view.held.units==[0;15]
+             &&view.used.units[13]==12 && view.used.units[9]==960 && view.used.units[10]==48
+             &&view.used.units.iter().zip(ORIGINAL_UPPER).all(|(&x,y)|x<=y)
++            &&view.limit.units==ORIGINAL_UPPER
++            &&(0..15).all(|i|
++                view.used.units[i].checked_add(view.remaining.units[i])==Some(view.limit.units[i])
++                &&view.children[0].used.units[i].checked_add(view.children[1].used.units[i])
++                    ==Some(view.used.units[i]))
+             &&view.children.iter().zip([4,8]).all(|(c,k)|
+                 c.mode==HcsnPenPointModeV1::Emitted && c.completed_points==k),
+             "actual_complete_original_fixed48")?;
