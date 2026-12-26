@@ -1,0 +1,262 @@
+{
+  "compiler": {
+    "binary": {
+      "bytes": 21136,
+      "digest": "55ede5c119619d2f1c2c4dbbe162bbe68f0c86e6a3d21f8916a3d27fa0fc4837",
+      "zlib": 7507
+    },
+    "compiler": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared"
+    ],
+    "gmp": "6.3.0",
+    "link": [
+      "-lgmpxx",
+      "-lgmp"
+    ],
+    "version": "14.2.0"
+  },
+  "denominator": 10000000000,
+  "files": {
+    "../student_teacher_admit/selection.json": "e0ebbdc98b8bc78a096cd7140039e2c534ac7b05d04b4db22f5184f5b5115bef",
+    "../student_teacher_duo/fit.py": "b379210f09e29f339d0929922aee82da54190bc9e0ffe3791ba740f2fad273f1",
+    "../student_teacher_duo/robust.json": "4b990b3d1d7f5ed6850f7f012927b6cb603759bb9d7eb6d3fa1c38e319ca1f87",
+    "../student_teacher_duo/selection.json": "95022cc44ef218b9cd95d53ca1ff0553016b44b8b1a1acd54a3ee7fb3e63c8c3",
+    "PLAN.md": "fa18bf410a9f440ca1fccb3ccfb13a83c69a5efe5462ef4bf2d775d86c8d198c",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel.py": "8603153f2918b9a7bfbdef18a31b98e47a59067d9266d53c713992e4b04e18b8",
+    "solve.py": "01c3d91dc9f18793680b390ee642b9ac7def7f3d0e6dd183b581eb9df76f9a83",
+    "test_kernel.py": "888c203f0f0ed12b59f5895af920d1796cd4d9aa9b7714f4fa8fea3d6f0574ae",
+    "test_solve.py": "5c85ab293dc57d2d08f9cf6f661c1370cd48a289edbb865c1dcb0b9058e72a71",
+    "worst.cc": "de91a9f926a7c796c0ea682ebdf33a04b81a4a6b2a1780923305f89b95a1230d"
+  },
+  "results": {
+    "old": {
+      "combined": {
+        "pass": 47045,
+        "violation": 47046
+      },
+      "loss": 1057,
+      "models": {
+        "duration": {
+          "bracket": {
+            "pass": {
+              "bounds": [
+                7999999932105,
+                7999999999113
+              ],
+              "digest": "4fb1618da2bf872b82f84055f4e8c12dd0b7b6634e658d93f452ebad28307573",
+              "floor": 41538374689708755978709520471219331,
+              "length": 35973,
+              "ones": 34971,
+              "packed": "78daedcab10d00200800303ef1145ef7301398591c1d4c3b37e2a95d5739f22900000080ffac067f280309",
+              "q": 3955363
+            },
+            "violation": {
+              "bounds": [
+                8000000002856,
+                8000000069864
+              ],
+              "digest": "4fb1618da2bf872b82f84055f4e8c12dd0b7b6634e658d93f452ebad28307573",
+              "floor": 41538375057070944185171438204786218,
+              "length": 35973,
+              "ones": 34971,
+              "packed": "78daedcab10d00200800303ef1145ef7301398591c1d4c3b37e2a95d5739f22900000080ffac067f280309",
+              "q": 3955387
+            }
+          },
+          "calls": 42,
+          "examples": {
+            "0": [
+              7988351144431,
+              7988351211439
+            ],
+            "10000": [
+              7988380566017,
+              7988380633024
+            ],
+            "100000": [
+              7988645366902,
+              7988645433910
+            ],
+            "10000000": [
+              8017846326614,
+              8017846393621
+            ]
+          },
+          "limit": "8",
+          "simple": 59645,
+          "unresolved": 23
+        },
+        "risk": {
+          "bracket": {
+            "pass": {
+              "bounds": [
+                49999999481,
+                49999999752
+              ],
+              "digest": "86188814a8effdaa56b9b913a6cd9604908db89195db1d40962ded12cb50344a",
+              "floor": 259614840934400827961079015641004,
+              "length": 17136,
+              "ones": 9546,
+              "packed": "78da636020080cfefc270e3032d000106b390690a79a131afe5308d8a9e0881fffa900d8072a32d000f380870418f093ef8803ffa907c80f8d7f5474853db98e78f09f9a60300405d95142dda020d7157fa8eb0af6812934a912163f06852ba8ec08f22ada07ffe90b407602005518a59b",
+              "q": 47045
+            },
+            "violation": {
+              "bounds": [
+                50000000007,
+                50000000278
+              ],
+              "digest": "86188814a8effdaa56b9b913a6cd9604908db89195db1d40962ded12cb50344a",
+              "floor": 259614843666670970178813878367757,
+              "length": 17136,
+              "ones": 9546,
+              "packed": "78da636020080cfefc270e3032d000106b390690a79a131afe5308d8a9e0881fffa900d8072a32d000f380870418f093ef8803ffa907c80f8d7f5474853db98e78f09f9a60300405d95142dda020d7157fa8eb0af6812934a912163f06852ba8ec08f22ada07ffe90b407602005518a59b",
+              "q": 47046
+            }
+          },
+          "calls": 38,
+          "examples": {
+            "0": [
+              49975243302,
+              49975243573
+            ],
+            "10000": [
+              49980505593,
+              49980505864
+            ],
+            "100000": [
+              50027864819,
+              50027865090
+            ],
+            "10000000": [
+              55222074765,
+              55222075036
+            ]
+          },
+          "limit": "1/20",
+          "simple": 15472,
+          "unresolved": 0
+        }
+      },
+      "trigger": 5834
+    },
+    "selected": {
+      "combined": {
+        "pass": 27046,
+        "violation": 27048
+      },
+      "loss": 1019,
+      "models": {
+        "duration": {
+          "bracket": {
+            "pass": {
+              "bounds": [
+                7999999930061,
+                7999999997068
+              ],
+              "digest": "4fb1618da2bf872b82f84055f4e8c12dd0b7b6634e658d93f452ebad28307573",
+              "floor": 41538374679093869062317497278400148,
+              "length": 35973,
+              "ones": 34971,
+              "packed": "78daedcab10d00200800303ef1145ef7301398591c1d4c3b37e2a95d5739f22900000080ffac067f280309",
+              "q": 3941650
+            },
+            "violation": {
+              "bounds": [
+                8000000000812,
+                8000000067819
+              ],
+              "digest": "4fb1618da2bf872b82f84055f4e8c12dd0b7b6634e658d93f452ebad28307573",
+              "floor": 41538375046455470968938932877088335,
+              "length": 35973,
+              "ones": 34971,
+              "packed": "78daedcab10d00200800303ef1145ef7301398591c1d4c3b37e2a95d5739f22900000080ffac067f280309",
+              "q": 3941674
+            }
+          },
+          "calls": 47,
+          "examples": {
+            "0": [
+              7988391506760,
+              7988391573768
+            ],
+            "10000": [
+              7988420928501,
+              7988420995508
+            ],
+            "100000": [
+              7988685730779,
+              7988685797786
+            ],
+            "10000000": [
+              8017886844105,
+              8017886911113
+            ]
+          },
+          "limit": "8",
+          "simple": 59438,
+          "unresolved": 23
+        },
+        "risk": {
+          "bracket": {
+            "pass": {
+              "bounds": [
+                49999999339,
+                49999999610
+              ],
+              "digest": "86188814a8effdaa56b9b913a6cd9604908db89195db1d40962ded12cb50344a",
+              "floor": 259614840196793983295537049172760,
+              "length": 17136,
+              "ones": 9546,
+              "packed": "78da636020080cfefc270e3032d000106b390690a79a131afe5308d8a9e0881fffa900d8072a32d000f380870418f093ef8803ffa907c80f8d7f5474853db98e78f09f9a60300405d95142dda020d7157fa8eb0af6812934a912163f06852ba8ec08f22ada07ffe90b407602005518a59b",
+              "q": 27046
+            },
+            "violation": {
+              "bounds": [
+                50000000391,
+                50000000662
+              ],
+              "digest": "86188814a8effdaa56b9b913a6cd9604908db89195db1d40962ded12cb50344a",
+              "floor": 259614845661307571193350197416489,
+              "length": 17136,
+              "ones": 9546,
+              "packed": "78da636020080cfefc270e3032d000106b390690a79a131afe5308d8a9e0881fffa900d8072a32d000f380870418f093ef8803ffa907c80f8d7f5474853db98e78f09f9a60300405d95142dda020d7157fa8eb0af6812934a912163f06852ba8ec08f22ada07ffe90b407602005518a59b",
+              "q": 27048
+            }
+          },
+          "calls": 38,
+          "examples": {
+            "0": [
+              49985767254,
+              49985767526
+            ],
+            "10000": [
+              49991029458,
+              49991029729
+            ],
+            "100000": [
+              50038387894,
+              50038388165
+            ],
+            "10000000": [
+              55232511365,
+              55232511636
+            ]
+          },
+          "limit": "1/20",
+          "simple": 8895,
+          "unresolved": 1
+        }
+      },
+      "trigger": 0
+    }
+  },
+  "scale": 1000000000000
+}
