@@ -1010,3 +1010,166 @@ source-readiness的24项操作覆盖检查均INPUT_UNAVAILABLE；它们不是24�
 已审阅的设计在现有analyze操作中增加明确的ACT2缓存评价种类，由管理员manifest绑定固定函数缓存、完整候选身份及评价证据。调用者不能自行提供base、A、温度、标签、函数角色或任意私有路径。函数缓存、候选与评价各有独立依赖键；未知执行结果须保留UNKNOWN并阻止重放，不能继续拼出“成功”批次。
 
 目前完成的是设计审阅与隔离实现准备。既有三角色生命周期合同保持其原语义；新质量角色必须独立资格。上一节444次native属于直接资格路径，新增owned-slot调用为0，不能冒充正式Rust MCP质量入口已经闭合。随后验证将区分工程接线、已有记录身份复用、新候选评价以及实际模型收益。
+
+
+## 十六、固定 secondary 容量闭合、正式 Runtime 质量路由与下一轮对照（2026-12-25 19:16 America/New_York）
+
+### 16.1 原预算下的 fixed-source 容量已精确收紧为 [0,0]
+
+本轮完成了剩余四个固定 CVaR 阈值的对偶计算，并以另一份只读程序独立重建矩阵、复核全部对偶列。合并完整的 192 个阈值后，在锁定 secondary law、原 mean/CVaR/calls 三预算以及已声明的 history 条件核充分性合同下，最优 NDU 增益相对该 law 自己的根 SUBMIT_0 的区间为 **[0,0]**。零下界由真实可行的根动作达到，上界由完整阈值覆盖与精确不等式给出。
+
+比较对象必须保持准确：这不是“相对 E6 没有改进空间”的结论。E6 是三项预算的来源，根 SUBMIT_0 是增益参照；现有 E6 位于根基准之下，因此仍可研究消除 E6 的低效 continuation 或错误控制。这个定理也没有覆盖其他 world、新的当前 episode 观测信息、不同预算、真实市场或任意神经模型。
+
+在原问题中，已有 history 已经属于允许的策略输入。仅把这些 history 再编码、增加普通记忆、改变求解器或编辑权重，不能超过这个固定源的容量上界。若引入与本 episode 的终端结果相关的新信号，就改变了观测合同，必须同时计入信号费用、调用、来源与时间约束，不能称为原问题的无成本权重提升。
+
+材料：
+
+- [完整 all-η Q64 证明与记录](secondary_capacity/all_eta_q64/RESULTS.zh.md)
+- [四个剩余阈值及全域零容量](secondary_capacity/four_eta_duals/RESULTS.zh.md)
+- [根代理独立 all-η 审计结果](secondary_capacity/root_all_eta_audit/RESULT.json)
+- [根代理独立四对偶审计结果](secondary_capacity/root_four_eta_audit/RESULT.json)
+
+### 16.2 上界来自精确核验，数值 LP 只提议乘子
+
+此前 all-η 工作覆盖了 192 个阈值，187 个上界为负、η=1 的上界精确为零，只有序号 188–191 的 Q64 外界仍为正。该旧结果与旧单 η 结果保留，不把历史未闭合状态改写为早已成功。
+
+本轮仅求解这四个分支。每个问题含 1,453 个非负动作流、396 条流等式与三项预算。将 solver 给出的 IEEE binary64 乘子视为精确有理数后，逐列验证对偶可行性。若最小余量为负，以统一缺口 e 增加 calls 乘子；每列 calls 系数为 1，因此全部列增加 e，右端增加 7e。修复的保守代价已经进入最终上界。
+
+| 阈值序号 | 最终增益上界的向外十进制区间 | 最终来源 |
+|---|---|---|
+| 188 | [−0.008987243476346764, −0.008987243476346763] | 精确修复对偶 |
+| 189 | [−0.010309692991133930, −0.010309692991133929] | 精确修复对偶 |
+| 190 | [−0.010656672319271738, −0.010656672319271737] | 精确修复对偶 |
+| 191 | [−0.012499999999999600, −0.012499999999999599] | 精确修复对偶 |
+
+四次 LP 的总运行墙钟约 1.072226 秒、CPU 约 0.909559 秒，包含本入口的来源核验与最终序列化；没有新增 world、模型调用、训练、权重修改或策略 PMF。不能用这项 LP 成本替代端到端模型编辑成本。
+
+根代理随后使用独立只读程序，核对 91 个文件的前后身份、44,389 个有理记录，独立从已审核图构造 5,812 个矩阵列、1,584 条流等式及 12 条预算，并核对修复前后的 11,624 个对偶列。四点均严格为负，与旧 188 点组合后精确得到 [0,0]。该复核墙钟约 0.327934 秒、CPU 约 0.314334 秒，新增 LP/Bellman/PMF/model/world/native 数均为零。
+
+此前 all-η 的独立审核另有 74 文件、2,838 个有理记录与 278,976 个动作不等式。两个独立审核继承原 world/E6 预算绑定与 T/K 条件历史合同；它们独立验证已存图和数学工件，不冒充重新从原始环境生成全部来源。
+
+四点原结果 SHA256 为 90894b02f050d1ffd56c08540331a5589f41c031b919f0081015c6cca3ae6aa6，独立复核结果为 e55a29660d794fff4f3f62214e902a6d53e12d828dc0c6c0ed60f8d0be0dd756。旧全 η 的正外界被新证据收紧，旧记录的字节与失败历史保持可追溯。
+
+### 16.3 正式 Runtime 质量路由完成剩余 144 次调用
+
+正式 Rust MCP → owner/lease → native ACT2 B-cache → 输出读回 → quality gate 的剩余阶段已经完成。此前 v2 原入口在 72 次 original native 调用完成后，因 wire result 额外 cost 字段与 Runtime 正式 request key 映射处理出错而失败。失败结果保留；只读审核通过正式请求/结果、生命周期、缓冲区元数据和完整输出字节，恢复了这 72 条已完成证据，不重跑这部分计算。
+
+修复后的 v3 在一个新的独立 session 执行 stage 72 次与 inverse 72 次，共 144 次。累计 216 次 owned 调用来自两个 session，不能写成“单 session 216 次完整入口成功”。两个 session 还各有 2 Core + 2 native 的 admission，故合计 4 Core 与 **220 次 physical native（其中 216 owned）**。
+
+| 固定候选 | owned 行数 | ACT40 raw 正确数 | 历史 v2 coverage | 推荐成本 | PRICE32 输入上的 ACT2 字节门 | 判定 |
+|---|---:|---:|---:|---:|---|---|
+| original | 72（旧完成前缀独立审核） | 20/40 | 40/40 | 1/2 | 通过 | ACCEPT |
+| stage | 72（本轮新增） | 20/40 | 40/40 | 1/2 | 失败 | REJECT |
+| inverse | 72（本轮新增） | 20/40 | 40/40 | 1/2 | 通过 | ACCEPT |
+
+这些结果验证质量门能拒绝不保真候选并接受恢复后的字节身份，没有产生新的模型收益。PRICE 门只比较 PRICE 输入上的 ACT2 logits，不是 PRICE 预测质量。历史 v2 结果仅在新读回的完整 576 字节 logits 与相应旧记录完全相同后复用；本轮没有重算 softmax、encoder、Torch 模型或 RN reference。
+
+新 session 的六个客户端分别是两个预期拒绝、stage、inverse、budget exhausted 与 close；旧 session 有四个不同客户端，两个 worker 的终态另行核验。新会话在 stage 后重启 controller 并复用同一 worker；同请求键同内容重放没有额外 owned 调用，改变内容的同键请求被拒绝。预算耗尽返回 NOT_EVALUATED / NATIVE_BUDGET / decision=null，并且新增 owned 为零。最后两个 owner 都关闭、两个 lease 都释放，pending 与 active 均为零，关闭 ACK 与 worker 终止分别有证据。
+
+新阶段 coordinator 墙钟约 26.267662 秒、CPU 约 1.601572 秒；worker 的阶段成本分别列在结果中，不能把 coordinator CPU 当成整个系统的成本。当前结果仍是固定三 profile 的 quality-role 资格：本入口未再次执行 native patch/inverse，也未证明完整 encoder/base/A/softmax 的全原生实现或生产部署。下一项工程工作是把实际 patch、质量拒绝、inverse 恢复与复验接入同一 controller 事务，处理未知调用状态和幂等恢复。
+
+[正式 Runtime 质量结果](formal_quality/PUBLIC_RESULT.json) 固定了全部计数、范围、源码身份与原失败/只读恢复来源。Runtime 生产模块的发布继续使用现有 PR #734，保留该分支已经存在的 REA 与文档 CI 变更。
+
+### 16.4 Pocket4 阻塞项已定位到实际源代码与执行日志
+
+截至本轮保留的最近一次 Pocket4 观测（2026-12-25 17:44 America/New_York），不能把设备描述为正在顺利训练并自动晋升模型。此前状态为 ADMITTED=0、RUNNING=0、COMPLETED=114、FAILED=2，训练仍受前向窗口/资源门约束；autoTrading=false、orders=0。行情入口没有可用新 quote，工具网关与执行进程反复启动失败。
+
+只读源代码与日志核验进一步定位到 execution 的 IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID 和 gateway 的 readiness timeout。固定 journal 的 47,519 行中，checkpoint 之后的三条相关 catch-up 事件为 accepted、place_sent、PreSubmitted；没有找到该本地 catch-up 链的完成事件或合法零成交取消终态。执行源码确实在这种未终结状态下拒绝恢复。缺少本地终态不能推出券商实际未成交、已经取消或可以安全跳过。
+
+[诊断报告](pocket4_status/readonly_diagnosis/README.zh.md) 和 [恢复设计](pocket4_status/reconciliation_design/README.zh.md) 保留 source/二进制/日志结构对应关系。已检查的恢复 helper 会建立 session、写输出并复制 journal；它不是一项无副作用读取。当前尚没有满足原 owner provenance、完整状态和恢复资格的实际 broker reconciliation。本轮没有改 guard、重置 ledger、启动自动交易、取消或提交订单，也没有把这个运行环境问题解释成权重缺陷。
+
+### 16.5 旧 D/A 复现输入的搜寻结果与新实验边界
+
+通过 Library 记录定位了 AI395 上两份原始 fixed177 OUTPUTS 归档，分别为 32,723,568 字节与 36,971,638 字节，SHA256 与记录相符；同时定位 9,645,767 字节的冻结输入归档。这些是既有研究的真实材料。其 checkpoint 为 162,017 字节、SHA256 e6e85fcf88331ac130ac08ca2cd0afcf1482d8526abd6542664ee71360de7de4；本轮锁定 E6 则是 172,222 字节、SHA256 da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d。
+
+仅凭相同的 177=33+16+128 组成和 H48 文件，不能确认它们就是原 7b12 D/A 的 DATASET/CONSTRAINTS 构建输入。未取得对应逐字绑定与 constructor 记录，因此停止将其当作该旧实验的替代来源。该发现不等于全 Library 或全机器不存在原文件，也不构成旧 D/A 的实际复现。
+
+下一轮是独立命名、独立冻结的新 LS159 研究。计划保持同一 frozen encoder、三组各 53 个 continuation 残差坐标、同一训练 Gram/RHS、同一欧氏球和同一候选选择菜单。直接法使用三块谱分解与共享球乘子，不进行优化梯度更新；对照使用同一已编译二次目标上的 4,096 步 Adam。这一对照测量固定 readout 的代数求解与一阶优化，不能改称整个模型的 BP 对照。
+
+教师已限定为运行时固定 F64 terminal decoder 实际允许选择的终端动作，加上合法 WAIT/READ/REPAIR；不再向 159 参数 continuation 子空间提供它无法控制的自由 terminal 标签。旧 unrestricted oracle、受限教师、F64 标签舍入与有限线性参数拟合之间的差距分别披露。
+
+训练与选择 loader 不加载独立评估转移表。拟合完成且最终候选封存后，才读取独立 evaluation law 并产生新的 IID 测试世界。完整条件 PMF 先在 world 层配对、再汇集计算 CVaR，不平均 conditional CVaR。真实 world/fit/test 仍待完整源码、资源协议和解析 fixture 审阅；本节不记录尚未发生的实验收益。
+
+### 16.6 这轮结论对研究方向的作用
+
+目前已经能够区分四类不同障碍：参数可表达性与有限编辑半径、固定环境的信息/风险容量、评估数据与冻结边界、以及 Runtime 与 Pocket4 的实际执行链。仅凭解析算子正确或某个局部 loss 下降，不能推断端到端 NDU 提升；反过来，固定源的零容量也不能否认在低于根基准的 E6 上消除低效决策的可能。
+
+继续推进的具体工作为：完成新 LS159 同条件对照与新世界评估；给出新增当前 episode 信息的收益、费用与风险精确可行条件；把已经分别合格的 native 修改与质量门组合成可回滚 controller。所有结论按实际执行、保存的证据和适用合同逐项更新。
+
+
+## 晚间增量：信号能力、拟合遗憾与原生修改闭环
+
+以下新增结果保留此前固定源容量结论、实验首败和工程状态的历史原件。状态以每项独立执行记录为准。
+
+### 新信号到底需要带来多少信息
+
+此前的固定 T/K 历史、原三预算、相对自身 root SUBMIT_0 的容量已经严格闭合为零。新的推导把“增加当前事件信息”具体化为一个二元通道，而不是假定更换权重就能创造新信息。
+
+设当前隐藏变量为 Z，q=P(Z=1)；信号通道为 a=P(S=1|Z=0)、b=P(S=1|Z=1)。按信号选择终止动作时，错误概率为 e=(1-q)a+q(1-b)，额外收费为 f≥0、额外调用为整数 k≥0。八个预先固定的有理数 fixture 验证了两段精确公式：
+
+- e≤1/20：CVaR=f−1+40e，J=5/4−12e−5f/4−(1+k)/100。
+- e≥1/20：CVaR=f+1，J=3/4−2e−5f/4−(1+k)/100。
+
+这里的 q 来自已冻结原始二点分布，约0.35696608839929944。原预算均值 M 和风险 C 使用其实际 F64 字对应的精确有理数，不能把近似十进制替换成更有利的阈值。
+
+令 c=5f/4+k/100，则严格改善要求 e<E_g，其中
+
+    E_g = max(q−c/2, (1/2+2q−c)/12)。
+
+均值给出 E_m=(1−M−f)/2。风险域必须分段：C<f−1 时为空；f−1≤C<f+1 时 e≤(C+1−f)/40；C≥f+1 时风险不再限制 e∈[0,1]。最后与 k≤6 及严格收益条件取交集。
+
+在非空域中，A=min(q,E_m,E_r)，标签条件总变差 δ=b−a 的下确界为
+
+    δ_inf = 1−min(A,E_g)/q。
+
+只有 A<E_g 时下确界可以取到；严格收益边界取等号不算改善。存在某个满足三预算且严格改善的人工通道，当且仅当 k∈{0,…,6}、f≥0、f≤1−M、f≤C+1、5f/4+k/100<1/2+2q。完美通道只用于证明存在条件，并没有证明现实中存在这样可采集的信号。
+
+实际八例包括独立无信息信号、风险分段接点、人工完美信号、严格收益边界及两侧，以及“J提高但风险失败”的反例。它们共使用32个联合原子、16个奖励原子和15个hinge项，实际wall约0.08960秒、CPU约0.00758秒；没有生成新的任务世界、模型、策略PMF或现实交易信号。完整证明、每例原始精确数和端点补充见 [current_episode_signal](current_episode_signal/RESULTS.zh.md)。
+
+### 159参数拟合误差与策略收益之间的桥梁
+
+新增有限DAG推导给出候选策略自身访问分布下的精确性能差恒等式：
+
+    V*−Vπ = Σ_i μ_i^π g_i。
+
+教师把终止动作固定为实际F64终止解码器的胜者，只在WAIT/READ/REPAIR中允许修正。若 A_i∈[1,6] 为已冻结的目标缩放，ε_i 是三个合法continuation分数相对真实目标的最大实际误差，则每个访问节点的动作遗憾满足 g_i≤2A_i ε_i；有一个动作是固定终止动作时可采用更紧的一侧误差界。
+
+对于训练行权重 w_i 和候选占用权重 D_i，Cauchy–Schwarz给出
+
+    regret ≤ 2√(K E),   K=Σ_i(D_i A_i)²/w_i。
+
+因此，在权重目标上得到更小的均方误差仍需要覆盖实际候选访问的状态；用教师访问分布代替候选访问分布不能直接得到这个结论。F64目标舍入误差、推理算序误差、固定终止动作的损失，以及编译后的Gram二次目标与原始逐行目标的差异，均有各自明确项。对固定η的hinge目标证明也不能自动升级为真正CVaR目标或三个预算同时改善。
+
+这份推导没有重新计算模型、占用、DP或PMF。新实验在训练世界0保存原本已计算的完整受限教师价值和实际终止分数字，以便以后用原始数据检查性能差分解；该保存本身不增加教师求解次数。证明与低成本诊断设计见 [lsq159_regret/REGRET_PROOF.zh.md](lsq159_regret/REGRET_PROOF.zh.md)。
+
+### RN64已完成实际HIA资格
+
+新增整数HIA实现了有限binary64的RN-even加法、乘法和53项有序乘加。53×53有效位乘法用四个不超过64位的部分积和明确进位组合完成；独立参考使用Fraction格点搜索，不复制原生shift/jam算法。
+
+固定480例的全部状态和完整buffer字节在960个Core观察与960个native观察中一致。用例覆盖符号零、次正规、舍入边界、溢出、非有限输入、错误extent，以及dot中首个错误优先。实际参考内部执行3,608次dot乘法和3,600次dot加法；这些内部次数与顶层调用分开记账。
+
+原执行wall23.372447秒、coordinator CPU3.870200秒；0模型前向、0backward、0owned slot。完整独立参考、HIA源码、编译/编码记录、全部观察与成本账已归档。它提供后续原生线性代数的数值基础，尚不等于完整原生159参数求解器或Torch/BLAS算序等价。详见 [rn64_primitives/README.md](rn64_primitives/README.md)。
+
+### 修改、评价、逆修改已通过完整原生控制链
+
+此前的quality-only资格之后，本次完成了新的完整私有副本链：
+
+1. 原生stage patch的实际9,516字节payload经Rust完整分页读取，加原472字节header形成实际9,988字节Checkpoint。
+2. official artifact put接收这些实际字节并核对候选身份，随后完成72条原生quality评价。
+3. 预设修改使PRICE输入上的ACT2 logits字节保护门失败；ACT原始正确20/40、历史v2覆盖40/40和成本1/2三门仍通过。实际结果是EVALUATED/REJECT。
+4. 持久日志仅据这个已确认拒绝授予原定inverse；inverse使用实际stage产物，随后重新评价72条。
+5. 完整Checkpoint恢复到SHA256 94a8a227…9b880ee0，576字节logits恢复到d3d4d063…c4814195。两个Rust controller重启后的完整重放没有增加owned调用，改变相同请求内容被拒绝。
+
+首次完整尝试q1在stage已执行后因patch回复包装合同错误而失败：quality结果自带session_id，patch结果的session_id由transport添加，原桥错误地只允许额外cost。修复新增严格的patch专用桥，精确验证原session_id、四个cost字段和全部retained内容；同时修复Journal构造异常时的fd释放。原q1失败没有改写，新5项定向测试通过后才执行完整新q2。
+
+q2实际146 owned=2 patch+144 quality，另4 Core/4 native准入，总150 native；wall34.216060秒。包含失败q1的累计成本为147 owned、8 Core、155 native。6个client和2个worker均有可信成功终态，2个owner关闭、4个lease释放、0active/0pending。原始72条基线没有重跑。
+
+该结果是两个session间的补偿控制流程，完整Python进程崩溃恢复和跨库ACID仍不在本资格内；没有生产模型替换或新的收益声明。公开结果见 [formal_transaction/PUBLIC_RESULT.json](formal_transaction/PUBLIC_RESULT.json)，实现与窄修复提交到 [hepta-runtime PR734](https://github.com/TrillionniumFoundation/hepta-runtime/pull/734)。
+
+### 新直接求解与Adam对照已通过组件资格
+
+这是一项独立的新研究，使用当前E6 Checkpoint，预设128训练世界、64选择世界及1,024个IID/OOD配对测试；不把此前缺失输入的177维实验重新包装为复现。直接臂为三次53×53特征分解和一个共同球约束乘子，优化梯度更新为0；对照臂在相同159坐标、相同Gram/RHS、相同初值和约束上执行4,096次Adam更新。这个对照不代表完整encoder的BP训练。
+
+最初合成资格因缺threadpoolctl在任何拟合之前失败。现用官方固定SHA原始模块的任务私有副本，保持旧环境不变。独立审阅补齐入口前后对前置成功凭据的校验、ASSETS原字节后核，以及候选参数门之前不读取独立评价原字节的顺序。
+
+新数值资格实际通过四个解析系统、全部8,427个Gram与159个RHS字、4次抽象教师DP、121,200个统计区间检查、15,150个矩坐标、96个经验尾部度量包络，以及预设拒绝门；wall4.918170秒、CPU4.851255秒。合成直接臂4次求解使用0梯度，合成Adam共16,384更新。另16项元数据资格通过。这些资格尚不是新训练/选择/测试的端到端结果，真实世界与候选拟合在本记录中均为0；后续实际phase结果单独增补。原始结果和独立审阅见 [lsq159_preparation](lsq159_preparation/ANALYTIC_QUALIFICATION_RESULT.json)。
