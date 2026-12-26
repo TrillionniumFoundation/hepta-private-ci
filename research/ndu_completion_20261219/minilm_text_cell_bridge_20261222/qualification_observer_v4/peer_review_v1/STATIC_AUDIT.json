@@ -1,0 +1,260 @@
+{
+  "schema": "hepta.minilm.observer-consumer-independent-static-audit.v1",
+  "scope": "Static text/identity/relation checks only; no Python/Rust/candidate execution",
+  "checks": 189,
+  "payload": {
+    "files": 35,
+    "bytes": 2238883
+  },
+  "native": {
+    "files": 21,
+    "bytes": 2122447
+  },
+  "patch": {
+    "source": {
+      "hunks": 4,
+      "added": 234,
+      "removed": 4,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "metadata": [
+      {
+        "name": "source/SOURCE_FREEZE.json",
+        "hunks": 1,
+        "added": 2,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "AUTH_build.template.json",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "AUTH_integration.template.json",
+        "hunks": 2,
+        "added": 26,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "EXECUTION_PLAN.json",
+        "hunks": 7,
+        "added": 73,
+        "removed": 9,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "BUDGET.json",
+        "hunks": 2,
+        "added": 36,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "MATERIALIZATION_MAP.json",
+        "hunks": 4,
+        "added": 52,
+        "removed": 19,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "REQUESTS.template.json",
+        "hunks": 6,
+        "added": 12,
+        "removed": 16,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "metadata_total": {
+      "hunks": 23,
+      "added": 202,
+      "removed": 51
+    }
+  },
+  "identities": {
+    "unchanged_source_count": 19,
+    "unchanged_sources": [
+      "source/minilm_start.py",
+      "source/minilm_guards.py",
+      "source/minilm_disk.py",
+      "source/minilm_epoch.py",
+      "source/minilm_numeric.py",
+      "source/byte_inputs.py",
+      "source/worker_checks.py",
+      "source/owned_command.py",
+      "source/build_profile.py",
+      "source/recovered_runtime.py",
+      "source/rescore_runtime.py",
+      "source/bootstrap.py",
+      "source/TREE.json",
+      "source/CACHE_PLAN.json",
+      "source/CACHE_LINK_PAIRS.json",
+      "source/TOOL_PLAN.json",
+      "source/OWNER_RUNTIME.json",
+      "source/MODEL_SOURCE.json",
+      "source/empty_git_config"
+    ],
+    "science_tree_joins": [
+      {
+        "path": "qualification/memory-cell-v6/v6/encoder.py",
+        "blob": "4d5bd376f006ffae458822005bc27584421a1874",
+        "bytes": 8226,
+        "sha256": "8b4442722f476f972cb8473e781702e769aeeaafb17a7b30e4b1fda0b0a04873",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "qualification/memory-cell-v6/v6/minilm_text_frontend.py",
+        "blob": "88b674fb5da2102d04979affca2e7eb6fe9bddd9",
+        "bytes": 7883,
+        "sha256": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/minilm_text_sequence_v1.rs",
+        "blob": "da5996de3e0859733bd1a9362976acbb7bbb040a",
+        "bytes": 15653,
+        "sha256": "bd50ff951a8ef05de5caa998201e439114d42f69f67c9a846ae51bae68b1d77c",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/minilm_text_sequence_tests.rs",
+        "blob": "d8facb1828e98485b15487842f668840a6183681",
+        "bytes": 6611,
+        "sha256": "6f0b1411a69523407d6321c38525472b61512882cf8182952333e7feb3ccc0ee",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "blob": "5681e0ce64436f9cb59b5ef84ca672f8af7ecdff",
+        "bytes": 9881,
+        "sha256": "f105b9ac32beeedeb57f0b862f74a410c522ea3a50cc98d4a29244017ef989a6",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "qualification/memory-cell-v6/v6/minilm_text_real_checks.py",
+        "blob": "b5a7907964cdbf9f6e1d1b91ba2e928ef8cd67ca",
+        "bytes": 6709,
+        "sha256": "7bd3e7a00210c3466eb8c4dec69c8d449360ab570815dbd0f6b3c12b16e7b1fd",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/minilm_text_real_cell_tests.rs",
+        "blob": "ba5a90f49aa56676b18bf89bd22fb6896394ff1c",
+        "bytes": 19364,
+        "sha256": "31ad1c3a5d2d91d4c4e4a6e2f8fcefc09d2b546c6b6cd21d42401806d406d86c",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_tests.rs",
+        "blob": "c4ecce4f12c252ce86b96b040e8debe80e621c1c",
+        "bytes": 10230,
+        "sha256": "2ce3bd50ac056ba9eeb7694fbfb947b2eb07782f05e9bfb52b88cc8de35ac204",
+        "tree_has_SHA256": true,
+        "tree_Git_blob_join": true
+      },
+      {
+        "path": "qualification/memory-cell-v6/v6/__init__.py",
+        "blob": "ae85bb2330104a0ace3d9e3910f947814fc1038b",
+        "bytes": 84,
+        "sha256": "e48c0b6136220a43e666e0616e415b365f4041f4ce1211846d9a144d7073bfed",
+        "tree_has_SHA256": false,
+        "tree_Git_blob_join": true
+      }
+    ],
+    "tree_count": 10505,
+    "tree_bytes": 110829486
+  },
+  "cache": {
+    "primary_count": 2268,
+    "known_length_rows": 1283,
+    "unknown_length_rows": 985,
+    "known_length_sum": 159400052,
+    "required_observed_full_sum": 343508292,
+    "all_original_sha_required": true,
+    "initial_nlink": 1,
+    "claim_current_host_cache_present": false
+  },
+  "compiler": {
+    "declared_resolved_aliases": 97,
+    "fixed_inputs": 7,
+    "manifests": 5,
+    "profile_objects_max_bytes": 2147483648,
+    "unchanged_source": true,
+    "Root_actual_profile_required": true,
+    "current_full_snapshot_before_equal_selected": true,
+    "current_full_snapshot_after_equal_before": true,
+    "compiler_execution_by_profile_reader": false,
+    "host_outside_declared_scope_not_claimed": true
+  },
+  "binding": {
+    "only_substitutions": [
+      "actual",
+      "runtime.actual",
+      "observation_H",
+      "observation_record_pin"
+    ],
+    "prior_observer_outputs": 11,
+    "prior_constructor_returns": 1,
+    "prior_forward_calls": 0,
+    "new_forward_calls_by_successor": 0,
+    "original_qualification_forwards": 4,
+    "original_pure_Rust_cases": 8,
+    "original_ignored_Cell_cases": 1,
+    "build_owner_commands": 11,
+    "integration_owner_commands": 2,
+    "actuals": null
+  },
+  "observer_read_bound": {
+    "one_pass_returned_bytes": 71383769,
+    "two_pass_returned_bytes": 142767538,
+    "full_file_opens": 30,
+    "normal_full_read_calls_upper": 192,
+    "nested_reservation": 4606787589,
+    "remaining_after_nested_two_owners_observer": 3838282313,
+    "original_total_returned_byte_cap": 8589934592,
+    "not_total_physical_IO": true,
+    "short_read_calls_still_bounded_by_original_reader": true
+  },
+  "limits_unchanged": {
+    "build_H_seconds": 1800,
+    "build_work": 1680,
+    "build_finalize": 1760,
+    "integration_H_seconds": 600,
+    "integration_work": 540,
+    "integration_finalize": 580,
+    "memory_bytes": 8589934592,
+    "cpu_quota_percent": 200
+  },
+  "first_read_inventory": {
+    "objects": 55,
+    "bytes": 2435882
+  },
+  "candidate_executions": 0,
+  "H": 0,
+  "host": 0,
+  "model": 0,
+  "normal_ref_writes": 0,
+  "last_read_inventory": {
+    "objects": 55,
+    "bytes": 2435882,
+    "all_whole_content_equal": true
+  }
+}
