@@ -173,3 +173,25 @@ def reconcile(files, spec, status_raw, prefix_raw, record, checkpoint):
                      value["index"] == (observed if phase == "teacher" else observed // 4) and
                      (phase == "teacher" or value["arm"] == observed % 4),
                      "fixed_original_native_row_order")
+                observed += 1
+        footer = bytes.fromhex(sink["footer_raw_hex"])
+        need(footer.hex() == sink["footer_raw_hex"] and 0 < len(footer) <= 16384 and
+             footer.endswith(b"\n") and decode(footer) == sink["footer"] and
+             sink["footer"]["schema"] == "hepta.pen-pair.native-complete.v1" and
+             sink["footer"]["phase"] == phase and sink["footer"]["records"] == total and
+             sink["footer"]["request_sha256"] == pin(request)["sha256"],
+             "original_footer_bytes_not_reserialized")
+        digest.update(footer)
+        size += len(footer)
+        stream_pin = dict(bytes=size, sha256=digest.hexdigest())
+        need(observed == total and stream_pin == sink["delivered_stdout_pin"] and
+             stream_pin == dict(bytes=owner["observed_bytes"]["stdout"],
+                                sha256=owner["observed_sha256"]["stdout"]),
+             "all_shards_plus_raw_footer_equal_original_stdout:" + phase)
+        record["complete_phases"].append(dict(phase=phase, rows=observed,
+                                              reconstructed_stdout=stream_pin))
+    record.update(reconciled=True, original_work_summary=result["work_summary"],
+                  certified_output_bytes_unchanged=True,
+                  source_of_quality="original QUALITY.json only; no recomputation",
+                  semantic_model_revalidation=False)
+    return record
