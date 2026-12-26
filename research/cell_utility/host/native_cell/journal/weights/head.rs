@@ -1,0 +1,267 @@
+//! Stateless local qualification: affine editing or an independently loaded integer head.
+#![forbid(unsafe_code)]
+use codex_hepta_neuron::*;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use serde::Deserialize;
+use serde_json::json;
+use std::io::Read;
+
+// Test calibration fields match the earlier local fixture. They do not select actions.
+const Q: i64 = 1 << 24;
+
+fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("fixture failed: {error:?}"),
+    }
+}
+
+fn id(value: &str) -> StableId {
+    checked(StableId::new(value))
+}
+
+fn d(value: &str) -> Digest32 {
+    Digest32::of_bytes(value.as_bytes())
+}
+
+fn configuration(
+    a: &MemoryCellArtifactV1,
+    pin: Digest32,
+    generation: u64,
+) -> NeuronRuntimeConfigV1 {
+    let native = SparseConfig {
+        model_digest: a.head_digest(),
+        normalization_digest: d("normalizer"),
+        generation: checked(Generation::new(generation)),
+        width: 5,
+        top_k: 1,
+        temporal_decay_q24: 0,
+        inhibition_gain_q24: Q,
+        inhibition: vec![],
+        activity_decay_q24: 0,
+        target_activity_q24: Q / 8,
+        threshold_rate_q24: 0,
+        threshold_min_q24: -Q,
+        threshold_max_q24: Q,
+        eligibility_decay_q24: 0,
+    };
+    let runtime = NeuronRuntimeConfigV1 {
+        config_id: id("config"),
+        generation: native.generation,
+        model_id: id("q12-continuation"),
+        model_manifest_digest: pin,
+        encoder_digest: d("encoder"),
+        head_digest: native.model_digest,
+        weights_digest: a.digest(),
+        tokenizer_digest: d("tokenizer"),
+        preprocessor_digest: d("preprocessor"),
+        quantization_digest: Digest32::of_bytes(MEMORY_CELL_Q12_PROFILE_V1),
+        runtime_digest: d("runtime"),
+        device_digest: d("device"),
+        normalization_digest: native.normalization_digest,
+        native_config_digest: checked(native.digest()),
+        input_feature_dimension: 3,
+        state_width: 5,
+        modulator_dimension: 1,
+        calibration: NeuronCalibrationProfileV1 {
+            calibration_artifact_digest: d("calibration"),
+            ood_artifact_digest: d("ood"),
+            generation: native.generation,
+            valid_from_sequence: 1,
+            expires_after_sequence: 64,
+            zero_confidence_error_q24: 16 * Q,
+            maximum_in_domain_error_q24: 8 * Q,
+            minimum_confidence_ppm: 500_000,
+            maximum_ood_ppm: 500_000,
+            minimum_active_ppm: 100_000,
+            maximum_active_ppm: 300_000,
+            maximum_projection_count: 8,
+            measured_ece_ppm: 1000,
+            maximum_ece_ppm: 50_000,
+            measured_false_acceptance_ppm: 1000,
+            maximum_false_acceptance_ppm: 20_000,
+        },
+        resource_envelope: NeuronResourceEnvelopeV1 {
+            p95_latency_micros: 1_000_000,
+            p99_latency_micros: 2_000_000,
+            transient_allocation_bytes: 16384,
+            checkpoint_bytes: 8192,
+            write_amplification_ppm: 4_000_000,
+        },
+    };
+    runtime
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+enum Request {
+    Edit {
+        weights: Vec<u8>,
+        updates: Vec<(usize, i8)>,
+        protect: bool,
+    },
+    Read {
+        weights: Vec<u8>,
+        manifest: String,
+        pin: String,
+        generation: u64,
+        source: String,
+        context: usize,
+    },
+}
+
+fn artifact(raw: &[u8]) -> MemoryCellArtifactV1 {
+    let a = checked(MemoryCellArtifactV1::from_bytes(raw));
+    assert_eq!(
+        (a.input_dimension(), a.hidden_width(), a.output_bits()),
+        (3, 3, 1)
+    );
+    assert_eq!(raw.len(), 56);
+    for (i, pair) in raw[24..48].chunks_exact(2).enumerate() {
+        let expected = if [0, 4, 8].contains(&i) { 4096 } else { 0 };
+        assert_eq!(i16::from_le_bytes([pair[0], pair[1]]), expected);
+    }
+    a
+}
+
+fn features(context: usize) -> [i16; 3] {
+    assert!(context <= 3);
+    let mut f = [0; 3];
+    if context > 0 {
+        f[context - 1] = 4096;
+    }
+    f
+}
+
+fn edit(mut raw: Vec<u8>, updates: Vec<(usize, i8)>, protect: bool) -> serde_json::Value {
+    let old = artifact(&raw);
+    let binding = WeightEditBindingV1 {
+        checkpoint: old.digest(),
+        encoder: d("encoder"),
+        state_schema: d("HMCELL3-3x3x1"),
+        decoder: d("q24-affine-continuation-nonnegative-D"),
+        objective: d("centered-next-call-v1"),
+    };
+    let parameters = raw[48..]
+        .chunks_exact(2)
+        .map(|p| f64::from(i16::from_le_bytes([p[0], p[1]])) / 4096.0)
+        .collect();
+    let head = FrozenAffineHeadV1 {
+        binding: binding.clone(),
+        groups: vec![WeightOutputGroupV1 {
+            target: WeightTargetV1::ContinuationQ,
+            decoder: WeightDecoderV1::Affine,
+            width: 1,
+        }],
+        feature_width: 3,
+        parameters,
+    };
+    let mut target = [None; 4];
+    for (context, sign) in updates {
+        assert!((1..=3).contains(&context) && matches!(sign, -1 | 1) && target[context].is_none());
+        target[context] = Some(f64::from(sign) * 0.25);
+    }
+    let mut rows = vec![];
+    for (i, t) in target.iter().enumerate() {
+        let goal = match t {
+            Some(score) => AffineEditGoalV1::ReplaceOutputs(vec![*score]),
+            None if protect => AffineEditGoalV1::PreserveOutputs,
+            None => continue,
+        };
+        rows.push(AffineEditConstraintV1 {
+            binding: binding.clone(),
+            features: features(i).iter().map(|x| f64::from(*x) / 4096.0).collect(),
+            goal,
+        });
+    }
+    let result = checked(compile_affine_weight_edit_v1(&head, &rows, 1.0));
+    assert_eq!(result.rank, rows.len());
+    assert!(result.maximum_output_residual <= 1.0e-10);
+    let mut delta = 0;
+    let mut changed = 0;
+    for (pair, param) in raw[48..].chunks_exact_mut(2).zip(&result.parameters) {
+        let word = (*param * 4096.0).round();
+        assert!((-32768.0..=32767.0).contains(&word));
+        let new = word as i16;
+        let before = i16::from_le_bytes([pair[0], pair[1]]);
+        let difference = i64::from(new) - i64::from(before);
+        delta += difference * difference;
+        changed += usize::from(new != before);
+        pair.copy_from_slice(&new.to_le_bytes());
+    }
+    assert!(delta <= 4096 * 4096);
+    let after = artifact(&raw);
+    for (i, t) in target.iter().enumerate() {
+        let input = features(i);
+        let value = checked(after.predict_q12(&input)).logits_q24[0];
+        if let Some(t) = t {
+            assert_eq!(value, (*t * Q as f64) as i64);
+        } else if protect {
+            assert_eq!(value, checked(old.predict_q12(&input)).logits_q24[0]);
+        }
+    }
+    json!({"weights":raw,"rank":result.rank,"delta_word_sq":delta,"changed":changed})
+}
+
+fn main() {
+    let mut input = Vec::new();
+    checked(std::io::stdin().take(4097).read_to_end(&mut input));
+    assert!(input.len() <= 4096);
+    let request: Request = checked(serde_json::from_slice(&input));
+    let result = match request {
+        Request::Edit {
+            weights,
+            updates,
+            protect,
+        } => edit(weights, updates, protect),
+        Request::Read {
+            weights,
+            manifest,
+            pin,
+            generation,
+            source,
+            context,
+        } => {
+            let parsed = artifact(&weights);
+            let config = configuration(&parsed, checked(pin.parse()), generation);
+            let mut backend = checked(MemoryCellModelPortV1::from_bytes(
+                &weights,
+                manifest.as_bytes(),
+                &config,
+            ));
+            assert_eq!(
+                backend.source_set_digest(),
+                checked(source.parse::<Digest32>())
+            );
+            let input = features(context);
+            let feature_vector_q24: Vec<_> = input.iter().map(|v| i64::from(*v) * 4096).collect();
+            let job = NeuronModelRequestV1 {
+                request_id: id("read"),
+                config_id: config.config_id,
+                generation: config.generation,
+                model_id: config.model_id,
+                encoder_digest: config.encoder_digest,
+                head_digest: config.head_digest,
+                weights_digest: config.weights_digest,
+                input_digest: canonical_feature_vector_digest_v1(&feature_vector_q24),
+                feature_vector_q24,
+                expected_output_width: 5,
+            };
+            let output = checked(backend.execute(&job));
+            let value = checked(backend.predict_q12(&input));
+            assert_eq!(output.drive_q24[0], value.logits_q24[0]);
+            assert_eq!(output.drive_q24[1..], [0; 4]);
+            assert_eq!(output.head_digest, parsed.head_digest());
+            assert_eq!(output.runtime_receipt.weights_digest, parsed.digest());
+            assert_eq!(
+                output.runtime_receipt.model_manifest_digest,
+                config.model_manifest_digest
+            );
+            assert_eq!(value.value, u32::from(output.drive_q24[0] >= 0));
+            json!({"q24":output.drive_q24[0],"bit":value.value,"resident":output.runtime_receipt.resident_bytes})
+        }
+    };
+    checked(serde_json::to_writer(std::io::stdout(), &result));
+}
