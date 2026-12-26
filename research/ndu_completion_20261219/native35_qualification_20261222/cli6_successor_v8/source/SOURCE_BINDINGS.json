@@ -227,3 +227,104 @@
     "old_v5_and_v6_failures_preserved": true,
     "Native26_successor_not_dispatched_or_adapted": true,
     "actual_cli7": "Historical failure retained; zero Owner/Cargo/tests and three ENOENT, not a success",
+    "actual_cli8": null,
+    "actual_artifact_recovery": null,
+    "source_approval_is_not_recovery_or_test_success": true,
+    "old_v5_v6_v7_failures_preserved": true,
+    "Native26_v3_still_requires_a_separate_successor_binding": true
+  },
+  "retained_actual_v7": {
+    "commit": "f5b7bce96078d1ddae9cdd45e965758aeb03cd6b",
+    "prefix": "research/ndu_completion_20261219/native35_qualification_20261222/cli6_successor_v7/actual/",
+    "files": [
+      {
+        "name": "RESULT.json",
+        "blob_sha": "60310acc64c35b8dd85ef223b7d5543cac95233c",
+        "bytes": 1291488,
+        "sha256": "1291da2b391c675aa54820ca12b1c4f2f9e22ccb748c3517bfa2500f0f71a6bc",
+        "native_path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/RESULT.json"
+      },
+      {
+        "name": "COMPILER_BEFORE.json",
+        "blob_sha": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+        "bytes": 64682,
+        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+        "native_path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/COMPILER_BEFORE.json"
+      },
+      {
+        "name": "COMPILER_AFTER.json",
+        "blob_sha": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+        "bytes": 64682,
+        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+        "native_path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/COMPILER_AFTER.json"
+      },
+      {
+        "name": "OUTPUT_MANIFEST.json",
+        "blob_sha": "d6315761c2c86c1960bd9738d22795bdd61dd692",
+        "bytes": 533,
+        "sha256": "03e05236d26c67ac1529170ec84f7870a8b0838663c2462dd453bbe6d5013f68",
+        "native_path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/OUTPUT_MANIFEST.json"
+      }
+    ],
+    "passed": false,
+    "Owner": 0,
+    "Cargo": 0,
+    "tests": 0,
+    "three_missing_original_artifacts": true,
+    "H": {
+      "job_id": "1a2b0602144-d253-2bb46",
+      "request_digest": "ac50ee4ea842247dc63e56bf5988c79b1c178021a563b855fc9a947d2ec4a400",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "full_raw_read": true,
+    "no_unknown_cause_inferred": true
+  },
+  "retained_cli7_short": {
+    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
+    "identity": [
+      66306,
+      47710550,
+      16832,
+      1000,
+      1000
+    ],
+    "identity_source": "Pinned CLI7 RESULT short_tmp.identity",
+    "old_snapshots": "created_empty and final_empty complete, no entries",
+    "current_requirement": "same dev/ino/mode/uid/gid; completely empty each strict sample; fresh within-run complete metadata equality"
+  },
+  "artifact_recovery": {
+    "source_final_index": "9a220bf5b582cd6c354feeb40edc63906694a3a0",
+    "source_freeze": {
+      "blob_sha": "19bdad7d03928b73560a6522b1569f1278846c3d",
+      "bytes": 9339,
+      "sha256": "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189"
+    },
+    "consumer_contract": {
+      "blob_sha": "d15a5d093cceb6a89033eed22a7de5744adb0d7b",
+      "bytes": 4061,
+      "sha256": "b2a98247d7dd3b4bcb0b0c636d02912fc69a19afceefd3eff473df4a5ff7959a"
+    },
+    "authority_template_slots": {
+      "result": null,
+      "manifest": null,
+      "authority": null,
+      "H": null,
+      "root_review": null,
+      "publication_commit": null,
+      "root_reviewed_success": false
+    },
+    "unit29_original_manifest": {
+      "blob_sha": "84846556ceb0e1ea395d29af3618fe3ace7c3bd9",
+      "bytes": 6759,
+      "sha256": "75e0a4aba14579db9cea197100dc48989f265ee4936c31aa578567a54c7c2878"
+    },
+    "complete_inputs": "11 original files: eight producer output payloads, manifest, approved authority, separate Root review. All bytes and same-run metadata guarded before/after.",
+    "root_review_schema": "Not invented; Root binds full original JSON and explicit independent reviewed-success flag with publication and closed H.",
+    "current_artifact_guard_still_required": true
+  }
+}
