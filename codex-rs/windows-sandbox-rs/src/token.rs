@@ -701,3 +701,7 @@ mod delete_authorization_tests;
 #[cfg(test)]
 #[path = "token_current_tests.rs"]
 mod current_tests;
+
+#[cfg(test)]
+#[path = "token_integrity_probe_tests.rs"]
+mod integrity_probe;

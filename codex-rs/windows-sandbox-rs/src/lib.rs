@@ -48,6 +48,9 @@ pub struct WindowsSandboxProvisioningSettings {
 
 #[cfg(target_os = "windows")]
 mod acl;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "acl_control_test_support.rs"]
+mod acl_control_test_support;
 #[cfg(target_os = "windows")]
 mod allow;
 #[cfg(target_os = "windows")]

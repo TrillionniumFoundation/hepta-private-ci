@@ -350,8 +350,7 @@ fn prepare_roots(
         roots.len() == plan.read_sids().count(),
         "read root cohort differs from bounded declaration"
     );
-    let serialization = acquire_read_acl_mutex()?
-        .ok_or_else(|| anyhow::anyhow!("read ACL setup is busy; no same-plan completion"))?;
+    let serialization = acquire_read_acl_mutex()?;
     let mut held_roots = Vec::with_capacity(roots.len());
     let mut seen = BTreeSet::new();
     for path in roots {
