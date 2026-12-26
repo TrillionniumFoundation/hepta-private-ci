@@ -1,0 +1,355 @@
+{
+  "schema": "hepta.native26.independent-static-checks.v1",
+  "method": "Read-only source/hash/JSON/string operations in session JavaScript; no candidate parser/import/compile/tests/H.",
+  "patches": [
+    {
+      "patch": "ENTRY_DELTA.patch",
+      "parent": "run_native35.py",
+      "child": "run_native26.py",
+      "forwardExact": true,
+      "reverseExact": true,
+      "hunks": 13,
+      "added": 252,
+      "deleted": 198,
+      "details": [
+        {
+          "oldStart": 1,
+          "oldCount": 4,
+          "newStart": 1,
+          "newCount": 4,
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "oldStart": 9,
+          "oldCount": 19,
+          "newStart": 9,
+          "newCount": 20,
+          "added": 5,
+          "deleted": 4
+        },
+        {
+          "oldStart": 94,
+          "oldCount": 39,
+          "newStart": 95,
+          "newCount": 60,
+          "added": 33,
+          "deleted": 12
+        },
+        {
+          "oldStart": 149,
+          "oldCount": 7,
+          "newStart": 171,
+          "newCount": 6,
+          "added": 0,
+          "deleted": 1
+        },
+        {
+          "oldStart": 172,
+          "oldCount": 14,
+          "newStart": 193,
+          "newCount": 11,
+          "added": 0,
+          "deleted": 3
+        },
+        {
+          "oldStart": 267,
+          "oldCount": 63,
+          "newStart": 285,
+          "newCount": 6,
+          "added": 0,
+          "deleted": 57
+        },
+        {
+          "oldStart": 341,
+          "oldCount": 38,
+          "newStart": 302,
+          "newCount": 147,
+          "added": 124,
+          "deleted": 15
+        },
+        {
+          "oldStart": 397,
+          "oldCount": 41,
+          "newStart": 467,
+          "newCount": 44,
+          "added": 24,
+          "deleted": 21
+        },
+        {
+          "oldStart": 440,
+          "oldCount": 15,
+          "newStart": 513,
+          "newCount": 18,
+          "added": 8,
+          "deleted": 5
+        },
+        {
+          "oldStart": 466,
+          "oldCount": 88,
+          "newStart": 542,
+          "newCount": 60,
+          "added": 46,
+          "deleted": 74
+        },
+        {
+          "oldStart": 562,
+          "oldCount": 8,
+          "newStart": 610,
+          "newCount": 16,
+          "added": 10,
+          "deleted": 2
+        },
+        {
+          "oldStart": 598,
+          "oldCount": 7,
+          "newStart": 654,
+          "newCount": 7,
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "oldStart": 606,
+          "oldCount": 8,
+          "newStart": 662,
+          "newCount": 6,
+          "added": 0,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "patch": "INSTALLER_DELTA.patch",
+      "parent": "native35_install.py",
+      "child": "native26_install.py",
+      "forwardExact": true,
+      "reverseExact": true,
+      "hunks": 3,
+      "added": 98,
+      "deleted": 92,
+      "details": [
+        {
+          "oldStart": 1,
+          "oldCount": 4,
+          "newStart": 1,
+          "newCount": 4,
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "oldStart": 8,
+          "oldCount": 8,
+          "newStart": 8,
+          "newCount": 8,
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "oldStart": 38,
+          "oldCount": 107,
+          "newStart": 38,
+          "newCount": 113,
+          "added": 95,
+          "deleted": 89
+        }
+      ]
+    },
+    {
+      "patch": "TEST_HARNESS_DELTA.patch",
+      "parent": "native35_tests.py",
+      "child": "native26_tests.py",
+      "forwardExact": true,
+      "reverseExact": true,
+      "hunks": 3,
+      "added": 130,
+      "deleted": 267,
+      "details": [
+        {
+          "oldStart": 1,
+          "oldCount": 4,
+          "newStart": 1,
+          "newCount": 4,
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "oldStart": 7,
+          "oldCount": 184,
+          "newStart": 7,
+          "newCount": 87,
+          "added": 69,
+          "deleted": 166
+        },
+        {
+          "oldStart": 196,
+          "oldCount": 113,
+          "newStart": 99,
+          "newCount": 73,
+          "added": 60,
+          "deleted": 100
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "payloadCount": 20,
+    "payloadBytes": 318415,
+    "nativeFiles": 8,
+    "nativeBytes": 181576,
+    "fixedExternalFiles": 24,
+    "fixedExternalBytes": 16037836,
+    "metadataJoins": true,
+    "requestTemplate": true,
+    "fiveActualSlotsNull": true
+  },
+  "targets": {
+    "embedded": [
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive.rs",
+        "originalBlob": "88613a27347e55d210838fe7c9bf471751e5cc60",
+        "bytes": 8584,
+        "sha256": "17cc0aaa9ed546ea5a186e94d75b6318e3a03b36c452ac2fb8510cfabe84156c"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_arithmetic.rs",
+        "originalBlob": "d2066d2e4b64dbd0793245949f976b129e02bd22",
+        "bytes": 7916,
+        "sha256": "430edcf579de1f1d02e4a608037b181f3bbe9a9e16b78baadc37b8c8c6ecce6f"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_binding.rs",
+        "originalBlob": "a38020bcd53d6b9ad43837c468ded80d35a6e625",
+        "bytes": 5055,
+        "sha256": "f3a0b052c896ef87c8fd184ea696423a57e96b10eadceb7069710f82b67172f3"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_driver.rs",
+        "originalBlob": "6ec284125d124afc9aa5a7f77803438cf8234942",
+        "bytes": 8998,
+        "sha256": "92a7a074dfd4a28456e4ba49f3341bc4f98b9dd9f0eaaf076ce94483b792669a"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_control.rs",
+        "originalBlob": "30651732ad86cde87e75fa58079b9bd35d18d8d5",
+        "bytes": 11875,
+        "sha256": "190aba3476d0be1e1c09d9818ce81bae1626bb3e0618bffd28ed207a51a06a61"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_test_support.rs",
+        "originalBlob": "8797fb73322f5216c2c3ff570791ffee008b2832",
+        "bytes": 6957,
+        "sha256": "64a9278e87da0dee8f35e33a0e463c99319a59bce25b5fea57f1343f04d7f2ea"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_oracles.rs",
+        "originalBlob": "a749558bab586df9c76e071ec991adaf36e92e0b",
+        "bytes": 13989,
+        "sha256": "fa88e055e8572772b53ea2f6ce777e77f1e549eb1d0174966d5bee51700a4f4e"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/finite_recursive_tests.rs",
+        "originalBlob": "1224e79c46a83a22226d28f4b06ea88f0afcfacd",
+        "bytes": 10144,
+        "sha256": "3bffd00838c9a996017ef9ad28d65140893e528be9df5ebd62bde20b20a9e4d5"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/Cargo.toml",
+        "originalBlob": "4e2394992445a2b9e8876cba9bf9c07b25a1ff45",
+        "bytes": 580,
+        "sha256": "90e61f632c472f11c87cc61f461cc1a0d59356190fa25cc830617a3feb6ec5ff"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/lib.rs",
+        "originalBlob": "a7ee07bd429bac056f63e493d9e1b1e6904a5c92",
+        "bytes": 12019,
+        "sha256": "0ea4d94faa0326771c649246b1cdfda7cd4df93c2317af1671c53cb74dafbd5e"
+      }
+    ],
+    "hooks": [
+      {
+        "path": "codex-rs/hepta-ndu/Cargo.toml",
+        "hunks": 1,
+        "added": 4,
+        "deleted": 0,
+        "forwardExact": true,
+        "reverseExact": true,
+        "mapExact": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/lib.rs",
+        "hunks": 2,
+        "added": 35,
+        "deleted": 0,
+        "forwardExact": true,
+        "reverseExact": true,
+        "mapExact": true
+      }
+    ],
+    "names": [
+      "finite_recursive::tests::c01_affine_zero_noise",
+      "finite_recursive::tests::c02_z_weights_keep_physical_law",
+      "finite_recursive::tests::c03_nonlinear_relu_all_slopes",
+      "finite_recursive::tests::c04_next_z_is_not_euler_z",
+      "finite_recursive::tests::c05_nonzero_orthogonal_residual",
+      "finite_recursive::tests::c06_noise_coordinate_conversion",
+      "finite_recursive::tests::c07_clip_order_changes_utility",
+      "finite_recursive::tests::c08_q32_positive_half_even",
+      "finite_recursive::tests::c09_q32_negative_half_even",
+      "finite_recursive::tests::c10_existing_ndu_gv001_arithmetic",
+      "finite_recursive::tests::c11_bellman_and_all_eight_maps",
+      "finite_recursive::tests::c12_clipping_only_weak_consistency",
+      "finite_recursive::tests::c13_reject_lipschitz_noncomparison",
+      "finite_recursive::tests::c14_reject_singular_designated_noise",
+      "finite_recursive::tests::c15_reject_uncentered_increment",
+      "finite_recursive::tests::c16_reject_false_full_representation",
+      "finite_recursive::tests::c17_expected_cost_cannot_hide_bad_branch",
+      "finite_recursive::tests::c18_reject_wrong_remaining_budget",
+      "finite_recursive::tests::c19_fail_before_unbudgeted_integer",
+      "finite_recursive::tests::c20_reject_noncanonical_fraction",
+      "finite_recursive::tests::p01_reject_result_outside_small_numeric_profile",
+      "finite_recursive::tests::p02_reject_limit_expansion_before_work",
+      "finite_recursive::tests::p03_encoding_budget_is_reserved_first",
+      "finite_recursive::tests::p04_failed_second_action_keeps_prefix_work",
+      "finite_recursive::tests::p05_bind_scope_and_all_coefficients",
+      "finite_recursive::tests::p06_oversized_law_rejected_before_hash_or_math"
+    ],
+    "feature": "finite-recursive-v1",
+    "defaultOff": true,
+    "allExact": true
+  },
+  "inherited": {
+    "comparisonScope": "Exact function text with only separating trailing blank lines excluded; no interior normalization.",
+    "unchangedFunctions": {
+      "need": true,
+      "digest": true,
+      "boot_stamp": true,
+      "boot_read": true,
+      "put": true,
+      "pinned": true,
+      "closed_command": true,
+      "closed_h": true,
+      "saved_parents": true,
+      "environment": true
+    },
+    "finalTailExact": true
+  },
+  "budget": {
+    "beforeTree": 110737433,
+    "afterTree": 110811945,
+    "treeReads": 332361323,
+    "compilerReads": 1275886842,
+    "cacheReads": 687016584,
+    "oldDefaultArtifactMaximumReads": 2147483648,
+    "featureArtifactMaximumReads": 2147483648,
+    "ownerStdoutReadReservation": 18874368,
+    "externalFixedReads": 32075672,
+    "dynamicEvidenceMaximumReads": 117440512,
+    "metadataBudget": 8388608,
+    "majorFixedAndMaxBlocks": 6758622597,
+    "residualOfReadCap": 1831311995,
+    "notTotalIOProof": true,
+    "note": "Other stream rereads, result inventories, source rereads, process observations and error paths remain charged under runtime caps; no success or minimum completion time is asserted."
+  },
+  "executionPerformed": false,
+  "definiteNormalPathBlockerFound": false
+}

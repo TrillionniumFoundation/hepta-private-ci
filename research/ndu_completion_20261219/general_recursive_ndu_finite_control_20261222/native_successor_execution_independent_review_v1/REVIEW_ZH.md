@@ -68,3 +68,25 @@ list 必须得到精确 26 个全名和唯一 “26 tests, 0 benchmarks”，std
 - 普通读 8 GiB / 200000 calls，写与完整输出各 1 GiB；JSON 元数据总 8 MiB，文件最多 256。bootstrap 32 reads / 2 MiB。
 - 固定 24 external 每遍 16037836 B；动态 7 件 actual evidence（两 RESULT、完整树、四 compiler snapshots）每件至多 8 MiB并做首末读取。
 - 三次全树共 332361323 B；两 compiler pass 共 1275886842 B；两 cache pass 共 687016584 B。
+- 默认三产物合计每遍≤1 GiB、两遍；新特征产物每遍≤512 MiB、四遍。三个命令 stdout 额外预留 18874368 B；完整 stdout/stderr/receipt 回读另计，不能把 Owner 内部读当免费。
+- 十源落盘 86117 B，双备份 11605 B，正常源写 97722 B；正常固定输出 21 件，计 MANIFEST 后22件，测试残留仍进入完整库存。
+- 保留原21根、20 GiB aggregate、12 GiB active，以及当前严格全扫描 A 后 F≥(12 GiB−A)+2 GiB 的准入。共享 meter 的1 s nominal free观察 / 4096次与10 s全扫描 / 600次帽原字节不变。
+
+大块读取上界可核加和为 6758622597 B，距 8 GiB 尚有 1831311995 B；这不是所有分支最坏总 I/O 完成证明，剩余源、日志反读、RESULT库存、/proc及错误路径仍由同一实际累计帽决定。没有从源码推出实际磁盘足够、编译时间足够、全8MiB元数据必然成功，也没有新增放宽门。物理 Cargo/rustc 的全部内部 I/O 不等于 Python 的读写账；仍受既有 H/cgroup/Owner/磁盘门。
+
+父 native35_proc 的两次观察继续保留 cwd 权限未知、非原子采样和 proves_no_retained_root_writer=false；不把 known unit absent 当全宿主互斥。新入口仅加两个已接受父 H unit 与指定三个输出根，未改扫描器。
+
+## 6. 首错与晚期失败判定
+
+正常异常在 phase 和 first_error 保存；close_check 不覆盖已有首错，记录后续 artifact/tree/cache/compiler/source/disk/cleanup 错误。测试命令失败时保存实际 item/receipt/日志，并在原 stdout pin 存在时有限地回读和观察已产生的测试前缀，不把未跑项目计通过。
+
+RESULT 是深度 JSON snapshot，随后全文逐字读回；完整 OUTPUT 库存及 MANIFEST 再验预算和 pin，最后再做严格磁盘核。如果这一最晚阶段失败，进程输出失败并退出1；FINALIZATION_FAILED.json 仅在仍可写时尽力保留。磁盘/写入预算耗尽时该额外文件不保证存在。**已先写 RESULT 的 passed=true 不能单独覆盖后续 exit1 或失败尾部**，未来验收必须接完整 H 终态、双流和全部尾部事实。
+
+## 本审界限
+
+- 不重复旧 Rust26 数学源码证明，不声称现在已编译、链接或跑过26。
+- 不重读旧多 MB历史实际报告；核它们固定 pins 和本入口消费语义，完整当前父实际授权由 Root 收口。
+- 读取的 readonly Git 末次批次曾因本审记录字段 blob/blob_sha 命名不同而出现审计工具取址错误，随后用已有准确 blob_sha 归一并完成全部36件首末 pin 核同。该工具错误不是候选运行，也未影响或改写候选。
+- 没有发现需修改本次冻结源码的确定问题；五 actual 空槽和完整父准入继续有效。若真实运行出现不同结果，应保留原件并另立实际诊断，不能将本报告当作预先通过。
+
+拟审计目录：research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/native_successor_execution_independent_review_v1/。这里只创建不可变 blob，正常 ref 发布由 Root 完成。
