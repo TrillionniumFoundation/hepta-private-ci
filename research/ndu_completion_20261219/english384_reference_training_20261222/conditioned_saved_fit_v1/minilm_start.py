@@ -246,3 +246,454 @@ def source_snapshot(freeze, freeze_pin, deadline):
                  and path.is_dir() and not path.is_symlink(), "ordinary_frozen_directory")
         for name in files:
             relative = str((Path(directory) / name).relative_to(SOURCE))
+            need(relative in expected and relative not in found, "exact_frozen_member_set")
+            found.add(relative)
+            _, rows[relative] = read_file(SOURCE / relative, deadline, 512 << 10,
+                                          expected[relative], False)
+    need(found == set(expected) and found_dirs == allowed_dirs, "complete_frozen_source")
+    return rows
+
+
+def free_observe(initial=False):
+    now = time.monotonic()
+    info = os.statvfs(ROOT)
+    available = info.f_bavail * info.f_frsize
+    required = FREE_FLOOR + (WRITE_LIMIT - IO["write_bytes"] if initial else 0)
+    row = {"elapsed_ns": int((now - STARTED) * 1000000000),
+           "available_bytes": available, "required_bytes": required}
+    observations = RECORD["free_observations"]
+    if observations:
+        row["observation_gap_ns"] = row["elapsed_ns"] - observations[-1]["elapsed_ns"]
+    need(len(observations) < 2048, "bounded_free_samples")
+    observations.append(row)
+    need(available >= required, "reference_free_floor_with_initial_write_headroom")
+
+
+def tick():
+    clock(WORK)
+    if not RECORD["free_observations"] or time.monotonic() - STARTED - (
+            RECORD["free_observations"][-1]["elapsed_ns"] / 1000000000) >= 1:
+        free_observe()
+
+
+def cpu_observation(binding, deadline):
+    fd, primary, raw = None, None, None
+    try:
+        clock(deadline)
+        fd = opened("/proc/cpuinfo", os.O_RDONLY)
+        amount = (1 << 20) + 1
+        # /proc may return short records. Reserve every individual request;
+        # neither the total file cap nor a short read is treated as EOF.
+        pieces, total, calls = [], 0, 0
+        while total < amount:
+            clock(deadline)
+            request = min(65536, amount - total)
+            need(calls < 256 and IO["read_calls"] < CALL_LIMIT
+                 and IO["read_requested_bytes"] + request <= READ_LIMIT,
+                 "bounded_proc_read_reservation")
+            calls += 1
+            IO["read_calls"] += 1
+            IO["read_requested_bytes"] += request
+            piece = os.read(fd, request)
+            IO["read_returned_bytes"] += len(piece)
+            if not piece:
+                break
+            pieces.append(piece)
+            total += len(piece)
+        raw = b"".join(pieces)
+        need(len(raw) <= 1 << 20, "complete_cpuinfo_cap")
+    except BaseException as exc:
+        primary = exc
+    primary = closed(fd, primary)
+    if primary is not None:
+        raise primary
+    groups = []
+    for block in raw.decode("ascii").strip().split("\n\n"):
+        row = {}
+        for line in block.splitlines():
+            if ":" not in line:
+                continue
+            key, value = line.split(":", 1)
+            if key.strip() in ("vendor_id", "cpu family", "model", "stepping", "flags"):
+                row[key.strip()] = value.strip()
+        if row:
+            need(set(row) == {"vendor_id", "cpu family", "model", "stepping", "flags"},
+                 "complete_cpu_capabilities")
+            row["flags"] = sorted(set(row["flags"].split()))
+            need("avx2" in row["flags"], "pinned_AVX2_model_requirement")
+            if row not in groups:
+                groups.append(row)
+    need(groups == binding["cpu_capabilities"] and 1 <= len(groups) <= 8,
+         "unchanged_observed_cpu_capabilities")
+    return {"pin": pin(raw), "capabilities": groups}
+
+
+def check_authority(auth, template, freeze_pin):
+    need(type(auth) is dict and set(auth) == set(template), "exact_reference_authority_fields")
+    commit, expires = auth["source_publication"], auth["expires_at_ms"]
+    need(type(commit) is str and len(commit) == 40 and set(commit) <= set("0123456789abcdef"),
+         "actual_normal_source_publication")
+    now = time.time_ns() // 1000000
+    need(type(expires) is int and now + 600000 < expires <= now + 86400000,
+         "fixed_bounded_reference_authority_lifetime")
+    expected = dict(template)
+    expected.update(approved=True, source_publication=commit, source_freeze=freeze_pin,
+                    expires_at_ms=expires)
+    need(auth == expected, "only_declared_Root_approval_fields")
+
+
+def check_observer(binding, review):
+    need(review["schema"] == "hepta.root.actual-minilm-runtime-observation.v4"
+         and review["accepted"] is True and review["actual_constructor_calls"] == 1
+         and review["actual_forward_calls"] == 0 and review["scientific13_completed"] is False
+         and review["numeric_epoch_admitted"] is False
+         and review["candidate_runtime_files"] == len(binding["runtime"]["files"]) == 182
+         and review["candidate_full_projection_matches_observed_epoch"] is True,
+         "accepted_observation_is_not_numeric_qualification")
+    h = review["H"]
+    need(h["job_id"] == binding["observation_H"]["job_id"]
+         and h["request_digest"] == binding["observation_H"]["request_digest"]
+         and h["exit_code"] == 0 and all(h[k] is True for k in
+             ("complete", "durable", "terminal", "stdout_eof", "stderr_eof")),
+         "original_observer_H_full_identity")
+    need(binding["observation_record_pin"] == review["result_pin"]
+         and binding["observation_H"]["exit_code"] == 0
+         and all(binding["observation_H"][k] is True for k in
+             ("complete", "durable", "terminal_confirmed", "stdout_eof", "stderr_eof"))
+         and binding["actual"] is True
+         and binding["schema"] == "hepta.minilm.inputs-and-current-epoch.v1",
+         "original_observation_record_binding")
+
+
+
+def check_original_h(status, read, manifest):
+    need(status["job_id"] == read["job_id"] == "1a2b44c649a-d253-34b2d"
+         and status["exit_code"] == 0 and status["state"] == "succeeded"
+         and all(status[k] is True for k in
+                 ("output_complete", "output_durable", "terminal_publication_confirmed"))
+         and all(status[k] is False for k in ("timed_out", "cancelled", "automatic_retry")),
+         "original_f0_complete_H0_identity")
+    streams = {}
+    for name in ("stdout", "stderr"):
+        row = read[name]
+        raw = bytes.fromhex(row["bytes_hex"])
+        need(row["offset"] == 0 and row["eof"] is True
+             and row["size"] == row["next_offset"] == len(raw)
+             and row["text"].encode("utf-8") == raw
+             and status["log_bytes"][name]["seen"] == status["log_bytes"][name]["stored"] == len(raw)
+             and status["log_errors"][name] is None and status["log_synced"][name] is True
+             and status["log_truncated"][name] is False, "original_full_stream:" + name)
+        streams[name] = raw
+    need(streams["stderr"] == b"" and len(streams["stdout"]) == 799, "original_full_stream_sizes")
+    summary = decode(streams["stdout"])
+    need(summary["schema"] == "hepta.english384.reference-summary.v1"
+         and summary["passed"] is True and summary["reference_complete"] is True
+         and summary["first_error"] is None and summary["late_output_error"] is None
+         and summary["cleanup_errors"] == [] and summary["constructor_returns"] == 1
+         and summary["actual_forward_attempts"] == summary["actual_forward_returns"] == 640
+         and summary["output"] == str(ORIGINAL)
+         and summary["complete_outputs"] == len(manifest["members"]) + 1 == 1980
+         and summary["qualification13_executed"] is False
+         and summary["Rust_or_Cell_executed"] is False,
+         "retained_original_technical_success_not_quality")
+    return {"job_id": status["job_id"], "normal_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+            "exit_code": 0, "complete": True, "durable": True, "terminal": True,
+            "stdout_eof": True, "stderr_eof": True, "original_forwards": 640,
+            "original_fit_quality_improvement": False}
+
+
+def original_evidence_snapshot(expected, deadline):
+    need(ORIGINAL.resolve(strict=True) == ORIGINAL
+         and not any(p.is_symlink() for p in (ORIGINAL, *ORIGINAL.parents)),
+         "exact_readonly_original_run")
+    directory = ORIGINAL.lstat()
+    need(stat.S_ISDIR(directory.st_mode), "original_output_directory")
+    rows = {}
+    for name in ("OUTPUT_MANIFEST.json", "RESULT.json"):
+        _, rows[name] = read_file(ORIGINAL / name, deadline, 2 << 20, expected[name]["pin"], False)
+        need([str(x) for x in rows[name]["metadata"]] == expected[name]["metadata_decimals"],
+             "original_evidence_transport_metadata:" + name)
+    need(stamp(ORIGINAL.lstat()) == stamp(directory), "stable_original_directory_during_hash")
+    return {"directory_metadata": stamp(directory), "files": rows,
+            "RESULT_parsed": False, "old_calibration_or_test_rows_consumed": 0}
+
+
+def main():
+    made = False
+    freeze = binding = auth = epoch = None
+    freeze_pin = auth_pin = input_binding = evidence_pins = None
+    success = False
+    try:
+        need(len(sys.argv) == 5 and sys.argv[1] == "--source-freeze-sha"
+             and sys.argv[3] == "--authority-sha" and hex64(sys.argv[2]) and hex64(sys.argv[4]),
+             "two_exact_explicit_digest_arguments")
+        need(__debug__ and sys.flags.optimize == 0 and sys.flags.isolated == 1
+             and sys.flags.no_site == 1 and sys.flags.dont_write_bytecode == 1
+             and sys.byteorder == "little" and sys.executable == PYTHON
+             and Path(__file__) == SOURCE / "minilm_start.py",
+             "fixed_observed_interpreter_and_isolated_flags")
+        need(ROOT.resolve(strict=True) == ROOT and SOURCE.resolve(strict=True) == SOURCE
+             and AUTH.parent.resolve(strict=True) == AUTH.parent
+             and not any(p.is_symlink() for p in (ROOT, *ROOT.parents))
+             and not os.path.lexists(OUTPUT), "fresh_independent_conditioned_root")
+        need(sys.pycache_prefix == str(OUTPUT / "pycache"), "declared_never_created_bytecode_prefix")
+        for name, value in {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1",
+                "TOKENIZERS_PARALLELISM": "false"}.items():
+            need(os.environ.get(name) == value, "fixed_thread_environment:" + name)
+        freeze_raw, freeze_row = read_file(SOURCE / "SOURCE_FREEZE.json", WORK, 128 << 10)
+        freeze_pin = freeze_row["pin"]
+        need(freeze_pin["sha256"] == sys.argv[2], "explicit_frozen_source_digest")
+        freeze = decode(freeze_raw)
+        need(set(freeze) == {"schema", "source", "files"}
+             and freeze["schema"] == "hepta.english384.conditioned-source-freeze.v1"
+             and freeze["source"] == str(SOURCE), "fixed_freeze_schema_and_root")
+        RECORD["source_before"] = source_snapshot(freeze, freeze_pin, WORK)
+        auth_raw, RECORD["authority_before"] = read_file(AUTH, WORK, 65536)
+        auth_pin = RECORD["authority_before"]["pin"]
+        need(auth_pin["sha256"] == sys.argv[4], "explicit_current_authority_digest")
+        auth = decode(auth_raw)
+        template_raw, _ = read_file(SOURCE / "AUTH.template.json", WORK, 65536)
+        check_authority(auth, decode(template_raw), freeze_pin)
+        binding_raw, binding_row = read_file(SOURCE / "NUMERIC_BINDING.json", WORK, 65536)
+        binding = decode(binding_raw)
+        review_raw, _ = read_file(SOURCE / "OBSERVER_ROOT_REVIEW.json", WORK, 16384)
+        check_observer(binding, decode(review_raw))
+        RECORD["binding_pin"] = binding_row["pin"]
+        RECORD["accepted_observation_publication"] = "40511cb32d802a6a75a6e167335cfbb5f6286c4b"
+        RECORD["source_publication"] = auth["source_publication"]
+        RECORD["cpu_before"] = cpu_observation(binding, WORK)
+        mf_raw, mf_row = read_file(SOURCE / "ORIGINAL_OUTPUT_MANIFEST.json", WORK, 2 << 20)
+        original_manifest = decode(mf_raw)
+        need(mf_row["pin"] == auth["original_manifest"]
+             and original_manifest["schema"] == "hepta.english384.reference-outputs.v1"
+             and original_manifest["incomplete_names"] == original_manifest["unobserved_names"] == []
+             and original_manifest["result_requires_terminal_H0_and_stdout"] is True
+             and len(original_manifest["members"]) == 1979, "original_complete_fixed_output_manifest")
+        h_raw, _ = read_file(SOURCE / "ORIGINAL_H_STATUS.json", WORK, 16384)
+        r_raw, _ = read_file(SOURCE / "ORIGINAL_H_READ.json", WORK, 16384)
+        RECORD["original_H"] = check_original_h(decode(h_raw), decode(r_raw), original_manifest)
+        selected_raw, selected_row = read_file(SOURCE / "SAVED_INPUTS.json", WORK, 128 << 10)
+        input_binding = decode(selected_raw)
+        expected_names = input_binding["original_pins"]
+        need(input_binding["schema"] == "hepta.english384.conditioned-saved-inputs.v1"
+             and selected_row["pin"] == auth["saved_inputs"]
+             and input_binding["original_output"] == str(ORIGINAL)
+             and input_binding["original_manifest"] == mf_row["pin"]
+             and len(expected_names) == 268
+             and all(original_manifest["members"][name] == row
+                     for name, row in expected_names.items())
+             and sum(row["bytes"] for row in expected_names.values()) == 3372731,
+             "all268 selected original member pins")
+        need(set(input_binding["original_metadata_decimals"]) == set(expected_names)
+             and input_binding["evidence"]["OUTPUT_MANIFEST.json"]["pin"] == mf_row["pin"]
+             and input_binding["evidence"]["RESULT.json"]["pin"] == original_manifest["members"]["RESULT.json"]
+             and input_binding["original_H"]["id"] == RECORD["original_H"]["job_id"]
+             and input_binding["original_H"]["request_digest"] ==
+                 "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e",
+             "original_archive_and_full_H_join")
+        RECORD["original_H"]["request_digest"] = input_binding["original_H"]["request_digest"]
+        RECORD["accepted_archive_publication"] = input_binding["archive"]["publication"]
+        evidence_pins = input_binding["evidence"]
+        RECORD["original_evidence_before"] = original_evidence_snapshot(evidence_pins, WORK)
+        free_observe(initial=True)
+        OUTPUT.mkdir(mode=0o700)
+        made = True
+        fsync_directory(ROOT)
+        # Every application source was fully hashed before any local helper import.
+        sys.path[:] = [str(SOURCE), "/usr/lib/python314.zip", "/usr/lib/python3.14",
+                       "/usr/lib/python3.14/lib-dynload"]
+        from minilm_epoch import MiniLmEpoch
+        from conditioned_operator_cases import run_checks
+        from refit_saved_critic import run_saved_fit
+        original_runtime = binding["runtime"]
+        runtime = dict(original_runtime)
+        expected_old_roots = [str(Path(PYTHON).parent.parent), "/usr/lib", "/usr/bin",
+            "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1",
+            "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1"]
+        need(original_runtime["allowed_roots"] == expected_old_roots,
+             "only_known_future_qualification_source_roots_replaced")
+        runtime["allowed_roots"] = expected_old_roots[:3] + [str(SOURCE)]
+        RECORD["runtime_root_policy_delta"] = {
+            "removed_source_policy_roots": expected_old_roots[3:],
+            "added_source_policy_roots": [str(SOURCE)],
+            "numeric_files_versions_aliases_changed": False}
+        local = {str(SOURCE / name): item for name, item in freeze["files"].items()}
+        local[str(SOURCE / "SOURCE_FREEZE.json")] = freeze_pin
+        epoch = MiniLmEpoch(SOURCE, OUTPUT, runtime, local, WORK, FINAL)
+        RECORD["runtime"] = epoch.obs
+        epoch.preflight()
+        site = Path(runtime["site"])
+        need(site.resolve(strict=True) == site and site.is_relative_to(Path(PYTHON).parent.parent),
+             "only_observed_venv_site")
+        sys.path.insert(0, str(site))
+        import numpy
+        import numpy.linalg
+        import onnxruntime
+        import tokenizers
+        # Library import/provider inventory is retained for the existing epoch.
+        # No InferenceSession, Tokenizer instance or encoder is constructed.
+        epoch.imports_complete(numpy, onnxruntime, tokenizers)
+        before = epoch.snapshot("before")
+        before_pin = persist("EPOCH_BEFORE.json", before, cap=2 << 20)
+        objective_raw, objective_row = read_file(SOURCE / "REFERENCE_OBJECTIVE.json", WORK, 16384)
+        need(auth["objective"] == objective_row["pin"], "unchanged_reference_objective_pin")
+        RECORD["phases"] = {"operator": "running", "fit": "not_run", "typed_export": "not_run"}
+        run_checks(RECORD["operator_checks"])
+        need(RECORD["operator_checks"]["passed"] is True
+             and RECORD["operator_checks"]["completed_cases"] == 12
+             and len(RECORD["operator_checks"]["checks"]) == 60,
+             "all12_new_operator_cases_before_fit")
+        persist("OPERATOR_CHECKS.json", RECORD["operator_checks"], cap=1 << 20)
+        RECORD["phases"]["operator"] = "completed"
+        def read_original(name, *, after):
+            need(name in expected_names, "only_declared268_original_members")
+            deadline = FINAL if after else WORK
+            raw, row = read_file(ORIGINAL / name, deadline, 1 << 20, expected_names[name])
+            need([str(x) for x in row["metadata"]] == input_binding["original_metadata_decimals"][name],
+                 "exact_retained_transport_metadata:" + name)
+            table = RECORD["saved_inputs_after" if after else "saved_inputs_before"]
+            need(name not in table, "one_original_read_each_phase")
+            table[name] = row
+            if after:
+                need(row == RECORD["saved_inputs_before"][name], "original_source_metadata_stable:" + name)
+            return raw
+        RECORD["phases"].update(fit="running", typed_export="coupled_with_fit_pending")
+        current = {"source_freeze": freeze_pin,
+                   "runtime_epoch_before": {k: before_pin[k] for k in ("bytes", "sha256")}}
+        run_saved_fit(numpy, expected_names, read_original, persist, tick, RECORD["science"],
+                      final_tick=lambda: clock(FINAL), current_admission=current)
+        RECORD["phases"]["fit"] = RECORD["phases"]["typed_export"] = "completed"
+        need(RECORD["science"]["complete"] is True
+             and RECORD["science"]["critic_fit_attempts"] == RECORD["science"]["critic_fit_returns"] == 1
+             and RECORD["science"]["actual_encoder_forwards"] ==
+                 RECORD["science"]["task_fits"] == RECORD["science"]["preference_fits"] == 0
+             and len(RECORD["saved_inputs_before"]) == len(RECORD["saved_inputs_after"]) == 268,
+             "one_complete_critic_and_no_other_science")
+    except BaseException as exc:
+        error(exc)
+    finally:
+        if epoch is not None and epoch.obs["snapshots"].get("before", {}).get("complete") is True:
+            try:
+                epoch.snapshot("after")
+            except BaseException as exc:
+                error(exc)
+        if binding is not None:
+            try:
+                RECORD["cpu_after"] = cpu_observation(binding, FINAL)
+                need(RECORD.get("cpu_before", {}).get("capabilities") ==
+                     RECORD["cpu_after"]["capabilities"], "unchanged_CPU_capabilities")
+            except BaseException as exc:
+                error(exc)
+        if evidence_pins is not None:
+            try:
+                RECORD["original_evidence_after"] = original_evidence_snapshot(evidence_pins, FINAL)
+                need(RECORD["original_evidence_before"] == RECORD["original_evidence_after"],
+                     "original_evidence_bytes_and_directory_unchanged")
+            except BaseException as exc:
+                error(exc)
+        if freeze is not None:
+            try:
+                RECORD["source_after"] = source_snapshot(freeze, freeze_pin, FINAL)
+                need(RECORD["source_before"] == RECORD["source_after"], "complete_source_before_after")
+            except BaseException as exc:
+                error(exc)
+        if auth_pin is not None:
+            try:
+                _, RECORD["authority_after"] = read_file(AUTH, FINAL, 65536, auth_pin, False)
+                need(RECORD["authority_before"] == RECORD["authority_after"], "same_authority_after")
+            except BaseException as exc:
+                error(exc)
+        try:
+            if made:
+                free_observe()
+            need(not CLEANUP, "all_explicit_file_cleanup")
+        except BaseException as exc:
+            error(exc)
+        success = (RECORD["first_error"] is None and RECORD["science"].get("complete") is True
+            and epoch is not None and epoch.obs["snapshots"].get("after", {}).get("complete") is True
+            and RECORD["model_load_attempts"] == RECORD["model_load_returns"] == 0
+            and RECORD["actual_forward_attempts"] == RECORD["actual_forward_returns"] == 0
+            and RECORD["operator_checks"].get("passed") is True
+            and RECORD["saved_inputs_before"] == RECORD["saved_inputs_after"]
+            and len(RECORD["saved_inputs_before"]) == 268 and not CLEANUP)
+        RECORD["passed"] = success
+        if made:
+            try:
+                if "OPERATOR_CHECKS.json" not in CREATED:
+                    persist("OPERATOR_CHECKS.json", RECORD["operator_checks"], FINAL, 1 << 20)
+                persist("SCIENCE_STATE.json", RECORD["science"], FINAL)
+                persist("EPOCH_OBSERVATIONS.json", None if epoch is None else epoch.obs, FINAL, 4 << 20)
+                # Keep partial files and the first error. A failed write is not
+                # relabelled complete, and does not intentionally suppress RESULT.
+                for name, row in list(CREATED.items()):
+                    try:
+                        if row["complete"]:
+                            _, last = read_file(OUTPUT / name, FINAL, 16 << 20, row["intended"], False)
+                            row["final_observation"] = last
+                            need(last == row["actual"], "output_full_bytes_and_metadata_unchanged")
+                        elif row["created"]:
+                            _, last = read_file(OUTPUT / name, FINAL, 16 << 20, None, False)
+                            row["final_observation"] = last
+                            raise ValueError("incomplete_output_prefix_retained")
+                        else:
+                            raise ValueError("output_creation_failed_prefix_retained")
+                    except BaseException as exc:
+                        error(exc, late=True)
+                        success = False
+                RECORD["passed"] = success
+                RECORD["output_prefix"] = {name: dict(row) for name, row in CREATED.items()}
+                RECORD["cleanup_errors"] = list(CLEANUP)
+                RECORD["io_before_terminal_outputs"] = dict(IO)
+                RECORD["elapsed_seconds_before_terminal_outputs"] = time.monotonic() - STARTED
+                result = persist("RESULT.json", RECORD, FINAL)
+                members = {name: (row.get("final_observation") or row.get("actual"))["pin"]
+                    for name, row in CREATED.items()
+                    if row.get("final_observation") is not None or row.get("actual") is not None}
+                need(members.get("RESULT.json") == {k: result[k] for k in ("bytes", "sha256")},
+                     "terminal_result_full_pin")
+                if success:
+                    need(len(members) == len(CREATED) and all(row["complete"] for row in CREATED.values()),
+                         "complete_successful_terminal_member_set")
+                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.conditioned-outputs.v1",
+                    "members": members, "incomplete_names": [name for name, row in CREATED.items()
+                        if not row["complete"]],
+                    "unobserved_names": [name for name in CREATED if name not in members],
+                    "result_requires_terminal_H0_and_stdout": True}, FINAL, 2 << 20)
+                need(not CLEANUP and IO["opens"] == IO["closes"], "no_late_close_or_open_fd")
+                clock(FINAL)
+                free_observe()
+            except BaseException as exc:
+                error(exc, late=True)
+                success = False
+        else:
+            success = False
+        RECORD["passed"] = success
+        summary = {"schema": "hepta.english384.conditioned-summary.v1", "passed": success,
+            "first_error": RECORD["first_error"], "late_output_error": RECORD["late_output_error"],
+            "output": str(OUTPUT), "complete_outputs": sum(r["complete"] for r in CREATED.values()),
+            "actual_forward_attempts": RECORD["actual_forward_attempts"],
+            "actual_forward_returns": RECORD["actual_forward_returns"],
+            "constructor_returns": RECORD["model_load_returns"],
+            "operator_checks_passed": sum(x.get("passed") is True for x in RECORD["operator_checks"].get("checks", [])),
+            "critic_fit_attempts": RECORD["science"].get("critic_fit_attempts", 0),
+            "critic_fit_returns": RECORD["science"].get("critic_fit_returns", 0),
+            "critic_completed_updates": RECORD["science"].get("fits", {}).get("critic", {}).get("completed_updates", 0),
+            "typed_heads_complete": sum(name.startswith("CRITIC_") and name.endswith("_HEAD.json") and row["complete"]
+                                        for name, row in CREATED.items()),
+            "task_fits": RECORD["science"].get("task_fits", 0),
+            "preference_fits": RECORD["science"].get("preference_fits", 0),
+            "calibration_rows_consumed": RECORD["science"].get("calibration_rows_read", 0),
+            "test_rows_consumed": RECORD["science"].get("test_rows_read", 0),
+            "reference_complete": RECORD["science"].get("complete") is True,
+            "Rust_or_Cell_executed": False, "qualification13_executed": False,
+            "production_adopted": False, "io_after_all_output_readbacks": dict(IO),
+            "cleanup_errors": list(CLEANUP),
+            "final_free_observation": RECORD["free_observations"][-1] if RECORD["free_observations"] else None,
+            "elapsed_seconds": time.monotonic() - STARTED}
+        print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
