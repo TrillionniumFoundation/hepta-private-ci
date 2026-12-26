@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.english384.reference-request-template.v1",
+  "dispatchable": false,
+  "awaiting": "Root reviews exact finite objective/source, creates new23 source/freeze files, fills the four AUTH slots and writes only new transport_v1/AUTH.reference.json. No candidate has run.",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 3221225472,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-english384-reference-282018167c22-v1"
+  },
+  "actual_H": null,
+  "old13_replayed": false
+}

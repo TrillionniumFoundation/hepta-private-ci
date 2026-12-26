@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.english384.reference-materialization-contract.v1",
+  "status": "No materializer or scientific H executed by author. Root may use already reviewed create-only lineage; this exact embedded bundle is ready.",
+  "source_bundle": {
+    "bytes": 241901,
+    "sha256": "19ab3bc2441b086b73f3c2973ea5765974494bbdcc9cf6713bac87cfbde062d6",
+    "UTF8": true,
+    "contains_approved_authority": false,
+    "under_1MiB": true
+  },
+  "source_freeze": {
+    "bytes": 3382,
+    "sha256": "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1"
+  },
+  "exact_source_map": "SOURCE_TARGET_MAP.json",
+  "source_files": 23,
+  "source_bytes": 222792,
+  "root": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1",
+  "source": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1",
+  "write_scope": {
+    "source_files": "Exactly22 native entries plus SOURCE_FREEZE.json from bundle; no index/support docs placed in source.",
+    "authority": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/transport_v1/AUTH.reference.json",
+    "receipt": "One new fixed receipt path under transport_v1 selected by Root's existing materializer",
+    "regular_files_including_receipt": 25,
+    "source_directories": [
+      "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1",
+      "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1/qualification",
+      "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1/qualification/memory-cell-v2",
+      "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1/qualification/memory-cell-v6",
+      "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1/qualification/memory-cell-v6/v6"
+    ],
+    "outside_source": "Only new transport_v1 and its AUTH/receipt; root may be created if absent. No old workspace/model/venv/cache/failed-copy writes."
+  },
+  "absent_targets": [
+    "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/source_v1",
+    "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/transport_v1/AUTH.reference.json",
+    "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1/run_v1"
+  ],
+  "authority": {
+    "template": "AUTH.template.json",
+    "template_pin": {
+      "bytes": 2806,
+      "sha256": "5d23296641aadb3dea6952f182b941a585de26d49cb6aed6f2cf2c4d430b2b1e"
+    },
+    "allowed_fields": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "approved_value": true,
+    "source_publication": "Root's exact normal publication40hex after complete source readback",
+    "source_freeze_exact": {
+      "bytes": 3382,
+      "sha256": "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1"
+    },
+    "expires_at_ms": "An integer with now+600000 < expiry <=now+86400000 at runtime; choose a valid window accounting for materialization. Same rule applies before each encode.",
+    "preserve_all_other_fields": true,
+    "maximum_bytes": 65536,
+    "actual": null
+  },
+  "ordering": [
+    "Reject duplicate JSON keys, nonfinite JSON, undeclared fields/paths, wrong whole input hash or source publication before any payload write.",
+    "Verify every source body and exact whole member set against freeze/map. Validate the actual AUTH by exact template substitution of only four fields.",
+    "Compile all14 Python source texts with builtin compile in exec mode, discard each code object; never execute/import/eval any candidate. This checks syntax only.",
+    "Check canonical ordinary root ancestry and existing top-level inventory; refuse occupied target files/directories instead of overwrite/replay.",
+    "Create only declared directories and files using ordinary directory checks, O_EXCL/O_NOFOLLOW; retain failure prefix, no cleanup deletion.",
+    "Full write/fsync/close and two complete SHA/metadata readback passes on23 source files plus AUTH. Readback source bytes222792 plus bounded AUTH, with exact directory/member equality.",
+    "Write one unique bounded receipt only after the observed prefix; final receipt/close/stdout errors must make the materializer fail. Do not claim run_v1 or reference work completed."
+  ],
+  "recommended_existing_materializer_caps": {
+    "H_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "stdin_bytes": 1048576,
+    "read_requested_bytes": 4194304,
+    "read_calls": 1024,
+    "write_bytes": 524288,
+    "explicit_opens": 512,
+    "fsync_calls": 128,
+    "files": 25
+  },
+  "size_bounds": {
+    "bundle_bytes": 241901,
+    "source_bytes": 222792,
+    "AUTH_max_bytes": 65536,
+    "receipt_max_bytes": 32768,
+    "whole_payload_plus_receipt_upper_bytes": 321096,
+    "two_full_source_AUTH_readbacks_returned_bytes_upper": 576656
+  },
+  "no_execution_claim": "The pure UTF8 bundle and this contract are source artifacts. Root can freeze its minimal exact materializer/config with actual AUTH; no materializer success is prefilled.",
+  "future": {
+    "normal_source_publication": null,
+    "approved_AUTH_pin": null,
+    "materializer_source_pin": null,
+    "materializer_request": null,
+    "materialization_H": null,
+    "receipt": null
+  }
+}
