@@ -241,3 +241,184 @@ def case_shape(index, value, intents, ledger):
         bio.require([x["arguments"] for x in intents] == expected, "full_seventy_ordered_ABI_inputs")
     elif index == 1:
         bio.require(value == {"schema": schemas[1], "predicate_calls": 130,
+            "coordinate_comparisons": 1920, "native_calls": 0, "model_calls": 0},
+            "fifteen_coordinate_only_qualification")
+    elif index == 2:
+        counts = {"model_loads": 1, "real_portfolios": 6, "real_child_begins": 12,
+                  "real_points": 6, "paid_heads": 12, "native_calls": 9}
+        bio.require(set(value) == set(counts) | {"schema", "records", "physical_price", "task_utility"} and
+            all(type(value[k]) is int and value[k] == n for k, n in counts.items()) and
+            value["physical_price"] is value["task_utility"] is None and
+            type(value["records"]) is list and len(value["records"]) == 3,
+            "real_and_reference_work_kept_separate")
+        actual_calls = []
+        for case, r in enumerate(value["records"], 1):
+            bio.require(set(r) == {"case", "log", "output_words", "used", "remaining",
+                "original_reference_used"} and r["case"] == case and
+                type(r["output_words"]) is list and len(r["output_words"]) == 2 and
+                all(vector(x, 10, 2 ** 32 - 1) for x in r["output_words"]) and
+                vector(r["used"], 15) and vector(r["remaining"], 15) and
+                r["used"] == r["original_reference_used"] and r["used"][9:11] == [960, 48],
+                "two_actual_paid_outputs_and_original_reference")
+            log_shape(r["log"])
+            w, rows = r["log"]["work"], r["log"]["records"]
+            bio.require(len(rows) == 3 and r["log"]["first_error"] is None and
+                all(w[k] == 3 for k in ("owner_started", "owner_returned", "callback_started",
+                                       "callback_returned")) and
+                all(x["completed"] is True and x["error"] is x["callback_error"] is None and
+                    x["returned"] == x["expected"] and x["after"] is not None for x in rows) and
+                rows[-1]["after"]["mode"] == "Complete" and rows[-1]["after"]["paid"] == 3 and
+                rows[-1]["after"]["used"] == r["used"] and rows[-1]["after"]["remaining"] == r["remaining"],
+                "three_original_owner_steps_to_complete")
+            bio.require(all(rows[i]["after"] == rows[i + 1]["before"] for i in range(2)),
+                        "same_continuation_state_across_steps")
+            actual_calls.extend([[x["arguments"], x["returned"]] for x in rows])
+        bio.require(actual_calls == ledger["calls"], "actual_state_bound_nine_native_calls")
+    else:
+        counts = {"callback_fault_injections": 6, "real_child_failure": 1, "native_calls": 1,
+            "model_loads": 2, "real_child_begins": 14, "completed_points": 0,
+            "partial_points": 1, "paid_heads": 0}
+        bio.require(set(value) == set(counts) | {"schema", "records", "physical_price", "task_utility"} and
+            all(type(value[k]) is int and value[k] == n for k, n in counts.items()) and
+            value["physical_price"] is value["task_utility"] is None and
+            type(value["records"]) is list and len(value["records"]) == 7,
+            "six_callback_faults_and_one_real_partial_child")
+        errors = ["NativeMismatch"] * 4 + ["NativeCall", "UnresolvedCall", "Owner(Child(Native(Arithmetic)))"]
+        for i, log in enumerate(value["records"]):
+            log_shape(log)
+            bio.require(len(log["records"]) == 1 and log["first_error"] == errors[i],
+                        "first_fatal_error_retained")
+            r, w = log["records"][0], log["work"]
+            bio.require(w["callback_started"] == 1 and w["callback_returned"] == (0 if i == 5 else 1) and
+                w["owner_started"] == w["owner_returned"] == (1 if i == 6 else 0) and
+                r["completed"] is (i != 5) and r["error"] == (None if i == 5 else errors[i]),
+                "panic_unknown_prefix_and_no_unpaid_owner_call")
+            if i < 4:
+                bio.require(r["returned"] == (0, 5, 2 ** 64 - 1, 2)[i] and r["after"] is None,
+                            "rejected_native_return_not_completion")
+            elif i == 4:
+                bio.require(r["callback_error"] == "Arithmetic" and w["callback_errors"] == 1 and
+                    r["returned"] is r["after"] is None, "explicit_callback_error_prefix")
+            elif i == 5:
+                bio.require(r["returned"] is r["after"] is None, "unresolved_callback_has_no_return")
+            else:
+                bio.require(r["after"] is not None and r["after"]["mode"] == "Failed" and
+                    r["after"]["used"] == [2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0] and
+                    r["after"]["held"] == [0] * 15 and
+                    [[r["arguments"], r["returned"]]] == ledger["calls"],
+                    "real_child_failure_fee_and_native_return")
+
+
+RECORD_BYTES = 0
+
+
+def capture_records(stdout, index, name, row, elf, deadline):
+    global RECORD_BYTES
+    bio.require(len(stdout) <= 1024 ** 2, "original_test_stdout_cap")
+    clean, values, saved_rows = [], [], []
+    lines = stdout.decode("utf-8").splitlines(keepends=True)
+    bio.require(len(lines) <= 256, "fixed_test_line_bound")
+    for line in lines:
+        bio.check_time(deadline)
+        at = line.find("{")
+        if at < 0:
+            clean.append(line)
+            continue
+        prefix, raw = line[:at], line[at:].rstrip("\r\n")
+        bio.require(prefix in ("", "test " + name + " ... ") and len(raw.encode("utf-8")) <= 65536,
+                    "bounded_JSON_and_exact_harness_prefix")
+        value = json.loads(raw)
+        saved = {"case": name, "record_pin": {"bytes": len(raw.encode("utf-8")),
+            "sha256": sha256(raw.encode("utf-8")).hexdigest()}, "record": value}
+        size = len(json.dumps(saved, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()) + 1
+        bio.require(len(RECORDS) < 87 and size <= 262144 - 512 - RECORD_BYTES, "all_record_bytes_reserved")
+        RECORD_BYTES += size
+        RECORDS.append(saved)
+        if type(value) is dict and value.get("schema") == "hepta.pen-hia.ffi-intent.v1":
+            OBSERVED["parsed_only_FFI_intents"] += 1
+        values.append(value)
+        saved_rows.append(len(RECORDS) - 1)
+        row["record_indices"] = saved_rows[:]
+        clean.append(prefix)
+    count = FFI_COUNTS[index]
+    bio.require(len(values) == (count + 2 if count else 1), "fixed_per_case_JSON_inventory")
+    intents = values[:count]
+    case = values[count]
+    ledger = values[-1] if count else None
+    bio.require(all(type(v) is dict and v.get("schema") == "hepta.pen-hia.ffi-intent.v1"
+                    for v in intents), "all_native_intents_precede_case")
+    if count:
+        bio.require(ledger.get("schema") == "hepta.pen-hia.native-ledger.v1", "one_last_native_ledger")
+        ledger_shape(ledger, intents, count, elf)
+        OBSERVED["parsed_only_FFI_returns"] += ledger["work"]["ffi_returned"]
+        OBSERVED["native_read_reservations"][-1].update(
+            actual_returned_bytes=ledger["work"]["returned_bytes"],
+            actual_requested_bytes=ledger["work"]["requested_bytes"], actual_read_calls=ledger["work"]["read_calls"])
+    case_shape(index, case, intents, ledger)
+    OBSERVED["records"].append({"case": name, "indices": saved_rows, "accepted": True,
+        "FFI_intents": count, "FFI_returns": count, "native_ledgers": int(bool(count)),
+        "case_schema": case["schema"], "full_records_stored_in": "HIA_RECORDS.json"})
+    return "".join(clean)
+
+
+def run(plan, workspace, output, env, compiler, deadline, meter, elf):
+    target = output / "target"
+    argv = [str(Path(compiler["toolchain"]) / "bin/cargo"), "test", "--offline", "--locked",
+        "--manifest-path", str(workspace / "codex-rs/Cargo.toml"), "-p",
+        "codex-hepta-neuron", "--test", "hcsn_pen_portfolio_hia", "--no-run",
+        "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu", "-j", "1", "--message-format=json"]
+    bio.require(plan["names"] == list(NAMES) and argv[1:] == plan["compile_argv"][1:] and
+        env["PEN_HIA_ELF_BYTES"] == str(elf["pin"]["bytes"]) and
+        env["PEN_HIA_ELF_SHA256"] == elf["pin"]["sha256"],
+        "exact_four_names_profile_and_accepted_ELF_environment")
+    OBSERVED["compile"] = "started"
+    streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
+        "compile_real_pen_hia", deadline, 420, 16 * 1024 ** 2, meter)
+    artifact = select(streams["stdout"], workspace, target, deadline)
+    OBSERVED.update(compile="completed", artifact=artifact)
+    OBSERVED["listing"] = "started"
+    streams, _ = checks.command([artifact["path"], "--list"], workspace / "codex-rs", env,
+        output, "pen_hia_list", deadline, 10, 1024 ** 2, meter)
+    text = streams["stdout"].decode("utf-8")
+    names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+    OBSERVED["actual_list_names"] = names
+    bio.require(len(names) == 4 and set(names) == set(NAMES) and
+        re.search(r"(?m)^4 tests, 0 benchmarks$", text) is not None,
+        "exact_four_names_no_empty_or_extra_tests")
+    OBSERVED["listing"] = "completed"
+    for index, row in enumerate(OBSERVED["cases"]):
+        row["status"] = "started"
+        try:
+            if FFI_COUNTS[index]:
+                reservation = 3 * (elf["pin"]["bytes"] + 1)
+                bio.require(bio.IO["read_bytes"] + reservation <= bio.READ_CAP and
+                    bio.IO["read_calls"] + 32 <= bio.READ_CALL_CAP, "reserve_native_fd_reads")
+                bio.READ_CAP -= reservation
+                bio.READ_CALL_CAP -= 32
+                OBSERVED["native_read_reservations"].append({"case": row["name"],
+                    "request_bytes_reserved": reservation, "read_calls_reserved": 32,
+                    "actual_returned_bytes": None, "actual_requested_bytes": None, "actual_read_calls": None})
+            streams, item = checks.command([artifact["path"], row["name"], "--exact",
+                "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+                "pen_hia_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
+            text = capture_records(streams["stdout"], index, row["name"], row, elf, deadline)
+            actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+            row["actual_names"] = actual
+            row["summary_present"] = re.search(
+                r"(?m)^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out;", text) is not None
+            bio.require(actual == [row["name"]] and row["summary_present"] and
+                "running 1 test" in text, "exact_nonempty_test_count_no_skips")
+            row.update(status="completed", passed=True,
+                       command=item["name"], stdout_pin=item["stdout_pin"])
+        except BaseException as exc:
+            row["status"] = "incomplete"
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+    bio.require(len(checks.OBSERVED) == 6 and all(c["complete"] is True for c in checks.OBSERVED),
+                "exact_six_original_owner_commands")
+    bio.require(len(OBSERVED["records"]) == 4 and len(RECORDS) == 87 and
+        OBSERVED["parsed_only_FFI_intents"] == OBSERVED["parsed_only_FFI_returns"] == 80,
+        "complete_new_eighty_FFI_qualification")
+    OBSERVED["hia_assertions_complete"] = True
+    OBSERVED["failed_case_work_may_be_unparsed"] = False
+    return artifact
