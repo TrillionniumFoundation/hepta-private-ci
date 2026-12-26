@@ -741,3 +741,390 @@
 +      "returned_bytes": 841638164
 +    },
 +    "older_four_backup_files": {
++      "bytes_each_pass": 546527462,
++      "passes": 2,
++      "returned_bytes": 1093054924
++    },
++    "three_saved_binaries": {
++      "total_saved_bytes": 496730512,
++      "successful_post_Cargo_reads": 2,
++      "post_Cargo_returned_bytes": 993461024,
++      "optional_existing_before_max_if_all_original_bytes": 496730512,
++      "successful_total_max_if_all_three_preexist": 1490191536,
++      "wrong_or_growing_files": "Original per-file512MiB/global8GiB gates still apply; mismatches fail, partial observations preserved."
++    },
++    "full_evidence_before_after_bytes": 54196186,
++    "known_successful_fixed_payload_subtotal_if_all_three_preexist": 5154637288,
++    "excluded_from_that_subtotal": [
++      "bootstrap plus source/auth tail reads",
++      "three original small plan/bundle rereads",
++      "two bounded proc samples",
++      "sampled disk link checks",
++      "new compiler/receipt/stream/RESULT/manifest readbacks",
++      "actual child filesystem IO (not Python IO meter)"
++    ],
++    "Owner_stdout_reservation_bytes": 16777216,
++    "Owner_stdout_return_is_reserved_not_unmetered_credit": true,
++    "proc_samples": 2,
++    "proc_each_seconds": 10,
++    "proc_each_entries": 8192,
++    "proc_each_PIDs": 4096,
++    "all_actual_python_reads_still_share_original_global_cap": true,
++    "source_changes_add_no_relaxation": true
+-  "original_complete_reads": {
+-    "tree_files": 10494,
+-    "tree_bytes": 110737433,
+-    "tree_full_passes": 2,
+-    "tree_normal_bytes": 221474866,
+-    "cache_files": 2268,
+-    "cache_bytes": 343508292,
+-    "cache_passes": 2,
+-    "old_four_artifact_backups_bytes_each_pass": 546527462,
+-    "old_four_artifact_backups_passes": 2,
+-    "unchanged_three_artifacts": "Original artifact selector identities from actual unit29; read fully before and after six cases.",
+-    "unchanged_CLI_bytes": 286754152,
+-    "CLI_full_passes": 2,
+-    "cache_fixed_alias_names": 10,
+-    "cache_alias_payload_bytes_per_complete_pair_pass": 77310790,
+-    "cache_manifest_plus_alias_bytes_per_complete_pair_pass": 420819082,
+-    "cache_manifest_plus_alias_bytes_two_passes": 841638164,
+-    "cache_alias_scope": "Additional alias payloads are charged by the unchanged original cache reader. The 343508292 number describes the 2268 manifest primaries, not these aliases. No reader algorithm was replaced."
+   },
+-  "short_tmp": {
+-    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
+-    "create_only": true,
+-    "mode": "0700",
+-    "filesystem": "must equal counted RUN_ROOT",
+-    "normal_observations": 14,
+-    "maximum_observations": 20,
+-    "maximum_entries_per_observation": 128,
+-    "normal_directory_lstats": 58,
+-    "normal_scandir_calls": 14,
+-    "normal_directory_open_attempts": 2,
+-    "normal_fsync_returns": 2,
+-    "regular_content_bytes_created_by_runner": 0,
+-    "child_temp_files": "Counted in the same active/aggregate disk caps; full strict admission/final scan. No runner rmtree/unlink.",
+-    "active_socket_exception": {
+-      "paths": "exact tempfile .tmp + six ASCII alphanumeric characters; fixed ctl/app key or cognitive-authority.sock",
+-      "max_per_sample": 3,
+-      "type": "Unix socket",
+-      "uid": 1000,
+-      "nlink": 1,
+-      "size": 0,
+-      "strict_scan_allows_socket": false,
+-      "metadata_records_saved": true,
+-      "metadata_or_external_writer_upper_bound_proved": false
+-    }
+-  },
+   "disk": {
++    "roots": 23,
++    "old_assets": 1,
++    "retained": 20,
++    "active": 2,
++    "active_paths": [
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
++      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1"
++    ],
++    "new_independent_tmp_roots": 0,
++    "retained_short_v1": {
+-    "roots_before": 22,
+-    "roots_after": 23,
+-    "active_roots_before": 3,
+-    "active_roots_after": 3,
+-    "active_limit_L_bytes": 12884901888,
+-    "aggregate_limit_bytes": 21474836480,
+-    "minimum_free_reserve_bytes": 2147483648,
+-    "admission": "Fresh full strict sample includes the same prior roots, old empty short v1 retained, and new empty short v2 active: 1 old-assets +19 retained +3 active=23. Active A and F >= (12GiB-A)+2GiB rule are unchanged.",
+-    "cheap_free_interval_ns": 1000000000,
+-    "full_scan_interval_ns": 10000000000,
+-    "full_scan_attempt_cap": 600,
+-    "free_sample_cap": 4096,
+-    "hard_realtime_latency_guarantee": false,
+-    "exclusive_free_reservation": false,
+-    "retained_roots_before": 18,
+-    "retained_roots_after": 19,
+-    "old_assets_roots": 1,
+-    "retained_old_short": {
+       "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
++      "identity": [
+-      "original_identity": [
+         66306,
+         47633450,
+         16832,
+         1000,
+         1000
++      ]
++    },
++    "retained_short_v2": {
++      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++      "identity": [
++        66306,
++        47710550,
++        16832,
++        1000,
++        1000
++      ]
++    },
++    "retained_short_emptiness": "both directories must remain empty; fresh complete metadata epoch must stay equal within this H",
++    "full_scans_max": 600,
++    "full_scan_interval_ns": 10000000000,
++    "free_samples_max": 4096,
++    "free_interval_ns": 1000000000,
++    "headroom": "At strict admission A<=12GiB and usable F >= (12GiB-A)+2GiB. No exclusive/realtime guarantee; unchanged sampled guards may reject."
++  },
++  "original_tmp": {
++    "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/tmp",
++    "runner_creates_clears_removes": 0,
++    "normal_observations": 2,
++    "entries_limit_each": 128,
++    "normal_scandir": 2,
++    "within_each_observation_full_metadata_equal": true,
++    "between_observations_same_device_inode_mode_uid_gid": true,
++    "required_empty_before_after": true,
++    "allowed_writer": "one original Cargo and its children under original Owner",
++    "old_unit29_entire_root_readonly": false,
++    "unknown_writer_exclusion_proved": false
+-      ],
+-      "entries": 0,
+-      "regular_bytes": 0,
+-      "directories": 1,
+-      "strict": true,
+-      "metadata_epoch": "fresh first strict scan, then exact same within this run",
+-      "per_full_scan_extra_directory": true
+-    }
+   },
++  "outputs": {
++    "normal_regular_files": 9,
++    "Owner_files": 5,
+-  "output": {
+-    "normal_command_files": 40,
+     "compiler_snapshots": 2,
+     "result": 1,
+     "manifest": 1,
++    "compile_stream_bytes_each": 16777216,
++    "compile_stream_total_cap": 33554432,
++    "JSON_metadata_cap": 8388608,
++    "normal_command_files": [
+-    "normal_total_regular_files": 44,
+-    "command_files_per_owner": [
+       "argv.json",
+       "stdin.bin",
+       "stdout.bin",
+       "stderr.bin",
+       "receipt.json"
+     ],
++    "global_output_cap": 1073741824,
++    "global_files_cap": 256,
++    "additional_failure": "FINALIZATION_FAILED.json only if needed and budget permits; never overwrites earlier RESULT or repairs/removes prior files"
+-    "cap_regular_files": 256,
+-    "cap_payload_bytes": 1073741824,
+-    "cap_json_metadata_bytes": 8388608,
+-    "short_tmp_in_output_inventory": false,
+-    "short_tmp_separately_counted_and_must_be_empty": true,
+-    "additional_failure": "Original FINALIZATION_FAILED.json best-effort path retained under the same aggregate metadata/write caps. It does not overwrite RESULT or clear previous files."
+   },
++  "historical_measurement": {
++    "unit29_total_wall_seconds_before_result": 892.053975657,
++    "unit29_compile_wall_seconds_before_receipt": 855.005956866,
++    "scope": "historical only; not a timing or byte-reproducibility guarantee for recovery"
+-  "accounting_scope": "8GiB/200000 reads and 1GiB writes are original Python byte_inputs/metadata bounds; they are not all child filesystem IO or physical MAC. File payload limits and disk/Owner limits remain separate.",
+-  "prior_failed_CLI_observation": {
+-    "python_read_bytes": 5216977050,
+-    "python_read_calls": 59130,
+-    "scope": "One actual failed v5 run. This is evidence, not an upper bound for six successful AppServer tests.",
+-    "wall_ns_before_result": 25933416391
+   },
++  "actual": null,
++  "actions": {
+-  "source_only_qualification": {
+     "H": 0,
+     "Cargo": 0,
++    "Python_execution": 0,
++    "tests": 0,
+-    "models": 0,
+-    "tests_executed": 0,
+     "host_writes": 0,
++    "ref_updates": 0
++  }
+-    "ref_writes": 0
+-  },
+-  "completion_guaranteed": false,
+-  "actual_successor": null,
+-  "prior_failed_cli6_v6_observation": {
+-    "read_bytes": 2583013911,
+-    "read_calls": 2992,
+-    "scope": "Saved OUTPUT_MANIFEST.IO_before_manifest; one failed admission, not an upper bound for a successful CLI7.",
+-    "Owner": 0,
+-    "Cargo": 0,
+-    "tests": 0
+-  },
+-  "cache_repair_and_inventory_work": "Separate Root-authorized requests, not executed by this runner and not claimed free; their original evidence is fully read twice here."
+ }
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -1,107 +1,65 @@
+ {
++  "schema": "hepta.native35.original-artifact-recovery-request.v1",
+-  "schema": "hepta.native35.cli6-cache-successor-requests.v1",
+   "source_only": true,
+   "automatic_dispatch": false,
++  "actual": null,
++  "approved_authority_sha256": null,
++  "authority_template": {
++    "relative": "artifact_recovery_v1/AUTH.recover.template.json",
++    "blob_sha": "983809d045ad8c050f9de995cd995fd97b1fc22e",
++    "bytes": 5369,
++    "sha256": "48353d1e141f1a63fc5d08384243d74104d37fda5c35f49cd4c20dd1ca74e5f1",
++    "lines": 147,
++    "full_readback": "full_equal"
++  },
++  "source_freeze": {
++    "relative": "artifact_recovery_v1/SOURCE_FREEZE.json",
++    "blob_sha": "19bdad7d03928b73560a6522b1569f1278846c3d",
++    "bytes": 9339,
++    "sha256": "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189",
++    "lines": 185,
++    "full_readback": "full_equal"
++  },
++  "request": {
++    "host": "rog",
++    "executable": "/usr/bin/python3.14",
++    "args": [
++      "-I",
++      "-S",
++      "-B",
++      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_artifact_recovery_v1/run_native35.py",
++      "--stage",
++      "recover",
++      "--source-freeze-sha256",
++      "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189",
++      "--authority-sha256",
++      "<ROOT_APPROVED_AUTH_SHA256>"
++    ],
++    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_artifact_recovery_v1",
++    "timeout_seconds": 1800,
++    "memory_max_bytes": 8589934592,
++    "cpu_quota_percent": 200,
++    "idempotency_key": "ndu-native35-original-artifact-recovery-282018167c22-v1"
+-  "previous": {
+-    "unit29": {
+-      "commit": "3ab66ce49fce3ad8085eea7074eb9ecaf5b4af8d",
+-      "result": {
+-        "bytes": 1755097,
+-        "sha256": "e35cad1d057d8b8df6721dda944f312e286c8b9df6bf793c430b278c21966068"
+-      },
+-      "tree": {
+-        "bytes": 1788354,
+-        "sha256": "733e7c83579c490bc589dd2b8a2f1024b59db03d7da0559bf89d7bcbaafa0a60"
+-      },
+-      "H": {
+-        "job_id": "1a2afc355e6-d253-2aa9d",
+-        "request_digest": "07290c12b2e4aec53dee6f1545219b1da26b6982c2c1ae93b329c11bb463a3f3",
+-        "exit_code": 0,
+-        "complete": true,
+-        "durable": true,
+-        "terminal_confirmed": true,
+-        "stdout_eof": true,
+-        "stderr_eof": true
+-      }
+-    },
+-    "failed_cli6_v5": {
+-      "commit": "27d93538d85733e4f47e9b20da408f8dd93ea5c3",
+-      "job_id": "1a2afd8a2ca-d253-2ad64",
+-      "exit_code": 1,
+-      "passed_cases": 0,
+-      "original_failure_preserved": true
+-    },
+-    "failed_cli6_v6": {
+-      "commit": "9b5004288985f81155f23b6a9c472babdf3a42fc",
+-      "result": {
+-        "bytes": 49350,
+-        "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8",
+-        "blob_sha": "30ac7be50975fbc6a943d962668f4c18d4638931",
+-        "path": "research/ndu_completion_20261219/native35_qualification_20261222/cli6_successor_v6/actual_v6/RESULT.json"
+-      },
+-      "H": {
+-        "host": "rog",
+-        "id": "1a2b00cf71e-d253-2b20f",
+-        "request_digest": "80a00bd50fd8a10949b7e834e45b3a090e033bbbde227ceff37ddebc88fb1e58",
+-        "idempotency_key": "ndu-native35-cli6-282018167c22-v6",
+-        "exit_code": 1,
+-        "output_complete": true,
+-        "output_durable": true,
+-        "terminal_publication_confirmed": true,
+-        "stdout_bytes": 237,
+-        "stderr_bytes": 0,
+-        "both_EOF": true,
+-        "timed_out": false,
+-        "cancelled": false
+-      },
+-      "passed": false,
+-      "passed_cases": 0,
+-      "Cargo_calls": 0,
+-      "Owner_calls": 0,
+-      "old_short_root_retained": true
+-    }
+   },
+-  "actual_cli6_successor": null,
+   "order": [
++    "Root reviews and publishes exact sources/patch, manifest, this request and the explicit original TMPDIR exception.",
++    "Root creates only the twelve source files and an approved authority in the new fixed transport path; full readback/pins precede dispatch. The new output stays absent; both historical short roots and original TMPDIR are never created or cleared by this package.",
++    "Persist the final exact request including the approved authority SHA, then dispatch this one logical H through the existing process service. Preserve unknown outcomes and use the same stable key only for reconciliation; never choose a replacement key to replay a terminal run.",
++    "Admission rechecks full original compiler, cache/tree, original fifty unit29 files, historical failures, both empty short-root identities, current exact artifacts when present, and the existing original TMPDIR.",
++    "One original three-package --lib --no-run Cargo command under the unchanged Owner. All three new complete artifacts must match the original bytes/SHA, complete Cargo rows except the separately recorded fresh flag, and all owner closure conditions.",
++    "Finish full protected evidence/cache/compiler/tree/artifact/TMPDIR/disk observations. Preserve the first error and every partial output; do not clean, repair, relabel old results or run tests.",
++    "Root reads complete status, both streams, every produced file and the manifest; CLI8 may bind only that accepted actual recovery, never this proposal."
+-    "Root completes and reviews the fixed 2268+10 inventory. Inventory completion is not a successful cache guard.",
+-    "Root independently approves and executes only the justified byte-preserving repair, then preserves and reviews its full result and closed H. No repair scope is chosen by this candidate.",
+-    "Root publishes this exact eleven-file source closure and the historical CLI6 v6 failure. The authority template remains unapproved until actual inventory/repair path, byte pins, closed H identities and reviewed publication commit are supplied.",
+-    "Root creates and fully reads back only source_cli6_v7 and approved AUTH in transport_cli6_v7. cli6_v7 and new 42-byte short v2 root must remain absent; old short v1 remains the same owned empty retained directory.",
+-    "One CLI7 request rechecks the unchanged compiler, complete original cache and source tree, actual unit29 artifacts and CLI bytes. It performs zero Cargo and zero overlay; two original inventories then six independent exact processes with the same 180-second shared group deadline.",
+-    "Preserve the first error, every attempted Owner receipt and all partial/final observations. No automatic rerun, repair, unlink, rollback or cleanup to force a pass."
+   ],
++  "not_permitted": [
++    "tests/list/inventories",
++    "models or training",
++    "source overlays",
++    "Cargo clean",
++    "network/dependency changes",
++    "other target directory",
++    "modified expected artifact pins",
++    "new short/tmp root",
++    "automatic retry/rollback",
++    "writing prior evidence outside original Cargo TMPDIR"
++  ]
+-  "requests": [
+-    {
+-      "stage": "cli6",
+-      "authority_template": "AUTH.cli6.template.json",
+-      "approved_authority_sha256": null,
+-      "request": {
+-        "host": "rog",
+-        "executable": "/usr/bin/python3.14",
+-        "args": [
+-          "-I",
+-          "-S",
+-          "-B",
+-          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/run_native35.py",
+-          "--stage",
+-          "cli6",
+-          "--source-freeze-sha256",
+-          "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972",
+-          "--authority-sha256",
+-          "<ROOT_APPROVED_AUTH_SHA256>"
+-        ],
+-        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
+-        "timeout_seconds": 600,
+-        "memory_max_bytes": 8589934592,
+-        "cpu_quota_percent": 200,
+-        "idempotency_key": "ndu-native35-cli6-282018167c22-v7"
+-      }
+-    }
+-  ],
+-  "future_cache_recovery": {
+-    "inventory": null,
+-    "repair": null,
+-    "publication_commit": null,
+-    "root_reviewed_success": false
+-  }
+ }

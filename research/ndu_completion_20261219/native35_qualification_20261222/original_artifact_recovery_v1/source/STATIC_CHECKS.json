@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.native35.original-artifact-recovery-static-checks.v1",
+  "scope": "Pure string/JSON/integer source checks, not import/AST/Python/Cargo/test execution",
+  "checks_count": 66,
+  "checks": [
+    {
+      "name": "all original unit29 numeric caps preserved",
+      "passed": true,
+      "detail": {
+        "H_seconds": 1800,
+        "memory_bytes": 8589934592,
+        "cpu_percent": 200,
+        "work_seconds": 1680,
+        "final_seconds": 1760,
+        "compile_seconds": 1500,
+        "list_seconds": 10,
+        "unit_group_seconds": 60,
+        "CLI_group_seconds": 180,
+        "compile_stream_bytes_each": 16777216,
+        "test_stream_bytes_each": 1048576,
+        "artifact_bytes_each": 536870912,
+        "artifact_bytes_total": 1073741824,
+        "read_bytes": 8589934592,
+        "read_calls": 200000,
+        "write_bytes": 1073741824,
+        "metadata_bytes": 8388608,
+        "output_bytes": 1073741824,
+        "output_files": 256,
+        "disk_total_bytes": 21474836480,
+        "disk_active_bytes": 12884901888,
+        "bootstrap_bytes": 2097152,
+        "bootstrap_reads": 32,
+        "disk_free_reserve_bytes": 2147483648,
+        "disk_free_interval_ns": 1000000000,
+        "disk_free_sample_cap": 4096
+      }
+    },
+    {
+      "name": "budget and authority caps identical",
+      "passed": true
+    },
+    {
+      "name": "single original stage only",
+      "passed": true
+    },
+    {
+      "name": "one original Owner command call site",
+      "passed": true
+    },
+    {
+      "name": "no source or CLI/test application calls",
+      "passed": true
+    },
+    {
+      "name": "original environment exact source equivalence",
+      "passed": true
+    },
+    {
+      "name": "runtime names 11, native 12",
+      "passed": true
+    },
+    {
+      "name": "native unique names and paths",
+      "passed": true
+    },
+    {
+      "name": "native pin run_native35.py",
+      "passed": true
+    },
+    {
+      "name": "freeze join run_native35.py",
+      "passed": true
+    },
+    {
+      "name": "destination run_native35.py",
+      "passed": true
+    },
+    {
+      "name": "native pin native35_install.py",
+      "passed": true
+    },
+    {
+      "name": "freeze join native35_install.py",
+      "passed": true
+    },
+    {
+      "name": "destination native35_install.py",
+      "passed": true
+    },
+    {
+      "name": "native pin native35_tests.py",
+      "passed": true
+    },
