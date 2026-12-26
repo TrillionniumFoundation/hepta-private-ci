@@ -1,10 +1,10 @@
 """Bundle the exact frozen upstream sources without copying the media bank."""
 
 import argparse
-from pathlib import Path
-from hashlib import sha256
 import json
 import subprocess
+from hashlib import sha256
+from pathlib import Path
 
 SOURCE = "99cbcc1219f90aea4a2cfc452483291685f869ae"
 ROOT = "experiments/multimodal_output_portfolio/"
@@ -64,7 +64,8 @@ with tempfile.TemporaryDirectory() as d:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "entry", choices=["qualify", "natural", "certificate", "verify_native"]
+        "entry",
+        choices=["qualify", "natural", "certificate", "verify_native", "gate_study"],
     )
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
@@ -78,6 +79,15 @@ if __name__ == "__main__":
             "memory_codec",
         ],
         "certificate": ["neural_media_codecs", "memory_inputs", "memory_codec"],
+        "gate_study": [
+            "neural_media_codecs",
+            "memory_codec",
+            "memory_inputs",
+            "qvi_torch",
+            "policy",
+            "natural",
+            "hia_gate",
+        ],
         "verify_native": [
             "neural_media_codecs",
             "memory_codec",
