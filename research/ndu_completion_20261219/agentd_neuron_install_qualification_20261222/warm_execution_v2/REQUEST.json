@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.agentd-neuron.warm-request.v2",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v2/run_agentd_neuron.py",
+      "--source-freeze-sha256",
+      "198c018a6aeca943cd166b1862a24971eecfc02ff48a2ff8ea0eb1b87e6c2f0a",
+      "--authority-sha256",
+      null
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v2",
+    "stdin": "",
+    "timeout_seconds": 1800,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-agentd-neuron-warm-qualification-282018167c22-v2"
+  },
+  "before_dispatch": [
+    "Root normal-publishes all fixed source and reviews final source identities.",
+    "Root completes the fixed observation, reads all 13 output members plus its manifest and full terminal H receipts; no observation success is filled from a plan.",
+    "Root fills OBSERVATION_RECEIPTS from original typed request/start response/status/read and explicit bounded-scope review, preserving full integer values.",
+    "Root copies the real result/MF/receipt pins and publication into observation_actual, fills source_publication, explicitly approves the two current warm/copy scopes and sets approved=true.",
+    "Create only 9 fixed source files plus AUTH and OBSERVATION_RECEIPTS; full readback against their pins. Do not create run_v2 ahead of the runner.",
+    "Bind the full actual AUTH SHA to argv, preserve one durable intent and launch only this unique request. Unknown or terminal H is not automatically replayed."
+  ],
+  "fixed_source_count": 9,
+  "fixed_source_bytes": 141481,
+  "dynamic_Root_inputs": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v2/AUTH.json",
+      "maximum_bytes": 1048576,
+      "pin": null
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v2/OBSERVATION_RECEIPTS.json",
+      "maximum_bytes": 1048576,
+      "pin": null
+    }
+  ],
+  "retained_original_failure_publication": "4f9d3ab5a93027bcc8c20094d8726b2d13cd2ba8",
+  "old_RUN_outputs_mutated": false,
+  "scope": {
+    "Python": [
+      "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v2"
+    ],
+    "Cargo_generated": [
+      "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/cargo_home",
+      "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/target",
+      "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/tmp"
+    ],
+    "protected_workspace": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/workspace",
+    "protected_old_outputs": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1",
+    "other_tasks_writes": false,
+    "cold_copy_or_overlay": false
+  },
+  "actual": {
+    "approved_AUTH": null,
+    "observation": null,
+    "H": null,
+    "artifact": null,
+    "eight_cases": null
+  }
+}
