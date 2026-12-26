@@ -1,0 +1,17 @@
+[package]
+name = "codex-grid-iteration-witness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "grid-witness"
+path = "witness.rs"
+
+[dependencies]
+codex-hepta-learning-artifacts = { path = "../codex-rs/hepta-learning-artifacts" }
+codex-hepta-types = { path = "../codex-rs/hepta-types" }
+ed25519-dalek = { version = "=3.0.0", features = ["alloc", "pkcs8"] }
+serde_json = "1"
+
+[workspace]
