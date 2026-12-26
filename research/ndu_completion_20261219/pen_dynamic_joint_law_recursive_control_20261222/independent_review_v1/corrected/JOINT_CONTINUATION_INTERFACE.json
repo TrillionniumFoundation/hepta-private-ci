@@ -1,0 +1,278 @@
+{
+  "schema": "hepta.joint-trajectory.recursive-control-contract.v1",
+  "status": "source_and_mathematics_only",
+  "theorem": {
+    "file": "JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md",
+    "bytes": 25796,
+    "sha256": "0a23c615e1327fe820454141d197d279d021ed28da4176e1e4ff0bafc2169dfc",
+    "lines": 319
+  },
+  "immutable_parent": {
+    "dynamic_index": "a66856cf89bf62abad44a0abd582b9ffa712b2be",
+    "dynamic_contract": "106760a8b903b149ced23cce5abed8c47d4b3a26",
+    "dynamic_core": "1b0eb6ff65297982399f4208f3c212cf58c91c4a",
+    "generator_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "heads": {
+      "bytes": 14168,
+      "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27"
+    },
+    "training_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "existing_sources_changed": false
+  },
+  "question_answer": {
+    "unpaired_stop_marginals_sufficient": false,
+    "actionwise_joint_terminal_table_sufficient_for_conditional_Q": false,
+    "full_endpoint_duration_cost_joint_sufficient_for_general_stopped_operator": false,
+    "complete_observable_history_action_kernel_plus_fixed_operator_sufficient": true,
+    "all_mutually_exclusive_potential_outcome_joint_law_required": false,
+    "qualification": "Counterfactual coupling is additionally required for a stated pathwise identity, shared-seed or failure-anchor claim. Conditional kernels need action coverage and compatible information timing."
+  },
+  "profiles": {
+    "frozen_experiment": {
+      "name": "hybrid-stop46-PNPSH001-stop8-original-F32-v1",
+      "objective": "quality-only terminal entropic moment; eta=5; fixed paired reward",
+      "reward": "r=1-(left_error+right_error)/2",
+      "reward_range": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      ],
+      "exact_math_atom_arguments": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "-5",
+          "denominator": "2"
+        },
+        {
+          "numerator": "-5",
+          "denominator": "1"
+        }
+      ],
+      "target_words": [
+        "000000000000f03f",
+        "25f494c08503b53f",
+        "76530de03f997b3f"
+      ],
+      "target_words_scope": "Original finite F64 fitting words, not exact mathematical exp bounds.",
+      "final_gate": "Reuse independently accepted outward exp intervals and original same-mu joint/per-output gate.",
+      "added_reward_exp_log_calls": 0,
+      "generic_recursive_NDU_implemented": false
+    },
+    "general_recursive_successor": {
+      "status": "Explicit mathematical extension, not a patch to frozen experiment.",
+      "required_fixed_inputs": [
+        "external G",
+        "driver and jump/boundary J",
+        "complete conditional operator or microstep graph",
+        "value boxes",
+        "same law",
+        "all structural outcomes including failure/deadline",
+        "exact protected execution state",
+        "resource and risk allocation catalogue"
+      ],
+      "finite_profile": "B_h^a(v)=sum_i p_i*(J_i(v_child)+duration_i*f_i(J_i(v_child))); failure/deadline has its own fixed assessment.",
+      "comparison": "J monotone, duration>=0, negative driver slope>=-L_f_minus, duration*L_f_minus<=1; separately verify invariant boxes.",
+      "lipschitz": "L_J*(1+duration_max*L_f)>=0",
+      "no_terminal_moment_substitution": true,
+      "z_jump_extension_not_automatically_covered": true
+    }
+  },
+  "frozen_graph": {
+    "edges": [
+      [
+        "44",
+        "left",
+        "64"
+      ],
+      [
+        "44",
+        "right",
+        "46"
+      ],
+      [
+        "64",
+        "left",
+        "84"
+      ],
+      [
+        "64",
+        "right",
+        "66_LR"
+      ],
+      [
+        "46",
+        "left",
+        "66_RL"
+      ],
+      [
+        "46",
+        "right",
+        "48"
+      ]
+    ],
+    "macro": [
+      {
+        "call": "HcsnPenPortfolioV1::step",
+        "action": "Refine(selected_side)"
+      },
+      {
+        "call": "HcsnPenPortfolioV1::step",
+        "action": "Refine(selected_side)"
+      }
+    ],
+    "macro_error": "Read real view after each call; stop at first error, keep spent and held prefix.",
+    "terminal_program": [
+      "Emit(0); stop on the original step or observation failure.",
+      "After side0 paid Emit succeeds: use its original stop8 result, or run its required stop4/6 head0; retain and stop on head/observation failure.",
+      "Only after the previous side0 work and observation succeed: Emit(1).",
+      "After side1 paid Emit succeeds: use its original stop8 result, or run its required stop4/6 head1; retain and stop on head/observation failure.",
+      "Accept only after both original paid outputs, required hybrid heads and the final native observation gate; durable delivery remains separate."
+    ],
+    "impossible_fallbacks": {
+      "46": "84",
+      "64": "48"
+    },
+    "merge66": "Only after independently checking required neural state, protected resources, timing, history and operator equivalence. Point counts alone are insufficient.",
+    "learned_early_emit": false,
+    "free_snapshot_restore": false,
+    "successful_original_work": {
+      "begin": 2,
+      "points": 12,
+      "paid_emit": 2
+    },
+    "underlying_point_atom_support": "Keep every real failure/error/deadline outcome; empirical zero frequency does not remove it.",
+    "terminal_order_source": {
+      "blob": "506f85469dd160bd9886aa96598d0aaf8106aec3",
+      "bytes": 20359,
+      "sha256": "021b87829de6a5a17f7cec1e85c78de2942b4ffaa130408a7f330362178ca96f",
+      "file": "dynamic_pair.rs",
+      "logic": "run_pair lines346-350 invokes Emit(side), paid(side), then observation before advancing to the next side; paid lines260-282 invokes the required same-side hybrid head.",
+      "existing_Rust_changed": false
+    },
+    "failed_head0_prefix": "If side0's new head has begun and fails, side1 Emit has not run. Preserve original paid_mask=1, original readout_fma=480 and feature_divisions=24 plus all actual extra-head spent/reserved work. Do not replay, finish side1 or substitute the both-Emits-first failure law."
+  },
+  "state_contract": {
+    "exact": [
+      "task/model/decoder/numerical/catalogue epochs",
+      "input binding",
+      "per-output point cursor",
+      "mode/stage/active_cell",
+      "paid_mask",
+      "real output/attempted output identity",
+      "15-dimensional limit/used/remaining/held",
+      "admitted action and control counters",
+      "deadline/local paused clocks and in-flight action",
+      "risk capital promises",
+      "produced-versus-durable-delivery state"
+    ],
+    "private_neural": "Authoritative voltage/filtered/sum/last, decay, spike/event state remains inside real sessions.",
+    "actor_feature": {
+      "width": 224,
+      "raw_coordinates": 32,
+      "computed_state_words": 192,
+      "stage_models": [
+        "44",
+        "64",
+        "46"
+      ]
+    },
+    "prohibited_online": [
+      "labels",
+      "writer IDs",
+      "row IDs as lookup keys",
+      "future or unpaid logits",
+      "unvisited branch features",
+      "test/UJI aggregate scores"
+    ],
+    "provenance_id_scope": "IDs bind records offline; no hidden label-recovery side channel is granted.",
+    "deterministic_information": "Complete input coordinates are already known; computed features are not new exogenous randomness.",
+    "permitted_computation": "Only declared metered primitives; mathematical measurability does not grant free future computation.",
+    "compressed_feature": "Requires a uniform operator/fibre defect for any claimed value guarantee; ridge loss does not supply it.",
+    "post_emit_projection": "Offline neural-word projection only. Preserve source mode and fees; never create a live Ready token.",
+    "no_new_statistical_information": "If H_k=F_k(x) is deterministic at fixed numeric epoch and x is initially known, sigma(x,H_k)=sigma(x) and P(Y|x,H_k)=P(Y|x). Intermediate computation changes available paid state and bounded program cost, not the Bayesian information in x. New beliefs require an explicit new random observation/timing law."
+  },
+  "dataset_join": {
+    "decoder_A_pairs": [
+      0,
+      256
+    ],
+    "critic_B_pairs": [
+      256,
+      512
+    ],
+    "calibration_pairs": 128,
+    "B_first_global_digits": [
+      512,
+      513
+    ],
+    "B_first_teacher_shard": "teacher_06.jsonl",
+    "B_first_zero_based_rows": [
+      32,
+      33
+    ],
+    "teacher_shard_rows": 80,
+    "teacher_total_rows": 1280,
+    "pair_digit": "global_digit=2*global_pair+side; side 0/1",
+    "local_index": "Must carry slice_begin_global_digit; local digit0 of risk-fit outputs maps to global512.",
+    "raw_shape": "[256,2,16] uint8",
+    "state_shape": "[256,2,3,96] little-endian u32; stops 4,6,8; voltage/filtered/sum/last.",
+    "class_shape": "[256,2,3] original paid class; stop8 remains original",
+    "label_fit_shape": "[256,2] for B only; labels never serialized into native selection",
+    "teacher_fields": [
+      "phase",
+      "index",
+      "input",
+      "receipt.completed[].stop",
+      "common_four",
+      "logits",
+      "predicted_class",
+      "final_view"
+    ],
+    "missing_join_rejects": [
+      "wrong phase/global index",
+      "input identity mismatch",
+      "duplicated/missing stop",
+      "local/global index ambiguity",
+      "cross-pair mixing",
+      "model/numerical profile mismatch"
+    ],
+    "additional_general_law_fields": [
+      "same-path observation sequence",
+      "action identity and actual side",
+      "duration/failure/cost joint atom",
+      "paid/output mask transitions",
+      "internal information-reveal order",
+      "fixed terminal assessment including unsuccessful outcomes"
+    ],
+    "deterministic_offline_scope": "Same-source finite-sample terminal/path table only, conditional on exact prefix and schedule equivalence. No population or stochastic-duration identification.",
+    "no_data_opened_by_this_task": true
+  },
+  "record_schema": {
+    "header": [
+      "task_epoch",
+      "generator_pin",
+      "decoder_pin",
+      "numeric_epoch",
+      "data_role",
+      "joint_row_key",
+      "policy_epoch"
+    ],
+    "observed_state": [
+      "stage",
+      "allowed_raw_input",
+      "computed_feature_words",
+      "protected_view_identity",
+      "feature_work"
+    ],
+    "transition": [
+      "action",
+      "same_trajectory_parent",
+      "visible_observation",
