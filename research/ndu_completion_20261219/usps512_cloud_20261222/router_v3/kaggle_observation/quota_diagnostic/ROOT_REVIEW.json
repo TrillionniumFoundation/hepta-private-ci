@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.root.original-kaggle-quota-diagnostic.v1",
+  "H": {
+    "job_id": "1a2b06c267f-d253-2bc8d",
+    "request_digest": "d411d3f452ce7f4c350af237886f08d2030d1eb27c8d1fad42cec236495532e2",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "original_error": {
+    "code": "HTTP_ERROR",
+    "message": "Kaggle HTTP request failed.",
+    "details": {
+      "rpc_action": "refresh",
+      "api_error_code": 401,
+      "api_error_status": "UNAUTHENTICATED",
+      "http_status": 401,
+      "remote_effect_unknown": true
+    }
+  },
+  "upstream_observation": "ec127bbe5647a40e50a278fadf1d2af30ba60161",
+  "account_identity_verified": false,
+  "current_quota_available": null,
+  "science_submission": false,
+  "automatic_retry": false,
+  "meaning": "The original quota path failed during credential refresh with HTTP 401 UNAUTHENTICATED. Retain remote_effect_unknown exactly; do not infer whether a credential-side refresh effect occurred. No scientific allocation or submission was attempted by this diagnostic."
+}
