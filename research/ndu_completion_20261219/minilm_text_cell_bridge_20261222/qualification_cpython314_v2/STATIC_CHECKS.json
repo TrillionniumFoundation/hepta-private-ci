@@ -575,3 +575,449 @@
     },
     {
       "name": "original_exact_name:minilm_text_sequence_v1::tests::minilm_packet_raw_text_and_source_selection_are_independent_exact_inputs",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "REAL_literal_block",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "original_real_Cell_exact_name",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "same_87_byte_typical_socket_path",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/minilm_guards.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/minilm_disk.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/minilm_numeric.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/run_minilm.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/worker_checks.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/owned_command.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/build_profile.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/recovered_runtime.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/rescore_runtime.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/bootstrap.py",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/CACHE_LINK_PAIRS.json",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/TOOL_PLAN.json",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/OWNER_RUNTIME.json",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/MODEL_SOURCE.json",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "unchanged_runtime_payload:source/empty_git_config",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "15_runtime_payloads_unchanged",
+      "passed": true,
+      "detail": true
+    }
+  ],
+  "core_deltas": [
+    {
+      "path": "source/minilm_start.py",
+      "parent": {
+        "bytes": 3182,
+        "sha256": "badb2c626fc61da872f92a9c6f8701b49c5032ae417e9d6b17b2c3b3e9718dde"
+      },
+      "child": {
+        "bytes": 3182,
+        "sha256": "cf4d8606a42698908a009e7429219ff544a4feb1da16989a7a224cb42dcd2feb"
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "source/byte_inputs.py",
+      "parent": {
+        "bytes": 9423,
+        "sha256": "fa61766d5ea167c7484cb80610479e443194007b29abe05c039a40d370a394c8"
+      },
+      "child": {
+        "bytes": 9423,
+        "sha256": "3debf6972beace72e0cdb663067ab259c01b40addefb86e2d4c871a24ef53a03"
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "source/minilm_epoch.py",
+      "parent": {
+        "bytes": 5433,
+        "sha256": "32fecaa58d5c597c0458c8afe18202a89d1ff194e021d29c7ac4392e7cdd1baa"
+      },
+      "child": {
+        "bytes": 5451,
+        "sha256": "f3c4e3953d5d52ee9d6f7a17b366992190770785d96393d97e266e2947c1a817"
+      },
+      "hunks": 1,
+      "added": 2,
+      "removed": 2
+    }
+  ],
+  "root_deltas": [
+    {
+      "relative": "source/TREE.json",
+      "parent": {
+        "relative": "source/TREE.json",
+        "blob_sha": "cc2456f414c10bbf481027875846bdf4cb24a9a2",
+        "bytes": 1559859,
+        "sha256": "c865f96ccfa49d1a73201fd7404387c9fac8223abf3e54071f6be2847ac4a157"
+      },
+      "child": {
+        "relative": "source/TREE.json",
+        "blob_sha": "2e39e5469d09e7218cfadc1c9e436eae612a7785",
+        "bytes": 1559859,
+        "sha256": "e4c981180f109815f6cb91e386876d717535c1937f3671528d08574ec78b4027",
+        "lines": 1,
+        "full_readback": true
+      },
+      "edits": [
+        {
+          "offset_bytes": 110,
+          "remove_bytes": 52,
+          "remove_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v1/checkout_v1",
+          "insert_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1"
+        }
+      ],
+      "all_other_bytes_preserved": true,
+      "all_member_fields_preserved": true,
+      "whole_forward_and_reverse_equal": true,
+      "full_unified_patch": {
+        "relative": "TREE_ROOT_DELTA.patch",
+        "blob_sha": "8c99b551a529bcab8df448477ff2bfb37051c0f4",
+        "bytes": 3119782,
+        "sha256": "8b9fbcd19a7f05ed8c69c430aae1c698be3f69805f6df61d7abacaa7627b4159",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "full_readback": true
+      }
+    },
+    {
+      "relative": "source/CACHE_PLAN.json",
+      "parent": {
+        "relative": "source/CACHE_PLAN.json",
+        "blob_sha": "4fe56e6b2dbed50e056c335572d76f9887cdea5e",
+        "bytes": 377236,
+        "sha256": "a62f2b36e2514fca8d4d5e7bf1d68281d26ad97bda63836d2b80c8cae1084484"
+      },
+      "child": {
+        "relative": "source/CACHE_PLAN.json",
+        "blob_sha": "62e86b34182fd7f4bb4e3322ab57cf09064c057b",
+        "bytes": 377236,
+        "sha256": "8b83a79f2ba04cba0031d6c38ed327dac541c4476d512a45a644a00c01c1615a",
+        "lines": 1,
+        "full_readback": true
+      },
+      "edits": [
+        {
+          "offset_bytes": 255,
+          "remove_bytes": 51,
+          "remove_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v1/cargo_home",
+          "insert_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v2/cargo_home"
+        }
+      ],
+      "all_other_bytes_preserved": true,
+      "all_member_fields_preserved": true,
+      "whole_forward_and_reverse_equal": true,
+      "full_unified_patch": {
+        "relative": "CACHE_ROOT_DELTA.patch",
+        "blob_sha": "370d92361d922b51e1eb01997566f5627d30bd59",
+        "bytes": 754548,
+        "sha256": "a5c89dda1d60d05e2cd0ee25bf7ed21fdcf6e28b531e52b0a9bd9684e6436f53",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "full_readback": true
+      }
+    }
+  ],
+  "metadata_deltas": [
+    {
+      "relative": "source/SOURCE_FREEZE.json",
+      "parent": {
+        "relative": "source/SOURCE_FREEZE.json",
+        "blob_sha": "a1865dca3d783b9b8590090862748eadd04c67d1",
+        "bytes": 3989,
+        "sha256": "3ac82e12a4210ac1b7edfd36bd03dd8576a9d1f7753df8288b30a2238c10962e"
+      },
+      "child": {
+        "relative": "source/SOURCE_FREEZE.json",
+        "blob_sha": "b7408d178db1dd64da2c4561be0ef8fd92cd9372",
+        "bytes": 3989,
+        "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929",
+        "full_readback": true
+      },
+      "hunks": 4,
+      "added": 7,
+      "removed": 7,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "EXECUTION_PLAN.json",
+      "parent": {
+        "relative": "EXECUTION_PLAN.json",
+        "blob_sha": "83fe06881661e2d00fbd8f57d5eaff296a5aef16",
+        "bytes": 8370,
+        "sha256": "d86fd590ad2df6f11cb7384a1fb0bf4102a84e140f8ee4f9e795db109e1da33d"
+      },
+      "child": {
+        "relative": "EXECUTION_PLAN.json",
+        "blob_sha": "4d917db4d7cca886394ed15416f53e8c1025cdd2",
+        "bytes": 8638,
+        "sha256": "1021ba92cb06411387785efcaffa38e16fa33b9422e5c74975957aedb8680b42",
+        "lines": 183,
+        "full_readback": true
+      },
+      "hunks": 6,
+      "added": 23,
+      "removed": 14,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "BUDGET.json",
+      "parent": {
+        "relative": "BUDGET.json",
+        "blob_sha": "aba0d8c0cb0fdf06cf66efcfdca2cb8e88f95c14",
+        "bytes": 3896,
+        "sha256": "ad868f6d18d96575d0d0904d6feda7405d34c83be5c633ca2a2c05f14faca064"
+      },
+      "child": {
+        "relative": "BUDGET.json",
+        "blob_sha": "c665223b4f99b1e2f9d180c10cdd77aa659a401d",
+        "bytes": 3896,
+        "sha256": "5e7e8e35801ec0205929e413a5728e86f5ba83554df71d2c72c9387fa3144e42",
+        "lines": 97,
+        "full_readback": true
+      },
+      "hunks": 1,
+      "added": 2,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "MATERIALIZATION_MAP.json",
+      "parent": {
+        "relative": "MATERIALIZATION_MAP.json",
+        "blob_sha": "b3470c0075d00db14682580b3b4b007d05b17dda",
+        "bytes": 10227,
+        "sha256": "a366b98e3429319b76e897881ac198f30dd99e19f459053141921b69711960c2"
+      },
+      "child": {
+        "relative": "MATERIALIZATION_MAP.json",
+        "blob_sha": "3a7aa7f7bdadb0a3b3961c9b6873906c5a7c534e",
+        "bytes": 10271,
+        "sha256": "ee46f6f92c42bf9882f81fc57df3ca588b188707610949c1c6e48318dcc76df2",
+        "lines": 249,
+        "full_readback": true
+      },
+      "hunks": 19,
+      "added": 55,
+      "removed": 55,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "REQUESTS.template.json",
+      "parent": {
+        "relative": "REQUESTS.template.json",
+        "blob_sha": "8a2d9585bb7e2bdc734af9134afdb5b1577d7e96",
+        "bytes": 2905,
+        "sha256": "8c75a2ad9125d41a0cbfa1c89f62b8e20898f86b36a5562e39a2950a87936a19"
+      },
+      "child": {
+        "relative": "REQUESTS.template.json",
+        "blob_sha": "0aeceac90abbe4a87afe6e05665677b8a26e5191",
+        "bytes": 2927,
+        "sha256": "ab16e7e89c3ba62a4d94b5bfcbf166bb78b3cba4cdc1255c030869c7523ed22e",
+        "lines": 77,
+        "full_readback": true
+      },
+      "hunks": 4,
+      "added": 16,
+      "removed": 16,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "AUTH_build.template.json",
+      "parent": {
+        "relative": "AUTH_build.template.json",
+        "blob_sha": "f7bd71bf4895f590222b341266da6282d9add29f",
+        "bytes": 1630,
+        "sha256": "e93d84acb7e5bad8bc804849abe67310ff4c8ad9a8c12001a8bdd7ec951aec86"
+      },
+      "child": {
+        "relative": "AUTH_build.template.json",
+        "blob_sha": "2cc60a65ca654c3d85beacad2f75d12196c55484",
+        "bytes": 1630,
+        "sha256": "308226f4b3909e5185f5be8511fe72c2524ac695000f792733af77a8264885e8",
+        "lines": 43,
+        "full_readback": true
+      },
+      "hunks": 2,
+      "added": 12,
+      "removed": 12,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "AUTH_integration.template.json",
+      "parent": {
+        "relative": "AUTH_integration.template.json",
+        "blob_sha": "8aeda297fe6cdb39cabca4c3af7f3ae3ba0438cd",
+        "bytes": 1886,
+        "sha256": "0b780caac0ba0ba0fbaedc6c18ed2c386348600131079e10ba63902fe2f3ff8f"
+      },
+      "child": {
+        "relative": "AUTH_integration.template.json",
+        "blob_sha": "f01a6eeaa3383e0b2a3cf62ef2b1315ca91dc74c",
+        "bytes": 1886,
+        "sha256": "756e6bf1e27131ab7e471cdd1b5a1f5efe1068dbe5b572ef365fbd8b1f97934b",
+        "lines": 58,
+        "full_readback": true
+      },
+      "hunks": 2,
+      "added": 9,
+      "removed": 9,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "NUMERIC_BINDING.template.json",
+      "parent": {
+        "relative": "NUMERIC_BINDING.template.json",
+        "blob_sha": "1b65b92dba0debb0d758277ce0464871703a9302",
+        "bytes": 1799,
+        "sha256": "4cade809d4accc9c0230d6339af4ded897c979d67e7249228cbae43c31256d29"
+      },
+      "child": {
+        "relative": "NUMERIC_BINDING.template.json",
+        "blob_sha": "686b9c1a484eb18192243143f9eefc48980fc59a",
+        "bytes": 1799,
+        "sha256": "2d4a38b4c3366fe3fcc0f224a23403504219eb1ce9900805268402859beb00c3",
+        "lines": 62,
+        "full_readback": true
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "CURRENT_INPUTS_REQUIRED_ZH.md",
+      "parent": {
+        "relative": "CURRENT_INPUTS_REQUIRED_ZH.md",
+        "blob_sha": "d85b6e0bd998c9cefee409fe04c6e45b3bd9eef6",
+        "bytes": 3399,
+        "sha256": "9c8a857be7bd73abbb3497d2e16bf8e088b7aa5122884cbfaf2fdc21ee6a2729"
+      },
+      "child": {
+        "relative": "CURRENT_INPUTS_REQUIRED_ZH.md",
+        "blob_sha": "f30d135d9f89a5ec7e610019a1c3cf41f50d2ec8",
+        "bytes": 4249,
+        "sha256": "eb31f43660c2080a1b6e747ce1e1b0b78a13c26307fbe8579f39ebeb0b6d25ce",
+        "lines": 37,
+        "full_readback": true
+      },
+      "hunks": 2,
+      "added": 7,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "relative": "EXECUTION_CONTRACT_ZH.md",
+      "parent": {
+        "relative": "EXECUTION_CONTRACT_ZH.md",
+        "blob_sha": "56db597f863274a738b12659d5c87da55ac60363",
+        "bytes": 7036,
+        "sha256": "ad05f3e5a6f070283f73e47b5b0e7d3a2738994de6d758a12f8f4f0da214b727"
+      },
+      "child": {
+        "relative": "EXECUTION_CONTRACT_ZH.md",
+        "blob_sha": "550dfa0a00b2287d8940b3cff498fe6127c40328",
+        "bytes": 7999,
+        "sha256": "975218703c65e21597e971888d0e6aee3b84fbd22006320f9a8a73aa074477ad",
+        "lines": 51,
+        "full_readback": true
+      },
+      "hunks": 3,
+      "added": 8,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "candidate_executed": false,
+  "actual_build": null,
+  "actual_integration": null
+}
