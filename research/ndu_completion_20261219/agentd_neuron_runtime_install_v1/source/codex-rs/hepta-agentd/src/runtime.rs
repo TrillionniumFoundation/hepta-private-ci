@@ -1,0 +1,295 @@
+use std::future::Future;
+use std::sync::Arc;
+use std::time::Duration;
+
+use codex_app_server_client::RemoteAppServerClient;
+use codex_app_server_client::RemoteAppServerConnectArgs;
+use codex_app_server_client::RemoteAppServerEndpoint;
+use codex_arg0::Arg0DispatchPaths;
+use codex_hepta_automation::AutomationError;
+use codex_hepta_automation::AutomationStore;
+use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
+use codex_hepta_memory::CognitiveRuntime;
+use codex_utils_absolute_path::AbsolutePathBuf;
+use tokio::time::Instant;
+use tokio::time::sleep;
+use tokio::time::timeout;
+use tokio_util::sync::CancellationToken;
+
+use crate::AgentdConfig;
+use crate::AgentdControlServer;
+use crate::AgentdError;
+use crate::AgentdIdentity;
+use crate::AgentdState;
+use crate::CognitiveRetrievalMode;
+use crate::RuntimeTasks;
+use crate::app_runtime::run_app_server;
+use crate::automation::spawn_automation_service;
+
+const EVENT_CAPACITY: usize = 128;
+const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
+const APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
+const RUN_DRAIN_POLL_INTERVAL: Duration = Duration::from_millis(50);
+const RUN_DRAIN_GRACE: Duration = Duration::from_secs(5);
+const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
+
+const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
+
+pub async fn run(
+    mut config: AgentdConfig,
+    arg0_paths: Arg0DispatchPaths,
+) -> Result<(), AgentdError> {
+    let production_operations = config.take_production_operations();
+    let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
+    let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let neuron_runtime = config.take_neuron_runtime_bootstrap();
+    let trust_file = config
+        .authbus_trust_file()
+        .map(std::path::Path::to_path_buf);
+    let evidence_trust_file = config
+        .evidence_trust_file()
+        .map(std::path::Path::to_path_buf);
+    let evidence_recovery_frontier = config
+        .evidence_recovery_frontier_files()
+        .map(|(frontier, trust)| (frontier.to_path_buf(), trust.to_path_buf()));
+    let automation_effect_host_file = config
+        .automation_effect_host_file()
+        .map(std::path::Path::to_path_buf);
+    let objective_profile_file = config
+        .objective_profile_file()
+        .map(std::path::Path::to_path_buf);
+    if objective_profile_file.is_some() && trust_file.is_none() {
+        return Err(AgentdError::Invalid(
+            "objective profile requires explicit AuthBus trust configuration".to_string(),
+        ));
+    }
+    let checkpoint_file = config
+        .authbus_checkpoint_file()
+        .map(std::path::Path::to_path_buf);
+    let ranker = config.cognitive_ranker();
+    let mut production_writer_host = config.production_writer_host();
+    if production_operations.is_some() && production_writer_host.is_none() {
+        return Err(AgentdError::Invalid(
+            "production operations require an independently recovered production writer host"
+                .to_string(),
+        ));
+    }
+    let retrieval_mode = config.cognitive_retrieval_mode();
+    let retrieval_context = config.cognitive_retrieval_context();
+    let retrieval_learning = config.cognitive_retrieval_learning();
+    require_cognitive_retrieval_context_for_mode(retrieval_mode, retrieval_context.is_some())?;
+    let intuition_policy_host = config.intuition_policy_host();
+    let intelligence_product = config.intelligence_product_runner();
+    let intelligence_invocation = config.intelligence_invocation_provider();
+    let objective_input_owner = config.objective_input_owner();
+    let (identity, registry, writer_lock) = config.into_parts();
+    let _writer_lock = writer_lock;
+    let federation_owner_layouts = registry
+        .load()?
+        .agents
+        .into_values()
+        .filter(|record| record.manifest.agent_id != identity.agent_id)
+        .map(|record| record.layout)
+        .collect::<Vec<_>>();
+    let state = Arc::new(AgentdState::new(
+        identity.clone(),
+        registry,
+        EVENT_CAPACITY,
+    )?);
+    let plasticity_runtime =
+        crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
+    if let Some(host) = intuition_policy_host {
+        state.intuition_policy.set(host).map_err(|_| {
+            AgentdError::Invalid("intuition policy host already attached".to_string())
+        })?;
+    }
+    if let Some(ranker) = ranker {
+        state
+            .cognitive_ranker
+            .set(ranker)
+            .map_err(|_| AgentdError::Invalid("cognitive ranker already attached".to_string()))?;
+    }
+    if let Some(runner) = intelligence_product {
+        state.intelligence_product.set(runner).map_err(|_| {
+            AgentdError::Invalid("intelligence product runner already attached".to_string())
+        })?;
+    }
+    if let Some(provider) = intelligence_invocation {
+        state.intelligence_invocation.set(provider).map_err(|_| {
+            AgentdError::Invalid("intelligence invocation provider already attached".to_string())
+        })?;
+    }
+    if let Some(owner) = objective_input_owner {
+        owner.require_identity(&identity)?;
+        state.objective_input_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("objective input owner already attached".to_string())
+        })?;
+    }
+    if let Some(current) = retrieval_context {
+        state
+            .cognitive_retrieval_context
+            .set(current)
+            .map_err(|_| {
+                AgentdError::Invalid("cognitive retrieval context already attached".to_string())
+            })?;
+    }
+    if let Some(sink) = retrieval_learning {
+        state.cognitive_retrieval_learning.set(sink).map_err(|_| {
+            AgentdError::Invalid("cognitive retrieval learning sink already attached".to_string())
+        })?;
+    }
+    match (trust_file, checkpoint_file) {
+        (Some(trust), Some(checkpoint)) => {
+            state.refresh_generation()?;
+            let host =
+                crate::authbus_ingress::TextIngress::open(&identity, trust, checkpoint).await?;
+            state.refresh_generation()?;
+            state
+                .authbus
+                .set(Arc::new(host))
+                .map_err(|_| AgentdError::Protocol("AuthBus host already attached".to_string()))?;
+        }
+        (None, None) => {}
+        _ => {
+            return Err(AgentdError::Invalid(
+                "AuthBus trust and external replay checkpoint must be configured together"
+                    .to_string(),
+            ));
+        }
+    }
+    if let Some(path) = evidence_trust_file {
+        state.refresh_generation()?;
+        let host =
+            crate::evidence_host::EvidenceHost::open(&identity, path, evidence_recovery_frontier)
+                .await?;
+        state.refresh_generation()?;
+        state.evidence.set(Arc::new(host)).map_err(|_| {
+            AgentdError::Protocol("kernel evidence host already attached".to_string())
+        })?;
+    } else if evidence_recovery_frontier.is_some() {
+        return Err(AgentdError::Invalid(
+            "kernel evidence recovery frontier requires --evidence-trust-file".to_string(),
+        ));
+    }
+    if let Some(path) = objective_profile_file {
+        state.refresh_generation()?;
+        let host = Arc::new(crate::objective_runtime::ObjectiveRuntimeHost::open(
+            &identity, &path,
+        )?);
+        let current_generation = state.current_generation()?;
+        host.reconcile(
+            &state,
+            current_generation,
+            crate::authbus_ingress::now_ms()?,
+        )?;
+        state
+            .objective_runtime
+            .set(host)
+            .map_err(|_| AgentdError::Protocol("objective runtime already attached".to_string()))?;
+        state.refresh_generation()?;
+    }
+    let cognitive_runtime = match production_writer_host.as_ref() {
+        Some(host) => {
+            state.refresh_generation()?;
+            let runtime = host.cognitive_runtime();
+            state.refresh_generation()?;
+            runtime
+        }
+        None => {
+            let cognitive_layout = identity.layout.clone();
+            open_cognitive_runtime_after_generation_fence(&state, || async move {
+                CognitiveStore::open(&cognitive_layout).await
+            })
+            .await?
+        }
+    };
+    // Both profiles require the critical cognitive owner for readiness.
+    // Reject before binding sockets instead of waiting for a readiness state
+    // the daemon cannot reach without that owner.
+    let cognitive_runtime = require_cognitive_runtime_for_profile(cognitive_runtime)?;
+    if let Some(store) = cognitive_runtime.available_store() {
+        state.attach_cognitive_store(Arc::clone(store))?;
+    }
+    let production_operations = match production_operations {
+        Some(operations) => {
+            let recovered_host = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol(
+                    "production operations require the recovered writer owner".to_string(),
+                )
+            })?;
+            let (host, interval) = operations.attach(Arc::clone(recovered_host)).await?;
+            state.attach_production_operations(Arc::clone(&host))?;
+            production_writer_host = Some(Arc::clone(&host));
+            Some((host, interval))
+        }
+        None => None,
+    };
+    let cognitive_runtime = attach_federation_after_generation_fence(
+        &state,
+        cognitive_runtime,
+        federation_owner_layouts,
+    )
+    .await?;
+    let automation_layout = identity.layout.clone();
+    let automation_store = open_automation_store_after_generation_fence(&state, || async move {
+        AutomationStore::open(&automation_layout).await
+    })
+    .await?;
+    if let Some(store) = automation_store.as_ref() {
+        state.attach_automation_store(store.clone())?;
+    }
+    if let Some(path) = automation_effect_host_file {
+        state.refresh_generation()?;
+        let host =
+            crate::automation_effect_host::AgentdAutomationEffectHost::open(&identity, &path)?;
+        state.refresh_generation()?;
+        state.attach_automation_effect_host(Arc::new(host))?;
+    }
+    state.mark_runtime_prerequisites_ready()?;
+    let cancellation = CancellationToken::new();
+    let control = AgentdControlServer::bind(
+        identity.control_socket.clone(),
+        Arc::clone(&state),
+        cancellation.clone(),
+    )
+    .await?;
+    // The single task host owns cancellation and joining on every exit path.
+    // All fallible owner opens and control binding above precede task startup.
+    let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
+    let startup: Result<(), AgentdError> = async {
+        if let Some((host, interval)) = production_operations {
+            tasks.spawn_required(
+                "production-operation-reconciler",
+                run_production_operation_reconciler(host, interval, cancellation.clone()),
+            )?;
+        }
+        tasks.spawn_required("control-server", control.run())?;
+        let app_identity = identity.clone();
+        let app_state = Arc::clone(&state);
+        let app_drain = state.app_server_drain_handle();
+        let app_lifetime = cancellation.clone();
+        tasks.spawn_required("codex-app-server", async move {
+            run_app_server(
+                app_identity,
+                arg0_paths,
+                cognitive_runtime,
+                app_state,
+                production_writer_host,
+            )
+            .await
+            .map_err(AgentdError::from)?;
+            if app_drain.drained() && app_drain.running_turns() == 0 {
+                // A completed drain is not an unexpected required-service exit.
+                // Keep control and durable reconcilers alive so Supervisor can
+                // observe the acknowledgement before its explicit stop signal.
+                app_lifetime.cancelled().await;
+            }
+            Ok(())
+        })?;
+        tasks.spawn_required(
+            "generation-monitor",
+            monitor_runtime(Arc::clone(&state), cancellation.clone()),
+        )?;
+        tasks.spawn_required(
+            "authbus-relay",
+            crate::authbus_dispatch::run(Arc::clone(&state), cancellation.clone()),

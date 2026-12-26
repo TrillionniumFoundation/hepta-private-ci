@@ -478,3 +478,188 @@ impl AgentdConfig {
     pub fn with_neuron_runtime_bootstrap(
         mut self,
         bootstrap: crate::AgentdNeuronRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.neuron_bootstrap.is_some() {
+            return Err(AgentdError::Invalid("neuron runtime already configured".into()));
+        }
+        self.neuron_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_neuron_runtime_bootstrap(
+        &mut self,
+    ) -> Option<crate::AgentdNeuronRuntimeBootstrapV1> {
+        self.neuron_bootstrap.take()
+    }
+
+    /// Attach learning for this exact workspace and generation, sharing the
+    /// configured product intuition sink's sole LedgerWriter instance.
+    pub fn with_shared_terminal_runtime(
+        mut self,
+        bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        let host = self.intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "configure the product intuition owner before shared terminal learning".into(),
+            )
+        })?;
+        bootstrap.require_policy_host(host)?;
+        if self.shared_terminal_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "shared terminal runtime already configured".into(),
+            ));
+        }
+        self.shared_terminal_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_shared_terminal_runtime(
+        &mut self,
+    ) -> Option<crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1> {
+        self.shared_terminal_bootstrap
+            .take()
+            .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+    }
+
+    /// Attach the authenticated current intuition-policy product caller.
+    /// The caller is pinned to this exact Agentd identity/generation and owns
+    /// no model, scorer, RNG or learning facts itself.
+    pub fn with_intuition_policy_host(
+        mut self,
+        host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
+    ) -> Result<Self, AgentdError> {
+        host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if self.intuition_policy_host.is_some() {
+            return Err(AgentdError::Invalid(
+                "intuition policy host already configured".to_string(),
+            ));
+        }
+        self.intuition_policy_host = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn intuition_policy_host(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>> {
+        self.intuition_policy_host.clone()
+    }
+
+    /// Compose the canonical intelligence product caller into this daemon.
+    /// No authority file, signer identity, or verifying key is inferred.
+    pub fn with_intelligence_product_runner(
+        mut self,
+        runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.intelligence_product_runner.is_some() {
+            return Err(AgentdError::Invalid(
+                "intelligence product runner already configured".to_string(),
+            ));
+        }
+        self.intelligence_product_runner = Some(runner);
+        Ok(self)
+    }
+
+    pub(crate) fn intelligence_product_runner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>> {
+        self.intelligence_product_runner.clone()
+    }
+
+    /// Attach the host-owned provider that derives seven-owner inputs for the
+    /// existing ObjectiveStart product ingress.  The provider is never
+    /// constructed from request bytes.
+    pub fn with_intelligence_invocation_provider(
+        mut self,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.intelligence_invocation_provider.is_some() {
+            return Err(AgentdError::Invalid(
+                "intelligence invocation provider already configured".to_string(),
+            ));
+        }
+        self.intelligence_invocation_provider = Some(provider);
+        Ok(self)
+    }
+
+    pub(crate) fn intelligence_invocation_provider(
+        &self,
+    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
+        self.intelligence_invocation_provider.clone()
+    }
+
+    /// Opt in to bounded observation of authenticated objective publications.
+    /// This attaches no encoder, Replay grant or model use authority.
+    pub fn with_objective_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner.require_identity(&self.identity)?;
+        if self.objective_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "objective input owner already configured".to_string(),
+            ));
+        }
+        self.objective_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
+        self.objective_input_owner.clone()
+    }
+
+    pub fn identity(&self) -> &AgentdIdentity {
+        &self.identity
+    }
+
+    pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {
+        (self.identity, self.registry, self._writer_lock)
+    }
+}
+
+fn required_utf8(name: &str) -> Result<String, AgentdError> {
+    let value = std::env::var_os(name)
+        .filter(|value| !value.is_empty())
+        .ok_or_else(|| AgentdError::Invalid(format!("{name} is required")))?;
+    value
+        .into_string()
+        .map_err(|_| AgentdError::Invalid(format!("{name} must be UTF-8")))
+}
+
+fn required_path(name: &str) -> Result<PathBuf, AgentdError> {
+    let value: OsString = std::env::var_os(name)
+        .filter(|value| !value.is_empty())
+        .ok_or_else(|| AgentdError::Invalid(format!("{name} is required")))?;
+    Ok(PathBuf::from(value))
+}
+
+fn require_canonical(path: &Path, label: &str) -> Result<(), AgentdError> {
+    let canonical = path.canonicalize()?;
+    if canonical != path {
+        return Err(AgentdError::Invalid(format!(
+            "{label} must be canonical and symlink-free: {}",
+            path.display()
+        )));
+    }
+    Ok(())
+}
+
+fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(), AgentdError> {
+    require_canonical(actual, label)?;
+    if actual != expected {
+        return Err(AgentdError::Invalid(format!(
+            "{label} {} does not match registered path {}",
+            actual.display(),
+            expected.display()
+        )));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+#[path = "config_tests.rs"]
+mod tests;
