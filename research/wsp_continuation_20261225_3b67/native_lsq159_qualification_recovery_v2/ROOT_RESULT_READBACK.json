@@ -1,0 +1,161 @@
+{
+  "case_observations": [
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 49187656,
+      "id": "ldl159_rne:mixed_interior",
+      "native_latency_ns": [
+        11635148,
+        10196738
+      ],
+      "status": 0
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 38675088,
+      "id": "ldl159_rne:active_common_lambda",
+      "native_latency_ns": [
+        7735693,
+        7868994
+      ],
+      "status": 0
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 48154530,
+      "id": "ldl159_rne:zero_rhs",
+      "native_latency_ns": [
+        10543653,
+        10182572
+      ],
+      "status": 0
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 36483662,
+      "id": "ldl159_rne:late_pivot_refusal",
+      "native_latency_ns": [
+        7943515,
+        7570882
+      ],
+      "status": 7
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 15,
+      "id": "ldl159_rne:input_short",
+      "native_latency_ns": [
+        2124,
+        9027
+      ],
+      "status": 3
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 15,
+      "id": "ldl159_rne:workspace_short",
+      "native_latency_ns": [
+        962,
+        801
+      ],
+      "status": 3
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 15,
+      "id": "ldl159_rne:output_short",
+      "native_latency_ns": [
+        922,
+        711
+      ],
+      "status": 3
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 635387,
+      "id": "ldl159_rne:nonfinite_input",
+      "native_latency_ns": [
+        125837,
+        118834
+      ],
+      "status": 1
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 635538,
+      "id": "ldl159_rne:negative_lambda",
+      "native_latency_ns": [
+        123703,
+        118223
+      ],
+      "status": 5
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 1273754,
+      "id": "ldl159_rne:asymmetric_gram",
+      "native_latency_ns": [
+        242648,
+        233289
+      ],
+      "status": 6
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 1274056,
+      "id": "ldl159_rne:first_zero_pivot",
+      "native_latency_ns": [
+        248779,
+        232618
+      ],
+      "status": 7
+    },
+    {
+      "all_three_buffer_hashes_match_four_observations": true,
+      "core_steps_each": 1274118,
+      "id": "ldl159_rne:first_add_overflow",
+      "native_latency_ns": [
+        237357,
+        236616
+      ],
+      "status": 2
+    }
+  ],
+  "cost_ledger_full_search_complete": false,
+  "inputs": [
+    {
+      "bytes": 53153,
+      "file": "RESULT.json",
+      "sha256": "4479526b4e01ebd1af67749c0b969cc56a9b6b7a54a4a18467a4d22560d7c8ae"
+    },
+    {
+      "bytes": 2107174,
+      "file": "MEASUREMENTS.json",
+      "sha256": "6012b8ce0c4db499c53a2b30dbf23fe0253ac58cc1bbc9dc9329c387ea627fd3"
+    },
+    {
+      "bytes": 2355210,
+      "file": "ORACLE.json",
+      "sha256": "c00f622e826ae9567142e26150f2971042c5d64aafa68cdd768f3a7727a7ad7a"
+    },
+    {
+      "bytes": 3669,
+      "file": "FULL_COST_LEDGER.json",
+      "sha256": "74e265ed83306f3e546b41235655dd12517bdd30a311f827d73709c412bbd5cb"
+    },
+    {
+      "bytes": 63728,
+      "file": "LDL159.so",
+      "sha256": "62bc12322b04b40c9833024b3c4b7b2fae4693e53688bd3cc150b484b1525745"
+    }
+  ],
+  "max_core_steps": 49187656,
+  "new_solver_or_reference_calls": 0,
+  "no_production_or_model_quality_claim": true,
+  "schema": "hepta.wsp.ldl159.root-readback.v1",
+  "scope": "read-only raw-record identity and complete expected-byte hash comparison; no new oracle or solve execution",
+  "status": "PASSED_SAVED_RECORD_READBACK",
+  "verified_core_calls": 24,
+  "verified_native_calls": 24,
+  "verified_saved_oracle_cases": 12
+}

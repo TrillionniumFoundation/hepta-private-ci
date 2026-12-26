@@ -1,0 +1,153 @@
+{
+  "scope": "numeric official artifact reconstruction; byte qualification reported separately; no physics rollouts",
+  "pass_criterion": "numeric tensor equality and author edit-count agreement, not byte identity",
+  "passed": true,
+  "statements_applied": 51,
+  "changed_weights": 6073,
+  "total_actor_weights": 171664,
+  "fraction_changed": 0.035377248578618695,
+  "relative_frobenius_change": 25.656079180584385,
+  "all_tensors_numeric_equal_to_release": true,
+  "all_tensors_bit_equal_to_release": false,
+  "signed_zero_mismatches": 3145,
+  "per_tensor": {
+    "embed.W": {
+      "entries": 86912,
+      "changed": 1887,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 3053
+    },
+    "embed.b": {
+      "entries": 128,
+      "changed": 1,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 2
+    },
+    "actor0.W": {
+      "entries": 16384,
+      "changed": 1132,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 19
+    },
+    "actor0.b": {
+      "entries": 128,
+      "changed": 6,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "signed_zero_mismatches": 0
+    },
+    "actor1.W": {
+      "entries": 16384,
+      "changed": 1255,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 19
+    },
+    "actor1.b": {
+      "entries": 128,
+      "changed": 4,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "signed_zero_mismatches": 0
+    },
+    "actor2.W": {
+      "entries": 16384,
+      "changed": 760,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 26
+    },
+    "actor2.b": {
+      "entries": 128,
+      "changed": 2,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "signed_zero_mismatches": 0
+    },
+    "actor3.W": {
+      "entries": 16384,
+      "changed": 507,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 12
+    },
+    "actor3.b": {
+      "entries": 128,
+      "changed": 2,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "signed_zero_mismatches": 0
+    },
+    "actor4.W": {
+      "entries": 16384,
+      "changed": 506,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 13
+    },
+    "actor4.b": {
+      "entries": 128,
+      "changed": 2,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "signed_zero_mismatches": 0
+    },
+    "actor_head.W": {
+      "entries": 2048,
+      "changed": 6,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": false,
+      "signed_zero_mismatches": 1
+    },
+    "actor_head.b": {
+      "entries": 16,
+      "changed": 3,
+      "max_error_vs_published": 0.0,
+      "array_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "signed_zero_mismatches": 0
+    }
+  },
+  "authors_reported_test_success": {
+    "value": 1.0,
+    "episodes": 1024,
+    "independently_rerun_here": false
+  },
+  "sha256": {
+    "prompt.txt": "2ed66051f4fa554d43d0163eb48e4256dc80aef78d875a218826beefeb7d0559",
+    "answer.md": "dc295adb701bb943a6a324fd7fd4aeb97bb69a2d8fb73b9472e3a9371275f959",
+    "edited_actor.npz": "610d62dbacdb16389f698cdf7d3bf39b185e410b8c6e03a1ac4833768066060a",
+    "ppo_final_seed0.npz": "b0cdbccd5b4751d5a6dc4cb0deb18a036e6d08d71ad34802cea44dd26c6f4d11",
+    "authors_oneshot_result.json": "d9e57db254079b776ee574ba94bfc061ca1e4ce199fad316dea6f8faa2049330"
+  }
+}

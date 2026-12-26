@@ -1,0 +1,82 @@
+{
+  "schema": "ACT2_B_ONLY_INDEPENDENT_ARITHMETIC_AUDIT_V1",
+  "PASS": true,
+  "source_sha256": "79d9b124592249e33e8429d93ccacfcc231015f1108f4a702242930a8039c885",
+  "audited_result_sha256": "ca5d63cf318afa7ec810295b6498ed4e679b17d17f48e1db5a134167929b99fd",
+  "input_identities": {
+    "B": {
+      "bytes": 8,
+      "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f"
+    },
+    "T": {
+      "bytes": 288,
+      "sha256": "6792ad388d7fc9e3adcdee5405e700d62cb88904e7635b1feb39921d71a9410e"
+    },
+    "BASE": {
+      "bytes": 576,
+      "sha256": "d2ba540ca891eb91093abefd035b93fafe5cd984177369049f814dd07098cdf6"
+    },
+    "LOGITS": {
+      "bytes": 576,
+      "sha256": "d3d4d0633e1d11d736f3936025e88ee373d414e9d809c1016129dc44c4814195"
+    },
+    "B_PRODUCT": {
+      "bytes": 576,
+      "sha256": "6287730c9d9768a7eca6c10024d67ddf5a4ad97479bf02bd33badad1e8f91898"
+    },
+    "labels": {
+      "bytes": 20574,
+      "sha256": "ae55ea11f9ecd10e7def2a485a99958c89f11623bd69ae1bc7a11926ca02f8ec"
+    },
+    "numeric_profile": {
+      "bytes": 13439,
+      "sha256": "151140588ae83ea55d81439dc3a8be8bbb893d27841e79462adc051039737952"
+    },
+    "semantic_protocol": {
+      "bytes": 21870,
+      "sha256": "131262915b77f52017407dd00a87448787469cf830b09756c7d61888cfe2f98a"
+    },
+    "kernel_source": {
+      "bytes": 20843,
+      "sha256": "8c56bd7a204a5f15e639e95d6363979ca7ed41f0cdcb7034ef622de5ff7a744c"
+    },
+    "RN_reference": {
+      "bytes": 4990,
+      "sha256": "d5b32690077c7df4d75781dbd2e10fb667a5c6cf5a99d3021291679e6309fd95"
+    },
+    "semantic_head_source": {
+      "bytes": 21070,
+      "sha256": "1db7e90aea88e017e53724a28b84c0046bb508f2108cf85c26711924761d61a9"
+    },
+    "capture_binding": {
+      "bytes": 9088,
+      "sha256": "58d44acc6448fe86da0987ef4ec8b3b18d5eda55449fefb0b88165bbdc9b308e"
+    },
+    "capture_result": {
+      "bytes": 21309,
+      "sha256": "22d3b7814dd903c349b326abc3cd2652f3708add925db98bec35c1e7b45eb839"
+    },
+    "baseline_result": {
+      "bytes": 159131,
+      "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+    }
+  },
+  "method": "host RN32 after exact binary64 product/sum, each checked with Fraction; candidate implementation not imported",
+  "baseline_products_and_logits_checked": 144,
+  "independent_price_intervals_checked": 64,
+  "coordinate_word_counts": [
+    20,
+    20
+  ],
+  "feasible_pairs_exhaustively_checked": 400,
+  "fixed_cache_argmax_checks": 16000,
+  "all_feasible_actions_class0": true,
+  "exact_minimum_margin": "10329225/4096",
+  "act_rows_with_constant_output_words": 38,
+  "rounded_arithmetic_steps": 6560,
+  "new_HIA_calls": 0,
+  "new_full_model_forwards": 0,
+  "new_fit_or_quality_runs": 0,
+  "CPU_seconds": 0.204335435,
+  "scope": "Existing T/BASE and PRICE32 ACT2 byte guard. No new market, NDU or price-forecast evidence."
+}

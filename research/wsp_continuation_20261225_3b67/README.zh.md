@@ -2,7 +2,15 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
-当前结果见完整报告第15节：真实ACT2固定缓存888项Core/native观察与独立记录复核通过，原stage仍被质量门拒绝；原NDU敏感性和配对统计合成组件已完成。共同控制近零上界保持，正式Runtime质量入口、真实新样本与Pocket4本地行情端点继续推进。下表保留各阶段来源与范围。
+最新结果见完整报告第18节：实际 TRAIN Gram 的 HIA fixed-λ LDL159 已返回并通过独立精确数值核验；E6 全4,332参数重建、导数与尺度方向验证通过；官方 WeightCode SCAN 和 WeightLoop 合成入口已实际复现。它们分别支持数值执行、模型重建和指定方法复现，尚未取得符合原联合预算的 Hepta 端到端质量提升。原 LS159 Direct/Adam 负面测试、所有首败与回滚保持完整。下表保留历史各阶段范围，最新实际状态以第18节及独立结果文件为准。
+
+| 最新交付 | 实际结果 | 下一项约束 |
+| --- | --- | --- |
+| [原生真实 TRAIN 求解](native_lsq159_train_fixed_lambda_recovery_v2/RESULTS.zh.md) | 一次 owned fixed-λ solve；实际159参数球预算通过；已编译二次型 gap ≤1.894×10⁻¹⁵ | λ 搜索仍来自宿主；无质量采用 |
+| [E6 全 core 重建](e6_core_gauge_bridge_v2/RESULTS.zh.md) | 554 状态原输出词相同，Torch 行动相同；24项导数检查通过 | 尚无新完整 BP 拟合或 NDU 增益 |
+| [官方 WSP 复现](official_wsp_reproductions_v1/README.zh.md) | SCAN 257参数修改，目标2563/2568；WeightLoop固定反馈输出层改进 | 公开已选择程序/合成例子，不替代Hepta质量门 |
+| [NDU 同层动作计划](e6_saved_train_antichain_v1/RESULTS.zh.md) | 128 TRAIN、7个单tick抽象计划相对E6的mean/tail/calls均不退化 | 共享权重可实现性待核；tick6终端切换超出147Q-only域 |
+| [Pocket4 最新状态](pocket4_status/fresh_read_v4/REPORT.zh.md) | 纽约23:28–23:29仍0训练、0预测worker、本段0QUOTE | 最新内嵌候选训练时间为11月4日；今日状态刷新不等于新训练 |
 
 | 目录 | 本轮结果 | 适用范围 |
 | --- | --- | --- |
@@ -49,7 +57,7 @@
 | `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
 | `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
 | `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第15节 | 当前实现、合成资格与实际收益分别由证据支持 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第17节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
@@ -89,3 +97,25 @@
 - [旧177输入搜寻结论](old177_recovery/STATUS.zh.md)：真实归档已定位，但checkpoint不同，不能替代缺失的旧D/A精确输入。
 
 历史设计和旧上界保留原字节。当前状态优先采用本更新及各新结果，不把旧文档中的“尚未执行/尚未闭合”误读为本次最终数学状态。新LS159同条件实验和controller自动回滚集成仍在推进，未将准备源码算作实测收益。
+
+
+## 信号、遗憾和原生事务后续增量
+
+新增[当前事件信号精确边界](current_episode_signal/RESULTS.zh.md)、[159参数拟合到策略遗憾的证明](lsq159_regret/REGRET_PROOF.zh.md)、[已完成480例RN64原语资格](rn64_primitives/README.md)、[完整参数修改与补偿回滚结果](formal_transaction/PUBLIC_RESULT.json)，以及[新直接求解/Adam对照的组件资格](lsq159_preparation/ANALYTIC_QUALIFICATION_RESULT.json)。完整报告保留所有此前内容并新增本次实际计数、首败与适用范围。
+
+RN64为960 Core+960 native观察；完整新事务q2为146 owned/4 Core/150 native，含首败累计147 owned/8 Core/155 native。组件资格不等于真实新世界对照结果；后续TRAIN/selection/TEST另记。公开路径投影说明和逐文件字节身份见PROGRESS_PUBLIC_PROJECTIONS.json与PROGRESS_PUBLICATION_MANIFEST.json。
+
+
+## 真实LS159结果与原生数值链的新交付
+
+| 材料 | 已完成的工作 | 范围 |
+| --- | --- | --- |
+| [新匹配研究](new_lsq159_matched_study/README.zh.md) | TRAIN128、SELECTION64、TEST1024对；Direct近最优、30联合门/6primary失败 | 同159二次型对照；不是完整encoder BP或实盘收益 |
+| [除法资格](rn64_division/README.zh.md) | 224独立参考、448 Core、448 native | 有限binary64除法菜单 |
+| [LDL源与编译](native_lsq159_compile_v1/PUBLIC_RESULT.json) | 三块53维HIA源、63,728B直接机器码 | 编译完成，尚未执行完整数值核 |
+| [数值回执](lsq159_numeric_receipt_v1/RESULTS.zh.md) | 14方法/17合成review通过 | decision=null，无质量/采用权限 |
+| [原E6语义与动作边界](e6_zero_preserving_design_v1/PROOF_AND_DESIGN.zh.md) | 零编辑、147边界、向量优势、反链干预与首次分歧证明 | 数学/源码准备，非新模型效果 |
+| [策略混合几何](ndu_policy_mixture_geometry/GEOMETRY.zh.md) | 根随机化上界与有限支持LP等价；当前经验混合调用门排除 | 不重新拟合或使用曝光TEST选择 |
+| [Pocket4现场刷新](pocket4_status/REFRESH_20261225_2131_NY.json) | 三个原版本文件只读，0 RUNNING、0有效quote | 非原子快照；不修改服务/交易 |
+
+源码、历史准备状态和实际完成结果分别保留。外部原147参数比较的新失败及完整研究暂存回滚，在总报告第17.4节注明独立提交来源。

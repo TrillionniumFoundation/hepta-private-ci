@@ -1,0 +1,81 @@
+{
+  "schema": "hepta-head147-existing-train-alias-audit-v1",
+  "world": {
+    "bytes": 250305,
+    "sha256": "47da84d74aa9297f910170787ccc6254ed4f90d53db8cd4612677cafdd9f2bd6"
+  },
+  "physical_states": 711,
+  "augmented_states": 780,
+  "equal_F64_hidden49_and_mask_groups": 436,
+  "alias_groups": 263,
+  "alias_groups_spanning_multiple_physical_states": 249,
+  "rows": [
+    {
+      "price": "0",
+      "alias_groups_with_unequal_target_vectors": 114,
+      "alias_groups_with_different_first_argmax": 0,
+      "strict_incompatible_optimal_action_groups": 0,
+      "conflicts": []
+    },
+    {
+      "price": "1/64",
+      "alias_groups_with_unequal_target_vectors": 114,
+      "alias_groups_with_different_first_argmax": 0,
+      "strict_incompatible_optimal_action_groups": 0,
+      "conflicts": []
+    },
+    {
+      "price": "1/16",
+      "alias_groups_with_unequal_target_vectors": 114,
+      "alias_groups_with_different_first_argmax": 0,
+      "strict_incompatible_optimal_action_groups": 0,
+      "conflicts": []
+    },
+    {
+      "price": "1/4",
+      "alias_groups_with_unequal_target_vectors": 114,
+      "alias_groups_with_different_first_argmax": 1,
+      "strict_incompatible_optimal_action_groups": 1,
+      "conflicts": [
+        {
+          "nodes": [
+            219,
+            227
+          ],
+          "physical_states": [
+            210,
+            218
+          ],
+          "fees": [
+            "3445253714938429/9007199254740992",
+            "5/16"
+          ],
+          "optimal_action_sets": [
+            [
+              1
+            ],
+            [
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "terminal_teacher.py": {
+      "bytes": 2181,
+      "sha256": "6204a70fd44c4583860be090ba64add7a25dd40640a2c9c8a72d509286d7c8f6"
+    },
+    "source/risk_graph.py": {
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    }
+  },
+  "new_worlds": 0,
+  "Actor_calls": 0,
+  "fit_calls": 0,
+  "test_records_read": false,
+  "quality_gain_claimed": false,
+  "CPU_seconds": 0.30053351899999997
+}
