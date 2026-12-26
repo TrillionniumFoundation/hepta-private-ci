@@ -19,9 +19,10 @@ storage format, cryptographic parameter, or application startup deadline is
 changed by this local adaptation. All other published Rust implementation
 files are kept, subject only to the repository formatter.
 
-The upstream 0.20.1 rusqlite requirement already uses 0.41.1, compatible with
-the workspace's existing SQLite link dependency; no manifest compatibility
-patch is required for the new crate.
+Both Cargo.toml and Cargo.toml.orig retain the original integration's exact
+rusqlite requirement of =0.41.1. The current workspace lock already resolves
+rusqlite 0.41.1; restoring this constraint does not re-resolve or change the
+lockfile. The four runtime adaptation files described above remain unchanged.
 
 Runtime, migration, Cargo/Bazel lock, lint and dependency-audit results are
 recorded separately. This source record alone does not claim a passing test.

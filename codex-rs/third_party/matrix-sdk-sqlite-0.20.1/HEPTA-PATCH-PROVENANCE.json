@@ -14,5 +14,13 @@
     "src/lib.rs",
     "src/error.rs"
   ],
-  "validation": "Runtime, migration, Cargo/Bazel lock, lint and dependency-audit evidence are recorded separately; this provenance record alone does not qualify runtime behavior."
+  "validation": "Runtime, migration, Cargo/Bazel lock, lint and dependency-audit evidence are recorded separately; this provenance record alone does not qualify runtime behavior.",
+  "manifest_constraints": {
+    "Cargo.toml": {
+      "dependencies.rusqlite.version": "=0.41.1"
+    },
+    "Cargo.toml.orig": {
+      "dependencies.rusqlite.version": "=0.41.1"
+    }
+  }
 }
