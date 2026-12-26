@@ -1,0 +1,105 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_recourse
+fn order(node:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  k0:u8 = const 0
+  k1:u8 = const 1
+  k2:u8 = const 2
+  k3:u8 = const 3
+  k4:u8 = const 4
+  k5:u8 = const 5
+  k6:u8 = const 6
+  k7:u8 = const 7
+  k8:u8 = const 8
+  k9:u8 = const 9
+  k10:u8 = const 10
+  k69:u8 = const 69
+  k100:u8 = const 100
+  k101:u8 = const 101
+  k102:u8 = const 102
+  k255:u8 = const 255
+  ok0_0:bool = compare.eq(item,k0)
+  v0_0:u8 = select(ok0_0,k100,k255)
+  same0:bool = compare.eq(node,k0)
+  answer0:u8 = select(same0,v0_0,k255)
+  ok1_0:bool = compare.eq(item,k0)
+  v1_0:u8 = select(ok1_0,k101,k255)
+  same1:bool = compare.eq(node,k1)
+  answer1:u8 = select(same1,v1_0,answer0)
+  ok2_0:bool = compare.eq(item,k0)
+  v2_0:u8 = select(ok2_0,k100,k255)
+  same2:bool = compare.eq(node,k2)
+  answer2:u8 = select(same2,v2_0,answer1)
+  ok3_0:bool = compare.eq(item,k0)
+  v3_0:u8 = select(ok3_0,k101,k255)
+  same3:bool = compare.eq(node,k3)
+  answer3:u8 = select(same3,v3_0,answer2)
+  ok4_0:bool = compare.eq(item,k0)
+  v4_0:u8 = select(ok4_0,k5,k255)
+  same4:bool = compare.eq(node,k4)
+  answer4:u8 = select(same4,v4_0,answer3)
+  ok5_0:bool = compare.eq(item,k0)
+  v5_0:u8 = select(ok5_0,k102,k255)
+  same5:bool = compare.eq(node,k5)
+  answer5:u8 = select(same5,v5_0,answer4)
+  ok6_0:bool = compare.eq(item,k0)
+  v6_0:u8 = select(ok6_0,k10,k255)
+  same6:bool = compare.eq(node,k6)
+  answer6:u8 = select(same6,v6_0,answer5)
+  ok7_0:bool = compare.eq(item,k0)
+  v7_0:u8 = select(ok7_0,k5,k255)
+  same7:bool = compare.eq(node,k7)
+  answer7:u8 = select(same7,v7_0,answer6)
+  ok8_0:bool = compare.eq(item,k0)
+  v8_0:u8 = select(ok8_0,k5,k255)
+  same8:bool = compare.eq(node,k8)
+  answer8:u8 = select(same8,v8_0,answer7)
+  ok9_0:bool = compare.eq(item,k0)
+  v9_0:u8 = select(ok9_0,k10,k255)
+  same9:bool = compare.eq(node,k9)
+  answer9:u8 = select(same9,v9_0,answer8)
+  ok10_0:bool = compare.eq(item,k0)
+  v10_0:u8 = select(ok10_0,k69,k255)
+  same10:bool = compare.eq(node,k10)
+  answer10:u8 = select(same10,v10_0,answer9)
+  ret(answer10)
+end
+fn advance(node:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  k0:u8 = const 0
+  k1:u8 = const 1
+  k2:u8 = const 2
+  k3:u8 = const 3
+  k4:u8 = const 4
+  k5:u8 = const 5
+  k6:u8 = const 6
+  k7:u8 = const 7
+  k8:u8 = const 8
+  k9:u8 = const 9
+  k10:u8 = const 10
+  k255:u8 = const 255
+  ok0_1:bool = compare.eq(item,k1)
+  v0_1:u8 = select(ok0_1,k4,k255)
+  same0:bool = compare.eq(node,k0)
+  answer0:u8 = select(same0,v0_1,k255)
+  ok1_2:bool = compare.eq(item,k2)
+  v1_2:u8 = select(ok1_2,k5,k255)
+  ok1_3:bool = compare.eq(item,k3)
+  v1_3:u8 = select(ok1_3,k6,v1_2)
+  same1:bool = compare.eq(node,k1)
+  answer1:u8 = select(same1,v1_3,answer0)
+  ok2_1:bool = compare.eq(item,k1)
+  v2_1:u8 = select(ok2_1,k7,k255)
+  same2:bool = compare.eq(node,k2)
+  answer2:u8 = select(same2,v2_1,answer1)
+  ok3_2:bool = compare.eq(item,k2)
+  v3_2:u8 = select(ok3_2,k8,k255)
+  ok3_3:bool = compare.eq(item,k3)
+  v3_3:u8 = select(ok3_3,k9,v3_2)
+  same3:bool = compare.eq(node,k3)
+  answer3:u8 = select(same3,v3_3,answer2)
+  ok5_1:bool = compare.eq(item,k1)
+  v5_1:u8 = select(ok5_1,k10,k255)
+  same5:bool = compare.eq(node,k5)
+  answer5:u8 = select(same5,v5_1,answer3)
+  ret(answer5)
+end
