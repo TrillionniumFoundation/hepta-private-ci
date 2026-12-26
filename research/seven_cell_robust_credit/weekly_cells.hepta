@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v8 weekly
+exports(weekly_key)
+fn weekly_key(s:u64,r:u64,b:u64,j:u64) -> (u64) effects(trap) entry(entry)
+block entry(s:u64,r:u64,b:u64,j:u64)
+  cap:u64 = const() {"value":1000000}
+  one:u64 = const() {"value":1}
+  last:u64 = const() {"value":27}
+  ok1:bool = compare.le(s,cap)
+  ok2:bool = compare.le(r,cap)
+  ok3:bool = compare.le(b,one)
+  ok4:bool = compare.le(j,last)
+  o12:bool = bool.and(ok1,ok2)
+  o34:bool = bool.and(ok3,ok4)
+  valid:bool = bool.and(o12,o34)
+  branch valid compute(s,r,b,j,cap) invalid()
+block compute(score:u64,radius:u64,old:u64,column:u64,offset:u64)
+  shift:u64 = int.add.checked(score,offset)
+  lower:u64 = int.sub.checked(shift,radius)
+  upper:u64 = int.add.checked(shift,radius)
+  zero:u64 = const() {"value":0}
+  keep:bool = compare.gt(old,zero)
+  adjusted:u64 = select(keep,upper,lower)
+  twice:u64 = int.add.checked(adjusted,adjusted)
+  loyal:u64 = int.add.checked(twice,old)
+  base:u64 = const() {"value":32}
+  high:u64 = int.mul.checked(loyal,base)
+  value:u64 = int.add.checked(high,column)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
