@@ -1,0 +1,29 @@
+--- a/exact_portfolio.py
++++ b/exact_portfolio.py
+@@ -84,11 +84,15 @@
+ def verify(routes, ceiling, result):
+     """Primal/dual equalities without repeating the optimization."""
+     admit(routes,ceiling)
++    if type(result) is not dict:
++        raise ValueError("Explicit result mapping required")
+     if result.get("feasible") is False:
+         minimum=min(r.external_moment for r in routes)
+         if minimum<=ceiling or result["minimum_external_moment"]!=minimum or result["ceiling"]!=ceiling:
+             raise ValueError("False finite-menu infeasibility statement")
+         return True
++    if result.get("feasible") is not True:
++        raise ValueError("Feasible certificate requires explicit True status")
+     w=result["weights"]
+     if (type(w) is not tuple or len(w)!=len(routes)
+             or any(type(x) is not F or x<0 for x in w) or sum(w,F())!=1):
+--- a/THEORY_ZH.md
++++ b/THEORY_ZH.md
+@@ -2,6 +2,8 @@
+ 
+ 状态：新推导与纯精确算术候选，尚未执行新反事实求解或优化。它用于解释完整885训练已经保存的结果，并为自然400接口提供一个可检验的控制层。网络权重、真实样本外效果、固定菜单之外的策略仍是另外的问题。
+ 
++本文所有 CE 与指数矩公式均假设 eta>0；η固定，不在本片训练。
++
+ ## 1. 需要分开的三个优化对象
+ 
+ 固定 encoder、Hepta 状态动力学、四模态输出头、内部 innovation 核及 C0 偏好系数函数后，仍可优化执行策略。再固定一个由这些策略构成的完整菜单，才得到菜单之间的初始随机选择问题。联合修改所有神经网络参数是第三个问题。
