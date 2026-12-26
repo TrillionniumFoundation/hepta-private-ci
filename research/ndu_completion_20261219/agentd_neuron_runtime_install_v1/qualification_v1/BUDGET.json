@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.agentd-neuron.qualification-budget.v1",
+  "source_only": true,
+  "limits": {
+    "H_seconds": 1800,
+    "work_seconds": 1680,
+    "final_seconds": 1760,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "compile_seconds": 1500,
+    "list_seconds": 10,
+    "test_seconds_each": 30,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "owner_commands": 10,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "python_write_bytes": 1073741824,
+    "controlled_metadata_bytes": 33554432,
+    "new_owned_disk_bytes": 12884901888,
+    "free_reserve_bytes": 2147483648,
+    "artifact_bytes": 536870912,
+    "evidence_files": 64,
+    "evidence_bytes": 100663296,
+    "source_copy_files": 10492,
+    "source_copy_bytes": 110705193,
+    "cache_copy_files": 2268,
+    "cache_copy_bytes": 343508292
+  },
+  "execution": {
+    "Cargo_commands": 1,
+    "list_commands": 1,
+    "exact_test_commands": 8,
+    "total_Owner_commands": 10,
+    "old_cases_executed": 0,
+    "CLI_commands": 0,
+    "training_steps": 0,
+    "model_downloads": 0,
+    "fixed_test_matrix_success_calls_expected": 4,
+    "fixed_test_matrix_scalar_products_each": 10
+  },
+  "input_output": {
+    "native_source_files": 10,
+    "native_source_bytes": 2669263,
+    "approved_AUTH_additional": true,
+    "external_fixed_files": 11,
+    "external_fixed_bytes": 2363433,
+    "old_source_tree": {
+      "files": 10494,
+      "bytes": 110737433
+    },
+    "published_new_tree": {
+      "files": 10492,
+      "bytes": 110705193,
+      "Git_blob_checked": true
+    },
+    "private_cache": {
+      "files": 2268,
+      "bytes": 343508292,
+      "links_created_by_preparer": 0
+    },
+    "installer_file_writes": 12760,
+    "source_symlinks": 1,
+    "source_symlink_target": "COPYING",
+    "copy_payload_bytes": 454213485,
+    "source_root_byte_install_only": true
+  },
+  "ordinary_read_bound": {
+    "source_passes": {
+      "old_tree_full": 2,
+      "copy_common": 1,
+      "new_tree_full": 2,
+      "upper_bytes_including_fixed_link_text": 553433057
+    },
+    "cache_passes": {
+      "old_before": 1,
+      "copy": 1,
+      "new_before": 1,
+      "old_after": 1,
+      "new_after": 1,
+      "possible_alias_reads": 30,
+      "ten_alias_bytes": 77310790,
+      "upper_bytes": 1949473830
+    },
+    "compiler": {
+      "profile_objects_per_snapshot_cap": 2147483648,
+      "fixed_and_manifest_bytes_per_snapshot": 89083605,
+      "plan_bytes_per_snapshot": 13780,
+      "snapshots": 2,
+      "upper_bytes": 4473162066
+    },
+    "artifact": {
+      "passes": 2,
+      "single_cap": 536870912,
+      "upper_bytes": 1073741824
+    },
+    "owner": {
+      "stdout_return_reservations": 26214400,
+      "full_stdout_stderr_readback": 52428800,
+      "output_manifest_stream_rehash": 52428800,
+      "upper_bytes": 131072000
+    },
+    "all_source_bootstrap_and_fixed_input_before_after_allowance": 33554432,
+    "retained_metadata_and_result_manifest_readback_allowance": 100663296,
+    "license_target_and_relative_link_allowance": 1048576,
+    "conservative_success_path_upper": 8316149081,
+    "gate_total": 8589934592,
+    "actual_succeeds_not_promised": true,
+    "scope": "Ordinary content reads through original byte_inputs, plus explicitly reserved bootstrap and Owner-returned stdout. Per-read remaining gates are retained. Metadata stat/readlink/directory traversal and interpreter imports are separately bounded by fixed input/sample counts; these are not represented as payload read_bytes."
+  },
+  "read_call_bound": {
+    "original_global_cap": 200000,
+    "source_read_file_invocations_upper": 52453,
+    "source_chunk_and_EOF_calls_upper": 105434,
+    "cache_read_file_invocations_upper": 11370,
+    "cache_chunk_and_EOF_calls_upper": 24600,
+    "compiler_chunk_and_EOF_calls_upper": 4706,
+    "bootstrap_cap": 32,
+    "remaining_metadata_stream_artifact_allowance": 20000,
+    "conservative_upper": 154772
+  },
+  "writes": {
+    "original_python_gate": 1073741824,
+    "reserved_Owner_stream_bytes": 52428800,
+    "python_gate_after_stream_reservation": 1021313024,
+    "original_Owner_metadata_reservation": 11141120,
+    "controlled_metadata_cap": 33554432,
+    "maximum_single_controlled_JSON": 12582912,
+    "new_evidence_files_cap": 64,
+    "new_evidence_bytes_cap": 100663296,
+    "new_source_and_private_cache_payload": 454213485,
+    "old_tree_cache_target_writes_requested": 0,
+    "other_Cargo_target_writes": "Separate sampled 12 GiB new-root disk gate and H resource limits; not charged as Python copy bytes."
+  },
+  "disk": {
+    "new_output_root_only": true,
+    "active_cap": 12884901888,
+    "complete_samples_cap": 256,
+    "per_sample_directories": 30000,
+    "per_sample_file_entries": 100000,
+    "original_completion_spaced_interval_ns": 10000000000,
+    "free_reserve": 2147483648,
+    "free_sample_interval_ns": 1000000000,
+    "free_sample_cap": 4096,
+    "initial_required_free": "12 GiB minus latest complete observed new-root bytes, plus 2 GiB.",
+    "OS_hard_disk_limit_claim": false,
+    "previous_roots_deleted_or_rewritten": false
+  },
+  "finite_time": {
+    "H": 1800,
+    "work": 1680,
+    "final": 1760,
+    "compile": 1500,
+    "list": 10,
+    "each_test": 30,
+    "global_deadline_precedes_sum_of_per_command_allowances": true,
+    "cold_compile_wall_and_peak": null,
+    "baseline": "Original full workspace/compiler/default features/ci-test/-j1. No new warm-target reuse, no fabricated runtime estimate."
+  },
+  "failure": {
+    "first_error_and_cleanup_separate": true,
+    "all_Cargo_streams_receipts_prefix_retained": true,
+    "partial_writes_not_removed": true,
+    "completed_cases_not_replayed": true,
+    "output_root_create_only": true,
+    "no_retry_resume_or_auto_second_Cargo": true,
+    "late_output_failure_H1": true
+  }
+}

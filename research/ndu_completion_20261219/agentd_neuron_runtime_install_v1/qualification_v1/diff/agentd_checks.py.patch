@@ -1,0 +1,49 @@
+diff --git a/agentd_checks.py b/agentd_checks.py
+index 22927fe55caa56879e7c6d46f45b7271e323d492..2bde3f036b5b6c84637804b2d0998ce1ee10d340 100644
+--- a/agentd_checks.py
++++ b/agentd_checks.py
+@@ -1,4 +1,4 @@
++"""Original command Owner, one real Agentd lib artifact, inventory and eight exact cases."""
+-"""Original Owner: one real PEN integration build, exact inventory and three isolated test runs."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -10,31 +10,134 @@
+ import worker_checks as checks
+ 
+ NAMES = (
++    "neuron_runtime::task::tests::neuron_owner_config_default_disabled_and_explicit_identity_is_exact",
++    "neuron_runtime::task::tests::neuron_owner_config_rejects_duplicate_and_out_of_range_queue",
++    "neuron_runtime::task::tests::neuron_owner_installed_tick_crosses_final_use_control_runtime_and_witness",
++    "neuron_runtime::task::tests::neuron_owner_readiness_shape_and_fleet_drain_reject_before_model",
++    "neuron_runtime::task::tests::neuron_owner_invalid_final_use_reaches_original_rejection_without_a_tick",
++    "neuron_runtime::task::tests::neuron_owner_pending_witness_reconciles_exact_input_without_second_dispatch",
++    "neuron_runtime::task::tests::neuron_owner_post_execution_drain_keeps_the_completed_fact_and_blocks_next",
++    "neuron_runtime::task::tests::neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins",
+-    "real_eight_rows_preserve_native_words_and_complete_state",
+-    "invalid_input_preserves_original_error_and_zero_model_work",
+-    "failed_decoder_keeps_completed_cells_and_attempted_logits",
+ )
+-TRACE_RECORDS = []
+ OBSERVED = {"compile": "not_run", "listing": "not_run", "artifact": None,
+     "actual_list_names": [], "cases": [{"name": n, "status": "not_run",
+     "passed": False, "first_error": None} for n in NAMES]}
++GIB = 1024 ** 3
++FREE_RESERVE, FREE_INTERVAL_NS, FREE_SAMPLE_CAP = 2 * GIB, 1000000000, 4096
+ 
+ 
+ class Meter:
++    aggregate_limit = 12 * GIB
+-    aggregate_limit = 2 * 1024 ** 3
+     last_completed_ns = None
+     last_completed_source = None
+ 
+     def __init__(self, output):
+         self.assets = Path(output)
++        self.samples, self.licenses = [], {}
++        self.free_attempted = self.free_accepted = self.free_statvfs_calls = 0
++        self.free_statvfs_returns = self.free_lstat_calls = 0
++        self.free_last = self.free_root_identity = self.free_first_error = None
++        self.free_completed_ns = self.free_minimum_bytes = self.free_max_gap_ns = None
++        self.free_wall_ns = 0
++        self.headroom = None
