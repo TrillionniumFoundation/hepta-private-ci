@@ -1,0 +1,211 @@
+{
+  "adjoints": {
+    "adjoint_tapes": 20,
+    "adjoint_words": 324960,
+    "gradient_endpoints": 240,
+    "saved_adjoint_pair_residuals": 324096
+  },
+  "archive_entries_verified": 723,
+  "archive_payloads_verified": 722,
+  "comparisons": {
+    "FD_comparisons": 24,
+    "gradient_coordinates": 48,
+    "maxima": {
+      "FD_error": 8.881875825095253e-10,
+      "continuous_gradient_absolute_error": 0.0016743479848882747,
+      "continuous_value_absolute_error": 0.0007479585458458615,
+      "finite_value_error": 7.399636459126668e-14,
+      "tangent_adjoint_error": 6.38378239159465e-16,
+      "tangent_finite_error": 8.881784197001252e-15
+    },
+    "negative_controls": [
+      {
+        "designated_exposed": true,
+        "kind": "ndu",
+        "omission": "encoder",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "external",
+        "omission": "encoder",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "ndu",
+        "omission": "drift",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "external",
+        "omission": "drift",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "ndu",
+        "omission": "sigma",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "external",
+        "omission": "sigma",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "ndu",
+        "omission": "reward",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "external",
+        "omission": "reward",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "ndu",
+        "omission": "head",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "external",
+        "omission": "head",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "ndu",
+        "omission": "policy",
+        "witnesses": 12
+      },
+      {
+        "designated_exposed": true,
+        "kind": "external",
+        "omission": "policy",
+        "witnesses": 12
+      }
+    ],
+    "omission_witnesses": 144
+  },
+  "environment": {
+    "address_space": [
+      805306368,
+      805306368
+    ],
+    "cpu": [
+      30,
+      35
+    ],
+    "executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "file_size": [
+      8388608,
+      8388608
+    ],
+    "new_finite_differences": 0,
+    "new_forward_calls": 0,
+    "new_reference_calls": 0,
+    "new_reverse_calls": 0,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "reader_commit": "19508fdb9f4d4688fa5b235e942fb2d213d25bb1",
+    "reader_manifest_sha256": "0f0b24f0dbf33cc87056bf06eac03fa6b793e37481b65c18bf1b6340827f0380",
+    "upstream_scientific_imports": 0
+  },
+  "forwards": {
+    "du_words": 1800000,
+    "forward_tapes": 56,
+    "gradient_endpoints": 96,
+    "saved_forward_pair_residuals": 397824,
+    "saved_tangent_pair_residuals": 1797120,
+    "tangent_tapes": 8,
+    "u_words": 399840
+  },
+  "guards": {
+    "NDU": -0.2171787159985361,
+    "credit_gap": 0.004778062638965297,
+    "external_CE": -0.22184862827799706,
+    "external_constraint_diagnostic": {
+      "actual_continuous_reference": 1.2483823937685574,
+      "feasible": false,
+      "optimization_performed": false,
+      "threshold": 1.0
+    },
+    "pure_virtual_accepted_bytes": 10,
+    "pure_virtual_write_attempts": 7,
+    "pure_write_cases": 3,
+    "refusals": 18
+  },
+  "journal": {
+    "events": {
+      "adjoint_entered": 20,
+      "adjoint_return_retained": 20,
+      "created": 1,
+      "forward_entered": 56,
+      "forward_prefix": 182,
+      "forward_return_retained": 56,
+      "reference_entered": 11,
+      "reference_return_retained": 11
+    },
+    "journal_rows": 357,
+    "work": {
+      "completed": {
+        "adjoint_calls": 20,
+        "adjoint_cells": 324096,
+        "coefficient_evaluations": 56,
+        "forward_calls": 56,
+        "math_calls": 40096,
+        "readout_points": 2016,
+        "reference_calls": 11,
+        "stencil_cells": 397824,
+        "tangent_calls": 8,
+        "tangent_cells": 1797120,
+        "terminal_points": 2016
+      },
+      "counts": {
+        "adjoint_calls": 20,
+        "adjoint_cells": 324096,
+        "coefficient_evaluations": 56,
+        "forward_calls": 56,
+        "math_calls": 40096,
+        "readout_points": 2016,
+        "reference_calls": 11,
+        "stencil_cells": 397824,
+        "tangent_calls": 8,
+        "tangent_cells": 1797120,
+        "terminal_points": 2016
+      },
+      "last_attempt": {
+        "function": "exp",
+        "input": 0.002873495458849242,
+        "kind": "math"
+      },
+      "math_counts": {
+        "complex_integer_power": 160,
+        "cos": 13303,
+        "exp": 443,
+        "fsum": 14434,
+        "log": 67,
+        "sin": 11287,
+        "tanh": 402
+      }
+    }
+  },
+  "original_scientific_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+  "original_source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+  "reader_wall_seconds": 2.4472343020606786,
+  "references": {
+    "references": 11,
+    "retained_complex_derivative_terms": 714,
+    "retained_complex_terms": 119
+  },
+  "scope": "Saved adjacent-row residuals/reductions, all original bytes and unchanged gates. No scientific solver import/replay, new trajectory, reference solve, FD or training. This is same-environment numerical readback, not a rigorous real/IEEE error bound.",
+  "status": "passed"
+}
