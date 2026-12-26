@@ -9,17 +9,19 @@ enum Entry {
     Consumer,
     ConsumerWitness,
     Effect,
+    EffectWitness,
     AsyncEffect,
     Dispatch,
     DispatchWitness,
 }
 
-const ENTRIES: [Entry; 8] = [
+const ENTRIES: [Entry; 9] = [
     Entry::Token,
     Entry::Owner,
     Entry::Consumer,
     Entry::ConsumerWitness,
     Entry::Effect,
+    Entry::EffectWitness,
     Entry::AsyncEffect,
     Entry::Dispatch,
     Entry::DispatchWitness,
@@ -42,6 +44,10 @@ fn enter(
             deliver_final_use_with_witness(authority, token, binding, || *called = true).map(|_| ())
         }
         Entry::Effect => authority.with_verified_effect(token, binding, || *called = true),
+        Entry::EffectWitness => {
+            crate::effect_final_use_with_witness(authority, token, binding, |_| *called = true)
+                .map(|_| ())
+        }
         Entry::AsyncEffect => {
             let mut effect = Box::pin(authority.with_verified_use_async(token, binding, || {
                 *called = true;

@@ -302,3 +302,63 @@ fn complete_receipt_binds_existing_ordinary_settlement_and_survives_reopen() {
         RequestState::Completed
     );
 }
+
+#[test]
+fn profile_frame_budgets_count_crlf_bytes_before_normalization() {
+    for (label, maximum, dispatch_profile) in [
+        ("canonical-crlf", 64 * 1024, false),
+        ("dispatch-crlf", 32 * 1024, true),
+    ] {
+        let fixture = Fixture::new();
+        let req = request(label);
+        let mut control = fixture.open();
+        if dispatch_profile {
+            assign_legacy(&mut control, &req);
+            checked(control.begin_neuron_feature_dispatch(legacy_dispatch(&req)));
+        } else {
+            checked(assign(&mut control, &req));
+            checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+        }
+        let ordinary = control.records.clone();
+        let canonical = control.neuron.records.clone();
+        let dispatch = control.features.records.clone();
+        drop(control);
+
+        let original = checked(fs::read_to_string(&fixture.0));
+        let start = original.find(JOURNAL_PREFIX).expect("actual feature frame");
+        let end = start
+            + original[start..]
+                .find('\n')
+                .expect("actual frame terminator");
+        let frame = &original[start..end];
+        let padding = maximum - frame.len() - 2;
+        let at_limit = format!(
+            "{}{frame}{}\r\n{}",
+            &original[..start],
+            " ".repeat(padding),
+            &original[end + 1..],
+        );
+        assert_eq!(frame.len() + padding + 2, maximum);
+        checked(fs::write(&fixture.0, &at_limit));
+        let mut reopened = fixture.open();
+        assert_eq!(reopened.records, ordinary);
+        assert_eq!(reopened.neuron.records, canonical);
+        assert_eq!(reopened.features.records, dispatch);
+        assert_eq!(held_bytes(&mut reopened), at_limit.as_bytes());
+        drop(reopened);
+
+        let too_large = format!(
+            "{}{frame}{} \r\n{}",
+            &original[..start],
+            " ".repeat(padding),
+            &original[end + 1..],
+        );
+        assert_eq!(too_large.len(), at_limit.len() + 1);
+        checked(fs::write(&fixture.0, &too_large));
+        assert!(matches!(
+            DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048),
+            Err(Error::CapacityExceeded)
+        ));
+        assert_eq!(checked(fs::read(&fixture.0)), too_large.as_bytes());
+    }
+}

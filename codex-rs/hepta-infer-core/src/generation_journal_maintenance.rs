@@ -14,7 +14,8 @@ impl DurableInferenceControl {
             .saturating_add(self.local_candidate.pending_commit_bytes())
             .saturating_add(self.native_candidate.pending_commit_bytes())
             .saturating_add(self.generation.reserved_bytes().unwrap_or(u64::MAX))
-            .saturating_add(self.native.required_headroom_bytes().unwrap_or(u64::MAX));
+            .saturating_add(self.native.required_headroom_bytes().unwrap_or(u64::MAX))
+            .saturating_add(self.ordinary_reserved_bytes);
         JournalCapacityStatus {
             journal_bytes: self.journal_bytes,
             maximum_journal_bytes: MAX_JOURNAL_BYTES,
@@ -148,10 +149,11 @@ impl DurableInferenceControl {
     }
 
     fn replace_generation_checkpoint(&mut self, image: &[u8]) -> Result<(), Error> {
-        if image.len() as u64 > MAX_JOURNAL_BYTES
-            || self.required_append_bytes(image.len() as u64, self.generation.reserved_bytes()?)?
-                > MAX_JOURNAL_BYTES
-        {
+        let without_ordinary = self
+            .required_append_bytes(image.len() as u64, self.generation.reserved_bytes()?)?
+            .checked_sub(self.ordinary_reserved_bytes)
+            .ok_or(Error::ArithmeticOverflow)?;
+        if !self.replacement_fits_with_ordinary_headroom(image.len() as u64, without_ordinary)? {
             return Err(Error::CapacityExceeded);
         }
         self.publish_generation_checkpoint(image, None)

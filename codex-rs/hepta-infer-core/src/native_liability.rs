@@ -67,6 +67,7 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .and_then(|bytes| bytes.checked_add(self.ordinary_reserved_bytes))
             .ok_or(Error::ArithmeticOverflow)
     }
 
@@ -81,6 +82,7 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .and_then(|bytes| bytes.checked_add(self.ordinary_reserved_bytes))
             .and_then(|bytes| bytes.checked_add(native_reserved))
             .ok_or(Error::ArithmeticOverflow)
     }
@@ -109,6 +111,7 @@ impl DurableInferenceControl {
             pending_material_bytes,
             generation_reserved,
             native_reserved,
+            self.ordinary_reserved_bytes,
             self.neuron.pending_receipt_bytes(),
             self.neuron_dispatch.pending_completion_bytes(),
             self.features.pending_response_bytes(),
@@ -125,6 +128,7 @@ impl DurableInferenceControl {
         pending_material_bytes: u64,
         generation_reserved: u64,
         native_reserved: u64,
+        ordinary_reserved: u64,
         pending_neuron_bytes: u64,
         pending_neuron_dispatch_bytes: u64,
         pending_feature_dispatch_bytes: u64,
@@ -153,11 +157,12 @@ impl DurableInferenceControl {
             .ok_or(Error::ArithmeticOverflow)?;
         let required = other_required
             .checked_add(native_reserved)
+            .and_then(|bytes| bytes.checked_add(ordinary_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
         if required <= super::MAX_JOURNAL_BYTES {
             return Ok(true);
         }
-        // Historical native admission had no per-run liability. Every already
+        // Historical native and ordinary admission could omit liability. Every already
         // admitted family may still consume its own reservation: no component
         // may grow, and the exact append must fit in responsibility released by
         // this transition. A net decrease cannot finance a different family.
@@ -171,6 +176,7 @@ impl DurableInferenceControl {
             self.features.pending_response_bytes(),
             self.local_candidate.pending_commit_bytes(),
             self.native_candidate.pending_commit_bytes(),
+            self.ordinary_reserved_bytes,
         ];
         let next = [
             pending_response_bytes,
@@ -182,6 +188,7 @@ impl DurableInferenceControl {
             pending_feature_dispatch_bytes,
             pending_local_candidate_bytes,
             pending_native_candidate_bytes,
+            ordinary_reserved,
         ];
         let mut released = 0_u64;
         for (before, after) in previous.into_iter().zip(next) {

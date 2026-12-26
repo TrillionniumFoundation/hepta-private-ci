@@ -494,25 +494,31 @@ fn mixed_reservations_bound_admission_but_allow_all_four_terminal_writes() {
     let expected = snapshot(&control);
     let bytes = checked(held_journal_bytes(&control.file));
     // Measure the exact current Dispatch frame using a separate real owner.
-    // Dispatch consumes its already-admitted native responsibility; the strict
-    // non-native budget must still account for each pending family separately.
+    // Native and ordinary histories may retain already-admitted overcommitment.
+    // Measure the other pending families separately; their strict byte bound
+    // must not be financed by the native Dispatch release.
     let dispatch_bytes = actual_dispatch_bytes();
-    let non_native_reserved =
-        checked(all_reserved_bytes(&control)) - checked(control.native.required_headroom_bytes());
+    let ordinary_reserved = control.ordinary_reserved_bytes;
+    assert_eq!(ordinary_reserved, 2 * 8 * 1024);
+    let independently_reserved = checked(all_reserved_bytes(&control))
+        - checked(control.native.required_headroom_bytes())
+        - ordinary_reserved;
     for omitted in reservations(&control) {
-        control.journal_bytes = MAX_JOURNAL_BYTES - non_native_reserved - dispatch_bytes + omitted;
+        control.journal_bytes =
+            MAX_JOURNAL_BYTES - independently_reserved - dispatch_bytes + omitted;
         assert_eq!(
             control.dispatch_native("future-native", native_dispatch()),
             Err(Error::CapacityExceeded)
         );
         assert_eq!(snapshot(&control), expected);
         assert_eq!(checked(held_journal_bytes(&control.file)), bytes);
+        assert_eq!(control.ordinary_reserved_bytes, ordinary_reserved);
     }
 
     // Paired positive control on the same admitted identity and pending set:
-    // at the exact non-native boundary the released native liability may pay
-    // for Dispatch, and it must not consume any other family's reservation.
-    control.journal_bytes = MAX_JOURNAL_BYTES - non_native_reserved - dispatch_bytes;
+    // at the exact independent-family boundary, Dispatch may release its own
+    // native liability. Ordinary responsibility remains fully charged.
+    control.journal_bytes = MAX_JOURNAL_BYTES - independently_reserved - dispatch_bytes;
     let pending = reservations(&control);
     let dispatched = checked(control.dispatch_native("future-native", native_dispatch()));
     assert_eq!(
@@ -520,6 +526,7 @@ fn mixed_reservations_bound_admission_but_allow_all_four_terminal_writes() {
         native::NativeReservationState::Dispatching
     );
     assert_eq!(reservations(&control), pending);
+    assert_eq!(control.ordinary_reserved_bytes, ordinary_reserved);
 
     // Simulate earlier charged journal history without writing a 64 MiB file.
     // Each terminal event must consume its own reserve using the next state,
@@ -542,6 +549,7 @@ fn mixed_reservations_bound_admission_but_allow_all_four_terminal_writes() {
         );
         assert!(control.journal_bytes + checked(all_reserved_bytes(&control)) <= MAX_JOURNAL_BYTES);
         assert!(!control.poisoned);
+        assert_eq!(control.ordinary_reserved_bytes, ordinary_reserved);
     }
     assert_eq!(reservations(&control), [0; 4]);
 }

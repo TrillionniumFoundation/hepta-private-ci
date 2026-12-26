@@ -21,6 +21,27 @@ pub(super) struct ReplayState {
     pub(super) native_candidate: native_candidate::NativeCandidateJournalV1,
     pub(super) journal_bytes: u64,
     pub(super) dependency_cut: Option<DependencyCut>,
+    #[cfg(test)]
+    pub(super) identity_work: usize,
+}
+
+// Count the actual namespace membership probes in tests. The production
+// checks still run at their original locations, including the single final
+// whole-state pass; no obsolete per-frame reservation index is restored.
+#[derive(Default)]
+struct ReplayIdentityChecks {
+    #[cfg(test)]
+    work: usize,
+}
+
+impl ReplayIdentityChecks {
+    fn contains<T>(&mut self, records: &BTreeMap<String, T>, id: &str) -> bool {
+        #[cfg(test)]
+        {
+            self.work += 1;
+        }
+        records.contains_key(id)
+    }
 }
 
 pub(super) fn read(
@@ -46,7 +67,26 @@ pub(super) fn read(
     let mut line = Vec::new();
     let mut checkpoint_frame = checkpoint_frame::CheckpointFrame::default();
     let mut dependency_cut = None;
+    let mut identity_checks = ReplayIdentityChecks::default();
     loop {
+        // Empty historical lines carry no state. Consume the buffered run
+        // while charging every byte to the same journal limit. Checkpoint and
+        // dependency-cut offsets still include all skipped bytes.
+        let blank_bytes = reader
+            .fill_buf()?
+            .iter()
+            .take_while(|byte| **byte == b'\n')
+            .count();
+        if blank_bytes > 0 {
+            journal_bytes = journal_bytes
+                .checked_add(blank_bytes as u64)
+                .ok_or(Error::ArithmeticOverflow)?;
+            if journal_bytes > MAX_JOURNAL_BYTES {
+                return Err(Error::CapacityExceeded);
+            }
+            reader.consume(blank_bytes);
+            continue;
+        }
         line.clear();
         // Bound actual reads and allocation, including files whose metadata
         // races with open. One extra byte distinguishes EOF from overflow.
@@ -108,9 +148,8 @@ pub(super) fn read(
         } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
             capture.replay(json, &native.records)?;
         } else if let Some(json) = line.strip_prefix(feature_request::JOURNAL_PREFIX) {
-            if json.len()
-                > feature_request::MAX_EVENT_BYTES - feature_request::JOURNAL_PREFIX.len() - 1
-            {
+            // Charge the actual frame length, including a CRLF terminator.
+            if count > feature_request::MAX_EVENT_BYTES {
                 return Err(Error::CapacityExceeded);
             }
             #[derive(Deserialize)]
@@ -125,17 +164,18 @@ pub(super) fn read(
             {
                 neuron.replay(json, &records, &features.records)?;
             } else if format.kind.is_some() {
+                if count as u64 > neuron::MAX_FRAME_BYTES {
+                    return Err(Error::CapacityExceeded);
+                }
                 features.replay(json, &records, &neuron.records)?;
             } else {
-                if json.len() as u64 + feature_request::JOURNAL_PREFIX.len() as u64 + 1
-                    > neuron::MAX_FRAME_BYTES
-                {
+                if count as u64 > neuron::MAX_FRAME_BYTES {
                     return Err(Error::CapacityExceeded);
                 }
                 let id = neuron_dispatch.replay(json)?;
-                if records.contains_key(&id)
-                    || native.records.contains_key(&id)
-                    || generation.records.contains_key(&id)
+                if identity_checks.contains(&records, &id)
+                    || identity_checks.contains(&native.records, &id)
+                    || identity_checks.contains(&generation.records, &id)
                 {
                     return Err(Error::Conflict);
                 }
@@ -196,23 +236,24 @@ pub(super) fn read(
     // Request IDs are retained throughout replay, including checkpoint
     // imports. One complete namespace check therefore detects every
     // cross-family collision without rescanning the history after each line.
-    if records
+    if records.keys().any(|id| {
+        identity_checks.contains(&native.records, id)
+            || identity_checks.contains(&generation.records, id)
+    }) || native
+        .records
         .keys()
-        .any(|id| native.records.contains_key(id) || generation.records.contains_key(id))
-        || native
-            .records
-            .keys()
-            .any(|id| generation.records.contains_key(id))
+        .any(|id| identity_checks.contains(&generation.records, id))
         || neuron_dispatch.records.keys().any(|id| {
-            records.contains_key(id)
-                || native.records.contains_key(id)
-                || generation.records.contains_key(id)
+            identity_checks.contains(&records, id)
+                || identity_checks.contains(&native.records, id)
+                || identity_checks.contains(&generation.records, id)
         })
         || records.values().any(|record| {
             record.reservation.as_ref().is_some_and(|reservation| {
-                neuron_dispatch
-                    .reservation_owners
-                    .contains_key(&reservation.reservation_id)
+                identity_checks.contains(
+                    &neuron_dispatch.reservation_owners,
+                    &reservation.reservation_id,
+                )
             })
         })
     {
@@ -249,5 +290,11 @@ pub(super) fn read(
         native_candidate,
         journal_bytes,
         dependency_cut,
+        #[cfg(test)]
+        identity_work: identity_checks.work,
     })
 }
+
+#[cfg(test)]
+#[path = "journal_checkpoint_replay_tests.rs"]
+mod tests;

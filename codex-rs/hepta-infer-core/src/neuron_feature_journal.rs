@@ -158,6 +158,7 @@ impl DurableInferenceControl {
             self.material.pending_completion_bytes(),
             self.generation.reserved_bytes()?,
             self.native.required_headroom_bytes()?,
+            self.ordinary_reserved_bytes,
             next.pending_receipt_bytes(),
             self.neuron_dispatch.pending_completion_bytes(),
             self.features.pending_response_bytes(),

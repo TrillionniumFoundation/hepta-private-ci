@@ -64,7 +64,7 @@ fn dedicated_live_abort_survives_whole_owner_prefix_but_cold_reopen_cannot_reuse
     ));
     assert_eq!(
         control.journal_capacity_status().reserved_headroom_bytes,
-        (64 + 3 * 32) * 1024
+        (8 + 64 + 3 * 32) * 1024
     );
     let (dispatched, token) = checked(control.record_neuron_feature_dispatch_with_abort(
         dedicated.request_id.as_str(),
@@ -99,7 +99,7 @@ fn dedicated_live_abort_survives_whole_owner_prefix_but_cold_reopen_cannot_reuse
     assert_eq!(closed.observed_usage_units(), None);
     assert_eq!(
         control.journal_capacity_status().reserved_headroom_bytes,
-        64 * 1024
+        (8 + 64) * 1024
     );
 
     let admitted = checked(control.reserve_neuron_feature(
@@ -144,7 +144,7 @@ fn dedicated_live_abort_survives_whole_owner_prefix_but_cold_reopen_cannot_reuse
     );
     assert_eq!(
         reopened.journal_capacity_status().reserved_headroom_bytes,
-        (64 + 2 * 32) * 1024
+        (8 + 64 + 2 * 32) * 1024
     );
 }
 

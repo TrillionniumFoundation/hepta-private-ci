@@ -317,9 +317,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
     let bytes = owned_journal_bytes(&mut control);
     // Blank lines are valid legacy journal content. The common append path must
     // reject their growth while complete pending receipts own this space.
-    let remaining = super::super::MAX_JOURNAL_BYTES
-        - control.journal_bytes
-        - control.neuron.pending_receipt_bytes();
+    let remaining = control.journal_capacity_status().admissible_bytes;
     let growth = "\n".repeat(remaining as usize + 1);
     assert_eq!(control.append(&growth), Err(Error::CapacityExceeded));
     assert_eq!(owned_journal_bytes(&mut control), bytes);
@@ -430,7 +428,10 @@ fn native_compaction_reopens_pending_and_terminal_feature_records() {
     let pending_owner = control.get(pending.request_id.as_str()).cloned();
     let terminal_owner = control.get(terminal.request_id.as_str()).cloned();
     let reserved = control.journal_capacity_status().reserved_headroom_bytes;
-    assert_eq!(reserved, MAX_EVENT_BYTES as u64);
+    // Both ordinary requests remain Assigned even after their feature receipts.
+    let ordinary_space = 2 * 8 * 1024;
+    assert_eq!(control.ordinary_reserved_bytes, ordinary_space);
+    assert_eq!(reserved, MAX_EVENT_BYTES as u64 + ordinary_space);
     checked(control.compact_native_journal());
     assert_eq!(
         control.journal_capacity_status().reserved_headroom_bytes,
@@ -465,7 +466,7 @@ fn native_compaction_reopens_pending_and_terminal_feature_records() {
     ));
     assert_eq!(
         reopened.journal_capacity_status().reserved_headroom_bytes,
-        0
+        ordinary_space
     );
     drop(reopened);
     let reopened = fixture.open();
@@ -490,7 +491,9 @@ fn generation_completion_preserves_pending_feature_space_and_cold_readback() {
     let retained = checked(control.neuron_feature_record(&req)).cloned();
     let owner = control.get(req.request_id.as_str()).cloned();
     let feature_space = control.journal_capacity_status().reserved_headroom_bytes;
-    assert_eq!(feature_space, MAX_EVENT_BYTES as u64);
+    let ordinary_space = 8 * 1024;
+    assert_eq!(control.ordinary_reserved_bytes, ordinary_space);
+    assert_eq!(feature_space, MAX_EVENT_BYTES as u64 + ordinary_space);
 
     let payload = b"original generation input";
     let binding = GenerationBindingV1 {
@@ -539,7 +542,7 @@ fn generation_completion_preserves_pending_feature_space_and_cold_readback() {
     checked(reopened.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     assert_eq!(
         reopened.journal_capacity_status().reserved_headroom_bytes,
-        0
+        ordinary_space
     );
     assert_eq!(
         checked(reopened.generation_record(&binding)),
@@ -557,7 +560,9 @@ fn native_compaction_preserves_pending_receipt_space_at_the_actual_wal_limit() {
     let retained = checked(control.neuron_feature_record(&req)).cloned();
     let owner = control.get(req.request_id.as_str()).cloned();
     let reserved = control.journal_capacity_status().reserved_headroom_bytes;
-    assert_eq!(reserved, MAX_EVENT_BYTES as u64);
+    let ordinary_space = 8 * 1024;
+    assert_eq!(control.ordinary_reserved_bytes, ordinary_space);
+    assert_eq!(reserved, MAX_EVENT_BYTES as u64 + ordinary_space);
 
     // Exact duplicate Submit records are valid retained legacy history. Use
     // those full records instead of millions of one-byte blank lines while
@@ -628,7 +633,7 @@ fn native_compaction_preserves_pending_receipt_space_at_the_actual_wal_limit() {
         checked(reopened.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     assert_eq!(
         reopened.journal_capacity_status().reserved_headroom_bytes,
-        0
+        ordinary_space
     );
     checked(reopened.compact_native_journal());
     drop(reopened);

@@ -96,13 +96,17 @@ impl DurableInferenceControl {
         image.extend_from_slice(suffix);
         let required =
             self.required_append_bytes(image.len() as u64, self.generation.reserved_bytes()?)?;
-        let non_native_required = required
+        let without_native_or_ordinary = required
             .checked_sub(self.native.required_headroom_bytes()?)
+            .and_then(|bytes| bytes.checked_sub(self.ordinary_reserved_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
-        if non_native_required > MAX_JOURNAL_BYTES {
+        if !self.replacement_fits_with_ordinary_headroom(
+            image.len() as u64,
+            without_native_or_ordinary,
+        )? {
             return Err(Error::CapacityExceeded);
         }
-        // Historical native overcommit may shrink without admitting any work.
+        // Historical native or ordinary overcommit may shrink without admitting work.
         // The exact per-family liabilities are checked unchanged by full replay
         // below; no net reduction can finance growth in a different family.
         if let Some(plan) = &native_prefix {

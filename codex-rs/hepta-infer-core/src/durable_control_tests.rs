@@ -292,3 +292,17 @@ fn held_journal_observation_preserves_physical_bytes_cursor_and_lock() {
 
 #[path = "durable_control_writer_lock_tests.rs"]
 mod writer_lock;
+
+// Raw padding/history fixtures still use the exact common append path.
+impl DurableInferenceControl {
+    pub(super) fn append(&mut self, encoded: &str) -> Result<(), Error> {
+        self.append_with_optional_budgets(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+        )
+    }
+}
+
+#[path = "ordinary_liability_tests.rs"]
+mod ordinary_liability;

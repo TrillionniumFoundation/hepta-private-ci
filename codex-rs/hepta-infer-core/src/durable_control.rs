@@ -28,6 +28,8 @@ mod generation_maintenance;
 #[cfg(feature = "qualification-owned-file-read")]
 #[path = "durable_control_observation.rs"]
 mod observation;
+#[path = "ordinary_liability.rs"]
+mod ordinary_liability;
 #[cfg(target_os = "linux")]
 #[path = "durable_control_file.rs"]
 mod owned_file;
@@ -265,6 +267,7 @@ pub struct DurableInferenceControl {
     native_candidate: native_candidate::NativeCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
+    ordinary_reserved_bytes: u64,
     poisoned: bool,
     metrics: wal_metrics::WalMetrics,
     #[cfg(unix)]
@@ -370,11 +373,21 @@ impl DurableInferenceControl {
             native_candidate,
             journal_bytes,
             dependency_cut: _,
+            #[cfg(test)]
+                identity_work: _,
         } = checkpoint_replay::read(
             file.try_clone()?,
             capacity,
             /*capture_dependency_cut*/ false,
         )?;
+        // Historical ordinary WALs may predate terminal-space admission.
+        // Rebuild their liability without rejecting already retained work.
+        let ordinary_reserved_bytes =
+            records.values().try_fold(/*init*/ 0_u64, |total, record| {
+                total
+                    .checked_add(ordinary_liability::legacy_record_headroom(record))
+                    .ok_or(Error::ArithmeticOverflow)
+            })?;
         // A complete visible tail can follow a write whose sync failed. Only
         // this same locked File can confirm durability before a healthy owner.
         sync_journal_file(&file)?;
@@ -395,6 +408,7 @@ impl DurableInferenceControl {
             native_candidate,
             capacity,
             journal_bytes,
+            ordinary_reserved_bytes,
             poisoned: false,
             metrics: wal_metrics::WalMetrics::default(),
             #[cfg(unix)]
@@ -612,20 +626,35 @@ impl DurableInferenceControl {
         apply_event(&mut staged, &event, /*replay*/ false)?;
         let prepared = staged.remove(&request_id).ok_or(Error::RequestNotFound)?;
         let result = receipt(&prepared, /*idempotent*/ false);
+        let previous_headroom = self.records.get(&request_id).map_or(
+            /*default*/ 0,
+            ordinary_liability::legacy_record_headroom,
+        );
+        let ordinary_after = self
+            .ordinary_reserved_bytes
+            .checked_sub(previous_headroom)
+            .and_then(|bytes| {
+                bytes.checked_add(ordinary_liability::legacy_record_headroom(&prepared))
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
         let encoded = format!("{}\n", encode_event(&event));
-        // Preserve the current native/capture/material/generation liability path.
-        self.append(&encoded)?;
-        self.local_candidate.observe_source(&event);
-        self.records.insert(request_id, prepared);
-        Ok(result)
-    }
-
-    fn append(&mut self, encoded: &str) -> Result<(), Error> {
-        self.append_with_optional_budgets(
-            encoded,
+        self.append_with_complete_liabilities(
+            &encoded,
             self.capture.pending_response_bytes(),
             self.material.pending_completion_bytes(),
-        )
+            self.generation.reserved_bytes()?,
+            self.native.required_headroom_bytes()?,
+            ordinary_after,
+            self.neuron.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
+            self.local_candidate.pending_commit_bytes(),
+            self.native_candidate.pending_commit_bytes(),
+        )?;
+        self.local_candidate.observe_source(&event);
+        self.records.insert(request_id, prepared);
+        self.ordinary_reserved_bytes = ordinary_after;
+        Ok(result)
     }
 
     fn append_with_optional_budgets(
@@ -658,6 +687,7 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(native_reserved))
+            .and_then(|bytes| bytes.checked_add(self.ordinary_reserved_bytes))
             .ok_or(Error::ArithmeticOverflow)
     }
 
@@ -744,6 +774,7 @@ impl DurableInferenceControl {
             pending_material_bytes,
             generation_reserved,
             native_reserved,
+            self.ordinary_reserved_bytes,
             self.neuron.pending_receipt_bytes(),
             self.neuron_dispatch.pending_completion_bytes(),
             self.features.pending_response_bytes(),
@@ -760,6 +791,7 @@ impl DurableInferenceControl {
         pending_material_bytes: u64,
         generation_reserved: u64,
         native_reserved: u64,
+        ordinary_reserved: u64,
         pending_neuron_bytes: u64,
         pending_neuron_dispatch_bytes: u64,
         pending_feature_dispatch_bytes: u64,
@@ -779,6 +811,7 @@ impl DurableInferenceControl {
             pending_material_bytes,
             generation_reserved,
             native_reserved,
+            ordinary_reserved,
             pending_neuron_bytes,
             pending_neuron_dispatch_bytes,
             pending_feature_dispatch_bytes,

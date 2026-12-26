@@ -291,10 +291,11 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
-        if (next_active.len() as u64)
+        let without_ordinary = (next_active.len() as u64)
             .checked_add(reserved)
-            .ok_or(Error::ArithmeticOverflow)?
-            > super::MAX_JOURNAL_BYTES
+            .ok_or(Error::ArithmeticOverflow)?;
+        if !self
+            .replacement_fits_with_ordinary_headroom(next_active.len() as u64, without_ordinary)?
         {
             return Err(Error::CapacityExceeded);
         }
