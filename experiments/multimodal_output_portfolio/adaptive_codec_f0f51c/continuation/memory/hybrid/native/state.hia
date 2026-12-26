@@ -1,0 +1,111 @@
+hia-asm.v1 hepta.hia.program.v8 initial_vision_choice
+fn distortion(input:readbuf,offset:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,offset:usize)
+  zero:usize = const() {"value":0}
+  nil:u32 = const() {"value":0}
+  jump check(input,offset,zero,nil)
+block check(x:readbuf,start:usize,i:usize,acc:u32)
+  pixels:usize = const() {"value":3072}
+  next:bool = compare.lt(i,pixels)
+  branch next add(x,start,i,acc) done(acc)
+block add(data:readbuf,pos:usize,j:usize,total:u32)
+  k:usize = int.add.checked(pos,j)
+  raw:u8 = buffer.load(data,j)
+  recon:u8 = buffer.load(data,k)
+  a:u32 = int.cast(raw) {"mode":"wrap"}
+  b:u32 = int.cast(recon) {"mode":"wrap"}
+  less:bool = compare.lt(a,b)
+  big:u32 = select(less,b,a)
+  small:u32 = select(less,a,b)
+  diff:u32 = int.sub.checked(big,small)
+  square:u32 = int.mul.checked(diff,diff)
+  sum:u32 = int.add.checked(total,square)
+  one:usize = const() {"value":1}
+  step:usize = int.add.checked(j,one)
+  jump check(data,pos,step,sum)
+block done(result:u32)
+  ret(result)
+end
+fn make_state(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  n:usize = buffer.len(src)
+  m:usize = buffer.len(dst)
+  ni:usize = const() {"value":15568}
+  no:usize = const() {"value":64}
+  nx:bool = compare.eq(n,ni)
+  ny:bool = compare.eq(m,no)
+  valid:bool = bool.and(nx,ny)
+  branch valid bits(src,dst) extent()
+block extent()
+  wrong:u32 = const() {"value":1}
+  ret(wrong)
+block bits(u:readbuf,v:mutbuf)
+  first:usize = const() {"value":15361}
+  second:usize = const() {"value":15363}
+  x1:u8 = buffer.load(u,first)
+  x2:u8 = buffer.load(u,second)
+  marker:u8 = bit.or(x1,x2)
+  limit:u8 = const() {"value":128}
+  fresh:bool = compare.lt(marker,limit)
+  branch fresh choose(u,v) busy()
+block busy()
+  taken:u32 = const() {"value":2}
+  ret(taken)
+block choose(bank:readbuf,out:mutbuf)
+  p:usize = const() {"value":3072}
+  g:usize = const() {"value":6144}
+  y:usize = const() {"value":9216}
+  r:usize = const() {"value":12288}
+  ep:u32 = call(bank,p) {"function":"distortion"}
+  eg:u32 = call(bank,g) {"function":"distortion"}
+  ey:u32 = call(bank,y) {"function":"distortion"}
+  er:u32 = call(bank,r) {"function":"distortion"}
+  id0:usize = const() {"value":0}
+  id1:usize = const() {"value":1}
+  id2:usize = const() {"value":2}
+  id3:usize = const() {"value":3}
+  win1:bool = compare.lt(eg,ep)
+  low1:u32 = select(win1,eg,ep)
+  pick1:usize = select(win1,id1,id0)
+  win2:bool = compare.lt(ey,low1)
+  low2:u32 = select(win2,ey,low1)
+  pick2:usize = select(win2,id2,pick1)
+  win3:bool = compare.lt(er,low2)
+  pick:usize = select(win3,id3,pick2)
+  span:usize = const() {"value":48}
+  skip:usize = int.mul.checked(pick,span)
+  lo:usize = bit.and(pick,id1)
+  hi:usize = int.shr.checked(pick,id1)
+  low:u8 = int.cast(lo) {"mode":"wrap"}
+  high:u8 = int.cast(hi) {"mode":"wrap"}
+  seven:u8 = const() {"value":7}
+  flag0:u8 = int.shl.checked(low,seven)
+  flag1:u8 = int.shl.checked(high,seven)
+  jump header(bank,out,skip,flag0,flag1,id0)
+block header(arr:readbuf,res:mutbuf,bias:usize,h0:u8,h1:u8,idx:usize)
+  width:usize = const() {"value":64}
+  again:bool = compare.lt(idx,width)
+  branch again copy(arr,res,bias,h0,h1,idx) finish()
+block copy(whole:readbuf,packet:mutbuf,extra:usize,lowbit:u8,highbit:u8,q:usize)
+  begin:usize = const() {"value":15360}
+  word:usize = const() {"value":16}
+  s:usize = const() {"value":1}
+  t:usize = const() {"value":3}
+  z:u8 = const() {"value":0}
+  body:bool = compare.lt(q,word)
+  base:usize = int.add.checked(begin,q)
+  shifted:usize = int.add.checked(base,extra)
+  location:usize = select(body,base,shifted)
+  data0:u8 = buffer.load(whole,location)
+  isfirst:bool = compare.eq(q,s)
+  issecond:bool = compare.eq(q,t)
+  insert0:u8 = select(isfirst,lowbit,z)
+  insert:u8 = select(issecond,highbit,insert0)
+  byte:u8 = bit.or(data0,insert)
+  _ = buffer.store(packet,q,byte)
+  after:usize = int.add.checked(q,s)
+  jump header(whole,packet,extra,lowbit,highbit,after)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
