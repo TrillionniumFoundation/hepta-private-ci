@@ -810,6 +810,10 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
     append_h7_trajectory_event_bound(&lease, &executor, &binding, &terminal)
         .await
         .unwrap_or_else(|error| panic!("{}: {error:?}", expiry_stage("append H7 terminal")));
+    lease
+        .verify_current()
+        .await
+        .expect("bound H7 setup must complete under a live lease");
     drop(binding);
     drop(executor);
     drop(lease);

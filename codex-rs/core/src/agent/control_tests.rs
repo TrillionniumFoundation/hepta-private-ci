@@ -389,7 +389,8 @@ async fn wait_for_recorded_user_message(thread: &CodexThread, needle: &str) {
     .await;
     result.unwrap_or_else(|error| {
         panic!(
-            "timed out waiting for user message recording: {error:?}; events_seen={events_seen}; completed_user_messages={completed_user_messages}; last_error={last_error:?}"
+            "timed out waiting for user message recording: thread_id={}, needle={needle:?}; {error:?}; events_seen={events_seen}; completed_user_messages={completed_user_messages}; last_error={last_error:?}",
+            thread.session.thread_id(),
         )
     });
 }
@@ -4855,6 +4856,12 @@ async fn resume_agent_from_rollout_skips_descendants_when_parent_resume_fails() 
     let server = start_mock_server().await;
     let (home, config) = test_config().await;
     let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
+    let base_url = format!("{}/v1", server.uri());
+    assert_eq!(
+        harness.config.model_provider.base_url.as_deref(),
+        Some(base_url.as_str())
+    );
+    assert!(!harness.config.model_provider.supports_websockets);
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     let child_thread_id = harness
