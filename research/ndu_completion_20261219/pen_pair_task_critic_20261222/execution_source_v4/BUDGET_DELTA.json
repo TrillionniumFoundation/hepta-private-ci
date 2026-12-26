@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.pen-pair.explicit-IO-delta.v1",
+  "old_plan_blob": "c8e3da0f0855b933a344f763c3276f9503fced51",
+  "old_plan_unchanged": true,
+  "Root_approved_change": "science 48 MiB / including original Owner outputs 52 MiB; old 40 MiB retained",
+  "before": {
+    "science_bytes": 41943040,
+    "metadata_model_bytes": 4194304,
+    "each_artifact_less_than": 4194304,
+    "normal_names": 31,
+    "max_names": 32
+  },
+  "after": {
+    "science_bytes": 50331648,
+    "science_plus_owner_bytes": 54525952,
+    "metadata_and_failure_reservation": 12582912,
+    "RESULT_cap": 6291456,
+    "normal_science_names": 30,
+    "max_science_names": 32,
+    "Owner_files": 8,
+    "Owner_original_files_cap": 4194304,
+    "normal_per_member_cap_sum": 47259232
+  },
+  "unchanged": {
+    "teacher_rows": 1280,
+    "test_rows": 1024,
+    "teacher_shards": 16,
+    "test_shards": 8,
+    "row_cap": 16384,
+    "raw_shard_cap_sum": 37748736,
+    "generator_updates": 0,
+    "candidates": 3,
+    "science_H_seconds": 600,
+    "science_work_seconds": 480,
+    "science_final_seconds": 540,
+    "science_memory_bytes": 2147483648,
+    "science_CPU_percent": 100
+  },
+  "necessary_changes": [
+    "Calibration saved within FIT rather than a seventh normal metadata file.",
+    "Complete actual numerical Epoch/Owner/raw partial observations require explicit metadata room.",
+    "RESULT max 6 MiB is ROG-only; no automatic cloud per-file compatibility.",
+    "Normal per-member cap sum leaves 3,072,416 bytes in the scientific aggregate; per-write shared cap remains authoritative on failure."
+  ],
+  "failure": "No overwrite, replay or cap growth. A late deadline/write cap failure may prevent a later diagnostic file; retain existing prefix and original H failure.",
+  "measurement_status": "New time/memory limits are bounded proposals; no observed sufficiency.",
+  "artifact_retention_v2": {
+    "parent_outer_index": "8d0d7beaf3ebd0cb0e0aa86e9672069548474483",
+    "parent_budget_blob": "0fbfb48679ac5da3a8f00c5dc8b02e7b2e7a6d5d",
+    "purpose": "Remove the science-stage lifetime dependency on Cargo target artifacts without changing scientific calls or Owner.",
+    "arithmetic": {
+      "copies": 2,
