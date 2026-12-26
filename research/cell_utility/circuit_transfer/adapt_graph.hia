@@ -1,0 +1,143 @@
+hia-asm.v1 hepta.hia.program.v8 circuit_route_v1
+fn f0(src:readbuf,dst:mutbuf,tmp:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,tmp:mutbuf)
+  n:usize = buffer.len(src)
+  cap:usize = buffer.len(dst)
+  t:usize = buffer.len(tmp)
+  sz:usize = const() {"value":44}
+  reply:usize = const() {"value":6}
+  zero:usize = const() {"value":0}
+  lens:bool = compare.eq(n,sz)
+  lend:bool = compare.eq(cap,reply)
+  lent:bool = compare.eq(t,zero)
+  lenbuf:bool = bool.and(lens,lend)
+  valid:bool = bool.and(lenbuf,lent)
+  branch valid header(src,dst) shape()
+block header(data:readbuf,response:mutbuf)
+  h0:usize = const() {"value":0}
+  h1:usize = const() {"value":4}
+  step:u64 = call(data,h0) {"function":"word"}
+  draw:u64 = call(data,h1) {"function":"word"}
+  fast:u64 = const() {"value":4096}
+  slow:u64 = const() {"value":65536}
+  a:bool = compare.eq(step,fast)
+  b:bool = compare.eq(step,slow)
+  method:bool = bool.or(a,b)
+  lcm:u64 = const() {"value":2520}
+  limit:u64 = int.mul.checked(lcm,step)
+  inside:bool = compare.gt(limit,draw)
+  legal:bool = bool.and(method,inside)
+  empty:u64 = const() {"value":0}
+  branch legal scan(data,response,step,draw,empty,empty) invalid()
+block scan(s:readbuf,o:mutbuf,l:u64,r:u64,k:u64,top:u64)
+  start:usize = const() {"value":8}
+  clear:u64 = const() {"value":0}
+  jump item(s,o,l,r,k,top,start,clear,clear)
+block item(buf:readbuf,target:mutbuf,scale:u64,ticket:u64,old:u64,prior:u64,pos:usize,acc:u64,total:u64)
+  value:u64 = call(buf,pos) {"function":"word"}
+  max:u64 = const() {"value":1048576}
+  ok:bool = compare.le(value,max)
+  branch ok include(buf,target,scale,ticket,old,prior,pos,acc,total,value) invalid()
+block include(q:readbuf,d:mutbuf,unit:u64,u:u64,width:u64,threshold:u64,i:usize,count:u64,score:u64,w:u64)
+  scaled:u64 = int.mul.checked(width,w)
+  before:u64 = int.add.checked(scaled,unit)
+  take:bool = compare.gt(before,threshold)
+  nul:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  add:u64 = select(take,one,nul)
+  gain:u64 = select(take,w,nul)
+  newk:u64 = int.add.checked(count,add)
+  newsum:u64 = int.add.checked(score,gain)
+  four:usize = const() {"value":4}
+  next:usize = int.add.checked(i,four)
+  endpos:usize = const() {"value":44}
+  done:bool = compare.eq(next,endpos)
+  branch done settle(q,d,unit,u,width,newk,newsum) item(q,d,unit,u,width,threshold,next,newk,newsum)
+block settle(frame:readbuf,result:mutbuf,base:u64,index:u64,previous:u64,current:u64,sum:u64)
+  stable:bool = compare.eq(current,previous)
+  lo:usize = const() {"value":8}
+  first:u64 = const() {"value":0}
+  point:u64 = int.mul.checked(index,current)
+  branch stable choose(frame,result,base,point,current,sum,lo,first,first) scan(frame,result,base,index,current,sum)
+block choose(x:readbuf,y:mutbuf,m:u64,mark:u64,support:u64,cut:u64,j:usize,ordinal:u64,running:u64)
+  c:u64 = call(x,j) {"function":"word"}
+  product:u64 = int.mul.checked(c,support)
+  upper:u64 = int.add.checked(product,m)
+  positive:bool = compare.gt(upper,cut)
+  larger:u64 = select(positive,upper,cut)
+  num:u64 = int.sub.checked(larger,cut)
+  cumulative:u64 = int.add.checked(running,num)
+  ticks:u64 = const() {"value":2520}
+  boundary:u64 = int.mul.checked(cumulative,ticks)
+  select_here:bool = compare.gt(boundary,mark)
+  branch select_here writeout(y,support,cut,ordinal) advance(x,y,m,mark,support,cut,j,ordinal,cumulative)
+block advance(z:readbuf,answer:mutbuf,increment:u64,where:u64,live:u64,mass:u64,offset:usize,rank:u64,prefix:u64)
+  jumpby:usize = const() {"value":4}
+  limitpos:usize = const() {"value":44}
+  stride:u64 = const() {"value":1}
+  nextpos:usize = int.add.checked(offset,jumpby)
+  nextrank:u64 = int.add.checked(rank,stride)
+  room:bool = compare.gt(limitpos,nextpos)
+  branch room choose(z,answer,increment,where,live,mass,nextpos,nextrank,prefix) invalid()
+block writeout(output:mutbuf,amount:u64,full:u64,selected:u64)
+  a0:usize = const() {"value":0}
+  a1:usize = const() {"value":1}
+  count8:u8 = int.cast(amount) {"mode":"wrap"}
+  graph8:u8 = int.cast(selected) {"mode":"wrap"}
+  _ = buffer.store(output,a0,count8)
+  _ = buffer.store(output,a1,graph8)
+  off0:usize = const() {"value":2}
+  step0:u64 = const() {"value":0}
+  low0:u64 = int.shr.checked(full,step0)
+  value0:u8 = int.cast(low0) {"mode":"wrap"}
+  _ = buffer.store(output,off0,value0)
+  off1:usize = const() {"value":3}
+  step1:u64 = const() {"value":8}
+  low1:u64 = int.shr.checked(full,step1)
+  value1:u8 = int.cast(low1) {"mode":"wrap"}
+  _ = buffer.store(output,off1,value1)
+  off2:usize = const() {"value":4}
+  step2:u64 = const() {"value":16}
+  low2:u64 = int.shr.checked(full,step2)
+  value2:u8 = int.cast(low2) {"mode":"wrap"}
+  _ = buffer.store(output,off2,value2)
+  off3:usize = const() {"value":5}
+  step3:u64 = const() {"value":24}
+  low3:u64 = int.shr.checked(full,step3)
+  value3:u8 = int.cast(low3) {"mode":"wrap"}
+  _ = buffer.store(output,off3,value3)
+  success:u32 = const() {"value":0}
+  ret(success)
+block shape()
+  layout:u32 = const() {"value":1}
+  ret(layout)
+block invalid()
+  error:u32 = const() {"value":2}
+  ret(error)
+end
+
+fn word(x:readbuf,i:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(x:readbuf,i:usize)
+  one:usize = const() {"value":1}
+  j:usize = int.add.checked(i,one)
+  k:usize = int.add.checked(j,one)
+  m:usize = int.add.checked(k,one)
+  a:u8 = buffer.load(x,i)
+  b:u8 = buffer.load(x,j)
+  c:u8 = buffer.load(x,k)
+  d:u8 = buffer.load(x,m)
+  p:u64 = int.cast(a) {"mode":"wrap"}
+  lo:u64 = int.cast(b) {"mode":"wrap"}
+  hi:u64 = int.cast(c) {"mode":"wrap"}
+  ms:u64 = int.cast(d) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  more:u64 = const() {"value":24}
+  low:u64 = int.shl.checked(lo,eight)
+  high:u64 = int.shl.checked(hi,sixteen)
+  highest:u64 = int.shl.checked(ms,more)
+  h:u64 = bit.or(low,high)
+  v:u64 = bit.or(h,p)
+  z:u64 = bit.or(v,highest)
+  ret(z)
+end
