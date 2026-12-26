@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.pen-pair.baseline-anchored-readout-proposal.v1",
+  "created_user_date": "2026-12-22",
+  "source_of_motivation": "Closed stop-readout experiment: fixed_2 new heads [27,15] errors vs original [118,14] on 128 historically exposed calibration pairs; frozen actor [23,19].",
+  "status": "new_source_proposal_after_observed_calibration_failure",
+  "training_artifact": {
+    "bytes": 14168,
+    "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27"
+  },
+  "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "allocation": [
+    4,
+    8
+  ],
+  "left_decoder": "frozen PNPS stop4 head",
+  "right_decoder": "unchanged original paid F32 stop8 head",
+  "candidate_count": 1,
+  "head_refits": 0,
+  "risk_fit_calls": 0,
+  "threshold_search": false,
+  "per_pair_extra_arithmetic_projection": {
+    "feature_calls": 1,
+    "F32_divisions": 24,
+    "F32_to_F64": 48,
+    "head_predictions": 1,
+    "F64_subtractions": 48,
+    "F64_divisions": 48,
+    "F64_multiplies": 480,
+    "F64_additions": 480,
+    "argmax_comparisons": 9,
+    "risk_predictions": 0
+  },
+  "original_point_and_paid_head_work": "same fixed action2, 12 points and two original paid Emit; retained unchanged",
+  "physical_cost_or_native_runtime_qualified": false,
+  "decision_goal": "Evaluate the structural source of right-output regression before enlarging action/decoder search.",
+  "calibration_scope": "128 already exposed pairs; one deterministic diagnostic with frozen previous head, no independent generalization claim or prospective preregistration claim.",
+  "test_scope": "Not executed by this proposal. A new separate frozen consumer is required for historically exposed test or UJI.",
+  "future_independent_evaluation": "Frozen UJI source and declared 200 writer/session pairs, subject to actual raw acquisition/preprocessing/native qualification.",
+  "right_output_identity_theorem": "For every jointly coupled admissible execution in which the baseline pair is completed and retained before optional work, and the consumer preserves that pair on all optional-work failures, the right returned class and right error equal baseline pathwise. Without these failure/commit conditions only successful-completion equality is proved.",
+  "utility_special_case": "Only the retained eta5 terminal entropic objective is diagnosed; full recursive NDU is handled separately by the continuous-time proof.",
+  "execution_order_contract": "Complete and retain the unchanged baseline pair before optional new-left evaluation; right output is never recomputed or replaced. New-left work requires a separate remaining-resource reservation. Any optional-head failure leaves the retained baseline pair selected; actual consumer/durability support is required before asserting failure-inclusive right-risk equality.",
+  "failure_inclusive_program_implemented": false
+}
