@@ -762,18 +762,31 @@ fn parse_agent_drain_response(
         ));
     }
     let response: AgentdResponse = serde_json::from_slice(response_bytes)?;
-    let exact_envelope = response.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
+    let exact_identity = response.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
         && response.request_id == request_id
         && response.agent_id == identity.agent_id
-        && response.spawn_generation == identity.spawn_generation
+        && response.spawn_generation == identity.spawn_generation;
+    let exact_envelope = exact_identity
         && identity
             .spawn_generation
             .checked_add(2)
             .is_some_and(|generation| response.current_generation == generation);
-    let AgentdPayload::Drain(snapshot) = response.payload else {
-        return Err(ProcessDriverError::new(
-            "Agentd drain request did not return a drain acknowledgement",
-        ));
+    let snapshot = match response.payload {
+        AgentdPayload::Drain(snapshot) => snapshot,
+        AgentdPayload::Error { code, message } if exact_identity => {
+            // Retain the owner's bounded rejection without treating it as an acknowledgement.
+            let code: String = code.chars().take(64).collect();
+            let message: String = message.chars().take(512).collect();
+            return Err(ProcessDriverError::new(format!(
+                "Agentd drain request rejected: response_generation={}, code={code:?}, message={message:?}",
+                response.current_generation
+            )));
+        }
+        _ => {
+            return Err(ProcessDriverError::new(
+                "Agentd drain request did not return a drain acknowledgement",
+            ));
+        }
     };
     if !exact_envelope
         || snapshot.lifecycle != AgentLifecycle::Draining
