@@ -55,6 +55,8 @@ class ComparatorTests(unittest.TestCase):
         self.assertFalse(result["physical_execution_proven"])
         self.assertEqual(result["paired_case_count"], 4)
         self.assertEqual(result["mode_summaries"]["B"]["success_rate"], 1)
+        self.assertEqual(result["scale_summaries"]["4096"]["C"]["cpu_ms_total"], 120)
+        self.assertEqual(result["scale_deltas"]["4096"]["C_vs_A"]["wall_p99_delta_ms"], 0)
 
     def test_4096_failure_is_visible_in_scale_specific_summary(self):
         base, receipts = fixture()
