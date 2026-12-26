@@ -1,0 +1,22 @@
+{
+  "request_id": "hcsn-bb0f-dual-hit-1226-0548",
+  "provider": "colab",
+  "created": "2026-12-26T05:48:56.294190+00:00",
+  "observed": "2026-12-26T05:51:08.391609+00:00",
+  "state": "COLLECTED",
+  "release": "released",
+  "source": "bf4a4503fa234c62ff0cba2bef3d2e9749ae01a01ba7528ff359c6252227e624",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": false,
+    "provider_terminal_state": "failed"
+  },
+  "log_sha": "df6dae459cc4db6bd578e617a6ddd8c09635f5cc28c5640ce64133245b27c10b",
+  "log_bytes": 954,
+  "missing": [
+    "pairhit_cuda.json"
+  ],
+  "reason": "torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device",
+  "site": "hit_precision.py matrix torch.linalg.solve"
+}
