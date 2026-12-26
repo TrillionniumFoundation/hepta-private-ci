@@ -20,6 +20,25 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def is_buildifier_input(path: Path | str) -> bool:
+    """Return whether a path is Starlark that buildifier should format.
+
+    `BUILD.json` and other non-Starlark files can share the BUILD prefix; only
+    real Bazel/Starlark sources belong in the formatter set.
+    """
+    name = Path(path).name
+    return (
+        name in {"BUILD", "WORKSPACE", "MODULE.bazel", "BUILD.bazel", "WORKSPACE.bazel"}
+        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+        or ".bzl." in name
+        or ".sky." in name
+        or (
+            name.startswith(("BUILD.", "WORKSPACE."))
+            and name.endswith((".bazel", ".bzl", ".sky"))
+        )
+    )
+
+
 @dataclass(frozen=True)
 class Command:
     args: tuple[str, ...]
@@ -70,14 +89,7 @@ def buildifier_formatter_group(
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        name = path.name
-        if (
-            name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-            or name.startswith(("BUILD.", "WORKSPACE."))
-            or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-            or ".bzl." in name
-            or ".sky." in name
-        ):
+        if is_buildifier_input(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 
@@ -423,15 +435,7 @@ def scoped_formatter_groups(
                 ),
             )
         )
-    build = [
-        path
-        for path in paths
-        if Path(path).name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-        or Path(path).name.startswith(("BUILD.", "WORKSPACE."))
-        or path.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-        or ".bzl." in Path(path).name
-        or ".sky." in Path(path).name
-    ]
+    build = [path for path in paths if is_buildifier_input(path)]
     if build:
         groups.append(buildifier_formatter_group(check=check, paths=build))
     for roots, factory in (
