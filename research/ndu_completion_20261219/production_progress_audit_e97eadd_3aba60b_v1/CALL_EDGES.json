@@ -1,0 +1,352 @@
+{
+  "schema": "hepta.production-progress.call-edges.v1",
+  "refs": {
+    "main": {
+      "commit": "e97eadd75d6da5222614c97b18b021cb025544c8",
+      "root_tree": "829a43f9b2034c3ff828d84d842964a12a0eb2d7"
+    },
+    "research_start": {
+      "commit": "5831f971882a1abd851f056bb004de94cd2ea25a",
+      "root_tree": "7e08ed6493f20fd006a0deb22fff9d7a7ea2141c"
+    },
+    "research_end": {
+      "commit": "3aba60be3354d55f194799ace99cd9d326815ab2",
+      "root_tree": "8e01e2815475e8fc777bca5483d717615c0398ab"
+    }
+  },
+  "read_scope": "All source ranges below are pinned in SOURCE_COVERAGE; no execution is represented.",
+  "edges": [
+    {
+      "id": "E01",
+      "from": "host numeric input",
+      "to": "shared encoder/stem",
+      "state": "implemented bounded numeric interface; upstream raw-media conversion outside these functions",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+          "blob_sha": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+          "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+          "bytes": 11146,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              361
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+          "blob_sha": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+          "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+          "bytes": 21603,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              638
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+          "blob_sha": "c3d8e3e8c2bab6ef78ce347b2ea3a16176c87906",
+          "sha256": "6ea7faad5f9b891e056a288da0c4aa5e403110da2612304bc7669bfedb33fc13",
+          "bytes": 17394,
+          "branches_matching_blob": [
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              445
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "from": "shared features",
+      "to": "head outputs",
+      "state": "actual Q24 heads; value output not a proof of calibrated continuation",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+          "blob_sha": "43e2259fd71a000c953cad69b85f024e506de1e3",
+          "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+          "bytes": 11391,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              362
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+          "blob_sha": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+          "sha256": "a75cdad0fbcb4e99141e1b35d6525f595b06a1759e56e32fe0f4df7f3986c227",
+          "bytes": 12910,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              376
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "from": "actual inference-control receipt",
+      "to": "Neuron state/journal/witness",
+      "state": "implemented original owner path; no numerical rerun in prepared-token reconciliation",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+          "blob_sha": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+          "sha256": "9034e220b6481a4051cfecb65de88bdfa55c39f3755ad4f1b57906ce521125d5",
+          "bytes": 5438,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              128
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime.rs",
+          "blob_sha": "2495a6f7ade8534c8a144e592d83171d78194311",
+          "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a",
+          "bytes": 15566,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              419
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+          "blob_sha": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+          "sha256": "5207cc5ef390b5c06c30a571417528cb2155874e03e14e20ba907becfc4419e4",
+          "bytes": 9329,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              239
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "from": "Agentd daemon bootstrap",
+      "to": "AgentdNeuronOwner",
+      "state": "missing composition in reviewed startup/config; existing dedicated test is type-only",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+          "blob_sha": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+          "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+          "bytes": 2221,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              70
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "blob_sha": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+          "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+          "bytes": 24990,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              86,
+              96
+            ],
+            [
+              210,
+              220
+            ],
+            [
+              470,
+              502
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime.rs",
+          "blob_sha": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+          "bytes": 21991,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              132
+            ],
+            [
+              270,
+              330
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
+          "blob_sha": "c7f7d080ac94724ad8625d0e5d9287df94af2abe",
+          "sha256": "621a4079501ddb32216854e0055191e1b5c0e1c08dd6ef0bba2fa15be731f25f",
+          "bytes": 1194,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              42
+            ]
+          ]
+        },
+        {
+          "path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+          "blob_sha": "b16127b40caa2fc687c85c5822f7b5d5703c94f0",
+          "sha256": "2613eed2649d9b8225f4a8d3282914fe060f0b0d3f8533926649564ab68b096b",
+          "bytes": 11292,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              312
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "from": "actual terminal ledger",
+      "to": "bounded tabular operator",
+      "state": "implemented terminal selected-action mean fit with causal/current dataset checks",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+          "blob_sha": "50621d381ddb58eb795039694fb776761f164855",
+          "sha256": "5eb7176389c41cfee63c6ffc41c8cf2dfe712b31e6a226fc10d3f21110c53fd7",
+          "bytes": 5128,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              139
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+          "blob_sha": "66563aa4ca9758d6f1d9491ece8eaef6d07f75c4",
+          "sha256": "8af754fef83e1b5f403c154d153ed3cd7fde5575a06aa1210c5bc8aaf7292000",
+          "bytes": 8500,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              222
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "blob_sha": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+          "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+          "bytes": 19055,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              547
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "blob_sha": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf",
+          "sha256": "ba817b71e97b1bebe98908031c90107c0e12c0cbafc666eb183a929f70e931c6",
+          "bytes": 6609,
+          "branches_matching_blob": [
+            "main",
+            "research"
+          ],
+          "ranges": [
+            [
+              1,
+              195
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "from": "neural training worker",
+      "to": "candidate publication/selection/next run",
+      "state": "handoff identity and publisher implemented; real BP correctness/acceptance/selection chain not established by synthetic handoff tests",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+          "blob_sha": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+          "sha256": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+          "bytes": 8804,
