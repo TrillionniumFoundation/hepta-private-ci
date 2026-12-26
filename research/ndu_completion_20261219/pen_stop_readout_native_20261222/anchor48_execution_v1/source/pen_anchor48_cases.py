@@ -168,3 +168,144 @@ def parity_packet(workspace,output,spec,reference_raw,deadline,inputs_before):
         deadline_ms=60000,tail_reserve_ms=1000,parity=parity)
     raw=(json.dumps(packet,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
     bio.require(len(raw)<=262144,"fixed_actual_parity_stdin_bound")
+    return raw,reference
+
+def parity_result(raw,stdin,reference,output,deadline,row):
+    bio.require(len(raw)<=STREAM_CAP,"actual_parity_stdout_cap")
+    lines=raw.decode("utf-8").splitlines()
+    bio.require(len(lines)==3 and all(len(line.encode())<=65536 for line in lines),
+        "two_environment_records_and_one_complete_native_record")
+    records=[parse(line) for line in lines]
+    row["records"]=[dict(pin=pin(line.encode()),record=r,accepted=False) for line,r in zip(lines,records)]
+    envelope(records[:2],"anchor48_post_baseline")
+    r=records[2];core=r["core"];selection=r["selection"]
+    bio.require(r["schema"]=="hepta.pen-anchor48.result.v1"
+        and r["invocation_sha256"]==pin(stdin)["sha256"]
+        and r["accepted_by_call_and_fpenv"] is r["parity_requested"] is True
+        and r["first_error"] is r["delivery_committed"] is r["physical_cost"] is r["quality_certificate"] is None,
+        "current_native_parity_accepted_without_delivery_or_quality_claim")
+    bio.require(r["original_model_load_attempts"]==1 and r["model_load_returned"] is True
+        and r["extra_loader_branch_checks"]==r["original_loader_gain_predicates"]==48
+        and type(r["model_load_softplus_branch_upper"]) is int and 0<=r["model_load_softplus_branch_upper"]<=48
+        and r["model_load_softplus_exp_if_returned"]==r["model_load_softplus_ln1p_if_returned"]==
+            r["model_load_softplus_branch_upper"],"original_loader_nonzero_work_retained")
+    bio.require(core["started"] is core["prepared"] is core["baseline_complete"] is
+        core["optional_started"] is core["in_memory_complete"] is True
+        and core["first_error"] is core["optional_error"] is core["physical_cost"] is None
+        and core["checkpoint_root"]==str(output/"anchor48_parity"),"complete_current_fixed48_core")
+    load=core["load"]
+    bio.require(load["started"] is load["wire_headers_complete"] is load["complete"] is True
+        and load["first_error"] is None and load["artifact_hash_calls"]==1
+        and load["artifact_hash_bytes"]==14168 and load["f64_decodes"]==load["finite_checks"]==1758
+        and load["scale_checks"]==144 and load["fit_json_bytes"]==load["fit_target_word_comparisons"]==0,
+        "full_HEADS_only_loading_work_no_FIT_or_RISK")
+    bio.require(core["work"]==dict(limit=EXTRA,reserved=EXTRA)
+        and core["head"]["complete"] is True and core["head"]["first_error"] is None
+        and core["head"]["stop"]==4 and core["head"]["finite_rows"]==10
+        and core["head"]["feature_words"]==reference["feature_words"]
+        and core["head"]["score_words"]==reference["left_scores_f64_le"]
+        and core["head"]["predicted_class"]==reference["output_classes"][0],
+        "actual_trained_F64_head_words_and_full_one_head_budget")
+    old=core["original"];v=old["latest"]
+    bio.require(old["done"] is True and old["first_error"] is None and
+        old["admission"]["selected"]==2 and old["critic_work"]==[0]*6 and old["class_comparisons"]==18
+        and v["mode"]=="Complete" and v["paid_mask"]==3 and v["held"]==[0]*15 and v["limit"]==ORIGINAL
+        and v["used"][13]==12 and v["used"][9]==960 and v["used"][10]==48
+        and all(v["used"][i]+v["remaining"][i]==ORIGINAL[i] and
+            v["children"][0]["used"][i]+v["children"][1]["used"][i]==v["used"][i] for i in range(15))
+        and [c["state"]["completed_points"] for c in v["children"]]==[4,8]
+        and all(c["state"]["mode"]=="Emitted" for c in v["children"]),
+        "same_complete_paid_pair_and_all_15_conservation_coordinates")
+    bio.require(selection==core["selection"] and selection["kind"]=="new_stop4_left_original_stop8_right"
+        and selection["right_original_f32"]==reference["right_original_f32"]==v["output_words"][1]
+        and selection["output_classes"]==reference["output_classes"]
+        and selection["left_new_f64_le"]==reference["left_scores_f64_le"]
+        and selection["left_original_f32"] is selection["delivery_committed"] is None,
+        "only_left_replaced_original_paid_right_retained")
+    cp=core["checkpoint"]
+    bio.require(all(cp[k] is True for k in ("attempted","created_pending","file_fsync","pending_full_readback",
+        "pending_directory_fsync","publish_attempted","published","published_directory_fsync",
+        "committed_full_readback","complete")) and cp["first_error"] is cp["close_status"] is None
+        and cp["sha256"]==selection["baseline_sha256"],"actual_durable_token_before_optional_head")
+    files=checkpoint_files(output,deadline)
+    a,b=(files["anchor48_parity/"+n] for n in ("BASELINE.pending.json","BASELINE.json"))
+    bio.require(a["pin"]==b["pin"]==dict(bytes=cp["bytes"],sha256=cp["sha256"])
+        and [a["metadata"],b["metadata"]]==
+            [x[:7]+[x[7]*1000000000+x[8],x[9]*1000000000+x[10]] for x in cp["final_stamps"]],
+        "actual_retained_baseline_and_native_token")
+    for saved in row["records"]: saved["accepted"]=True
+    row.update(complete=True,first_error=None,checkpoint_files=files,
+        comparison=dict(feature_words=48,new_left_F64_words=10,old_right_F32_words=10,classes=2),
+        actual_original_used=v["used"],actual_extra_reserved=core["work"]["reserved"],
+        physical_cost=None,quality_certificate=None,delivery_committed=None)
+
+def run(artifacts,workspace,env,output,deadline,meter,state,spec,reference_raw,inputs_before):
+    state.update(listing="started",actual_list_names=[],passed_cases=0,complete=False,
+        cases=[dict(name=n,status="not_run",passed=False,first_error=None,partial_scan_error=None,records=[])
+            for n in NAMES],parity=dict(status="not_run",complete=False,first_error=None,records=[]),
+        setup_directories=[],checkpoint_files=None,old_tests_run=0)
+    artifact=artifacts["wire_tests"]["execution_artifact"]
+    streams,_=checks.command([artifact["path"],"--list"],workspace/"codex-rs",env,output,
+        "anchor48_list",deadline,10,STREAM_CAP,meter)
+    text=streams["stdout"].decode("utf-8")
+    names=[line[:-6] for line in text.splitlines() if line.endswith(": test")]
+    state["actual_list_names"]=names
+    bio.require(len(names)==20 and len(set(names))==20 and set(names)==ALL_NAMES
+        and re.search(r"(?m)^20 tests, 0 benchmarks$",text) and streams["stderr"]==b"",
+        "complete_twenty_names_only_four_new_exact")
+    state["listing"]="completed"
+    cases=output/"anchor48_cases"
+    bio.require(not os.path.lexists(cases),"new_four_case_root")
+    cases.mkdir(mode=0o700);pen_prepare.sync_dir(output)
+    state["setup_directories"].append(dict(path=str(cases),metadata=directory(cases),parent_fsync=True))
+    case_env=dict(env,HEPTA_ANCHOR48_CASE_ROOT=str(cases));state["case_environment"]=case_env
+    for index,row in enumerate(state["cases"]):
+        name="anchor48_case"+str(index+1);row["status"]="started";returned=False
+        try:
+            streams,item=checks.command([artifact["path"],row["name"],"--exact","--nocapture",
+                "--test-threads=1"],workspace/"codex-rs",case_env,output,name,deadline,90,STREAM_CAP,meter)
+            returned=True;capture(streams["stdout"],index,row,deadline,complete=True)
+            bio.require(streams["stderr"]==b"","no_new_case_stderr")
+            row.update(status="completed",passed=True,command=name,stdout_pin=item["stdout_pin"])
+            state["passed_cases"]+=1
+        except BaseException as exc:
+            row["status"]="incomplete";row["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+            if not returned:
+                try:
+                    raw=bio.raw_file(output/(name+".stdout.bin"),deadline,STREAM_CAP)
+                    capture(raw,index,row,deadline,complete=False)
+                except BaseException as tail:
+                    row["partial_scan_error"]=dict(type=type(tail).__name__,message=str(tail)[:2000])
+            raise
+    bio.require(state["passed_cases"]==4 and len(checks.OBSERVED)==7
+        and all(r["complete"] is True for r in checks.OBSERVED),"seven_closed_commands_before_parity")
+    parity=state["parity"];parity["status"]="started";returned=False
+    try:
+        root=output/"anchor48_parity"
+        bio.require(not os.path.lexists(root),"new_actual_fit0_checkpoint_root")
+        root.mkdir(mode=0o700);pen_prepare.sync_dir(output)
+        state["setup_directories"].append(dict(path=str(root),metadata=directory(root),parent_fsync=True))
+        stdin,reference=parity_packet(workspace,output,spec,reference_raw,deadline,inputs_before)
+        parity["stdin_pin"]=pin(stdin);parity["reference_pin"]=REF_PIN;parity["HEADS_pin"]=HEAD_PIN
+        binary=artifacts["inference"]["execution_artifact"]
+        streams,item=checks.command([binary["path"],"--stdin-sha256",pin(stdin)["sha256"]],
+            workspace/"codex-rs",env,output,"anchor48_parity",deadline,90,STREAM_CAP,meter,stdin=stdin)
+        returned=True
+        parity_result(streams["stdout"],stdin,reference,output,deadline,parity)
+        bio.require(streams["stderr"]==b"","no_actual_parity_stderr")
+        parity.update(status="completed",stdout_pin=item["stdout_pin"])
+    except BaseException as exc:
+        parity.update(status="incomplete",complete=False,
+            first_error=dict(type=type(exc).__name__,message=str(exc)[:2000]))
+        if not returned:
+            try:
+                raw=bio.raw_file(output/"anchor48_parity.stdout.bin",deadline,STREAM_CAP)
+                parity["partial_stdout_pin"]=pin(raw)
+            except BaseException as tail:
+                parity["partial_scan_error"]=dict(type=type(tail).__name__,message=str(tail)[:2000])
+        raise
+    bio.require(len(checks.OBSERVED)==8 and all(r["complete"] is True for r in checks.OBSERVED)
+        and parity["complete"] is True,"all_eight_original_Owners_and_parity_closed")
+    state["checkpoint_files"]=parity["checkpoint_files"]
+    bio.require(len(state["checkpoint_files"])==8,"six_case_files_and_two_parity_baseline_names")
+    state["complete"]=True
