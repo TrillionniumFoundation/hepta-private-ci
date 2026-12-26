@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.english384.tmpfs-path-successor.v2",
+  "status": "source_only_current_hypothesis_no_scientific_actual",
+  "parent": {
+    "index": "e194198bdc2ee3eba4b5535ced7fff6d5288404f",
+    "entry": "b114bb21642b96c603b0ae5a1ea349ea0c4d519a",
+    "materializer": "a49453f785ca8738d37200779a500a957bbcbf29",
+    "prior_root": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1"
+  },
+  "fixed_new_root": "/dev/shm/ndu-english384-reference-282018167c22-v2",
+  "source": "/dev/shm/ndu-english384-reference-282018167c22-v2/source_v1",
+  "output": "/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1",
+  "authority": "/dev/shm/ndu-english384-reference-282018167c22-v2/transport_v1/AUTH.reference.json",
+  "Root_reported_prior_failure": {
+    "H": "1a2b43b55d4-d253-3475f",
+    "terminal_exit": 1,
+    "seconds": 0.0802,
+    "available_bytes": 2119860224,
+    "required_bytes": 2415919104,
+    "constructors": 0,
+    "forwards": 0,
+    "fits": 0,
+    "writes": 0,
+    "outputs": 0,
+    "publication": null,
+    "full_receipt_pin": null,
+    "not_replayed": true
+  },
+  "Root_reported_readonly_observation": {
+    "H": "1a2b43ed6bc-d253-347fe",
+    "terminal_exit": 0,
+    "canonical_mount": "/dev/shm",
+    "filesystem": "tmpfs",
+    "device": 29,
+    "statvfs_flags": 6,
+    "mount_options": [
+      "rw",
+      "nosuid",
+      "nodev",
+      "usrquota"
+    ],
+    "noexec_observed": false,
+    "available_bytes": 18316267520,
+    "total_bytes": 65869475840,
+    "MemAvailable_KiB": 7570648,
+    "MemTotal_KiB": 128651320,
+    "Shmem_KiB": 107189292,
+    "SwapFree_KiB": 2272,
+    "persistent_cache_available_bytes": 2222919680,
+    "source": "Root provided actual result; this author made no host request.",
+    "publication": null,
+    "raw_pin": null,
+    "capacity_reserved": false
+  },
+  "unchanged_science": {
+    "all_20_other_native_bodies_equal": true,
+    "all_13_other_Python_equal": true,
+    "entry_body_delta": "one ROOT string only",
+    "objective": "f=0 expectation reference; unchanged synthetic labels/splits/utility",
+    "DATA_SPEC": "unchanged",
+    "three_fits_200_updates_each": true,
+    "policies": [
+      "baseline",
+      "learned",
+      "P0"
+    ],
+    "same_renderer_teacher_and_masks": true,
+    "all_work_counts_and_failure_prefix_rules": true,
+    "constructor_cap": 1,
+    "forward_cap": 768,
+    "no_new_model_forward": true,
+    "old13_not_executed": true,
+    "compile_or_native_execution": 0
+  },
+  "same_resources": {
+    "H_seconds": 600,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "memory_max_bytes": 3221225472,
+    "cpu_quota_percent": 200,
+    "main_read_requested_bytes": 1073741824,
+    "main_write_bytes": 268435456,
+    "main_read_calls": 32768,
+    "main_write_calls": 32768,
+    "main_explicit_opens": 16384,
+    "epoch_read_requested_bytes": 2147483648,
+    "epoch_read_calls": 16384,
+    "epoch_explicit_opens": 4100,
+    "output_files": 4096,
+    "output_file_bytes": 16777216,
+    "minimum_free_bytes": 2147483648,
+    "initial_write_headroom_bytes": 268435456,
+    "encoder_forward_attempts": 768,
+    "constructors": 1,
+    "fits": 3,
+    "fit_updates_each": 200,
+    "network_requests": 0,
+    "subprocesses": 0,
+    "compile": 0
+  },
+  "memory_and_tmpfs": {
+    "logical_mount_capacity_is_not_RAM_reservation": true,
+    "same_H_memory_limit_bytes": 3221225472,
+    "science_write_cap_bytes": 268435456,
+    "frozen_source_bytes": 222732,
+    "authority_max_bytes": 65536,
+    "materialization_receipt_max_bytes": 65536,
+    "source_plus_AUTH_receipt_and_science_write_payload_bound": 268789260,
+    "this_bound_excludes_filesystem_allocator_overhead_and_dynamic_process_memory": true,
+    "same_job_memory_accounting": "Resident anonymous memory, libraries/file cache and shmem attributed by the actual runtime remain subject to the real H/cgroup limit; pages are not a separate unlimited storage pool. No peak RSS or guaranteed spare-memory claim.",
+    "high_shared_memory_observation_preserved": true,
+    "swap_not_relied_on": true,
+    "OOM_or_external_capacity_change": "Failure retains whatever actual files/streams were produced; no automatic retry or fallback.",
+    "free_guard": "Original statvfs(ROOT) initial >=2GiB+256MiB and later >=2GiB remain exactly unchanged. With ROOT on tmpfs this checks the actual tmpfs backing store, not persistent .cache. It does not check or reserve all physical RAM."
+  },
+  "execution_mount": {
+    "ELF_paths": "Original persistent /usr/bin/python3.14 for materialization and original persistent MiniLM venv/bin/python for science; unchanged ORT/tokenizers/NumPy shared libraries remain on persistent paths.",
+    "tmpfs_contents": "Python source text, AUTH, receipt and application data only; no Cargo, compiler, executable copy or newly loaded .so.",
+    "noexec": "This design does not require exec permission on tmpfs. The observed mount currently lacks noexec, but neither remount nor relaxed mount permission is requested.",
+    "canonical_no_symlink_gates_unchanged": true
+  },
+  "authorization": {
+    "allowed_Root_fields": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "template_all_other_fields_exact": true,
+    "source_freeze": {
+      "bytes": 3370,
+      "sha256": "2fa8aff95ae31fdca380084ecbc648f19eec02ff89dfc7a6ee60a6995432e021"
+    },
+    "AUTH_pin": null,
+    "materialization_H": null,
+    "science_H": null
+  },
+  "original_files_retained": true,
+  "original_failure_not_converted_to_success": true,
+  "host_calls_by_author": 0,
+  "models_by_author": 0,
+  "normal_ref_writes": 0
+}

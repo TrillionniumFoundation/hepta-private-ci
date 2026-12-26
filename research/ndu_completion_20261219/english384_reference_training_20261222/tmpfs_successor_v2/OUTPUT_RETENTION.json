@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.english384.tmpfs-output-retention.v2",
+  "source_only": true,
+  "owner": "Root",
+  "scientific_output": "/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1",
+  "automatic_execution": false,
+  "reason": "H output_durable confirms job stdout/stderr, not durable storage of application files in tmpfs. Preserve this entire tmpfs prefix until raw output transport and normal Git readback are complete.",
+  "science_unchanged": {
+    "application_write_cap_bytes": 268435456,
+    "per_file_cap_bytes": 16777216,
+    "manifest_cap_bytes": 2097152,
+    "files_cap": 4096,
+    "actual_manifest": null,
+    "actual_H": null
+  },
+  "after_terminal_sequence": [
+    "Retain original H dispatch, status, stdout and stderr; do not replay a failed or unknown identity.",
+    "Read fixed OUTPUT_MANIFEST.json and RESULT.json from the exact output root if present. Use original versions and verify whole bytes/SHA; do not repair or regenerate a missing terminal file.",
+    "For success, the exact manifest members plus OUTPUT_MANIFEST.json must match the bounded ordinary file set. Read every complete original member; retain its original raw bytes, size/SHA and first/last file identity. Check no incomplete/unobserved names and join H/summary/RESULT/manifest.",
+    "For failure, retain existing manifest/RESULT if any and the original incomplete/unobserved prefix; no substitute rows or output files. If manifest is absent, bound a read-only inventory to this exact run root and preserve that explicit incomplete state.",
+    "Root may reuse its already reviewed lossless gzip transport after terminal closure. Give that saved-output operation its own finite input/write/time/memory allowance; do not hide compression or a new archive inside the science H budgets.",
+    "Retain each original logical member pin and its physical transport mapping. Check gzip/deflate integrity, exact decompressed total bytes and every original SHA after full return; a compressed archive SHA alone is insufficient.",
+    "Publish complete raw members or the original lossless archive plus mapping through normal Git, then verify full readback. Keep the tmpfs source/output prefix until Root confirms all members. This package contains no unlink/rmtree/cleanup request."
+  ],
+  "transport_bounds_as_proposal_only": {
+    "uncompressed_application_files_max": 268435456,
+    "logical_file_count_max": 4096,
+    "one_member_max": 16777216,
+    "compressed_and_manifest_output_cap": 536870912,
+    "streaming_required": true,
+    "new_transport_actual": null,
+    "post_run_cost_separate": true
+  },
+  "fixed_materialization_receipt": "/dev/shm/ndu-english384-reference-282018167c22-v2/transport_v1/MATERIALIZATION_RECEIPT.json",
+  "same_source_and_AUTH_retention": "Bundle, freeze and source publication are already immutable inputs; retain the exact approved AUTH and materializer receipt from this new root as well.",
+  "volatile_loss": "A reboot, memory pressure kill or external tmpfs removal can lose not-yet-returned files. H0 alone cannot recreate them; source-only analysis makes no durability promise.",
+  "old_roots": {
+    "reference_v1": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1",
+    "qualification13": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+    "model_and_venv": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+  },
+  "old_roots_writes": 0,
+  "model_calls": 0,
+  "fit_calls": 0,
+  "host_calls_by_author": 0,
+  "normal_ref_writes": 0
+}
