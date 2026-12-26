@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.at-hia-generator.requests.v1",
+  "dispatch_count": 1,
+  "Root_only_dispatcher": true,
+  "actual": null,
+  "authorization": {
+    "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_hia_binding_v1.json",
+    "template": {
+      "blob_sha": "3224e93cab2dd9ce82092eeba1170178e00f2f65",
+      "bytes": 19372,
+      "sha256": "4b87fb222fe449a4d83f7b7f1bc39d79e9444c4826da28a5b21910ba51ccba51"
+    },
+    "actual_pin": null
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v1/run_at_hia.py",
+      "--stage",
+      "at_hia_profiles",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_hia_binding_v1.json",
+      "--authorization-sha256",
+      "ROOT_FILL_ACTUAL_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "env": {
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-at-HIA-keep-omit-282018167c22-v1"
+  },
+  "before_dispatch": [
+    "Root source review, normal-ref publication/readback and actual AUTH SHA",
+    "create-only44 source files with full pins including decoded ordinary ELF13720B",
+    "fixed15 old inputs unchanged complete pins",
+    "retained HIA actual build/machine/ELF provenance review; no assumption this host mapping already qualified"
+  ],
+  "no_candidate_execution_in_source_materialization": true,
+  "no_automatic_retry": true,
+  "qualification_and_full_law": "one request:8 pure host argument rejects; then unchanged27 plus1080 generator calls with exactly618 native scalar returns; one certified reward exp after complete STUDY write/readback",
+  "new_owner_created": false
+}

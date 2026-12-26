@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.at-hia-generator.static-checks.v1",
+  "checks": [
+    {
+      "id": "exact_42_payload_names",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "manifest_payload_pins",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "44_unique_native_targets",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "native_byte_sum",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "current_root_joins",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "input_plan_and_15_pins_unchanged",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "old_checked_put_and_history_bytes_unchanged",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "32_exact_parent_reuse",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "32_local_modules_match_source",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "original_epoch_pin",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "original_reward_pin",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "ELF_original_b64_exact",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "618_and_1098_coverage_counts",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "bounded_named_plus_adapter_IO",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "bounded_output_file_caps",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    },
+    {
+      "id": "source_only_AUTH_unapproved",
+      "passed": true,
+      "method": "deterministic session text/JSON/byte arithmetic only"
+    }
+  ],
+  "patches": [
+    {
+      "name": "at_profile_control.py",
+      "parent_blob": "b0613c9f74397b1d6a78437a1352ba982e5c240b",
+      "hunks": 3,
+      "added": 10,
+      "deleted": 4,
+      "exact_reconstructed": true
+    },
+    {
+      "name": "single_path_generate.py",
+      "parent_blob": "02f28a6b70fc1592ab29cbd1d8d0f69ebfafa4f5",
+      "hunks": 3,
+      "added": 10,
+      "deleted": 3,
+      "exact_reconstructed": true
+    },
+    {
+      "name": "at_profile_study.py",
+      "parent_blob": "06cac44901cf3fb36873d8c5f62ce2d8c3da7f39",
+      "hunks": 2,
+      "added": 3,
+      "deleted": 2,
+      "exact_reconstructed": true
+    },
+    {
+      "name": "run_at_hia.py",
+      "parent_blob": "89867efd7cc573514e842bdb286004378fd5a4fb",
+      "hunks": 13,
+      "added": 60,
+      "deleted": 12,
+      "exact_reconstructed": true
+    }
+  ],
+  "patch_headers": {
+    "logical_target_patch": {
+      "blob_sha": "de69f8cf797dc20fe69e9d33a644fb2606a5e30e",
+      "bytes": 17652,
+      "sha256": "c55d3afe79145cc62d70721bf0ed629fd1495a68ff9607c4ef8c32dae145eff1"
+    },
+    "applicable_rename_header": {
+      "blob_sha": "464b226f6963a159d9f23c4e04381bf9e46e7432",
+      "bytes": 17656,
+      "sha256": "5c475c8f581b35637bcc19ce33800f1c9849d3eb03ad76d03b4d1bb63dee91ec"
+    },
+    "hunk_bodies_unchanged": true
+  },
+  "ELF": {
+    "base64": {
+      "blob_sha": "e232c4c896231c5d1082bf02b36eaa6b0628c1b3",
+      "bytes": 18296,
+      "sha256": "5a82a2a6fb36978f72a74105232e22c16da42d84e20c545e162f0d457a8ace88"
+    },
+    "decoded": {
+      "bytes": 13720,
+      "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5"
+    },
+    "method": "pure JS base64 byte reconstruction/full SHA; not dlopen or ABI execution",
+    "native_file_readback": null
+  },
+  "semantic_read_scope": [
+    "six candidate Python sources",
+    "four parent Python files and exact diff",
+    "original Epoch maps/module/file gates",
+    "parent helper/provenance consumers",
+    "actual HIA build/machine evidence and fixed scalar export"
+  ],
+  "not_claimed": [
+    "candidate AST/import or execution",
+    "new host ELF mapping pass",
+    "new618 native returns",
+    "new generator or reward pass",
+    "whole-language soundness",
+    "complete physical cost"
+  ],
+  "candidate_executed": false,
+  "H_calls": 0,
+  "model_calls": 0,
+  "FFI_calls": 0,
+  "host_writes": 0,
+  "ref_writes": 0
+}
