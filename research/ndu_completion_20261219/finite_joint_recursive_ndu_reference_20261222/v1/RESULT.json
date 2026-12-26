@@ -4071,3 +4071,483 @@
             "laws": 3,
             "worlds": 4
           },
+          {
+            "stage": "policy_complete",
+            "serial": 0
+          }
+        ],
+        "work": {
+          "integer": 9126,
+          "rational": 1478,
+          "gcd": 1478,
+          "comparisons": 515,
+          "guards": 2777,
+          "atoms": 8,
+          "policy_tables": 1,
+          "node_backups": 30,
+          "forward_steps": 12,
+          "error_nodes": 0,
+          "max_bits": 10
+        },
+        "result": {
+          "policy_count": 1,
+          "decision_nodes": [
+            0,
+            1,
+            2,
+            3,
+            6
+          ],
+          "full_catalogue_best_serial": 0,
+          "full_catalogue_best_values": [
+            "1/2",
+            "1/2",
+            "3/8"
+          ],
+          "finite_mu_robust_value": "3/8",
+          "individually_best_serials": [
+            0,
+            0,
+            0
+          ],
+          "restricted_best_serial": 0,
+          "restricted_best_value": "3/8",
+          "restricted_gap": "0",
+          "independent_node_mu_value_NOT_original_problem": "0",
+          "attainable_value_vectors": [
+            {
+              "serial": 0,
+              "policy": [
+                0,
+                0,
+                0,
+                0,
+                null,
+                null,
+                0,
+                null,
+                null
+              ],
+              "values": [
+                "1/2",
+                "1/2",
+                "3/8"
+              ],
+              "worst": "3/8",
+              "risk": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "paths": [
+                {
+                  "world": 0,
+                  "terminal": 4,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "region",
+                      "obs": "A",
+                      "next": 1
+                    },
+                    {
+                      "node": 1,
+                      "action": "flow",
+                      "obs": "elapsed",
+                      "next": 3
+                    },
+                    {
+                      "node": 3,
+                      "action": "assessment",
+                      "obs": "w0",
+                      "next": 4
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "world": 1,
+                  "terminal": 5,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "region",
+                      "obs": "A",
+                      "next": 1
+                    },
+                    {
+                      "node": 1,
+                      "action": "flow",
+                      "obs": "elapsed",
+                      "next": 3
+                    },
+                    {
+                      "node": 3,
+                      "action": "assessment",
+                      "obs": "w1",
+                      "next": 5
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "world": 2,
+                  "terminal": 7,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "region",
+                      "obs": "B",
+                      "next": 2
+                    },
+                    {
+                      "node": 2,
+                      "action": "flow",
+                      "obs": "elapsed",
+                      "next": 6
+                    },
+                    {
+                      "node": 6,
+                      "action": "assessment",
+                      "obs": "w2",
+                      "next": 7
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "world": 3,
+                  "terminal": 8,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "region",
+                      "obs": "B",
+                      "next": 2
+                    },
+                    {
+                      "node": 2,
+                      "action": "flow",
+                      "obs": "elapsed",
+                      "next": 6
+                    },
+                    {
+                      "node": 6,
+                      "action": "assessment",
+                      "obs": "w3",
+                      "next": 8
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          ],
+          "improvement": null,
+          "J22_conditional": null,
+          "mu_scope": "only explicitly listed finite root laws; shared policy across them",
+          "infinite_convex_U_solved": false,
+          "ridge_parameters_optimized": false,
+          "reference_family": "all admitted observable-history tables"
+        }
+      }
+    },
+    {
+      "id": "F15_zero_probability_does_not_waive_budget",
+      "checks_started": 95,
+      "checks_completed": 2,
+      "actual": {
+        "schema": "hepta.joint-exact-reference.result.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "action_reserve"
+        },
+        "prefix": [],
+        "work": {
+          "integer": 641,
+          "rational": 131,
+          "gcd": 131,
+          "comparisons": 40,
+          "guards": 394,
+          "atoms": 0,
+          "policy_tables": 0,
+          "node_backups": 0,
+          "forward_steps": 0,
+          "error_nodes": 0,
+          "max_bits": 2
+        },
+        "result": null
+      }
+    },
+    {
+      "id": "F16_right_risk_not_joint_scalar",
+      "checks_started": 97,
+      "checks_completed": 2,
+      "actual": {
+        "schema": "hepta.joint-exact-reference.result.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "terminal_risk_capital"
+        },
+        "prefix": [],
+        "work": {
+          "integer": 194,
+          "rational": 39,
+          "gcd": 39,
+          "comparisons": 14,
+          "guards": 116,
+          "atoms": 0,
+          "policy_tables": 0,
+          "node_backups": 0,
+          "forward_steps": 0,
+          "error_nodes": 0,
+          "max_bits": 2
+        },
+        "result": null
+      }
+    },
+    {
+      "id": "F17_hidden_history_split_rejected",
+      "checks_started": 99,
+      "checks_completed": 2,
+      "actual": {
+        "schema": "hepta.joint-exact-reference.result.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "duplicate_observable_history"
+        },
+        "prefix": [],
+        "work": {
+          "integer": 219,
+          "rational": 44,
+          "gcd": 44,
+          "comparisons": 14,
+          "guards": 142,
+          "atoms": 0,
+          "policy_tables": 0,
+          "node_backups": 0,
+          "forward_steps": 0,
+          "error_nodes": 0,
+          "max_bits": 3
+        },
+        "result": null
+      }
+    },
+    {
+      "id": "F18_common_box_rejected",
+      "checks_started": 101,
+      "checks_completed": 3,
+      "actual": {
+        "schema": "hepta.joint-exact-reference.result.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "common_value_box"
+        },
+        "prefix": [
+          {
+            "stage": "admitted",
+            "nodes": 4,
+            "actions": 3,
+            "atoms": 3,
+            "laws": 1,
+            "worlds": 1
+          },
+          {
+            "stage": "policy_complete",
+            "serial": 0
+          },
+          {
+            "stage": "policy_complete",
+            "serial": 1
+          }
+        ],
+        "work": {
+          "integer": 2325,
+          "rational": 383,
+          "gcd": 383,
+          "comparisons": 167,
+          "guards": 882,
+          "atoms": 3,
+          "policy_tables": 2,
+          "node_backups": 11,
+          "forward_steps": 4,
+          "error_nodes": 0,
+          "max_bits": 2
+        },
+        "result": null
+      }
+    },
+    {
+      "id": "F19_conditional_capital_allocation",
+      "checks_started": 104,
+      "checks_completed": 6,
+      "actual": {
+        "schema": "hepta.joint-exact-reference.result.v1",
+        "complete": true,
+        "first_error": null,
+        "prefix": [
+          {
+            "stage": "admitted",
+            "nodes": 3,
+            "actions": 1,
+            "atoms": 2,
+            "laws": 1,
+            "worlds": 2
+          },
+          {
+            "stage": "policy_complete",
+            "serial": 0
+          }
+        ],
+        "work": {
+          "integer": 1363,
+          "rational": 230,
+          "gcd": 230,
+          "comparisons": 87,
+          "guards": 547,
+          "atoms": 2,
+          "policy_tables": 1,
+          "node_backups": 2,
+          "forward_steps": 2,
+          "error_nodes": 0,
+          "max_bits": 3
+        },
+        "result": {
+          "policy_count": 1,
+          "decision_nodes": [
+            0
+          ],
+          "full_catalogue_best_serial": 0,
+          "full_catalogue_best_values": [
+            "1/2"
+          ],
+          "finite_mu_robust_value": "1/2",
+          "individually_best_serials": [
+            0
+          ],
+          "restricted_best_serial": 0,
