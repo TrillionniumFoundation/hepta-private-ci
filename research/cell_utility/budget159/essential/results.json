@@ -1,0 +1,278 @@
+{
+  "adoptions": 0,
+  "counts": {
+    "parent": {
+      "certified_leaves": 1181,
+      "changed_worlds": 165,
+      "cheaper": 361773,
+      "differs": 767,
+      "discount": 757,
+      "earlier": 279815,
+      "encoder_rows": 13135,
+      "faster": 696,
+      "fewer": 42039,
+      "later": 131,
+      "new_paths": 5860,
+      "older_paths": 6106,
+      "paid_less": 370575,
+      "paid_more": 6966,
+      "pairs": 600,
+      "strict_read": 119,
+      "strictly_cheaper": 973,
+      "total": 1492992
+    },
+    "parent_cut": {
+      "cheaper": 108459,
+      "differs": 219,
+      "discount": 172,
+      "earlier": 0,
+      "faster": 0,
+      "fewer": 7533,
+      "new_paths": 5860,
+      "older_paths": 5946,
+      "paid_less": 120690,
+      "paid_more": 9882,
+      "strict_read": 13,
+      "total": 1492992
+    },
+    "swap": {
+      "cheaper": 7533,
+      "differs": 65,
+      "discount": 13,
+      "earlier": 0,
+      "faster": 0,
+      "fewer": 7533,
+      "new_paths": 5860,
+      "older_paths": 5946,
+      "paid_less": 20007,
+      "paid_more": 9882,
+      "strict_read": 13,
+      "total": 1492992
+    },
+    "used": {
+      "changes": 47,
+      "cheaper": 7533,
+      "earlier": 0,
+      "fallback": 18,
+      "fewer": 7533,
+      "paid_less": 18711,
+      "paid_more": 0,
+      "saving": 29,
+      "total": 1492992
+    }
+  },
+  "law": {
+    "independent": {
+      "changes": {
+        "J_down": 0,
+        "J_up": 28,
+        "calls_down": 0,
+        "calls_up": 1,
+        "changed": 47,
+        "mean_down": 0,
+        "mean_up": 28
+      },
+      "checks": {
+        "J": true,
+        "calls": false,
+        "mean": true,
+        "risk": true
+      },
+      "paired": [
+        0.00012471141544257298,
+        0.0007387924656605975
+      ],
+      "passed": false,
+      "values": {
+        "parent": {
+          "J": [
+            -0.25864766701717834,
+            -0.2586476670171783
+          ],
+          "calls": [
+            3.174296916280209,
+            3.1742969162802095
+          ],
+          "mean": [
+            0.07095526626986322,
+            0.07095526626986323
+          ],
+          "pooled_CVaR95": [
+            1.1914398564969577,
+            1.191439856496958
+          ]
+        },
+        "parent_cut": {
+          "J": [
+            -0.2476436020298967,
+            -0.24764360202989666
+          ],
+          "calls": [
+            2.835091202370281,
+            2.8350912023702812
+          ],
+          "mean": [
+            0.07581260066274709,
+            0.0758126006627471
+          ],
+          "pooled_CVaR95": [
+            1.1804211626757637,
+            1.180421162675764
+          ]
+        },
+        "proposed": {
+          "J": [
+            -0.23761276335089834,
+            -0.23761276335089832
+          ],
+          "calls": [
+            2.835091202370281,
+            2.8350912023702812
+          ],
+          "mean": [
+            0.08123134536144135,
+            0.08123134536144136
+          ],
+          "pooled_CVaR95": [
+            1.1619727867545473,
+            1.1619727867545475
+          ]
+        },
+        "swap": {
+          "J": [
+            -0.23799971735884523,
+            -0.2379997173588452
+          ],
+          "calls": [
+            2.835091202370281,
+            2.8350912023702812
+          ],
+          "mean": [
+            0.08097545312592276,
+            0.08097545312592277
+          ],
+          "pooled_CVaR95": [
+            1.1624970338442606,
+            1.1624970338442608
+          ]
+        }
+      }
+    },
+    "learned": {
+      "changes": {
+        "J_down": 0,
+        "J_up": 28,
+        "calls_down": 0,
+        "calls_up": 1,
+        "changed": 47,
+        "mean_down": 0,
+        "mean_up": 28
+      },
+      "checks": {
+        "J": true,
+        "calls": false,
+        "mean": true,
+        "risk": true
+      },
+      "paired": [
+        0.0001229727091106334,
+        0.0007439918326869239
+      ],
+      "passed": false,
+      "values": {
+        "parent": {
+          "J": [
+            -0.15290123650810014,
+            -0.1529012365081001
+          ],
+          "calls": [
+            3.1754676640607844,
+            3.175467664060785
+          ],
+          "mean": [
+            0.17599475802942297,
+            0.175994758029423
+          ],
+          "pooled_CVaR95": [
+            1.188565271587661,
+            1.1885652715876611
+          ]
+        },
+        "parent_cut": {
+          "J": [
+            -0.14199317878485532,
+            -0.1419931787848553
+          ],
+          "calls": [
+            2.83506143908651,
+            2.8350614390865103
+          ],
+          "mean": [
+            0.1808747603807393,
+            0.18087476038073932
+          ],
+          "pooled_CVaR95": [
+            1.178069299098918,
+            1.1780692990989183
+          ]
+        },
+        "proposed": {
+          "J": [
+            -0.131748394654297,
+            -0.13174839465429697
+          ],
+          "calls": [
+            2.83506143908651,
+            2.8350614390865103
+          ],
+          "mean": [
+            0.18629597740134138,
+            0.1862959774013414
+          ],
+          "pooled_CVaR95": [
+            1.158775030659093,
+            1.1587750306590932
+          ]
+        },
+        "swap": {
+          "J": [
+            -0.13213675343025275,
+            -0.13213675343025272
+          ],
+          "calls": [
+            2.83506143908651,
+            2.8350614390865103
+          ],
+          "mean": [
+            0.1860400779354089,
+            0.18604007793540892
+          ],
+          "pooled_CVaR95": [
+            1.1593048678991862,
+            1.1593048678991864
+          ]
+        }
+      }
+    }
+  },
+  "overlap": {
+    "common": 0,
+    "extra": 20384,
+    "previous": 656,
+    "unique": 2048
+  },
+  "passed": false,
+  "seed": "74bc8b585ca7fbf66d7e639614566b22",
+  "source": {
+    "../causal/tree.py": "b2da9a5df4e2282e4c60c9da6b34c23f72bcb3174b262ec9e500fb5417f1b075",
+    "../dominance/bounds.py": "3b2724510730f7891d70cf70debbbde4f340fec3761a513fb94a2c61014388e4",
+    "../stopping/results.json": "42453e7a296078c4746b3fd32563c1ad776e7c0a69c094050187f9e402f56350",
+    "PLAN.md": "bb0a282d6aa845a69309a46cad03325dd60b9c8cd0fa9572474d47d4cbfe9e22",
+    "PROOF.md": "15f2cf6cba51fe92c763dffb7074cce125c46766b6cdc403cd23a417cce2205c",
+    "run.py": "15826377966fa4fcc96ae9678301a0dc14044200ad5ae8b635620ac3604c17ab",
+    "schedule.py": "38069cc9e2ca3a1ddfdb5c67c926644ca3a12db1bb9a3a580f49efc09bd2d8bf",
+    "study.py": "75de3062f533c7bcfc68db83d8b1e42f0e9f87a5a3d08499c5c097183d640b77",
+    "test_schedule.py": "6b26351e15e7d3362f70b7fbb88a403b1debfa6c0f817542db5da28c02cd9f8c"
+  },
+  "trace": "c3f12d3868a433db5162ed6b53f2786577c6ad5c5a526dc3ffbeb9dd0d50941a"
+}
