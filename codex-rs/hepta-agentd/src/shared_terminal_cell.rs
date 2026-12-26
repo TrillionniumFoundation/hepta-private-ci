@@ -187,6 +187,7 @@ pub struct AgentdSharedReplayHostV1 {
     source: Arc<CognitiveStore>,
     consumer: FederationConsumerAccess,
     purpose: SharedExperiencePurposeV1,
+    original_writer: Option<Arc<codex_hepta_memory::ProductionDurableWriter>>,
 }
 
 impl AgentdSharedReplayHostV1 {
@@ -243,7 +244,37 @@ impl AgentdSharedReplayHostV1 {
                 parameter_scope,
                 artifact_consumer,
             },
+            original_writer: None,
         })
+    }
+
+    /// Only the original product-host factory supplies this recovered Memory
+    /// object and its retained writer. Path equality alone grants no access.
+    #[cfg(target_os = "linux")]
+    pub(crate) fn from_original_production_owner(
+        source: Arc<CognitiveStore>,
+        consumer: FederationConsumerAccess,
+        parameter_scope: String,
+        artifact_consumer: AgentId,
+        writer: Arc<codex_hepta_memory::ProductionDurableWriter>,
+    ) -> Result<Self, SharedTerminalCellError> {
+        if writer.owner_agent_id() != source.owner_agent_id()
+            || writer.database_path() != source.path()
+        {
+            return Err(SharedTerminalCellError::Binding("original Memory writer"));
+        }
+        let mut replay = Self::new(source, consumer, parameter_scope, artifact_consumer)?;
+        replay.original_writer = Some(writer);
+        Ok(replay)
+    }
+
+    async fn require_original_writer(&self) -> Result<(), SharedTerminalCellError> {
+        if let Some(writer) = self.original_writer.as_ref() {
+            writer.verify_current_authority().await.map_err(|_| {
+                SharedTerminalCellError::Binding("original production writer is not current")
+            })?;
+        }
+        Ok(())
     }
 
     pub fn consumer_agent_id(&self) -> &AgentId {
@@ -258,7 +289,7 @@ impl AgentdSharedReplayHostV1 {
         profile: TerminalCellProfileV1,
         now: u64,
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
-        let source = self.read_source(policy_id).await?;
+        let source = self.training_source(policy_id).await?;
         let candidate = Self::fit_from_source(source, ledger, dataset, profile, now)?;
         self.revalidate(&candidate, ledger, now).await?;
         Ok(candidate)
@@ -278,7 +309,10 @@ impl AgentdSharedReplayHostV1 {
         &self,
         policy_id: &Sha256Digest,
     ) -> Result<SharedExperienceUseV1, SharedTerminalCellError> {
-        self.read_source(policy_id).await
+        self.require_original_writer().await?;
+        let source = self.read_source(policy_id).await?;
+        self.require_original_writer().await?;
+        Ok(source)
     }
 
     pub(crate) fn fit_from_source(

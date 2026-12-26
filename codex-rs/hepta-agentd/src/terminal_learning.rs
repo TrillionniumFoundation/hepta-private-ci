@@ -23,6 +23,7 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use tokio::sync::Semaphore;
+use tokio::sync::TryAcquireError;
 use tokio::sync::oneshot;
 
 use crate::AgentdSharedReplayHostV1;
@@ -31,6 +32,22 @@ use crate::TerminalLearningReceiptV1;
 use crate::TerminalLearningRequestV1;
 use crate::TerminalLearningSourceLineageV1;
 use crate::terminal_learning_types::TerminalLearningModeV1;
+
+#[cfg(target_os = "linux")]
+#[path = "paired_terminal_binding.rs"]
+mod paired_binding;
+#[cfg(target_os = "linux")]
+pub(crate) use paired_binding::PairedTerminalBindingPlanV1;
+#[cfg(target_os = "linux")]
+pub(crate) use paired_binding::PairedTerminalEventPairV1;
+#[cfg(target_os = "linux")]
+pub(crate) use paired_binding::PairedTerminalLearningReceiptV1;
+#[cfg(target_os = "linux")]
+pub(crate) use paired_binding::PreparedPairedTerminalV1;
+
+#[path = "terminal_native_lifetime.rs"]
+mod native_lifetime;
+pub(crate) use native_lifetime::TerminalNativeLifetimeV1;
 
 type JobResult = Result<TerminalLearningReceiptV1, TerminalLearningErrorV1>;
 
@@ -67,6 +84,7 @@ pub struct AgentdTerminalLearningOwnerV1 {
     replay: Arc<AgentdSharedReplayHostV1>,
     jobs: Arc<Mutex<BTreeMap<StableId, Job>>>,
     compute: Arc<Semaphore>,
+    native_lifetime: Arc<TerminalNativeLifetimeV1>,
     maximum_jobs: usize,
     // Last: all actual facade state retires before the original process File.
     process_writer_lifetime: Option<Arc<File>>,
@@ -88,13 +106,16 @@ impl AgentdTerminalLearningOwnerV1 {
         if replay.consumer_agent_id() != &agent_id {
             return Err(TerminalLearningErrorV1::WrongScope);
         }
+        let compute = Arc::new(Semaphore::new(/*permits*/ 1));
+        let native_lifetime = Arc::new(TerminalNativeLifetimeV1::new(Arc::clone(&compute)));
         Ok(Self {
             agent_id,
             producer_id,
             ledger,
             replay,
             jobs: Arc::new(Mutex::new(BTreeMap::new())),
-            compute: Arc::new(Semaphore::new(/*permits*/ 1)),
+            compute,
+            native_lifetime,
             maximum_jobs,
             process_writer_lifetime: None,
         })
@@ -113,6 +134,10 @@ impl AgentdTerminalLearningOwnerV1 {
         Ok(())
     }
 
+    pub(crate) fn native_lifetime(&self) -> Arc<TerminalNativeLifetimeV1> {
+        Arc::clone(&self.native_lifetime)
+    }
+
     pub(crate) fn agent_id(&self) -> &AgentId {
         &self.agent_id
     }
@@ -128,12 +153,38 @@ impl AgentdTerminalLearningOwnerV1 {
         now: u64,
     ) -> Result<TerminalLearningReceiptV1, TerminalLearningErrorV1> {
         request.job_digest(&self.agent_id, &self.producer_id)?;
-        tokio::time::timeout(
-            Duration::from_millis(request.budget.maximum_wall_milliseconds),
-            self.execute(request, now, TerminalLearningModeV1::Train),
+        let end = tokio::time::Instant::now()
+            + Duration::from_millis(request.budget.maximum_wall_milliseconds);
+        self.train_until(request, now, end).await
+    }
+
+    /// A stricter supervised end does not change signed request identity. It
+    /// reaches the blocking worker as well as the async wait. Atomic fits remain
+    /// non-preemptible; expiry cannot prove that no work occurred.
+    pub(crate) async fn train_until(
+        &self,
+        request: TerminalLearningRequestV1,
+        now: u64,
+        end: tokio::time::Instant,
+    ) -> Result<TerminalLearningReceiptV1, TerminalLearningErrorV1> {
+        request.job_digest(&self.agent_id, &self.producer_id)?;
+        let end = end.min(
+            tokio::time::Instant::now()
+                + Duration::from_millis(request.budget.maximum_wall_milliseconds),
+        );
+        if tokio::time::Instant::now() >= end {
+            return Err(TerminalLearningErrorV1::DeadlineExceeded);
+        }
+        let result = tokio::time::timeout_at(
+            end,
+            self.execute(request, now, TerminalLearningModeV1::Train, end.into_std()),
         )
         .await
-        .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?
+        .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?;
+        if tokio::time::Instant::now() >= end {
+            return Err(TerminalLearningErrorV1::CommitUncertain);
+        }
+        result
     }
 
     /// Current owner-authenticated readback of an existing job. Missing state
@@ -144,9 +195,10 @@ impl AgentdTerminalLearningOwnerV1 {
         now: u64,
     ) -> Result<TerminalLearningReceiptV1, TerminalLearningErrorV1> {
         request.job_digest(&self.agent_id, &self.producer_id)?;
+        let end = Instant::now() + Duration::from_millis(request.budget.maximum_wall_milliseconds);
         tokio::time::timeout(
             Duration::from_millis(request.budget.maximum_wall_milliseconds),
-            self.execute(request, now, TerminalLearningModeV1::Readback),
+            self.execute(request, now, TerminalLearningModeV1::Readback, end),
         )
         .await
         .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?
@@ -157,7 +209,11 @@ impl AgentdTerminalLearningOwnerV1 {
         request: TerminalLearningRequestV1,
         now: u64,
         mode: TerminalLearningModeV1,
+        end: Instant,
     ) -> JobResult {
+        if Instant::now() >= end {
+            return Err(TerminalLearningErrorV1::DeadlineExceeded);
+        }
         let digest = request.job_digest(&self.agent_id, &self.producer_id)?;
         let state = {
             let mut jobs = self
@@ -173,6 +229,7 @@ impl AgentdTerminalLearningOwnerV1 {
                 if matches!(mode, TerminalLearningModeV1::Readback) {
                     return Err(TerminalLearningErrorV1::CommitUncertain);
                 }
+                self.native_lifetime.require_fit_open()?;
                 if jobs.len() >= self.maximum_jobs {
                     return Err(TerminalLearningErrorV1::Capacity);
                 }
@@ -209,7 +266,7 @@ impl AgentdTerminalLearningOwnerV1 {
         {
             return Err(TerminalLearningErrorV1::Conflict);
         }
-        check_deadline(&request, projected_now(now, admitted_at))?;
+        check_work_budget(&request, now, admitted_at, end)?;
         // Claim the operation and lane together. A concurrent retry observes
         // Computing (unknown), never a Busy result implying its work did not run.
         // No await separates this claim from submitting the native job.
@@ -223,9 +280,13 @@ impl AgentdTerminalLearningOwnerV1 {
                 .ok_or(TerminalLearningErrorV1::CommitUncertain)?;
             match &job.state {
                 JobState::Admitted => {
-                    let permit = Arc::clone(&self.compute)
-                        .try_acquire_owned()
-                        .map_err(|_| TerminalLearningErrorV1::Busy)?;
+                    let permit = Arc::clone(&self.compute).try_acquire_owned().map_err(
+                        |error| match error {
+                            TryAcquireError::Closed => TerminalLearningErrorV1::Unavailable,
+                            TryAcquireError::NoPermits => TerminalLearningErrorV1::Busy,
+                        },
+                    )?;
+                    let permit = self.native_lifetime.claim_terminal_native_work(permit)?;
                     job.state = JobState::Computing;
                     Ok(permit)
                 }
@@ -252,23 +313,30 @@ impl AgentdTerminalLearningOwnerV1 {
             work: move || {
                 let _permit = permit;
                 let result = (|| {
-                    check_work_budget(&native_request, now, admitted_at)?;
+                    check_work_budget(&native_request, now, admitted_at, end)?;
                     let _ = ready.send(());
                     let remaining =
                         Duration::from_millis(native_request.budget.maximum_wall_milliseconds)
-                            .saturating_sub(admitted_at.elapsed());
+                            .saturating_sub(admitted_at.elapsed())
+                            .min(end.saturating_duration_since(Instant::now()));
                     let source =
                         authorization
                             .recv_timeout(remaining)
                             .map_err(|error| match error {
-                                RecvTimeoutError::Timeout => {
-                                    TerminalLearningErrorV1::DeadlineExceeded
-                                }
+                                RecvTimeoutError::Timeout => TerminalLearningErrorV1::DeadlineExceeded,
                                 RecvTimeoutError::Disconnected => {
                                     TerminalLearningErrorV1::CommitUncertain
                                 }
                             })??;
-                    fit_native(&ledger, &native_request, digest, source, now, admitted_at)
+                    fit_native(
+                        &ledger,
+                        (&_permit, end),
+                        &native_request,
+                        digest,
+                        source,
+                        now,
+                        admitted_at,
+                    )
                 })();
                 let mut jobs = jobs
                     .lock()
@@ -304,13 +372,10 @@ impl AgentdTerminalLearningOwnerV1 {
         authorize
             .try_send(authorization)
             .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?;
-        let result = tokio::time::timeout(
-            Duration::from_millis(request.budget.maximum_wall_milliseconds),
-            job,
-        )
-        .await
-        .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?
-        .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?;
+        let result = tokio::time::timeout_at(tokio::time::Instant::from_std(end), job)
+            .await
+            .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?
+            .map_err(|_| TerminalLearningErrorV1::CommitUncertain)?;
         // An atomic native fit cannot be preempted. Over-budget results are
         // rejected; the single permit prevents overlapping abandoned jobs.
         self.verify_readback(result, &request, projected_now(now, admitted_at))
@@ -352,13 +417,15 @@ impl AgentdTerminalLearningOwnerV1 {
 
 fn fit_native(
     ledger: &Mutex<LedgerWriter>,
+    native_lifetime: (&native_lifetime::TerminalNativeWorkGuardV1, Instant),
     request: &TerminalLearningRequestV1,
     digest: Digest32,
     source: SharedExperienceUseV1,
     now: u64,
     started: Instant,
 ) -> JobResult {
-    check_work_budget(request, now, started)?;
+    let (native_work, end) = native_lifetime;
+    check_work_budget(request, now, started, end)?;
     let ledger = match ledger.try_lock() {
         Ok(ledger) => ledger,
         Err(TryLockError::WouldBlock) => return Err(TerminalLearningErrorV1::Busy),
@@ -380,7 +447,7 @@ fn fit_native(
     {
         return Err(TerminalLearningErrorV1::Capacity);
     }
-    check_work_budget(request, now, started)?;
+    check_work_budget(request, now, started, end)?;
     let source_lineage = TerminalLearningSourceLineageV1 {
         owner_id: source.owner_id().clone(),
         policy_id: source.policy_id().clone(),
@@ -391,6 +458,25 @@ fn fit_native(
             .parse()
             .map_err(|_| TerminalLearningErrorV1::Conflict)?,
     };
+    // This gates a new native fit invocation. Its synchronous atomic work can
+    // finish after end; the checks below refuse to release such a result.
+    check_work_budget(request, now, started, end)?;
+    #[cfg(test)]
+    {
+        let before_fit = native_work.lifetime.before_fit.lock().unwrap().take();
+        if let Some(before_fit) = before_fit {
+            before_fit();
+        }
+    }
+    // Cancellation can abandon the async waiter while this real blocking job
+    // still owns the permit and Ledger. Refuse a late new fit at its entry gate.
+    check_work_budget(request, now, started, end)?;
+    native_work.begin_terminal_native_fit()?;
+    #[cfg(test)]
+    native_work
+        .lifetime
+        .fit_calls
+        .fetch_add(/*val*/ 1, std::sync::atomic::Ordering::SeqCst);
     let candidate = AgentdSharedReplayHostV1::fit_from_source(
         source,
         &ledger,
@@ -400,14 +486,14 @@ fn fit_native(
     )
     .map_err(owner_error)?;
     let payload = encode_tabular_payload_v1(candidate.artifact()).map_err(owner_error)?;
-    check_work_budget(request, now, started)?;
+    check_work_budget(request, now, started, end)?;
     if payload.len() as u64 > request.budget.maximum_artifact_bytes {
         return Err(TerminalLearningErrorV1::Capacity);
     }
     ledger
         .revalidate_dataset_snapshot(&dataset, projected_now(now, started))
         .map_err(owner_error)?;
-    check_work_budget(request, now, started)?;
+    check_work_budget(request, now, started, end)?;
     let elapsed_microseconds = u64::try_from(started.elapsed().as_micros())
         .map_err(|_| TerminalLearningErrorV1::Capacity)?;
     Ok(TerminalLearningReceiptV1 {
@@ -454,8 +540,11 @@ fn check_work_budget(
     request: &TerminalLearningRequestV1,
     now: u64,
     started: Instant,
+    end: Instant,
 ) -> Result<(), TerminalLearningErrorV1> {
-    if started.elapsed() > Duration::from_millis(request.budget.maximum_wall_milliseconds) {
+    if Instant::now() >= end
+        || started.elapsed() > Duration::from_millis(request.budget.maximum_wall_milliseconds)
+    {
         return Err(TerminalLearningErrorV1::DeadlineExceeded);
     }
     check_deadline(request, projected_now(now, started))

@@ -19,6 +19,9 @@ mod material;
 #[path = "authority_host_learning_session.rs"]
 mod learning;
 
+#[path = "authority_host_paired_session.rs"]
+mod paired;
+
 #[path = "authority_host_historical_read.rs"]
 mod historical_read;
 pub(crate) use historical_read::OriginalCompletedLearningContextV1;
@@ -79,6 +82,7 @@ pub struct PreparedHostAuthoritySession {
     publication: Option<generation_publication::PublicationRuntime>,
     initial_publication: Option<generation_initial::InitialRuntime>,
     historical_read: Option<historical_read::HistoricalTaskReadRuntime>,
+    paired_training: Option<crate::authority_host_service::RegisteredPairedTrainingPlan>,
 }
 
 impl PreparedHostAuthoritySession {
@@ -134,6 +138,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -163,6 +168,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -201,6 +207,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -397,9 +404,15 @@ impl PreparedHostAuthoritySession {
             publication,
             initial_publication,
             historical_read,
+            paired_training,
             ..
         } = self;
         let session_end = Instant::now() + std::time::Duration::from_millis(config.lifetime_ms);
+        if paired_training.is_some() && text_ui.is_none() {
+            return Err(io::Error::other(
+                "paired training requires the original native text UI",
+            ));
+        }
         let historical_read = historical_read
             .map(|runtime| historical_read::BoundHistoricalTaskRead::bind(runtime, &config))
             .transpose()?;
@@ -419,6 +432,25 @@ impl PreparedHostAuthoritySession {
                     ));
                 }
                 generation_initial::BoundInitial::bind(runtime, &config, session_end)
+            })
+            .transpose()?;
+        let paired_training = paired_training
+            .map(|owner| {
+                if learning
+                    .as_ref()
+                    .is_some_and(|lane| lane.contains_path(&owner.socket_path))
+                    || initial_publication
+                        .as_ref()
+                        .is_some_and(|lane| lane.path() == owner.socket_path)
+                    || historical_read
+                        .as_ref()
+                        .is_some_and(|lane| lane.path() == owner.socket_path)
+                {
+                    return Err(io::Error::other(
+                        "paired training requires a distinct private lane",
+                    ));
+                }
+                paired::BoundPaired::bind(owner, &config, None)
             })
             .transpose()?;
         if text_ui.is_some()
@@ -456,6 +488,9 @@ impl PreparedHostAuthoritySession {
                 || historical_read
                     .as_ref()
                     .is_some_and(|lane| lane.path() == text.socket_path)
+                || paired_training
+                    .as_ref()
+                    .is_some_and(|lane| lane.path() == text.socket_path)
             {
                 return Err(io::Error::other("text UI requires a distinct private lane"));
             }
@@ -471,52 +506,62 @@ impl PreparedHostAuthoritySession {
             };
             let bound = listeners::bind_runtime_lanes(&config, ready)?;
             let serve = || {
-                historical_read::serve_optional(
-                    historical_read.as_ref(),
+                paired::serve_optional(
+                    paired_training,
                     &service,
                     &config,
                     &registration,
                     &owner_pidfd,
                     session_end,
                     || {
-                        generation_initial::serve_optional(
-                            initial_publication.as_ref(),
+                        historical_read::serve_optional(
+                            historical_read.as_ref(),
                             &service,
                             &config,
                             &registration,
                             &owner_pidfd,
+                            session_end,
                             || {
-                                learning::serve_optional(
-                                    learning.as_ref(),
+                                generation_initial::serve_optional(
+                                    initial_publication.as_ref(),
                                     &service,
                                     &config,
                                     &registration,
                                     &owner_pidfd,
                                     || {
-                                        std::thread::scope(|scope| {
-                                            let worker = scope.spawn(|| {
-                                                service.serve_text_ui(
-                                                    &text,
-                                                    &ui_pidfd,
-                                                    &owner_pidfd,
-                                                    std::time::Duration::from_millis(
-                                                        config.timeout_ms,
-                                                    ),
-                                                    session_end,
-                                                )
-                                            });
-                                            let original = listeners::serve_bound_lanes(
-                                                &service,
-                                                &config,
-                                                &registration,
-                                                &owner_pidfd,
-                                                bound,
-                                            );
-                                            let ui = worker.join().map_err(|_| {
-                                                io::Error::other("text UI lane panicked")
-                                            })?;
-                                            original.and(ui)
-                                        })
+                                        learning::serve_optional(
+                                            learning.as_ref(),
+                                            &service,
+                                            &config,
+                                            &registration,
+                                            &owner_pidfd,
+                                            || {
+                                                std::thread::scope(|scope| {
+                                                    let worker = scope.spawn(|| {
+                                                        service.serve_text_ui(
+                                                            &text,
+                                                            &ui_pidfd,
+                                                            &owner_pidfd,
+                                                            std::time::Duration::from_millis(
+                                                                config.timeout_ms,
+                                                            ),
+                                                            session_end,
+                                                        )
+                                                    });
+                                                    let original = listeners::serve_bound_lanes(
+                                                        &service,
+                                                        &config,
+                                                        &registration,
+                                                        &owner_pidfd,
+                                                        bound,
+                                                    );
+                                                    let ui = worker.join().map_err(|_| {
+                                                        io::Error::other("text UI lane panicked")
+                                                    })?;
+                                                    original.and(ui)
+                                                })
+                                            },
+                                        )
                                     },
                                 )
                             },

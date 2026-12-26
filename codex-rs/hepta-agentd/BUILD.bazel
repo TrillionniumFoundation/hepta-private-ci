@@ -46,6 +46,10 @@ _PRODUCTION_HOST_FIXTURES = [
     "tests/fixtures/notes-document-observation-v1.json",
     "tests/fixtures/notes-objective-literal-v1.json",
     "tests/fixtures/notes-target-v1.json",
+    "tests/fixtures/paired-record-canonical-v1.json",
+    "tests/fixtures/paired-record-correction-v1.json",
+    "tests/fixtures/paired-record-failure-v1.json",
+    "tests/fixtures/paired-record-opaque-correction-v1.json",
     "tests/support/neuron_generation.rs",
     "tests/support/terminal_cell_owner.rs",
 ]
@@ -87,6 +91,7 @@ codex_rust_crate(
     test_data_extra = _NATIVE_MEMORY_TEST_DATA,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
     unit_test_extra_binaries = [
+        ":hepta-paired-consent",
         "//codex-rs/cli:codex",
         "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
         "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
@@ -375,4 +380,26 @@ qualification_lease_clock_library(
     compile_data = _RESERVED_OWNER_TEST_FIXTURES + _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate_features = ["production-cognitive-write"],
     crate_name = "codex_hepta_agentd",
+)
+
+# Compile the original real-process paired consent example with its current ABI.
+rust_binary(
+    name = "paired-consent-process-example",
+    testonly = True,
+    srcs = ["examples/paired_consent_process.rs"],
+    crate_features = ["production-cognitive-write"],
+    crate_name = "paired_consent_process",
+    crate_root = "examples/paired_consent_process.rs",
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+    tags = ["manual"],
+    target_compatible_with = select({
+        "@platforms//os:linux": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
+    visibility = ["//visibility:public"],
+    deps = [":hepta-agentd"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
 )

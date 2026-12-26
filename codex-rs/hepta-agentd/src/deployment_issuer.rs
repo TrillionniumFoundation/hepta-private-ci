@@ -72,6 +72,9 @@ pub use notes::RootNotesGrantAdmission;
 
 #[path = "deployment_paired.rs"]
 mod paired;
+pub use paired::RootPairedTrainingPlanV1;
+pub use paired::PairedTrainingMaterialManifestV1;
+pub(crate) use paired::OriginalPairedTrainingAdmission;
 pub use paired::HostAuthorityPairedRegistration;
 pub use paired::PairedRootObservation;
 pub(crate) use paired::RegisteredRootPaired;
@@ -118,6 +121,11 @@ struct IssuerState {
     /// number can never be signed again, even when its signature slot is freed.
     #[serde(default)]
     text_intent_sequence: u64,
+    // Omitted only for legacy states that have never entered a paired read.
+    // Once nonempty, the old strict issuer decoder refuses this new field,
+    // preventing a compatibility downgrade from silently erasing tombstones.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    paired_material_entries_v1: paired::PairedMaterialEntriesV1,
 }
 
 /// Independent signer; private key bytes are neither serialized nor logged.
@@ -252,6 +260,7 @@ impl DeploymentFinalUseIssuer {
                 writer_authorization: None,
                 text_signatures: Vec::new(),
                 text_intent_sequence: 0,
+                paired_material_entries_v1: std::collections::BTreeMap::new(),
             },
         )?;
         File::open(directory)?.sync_all()?;

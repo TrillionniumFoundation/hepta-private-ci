@@ -43,6 +43,8 @@ mod notes_organ;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_terminal_learning.rs"]
+mod terminal_learning;
 #[path = "state_generation_read.rs"]
 mod generation_read;
 #[path = "state_intelligence_observability.rs"]
@@ -148,6 +150,8 @@ pub(crate) struct AgentdState {
         crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1,
     >,
     neuron_generation: Mutex<Option<Arc<neuron_generation::NeuronGenerationProjection>>>,
+    terminal_native_lifetime:
+        std::sync::OnceLock<Arc<crate::terminal_learning::TerminalNativeLifetimeV1>>,
     identity: AgentdIdentity,
     registry: FleetRegistry,
     generation_reads: Arc<tokio::sync::Semaphore>,
@@ -177,6 +181,7 @@ struct RuntimeState {
     admission_open: bool,
     drain_requested: bool,
     fenced: bool,
+    terminal_native_fenced: bool,
 }
 
 impl AgentdState {
@@ -372,6 +377,7 @@ impl AgentdState {
             memory_cell_persistence: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
             neuron_generation: Mutex::new(None),
+            terminal_native_lifetime: std::sync::OnceLock::new(),
             intuition_policy: std::sync::OnceLock::new(),
             intuition_serving_profile,
             runtime: Mutex::new(RuntimeState {
@@ -385,6 +391,7 @@ impl AgentdState {
                 admission_open: false,
                 drain_requested: false,
                 fenced: false,
+                terminal_native_fenced: false,
             }),
             identity,
             registry,
@@ -667,6 +674,7 @@ impl AgentdState {
             || record.manifest.workspace.as_path() != self.identity.workspace
             || record.manifest.resources != self.identity.resources
         {
+            self.fence_terminal_native_admission();
             return Err(AgentdError::GenerationFenced(
                 "registered agent roots or resource budget changed while agentd was running"
                     .to_string(),
@@ -683,6 +691,7 @@ impl AgentdState {
                 | (AgentLifecycle::Draining, Some(2))
         );
         if !accepted {
+            self.fence_terminal_native_admission();
             return Err(AgentdError::GenerationFenced(format!(
                 "agent {} spawn generation {} cannot serve {:?} generation {}",
                 self.identity.agent_id,
@@ -705,6 +714,8 @@ impl AgentdState {
             {
                 return Ok(GenerationObservationOutcome::Superseded);
             }
+            runtime.terminal_native_fenced = true;
+            self.close_terminal_native_admission();
             return Err(AgentdError::GenerationFenced(
                 "agent lifecycle observation predates the applied generation".to_string(),
             ));
@@ -755,6 +766,9 @@ impl AgentdState {
             }
         }
         let draining = runtime.lifecycle == AgentLifecycle::Draining;
+        if draining {
+            self.close_terminal_native_admission();
+        }
         drop(runtime);
         if draining {
             self.close_neuron_generation_admission()?;
@@ -828,11 +842,33 @@ impl AgentdState {
         Ok(())
     }
 
+    #[cfg(target_os = "linux")]
+    pub(crate) async fn wait_original_app_server_ready(&self) -> Result<(), AgentdError> {
+        loop {
+            let notified = self.app_server_ready_notify.notified();
+            tokio::pin!(notified);
+            notified.as_mut().enable();
+            {
+                let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                if runtime.fenced {
+                    return Err(AgentdError::GenerationFenced(
+                        "original App Server was fenced".into(),
+                    ));
+                }
+                if runtime.app_server_ready {
+                    return Ok(());
+                }
+            }
+            notified.await;
+        }
+    }
+
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {
         if let Some(cell) = self.native_memory_cell.get() {
             cell.cancellation.cancel();
         }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        self.close_terminal_native_admission();
         runtime.drain_requested = true;
         runtime.app_server_ready = false;
         runtime.notes_organ_ready = false;
@@ -900,18 +936,22 @@ impl AgentdState {
                 && running_turns == 0
                 && automation_blockers == 0
                 && generation_blockers == 0
-                && self.episodic_import_drain_clear(),
+                && self.episodic_import_drain_clear()
+                && self.circuit_task_pending_count() == 0
+                && self.terminal_native_drain_blockers() == 0,
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })
     }
 
     pub(crate) fn mark_fenced(&self) {
+        self.close_terminal_native_admission();
         crate::control::record_generation_failure();
         if let Some(cell) = self.native_memory_cell.get() {
             cell.cancellation.cancel();
         }
         if let Ok(mut runtime) = self.runtime.lock() {
+            self.close_terminal_native_admission();
             runtime.app_server_ready = false;
             runtime.notes_organ_ready = false;
             runtime.required_ports_ready = false;

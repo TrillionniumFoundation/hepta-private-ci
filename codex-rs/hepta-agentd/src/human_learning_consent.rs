@@ -87,3 +87,8 @@ impl PairedLearningDataUse {
         format!("Hepta paired learning consent v1\nStudy SHA-256: {study}\n{use_text}")
     }
 }
+
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "paired_learning_consent_tests.rs"]
+mod paired_consent_tests;

@@ -287,3 +287,9 @@ fn refused(message: &str) -> AgentdError {
 #[cfg(test)]
 #[path = "root_production_handoff_tests.rs"]
 mod tests;
+
+#[path = "root_production_paired_handoff.rs"]
+mod paired_training;
+pub use paired_training::RootPairedTrainingHandoffV1;
+pub use paired_training::receive_root_paired_training_handoff;
+pub use paired_training::send_root_paired_training_handoff;

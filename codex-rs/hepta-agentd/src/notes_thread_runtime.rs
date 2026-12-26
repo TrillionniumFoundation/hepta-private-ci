@@ -8,6 +8,7 @@ use codex_app_server_protocol::ServerRequest;
 use tokio_util::sync::CancellationToken;
 
 use super::*;
+use super::items::OriginalHumanInput;
 use crate::notes_literal_adapter::recorded::RecordedNotesLookup;
 use crate::notes_literal_adapter::recorded::RecordedNotesUnknownReason;
 
@@ -113,10 +114,56 @@ impl AgentdNotesThreadToolRuntime {
                     }).await;
                     continue;
                 }
+                pending = async {
+                    match self.paired_training.as_mut() {
+                        Some(lane) => lane.receiver.recv().await,
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    let Some(pending) = pending else {
+                        self.paired_training = None;
+                        continue;
+                    };
+                    let request = pending.request.clone();
+                    let preparing = Arc::clone(&pending.preparing);
+                    let lane = self.paired_training.as_ref()
+                        .ok_or_else(|| invalid("original paired training owner absent"))?;
+                    pending.complete_on_owner(&cancellation, async {
+                        if lane.journal.retained(&request).await?.is_some() {
+                            return Ok(crate::PairedTrainingReadResult::RetainedReadOnly {
+                                original_delivery: request.original.delivery_id,
+                            });
+                        }
+                        // The Core completion hint may precede the relay's Ack.
+                        // Wait under this same pending owner's absolute deadline,
+                        // after the journal read has released its storage locks.
+                        crate::authbus_ingress::attached(&state)?
+                            .wait_for_original_ack(request.original.delivery_id).await?;
+                        let verified = connection.verify_paired_turn(
+                            &state, &self.adapter, request.original.clone(),
+                        ).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        let result = lane.read_verified(&request, &verified, &preparing).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        Ok(result)
+                    }).await;
+                    continue;
+                }
                 event = connection.client.next_observed_event() => event.ok_or_else(|| invalid("original Notes thread disconnected; retained operations cannot resend"))?,
             };
             if event.connection_id() != connection.client.connection_id() {
                 return Err(invalid("original Notes callback connection changed"));
+            }
+            if let AppServerEvent::ServerNotification(notification) = event.event()
+                && let codex_app_server_protocol::ServerNotification::ItemCompleted(completed) =
+                    notification.as_ref()
+                && let Some(trigger) = self.paired_training_trigger.as_mut()
+            {
+                trigger.observe_completed(
+                    &completed.thread_id,
+                    &completed.turn_id,
+                    &completed.item,
+                )?;
             }
             let (request_id, params) = match event.event() {
                 AppServerEvent::ServerRequest(request) => {
@@ -141,7 +188,7 @@ impl AgentdNotesThreadToolRuntime {
             let mut human_observation = None;
             let result = async {
                 let call = connection.verify(&params).await?;
-                let human = connection.verify_human_turn(&state, &self.adapter, call.turn_id()).await?;
+                let human = connection.verify_human_turn(&state, &self.adapter, call.turn_id(), OriginalHumanInput::First).await?;
                 human_observation = Some(json!({"authbus_client_id":human.delivery_id(), "principal_id":human.owner().principal_id,
                     "session_id":human.owner().session_id,"permission_revision":human.owner().permission_revision,
                     "expires_at_ms":human.owner().expires_at_ms}));

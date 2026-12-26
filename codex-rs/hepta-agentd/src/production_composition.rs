@@ -315,3 +315,7 @@ mod objective_control_tests;
 #[cfg(all(test, feature = "desktop-objective-ui"))]
 #[path = "desktop_objective_ui_tests.rs"]
 mod desktop_objective_ui_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "production_terminal_owner_tests.rs"]
+mod terminal_owner_tests;

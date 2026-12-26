@@ -72,6 +72,10 @@ pub use authority_host_clock::HostAuthorityClockObservation;
 #[cfg(target_os = "linux")]
 pub use authority_host_issuer_transport::HostAuthorityPeerChannel;
 #[cfg(target_os = "linux")]
+pub use authority_host_issuer_transport::HostAuthorityPeerCurrent;
+#[cfg(target_os = "linux")]
+pub use authority_host_issuer_transport::HostAuthorityPeerResponse;
+#[cfg(target_os = "linux")]
 pub use authority_host_issuer_transport::HostAuthorityPeerPolicy;
 #[cfg(target_os = "linux")]
 pub use authority_host_issuer_transport::HostIssuerPeer;

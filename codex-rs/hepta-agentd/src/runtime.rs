@@ -133,6 +133,8 @@ async fn run_with_admitted_evidence_store(
     #[cfg(target_os = "linux")]
     let notes_thread_tools = config.take_original_notes_thread_tools();
     #[cfg(target_os = "linux")]
+    let paired_training_consumer = config.paired_training_consumer.take();
+    #[cfg(target_os = "linux")]
     let desktop_thread_tools = config.take_original_desktop_thread_tools();
     #[cfg(target_os = "linux")]
     let app_server_model_tools = if desktop_thread_tools.is_some() {
@@ -320,6 +322,9 @@ async fn run_with_admitted_evidence_store(
     }
     if let Some(bootstrap) = &neuron_generation {
         bootstrap.attach(&state)?;
+    }
+    if let Some(bootstrap) = &terminal_learning {
+        bootstrap.attach_native_lifetime(&state)?;
     }
     state
         .cognitive_retrieval_mode
@@ -698,6 +703,15 @@ async fn run_with_admitted_evidence_store(
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;
+        #[cfg(target_os = "linux")]
+        if let Some(consumer) = paired_training_consumer {
+            let lifetime = Arc::clone(&writer_lock);
+            let cancelled = cancellation.clone();
+            tasks.spawn_required("paired-original-material-consumer", async move {
+                let _writer_lifetime = lifetime;
+                consumer.run(cancelled).await
+            })?;
+        }
         #[cfg(target_os = "linux")]
         if let Some(ui) = notes_ui {
             let lifetime = Arc::clone(&writer_lock);
@@ -1154,6 +1168,7 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
             && state.neuron_generation_drain_blockers()? == 0
             && state.circuit_task_drain_blockers().await? == 0
             && state.episodic_import_drain_clear()
+            && state.terminal_native_drain_blockers() == 0
         {
             return Ok(());
         }
@@ -1170,6 +1185,7 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
             && state.neuron_generation_drain_blockers()? == 0
             && state.circuit_task_drain_blockers().await? == 0
             && state.episodic_import_drain_clear()
+            && state.terminal_native_drain_blockers() == 0
         {
             return Ok(());
         }
@@ -1184,11 +1200,12 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
     let circuit_blockers = state.circuit_task_drain_blockers().await?;
     let episodic_pending = state.episodic_import_pending_count();
     let episodic_settled = state.episodic_import_drain_clear();
-    if unresolved == 0 && generation_blockers == 0 && circuit_blockers == 0 && episodic_settled {
+    let terminal_blockers = state.terminal_native_drain_blockers();
+    if unresolved == 0 && generation_blockers == 0 && circuit_blockers == 0 && episodic_settled && terminal_blockers == 0 {
         Ok(())
     } else {
         Err(AgentdError::Protocol(format!(
-            "agentd shutdown left {unresolved} indeterminate run(s), {generation_blockers} generation service blocker(s), {circuit_blockers} Circuit blocker(s) and {episodic_pending} pending episodic import(s) (episodic settled: {episodic_settled}); owner recovery is required"
+            "agentd shutdown left {unresolved} indeterminate run(s), {generation_blockers} generation service blocker(s), {circuit_blockers} Circuit blocker(s) and {episodic_pending} pending episodic import(s) (episodic settled: {episodic_settled}), and {terminal_blockers} terminal native worker(s); owner recovery is required"
         )))
     }
 }

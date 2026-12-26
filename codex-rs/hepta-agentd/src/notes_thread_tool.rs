@@ -26,12 +26,16 @@ use crate::text_session::AgentdTextSessionConfig;
 
 #[path = "notes_thread_human.rs"]
 pub(crate) mod human;
+#[path = "notes_thread_items.rs"]
+mod items;
 #[path = "notes_thread_proof.rs"]
 mod proof;
 #[path = "notes_thread_runtime.rs"]
 mod runtime;
 #[path = "notes_thread_status.rs"]
 mod status;
+#[path = "paired_training_trigger.rs"]
+mod training_trigger;
 use crate::notes_literal_adapter::recorded::RecordedNotesThreadOperation;
 use human::VerifiedHumanTurn;
 use proof::OriginalNotesThreadItem;
@@ -88,6 +92,8 @@ pub struct AgentdNotesThreadToolRuntime {
     paired_turns:
         Option<tokio::sync::mpsc::Receiver<crate::paired_original_turn::PendingPairedTurn>>,
     paired_preparation: Option<crate::paired_preparation::PreparationLane>,
+    paired_training: Option<crate::paired_preparation::training::TrainingLane>,
+    paired_training_trigger: Option<training_trigger::OriginalTrainingTrigger>,
 }
 
 impl AgentdConfig {
@@ -133,11 +139,60 @@ impl AgentdConfig {
             seed: None,
             paired_turns: None,
             paired_preparation: None,
+            paired_training: None,
+            paired_training_trigger: None,
         }
     }
 }
 
 impl AgentdNotesThreadToolRuntime {
+    pub(crate) fn install_paired_training_consumer(
+        &mut self,
+        plan: crate::PairedTrainingPlanV1,
+        training: crate::AgentdPairedTraining,
+    ) -> Result<
+        (
+            crate::paired_preparation::training::consumer::OriginalPairedTrainingConsumer,
+            tokio::sync::oneshot::Receiver<
+                crate::paired_preparation::training::consumer::OriginalPairedTrainingDelivery,
+            >,
+        ),
+        AgentdError,
+    > {
+        if self.paired_training_trigger.is_some() || self.paired_training.is_none() {
+            return Err(invalid(
+                "original paired consumer requires one installed training lane",
+            ));
+        }
+        let (trigger, request) =
+            training_trigger::OriginalTrainingTrigger::new(plan, self.route.thread_id.clone())?;
+        let owner =
+            crate::paired_preparation::training::consumer::OriginalPairedTrainingConsumer::new(
+                training, request,
+            );
+        self.paired_training_trigger = Some(trigger);
+        Ok(owner)
+    }
+
+    pub(crate) fn install_paired_training(
+        &mut self,
+        client: crate::AgentdPairedMaterialClient,
+    ) -> Result<crate::AgentdPairedTraining, AgentdError> {
+        if self.paired_training.is_some() {
+            return Err(invalid("original paired training owner already installed"));
+        }
+        self.adapter.check_available()?;
+        let preparation = self.paired_preparation.as_ref().ok_or_else(|| {
+            invalid("original paired preparation journal must already be installed")
+        })?;
+        let (handle, lane) = crate::paired_preparation::training::TrainingLane::attach(
+            &preparation.journal,
+            client,
+        )?;
+        self.paired_training = Some(lane);
+        Ok(handle)
+    }
+
     pub(crate) fn install_paired_preparation(
         &mut self,
         registration: crate::PairedPreparationRegistration,

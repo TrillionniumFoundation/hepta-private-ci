@@ -598,6 +598,59 @@ mod objective_runtime;
 mod paired_original_turn;
 #[cfg(target_os = "linux")]
 mod paired_preparation;
+
+#[cfg(target_os = "linux")]
+mod root_production_paired_inputs;
+#[cfg(target_os = "linux")]
+pub(crate) use root_production_paired_inputs::AgentdRootPairedTrainingInputsV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootPairedTrainingHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_paired_training_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_paired_training_handoff;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::PairedTrainingMaterialManifestV1;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::RootPairedTrainingPlanV1;
+#[cfg(target_os = "linux")]
+mod paired_training_bootstrap;
+#[cfg(target_os = "linux")]
+pub use paired_training_bootstrap::HOST_AUTHORITY_PAIRED_TRAINING_BOOTSTRAP_V1;
+#[cfg(target_os = "linux")]
+pub use paired_training_bootstrap::HostAuthorityPairedTrainingBootstrapV1;
+#[cfg(target_os = "linux")]
+pub use paired_training_bootstrap::HostAuthorityPairedTrainingProfileV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::AgentdPairedMaterialClient;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::AgentdPairedTraining;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedOpaqueEvidenceV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedOpaqueFinalAnswerObservationV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedRecordIdentityV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedRecordMetadataV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedRecordPinsV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedTrainingMaterials;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedTrainingPlanV1;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::PairedTrainingReadResult;
+#[cfg(target_os = "linux")]
+pub use paired_preparation::identify_original_paired_records_v1;
+#[cfg(target_os = "linux")]
+pub use production_launcher::OriginalPairedEvaluatorInboxReceiverV1;
+#[cfg(target_os = "linux")]
+pub use terminal_learning_runtime::PairedTerminalCompositionV1;
+#[cfg(target_os = "linux")]
+pub use terminal_learning_runtime::PairedTerminalEvaluatorInboxV1;
+#[cfg(target_os = "linux")]
+pub use terminal_learning_runtime::PairedTerminalEvaluatorRequestV1;
 mod plasticity_anchor_journal;
 mod plasticity_host;
 mod plasticity_learning_producer;

@@ -25,6 +25,7 @@ impl AgentdProductionLaunch {
         let LaunchInputs {
             handoff,
             mut learning_handoff,
+            paired_training,
             mut q24_model_handoff,
             mut independent_b_handoff,
             mut publication_handoff,
@@ -92,6 +93,17 @@ impl AgentdProductionLaunch {
                 )
             })
             .transpose()?;
+        let paired_training = paired_training
+            .map(|inputs| {
+                Ok::<_, AgentdError>((
+                    crate::receive_root_paired_training_handoff(
+                        inputs.handoff,
+                        remaining(bootstrap_deadline)?,
+                    )?,
+                    inputs.records,
+                ))
+            })
+            .transpose()?;
         // Preserve the original accept barrier: all five actual lanes precede
         // writer loading and any optional learning/Model exchange.
         let mut root = crate::root_production_inputs::receive_root_production_inputs_until(
@@ -153,6 +165,20 @@ impl AgentdProductionLaunch {
             }
             config = config.with_root_learning_inputs(inputs)?;
         }
+        let paired_training = match paired_training {
+            Some((handoff, records)) => Some((
+                handoff
+                    .connect_original_paired_training(
+                        &root,
+                        config.identity(),
+                        bootstrap_deadline,
+                        session_end,
+                    )
+                    .await?,
+                records,
+            )),
+            None => None,
+        };
         require_late_owner(uid, gid)?;
         remaining(bootstrap_deadline)?;
         original_session_remaining(session_end)?;
@@ -182,6 +208,8 @@ impl AgentdProductionLaunch {
                 original_source_capture: None,
                 original_run_start_retention: None,
                 post_a_handoffs,
+                paired_training,
+                terminal_learning: None,
                 session_end,
             },
             ordinary,

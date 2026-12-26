@@ -489,3 +489,6 @@ mod objective_input_tests;
 
 #[path = "authbus_lookup_tests.rs"]
 mod authbus_lookup_tests;
+
+#[path = "authbus_ack_readiness_tests.rs"]
+mod ack_readiness;

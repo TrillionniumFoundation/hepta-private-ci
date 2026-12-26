@@ -209,6 +209,9 @@ pub struct AgentdConfig {
     #[cfg(target_os = "linux")]
     notes_thread_tools: Option<crate::AgentdNotesThreadToolRuntime>,
     #[cfg(target_os = "linux")]
+    pub(crate) paired_training_consumer:
+        Option<crate::paired_preparation::training::consumer::OriginalPairedTrainingConsumer>,
+    #[cfg(target_os = "linux")]
     desktop_thread_tools: Option<crate::AgentdDesktopThreadToolRuntime>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
@@ -420,6 +423,8 @@ impl AgentdConfig {
             notes_ui: None,
             #[cfg(target_os = "linux")]
             notes_thread_tools: None,
+            #[cfg(target_os = "linux")]
+            paired_training_consumer: None,
             #[cfg(target_os = "linux")]
             desktop_thread_tools: None,
             objective_input_owner: None,
@@ -1052,14 +1057,19 @@ impl AgentdConfig {
         bootstrap: crate::TerminalLearningRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
         bootstrap.require_identity(&self.identity)?;
+        self.require_terminal_learning_unconfigured()?;
+        self.terminal_learning_bootstrap =
+            Some(bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))?);
+        Ok(self)
+    }
+
+    pub(crate) fn require_terminal_learning_unconfigured(&self) -> Result<(), AgentdError> {
         if self.terminal_learning_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "terminal learning owner already configured".into(),
             ));
         }
-        self.terminal_learning_bootstrap =
-            Some(bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))?);
-        Ok(self)
+        Ok(())
     }
 
     pub(crate) fn take_terminal_learning_bootstrap(
@@ -1428,6 +1438,69 @@ impl AgentdConfig {
             })?
             .install_paired_verifier()?;
         Ok((self, verifier))
+    }
+
+    /// Explicit trusted composition of the already pinned one-use Root channel
+    /// and the original required turn/journal owner. No listener or grant route
+    /// is installed, and the legacy Python intake remains unavailable.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_paired_training(
+        mut self,
+        client: crate::AgentdPairedMaterialClient,
+    ) -> Result<(Self, crate::AgentdPairedTraining), AgentdError> {
+        let host = self
+            .production_writer_host()
+            .ok_or(AgentdError::CognitiveWriteRuntimeUnavailable)?;
+        if host.has_registered_destination(crate::paired_preparation::DESTINATION) {
+            return Err(AgentdError::Invalid(
+                "fixed paired read cannot attach to an effect dispatcher".into(),
+            ));
+        }
+        let handle = self
+            .notes_thread_tools
+            .as_mut()
+            .ok_or_else(|| {
+                AgentdError::Invalid("original protected owner is not installed".into())
+            })?
+            .install_paired_training(client)?;
+        Ok((self, handle))
+    }
+
+    /// Compose one fixed purpose on the original Notes owner and move the
+    /// resulting material ownership to the explicitly retained native caller.
+    #[cfg(target_os = "linux")]
+    pub(crate) fn with_original_paired_training_consumer(
+        self,
+        plan: crate::PairedTrainingPlanV1,
+        client: crate::AgentdPairedMaterialClient,
+    ) -> Result<
+        (
+            Self,
+            tokio::sync::oneshot::Receiver<
+                crate::paired_preparation::training::consumer::OriginalPairedTrainingDelivery,
+            >,
+        ),
+        AgentdError,
+    > {
+        if self.paired_training_consumer.is_some() {
+            return Err(AgentdError::Invalid(
+                "original paired consumer already installed".into(),
+            ));
+        }
+        plan.validate()?;
+        let (configured, preparation) =
+            self.with_original_paired_preparation(plan.preparation.clone())?;
+        let (mut configured, training) = configured.with_original_paired_training(client)?;
+        let (consumer, delivery) = configured
+            .notes_thread_tools
+            .as_mut()
+            .ok_or_else(|| AgentdError::Invalid("original paired Notes owner absent".into()))?
+            .install_paired_training_consumer(plan, training)?;
+        // Training already retained the same original journal. Closing the
+        // unused public preparation handle creates no preparation request.
+        drop(preparation);
+        configured.paired_training_consumer = Some(consumer);
+        Ok((configured, delivery))
     }
 
     /// Install preparation on the already attached original turn/writer owner.

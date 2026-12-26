@@ -40,6 +40,7 @@ mod writer;
 pub use writer::FreshHostCognitiveState;
 pub use writer::HostAuthorityLearningRegistrationV1;
 pub(crate) use writer::RegisteredHostLearningCheckpointV1;
+pub(crate) use writer::RegisteredPairedTrainingPlan;
 use writer::RegisteredWriter;
 #[path = "authority_host_checkpoint_lane.rs"]
 mod checkpoint;
@@ -93,6 +94,10 @@ mod logind;
 pub(crate) use logind::paired_human_tests::SyntheticOriginalHuman;
 #[path = "authority_host_notes_successor.rs"]
 mod notes_successor;
+#[path = "authority_host_paired_admission.rs"]
+mod paired_admission;
+#[path = "authority_host_paired_material.rs"]
+mod paired_material;
 #[path = "authority_host_learning_resident.rs"]
 pub(crate) mod resident;
 
@@ -117,6 +122,7 @@ pub struct HostAuthorityService {
     notes: Option<crate::RootNotesGrantAdmission>,
     calculator: Option<crate::deployment_issuer::RootCalculatorGrantAdmission>,
     paired: Option<crate::deployment_issuer::RegisteredRootPaired>,
+    paired_training: Option<paired_material::InstalledPairedTraining>,
     // The exact Registry object opened by the original Root factory. Its Arc
     // shares the existing lock/owner; Notes registration must never reopen it.
     root_registry: Option<Arc<codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry>>,
@@ -148,6 +154,7 @@ impl HostAuthorityService {
             notes: None,
             calculator: None,
             paired: None,
+            paired_training: None,
             root_registry: None,
             resident_store_root: None,
             checkpoint: None,

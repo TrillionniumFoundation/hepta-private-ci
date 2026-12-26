@@ -57,6 +57,10 @@ mod protected_host;
 
 #[path = "production_writer_reconcile.rs"]
 mod reconcile;
+
+#[cfg(target_os = "linux")]
+#[path = "production_terminal_owner.rs"]
+mod terminal_owner;
 pub use protected_host::AgentdProtectedCheckpointInputs;
 
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
@@ -281,6 +285,8 @@ pub struct AgentdProductionWriterHost {
     cognitive_runtime: codex_hepta_memory::CognitiveRuntime,
     mutation: Option<Arc<ProductionCognitiveMutationCapability>>,
     recovered_source_anchor: Option<CognitiveRecoveryAnchor>,
+    #[cfg(target_os = "linux")]
+    terminal_owner_claimed: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl fmt::Debug for AgentdProductionWriterHost {
@@ -415,6 +421,8 @@ impl AgentdProductionWriterHost {
             )),
             mutation: Some(mutation),
             recovered_source_anchor: Some(recovered_source_anchor),
+            #[cfg(target_os = "linux")]
+            terminal_owner_claimed: Arc::new(std::sync::atomic::AtomicBool::default()),
             dispatchers: BTreeMap::new(),
             grants: None,
             previous_notes: None,
@@ -453,6 +461,8 @@ impl AgentdProductionWriterHost {
             )),
             mutation: None,
             recovered_source_anchor: None,
+            #[cfg(target_os = "linux")]
+            terminal_owner_claimed: Arc::new(std::sync::atomic::AtomicBool::default()),
         })
     }
 

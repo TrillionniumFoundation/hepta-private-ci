@@ -4,6 +4,10 @@ use super::HostIssuerPeer;
 use super::HostIssuerTransportError;
 use super::channel::OwnerChannel;
 use super::io_error;
+use rustix::event::PollFd;
+use rustix::event::PollFlags;
+use rustix::event::Timespec;
+use rustix::event::poll;
 use std::net::Shutdown;
 use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
@@ -12,6 +16,9 @@ use std::time::Instant;
 
 #[path = "authority_host_descriptor.rs"]
 mod descriptor;
+#[path = "authority_host_peer_response.rs"]
+mod response;
+pub use response::HostAuthorityPeerResponse;
 
 /// Limits and exact owner identity installed by the trusted root launcher.
 /// A peer request cannot change these limits, extend its lifetime or reconnect.
@@ -30,6 +37,37 @@ pub struct HostAuthorityPeerChannel {
     stream: Option<UnixStream>,
     policy: HostAuthorityPeerPolicy,
     owner: OwnerChannel,
+}
+
+/// A borrowed current-frame observation of the original channel and pidfd.
+/// This cannot be cloned, deserialized, renewed or used as a read permit. A
+/// synchronous effect owner must recheck it at its own actual entry boundary.
+pub struct HostAuthorityPeerCurrent<'a> {
+    owner: &'a OwnerChannel,
+    stream: &'a UnixStream,
+    deadline: Instant,
+}
+
+impl HostAuthorityPeerCurrent<'_> {
+    pub fn deadline(&self) -> Instant {
+        self.deadline
+    }
+
+    /// Dedicated one-request handlers reject EOF or additional pipelined input
+    /// before releasing a result. The old multi-frame exchange does not opt in
+    /// to this stricter predicate merely by borrowing the observation.
+    pub fn recheck_original_exchange(&self) -> Result<(), HostIssuerTransportError> {
+        self.owner.check(self.deadline)?;
+        let mut descriptors = [PollFd::new(self.stream, PollFlags::IN)];
+        loop {
+            match poll(&mut descriptors, Some(&Timespec::default())) {
+                Ok(_) if descriptors[0].revents().is_empty() => return Ok(()),
+                Ok(_) => return Err(HostIssuerTransportError::PeerDenied),
+                Err(rustix::io::Errno::INTR) => self.owner.check(self.deadline)?,
+                Err(error) => return Err(io_error(error)),
+            }
+        }
+    }
 }
 
 impl HostAuthorityPeerChannel {
@@ -155,6 +193,71 @@ impl HostAuthorityPeerChannel {
                 Err(error)
             }
         }
+    }
+
+    /// Serve one original frame with a synchronous, single-response writer.
+    /// A handler may keep its own authority locks through every actual write;
+    /// obtaining this borrowed transport does not authorize any effect itself.
+    /// A handler that sends nothing, fails, or sends only a prefix closes this
+    /// channel permanently. No response is written after the handler returns.
+    pub fn exchange_with_original_response(
+        &mut self,
+        handle: impl FnOnce(
+            &[u8],
+            &HostAuthorityPeerResponse<'_>,
+        ) -> Result<(), HostIssuerTransportError>,
+    ) -> Result<bool, HostIssuerTransportError> {
+        let mut stream = self.stream.take().ok_or(HostIssuerTransportError::Closed)?;
+        let result = self.exchange_original_response_inner(&mut stream, handle);
+        match result {
+            Ok(true) => {
+                self.stream = Some(stream);
+                Ok(true)
+            }
+            Ok(false) => Ok(false),
+            Err(error) => {
+                let _ = stream.shutdown(Shutdown::Both);
+                Err(error)
+            }
+        }
+    }
+
+    fn exchange_original_response_inner(
+        &self,
+        stream: &mut UnixStream,
+        handle: impl FnOnce(
+            &[u8],
+            &HostAuthorityPeerResponse<'_>,
+        ) -> Result<(), HostIssuerTransportError>,
+    ) -> Result<bool, HostIssuerTransportError> {
+        let mut length = [0; 4];
+        if self
+            .owner
+            .read(stream, &mut length[..1], self.owner.end())?
+            == 0
+        {
+            return Ok(false);
+        }
+        let deadline = self.owner.deadline(self.policy.timeout);
+        self.owner.read_until(stream, &mut length[1..], deadline)?;
+        let length = u32::from_be_bytes(length) as usize;
+        if length == 0 || length > self.policy.request_bound {
+            return Err(HostIssuerTransportError::InvalidRequest);
+        }
+        let mut bytes = vec![0; length];
+        self.owner.read_until(stream, &mut bytes, deadline)?;
+        self.owner.check(deadline)?;
+        let response = HostAuthorityPeerResponse::new(
+            HostAuthorityPeerCurrent {
+                owner: &self.owner,
+                stream,
+                deadline,
+            },
+            self.policy.response_bound,
+        );
+        handle(&bytes, &response)?;
+        response.finish()?;
+        Ok(true)
     }
 
     fn exchange_inner(

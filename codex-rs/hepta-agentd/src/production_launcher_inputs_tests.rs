@@ -339,3 +339,6 @@ mod publication;
 
 #[path = "production_launcher_initial_inputs_tests.rs"]
 mod initial;
+
+#[path = "production_launcher_paired_tests.rs"]
+mod paired;

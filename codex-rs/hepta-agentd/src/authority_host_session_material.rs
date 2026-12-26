@@ -65,6 +65,11 @@ impl PreparedHostAuthoritySession {
                 "registered learning requires the consuming original session serve scope",
             ));
         }
+        if self.paired_training.is_some() {
+            return Err(io::Error::other(
+                "paired training requires the consuming original session serve scope",
+            ));
+        }
         if self.initial_publication.is_some() {
             return Err(io::Error::other(
                 "registered Initial publication requires the consuming original session serve scope",
@@ -164,6 +169,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -199,6 +205,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -230,6 +237,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 }

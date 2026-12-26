@@ -20,6 +20,21 @@ use crate::TerminalLearningReceiptV1;
 use crate::TerminalLearningRequestV1;
 use crate::terminal_learning_types::TerminalLearningModeV1;
 
+#[cfg(target_os = "linux")]
+#[path = "terminal_paired_runtime.rs"]
+mod paired;
+
+#[cfg(target_os = "linux")]
+pub use paired::PairedTerminalCompositionV1;
+#[cfg(target_os = "linux")]
+pub use paired::PairedTerminalEvaluatorInboxV1;
+#[cfg(target_os = "linux")]
+pub(crate) use paired::PairedTerminalEvaluatorPeerV1;
+#[cfg(target_os = "linux")]
+pub use paired::PairedTerminalEvaluatorRequestV1;
+#[cfg(target_os = "linux")]
+pub(crate) use paired::paired_terminal_evaluator_channel_v1;
+
 struct Command {
     request: Box<TerminalLearningRequestV1>,
     mode: TerminalLearningModeV1,
@@ -77,6 +92,8 @@ pub struct TerminalLearningRuntimeBootstrapV1 {
     spawn_generation: u64,
     owner: AgentdTerminalLearningOwnerV1,
     receiver: mpsc::Receiver<Command>,
+    #[cfg(target_os = "linux")]
+    paired: Option<paired::PairedTerminalRuntimeV1>,
 }
 
 /// Consumes one native owner under the existing Agentd generation/supervision.
@@ -105,6 +122,8 @@ pub fn terminal_learning_channel_v1(
             spawn_generation,
             owner,
             receiver,
+            #[cfg(target_os = "linux")]
+            paired: None,
         },
     ))
 }
@@ -130,6 +149,11 @@ impl TerminalLearningRuntimeBootstrapV1 {
         Ok(())
     }
 
+    pub(crate) fn attach_native_lifetime(&self, state: &AgentdState) -> Result<(), AgentdError> {
+        self.require_identity(state.identity())?;
+        state.attach_terminal_native_lifetime(self.owner.native_lifetime())
+    }
+
     pub(crate) async fn run(
         self,
         state: Arc<AgentdState>,
@@ -145,6 +169,21 @@ impl TerminalLearningRuntimeBootstrapV1 {
         clock: impl Fn() -> Result<u64, TerminalLearningErrorV1> + Send + Sync,
     ) -> Result<(), AgentdError> {
         self.require_identity(state.identity())?;
+        let _native_runtime = self
+            .owner
+            .native_lifetime()
+            .bind_terminal_native_runtime(cancellation.clone())
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        self.attach_native_lifetime(&state)?;
+        #[cfg(target_os = "linux")]
+        let paired_receipt = match self.paired.take() {
+            Some(paired) => Some(
+                paired
+                    .run(&self.owner, &state, &cancellation, &clock)
+                    .await?,
+            ),
+            None => None,
+        };
         loop {
             let command = tokio::select! {
                 _ = cancellation.cancelled() => return Ok(()),
@@ -170,6 +209,17 @@ impl TerminalLearningRuntimeBootstrapV1 {
                 result = async {
                     require_ready(&state)?;
                     let now = clock()?;
+                    #[cfg(target_os = "linux")]
+                    if let Some(paired) = &paired_receipt {
+                        // The original paired consent admits one signed job.
+                        // Its handle retains exact readback, never another fit.
+                        if matches!(mode, TerminalLearningModeV1::Train)
+                            || request.job_digest(self.owner.agent_id(), self.owner.producer_id())?
+                                != paired.training.job_digest
+                        {
+                            return Err(TerminalLearningErrorV1::WrongScope);
+                        }
+                    }
                     let result = match mode {
                         TerminalLearningModeV1::Readback => {
                             AgentdTerminalLearningOwnerV1::readback(&self.owner, *request, now).await

@@ -54,6 +54,10 @@ mod notes_deployment;
 #[path = "production_desktop_deployment.rs"]
 mod desktop_deployment;
 
+#[path = "production_terminal_launch.rs"]
+mod terminal;
+pub use terminal::OriginalPairedEvaluatorInboxReceiverV1;
+
 enum Startup {
     Ordinary(Box<AgentdConfig>),
     Root(Box<RootStartup>),
@@ -64,6 +68,10 @@ struct RootStartup {
     bootstrap: File,
     root_pidfd: OwnedFd,
     learning: Option<crate::RootLearningHandoffV1>,
+    paired_training: Option<(
+        crate::RootPairedTrainingHandoffV1,
+        crate::PairedRecordPinsV1,
+    )>,
     q24_model: Option<crate::RootQ24ModelFactoryHandoffV1>,
     publication: Option<crate::RootGenerationPublicationHandoffV1>,
     initial_publication: Option<crate::RootGenerationInitialHandoffV1>,
@@ -93,6 +101,11 @@ pub struct AgentdProductionLaunch {
     original_source_capture: Option<source_capture::OriginalSourceCaptureRequestV1>,
     original_run_start_retention: Option<run_start_retention::OriginalInitialRunStartRetainerV1>,
     post_a_handoffs: Option<post_a_q24::PendingHandoffs>,
+    paired_training: Option<(
+        crate::AgentdRootPairedTrainingInputsV1,
+        crate::PairedRecordPinsV1,
+    )>,
+    terminal_learning: Option<terminal::RetainedPairedLearningOwnersV1>,
     session_end: Instant,
 }
 
@@ -117,6 +130,7 @@ impl AgentdProductionStartup {
                 let LaunchInputs {
                     handoff,
                     mut learning_handoff,
+                    paired_training,
                     mut q24_model_handoff,
                     mut independent_b_handoff,
                     mut publication_handoff,
@@ -188,6 +202,17 @@ impl AgentdProductionStartup {
                         )
                     })
                     .transpose()?;
+                let paired_training = paired_training
+                    .map(|inputs| {
+                        Ok::<_, AgentdError>((
+                            crate::receive_root_paired_training_handoff(
+                                inputs.handoff,
+                                remaining(bootstrap_deadline)?,
+                            )?,
+                            inputs.records,
+                        ))
+                    })
+                    .transpose()?;
                 let inputs = RuntimeInputs {
                     primary,
                     notes,
@@ -198,6 +223,7 @@ impl AgentdProductionStartup {
                     bootstrap,
                     root_pidfd,
                     learning,
+                    paired_training,
                     q24_model,
                     publication,
                     initial_publication,
@@ -259,6 +285,7 @@ impl AgentdProductionStartup {
                     bootstrap,
                     root_pidfd,
                     learning,
+                    paired_training,
                     q24_model,
                     publication,
                     initial_publication,
@@ -340,6 +367,20 @@ impl AgentdProductionStartup {
                     }
                     config = config.with_root_learning_inputs(inputs)?;
                 }
+                let paired_training = match paired_training {
+                    Some((handoff, records)) => Some((
+                        handoff
+                            .connect_original_paired_training(
+                                &root,
+                                config.identity(),
+                                deadline,
+                                session_end,
+                            )
+                            .await?,
+                        records,
+                    )),
+                    None => None,
+                };
                 Ok((
                     config,
                     Some(AgentdProductionLaunch {
@@ -352,6 +393,8 @@ impl AgentdProductionStartup {
                         original_source_capture: None,
                         original_run_start_retention: None,
                         post_a_handoffs,
+                        paired_training,
+                        terminal_learning: None,
                         session_end,
                     }),
                 ))
@@ -444,6 +487,11 @@ impl AgentdProductionLaunch {
         arg0_paths: Arg0DispatchPaths,
     ) -> Result<(), AgentdError> {
         config.require_root_learning_assembled()?;
+        if self.paired_training.is_some() && self.terminal_learning.is_none() {
+            return Err(AgentdError::Invalid(
+                "original paired launch requires existing Ledger and Evaluator owners".into(),
+            ));
+        }
         if self.post_a_handoffs.is_some() {
             return Err(AgentdError::GenerationFenced(
                 "post-A learning handoffs must be installed before run".into(),
@@ -497,6 +545,18 @@ impl AgentdProductionLaunch {
                     ))
                 })
                 .transpose()?;
+            if self.paired_training.is_some()
+                && !notes_ui.as_ref().is_some_and(|(deployment, _, _)| {
+                    matches!(
+                        &deployment.interaction,
+                        crate::notes_launch_mode::NotesLaunchMode::OriginalThreadToolV1 { .. }
+                    )
+                })
+            {
+                return Err(AgentdError::Invalid(
+                    "paired training requires the original retained thread tool mode".into(),
+                ));
+            }
             let release = notes_ui
                 .as_mut()
                 .and_then(|(deployment, _, _)| deployment.startup_release.take());
@@ -703,6 +763,16 @@ impl AgentdProductionLaunch {
             }
             if let Some(deadline) = android_deadline {
                 remaining(deadline)?;
+            }
+            if let Some((paired, records)) = self.paired_training {
+                config = terminal::attach_original_paired_learning(
+                    config,
+                    self.terminal_learning,
+                    paired,
+                    records,
+                    self.session_end,
+                )
+                .await?;
             }
             let result = crate::run(config, arg0_paths).await;
             // Keep the authenticated Root feed and original checkpoint/grant
