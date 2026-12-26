@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.pen-dynamic.joint-simplex.disjoint-proposal.v2",
+  "status": "source_only_unexecuted",
+  "original_failed_candidate": {
+    "fit": "f63f2aa7480e81a5ebe094b9da92f9ace6ab2795",
+    "cal": "c4f324a65a3a2a92d0d92c4cffac05799691f0ca",
+    "adopted": false
+  },
+  "unchanged": {
+    "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "HEADS_sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+    "data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "menu": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "original_paid_point_and_head_semantics": true,
+    "original_failed_RESULTS": true
+  },
+  "fit_domain": {
+    "B_global_pairs": [
+      256,
+      512
+    ],
+    "suffix_fit_pairs": [
+      256,
+      384
+    ],
+    "root_fit_pairs": [
+      384,
+      448
+    ],
+    "internal_validation_pairs": [
+      448,
+      512
+    ],
+    "suffix_fits": 2,
+    "root_fits": 1,
+    "lambda": 1,
+    "intercept_penalized": false,
+    "candidate_count": 1,
+    "refit_after_validation": false,
+    "calibration_parameter_fit": false,
+    "UJI_or_test_reads": false
+  },
+  "algorithm": {
+    "features": 224,
+    "feature_identity": "the exact three B matrices already used by the original dynamic fit",
+    "joint_cell_order": [
+      "p00",
+      "p10",
+      "p01",
+      "p11"
+    ],
+    "target": "eight one-hot columns, four for each reachable action",
+    "projection": "exact Euclidean projection of four finite F64 raw values onto the 4-simplex; exact Fraction arithmetic; largest-remainder Q52 quantization, cell-order tie break",
+    "quantum": "4503599627370496",
+    "score_bound_abs": "18446744073709551616",
+    "fraction_result_bits": 1200,
+    "max_cross_product_intermediate_bits": 2401,
+    "choice": "side0 iff both predicted output errors <= side1 and predicted same-law moment strictly less; otherwise side1",
+    "target_words": [
+      "000000000000f03f",
+      "25f494c08503b53f",
+      "76530de03f997b3f"
+    ],
+    "risk_scores_are_certified_bounds": false,
+    "confidence_features_added": false
+  },
+  "training_input_pins": {
+    "features": {
+      "44": {
+        "bytes": 458752,
+        "sha256": "8df5e6743f3172722db8a18b4580ce80ffccfbbeae46a5d30a5fb0c8c0272851"
+      },
+      "46": {
+        "bytes": 458752,
+        "sha256": "aa5fc63b9c619b4a2be496a42b0cd91d5a7f9b3564bef3b7182bb84975f24b4f"
+      },
+      "64": {
+        "bytes": 458752,
+        "sha256": "365dc16f7309be6d0a36fd7395edce68a948783fd4116199cbb7f73073bea71e"
+      }
+    },
+    "train_classes": {
+      "bytes": 1152,
+      "sha256": "13ce9c876a202c796c50b3937cc1bdc482ded51e9b96e7281be9f68e253264ef"
+    },
+    "train_labels": {
+      "bytes": 384,
+      "sha256": "1e6e5c187cd3c86554ebc2cfc3f9b2b99e7d3cb24891f94582c877196b0bcd49"
+    },
+    "validation_classes": {
+      "bytes": 384,
+      "sha256": "064a2180c3ed6c7cfdbfa0fb28d5acf9954021ede7caacfc120df86cebcf28fd"
+    },
+    "validation_labels": {
+      "bytes": 128,
+      "sha256": "e883f5cd113c52325494b8d936788bd2460dc105729680e3ce3d6bc676b6e1f4"
+    }
+  },
+  "freeze_order": [
+    "J_STAGE64.bin",
+    "J_STAGE46.bin",
+    "J_STAGE44.bin",
+    "JOINT_DYNAMIC.bin",
+    "INTERNAL_VALIDATION.json"
+  ],
+  "gates": {
+    "internal_validation": "one original same-mu gate against anchor48, epsilon=1/512; reject/park on any failure",
+    "CAL": "only after candidate freeze and internal screen pass; sole candidate; preserve original static selection, same-mu joint moment and each-output gates; no threshold search",
+    "UJI": "no admission from this source draft; separate native/runtime/resource and Root acceptance required"
+  },
+  "future_actuals": {
+    "source_qualification": null,
+    "three_solves": null,
+    "internal_validation": null,
+    "CAL": null,
+    "native_protocol": null,
+    "physical_resources": null
+  },
+  "history": {
+    "B_and_CAL_already_exposed": true,
+    "permanent_partition_does_not_create_population_confidence": true,
+    "not_a_crossfit_estimator": true
+  },
+  "no_new_execution": true
+}

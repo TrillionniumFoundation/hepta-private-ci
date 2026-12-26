@@ -176,3 +176,113 @@
       7,
       8,
       9,
+      10,
+      11,
+      12
+    ],
+    "optional_extra_shards": [
+      13,
+      14,
+      15
+    ],
+    "shard12": "whole80 raw lines read in B, first64 selected for B, last16 parsed only after internal pass; no duplicate file open",
+    "logical_B_rows": 512,
+    "optional_CAL_rows": 256,
+    "no_test_or_UJI": true,
+    "no_full_LABELS_read": true,
+    "full_source_projection_contains_exposed_CAL": true,
+    "parent_RESULT_contains_old_CAL": true,
+    "only_fit_labels_Bfirst192": true,
+    "full_teacher_footer_scope": "accepted previous reconciliation, not re-executed full1280 validation"
+  },
+  "freeze_order": [
+    "FAMILY",
+    "B projection",
+    "J_STAGE64 durable fullread",
+    "J_STAGE46 durable fullread",
+    "same frozen suffix targets onroot64",
+    "J_STAGE44 durable fullread",
+    "JOINT_DYNAMIC durable fullread",
+    "FIT",
+    "internal64 predictions then labels",
+    "INTERNAL_VALIDATION durable fullread",
+    "optional one CAL128",
+    "ADOPTION",
+    "complete SOURCE/runtime/visited inputs/outputs after",
+    "RESULT",
+    "MANIFEST"
+  ],
+  "gate": {
+    "epsilon": "1/512",
+    "internal": "unchanged strict moment plus both errors nonincrease vsanchor48, n64",
+    "CAL": "unchanged static eligibility and robust upper selection, then candidate strict moment and both error nonincrease vs chosen static AND anchor48",
+    "candidate_count": 1,
+    "refit_after_gate": false,
+    "threshold_search": false
+  },
+  "binary": {
+    "new_stage_magic": "PNPJS002",
+    "stage_bytes": 18152,
+    "bundle_magic": "PNPJY002",
+    "bundle_bytes": 54112,
+    "old_Native14_compatible": false,
+    "future_native_actual": null
+  },
+  "normal_work": {
+    "new_fits": 3,
+    "fit_rows": [
+      128,
+      128,
+      64
+    ],
+    "targets": 8,
+    "fit_AND_internal_predictions": 256,
+    "optional_CAL_predictions": 256,
+    "saved_B_feature_calls": 768,
+    "optional_CAL_feature_calls": 384,
+    "saved_argmax_comparisons_B": 23040,
+    "optional_CAL_argmax_comparisons": 11520,
+    "new_model_calls": 0,
+    "new_HEADS_predictions": 0,
+    "permanent_HEADS_parameter_words_validated": 1758,
+    "new_Owner_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0
+  },
+  "io": {
+    "ordinary_read_returned_bytes_cap": 134217728,
+    "ordinary_read_attempts": 192,
+    "ordinary_read_calls": 4096,
+    "max_each_request": 1048576,
+    "max_arbitrary_shortread_requested_bytes": 4294967296,
+    "ordinary_write_bytes_cap": 33554432,
+    "ordinary_write_calls": 16,
+    "output_members_max": 13,
+    "Epoch_independent_reserved_bytes_cap": 2147483648,
+    "Epoch_calls": 16384,
+    "Epoch_opens": 4100,
+    "head_and_each_visited_input": "full bytes + nine-field metadata before/after, source/runtime identical; no input replays",
+    "output": "O_EXCL via original writer, file fsync and parent fsync, whole fullread, later full recheck; first error/prefix retained; late errors H1 even if RESULT was already saved",
+    "physical_cost": null
+  },
+  "failure": {
+    "internal_reject": "complete negative H may0; no additionalCAL file reads; future native parked",
+    "CAL_reject": "complete negative H may0; native parked",
+    "arithmetic_or_IO_or_budget": "H1; retained prefix, no retry, no deadline increase",
+    "unknown_host_outcome": "original identity only; no freshkey replay"
+  },
+  "actual": {
+    "approved_AUTH": null,
+    "materialization": null,
+    "H": null,
+    "qualification8": null,
+    "fit3": null,
+    "internal": null,
+    "CAL": null,
+    "weights": null,
+    "native": null,
+    "HIA": null
+  },
+  "limits_are_new_bounds_not_observed_adequacy": true,
+  "automatic_replay": false
+}
