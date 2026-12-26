@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE55.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE64.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -171,6 +171,8 @@
 [合并六个秩判断](FUSED.md)在两台 CPU 上各比较 16,077 帧无差异。预打包调用提速 3.96 / 3.29 倍。包含宿主取分位点后仍慢于 NumPy。
 
 [HIA 内部求秩](HISTOGRAM.md)用 246 字节工作区去掉分位点输入，两机各核对 12,491 帧。完整路径快于上一版，在第一台领先两种 NumPy 对照的中位时间，在第二台落后。
+
+[19:24 复核](UPDATE64.md)新增 87 项参考提交，62 个文档对象核对一致。20 端计价重算确认缩短等待不保证累计获益。
 
 ## 阻碍真实部署的证据缺口
 
