@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.natural400.online-prefix.actual-root-review.v1",
+  "source_commit": "e49795a62bc02b807b84d6be6fccb81fa5d5858c",
+  "normal_job": "1a2b19661ce-d253-2e0ca",
+  "actual_gate": {
+    "normal": true,
+    "science": true,
+    "outer": true,
+    "archive": true,
+    "comparison_metadata": true,
+    "counts": true,
+    "pub_full_read": true
+  },
+  "result": {
+    "bytes": 4012972,
+    "sha256": "7e1b3cd1fb22b105a4aad7e44782565971d56a62ca45f99b4a6284bfa072685d",
+    "git_blob": "c9de7241fe050963581ea1a815f0445521191165"
+  },
+  "derived": {
+    "passed": true,
+    "comparisons": 22,
+    "all_comparison_passed": true,
+    "words": 2407628,
+    "all_saved_word_comparison_records_exact": true,
+    "payload_pairs": 88,
+    "all_saved_payload_pairs_equal": true,
+    "controls": [
+      {
+        "name": "cdf_boundaries",
+        "cases": 4,
+        "rejections": 0,
+        "passed": true
+      },
+      {
+        "name": "unnormalized_weights",
+        "cases": 3,
+        "rejections": 0,
+        "passed": true
+      },
+      {
+        "name": "zero_buckets",
+        "cases": 2,
+        "rejections": 0,
+        "passed": true
+      },
+      {
+        "name": "invalid_uniforms",
+        "cases": 4,
+        "rejections": 4,
+        "passed": true
+      },
+      {
+        "name": "invalid_weights",
+        "cases": 7,
+        "rejections": 7,
+        "passed": true
+      },
+      {
+        "name": "entry_before_physics",
+        "cases": 4,
+        "rejections": 4,
+        "passed": true
+      }
+    ],
+    "actual_totals": {
+      "actor": 80,
+      "compose": 44,
+      "composed_forward": 44,
+      "decode": 176,
+      "input_forward": 24,
+      "kernel_forward": 46,
+      "q_initial": 24,
+      "q_rollout": 56,
+      "q_step": 896,
+      "readout_forward": 44,
+      "serialize": 176
+    },
+    "counts_checks": {
+      "actor_mode_counters": true,
+      "all_22_same_N1_comparisons": true,
+      "control_cases": true,
+      "control_rejections": true,
+      "exact_operation_rows": true,
+      "no_adjoint_or_scalar_arithmetic": true,
+      "no_logging_error": true,
+      "no_open_calls": true,
+      "physical_totals": true,
+      "retention_acknowledgements": true,
+      "six_fixed_control_groups": true
+    },
+    "scope": "Explicit F64 selected-prefix semantics on one exposed N=1 input; not fresh generalization or continuous-RNG exactness.",
+    "additional_target_or_bank": 0,
+    "new_scores": 0,
+    "new_C0": 0,
+    "work_seconds": 27.509240325074643,
+    "reference_nodes": {
+      "dynamic": 21,
+      "static": 1
+    },
+    "comparison_metadata_only": "Root checked the original saved comparison reports; did not rerun model, arrays or codec comparisons."
+  },
+  "online_q_ticks": 576,
+  "reference_q_ticks": 320,
+  "total_q_ticks": 896,
+  "reference_cost_included": true,
+  "comparison_scope": "Explicit F64 selected-prefix semantics on one exposed N=1 input; not fresh generalization or continuous-RNG exactness.",
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-online-prefix-29c21622-20261226-v1/first_qualification_v1.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 211240955,
+      "sha256": "96adf359dbfc5978ee512f3215855b4202f0c8e8fc2c6d1f6b9ef9ec6597affd"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 85,
+    "partial_files_are_retained": true,
+    "payload_files": 84,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "full_original_result_root_read": true,
+  "read_only_transfer": "Same-version62 chunks individually retained and SHA checked; aggregate hash and full Git readback recorded separately",
+  "root_did_not_reexecute_array_comparison": true
+}

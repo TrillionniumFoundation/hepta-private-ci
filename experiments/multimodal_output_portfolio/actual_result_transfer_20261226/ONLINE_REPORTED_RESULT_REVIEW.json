@@ -1,0 +1,80 @@
+{
+  "basis": "Full original RESULT transferred; saved comparison metadata inspected, no tensor/codec/model replay",
+  "original_blob": "c9de7241fe050963581ea1a815f0445521191165",
+  "original_sha256": "7e1b3cd1fb22b105a4aad7e44782565971d56a62ca45f99b4a6284bfa072685d",
+  "passed": true,
+  "qualified_scope": "Explicit F64 selected-prefix semantics on one exposed N=1 input; not fresh generalization or continuous-RNG exactness.",
+  "bank_index": 8,
+  "comparisons": 22,
+  "all_saved_comparisons_passed": true,
+  "all_saved_flags_true": true,
+  "saved_compared_words": 2407628,
+  "all_saved_word_hash_shape_dtype_pairs_equal": true,
+  "max_saved_scaled_error": 0,
+  "all_saved_payload_pairs_equal": true,
+  "control_groups": [
+    {
+      "cases": 4,
+      "name": "cdf_boundaries",
+      "passed": true,
+      "rejections": 0
+    },
+    {
+      "cases": 3,
+      "name": "unnormalized_weights",
+      "passed": true,
+      "rejections": 0
+    },
+    {
+      "cases": 2,
+      "name": "zero_buckets",
+      "passed": true,
+      "rejections": 0
+    },
+    {
+      "cases": 4,
+      "name": "invalid_uniforms",
+      "passed": true,
+      "rejections": 4
+    },
+    {
+      "cases": 7,
+      "name": "invalid_weights",
+      "passed": true,
+      "rejections": 7
+    },
+    {
+      "cases": 4,
+      "name": "entry_before_physics",
+      "passed": true,
+      "rejections": 4
+    }
+  ],
+  "actual_returned_totals": {
+    "actor": 80,
+    "compose": 44,
+    "composed_forward": 44,
+    "decode": 176,
+    "input_forward": 24,
+    "kernel_forward": 46,
+    "q_initial": 24,
+    "q_rollout": 56,
+    "q_step": 896,
+    "readout_forward": 44,
+    "serialize": 176
+  },
+  "actual_online_steps": 576,
+  "actual_reference_steps": 320,
+  "actual_reference_tree_calls": 2,
+  "work_wall_seconds": 27.509240325074643,
+  "new_targets": 0,
+  "new_scores": 0,
+  "new_C0_calls": 0,
+  "new_bank_reads": 0,
+  "limits": [
+    "One exposed N=1 input",
+    "Explicit F64 supplied-draw semantics",
+    "No fresh generalization or continuous-RNG exactness claim",
+    "Transfer does not independently replay or recompare raw state arrays"
+  ]
+}
