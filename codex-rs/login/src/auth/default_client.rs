@@ -17,6 +17,7 @@ use http::HeaderValue;
 use http::header::USER_AGENT;
 use std::sync::LazyLock;
 use std::sync::Mutex;
+use std::sync::OnceLock;
 use std::sync::RwLock;
 
 use crate::outbound_proxy::AuthRouteConfig;
@@ -162,8 +163,11 @@ pub fn is_first_party_chat_originator(originator_value: &str) -> bool {
 }
 
 pub fn get_codex_user_agent() -> String {
+    // OS detection can run a subprocess on Linux. Keep only the platform
+    // snapshot for this process. The originator and suffix remain per call.
+    static OS_INFO: OnceLock<os_info::Info> = OnceLock::new();
     let build_version = env!("CARGO_PKG_VERSION");
-    let os_info = os_info::get();
+    let os_info = OS_INFO.get_or_init(os_info::get);
     let originator = originator();
     let prefix = format!(
         "{}/{build_version} ({} {}; {}) {}",
