@@ -604,48 +604,10 @@ fn acl_repair_rejects_replaced_path_with_different_object_type() -> Result<()> {
 #[path = "acl_write_access_tests.rs"]
 mod acl_write_access_tests;
 
-fn native_deny_entries(path: &Path, sid: &LocalSid) -> Result<Vec<(u8, u32)>> {
-    // SAFETY: the existing path is live; this function owns the returned descriptor.
-    let (dacl, descriptor) = unsafe { fetch_dacl_handle(path)? };
-    let result = (|| {
-        let mut entries = Vec::new();
-        let mut info: ACL_SIZE_INFORMATION = unsafe { std::mem::zeroed() };
-        // SAFETY: the descriptor retains the ACL; info is writable and correctly sized.
-        if unsafe {
-            GetAclInformation(
-                dacl,
-                (&mut info as *mut ACL_SIZE_INFORMATION).cast(),
-                std::mem::size_of::<ACL_SIZE_INFORMATION>() as u32,
-                AclSizeInformation,
-            )
-        } == 0
-        {
-            return Err(std::io::Error::last_os_error().into());
-        }
-        for index in 0..info.AceCount {
-            let mut ace = std::ptr::null_mut();
-            // SAFETY: the descriptor retains each ACE returned by the ACL query.
-            if unsafe { GetAce(dacl, index, &mut ace) } == 0 {
-                return Err(std::io::Error::last_os_error().into());
-            }
-            // SAFETY: GetAce returned a live native ACE header.
-            let header = unsafe { &*(ace as *const ACE_HEADER) };
-            if header.AceType == ACCESS_DENIED_ACE_TYPE {
-                // SAFETY: the native header identifies an ACCESS_DENIED_ACE.
-                let deny = unsafe { &*(ace as *const ACCESS_DENIED_ACE) };
-                let trustee = std::ptr::addr_of!(deny.SidStart).cast_mut().cast();
-                // SAFETY: both SIDs are valid and live throughout the comparison.
-                if unsafe { EqualSid(trustee, sid.as_ptr()) } != 0 {
-                    entries.push((header.AceFlags, deny.Mask));
-                }
-            }
-        }
-        Ok(entries)
-    })();
-    // SAFETY: no ACL or ACE reference escapes the closure; release the owned descriptor.
-    unsafe { LocalFree(descriptor as HLOCAL) };
-    result
-}
+#[cfg(test)]
+#[path = "acl_native_readback_tests.rs"]
+mod native_readback;
+use native_readback::native_deny_entries;
 
 #[test]
 fn native_file_and_directory_denies_retain_full_masks_and_are_idempotent() -> Result<()> {

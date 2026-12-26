@@ -650,3 +650,7 @@ mod prepared_filesystem_tests;
 #[cfg(test)]
 #[path = "token_integrity_probe_tests.rs"]
 mod integrity_probe;
+
+#[cfg(test)]
+#[path = "token_filesystem_tests.rs"]
+mod filesystem_tests;
