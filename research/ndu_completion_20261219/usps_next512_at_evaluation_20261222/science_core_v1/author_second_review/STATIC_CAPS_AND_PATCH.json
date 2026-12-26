@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.usps-next512.author-static-cap-review.v1",
+  "candidate_execution": false,
+  "literal_patches": [
+    {
+      "name": "single_law_graph.py",
+      "hunks": 1,
+      "added": 2,
+      "removed": 1,
+      "forward_full_equal": true,
+      "reverse_full_equal": true
+    },
+    {
+      "name": "single_law_complete.py",
+      "hunks": 7,
+      "added": 28,
+      "removed": 8,
+      "forward_full_equal": true,
+      "reverse_full_equal": true
+    }
+  ],
+  "runtime": {
+    "files": 32,
+    "bytes": 298661
+  },
+  "scientific_bounds": {
+    "route_leaf_counts": {
+      "old": {
+        "STOP": 10,
+        "T": 100,
+        "TI": 100,
+        "I": 10,
+        "IT": 100
+      },
+      "fixed": {
+        "STOP": 10,
+        "T": 100,
+        "TI": 50,
+        "I": 10,
+        "IT": 100
+      }
+    },
+    "old_MAC": 4029760,
+    "keep_MAC": 3304960,
+    "omit_MAC": 3261760,
+    "per_context_MAC": 10596480,
+    "full512_MAC": 5425397760,
+    "path_calls": 440320,
+    "pre_model_MAC": 7125073920,
+    "exp": 163841,
+    "factor_products": 76800,
+    "reward_envelope": {
+      "blocks": 1928,
+      "record_units": 104992,
+      "integer_expression_units_reserved": 6918144,
+      "word_decodes": 20544,
+      "pixel_terms": 20480,
+      "reward_moment_exp_reserved": 320,
+      "input_hash_bytes": 520
+    },
+    "fold_expression_units": 12591104
+  },
+  "output": {
+    "per_context": 8503296,
+    "logical_per_group": 97714176,
+    "logical96MiB_headroom": 2949120,
+    "one_series_one_report": 4399890432,
+    "sixtyfour_outer_reports": 4928372736
+  },
+  "requirements_not_qualified_by_this_arithmetic": [
+    "Actual cloud file-size cap and artifact-count packing",
+    "Root private input byte/number limits and immutable completed-prefix transfer",
+    "Same approved numerical epoch, not just weights/source SHA",
+    "Finite absolute deadline/memory/output allowance",
+    "Old partial intent cannot be hidden by a fresh job path"
+  ],
+  "notes": "No 16-case or model/H execution; these are finite integer additions and source patch reconstruction only."
+}
