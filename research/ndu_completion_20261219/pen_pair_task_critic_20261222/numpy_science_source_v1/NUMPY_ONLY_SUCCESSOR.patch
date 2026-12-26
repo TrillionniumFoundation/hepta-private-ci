@@ -125,3 +125,483 @@
 -        need(not self.expected and not self.obs["preflight"], "one_critical_preflight")
 -        p = self.historical
 -        need(p["schema"] == "hepta.e96.new-physical-runtime-epoch.v1" and len(p["files"]) == 14
+-             and p["executable"] == sys.executable == str(old.VENV / "bin/python")
+-             and sys.prefix == sys.exec_prefix == str(old.VENV)
+-             and sys.version == p["python_version"], "historical_interpreter_content_contract")
+-        for name, row in p["files"].items():
++        need(not self.expected and not self.obs["preflight"], "one_new_critical_preflight")
++        for name, row in self.profile["files"].items():
+             target = old.links(Path(name), row["links"])
+-            need(str(target) == row["resolved"], "unchanged_critical_link_chain")
++            need(str(target) == row["resolved"] and self._target(target) == target,
++                 "current_explicit_critical_link_chain")
++            current = old.metadata(target)
++            need(current == row["natural"] and current["bytes"] == row["bytes"],
++                 "new_discovery_metadata_still_current")
+             self.logical[name] = str(target)
+-            self.expected[str(target)] = {k: row[k] for k in ("bytes", "sha256")}
+-        for name, pin in self.system.items():
+-            need(str(self._target(Path(name))) == name and name not in self.expected,
+-                 "explicit_separate_current_system_object")
+-            self.expected[name] = pin
+-        for name, pin in VIRTUAL_SOURCE_PINS.items():
+-            need(str(self._target(Path(name))) == name and name not in self.expected,
+-                 "exact_torch_virtual_defining_source")
+-            self.expected[name] = pin
++            expected = {key: row[key] for key in ("bytes", "sha256")}
++            need(str(target) not in self.expected or self.expected[str(target)] == expected,
++                 "consistent_current_critical_aliases")
++            self.expected[str(target)] = expected
+         for name in sorted(self.expected):
+             self._file(name, self.obs["preflight"])
+         self._critical_links()
+-        for name, row in p["files"].items():
+-            if self.obs["preflight"][self.logical[name]]["before"] != row["natural"]:
+-                self.obs["historical_metadata_drift"].append(name)
+         need(all(not r["cleanup_errors"] for r in self.obs["readers"]), "critical_readers_closed")
+ 
+     def _critical_links(self):
+-        for name, row in self.historical["files"].items():
+-            need(str(old.links(Path(name), row["links"])) == self.logical[name],
+-                 "critical_links_stable")
++        for name, row in self.profile["files"].items():
++            target = old.links(Path(name), row["links"])
++            need(str(target) == self.logical[name]
++                 and old.metadata(target) == row["natural"], "new_critical_identity_stable")
+ 
++    def settings(self, phase, numpy):
++        need(phase in ("before", "after") and phase not in self.obs["settings"],
++             "one_numeric_settings_observation_each_phase")
++        row = dict(complete=False, thread_environment={}, threads=[], rounding=None, error=None,
++                   handle_attempts=0, handle_returns=0, query_attempts=0, query_returns=0,
++                   rounding_attempts=0, rounding_returns=0)
++        self.obs["settings"][phase] = row
++        try:
++            need(numpy.__version__ == NUMPY_VERSION and sys.byteorder == "little",
++                 "fixed_NumPy_version_and_little_endian")
++            for name, expected in THREAD_ENV.items():
++                row["thread_environment"][name] = os.environ.get(name)
++                need(os.environ.get(name) == expected, "fixed_thread_environment:" + name)
++            need(not any(name == "torch" or name.startswith("torch.") for name in sys.modules),
++                 "no_Torch_in_new_NumPy_epoch")
++            for module_name, logical in self.profile["module_files"].items():
++                module = sys.modules.get(module_name)
++                declared = None if module is None else static_field(module, "__file__")
++                need(type(declared) is str
++                     and str(self._target(Path(declared))) == self.logical[logical],
++                     "actual_NumPy_module_matches_new_critical_pin")
++            if phase == "before":
++                need(not self._thread_functions and hasattr(os, "RTLD_NOLOAD"),
++                     "native_query_requires_already_loaded_library")
++                for query in self.profile["thread_queries"]:
++                    library = self.logical[query["library"]]
++                    row["handle_attempts"] += 1
++                    handle = ctypes.CDLL(library, mode=os.RTLD_LOCAL | os.RTLD_NOW | os.RTLD_NOLOAD)
++                    row["handle_returns"] += 1
++                    function = getattr(handle, query["symbol"])
++                    function.argtypes = []
++                    function.restype = ctypes.c_int
++                    self._thread_functions.append((handle, function, query))
++                row["handle_attempts"] += 1
++                self._process_handle = ctypes.CDLL(None)
++                row["handle_returns"] += 1
++                rounding = self._process_handle.fegetround
++                rounding.argtypes = []
++                rounding.restype = ctypes.c_int
++            need(len(self._thread_functions) == len(self.profile["thread_queries"]),
++                 "same_numeric_thread_query_handles")
++            for handle, function, query in self._thread_functions:
++                observation = dict(library=self.logical[query["library"]],
++                    symbol=query["symbol"], abi=query["abi"], actual=None, returned=False)
++                row["threads"].append(observation)
++                row["query_attempts"] += 1
++                value = function()
++                row["query_returns"] += 1
++                observation.update(actual=value, returned=True)
++                need(value == 1, "actual_BLAS_single_thread")
++            row["rounding_attempts"] += 1
++            row["rounding"] = self._process_handle.fegetround()
++            row["rounding_returns"] += 1
++            need(row["rounding"] == 0, "RNE_in_new_NumPy_epoch")
++            if phase == "after":
++                before = self.obs["settings"]["before"]
++                need(before["complete"] and row["thread_environment"] == before["thread_environment"]
++                     and row["threads"] == before["threads"] and row["rounding"] == before["rounding"],
++                     "same_numeric_settings_before_after")
++            row["complete"] = True
++            return row
++        except BaseException as error:
++            row["error"] = dict(type=type(error).__name__, message=str(error)[:2000])
++            raise
++
+     def _maps(self):
+         self._reserve(MAP_CAP + 1, 1)
+         self._actual_reserve(MAP_CAP + 1, 1, 1)
+@@ -197,28 +318,6 @@
+     def _module(self, name, module, table):
+         if module is None:
+             return dict(kind="none")
+-        if name in VIRTUAL:
+-            sentinel, owner_name, type_name, singleton = VIRTUAL[name]
+-            owner, top = table.get(owner_name), table.get("torch")
+-            need(type(owner) is types.ModuleType and type(top) is types.ModuleType,
+-                 "fixed_torch_virtual_modules")
+-            definitions, public = vars(owner), vars(top)
+-            kind = definitions.get(type_name)
+-            need(type(kind) is type and type(module) is kind and table.get(name) is module
+-                 and definitions.get(singleton) is module and public.get(singleton) is module
+-                 and vars(kind).get("__module__") == owner_name and kind.__name__ == type_name,
+-                 "fixed_torch_virtual_singleton")
+-            need(vars(module).get("__name__") == name
+-                 and vars(kind).get("__file__") == sentinel
+-                 and static_field(module, "__file__") == sentinel, "fixed_torch_virtual_sentinel")
+-            declared = definitions.get("__file__")
+-            need(type(declared) is str and declared == str(old.SITE / "torch" / sentinel),
+-                 "fixed_torch_virtual_source_path")
+-            source = str(self._target(Path(declared)))
+-            need(source == declared and self.expected.get(source) == VIRTUAL_SOURCE_PINS[source],
+-                 "preflight_torch_virtual_source_pin")
+-            return dict(kind="virtual", sentinel=sentinel, type_module=owner_name,
+-                        type_name=type_name, singleton_attr=singleton, source_file=source)
+         path = static_field(module, "__file__")
+         spec = static_field(module, "__spec__")
+         origin = None if spec is None else static_field(spec, "origin")
+@@ -239,11 +338,8 @@
+         table = dict(sys.modules)
+         need(len(table) <= MODULE_CAP, "bounded_module_set")
+         rows = {name: self._module(name, module, table) for name, module in sorted(table.items())}
+-        for name, (_, owner_name, _, _) in VIRTUAL.items():
+-            need(rows.get(name, {}).get("kind") == "virtual"
+-                 and rows.get(owner_name, {}).get("kind") == "file"
+-                 and rows[owner_name]["file"] == rows[name]["source_file"],
+-                 "virtual_alias_source_in_full_SHA_set")
++        need(not any(name == "torch" or name.startswith("torch.") for name in table),
++             "Torch_is_outside_this_new_epoch")
+         return rows
+ 
+     def _after_budget(self, row):
+@@ -277,6 +373,8 @@
+             self._critical_links()
+             modules, maps = self._modules(), self._maps()
+             row.update(modules=modules, maps=maps)
++            need(self.discovery or set(maps["files"]) <= set(self.expected),
++                 "every_loaded_native_file_is_in_new_discovery_critical_set")
+             targets = {r["file"] for r in modules.values() if r["kind"] == "file"}
+             targets.update(maps["files"])
+             targets.update(self.expected)
+@@ -292,6 +390,7 @@
+             self._critical_links()
+             last = self._maps()
+             row["maps_after"] = last
++            need(self.discovery or set(last["files"]) <= set(self.expected), "no_new_unbound_native_mapping")
+             need(last["files"] == maps["files"] and last["kernel_executable"] == maps["kernel_executable"]
+                  and self._modules() == modules, "loaded_set_stable_during_snapshot")
+             need(all(not r["cleanup_errors"] for r in self.obs["readers"]) and not self.obs["cleanup_errors"],
+--- a/run_pen_pair.py
++++ b/run_pen_pair.py
+@@ -1,4 +1,4 @@
+-"""Fixed build/data/science entry. Original byte reader, Owner, preparation and numerical Epoch."""
++"""Science-only PEN successor. Accepted v4 native build/data; explicit new NumPy-only epoch."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -9,12 +9,12 @@
+ import time
+ 
+ ROOT=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE=ROOT/"source_v3"
++SOURCE=ROOT/"source_numpy_v1"
+ START=time.monotonic()
+-PROFILE={
+- "build":dict(H_seconds=600,work_seconds=540,final_seconds=580,memory_bytes=8589934592,cpu_percent=200),
+- "data":dict(H_seconds=120,work_seconds=90,final_seconds=110,memory_bytes=268435456,cpu_percent=100),
+- "science":dict(H_seconds=600,work_seconds=480,final_seconds=540,memory_bytes=2147483648,cpu_percent=100)}
++PROFILE={"science":dict(H_seconds=600,work_seconds=480,final_seconds=540,
++                        memory_bytes=2147483648,cpu_percent=100)}
++BUILD_FREEZE_PIN=dict(bytes=4511,sha256="31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c")
++BUILD_PUBLICATION="16e8545ee1f0c6daf5579c4169d5e187571d1d94"
+ BOOT=dict(reads=0,returned_bytes=0)
+ LAST_RESULT={}
+ BYTE_PIN=dict(bytes=9535,sha256="f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757")
+@@ -50,8 +50,8 @@
+     need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+          and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+     phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+-    out=ROOT/({"build":"compile_run_v3","data":"data_run_v1","science":"science_run_v3"}[phase])
+-    authority=ROOT/({"build":"AUTH_build_v3.json","data":"AUTH_data_v1.json","science":"AUTH_science_v3.json"}[phase])
++    out=ROOT/"science_numpy_v1"
++    authority=ROOT/"AUTH_science_numpy_v1.json"
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+          and Path(__file__).resolve()==SOURCE/"run_pen_pair.py" and ROOT.resolve(strict=True)==ROOT
+          and not os.path.lexists(out),"fixed_isolated_create_only_entry")
+@@ -66,12 +66,15 @@
+          {p.name for p in SOURCE.iterdir()}==set(freeze["files"])|{"SOURCE_FREEZE.json"},
+          "whole_flat_frozen_source_inventory")
+     need(set(auth)=={"schema","approved","phase","source_freeze","source_root","output_root",
+-                     "limits","source_publication","prerequisites","inputs"} and
+-         auth["schema"]=="hepta.pen-pair.stage-authority.v1" and auth["approved"] is True and
++                     "limits","source_publication","prerequisites","inputs","runtime_publication"} and
++         auth["schema"]=="hepta.pen-pair.numpy-science-authority.v1" and auth["approved"] is True and
+          auth["phase"]==phase and auth["source_freeze"]==pin(fr) and
+          auth["source_root"]==str(SOURCE) and auth["output_root"]==str(out) and auth["limits"]==limits and
+          type(auth["source_publication"]) is str and len(auth["source_publication"])==40 and
+-         set(auth["source_publication"])<=set("0123456789abcdef"),"Root_only_current_stage_authority")
++         set(auth["source_publication"])<=set("0123456789abcdef") and
++         type(auth["runtime_publication"]) is str and len(auth["runtime_publication"])==40 and
++         set(auth["runtime_publication"])<=set("0123456789abcdef"),
++         "Root_only_current_stage_and_runtime_authority")
+     need(freeze["files"]["byte_inputs.py"]==BYTE_PIN and
+          freeze["files"]["owned_command.py"]==OWNER_PIN,"unchanged_original_IO_and_Owner")
+     need(pin(boot(SOURCE/"byte_inputs.py",65536))==BYTE_PIN,"bootstrap_original_reader")
+@@ -89,100 +92,83 @@
+     need(plan["source_root"]==str(SOURCE) and plan["profiles"]==PROFILE and
+          set(plan["source_names"])==set(freeze["files"]) and
+          plan["source_core"]=={n:freeze["files"][n] for n in plan["source_core"]},"fixed_entry_plan")
+-    record=dict(entry_schema="hepta.pen-pair.entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
++    record=dict(entry_schema="hepta.pen-pair.numpy-entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
+         source_before=before,source_after={},entry_error=None,entry_cleanup=[],bootstrap_IO=BOOT,
+-        source_publication=auth["source_publication"],actual_previous_portfolio=plan["portfolio_parent"])
++        source_publication=auth["source_publication"],actual_previous_portfolio=plan["portfolio_parent"],
++        build_source_freeze=BUILD_FREEZE_PIN,build_publication=BUILD_PUBLICATION,
++        runtime_publication=auth["runtime_publication"])
+     result={};LAST_RESULT=result;extra=[];runtime=None
+     try:
+-        if phase=="build":
+-            need(sys.executable=="/usr/bin/python3.14","compile_bootstrap_interpreter")
+-            need(set(auth["prerequisites"])=={"portfolio_H"} and auth["inputs"]=={},
+-                 "fixed_compile_prerequisite_scope")
+-            closed(auth["prerequisites"]["portfolio_H"])
+-            need(auth["prerequisites"]["portfolio_H"]==plan["portfolio_parent"]["H"],
+-                 "exact_previously_accepted_portfolio_H")
+-            import pen_pair_build
+-            base=json.loads(source_raw["BASE_PEN_PLAN.json"])
+-            result=pen_pair_build.compile_stage(SOURCE,out,base,source_raw,work,final,result)
+-        elif phase=="data":
+-            need(sys.executable=="/usr/bin/python3.14" and auth["prerequisites"]=={},
+-                 "stdlib_data_only_interpreter_and_scope")
+-            import pen_pair_transport as transport
+-            need(set(auth["inputs"])=={"archive"},"only_fixed_archive_input")
+-            need(auth["inputs"]["archive"]["path"]==str(ROOT/"inputs/pendigits.zip"),"one_new_archive_path")
+-            transport.data_only(auth["inputs"]["archive"],transport.new_output_work(),work,result)
+-        else:
+-            need(set(auth["prerequisites"])=={"data_H","compile_H"} and set(auth["inputs"])==
+-                 {"compile_result","compile_manifest","data_manifest","model","binary"},
+-                 "fixed_science_actual_prerequisites")
+-            closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
+-            need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v3/RESULT.json") and
+-                 auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v3/MANIFEST.json") and
+-                 auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
+-                 auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v3/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"),
+-                 "only_same_new_stage_outputs_and_original_model")
+-            historical=json.loads(source_raw["RUNTIME.json"]);venv=Path(historical["executable"]).parent.parent
+-            need(sys.executable==historical["executable"] and
+-                 sys.pycache_prefix==str(out/"pycache") and not os.path.lexists(out/"pycache"),
+-                 "original_numeric_interpreter_and_absent_bytecode")
+-            sys.path[:]=[str(SOURCE),str(venv/"lib/python3.14/site-packages"),
+-                         "/usr/lib/python314.zip","/usr/lib/python3.14","/usr/lib/python3.14/lib-dynload"]
+-            import ctypes
+-            import numpy as np
+-            import torch
+-            import encodings.cp437
+-            import pen_pair_build
+-            import pen_pair_science as science
+-            import pen_pair_transport as transport
+-            import pen_checks
+-            from rescore_runtime import Epoch
+-            need(np.__version__=="2.3.5" and torch.__version__=="2.14.0+cpu"
+-                 and torch.version.cuda is None and torch.version.hip is None,"original_numeric_packages")
+-            rounding=ctypes.CDLL(None).fegetround;rounding.argtypes=[];rounding.restype=ctypes.c_int
+-            need(rounding()==0,"RNE_before_science")
+-            torch.set_num_threads(1);torch.set_num_interop_threads(1)
+-            torch.use_deterministic_algorithms(True)
+-            for n in plan["loaded_science_modules"]:
+-                need(Path(sys.modules[n].__file__).resolve()==SOURCE/(n+".py"),"actual_frozen_local_module:"+n)
+-            compiled={}
+-            for name in ("compile_result","compile_manifest"):
+-                raw,obs=transport.read(auth["inputs"][name],work,6*1024**2)
+-                extra.append(obs);compiled[name]=json.loads(raw)
+-            c=compiled["compile_result"];m=compiled["compile_manifest"]
+-            need(m["schema"]=="hepta.pen-pair.compile-manifest.v1" and
+-                 c["schema"]=="hepta.pen-pair.compile-result.v1" and c["passed"] is True
+-                 and c["first_error"] is None and not c["cleanup_errors"] and not c["python_cleanup"]
+-                 and c["entry"]["source_freeze"]==pin(fr) and
+-                 c["entry"]["entry_error"] is None and not c["entry"]["entry_cleanup"]
+-                 and set(c["wire_cases"])==set(pen_pair_build.NAMES) and len(c["wire_cases"])==8
+-                 and m["files"]["RESULT.json"]==auth["inputs"]["compile_result"]["pin"]
+-                 and len(c["commands"])==4 and all(r["complete"] is True for r in c["commands"]),
+-                 "actual_independent_compile_and_all_wire_cases")
+-            a=c["execution_artifacts_after"]["inference"]
+-            original=c["artifacts"]["inference"];saved=original["execution_artifact"]
+-            need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
+-                 a["path"]==str(ROOT/"compile_run_v3/execution_artifacts/inference") and
+-                 a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
+-                 a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
+-                 all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
+-                     for name in pen_pair_build.ARTIFACT_NAMES) and
+-                 auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
+-                 stamp(Path(a["path"]).lstat())==a["metadata"],"same_independently_retained_native_artifact")
+-            record["compile_admission"]=dict(actual_artifact=a,
+-                original_Cargo_artifact=c["artifacts_after"]["inference"],
+-                artifact_retention=c["artifact_retention"],
+-                manifest=auth["inputs"]["compile_manifest"],wire_cases=c["wire_cases"],
+-                commands=[r["name"] for r in c["commands"]])
+-            runtime=Epoch(SOURCE,out,historical,plan["current_system"],work,final)
+-            result["numerical_epoch"]=runtime.obs
+-            runtime.preflight()
+-            meter=pen_checks.Meter(out);meter.aggregate_limit=52*1024**2
+-            env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","RUST_BACKTRACE":"0"}
+-            science.run_science(auth["inputs"],env,SOURCE,runtime,work,final,meter,result)
+-            need(rounding()==0 and torch.get_num_threads()==1 and torch.get_num_interop_threads()==1
+-                 and torch.are_deterministic_algorithms_enabled(),"same_numeric_settings_after")
+-            meter.sample(out,final,strict=True)
+-            result["disk"]=meter.report()
++        need(set(auth["prerequisites"])=={"data_H","compile_H","runtime_H"} and set(auth["inputs"])==
++             {"compile_result","compile_manifest","data_manifest","model","binary","runtime_profile"},
++             "fixed_science_actual_prerequisites")
++        closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
++        closed(auth["prerequisites"]["runtime_H"])
++        need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v3/RESULT.json") and
++             auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v3/MANIFEST.json") and
++             auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
++             auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v3/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin") and
++             auth["inputs"]["runtime_profile"]["path"]==str(ROOT/"numpy_epoch_v1/RUNTIME_PROFILE.json"),
++             "only_same_new_stage_outputs_and_original_model")
++        import pen_pair_transport as transport
++        profile_raw,profile_observation=transport.read(auth["inputs"]["runtime_profile"],work,262144)
++        extra.append(profile_observation)
++        profile=json.loads(profile_raw)
++        need(sys.pycache_prefix==str(out/"pycache") and not os.path.lexists(out/"pycache"),
++             "new_absent_science_bytecode_root")
++        from pen_numpy_epoch import NumpyEpoch, THREAD_ENV
++        need(all(os.environ.get(name)==value for name,value in THREAD_ENV.items()) and
++             not any(name=="numpy" or name.startswith("numpy.") or name=="torch" or name.startswith("torch.")
++                     for name in sys.modules),"thread_environment_before_numeric_import")
++        runtime=NumpyEpoch(SOURCE,out,profile,work,final)
++        result["numerical_epoch"]=runtime.obs
++        runtime.preflight()
++        sys.path[:]=[str(SOURCE),profile["site_packages"]]+profile["boot_paths"]
++        import numpy as np
++        import encodings.cp437
++        import pen_pair_build
++        import pen_pair_science as science
++        import pen_checks
++        runtime.settings("before",np)
++        for n in plan["loaded_science_modules"]:
++            need(Path(sys.modules[n].__file__).resolve()==SOURCE/(n+".py"),"actual_frozen_local_module:"+n)
++        compiled={}
++        for name in ("compile_result","compile_manifest"):
++            raw,obs=transport.read(auth["inputs"][name],work,6*1024**2)
++            extra.append(obs);compiled[name]=json.loads(raw)
++        c=compiled["compile_result"];m=compiled["compile_manifest"]
++        need(m["schema"]=="hepta.pen-pair.compile-manifest.v1" and
++             c["schema"]=="hepta.pen-pair.compile-result.v1" and c["passed"] is True
++             and c["first_error"] is None and not c["cleanup_errors"] and not c["python_cleanup"]
++             and c["entry"]["source_freeze"]==BUILD_FREEZE_PIN and
++             pin(source_raw["BUILD_SOURCE_FREEZE.json"])==BUILD_FREEZE_PIN and
++             json.loads(source_raw["BUILD_SOURCE_FREEZE.json"])["source_root"]==str(ROOT/"source_v3") and
++             c["entry"]["entry_error"] is None and not c["entry"]["entry_cleanup"]
++             and set(c["wire_cases"])==set(pen_pair_build.NAMES) and len(c["wire_cases"])==8
++             and m["files"]["RESULT.json"]==auth["inputs"]["compile_result"]["pin"]
++             and len(c["commands"])==4 and all(r["complete"] is True for r in c["commands"]),
++             "actual_independent_compile_and_all_wire_cases")
++        a=c["execution_artifacts_after"]["inference"]
++        original=c["artifacts"]["inference"];saved=original["execution_artifact"]
++        need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
++             a["path"]==str(ROOT/"compile_run_v3/execution_artifacts/inference") and
++             a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
++             a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
++             all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
++                 for name in pen_pair_build.ARTIFACT_NAMES) and
++             auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
++             stamp(Path(a["path"]).lstat())==a["metadata"],"same_independently_retained_native_artifact")
++        record["compile_admission"]=dict(actual_artifact=a,
++            original_Cargo_artifact=c["artifacts_after"]["inference"],
++            artifact_retention=c["artifact_retention"],
++            manifest=auth["inputs"]["compile_manifest"],wire_cases=c["wire_cases"],
++            commands=[r["name"] for r in c["commands"]])
++        meter=pen_checks.Meter(out);meter.aggregate_limit=52*1024**2
++        env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","RUST_BACKTRACE":"0"}
++        science.run_science(auth["inputs"],env,SOURCE,runtime,work,final,meter,result)
++        runtime.settings("after",np)
++        meter.sample(out,final,strict=True)
++        result["disk"]=meter.report()
+     except BaseException as exc:
+         record["entry_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+     for path,item in list(before.items())+[(r["path"],r) for r in extra]:
+@@ -222,7 +208,7 @@
+         except BaseException as exc:
+             record["entry_cleanup"].append(dict(stage="Owner_output_inventory",type=type(exc).__name__,message=str(exc)[:2000]))
+     result["entry"]=record
+-    stage_pass=(result.get("completed") is True if phase=="science" else result.get("passed") is True)
++    stage_pass=result.get("completed") is True
+     stage_pass=stage_pass and record["entry_error"] is None and not record["entry_cleanup"] and not bio.CLEANUP
+     if phase=="science":
+         import pen_pair_transport as transport
+@@ -237,56 +223,6 @@
+                 completed=stage_pass,quality_passed=result.get("quality_passed"))
+             transport.save(out,"MANIFEST.json",transport.canonical_bytes(manifest),65536,final,work_book)
+         else: rp=None
+-    elif phase=="build":
+-        result["passed"]=stage_pass
+-        if out.exists():
+-            raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+-            need(len(raw)<=6*1024**2,"compile_result_cap");bio.write_new(out/"RESULT.json",raw)
+-            need(bio.raw_file(out/"RESULT.json",final,len(raw))==raw,"compile_RESULT_full_readback")
+-            files={}
+-            for path in sorted(out.iterdir()):
+-                if path.is_dir() and not path.is_symlink():
+-                    if path.name=="execution_artifacts":
+-                        for child in sorted(path.iterdir()):
+-                            need(child.name in pen_pair_build.ARTIFACT_NAMES,"fixed_retained_manifest_member")
+-                            p,_,meta=bio.read_file(child,final,pen_pair_build.ARTIFACT_COPY_CAP)
+-                            observed=dict(path=str(child),pin=p,metadata=meta)
+-                            need(observed==result["execution_artifacts_after"][child.name],
+-                                 "retained_manifest_metadata_full_join")
+-                            files["execution_artifacts/"+child.name]=p
+-                        need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,
+-                             "compile_evidence_includes_retained_artifacts")
+-                        continue
+-                    need(path.name in {"workspace","vendor","cargo_home","target","tmp"},"only_owned_build_directories")
+-                    continue
+-                files[path.name]=bio.file_identity(path,final,32*1024**2)
+-                need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,"compile_evidence_cap")
+-            manifest=(json.dumps(dict(schema="hepta.pen-pair.compile-manifest.v1",files=files),
+-                                 sort_keys=True,separators=(",",":"))+"\n").encode()
+-            bio.write_new(out/"MANIFEST.json",manifest)
+-            need(bio.raw_file(out/"MANIFEST.json",final,65536)==manifest,"compile_manifest_readback")
+-            rp=pin(raw)
+-        else: rp=None
+-    else:
+-        # DATA_RESULT is immutable. ENTRY_RESULT preserves all source-after/partial errors.
+-        if out.exists():
+-            raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+-            need(len(raw)<=1048576,"data_entry_result_cap")
+-            bio.write_new(out/"ENTRY_RESULT.json",raw)
+-            need(bio.raw_file(out/"ENTRY_RESULT.json",final,len(raw))==raw,"data_entry_result_readback")
+-            files={}
+-            allowed={"INFERENCE.json","LABELS.json","DATA_RECEIPT.json","DATA_RESULT.json",
+-                     "DATA_MANIFEST.json","ENTRY_RESULT.json"}
+-            for path in sorted(out.iterdir()):
+-                need(path.name in allowed,"only_fixed_data_stage_files")
+-                files[path.name]=bio.file_identity(path,final,1048576)
+-            mr=(json.dumps(dict(schema="hepta.pen-pair.data-entry-manifest.v1",
+-                files=files,passed=stage_pass),sort_keys=True,separators=(",",":"))+"\n").encode()
+-            need(len(mr)<=65536,"data_entry_manifest_cap")
+-            bio.write_new(out/"ENTRY_MANIFEST.json",mr)
+-            need(bio.raw_file(out/"ENTRY_MANIFEST.json",final,len(mr))==mr,"data_entry_manifest_readback")
+-            rp=pin(raw)
+-        else: rp=None
+     summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+         science_quality_passed=result.get("quality_passed"),automatic_replay_allowed=False,
+         elapsed_before_stdout_seconds=time.monotonic()-START,
+--- a/pen_pair_transport.py
++++ b/pen_pair_transport.py
+@@ -10,7 +10,7 @@
+ ARCHIVE_PIN = dict(bytes=1668118, sha256=ARCHIVE_SHA256)
+ ROW_CAP = 16384
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-DATA_ROOT, SCIENCE_ROOT = ROOT / "data_run_v1", ROOT / "science_run_v3"
++DATA_ROOT, SCIENCE_ROOT = ROOT / "data_run_v1", ROOT / "science_numpy_v1"
+ DATA_NAMES = {"INFERENCE.json", "LABELS.json", "DATA_RECEIPT.json", "DATA_RESULT.json", "DATA_MANIFEST.json"}
+ SCIENCE_NAMES = {"DATA_RECEIPT.json", "critic.bin", "FIT.json", "QUALITY.json",
+                  "RESULT.json", "MANIFEST.json", "FAILED.json", "FAILED_STREAM.bin"}
