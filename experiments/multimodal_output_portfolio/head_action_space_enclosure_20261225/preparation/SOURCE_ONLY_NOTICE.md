@@ -1,0 +1,1 @@
+Complete source-only candidate; earlier partial drafts remain at /home/qian-qi/work/ndu-head-action-oracle-29c21622-20261225-v1/candidate_v1. No scientific module was imported, and no solver, retained-data analysis or model was run. First qualification and diagnostic require full root publication and separate authorization.

@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.head-action-space-enclosure.independent-static-review.r2",
+  "status": "NO_REMAINING_BLOCKER_IN_REVIEWED_STATIC_SCOPE",
+  "reviewer": "repo_audit",
+  "prior_review": {
+    "path": "/home/qian-qi/work/ndu-head-action-oracle-29c21622-20261225-v1/INDEPENDENT_SOURCE_REVIEW_V1.json",
+    "bytes": 11750,
+    "sha256": "65bb88b95b2920d48149be13d19ea8835a87e353ca39a6f9fded005f6f3b3ac6"
+  },
+  "prior_source_manifest": "19758f479be1d2745fd58f77becca39bd78913c346bc0a5baeeda220f2499170",
+  "revised_source_manifest": "6bb9f0e627358048045537a0b70e9c9c707124fdd0f9e68bc4e16ec356d13714",
+  "prior_executor_manifest": "167bcdebf61dbec9e96e20e44157f5ceed46cdb2827fa8651417c8f1500e2294",
+  "revised_executor_manifest": "7eb1d706cde7bc55c8ef7fffdc5090e4327d08e93814c28d677fa05aef72c0cb",
+  "revised_root": "/home/qian-qi/work/ndu-head-action-oracle-29c21622-20261225-v1/candidate_v2/source/experiments/multimodal_output_portfolio/head_action_space_enclosure_20261225",
+  "patch": {
+    "bytes": 1261,
+    "sha256": "b3c59a3149df2078ac780cdf78a82861485d6a4b73347e948d3fe9988620c117"
+  },
+  "revision_record": {
+    "bytes": 732,
+    "sha256": "3adb2171615e167c03564474e911c43fa6dbc0d6fc2e9af576f8ba1cd6f49622"
+  },
+  "changed_files": [
+    {
+      "path": "qualification_cases.py",
+      "bytes": 6375,
+      "sha256": "5a50ab749b8eaeae86762004754a6deaaf02ab15223595e3f6b9f1d3e4d2955a",
+      "exact_reconstruction_from_v1": true,
+      "change": "Only the two specified bool predicate arguments are wrapped in lambda. The helper calls them immediately, so later loop rebinding cannot affect these decisions."
+    },
+    {
+      "path": "execution/PLAN_FIXED.json",
+      "bytes": 807,
+      "sha256": "a37185a59245173915ce6a14904e57e83d2c31b2438bb6271cc1feb6fa8b090d",
+      "exact_reconstruction_from_v1": true,
+      "change": "Only the scientific manifest identity is replaced."
+    }
+  ],
+  "identity_scope": "The two revised source/plan files and both revised manifests were read from ROG and their returned byte counts/SHA checked. The other 17 scientific members and three executor members retain the exact hashes of the fully read v1 files. This narrow addendum does not claim to have re-read each unchanged copy from the new directory.",
+  "finding_closed": "QUALIFICATION_CALLBACK_NOT_CALLABLE",
+  "preserved_contract": {
+    "fixed_cases": 45,
+    "exp": 13,
+    "log": 10,
+    "known_optimizers": 4,
+    "joint_semantics": 2,
+    "refusals": 16,
+    "algorithms_thresholds_order_resources_unchanged": true
+  },
+  "qualifications": [
+    "No original archive was opened, no candidate was imported, and no qualification or numerical operation was executed during this review.",
+    "The fixed 45-case matrix remains unexecuted; source review is not a numerical PASS.",
+    "The full v1 source and original HOLD finding remain preserved.",
+    "All real-law normalization, free-action relaxation, old-archive byte-read and authoritative outer-exit limits from the v1 review remain in force."
+  ],
+  "activity": {
+    "new_model_calls": 0,
+    "new_oracle_calls": 0,
+    "new_qualification_calls": 0,
+    "new_original_input_reads": 0,
+    "git_mutations": 0
+  }
+}
