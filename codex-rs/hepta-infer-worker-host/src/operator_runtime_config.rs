@@ -39,6 +39,10 @@ pub(crate) struct OperatorConfigV1 {
     pub model: String,
     pub model_provider: String,
     pub timeout_seconds: u64,
+    /// Explicit initial source window; default preserves the original 300 s.
+    /// This can shorten new grants only and never changes a retained grant.
+    #[serde(default = "default_source_lifetime_seconds")]
+    pub source_lifetime_seconds: u64,
     pub run_root: PathBuf,
     pub custody_root: PathBuf,
     pub cell_id: String,
@@ -85,6 +89,10 @@ pub(crate) struct OperatorTaskV1 {
     pub request_canonical_json: String,
 }
 
+fn default_source_lifetime_seconds() -> u64 {
+    300
+}
+
 impl OperatorConfigV1 {
     pub(crate) fn native(&self) -> OperatorResult<NativeWorkerConfig> {
         if self.schema != CONFIG_SCHEMA
@@ -92,6 +100,7 @@ impl OperatorConfigV1 {
             || self.input_origin != "operator-authored-structured-input-v1"
             || !(2..=16).contains(&self.tasks.len())
             || !(1..=180).contains(&self.timeout_seconds)
+            || !(15..=300).contains(&self.source_lifetime_seconds)
             || self.generation == 0
             || !self.agentd_socket.is_absolute()
             || self.model.is_empty()
