@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.ndu.joint-qvi-training-inference-contract.v2",
+  "status": "source_only_not_executed",
+  "scope": {
+    "fixed_generator": true,
+    "scalar_recursive_utility": true,
+    "finite_deadline": true,
+    "finite_jump_marks": true,
+    "new_candidate_execution": null,
+    "production_hjb_solution": null,
+    "global_neural_optimum": null,
+    "proof_blob": "1882887590b861696479db730d31b6d06d659adf",
+    "original_32_science_experiments": "unchanged",
+    "current_pen": "deterministic fixed F32 point operations, complete 16-byte input already known; no implemented internal Brownian or Poisson noise",
+    "continuous_limit": "a separately specified family; not obtained by renaming the current point duration h"
+  },
+  "external_objective_epoch": {
+    "identity": null,
+    "required": [
+      "bounded terminal/assessment G0",
+      "fixed recursive driver f0 with units and complete noise coordinates",
+      "reset/Emit utility maps and boundary priority",
+      "root input measure and complete uncertainty-set definition",
+      "all quality/pixel/resource definitions and common baseline",
+      "numeric profile and actual cost conversion",
+      "observable filtration and terminal assessment law"
+    ],
+    "critic_is_target": false,
+    "free_utility_parameters_may_be_jointly_maximized": false,
+    "calibration": {
+      "artifact": null,
+      "labels_source": null,
+      "training_split": null,
+      "calibration_split": null,
+      "evaluation_split": null,
+      "requirements": [
+        "independent task or preference anchor",
+        "declared identifiable function class or exact equivalence class",
+        "fixed location/scale convention consistent with risk and resource units",
+        "coverage and whole-domain error bounds if a whole-domain claim is made"
+      ],
+      "limitations": [
+        "two anchors remove at most their location/scale freedoms, not an arbitrary neural function",
+        "finite sample residuals alone are not a uniform target error bound",
+        "the public eight-row PEN fixture ends in a scalar prediction, not a true label",
+        "the old tes3498 benchmark has been exposed; it is not a fresh independent holdout"
+      ],
+      "utility_change": "new task epoch; reevaluate both policies under the same fixed external objective before claiming external improvement"
+    }
+  },
+  "state_contract": {
+    "required": [
+      "all paused child numerical continuations and point/phase/local clocks",
+      "global time/deadline",
+      "paid/closed masks and already paid output words",
+      "remaining path resource vector",
+      "conditional resource/risk promises",
+      "necessary visible belief and information-reveal state",
+      "accumulated reward/risk and finite forced-event rank",
+      "model/driver/decoder/numeric epoch"
+    ],
+    "policy_forbidden": [
+      "labels",
+      "unpaid future logits",
+      "offline continuation table keyed by hidden sample identity",
+      "unrealized future Brownian increments"
+    ],
+    "encoder_sufficiency": "same legal menus, filtered stopped-segment laws, costs, full continuation operator, boundaries and assessment on every encoder fibre; unknown until proved",
+    "noise": {
+      "representation_complete": null,
+      "shared_covariance_bound": null,
+      "orthogonal_component": null,
+      "requirements": [
+        "specify one common Brownian basis and full covariance",
+        "specify compensated versus uncompensated jumps",
+        "do not erase residual martingales",
+        "a general z-driver needs the correct noise-coordinate transformation, not covariance equality alone"
+      ]
+    }
+  },
+  "operator_contract": {
+    "admissible_continuation_box": null,
+    "terminal_bound": null,
+    "driver_lipschitz": null,
+    "driver_y_lower": null,
+    "driver_y_upper": null,
+    "driver_z_norm": null,
+    "jump_gamma_lower": "-1",
+    "jump_gamma_upper": null,
+    "reset_zero_bound": null,
+    "reset_lipschitz": null,
+    "centered_atoms_required": true,
+    "comparison": "prove all-coordinate monotonicity over the compared box before taking childwise maxima",
+    "discrete_cfl": "h*(Ly_minus + Lz*max_norm(C_inverse_m) + sum(lambda_r*(1+Gamma_r))) <= 1",
+    "stability": "1+h*(Ly_plus+sum(lambda_r*(1+Gamma_r)*max(LJ_r-1,0)))",
+    "clip": "target-preserving only when inactive on the proved value range; otherwise a different projected problem",
+    "emit": "actual paid decoder evaluation; instantaneous model-clock semantics do not set physical duration or cost to zero",
+    "failure": "complete unconditional law with explicit failure/deadline values; no conditioning on success",
+    "emit_terminal": {
+      "absolute_stopping_time": "min(head completion, forced termination, deadline), with the fixed priority rule",
+      "success": "J_E(continuation at the paid/updated successor state)",
+      "failure": "G_failure directly, no success J_E",
+      "deadline": "G_deadline directly, no success J_E",
+      "other_forced_terminal": "its fixed G directly",
+      "branches": "mutually exclusive, exhaustive, measurable at the stopping time; no conditioning on success",
+      "same_time_priority": "forced deadline/failure before success",
+      "partial_costs": "all actual spent work survives failure",
+      "terminal_map_count": "N counts all explicit bounded-count J applications, including after positive/random-duration head; it is not a count of internal natural Poisson events or a claim that all completion times are predictable"
+    }
+  },
+  "resource_contract": {
+    "path_budget_vector": null,
+    "unit_prices": null,
+    "controller_overhead": null,
+    "decoder_walltime": null,
+    "unknown_is_zero": false,
+    "root_same_mu": "retain every original root vertex and common new/baseline measure; no independent per-time infimum over the original nonrectangular root set",
+    "conditional_promises": "allocate using the true observable child kernel with nonnegative transports; every positive path preserves its own feasible remaining budget and paid-Emit reserve",
+    "error_zeta": null,
+    "robust_gate": "reserve explicit resource error margins before forming the feasible menu; a utility error bound cannot cross a resource boundary",
+    "near_boundary": "loss from tightening the feasible catalogue must be reported separately; do not equate tightened and original optima"
+  },
+  "training_cycle": [
+    {
+      "stage": "bind",
+      "action": "freeze external target, model epoch, numeric profile, complete feasible catalogue and all source identities"
+    },
+    {
+      "stage": "collect",
+      "action": "use paid real prefixes and complete boundary outcomes; retain operations, failures and reveal timing"
+    },
+    {
+      "stage": "critic",
+      "parameters": "omega only",
+      "action": "fit against the same frozen terminal/driver and bootstrapped continuation; keep terminal anchors independent of the critic"
+    },
+    {
+      "stage": "actor",
+      "parameters": "psi only",
+      "action": "propose a policy on observable state; no unpaid decoder or hidden-label query"
+    },
