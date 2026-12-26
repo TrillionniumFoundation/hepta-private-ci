@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.pen-nonlinear-continuation.fixed-plan.r3",
+  "epoch": "NONLINEAR_FIXED_R3",
+  "state": "frozen_before_one_authorized_pure_V8_invocation",
+  "entry": "runNonlinearContinuationR3Fixed(document)",
+  "invocation_script": {
+    "blob_sha": "dc9e00272a23f1223fef56c9ef4a12bc5ae13c0e",
+    "bytes": 3507,
+    "sha256": "e488fe15d965f73523c01b3026150cc9a40ea2d03ba1c737023b647112f6ca8f",
+    "lines": 77
+  },
+  "sources": [
+    {
+      "filename": "ndu_rational_v1.js",
+      "blob_sha": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102,
+      "reused": true
+    },
+    {
+      "filename": "nonlinear_continuation_r3.js",
+      "blob_sha": "728868ba040afb3057ba9f57a5305ed80b8bc9a4",
+      "bytes": 10422,
+      "sha256": "8274589bbd2711657b7d73ecc982bfe0c3dcdeae8a2a8aba5197a8083f07ea6c",
+      "lines": 199
+    },
+    {
+      "filename": "nonlinear_continuation_cases_r3.js",
+      "blob_sha": "d846bc0d72b517565a572f710b3f00921350daf4",
+      "bytes": 7282,
+      "sha256": "f3d15f195271c755ce3a3de3be3eae99e3abe07063623bec3d154c0961af6a93",
+      "lines": 136
+    },
+    {
+      "filename": "FIXED_INPUTS.json",
+      "blob_sha": "84003d415d4a9e1b0e32f85354fdde628d42b41a",
+      "bytes": 28068,
+      "sha256": "e44a2d219971d5688acbd93c31664c29d133068687d2f8b0de44e09b8f6dc77b",
+      "lines": 1134
+    }
+  ],
+  "script_order": [
+    "ndu_rational_v1.js",
+    "nonlinear_continuation_r3.js",
+    "nonlinear_continuation_cases_r3.js"
+  ],
+  "inputs_file": "FIXED_INPUTS.json",
+  "permitted_execution": {
+    "V8_fixed_entry_calls": 1,
+    "retry": 0,
+    "model": 0,
+    "host": 0,
+    "H": 0,
+    "HIA": 0,
+    "download": 0,
+    "ref_writes": 0,
+    "old_r2_qualification": 0
+  },
+  "expected": {
+    "groups": 4,
+    "checks": 28,
+    "API_calls": 7,
+    "complete_APIs": 3,
+    "specified_rejections": 4,
+    "parsed_states": 26,
+    "parsed_actions": 24,
+    "parsed_atoms": 35,
+    "resource_component_checks": 62,
+    "backup_attempts": 98,
+    "backup_returns": 98,
+    "independent_physical_walk_edges": 12,
+    "per_API_backups": [
+      16,
+      16,
+      34,
+      10,
+      12,
+      10,
+      0
+    ]
+  },
+  "cases": [
+    {
+      "group": "F1",
+      "checks": 9,
+      "root_E": "7/128",
+      "root_L": "7/64",
+      "true_gain": "5/8",
+      "expected_accept": true,
+      "purpose": "Nonzero incumbent residual and true/approximate operator discrepancy"
+    },
+    {
+      "group": "F2",
+      "checks": 6,
+      "root_L": "-2",
+      "true_gain": "-7/4",
+      "wrong_lower": "-1",
+      "expected_accept": false,
+      "purpose": "Negative child lower bounds require upper Jacobian transport"
+    },
+    {
+      "group": "F3",
+      "checks": 9,
+      "root_old": "9/16",
+      "root_candidate": "289/512",
+      "root_L": "1/512",
+      "true_gain": "1/512",
+      "terminal_histogram": {
+        "0": "1/4",
+        "1": "1/4",
+        "1/2": "1/2"
+      },
+      "terminal_mean": "1/2",
+      "expected_accept": true,
+      "purpose": "The same terminal law does not determine a nonlinear recursive value"
+    },
+    {
+      "group": "F4",
+      "checks": 4,
+      "rejections": [
+        "nonnegative_Jacobian_interval",
+        "true_value_box_closed",
+        "nonempty_feasible_menu",
+        "same_joint_duration_and_child_clock"
+      ],
+      "purpose": "The complete box, positive-branch resources and joint clock are acceptance prerequisites"
+    }
+  ],
+  "per_API_caps": {
+    "integer_ops": 250000,
+    "gcd_steps": 150000,
+    "rational_ops": 30000,
+    "comparisons": 20000,
+    "input_rationals": 4096,
+    "states": 16,
+    "actions": 48,
+    "atoms": 192,
+    "neural_units": 0,
+    "q32_products": 0,
+    "policies": 0,
+    "backup_attempts": 512,
+    "integer_bits": 4096
+  },
