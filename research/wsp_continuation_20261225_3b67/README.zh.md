@@ -156,3 +156,16 @@ RN64为960 Core+960 native观察；完整新事务q2为146 owned/4 Core/150 nati
 - [完整研究报告第24节](Hepta_WSP_Research_20261225_ZH.md)
 
 新候选与其机器实现、统计质量分别验证；已保存不利结果保持原样。
+
+
+## 第25节：完整Actor通过，新留出未获质量确认
+
+固定三偏置候选的2,772次完整Actor前向已通过，实际动作与解析事件表逐项一致。随后独立完成1,024对IID/OOD世界、8,192个条件PMF、25,384次Actor前向。混合J点估计提高但mean下降，联合置信门未通过，没有采用候选。全部六组结果与成本保留。
+
+- [完整Actor实际结果](e6_full_actor_bias_local_event_v2/public_actual_q1/RESULTS.zh.md)
+- [首次新留出全部结果](e6_fresh_holdout_prepare_v1/actual_public_v1/RESULTS.zh.md)
+- [3030坐标独立精确算术核验](e6_fresh_holdout_prepare_v1/actual_public_v1/VERIFY_AND_PROJECT.py)
+- [TRAIN分量约束次要诊断](e6_shared_bias_train_pareto_diagnostic_v1/RESULTS.zh.md)
+- [Pocket4最新现场状态](pocket4_status/fresh_read_v6/REPORT.zh.md)
+
+原生owned首次入口因旧context过期在0实际invoke处拒绝，正在正式新context中接续；独立TRAIN根分布复核仍单独进行。
