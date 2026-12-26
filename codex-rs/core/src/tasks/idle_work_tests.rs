@@ -253,3 +253,47 @@ async fn automatic_backlog_preserves_a_queue_slot_and_keeps_queued_input_first()
     }
     assert_eq!(queue.capacity.available_permits(), 32);
 }
+
+#[tokio::test]
+async fn cancelled_idle_fence_releases_followers_without_bypassing_their_fence() {
+    let queue = DeferredIdleWork::default();
+    let (cancel_tx, cancel_rx) = oneshot::channel::<()>();
+    let (first_tx, first_rx) = oneshot::channel();
+    let (follower_fence_tx, follower_fence_rx) = oneshot::channel();
+    let (entered_tx, entered_rx) = oneshot::channel();
+    let (follower_tx, mut follower_rx) = oneshot::channel();
+    queue
+        .defer(
+            IdleWorkPriority::QueuedInput,
+            Box::pin(async move { cancel_rx.await.expect("cancelled predecessor fence") }),
+            async move {
+                first_tx.send(()).expect("first observer");
+            },
+            std::future::pending(),
+        )
+        .expect("first contributor");
+    queue
+        .defer(
+            IdleWorkPriority::QueuedInput,
+            Box::pin(async move {
+                entered_tx.send(()).expect("follower entered completion");
+                follower_fence_rx.await.expect("follower's own fence")
+            }),
+            async move {
+                follower_tx.send(()).expect("follower observer");
+            },
+            std::future::pending(),
+        )
+        .expect("second contributor");
+    drop(cancel_tx);
+    assert!(first_rx.await.is_err());
+    entered_rx.await.expect("follower must await its own fence");
+    assert_eq!(
+        follower_rx.try_recv(),
+        Err(oneshot::error::TryRecvError::Empty)
+    );
+    follower_fence_tx
+        .send(())
+        .expect("release follower's fence");
+    follower_rx.await.expect("follower should complete");
+}

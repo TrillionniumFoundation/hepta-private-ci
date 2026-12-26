@@ -666,6 +666,8 @@ fn recovery_parent_accepts_only_the_same_local_disk_namespace_and_components() {
     assert!(config.has_recovery_parent(Path::new(r"\\?\C:\private\source.sqlite3")));
     for rejected in [
         r"D:\private\source.sqlite3",
+        r"\\?\D:\private\source.sqlite3",
+        r"C:\Private\source.sqlite3",
         r"C:\other\source.sqlite3",
         r"C:\private\nested\source.sqlite3",
         r"C:\private\..\private\source.sqlite3",

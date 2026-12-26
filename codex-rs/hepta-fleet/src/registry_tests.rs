@@ -467,6 +467,10 @@ fn fresh_agent_roots_satisfy_private_owner_contract() -> Result<(), FleetRegistr
             root,
         )?);
     }
+    assert_eq!(
+        fleet.registry.load_agent(&record.manifest.agent_id)?,
+        record
+    );
     Ok(())
 }
 
