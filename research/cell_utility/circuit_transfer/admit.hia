@@ -1,0 +1,177 @@
+hia-asm.v1 hepta.hia.program.v8 batch_direction_v1
+fn f0(src:readbuf,dst:mutbuf,tmp:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,tmp:mutbuf)
+  n:usize = buffer.len(dst)
+  w:usize = buffer.len(tmp)
+  zero:usize = const() {"value":0}
+  cap:usize = const() {"value":4096}
+  mask:usize = const() {"value":15}
+  rem:usize = bit.and(n,mask)
+  empty:bool = compare.eq(w,zero)
+  group:bool = compare.eq(rem,zero)
+  positive:bool = compare.gt(n,zero)
+  small:bool = compare.le(n,cap)
+  a:bool = bool.and(empty,group)
+  b:bool = bool.and(positive,small)
+  ok:bool = bool.and(a,b)
+  branch ok shape(src,dst,n) bad()
+block shape(d:readbuf,o:mutbuf,len:usize)
+  bits:usize = const() {"value":4}
+  cnt:usize = int.shr.checked(len,bits)
+  step:usize = const() {"value":46}
+  expect:usize = int.mul.checked(cnt,step)
+  truein:usize = buffer.len(d)
+  match:bool = compare.eq(truein,expect)
+  start:usize = const() {"value":0}
+  branch match scan(d,o,expect,start) bad()
+block scan(rd:readbuf,wr:mutbuf,lim:usize,off:usize)
+  end:bool = compare.eq(lim,off)
+  ix:usize = const() {"value":0}
+  branch end emit(rd,wr,lim,ix,ix) verify(rd,wr,lim,off)
+block verify(vd:readbuf,vo:mutbuf,vn:usize,vi:usize)
+  row:usize = const() {"value":46}
+  next:usize = int.add.checked(vi,row)
+  sum:u64 = call(vd,vi) {"function":"total"}
+  limit:u64 = const() {"value":4294967296}
+  valid:bool = compare.lt(sum,limit)
+  branch valid scan(vd,vo,vn,next) reject()
+block emit(id:readbuf,od:mutbuf,length:usize,pos:usize,index:usize)
+  finished:bool = compare.eq(pos,length)
+  branch finished done() complete(id,od,length,pos,index)
+block complete(data:readbuf,res:mutbuf,extent:usize,base:usize,at:usize)
+  mode:u8 = buffer.load(data,base)
+  flag:u64 = int.cast(mode) {"mode":"wrap"}
+  aggregate:u64 = call(data,base) {"function":"total"}
+  whole:u64 = const() {"value":1}
+  all:u64 = call(aggregate,flag,whole) {"function":"decide"}
+  octet:u8 = int.cast(all) {"mode":"wrap"}
+  _ = buffer.store(res,at,octet)
+  one:usize = const() {"value":1}
+  stride:usize = const() {"value":46}
+  first:usize = int.add.checked(base,one)
+  slot:usize = int.add.checked(at,one)
+  stop:usize = int.add.checked(base,stride)
+  jump omit(data,res,extent,first,slot,stop,aggregate,flag)
+block omit(x:readbuf,y:mutbuf,m:usize,i:usize,j:usize,z:usize,g:u64,phase:u64)
+  item:u64 = call(x,i) {"function":"word"}
+  rest:u64 = int.sub.checked(g,item)
+  subset:u64 = const() {"value":0}
+  answer:u64 = call(rest,phase,subset) {"function":"decide"}
+  value:u8 = int.cast(answer) {"mode":"wrap"}
+  _ = buffer.store(y,j,value)
+  three:usize = const() {"value":3}
+  single:usize = const() {"value":1}
+  after:usize = int.add.checked(i,three)
+  target:usize = int.add.checked(j,single)
+  last:bool = compare.eq(after,z)
+  branch last emit(x,y,m,z,target) omit(x,y,m,after,target,z,g,phase)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  wrong:u32 = const() {"value":1}
+  ret(wrong)
+block reject()
+  invalid:u32 = const() {"value":2}
+  ret(invalid)
+end
+
+fn word(x:readbuf,i:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(x:readbuf,i:usize)
+  one:usize = const() {"value":1}
+  j:usize = int.add.checked(i,one)
+  k:usize = int.add.checked(j,one)
+  a:u8 = buffer.load(x,i)
+  b:u8 = buffer.load(x,j)
+  c:u8 = buffer.load(x,k)
+  p:u64 = int.cast(a) {"mode":"wrap"}
+  lo:u64 = int.cast(b) {"mode":"wrap"}
+  hi:u64 = int.cast(c) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  low:u64 = int.shl.checked(lo,eight)
+  high:u64 = int.shl.checked(hi,sixteen)
+  h:u64 = bit.or(low,high)
+  v:u64 = bit.or(h,p)
+  ret(v)
+end
+
+fn total(data:readbuf,base:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(data:readbuf,base:usize)
+  mode:u8 = buffer.load(data,base)
+  phase:u64 = int.cast(mode) {"mode":"wrap"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  allowed:bool = compare.le(phase,one)
+  pilot:bool = compare.eq(phase,zero)
+  first:usize = const() {"value":1}
+  step:usize = const() {"value":46}
+  start:usize = int.add.checked(base,first)
+  stop:usize = int.add.checked(base,step)
+  branch allowed scan(data,start,stop,zero,pilot) invalid()
+block scan(d:readbuf,i:usize,end:usize,partial:u64,early:bool)
+  packed:u64 = call(d,i) {"function":"word"}
+  mask:u64 = const() {"value":255}
+  max:u64 = const() {"value":16}
+  shift:u64 = const() {"value":8}
+  rem:u64 = const() {"value":8176}
+  z:u64 = const() {"value":0}
+  p:u64 = bit.and(packed,mask)
+  t:u64 = int.shr.checked(packed,shift)
+  lim:u64 = int.add.checked(p,rem)
+  valid:bool = compare.le(p,max)
+  absent:bool = compare.eq(t,z)
+  from:bool = compare.ge(t,p)
+  to:bool = compare.le(t,lim)
+  exists:bool = bool.and(from,to)
+  shape:bool = select(early,absent,exists)
+  ok:bool = bool.and(valid,shape)
+  sum:u64 = int.add.checked(partial,packed)
+  stride:usize = const() {"value":3}
+  following:usize = int.add.checked(i,stride)
+  branch ok check(d,following,end,sum,early) invalid()
+block check(x:readbuf,j:usize,bound:usize,s:u64,e:bool)
+  last:bool = compare.eq(j,bound)
+  branch last finish(s) scan(x,j,bound,s,e)
+block finish(r:u64)
+  ret(r)
+block invalid()
+  sentinel:u64 = const() {"value":4294967296}
+  ret(sentinel)
+end
+
+fn decide(word:u64,mode:u64,all:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64,mode:u64,all:u64)
+  z:u64 = const() {"value":0}
+  a:u64 = const() {"value":1}
+  b:u64 = const() {"value":2}
+  mask:u64 = const() {"value":255}
+  step:u64 = const() {"value":8}
+  p:u64 = bit.and(word,mask)
+  t:u64 = int.shr.checked(word,step)
+  full:bool = compare.eq(all,a)
+  pilot:bool = compare.eq(mode,z)
+  hi0:u64 = const() {"value":188}
+  hi1:u64 = const() {"value":175}
+  lo0:u64 = const() {"value":52}
+  lo1:u64 = const() {"value":49}
+  up0:u64 = const() {"value":108724}
+  up1:u64 = const() {"value":101475}
+  down0:u64 = const() {"value":14156}
+  down1:u64 = const() {"value":13213}
+  hi:u64 = select(full,hi0,hi1)
+  lo:u64 = select(full,lo0,lo1)
+  up:u64 = select(full,up0,up1)
+  down:u64 = select(full,down0,down1)
+  pa:bool = compare.ge(p,hi)
+  pb:bool = compare.le(p,lo)
+  ta:bool = compare.ge(t,up)
+  tb:bool = compare.le(t,down)
+  ac:bool = bool.or(pilot,ta)
+  bc:bool = bool.or(pilot,tb)
+  positive:bool = bool.and(pa,ac)
+  negative:bool = bool.and(pb,bc)
+  second:u64 = select(negative,b,z)
+  out:u64 = select(positive,a,second)
+  ret(out)
+end
