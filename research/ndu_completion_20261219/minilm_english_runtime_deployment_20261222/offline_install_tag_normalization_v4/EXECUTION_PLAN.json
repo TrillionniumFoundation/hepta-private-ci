@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.minilm.offline-install-v4-plan.v1",
+  "source_only": true,
+  "dispatch_ready": false,
+  "parent_index": "027584220c8385c79eb84186ea64b804872c6770",
+  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v4",
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob": "ed8b89b5fc8075d4228bea3c9ec4513f79f61af6",
+    "bytes": 2893,
+    "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"
+  },
+  "native_files": 20,
+  "native_bytes": 195929,
+  "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+  "new_source": "source_v4",
+  "new_authority": "transport_v4/AUTH.install.json",
+  "new_output": "install_v4",
+  "inputs_unchanged": {
+    "wheelhouse": "wheelhouse_v2",
+    "model": "model_v2",
+    "objects": 27,
+    "bytes": 73216651,
+    "acquisition_publication": "57bd78abaf9ce06d0299c7f5983f7fa74e9e89ce"
+  },
+  "retained_install_failure": {
+    "publication": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
+    "H": {
+      "job_id": "1a2b36e2c91-d253-320bf",
+      "request_digest": "2dcb9e8b9a33da150a98abed26f12357f0febc65306a150bb177e9ef84885d96",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "result_pin": {
+      "bytes": 717510,
+      "sha256": "2c072b3d64d279398e3917bd4f43cd4d9986b44939e82c7f909d799a2fadeff0"
+    },
+    "manifest_pin": {
+      "bytes": 304,
+      "sha256": "482ee6d025d119caf1dcd0c58bcdfc7f2d15915240db70bb875b85f236462c14"
+    },
+    "passed": false,
+    "commands": 0,
+    "artifacts_after": null
+  },
+  "materialization": {
+    "new_directories": [
+      "source_v4",
+      "transport_v4"
+    ],
+    "create_only": true,
+    "no_existing_file_rewrite": true,
+    "ordinary_files_single_link": true,
+    "all20sources_whole_bytes_before_import": true,
+    "source_full_readbacks": true,
+    "output_not_precreated": true,
+    "required_absent": [
+      "source_v4",
+      "transport_v4",
+      "install_v4",
+      "venv_v1"
+    ],
+    "old_root_may_exist": true,
+    "old_items_preserved": true,
+    "authority_template": "AUTH.install.template.json",
+    "approved_AUTH": null,
+    "source_publication": null,
+    "original_writer_v3": "Not selected: it targets source_v3 and transport_v3. Root may use the existing create-only file tool against the exact20-entry map; no new materializer or installer execution is performed by this package."
+  },
+  "Root_fill": {
+    "approved": false,
+    "inherit_exact_from_old_AUTH": {
+      "bytes": 9278,
+      "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"
+    },
+    "inherited_fields": [
+      "python_pin",
+      "abi",
+      "bootstrap_roots",
+      "original_Owner",
+      "limits",
+      "resolution",
+      "ort_acquisition",
+      "bootstrap_actual_reference",
+      "previous_failed_acquisition",
+      "redirect_observation",
+      "continuation_acquisition"
+    ],
+    "two_pending_review_fields": [
+      "ort_acquisition.Root_review",
+      "continuation_acquisition.Root_review"
+    ],
+    "new_previous_failure_binding": "Exactly FAILED_INSTALL_BINDING.json; originalH1 observed and accepted, not a passed installation.",
+    "actual_H": null
+  },
+  "stage": {
+    "name": "install",
+    "command_names": [
+      "bootstrap_private_venv",
+      "offline_install_fixed_wheels",
+      "offline_pip_check",
+      "installed_distribution_inventory"
+    ],
+    "limits": {
+      "host_seconds": 900,
+      "work_seconds": 780,
+      "final_seconds": 860,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "parent_read_bytes": 8589934592,
+      "parent_read_calls": 200000,
+      "parent_write_bytes": 1073741824,
+      "root_disk_bytes": 2147483648,
+      "free_reserve_bytes": 2147483648,
+      "disk_sample_records": 640,
+      "owner_attempts": 4,
+      "network_files": 0,
+      "network_payload_bytes": 0,
+      "network_sentinel_bytes": 0,
+      "network_primary_requests": 0,
+      "network_http_attempts": 0,
+      "network_read_calls": 0,
+      "network_retries": 0,
+      "numeric_forwards": 0
+    },
+    "sequence": [
+      "Whole approved AUTH, exact20-source map/freeze, fixed interpreter, owner/runtime15, ABI/bootstrap and prior resolution admission.",
+      "Read all original acquisition/failure histories through parent gates. Read source_v3 original freeze+17 sources; acquisition result must match that original source identity, not the new source_v4 identity.",
+      "Consume original acquire_v3 H0/MF/full four-Owner receipts,22 reuse and4 acquisitions. Rehash all27 actual objects and compare full saved metadata.",
+      "Read install_v3 two-member MF/RESULT/RESOLVED plus original9278B AUTH; verify exact originalH1,0Owner,tag error,oldafter=null and all complete saved source/context/prior identities. Fresh venv_v1 lexists must be false.",
+      "Read all20 archive members/CRC/RECORD/METADATA; use alreadyverified packaging25.0 parse_tag to compare complete atomic metadata-vs-filename tag sets and actual sys_tags. Preserve exact name/version/RequiresPython/default19-edge graph. Do the same strict tag comparison for original selected bootstrap pip.",
+      "Recheck bootstrap identity and venv_v1 absence immediately before original4 offlineOwner calls; no system installation, network, cache scan, model import or forward.",
+      "Read installed inventory and27 artifactsafter; rehash full247 historical input set,source/runtime15/ABI/bootstrap and final sampled disk. Error path also attempts artifactafter under final deadline while retaining first_error.",
+      "Write RESULT and full outputMF with original late-output-close handling. Actual H0+dualEOF+successfulsummary+MF+4closed receipts required."
+    ],
+    "Owner_caps": [
+      {
+        "name": "bootstrap_private_venv",
+        "seconds": 120,
+        "stdout_bytes": 1048576,
+        "stderr_bytes": 4194304
+      },
+      {
+        "name": "offline_install_fixed_wheels",
+        "seconds": 120,
+        "stdout_bytes": 4194304,
+        "stderr_bytes": 4194304
+      },
+      {
+        "name": "offline_pip_check",
+        "seconds": 20,
+        "stdout_bytes": 65536,
+        "stderr_bytes": 1048576
+      },
+      {
+        "name": "installed_distribution_inventory",
+        "seconds": 30,
+        "stdout_bytes": 65536,
+        "stderr_bytes": 1048576
+      }
+    ],
+    "actual": null
+  },
+  "failure": {
+    "stop_first_error": true,
+    "preserve_all_old_outputs": true,
+    "retain_new_failure_prefix": true,
+    "no_retry": true,
+    "no_rollback_or_delete": true,
+    "old_environment_reuse": false,
+    "missing_or_changed_input_fails": true,
+    "late_output_failure_prevents_acceptance": true
+  },
+  "next_stage": {
+    "runtime_observer": "Explicitly deferred until actual v4 install; old observer not declared compatible.",
+    "original_science13_replayed": 0,
+    "forward_calls_here": 0,
+    "numeric_epoch_admitted": false
+  },
+  "author_executions": {
+    "H": 0,
+    "host": 0,
+    "candidate_python": 0,
+    "compiler": 0,
+    "install": 0,
+    "model": 0,
+    "download": 0,
+    "normal_ref": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.minilm.offline-install-v4-request-template.v1",
+  "Root_only": true,
+  "dispatch_ready": false,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v4/run_minilm_continued.py",
+      "--stage",
+      "install",
+      "--auth-sha256",
+      null
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v4",
+    "timeout_seconds": 900,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm-offline-install-282018167c22-v4"
+  },
+  "authority_path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v4/AUTH.install.json",
+  "authority_template": {
