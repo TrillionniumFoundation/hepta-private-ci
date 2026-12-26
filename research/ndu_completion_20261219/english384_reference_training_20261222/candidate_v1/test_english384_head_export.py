@@ -72,3 +72,25 @@ class ExportCases(unittest.TestCase):
 
     def test_short_and_long_width_rejected(self):
         for count in (383, 385):
+            with self.assertRaises(ValueError):
+                export_head(master([hexword(0.0)] * count), identities(), "task-left")
+
+    def test_coordinate_valid_but_exact_l2_invalid_rejected(self):
+        item = master()
+        item["weights_f64_le"][:2] = [hexword(0.125), hexword(0.125)]
+        with self.assertRaises(ValueError):
+            export_head(item, identities(), "task-left")
+
+    def test_zero_identity_and_extra_master_field_rejected(self):
+        ids = identities()
+        ids["encoder_digest"] = "0" * 64
+        with self.assertRaises(ValueError):
+            export_head(master(), ids, "task-left")
+        item = copy.deepcopy(master())
+        item["self_granted_authority"] = True
+        with self.assertRaises(ValueError):
+            export_head(item, identities(), "task-left")
+
+
+if __name__ == "__main__":
+    unittest.main()

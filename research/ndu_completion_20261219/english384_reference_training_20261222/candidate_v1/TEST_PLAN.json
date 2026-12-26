@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.english384.source-test-plan.v1",
+  "status": "No candidate executed by author; reference H planned separately below.",
+  "reference_run": {
+    "request": "REQUEST.template.json",
+    "future_H": 1,
+    "constructors": 1,
+    "forwards": [
+      640,
+      768
+    ],
+    "fit_updates": [
+      200,
+      200,
+      200
+    ],
+    "fixed_policies": 3,
+    "saved_calibration_trajectories": 96,
+    "live_test_trajectories": 96,
+    "checks": "Entry and reference inline actual assertions for original packet domains/counters, exact dataset keys, both teacher320/896 tables, all34 exports, shared budgets, complete labels boundaries, source/model/epoch before/after, manifests and late close state."
+  },
+  "separate_export_source_checks": {
+    "source": "test_english384_head_export.py",
+    "pin": {
+      "blob_sha": "2d0f5afc18f97993da064d4a9df3e5934859679a",
+      "bytes": 4259,
+      "sha256": "cd4c63abcd0f30e079481092f4d48ddfbc2b9fa90bed55a2fddad903cc73acc6"
+    },
+    "cases": 8,
+    "export_API_attempts": 12,
+    "successful_returns": 4,
+    "expected_rejections": 8,
+    "not_invoked_by_reference_H": true,
+    "checks": [
+      "zero head returns original schema without authority",
+      "signed exact halfway values round even",
+      "negative-zero master bits remain recorded",
+      "all384 nonzero coordinates retained",
+      "NaN/+inf/-inf rejected",
+      "383/385 widths rejected",
+      "exact L2 rejects two individually allowed1/8 coordinates",
+      "zero identity and undeclared authority rejected"
+    ],
+    "actual": null,
+    "scope": "Synthetic numeric/schema fixtures, not learned coefficients or actual source identities. Root may separately schedule this finite data-only set; current request does not silently include it."
+  },
+  "renderer": {
+    "source": "render_english_pair_data.py",
+    "future_calls_in_reference_H": 1,
+    "input": "exact DATA_SPEC bytes/SHA",
+    "outputs": "six JSONL tables and manifest",
+    "no_external_randomness": true,
+    "no_model_call": true
+  },
+  "materialization": {
+    "source_bundle": "SOURCE_BUNDLE.json",
+    "source_files": 23,
+    "Python_compile_only": 14,
+    "when": "All exact bytes and Root AUTH validated before first payload write; builtin compile with no eval/exec/import, then discard code.",
+    "actual": null
+  },
+  "future_native_parity": {
+    "actual": null,
+    "source": "Original Rust Sequence Reader loader/kernel using actual learned artifacts only.",
+    "not_part_of_old13_or_reference_H": true,
+    "required": "Full384 exact integer score comparison plus all provenance/currentness/budget/paid boundaries; no generated semantic pass."
+  },
+  "author_actions": {
+    "source_read": true,
+    "pure_JS_pin_and_static_arithmetic": true,
+    "Python_import": false,
+    "candidate_execution": false,
+    "model_forward": false,
+    "training": false,
+    "H": false,
+    "normal_ref_write": false
+  }
+}
