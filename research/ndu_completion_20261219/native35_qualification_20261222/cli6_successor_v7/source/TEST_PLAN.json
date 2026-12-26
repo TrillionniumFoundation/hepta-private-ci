@@ -453,3 +453,118 @@
       "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
       "TMPDIR": "/home/qian-qi/.cache/n35c6-282018167c22-v2"
     },
+    "command_names": [
+      "worker_original_cli3_list",
+      "worker_concrete_cli3_list",
+      "worker_original_cli3_exact_1",
+      "worker_original_cli3_exact_2",
+      "worker_original_cli3_exact_3",
+      "worker_concrete_cli3_exact_1",
+      "worker_concrete_cli3_exact_2",
+      "worker_concrete_cli3_exact_3"
+    ],
+    "inventory_order": "Both complete original three-name inventories precede all six test runs",
+    "run_mode": "one original full --exact name per original Owner/lib-test process",
+    "group_deadline_shared_by_three_cases": true,
+    "case_deadline": "min(global work deadline, group start+180s); each exact process uses the remaining same group deadline",
+    "short_tmp": {
+      "create_only": true,
+      "mode": "0700",
+      "uid": 1000,
+      "uid_source": "os.getuid()==os.geteuid(), checked",
+      "gid_source": "os.getegid(), checked",
+      "same_filesystem_as": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+      "empty_at_admission_between_processes_and_final": true,
+      "cleanup_or_socket_unlink_performed_by_runner": false,
+      "allowed_active_socket_relative_regex": "\\.tmp[A-Za-z0-9]{6}/(?:agent/fleet/run/aaghu64s7r56mdd2v36p3hkrmcm\\.(?:ctl|app)|cognitive-authority\\.sock)\\Z",
+      "allowed_socket_mode_type": "S_ISSOCK; actual UID1000; st_nlink=1; st_size=0; canonical exact path",
+      "socket_exception_only_nonstrict_active_scan": true,
+      "strict_scans_allow_sockets": false,
+      "max_simultaneous_observed_sockets": 3
+    }
+  },
+  "CLI": {
+    "path": "/home/qian-qi/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "bytes": 286754152,
+    "sha256": "1748767b230ebfc3d4ab7e4e254920d0c0ad9691fd8c11f190e7d44511a4a92e",
+    "package_version": "0.159.2",
+    "version_actual": {
+      "job_id": "1a2af08cc13-d253-299be",
+      "exit_code": 0,
+      "complete": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "stdout_utf8": "codex-cli 0.159.2\n",
+      "bytes": 18,
+      "Root_reported": true,
+      "author_host_read": false
+    },
+    "source": "Root message; author has not performed host read",
+    "AppServer_compatibility": "Six fixed original cases are pending this successor; prior failed v5 had zero received wiremock requests",
+    "new_build_authorized": false,
+    "actual_use_scope": "CognitiveTestHost calls the compiled original in-process run_app_server; the fixed CLI binary supplies Arg0DispatchPaths.codex_self_exe. Do not infer that the CLI executable itself started in the failed run."
+  },
+  "artifact_rules": {
+    "packages": [
+      "codex-hepta-infer-core",
+      "codex-hepta-infer-worker-host",
+      "codex-hepta-ndu"
+    ],
+    "target_kind": [
+      "lib"
+    ],
+    "profile_test": true,
+    "require_unique_executable": true,
+    "require_complete_Cargo_JSON_build_finished_success": true,
+    "require_manifest_and_src_path": true,
+    "hash_before_and_after": true,
+    "use_old40_lib_test": false,
+    "use_lib_test_as_CLI": false
+  },
+  "request_limits_not_yet_frozen": {
+    "unit_stage": {
+      "H_seconds": 1800,
+      "work_seconds": 1680,
+      "final_seconds": 1760,
+      "compile_seconds": 1500,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200
+    },
+    "CLI_stage": {
+      "H_seconds": 600,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200
+    },
+    "per_command_stdout_stderr_bytes": 1048576,
+    "compile_stdout_stderr_bytes": 16777216
+  },
+  "failure_rules": [
+    "Both original three-name inventories must complete before any exact test process.",
+    "Each of the six original names runs once with --exact and --test-threads=1 in a separate original Owner process.",
+    "No empty filter, missing/extra name, ignored test or early stop counts as success.",
+    "Retain actual partial streams, owner receipts, namespace observations and first error; unattempted later cases remain not_run.",
+    "The short owned directory must be empty before and after each process and at finalization. Never delete a running or residual socket to make this gate pass.",
+    "Retained unit29 success and failed CLI6 v5 remain separate actual observations. This successor does not rerun Cargo/unit29 or relabel the old failure."
+  ],
+  "scope": "Real original owner, Cell/Native numeric fixtures and local AppServer protocol tests; no proof of production neural inference or global objective optimality.",
+  "old40_result_reclassified": false,
+  "actual": {
+    "this_cli6": null,
+    "retained_unit29": "3ab66ce49fce3ad8085eea7074eb9ecaf5b4af8d",
+    "retained_failed_cli6": "27d93538d85733e4f47e9b20da408f8dd93ea5c3",
+    "new_total35_claim": null
+  },
+  "historical_inputs": {
+    "unit29_result": {
+      "bytes": 1755097,
+      "sha256": "e35cad1d057d8b8df6721dda944f312e286c8b9df6bf793c430b278c21966068"
+    },
+    "failed_cli6_result": {
+      "bytes": 1383931,
+      "sha256": "c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"
+    },
+    "parent_v5_freeze_sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+  }
+}
