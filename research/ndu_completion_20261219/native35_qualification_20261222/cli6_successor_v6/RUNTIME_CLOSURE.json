@@ -81,3 +81,164 @@
       "name": "plan_group_deadline_shared_not_multiplied",
       "passed": true,
       "method": "deterministic source/JSON identity check; no candidate execution"
+    },
+    {
+      "name": "inner_passed_cases_synchronized_after_both_stdout_paths",
+      "passed": true,
+      "method": "two newly inserted updates plus original complete-stage update; no runtime execution"
+    }
+  ],
+  "metadata_deltas": [
+    {
+      "name": "TEST_PLAN.json",
+      "parent": {
+        "bytes": 22319,
+        "sha256": "56fad42ba0dcbce101d484402963094a3e54f9cb223273d284f0b6faa2413022"
+      },
+      "candidate": {
+        "bytes": 28565,
+        "sha256": "97d0a49a114ee73700d082c13f0261d1f860cf398e6e5ed5bfc841ecb43dc11b"
+      },
+      "hunks": 1,
+      "added": 558,
+      "deleted": 54,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "parent": {
+        "bytes": 5977,
+        "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+      },
+      "candidate": {
+        "bytes": 7100,
+        "sha256": "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf"
+      },
+      "hunks": 4,
+      "added": 29,
+      "deleted": 8,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.cli6.template.json",
+      "parent": {
+        "bytes": 2394,
+        "sha256": "6155858d3d5965031e19ec2d3b4f70b1fe342ba7a080ca4d3a41f9c408a26300"
+      },
+      "candidate": {
+        "bytes": 3051,
+        "sha256": "05df45725df9db1c47004f7f616ad23185113ca15811d834f894cf97d3cd8f4d"
+      },
+      "hunks": 2,
+      "added": 26,
+      "deleted": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "REQUESTS.json",
+      "parent": {
+        "bytes": 2475,
+        "sha256": "af253fdec069fb7c72271dba4881d426335903cd8924851609e8c5bcdec87c30"
+      },
+      "candidate": {
+        "bytes": 2585,
+        "sha256": "b25251e16c55d25679990579112de3d3db9f467ccb4acd17aa5b47a3029d4925"
+      },
+      "hunks": 2,
+      "added": 40,
+      "deleted": 36,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "parent": {
+        "bytes": 10772,
+        "sha256": "87874d5ffb886bb9f3cb5f07be599de05d66b9969dbe7d805893044e4cc2aae0"
+      },
+      "candidate": {
+        "bytes": 13511,
+        "sha256": "7031e5d8bdbf31fb10d66f12610a0af6dfafed091cbffeac636ca497fcebbc67"
+      },
+      "hunks": 2,
+      "added": 120,
+      "deleted": 53,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "BUDGET.json",
+      "parent": {
+        "bytes": 7670,
+        "sha256": "5446a1c1ab070bfaf8bc080a5730a6e4493e95ed5cae12d1be8f2a57dcefbf82"
+      },
+      "candidate": {
+        "bytes": 6503,
+        "sha256": "75c56eea31a8116b4c50eca41e0a20f84259bf43438dd125c83296f3ad64065d"
+      },
+      "hunks": 1,
+      "added": 168,
+      "deleted": 186,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "runtime_deltas": {
+    "parent": "v5 source-only immutable bytes, actual unit29 and failed CLI bind the same v5 freeze",
+    "existing_files": 2,
+    "hunks": 23,
+    "added": 136,
+    "deleted": 35,
+    "new_module_lines": 247,
+    "all_hunks_with_new_module": 24,
+    "added_with_new_module": 383
+  },
+  "native": {
+    "payloads": 10,
+    "payload_bytes": 177244,
+    "with_freeze": 11,
+    "with_freeze_bytes": 184344,
+    "new_or_changed": 5,
+    "unchanged": 6,
+    "static_external": 22,
+    "dynamic_unit_inputs": 4,
+    "source_bootstrap_before": 17,
+    "bootstrap_cap": 32
+  },
+  "runtime_execution": {
+    "H": 0,
+    "Cargo": 0,
+    "tests": 0,
+    "host_writes": 0,
+    "refs": 0,
+    "actual": null
+  },
+  "peer_review": {
+    "status": "not_completed",
+    "reason": "Theory agent retained the pointer but was assigned a higher-priority Root task; no peer success inferred."
+  },
+  "unresolved_until_actual": [
+    "The retained lib-test and CLI remain unchanged, but all six actual test results and closure are pending.",
+    "Exact sockets can appear only during non-strict samples; strict/between-process/final observations require none.",
+    "Actual historical startup error before wiremock Drop is absent; the two source constraints are not fabricated runtime diagnostics."
+  ],
+  "observed_pass_count_fix": {
+    "parent": {
+      "blob_sha": "79b22ca69406399582f14e803bc82f2d3e8c32c5",
+      "bytes": 13329,
+      "sha256": "3aa0ab336705fc54aa009cd07e5116df810483034049d325ace24f10644176bb"
+    },
+    "patch": {
+      "blob_sha": "15462ed53ffa901584469d5ec58bcd7ddbefb743",
+      "bytes": 1284,
+      "sha256": "eb3ba3cc220cc59f5927cd7b1d1b0392ef572475ad21405fb0d4bdd3d8ae5433"
+    },
+    "hunks": 2,
+    "added": 2,
+    "deleted": 0,
+    "semantics": "Inner tests.STATE.passed_cases updates immediately after successful or failed stdout observation. Outer RESULT already sums observed group passed_names; stage success still requires all six and all final gates."
+  }
+}
