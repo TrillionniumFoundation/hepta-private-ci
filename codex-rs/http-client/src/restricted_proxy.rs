@@ -1,5 +1,6 @@
 //! Freeze the same factory's proxy decision before constructing a guarded client.
 
+use codex_utils_rustls_provider::ensure_rustls_crypto_provider;
 use hyper_util::client::proxy::matcher::Matcher;
 use reqwest::Url;
 
@@ -23,6 +24,15 @@ impl HttpClientFactory {
             .await
             .map_err(RouteAwareClientPoolError::Resolve)?;
         require_direct_route(&route, destination, route_class)?;
+        let builder = if destination.scheme() == "http" {
+            // This hop is direct and cannot follow redirects. Each later hop gets
+            // a fresh client, so HTTPS keeps its original trust configuration.
+            // Avoid loading system roots for this unused plaintext-hop connector.
+            ensure_rustls_crypto_provider();
+            builder.use_rustls_tls().tls_built_in_root_certs(false)
+        } else {
+            builder
+        };
         // Only a proved direct decision reaches no_proxy. It freezes that exact
         // decision instead of letting a new client rediscover ambient proxies.
         let client = self
