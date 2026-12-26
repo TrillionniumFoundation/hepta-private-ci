@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.natural400.margin-robustness-real8.plan.v1",
+  "source_manifest": "6a98114714e4e48a61af6757b1a8d64de7f6f6fe729872f8ff754fa9966f7ee8",
+  "result_schema": "natural400.shared-text.real8.margin-robustness.v1.result",
+  "python": "/usr/bin/python3.14",
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-shared-margin-lp-29c21622-20261226-v1",
+  "output_name": "first_margin_v1",
+  "automatic_retry": false,
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 420,
+    "outer_deadline_seconds": 480,
+    "normal_operator_seconds": 510,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        360,
+        390
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        2147483648,
+        2147483648
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 1073741824,
+    "one_frame_cap": 67108863,
+    "archive_cap": 2147483648,
+    "outer_archive_cap": 4294967296,
+    "min_new_free_disk": 8589934592,
+    "four_thread_vars_one": true,
+    "original_five_C_scan_and_selected_archive_hash_scope_separate": true,
+    "parent_io_deadline_scope": "Admission/wait deadline accounting with late launch check; synchronous parent I/O and scheduling are not hard-real-time bounded.",
+    "resource_claim": "Engineering admission/termination limits, not a proof of universal completion. Raw cap permits one completed bounded frame beyond cap; no subsequent science, exact failure prefix retained.",
+    "archive_policy": "Complete prefix, never truncate to fit a cap; oversize is retained and process remains failed."
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "binding_file": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "selected_binding_file": {
+    "bytes": 20816,
+    "sha256": "966051187ce2872b4259878b6ac50e94f487b74d42180a5eeed0a3acadc97414"
+  },
+  "selected_binding_canonical_sha256": "44570748af6cd8337bfc4d5ac691712d3369ca1938579124849c847295ce00af",
+  "selected_owner": "8b9cfa4476bea723c77ee18f8aed2ed2f61e951c2b4ae0073eedc3a339705842",
+  "feature_sha256": "337fb7ce39793f464b63b811a3c506966a49e59074e70a43b30ca6e3560b4db8",
+  "historical_B_word": {
+    "bytes": 8,
+    "hex": "8536fcfa887fe73f",
+    "sha256": "f20f54c73d1d0533179b845a168ebbf7430d73f748742e1fb8569f0eb07d56f8"
+  },
+  "solver_lock": {
+    "bytes": 2797,
+    "sha256": "06c2fcbbb32d3d51fc10dc1a001e678c7ff40efcc3e01989437350a9e41a0203"
+  },
+  "solver_critical_files": {
+    "/usr/lib/python3/dist-packages/scipy/optimize/_linprog.py": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_linprog.py",
+      "bytes": 30262,
+      "sha256": "4c697d93d22887e8601d882d9dd37904d714e2fa9fa599bcc2144ad9fe1e8504"
+    },
+    "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py",
+      "bytes": 17142,
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+    },
+    "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py",
+      "bytes": 11294,
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+    },
+    "/usr/lib/python3/dist-packages/scipy/__init__.py": {
+      "path": "/usr/lib/python3/dist-packages/scipy/__init__.py",
+      "bytes": 4193,
+      "sha256": "c9326e5349a2f35154f621af16f51adb3eebca35efd16b8aa65e27b0c4782ee8"
+    },
+    "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_util.py": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_util.py",
+      "bytes": 62762,
+      "sha256": "b6bcba8fdd5f062771de94cfdeb8ae78e3105aa5e36bd48ef344aa408818852d"
+    },
+    "/usr/lib/python3/dist-packages/scipy/optimize/_optimize.py": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_optimize.py",
+      "bytes": 149770,
+      "sha256": "249d8c04cd780f14bc60150c363a8affb976fa3d425b2a8b87c6e63925c42b70"
+    },
+    "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_core.cpython-314-x86_64-linux-gnu.so": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_core.cpython-314-x86_64-linux-gnu.so",
+      "bytes": 3982848,
+      "sha256": "dcb888e12421b0e5957ade6d11be50bdc8b41f839cdd109dd3432b83fe084898"
+    },
+    "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_options.cpython-314-x86_64-linux-gnu.so": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_options.cpython-314-x86_64-linux-gnu.so",
+      "bytes": 278992,
+      "sha256": "c366959ed1e45cbbd1503cabd70853ed9473cff4c53d41c5700291081260c619"
+    }
+  },
+  "scipy_version": "1.16.3",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "selected_input_attempted": 1,
+    "selected_input_returned": 1,
+    "selected_owner_attempted": 1,
+    "selected_owner_returned": 1,
+    "margin_evaluation_attempted": 1,
+    "margin_evaluation_returned": 1,
+    "solver_import_attempted": 1,
+    "solver_import_returned": 1
+  },
+  "zero_result_fields": [
+    "old_qualification_replays",
+    "new_eval_bank_reads",
+    "new_dynamic_forwards",
+    "new_VJP_calls",
+    "new_C0_calls",
+    "new_QVI_ticks",
+    "new_foundation_forwards"
+  ],
+  "acceptance": "Independent robustness; current8b9c stays selected unless actual same hard outputs/exact quality and strictly better original-coordinate lower-margin/half-radius pass. Normal complete terminal and both archives required.",
+  "single_solver": "Exactly one highs-ds; no automatic retry/alternate method; returned status is not a mathematical certificate."
+}
