@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.recursive-training.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "normative_source": {
+    "main": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+    "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+    "bytes": 32126,
+    "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+    "lines": 373,
+    "full_received": true,
+    "sections": [
+      "3 Formal model and selected parameters",
+      "5 Trainable or estimated algorithm / utility-to-parameter contract",
+      "7 Numerical residual limits",
+      "8 failure",
+      "13 implementation state not implied"
+    ]
+  },
+  "parent_dynamic_P": {
+    "index": "455c0e548f4d5c13668e60881bb1c72e0566e8a9",
+    "manifest": "dc93ba588f0304dee6ab274bcce75c9886783d4a",
+    "proof": {
+      "blob": "0b12a08e28c4c8d07c2554452b583fbe21ca112b",
+      "bytes": 21106,
+      "sha256": "ec95cd70c6892e5632737588cca2c44f893acdf43f1dc89ce787f169482ef5ca",
+      "lines": 165,
+      "full_received": true
+    },
+    "core": {
+      "blob": "7460cf0203e6301c552882d5f19ce77400411034",
+      "bytes": 10875,
+      "sha256": "8fdfe2335b26bb5651b6dc7f1f0a797dfdaf5d209c0f121d4a021d50b3d7d642",
+      "lines": 120,
+      "full_received": true
+    },
+    "contract": {
+      "blob": "8cd5d7994b8183298a2cbf1471e1c07b4477eb56",
+      "bytes": 7336,
+      "sha256": "211250b493536d796e837452d810d81536616c7d023149429f6bd1c7344b4175",
+      "lines": 179,
+      "full_received": true
+    },
+    "modified": false,
+    "executed_here": false,
+    "Root_reported_actual": {
+      "normal_ref": "213f5a583f1b7df6beb0b222c56b0235f758a8bd",
+      "cases": 7,
+      "checks": 81,
+      "scope": "Root message only; no new actual-result retrieval or replay in this task."
+    },
+    "numerical_term_correction": "New text calls Phi an explicit continuation-value recursion, not standard implicit backward Euler. Frozen old source remains unchanged."
+  },
+  "parent_risk_portfolio": {
+    "index": "3d6acab3bd50b7be8f762d89cc8465408b9fad6e",
+    "modified": false,
+    "executed_here": false
+  },
+  "separate_statistical_bridge": {
+    "index": "44ae4124def87db9db43372c1c130a3805bae437",
+    "proof": "8b4f53912fbbb591acee034da404b47b0c73375c",
+    "newly_full_read": false,
+    "used_as_runtime_dependency": false,
+    "limited_reference": "Root supplied nodewise error and independent risk-gate summary; this package does not claim a full-source review or borrow actual results."
+  },
+  "new_sources": {
+    "proof": {
+      "filename": "TRAINING_LOOP_VERIFICATION_ZH.md",
+      "blob": "39950059a4c756f8a25815832ab10885555777c8",
+      "bytes": 30123,
+      "sha256": "5c51087cd40e5cce53b0dc8e58b1f1d8ff8007276b5c50c12f25911d01603fb7",
+      "lines": 309
+    },
+    "core": {
+      "filename": "recursive_training.js",
+      "blob": "469d85d02bd1450e6fc9b725c794cd7e6c5411d6",
+      "bytes": 15010,
+      "sha256": "d732f937c1d15a29fdcc5529d8893bf3695206d9df1246175a63a02dc0185db7",
+      "lines": 242
+    },
+    "driver": {
+      "filename": "fixed_training_entry.js",
+      "blob": "a4e43f5e9c73013e988143fee0a83a602337d800",
+      "bytes": 4277,
+      "sha256": "289e5f4ce7432974a1a15558d5f9bd617a2791db636a109ed5fb0cf96afc1101",
+      "lines": 77
+    },
+    "fixtures": {
+      "filename": "FIXTURES.json",
+      "blob": "4b1580a9a4a1e232f899b283dcf643241b903a1d",
+      "bytes": 20555,
+      "sha256": "f8e6ff812b7f673fe794c1f33498301b177a9ed692492bcdec5ba7d6efea99be",
+      "lines": 766
+    },
+    "contract": {
+      "filename": "CONTRACT.json",
+      "blob": "48b4d76b31934578dbced38842ecf58717fabeec",
+      "bytes": 9767,
+      "sha256": "27a4f5fb8a112fbd7094ed4cb3b1df5b20b2114b9b4369aa98b11e0fde23e541",
+      "lines": 295
+    }
+  },
+  "new_mathematics": [
+    "same-feasible-class approximate HJB/BSDE validation",
+    "finite joint-backup/nodewise bounds",
+    "frozen-target critic versus recomputed residual",
+    "single-step actor distillation and same-mu gain bound",
+    "q/w/P/C role separation",
+    "conditional concave-quadratic continuous allocation subclass"
+  ],
+  "hand_inputs": {
+    "generated_random_samples": false,
+    "external_data": false,
+    "root_laws": "Fixed literal two-world catalogue.",
+    "expected_outputs": "Derived in proof section9 by rational algebra; not copied from candidate execution."
+  },
+  "syntax_only": {
+    "core_parsed": true,
+    "driver_parsed": true,
+    "core_invoked": false,
+    "training_or_driver_invoked": false
+  },
+  "hash_support": {
+    "filename": "UTF8_SHA256.js",
+    "blob": "d50575c66eb0150867fe8ff139816457a8e5eab8",
+    "bytes": 1742,
+    "sha256": "6ce60990ad592c1bda7be2d3ed14f54c2924a2455efdc3be06fafcd621b09691",
+    "lines": 9
+  },
+  "scope": {
+    "candidate_api_invocations": 0,
+    "driver_invocations": 0,
+    "new_model": 0,
+    "host": 0,
+    "H": 0,
+    "HIA": 0,
+    "Rust": 0,
+    "PEN": 0,
+    "CAL": 0,
+    "UJI": 0,
+    "normal_ref_mutations": 0
+  },
+  "peer": {
+    "full_source_review": null,
+    "optional_symbolic_check_requested": true,
+    "no_approval_implied": true
+  },
+  "actual": null,
+  "documentation_correction": {
+    "retained_predecessors": {
+      "proof": {
+        "filename": "TRAINING_LOOP_VERIFICATION_ZH.md",
+        "blob": "5ebf72114607d67a026a7adffdb06fcf960fbb0e",
+        "bytes": 29545,
+        "sha256": "6c6064ae33077c255443d977a089ed299bc5476ed88404866b921e92f328b918",
+        "lines": 307
+      },
+      "contract": {
+        "filename": "CONTRACT.json",
+        "blob": "e544694afd3961282cc789fabff167248f4d7f71",
+        "bytes": 9586,
+        "sha256": "6bf60d1a4c30021be5f0d003e2a937bb0f0c22d6aed8173c0b1104f0d29fc0fe",
+        "lines": 295
+      },
+      "plan": {
+        "filename": "EXECUTION_PLAN.json",
+        "blob": "6c982da99fa38547c76c7887acff7ae57ca78d07",
+        "bytes": 3853,
+        "sha256": "77b392aedbfb2708577ef8c22d2ab5a478e7c591bea6ed80cb6405a755fe0bfa",
+        "lines": 106
+      },
+      "bindings": {
+        "filename": "SOURCE_BINDINGS.json",
+        "blob": "5859476d6ae2c06e2a7198723229d45e05e3e7af",
+        "bytes": 5104,
+        "sha256": "b1219f2055cffbeacd2fde013f52169796db81aca8247d1c04e94d08a5b81db2",
+        "lines": 148
+      },
+      "freeze": {
+        "filename": "SOURCE_FREEZE.json",
+        "blob": "9dabdc0aabe0a06f7c5d12083b12ccb095cff3b8",
+        "bytes": 3002,
+        "sha256": "e2f7972210f26d255c358b06badaa2a26501978889ba9b5f708d10f8abf6da4e",
+        "lines": 101
+      },
+      "manifest": {
+        "filename": "MANIFEST.json",
+        "blob": "558d099f4e64b69f8400b19ef0048647d753f26d",
+        "bytes": 2655,
+        "sha256": "52ad135a80ac006d3a2f61c34415f4c6db076552042e898ed48494e885906565",
+        "lines": 81
+      }
+    },
+    "patch": {
+      "filename": "QP_CENTER_FIX.patch",
+      "blob": "c0b1966bdfece161c700c251cf424b476cde0ede",
+      "bytes": 2817,
+      "sha256": "7acd90891392b90fc1b8f45d45f39f540fd3ddad65663e426e5c2076ec82f151",
+      "lines": 24
+    },
+    "exact_check": {
+      "hunks": 2,
+      "added": 4,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "reason": "Root found tangent-space isotropy insufficient for unadjusted Euclidean projection center. Require A=kappa I or A=kappa I+c11^T for g/kappa, or explicitly derive linear-center adjustment.",
+    "runtime_changed": false,
+    "inputs_changed": false,
+    "additional_execution": false
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.recursive-training.execution-plan.v1",
+  "status": "source_only_root_review_before_one_entry",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "sources": {
+    "proof": {
+      "filename": "TRAINING_LOOP_VERIFICATION_ZH.md",
+      "blob": "39950059a4c756f8a25815832ab10885555777c8",
+      "bytes": 30123,
+      "sha256": "5c51087cd40e5cce53b0dc8e58b1f1d8ff8007276b5c50c12f25911d01603fb7",
+      "lines": 309
+    },
+    "core": {
+      "filename": "recursive_training.js",
+      "blob": "469d85d02bd1450e6fc9b725c794cd7e6c5411d6",
+      "bytes": 15010,
+      "sha256": "d732f937c1d15a29fdcc5529d8893bf3695206d9df1246175a63a02dc0185db7",
+      "lines": 242
+    },
+    "driver": {
+      "filename": "fixed_training_entry.js",
+      "blob": "a4e43f5e9c73013e988143fee0a83a602337d800",
+      "bytes": 4277,
+      "sha256": "289e5f4ce7432974a1a15558d5f9bd617a2791db636a109ed5fb0cf96afc1101",
+      "lines": 77
+    },
+    "fixtures": {
+      "filename": "FIXTURES.json",
+      "blob": "4b1580a9a4a1e232f899b283dcf643241b903a1d",
+      "bytes": 20555,
+      "sha256": "f8e6ff812b7f673fe794c1f33498301b177a9ed692492bcdec5ba7d6efea99be",
+      "lines": 766
+    },
+    "contract": {
+      "filename": "CONTRACT.json",
+      "blob": "48b4d76b31934578dbced38842ecf58717fabeec",
+      "bytes": 9767,
+      "sha256": "27a4f5fb8a112fbd7094ed4cb3b1df5b20b2114b9b4369aa98b11e0fde23e541",
+      "lines": 295
+    }
+  },
+  "required_preflight": [
+    "Read complete source and proof; match exact UTF8 bytes/SHA.",
+    "Read final SOURCE_FREEZE and INDEX; all actual fields remain null until the authorized single new invocation.",
+    "Verify five frozen input_text values and exact hand expected outputs; do not alter rates/menu/objective after observations."
+  ],
+  "one_invocation_source": "const module = new Function(coreRaw + '\\n' + driverRaw + '\\nreturn {api:recursiveTrainingProfile,entry:runFixedRecursiveTraining};')(); const result = module.entry(module.api, fixturesRaw);",
+  "expected": {
+    "entry_calls": 1,
+    "api_calls": 5,
+    "explicit_checks": 43,
+    "completed_cases": 3,
+    "specified_rejects": 2,
+    "accepted_updates": 1
+  },
+  "cases": [
+    {
+      "id": "F1",
+      "purpose": "Exactly evaluated inferior baseline; zero policy-evaluation residual and strictly positive complete-menu optimality gap."
+    },
+    {
+      "id": "F2",
+      "purpose": "One frozen-target critic step plus one actor distillation step; rechecked residual and two same-mu lower bounds; exact risks/resources."
+    },
+    {
+      "id": "F3",
+      "purpose": "Same critic fit with no actor step; fitting loss0 but strict improvement rejected and baseline retained."
+    },
+    {
+      "id": "F4",
+      "purpose": "State/P/protected-interface mismatch rejected before any fit."
+    },
+    {
+      "id": "F5",
+      "purpose": "Utility rescaling rejected before any fit."
+    }
+  ],
+  "output_retention": "Keep input_text, each full API result, all expected/actual comparisons, first error and returned prefix, helper counts and raw final result; no replay on unexpected failure.",
+  "expected_failure_semantics": "F4/F5 are specified mathematical admission rejections, not unexpected execution failures.",
+  "no_calls": [
+    "old 7/81",
+    "old 8/98",
+    "old 19/26",
+    "H",
+    "host",
+    "model",
+    "PEN",
+    "CAL",
+    "UJI",
+    "Rust",
+    "HIA",
+    "normal ref"
+  ],
+  "syntax_only_already_done": {
+    "core_parsed": true,
+    "driver_parsed": true,
+    "core_invoked": false,
+    "training_or_driver_invoked": false
+  },
+  "caveats": [
+    "No empirical confidence guarantee from these defined two-world laws.",
+    "No stochastic/continuous numerical solver, forward-neuron training or global NN optimum.",
+    "No actual runtime, physical price or wall time asserted before execution."
+  ],
+  "actual": null,
+  "documentation_revision": {
+    "patch": {
+      "filename": "QP_CENTER_FIX.patch",
+      "blob": "c0b1966bdfece161c700c251cf424b476cde0ede",
+      "bytes": 2817,
+      "sha256": "7acd90891392b90fc1b8f45d45f39f540fd3ddad65663e426e5c2076ec82f151",
+      "lines": 24
+    },
+    "runtime_or_fixture_changed": false,
+    "new_case_added": false
+  }
+}

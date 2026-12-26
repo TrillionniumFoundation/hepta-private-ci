@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.recursive-training.budget.v1",
+  "status": "preexecution_limits_not_measurements",
+  "module_limits": {
+    "input_ascii_characters": 4096,
+    "integer_pre_reduction_bits": 128,
+    "maximum_binary_intermediate_before_rejection_bits": 256,
+    "prefix_events": 32,
+    "programs": 3,
+    "state_events": 24,
+    "refines": 2,
+    "emits": 4,
+    "terminal_atoms": 24,
+    "risk_terms": 24,
+    "capital_checks": 24,
+    "phi_calls": 128,
+    "critic_coordinate_updates": 3,
+    "actor_coordinate_updates": 2,
+    "bound_rows": 2,
+    "metered_binary_bigint_ops": 200000,
+    "rational_constructions": 20000,
+    "gcd_iterations": 200000,
+    "rational_comparisons": 40000,
+    "guards": 200000
+  },
+  "counter_meaning": {
+    "integer": "Explicit binary BigInt +,*,%,/ wrappers only; sign tests/unary sign/conversion and JS control operations are not an instruction count.",
+    "rational": "Normalization constructor invocations; counts gcd steps separately.",
+    "comparisons": "Rational compare calls; structural Number/string/boolean checks are guards or fixed control flow.",
+    "max_bits": "Largest observed numerator/denominator or metered arithmetic result before the <=128 guard; a rejected operation may report larger width.",
+    "state_work": "Symbolic full-program execution accounting, not CPU instructions or physical model forwards.",
+    "update_work": "Tabular coordinates updated; one critic step updates3 coordinates, one actor step updates2.",
+    "other_work": "Bounded JSON parsing, path lookup, serialization and bounded small-array traversal; not claimed within integer counter."
+  },
+  "fixed_entry": {
+    "calls": 5,
+    "fixture_character_cap": 65536,
+    "explicit_checks": 43,
+    "checks_per_case_cap": 16,
+    "comparison_nodes": 50000,
+    "comparison_depth": 16,
+    "compare_array_length": 256,
+    "compare_object_keys": 64,
+    "input_path_characters": 128,
+    "input_path_depth": 8,
+    "per_return_json_characters": 131072,
+    "aggregate_precompletion_json_characters": 524288,
+    "size_gates_are_postconstruction": true
+  },
+  "expected_dispositions": {
+    "complete": 3,
+    "specified_admission_rejects": 2,
+    "accepted_updates": 1
+  },
+  "expected_structural_totals": {
+    "programs": 9,
+    "state_events": 54,
+    "refines": 6,
+    "emits": 12,
+    "terminal_atoms": 36,
+    "risk_terms": 72,
+    "capital_checks": 72,
+    "phi_calls": 48,
+    "critic_updates": 6,
+    "actor_updates": 2,
+    "bound_rows": 4
+  },
+  "arithmetic_counts": "Actual helper counts and max_bits will be retained; no unexecuted count is represented as measured.",
+  "domain_costs": {
+    "per_L_or_R_program": {
+      "points": 1,
+      "paid_emit": 2,
+      "logical_time": "3/2"
+    },
+    "mathematical_qualification_exhausts_multiple_programs": true,
+    "real_physical_price": null,
+    "full_cost_no_more_than_baseline_claim": false
+  },
+  "wall_time_cap": null,
+  "rss_measured": null,
+  "bounds_scope": "No host/OS timer or RSS enforcement; pure synchronous fixed V8 work bounded by counts, sizes and integer width.",
+  "actual": null
+}

@@ -6,3 +6,19 @@
  argmax H = argmin_(w in K) (w-A^-1g)^T A(w-A^-1g)。             (T23)
 -只有已声明曲率在相关自由方向上为标量正单位（例如A=kappa I,kappa>0），且额外资源约束无效/不活跃时，才可一般性地化为Euclidean simplex projection Pi_Delta(g/kappa)。若资源约束活跃，即使A=kappa I也是对K投影，不是仅对simplex；若A一般正定，则是A-metric投影。特殊输入碰巧给相同点不构成一般等价。
 +直接使用Euclidean simplex projection Pi_Delta(g/kappa)的明确充分子类是A=kappa I，或A=kappa I+c11^T，kappa>0，且额外资源约束无效/不活跃；后者在simplex上只增加常数二次项。仅有A在simplex切空间上的曲率等于kappa I还不足以保留未调整的中心g/kappa。若A=kappa I+1u^T+u1^T，则在1^T w=1上Hamiltonian的线性项变为(g-u)^T w，正确中心是(g-u)/kappa。更一般切向表述必须先显式推导对应线性偏移。若资源约束活跃，即使A=kappa I也是对K投影，不是仅对simplex；若A一般正定，则是A-metric投影。特殊输入碰巧给相同点不构成一般等价。
++
++切向条件的具体反例：kappa=1，g=0，A=[[3/2,1/4],[1/4,1]]=I+1u^T+u1^T，u=(1/4,0)。对1^T delta=0有delta^T A delta=||delta||²，但最优为(3/8,5/8)，并非Pi_Delta(0)=(1/2,1/2)；用调整中心(-1/4,0)投影才得到(3/8,5/8)。这是纯手算边界澄清，不增加固定执行案例。
+ 
+ 一个手算反例：A=diag(1,4)，g=0，两维simplex上最优为(4/5,1/5)，而Pi_Delta(0)=(1/2,1/2)。再加w_R<=1/10，最优变成(9/10,1/10)。四格outcome q的Euclidean projection和这个w控制问题属于不同变量/目标，不能互换。这是有条件的瞬时QP，不是一般FBSDE、整个NN权重或跨时间非矩形控制的闭式解。
+ 
+--- a/CONTRACT.json
++++ b/CONTRACT.json
+@@ -286,7 +286,7 @@
+   "Merton_subclass": {
+     "condition": "Full instantaneous Hamiltonian exactly h0+g^T w-0.5 w^T A w with A PSD, constrained compact convex K.",
+     "generic_solution": "Concave QP/KKT; A-metric projection when A positive definite.",
+-    "Euclidean_simplex": "Only under appropriate scalar isotropic curvature and absent/inactive extra resource constraints; otherwise not a general reduction.",
++    "Euclidean_simplex": "Direct center g/kappa requires the explicit sufficient subclass A=kappa*I or A=kappa*I+c*11^T, kappa>0, and absent/inactive extra resource constraints. Scalar curvature only on the simplex tangent space is insufficient without the corresponding linear-center adjustment; for A=kappa*I+1*u^T+u*1^T use (g-u)/kappa.",
+     "q_projection_is_not_w_optimization": true,
+     "neural_parameter_global_optimum_claim": false
+   },
