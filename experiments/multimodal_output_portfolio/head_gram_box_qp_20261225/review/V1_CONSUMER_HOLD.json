@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.head-gram-box-qp.independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "review_kind": "Complete static source and executor review before any QP qualification",
+  "status": "HOLD_FOR_CONFIRMED_PROPOSAL_CONSUMER_ADMISSION_GAP",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "candidate": {
+    "source_packet_blob": "dd6c41330e5bdb9da7da0c8c4941772db91dd43f",
+    "source_manifest": {
+      "blob": "9fb0a67fd59a0b5c6d1aaf98f4a862eff0c81f09",
+      "bytes": 2274,
+      "sha256": "328b01c1dae5b0c6cbfecd73a65e96ab187a192c568a2ec9097442f3449ba4e4"
+    },
+    "executor_manifest": {
+      "blob": "f285f280d36f260a547735e3e5730c5e827203fa",
+      "bytes": 609,
+      "sha256": "ba4da6c39cb20ae0bf9f2147697a64090ddbd582b83fd9f37bbde6d4a0314c49"
+    },
+    "actual_static_preparation": {
+      "blob": "7da085fea9331cfd9dc2e764216f5342e872359a",
+      "bytes": 937,
+      "sha256": "8b0f8b53e84bd6d0f0e228923b0938934e8268874c084989aa377f671104e54b"
+    },
+    "actual_source_only_notice": {
+      "blob": "b21dee80e9be427b28d934f1adc52fdeadb6be1e",
+      "bytes": 285,
+      "sha256": "48492d09078a5d6a0a81feebadd3a8ce6c5ba4adb5eb4541af6680de6e035b7e"
+    },
+    "metadata_provenance": "Full source packet and separately recovered actual manifests were read through immutable Git blobs. PLAN_FIXED exact bytes were restored from its retained complete_builder_source literal and sorted JSON serialization, then matched to the independently recovered actual executor manifest; no scientific module was evaluated.",
+    "plan_metadata_recovery": {
+      "method": "Exact JSON field values from retained original complete_builder_source; Python-equivalent sorted JSON formatting; all bytes admitted only after equality to separately recovered actual EXECUTOR_MANIFEST identity.",
+      "bytes": 922,
+      "sha256": "4ac4bb6ee6b13900e56267ebb38798b0a647a7fcf406e27dfe07e2f57b2e0598",
+      "scientific_executions": 0
+    }
+  },
+  "scope": {
+    "full_science_members": 16,
+    "full_executor_members": 4,
+    "reviewed": "All science modules, fixed qualification cases, independent face reference, theory, protocol, provenance, reproduce instructions, full supervisor, checked I/O and preservation helpers. Exact member bytes checked against both actual manifests.",
+    "scientific_imports": 0,
+    "solver_calls": 0,
+    "model_calls": 0,
+    "retained_input_reads": 0,
+    "qualification_runs": 0,
+    "tools_used": "Immutable Git reads, plain JavaScript source/JSON inspection, standard metadata hashes, and unattached project review blobs only.",
+    "no_claims": [
+      "No numerical qualification has passed in this review.",
+      "No model or CE/NDU improvement is established.",
+      "No old training, model, head, QP or qualification was replayed.",
+      "Source consistency is not evidence of source provenance against a malicious host."
+    ]
+  },
+  "findings": [
+    {
+      "id": "GQP-CONSUMER-01",
+      "severity": "blocking before claiming the public proposal boundary admits only a solved direction",
+      "files": [
+        "head_qp_bridge.py:HeadDirection",
+        "head_qp_bridge.py:Geometry",
+        "head_qp_bridge.py:proposals",
+        "qp_problem.py:Solution"
+      ],
+      "evidence": "proposals checks equality of each column Problem to column_problem(geometry,j) and agreement between the aggregate direction and each Solution.direction. It does not reconstruct geometry from the original HeadRequest, recheck the returned primal/dual/KKT witness, or require an actually issued object. The public frozen dataclasses remain constructible and replaceable.",
+      "static_counterexample": {
+        "evaluated": false,
+        "setup": "Use the declared head42 fixture, with zero head parameters, four all-one visible rows and nonzero +/-1/8 gradients.",
+        "replacement": "Replace the complete aggregate 9x42 direction and every Solution.direction by exact Fraction zeros while preserving the corresponding Problems and other fields.",
+        "present_acceptance": "The current consistency checks pass; zero converts and produces unchanged parameter candidates; the candidate_collapsed branch is conditional on a nonzero exact direction, so the result reports qp_exact_zero=True.",
+        "why_invalid": "At the strictly interior origin the nonzero gradient has nonzero stationarity residual. The replaced zero direction is not the unique optimum of the original SPD problem. This is a consumer admission defect, not a defect in solve's own success verification.",
+        "geometry_variant": "Rechecking KKT alone is insufficient if a caller can replace Geometry.gradient/h/x/theta consistently with its Problems and Solutions while retaining the original request. For example a replaced zero gradient makes zero satisfy the altered problem, not the gradient words in the original HeadRequest."
+      },
+      "original_test_gap": "mixed_witness changes a Problem.g without changing the matching geometry, so it rejects a different inconsistency; it does not exercise jointly replaced aggregate/column directions or a consistently replaced Geometry.",
+      "minimal_remediation": "Before conversion, qp_exact_zero, or proposal construction, re-admit the original immutable HeadRequest and compare the entire reconstructed Geometry; bind each reconstructed column Problem and perform exact primal/dual/KKT verification for all 42 columns using their actual direction and multipliers. Count and retain the reconstruction and verification operations. Do not trust witness booleans or call public dataclasses an unforgeable owner. A normal-API issuance registry would require separately explicit limits and is not necessary for the auditable KKT route.",
+      "qualification_recommendation": "Add fixed admission coverage for a consistently zeroed aggregate plus all column directions, and for a consistently replaced Geometry and column Problems. Preserve v1 source and this nonexecuted finding, then freeze the revised complete counts before any first qualification.",
+      "cost_scope": "The advertised 1,344 future training columns count QP solves. Additional proposal-consumer reconstruction/KKT checks must be separately recorded or explicitly included in total work, without relabeling them as extra solves."
+    }
+  ],
+  "mathematical_review": {
+    "problem": "For fixed exact saved feature rows, H=X^T R X+I/64 with nonnegative row weights summing to one is SPD. The column objective is g^T d - (1/2)d^T H d under the original parameter box and |Xd|<=1/2. The zero direction is initially feasible.",
+    "exact_success_witness": "verify checks primal and dual nonnegativity, exact stationarity g-Hd-A^T lambda=0, complementarity, and objective/ascent. With SPD H this proves the unique optimum of the supplied finite column problem. From b>=0 and complementarity, g^T d=d^T H d+lambda^T b>=d^T H d, so any nonzero accepted direction is an ascent direction for the supplied gradient.",
+    "active_set": "The source starts at zero with an independent index-ordered subset of tight constraints, solves the exact saddle system for a feasible search direction, removes the smallest original-index negative-multiplier constraint at p=0, otherwise takes the smallest blocking step with deterministic index ties. A blocker with A_j p>0 cannot be in the span of the active rows for which A_W p=0; the explicit rank check enforces this.",
+    "endpoints_and_failure": "A newly tight row at a full step need not be inserted when its multiplier is zero; subsequent KKT checks still determine success. Cycles, dependent/singular systems, iteration exhaustion, bit limits and work limits raise failure, and are not relabeled as stationarity or zero direction. No general polynomial-time or machine convergence claim follows.",
+    "independent_reference": "The n<=3 reference enumerates affine active faces up to n rows and solves their stationarity using independent determinant/Cramer arithmetic, then checks feasibility and dual KKT. This is an all-face reference, not merely a vertex search. The planned 213 attempted faces follow the declared fixture dimensions.",
+    "bridge": "The 9x42 layout includes bias last, preserves the original [-1,1] weight and [-2,2] bias boxes, and uses three fixed steps 1/2,1/4,1/8. Cast underflow and an unchanged representable candidate are distinguished from exact QP zero. The actual candidate F64 words are converted back to exact rationals and checked against original boxes and saved-X trust before any future model evaluation.",
+    "scope": "H is a declared metric, not a claimed exact Hessian. The gradient must come from the complete caller CE or NDU pullback. This candidate has no model/training entry point and does not implement the future nonlinear CE-feasibility/NDU-acceptance gate. QP success alone establishes no deployment utility improvement."
+  },
+  "fixed_qualification_review": {
+    "all_counts_are_planned_not_observed": true,
+    "cases": 46,
+    "small_all_face_cases": 12,
+    "known_nine_dimensional_cases": 7,
+    "full_head_batches": 2,
+    "full_head_columns": 84,
+    "successful_column_solves": 103,
+    "independent_face_attempts": 213,
+    "conversion_cases": 1,
+    "candidate_rejection_cases": 2,
+    "invalid_cases": 16,
+    "resource_cases": 6,
+    "full_head_batch_scope": "Both full HeadRequest solve/proposal batches use four repeated visible rows. Two-row structure appears in a separate known 9D fixture; this is not a full two-row HeadRequest batch qualification.",
+    "retention": "All save_case predicates are callable and are invoked after returned case records are saved. Linear systems, search directions, proposed steps, exact KKT results and reference candidates are journaled before their assertions. The candidate still promises a retained prefix rather than unlimited complete records under a hard kill, disk exhaustion or retained-byte limit.",
+    "amendment_needed": "The original 46-case matrix does not cover GQP-CONSUMER-01. Any added fixed admission cases and their counting must be explicit in the new source/protocol/executor; no original qualification was run."
+  },
+  "resource_and_executor_review": {
+    "arithmetic": "Fraction-only input and reduced intermediate integer fields are limited to 16,384 bits. Fixed caps are 2,000,000 attempted arithmetic operations per active column, 16,000,000 per head solve and 20,000,000 in the qualification Work object; 128 iterations per solve. Tightened resource fixtures have separate Work objects and preserved counters.",
+    "attempted_vs_completed": "Work.tick increments the attempted counter before checking a cap and before doing arithmetic. A refused attempted operation may leave cap+1 in the counter; the arithmetic itself is not completed. These counters are not all CPU work: independent reference arithmetic, Python metadata, source admission, serialization and some comparisons have separate counters or wall/byte evidence.",
+    "runtime": "The actual plan is CPython 3.14.4 at /usr/bin/python3 with SHA256 52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41. Child CPU100/105 seconds, AS768MiB, FSIZE32MiB, NOFILE64, CORE0, one actual CPU affinity and four numerical thread variables equal one. Child source checks precede qualification imports; requested and getrlimit-read-back actual limits are retained and compared.",
+    "timing": "Cooperative child arithmetic checks use entry+110 seconds; the parent waits at most120 seconds after Popen, then kills its owned process group and waits for termination. The normal h plan has180 seconds,1GiB,100%CPU,nice15. Parent file I/O, OS scheduling and cleanup are not a hard real-time120-second bound.",
+    "admission": "The parent checks actual child exit0/no timeout, complete member hashes, RESULT source/commit/role/counts, PROCESS PASSED with no error/finalization error, manifest no finalization error, no FAILURE file, and actual environment/limits. --published-commit format is checked; genuine publication and h terminal state still require root's external authorization/readback.",
+    "preservation": "Write-all loops, fsync and readback protect custom byte writes. Source/executor snapshots are create-only. EXECUTION writing, complete-prefix archive creation and receipt writing have independent finalization attempts; success requires no finalization errors, full ZIP membership/CRC/hash validation and the fixed32MiB transport gate. Failed or partial files are retained; inability to preserve is itself failure.",
+    "residual_limit": "No adversarial memory/host attestation or complete loss-free storage under hard kill/disk failure is claimed. Source-only static preparation is not execution evidence."
+  },
+  "member_identity_check": [
+    {
+      "group": "science",
+      "name": "PROTOCOL.json",
+      "bytes": 4375,
+      "sha256": "1d95e5e8292555788332fc5798c967c2c7ce3f5b5f18d44e988913bb9a62c985"
+    },
+    {
+      "group": "science",
+      "name": "REPRODUCE.md",
+      "bytes": 1523,
+      "sha256": "3642f14083a52bb0260ff709ed0004957296907306f1c3b6565f9737913492f5"
+    },
+    {
+      "group": "science",
+      "name": "SOURCE_PROVENANCE.json",
+      "bytes": 982,
+      "sha256": "93311887c2ac0581551d13dd885d4ebd6f2ab25e53c07fb2dc8d21861ad4ad30"
+    },
+    {
+      "group": "science",
+      "name": "THEORY_ZH.md",
+      "bytes": 8743,
+      "sha256": "6162aa06ef0de83c00a165eb3ea66a2e8ce427ededc31cb2655b0170d94b9e28"
+    },
+    {
+      "group": "science",
+      "name": "checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "group": "science",
+      "name": "head_qp_bridge.py",
+      "bytes": 9664,
+      "sha256": "14be31ad0409b92b5e58461de1fd13fa833ecfd94104191703a0542548447686"
+    },
+    {
+      "group": "science",
+      "name": "outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "group": "science",
+      "name": "qp_active_set.py",
+      "bytes": 5288,
+      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
+    },
+    {
+      "group": "science",
+      "name": "qp_arithmetic.py",
+      "bytes": 6112,
+      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+    },
+    {
+      "group": "science",
+      "name": "qp_face_reference.py",
+      "bytes": 3307,
+      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
+    },
+    {
+      "group": "science",
+      "name": "qp_fixtures.py",
+      "bytes": 4182,
+      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
+    },
+    {
+      "group": "science",
+      "name": "qp_linear.py",
+      "bytes": 2915,
+      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
+    },
+    {
+      "group": "science",
+      "name": "qp_problem.py",
+      "bytes": 3150,
+      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
+    },
+    {
+      "group": "science",
+      "name": "qp_store.py",
+      "bytes": 2130,
+      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+    },
+    {
+      "group": "science",
+      "name": "qualify_qp.py",
+      "bytes": 9105,
+      "sha256": "0eb32fa2842863e92cea38e7b07fd955b3169c15d65b11722594b23ccde39253"
+    },
+    {
+      "group": "science",
+      "name": "run_qp.py",
+      "bytes": 4962,
+      "sha256": "6a8670df7de5991116818a98387480bb000ef6d45db12218799e64ab471a50fe"
+    },
+    {
+      "group": "execution",
+      "name": "PLAN_FIXED.json",
+      "bytes": 922,
+      "sha256": "4ac4bb6ee6b13900e56267ebb38798b0a647a7fcf406e27dfe07e2f57b2e0598"
+    },
+    {
+      "group": "execution",
+      "name": "checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "group": "execution",
+      "name": "outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "group": "execution",
+      "name": "supervise.py",
+      "bytes": 7572,
+      "sha256": "e8fb22dd06d2e1f7e527371e59506b4dd466bc44f28330cec60cd8827ca5c5ad"
+    }
+  ],
+  "review_disposition": "No other independent blocking defect was identified in the fully read original finite solver, reference, fixture, retention or supervisor scope. Preserve v1 unchanged and unexecuted; apply a minimal consumer-admission revision with explicit paid validation and fixed negative cases, then seek new whole-source review/freeze before running."
+}

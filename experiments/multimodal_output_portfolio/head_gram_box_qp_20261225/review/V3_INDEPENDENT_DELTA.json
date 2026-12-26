@@ -1,0 +1,269 @@
+{
+  "schema": "hepta.gram-qp.v3.independent-delta-review.v1",
+  "author": "repo_audit",
+  "verdict": "PASS_NARROW_SOURCE_REVIEW_WITH_NO_SCIENTIFIC_EXECUTION",
+  "timing": "After v3 static preparation; before numeric qualification. No claim that the fixed cases have passed.",
+  "source": {
+    "payload_blob": "af8f74ad9407527023bb7c38ab67ea623d046500",
+    "payload_bytes": 183797,
+    "payload_sha256": "8f27cd3202d8ca41ef770de88c568b8f89045b37314ae38aa31afdbaade8d9aa",
+    "diff_blob": "17277631c0e25e680f91f54a029a8fd19bb7945b",
+    "diff_bytes": 24329,
+    "diff_sha256": "6e5b75384e2e835454e9f65a35b37c533612d218e1355662cf02ae37388ec4fd",
+    "manifests": {
+      "science": {
+        "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c",
+        "bytes": 2278
+      },
+      "executor": {
+        "sha256": "d557e3afdc9c6dba5a19672e4d65a9764a4664b33043e40e3086ca8740ebd241",
+        "bytes": 609
+      }
+    }
+  },
+  "previous_reviews": {
+    "v1_hold_blob": "3a51f2501f7c2ddb054bab1e5debd26d60482b59",
+    "v2_consumer_repair_review_blob": "cc96a05c2ab9039079c2661d031a805cb88ba156",
+    "preserved": true,
+    "scope_correction": "The inherited builtin weight sum escaped Work accounting and intermediate bit checks in v1/v2. Runtime independently identified this after my v2 consumer-consistency review. That earlier review must not be read as covering every inherited scalar operation; its recorded text is preserved, not rewritten."
+  },
+  "actual_review": {
+    "operations": "Immutable Git fetch, UTF-8 byte/hash checks, JSON parsing, exact unified-diff application and text comparison. No Python import, compile, solver, model, qualification or remote process was run for this review.",
+    "all_26_payload_member_hashes_recorded": true,
+    "science_16_members_and_executor_4_members_verified": true,
+    "exact_v2_to_v3_patch_paths": [
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/PROTOCOL.json",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/REPRODUCE.md",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_PROVENANCE.json",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/THEORY_ZH.md",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qualify_qp.py",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/run_qp.py",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/PLAN_FIXED.json",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/supervise.py",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_MANIFEST.json",
+      "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/EXECUTOR_MANIFEST.json"
+    ],
+    "previous_22_paths": {
+      "changed": 11,
+      "unchanged": 11
+    },
+    "four_preparation_members": "Read the static receipt and bound all four bytes/hashes; did not re-execute the preparation source.",
+    "protected_consumer_functions_equal": {
+      "verify_head_direction": true,
+      "_propose_verified": true,
+      "proposals": true
+    },
+    "runtime_protocol_unchanged": true
+  },
+  "findings": [
+    {
+      "id": "V3-WEIGHT-SUM",
+      "status": "closed_within_declared_scope",
+      "detail": "admit requires an active head scope before input processing. The exact weight total is now Work.total after individual Fraction admission and nonnegative checks, before any binary64 word parse. Work.binary checks operands, charges an arithmetic attempt, computes, then checks the resulting Fraction. Thus both producer and consumer reconstruction account for the same weight sum; no counter reset/refund was introduced."
+    },
+    {
+      "id": "V3-INTERMEDIATE-BITS",
+      "status": "symbolically_consistent_not_executed",
+      "detail": "For N=16382, p=2^N-1 and q=2^N+1 are coprime odd integers. The four positive weights sum algebraically to one, and each input numerator/denominator is at most 16384 bits. The first two weights sum to 2^N/(pq); pq=2^(2N)-1 has 32764 bits. The second addition is actually performed before its result bit refusal. The fixed check correctly requires two attempts, no column, no float parse and max bits 32764."
+    },
+    {
+      "id": "V3-ZERO-HEAD-CAP",
+      "status": "consistent",
+      "detail": "The existing head_cap=0 case now refuses on the first counted addition attempt before executing arithmetic. It requires one attempt, zero columns and zero float parses. This is correctly distinguished from the post-operation intermediate-bit refusal."
+    },
+    {
+      "id": "V3-CONSUMER-REPAIR",
+      "status": "preserved",
+      "detail": "verify_head_direction, _propose_verified and proposals are byte-identical to v2. Independent HeadRequest reconstruction, complete claimed Geometry equality, all 42 canonical Problem/LDL/KKT checks and aggregate-direction equality still precede conversion or qp_exact_zero. The extra admit guard is satisfied by the unchanged consumer head scope."
+    },
+    {
+      "id": "V3-QUALIFICATION",
+      "status": "planned_counts_aligned",
+      "detail": "Five original direct illegal-head admissions now use explicit begin/end scope with finally cleanup. All previous 48 cases remain; one additional resource case makes 49. Successful column solves remain planned 103, face attempts 213, complete head rows remain [4,4]. run_qp, protocol, actual outer acceptance and plan all require 49. No training/model/input reading is added."
+    },
+    {
+      "id": "V3-RETENTION",
+      "status": "unchanged_or_strengthened",
+      "detail": "Intermediate-weight input is saved before the attempted resource call. Refusal exception, actual local counts and active-scope state are passed to save_case before its assertion. Underlying Work, Store, checked I/O and outer preservation modules are unchanged; operating-system write failures/hard kills remain bounded by the original prefix contract."
+    },
+    {
+      "id": "V3-REFERENCE-COUNTERS",
+      "status": "scope_clarified",
+      "detail": "REF_COUNTS is now explicitly limited to qp_face_reference wrapper calls; direct Fraction expressions in known_check and fixture construction are not claimed as fully counted. They remain within unchanged CPU/wall/resource limits. No broader machine-instruction-cost claim is made."
+    }
+  ],
+  "no_new_remaining_blocker_within_delta": true,
+  "limits": [
+    "This is a narrow source repair review, not new qualification results and not a proof of every possible Python failure path.",
+    "The exact KKT gate authenticates the local QP defined by the separately supplied request, not the source of a claimed neural gradient.",
+    "No whole-model CE/NDU improvement, feasible training, global nonlinear optimum or whole-F64 soundness follows.",
+    "1344 future column solves remain an unexecuted training plan; reconstruction, KKT consumer checks and rejected proposals must be separately charged."
+  ],
+  "source_members": [
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/PROTOCOL.json",
+      "bytes": 8035,
+      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/REPRODUCE.md",
+      "bytes": 3356,
+      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_MANIFEST.json",
+      "bytes": 2278,
+      "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/SOURCE_PROVENANCE.json",
+      "bytes": 3010,
+      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/THEORY_ZH.md",
+      "bytes": 12152,
+      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/EXECUTOR_MANIFEST.json",
+      "bytes": 609,
+      "sha256": "d557e3afdc9c6dba5a19672e4d65a9764a4664b33043e40e3086ca8740ebd241",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/PLAN_FIXED.json",
+      "bytes": 922,
+      "sha256": "a235b3a3461ef05fac716c559bf761de5e7fa86c4069ee83634fcbe36877987a",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/execution/supervise.py",
+      "bytes": 7572,
+      "sha256": "f80882a000b07a2938afc9c07a4784aaa7cca552f0db77da656275dd7b57803d",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/head_qp_bridge.py",
+      "bytes": 12746,
+      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_active_set.py",
+      "bytes": 5288,
+      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_arithmetic.py",
+      "bytes": 6112,
+      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_face_reference.py",
+      "bytes": 3307,
+      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_fixtures.py",
+      "bytes": 4182,
+      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_linear.py",
+      "bytes": 2915,
+      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_problem.py",
+      "bytes": 3150,
+      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qp_store.py",
+      "bytes": 2130,
+      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be",
+      "status": "unchanged"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/qualify_qp.py",
+      "bytes": 13053,
+      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/run_qp.py",
+      "bytes": 4962,
+      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f",
+      "status": "changed"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/preparation/v3/STATIC_PREPARATION_SOURCE.py",
+      "bytes": 7390,
+      "sha256": "795d903a2bc642ddd7ee4d64590931aa6af25ed9febacd49f5e57407b0f98a11",
+      "status": "added"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/preparation/v3/STATIC_PREPARATION.json",
+      "bytes": 4469,
+      "sha256": "130d08b0170a91be29d432be276a7f03dda66ea9603b1df52aac5429eb55165e",
+      "status": "added"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/preparation/v3/V1_TO_V2.patch",
+      "bytes": 28943,
+      "sha256": "f2632a0301cf7c06d8d2fadad70b3cf8ff57370ce0b8535565500fc46828e3e9",
+      "status": "added"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/head_gram_box_qp_20261225/preparation/v3/V2_TO_V3.patch",
+      "bytes": 24329,
+      "sha256": "6e5b75384e2e835454e9f65a35b37c533612d218e1355662cf02ae37388ec4fd",
+      "status": "added"
+    }
+  ],
+  "counters": {
+    "solver_calls": 0,
+    "scientific_qualification_runs": 0,
+    "models": 0,
+    "old_data_reads": 0,
+    "ROG_operations_for_this_review": 0,
+    "git_tree_commit_ref_writes": 0
+  }
+}

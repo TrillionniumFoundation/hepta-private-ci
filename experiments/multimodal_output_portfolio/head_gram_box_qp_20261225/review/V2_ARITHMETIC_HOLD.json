@@ -1,0 +1,184 @@
+{
+  "schema": "hepta-gram-qp-independent-static-review-v1",
+  "reviewer": "runtime_hia",
+  "status": "one_pre_freeze_arithmetic_admission_finding; no other blocking core-QP mathematical defect identified in read scope",
+  "sources": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "v1_packet_git_blob": "dd6c41330e5bdb9da7da0c8c4941772db91dd43f",
+    "v1_source_manifest_reported": "328b01c1dae5b0c6cbfecd73a65e96ab187a192c568a2ec9097442f3449ba4e4",
+    "v1_manifest_limitation": "Original manifest text absent from this packet; the reported digest is not independently reconstructed as an original manifest.",
+    "v2_packet_git_blob": "48e09c455f779b8159d1ec601e4907faeb5b8c8b",
+    "v2_source_manifest": "e084541209119e6c8d5517cd5633f6e93f4423f1a1609c3a030f72dc0c791c3c",
+    "v2_executor_manifest": "db732f40036adf20d529264c46fdfe8c7775536d9d130a307176b779fcba8a06",
+    "v2_all22_member_identity_checked": true,
+    "unchanged9": [
+      {
+        "name": "qp_arithmetic.py",
+        "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf",
+        "bytes": 6112
+      },
+      {
+        "name": "qp_linear.py",
+        "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd",
+        "bytes": 2915
+      },
+      {
+        "name": "qp_problem.py",
+        "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc",
+        "bytes": 3150
+      },
+      {
+        "name": "qp_active_set.py",
+        "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be",
+        "bytes": 5288
+      },
+      {
+        "name": "qp_face_reference.py",
+        "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3",
+        "bytes": 3307
+      },
+      {
+        "name": "qp_fixtures.py",
+        "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345",
+        "bytes": 4182
+      },
+      {
+        "name": "checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+        "bytes": 1306
+      },
+      {
+        "name": "outer_support.py",
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+        "bytes": 4017
+      },
+      {
+        "name": "qp_store.py",
+        "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be",
+        "bytes": 2130
+      }
+    ]
+  },
+  "coverage": {
+    "complete_v1_read": [
+      "qp_arithmetic.py",
+      "qp_problem.py",
+      "qp_linear.py",
+      "qp_active_set.py",
+      "qp_face_reference.py",
+      "qualify_qp.py",
+      "qp_fixtures.py",
+      "qp_store.py",
+      "run_qp.py",
+      "checked_io.py",
+      "outer_support.py",
+      "head_qp_bridge.py",
+      "THEORY_ZH.md",
+      "PROTOCOL.json"
+    ],
+    "complete_v2_read_in_addition_to_identical9": [
+      "qualify_qp.py",
+      "head_qp_bridge.py",
+      "THEORY_ZH.md",
+      "PROTOCOL.json",
+      "run_qp.py",
+      "execution/supervise.py",
+      "SOURCE_MANIFEST.json",
+      "execution/PLAN_FIXED.json",
+      "execution/EXECUTOR_MANIFEST.json"
+    ],
+    "v2_metadata_only_not_full_content_review": [
+      "REPRODUCE.md",
+      "SOURCE_PROVENANCE.json"
+    ],
+    "consumer_geometry_repair": "Read v2 call boundary and re-verification to understand costs; the author's separate consumer-binding review remains independent. No edits made.",
+    "actual_imports_or_solves": 0,
+    "ROG_connections": 0,
+    "cloud_requests": 0,
+    "scientific_execution": 0,
+    "git_ref_changes": 0,
+    "performed_metadata": "Fetched immutable Git packets, parsed JSON, UTF-8/SHA256 checks and literal old/new member comparison only."
+  },
+  "mathematical_checks": [
+    {
+      "id": "M1",
+      "claim": "Strict convexity and general existence",
+      "evidence": "For head H=X^T R X+I/64 with R>=0, H is SPD even when X is rank deficient. Generic admitted H is explicitly symmetric and passes exact LDL. Origin feasibility b>=0 gives a nonempty closed polyhedron; even when generic m=0 and no box exists, SPD makes the maximized concave quadratic coercive, hence a unique maximizer."
+    },
+    {
+      "id": "M2",
+      "claim": "Exact KKT certificate",
+      "evidence": "The solver verifies Ad<=b, lambda>=0, g-Hd-A^T lambda=0, complementarity, and an exact objective. For feasible e, q(e)-q(d)=lambda^T A(e-d)-0.5(e-d)^T H(e-d)<=0. With b>=0, g^T d=d^T H d+lambda^T b>=d^T H d. The 1/64 lower bound specifically uses the head Gram construction, not arbitrary SPD Problems."
+    },
+    {
+      "id": "M3",
+      "claim": "KKT search system nonsingular",
+      "evidence": "For independent active rows, [H A_W^T;A_W 0](p,lambda)=0 implies p^T H p=0, then p=0 and A_W^T lambda=0 implies lambda=0. The exact Gauss-Jordan implementation and LDL algebra match these equations; no numerical pivot tolerance or hidden regularizer is used."
+    },
+    {
+      "id": "M4",
+      "claim": "Feasible active-set transitions",
+      "evidence": "d=0 is feasible. A_W p=0 preserves active equalities; min(1, slack/rate) over inactive positive rates preserves all inequalities. Positive-rate blocking rows cannot lie in the current row span. Negative multipliers are removed without moving d. Exact alpha=0 degeneracy is allowed; repeated (d,W) or 128 iterations is failure, not a zero optimum or infeasibility proof."
+    },
+    {
+      "id": "M5",
+      "claim": "Independent face reference",
+      "evidence": "The oracle enumerates all faces with up to n active constraints, including the interior. Polyhedral normal-cone optimality and conic support reduction give an independent active-normal representation of size <=n; SPD then gives a nonsingular KKT system. Bareiss-style determinant with row swaps and Cramer uses a different linear algebra path. Accepted primal/dual feasible stationary faces must share unique direction/objective."
+    },
+    {
+      "id": "M6",
+      "claim": "Fixture and counter cardinalities",
+      "evidence": "The planned face count is 3+3+3+11+16+16+11+11+22+11+42+64=213. Planned solves are 12+7+2*42=103. V1 has 46 cases; v2 retains them plus 2 consumer refusals, yielding 48. The two full head fixtures both use four visible rows; static two-row coverage exists only at lower-level known-nine fixtures. The 378 underflow conversions are not 42 new solves. These are source-plan deductions, not executed counts."
+    },
+    {
+      "id": "M7",
+      "claim": "Bounded arithmetic and failure path",
+      "evidence": "Core add/sub/mul/div count an attempt before execution; cap+1 is a refused attempt. Operand and reduced-result bit checks are explicit. Limits/cycles/singular systems propagate failure, with no automatic retry or false KKT success. Intermediate internal integer/GCD work is not claimed to be one counted CPU instruction."
+    },
+    {
+      "id": "M8",
+      "claim": "Success needs whole outer outcome",
+      "evidence": "v2 supervisor checks child exit, timeout, source/manifest identity, exact limits, RESULT and PROCESS statuses, absence of FAILURE, finalization errors, preserved archive membership/SHA/CRC and transport cap. A child numerical return alone cannot become overall success."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "pre-freeze contract correction",
+      "file": "head_qp_bridge.py",
+      "scope": "Both v1 and v2 admit(request,work), outside the corrected consumer binding logic",
+      "exact_source": "sum(request.weights,Q())!=1",
+      "defect": "Builtin Fraction summation bypasses Work.total, attempted add counts, cooperative checks at those adds, and intermediate reduced-rational bit checks. This is head admission work, not fixture construction.",
+      "proof_without_execution": "Let k=16382, p=2^k, q=2^k-1. Supply four nonnegative weights 1/(2p), 1/(2q), (p-1)/(2p), (q-1)/(2q). Every reduced input numerator/denominator is <=16384 bits and the sum is 1. After the first two entries, the reduced denominator is 2pq, with 32765 bits: p+q=2p-1 is coprime to 2pq. This oversized intermediate is computed without Work.checked. With arithmetic cap 0, these additions likewise occur before the first counted Gram operation is refused.",
+      "qualification_scope": "The fixed weights 1/4 do not exercise the large-bit witness, but still perform uncounted admission adds. Later Gram bias construction can detect a bit excess; that does not retroactively count or prevent the earlier unguarded work.",
+      "minimal_correction": "Author-owned new revision: replace this sum with work.total(request.weights), preserve old source, update manifests and precise accounting. No solver or QP mathematics change required.",
+      "author_notified": true,
+      "reviewer_modified_source": false
+    },
+    {
+      "id": "F2",
+      "severity": "scope clarification",
+      "file": "qualify_qp.py / qp_face_reference.py",
+      "defect": "independent_reference_counts.arithmetic_attempts counts calls to the face module wrappers, not all independent-reference Fraction operations.",
+      "concrete_examples": [
+        "known_check directly uses b-dot, g[i]-hd[i]-total(...), lam[j]*a[j][i], and x*y complementarity outside those wrappers.",
+        "The independent rank1 expected head solution also uses direct Fraction arithmetic."
+      ],
+      "implication": "Do not call this field total reference arithmetic or all paid exact work. The reference/fixture wall remains covered by OS/outer budgets, and solver Work counters remain separate. Explicitly name the wrapper-count scope or meter all intended reference operations in a separately frozen change.",
+      "blocks_core_KKT_proof": false
+    }
+  ],
+  "precise_runtime_limits": [
+    "The independent face/reference code does not use the Work cooperative deadline or bit cap. In this frozen qualification it is bounded by n<=3,m<=8 and explicit fixtures, with separate wrapper counts and child/outer OS bounds. It is not a general admitted reference engine for arbitrary 16k-bit instances.",
+    "Work.deadline is a trusted runner-produced finite monotonic timestamp in this protocol. The Work constructor itself does not reject NaN/infinity supplied by arbitrary callers; that wider public-input contract is not qualified here.",
+    "The 64MiB retained prefix and 32MiB file/transport limits may cause a real preserved failure; complete returned-value retention is conditional on successful writes/cap admission. No finite cap can imply all subsequent attempted outputs were saved after exhaustion.",
+    "No timing, bit-growth, successful runtime, or archive-fit claim has been established by this source-only review."
+  ],
+  "boundary_to_original_goal": [
+    "Finite exact QP optimum is not original nonlinear CE/NDU global optimality.",
+    "A declared gradient is not authenticated as an actual model reverse pass.",
+    "Canonical saved binary64 words define exact dyadic input; they are not a whole-graph NumPy/IEEE error enclosure.",
+    "Positive ascent does not guarantee one of three fixed finite proposals passes the absolute CE gate.",
+    "1344 future training column solves remain a plan requiring separate source/authorization; no execution has occurred in this review."
+  ]
+}
