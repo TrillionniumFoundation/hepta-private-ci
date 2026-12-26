@@ -58,6 +58,8 @@ mod audit;
 #[cfg(target_os = "windows")]
 mod cap;
 #[cfg(target_os = "windows")]
+mod credential_store;
+#[cfg(target_os = "windows")]
 mod deny_read_acl;
 #[cfg(target_os = "windows")]
 mod deny_read_state;
@@ -190,6 +192,22 @@ pub use cap::workspace_write_root_overlaps_path;
 pub use conpty::ConptyInstance;
 #[cfg(target_os = "windows")]
 pub use conpty::spawn_conpty_process_as_user;
+#[cfg(target_os = "windows")]
+pub use credential_store::ProtectedCredentialFile;
+#[cfg(target_os = "windows")]
+pub use credential_store::ProtectedCredentialState;
+#[cfg(target_os = "windows")]
+pub use credential_store::SANDBOX_USERS_GROUP;
+#[cfg(target_os = "windows")]
+pub use credential_store::local_private_sandbox_account_sid;
+#[cfg(target_os = "windows")]
+pub use credential_store::local_private_sandbox_group_sid;
+#[cfg(target_os = "windows")]
+pub use credential_store::prepare_protected_sandbox_credentials;
+#[cfg(target_os = "windows")]
+pub use credential_store::require_private_accounts_absent;
+#[cfg(target_os = "windows")]
+pub use credential_store::verify_protected_sandbox_credentials;
 #[cfg(target_os = "windows")]
 pub use deny_read_acl::apply_deny_read_acls;
 #[cfg(target_os = "windows")]

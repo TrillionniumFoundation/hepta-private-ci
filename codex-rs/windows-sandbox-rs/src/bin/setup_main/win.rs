@@ -21,15 +21,16 @@ use codex_windows_sandbox::ensure_allow_write_aces;
 use codex_windows_sandbox::extract_setup_failure;
 use codex_windows_sandbox::hide_newly_created_users;
 use codex_windows_sandbox::install_wfp_filters;
+use codex_windows_sandbox::local_private_sandbox_account_sid;
 use codex_windows_sandbox::log_note;
 use codex_windows_sandbox::log_writer;
 use codex_windows_sandbox::path_write_aces_need_refresh;
 use codex_windows_sandbox::sandbox_bin_dir;
 use codex_windows_sandbox::sandbox_dir;
-use codex_windows_sandbox::sandbox_secrets_dir;
 use codex_windows_sandbox::string_from_sid_bytes;
 use codex_windows_sandbox::sync_persistent_deny_read_acls;
 use codex_windows_sandbox::to_wide;
+use codex_windows_sandbox::verify_protected_sandbox_credentials;
 use codex_windows_sandbox::workspace_write_cap_sid_for_root;
 use codex_windows_sandbox::workspace_write_root_overlaps_path;
 use codex_windows_sandbox::write_setup_error_report;
@@ -73,6 +74,7 @@ mod sandbox_users;
 mod setup_completion;
 mod setup_runtime_bin;
 use no_reparse_dir::open_or_create_no_reparse;
+use sandbox_users::ProvisioningOutcome;
 use sandbox_users::commit_setup_marker;
 use sandbox_users::prepare_setup_marker;
 use sandbox_users::provision_sandbox_users;
@@ -438,26 +440,30 @@ fn provision_and_hide_sandbox_users(
     log: &mut dyn Write,
     sbx_dir: &Path,
 ) -> Result<()> {
-    let provision_result = provision_sandbox_users(
+    let outcome = provision_sandbox_users(
         &payload.codex_home,
+        &payload.real_user,
         &payload.offline_username,
         &payload.online_username,
         log,
-    );
-    if let Err(err) = provision_result {
-        if extract_setup_failure(&err).is_some() {
-            return Err(err);
+    )
+    .map_err(|error| {
+        if extract_setup_failure(&error).is_some() {
+            error
+        } else {
+            anyhow::Error::new(SetupFailure::new(
+                SetupErrorCode::HelperUserProvisionFailed,
+                format!("provision sandbox users failed: {error:#}"),
+            ))
         }
-        return Err(anyhow::Error::new(SetupFailure::new(
-            SetupErrorCode::HelperUserProvisionFailed,
-            format!("provision sandbox users failed: {err}"),
-        )));
+    })?;
+    if outcome == ProvisioningOutcome::Created {
+        let users = vec![
+            payload.offline_username.clone(),
+            payload.online_username.clone(),
+        ];
+        hide_newly_created_users(&users, sbx_dir);
     }
-    let users = vec![
-        payload.offline_username.clone(),
-        payload.online_username.clone(),
-    ];
-    hide_newly_created_users(&users, sbx_dir);
     Ok(())
 }
 
@@ -521,24 +527,11 @@ fn lock_persistent_sandbox_dirs(payload: &Payload, sandbox_group_sid: &[u8]) -> 
             ),
         ))
     })?;
-    lock_sandbox_dir(
-        &sandbox_secrets_dir(&payload.codex_home),
-        &payload.real_user,
-        sandbox_group_sid,
-        DENY_ACCESS,
-        FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE | DELETE,
-        FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE,
-        payload.mode,
-    )
-    .map_err(|err| {
-        anyhow::Error::new(SetupFailure::new(
-            SetupErrorCode::HelperSandboxLockFailed,
-            format!(
-                "lock sandbox secrets dir {} failed: {err}",
-                sandbox_secrets_dir(&payload.codex_home).display()
-            ),
-        ))
-    })?;
+    // Credentials were protected before their first byte was written. Do not
+    // replace their DACL after provisioning, reopen them for writing, or delete
+    // legacy evidence. Recheck the retained native objects and both real users.
+    verify_protected_sandbox_credentials(&payload.codex_home, &payload.real_user)
+        .context("verify already-protected immutable sandbox credentials")?;
     Ok(())
 }
 
@@ -565,7 +558,7 @@ fn lock_sandbox_bin_dir(payload: &Payload, sandbox_group_sid: &[u8]) -> Result<(
 
 fn run_provision_only(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Result<()> {
     provision_and_hide_sandbox_users(payload, log, sbx_dir)?;
-    let offline_sid = resolve_sid(&payload.offline_username).map_err(|err| {
+    let offline_sid = local_private_sandbox_account_sid(&payload.offline_username).map_err(|err| {
         anyhow::Error::new(SetupFailure::new(
             SetupErrorCode::HelperSidResolveFailed,
             format!(
@@ -601,7 +594,7 @@ fn run_setup_acl_work(
     if !refresh_only {
         provision_and_hide_sandbox_users(payload, log, sbx_dir)?;
     }
-    let offline_sid = resolve_sid(&payload.offline_username).map_err(|err| {
+    let offline_sid = local_private_sandbox_account_sid(&payload.offline_username).map_err(|err| {
         anyhow::Error::new(SetupFailure::new(
             SetupErrorCode::HelperSidResolveFailed,
             format!(

@@ -1,3 +1,4 @@
+use crate::credential_store;
 use crate::dpapi;
 use crate::logging::debug_log;
 use crate::resolved_permissions::ResolvedWindowsSandboxPermissions;
@@ -88,19 +89,10 @@ fn load_marker(codex_home: &Path) -> Result<Option<SetupMarker>> {
 }
 
 fn load_users(codex_home: &Path) -> Result<Option<SandboxUsersFile>> {
-    let Some(bytes) = read_state_record(&sandbox_users_path(codex_home))? else {
-        return Ok(None);
-    };
-    match serde_json::from_slice(&bytes) {
-        Ok(users) => Ok(Some(users)),
-        Err(error) => {
-            debug_log(
-                &format!("sandbox users parse failed: {error}"),
-                Some(codex_home),
-            );
-            Ok(None)
-        }
-    }
+    // Only genuine absence is None. Inaccessible, redirected, unprotected,
+    // malformed or incompatible credentials cannot trigger fresh provisioning.
+    credential_store::read_protected_users(codex_home)
+        .context("validate retained sandbox credential file without changing it")
 }
 
 // Retained solely for the original diagnostic deletion controls. Production v6
@@ -136,19 +128,12 @@ fn select_identity(
         Some(m) if m.version_matches() => m,
         _ => return Ok(None),
     };
-    let users = match load_users(codex_home)? {
-        Some(u) if u.version_matches() => u,
-        _ => return Ok(None),
+    let Some((username, password)) =
+        credential_store::verified_identity(codex_home, network_identity)?
+    else {
+        return Ok(None);
     };
-    let chosen = match network_identity {
-        SandboxNetworkIdentity::Offline => users.offline,
-        SandboxNetworkIdentity::Online => users.online,
-    };
-    let password = decode_password(&chosen)?;
-    Ok(Some(SandboxIdentity {
-        username: chosen.username,
-        password,
-    }))
+    Ok(Some(SandboxIdentity { username, password }))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -167,6 +152,8 @@ pub fn require_logon_sandbox_creds(
 ) -> Result<SandboxCreds> {
     // Re-read readiness after any other setup operation has completed.
     let _setup_guard = acquire_named_mutex(SETUP_MUTEX_NAME)?;
+    // Validate retained storage before missing readiness can trigger provisioning.
+    let _existing_users = load_users(codex_home)?;
     let sandbox_dir = crate::setup::sandbox_dir(codex_home);
     let needed_read = read_roots_override
         .map(<[PathBuf]>::to_vec)
@@ -283,43 +270,59 @@ fn desired_offline_proxy_settings(
     }
 }
 
+fn revalidate_retained_identity(
+    network_identity: SandboxNetworkIdentity,
+    codex_home: &Path,
+) -> Result<SandboxCreds> {
+    let _existing_users = load_users(codex_home)?;
+    let identity = select_identity(network_identity, codex_home)?
+        .context("sandbox login revalidation requires an existing ready marker and protected credentials; no reset or provisioning was attempted")?;
+    Ok(SandboxCreds {
+        username: identity.username,
+        password: identity.password,
+    })
+}
+
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn refresh_logon_sandbox_creds(
     permissions: &ResolvedWindowsSandboxPermissions,
-    command_cwd: &Path,
+    _command_cwd: &Path,
     env_map: &HashMap<String, String>,
     codex_home: &Path,
-    read_roots_override: Option<&[PathBuf]>,
-    read_roots_include_platform_defaults: bool,
-    write_roots_override: Option<&[PathBuf]>,
-    deny_read_paths_override: &[PathBuf],
-    deny_write_paths_override: &[PathBuf],
+    _read_roots_override: Option<&[PathBuf]>,
+    _read_roots_include_platform_defaults: bool,
+    _write_roots_override: Option<&[PathBuf]>,
+    _deny_read_paths_override: &[PathBuf],
+    _deny_write_paths_override: &[PathBuf],
     proxy_enforced: bool,
     proxy_settings_mode: crate::WindowsSandboxProxySettingsMode,
 ) -> Result<SandboxCreds> {
     let _setup_guard = acquire_named_mutex(SETUP_MUTEX_NAME)?;
-    let _request = (
-        permissions,
-        command_cwd,
-        env_map,
-        codex_home,
-        read_roots_override,
-        read_roots_include_platform_defaults,
-        write_roots_override,
-        deny_read_paths_override,
-        deny_write_paths_override,
-        proxy_enforced,
+    let network_identity = SandboxNetworkIdentity::from_permissions(permissions, proxy_enforced);
+    let marker = load_marker(codex_home)?
+        .filter(|marker| marker.version_matches())
+        .context(
+            "sandbox login revalidation has no current readiness marker; no reset attempted",
+        )?;
+    let desired = desired_offline_proxy_settings(
+        Some(&marker),
         proxy_settings_mode,
+        env_map,
+        network_identity,
     );
-    anyhow::bail!(
-        "sandbox login failed; preserving versioned credentials and marker; automatic history reset is unsupported"
-    )
+    if let Some(reason) = marker.request_mismatch_reason(network_identity, &desired) {
+        anyhow::bail!("sandbox login revalidation cannot change shared network setup: {reason}");
+    }
+    // The existing one retry may reauthenticate the same fixed local identities.
+    // It cannot delete ciphertext, rotate passwords or invoke a setup helper.
+    revalidate_retained_identity(network_identity, codex_home)
 }
 
 #[cfg(test)]
 mod tests {
     use super::desired_offline_proxy_settings;
     use super::remove_sandbox_users_file;
+    use super::revalidate_retained_identity;
     use crate::WindowsSandboxProxySettingsMode;
     use crate::setup::SandboxNetworkIdentity;
     use crate::setup::SetupMarker;
@@ -328,6 +331,48 @@ mod tests {
     use std::collections::HashMap;
     use std::fs;
     use tempfile::TempDir;
+
+    #[test]
+    fn failed_login_revalidation_preserves_existing_credential_bytes() {
+        let codex_home = TempDir::new().expect("tempdir");
+        let users_path = sandbox_users_path(codex_home.path());
+        fs::create_dir_all(users_path.parent().expect("sandbox secrets dir"))
+            .expect("create sandbox secrets dir");
+        let original = b"invalid-existing-credential-evidence";
+        fs::write(&users_path, original).expect("write original failure evidence");
+
+        let result =
+            revalidate_retained_identity(SandboxNetworkIdentity::Offline, codex_home.path());
+        assert!(
+            result.is_err(),
+            "invalid existing credentials must remain a failure"
+        );
+        assert_eq!(
+            fs::read(&users_path).expect("read preserved original"),
+            original
+        );
+    }
+
+    #[test]
+    fn failed_login_revalidation_does_not_create_missing_credentials() {
+        let codex_home = TempDir::new().expect("tempdir");
+        let users_path = sandbox_users_path(codex_home.path());
+        let parent = users_path.parent().expect("sandbox secrets dir");
+        assert!(!parent.try_exists().expect("read initial directory absence"));
+
+        let result =
+            revalidate_retained_identity(SandboxNetworkIdentity::Offline, codex_home.path());
+        assert!(
+            result.is_err(),
+            "missing credentials must not cause automatic rebuilding"
+        );
+        assert!(!users_path.try_exists().expect("read original file absence"));
+        assert!(
+            !parent
+                .try_exists()
+                .expect("read original directory absence")
+        );
+    }
 
     #[test]
     fn remove_sandbox_users_file_deletes_existing_file() {
