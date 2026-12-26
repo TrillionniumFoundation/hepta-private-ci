@@ -37,7 +37,22 @@ OPENBLAS_NUM_THREADS=1 python verify_sparks.py takehi-logs/exp8_math
 
 [Sparks 作者的最终报告](https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math/runs/p50c/work_notes/final_report.md)给出了单位向量 $u$、列集合 $S$ 对应的操作 $W'_{:,S}=W_{:,S}-\alpha u(u^\top W_{:,S})$。程序用作者的列集合及合成矩阵和方向验证 $\alpha=0,1,6$ 的局部输出差。原作者未保留完整工作激活，不能凭编辑后数值反推唯一的方向或重建完整搜索过程。
 
-另可将 [Qwen 原始版本](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) 的单文件 `model.safetensors` 传给 `--base`。该选项只读这两个 BF16 张量，先核对底模哈希，在内存副本执行稀疏写入，验证编辑后哈希，最后恢复并逐位比对。仓内的 `sparks_audit.json` 未使用此选项。读入、应用、异常和恢复逻辑另经微型合成文件测试。
+### 真实底模的字节级重放
+
+后续核验见 [tensor_replay.json](tensor_replay.json)，原 [sparks_audit.json](sparks_audit.json) 保留首次仅检查补丁的记录。[tensor_replay.py](tensor_replay.py) 重新下载并验证上述 47 个官方文件，按字节范围读取 [Qwen 完整固定版本](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) 唯一的 model.safetensors-00001-of-00001.safetensors 分片。校验响应原始范围、完整文件声明长度和头部元数据，仅取两个各 7,340,032 字节的 BF16 张量。每个张量的原始 SHA-256、官方稀疏写入后 SHA-256 均与作者清单一致。130,188 处原字与替换字逐项不同。两个完整张量都在内存撤销后逐位等于底模。没有验证其余张量或生成输出。
+
+令 W 为底模中被选的 64 列，D 为官方补丁生效后的差值，在双精度下求 D 的主左奇异向量 v。按最小二乘拟合 D ≈ −αvvᵀW。估计值为 −⟨D,vvᵀW⟩/‖vvᵀW‖²。以同一补丁拟合并描述其结构，不能作为对选列或激活方向发现过程的独立验证。
+
+| 层 | 第一奇异值的平方占比 | 估计 α | 固定 α=6 的相对残差 | 主方向输出系数范数比 | 主方向系数余弦 |
+|---|---:|---:|---:|---:|---:|
+| 15 | 99.99945% | 6.00032 | 0.2348% | 5.00032 | −0.99999996 |
+| 19 | 99.99914% | 6.00017 | 0.2944% | 5.00017 | −0.99999997 |
+
+两层的实际变化都接近一个秩一矩阵。即便只改很少的列，也可以把某方向的系数反号并放大到约 5 倍。这个重放验证了补丁与算式的关系，未检验它对其他模型或新输入的泛化。脚本默认使用临时目录，退出后自动移除下载内容。若已有固定分片和日志，可以将完整分片路径传给 verify_sparks.py 的 --base 参数。
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -B tensor_replay.py
+```
 
 ## 二、WSP4VLA 的受保护线性更新
 
