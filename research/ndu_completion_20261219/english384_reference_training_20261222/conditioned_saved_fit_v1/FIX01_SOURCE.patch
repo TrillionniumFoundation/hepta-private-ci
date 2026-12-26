@@ -1,0 +1,114 @@
+--- a/refit_saved_critic.py
++++ b/refit_saved_critic.py
+@@ -32,7 +32,7 @@
+                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
+ 
+ 
+-def run_saved_fit(np, original_pins, read_original, persist, tick, state, *, final_tick):
++def run_saved_fit(np, original_pins, read_original, persist, tick, state, *, final_tick, current_admission):
+     """One actual critic fit, same source table and original typed export."""
+     need(type(state) is dict and not state, "fresh fixed saved-refit state")
+     state.update(schema="hepta.english384.saved-conditioned-critic.v1", complete=False,
+@@ -42,6 +42,16 @@
+         teacher_rebuilds=0, calibration_rows_read=0, test_rows_read=0,
+         original_native_or_Cell_executed=False, production_adopted=False)
+     try:
++        need(type(current_admission) is dict and set(current_admission) ==
++             {"source_freeze", "runtime_epoch_before"}, "two explicit current execution pins")
++        for name, binding in current_admission.items():
++            need(type(binding) is dict and set(binding) == {"bytes", "sha256"}
++                 and type(binding["bytes"]) is int and 0 < binding["bytes"] <= 2 << 20
++                 and type(binding["sha256"]) is str and len(binding["sha256"]) == 64
++                 and binding["sha256"] != "0" * 64
++                 and all(c in "0123456789abcdef" for c in binding["sha256"]),
++                 "admitted current source/runtime pin:" + name)
++        state["current_admission"] = dict(current_admission)
+         need(type(original_pins) is dict and set(original_pins) == set(NAMES),
+              "all268 exact source pins; no undeclared original member")
+         for name, binding in original_pins.items():
+@@ -56,6 +66,13 @@
+         state["first_error"] = {"type": type(exc).__name__, "message": str(exc)[:2000]}
+         raise
+     primary = None
++    def original_receipt(name):
++        return dict(original_pins[name], name=name)
++    def save(name, value):
++        raw = value if type(value) is bytes else canonical(value) + b"\n"
++        receipt = persist(name, value)
++        need(receipt == dict(pin(raw), name=name), "exact original-shaped output receipt:" + name)
++        return receipt
+     def read(name, after=False):
+         (final_tick if after else tick)()
+         need(name in original_pins, "fixed original read name")
+@@ -83,14 +100,14 @@
+             data = decode(raw)
+             row, side, level = i // 4, (i % 4) // 2, i % 2
+             need(item == {"episode_id": ids[row], "side": side, "level": level,
+-                          "packet_pin": original_pins[name]}, "exact original fit packet order")
++                          "packet_pin": original_receipt(name)}, "exact original fit packet order")
+             feature = data["feature_q24"]
+             need(data["schema"] == "hepta.minilm-text.packet.v1"
+                  and type(feature) is list and len(feature) == 384
+                  and all(type(q) is int and abs(q) <= Q24 for q in feature),
+                  "full384 saved original Q24 feature")
+             cache[ids[row]][side][level] = {"feature_q24": feature,
+-                                           "packet_pin": original_pins[name]}
++                                           "packet_pin": original_receipt(name)}
+         teacher = records["FIT_TEACHER_LEARNED_P.json"]
+         prior_teacher = records["FIT_TEACHER_P0.json"]
+         states = records["FIT_P_STATES.json"]
+@@ -119,28 +136,33 @@
+         bundle = records["TRAINED_BUNDLE.json"]
+         need(bundle["schema"] == "hepta.english-pair.reference-learned-bundle.v1"
+              and bundle["immutable_during_calibration_and_test"] is True
+-             and bundle["teacher_P0"] == original_pins["FIT_TEACHER_P0.json"]
+-             and bundle["teacher_learned_P"] == original_pins["FIT_TEACHER_LEARNED_P.json"],
++             and bundle["teacher_P0"] == original_receipt("FIT_TEACHER_P0.json")
++             and bundle["teacher_learned_P"] == original_receipt("FIT_TEACHER_LEARNED_P.json"),
+              "original trained-bundle provenance")
+         for name in ("PREFERENCE_Q32.json", "TASK_HEAD_left.json", "TASK_HEAD_right.json",
+                      "TRAIN_CRITIC.json", "CRITIC_Q24.json"):
+-            need(bundle["artifacts"][name] == original_pins[name], "original artifact join:" + name)
++            need(bundle["artifacts"][name] == original_receipt(name), "original artifact join:" + name)
+         need(records["TRAIN_CRITIC.json"]["complete"] is True
+              and records["TRAIN_CRITIC.json"]["completed_updates"] == 200,
+              "old negative fit retained as completed original evidence")
+         need(bundle["provenance"]["dataset_manifest_sha256"] == original_pins["DATA_MANIFEST.json"]["sha256"],
+              "unchanged original dataset manifest")
+-        bindings = {"provenance": dict(bundle["provenance"]), "head_identity": dict(bundle["identity"])}
+-        state["original_task_heads"] = {name: original_pins[name] for name in (
++        need(current_admission["source_freeze"]["sha256"] != bundle["provenance"]["training_source_sha256"],
++             "new fitting source is not the old training-source identity")
++        provenance = dict(bundle["provenance"])
++        provenance.update(training_source_sha256=current_admission["source_freeze"]["sha256"],
++                          numeric_epoch_sha256=current_admission["runtime_epoch_before"]["sha256"])
++        bindings = {"provenance": provenance, "head_identity": dict(bundle["identity"])}
++        state["original_task_heads"] = {name: original_receipt(name) for name in (
+                                       "TASK_HEAD_left.json", "TASK_HEAD_right.json")}
+-        state["original_preference"] = original_pins["PREFERENCE_Q32.json"]
+-        state["old_negative_fit"] = {name: original_pins[name] for name in (
++        state["original_preference"] = original_receipt("PREFERENCE_Q32.json")
++        state["old_negative_fit"] = {name: original_receipt(name) for name in (
+                                     "TRAIN_CRITIC.json", "CRITIC_Q24.json")}
+-        state["trained_artifacts"]["PREFERENCE_Q32.json"] = original_pins["PREFERENCE_Q32.json"]
+-        state["teacher_learned_P_pin"] = original_pins["FIT_TEACHER_LEARNED_P.json"]
++        state["trained_artifacts"]["PREFERENCE_Q32.json"] = original_receipt("PREFERENCE_Q32.json")
++        state["teacher_learned_P_pin"] = original_receipt("FIT_TEACHER_LEARNED_P.json")
+         state["target_rounding"] = teacher_rounding_certificate(targets)
+         state["critic_fit_attempts"] = 1
+-        model = critic_fit(np, rows, cache, teacher, states, bindings, persist, state, tick,
++        model = critic_fit(np, rows, cache, teacher, states, bindings, save, state, tick,
+                            fit_kernel=fit_matrix)
+         state["critic_fit_returns"] = 1
+         trace = state["fits"]["critic"]
+@@ -149,8 +171,8 @@
+         weights = [list(row) for row in zip(*columns)]
+         bias = [struct.unpack("<d", bytes.fromhex(w))[0] for w in trace["bias_f64_le"]]
+         certificate = quantization_certificate(weights, bias, model)
+-        state["quantization_certificate"] = persist("CRITIC_QUANTIZATION_CERTIFICATE.json", certificate)
+-        state["target_rounding_certificate"] = persist("TEACHER_F64_ROUNDING.json", state["target_rounding"])
++        state["quantization_certificate"] = save("CRITIC_QUANTIZATION_CERTIFICATE.json", certificate)
++        state["target_rounding_certificate"] = save("TEACHER_F64_ROUNDING.json", state["target_rounding"])
+         state["original_encoder_calls_replayed"] = False
+         state["conditional_source_admission_complete"] = True
+     except BaseException as exc:

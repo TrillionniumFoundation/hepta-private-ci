@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.english384.conditioned-critic-fix01.v1",
+  "parent_index": "f7257f9242f38b19335d6cf5c5530991b441cc59",
+  "parent_unexecuted": true,
+  "findings": [
+    {
+      "id": "F1",
+      "source": "Original minilm_start.py put returns dict(pin,name=name); actual CRITIC_Q24 training_result/teacher/preference have all3fields.",
+      "effect": "v1 saved adapter wrongly compared nested3field original receipts to bare2field pins and would reject normal source.",
+      "fix": "Keep input pins2fields, compare nested original receipts to exact same-name3field object, preserve named original provenance, verify all new persist replies same shape and canonical/raw full bytes."
+    },
+    {
+      "id": "F2",
+      "source": "Original TRAINED_BUNDLE provenance contains original training_source_sha256 and original numeric_epoch_sha256.",
+      "effect": "A new fit must not present those old epochs as its own fitting source/runtime.",
+      "fix": "Require current_admission.source_freeze/runtime_epoch_before full pins from the admitted caller; change only NEW critic provenance source/epoch fields. Dataset/objective/normalization and original task/P pins remain original."
+    }
+  ],
+  "manifest_correction": {
+    "initial_pointer_kind": "c245b5465242fccd7151642a743280fd7be4c3b5 is normal commit, not blob",
+    "actual_blob": "b87d19e662c59953ab24912671b9f0dc41b10876",
+    "bytes": 232415,
+    "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42",
+    "all_members": 1979,
+    "selected_members": 268,
+    "selected_bytes": 3372731,
+    "incomplete": [],
+    "unobserved": [],
+    "all_selected_present": true,
+    "all_selected_pins_from_full_MF": true
+  },
+  "unchanged": [
+    "fit_matrix358lines",
+    "exact projectors/objective",
+    "coefficient/teacher/selector certificates",
+    "12cases60checks",
+    "parent reference2hunks",
+    "proof",
+    "original task/P/encoder/science/normalization/budgets"
+  ],
+  "scope": {
+    "source_only": true,
+    "compilation": 0,
+    "candidate_execution": 0,
+    "normal_refs": 0,
+    "host": 0,
+    "model_forward": 0
+  },
+  "remaining": "Actual source/Epoch caller and root-reviewed original H/retention binding remain explicit prerequisites. Outer is being prepared; no new H authorization here."
+}

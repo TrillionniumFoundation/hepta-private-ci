@@ -46,3 +46,50 @@
     "C08_03_bias_inside",
     "C08_04_bias_negative_zero",
     "C08_05_interior_unchanged",
+    "C09_01_mask_counts",
+    "C09_02_bias_in_L0",
+    "C09_03_column_L1",
+    "C09_04_binary_steps",
+    "C09_05_safe_steps",
+    "C10_01_initial",
+    "C10_02_bias_unpenalized",
+    "C10_03_increase_rejected",
+    "C10_04_ridge_correct",
+    "C10_05_descent_and_work",
+    "C11_01_root_energy",
+    "C11_02_once_energy",
+    "C11_03_cross",
+    "C11_04_exact_rayleigh",
+    "C11_05_original_eta_unstable_direction",
+    "C12_01_tie_abstain_is_not_argmax",
+    "C12_02_alpha_cannot_be_omitted",
+    "C12_03_unit_consistent_bound",
+    "C12_04_unique_gap",
+    "C12_05_invalid_selected_mask_rejected"
+  ],
+  "expected_rejections": [
+    {
+      "check": "C12_05_invalid_selected_mask_rejected",
+      "type": "ValueError",
+      "count": 1
+    }
+  ],
+  "normal_expectations": {
+    "passed": true,
+    "completed_cases": 12,
+    "checks_all_true": 60,
+    "model_calls": 0,
+    "fits": 0
+  },
+  "limits": {
+    "proposed_H_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "output_bytes": 1048576,
+    "network": 0,
+    "subprocesses": 0
+  },
+  "scope": "New bounded projector/objective/conditioning/selector operator checks only. No full fit, candidate executed, old13, encoder, calibration or test."
+}

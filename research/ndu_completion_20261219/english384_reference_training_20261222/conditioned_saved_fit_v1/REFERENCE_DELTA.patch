@@ -1,0 +1,21 @@
+--- a/english_pair_reference.py
++++ b/english_pair_reference.py
+@@ -122,7 +122,8 @@
+     return model
+ 
+ 
+-def critic_fit(np, rows, cache, targets, preference_states, bindings, persist, state, tick):
++def critic_fit(np, rows, cache, targets, preference_states, bindings, persist, state, tick,
++               *, fit_kernel=fit_matrix):
+     X, Y, M = [], [], []
+     for row in rows:
+         episode = row["episode_id"]
+@@ -138,7 +139,7 @@
+             M.append([0 if x is None else 1 for x in q])
+     need(len(X) == 320 and sum(map(sum, M)) == 896, "320 Ready/896 legal labels")
+     trace = state["fits"].setdefault("critic", {})
+-    W, B = fit_matrix(np, X, Y, M,
++    W, B = fit_kernel(np, X, Y, M,
+         [(0, 384, "l2", 1 / 8), (384, 768, "l2", 1 / 8), (768, 800, "l1", 1 / 2)],
+         1 / 8, trace, tick)
+     record = save_artifact("TRAIN_CRITIC.json", trace, persist, state)
