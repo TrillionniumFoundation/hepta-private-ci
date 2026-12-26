@@ -100,6 +100,8 @@
 
 [固定表示的可达上限](UPDATE33.md)从主线人工例落到十对配置。[独立枚举](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/HANDOFF.md)发现有 22 和 42 种重连能多救回且少调用。
 
+[只在失败后按用量选边](CALLS.md)有一套项目外留总体提高，但 17/37 个初始配置退步。两组跨域均未超过静态成本选路。
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。
