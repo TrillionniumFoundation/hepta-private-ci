@@ -1,0 +1,154 @@
+hia-asm.v1 hepta.hia.program.v9 report_collect_v1
+fn gate(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  a:usize = buffer.len(frame)
+  b:usize = buffer.len(result)
+  src:usize = const() {"value":248}
+  dst:usize = const() {"value":48}
+  left:bool = compare.eq(a,src)
+  right:bool = compare.eq(b,dst)
+  fits:bool = bool.and(left,right)
+  branch fits init(frame,result) shape()
+block init(data:readbuf,out:mutbuf)
+  first:usize = const() {"value":0}
+  h:u64 = buffer.load.u64.le(data,first)
+  mask:u64 = const() {"value":4294967295}
+  tag:u64 = bit.and(h,mask)
+  num:u64 = const() {"value":3400}
+  top:u64 = const() {"value":3402}
+  low:bool = compare.ge(tag,num)
+  high:bool = compare.le(tag,top)
+  named:bool = bool.and(low,high)
+  shift:u64 = const() {"value":32}
+  mode:u64 = int.shr.checked(h,shift)
+  subset:u64 = const() {"value":255}
+  gone:u64 = bit.and(mode,subset)
+  maxid:u64 = const() {"value":15}
+  idok:bool = compare.le(gone,maxid)
+  width:u64 = const() {"value":8}
+  phase:u64 = int.shr.checked(mode,width)
+  one:u64 = const() {"value":1}
+  known:bool = compare.le(phase,one)
+  ctrl:bool = bool.and(idok,known)
+  ok:bool = bool.and(named,ctrl)
+  zero:u64 = const() {"value":0}
+  branch ok scan(data,out,h,tag,gone,phase,zero,zero,zero) invalid()
+block scan(f:readbuf,g:mutbuf,header:u64,key:u64,skip:u64,state:u64,i:u64,x:u64,y:u64)
+  stride:u64 = const() {"value":8}
+  offset:u64 = int.mul.wrap(i,stride)
+  j:usize = int.cast(offset) {"mode":"wrap"}
+  pa:usize = const() {"value":8}
+  pb:usize = const() {"value":128}
+  ea:usize = int.add.wrap(j,pa)
+  eb:usize = int.add.wrap(j,pb)
+  e:u64 = buffer.load.u64.le(f,ea)
+  r:u64 = buffer.load.u64.le(f,eb)
+  zeroq:u64 = const() {"value":0}
+  empty:bool = compare.eq(e,zeroq)
+  clear:bool = compare.eq(r,zeroq)
+  blanks:bool = bool.and(empty,clear)
+  omitted:bool = compare.eq(i,skip)
+  revoked:bool = bool.and(omitted,blanks)
+  live:bool = bool.not(omitted)
+  lowmask:u64 = const() {"value":1099511627775}
+  unit:u64 = const() {"value":4294967296}
+  owner:u64 = int.mul.wrap(i,unit)
+  prefix:u64 = int.add.wrap(owner,key)
+  lowpart:u64 = bit.and(e,lowmask)
+  correct:bool = compare.eq(prefix,lowpart)
+  split:u64 = const() {"value":48}
+  sentinel:u64 = const() {"value":65535}
+  highpart:u64 = int.shr.checked(e,split)
+  pending:bool = compare.eq(highpart,sentinel)
+  pilotshift:u64 = const() {"value":40}
+  pblock:u64 = int.shr.checked(e,pilotshift)
+  maskbyte:u64 = const() {"value":255}
+  pilot:u64 = bit.and(pblock,maskbyte)
+  small:bool = compare.le(pilot,stride)
+  headok:bool = bool.and(pending,correct)
+  early:bool = bool.and(headok,small)
+  m:u64 = const() {"value":281474976710655}
+  copya:u64 = bit.and(e,m)
+  copyb:u64 = bit.and(r,m)
+  same:bool = compare.eq(copya,copyb)
+  total:u64 = int.shr.checked(r,split)
+  tail:u64 = const() {"value":4088}
+  limit:u64 = int.add.wrap(pilot,tail)
+  inc:bool = compare.ge(total,pilot)
+  possible:bool = compare.le(total,limit)
+  checked:bool = bool.and(inc,possible)
+  match:bool = bool.and(checked,same)
+  pre:bool = compare.eq(state,zeroq)
+  post:bool = bool.not(pre)
+  firstok:bool = bool.and(pre,clear)
+  lastok:bool = bool.and(post,match)
+  dataok:bool = bool.or(firstok,lastok)
+  present:bool = bool.and(early,dataok)
+  use:bool = bool.and(live,present)
+  valid:bool = bool.or(revoked,use)
+  xp:u64 = int.add.wrap(x,pilot)
+  yp:u64 = int.add.wrap(y,total)
+  step:u64 = const() {"value":1}
+  nx:u64 = int.add.wrap(i,step)
+  branch valid test(f,g,header,key,skip,state,nx,xp,yp) invalid()
+block test(rf:readbuf,wg:mutbuf,ht:u64,kt:u64,omit:u64,st:u64,ni:u64,xn:u64,yn:u64)
+  members:u64 = const() {"value":15}
+  done:bool = compare.eq(ni,members)
+  branch done finish(wg,ht,omit,st,xn,yn) scan(rf,wg,ht,kt,omit,st,ni,xn,yn)
+block finish(dest:mutbuf,meta:u64,remove:u64,stepid:u64,count1:u64,count2:u64)
+  all:u64 = const() {"value":15}
+  full:bool = compare.eq(remove,all)
+  ma:u64 = const() {"value":120}
+  mb:u64 = const() {"value":112}
+  n0:u64 = select(full,ma,mb)
+  mc:u64 = const() {"value":61440}
+  md:u64 = const() {"value":57344}
+  n1:u64 = select(full,mc,md)
+  ca:u64 = const() {"value":90}
+  cb:u64 = const() {"value":84}
+  c0:u64 = select(full,ca,cb)
+  cc:u64 = const() {"value":54383}
+  cd:u64 = const() {"value":50757}
+  c1:u64 = select(full,cc,cd)
+  neg0:u64 = int.sub.wrap(n0,count1)
+  neg1:u64 = int.sub.wrap(n1,count2)
+  a0:bool = compare.ge(count1,c0)
+  a1:bool = compare.ge(count2,c1)
+  b0:bool = compare.ge(neg0,c0)
+  b1:bool = compare.ge(neg1,c1)
+  same0:bool = bool.and(a0,a1)
+  same1:bool = bool.and(b0,b1)
+  zeroz:u64 = const() {"value":0}
+  direct:u64 = const() {"value":1}
+  flip:u64 = const() {"value":2}
+  no:u64 = select(b0,flip,zeroz)
+  pilotcode:u64 = select(a0,direct,no)
+  rev:u64 = select(same1,flip,zeroz)
+  candidate:u64 = select(same0,direct,rev)
+  verdict:u64 = int.mul.wrap(candidate,stepid)
+  q24:u64 = const() {"value":16777216}
+  whole:u64 = int.mul.wrap(count2,q24)
+  half:u64 = int.div.checked(n1,flip)
+  biased:u64 = int.add.wrap(whole,half)
+  rate:u64 = int.div.checked(biased,n1)
+  i0:usize = const() {"value":0}
+  i1:usize = const() {"value":8}
+  i2:usize = const() {"value":16}
+  i3:usize = const() {"value":24}
+  i4:usize = const() {"value":32}
+  i5:usize = const() {"value":40}
+  _ = buffer.store.u64.le(dest,i0,meta)
+  _ = buffer.store.u64.le(dest,i1,count1)
+  _ = buffer.store.u64.le(dest,i2,count2)
+  _ = buffer.store.u64.le(dest,i3,pilotcode)
+  _ = buffer.store.u64.le(dest,i4,verdict)
+  _ = buffer.store.u64.le(dest,i5,rate)
+  ok1:u32 = const() {"value":0}
+  ret(ok1)
+block invalid()
+  code:u32 = const() {"value":101}
+  ret(code)
+block shape()
+  wrong:u32 = const() {"value":100}
+  ret(wrong)
+end
