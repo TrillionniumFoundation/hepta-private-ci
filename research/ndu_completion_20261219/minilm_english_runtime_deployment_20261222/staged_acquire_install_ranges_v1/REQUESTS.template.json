@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.minilm.staged-deployment-requests.template.v4",
+  "dispatchable": false,
+  "reason": "Only Root may fill approved AUTH and the exact SHA after complete predecessor output acceptance. Unknown or failed original identities are never replayed.",
+  "source_freeze": {
+    "bytes": 2290,
+    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+  },
+  "requests": [
+    {
+      "stage": "acquire",
+      "actual_H": null,
+      "typed_request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/run_minilm_staged.py",
+          "--stage",
+          "acquire",
+          "--auth-sha256",
+          "{APPROVED_AUTH_SHA256}"
+        ],
+        "timeout_seconds": 5400,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v2-acquire-ranges-v1"
+      },
+      "launch_rule": "One invocation per exact key. A terminal failed prefix needs a separate explicit successor; no automatic retry or new-key replay."
+    },
+    {
+      "stage": "install",
+      "actual_H": null,
+      "typed_request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/run_minilm_staged.py",
+          "--stage",
+          "install",
+          "--auth-sha256",
+          "{APPROVED_AUTH_SHA256}"
+        ],
+        "timeout_seconds": 900,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v2-install-ranges-v1"
+      },
+      "launch_rule": "One invocation per exact key. A terminal failed prefix needs a separate explicit successor; no automatic retry or new-key replay."
+    }
+  ]
+}
