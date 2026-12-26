@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "sharp.py": "5c0d553c4acbf36471a0d12d62fa74a2a7ec75c6883e47172db35f70323dccec",
+    "sharp_audit.json": "1fa14b43e6cab38d7b0da14f15190853e910c2aa94b579ccfc63b2e3aac34642",
+    "sharp_audit.py": "05bfe8252ee91b4c5eba2440f99c2b25b5127a912f685015d42500da80fcd30e",
+    "sharp_observe.json": "5dcf3f3a52e78d2d7d866577e2800aae7bc61e35ffa12a4bfbb194a24d9308cc",
+    "sharp_plan.py": "9fb1f48f136afa2a7e5a0315901678f41ba9dd2c09dd2f9bc9eb9ac42ab60c59"
+  },
+  "results": {
+    "B.closed": {
+      "control": "majority",
+      "decisive": [],
+      "k": 20,
+      "mode": "closed",
+      "orders": "85adcecb5eda7676040966fe6e0d98919bf3db9d491e231bb08d71721ddaabc5",
+      "phase": "B",
+      "positive": {
+        "all_pass": true,
+        "counts": {
+          "majority": {
+            "accept": true,
+            "balance": 21,
+            "gap": 176660,
+            "hits": 11,
+            "macro": 0.051640624,
+            "mean": 0.0452974359,
+            "weighted": 575769120290
+          }
+        },
+        "example": "b75e0aaede9873a07c8436129df88ee9843442d0cfe8bd27c6a462d2b8185cdf",
+        "width": 3
+      },
+      "pre": "unknown",
+      "status": "ambiguous"
+    },
+    "B.open": {
+      "control": "majority",
+      "decisive": [],
+      "k": 21,
+      "mode": "open",
+      "orders": "f7459999a86aaea4bfbb23f0dfe938ae30f1bbaaa20157cb4fa70f6f1934e0d4",
+      "phase": "B",
+      "positive": {
+        "all_pass": true,
+        "counts": {
+          "majority": {
+            "accept": true,
+            "balance": 22,
+            "gap": 186660,
+            "hits": 12,
+            "macro": 0.0571351295,
+            "mean": 0.0478615385,
+            "weighted": 637030320290
+          }
+        },
+        "example": "ca783de13321061b867ae0b681f76ea6327e6bf6896c8156a55d8858fd82ad5a",
+        "width": 11
+      },
+      "pre": "unknown",
+      "status": "ambiguous"
+    },
+    "C.closed": {
+      "control": "single",
+      "decisive": [
+        "single"
+      ],
+      "k": 15,
+      "mode": "closed",
+      "orders": "d1f22ecbf079a3793f308f466da99e1513184749b5537714ac679fbffa8af124",
+      "phase": "C",
+      "positive": null,
+      "pre": "no",
+      "status": "reject"
+    },
+    "C.open": {
+      "control": "single",
+      "decisive": [],
+      "k": 17,
+      "mode": "open",
+      "orders": "44105a6087e4d6669abd0cd19bede3895786f271636c1b57340f0d7f77780083",
+      "phase": "C",
+      "positive": {
+        "all_pass": true,
+        "counts": {
+          "direct": {
+            "accept": true,
+            "balance": 26,
+            "gap": 213324,
+            "hits": 12,
+            "macro": 0.0662067389,
+            "mean": 0.0489275229,
+            "weighted": 96717717250
+          },
+          "empty": {
+            "accept": true,
+            "balance": 248,
+            "gap": 2423322,
+            "hits": 231,
+            "macro": 0.4827382394,
+            "mean": 0.5558077982,
+            "weighted": 705205260530
+          },
+          "linear": {
+            "accept": true,
+            "balance": 88,
+            "gap": 818326,
+            "hits": 75,
+            "macro": 0.1916312563,
+            "mean": 0.1876894495,
+            "weighted": 279943370966
+          },
+          "majority": {
+            "accept": true,
+            "balance": 26,
+            "gap": 213324,
+            "hits": 12,
+            "macro": 0.0662067389,
+            "mean": 0.0489275229,
+            "weighted": 96717717250
+          },
+          "mode": {
+            "accept": true,
+            "balance": 15,
+            "gap": 103324,
+            "hits": 1,
+            "macro": 0.0344893207,
+            "mean": 0.0236981651,
+            "weighted": 50383517250
+          },
+          "nonempty": {
+            "accept": true,
+            "balance": 23,
+            "gap": 183324,
+            "hits": 9,
+            "macro": 0.0528459967,
+            "mean": 0.042046789,
+            "weighted": 77199757250
+          },
+          "old": {
+            "accept": true,
+            "balance": 118,
+            "gap": 886337,
+            "hits": 103,
+            "macro": 0.1828016059,
+            "mean": 0.2032883028,
+            "weighted": 267044629234
+          },
+          "single": {
+            "accept": true,
+            "balance": 14,
+            "gap": 93324,
+            "hits": 0,
+            "macro": 0.0336489846,
+            "mean": 0.0214045872,
+            "weighted": 49155917250
+          },
+          "top": {
+            "accept": true,
+            "balance": 99,
+            "gap": 963324,
+            "hits": 87,
+            "macro": 0.279968222,
+            "mean": 0.2209458716,
+            "weighted": 408989897250
+          }
+        },
+        "example": "c7edd03c7e0971b0e5b2cddead7ecf2cf15d37ab2ea7e5ccf1450b442fcbcb70",
+        "width": 13
+      },
+      "pre": "unknown",
+      "status": "ambiguous"
+    },
+    "S.closed": {
+      "control": "majority",
+      "decisive": [],
+      "k": 3,
+      "mode": "closed",
+      "orders": "13e492d416b93effcf94c4830accca92ab11329dd07a831f9ee370e8b4cbae73",
+      "phase": "S",
+      "positive": {
+        "all_pass": true,
+        "counts": {
+          "majority": {
+            "accept": true,
+            "balance": 5,
+            "gap": 36664,
+            "hits": 1,
+            "macro": 0.0062888508,
+            "mean": 0.0062888508,
+            "weighted": 36664
+          }
+        },
+        "example": "fad88760025b529a6c6d147fb8d4394ea2b6ca35e045dd290fa6878099dc2f7d",
+        "width": 3
+      },
+      "pre": "unknown",
+      "status": "ambiguous"
+    },
+    "S.open": {
+      "control": "majority",
+      "decisive": [],
+      "k": 11,
+      "mode": "open",
+      "orders": "f1cf5be9e0a76677716f6f9704dacb9bd734bf809fa502d40cbf352026752e71",
+      "phase": "S",
+      "positive": {
+        "all_pass": true,
+        "counts": {
+          "majority": {
+            "accept": true,
+            "balance": 13,
+            "gap": 116664,
+            "hits": 9,
+            "macro": 0.0200109777,
+            "mean": 0.0200109777,
+            "weighted": 116664
+          }
+        },
+        "example": "ff7d1c42cdfc0aace1229bf84b38a66cb92b0a6159d4e5cf4b0b3aee8878d98e",
+        "width": 8
+      },
+      "pre": "unknown",
+      "status": "ambiguous"
+    }
+  }
+}
