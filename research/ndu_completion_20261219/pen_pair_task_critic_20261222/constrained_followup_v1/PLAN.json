@@ -37,3 +37,240 @@
       },
       "MANIFEST": {
         "bytes": 353,
+        "sha256": "384417c21b2809397ff902bf2e8e4a18abf6ed6ff4f6800e55f300b86f0cfecc"
+      }
+    },
+    "actor_v4_index": "6da811132ce18df90352f8b4b2d60bc96c406d5f",
+    "actor_v4_executed": false
+  },
+  "fixed": {
+    "menu": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "common_prefix": [
+      4,
+      4
+    ],
+    "baseline": 2,
+    "eta": 5,
+    "epsilon": [
+      1,
+      512
+    ],
+    "fit_pairs": 512,
+    "calibration_pairs": 128,
+    "exposed_test_pairs": 256,
+    "new_fit_calls": 0,
+    "thresholds": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        8
+      ],
+      "infinity"
+    ],
+    "catalogue_size": 16,
+    "policy_root_randomization": false,
+    "selector_inputs": "Only the three exact saved F64 scores from the original paid common-prefix critic; no label, ID, future output.",
+    "ordering": "All 16 rules frozen before read_saved. Only calibration chooses. One selected rule frozen before test shards.",
+    "original_generator_parameter_updates": 0,
+    "critic_weight_updates": 0
+  },
+  "phases": [
+    {
+      "name": "new_pure_eight_cases",
+      "source": "backoff_cases.py",
+      "cases": 8,
+      "execution": null,
+      "original_cases_replayed": 0
+    },
+    {
+      "name": "family_create_only_freeze",
+      "callback": "freeze_family",
+      "calls": 1,
+      "max_bytes": 16384,
+      "before_first_input_read": true
+    },
+    {
+      "name": "admit_reconciled_originals",
+      "logical_metadata_inputs": 13,
+      "preserves_original_H1_quality_false": true
+    },
+    {
+      "name": "validate_saved_teacher",
+      "shards": 16,
+      "rows": 1280,
+      "model_calls": 0,
+      "paid_prefixes_previously_executed": 3840
+    },
+    {
+      "name": "original_calibration_score_parity",
+      "calls": 128,
+      "source": "unchanged pen_pair_critic.predict_words",
+      "new_candidate_score_calls": 0
+    },
+    {
+      "name": "fixed_calibration_directory",
+      "rules": 16,
+      "contexts": 128,
+      "vertices": 2048,
+      "coefficient_terms": 6144,
+      "error_terms": 4096
+    },
+    {
+      "name": "selection_create_only_freeze",
+      "callback": "freeze_selection",
+      "calls": 1,
+      "max_bytes": 16384,
+      "contains_calibration_result_pin": true
+    },
+    {
+      "name": "reject_branch",
+      "test_shards": 0,
+      "fallback_rule": 15,
+      "strict_gain": false,
+      "automatic_expansion": false
+    },
+    {
+      "name": "accepted_calibration_branch_original_test_validation",
+      "shards": 8,
+      "rows": 1024,
+      "old_reference_score_calls": 256,
+      "original_menu_model_calls": 0
+    },
+    {
+      "name": "one_selected_rule_exposed_test",
+      "rules": 1,
+      "contexts": 256,
+      "vertices": 256,
+      "coefficient_terms": 768,
+      "error_terms": 512,
+      "no_test_based_update_or_rule_change": true
+    },
+    {
+      "name": "saved_operation_projection",
+      "coordinates": 15,
+      "terms": 3840,
+      "reference": "fixed baseline 2",
+      "extra_critic_control_load_costs": "kept separate; unknown physical cost remains null"
+    },
+    {
+      "name": "original_caller_finalization",
+      "source_epoch_input_after_and_output_closure": "required; not replaced by core_completed"
+    }
+  ],
+  "qualification_static": {
+    "cases": 8,
+    "gate_calls": 6,
+    "gate_vertex_rows": 15,
+    "gate_coefficient_terms": 45,
+    "gate_error_terms": 30,
+    "score_word_calls": 8,
+    "choose_calls": 23,
+    "test_phase_guard_calls": 6,
+    "intended_internal_ValueError_rejections": 9,
+    "independent_reference": "Four-context direct mu-vector enumeration in test_05. No exp or saved scientific rows.",
+    "executed": false
+  },
+  "reads": {
+    "files": 37,
+    "actual_payload_bytes": 19707891,
+    "maximum_member_caps_sum": 50814560,
+    "full_first_last_opens": 74,
+    "full_first_last_requested_bytes": 101629194,
+    "full_first_last_read_calls": 206,
+    "actual_size_full_first_last_calls": 148,
+    "no_test_branch_files": 29,
+    "payload_byte_cap": 54525952,
+    "minimum_callback_contract": "Original byte_inputs.read_file canonical/O_NOFOLLOW/single link/full fstat+lstat/whole SHA/EOF. No alternative source.",
+    "callback_attempts_per_logical_file": 1,
+    "complete_source_runtime_and_output_reads": "additional caller cost, not included in payload-only totals",
+    "maximum_member_bytes": 6291456,
+    "read_call_count_scope": "206 is a two-pass normal full-block bound. Short reads still charge the original actual-call gate; caller must include a finite global allowance and preserve failure.",
+    "new_external_data_read": 0,
+    "archive_decompress_calls": 0
+  },
+  "arithmetic": {
+    "quality_gates": 17,
+    "vertices": 2304,
+    "coefficient_terms": 6912,
+    "error_terms": 4608,
+    "controller_choices": 2304,
+    "score_words_decoded": 1152,
+    "old_score_reference_calls": 384,
+    "new_candidate_score_calls": 0,
+    "old_reference_scalar_arithmetic_upper": 589824,
+    "old_reference_argmin_comparisons": 768,
+    "word_conversion_and_validation": "additional, explicitly retained by original reference; not called zero",
+    "saved_logit_comparisons": 52992,
+    "old_count_comparisons": 2048,
+    "operation_delta_terms": 3840,
+    "f64_dyadic_difference_bits_upper": 2099,
+    "exp_interval_denominator_bits": 160,
+    "counters_are_not_all_Python_or_gcd_instructions": true,
+    "new_certified_exp": 0,
+    "new_ordinary_exp": 0,
+    "new_log": 0,
+    "new_ridge": 0,
+    "new_neural_forward": 0,
+    "new_neural_backward": 0,
+    "new_Owner": 0,
+    "new_native_actor": 0
+  },
+  "outputs": {
+    "core_writes_files_directly": 0,
+    "freeze_callbacks": 2,
+    "suggested_root_fixed_members": {
+      "FAMILY.json": 16384,
+      "SELECTION.json": 16384,
+      "QUALIFICATION.json": 65536,
+      "RESULT.json": 4194304,
+      "MANIFEST.json": 65536
+    },
+    "suggested_total_bytes": 4358144,
+    "failure": "Caller saves work/report prefix and exact original read observations; no overwrite, replay, automatic new threshold or new key.",
+    "input_epoch_before_after": "Caller must retain entire actual first/last source/runtime/input identity contract.",
+    "wall_time_observed": null,
+    "wall_time_limit": null,
+    "memory_limit": null,
+    "resource_sufficiency_proven": false,
+    "rationale": "This is a bounded scientific consumer, not a new H/Owner/installation wrapper. Root fixes an approved outer budget after source review."
+  },
+  "interpretation": {
+    "negative_original_result_retained": true,
+    "threshold_catalogue_failure_is_not_all_conditional_policy_impossibility": true,
+    "constant_catalogue_feasible_set": "baseline2 only, exact uniform-second-error certificate",
+    "calibration_and_test_already_exposed": true,
+    "independent_generalization_passed": null,
+    "native_candidate_executed": null,
+    "complete_operation_gate": null,
+    "complete_physical_cost_passed": null,
+    "next_training": "Only a proposal: fit-only stopping-conditioned readouts from saved sum/last. No new head or training is executed here."
+  },
+  "actual": {
+    "qualification": null,
+    "consumer": null,
+    "family": null,
+    "selection": null,
+    "calibration": null,
+    "test": null
+  }
+}

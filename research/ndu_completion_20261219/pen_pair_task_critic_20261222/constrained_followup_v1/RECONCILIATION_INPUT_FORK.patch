@@ -1,0 +1,151 @@
+--- parent/pen_pair_rank_saved_inputs.py
++++ new/pen_backoff_saved_inputs.py
+@@ -1,5 +1,6 @@
+-"""Fixed saved PEN actor inputs; no filesystem, model, native, fit or exp call.
+-Caller owns original Reader/Epoch, closed parent stages and rank qualification.
++"""Fixed saved PEN backoff inputs; no filesystem, model, native, fit or exp call.
++Caller owns Reader/Epoch and the accepted read-only reconciliation of one failed H.
++The failed scientific H and negative QUALITY are never reclassified as success.
+ """
+ import hashlib
+ import json
+@@ -10,11 +11,16 @@
+ from pen_pair_verify import footer
+ 
+ ROOT = "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1"
+-ROOTS = {"data": ROOT+"/data_run_v1", "science": ROOT+"/science_run_v3"}
+-PARENT_FREEZE = dict(bytes=4511,
+-    sha256="31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c")
++ROOTS = {"data": ROOT+"/data_run_v1", "science": ROOT+"/science_numpy_v1",
++         "reconciliation": ROOT+"/receipt_reconciliation_v1"}
++PARENT_FREEZE = dict(bytes=3375,
++    sha256="b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf")
++KNOWN_ENTRY_ERROR = dict(message="actual_Owner_receipt_full_join",
++    stage="Owner_output_inventory", type="ValueError")
+ ROW_BYTES = 16384
+ META_CAPS = {
++    "reconciliation/RESULT.json": 1048576,
++    "reconciliation/MANIFEST.json": 65536,
+     "data/DATA_MANIFEST.json": 65536,
+     "data/INFERENCE.json": 262144, "data/LABELS.json": 16384,
+     "data/DATA_RECEIPT.json": 1048576, "data/DATA_RESULT.json": 1048576,
+@@ -55,14 +61,14 @@
+     return value
+ 
+ class SavedInputs:
+-    """35 fixed logical reads, each at most once. Reader keeps actual syscall/EOF
++    """37 fixed logical reads, each at most once. Reader keeps actual syscall/EOF
+     charges; these counters count payloads, not syscalls. Callback returns
+     (whole_bytes, original observation with path/pin/nine-field metadata).
+     """
+     def __init__(self, pins, read_saved, checkpoint, work):
+         need(type(work) is dict and not work and callable(read_saved)
+              and callable(checkpoint), "fresh_saved_input_account")
+-        need(type(pins) is dict and set(pins) == set(CAPS), "all_35_fixed_actual_pins")
++        need(type(pins) is dict and set(pins) == set(CAPS), "all_37_fixed_actual_pins")
+         expected = {}
+         for name, cap in CAPS.items():
+             p = pins[name]
+@@ -80,7 +86,7 @@
+             returned_payload_bytes=0, teacher_rows=0, test_rows=0, JSON_documents=0)
+ 
+     def read(self, name):
+-        need(name in CAPS and len(self.work["attempts"]) < 35
++        need(name in CAPS and len(self.work["attempts"]) < 37
+              and all(a["name"] != name for a in self.work["attempts"]),
+              "fixed_nonreplayed_saved_input")
+         expected = self.expected[name]
+@@ -112,9 +118,9 @@
+         self.work["JSON_documents"] += 1
+         return loads(raw), raw
+ 
+-def metadata(reader):
+-    """Caller additionally verifies H/EOF, source/compiler, retained executables,
+-    numerical Epoch and interval implementation/actual provenance, not just pins.
++def metadata(reader, accepted_reconciliation):
++    """Caller authenticates the exact new reconciliation H/Root acceptance and
++    the original source/Epoch/interval provenance. The old H remains exit 1.
+     """
+     values, originals = {}, {}
+     for name in META_CAPS:
+@@ -131,21 +137,25 @@
+          and dm["archive"] == dict(bytes=1668118,sha256=ARCHIVE_SHA256)
+          and dm["model_sha256"] == critic.MODEL_SHA, "fixed_parent_data_manifest")
+     need(sm["schema"] == "hepta.pen-pair.science-manifest.v1"
+-         and set(sm["files"]) == science_members and sm["completed"] is True,
+-         "complete_parent_science_manifest")
++         and set(sm["files"]) == science_members and sm["completed"] is False
++         and sm["quality_passed"] is False and sm["command_files"] == {},
++         "exact_original_failed_science_manifest")
+     for prefix, manifest in (("data",dm),("science",sm)):
+         for member, p in manifest["files"].items():
+             need(p == reader.expected[prefix+"/"+member], "manifest_to_actual_pin")
+     result, fit, quality = (values["science/"+name] for name in
+                             ("RESULT.json","FIT.json","QUALITY.json"))
+     need(result["schema"] == "hepta.pen-pair.science-result.v1"
+-         and result["completed"] is True and result["first_error"] is None
+-         and not result["cleanup_errors"] and result["all_fixed_work_returned"] is True
++         and result["completed"] is False and result["first_error"] is None
++         and result["cleanup_errors"] == [] and result["byte_cleanup"] == []
++         and result["quality_passed"] is False and result["all_fixed_work_returned"] is True
+          and result["entry"]["source_freeze"] == PARENT_FREEZE
+-         and result["entry"]["entry_error"] is None and not result["entry"]["entry_cleanup"]
++         and result["entry"]["entry_error"] is None
++         and result["entry"]["entry_cleanup"] == [KNOWN_ENTRY_ERROR]
+          and result["numerical_epoch"]["snapshots"]["before"]["complete"] is True
+          and result["numerical_epoch"]["snapshots"]["after"]["complete"] is True,
+-         "closed_exact_parent_science_source")
++         "exact_known_failure_with_all_scientific_work_returned")
++    check_reconciliation(values, reader, result, accepted_reconciliation)
+     need(result["fit"] == reader.expected["science/FIT.json"]
+          and result["quality"] == reader.expected["science/QUALITY.json"]
+          and sm["quality_passed"] == result["quality_passed"] == quality["quality_passed"],
+@@ -193,7 +203,7 @@
+          and fit["calibration_proposals_used_to_refit"] is False
+          and fit["test_model_calls_before_freeze"]==0, "one_original_frozen_ridge_artifact")
+     baseline=fit["calibration_baseline"]
+-    need(type(baseline) is int and 0<=baseline<3 and
++    need(type(baseline) is int and baseline==2 and
+          quality["schema"]=="hepta.pen-pair.saved-quality-gate.v1"
+          and quality["fixed_baseline"]==baseline and quality["learned_policy"]==3
+          and quality["contexts"]==256 and quality["epsilon"]==exact(Fraction(1,512)),
+@@ -226,6 +236,95 @@
+     return dict(data=data,labels=labels,data_sha=data_sha,raw=raw,fit=fit,
+                 quality=quality,result=result,lower=lower,upper=upper)
+ 
++
++def check_reconciliation(values, reader, result, accepted):
++    """Read-only evidence must already be accepted by Root. This value check does
++    not confer authority or replace the caller's H/Root-review authentication.
++    """
++    need(type(accepted) is dict and set(accepted)==
++         {"publication","Root_review","H","RESULT","MANIFEST"},
++         "exact_reconciliation_acceptance_fields")
++    need(type(accepted["publication"]) is str and len(accepted["publication"])==40 and
++         set(accepted["publication"]) <= set("0123456789abcdef") and
++         type(accepted["Root_review"]) is dict and
++         set(accepted["Root_review"])=={"bytes","sha256"} and
++         type(accepted["Root_review"]["bytes"]) is int and accepted["Root_review"]["bytes"]>0 and
++         type(accepted["Root_review"]["sha256"]) is str and
++         len(accepted["Root_review"]["sha256"])==64 and
++         set(accepted["Root_review"]["sha256"])<=set("0123456789abcdef") and
++         accepted["RESULT"]==reader.expected["reconciliation/RESULT.json"] and
++         accepted["MANIFEST"]==reader.expected["reconciliation/MANIFEST.json"],
++         "Root_accepted_reconciliation_exact_pins")
++    h=accepted["H"]
++    need(h["job_id"]=="1a2b1d54a3a-d253-2e6c2" and
++         h["request_digest"]=="d91b61c95dc282f206f3b42addebb295c84a2a88ab9156c66094375dc2f09eaa" and
++         type(h["exit_code"]) is int and h["exit_code"]==0 and
++         all(h[k] is True for k in ("complete","durable","terminal_confirmed",
++                                    "stdout_eof","stderr_eof")) and
++         h["timed_out"] is False and h["cancelled"] is False,
++         "one_exact_accepted_read_only_H")
++    r=values["reconciliation/RESULT.json"];m=values["reconciliation/MANIFEST.json"]
++    need(r["schema"]=="hepta.pen-pair.receipt-pack-result.v1" and r["passed"] is True and
++         r["first_error"] is None and r["cleanup_errors"]==r["byte_cleanup"]==[] and
++         r["original_H_exit_code"]==1 and r["original_quality_passed"] is False and
++         r["whole_experiment_accepted"] is False and r["automatic_replay_allowed"] is False and
++         all(r[k]==0 for k in ("new_model_calls","new_Owner_calls","new_fit_calls","new_exp_calls")),
++         "support_success_preserves_original_negative_science")
++    need(m["schema"]=="hepta.pen-pair.receipt-pack-manifest.v1" and m["passed"] is True and
++         m["original_H_exit_code"]==1 and m["original_quality_passed"] is False and
