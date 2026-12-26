@@ -1,0 +1,86 @@
+{
+  "before_after_all_source_files_equal": true,
+  "cpu_seconds": 0.018804064000000002,
+  "external_llm_calls": 0,
+  "max_rss_kib": 21592,
+  "model_forwards": 0,
+  "model_imports": 0,
+  "new_fits": 0,
+  "official_result": {
+    "manifest": {
+      "files": 17,
+      "sha256": "PASS"
+    },
+    "original_three_seed_summaries": [
+      {
+        "groups": 16,
+        "max_absolute_error": 1.1102230246251565e-16,
+        "metric": "BU",
+        "table": "results/additional_functional/summary.tsv"
+      },
+      {
+        "groups": 30,
+        "max_absolute_error": 6.938893903907228e-18,
+        "metric": "normalized_discovery",
+        "table": "results/additional_sequential/discovery_summary.tsv"
+      }
+    ],
+    "primary": {
+      "feedback_parity": "PASS",
+      "feedback_stream_rows": 24,
+      "final_rows": 8,
+      "native_updates": 12,
+      "primary_comparisons": 4,
+      "protocol_cases": 4,
+      "range_percent": [
+        5.103674288318014,
+        18.558200416929278
+      ]
+    },
+    "rna_calibration": {
+      "seed_means": 18,
+      "split_rows": 54,
+      "split_to_seed_max_absolute_error": 1.734723475976807e-18,
+      "summary_groups": 6,
+      "three_seed_checks": [
+        {
+          "groups": 6,
+          "max_absolute_error": 1.734723475976807e-18,
+          "metric": "MSE",
+          "table": "results/rna_calibration/summary.tsv"
+        },
+        {
+          "groups": 6,
+          "max_absolute_error": 1.734723475976807e-18,
+          "metric": "MSE",
+          "table": "results/rna_calibration/summary.tsv"
+        }
+      ]
+    },
+    "status": "PASS_DISPLAYED_RESULT_REPLAY"
+  },
+  "official_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "official_stdout": {
+    "bytes": 1304,
+    "sha256": "5b6c2940287d45c3da4b78f18a57e2a13c0a3ef2c2f0c05268b2b7979f9cc6f0"
+  },
+  "request_sha256": "aab2c03df74b863e376c84b2b26c134dfaa5e311f76392f50125c92acfa4d3c7",
+  "rlimits": {
+    "as": [
+      134217728,
+      134217728
+    ],
+    "cpu": [
+      15,
+      20
+    ]
+  },
+  "scope": "displayed-record arithmetic, not native scientific refitting",
+  "source_commit": "cbd76b57e6ecfc0be0fda3c797146cb06e82f7be",
+  "source_sha256": "6715e10fd89d34b29fd6c80e738161acd81f2536ddc91aae388adaed92c32daa",
+  "status": "passed_record_arithmetic_only",
+  "wall_seconds": 0.030272413976490498
+}

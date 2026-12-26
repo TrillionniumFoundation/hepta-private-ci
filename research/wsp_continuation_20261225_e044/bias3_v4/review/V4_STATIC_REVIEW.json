@@ -1,0 +1,128 @@
+{
+  "schema": "hepta-independent-bias3-v4-static-review-v1",
+  "result": "NO_SCIENTIFIC_P0_FOUND",
+  "sources": {
+    "bias_program.py": {
+      "bytes": 2242,
+      "sha256": "d4126e0228d2af901d2e4b2f6d2ca1e679c1327ef397d14b74ef802fac4d380d"
+    },
+    "checkpoint_edit.py": {
+      "bytes": 3786,
+      "sha256": "c619d468b039f6e2717a570d661828729a8a18e0c2f2a9b4464693c9ef699a66"
+    },
+    "cloud_entry.py": {
+      "bytes": 5177,
+      "sha256": "84ec39151c090c872397bcdf8a13b8e4510ab79bb71ac981282e879a1d4d7b9c"
+    },
+    "context.py": {
+      "bytes": 2649,
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f"
+    },
+    "io_helpers.py": {
+      "bytes": 552,
+      "sha256": "cf3a6b0a35018f6eed0dde1c34b72fc414d21c0ca356ac233e201228ddd7b15c"
+    },
+    "run.py": {
+      "bytes": 17409,
+      "sha256": "17c10f62c304240c1856df827c4d2c3c0cf3a8c5b5eff617240985054023ad01"
+    },
+    "semantic_actor.py": {
+      "bytes": 4259,
+      "sha256": "8a1fac224554f8da871a01858133d4250b59b9af978bfce358adf8867349e166"
+    },
+    "source/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "source/joint_law.py": {
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+    },
+    "source/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "source/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "source/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "source/policy.py": {
+      "bytes": 991,
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d"
+    },
+    "source/risk_graph.py": {
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    },
+    "source/risk_summary.py": {
+      "bytes": 1916,
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11"
+    },
+    "statistics.py": {
+      "bytes": 4708,
+      "sha256": "34562a8a60cd701894016ac5445b7c7f05e1f9de3b7771ed0fac90b99421c45e"
+    },
+    "worlds.py": {
+      "bytes": 8414,
+      "sha256": "12f219fd3ede5261756eb2fac4ab3b9601362e5000c7bd0ae2aa1425dfc9203d"
+    }
+  },
+  "host_sources": {
+    "prepare_bias3_v4.py": {
+      "bytes": 7257,
+      "sha256": "d1d44cdc848dbf2caca528ba6c0a1629822c230bc0d2664d90a9a3b8f84a53ff"
+    },
+    "build_bias3_v4_next.py": {
+      "bytes": 3843,
+      "sha256": "a72d868ec24b9810fbafc320d97ab565d35d087756e93bdcc0c04a97fc56c4a7"
+    },
+    "execute_bias3_v4_local_stage.py": {
+      "bytes": 2413,
+      "sha256": "5a16c1f0235f189e785ae354cc19e955fb8938cdee98e48e4e86cf823111e983"
+    }
+  },
+  "byte_identical_v3_modules": [
+    "checkpoint_edit.py",
+    "context.py",
+    "io_helpers.py",
+    "source/joint_deploy.py",
+    "source/joint_law.py",
+    "source/joint_task.py",
+    "source/legacy_task.py",
+    "source/planning.py",
+    "source/policy.py",
+    "source/risk_graph.py",
+    "source/risk_summary.py",
+    "worlds.py"
+  ],
+  "statistics_only_schema_changed": true,
+  "qualification": {
+    "bytes": 19093,
+    "sha256": "93915c936e28cc526cfe84a5746580993440340eac75f048084b9d684e37a369"
+  },
+  "all_qualification_source_pins_match": true,
+  "qualification_counts": {
+    "original_actor_bit_qualifications": 3,
+    "original_encoder_forward_rows": 711,
+    "worlds_prepared": 1,
+    "augmented_states": 780,
+    "logical_candidate_world_evaluations": 7,
+    "representation_cache_hits": 4266,
+    "actual_original_predict_calls": 4284,
+    "zero_edit_score_word_checks": 711,
+    "uncached_predict_qualifications": 18,
+    "checkpoint_world_evaluations": 6,
+    "prefix_physical_state_checks": 4266,
+    "identical_checkpoint_action_reuses": 1
+  },
+  "qualification_CPU_seconds": 1.949876186,
+  "review_new_world_samples": 0,
+  "review_actor_calls": 0,
+  "review_fit_calls": 0,
+  "review_test_evaluations": 0,
+  "contract": "permission to freeze only; quality execution follows root preregistration; no production adoption"
+}

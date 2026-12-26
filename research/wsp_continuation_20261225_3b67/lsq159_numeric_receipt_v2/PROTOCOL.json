@@ -1,0 +1,79 @@
+{
+  "execution_authorized": false,
+  "failure": "Preserve the only results directory and recorded prefix; no new key, case, source or resource retry. Failed/unknown qualification does not authorize actual invocation.",
+  "inputs": {
+    "QUALIFY.py": {
+      "bytes": 6436,
+      "sha256": "00045112a224372063a2a9eaccfb0488154f3d3697fc4f3b025b54e21b35dcda"
+    },
+    "SCOPE_AND_CONTRACT.zh.md": {
+      "bytes": 4331,
+      "sha256": "1fc2948d0c4cca52d8491ca72b78269e826cef217c963ebad6e4c93536da9288"
+    },
+    "SOURCE_DIFF.v1_to_v2.patch": {
+      "bytes": 1907,
+      "sha256": "4bdbbfbb94a876e8d5f379c702e6131671376db13eed03de18e3d0b678608a4e"
+    },
+    "fixture_generation.py": {
+      "bytes": 6651,
+      "sha256": "b42f273fe05b3ff37c057b59e0135b67a8440e6f63dfcb2772c4e006bd346ab3"
+    },
+    "numeric_receipt.py": {
+      "bytes": 19036,
+      "sha256": "23316a34a4273464ec5be8c4147928bf3a5cfacf098c399465df44239940f55c"
+    },
+    "reference/HIA_GENERATION_SOURCE_EVIDENCE.json": {
+      "bytes": 16433,
+      "sha256": "9b9205d5c7f1fdf358250cf624c43493effa6066f9305bdec257ea658ef6c182"
+    },
+    "reference/numeric_receipt.v1.py": {
+      "bytes": 18780,
+      "sha256": "cf7757c4076019742a994077b6aa509d111967cdac137519f240ab01330a0213"
+    },
+    "reference/test_numeric_receipt.v1.py": {
+      "bytes": 14696,
+      "sha256": "a1c15f8780936791ff534872d165d28bc0b4dbf274511f54a895cb78137b3c0d"
+    },
+    "test_generation_contract.py": {
+      "bytes": 4184,
+      "sha256": "4271fe4412f3a2a4f2cb4db17825f7ba6a320badb93ad17382ff863df1fb933e"
+    }
+  },
+  "operation_key": "wsp25-3b67-lsq159-generation-contract-v2-q1",
+  "output_directory": "results_q1",
+  "planned_counts": {
+    "Core": 0,
+    "SPD_calculations": 0,
+    "TEST_reads": 0,
+    "completed_refusal": 2,
+    "contract_rejections": 20,
+    "full_receipt_reviews": 22,
+    "model": 0,
+    "native": 0,
+    "residual_calculations": 0,
+    "unittest_methods": 6
+  },
+  "python_executable": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "python_version": "3.14.4",
+  "resources": {
+    "CPU_seconds": [
+      8,
+      10
+    ],
+    "address_space_bytes": 134217728,
+    "alarm_seconds": 15,
+    "file_bytes": 8388608,
+    "suggested_H_cpu_quota_percent": 100,
+    "suggested_H_memory_max_bytes": 134217728,
+    "suggested_H_nice": 19,
+    "suggested_H_timeout_seconds": 25
+  },
+  "root_approval": "A separate ROOT_ENTRY_APPROVAL.json must bind approved=true, operation_key, exact protocol pin and QUALIFY.py pin before one execution.",
+  "schema": "hepta.lsq159-generation-contract-qualification-protocol.v2",
+  "scope": "Artificial format fixtures; not actual owned execution. Original v1 and its 17 synthetic numerical receipts remain unchanged.",
+  "source_changes": "schema v2; lease and response require positive canonical-u64 decimal strings. No raw record normalization. Mathematical source unchanged.",
+  "status": "frozen_prepare_only"
+}

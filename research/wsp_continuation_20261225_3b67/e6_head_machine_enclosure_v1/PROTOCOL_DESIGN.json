@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.e6.head147.machine-enclosure.design-protocol.v1",
+  "state": "PREPARED_NOT_EXECUTED",
+  "study_date": "2026-12-25",
+  "task": "Machine-arithmetic enclosure for existing E6 147-coordinate head edits; no candidate generation",
+  "execution_authorized": false,
+  "source_files": [
+    {
+      "path": "enclosure.py",
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    {
+      "path": "test_enclosure.py",
+      "bytes": 13739,
+      "sha256": "bde0edd4d02d06a38a6b4a8d366283c5238cb83fe1f1ddf10b12740c87bd2ac6"
+    },
+    {
+      "path": "PROOF_AND_SCOPE.zh.md",
+      "bytes": 15913,
+      "sha256": "a6a92a2e2d1cf6772be8130f0a7e7713fae6d9dc804500a3ec54ac11c5446e60"
+    },
+    {
+      "path": "README.zh.md",
+      "bytes": 2431,
+      "sha256": "099cb95bd94cc435a393514bfff63ec3f3d0238bd83ca52bd1a72fc381e64ead"
+    },
+    {
+      "path": "FIXTURE_DESIGN.json",
+      "bytes": 3029,
+      "sha256": "87a2ff98d13ceaa5daa14ffd01ccdb145321b42308aaae9d0a0616dd4ca4a701"
+    },
+    {
+      "path": "SOURCE_IDENTITIES.json",
+      "bytes": 2773,
+      "sha256": "5e2e7053ea990bc437c533e87946b9f494175a2efbe1a0f1ebd79722871ede03"
+    },
+    {
+      "path": "PREPARATION_AST_ONLY.json",
+      "bytes": 868,
+      "sha256": "26b88dcf8ad4c4c42df7dda342805005c32191087e46082b07f6ddac4610db7b"
+    },
+    {
+      "path": "source_evidence.private/joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    {
+      "path": "source_evidence.private/graph.py",
+      "bytes": 2578,
+      "sha256": "1c47ce09de5d42defbccdd59cf64e0d84d78b952bfaddef539a07ffb0134d12d"
+    }
+  ],
+  "source_scope": {
+    "editable": "W2 rows0..2 and b2 rows0..2, 147 existing F64 coordinates",
+    "protected": "same hidden48 words, W2 row3, b2 row3, supplied terminal scores for actions0/4/5",
+    "baseline": "supplied saved original actual finite score word; not replaced by ideal old dot",
+    "parameter_difference": "exact rational difference of old/new F64 words, not RN subtraction or planned delta",
+    "record_authentication": "not performed; hash is a data binding, not a trusted execution receipt"
+  },
+  "numeric_contract": {
+    "only_accepted_scope": "specified-sequential-program-only",
+    "actual_numpy_blas_registry": [],
+    "rn": "binary64 nearest-even after each independent mul/add; gradual subnormal; no FMA/excess/FTZ/DAZ",
+    "operation_order": "start+0; j0..47 mul then add left fold; final bias add",
+    "conditional_operations_per_row": {
+      "mul": 48,
+      "add": 49
+    },
+    "conditional_operations_three_rows": 291,
+    "actual_reference_operations_in_reviewer": 0,
+    "finite_threshold": "2^1024-2^970; strict less-than sufficient pre-round guards",
+    "on_guard_failure": "NOT_EVALUATED / FINITE_BOUND_UNPROVED, never actual overflow or quality REJECT",
+    "input_words": "finite only; exact shape and lowercase hexadecimal little-endian buffers",
+    "max_fraction_numerator_or_denominator_bits": 8192,
+    "rational_output": "decimal integer strings for numerator and denominator"
+  },
+  "formulas": {
+    "baseline_error": "e0=F(s0)-F0",
+    "stored_response": "D=F1-F0",
+    "machine_response_error": "nu=e1-e0",
+    "directed_interval": "[-E1-e0,E1-e0]",
+    "planned_response_error": "(D-d^T[h,1])+nu",
+    "local_round_bound": "u*abs(x)+m, u=2^-53, m=2^-1075",
+    "prefix_bound": "E_j=(1+u)*(E_prev+Ep_j)+u*abs(P_j)+m",
+    "bias_bound": "E_out=(1+u)*E48+u*abs(F1)+m",
+    "argmax": "L_a>U_b if b<a; L_a>=U_b if b>a",
+    "impossible_target": "U_a<=L_b for b<a or U_a<L_b for b>a"
+  },
+  "authority": {
+    "decision": null,
+    "adoption": false,
+    "quality": false,
+    "production": false,
+    "patch": false,
+    "rollback": false,
+    "actual_profile_qualification": false,
+    "radius_applied": false,
+    "no_actual_to_specified_fallback": true
+  },
+  "preparation_allowlist": [
+    "read fixed source text and prior proof",
+    "primary-document web lookup",
+    "write code/proof/fixture specification",
+    "AST parse without import",
+    "hash/copy source bytes",
+    "freeze manifest"
+  ],
+  "preparation_actual": {
+    "ast_files": 2,
+    "fixture_methods_executed": 0,
+    "reference_calls": 0,
+    "review_calls": 0,
+    "model": 0,
+    "core": 0,
+    "native": 0,
+    "dp": 0,
+    "pmf": 0,
+    "fit": 0,
+    "bp": 0,
+    "train_read": 0,
+    "test_data_read": 0,
+    "checkpoint_read": 0,
+    "parameter_write": 0
+  },
+  "future_fixture_design": {
+    "methods": 12,
+    "expected_values": "independent literal words and hand-derived equalities in the fixed test source; no data-driven expected generation",
+    "upper_bounds": {
+      "head_review_calls": 40,
+      "direct_rn_primitive_api_calls": 64,
+      "sequential_reference_calls": 2,
+      "rn_operations_in_two_references": 194,
+      "standalone_argmax_calls": 8
+    },
+    "resources_proposed_not_launched": {
+      "cpu_count": 1,
+      "address_space_MiB": 256,
+      "cpu_soft_seconds": 10,
+      "cpu_hard_seconds": 12,
+      "inner_alarm_seconds": 20,
+      "outer_seconds": 30,
+      "kill_grace_seconds": 3
+    },
+    "requires_before_execution": "independent source review and separate unique-run authorization; bounded runner/receipt must be frozen before launch",
+    "on_failure": "preserve original version, stdout/stderr/exit and first failure; no automatic retry"
+  },
+  "limits": [
+    "not an actual NumPy/BLAS refinement proof",
+    "does not execute tanh/sigmoid or rebuild representation",
+    "does not authenticate supplied baseline/terminal records",
+    "does not extend old159 radius or select new147 radius",
+    "does not prove full-checkpoint/production identity",
+    "not a new model quality, calibration, NDU, TRAIN/TEST or holdout result",
+    "not a universal BLAS error bound"
+  ]
+}
