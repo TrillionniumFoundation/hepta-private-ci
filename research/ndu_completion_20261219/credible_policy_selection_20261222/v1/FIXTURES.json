@@ -317,3 +317,483 @@
       "expected": {
         "complete": false,
         "first_error.message": "simultaneous_failure_budget",
+        "first_error.phase": "risk",
+        "work.records": 0,
+        "result": null
+      },
+      "hand_derivation": "There are 2*2*2=8 nonbaseline cells, so 8/2^2=2 exceeds delta=1/16 before any records are consumed."
+    },
+    {
+      "id": "C06_baseline_exact_zero",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "mixture",
+        "seed_profile": "early_public_independent_affine_zero_flow",
+        "gain_profile": "same_law_complete_episode_lower_bounds",
+        "policy_ids": [
+          "baseline",
+          "A"
+        ],
+        "law_ids": [
+          "mu0"
+        ],
+        "outputs": 1,
+        "weights": [
+          "1",
+          "0"
+        ],
+        "risk_upper": [
+          [
+            [
+              "0"
+            ],
+            [
+              "1/2"
+            ]
+          ]
+        ],
+        "gain_lower": [
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.risk_upper_by_law_output": [
+          [
+            "0"
+          ]
+        ],
+        "result.gain_lower_by_law": [
+          "0"
+        ],
+        "result.risk_pass": true,
+        "result.strict_gain_pass": false,
+        "result.certified_quality_conditional": false,
+        "result.forced_zero_weight_columns": [
+          {
+            "law": 0,
+            "output": 0,
+            "policy": 1
+          }
+        ]
+      },
+      "hand_derivation": "The baseline preserves risk exactly, but a strict improvement gate cannot accept zero gain."
+    },
+    {
+      "id": "C07_dilution_does_not_cross_zero",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "mixture",
+        "seed_profile": "early_public_independent_affine_zero_flow",
+        "gain_profile": "same_law_complete_episode_lower_bounds",
+        "policy_ids": [
+          "baseline",
+          "A"
+        ],
+        "law_ids": [
+          "mu0"
+        ],
+        "outputs": 1,
+        "weights": [
+          "1/2",
+          "1/2"
+        ],
+        "risk_upper": [
+          [
+            [
+              "0"
+            ],
+            [
+              "1/2"
+            ]
+          ]
+        ],
+        "gain_lower": [
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.risk_upper_by_law_output": [
+          [
+            "1/4"
+          ]
+        ],
+        "result.gain_lower_by_law": [
+          "1/8"
+        ],
+        "result.risk_pass": false,
+        "result.strict_gain_pass": true,
+        "result.certified_quality_conditional": false,
+        "result.forced_zero_weight_columns": [
+          {
+            "law": 0,
+            "output": 0,
+            "policy": 1
+          }
+        ]
+      },
+      "hand_derivation": "Risk upper is (1/2)*(1/2)=1/4>0 although the gain lower is 1/8."
+    },
+    {
+      "id": "C08_cross_output_compensation",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "mixture",
+        "seed_profile": "early_public_independent_affine_zero_flow",
+        "gain_profile": "same_law_complete_episode_lower_bounds",
+        "policy_ids": [
+          "baseline",
+          "A",
+          "B"
+        ],
+        "law_ids": [
+          "mu0"
+        ],
+        "outputs": 2,
+        "weights": [
+          "0",
+          "1/2",
+          "1/2"
+        ],
+        "risk_upper": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-1/4",
+              "1/4"
+            ],
+            [
+              "1/4",
+              "-1/4"
+            ]
+          ]
+        ],
+        "gain_lower": [
+          [
+            "0",
+            "1/8",
+            "1/8"
+          ]
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.risk_upper_by_law_output": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "result.gain_lower_by_law": [
+          "1/8"
+        ],
+        "result.risk_pass": true,
+        "result.strict_gain_pass": true,
+        "result.certified_quality_conditional": true,
+        "result.forced_zero_weight_columns": []
+      },
+      "hand_derivation": "Both upper risks are zero at the shared half-half weights; simultaneous validity does not require policy columns to be independent."
+    },
+    {
+      "id": "C09_one_shared_vector_two_laws",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "mixture",
+        "seed_profile": "early_public_independent_affine_zero_flow",
+        "gain_profile": "same_law_complete_episode_lower_bounds",
+        "policy_ids": [
+          "baseline",
+          "A",
+          "B"
+        ],
+        "law_ids": [
+          "mu0",
+          "mu1"
+        ],
+        "outputs": 1,
+        "weights": [
+          "0",
+          "1/2",
+          "1/2"
+        ],
+        "risk_upper": [
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ],
+            [
+              "-1/2"
+            ]
+          ],
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ],
+            [
+              "-1/2"
+            ]
+          ]
+        ],
+        "gain_lower": [
+          [
+            "0",
+            "3/4",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.risk_upper_by_law_output": [
+          [
+            "-1/2"
+          ],
+          [
+            "-1/2"
+          ]
+        ],
+        "result.gain_lower_by_law": [
+          "1/2",
+          "1/2"
+        ],
+        "result.risk_pass": true,
+        "result.strict_gain_pass": true,
+        "result.certified_quality_conditional": true,
+        "result.forced_zero_weight_columns": []
+      },
+      "hand_derivation": "The same vector gives 1/2 at both laws. Selecting A at one law and B at the other is a different, informed policy."
+    },
+    {
+      "id": "C10_two_minima_not_gain",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "mixture",
+        "seed_profile": "early_public_independent_affine_zero_flow",
+        "gain_profile": "same_law_complete_episode_lower_bounds",
+        "policy_ids": [
+          "baseline",
+          "A"
+        ],
+        "law_ids": [
+          "mu0",
+          "mu1"
+        ],
+        "outputs": 1,
+        "weights": [
+          "0",
+          "1"
+        ],
+        "risk_upper": [
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ]
+          ],
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ]
+          ]
+        ],
+        "gain_lower": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.risk_upper_by_law_output": [
+          [
+            "-1/2"
+          ],
+          [
+            "-1/2"
+          ]
+        ],
+        "result.gain_lower_by_law": [
+          "1",
+          "-1"
+        ],
+        "result.risk_pass": true,
+        "result.strict_gain_pass": false,
+        "result.certified_quality_conditional": false,
+        "result.forced_zero_weight_columns": []
+      },
+      "hand_derivation": "A same-law negative lower bound cannot be removed by subtracting two independently minimized absolute values."
+    },
+    {
+      "id": "C11_mu_dependent_weights_rejected",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "mixture",
+        "seed_profile": "early_public_independent_affine_zero_flow",
+        "gain_profile": "same_law_complete_episode_lower_bounds",
+        "policy_ids": [
+          "baseline",
+          "A",
+          "B"
+        ],
+        "law_ids": [
+          "mu0",
+          "mu1"
+        ],
+        "outputs": 1,
+        "weights": [
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "risk_upper": [
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ],
+            [
+              "-1/2"
+            ]
+          ],
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ],
+            [
+              "-1/2"
+            ]
+          ]
+        ],
+        "gain_lower": [
+          [
+            "0",
+            "3/4",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "expected": {
+        "complete": false,
+        "first_error.message": "one_shared_weight_vector",
+        "first_error.phase": "mixture",
+        "result": null
+      },
+      "hand_derivation": "The input requires one flat probability vector, not one vector for each law."
+    },
+    {
+      "id": "C12_unvisited_joint_row",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "kernel_tv",
+        "counts": [
+          "0",
+          "0"
+        ],
+        "tail_bits": 5,
+        "radius_grid_bits": 2
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.epsilon": "1",
+        "result.n": 0,
+        "result.row_failure_bound": "1/32",
+        "result.zero_count_uses_full_simplex": true,
+        "result.zero_frequency_atoms_retained": true
+      },
+      "hand_derivation": "Without samples a two-atom row has the full simplex confidence set; the TV radius is one."
+    },
+    {
+      "id": "C13_fixed_joint_row_radius",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "kernel_tv",
+        "counts": [
+          "40",
+          "0"
+        ],
+        "tail_bits": 5,
+        "radius_grid_bits": 2
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.epsilon": "1/4",
+        "result.n": 40,
+        "result.row_failure_bound": "1/32",
+        "result.zero_count_uses_full_simplex": false,
+        "result.zero_frequency_atoms_retained": true
+      },
+      "hand_derivation": "20*40*(1/4)^2=50 >= 7*(2+5)=49. The zero-count atom remains structural."
+    },
+    {
+      "id": "C14_skip_rank_nodewise_error",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "value",
+        "law_id": "mu0",
+        "operator_profile": "fixed_law_monotone_uniform_box_defect",
+        "estimate_root": "1/2",
+        "nodes": [
+          {
+            "rank": 0,
+            "children": [
+              1
+            ],
+            "defect": "0",
+            "residual": "0",
+            "lipschitz": "1/2"
+          },
