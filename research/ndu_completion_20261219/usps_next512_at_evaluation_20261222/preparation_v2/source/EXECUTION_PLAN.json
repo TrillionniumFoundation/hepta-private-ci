@@ -1,0 +1,258 @@
+{
+  "schema": "hepta.usps-next512.prepare-plan.v1",
+  "source_root": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2",
+  "output": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_run_v2",
+  "stage": "prepare_next512",
+  "source_only": true,
+  "actual": null,
+  "source_payload_names": [
+    "CURRENT_PROFILE_1.json",
+    "CURRENT_RUNTIME_ROOT_REVIEW.json",
+    "EPOCH_BINDINGS.json",
+    "EVALUATION_INPUTS.actual.json",
+    "EXECUTION_PLAN.json",
+    "RUNTIME.json",
+    "bootstrap.py",
+    "next512_data.py",
+    "recovered_runtime.py",
+    "rescore_arrays.py",
+    "rescore_runtime.py",
+    "run_prepare_next512.py",
+    "usps_next512.py",
+    "usps_next512_cases.py",
+    "usps_train_inputs.py"
+  ],
+  "loaded_local_modules": [
+    "bootstrap",
+    "recovered_runtime",
+    "rescore_runtime",
+    "rescore_arrays",
+    "usps_train_inputs",
+    "usps_next512",
+    "usps_next512_cases",
+    "next512_data"
+  ],
+  "inputs": {
+    "raw": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-raw-recovered-282018167c22-v1/usps.bz2",
+      "bytes": 6579383,
+      "sha256": "3771e9dd6ba685185f89867b6e249233dd74652389f263963b3b741e994b034f"
+    },
+    "known_index": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/exposure_index_v1/index_run_v1/KNOWN_EXPOSURE_INDEX.json",
+      "bytes": 1159045,
+      "sha256": "3b00f123c0e615c806d25c9c8f9cdbe0be699e10d2583b12b2c3d95b44414271"
+    },
+    "known_result": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/exposure_index_v1/index_run_v1/RESULT.json",
+      "bytes": 29267,
+      "sha256": "88b605a6c9fe8868ad095ef9e36cccb5b564ce49d712687ed58a52c278985ae8"
+    },
+    "known_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/exposure_index_v1/index_run_v1/OUTPUT_MANIFEST.json",
+      "bytes": 410,
+      "sha256": "26ca6eae5394f433544029b59f42a31a306883ba497a07172df53e4c7fc03e49"
+    },
+    "old_cohort": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/COHORT.npz",
+      "bytes": 795526,
+      "sha256": "5de3313b036ba3d89f13c2f5a8ed647321ba4be3021a04dffdda1457de63201a"
+    },
+    "old_cohort_receipt": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/COHORT_RECEIPT.json",
+      "bytes": 665,
+      "sha256": "3d187a0eb2d4ad748a75e4d9aef4ed81065eee44c568cf38fd9f54ff5c918fc4"
+    },
+    "old_cohort_result": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/RESULT.json",
+      "bytes": 600742,
+      "sha256": "112319bc58df401664297542add37114e301932a539c33414b0dab7bd9762c52"
+    },
+    "old_cohort_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/OUTPUT_MANIFEST.json",
+      "bytes": 389,
+      "sha256": "a0dbe2908e74a5b7f86e5b35948b1c3aa7567a1561e8e3b76a6f459629e91e98"
+    }
+  },
+  "historical_H": {
+    "acquisition_H": {
+      "job_id": "1a2ab4fcc47-d253-22dc2",
+      "request_digest": "d234b279be8b5236db8c6b7eb8545b464c0c44ac03715242cde192546325e78c",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "exposure_H": {
+      "job_id": "1a2ab8b386f-d253-2328b",
+      "request_digest": "873e3d9af888ef16e862c645defb18888c361b3fa20e71da3fcbc12e56e89e11",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "cohort_H": {
+      "job_id": "1a2ab8f33bb-d253-232eb",
+      "request_digest": "3a797bcfd6b0bedbd8700931ae960175c971c5ce8e10f714a63be1a79f35cbcd",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    }
+  },
+  "historical_H_source": {
+    "blob_sha": "9032eb695694175749580daf03296c07dbc776aa",
+    "bytes": 2670,
+    "sha256": "91f31a2923062c2c1fb836d1dccea2cc18adc8fff5daf888b670f504135d4ca4"
+  },
+  "current_system": {
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 2190608,
+      "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 1198376,
+      "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+    }
+  },
+  "current_diagnostic": {
+    "ref": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+    "profile": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "profile_blob": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+    "Root_review_blob": "6efb38d4e4a546846a5db52c24c08bea684e71b9"
+  },
+  "runtime_profile": "existing 14 critical content pins + fixed current libc/libm + two defining source pins; loaded NumPy-only modules/maps compared before/after; Torch imports forbidden",
+  "runtime_preflight_scope": "inside_this_H_not_predeclared_complete",
+  "case_names": [
+    "fixed_second_block",
+    "old_prefix_mismatch",
+    "raw_order_mismatch",
+    "public_duplicate_old_prefix",
+    "target_duplicate_inside_block",
+    "known_raw_duplicate",
+    "labels_do_not_select_rows",
+    "wrong_endianness"
+  ],
+  "qualification": {
+    "cases": 8,
+    "normal_returns": 2,
+    "designated_rejections": 6,
+    "partial_each_case": true,
+    "synthetic_only": true,
+    "model_calls": 0,
+    "source_executed": false
+  },
+  "preparation": {
+    "source_rows": 7291,
+    "selected_raw_rows": [
+      512,
+      1024
+    ],
+    "identity_first": 4000512,
+    "identity_last": 4001023,
+    "selection_uses_labels": false,
+    "selection_uses_scores": false,
+    "replacement_rows": 0,
+    "decode_original_archive_count": 1,
+    "expected_fraction_pixels": 1866496,
+    "expected_target_F64_values": 466624,
+    "selected_array_bytes": 794624,
+    "expected_archive_bytes": 795526,
+    "full_raw_previously_decoded": true,
+    "known_index_rows": 8139,
+    "old_prefix_registered": 512,
+    "known_exact_dedup": true,
+    "private_history_complete": false,
+    "real_holdout_qualified": false
+  },
+  "budget": {
+    "H_seconds": 300,
+    "work_seconds": 240,
+    "final_seconds": 280,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "ordinary_input": {
+      "opens": 192,
+      "requested_bytes": 33554432
+    },
+    "output_readback": {
+      "opens": 16,
+      "requested_bytes": 8388624
+    },
+    "output": {
+      "attempts": 16,
+      "total_bytes": 8388608,
+      "late_failure_reserved_bytes": 1048576,
+      "result_bytes": 6291456,
+      "cases_bytes": 65536,
+      "cohort_bytes": 795526,
+      "cohort_receipt_bytes": 65536,
+      "manifest_bytes": 65536
+    },
+    "numeric_epoch": {
+      "bytes": 2147483648,
+      "calls": 16384,
+      "opens": 4100,
+      "reader_count": 8,
+      "files_per_reader": 512,
+      "loaded_files": 2048,
+      "modules": 4096
+    },
+    "original_bzip": {
+      "raw_cap": 8388608,
+      "plain_returned_sentinel_cap": 33554433,
+      "positive_rows_exact": 7291
+    },
+    "NPZ": {
+      "archives": 2,
+      "members": 8,
+      "old_inherited_uncompressed_cap": 16777216
+    },
+    "model_calls": 0,
+    "training_updates": 0,
+    "reverse_calls": 0,
+    "random_draws": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0
+  },
+  "outputs": [
+    "CASES.json",
+    "COHORT.npz",
+    "COHORT_RECEIPT.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "possible_failure_artifact": "FINALIZATION_FAILED.json",
+  "reuse": {
+    "owner_parent": "89867efd7cc573514e842bdb286004378fd5a4fb",
+    "archive_function_parent": "8fbd8ba2bd571f1ec37483f0a66ba1d0cb8009f0",
+    "selector_parent": "4f5fe728b6c1e93ef0ff7d53af230b892140e60e",
+    "cases_parent": "e0820accb76897d1f2b20dc48e6b2cd66b9c3cbc"
+  },
+  "excluded": [
+    "model weights",
+    "model imports or forward calls",
+    "old 27/1080 qualification",
+    "original first512 model replay",
+    "arbitrary row replacements",
+    "new acquisition or downloads",
+    "private or semantic holdout certification"
+  ],
+  "successor": {
+    "parent_index": "5467bb9deb0693e30b8130f3831a0485f861d796",
+    "parent_entry": "2e5d4b31e557aaf691737aa84dc4b57a60fc33c4",
+    "reason": "preserve checkpoint first_error when archive has not started",
+    "old_H": null,
+    "qualification_and_caps_unchanged": true,
+    "old_package_dispatch": "not authorized by this successor; no actual H supplied to this author"
+  }
+}
