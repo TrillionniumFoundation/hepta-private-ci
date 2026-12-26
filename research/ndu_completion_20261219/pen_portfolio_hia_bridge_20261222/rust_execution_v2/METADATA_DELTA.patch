@@ -1,0 +1,108 @@
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -3,7 +3,7 @@
+   "files": {
+     "run_pen_hia.py": {
+       "bytes": 28596,
+-      "sha256": "3f07c8ab58be9d40ef801c5c5eb9cdebbe6056b395be1bc035957e555dd9d91c"
++      "sha256": "2c5b1f8b0ae8eb5318e106b4442c79bf4eecd5d09a8c5a8bdbf1cdf6fabdcee3"
+     },
+     "pen_prepare.py": {
+       "bytes": 11856,
+@@ -14,16 +14,16 @@
+       "sha256": "12dea02acd1b5a1f95b38accb770df425fa8fb971dae2b2aa466dff643fc850a"
+     },
+     "hia_binding.py": {
+-      "bytes": 13036,
+-      "sha256": "5344da87de5bbcd60b9acbeece6084c1a75fc80751204a0c03bd8c63df72798c"
++      "bytes": 14154,
++      "sha256": "b019623cb29f5f4276bdb9b7362981d2ba1ea1b355b90f5f07f761fa8aeab892"
+     },
+     "PEN_PLAN.json": {
+-      "bytes": 72012,
+-      "sha256": "87f20d1a7a0bc05568a93fccf194259488acfab39da166e68db7996f3bd326db"
++      "bytes": 84854,
++      "sha256": "e7381898d8d53cfe133416b43087d1c38a584e64ffb059c6aeb04e3603994abd"
+     },
+     "HIA_REQUEST_TEMPLATES.json": {
+-      "bytes": 9487,
+-      "sha256": "5e83c806bcdb7df1cfad34294323a18e48b26584bfe19243a2332274a56d1b9f"
++      "bytes": 9488,
++      "sha256": "37e37b29042606ae127af2e4687b83ecdcafc555521cf1a5e249da5f9b319dea"
+     },
+     "SOURCE_BUNDLE_01.json": {
+       "bytes": 497872,
+@@ -170,13 +170,13 @@
+   },
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v1/AUTH.json",
+-    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/workspace",
+-    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/vendor",
+-    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/cargo_home",
+-    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/target",
++    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2",
++    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2",
++    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/AUTH.json",
++    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/workspace",
++    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/vendor",
++    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/cargo_home",
++    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/target",
+     "original_runtime_source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1"
+   },
+   "limits": {
+--- a/AUTH.template.json
++++ b/AUTH.template.json
+@@ -1,16 +1,16 @@
+ {
+   "schema": "hepta.pen-hia.isolated-authority.v1",
+   "approved": false,
+-  "source_freeze_sha256": "145e2c0fe3b2771d4b74379d90be2c09ee06dafc97965389e33e9b0ec1d227cd",
++  "source_freeze_sha256": "707c8bfa916500f0727f7bd34dabdb91b8724167d346d5e859f3d7b556bce20c",
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v1/AUTH.json",
+-    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/workspace",
+-    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/vendor",
+-    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/cargo_home",
+-    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/target",
++    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2",
++    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2",
++    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/AUTH.json",
++    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/workspace",
++    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/vendor",
++    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/cargo_home",
++    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/target",
+     "original_runtime_source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1"
+   },
+   "limits": {
+--- a/ACTUAL_INPUT_CONTRACT.json
++++ b/ACTUAL_INPUT_CONTRACT.json
+@@ -1,10 +1,10 @@
+ {
+   "schema": "hepta.pen-hia.actual-input-contract.v1",
+-  "status": "all_new_HIA_actual_unknown",
++  "status": "source_only_five_retentions_fixed_second_context_operations_unknown",
+   "accepted_template": "HIA_ACCEPTED.template.json",
+   "inputs": {
+     "accepted": {
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v1/HIA_ACCEPTED.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/HIA_ACCEPTED.json",
+       "cap_bytes": 1048576
+     },
+     "ELF": {
+@@ -35,8 +35,8 @@
+     "operation": "The original accepted operation object: host/job_id/report_artifact/request_sha256, unchanged.",
+     "report": "Complete JSON decoded from the fully retained original stdout: hia-agent-worker-report-v1. Keep response.result checks including all assumptions and unproved obligations; do not reduce these to booleans.",
+     "Root_terminal": "Explicit Root normalization of the full original process status/read observations. It is an attestation already accepted by Root, not a new host query or Python proof of durable transport.",
+-    "origin": "Full original completion file's exact normal publication/path/bytes/SHA. Same completed HIA publication for all ten; the runner reads the complete report projection and Root retains/has read original transport records.",
+-    "elf": "Actual shared native_artifact bytes from operation9, verified with operation10. Root writes full ordinary single-link file create-only. Its SHA must match operation9 and both proof subjects.",
++    "origin": "One final normal publication in AUTH.hia.publication must contain all ten original report paths. Sequences1–5 are the unchanged WORKER_REPORT.json files first published at ab190cee0c95786a977a15b23a99777ebe32984a; hia_binding additionally compares their full report objects, original operation identities and original raw-file pins/paths to the fixed plan. Sequences6–10 are the five genuinely new v2 operations. Root retains full raw transport; normalization never creates a replacement original report.",
++    "elf": "Actual shared native_artifact bytes from new operation9, verified by new operation10. Root creates only the previously fixed source_v1/libpen_portfolio_select_v1.so path required by the unmodified Rust loader. The Python source_v2 directory does not change that compiled-in path. Never replace an existing ELF.",
+     "loader": "Fresh actual whole-file SHA/size for the exact canonical ROG ld-linux path. No old host inference; the three other named libc/libm/libgcc pins remain the accepted current compiler epoch."
+   },
+   "Root_terminal_exact_keys": [
