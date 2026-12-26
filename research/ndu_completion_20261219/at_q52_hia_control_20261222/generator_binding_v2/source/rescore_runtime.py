@@ -1,0 +1,84 @@
+"""A current loaded numerical epoch; old fourteen content pins remain hard gates."""
+import hashlib
+import os
+from pathlib import Path
+import sys
+import time
+import types
+import recovered_runtime as old
+
+MAP_CAP = 1 << 20
+BYTE_CAP, CALL_CAP, OPEN_CAP = 2 << 30, 16384, 4100
+FILE_CAP, MODULE_CAP = 2048, 4096
+READER_FILE_CAP, READER_CAP = 512, 8
+VIRTUAL = {"torch.classes": ("_classes.py", "torch._classes", "_Classes", "classes"),
+           "torch.ops": ("_ops.py", "torch._ops", "_Ops", "ops")}
+VIRTUAL_SOURCE_PINS = {
+    str(old.SITE / "torch/_classes.py"): dict(bytes=1786, sha256="0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9"),
+    str(old.SITE / "torch/_ops.py"): dict(bytes=67363, sha256="55e4d9a86949d4960649283a43d2a09e20340f7d5fd8e83621646be5806cd72a")}
+
+
+def static_field(value, name, default=None):
+    data = vars(value)
+    if name in data:
+        return data[name]
+    for kind in type(value).__mro__:
+        if name in vars(kind):
+            return vars(kind)[name]
+    return default
+
+
+def need(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+class ReaderBook(dict):
+    """Keep old.Reader's local gates and reserve each actual request globally first."""
+    def __init__(self, values, owner):
+        self.owner = owner
+        super().__init__(values)
+
+    def __setitem__(self, key, value):
+        if key in ("reserved_bytes", "read_calls", "opens"):
+            delta = value - self.get(key, 0)
+            need(type(delta) is int and delta >= 0, "monotone_reader_account")
+            self.owner._actual_reserve(delta if key == "reserved_bytes" else 0,
+                                       delta if key == "read_calls" else 0,
+                                       delta if key == "opens" else 0)
+        super().__setitem__(key, value)
+
+
+class Epoch:
+    def __init__(self, source, output, historical, system, work_deadline, final_deadline):
+        self.source, self.output, self.historical, self.system = source, output, historical, system
+        self.deadline, self.final_deadline = work_deadline, final_deadline
+        self.allowed = (source, old.VENV, Path("/usr/lib"), Path("/usr/bin"))
+        self.expected, self.logical = {}, {}
+        self._active_reader = None
+        self.obs = dict(reserved_bytes=0, returned_bytes=0, reserved_calls=0, returned_calls=0,
+                        opens=0, maps_reads=0, readers=[], preflight={}, snapshots={},
+                        historical_metadata_drift=[], cleanup_errors=[], reader_file_cap=READER_FILE_CAP,
+                        reader_cap=READER_CAP,
+                        actual_IO_reservations=dict(bytes=0, calls=0, opens=0))
+
+    def _reserve(self, size, calls, opens=1):
+        need(time.monotonic() < self.deadline, "current_epoch_deadline")
+        need(0 <= size and self.obs["reserved_bytes"] + size <= BYTE_CAP
+             and self.obs["reserved_calls"] + calls <= CALL_CAP
+             and self.obs["opens"] + opens <= OPEN_CAP, "current_epoch_total_IO")
+        self.obs["reserved_bytes"] += size
+        self.obs["reserved_calls"] += calls
+        self.obs["opens"] += opens
+
+    def _actual_reserve(self, size, calls, opens):
+        book = self.obs["actual_IO_reservations"]
+        need(time.monotonic() < self.deadline and book["bytes"] + size <= BYTE_CAP
+             and book["calls"] + calls <= CALL_CAP and book["opens"] + opens <= OPEN_CAP,
+             "current_epoch_actual_pre_IO_cap")
+        book["bytes"] += size; book["calls"] += calls; book["opens"] += opens
+
+    def _target(self, path):
+        need(path.is_absolute(), "absolute_loaded_member")
+        target = path.resolve(strict=True)
+        need(any(target.is_relative_to(root) for root in self.allowed), "loaded_member_outside_roots")
