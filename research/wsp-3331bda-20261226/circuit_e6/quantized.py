@@ -29,7 +29,7 @@ def intersect(x,lo,hi):
         for j in np.flatnonzero(allowed&(lowi<=highi)):
             yield int(j),int(lowi[j]),int(highi[j])
 
-def candidates(p,x,y):
+def candidates(p,x,y,refinements=()):
     lower,upper=bins(y)
     w=p['w2']
     a=x@p['w1'].T+p['b1']
@@ -37,7 +37,17 @@ def candidates(p,x,y):
     z=h@w.T+p['b2']
     if y.shape!=z.shape or not np.isfinite(z).all():
         raise ValueError('invalid output')
-    if np.array_equal(z.astype(y.dtype),y):
+    silent=np.array_equal(z.astype(y.dtype),y)
+    for pos,high in refinements:
+        if high.shape!=y[pos].shape or high.dtype!=np.dtype("float32"):
+            raise ValueError("invalid extra probe")
+        low_,high_=bins(high)
+        lower[pos]=np.maximum(lower[pos],low_)
+        upper[pos]=np.minimum(upper[pos],high_)
+        if np.any(lower[pos]>upper[pos]):
+            return z,[],0
+        silent=silent and np.array_equal(z[pos].astype(high.dtype),high)
+    if silent:
         return z,[],0
     pad=1.e-12
     lo=lower-z-pad
@@ -72,14 +82,15 @@ def candidates(p,x,y):
             result.append((name,ix,u,v))
     return z,result,sum(v-u+1 for _,_,u,v in result)
 
-def solve(p,x,y):
-    z,possible,n=candidates(p,x,y)
+def solve(p,x,y,refinements=()):
+    z,possible,n=candidates(p,x,y,refinements)
     if n!=1:
         return None,n
     key,i,u,_=possible[0]
     q={k:v.copy() for k,v in p.items()}
     q[key][i]+=u/S
     pred=np.tanh(x@q['w1'].T+q['b1'])@q['w2'].T+q['b2']
-    if not np.array_equal(pred.astype(y.dtype),y):
+    if not np.array_equal(pred.astype(y.dtype),y) or any(
+            not np.array_equal(pred[pos].astype(high.dtype),high) for pos,high in refinements):
         return None,n
     return (key,i,float(q[key][i])),n
