@@ -1,6 +1,6 @@
 # 从训练轨迹到可核验结果，哪些条件已经满足
 
-2026-12-24 · [主线审计](AUDIT.md) · [可复现实验入口](recheck/README.md) · [此前证据](ROUND3.md) · [链端核验](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/719ab343cb0097c7ccbf2ac2ae1bbc25a3db0736/qualification/trajectory-useful-learning/RESEARCH_ROUND3.md)
+2026-12-24 · [主线审计](AUDIT.md) · [可复现实验入口](recheck/README.md) · [此前证据](ROUND3.md) · [第五轮实测](ROUND5.md) · [链端核验](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/719ab343cb0097c7ccbf2ac2ae1bbc25a3db0736/qualification/trajectory-useful-learning/RESEARCH_ROUND3.md)
 
 **当前可用范围是本机自愿接入、影子学习和回放。** 一个用户可以在原智能体继续处理任务时接入本机观察器。不同来源独立授权学习、读建议和撤回。现有证据来自公开模拟与离线宿主，未在真实用户间部署。研究中的可见文本模型与只收结构事件的宿主许可范围不同。尚不能把用户轨迹交换、工具执行、独立有益工作或基础模型列为已交付能力。
 
