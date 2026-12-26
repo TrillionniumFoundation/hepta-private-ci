@@ -610,3 +610,156 @@ async fn lost_native_exit_observer_emits_failure_without_a_known_process_exit() 
     assert_eq!(process.exit_code(), None);
     Ok(())
 }
+
+#[tokio::test]
+async fn network_denial_waits_for_observed_exit_and_pending_output_capture() -> anyhow::Result<()> {
+    let StreamingOutputHarness {
+        process,
+        stdout_tx,
+        exit_tx,
+        transcript,
+        context,
+        rx_event,
+    } = streaming_output_harness().await?;
+    let pending_output = b"PENDING_CAPTURE";
+    let output_buffer = Arc::clone(&process.output_handles().output_buffer);
+    let output_guard = output_buffer.lock().await;
+    stdout_tx.send(pending_output.to_vec())?;
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), async {
+        while transcript.lock().await.to_bytes() != pending_output {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await?;
+    // The real capture task has appended the transcript and is still blocked
+    // before output-buffer publication and the streaming broadcast.
+    tokio::time::pause();
+    let process_for_denial = Arc::clone(&process);
+    let (confirmation_armed_tx, confirmation_armed_rx) = tokio::sync::oneshot::channel();
+    let (confirmation_done_tx, confirmation_done_rx) = tokio::sync::oneshot::channel();
+    let network_denial_monitor = tokio::spawn(async move {
+        process_for_denial.record_failure("NETWORK_DENIED".to_string());
+        let confirmation = process_for_denial.terminate_and_observe();
+        tokio::pin!(confirmation);
+        assert!(futures::poll!(confirmation.as_mut()).is_pending());
+        confirmation_armed_tx.send(()).expect("confirmation armed");
+        confirmation.await.expect("retained exit must be observed");
+        confirmation_done_tx.send(()).expect("confirmation complete");
+    });
+    confirmation_armed_rx.await?;
+    assert!(!process.has_exited());
+    assert_eq!(process.exit_code(), None);
+    assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+    assert!(process.write(b"must remain rejected").await.is_err());
+
+    let cwd = codex_utils_path_uri::PathUri::parse("file:///denied-retained-exit")?;
+    let watcher = spawn_exit_watcher(
+        Arc::clone(&process),
+        Arc::clone(&context.session),
+        Arc::clone(&context.step_context.turn),
+        context.call_id,
+        vec!["denied-retained-exit".to_string()],
+        cwd,
+        /*process_id*/ 123,
+        /*plugin_attribution*/ None,
+        transcript,
+        Instant::now(),
+        Some(network_denial_monitor),
+        /*plugin_metrics_sidecar*/ None,
+    );
+    tokio::time::advance(Duration::from_millis(/*millis*/ 50)).await;
+    assert!(rx_event.try_recv().is_err());
+    exit_tx.send(23).expect("publish retained exit observation");
+    confirmation_done_rx.await?;
+    // Observation has finished while the original output task still has work.
+    // Aborting that task here would lose the real output delta below.
+    drop(output_guard);
+    drop(stdout_tx);
+    watcher.await?;
+
+    let mut streamed = Vec::new();
+    let item = loop {
+        match rx_event.recv().await?.msg {
+            EventMsg::ExecCommandOutputDelta(event) => streamed.extend(event.chunk),
+            EventMsg::ItemCompleted(completed) => {
+                let TurnItem::CommandExecution(item) = completed.item else {
+                    panic!("expected command execution");
+                };
+                break item;
+            }
+            event => panic!("unexpected event: {event:?}"),
+        }
+    };
+    assert_eq!(streamed, pending_output);
+    assert_eq!(
+        (item.status, item.exit_code, item.aggregated_output.as_deref()),
+        (
+            CommandExecutionStatus::Failed,
+            Some(23),
+            Some("PENDING_CAPTURE\nNETWORK_DENIED")
+        )
+    );
+    assert!(process.has_exited());
+    assert_eq!(process.exit_code(), Some(23));
+    assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+    Ok(())
+}
+
+#[tokio::test]
+async fn network_denial_keeps_a_lost_exit_observer_unknown() -> anyhow::Result<()> {
+    let StreamingOutputHarness {
+        process,
+        stdout_tx,
+        exit_tx,
+        transcript,
+        context,
+        rx_event,
+    } = streaming_output_harness().await?;
+    tokio::time::pause();
+    process.record_failure("NETWORK_DENIED".to_string());
+
+    let process_for_denial = Arc::clone(&process);
+    let started_at = Instant::now();
+    let network_denial_monitor = tokio::spawn(async move {
+        assert!(process_for_denial.terminate_and_observe().await.is_err());
+    });
+    let cwd = codex_utils_path_uri::PathUri::parse("file:///denied-lost-exit")?;
+    let watcher = spawn_exit_watcher(
+        Arc::clone(&process),
+        Arc::clone(&context.session),
+        Arc::clone(&context.step_context.turn),
+        context.call_id,
+        vec!["denied-lost-exit".to_string()],
+        cwd,
+        /*process_id*/ 123,
+        /*plugin_attribution*/ None,
+        transcript,
+        started_at,
+        Some(network_denial_monitor),
+        /*plugin_metrics_sidecar*/ None,
+    );
+    // A closed real driver exit channel is not an exit code, even after denial.
+    drop(exit_tx);
+    drop(stdout_tx);
+    watcher.await?;
+    assert_eq!(
+        started_at.elapsed(),
+        Duration::from_millis(/*millis*/ 150)
+    );
+    let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg else {
+        panic!("expected command completion");
+    };
+    let TurnItem::CommandExecution(item) = completed.item else {
+        panic!("expected command execution");
+    };
+    assert_eq!(
+        (item.status, item.exit_code, item.aggregated_output.as_deref()),
+        (CommandExecutionStatus::Failed, None, Some("NETWORK_DENIED"))
+    );
+    assert!(!process.has_exited());
+    assert_eq!(process.exit_code(), None);
+    assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+    assert!(process.write(b"must remain rejected").await.is_err());
+    assert!(rx_event.try_recv().is_err(), "no legacy end without exit evidence");
+    Ok(())
+}

@@ -429,7 +429,11 @@ fn terminate_process_on_network_denial(
         }
         let session = session.upgrade();
         let message = network_denial_message_for_session(session.as_ref(), Some(deferred)).await;
-        process.fail_and_terminate(message);
+        process.record_failure(message);
+        // The exit watcher awaits this monitor. Keep the denial fence immediate,
+        // then classify only after the retained exit observer has had its existing
+        // bounded confirmation window; an unconfirmed exit remains unknown.
+        let _ = process.terminate_and_observe().await;
     })
 }
 

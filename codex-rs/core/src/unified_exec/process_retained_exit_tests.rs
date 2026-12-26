@@ -255,3 +255,123 @@ async fn replay_failure_reconciles_retained_exit_without_clearing_failure() -> a
     }
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn network_denial_bounds_remote_ack_and_read_without_releasing_owner() -> anyhow::Result<()> {
+    for withheld_method in ["process/terminate", "process/read"] {
+        let listener = TcpListener::bind("127.0.0.1:0").await?;
+        let url = format!("ws://{}", listener.local_addr()?);
+        let (blocked_tx, blocked_rx) = oneshot::channel::<()>();
+        let (done_tx, mut done_rx) = oneshot::channel::<()>();
+        let peer = tokio::spawn(async move {
+            let mut socket = accept_session(&listener, /*expected_resume*/ None).await?;
+            let start = read_rpc(&mut socket).await?;
+            assert_eq!(start["method"], "process/start");
+            assert_eq!(start["params"]["processId"], "denied-exit-budget");
+            send_rpc(
+                &mut socket,
+                json!({
+                    "id": start["id"],
+                    "result": { "processId": "denied-exit-budget" }
+                }),
+            )
+            .await?;
+            let terminate = read_rpc(&mut socket).await?;
+            assert_eq!(terminate["method"], "process/terminate");
+            assert_eq!(terminate["params"]["processId"], "denied-exit-budget");
+            let mut read_count = 0;
+            if withheld_method == "process/read" {
+                send_rpc(
+                    &mut socket,
+                    json!({
+                        "id": terminate["id"],
+                        "result": { "running": true }
+                    }),
+                )
+                .await?;
+                let read = read_rpc(&mut socket).await?;
+                assert_eq!(read["method"], "process/read");
+                assert_eq!(read["params"]["processId"], "denied-exit-budget");
+                assert_eq!(read["params"]["waitMs"], 0);
+                read_count += 1;
+            }
+            blocked_tx.send(()).expect("withheld original response");
+            tokio::select! {
+                done = &mut done_rx => done?,
+                request = read_rpc(&mut socket) => {
+                    anyhow::bail!("unexpected request after withheld response: {:?}", request?);
+                }
+            }
+            anyhow::Ok(read_count)
+        });
+        let environment = Environment::create_for_tests(Some(url))?;
+        let started = environment
+            .get_exec_backend()
+            .start(ExecParams {
+                process_id: "denied-exit-budget".into(),
+                argv: vec!["ordinary-fixture".to_string()],
+                cwd: PathUri::parse("file:///denied-exit-budget")?,
+                env_policy: None,
+                shell_snapshot: None,
+                env: HashMap::new(),
+                tty: false,
+                pipe_stdin: false,
+                arg0: None,
+                sandbox: None,
+                enforce_managed_network: false,
+                managed_network: None,
+                network_proxy: None,
+            })
+            .await?;
+        let process = Arc::new(UnifiedExecProcess::from_exec_server_started(started).await?);
+        let manager = UnifiedExecProcessManager::default();
+        let process_id = manager.allocate_process_id().await;
+        manager.process_store.lock().await.processes.insert(
+            process_id,
+            ProcessEntry {
+                process: Arc::clone(&process),
+                plugin_metrics_sidecar: None,
+                call_id: "denied-exit-budget-call".to_string(),
+                process_id,
+                cwd: PathUri::parse("file:///denied-exit-budget")?,
+                initial_exec_command_active: Arc::new(AtomicBool::new(/*v*/ false)),
+                hook_command: "ordinary-fixture".to_string(),
+                tty: false,
+                network_approval: None,
+                session: Weak::new(),
+                last_used: tokio::time::Instant::now(),
+            },
+        );
+        process.record_failure("NETWORK_DENIED".to_string());
+        let observed = Arc::clone(&process);
+        let confirmation = tokio::spawn(async move {
+            observed.terminate_and_observe().await
+        });
+        timeout(Duration::from_secs(/*secs*/ 5), blocked_rx).await??;
+        assert!(
+            timeout(Duration::from_secs(/*secs*/ 5), confirmation)
+                .await??
+                .is_err()
+        );
+        assert!(!process.has_exited());
+        assert_eq!(process.exit_code(), None);
+        assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+        assert!(matches!(
+            process.write(b"must remain rejected").await,
+            Err(UnifiedExecError::ProcessFailed { .. })
+        ));
+        manager.release_process_id(process_id).await;
+        {
+            let store = manager.process_store.lock().await;
+            let entry = store.processes.get(&process_id).expect("retained owner");
+            assert!(Arc::ptr_eq(&entry.process, &process));
+            assert!(store.reserved_process_ids.contains(&process_id));
+        }
+        done_tx.send(()).expect("finish withheld-response fixture");
+        let read_count = timeout(Duration::from_secs(/*secs*/ 5), peer).await???;
+        assert_eq!(read_count, usize::from(withheld_method == "process/read"));
+        drop(manager);
+        drop(process);
+    }
+    Ok(())
+}

@@ -268,20 +268,31 @@ impl UnifiedExecProcess {
     }
 
     pub(super) async fn terminate_confirmed(&self) -> Result<(), UnifiedExecError> {
-        match &self.process_handle {
-            ProcessHandle::Local(process_handle) => process_handle.terminate(),
-            ProcessHandle::ExecServer(process_handle) => {
-                if let Err(error) = process_handle.terminate().await {
-                    let message = error.to_string();
-                    self.record_failure(message.clone());
-                    return Err(UnifiedExecError::process_failed(message));
+        self.terminate_and_observe().await?;
+        self.finish_termination();
+        Ok(())
+    }
+
+    /// Request termination once and observe the same retained process, leaving
+    /// output capture alive so the network-denial watcher can drain its backlog.
+    pub(super) async fn terminate_and_observe(&self) -> Result<(), UnifiedExecError> {
+        let failure_before_termination = self.failure_message();
+        // One existing absolute budget covers the termination acknowledgement,
+        // retained Read RPC and exit observation. An acknowledgement is not exit.
+        let confirmation_end = tokio::time::Instant::now() + EARLY_EXIT_GRACE_PERIOD;
+        let mut termination_request_finished = false;
+        let confirmation = async {
+            match &self.process_handle {
+                ProcessHandle::Local(process_handle) => process_handle.terminate(),
+                ProcessHandle::ExecServer(process_handle) => {
+                    if let Err(error) = process_handle.terminate().await {
+                        let message = error.to_string();
+                        self.record_failure(message.clone());
+                        return Err(UnifiedExecError::process_failed(message));
+                    }
                 }
             }
-        }
-        // The request above is not an exit witness. The same absolute deadline
-        // bounds both the retained Read RPC and observation, without retries.
-        let confirmation_end = tokio::time::Instant::now() + EARLY_EXIT_GRACE_PERIOD;
-        let confirmation = async {
+            termination_request_finished = true;
             if let Some(code) = self.exit_code() {
                 return Ok(code);
             }
@@ -313,7 +324,13 @@ impl UnifiedExecProcess {
                 if let Some(code) = self.exit_code() {
                     return Ok(code);
                 }
-                if let Some(message) = self.failure_message() {
+                // A prior policy failure fences input immediately, but the retained
+                // observer can still report an actual exit. Since failures retain
+                // their first message, a later observer failure remains bounded by
+                // the same confirmation deadline and cannot establish an exit.
+                if failure_before_termination.is_none()
+                    && let Some(message) = self.failure_message()
+                {
                     return Err(UnifiedExecError::process_failed(message));
                 }
                 state_rx.changed().await.map_err(|_| {
@@ -328,14 +345,19 @@ impl UnifiedExecProcess {
                 return Err(error);
             }
             Err(_) => {
-                let message =
-                    "termination request was accepted; process exit is unconfirmed".to_string();
+                let message = self.failure_message().unwrap_or_else(|| {
+                    if termination_request_finished {
+                        "termination request was accepted; process exit is unconfirmed".to_string()
+                    } else {
+                        "termination request was not acknowledged; process exit is unconfirmed"
+                            .to_string()
+                    }
+                });
                 self.record_failure(message.clone());
                 return Err(UnifiedExecError::process_failed(message));
             }
         };
         self.signal_exit(Some(exit_code));
-        self.finish_termination();
         Ok(())
     }
 
@@ -351,7 +373,7 @@ impl UnifiedExecProcess {
         }
     }
 
-    fn record_failure(&self, message: String) {
+    pub(super) fn record_failure(&self, message: String) {
         self.state_tx
             .send_modify(|state| *state = state.failed(message));
         self.output.cancellation_token.cancel();
