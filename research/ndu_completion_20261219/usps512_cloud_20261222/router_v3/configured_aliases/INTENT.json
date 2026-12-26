@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.root.cloud-account-alias-projection-intent.v1",
+  "reason": "Identify remaining configured account aliases before selecting any further original provider readiness observation; existing qiqian failures retained.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import json, os, stat\nout={\"schema\":\"hepta.compute.configured-account-aliases.v1\",\"credential_store_accessed\":False,\"credential_values_returned\":False,\"providers\":[]}\nfor provider in (\"colab\",\"kaggle\"):\n    path=\"/home/qian-qi/.config/hepta-\"+provider+\"/accounts.json\"\n    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)\n    try:\n        before=os.fstat(fd)\n        if not stat.S_ISREG(before.st_mode) or before.st_uid!=os.getuid() or before.st_size>65536:\n            raise ValueError(\"account_configuration_file_shape\")\n        raw=os.read(fd,65537)\n        after=os.fstat(fd)\n        fields=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_mode,s.st_uid,s.st_gid)\n        if len(raw)!=before.st_size or fields(before)!=fields(after):\n            raise ValueError(\"account_configuration_changed\")\n        data=json.loads(raw)\n        entries=data.get(\"accounts\")\n        if type(entries) is not dict or not 1<=len(entries)<=16:\n            raise ValueError(\"account_configuration_accounts\")\n        aliases=sorted(entries)\n        if any(type(x) is not str or not 1<=len(x)<=128 or not all(c.isascii() and (c.isalnum() or c in \"._-\") for c in x) for x in aliases):\n            raise ValueError(\"account_alias_shape\")\n        default=data.get(\"default_account\")\n        if default is not None and default not in aliases:\n            raise ValueError(\"default_alias_unconfigured\")\n        out[\"providers\"].append({\"provider\":provider,\"aliases\":aliases,\"default_alias\":default,\"stable_complete_configuration_read\":True})\n        del entries,data,raw\n    finally:\n        os.close(fd)\nwire=json.dumps(out,sort_keys=True,separators=(\",\",\":\"))+\"\\n\"\nif len(wire.encode())>4096: raise ValueError(\"alias_output_bound\")\nprint(wire,end=\"\")\n"
+    ],
+    "cwd": "/home/qian-qi",
+    "timeout_seconds": 30,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-cloud-configured-account-aliases-282018167c22-v1"
+  },
+  "scope": "Complete bounded read of two account configuration JSON files; return alias/default names only. No credential backend or provider API call, no account mutation or allocation.",
+  "no_automatic_provider_rotation": true,
+  "actual": null
+}
