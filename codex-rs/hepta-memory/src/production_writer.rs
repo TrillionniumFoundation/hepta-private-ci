@@ -727,6 +727,22 @@ impl ProductionDurableWriter {
             authority.lease_expires_at_unix_seconds,
         );
 
+        // Opening a protected writer consumes the authenticated Current cut
+        // even when the local lease preflight subsequently refuses takeover.
+        // Read-only inspection stays on observation_pool; only this explicit
+        // writer-opening intent crosses the existing coordinated checkout.
+        if store.bound_owner_publication().is_some() {
+            let connection = store
+                .pool
+                .acquire()
+                .await
+                .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+            if !store.commit_gate.commit_allowed() {
+                return Err(ProductionWriterError::CheckpointFenced);
+            }
+            drop(connection);
+        }
+
         // Preserve the more specific stale-grant error for an active lease,
         // then acquire the lifetime writer lock before making any mutating
         // lease decision.  The second inspection closes the small race
