@@ -5,18 +5,10 @@ use std::os::fd::OwnedFd;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::net::UnixStream;
 use std::path::Path;
-use std::time::Duration;
 use std::time::Instant;
 
-/// Bound only connection establishment; callers retain their existing I/O timeouts.
-pub(super) fn connect(path: &Path, timeout: Duration) -> io::Result<UnixStream> {
-    let deadline = Instant::now().checked_add(timeout).ok_or_else(|| {
-        io::Error::new(io::ErrorKind::InvalidInput, "Unix connect timeout overflow")
-    })?;
-    connect_before_deadline(path, deadline)
-}
-
-fn connect_before_deadline(path: &Path, deadline: Instant) -> io::Result<UnixStream> {
+/// Bound connection establishment by the control exchange's original deadline.
+pub(super) fn connect_before_deadline(path: &Path, deadline: Instant) -> io::Result<UnixStream> {
     let (address, address_len) = socket_addr(path)?;
     remaining_poll_millis(deadline)?;
 

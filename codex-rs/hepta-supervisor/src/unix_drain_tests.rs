@@ -6,6 +6,7 @@ use std::net::Shutdown;
 use std::os::unix::net::UnixDatagram;
 use std::os::unix::net::UnixListener;
 use std::os::unix::net::UnixStream;
+use std::time::Instant;
 
 use pretty_assertions::assert_eq;
 
@@ -24,7 +25,8 @@ use super::drain_io_error;
 use super::finish_control_request;
 use super::parse_agent_drain_response;
 use super::query_agent_drain_once;
-use super::read_agent_drain_response;
+use super::control_io;
+use super::read_agent_drain_frame;
 use crate::ProcessDriverError;
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
@@ -52,7 +54,7 @@ fn exchange(
         BufReader::new(&mut stream).read_line(&mut request)?;
         stream.write_all(&bytes)
     });
-    let observed = query_agent_drain_once(identity, /*request_id*/ 17);
+    let observed = query_agent_drain_once(identity, /*reference*/ None, /*request_id*/ 17);
     let completion = server
         .join()
         .map_err(|_| std::io::Error::other("test server panic"))?;
@@ -88,9 +90,9 @@ fn frame(response: &AgentdResponse) -> TestResult<Vec<u8>> {
 fn missing_or_closed_socket_never_becomes_a_drain_acknowledgement() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
-    assert!(!query_agent_drain_once(&identity, /*request_id*/ 17)?);
+    assert!(!query_agent_drain_once(&identity, /*reference*/ None, /*request_id*/ 17)?);
     assert!(!exchange(&identity, Vec::new())??);
-    assert!(!query_agent_drain_once(&identity, /*request_id*/ 18)?);
+    assert!(!query_agent_drain_once(&identity, /*reference*/ None, /*request_id*/ 18)?);
     Ok(())
 }
 
@@ -201,23 +203,28 @@ fn wrong_socket_protocol_remains_a_driver_fault() -> TestResult {
     let error = UnixStream::connect(&identity.control_socket)
         .expect_err("a stream must not connect to a datagram control socket");
     assert_eq!(error.raw_os_error(), Some(libc::EPROTOTYPE));
-    let fault = query_agent_drain_once(&identity, /*request_id*/ 17)
+    let fault = query_agent_drain_once(&identity, /*reference*/ None, /*request_id*/ 17)
         .expect_err("a wrong socket protocol must remain a driver fault");
     assert_eq!(fault.to_string(), format!("Agentd drain connect: {error}"));
     Ok(())
 }
 
 // Consume a complete response already written by a normally closed peer.
-// This uses no timing, retry or half-close.
+// The actual production reader keeps the original bounded frame and deadline.
 #[test]
 fn completed_reply_survives_peer_close_before_response_read() -> TestResult {
     let temp = tempfile::tempdir()?;
     let identity = identity(&temp)?;
     let expected = frame(&acknowledgement(&identity))?;
-    let (client, mut peer) = UnixStream::pair()?;
+    let (mut client, mut peer) = UnixStream::pair()?;
+    client.set_nonblocking(/*nonblocking*/ true)?;
     peer.write_all(&expected)?;
     drop(peer);
-    let observed = read_agent_drain_response(client)?;
+    let observed = control_io::read_response(
+        &mut client,
+        usize::try_from(MAX_CONTROL_FRAME_BYTES + 1)?,
+        Instant::now() + super::HEALTH_PROBE_IO_TIMEOUT,
+    )?;
     assert_eq!(observed, expected);
     assert!(parse_agent_drain_response(
         &identity, /*request_id*/ 17, &observed
@@ -244,5 +251,26 @@ fn transport_context_retains_error_kind_and_original_errno() -> TestResult {
             .ok_or_else(|| std::io::Error::other("missing original drain error"))?;
         assert_eq!(source.source.raw_os_error(), Some(code));
     }
+    Ok(())
+}
+
+#[test]
+fn missing_drain_socket_retains_connect_context_without_acknowledging() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let error = read_agent_drain_frame(&identity, /*reference*/ None, b"drain\n")
+        .expect_err("missing control socket must reject the exchange");
+    assert_eq!(error.kind(), std::io::ErrorKind::NotFound);
+    let source = error
+        .get_ref()
+        .and_then(|value| value.downcast_ref::<DrainIoError>())
+        .ok_or_else(|| std::io::Error::other("missing original drain error"))?;
+    assert_eq!(
+        (source.stage, source.source.raw_os_error()),
+        ("connect", Some(libc::ENOENT))
+    );
+    assert!(!query_agent_drain_once(
+        &identity, /*reference*/ None, /*request_id*/ 17
+    )?);
     Ok(())
 }

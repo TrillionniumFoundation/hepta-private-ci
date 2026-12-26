@@ -12,7 +12,6 @@ use std::time::Instant;
 
 use pretty_assertions::assert_eq;
 
-use super::connect;
 use super::connect_before_deadline;
 use super::socket_addr;
 use super::wait_for_connection;
@@ -26,7 +25,7 @@ fn connects_to_owned_listener_with_blocking_cloexec_stream() -> io::Result<()> {
     let path = directory.path().join("control.sock");
     let listener = UnixListener::bind(&path)?;
     listener.set_nonblocking(/*nonblocking*/ true)?;
-    let mut client = connect(&path, HEALTH_PROBE_IO_TIMEOUT)?;
+    let mut client = connect_before_deadline(&path, Instant::now() + HEALTH_PROBE_IO_TIMEOUT)?;
     let (mut server, _) = listener.accept()?;
     client.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     server.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
@@ -63,7 +62,7 @@ fn refused_owned_listener_preserves_connection_refused() -> io::Result<()> {
     let path = directory.path().join("control.sock");
     let listener = UnixListener::bind(&path)?;
     drop(listener);
-    let error = connect(&path, HEALTH_PROBE_IO_TIMEOUT).expect_err("listener was closed");
+    let error = connect_before_deadline(&path, Instant::now() + HEALTH_PROBE_IO_TIMEOUT).expect_err("listener was closed");
     assert_eq!(error.kind(), io::ErrorKind::ConnectionRefused);
     Ok(())
 }
@@ -85,8 +84,8 @@ fn full_owned_listener_backlog_returns_eagain_without_fake_connection() -> io::R
     {
         return Err(io::Error::last_os_error());
     }
-    let _first_client = connect(&path, HEALTH_PROBE_IO_TIMEOUT)?;
-    let error = connect(&path, HEALTH_PROBE_IO_TIMEOUT).expect_err("listen queue is full");
+    let _first_client = connect_before_deadline(&path, Instant::now() + HEALTH_PROBE_IO_TIMEOUT)?;
+    let error = connect_before_deadline(&path, Instant::now() + HEALTH_PROBE_IO_TIMEOUT).expect_err("listen queue is full");
     assert_eq!(error.raw_os_error(), Some(libc::EAGAIN));
     let _accepted = listener.accept()?;
     assert_eq!(

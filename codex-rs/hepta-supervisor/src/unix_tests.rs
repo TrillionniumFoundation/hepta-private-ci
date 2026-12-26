@@ -259,7 +259,7 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
     let identity = AgentHealthProbeIdentity {
         agent_id: expected_agent.clone(),
         spawn_generation: 7,
-        process_id: 41,
+        process_id: std::process::id(),
         workspace: temp.path().join("workspace"),
         home_root: temp.path().join("home"),
         run_root: temp.path().join("run"),
@@ -271,7 +271,7 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
         expected_agent.clone(),
         /*spawn_generation*/ 7,
         /*current_generation*/ 7,
-        /*process_id*/ 41,
+        identity.process_id,
     );
     assert!(serve_and_probe(&identity, /*request_id*/ 1, exact));
 
@@ -280,7 +280,7 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
         other_agent,
         /*spawn_generation*/ 7,
         /*current_generation*/ 7,
-        /*process_id*/ 41,
+        identity.process_id,
     );
     assert!(!serve_and_probe(
         &identity,
@@ -293,7 +293,7 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
         expected_agent.clone(),
         /*spawn_generation*/ 7,
         /*current_generation*/ 8,
-        /*process_id*/ 41,
+        identity.process_id,
     );
     assert!(!serve_and_probe(
         &identity,
@@ -306,15 +306,17 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
         expected_agent,
         /*spawn_generation*/ 7,
         /*current_generation*/ 7,
-        /*process_id*/ 42,
+        identity.process_id + 1,
     );
     assert!(!serve_and_probe(
         &identity, /*request_id*/ 4, wrong_pid
     ));
 
     let running = running_health_response(
-        &identity, /*spawn_generation*/ 7, /*current_generation*/ 8,
-        /*process_id*/ 41,
+        &identity,
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 8,
+        identity.process_id,
     );
     assert!(serve_and_probe(
         &identity,
@@ -336,7 +338,7 @@ fn matrix_health_transport_rejects_response_larger_than_one_mib() {
         release_id: "matrixd-v1".to_string(),
         process_incarnation: "matrixd-incarnation-1".to_string(),
         plane_epoch: 13,
-        process_id: 41,
+        process_id: std::process::id(),
         control_socket: socket.clone(),
     };
     let listener = UnixListener::bind(&socket).expect("bind Matrix probe socket");
