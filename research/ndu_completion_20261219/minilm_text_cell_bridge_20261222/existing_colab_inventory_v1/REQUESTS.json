@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.minilm13.existing-colab-inventory-requests.v1",
+  "status": "source-only; Root dispatch only",
+  "requests": [
+    {
+      "account_alias": "sunfo",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "sunfo",
+          "manage",
+          "inventory"
+        ],
+        "cwd": "/home/qian-qi",
+        "idempotency_key": "ndu-minilm13-colab-sunfo-inventory-282018167c22-v1",
+        "timeout_seconds": 300,
+        "memory_max_bytes": 536870912,
+        "cpu_quota_percent": 100,
+        "nice": 10
+      },
+      "actual": null
+    },
+    {
+      "account_alias": "tomas",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "tomas",
+          "manage",
+          "inventory"
+        ],
+        "cwd": "/home/qian-qi",
+        "idempotency_key": "ndu-minilm13-colab-tomas-inventory-282018167c22-v1",
+        "timeout_seconds": 300,
+        "memory_max_bytes": 536870912,
+        "cpu_quota_percent": 100,
+        "nice": 10
+      },
+      "actual": null
+    }
+  ],
+  "operation_scope": {
+    "provider_operations": "existing authenticated inventory reads only",
+    "allocation": 0,
+    "submit": 0,
+    "model": 0,
+    "session_creation": 0,
+    "release_or_restart": 0,
+    "route_or_auth_config_changes": 0,
+    "agent_credential_value_reads": 0,
+    "normal_auth_refresh_possible": true,
+    "normal_cached_auth_local_write_possible": true,
+    "automatic_retry": false
+  },
+  "not_derived_from_ssh_host_list": true,
+  "success_is_not_original13_qualification": true
+}

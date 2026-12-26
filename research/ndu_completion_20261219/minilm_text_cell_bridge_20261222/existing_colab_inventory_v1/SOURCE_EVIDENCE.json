@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.minilm13.cloud-route-source-evidence.v1",
+  "normal_ref_read": "d8cb89c37ec59ec05483326d36bb6555164457f9",
+  "sources": [
+    {
+      "id": "S02",
+      "path": "/home/qian-qi/.hepta-colab-releases/artifact-observation-dispatch-v336r1/release_dispatcher.py",
+      "bytes": 31582,
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "source_container_blob": "a33979456312a098573463425c389eedaeb6f1b6"
+    },
+    {
+      "id": "S07",
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/manage_colab.py",
+      "bytes": 68749,
+      "sha256": "fc8976def311ee9a5cbee4b8ba6522ccd3d8a4715fdb40e8c5dcf372ba341053",
+      "source_container_blob": "a33979456312a098573463425c389eedaeb6f1b6"
+    },
+    {
+      "id": "S08",
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/account_launcher.py",
+      "bytes": 10561,
+      "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+      "source_container_blob": "a33979456312a098573463425c389eedaeb6f1b6"
+    },
+    {
+      "id": "S09",
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/authorize_colab.py",
+      "bytes": 17919,
+      "sha256": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+      "source_container_blob": "a33979456312a098573463425c389eedaeb6f1b6"
+    },
+    {
+      "id": "S12",
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "bytes": 1027,
+      "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e",
+      "source_container_blob": "a33979456312a098573463425c389eedaeb6f1b6"
+    }
+  ],
+  "source_container": {
+    "blob": "a33979456312a098573463425c389eedaeb6f1b6",
+    "bytes": 382036,
+    "sha256": "b5a55a0c688856b32354fd83708173aafa486046e92831da746ef0961a67d511"
+  },
+  "semantic_scope": [
+    "S02 make_plan and current manage closure full verification",
+    "S07 Backend.__init__, Backend.inventory, read_rest, assignments, assignment_projection, Manager.readiness, main inventory dispatch",
+    "S08 main account identity and noninteractive manage dispatch",
+    "S09 preflight_keyring and authorize normal cache/tokeninfo path"
+  ],
+  "historical": {
+    "aliases_observation": {
+      "blob_sha": "7c250656e7b6e01ffb53fb7744e3c45a472d0f7e",
+      "bytes": 7745,
+      "sha256": "9c5c99823036d4aaa909615d61e62ca6ab73f61e19c0ba08c52f55e7ddaf15d6"
+    },
+    "old_readiness_container": {
+      "blob": "63670d457326ebb385a87336623bef2364f0caa0",
+      "full_bytes": 48435,
+      "sha256": "3e72586c0fc2b2360efb4846f71784d2494fa1c7a8a92252591a4377c19610e5"
+    },
+    "later_qiqian_colab": {
+      "blob": "ed135bcbebd37a478672562a389b255e1818b130",
+      "status": "AUTH_KEYRING_LOCKED; ready=false"
+    },
+    "later_qiqian_kaggle": {
+      "blob": "05d0be0ff629ed502ca164a71b84ae5970b33dc8",
+      "status": "refresh HTTP401 UNAUTHENTICATED; remote_effect_unknown=true; no replay"
+    }
+  },
+  "findings": {
+    "readiness_not_capacity": true,
+    "inventory_reads": [
+      "get_consumption_user_info",
+      "list_assignments",
+      "GET subscription",
+      "GET runtimespecs"
+    ],
+    "no_current_sunfo_tomas_readiness_in_this_evidence": true,
+    "installed_current_closure_validated_by_original_dispatcher_on_future_call": true,
+    "strict_zero_host_write_guarantee": false
+  }
+}
