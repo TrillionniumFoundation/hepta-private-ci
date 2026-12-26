@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.pen-constrained-independent-review.manifest.v1",
+  "reviewer": "/root/ndu_theory_v2",
+  "target_index": {
+    "blob_sha": "0c19f9c3a84e30f97569278b2974f78991405c36",
+    "bytes": 10622,
+    "sha256": "d444388b1a2f76fda0a27f8b06ee8ad80a552581b4e1e4c0d97424ca4e12c65b"
+  },
+  "payloads": 3,
+  "payload_bytes": 43436,
+  "files": [
+    {
+      "name": "REVIEW_ZH.md",
+      "blob_sha": "322f314396de163216ab4e8ecd1778ba28f553e3",
+      "bytes": 14418,
+      "sha256": "28e71b13ca3e41189d3747f8607e2bc3f35be8d88eaea7a8402ac2ce58bc824c",
+      "lines": 146,
+      "full_readback_equal": true
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "blob_sha": "2291476dd3c9104d7ab03519a1d66b5b82c32886",
+      "bytes": 7796,
+      "sha256": "1bb764b6efe417f3bfaed7b2514e30b314e3dd2c2f5eac1e4954ea7c26e20278",
+      "lines": 274,
+      "full_readback_equal": true
+    },
+    {
+      "name": "READS.json",
+      "blob_sha": "daaba09fb8d3596d535a3cb1076ebda83c1777e3",
+      "bytes": 21222,
+      "sha256": "458d6bc5887adbc9ad76e634ec6209979288b0ab9bcc00d3f2662d17e933a0e8",
+      "lines": 599,
+      "full_readback_equal": true
+    }
+  ],
+  "readback": {
+    "objects": 36,
+    "bytes_per_pass": 836478,
+    "all_first_last_equal": true,
+    "lossless_large_integer_identity": {
+      "original38": true,
+      "source13": true,
+      "runtime": true,
+      "directory": true,
+      "source_common25": true,
+      "appended_receipt_samples": true,
+      "method": "JSON lexical numeric tokens above safe integer range represented as exact decimal strings; string literals preserved; no candidate execution"
+    }
+  },
+  "conclusion": "No definite new normal-path blocker found within specified source/math/identity review scope; no new execution or performance claim.",
+  "execution": {
+    "candidate": 0,
+    "qualification": 0,
+    "model": 0,
+    "Python_compilation": 0,
+    "H": 0,
+    "host": 0,
+    "HIA": 0,
+    "ref_updates": 0
+  }
+}
