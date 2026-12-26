@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.model-bounded-resume.materialization-handoff.v2",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source",
+  "source_manifest_sha256": "5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28",
+  "actual_job": "1a2b366bec0-d253-31f6b",
+  "normal_status": "succeeded",
+  "normal_exit_code": 0,
+  "normal_complete": true,
+  "normal_durable": true,
+  "normal_stdout_bytes": 286,
+  "normal_stderr_bytes": 0,
+  "source_members": 10,
+  "AST_compile_only": 5,
+  "candidate_imports": 0,
+  "candidate_entry_calls": 0,
+  "network_requests": 0,
+  "model_imports": 0,
+  "science_calls": 0,
+  "source_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/SOURCE_PACKET.original.json",
+    "bytes": 138452,
+    "sha256": "d80a20cceea40b737d5411a7ff58940f653e61620276d683d42449155e148ac4"
+  },
+  "source_private_HEAD_response_pin": "46df428563b65f71f418e835afdde39bd7e59dcfce08f0c9a44668aa5159b4f5",
+  "source_private_HEAD_response_bytes": 3298,
+  "original_v1_unchanged": true,
+  "original_v1_AST_result_not_candidate_run": true,
+  "current_GET_execution_authorized": false,
+  "files": {
+    "REQUEST.original.json": "{\n  \"host\": \"desktop\",\n  \"executable\": \"/usr/bin/python3.12\",\n  \"args\": [\n    \"-I\",\n    \"-S\",\n    \"-B\",\n    \"-c\",\n    \"import ast, hashlib, json, os, sys, time, traceback\\nfrom pathlib import Path\\nstarted=time.monotonic()\\npacket_path, expected_sha, expected_size, workspace, expected_mf, request_path=sys.argv[1:]\\nexpected_size=int(expected_size)\\nroot=Path(workspace)\\njob=os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\")\\ndef enc(x):return (json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+\\\"\\\\n\\\").encode(\\\"utf8\\\")\\ndef sha(x):return hashlib.sha256(x).hexdigest()\\ndef write(path,raw):\\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\\n    try:\\n        at=0\\n        while at<len(raw):\\n            n=os.write(fd,raw[at:])\\n            if n<=0:raise OSError(\\\"short write made no progress\\\")\\n            at+=n\\n        os.fsync(fd)\\n    finally:os.close(fd)\\n    saved=Path(path).read_bytes()\\n    if saved!=raw:raise ValueError(\\\"full-byte materialization readback\\\")\\n    parentfd=os.open(str(Path(path).parent),os.O_RDONLY|os.O_DIRECTORY)\\n    try:os.fsync(parentfd)\\n    finally:os.close(parentfd)\\n    return {\\\"bytes\\\":len(raw),\\\"sha256\\\":sha(raw)}\\ntry:\\n    packet_file=Path(packet_path)\\n    for q in [packet_file,*packet_file.parents,root,*root.parents]:\\n        if q.is_symlink():raise ValueError(\\\"no source or workspace symlink\\\")\\n    before=packet_file.stat()\\n    raw=packet_file.read_bytes()\\n    after=packet_file.stat()\\n    fields=lambda st:(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)\\n    if fields(before)!=fields(after) or len(raw)!=expected_size or sha(raw)!=expected_sha:\\n        raise ValueError(\\\"fixed complete source packet identity\\\")\\n    packet=json.loads(raw)\\n    if packet[\\\"workspace\\\"]!=workspace or packet[\\\"source_root\\\"]!=workspace+\\\"/source\\\":\\n        raise ValueError(\\\"fixed owned source directory\\\")\\n    files=packet[\\\"files\\\"]\\n    if len(files)!=10 or packet[\\\"source_manifest_sha256\\\"]!=expected_mf:\\n        raise ValueError(\\\"fixed ten-source identity\\\")\\n    mfraw=files[\\\"SOURCE_MANIFEST.json\\\"].encode(\\\"utf8\\\")\\n    if sha(mfraw)!=expected_mf:raise ValueError(\\\"fixed source manifest SHA\\\")\\n    mf=json.loads(mfraw)\\n    if mf[\\\"schema\\\"]!=\\\"hepta.model-bounded-resume.source.v1\\\" or len(mf[\\\"members\\\"])!=9:\\n        raise ValueError(\\\"manifest schema/count\\\")\\n    byname={r[\\\"path\\\"]:r for r in mf[\\\"members\\\"]}\\n    if set(files)!=(set(byname)|{\\\"SOURCE_MANIFEST.json\\\"}):raise ValueError(\\\"source closure\\\")\\n    for name,text in files.items():\\n        if \\\"/\\\" in name or \\\"\\\\\\\\\\\" in name or name in (\\\".\\\",\\\"..\\\"):raise ValueError(\\\"flat source name\\\")\\n        content=text.encode(\\\"utf8\\\")\\n        identity={\\\"bytes\\\":len(content),\\\"sha256\\\":sha(content)}\\n        if identity!=packet[\\\"file_identities\\\"][name]:raise ValueError(\\\"packet member SHA\\\")\\n        if name!=\\\"SOURCE_MANIFEST.json\\\" and identity!={k:byname[name][k] for k in (\\\"bytes\\\",\\\"sha256\\\")}:\\n            raise ValueError(\\\"manifest member SHA\\\")\\n    root.mkdir(mode=0o700,exist_ok=False)\\n    source=root/\\\"source\\\"\\n    source.mkdir(mode=0o700)\\n    prep=root/\\\"preparation\\\"\\n    prep.mkdir(mode=0o700)\\n    write(root/\\\"SOURCE_PACKET.original.json\\\",raw)\\n    write(prep/\\\"MATERIALIZATION_REQUEST.original.json\\\",Path(request_path).read_bytes())\\n    identities={}\\n    for name in sorted(files):\\n        identities[name]=write(source/name,files[name].encode(\\\"utf8\\\"))\\n    write(prep/\\\"MATERIALIZED_SOURCE_IDENTITIES.json\\\",enc(identities))\\n    syntax=[]\\n    for name in sorted(files):\\n        if name.endswith(\\\".py\\\"):\\n            tree=ast.parse(files[name],filename=str(source/name),mode=\\\"exec\\\")\\n            code=compile(tree,str(source/name),\\\"exec\\\",dont_inherit=True,optimize=0)\\n            syntax.append({\\\"path\\\":name,\\\"AST\\\":True,\\\"compile_only\\\":True,\\\"executed\\\":False})\\n    if len(syntax)!=5:raise ValueError(\\\"five Python AST/compile count\\\")\\n    if os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\")!=job:raise ValueError(\\\"normal job changed\\\")\\n    if set(x.name for x in source.iterdir())!=set(files):raise ValueError(\\\"exact physical source closure\\\")\\n    for name,record in identities.items():\\n        actual=(source/name).read_bytes()\\n        if record!={\\\"bytes\\\":len(actual),\\\"sha256\\\":sha(actual)}:raise ValueError(\\\"final source rehash\\\")\\n    receipt={\\\"schema\\\":\\\"hepta.model-bounded-resume.static-ready.v1\\\",\\\"status\\\":\\\"PASSED\\\",\\n             \\\"packet\\\":{\\\"path\\\":packet_path,\\\"bytes\\\":len(raw),\\\"sha256\\\":sha(raw)},\\n             \\\"source_root\\\":str(source),\\\"source_manifest_sha256\\\":expected_mf,\\n             \\\"source_members\\\":10,\\\"Python_AST_compile_only\\\":5,\\\"syntax\\\":syntax,\\n             \\\"source_identities\\\":identities,\\\"job_before\\\":job,\\\"job_after\\\":os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\"),\\n             \\\"elapsed_seconds\\\":time.monotonic()-started,\\\"candidate_imports\\\":0,\\\"candidate_entry_calls\\\":0,\\n             \\\"network_requests\\\":0,\\\"GET\\\":0,\\\"model_imports\\\":0,\\\"science_calls\\\":0}\\n    write(root/\\\"READY.json\\\",enc(receipt))\\n    print(json.dumps({\\\"status\\\":\\\"PASSED\\\",\\\"source_members\\\":10,\\\"AST_compile_only\\\":5,\\n          \\\"source_manifest\\\":expected_mf,\\\"network_requests\\\":0,\\\"source_root\\\":str(source)},sort_keys=True))\\nexcept BaseException as exc:\\n    failure={\\\"schema\\\":\\\"hepta.model-bounded-resume.static-failure.v1\\\",\\\"status\\\":\\\"FAILED\\\",\\n             \\\"type\\\":type(exc).__name__,\\\"message\\\":str(exc),\\\"traceback\\\":traceback.format_exc(),\\n             \\\"job\\\":job,\\\"elapsed_seconds\\\":time.monotonic()-started,\\\"network_requests\\\":0,\\n             \\\"candidate_imports\\\":0,\\\"candidate_entry_calls\\\":0}\\n    if root.is_dir():\\n        try:write(root/\\\"STATIC_FAILURE.json\\\",enc(failure))\\n        except BaseException as secondary:print(json.dumps({\\\"preservation_error\\\":str(secondary)}),file=sys.stderr)\\n    print(json.dumps(failure,sort_keys=True),file=sys.stderr)\\n    raise SystemExit(1)\\n\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v1/SOURCE_PACKET_REVISION_V2.json\",\n    \"d80a20cceea40b737d5411a7ff58940f653e61620276d683d42449155e148ac4\",\n    \"138452\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2\",\n    \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v1/MATERIALIZATION_REQUEST_V2.json\"\n  ],\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"idempotency_key\": \"ndu-embeddinggemma2-bounded-model-resume-materialize-first-29c21622-20261226-v2\",\n  \"timeout_seconds\": 60,\n  \"memory_max_bytes\": 536870912,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15\n}\n",
+    "START.original.json": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-c\",\n      \"import ast, hashlib, json, os, sys, time, traceback\\nfrom pathlib import Path\\nstarted=time.monotonic()\\npacket_path, expected_sha, expected_size, workspace, expected_mf, request_path=sys.argv[1:]\\nexpected_size=int(expected_size)\\nroot=Path(workspace)\\njob=os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\")\\ndef enc(x):return (json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+\\\"\\\\n\\\").encode(\\\"utf8\\\")\\ndef sha(x):return hashlib.sha256(x).hexdigest()\\ndef write(path,raw):\\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\\n    try:\\n        at=0\\n        while at<len(raw):\\n            n=os.write(fd,raw[at:])\\n            if n<=0:raise OSError(\\\"short write made no progress\\\")\\n            at+=n\\n        os.fsync(fd)\\n    finally:os.close(fd)\\n    saved=Path(path).read_bytes()\\n    if saved!=raw:raise ValueError(\\\"full-byte materialization readback\\\")\\n    parentfd=os.open(str(Path(path).parent),os.O_RDONLY|os.O_DIRECTORY)\\n    try:os.fsync(parentfd)\\n    finally:os.close(parentfd)\\n    return {\\\"bytes\\\":len(raw),\\\"sha256\\\":sha(raw)}\\ntry:\\n    packet_file=Path(packet_path)\\n    for q in [packet_file,*packet_file.parents,root,*root.parents]:\\n        if q.is_symlink():raise ValueError(\\\"no source or workspace symlink\\\")\\n    before=packet_file.stat()\\n    raw=packet_file.read_bytes()\\n    after=packet_file.stat()\\n    fields=lambda st:(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)\\n    if fields(before)!=fields(after) or len(raw)!=expected_size or sha(raw)!=expected_sha:\\n        raise ValueError(\\\"fixed complete source packet identity\\\")\\n    packet=json.loads(raw)\\n    if packet[\\\"workspace\\\"]!=workspace or packet[\\\"source_root\\\"]!=workspace+\\\"/source\\\":\\n        raise ValueError(\\\"fixed owned source directory\\\")\\n    files=packet[\\\"files\\\"]\\n    if len(files)!=10 or packet[\\\"source_manifest_sha256\\\"]!=expected_mf:\\n        raise ValueError(\\\"fixed ten-source identity\\\")\\n    mfraw=files[\\\"SOURCE_MANIFEST.json\\\"].encode(\\\"utf8\\\")\\n    if sha(mfraw)!=expected_mf:raise ValueError(\\\"fixed source manifest SHA\\\")\\n    mf=json.loads(mfraw)\\n    if mf[\\\"schema\\\"]!=\\\"hepta.model-bounded-resume.source.v1\\\" or len(mf[\\\"members\\\"])!=9:\\n        raise ValueError(\\\"manifest schema/count\\\")\\n    byname={r[\\\"path\\\"]:r for r in mf[\\\"members\\\"]}\\n    if set(files)!=(set(byname)|{\\\"SOURCE_MANIFEST.json\\\"}):raise ValueError(\\\"source closure\\\")\\n    for name,text in files.items():\\n        if \\\"/\\\" in name or \\\"\\\\\\\\\\\" in name or name in (\\\".\\\",\\\"..\\\"):raise ValueError(\\\"flat source name\\\")\\n        content=text.encode(\\\"utf8\\\")\\n        identity={\\\"bytes\\\":len(content),\\\"sha256\\\":sha(content)}\\n        if identity!=packet[\\\"file_identities\\\"][name]:raise ValueError(\\\"packet member SHA\\\")\\n        if name!=\\\"SOURCE_MANIFEST.json\\\" and identity!={k:byname[name][k] for k in (\\\"bytes\\\",\\\"sha256\\\")}:\\n            raise ValueError(\\\"manifest member SHA\\\")\\n    root.mkdir(mode=0o700,exist_ok=False)\\n    source=root/\\\"source\\\"\\n    source.mkdir(mode=0o700)\\n    prep=root/\\\"preparation\\\"\\n    prep.mkdir(mode=0o700)\\n    write(root/\\\"SOURCE_PACKET.original.json\\\",raw)\\n    write(prep/\\\"MATERIALIZATION_REQUEST.original.json\\\",Path(request_path).read_bytes())\\n    identities={}\\n    for name in sorted(files):\\n        identities[name]=write(source/name,files[name].encode(\\\"utf8\\\"))\\n    write(prep/\\\"MATERIALIZED_SOURCE_IDENTITIES.json\\\",enc(identities))\\n    syntax=[]\\n    for name in sorted(files):\\n        if name.endswith(\\\".py\\\"):\\n            tree=ast.parse(files[name],filename=str(source/name),mode=\\\"exec\\\")\\n            code=compile(tree,str(source/name),\\\"exec\\\",dont_inherit=True,optimize=0)\\n            syntax.append({\\\"path\\\":name,\\\"AST\\\":True,\\\"compile_only\\\":True,\\\"executed\\\":False})\\n    if len(syntax)!=5:raise ValueError(\\\"five Python AST/compile count\\\")\\n    if os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\")!=job:raise ValueError(\\\"normal job changed\\\")\\n    if set(x.name for x in source.iterdir())!=set(files):raise ValueError(\\\"exact physical source closure\\\")\\n    for name,record in identities.items():\\n        actual=(source/name).read_bytes()\\n        if record!={\\\"bytes\\\":len(actual),\\\"sha256\\\":sha(actual)}:raise ValueError(\\\"final source rehash\\\")\\n    receipt={\\\"schema\\\":\\\"hepta.model-bounded-resume.static-ready.v1\\\",\\\"status\\\":\\\"PASSED\\\",\\n             \\\"packet\\\":{\\\"path\\\":packet_path,\\\"bytes\\\":len(raw),\\\"sha256\\\":sha(raw)},\\n             \\\"source_root\\\":str(source),\\\"source_manifest_sha256\\\":expected_mf,\\n             \\\"source_members\\\":10,\\\"Python_AST_compile_only\\\":5,\\\"syntax\\\":syntax,\\n             \\\"source_identities\\\":identities,\\\"job_before\\\":job,\\\"job_after\\\":os.environ.get(\\\"HEPTA_RUNTIME_JOB_ID\\\"),\\n             \\\"elapsed_seconds\\\":time.monotonic()-started,\\\"candidate_imports\\\":0,\\\"candidate_entry_calls\\\":0,\\n             \\\"network_requests\\\":0,\\\"GET\\\":0,\\\"model_imports\\\":0,\\\"science_calls\\\":0}\\n    write(root/\\\"READY.json\\\",enc(receipt))\\n    print(json.dumps({\\\"status\\\":\\\"PASSED\\\",\\\"source_members\\\":10,\\\"AST_compile_only\\\":5,\\n          \\\"source_manifest\\\":expected_mf,\\\"network_requests\\\":0,\\\"source_root\\\":str(source)},sort_keys=True))\\nexcept BaseException as exc:\\n    failure={\\\"schema\\\":\\\"hepta.model-bounded-resume.static-failure.v1\\\",\\\"status\\\":\\\"FAILED\\\",\\n             \\\"type\\\":type(exc).__name__,\\\"message\\\":str(exc),\\\"traceback\\\":traceback.format_exc(),\\n             \\\"job\\\":job,\\\"elapsed_seconds\\\":time.monotonic()-started,\\\"network_requests\\\":0,\\n             \\\"candidate_imports\\\":0,\\\"candidate_entry_calls\\\":0}\\n    if root.is_dir():\\n        try:write(root/\\\"STATIC_FAILURE.json\\\",enc(failure))\\n        except BaseException as secondary:print(json.dumps({\\\"preservation_error\\\":str(secondary)}),file=sys.stderr)\\n    print(json.dumps(failure,sort_keys=True),file=sys.stderr)\\n    raise SystemExit(1)\\n\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v1/SOURCE_PACKET_REVISION_V2.json\",\n      \"d80a20cceea40b737d5411a7ff58940f653e61620276d683d42449155e148ac4\",\n      \"138452\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2\",\n      \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v1/MATERIALIZATION_REQUEST_V2.json\"\n    ],\n    \"created_unix_ms\": 1798306184896,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b366bec0-d253-31f6b\",\n    \"idempotency_key\": \"ndu-embeddinggemma2-bounded-model-resume-materialize-first-29c21622-20261226-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b366bec0-d253-31f6b\",\n    \"request_digest\": \"af3bd8adac034f65fa63fbd24e98bee0c37c9bef2a2011e8435b5eed386cc6a5\",\n    \"request_fingerprint\": 12626924220690157413,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b366bec0-d253-31f6b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b366bec0-d253-31f6b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+    "STATUS.original.json": "{\n  \"at_unix_ms\": 1798306187234,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b366bec0-d253-31f6b\",\n  \"launch_nonce\": \"ce7f4afd2376852a5cee3d8dab1917b9\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 286,\n      \"stored\": 286\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+    "LOGS.original.json": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b366bec0-d253-31f6b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b224153545f636f6d70696c655f6f6e6c79223a20352c20226e6574776f726b5f7265717565737473223a20302c2022736f757263655f6d616e6966657374223a202235653136623738346635646338613031626336396532306665346539396535613231613232633033326562306563346233346264396439653836363936663238222c2022736f757263655f6d656d62657273223a2031302c2022736f757263655f726f6f74223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d626f756e6465642d6d6f64656c2d726573756d652d32303236313232362d76322f736f75726365222c2022737461747573223a2022504153534544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 286,\n    \"offset\": 0,\n    \"size\": 286,\n    \"text\": \"{\\\"AST_compile_only\\\": 5, \\\"network_requests\\\": 0, \\\"source_manifest\\\": \\\"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\\\", \\\"source_members\\\": 10, \\\"source_root\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source\\\", \\\"status\\\": \\\"PASSED\\\"}\\n\"\n  }\n}",
+    "READY.original.json": "{\n  \"GET\": 0,\n  \"Python_AST_compile_only\": 5,\n  \"candidate_entry_calls\": 0,\n  \"candidate_imports\": 0,\n  \"elapsed_seconds\": 1.0173199929995462,\n  \"job_after\": \"1a2b366bec0-d253-31f6b\",\n  \"job_before\": \"1a2b366bec0-d253-31f6b\",\n  \"model_imports\": 0,\n  \"network_requests\": 0,\n  \"packet\": {\n    \"bytes\": 138452,\n    \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v1/SOURCE_PACKET_REVISION_V2.json\",\n    \"sha256\": \"d80a20cceea40b737d5411a7ff58940f653e61620276d683d42449155e148ac4\"\n  },\n  \"schema\": \"hepta.model-bounded-resume.static-ready.v1\",\n  \"science_calls\": 0,\n  \"source_identities\": {\n    \"MODEL_API.original.json\": {\n      \"bytes\": 6684,\n      \"sha256\": \"b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b\"\n    },\n    \"PLAN_FIXED.json\": {\n      \"bytes\": 9657,\n      \"sha256\": \"f4bc3a9a1d788571afa5bf0325304f122010fb1be793d3138a4f3f701e9775f8\"\n    },\n    \"README_ZH.md\": {\n      \"bytes\": 6701,\n      \"sha256\": \"45be811475bf93b637f7e55773b64e0d5cdf0ba5ac9c933e5417428a520815e4\"\n    },\n    \"SOURCE_MANIFEST.json\": {\n      \"bytes\": 1445,\n      \"sha256\": \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\"\n    },\n    \"SOURCE_ONLY_NOTICE.json\": {\n      \"bytes\": 351,\n      \"sha256\": \"83206c39162498cd9cd5153ad263d5b8e6c8b31740ee4ec0b75444cd32fa79a4\"\n    },\n    \"origin_io.py\": {\n      \"bytes\": 3771,\n      \"sha256\": \"cee4f626b1a6a8c715a31708b17fa7ac1a31135f6424682e5062b10e136393bc\"\n    },\n    \"resume_admission.py\": {\n      \"bytes\": 11450,\n      \"sha256\": \"90e0f78afca0b1230a04bc8e219ee87346f96c365d8f7231f63dfc6ae1ebe8c4\"\n    },\n    \"resume_assets.py\": {\n      \"bytes\": 18955,\n      \"sha256\": \"e1fac77f6443e5c45d6c25079f1bfbbb8a881665bc08f0edfdada35f0a38bc1a\"\n    },\n    \"resume_http.py\": {\n      \"bytes\": 15473,\n      \"sha256\": \"eba2137ceeb11a7455461a85a550cbe57fa28830ba07b10dcbc945c0dabee97b\"\n    },\n    \"run_model_resume.py\": {\n      \"bytes\": 22733,\n      \"sha256\": \"34be39fee39ebf03c347f141316583163b7cd7259671bbb69b6736f641a6f0ec\"\n    }\n  },\n  \"source_manifest_sha256\": \"5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28\",\n  \"source_members\": 10,\n  \"source_root\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/source\",\n  \"status\": \"PASSED\",\n  \"syntax\": [\n    {\n      \"AST\": true,\n      \"compile_only\": true,\n      \"executed\": false,\n      \"path\": \"origin_io.py\"\n    },\n    {\n      \"AST\": true,\n      \"compile_only\": true,\n      \"executed\": false,\n      \"path\": \"resume_admission.py\"\n    },\n    {\n      \"AST\": true,\n      \"compile_only\": true,\n      \"executed\": false,\n      \"path\": \"resume_assets.py\"\n    },\n    {\n      \"AST\": true,\n      \"compile_only\": true,\n      \"executed\": false,\n      \"path\": \"resume_http.py\"\n    },\n    {\n      \"AST\": true,\n      \"compile_only\": true,\n      \"executed\": false,\n      \"path\": \"run_model_resume.py\"\n    }\n  ]\n}\n",
+    "SOURCE_MANIFEST.original.json": "{\n  \"schema\": \"hepta.model-bounded-resume.source.v1\",\n  \"members\": [\n    {\n      \"path\": \"MODEL_API.original.json\",\n      \"bytes\": 6684,\n      \"sha256\": \"b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b\"\n    },\n    {\n      \"path\": \"origin_io.py\",\n      \"bytes\": 3771,\n      \"sha256\": \"cee4f626b1a6a8c715a31708b17fa7ac1a31135f6424682e5062b10e136393bc\"\n    },\n    {\n      \"path\": \"PLAN_FIXED.json\",\n      \"bytes\": 9657,\n      \"sha256\": \"f4bc3a9a1d788571afa5bf0325304f122010fb1be793d3138a4f3f701e9775f8\"\n    },\n    {\n      \"path\": \"README_ZH.md\",\n      \"bytes\": 6701,\n      \"sha256\": \"45be811475bf93b637f7e55773b64e0d5cdf0ba5ac9c933e5417428a520815e4\"\n    },\n    {\n      \"path\": \"resume_admission.py\",\n      \"bytes\": 11450,\n      \"sha256\": \"90e0f78afca0b1230a04bc8e219ee87346f96c365d8f7231f63dfc6ae1ebe8c4\"\n    },\n    {\n      \"path\": \"resume_assets.py\",\n      \"bytes\": 18955,\n      \"sha256\": \"e1fac77f6443e5c45d6c25079f1bfbbb8a881665bc08f0edfdada35f0a38bc1a\"\n    },\n    {\n      \"path\": \"resume_http.py\",\n      \"bytes\": 15473,\n      \"sha256\": \"eba2137ceeb11a7455461a85a550cbe57fa28830ba07b10dcbc945c0dabee97b\"\n    },\n    {\n      \"path\": \"run_model_resume.py\",\n      \"bytes\": 22733,\n      \"sha256\": \"34be39fee39ebf03c347f141316583163b7cd7259671bbb69b6736f641a6f0ec\"\n    },\n    {\n      \"path\": \"SOURCE_ONLY_NOTICE.json\",\n      \"bytes\": 351,\n      \"sha256\": \"83206c39162498cd9cd5153ad263d5b8e6c8b31740ee4ec0b75444cd32fa79a4\"\n    }\n  ]\n}\n"
+  },
+  "file_identities": {
+    "REQUEST.original.json": {
+      "bytes": 6707,
+      "sha256": "78f3f91b97f4177f6b8eeb29759d004c5cd40fc88436d329123955aaeecf9e9e"
+    },
+    "START.original.json": {
+      "bytes": 7421,
+      "sha256": "0c8cda2a330705aba387975f5cbfe2e384701532060c789251778849fab77118"
+    },
+    "STATUS.original.json": {
+      "bytes": 730,
+      "sha256": "63c5e70515d907cb8bfff1382cdb66c28919b488d213c5c1b445029dfdd9c73b"
+    },
+    "LOGS.original.json": {
+      "bytes": 1199,
+      "sha256": "259676e5b82305820b9e129d2f9b065e26b26a7c4109eeb671f5c828f8486918"
+    },
+    "READY.original.json": {
+      "bytes": 2883,
+      "sha256": "e89bbbc5fbbdcf2680bbbadb1f3985b78d76f014334c8ee94ff6f0d371b8d3ea"
+    },
+    "SOURCE_MANIFEST.original.json": {
+      "bytes": 1445,
+      "sha256": "5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28"
+    }
+  },
+  "transport_static_review": {
+    "schema": "hepta.model-bounded-resume.author-transport-recheck.v1",
+    "review_kind": "post-materialization author second static read; not independent third-party peer",
+    "source_manifest_sha256": "5e16b784f5dc8a01bc69e20fe4e99e5a21a22c032eb0ec4b34bd9d9e86696f28",
+    "GET_executions": 0,
+    "candidate_imports": 0,
+    "checks": [
+      {
+        "name": "HTTP failure not retryable",
+        "file": "resume_http.py",
+        "locations": [
+          18,
+          250,
+          314
+        ],
+        "conclusion": "HTTPError stops new admissions before bounded error-body retention, never enters classified NetworkFault retry. Nested HTTPError in URLError is also refused."
+      },
+      {
+        "name": "available transient prefix durable first",
+        "file": "resume_assets.py",
+        "locations": [
+          39,
+          48,
+          61,
+          156
+        ],
+        "conclusion": "Available bytes and IncompleteRead.partial are written, fsynced, byte-read-back, and sealed into an immutable attempt before retry decision. Local seal errors stop globally. Retried offset advances by actual durable bytes only."
+      },
+      {
+        "name": "four-slot admission and stop",
+        "file": "resume_assets.py",
+        "locations": [
+          184,
+          191
+        ],
+        "conclusion": "At most four outstanding window futures. No further submit after stop; every request handler has a stop/deadline gate. Existing in-flight API returns are preserved and drained. The stop is cooperative new-request admission, not a claim to cancel packets already admitted to the library."
+      },
+      {
+        "name": "exact ranges and fixed origin",
+        "file": "resume_http.py",
+        "locations": [
+          63,
+          265
+        ],
+        "conclusion": "Every logical request starts at the one fixed official revision origin; normal redirects keep method and Range/If-Range. Final 206 length/start/end/total/strong ETag are exact. No cached old 403 query and no post-HTTP-failure alternate entry."
+      },
+      {
+        "name": "counts and capacity",
+        "file": "run_model_resume.py",
+        "locations": [
+          112,
+          129,
+          361
+        ],
+        "conclusion": "502 logical windows; at most 518 range + 5 small + 2 head admissions and 2625 per-hop intents; body reads max 8891. Exact successful new asset bytes 1048542347. 4 GiB is the fresh output subtree gate, not a filesystem quota on all old workspaces. Final directory inventory is checked. Already returned bytes can cross an admission threshold and are preserved before failure; 256 MiB metadata reserve and 8 GiB free-space admission are explicit."
+      },
+      {
+        "name": "final identity and outcome",
+        "file": "resume_assets.py",
+        "locations": [
+          234,
+          369
+        ],
+        "conclusion": "No holes or scheduled-byte inference: exact returned parts are rehashed during contiguous assembly, whole fixed LFS/Git hashes are verified, and the final manifest independently rehashes assets. Isolated RESULT is insufficient; receipt, finalization errors, archive and actual normal terminal jointly determine success."
+      }
+    ],
+    "known_prefreeze_issue": {
+      "found_by": "root",
+      "issue": "private HEAD response SHA transcribed as 69 characters",
+      "fixed_in_plan_only": true,
+      "actual_bytes": 3298,
+      "actual_sha256": "46df428563b65f71f418e835afdde39bd7e59dcfce08f0c9a44668aa5159b4f5",
+      "old_v1_still_preserved": true
+    },
+    "remaining_blockers_found_in_this_recheck": [],
+    "scope_limits": [
+      "No transport execution/fault injection was performed.",
+      "Network completion is not implied by the wall-budget extrapolation.",
+      "Filesystem/hard-kill failures preserve the available prefix; no absolute retention guarantee.",
+      "The original 403 body remains unavailable and its cause is not inferred."
+    ]
+  },
+  "pending": "Root publication, actual commit/source authorization, and the one frozen normal GET role; no GET has run."
+}
