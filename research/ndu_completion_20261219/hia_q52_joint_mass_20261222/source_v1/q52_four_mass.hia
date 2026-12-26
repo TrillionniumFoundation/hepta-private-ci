@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_q52_joint_mass_v1
+exports(q52_four_mass_admit_v1)
+fn q52_four_mass_admit_v1(q00:u64,q10:u64,q01:u64,q11:u64) -> (u64) effects() entry(entry)
+block entry(q00:u64,q10:u64,q01:u64,q11:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  quantum:u64 = const() {"value":4503599627370496}
+  range00:bool = compare.le(q00,quantum)
+  range10:bool = compare.le(q10,quantum)
+  range01:bool = compare.le(q01,quantum)
+  range11:bool = compare.le(q11,quantum)
+  range_left:bool = bool.and(range00,range10)
+  range_right:bool = bool.and(range01,range11)
+  in_range:bool = bool.and(range_left,range_right)
+  safe00:u64 = select(range00,q00,zero)
+  safe10:u64 = select(range10,q10,zero)
+  safe01:u64 = select(range01,q01,zero)
+  safe11:u64 = select(range11,q11,zero)
+  sum_left:u64 = int.add.wrap(safe00,safe10)
+  sum_right:u64 = int.add.wrap(safe01,safe11)
+  sum_all:u64 = int.add.wrap(sum_left,sum_right)
+  total_ok:bool = compare.eq(sum_all,quantum)
+  accepted:bool = bool.and(in_range,total_ok)
+  answer:u64 = select(accepted,one,zero)
+  ret(answer)
+end
