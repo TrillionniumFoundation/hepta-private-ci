@@ -192,3 +192,4 @@ def one_reference(model, public, label, book, deadline):
     except BaseException as error:
         row["error"] = dict(type=type(error).__name__, message=str(error)[:1000])
         if book["first_error"] is None: book["first_error"] = row["error"]
+        raise
