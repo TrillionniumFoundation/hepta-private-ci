@@ -1,0 +1,110 @@
+--- a/a/pen_continuation_reference_v1.js
++++ b/b/pen_continuation_reference_v1.js
+@@ -170,7 +170,6 @@
+       });
+     }
+     const result=solved.get(root),gain=R.sub(result.candidate,result.old);
+-    out.complete=true;
+     out.epoch=epoch;
+     out.root=root;
+     out.resource_names=names;
+@@ -181,6 +180,7 @@
+       gain:R.text(gain),improvement_lower:R.text(result.L),
+       accept_in_explicit_finite_model:positive(result.L)};
+     out.caps=R.caps;
++    out.complete=true;
+   } catch (error) {
+     out.first_error={code:typeof error.code==="string"?error.code:"unexpected_reference_error",
+       message:String(error.message||error)};
+--- a/a/CONTINUATION_BRIDGE_ZH.md
++++ b/b/CONTINUATION_BRIDGE_ZH.md
+@@ -95,7 +95,7 @@
+ Bhat_s^a[v]=q_s^a+Σ_j what_saj v(saj)。
+ 每个可比较动作必须有已证
+ sup_{v_j∈I_j}|B_s^a[v]−Bhat_s^a[v]|≤η_s^a。               (4)
+-η可由完整有限真表精确算出，也可由已证误差包络给出；未知不能置0，训练MSE不能代替。
++η可由完整有限真表的有理区间外包或另行证明的误差包络给出；未知不能置0，训练MSE不能代替。本参考逐atom分别取系数差的端点，重复child可能使该有理外包保守；不承诺它等于紧supremum。
+ 
+ 固定incumbent π、candidate σ、critic u_s∈I_s。对同一合法菜单计算actor gap：
+ α_s=max_{a∈C(s)}Bhat_s^a[u]−Bhat_s^{σ(s)}[u]≥0。           (5)
+@@ -156,6 +156,6 @@
+ 
+ ## 12. 最小参考实现与尚缺事实
+ 
+-随包的有界有理参考只消费显式有限联合表：同一atom含物理p、真/近似正运输、资源、duration、后继。它完整检查正支资源和盒闭合，再从系数差精确计算统一η，枚举合法菜单，输出ρ、α、E、L及独立真表旧/新值。参考fixture是新代数验证，不执行PEN、不生成时延数据，不创建Owner。
++随包的有界有理参考只消费显式有限联合表：同一atom含物理p、真/近似正运输、资源、duration、后继。它完整检查正支资源和盒闭合，再逐atom用有理算术计算统一η外包（重复child时未必紧），枚举合法菜单，输出ρ、α、E、L及独立真表旧/新值。参考fixture是新代数验证，不执行PEN、不生成时延数据，不创建Owner。
+ 
+ 尚待：新live六点原字与两个顺序的paid输出；真实新critic拟合/运行；额外critic/selector/decoder物理价格；随机completion或一般driver的完整算子和统一误差界；192维商状态充分性；全模态/全神经全局最优。任何未知不能用既有terminal gate填成已闭合。
+--- a/a/CONTINUATION_CONTRACT.json
++++ b/b/CONTINUATION_CONTRACT.json
+@@ -366,15 +366,15 @@
+   },
+   "sources": {
+     "proof": {
+-      "blob_sha": "52445d2bec67292d91312ada4206d252643f40f5",
+-      "bytes": 15064,
+-      "sha256": "3972c0ac74a9135bc7b493b81118df371a703c280ef2cfacc9f1d00b0e91a6cd",
++      "blob_sha": "f39bcfd81b72707d5d0000c6baa8d53166c41db7",
++      "bytes": 15234,
++      "sha256": "4cf907bc1c363c80e71e9139d39f4f85bd5b64f2ad43ece1314e9602f41b1e14",
+       "lines": 161
+     },
+     "reference": {
+-      "blob_sha": "36b49bf22dcf15d6f70f6bb64334883ba506d7e8",
++      "blob_sha": "e7b441f29fd5fea4b29c52161eff146df3e5c66f",
+       "bytes": 10020,
+-      "sha256": "c44bf0c33fbb6bf1528727b38da2a077357fb0314afba6dcae1ad5c2d197343d",
++      "sha256": "f78fbf5a6a137eb87b8f6d9e298515f29a7ecac08d08f1a0a7ae64f0c1d6b214",
+       "lines": 189
+     },
+     "cases": {
+--- a/a/FIXED_DIAGNOSTIC_PLAN.json
++++ b/b/FIXED_DIAGNOSTIC_PLAN.json
+@@ -15,9 +15,9 @@
+     },
+     {
+       "filename": "pen_continuation_reference_v1.js",
+-      "blob_sha": "36b49bf22dcf15d6f70f6bb64334883ba506d7e8",
++      "blob_sha": "e7b441f29fd5fea4b29c52161eff146df3e5c66f",
+       "bytes": 10020,
+-      "sha256": "c44bf0c33fbb6bf1528727b38da2a077357fb0314afba6dcae1ad5c2d197343d",
++      "sha256": "f78fbf5a6a137eb87b8f6d9e298515f29a7ecac08d08f1a0a7ae64f0c1d6b214",
+       "lines": 189
+     },
+     {
+--- a/a/STATIC_ONLY_REVIEW.json
++++ b/b/STATIC_ONLY_REVIEW.json
+@@ -64,7 +64,7 @@
+     {
+       "name": "full_box_and_uniform_defect",
+       "passed": true,
+-      "detail": "Exact affine coefficient interval, not a fitted RMSE."
++      "detail": "Exact rational per-atom coefficient enclosure; repeated child atoms can make this conservative rather than a tight supremum."
+     },
+     {
+       "name": "terminal_error_initialized",
+@@ -190,22 +190,32 @@
+       "name": "deadline_is_absorbing_for_new_actions",
+       "passed": true,
+       "detail": "Nonterminal states require time<deadline; any state at the fixed deadline must be a terminal with no actions. This added pre-execution guard changes none of the fixed fixture states."
++    },
++    {
++      "name": "success_only_after_last_metered_comparison",
++      "passed": true,
++      "detail": "The sole complete=true assignment follows summary construction (including positive(L)) and caps. Catch cannot retain a prior successful flag after a late charged comparison failure."
++    },
++    {
++      "name": "same_child_alias_scope_explicit",
++      "passed": true,
++      "detail": "Proof states per-atom rational enclosure, not a tight bound when child references repeat. For true weights(1,0) and approximate weights(0,1) to the same x in[-1,1], actual defect0 is contained by[-2,2]. This witness was symbolically reviewed, not executed."
+     }
+   ],
+   "full_source_readbacks": [
+     {
+       "filename": "CONTINUATION_BRIDGE_ZH.md",
+-      "blob_sha": "52445d2bec67292d91312ada4206d252643f40f5",
+-      "bytes": 15064,
+-      "sha256": "3972c0ac74a9135bc7b493b81118df371a703c280ef2cfacc9f1d00b0e91a6cd",
++      "blob_sha": "f39bcfd81b72707d5d0000c6baa8d53166c41db7",
++      "bytes": 15234,
++      "sha256": "4cf907bc1c363c80e71e9139d39f4f85bd5b64f2ad43ece1314e9602f41b1e14",
