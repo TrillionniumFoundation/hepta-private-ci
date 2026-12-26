@@ -1,0 +1,1019 @@
+{
+  "schema": "ACT2_B_ONLY_EXACT_FEASIBILITY_V1",
+  "scope": "Existing cached T and BASE only; no model forward or quality evaluator.",
+  "formula": "RN32(BASE_ij + RN32(T_i * B_j)); finite B; overflow rejected",
+  "inputs": {
+    "B": {
+      "bytes": 8,
+      "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f"
+    },
+    "T": {
+      "bytes": 288,
+      "sha256": "6792ad388d7fc9e3adcdee5405e700d62cb88904e7635b1feb39921d71a9410e"
+    },
+    "BASE": {
+      "bytes": 576,
+      "sha256": "d2ba540ca891eb91093abefd035b93fafe5cd984177369049f814dd07098cdf6"
+    },
+    "LOGITS": {
+      "bytes": 576,
+      "sha256": "d3d4d0633e1d11d736f3936025e88ee373d414e9d809c1016129dc44c4814195"
+    },
+    "B_PRODUCT": {
+      "bytes": 576,
+      "sha256": "6287730c9d9768a7eca6c10024d67ddf5a4ad97479bf02bd33badad1e8f91898"
+    },
+    "labels": {
+      "bytes": 20574,
+      "sha256": "ae55ea11f9ecd10e7def2a485a99958c89f11623bd69ae1bc7a11926ca02f8ec"
+    },
+    "numeric_profile": {
+      "bytes": 13439,
+      "sha256": "151140588ae83ea55d81439dc3a8be8bbb893d27841e79462adc051039737952"
+    },
+    "semantic_protocol": {
+      "bytes": 21870,
+      "sha256": "131262915b77f52017407dd00a87448787469cf830b09756c7d61888cfe2f98a"
+    },
+    "kernel_source": {
+      "bytes": 20843,
+      "sha256": "8c56bd7a204a5f15e639e95d6363979ca7ed41f0cdcb7034ef622de5ff7a744c"
+    },
+    "RN_reference": {
+      "bytes": 4990,
+      "sha256": "d5b32690077c7df4d75781dbd2e10fb667a5c6cf5a99d3021291679e6309fd95"
+    },
+    "semantic_head_source": {
+      "bytes": 21070,
+      "sha256": "1db7e90aea88e017e53724a28b84c0046bb508f2108cf85c26711924761d61a9"
+    },
+    "capture_binding": {
+      "bytes": 9088,
+      "sha256": "58d44acc6448fe86da0987ef4ec8b3b18d5eda55449fefb0b88165bbdc9b308e"
+    },
+    "capture_result": {
+      "bytes": 21309,
+      "sha256": "22d3b7814dd903c349b326abc3cd2652f3708add925db98bec35c1e7b45eb839"
+    },
+    "baseline_result": {
+      "bytes": 159131,
+      "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+    }
+  },
+  "source_sha256": "948d384d4f5a0dd960bcb408d227b810970214ab5261ab796a5cff73b0a963d3",
+  "baseline_72_products_and_logits_exact": true,
+  "feasible_set": "Cartesian product of the two inclusive binary32 word intervals",
+  "intervals": [
+    {
+      "coordinate": 0,
+      "original": {
+        "word_hex": "bc23819e",
+        "exact": "-5357775/536870912",
+        "float": -0.00997963361442089
+      },
+      "lower": {
+        "word_hex": "bc2381a5",
+        "exact": "-10715557/1073741824",
+        "float": -0.009979640133678913
+      },
+      "upper": {
+        "word_hex": "bc238192",
+        "exact": "-5357769/536870912",
+        "float": -0.009979622438549995
+      },
+      "lower_key": 1138523738,
+      "upper_key": 1138523757,
+      "feasible_word_count": 20,
+      "lower_active_rows": [
+        10
+      ],
+      "upper_active_rows": [
+        7
+      ]
+    },
+    {
+      "coordinate": 1,
+      "original": {
+        "word_hex": "3c23819e",
+        "exact": "5357775/536870912",
+        "float": 0.00997963361442089
+      },
+      "lower": {
+        "word_hex": "3c238192",
+        "exact": "5357769/536870912",
+        "float": 0.009979622438549995
+      },
+      "upper": {
+        "word_hex": "3c2381a5",
+        "exact": "10715557/1073741824",
+        "float": 0.009979640133678913
+      },
+      "lower_key": 3156443538,
+      "upper_key": 3156443557,
+      "feasible_word_count": 20,
+      "lower_active_rows": [
+        7
+      ],
+      "upper_active_rows": [
+        10
+      ]
+    }
+  ],
+  "price_constraints": [
+    [
+      {
+        "price_row": 0,
+        "lower_key": 1138523348,
+        "upper_key": 1138524266
+      },
+      {
+        "price_row": 1,
+        "lower_key": 1138523312,
+        "upper_key": 1138524241
+      },
+      {
+        "price_row": 2,
+        "lower_key": 1138523590,
+        "upper_key": 1138524512
+      },
+      {
+        "price_row": 3,
+        "lower_key": 1138523030,
+        "upper_key": 1138523939
+      },
+      {
+        "price_row": 4,
+        "lower_key": 1138523097,
+        "upper_key": 1138524008
+      },
+      {
+        "price_row": 5,
+        "lower_key": 1138523357,
+        "upper_key": 1138524275
+      },
+      {
+        "price_row": 6,
+        "lower_key": 1138523009,
+        "upper_key": 1138523942
+      },
+      {
+        "price_row": 7,
+        "lower_key": 1138522842,
+        "upper_key": 1138523757
+      },
+      {
+        "price_row": 8,
+        "lower_key": 1138523555,
+        "upper_key": 1138524470
+      },
+      {
+        "price_row": 9,
+        "lower_key": 1138523646,
+        "upper_key": 1138524570
+      },
+      {
+        "price_row": 10,
+        "lower_key": 1138523738,
+        "upper_key": 1138524682
+      },
+      {
+        "price_row": 11,
+        "lower_key": 1138523299,
+        "upper_key": 1138524193
+      },
+      {
+        "price_row": 12,
+        "lower_key": 1138522943,
+        "upper_key": 1138523912
+      },
+      {
+        "price_row": 13,
+        "lower_key": 1138523463,
+        "upper_key": 1138524378
+      },
+      {
+        "price_row": 14,
+        "lower_key": 1138522891,
+        "upper_key": 1138523842
+      },
+      {
+        "price_row": 15,
+        "lower_key": 1138523160,
+        "upper_key": 1138524108
+      },
+      {
+        "price_row": 16,
+        "lower_key": 1138522977,
+        "upper_key": 1138523902
+      },
+      {
+        "price_row": 17,
+        "lower_key": 1138523617,
+        "upper_key": 1138524525
+      },
+      {
+        "price_row": 18,
+        "lower_key": 1138523347,
+        "upper_key": 1138524294
+      },
+      {
+        "price_row": 19,
+        "lower_key": 1138523136,
+        "upper_key": 1138524067
+      },
+      {
+        "price_row": 20,
+        "lower_key": 1138523575,
+        "upper_key": 1138524515
+      },
+      {
+        "price_row": 21,
+        "lower_key": 1138523089,
+        "upper_key": 1138524009
+      },
+      {
+        "price_row": 22,
+        "lower_key": 1138523512,
+        "upper_key": 1138524448
+      },
+      {
+        "price_row": 23,
+        "lower_key": 1138523691,
+        "upper_key": 1138524619
+      },
+      {
+        "price_row": 24,
+        "lower_key": 1138523021,
+        "upper_key": 1138523933
+      },
+      {
+        "price_row": 25,
+        "lower_key": 1138523420,
+        "upper_key": 1138524329
+      },
+      {
+        "price_row": 26,
+        "lower_key": 1138523283,
+        "upper_key": 1138524191
+      },
+      {
+        "price_row": 27,
+        "lower_key": 1138523475,
+        "upper_key": 1138524406
+      },
+      {
+        "price_row": 28,
+        "lower_key": 1138523547,
+        "upper_key": 1138524454
+      },
+      {
+        "price_row": 29,
+        "lower_key": 1138523143,
+        "upper_key": 1138524059
+      },
+      {
+        "price_row": 30,
+        "lower_key": 1138523317,
+        "upper_key": 1138524238
+      },
+      {
+        "price_row": 31,
+        "lower_key": 1138523728,
+        "upper_key": 1138524665
+      }
+    ],
+    [
+      {
+        "price_row": 0,
+        "lower_key": 3156443029,
+        "upper_key": 3156443947
+      },
+      {
+        "price_row": 1,
+        "lower_key": 3156443054,
+        "upper_key": 3156443983
+      },
+      {
+        "price_row": 2,
+        "lower_key": 3156442782,
+        "upper_key": 3156443706
+      },
+      {
+        "price_row": 3,
+        "lower_key": 3156443356,
+        "upper_key": 3156444265
+      },
+      {
+        "price_row": 4,
+        "lower_key": 3156443288,
+        "upper_key": 3156444197
+      },
+      {
+        "price_row": 5,
+        "lower_key": 3156443020,
+        "upper_key": 3156443938
+      },
+      {
+        "price_row": 6,
+        "lower_key": 3156443354,
+        "upper_key": 3156444285
+      },
+      {
+        "price_row": 7,
+        "lower_key": 3156443538,
+        "upper_key": 3156444453
+      },
+      {
+        "price_row": 8,
+        "lower_key": 3156442824,
+        "upper_key": 3156443741
+      },
+      {
+        "price_row": 9,
+        "lower_key": 3156442724,
+        "upper_key": 3156443650
+      },
+      {
+        "price_row": 10,
+        "lower_key": 3156442613,
+        "upper_key": 3156443557
+      },
+      {
+        "price_row": 11,
+        "lower_key": 3156443102,
+        "upper_key": 3156443996
+      },
+      {
+        "price_row": 12,
+        "lower_key": 3156443383,
+        "upper_key": 3156444352
+      },
+      {
+        "price_row": 13,
+        "lower_key": 3156442916,
+        "upper_key": 3156443833
+      },
+      {
+        "price_row": 14,
+        "lower_key": 3156443452,
+        "upper_key": 3156444405
+      },
+      {
+        "price_row": 15,
+        "lower_key": 3156443187,
+        "upper_key": 3156444136
+      },
+      {
+        "price_row": 16,
+        "lower_key": 3156443393,
+        "upper_key": 3156444318
+      },
+      {
+        "price_row": 17,
+        "lower_key": 3156442770,
+        "upper_key": 3156443678
+      },
+      {
+        "price_row": 18,
+        "lower_key": 3156443001,
+        "upper_key": 3156443948
+      },
+      {
+        "price_row": 19,
+        "lower_key": 3156443228,
+        "upper_key": 3156444159
+      },
+      {
+        "price_row": 20,
+        "lower_key": 3156442780,
+        "upper_key": 3156443720
+      },
+      {
+        "price_row": 21,
+        "lower_key": 3156443285,
+        "upper_key": 3156444207
+      },
+      {
+        "price_row": 22,
+        "lower_key": 3156442846,
+        "upper_key": 3156443784
+      },
+      {
+        "price_row": 23,
+        "lower_key": 3156442677,
+        "upper_key": 3156443603
+      },
+      {
+        "price_row": 24,
+        "lower_key": 3156443362,
+        "upper_key": 3156444274
+      },
+      {
+        "price_row": 25,
+        "lower_key": 3156442967,
+        "upper_key": 3156443874
+      },
+      {
+        "price_row": 26,
+        "lower_key": 3156443105,
+        "upper_key": 3156444011
+      },
+      {
+        "price_row": 27,
+        "lower_key": 3156442890,
+        "upper_key": 3156443819
+      },
+      {
+        "price_row": 28,
+        "lower_key": 3156442841,
+        "upper_key": 3156443748
+      },
+      {
+        "price_row": 29,
+        "lower_key": 3156443235,
+        "upper_key": 3156444152
+      },
+      {
+        "price_row": 30,
+        "lower_key": 3156443057,
+        "upper_key": 3156443978
+      },
+      {
+        "price_row": 31,
+        "lower_key": 3156442629,
+        "upper_key": 3156443568
+      }
+    ]
+  ],
+  "act_bounds": [
+    {
+      "act_row": 32,
+      "minimum_class0_minus_class1": "21256933/8192",
+      "lower_output_words": [
+        "449395c4",
+        "c4b0c521"
+      ],
+      "upper_output_words": [
+        "449395c4",
+        "c4b0c521"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 33,
+      "minimum_class0_minus_class1": "22003883/8192",
+      "lower_output_words": [
+        "4498eea5",
+        "c4b6d206"
+      ],
+      "upper_output_words": [
+        "4498eea5",
+        "c4b6d206"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 34,
+      "minimum_class0_minus_class1": "5399981/2048",
+      "lower_output_words": [
+        "4495f3a3",
+        "c4b3a311"
+      ],
+      "upper_output_words": [
+        "4495f3a3",
+        "c4b3a311"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 35,
+      "minimum_class0_minus_class1": "10652749/4096",
+      "lower_output_words": [
+        "4493e6e1",
+        "c4b131ba"
+      ],
+      "upper_output_words": [
+        "4493e6e2",
+        "c4b131b9"
+      ],
+      "all_logits_byte_constant": false,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 36,
+      "minimum_class0_minus_class1": "21688839/8192",
+      "lower_output_words": [
+        "4496a273",
+        "c4b44f94"
+      ],
+      "upper_output_words": [
+        "4496a273",
+        "c4b44f94"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 37,
+      "minimum_class0_minus_class1": "21688861/8192",
+      "lower_output_words": [
+        "449692d4",
+        "c4b45f49"
+      ],
+      "upper_output_words": [
+        "449692d4",
+        "c4b45f49"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 38,
+      "minimum_class0_minus_class1": "5342713/2048",
+      "lower_output_words": [
+        "44946290",
+        "c4b1b554"
+      ],
+      "upper_output_words": [
+        "44946290",
+        "c4b1b554"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 39,
+      "minimum_class0_minus_class1": "5349707/2048",
+      "lower_output_words": [
+        "44949ee8",
+        "c4b1e644"
+      ],
+      "upper_output_words": [
+        "44949ee8",
+        "c4b1e644"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 40,
+      "minimum_class0_minus_class1": "21983457/8192",
+      "lower_output_words": [
+        "4498c444",
+        "c4b6ac9d"
+      ],
+      "upper_output_words": [
+        "4498c444",
+        "c4b6ac9d"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 41,
+      "minimum_class0_minus_class1": "22030453/8192",
+      "lower_output_words": [
+        "4498f906",
+        "c4b72f6f"
+      ],
+      "upper_output_words": [
+        "4498f906",
+        "c4b72f6f"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 42,
+      "minimum_class0_minus_class1": "21087299/8192",
+      "lower_output_words": [
+        "4492639d",
+        "c4af60a6"
+      ],
+      "upper_output_words": [
+        "4492639d",
+        "c4af60a6"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 43,
+      "minimum_class0_minus_class1": "20931937/8192",
+      "lower_output_words": [
+        "44915b1c",
+        "c4ae0a45"
+      ],
+      "upper_output_words": [
+        "44915b1c",
+        "c4ae0a45"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 44,
+      "minimum_class0_minus_class1": "22223053/8192",
+      "lower_output_words": [
+        "449a452b",
+        "c4b8d3a2"
+      ],
+      "upper_output_words": [
+        "449a452b",
+        "c4b8d3a2"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 45,
+      "minimum_class0_minus_class1": "2697649/1024",
+      "lower_output_words": [
+        "4495d4d0",
+        "c4b378b9"
+      ],
+      "upper_output_words": [
+        "4495d4d1",
+        "c4b378b8"
+      ],
+      "all_logits_byte_constant": false,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 46,
+      "minimum_class0_minus_class1": "10885391/4096",
+      "lower_output_words": [
+        "44972c53",
+        "c4b505cb"
+      ],
+      "upper_output_words": [
+        "44972c53",
+        "c4b505cb"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 47,
+      "minimum_class0_minus_class1": "5403593/2048",
+      "lower_output_words": [
+        "44960ff4",
+        "c4b3bf30"
+      ],
+      "upper_output_words": [
+        "44960ff4",
+        "c4b3bf30"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 48,
+      "minimum_class0_minus_class1": "10878129/4096",
+      "lower_output_words": [
+        "44971561",
+        "c4b4e401"
+      ],
+      "upper_output_words": [
+        "44971561",
+        "c4b4e401"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 49,
+      "minimum_class0_minus_class1": "331591/128",
+      "lower_output_words": [
+        "449362f8",
+        "c4b06ec8"
+      ],
+      "upper_output_words": [
+        "449362f8",
+        "c4b06ec8"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 50,
+      "minimum_class0_minus_class1": "10831305/4096",
+      "lower_output_words": [
+        "44966d90",
+        "c4b41e02"
+      ],
+      "upper_output_words": [
+        "44966d90",
+        "c4b41e02"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 51,
+      "minimum_class0_minus_class1": "21830215/8192",
+      "lower_output_words": [
+        "4497984f",
+        "c4b581f8"
+      ],
+      "upper_output_words": [
+        "4497984f",
+        "c4b581f8"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 52,
+      "minimum_class0_minus_class1": "22041685/8192",
+      "lower_output_words": [
+        "44991ed0",
+        "c4b73585"
+      ],
+      "upper_output_words": [
+        "44991ed0",
+        "c4b73585"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 53,
+      "minimum_class0_minus_class1": "21246661/8192",
+      "lower_output_words": [
+        "449388eb",
+        "c4b0a9da"
+      ],
+      "upper_output_words": [
+        "449388eb",
+        "c4b0a9da"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 54,
+      "minimum_class0_minus_class1": "10548283/4096",
+      "lower_output_words": [
+        "44927744",
+        "c4af7132"
+      ],
+      "upper_output_words": [
+        "44927744",
+        "c4af7132"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 55,
+      "minimum_class0_minus_class1": "20963997/8192",
+      "lower_output_words": [
+        "44917de8",
+        "c4ae64b5"
+      ],
+      "upper_output_words": [
+        "44917de8",
+        "c4ae64b5"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 56,
+      "minimum_class0_minus_class1": "10861991/4096",
+      "lower_output_words": [
+        "4496e13f",
+        "c4b49a0f"
+      ],
+      "upper_output_words": [
+        "4496e13f",
+        "c4b49a0f"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 57,
+      "minimum_class0_minus_class1": "10329225/4096",
+      "lower_output_words": [
+        "448f57e0",
+        "c4abe132"
+      ],
+      "upper_output_words": [
+        "448f57e0",
+        "c4abe132"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 58,
+      "minimum_class0_minus_class1": "20836545/8192",
+      "lower_output_words": [
+        "44909d46",
+        "c4ad537b"
+      ],
+      "upper_output_words": [
+        "44909d46",
+        "c4ad537b"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 59,
+      "minimum_class0_minus_class1": "10856003/4096",
+      "lower_output_words": [
+        "4496cefc",
+        "c4b47d8a"
+      ],
+      "upper_output_words": [
+        "4496cefc",
+        "c4b47d8a"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 60,
+      "minimum_class0_minus_class1": "10747717/4096",
+      "lower_output_words": [
+        "44953f24",
+        "c4b2bf66"
+      ],
+      "upper_output_words": [
+        "44953f24",
+        "c4b2bf66"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 61,
+      "minimum_class0_minus_class1": "10848361/4096",
+      "lower_output_words": [
+        "4496bb4a",
+        "c4b45588"
+      ],
+      "upper_output_words": [
+        "4496bb4a",
+        "c4b45588"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 62,
+      "minimum_class0_minus_class1": "2711261/1024",
+      "lower_output_words": [
+        "4496a3e9",
+        "c4b452ff"
+      ],
+      "upper_output_words": [
+        "4496a3e9",
+        "c4b452ff"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 63,
+      "minimum_class0_minus_class1": "2674145/1024",
+      "lower_output_words": [
+        "449481ff",
+        "c4b1ed09"
+      ],
+      "upper_output_words": [
+        "449481ff",
+        "c4b1ed09"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 64,
+      "minimum_class0_minus_class1": "10943717/4096",
+      "lower_output_words": [
+        "4497f29f",
+        "c4b6072b"
+      ],
+      "upper_output_words": [
+        "4497f29f",
+        "c4b6072b"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 65,
+      "minimum_class0_minus_class1": "5369311/2048",
+      "lower_output_words": [
+        "449516d5",
+        "c4b2a0a7"
+      ],
+      "upper_output_words": [
+        "449516d5",
+        "c4b2a0a7"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 66,
+      "minimum_class0_minus_class1": "21811853/8192",
+      "lower_output_words": [
+        "44976c19",
+        "c4b56674"
+      ],
+      "upper_output_words": [
+        "44976c19",
+        "c4b56674"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 67,
+      "minimum_class0_minus_class1": "21869407/8192",
+      "lower_output_words": [
+        "4497f0f7",
+        "c4b5c268"
+      ],
+      "upper_output_words": [
+        "4497f0f7",
+        "c4b5c268"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 68,
+      "minimum_class0_minus_class1": "2707093/1024",
+      "lower_output_words": [
+        "44964826",
+        "c4b42c82"
+      ],
+      "upper_output_words": [
+        "44964826",
+        "c4b42c82"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 69,
+      "minimum_class0_minus_class1": "22098275/8192",
+      "lower_output_words": [
+        "44997dde",
+        "c4b7b385"
+      ],
+      "upper_output_words": [
+        "44997dde",
+        "c4b7b385"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 70,
+      "minimum_class0_minus_class1": "668357/256",
+      "lower_output_words": [
+        "44947fdb",
+        "c4b1d8c5"
+      ],
+      "upper_output_words": [
+        "44947fdb",
+        "c4b1d8c5"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    },
+    {
+      "act_row": 71,
+      "minimum_class0_minus_class1": "21195435/8192",
+      "lower_output_words": [
+        "44931f96",
+        "c4b04b15"
+      ],
+      "upper_output_words": [
+        "44931f96",
+        "c4b04b15"
+      ],
+      "all_logits_byte_constant": true,
+      "all_feasible_argmax": 0
+    }
+  ],
+  "feasible_pair_count": 400,
+  "all_40_actions_identical_for_entire_feasible_set": true,
+  "act_rows_all_logits_byte_constant": 38,
+  "minimum_act_margin": "10329225/4096",
+  "new_native_calls": 0,
+  "new_model_forwards": 0,
+  "new_fit_or_quality_runs": 0,
+  "CPU_seconds": 0.086046764,
+  "publication_projection": "Original input paths omitted; exact private result and all inputs retained in the referenced Library archive."
+}

@@ -1,0 +1,363 @@
+{
+  "all_three_terminal_targets_pass": true,
+  "archive": {
+    "bytes": 64552,
+    "sha256": "c3b330ea60a0bf51d8cd7682207dfeca201ad0002ae592e9dd55eedd8b57bdcc"
+  },
+  "candidates": [
+    {
+      "F64_action_mismatches": [
+        {
+          "actual": 1,
+          "node": 66,
+          "target": 2
+        }
+      ],
+      "L2_display": 0.0,
+      "accepted": false,
+      "exact_inequality_violations": [
+        {
+          "margin": "-447603312025807/9007199254740992",
+          "node": 66,
+          "other": 1,
+          "strict": true
+        }
+      ],
+      "label": "eta1_zero",
+      "minimum_strict_margin": "-447603312025807/9007199254740992",
+      "minimum_weak_margin": "2437135813005/70368744177664",
+      "nonzero_coordinates": 0,
+      "squared_L2": "0",
+      "within_original_L2_ball": true
+    },
+    {
+      "F64_action_mismatches": [],
+      "L2_display": 0.0496939502909548,
+      "accepted": true,
+      "exact_inequality_violations": [],
+      "label": "read_minimum",
+      "minimum_strict_margin": "17/9007199254740992",
+      "minimum_weak_margin": "2437135813005/70368744177664",
+      "nonzero_coordinates": 1,
+      "squared_L2": "195653051695788242049651249/79228162514264337593543950336",
+      "within_original_L2_ball": true
+    },
+    {
+      "F64_action_mismatches": [],
+      "L2_display": 0.049693950523785446,
+      "accepted": true,
+      "exact_inequality_violations": [],
+      "label": "read_reserve",
+      "minimum_strict_margin": "2097169/9007199254740992",
+      "minimum_weak_margin": "2437135813005/70368744177664",
+      "nonzero_coordinates": 1,
+      "squared_L2": "195653053529171412402393649/79228162514264337593543950336",
+      "within_original_L2_ball": true
+    },
+    {
+      "F64_action_mismatches": [],
+      "L2_display": 0.03513892939931496,
+      "accepted": true,
+      "exact_inequality_violations": [],
+      "label": "wait_read_reserve",
+      "minimum_strict_margin": "2097137/9007199254740992",
+      "minimum_weak_margin": "2437135813005/70368744177664",
+      "nonzero_coordinates": 2,
+      "squared_L2": "48913263382285859298815241/39614081257132168796771975168",
+      "within_original_L2_ball": true
+    }
+  ],
+  "completed": true,
+  "counts": {
+    "candidate_Q96_row_admissions": 64,
+    "new_original_risk159_action_calls": 64
+  },
+  "date": "2026-12-25",
+  "explicit_new_eta_control": "1",
+  "factorial_ablation": {
+    "eta1_selected_bias": {
+      "accepted": true,
+      "mismatches": []
+    },
+    "eta1_zero": {
+      "accepted": false,
+      "mismatches": [
+        {
+          "actual": 1,
+          "node": 66,
+          "target": 2
+        }
+      ]
+    },
+    "old_eta_selected_bias": {
+      "accepted": false,
+      "mismatches": [
+        {
+          "actual": 4,
+          "node": 389,
+          "target": 0
+        }
+      ]
+    },
+    "old_eta_zero": {
+      "accepted": false,
+      "mismatches": [
+        {
+          "actual": 1,
+          "node": 66,
+          "target": 2
+        },
+        {
+          "actual": 4,
+          "node": 389,
+          "target": 0
+        }
+      ]
+    }
+  },
+  "inherited_coin_metrics": {
+    "primary": {
+      "CVaR_excess": {
+        "Q64": [
+          -493530650,
+          -493530649
+        ],
+        "display": -2.6754350123155272e-11,
+        "sha256": "ecea649311436dcc01fe8f449a9f8b7ecaa1ad4d1cb2b3f80b51a6352e2c713f"
+      },
+      "delta_J_vs_selected": {
+        "Q64": [
+          -5186132,
+          -5186131
+        ],
+        "display": -2.811407585430625e-13,
+        "sha256": "75331edae9e1b9c0fbce5d16f36daa4dbf94d07f093ba274ec571d0dce7e0db7"
+      },
+      "delta_J_vs_support_safe": {
+        "Q64": [
+          9692127812644825,
+          9692127812644826
+        ],
+        "display": 0.000525411301523835,
+        "sha256": "f4c2bd4fbd6d15d75b8a668cc01a249482c3aebd53459506ec0cc830ab547ab3"
+      },
+      "gate_vs_e6": {
+        "CVaR_not_higher": true,
+        "J_strictly_higher": true,
+        "all_three": true,
+        "calls_not_higher": true,
+        "mean_not_lower": true,
+        "mean_reference": "inherited outward Q64 upper bound",
+        "quality_gate": true
+      },
+      "metrics": {
+        "CVaR": {
+          "Q64": [
+            19369081276901498598,
+            19369081276901498599
+          ],
+          "display": 1.0499999999732457,
+          "sha256": "0e04d1c5a485c0b4b6be81b7e5da4a93cd405f9ca4e477cbce345ed26122afde"
+        },
+        "J": {
+          "Q64": [
+            76318651295182978,
+            76318651295182979
+          ],
+          "display": 0.004137242376770052,
+          "sha256": "eb7d267e1a83bb2b4e37efd1c4b57840eaef6e2062ab7b3b5f0205e9ded4360e"
+        },
+        "calls": {
+          "Q64": [
+            29462449222095732736,
+            29462449222095732736
+          ],
+          "display": 1.5971625726670027,
+          "sha256": "2d027f581b42639dd49ea7c2fb00559577c9cbb52339fb663ff67f70027bfa7e"
+        },
+        "mean": {
+          "Q64": [
+            5213213462741514955,
+            5213213462741514956
+          ],
+          "display": 0.2826088680967515,
+          "sha256": "ff59c54851328d86d667900153c19115cc9c2ffa63a7d0294785469465a7eb3e"
+        }
+      },
+      "source_global_upper_minus_J": {
+        "Q64": [
+          5207040,
+          5207041
+        ],
+        "display": 2.8227423123701723e-13,
+        "sha256": "a9cc5fc9018670d5a9506c0993b8c561d5301dc1271113650a12d673ab524216"
+      }
+    },
+    "secondary": {
+      "CVaR_excess": {
+        "Q64": [
+          -493530923,
+          -493530922
+        ],
+        "display": -2.675436493828723e-11,
+        "sha256": "d0f89584bf04767938bfb3c86767dc6fe237f8ed4148edb2ccb7ee9c18720384"
+      },
+      "delta_J_vs_selected": {
+        "Q64": [
+          16874487,
+          16874488
+        ],
+        "display": 9.147678151611021e-13,
+        "sha256": "51833d0b0d94d883011ade93d92d8ada9d661be62b809996fb340d8ff4fd4885"
+      },
+      "delta_J_vs_support_safe": {
+        "Q64": [
+          -31535970200056361,
+          -31535970200056360
+        ],
+        "display": -0.0017095683701169617,
+        "sha256": "b556f40c51ea3671fae228a3c10c69421588f2859777d03d1d689a62ba94ec3f"
+      },
+      "gate_vs_e6": {
+        "CVaR_not_higher": true,
+        "J_strictly_higher": true,
+        "all_three": true,
+        "calls_not_higher": true,
+        "mean_not_lower": true,
+        "mean_reference": "inherited outward Q64 upper bound",
+        "quality_gate": true
+      },
+      "metrics": {
+        "CVaR": {
+          "Q64": [
+            19369081276901498325,
+            19369081276901498326
+          ],
+          "display": 1.0499999999732457,
+          "sha256": "e84888cfa3ba5ce777976682478ccfb80d62acd565db265af9afcd168126a67d"
+        },
+        "J": {
+          "Q64": [
+            449330492954898043,
+            449330492954898044
+          ],
+          "display": 0.024358254831284155,
+          "sha256": "d1719e1a5ce20db17ea7374e3297597b455297fca41acae1e5ad133174491a98"
+        },
+        "calls": {
+          "Q64": [
+            29462449222095732736,
+            29462449222095732736
+          ],
+          "display": 1.5971625726670027,
+          "sha256": "2d027f581b42639dd49ea7c2fb00559577c9cbb52339fb663ff67f70027bfa7e"
+        },
+        "mean": {
+          "Q64": [
+            5586225304401229952,
+            5586225304401229953
+          ],
+          "display": 0.3028298805512656,
+          "sha256": "9a5f0337e51df00e59910b1e956840d32719ba6727c6b7a8409639a24040a530"
+        }
+      }
+    }
+  },
+  "inherited_coin_result": {
+    "bytes": 168426,
+    "sha256": "2887835039676c9bf69f43fbe7b94e19e788025365bc40faf35e59e50599b144"
+  },
+  "minimum_bias_neighbors": [
+    {
+      "F64_action_mismatches": [
+        {
+          "actual": 1,
+          "node": 66,
+          "target": 2
+        }
+      ],
+      "accepted": false,
+      "delta_k": -1,
+      "exact_inequality_violations": [
+        {
+          "margin": "-15/9007199254740992",
+          "node": 66,
+          "other": 1,
+          "strict": true
+        }
+      ],
+      "k": "13987603500806"
+    },
+    {
+      "F64_action_mismatches": [],
+      "accepted": true,
+      "delta_k": 1,
+      "exact_inequality_violations": [],
+      "k": "13987603500808"
+    }
+  ],
+  "native_fixture": {
+    "bytes": 69699,
+    "sha256": "07d26ece9575f55165d4e37c9bc1fd6bbc01979c61d3d4d3cf2ad050bf4088fa"
+  },
+  "new_LP_DP_encoder_backward_native_calls": 0,
+  "new_worlds": 0,
+  "original159_failure_unchanged": true,
+  "original_radius": "708199901541993/1125899906842624",
+  "protocol": {
+    "bytes": 5418,
+    "sha256": "f7143e8aa73ac10fff3e72eb1a66cfaef840760471a232cb0f5dfcf2d7c2e582"
+  },
+  "report": {
+    "bytes": 9302,
+    "sha256": "252140738c72d9108550d44e877df3ac181204b145c83b113cfa06db0fd379dc"
+  },
+  "resources": {
+    "CPU_seconds_before_final_serialization": 0.523355204,
+    "environment": {
+      "BLAS_threads": 1,
+      "NumPy": "2.3.5",
+      "Python": "3.14.4",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+    },
+    "max_RSS_KiB": 54740,
+    "wall_seconds_before_final_serialization": 0.6578021058812737
+  },
+  "root_K32_independent": 427465620,
+  "schema": "hepta.eta1-public-result.v1",
+  "scientific_result": {
+    "bytes": 2773,
+    "sha256": "2b85e28733a81267a42acc7285b1fc1c25ee661873791c073f36ffd8b943050a"
+  },
+  "scope": {
+    "added_physical_costs_covered": false,
+    "cross_law_support_safe_improvement": false,
+    "dynamic_dual_price_actor": false,
+    "native_science_calls": 0,
+    "old159_alone_realizes_root_randomness": false,
+    "out_of_support_preservation": false,
+    "population_quality": false,
+    "production_adoption": false
+  },
+  "selected": {
+    "L2_display": 0.049693950523785446,
+    "READ_bias": "13987603566343/281474976710656",
+    "WAIT_bias": "0",
+    "file": "read_reserve.f64le",
+    "label": "read_reserve",
+    "minimum_strict_margin": "2097169/9007199254740992",
+    "minimum_weak_margin": "2437135813005/70368744177664",
+    "nonzero_coordinates": 1,
+    "parameters": {
+      "bytes": 1272,
+      "sha256": "d4e8466c8b8b0a56ddc75251adfc4c659410b9ca0af2de5d5ab22fefd9e54869"
+    },
+    "squared_L2": "195653053529171412402393649/79228162514264337593543950336"
+  },
+  "source": {
+    "bytes": 19002,
+    "sha256": "8f12720c613825088fee8a1a708f8fe8f1261cdc27acec47dd6af7e1a2dd5a5a"
+  },
+  "source_PMF_identity_basis": "Same eight positive-support actions under both archived laws, original independent K gate, same transition/fee model; path induction only",
+  "status": "new_eta_control_and_bias_qualified"
+}

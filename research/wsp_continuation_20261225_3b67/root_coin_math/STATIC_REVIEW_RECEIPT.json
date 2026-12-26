@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-root-coin-pre-execution-static-review-receipt-v1",
+  "reviewer": "/root/weight_edit_research",
+  "assembled_from": "Reviewer collaboration messages; this receipt was assembled by methodology.",
+  "science_executed_by_reviewer": false,
+  "science_executed_by_methodology": false,
+  "source": {
+    "bytes": 23981,
+    "sha256": "06437ad75b9929494bfaec7600cd878fe155bd9ac13f12e66a6dd0239369e95c"
+  },
+  "protocol": {
+    "bytes": 4654,
+    "sha256": "0767cd51599342f939c704173d1e22c74028b50cbc9fbc96f3cc364f0c0e4c50"
+  },
+  "proof": {
+    "bytes": 7993,
+    "sha256": "d16fad8e7bee2acb8aac3c1fa6c3b3b3e2316972f5324d8b584fbb0df4c41129"
+  },
+  "initial_blocker": "Draft incorrectly required the secondary CVaR to equal the budget exactly. The saved secondary Q64 interval is strictly below the exact cap despite the same 1.05 display.",
+  "resolution": "Only primary must be risk-active; each law is checked against its own saved CVaR, secondary exact slack is recorded, and K32 is derived before either law is decoded.",
+  "reviewed_properties": [
+    "Root conditional law recovery and mixture identity",
+    "CVaR quantile breakpoint coverage and piecewise verification",
+    "F32 and F64 rounding for the fixed normal input probability",
+    "ceil(q*2^b) actual probability of a float threshold on a uniform finite grid",
+    "K32 and K32+1 boundary qualification",
+    "No secondary reselection",
+    "Primary source-bound inherited upper used only in its applicable domain"
+  ],
+  "remaining_blocking_findings": [],
+  "scope_limitation": "ieee_probability is qualified here only for the fixed normal pstar; it is not a general subnormal conversion routine.",
+  "status": "static_review_passed_for_frozen_run"
+}

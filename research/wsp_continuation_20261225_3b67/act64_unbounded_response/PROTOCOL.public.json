@@ -1,0 +1,152 @@
+{
+  "directly_executable": false,
+  "original_private_protocol": {
+    "bytes": 5616,
+    "sha256": "2fb0867f4a28d7b2a64aa5156c27c936975e4fd5bd2ac2b7be78d3245d04d653"
+  },
+  "redacted_fields": [
+    ".compute.executable",
+    ".paths.NOOP_archive",
+    ".paths.geometry_certificate",
+    ".remote_directory"
+  ],
+  "schema": "hepta-act4-public-protocol-projection-v1",
+  "scientific_protocol": {
+    "NOOP_archive": {
+      "bytes": 87670,
+      "sha256": "8c0ecc82aa360dd95eb4d7e1f1081ee99e7adc0d58ad5be2d40ba490d9783220"
+    },
+    "NOOP_result": {
+      "bytes": 159131,
+      "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+    },
+    "artifacts": [
+      "MATRIX.private.json",
+      "RESULT.json",
+      "stdout",
+      "stderr",
+      "durable_H_receipts",
+      "source_bundle",
+      "collection_manifest"
+    ],
+    "compute": {
+      "BLAS_and_OMP_threads": 1,
+      "H_CPUQuota_percent": 100,
+      "H_MemoryMax_bytes": 536870912,
+      "H_nice": 19,
+      "H_timeout_seconds": 120,
+      "executable": "<PRIVATE_OR_MACHINE_PATH>",
+      "flags": [
+        "-I"
+      ],
+      "host": "rog",
+      "inner_CPU_hard_seconds": 91,
+      "inner_CPU_soft_seconds": 90,
+      "inner_RLIMIT_AS_bytes": 4294967296,
+      "inner_affinity_count": 1,
+      "inner_wall_alarm_seconds": 110,
+      "maximum_each_artifact_bytes": 16777216
+    },
+    "exact_certificate_rules": {
+      "active_face": "closest16 exact residuals to numeric5-vector, greedy exact independent rows up to5, retain numeric values in free coordinates",
+      "contradictory_primal_dual": "fail_preserved",
+      "dual_hint_pool": "most negative8 finite inequality marginals, tie by source row index",
+      "dual_supports": "all nonempty pool subsets of size<=5, exact RREF, nonnegative, stationarity exactly0; retain best certified objective",
+      "free_variable_residual_repair_allowed": false,
+      "phaseII_Motzkin": "include cap A0,s1,b-1; A^T y=0, s^T y=1, y>=0, -b^T y<=0",
+      "phaseI_Farkas": "A^T y=0, sum y=1, y>=0, b^T y>0",
+      "point_order": [
+        "F64_point_as_exact_rational",
+        "one active affine reconstruction"
+      ],
+      "row_scale": "smallest positive power of2 covering1,sum abs A,abs b; scale A,b,s together",
+      "solver_status_is_certificate": false
+    },
+    "excluded_work": {
+      "backward": 0,
+      "decoder": 0,
+      "encoder": 0,
+      "head": 0,
+      "native_HIA": 0,
+      "new_weights_written": 0,
+      "new_worlds": 0,
+      "norm_gate_or_actor_checks": 0
+    },
+    "failure_rule": "one frozen run only; keep matrices, all returned numerical proposals, partial counts and terminal failure; no unrecorded recovery solver, radius or feature change",
+    "geometry_certificate": {
+      "bytes": 5614884,
+      "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+    },
+    "information_contract": {
+      "PRICE_used_as_ACT_labels": false,
+      "actual_PRICE_bytes_equated_to_ideal_constraint": false,
+      "actual_softmax_global_contract": false,
+      "new_holdout": false,
+      "new_labels": 0,
+      "raw_ACT_tie": ">=0",
+      "raw_ESCALATE": "<0",
+      "v2_coverage": "all40 within -10T<=g<=10T"
+    },
+    "operation_key": "wsp25-3b67-act-response4-unbounded-v1",
+    "paths": {
+      "NOOP_archive": "<PRIVATE_OR_MACHINE_PATH>",
+      "geometry_certificate": "<PRIVATE_OR_MACHINE_PATH>"
+    },
+    "problem": "simultaneous realization of all40 exposed ACT targets, fixed original B and first64 features, PRICE32 exact ideal branch preserved, no norm radius",
+    "remote_directory": "<PRIVATE_OR_MACHINE_PATH>",
+    "response_basis": {
+      "S": "smallest positive power of2 covering1,max absolute ideal center,theta_high,10T; variable rescaling only, no parameter box",
+      "checks": [
+        "orthogonal to each PRICE row",
+        "4x4 Gram invertible exactly",
+        "all40 q_i reconstructed in64 coordinates"
+      ],
+      "dimension": 4,
+      "parameterization": "u=Q Delta_v; Delta_v=Q^T(QQ^T)^(-1)u; z=u/S",
+      "selection": "same frozen exact Bareiss rule on40 null-projected ACT rows"
+    },
+    "schema": "hepta-act4-unbounded-protocol-v1",
+    "scope": "real full40 classification existence or refutation in this fixed ideal response class only; no old-budget success, actual F32 adoption, PRICE byte guarantee, decoder proof or any-partial-improvement impossibility",
+    "solver": {
+      "algorithm": "scipy.optimize.linprog highs-ds",
+      "dual_feasibility_tolerance": 1e-09,
+      "environment_policy": "reuse installed ROG NumPy/SciPy; record actual Python/NumPy/SciPy/HiGHS versions; no installation, version search or rerun",
+      "maximum_dispatches": 6,
+      "phases": "phaseI minimize t>=0 with A z+t>=b; phaseII maximize delta<=1 with A z-s delta>=b, z free; early stop only exact primal or exact infeasibility certificate",
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-09,
+      "time_limit_per_LP_seconds": 5.0
+    },
+    "source_files": {
+      "DESIGN.zh.md": {
+        "bytes": 3756,
+        "sha256": "fdabe2622cf96f0e3be83f36a4aa4835d1d4e58e62000111c0fe325f363602f7"
+      },
+      "SOURCE.py": {
+        "bytes": 17868,
+        "sha256": "1218a080354a720eb54985fd7233cfe64f19e47856993a9a3f9878b9030ec745"
+      },
+      "reference/bound.py": {
+        "bytes": 4701,
+        "sha256": "f630d5d6bec61e21d2a9a9646ed6565def3c7658aa77524967a7baf47e917881"
+      },
+      "reference/geometry_reference.py": {
+        "bytes": 24384,
+        "sha256": "682971a959bd96c14a83de73783ff447643bd64a0274d5aa6cab61145e985630"
+      }
+    },
+    "status": "frozen_for_root_source_review_before_one_run",
+    "systems": [
+      "raw",
+      "v2_inner",
+      "v2_outer"
+    ],
+    "threshold_contract": {
+      "decision": "inner exact feasible proves both ideal thresholds; outer strict infeasible excludes both; otherwise unresolved",
+      "high": "original binary64 comparator threshold upper bound",
+      "inner": "ACT>=high; ESC<low; original inclusive coverage",
+      "low": "original exact5/6 threshold lower bound",
+      "outer": "ACT>=low; ESC<high; original inclusive coverage"
+    }
+  }
+}

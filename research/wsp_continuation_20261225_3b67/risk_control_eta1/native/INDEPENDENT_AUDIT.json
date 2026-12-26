@@ -1,0 +1,541 @@
+{
+  "aggregates": {
+    "eta1_selected_bias": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 8,
+      "tie_mask_matches": 8
+    },
+    "eta1_zero": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 7,
+      "tie_mask_matches": 8
+    },
+    "old_eta_selected_bias": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 7,
+      "tie_mask_matches": 8
+    },
+    "old_eta_zero": {
+      "exact_matches": 8,
+      "rows": 8,
+      "saved_F64_action_matches": 8,
+      "target_matches": 6,
+      "tie_mask_matches": 8
+    }
+  },
+  "audit_source": {
+    "bytes": 14177,
+    "sha256": "0f3089fb9e9f5aca468a3e7b7e77d77236d5cd6d38f0420bfe3625a283ec9a2d"
+  },
+  "compiler_protocol_commit": "5b486bb60da16f0444f8f894c1e6f792af6bf861",
+  "compiler_subset_bytes_checked": {
+    "hepta/hia_agent_service.py": {
+      "bytes": 257641,
+      "sha256": "27f1983bbd0ca7dbc440f521ccce87a89ef3d630c8eedbd277cd4f64e5b76b9a"
+    },
+    "hepta/hia_owned_leases.py": {
+      "bytes": 16981,
+      "sha256": "de6caaac23c5115f7502d0669ce90bcce2f38e425e6ec660a53eb1ba2522def9"
+    }
+  },
+  "driver": {
+    "bytes": 13604,
+    "sha256": "fa2ec2e7cd3212a1cf418b14137945165bf86627b5f322786a98ae19270d22f1"
+  },
+  "factorial_mismatches": {
+    "eta1_selected_bias": [],
+    "eta1_zero": [
+      {
+        "actual": 1,
+        "node": 66,
+        "target": 2
+      }
+    ],
+    "old_eta_selected_bias": [
+      {
+        "actual": 4,
+        "node": 389,
+        "target": 0
+      }
+    ],
+    "old_eta_zero": [
+      {
+        "actual": 1,
+        "node": 66,
+        "target": 2
+      },
+      {
+        "actual": 4,
+        "node": 389,
+        "target": 0
+      }
+    ]
+  },
+  "fixture": {
+    "bytes": 69699,
+    "sha256": "07d26ece9575f55165d4e37c9bc1fd6bbc01979c61d3d4d3cf2ad050bf4088fa"
+  },
+  "formal_tool_errors": 0,
+  "formal_tool_responses_checked": 14,
+  "input_words_per_row_decoded": 218,
+  "kernel_reference_commit": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e",
+  "native_receipts_checked": 35,
+  "negative_statuses_checked": [
+    10,
+    11,
+    12
+  ],
+  "new_LP_DP_PMF_calls": 0,
+  "new_actor_or_encoder_calls": 0,
+  "new_backward_calls": 0,
+  "new_native_calls": 0,
+  "original_files_modified": false,
+  "parameters": {
+    "bytes": 1272,
+    "sha256": "d4e8466c8b8b0a56ddc75251adfc4c659410b9ca0af2de5d5ab22fefd9e54869"
+  },
+  "preparation_failures_retained": "Initial one-arm serializer rejected an incorrect 232-byte semantic-output assertion before writing fixtures; corrected prefix is 200 bytes plus 32-byte native workspace. One local Python name-shadowing error was then fixed before any fixture write. No scientific rerun.",
+  "private_tool_journal": {
+    "bytes": 193126,
+    "sha256": "c94500df582b892e444dca2f70efb884e55c340968bad3b1bfc14423105685f8"
+  },
+  "protocol": {
+    "bytes": 1927,
+    "sha256": "14afa139a3c1417cc240b3b45c41aef2b436b97fc6721da1f631e3c2edb4651f"
+  },
+  "raw_result": {
+    "bytes": 84173,
+    "sha256": "39a67d5a650da8015bf418f645a38ba5ea55a9cf535a70c035583c9bccddb837"
+  },
+  "raw_terminal": {
+    "bytes": 1263,
+    "sha256": "08bdf09bf3de06b452bcf9e802115c91c3397651af3a92bc2065f358a257c838"
+  },
+  "reference_files": {
+    "affine159.hia": {
+      "bytes": 21493,
+      "sha256": "fed59c13b8dc9c69266838769817d31957beb1b360e742c3fc1f12dbf8447048"
+    },
+    "codec.py": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    }
+  },
+  "reviewer": "repo_audit",
+  "saved_native_outputs_independently_checked": 32,
+  "saved_output_identities": [
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "a66881ec98855281944170c92f3e821d83e9dbcf3e69a009962cc198709f9295"
+      },
+      "node": 2,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "30fb02367bfefbfe253954e516f7a7484476357d6b55dfa1c9df5a199ca197f7"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "023ebc64546bed88a5d9aab31774b8a08c5d8ed7bcc934b60c8b705c3193fdad"
+      },
+      "node": 9,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "7c4967ae3c33f42ad47bc6bc8b33f69b459773eaf6d1f41d72792d7bd9777af2"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "02de511ff443461a00eaa83f5b622f42bb68e0cde22545b1d4c8811b1facbb6f"
+      },
+      "node": 23,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "5090be20d007f0802b97e7baabaa08b7d59a5ff28f229613064e5e45c4bbe4c2"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "c8a9a39a94453fe8abbca6eb032a472396a5152c944fa5d6554164671069cc96"
+      },
+      "node": 66,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "1f2dd8b141c799e806c2f6bc6b7c7e8db4de4bb3d7dd7c7008ef43d7c5453a78"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "7c25abd84052702ae18471ec23508c8133dbc7f127efed00f30b037c8cc01e83"
+      },
+      "node": 149,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "3707a32d5668586d3c3e1070b3112de7d814a37a6ca3412650eab1816b8c1e69"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "75807387b1a1b3d48822b149e23b5c19ee7ce9d32d68ea1981c14db7363157d6"
+      },
+      "node": 389,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "054258bf9b3b83436683cb2a017d29dad96b846a839e3ba89b35ef4b8a8fafd5"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "2fb16ed1da3848fbb64307c678cd5ee2b8d44005c2512d23e44a9d6625f1369f"
+      },
+      "node": 391,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "28a5440fc8144cb0e6bf895aedcd5594bfe3c7b620449c79a8d1da44fe861aaa"
+      }
+    },
+    {
+      "arm": "old_eta_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "19829fc6566cea966f2faaf0bc253cb6caeca4679ca66211f6120c222bb8f799"
+      },
+      "node": 392,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "bc7ecc10aef6b98b92e35c4a8780662b2220d6b43155d198a03ce0f0c2fa7372"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "8e13ef19f4fd551fa97a5901d92ffe8454f32e6c7469f21d7a851025eb16e605"
+      },
+      "node": 2,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "fdd4a8abf0f622631cb38b94eaf3b4adc5ab84d62d237c9ae426d4cfb4f1f4d7"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "ed4de0bd05e777d7b2982cdf2520913b7529cd36a00e23a2b00a1c187cabcf21"
+      },
+      "node": 9,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "a3d01b548c235fd98e2bda5d57282fc6d2f79001a6ee0dbd694358e6edc3ee40"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "3c7d163662f064a155cde6e98d0ce83f681a026c28c6e15ae7805a246bde4f51"
+      },
+      "node": 23,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "a821c558bee0fb3691d38a18c9bb77635b4b222f9f39d36af7f5bcd990f376f8"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "ed4e7d2d418e3cf852b98a5797aad989f179a798a148974e3d622f48b288c01c"
+      },
+      "node": 66,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "d806fa963ddcc80613a7dc5b111e347337273b49c2f612ab7a63ddd56baeeea3"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "7d9e8822f97cf6c0973c6669901d94927729c1a073e762f261e6c2a5c480e72a"
+      },
+      "node": 149,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "2eecd3aa506673ecc0435e8039a526a44eaddc72d04f710afc929fb97d6f3d0f"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "706021ff835c94cd8e2d6df65c1810890ff5214f96536c343f1d5f263598f8a6"
+      },
+      "node": 389,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "3cb1c2f56f1c349b6721b4083ef4f6667ad223def99d5d5d694267983e682273"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "7a2979f4d21b0f0247f16cc72ea6857e9733e6426727180844d45c01aa446ac0"
+      },
+      "node": 391,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "8c65a0d310bf04cb6d16d5c82d532f6dc1fb9c21ca857ba7c90a5ca8810f0edc"
+      }
+    },
+    {
+      "arm": "eta1_zero",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "367ba2141308c3335df5fc2d0adbe8104a2ed09e647ff0c19ee126e533f7d68c"
+      },
+      "node": 392,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "ebe618db2a07107d29dc81dcf95216b9b0530414bdcd2ee7012cc0f3308eea5a"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "a36f1809845c21532ac1728b491eb1524923edb866a6b378743842fadc556ff1"
+      },
+      "node": 2,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "561f3a6e7e8349ec840d926e64d5c26c397dbc4832d825d12d33ab2807c55132"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "d939fb5d35907213249084a52f927642876fef95b046c53f29931a82209d1c32"
+      },
+      "node": 9,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "c6a7401bf72b61ca468d16da5e8178dae471f6b62d9ac64f04379e1fed447e58"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "0c44dff8ec7cc3dad9b10cbbb93b72c80c4918eb062320e12c6f4526e35cb5c8"
+      },
+      "node": 23,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "90b916ae434d3f6cfcc19db6ef9c909165d7ec4ae43003f5e8fc2bdfdf655f3b"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "3d3d0836cc6839b0ecff6ea4cc223391a841574b099a0966cc25956f38b8c938"
+      },
+      "node": 66,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "3a495c9cd2bad2fa32292b4163cf5072a1dd82061d05843169f4573e8f0a2e29"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "4337bedfc0a36b42c4d5a27ecab1ea78645e44cd0d3f7300d571f5bba3be2366"
+      },
+      "node": 149,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "d0eb54c5e5f0d0a3ac0f5e3727b47ab947fe9e7186421ab27dac7cbb1078b5ec"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "32b7fb2bebbcd6e74c1635949c85d397eb8bf6a53a8e35ad4d3d1440fec89e16"
+      },
+      "node": 389,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "05300361ff4ce0c48fb3efeef9ce9a85b6d654dbd8748a1ce3129984dd4be81f"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "9cb2c6aee2be375ed2dc8a43c2cab807134350de0eddecb73c8bd8d2c5c4d149"
+      },
+      "node": 391,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "36d047c16d4141f1c887f6f2ae06aad7d4b5ffe7d8bea7389b8c7251fe7f5649"
+      }
+    },
+    {
+      "arm": "old_eta_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "ec8588d3e1b82e66cda0eb05785fc81d6b40ba1742287dfb6b4d723450157a21"
+      },
+      "node": 392,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "6fa96cce2d6e3653d57bd0b55bc3487e54325b59b5364804efe3b296f52eb572"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "3c30155d67e77e4d091ca251a754e39ea0e799960b32a42f9ee376f396f08a25"
+      },
+      "node": 2,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "967997d076b8d607d0cb83e761bde970c251de7314becb8b13e0f8638a53f299"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "640a3e64ddbb3b28306117a9522ffe441702704eba9e5be6056f8d5a06ce0caf"
+      },
+      "node": 9,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "baf22422a6fd5ff8edeec21ed073a1a2ee50f985f6ce6583180661b25cee1399"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "d902cb16325fed93a0f92b9bbac0f15b8bd6a974fba68bb1212a0d9269226b49"
+      },
+      "node": 23,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "ef5dcc56bc26deb3335d59712b89d8bb9eaa049afdac36c5c54a1cfd30ad6379"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "d0df62611db9e7706b364be750da829d47a5dcb245bccc740c07e76cb6e8411a"
+      },
+      "node": 66,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "276f34dd7be65d053f5e2a5ea97cb0113c5b65244f9b38eab451efab3e68b399"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "ebafb612149a4dec6ebdc6566f10bcb88d3c7a94ca5fc10a4de9e7eb668f0439"
+      },
+      "node": 149,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "eff2fbd73ab6bc942e71111326e85ba067e5058f361a6608d6d46d5445fa496f"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "aef0ddf0ee0bd2387434d4b63fdbe9b8b0c055cad18777a95dd9478508e7330c"
+      },
+      "node": 389,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "59d8c6e69be9b84afcd1fe92931cf72e84a36d161affa1acfb38e7f869a77f55"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "61e44b181be2862d4399a8526f4c971f5319ca43e53aead903fb7d730ca78118"
+      },
+      "node": 391,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "437a02d1eed72ef7d5b414b912ff35cccf23d5b128a27749aed4efb283f5223b"
+      }
+    },
+    {
+      "arm": "eta1_selected_bias",
+      "full_output": {
+        "bytes": 232,
+        "sha256": "35dece3ea4aee910e341bd37051f1c893cc202005d8ecaa5a0da274702059086"
+      },
+      "node": 392,
+      "semantic_output": {
+        "bytes": 200,
+        "sha256": "fb058ffabf056ecb7ba0d5e527803ca07b2163bc02013aba4823ea349baebf23"
+      }
+    }
+  ],
+  "schema": "hepta.eta1-native-independent-saved-evidence-audit.v1",
+  "scientific_result": {
+    "bytes": 2773,
+    "sha256": "2b85e28733a81267a42acc7285b1fc1c25ee661873791c073f36ffd8b943050a"
+  },
+  "scope": [
+    "Saved-byte and receipt verification only; no rerun of original science or native qualification",
+    "35 is the owned ledger invocation count; formal HIA evaluation also executes native work and is not included in this owned count",
+    "Evaluation compares the same admitted artifact to itself; unchanged is not an optimization gain",
+    "Kernel and codec are unchanged; eta and bias are frozen inputs from an explicitly changed control profile",
+    "Only eight previously selected positive-support rows per arm; no population or off-support quality guarantee",
+    "No full encoder, resident three-role provider, RNG, joint K/eta/weights adoption or added physical-cost claim"
+  ],
+  "scratch_bytes_per_output_not_semantic": 32,
+  "semantic_bytes_per_output": 200,
+  "source_guarded_cleanup": {
+    "basis": "Pinned driver asserts owned close and zero active leases before passed; terminal exit0 confirms finally completed; successful driver removes isolated database. No new live database observation claimed.",
+    "database_retained_for_independent_read": false,
+    "reported_active_leases": 0,
+    "reported_completed_response_replay": true,
+    "terminal_exit_code": 0
+  },
+  "status": "passed"
+}

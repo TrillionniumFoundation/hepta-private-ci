@@ -1,0 +1,281 @@
+{
+  "active_owned_leases_at_end": 0,
+  "actual_owned_calls": 2,
+  "adapter": {
+    "edited_words": [
+      64,
+      65
+    ],
+    "fixed_control": {
+      "bytes": 9988,
+      "sha256": "c0181aac1d645767352f19ce63c9f0df252cc5e7fc78dfa907d8021b9c7de912"
+    },
+    "header_bytes": 472,
+    "original_and_restored": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "payload_bytes": 9516,
+    "payload_words": 2379,
+    "shape": [
+      2,
+      1
+    ],
+    "tensor": "model.act_head.2.B",
+    "untouched_payload_words": 2377
+  },
+  "bytes_restored": true,
+  "candidate_gate": {
+    "all_72_logits_equal": false,
+    "all_72_v2_equal": false,
+    "computed_from_actual_output_bytes_and_inference": true,
+    "decision": "REJECT",
+    "evaluator_passed_is_not_acceptance_predicate": true,
+    "gates": {
+      "ACT40_coverage_not_lower": true,
+      "ACT40_raw_correct_not_lower": true,
+      "ACT40_recommendation_cost_not_higher": true,
+      "PRICE32_ACT2_logits_byte_preserved": false
+    },
+    "mismatched_logit_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "raw_correct": 20,
+    "recommendation_cost_half_units": 40,
+    "recommendation_cost_mean": 0.5,
+    "v2_coverage": 40
+  },
+  "cleanup_confirmed": true,
+  "costs": {
+    "analysis_and_source_preparation_excluded_from_run_clock": true,
+    "compile_workload_description": "one zero-record smoke workload, same baseline and candidate image; separate from the two owned calls",
+    "environment_inventory_bytes": 794008293,
+    "environment_inventory_files": 15458,
+    "q1_failed_attempt_total_wall_seconds": 4.770796592114493,
+    "q1_inventory_wall_seconds": 4.054388863034546,
+    "q2_compile_admission_owned_invocations": 0,
+    "q2_compile_admission_workload_wall_seconds": 1.3889247081242502,
+    "q2_compile_admission_workloads": 1,
+    "q2_coordinator_CPU_seconds": 1.8802986449999999,
+    "q2_dependency_preparation_wall_seconds": 0.3294352481607348,
+    "q2_environment_inventory_wall_seconds": 2.6289098411798477,
+    "q2_final_cleanup_wall_seconds": 0.008818832924589515,
+    "q2_restored_child_wall_seconds": 3.1692113848403096,
+    "q2_stage_child_wall_seconds": 4.471422747010365,
+    "q2_total_wall_seconds": 17.287169405957684,
+    "universal_training_speedup_claim": false,
+    "wall_components_are_nested_do_not_sum": true
+  },
+  "duplicate_extra_native_invocations": 0,
+  "hook_count_is_part_of_head_forward_not_extra_model_calls": true,
+  "metric_scope": {
+    "ACT_label_rows": 40,
+    "Brier_or_NLL_acceptance_gate": false,
+    "NDU_or_trading_return_evaluated": false,
+    "PRICE_input_rows": 32,
+    "PRICE_scorer_invocations": 0,
+    "all_rows_previously_exposed": true,
+    "coverage_definition": "ACT rows with a non-None v2 probability; not ACT deployment/recommendation rate",
+    "live_mutation": false,
+    "new_holdout": false,
+    "quality_improvement_claim": false,
+    "rows": 72
+  },
+  "operation": {
+    "q1_host_job": "1a2ae9e1a98-d253-28f73",
+    "q1_terminal": "failed_exit_1",
+    "q2_host_job": "1a2aead9cec-d253-29155",
+    "q2_terminal": "succeeded_exit_0",
+    "q2_worker_job": "1a2aeadb23d-2437a0-1",
+    "q2_worker_terminal": "succeeded"
+  },
+  "original_execution_protocol": {
+    "bytes": 21870,
+    "sha256": "131262915b77f52017407dd00a87448787469cf830b09756c7d61888cfe2f98a"
+  },
+  "original_pre_execution_freeze": {
+    "bytes": 2397,
+    "sha256": "ced375b79abe314b2ebc4fba82a928cd878cc01d8355e1b1afb98ddde238615e"
+  },
+  "original_private_result": {
+    "bytes": 45187,
+    "sha256": "d3b5d3df3f57e3e5af71842d0561e1e3587d60970538bd472acf306ee8fd52e2"
+  },
+  "q1_failure": {
+    "exception": "ModuleNotFoundError",
+    "missing_dependency": "jsonschema",
+    "model_forwards": 0,
+    "original_proof": {
+      "bytes": 5017,
+      "sha256": "2dc82bed0bccc5ecf42b60f7b37a58a4dbac72586c6fbd90b4efff32f05bfcf5"
+    },
+    "original_result": {
+      "bytes": 8449,
+      "sha256": "7f0d871ca3037b95ada2e128080809e449cd82490bf84336ab8a041edc41a558"
+    },
+    "owned_HIA_calls": 0,
+    "phase": "schema_validation_import_before_first_HIA_tool_dispatch",
+    "science_or_unknown_invocation_retried": false,
+    "worker_started": false
+  },
+  "q2_recovery": {
+    "dependency_bytes": 1614285,
+    "dependency_files": 121,
+    "downloads": 0,
+    "global_environment_modified": false,
+    "isolated_python_flags": [
+      "-I",
+      "-S"
+    ],
+    "original_Torch_modified": false,
+    "preparation_model_forwards": 0,
+    "preparation_owned_calls": 0,
+    "scientific_sources_equal_to_q1": true,
+    "versions": {
+      "attrs": "25.4.0",
+      "jsonschema": "4.19.2",
+      "jsonschema-specifications": "2023.12.1",
+      "referencing": "0.36.2",
+      "rpds-py": "0.27.1"
+    }
+  },
+  "quality_and_affine_roles_invoked": false,
+  "raw_evidence": {
+    "bytes": 2350851,
+    "file": "SEMANTIC_Q1_Q2_PRIVATE_RAW.zip",
+    "manifest_bytes": 200754,
+    "manifest_sha256": "d8a81d6df432370a17421b9dd1da5a76cb66c3ad451be361c8171f4cdd2be6bf",
+    "members": 575,
+    "payloads": 574,
+    "q1_original_failure_retained": true,
+    "raw_payload_bytes": 8211124,
+    "sha256": "215ac9e66fd45925d21526d245015cddfdf503a901ce7bb9ab5f610e12e945f5"
+  },
+  "restored_gate": {
+    "all_72_logits_equal": true,
+    "all_72_v2_equal": true,
+    "computed_from_actual_output_bytes_and_inference": true,
+    "decision": "ACCEPT",
+    "evaluator_passed_is_not_acceptance_predicate": true,
+    "gates": {
+      "ACT40_coverage_not_lower": true,
+      "ACT40_raw_correct_not_lower": true,
+      "ACT40_recommendation_cost_not_higher": true,
+      "PRICE32_ACT2_logits_byte_preserved": true
+    },
+    "mismatched_logit_rows": [],
+    "raw_correct": 20,
+    "recommendation_cost_half_units": 40,
+    "recommendation_cost_mean": 0.5,
+    "v2_coverage": 40
+  },
+  "runtime_binary": {
+    "bytes": 29598104,
+    "sha256": "d9145aec4c88cb00fe7e11e8f0f6925b8f10e81a84388577019d50514c1d0ee8"
+  },
+  "runtime_documentary_head": "05e4420d26772f6e0a9f8270868f83be6b3b0923",
+  "runtime_execution_commit": "73e12d840c9c9a8c47661c0432483d820b01d010",
+  "runtime_execution_tree": "75a911b3ab1afb43cff89350dec0fde00853bb8f",
+  "schema": "hepta.actual-f32-semantic-rollback-public-result.v1",
+  "scope": {
+    "automatic_rollback_scope": "isolated adapter artifact/candidate buffer; not live resident adoption",
+    "live_model_mutated": false,
+    "native_quality_role_invoked": false,
+    "new_holdout": false,
+    "old_results_relabelled": false,
+    "prior_33_primitive_cases_rerun": false,
+    "prior_full_Runtime_matrix_rerun": false,
+    "production_adoption": false,
+    "quality_improvement_claim": false,
+    "semantic_backend": "original frozen Torch CPU head; no encoder",
+    "unused_native_roles": [
+      "quality",
+      "affine"
+    ]
+  },
+  "semantic_counts": {
+    "backward": 0,
+    "base_hook_returns": 144,
+    "broker": 0,
+    "full_encoder": 0,
+    "head_intents": 144,
+    "head_returned": 144,
+    "optimizer": 0,
+    "versioned_inference_calls": 144
+  },
+  "semantics_restored": true,
+  "source_configuration_and_Hepta_package_unchanged": true,
+  "status": "q2_succeeded_private_copy_known_failure_control",
+  "worker_termination_confirmed": true
+}

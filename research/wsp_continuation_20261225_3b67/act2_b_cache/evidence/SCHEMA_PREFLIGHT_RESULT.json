@@ -1,0 +1,46 @@
+{
+  "CPU_seconds": 0.125503971,
+  "Core_calls": 0,
+  "HIA_service_created": false,
+  "actual_schema_validations": 3,
+  "model_calls": 0,
+  "native_calls": 0,
+  "passed": true,
+  "protocol": {
+    "bytes": 62504,
+    "sha256": "5d2f3658618632789cb05b0f8d4063e7e7a03eaa3d4283c8672b336d4e7898fb"
+  },
+  "reference_RN_calls": 0,
+  "repair": {
+    "all_original_expected_observations_unchanged": true,
+    "case_order_and_payloads_unchanged": true,
+    "new_reference_or_model_calls": 0,
+    "original_oracle_bytes_unchanged": true,
+    "removed_snapshot_kind_fields": 444
+  },
+  "schema": "hepta.act2-cache-recovery-schema-preflight.v1",
+  "schema_checks": [
+    {
+      "case": "original_q1",
+      "message": "workload.cases[0].arguments[0]: does not match anyOf",
+      "outcome": "rejected_as_expected"
+    },
+    {
+      "case": "known_481_RN_q2",
+      "identity": {
+        "bytes": 125523,
+        "sha256": "91fc6417e288ad16a5d9e91da6dae893112053615c056e55fabf96c7a6c07c60"
+      },
+      "outcome": "accepted"
+    },
+    {
+      "case": "corrected_222",
+      "identity": {
+        "bytes": 168939,
+        "sha256": "59153052fa6c6892a41d49b7a5a376ca666fb43a176e3593b55cca6ad7d5c4ac"
+      },
+      "outcome": "accepted"
+    }
+  ],
+  "wall_seconds": 0.3981491189915687
+}

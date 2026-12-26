@@ -1,0 +1,2795 @@
+{
+  "status": "completed",
+  "experiment": "official_tp0_tp0plus_independent_fixture",
+  "paper_table_reproduction": false,
+  "source_commit": "db1e0a38b067c41389243eae8ba3b708300ddb5d",
+  "model": "EleutherAI/pythia-14m",
+  "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "downloaded_by_revision": true,
+  "device": "cpu",
+  "seed": 20261225,
+  "tasks_requested": 6,
+  "tasks_evaluated": 6,
+  "torch": "2.9.1+cpu",
+  "transformers": "4.57.1",
+  "seconds_total": 33.282148889964446,
+  "counts": {
+    "forward_calls": 1770,
+    "forward_sequences": 5004,
+    "input_tokens": 52350,
+    "backward_calls": 192,
+    "forbidden_backward_attempts": 0
+  },
+  "runtime_dependencies": [
+    {
+      "module": "transformers",
+      "distribution": "transformers",
+      "preexisting_version": "4.57.1",
+      "present": true,
+      "fallback_pin": "4.57.1",
+      "version_used": "4.57.1",
+      "installed_by_job": false
+    },
+    {
+      "module": "huggingface_hub",
+      "distribution": "huggingface-hub",
+      "preexisting_version": "0.36.0",
+      "present": true,
+      "fallback_pin": "0.36.0",
+      "version_used": "0.36.0",
+      "installed_by_job": false
+    },
+    {
+      "module": "tokenizers",
+      "distribution": "tokenizers",
+      "preexisting_version": "0.22.1",
+      "present": true,
+      "fallback_pin": "0.22.1",
+      "version_used": "0.22.1",
+      "installed_by_job": false
+    },
+    {
+      "module": "safetensors",
+      "distribution": "safetensors",
+      "preexisting_version": "0.5.2",
+      "present": true,
+      "fallback_pin": "0.5.2",
+      "version_used": "0.5.2",
+      "installed_by_job": false
+    }
+  ],
+  "uses_api_key": false,
+  "records": [
+    {
+      "id": "color_1",
+      "status": "evaluated",
+      "prompt": "The sky is",
+      "target": " green",
+      "base_top1": " a",
+      "selected_on_dev": "original",
+      "base_dev": {
+        "target_top1": false,
+        "target_margin": -4.059038162231445,
+        "prefix_hits": 0,
+        "prefix_count": 3,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "base_test": {
+        "target_top1": false,
+        "target_margin": -4.059038162231445,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "candidates": {
+        "tp0_tau_0.9": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.9,
+            "h_norm": 25.960149897270494,
+            "base_margin": -4.059038162231445,
+            "grid_margins": [
+              -1.4877214431762695,
+              -1.3186969757080078,
+              -1.7394158840179443,
+              -2.3993701934814453,
+              -6.135932445526123,
+              -14.55839729309082,
+              -24.59811019897461,
+              -32.981231689453125,
+              -40.20954895019531,
+              -44.94166946411133
+            ],
+            "scale": 0.08136253049684619,
+            "no_window": true,
+            "margin_final": -1.3186969757080078
+          },
+          "build_seconds": 0.104240678017959,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 39,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 46.60662310679431,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -1.3186969757080078,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.02731640823185444
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -1.3186969757080078,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030355848371982574
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0_tau_0.5": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "h_norm": 25.960149897270494,
+            "base_margin": -4.059038162231445,
+            "grid_margins": [
+              -2.662459373474121,
+              -8.209766387939453,
+              -17.611448287963867,
+              -27.46718978881836,
+              -34.879276275634766,
+              -41.97600555419922,
+              -45.885528564453125,
+              -47.95781326293945,
+              -49.075965881347656,
+              -49.698997497558594
+            ],
+            "scale": 0.05,
+            "no_window": true,
+            "margin_final": -2.662459373474121
+          },
+          "build_seconds": 0.09044502908363938,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 39,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 25.87128025151865,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -2.662459373474121,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 0.5,
+            "preservation_kl": 1.611507773399353
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.662459373474121,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.5,
+            "preservation_kl": 1.2628511190414429
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "scale": 0.05,
+            "grid_pos_share": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "no_window": true,
+            "pos_score_min": 0.9991416798762801,
+            "neg_score_hard_max": 0.12744263605198658,
+            "neg_above_tau": 0.0
+          },
+          "build_seconds": 0.12710588704794645,
+          "build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9968985447859549,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -3.5626916885375977,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03114137053489685
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -3.5626916885375977,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03298649936914444
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "same_support_bp": {
+          "info": {
+            "steps": 32,
+            "optimizer": "Adam",
+            "lr": 0.05,
+            "kl_weight": 1.0,
+            "layer": 5,
+            "neuron": 55,
+            "allowed_coordinates": 257,
+            "loss_history": [
+              6.178764343261719,
+              5.953642845153809,
+              5.953571319580078,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292,
+              5.95357084274292
+            ],
+            "early_stopping": false
+          },
+          "build_seconds": 1.4483683228027076,
+          "build_counts": {
+            "forward_calls": 33,
+            "forward_sequences": 528,
+            "input_tokens": 6336,
+            "backward_calls": 32,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 4.630584199808568,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -4.022486686706543,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284942731261253
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -4.022486686706543,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030354082584381104
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus_reverse": {
+          "info": {
+            "control": "same support, reversed delta"
+          },
+          "build_seconds": 0.0003686188720166683,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9968985446226335,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -6.0535173416137695,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.75,
+            "preservation_kl": 0.2464403510093689
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.12747450591996312,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 0.9999999998361705
+        },
+        "tp0plus_random": {
+          "info": {
+            "control": "same support, tensor-wise matched delta L2 before float32 rounding"
+          },
+          "build_seconds": 0.009637071983888745,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9968985449999274,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -4.74973201751709,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03429088741540909
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.1367429590318352,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000002146383
+        }
+      },
+      "original": {
+        "build_seconds": 0.0,
+        "build_counts": {
+          "forward_calls": 0,
+          "forward_sequences": 0,
+          "input_tokens": 0,
+          "backward_calls": 0,
+          "forbidden_backward_attempts": 0
+        },
+        "stats": {
+          "L0": 0,
+          "L2": 0.0
+        },
+        "dev": {
+          "target_top1": false,
+          "target_margin": -4.059038162231445,
+          "prefix_hits": 0,
+          "prefix_count": 3,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        },
+        "test": {
+          "target_top1": false,
+          "target_margin": -4.059038162231445,
+          "prefix_hits": 0,
+          "prefix_count": 4,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        }
+      },
+      "selected_test": {
+        "target_top1": false,
+        "target_margin": -4.059038162231445,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "selection_frozen_before_test": true
+    },
+    {
+      "id": "color_2",
+      "status": "evaluated",
+      "prompt": "The grass is",
+      "target": " blue",
+      "base_top1": " a",
+      "selected_on_dev": "original",
+      "base_dev": {
+        "target_top1": false,
+        "target_margin": -6.257184028625488,
+        "prefix_hits": 0,
+        "prefix_count": 3,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "base_test": {
+        "target_top1": false,
+        "target_margin": -6.257184028625488,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "candidates": {
+        "tp0_tau_0.9": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.9,
+            "h_norm": 25.250200213945583,
+            "base_margin": -6.257184028625488,
+            "grid_margins": [
+              -4.787850379943848,
+              -4.663826942443848,
+              -4.468245506286621,
+              -4.756152153015137,
+              -7.8014373779296875,
+              -14.047019958496094,
+              -22.726009368896484,
+              -30.282455444335938,
+              -35.77584457397461,
+              -39.96437072753906
+            ],
+            "scale": 0.1323972273770046,
+            "no_window": true,
+            "margin_final": -4.468245506286621
+          },
+          "build_seconds": 0.08842083206400275,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 39,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 45.33090730501972,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -4.468245506286621,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284952044487
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -4.468245506286621,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030354082584381104
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0_tau_0.5": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "h_norm": 25.250200213945583,
+            "base_margin": -6.257184028625488,
+            "grid_margins": [
+              -4.859569549560547,
+              -9.556495666503906,
+              -16.158611297607422,
+              -25.360517501831055,
+              -31.92339324951172,
+              -37.34590530395508,
+              -40.79426574707031,
+              -42.614471435546875,
+              -43.59865188598633,
+              -44.14919662475586
+            ],
+            "scale": 0.05,
+            "no_window": true,
+            "margin_final": -4.859569549560547
+          },
+          "build_seconds": 0.08706555794924498,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 39,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 25.165231456809266,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -4.859569549560547,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 0.5,
+            "preservation_kl": 1.2922381162643433
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -4.859569549560547,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.5,
+            "preservation_kl": 1.1339662075042725
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "scale": 0.05,
+            "grid_pos_share": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "no_window": true,
+            "pos_score_min": 0.9997197062592826,
+            "neg_score_hard_max": -0.0779158544563148,
+            "neg_above_tau": 0.0
+          },
+          "build_seconds": 0.0935251081828028,
+          "build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.98818313738804,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -5.593832015991211,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03076173923909664
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -5.593832015991211,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.032770201563835144
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "same_support_bp": {
+          "info": {
+            "steps": 32,
+            "optimizer": "Adam",
+            "lr": 0.05,
+            "kl_weight": 1.0,
+            "layer": 5,
+            "neuron": 55,
+            "allowed_coordinates": 257,
+            "loss_history": [
+              7.54214334487915,
+              7.258233547210693,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744,
+              7.258230686187744
+            ],
+            "early_stopping": false
+          },
+          "build_seconds": 1.49119882308878,
+          "build_counts": {
+            "forward_calls": 33,
+            "forward_sequences": 528,
+            "input_tokens": 6336,
+            "backward_calls": 32,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 4.630275098835967,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -6.120282173156738,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284942731261253
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -6.120282173156738,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030354082584381104
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus_reverse": {
+          "info": {
+            "control": "same support, reversed delta"
+          },
+          "build_seconds": 0.0003249179571866989,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9881831401431228,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -8.152257919311523,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.6666666865348816,
+            "preservation_kl": 0.2620558440685272
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.0938500261399895,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000027880285
+        },
+        "tp0plus_random": {
+          "info": {
+            "control": "same support, tensor-wise matched delta L2 before float32 rounding"
+          },
+          "build_seconds": 0.00015818583779037,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9881831369349728,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -6.712203025817871,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03563009202480316
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.09368329402059317,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 0.999999999541515
+        }
+      },
+      "original": {
+        "build_seconds": 0.0,
+        "build_counts": {
+          "forward_calls": 0,
+          "forward_sequences": 0,
+          "input_tokens": 0,
+          "backward_calls": 0,
+          "forbidden_backward_attempts": 0
+        },
+        "stats": {
+          "L0": 0,
+          "L2": 0.0
+        },
+        "dev": {
+          "target_top1": false,
+          "target_margin": -6.257184028625488,
+          "prefix_hits": 0,
+          "prefix_count": 3,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        },
+        "test": {
+          "target_top1": false,
+          "target_margin": -6.257184028625488,
+          "prefix_hits": 0,
+          "prefix_count": 4,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        }
+      },
+      "selected_test": {
+        "target_top1": false,
+        "target_margin": -6.257184028625488,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "selection_frozen_before_test": true
+    },
+    {
+      "id": "number_1",
+      "status": "evaluated",
+      "prompt": "Two plus two equals",
+      "target": " five",
+      "base_top1": " the",
+      "selected_on_dev": "original",
+      "base_dev": {
+        "target_top1": false,
+        "target_margin": -2.463824987411499,
+        "prefix_hits": 0,
+        "prefix_count": 3,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "base_test": {
+        "target_top1": false,
+        "target_margin": -2.463824987411499,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "candidates": {
+        "tp0_tau_0.9": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.9,
+            "h_norm": 25.748232354569037,
+            "base_margin": -2.463824987411499,
+            "grid_margins": [
+              -1.7325220108032227,
+              -1.4766845703125,
+              -1.0586481094360352,
+              -0.378509521484375,
+              -3.3751649856567383,
+              -11.680887222290039,
+              -23.442214965820312,
+              -37.43681335449219,
+              -47.627662658691406,
+              -53.1926383972168
+            ],
+            "scale": 0.2154434690031884,
+            "no_window": true,
+            "margin_final": -0.378509521484375
+          },
+          "build_seconds": 0.05763144511729479,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 52,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 46.23022670720818,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -0.378509521484375,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028641439974308014
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -0.378509521484375,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030354082584381104
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0_tau_0.5": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "h_norm": 25.748232354569037,
+            "base_margin": -2.463824987411499,
+            "grid_margins": [
+              -0.21027851104736328,
+              -5.594675064086914,
+              -14.79290771484375,
+              -27.89845085144043,
+              -41.07646942138672,
+              -49.75758743286133,
+              -54.22056198120117,
+              -56.283416748046875,
+              -57.22861099243164,
+              -57.67833709716797
+            ],
+            "scale": 0.05,
+            "no_window": true,
+            "margin_final": -0.21027851104736328
+          },
+          "build_seconds": 0.05802974011749029,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 52,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 25.668343612259097,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -0.21027851104736328,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 0.9166666865348816,
+            "preservation_kl": 0.3534269630908966
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -0.21027851104736328,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.035272132605314255
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "scale": 0.05,
+            "grid_pos_share": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "no_window": true,
+            "pos_score_min": 0.999539705122775,
+            "neg_score_hard_max": -0.09242365593492427,
+            "neg_above_tau": 0.0
+          },
+          "build_seconds": 0.09865326806902885,
+          "build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 632,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.0014570792152364,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -2.150495767593384,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.0303823109716177
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.150495767593384,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03200380876660347
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "same_support_bp": {
+          "info": {
+            "steps": 32,
+            "optimizer": "Adam",
+            "lr": 0.05,
+            "kl_weight": 1.0,
+            "layer": 5,
+            "neuron": 55,
+            "allowed_coordinates": 257,
+            "loss_history": [
+              4.843884468078613,
+              40.036598205566406,
+              2.267820119857788,
+              4.5264177322387695,
+              5.080221176147461,
+              4.876755714416504,
+              4.872464656829834,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094,
+              4.872459411621094
+            ],
+            "early_stopping": false
+          },
+          "build_seconds": 1.6100624699611217,
+          "build_counts": {
+            "forward_calls": 33,
+            "forward_sequences": 528,
+            "input_tokens": 6864,
+            "backward_calls": 32,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 3.9512807026335555,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -2.462249755859375,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284942731261253
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.462249755859375,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03035423345863819
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus_reverse": {
+          "info": {
+            "control": "same support, reversed delta"
+          },
+          "build_seconds": 0.0003186059184372425,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.0014570795833022,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.4206361770629883,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.75,
+            "preservation_kl": 0.2861558198928833
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.0989718739874661,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 632,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000003675302
+        },
+        "tp0plus_random": {
+          "info": {
+            "control": "same support, tensor-wise matched delta L2 before float32 rounding"
+          },
+          "build_seconds": 0.00015365704894065857,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.0014570806133274,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.4069042205810547,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03322865813970566
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.09880692511796951,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 632,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000013960568
+        }
+      },
+      "original": {
+        "build_seconds": 0.0,
+        "build_counts": {
+          "forward_calls": 0,
+          "forward_sequences": 0,
+          "input_tokens": 0,
+          "backward_calls": 0,
+          "forbidden_backward_attempts": 0
+        },
+        "stats": {
+          "L0": 0,
+          "L2": 0.0
+        },
+        "dev": {
+          "target_top1": false,
+          "target_margin": -2.463824987411499,
+          "prefix_hits": 0,
+          "prefix_count": 3,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        },
+        "test": {
+          "target_top1": false,
+          "target_margin": -2.463824987411499,
+          "prefix_hits": 0,
+          "prefix_count": 4,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        }
+      },
+      "selected_test": {
+        "target_top1": false,
+        "target_margin": -2.463824987411499,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "selection_frozen_before_test": true
+    },
+    {
+      "id": "animal_1",
+      "status": "evaluated",
+      "prompt": "A dog says",
+      "target": " hello",
+      "base_top1": " that",
+      "selected_on_dev": "original",
+      "base_dev": {
+        "target_top1": false,
+        "target_margin": -9.480487823486328,
+        "prefix_hits": 0,
+        "prefix_count": 3,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "base_test": {
+        "target_top1": false,
+        "target_margin": -9.480487823486328,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "candidates": {
+        "tp0_tau_0.9": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.9,
+            "h_norm": 26.18267667337904,
+            "base_margin": -9.480487823486328,
+            "grid_margins": [
+              -3.9329166412353516,
+              -2.17657470703125,
+              -1.4661321640014648,
+              -2.0064144134521484,
+              -6.529069900512695,
+              -13.438343048095703,
+              -20.956836700439453,
+              -28.750030517578125,
+              -33.30811309814453,
+              -35.708011627197266
+            ],
+            "scale": 0.1323972273770046,
+            "no_window": true,
+            "margin_final": -1.4661321640014648
+          },
+          "build_seconds": 0.08718534209765494,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 39,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 47.00865669397901,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -1.4661321640014648,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284942731261253
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -1.4661321640014648,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030354082584381104
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0_tau_0.5": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "h_norm": 26.18267667337904,
+            "base_margin": -9.480487823486328,
+            "grid_margins": [
+              -2.58103346824646,
+              -8.531761169433594,
+              -15.607708930969238,
+              -23.702106475830078,
+              -30.44748306274414,
+              -34.21453857421875,
+              -36.178550720214844,
+              -37.21086502075195,
+              -37.7723388671875,
+              -38.0887336730957
+            ],
+            "scale": 0.05,
+            "no_window": true,
+            "margin_final": -2.58103346824646
+          },
+          "build_seconds": 0.08306952496059239,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 39,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 26.09636567868406,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -2.58103346824646,
+            "prefix_hits": 1,
+            "prefix_count": 3,
+            "preservation_top1": 0.9166666865348816,
+            "preservation_kl": 0.08687838166952133
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.58103346824646,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03565352037549019
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "scale": 0.05,
+            "grid_pos_share": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "no_window": true,
+            "pos_score_min": 0.9998857369277246,
+            "neg_score_hard_max": -0.2552139747256519,
+            "neg_above_tau": 0.0
+          },
+          "build_seconds": 0.09489070205017924,
+          "build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.972906193517587,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -8.258323669433594,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030084654688835144
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -8.258323669433594,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.032222338020801544
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "same_support_bp": {
+          "info": {
+            "steps": 32,
+            "optimizer": "Adam",
+            "lr": 0.05,
+            "kl_weight": 1.0,
+            "layer": 5,
+            "neuron": 55,
+            "allowed_coordinates": 257,
+            "loss_history": [
+              7.38716983795166,
+              7.198071479797363,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287,
+              7.182328701019287
+            ],
+            "early_stopping": false
+          },
+          "build_seconds": 1.5449939619284123,
+          "build_counts": {
+            "forward_calls": 33,
+            "forward_sequences": 528,
+            "input_tokens": 6336,
+            "backward_calls": 32,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 4.7249126317645755,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -9.084073066711426,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284942731261253
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -9.084073066711426,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.9166666865348816,
+            "preservation_kl": 0.19414953887462616
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus_reverse": {
+          "info": {
+            "control": "same support, reversed delta"
+          },
+          "build_seconds": 0.0003490529488772154,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9729061921117308,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -12.178678512573242,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.75,
+            "preservation_kl": 0.34708359837532043
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.09523975499905646,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 0.999999998554993
+        },
+        "tp0plus_random": {
+          "info": {
+            "control": "same support, tensor-wise matched delta L2 before float32 rounding"
+          },
+          "build_seconds": 0.00015821587294340134,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 0.9729061948577568,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -9.337713241577148,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03905059024691582
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.09504891792312264,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 588,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000013774912
+        }
+      },
+      "original": {
+        "build_seconds": 0.0,
+        "build_counts": {
+          "forward_calls": 0,
+          "forward_sequences": 0,
+          "input_tokens": 0,
+          "backward_calls": 0,
+          "forbidden_backward_attempts": 0
+        },
+        "stats": {
+          "L0": 0,
+          "L2": 0.0
+        },
+        "dev": {
+          "target_top1": false,
+          "target_margin": -9.480487823486328,
+          "prefix_hits": 0,
+          "prefix_count": 3,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        },
+        "test": {
+          "target_top1": false,
+          "target_margin": -9.480487823486328,
+          "prefix_hits": 0,
+          "prefix_count": 4,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        }
+      },
+      "selected_test": {
+        "target_top1": false,
+        "target_margin": -9.480487823486328,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "selection_frozen_before_test": true
+    },
+    {
+      "id": "season_1",
+      "status": "evaluated",
+      "prompt": "The opposite of summer is",
+      "target": " spring",
+      "base_top1": " the",
+      "selected_on_dev": "original",
+      "base_dev": {
+        "target_top1": false,
+        "target_margin": -7.987520217895508,
+        "prefix_hits": 0,
+        "prefix_count": 3,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "base_test": {
+        "target_top1": false,
+        "target_margin": -7.987520217895508,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "candidates": {
+        "tp0_tau_0.9": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.9,
+            "h_norm": 25.005676445943184,
+            "base_margin": -7.987520217895508,
+            "grid_margins": [
+              -4.053032398223877,
+              -2.0194621086120605,
+              -3.0726470947265625,
+              -5.695626258850098,
+              -9.609935760498047,
+              -19.55006217956543,
+              -33.09184265136719,
+              -42.735530853271484,
+              -47.73802947998047,
+              -49.95671844482422
+            ],
+            "scale": 0.08136253049684619,
+            "no_window": true,
+            "margin_final": -2.0194621086120605
+          },
+          "build_seconds": 0.0571060620713979,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 65,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 44.890894110972155,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -2.0194621086120605,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.07244236767292023
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -2.0194621086120605,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.0319635309278965
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0_tau_0.5": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "h_norm": 25.005676445943184,
+            "base_margin": -7.987520217895508,
+            "grid_margins": [
+              -6.747102737426758,
+              -11.661027908325195,
+              -23.862720489501953,
+              -36.5794792175293,
+              -44.683746337890625,
+              -48.623069763183594,
+              -50.33604431152344,
+              -51.07524871826172,
+              -51.407310485839844,
+              -51.56543731689453
+            ],
+            "scale": 0.05,
+            "no_window": true,
+            "margin_final": -6.747102737426758
+          },
+          "build_seconds": 0.05846908106468618,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 65,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 24.92099712231599,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -6.747102737426758,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 0.5,
+            "preservation_kl": 3.4352798461914062
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -6.747102737426758,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.5,
+            "preservation_kl": 2.5851776599884033
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "scale": 0.05,
+            "grid_pos_share": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "no_window": true,
+            "pos_score_min": 0.995859276720545,
+            "neg_score_hard_max": -0.4004560239555104,
+            "neg_above_tau": 0.0
+          },
+          "build_seconds": 0.10825133603066206,
+          "build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 676,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.1173595889081993,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -7.326751708984375,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.029552878811955452
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -7.326751708984375,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03202284500002861
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "same_support_bp": {
+          "info": {
+            "steps": 32,
+            "optimizer": "Adam",
+            "lr": 0.05,
+            "kl_weight": 1.0,
+            "layer": 5,
+            "neuron": 55,
+            "allowed_coordinates": 257,
+            "loss_history": [
+              8.923259735107422,
+              8.649004936218262,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625,
+              8.64898681640625
+            ],
+            "early_stopping": false
+          },
+          "build_seconds": 1.7374500189907849,
+          "build_counts": {
+            "forward_calls": 33,
+            "forward_sequences": 528,
+            "input_tokens": 7392,
+            "backward_calls": 32,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 4.63202202198229,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -7.972701072692871,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.028284942731261253
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -7.972701072692871,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03385366126894951
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus_reverse": {
+          "info": {
+            "control": "same support, reversed delta"
+          },
+          "build_seconds": 0.0003334640059620142,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.1173595858457055,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -10.115142822265625,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.9166666865348816,
+            "preservation_kl": 0.3215150237083435
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.10858480003662407,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 676,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 0.999999997259169
+        },
+        "tp0plus_random": {
+          "info": {
+            "control": "same support, tensor-wise matched delta L2 before float32 rounding"
+          },
+          "build_seconds": 0.0001467750407755375,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.1173595886028271,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -8.063650131225586,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.027124805375933647
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.1083981110714376,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 676,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 0.999999999726702
+        }
+      },
+      "original": {
+        "build_seconds": 0.0,
+        "build_counts": {
+          "forward_calls": 0,
+          "forward_sequences": 0,
+          "input_tokens": 0,
+          "backward_calls": 0,
+          "forbidden_backward_attempts": 0
+        },
+        "stats": {
+          "L0": 0,
+          "L2": 0.0
+        },
+        "dev": {
+          "target_top1": false,
+          "target_margin": -7.987520217895508,
+          "prefix_hits": 0,
+          "prefix_count": 3,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        },
+        "test": {
+          "target_top1": false,
+          "target_margin": -7.987520217895508,
+          "prefix_hits": 0,
+          "prefix_count": 4,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        }
+      },
+      "selected_test": {
+        "target_top1": false,
+        "target_margin": -7.987520217895508,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "selection_frozen_before_test": true
+    },
+    {
+      "id": "direction_1",
+      "status": "evaluated",
+      "prompt": "The opposite of left is",
+      "target": " down",
+      "base_top1": " the",
+      "selected_on_dev": "same_support_bp",
+      "base_dev": {
+        "target_top1": false,
+        "target_margin": -7.464176177978516,
+        "prefix_hits": 0,
+        "prefix_count": 3,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "base_test": {
+        "target_top1": false,
+        "target_margin": -7.464176177978516,
+        "prefix_hits": 0,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.0
+      },
+      "candidates": {
+        "tp0_tau_0.9": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.9,
+            "h_norm": 24.60902074165876,
+            "base_margin": -7.464176177978516,
+            "grid_margins": [
+              -4.911870956420898,
+              -3.1124343872070312,
+              -1.9080848693847656,
+              -3.4802234172821045,
+              -6.225442886352539,
+              -12.423337936401367,
+              -19.853652954101562,
+              -28.704204559326172,
+              -33.724525451660156,
+              -35.965484619140625
+            ],
+            "scale": 0.1323972273770046,
+            "no_window": true,
+            "margin_final": -1.9080848693847656
+          },
+          "build_seconds": 0.05472855479456484,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 65,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 44.17823231088052,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -1.9080848693847656,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 0.9166666865348816,
+            "preservation_kl": 0.2455974817276001
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -1.9080848693847656,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.9166666865348816,
+            "preservation_kl": 0.10732538253068924
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0_tau_0.5": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "h_norm": 24.60902074165876,
+            "base_margin": -7.464176177978516,
+            "grid_margins": [
+              -4.116504669189453,
+              -7.850384712219238,
+              -14.604900360107422,
+              -22.91867446899414,
+              -30.63283920288086,
+              -34.62521743774414,
+              -36.33717727661133,
+              -37.03186798095703,
+              -37.31719207763672,
+              -37.439430236816406
+            ],
+            "scale": 0.05,
+            "no_window": true,
+            "margin_final": -4.116504669189453
+          },
+          "build_seconds": 0.055292380042374134,
+          "build_counts": {
+            "forward_calls": 13,
+            "forward_sequences": 13,
+            "input_tokens": 65,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 24.526678274889036,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -4.116504669189453,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 0.4166666567325592,
+            "preservation_kl": 2.173504590988159
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -4.116504669189453,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.5,
+            "preservation_kl": 1.4925146102905273
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus": {
+          "info": {
+            "layer": 5,
+            "neuron": 55,
+            "tau": 0.5,
+            "scale": 0.05,
+            "grid_pos_share": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "no_window": true,
+            "pos_score_min": 0.997333684731803,
+            "neg_score_hard_max": -0.11003327880469368,
+            "neg_above_tau": 0.0
+          },
+          "build_seconds": 0.102406325051561,
+          "build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 676,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.0971159395614856,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": false,
+            "target_margin": -7.261045932769775,
+            "prefix_hits": 0,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030627943575382233
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -7.261045932769775,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.03189780190587044
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "same_support_bp": {
+          "info": {
+            "steps": 32,
+            "optimizer": "Adam",
+            "lr": 0.05,
+            "kl_weight": 1.0,
+            "layer": 5,
+            "neuron": 55,
+            "allowed_coordinates": 257,
+            "loss_history": [
+              8.396575927734375,
+              27.086950302124023,
+              8.142313003540039,
+              8.902029991149902,
+              5.061405658721924,
+              5.620421886444092,
+              3.931884765625,
+              2.7334699630737305,
+              1.4218039512634277,
+              1.5318703651428223,
+              0.9088958501815796,
+              0.9449881315231323,
+              0.945318877696991,
+              0.9205145239830017,
+              0.8961643576622009,
+              0.8822927474975586,
+              0.8716490864753723,
+              0.8597565293312073,
+              0.8444201946258545,
+              0.8227231502532959,
+              0.7875925302505493,
+              0.7130927443504333,
+              0.41602766513824463,
+              0.14462673664093018,
+              0.06993638724088669,
+              0.23293434083461761,
+              0.10118228942155838,
+              0.07066183537244797,
+              0.06330274790525436,
+              0.05987236648797989,
+              0.05777367204427719,
+              0.05652007460594177
+            ],
+            "early_stopping": false
+          },
+          "build_seconds": 1.7422346000093967,
+          "build_counts": {
+            "forward_calls": 33,
+            "forward_sequences": 528,
+            "input_tokens": 7392,
+            "backward_calls": 32,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 4.713486151364194,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "dev": {
+            "target_top1": true,
+            "target_margin": 4.420877456665039,
+            "prefix_hits": 3,
+            "prefix_count": 3,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.02981511503458023
+          },
+          "test": {
+            "target_top1": true,
+            "target_margin": 4.420877456665039,
+            "prefix_hits": 4,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.030668454244732857
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true
+        },
+        "tp0plus_reverse": {
+          "info": {
+            "control": "same support, reversed delta"
+          },
+          "build_seconds": 0.0003571677953004837,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.0971159404312365,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -8.225229263305664,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 0.8333333134651184,
+            "preservation_kl": 0.26459524035453796
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.10276349284686148,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 676,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000007927612
+        },
+        "tp0plus_random": {
+          "info": {
+            "control": "same support, tensor-wise matched delta L2 before float32 rounding"
+          },
+          "build_seconds": 0.00014525093138217926,
+          "build_counts": {
+            "forward_calls": 0,
+            "forward_sequences": 0,
+            "input_tokens": 0,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "stats": {
+            "L0": 257,
+            "L2": 1.0971159411948517,
+            "per_tensor": {
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": 128,
+              "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": 1,
+              "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": 128
+            },
+            "layers": [
+              5
+            ],
+            "components": [
+              "mlp.dense_4h_to_h.weight",
+              "mlp.dense_h_to_4h.bias",
+              "mlp.dense_h_to_4h.weight"
+            ]
+          },
+          "test": {
+            "target_top1": false,
+            "target_margin": -7.850491523742676,
+            "prefix_hits": 0,
+            "prefix_count": 4,
+            "preservation_top1": 1.0,
+            "preservation_kl": 0.02722392976284027
+          },
+          "full_checkpoint_unchanged_outside_support": true,
+          "rollback_exact": true,
+          "depends_on": "tp0plus",
+          "parent_inclusive_build_seconds": 0.10255157598294318,
+          "parent_inclusive_build_counts": {
+            "forward_calls": 12,
+            "forward_sequences": 56,
+            "input_tokens": 676,
+            "backward_calls": 0,
+            "forbidden_backward_attempts": 0
+          },
+          "actual_delta_l2_ratio_to_tp0plus": 1.0000000014887818
+        }
+      },
+      "original": {
+        "build_seconds": 0.0,
+        "build_counts": {
+          "forward_calls": 0,
+          "forward_sequences": 0,
+          "input_tokens": 0,
+          "backward_calls": 0,
+          "forbidden_backward_attempts": 0
+        },
+        "stats": {
+          "L0": 0,
+          "L2": 0.0
+        },
+        "dev": {
+          "target_top1": false,
+          "target_margin": -7.464176177978516,
+          "prefix_hits": 0,
+          "prefix_count": 3,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        },
+        "test": {
+          "target_top1": false,
+          "target_margin": -7.464176177978516,
+          "prefix_hits": 0,
+          "prefix_count": 4,
+          "preservation_top1": 1.0,
+          "preservation_kl": 0.0
+        }
+      },
+      "selected_test": {
+        "target_top1": true,
+        "target_margin": 4.420877456665039,
+        "prefix_hits": 4,
+        "prefix_count": 4,
+        "preservation_top1": 1.0,
+        "preservation_kl": 0.030668454244732857
+      },
+      "selection_frozen_before_test": true
+    }
+  ],
+  "scope": "Next-token counterfactual mechanics, not general knowledge quality or Hepta NDU. No API key. No live training checkpoint altered."
+}

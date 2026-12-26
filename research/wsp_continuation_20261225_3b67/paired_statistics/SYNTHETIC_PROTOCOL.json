@@ -1,0 +1,141 @@
+{
+  "CVaR_tail_mass": "1/20",
+  "confidence_failure_alpha": "1/20",
+  "confidence_scope": "algebraic implementation fixtures only; not IID observations or population inference",
+  "current_population_qualification": false,
+  "entry_argv": [
+    "qualify_synthetic.py",
+    "SYNTHETIC_PROTOCOL.json",
+    "NEW_OUTPUT_DIRECTORY"
+  ],
+  "failure_handling": "preserve first failure and all partial files; no automatic retry, gate change, budget change, or substituted input",
+  "family_size": 15150,
+  "fixture_manifest": {
+    "bytes": 6238,
+    "sha256": "0a66f10502c92889299613a3949ce560310446d00021922cf45620bd8d7fe9e7"
+  },
+  "fixture_records": 16,
+  "grid_penalty": "1/274877906944",
+  "limits": {
+    "CPU_hard_seconds": 65,
+    "CPU_soft_seconds": 60,
+    "address_space_bytes": 2147483648,
+    "alarm_seconds": 90,
+    "file_size_bytes": 16777216,
+    "nice": 19,
+    "outer_seconds": 120,
+    "requested_MemoryMax_bytes": 536870912,
+    "threads": 1
+  },
+  "log_upper": "14",
+  "numeric_input_pins": {
+    "design_source/PROTOCOL.json": {
+      "bytes": 1669,
+      "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+    },
+    "design_source/RESULT.public.json": {
+      "bytes": 55356,
+      "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+    },
+    "design_source/SOURCE_GRIDS.public.json": {
+      "bytes": 61524,
+      "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+    },
+    "design_source/SUPPORT_RESULT.public.json": {
+      "bytes": 2996,
+      "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+    },
+    "design_source/joint_protocol.json": {
+      "bytes": 12063,
+      "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+    },
+    "numeric_core/alphabet.py": {
+      "bytes": 4221,
+      "sha256": "ae23f81a593edc5347d678bfd41215786973506af7a7b595db0d19d76410de2e"
+    },
+    "numeric_core/intervals.py": {
+      "bytes": 6803,
+      "sha256": "d5b672d6f8a55eea12d7c8ece7befe008658b8b3324b8885463c4d42cf784d45"
+    }
+  },
+  "original_512_replay": false,
+  "pairs": 8,
+  "planned_checks": {
+    "D_A_cross_term_witness_metrics": [
+      "risk_functional",
+      "mean",
+      "calls"
+    ],
+    "before_after_input_pins": 27,
+    "exact_fraction_functional_enclosures": 121200,
+    "exact_square_enclosures": 121200,
+    "independent_integer_moments": 15150,
+    "independent_report_rows": 30,
+    "independent_scalar_moments": 15150,
+    "refusal_and_binding_checks": 10
+  },
+  "production_adoption": false,
+  "raw_record_binding": "all16 frozen raw byte identities, pair/cohort/index/name before accumulation; size before JSON/rational",
+  "real_PMF_serialization_capacity_measured": false,
+  "remaining_original_input_blockers": {
+    "A": {
+      "bytes": 1272,
+      "sha256": "0020bf0da32de09d2fb4960dd169c97fffcf56d108b6721213895485299e025e"
+    },
+    "D": {
+      "bytes": 1272,
+      "sha256": "cb3a6044e66ebe014aae7c3714bf1991d392c84a815dba68c7dcd19e01694d57"
+    },
+    "old512stream": {
+      "bytes": 422639,
+      "sha256": "4312807b67fec8f2afa6d8e82490a148803381c3b0b21a8bec742826c8ea037f"
+    }
+  },
+  "schema": "hepta.paired-statistics.synthetic-component-protocol.v1",
+  "source_files": {
+    "CORE_SOURCE_ONLY_TO_SYNTHETIC.diff": {
+      "bytes": 1156,
+      "sha256": "44c0c3384968e15f5b21e49c3e67205da961c274cc15aa33cbcf6be866e0a62e"
+    },
+    "PROOF.v2.zh.md": {
+      "bytes": 12499,
+      "sha256": "a343d6ce49687e71a2393822ca119617a7aa3ef2c2a511883364e182688b9755"
+    },
+    "PROOF_v1_to_v2.diff": {
+      "bytes": 1777,
+      "sha256": "7c1f0b26fa5e9cda658db1c9a1b91edcdd789f6a65932b4aa00193fd4b84dbf0"
+    },
+    "SYNTHETIC_SCOPE.zh.md": {
+      "bytes": 2710,
+      "sha256": "67becaa4e5dd02b5e82f47f74a44214b3e5cb144f7d93001164d193550f3a9e5"
+    },
+    "build_synthetic_fixture.py": {
+      "bytes": 3163,
+      "sha256": "e408647190a68628634c7a732344a1fd6a12920ad2b5d6da5146582be985c9ea"
+    },
+    "pair_gate.py": {
+      "bytes": 18657,
+      "sha256": "91dd55be25e9470f9dc1f102ba4d4cb49edbb78b2bd39db0c6eb45fc98ef78e3"
+    },
+    "qualify_synthetic.py": {
+      "bytes": 21185,
+      "sha256": "5f4098e32fc9e18b3e34bc67afc80652a42f7745f7265ac3db7285489a1ce089"
+    }
+  },
+  "source_loss_upper": {
+    "iid": "219775661815811275/144115188075855872",
+    "ood": "295436135555635609/144115188075855872",
+    "pooled": "295436135555635609/144115188075855872"
+  },
+  "status": "frozen_for_independent_review; not_execution_authorization",
+  "synthetic_distribution_descriptors": 128,
+  "zero_calls": {
+    "LP": 0,
+    "native": 0,
+    "new_Actor_calls": 0,
+    "new_entropy": 0,
+    "new_policy_PMFS": 0,
+    "new_real_worlds": 0,
+    "training_steps": 0
+  }
+}
