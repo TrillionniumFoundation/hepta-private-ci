@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.at-hia-generator.core-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "source_only",
+  "parent_outer_index": {
+    "blob_sha": "2277c63817d0cc3d64e3a2b17c28593ef1873d33",
+    "bytes": 18051,
+    "sha256": "f01855d4a85f16ff8c4addec7addb5cecdafca58736e657ed959837acfd30045"
+  },
+  "binding_plan": {
+    "blob_sha": "435c086466e6c0152cd6410ecfbce075359c878b",
+    "bytes": 9623,
+    "sha256": "dc121d60ca4e74c0da2a31ee5bcdef801e99b75c743a01bb4750dec73465ee81"
+  },
+  "sources": [
+    {
+      "name": "at_hia_native.py",
+      "blob_sha": "03f6a083620612d19c1505d1f38b9fcd45e28a16",
+      "bytes": 12187,
+      "sha256": "2827df184efda17e8697e52360ce5af76663444045e216d71004d1f0d6437683",
+      "lines": 253,
+      "full_readback_equal": true
+    },
+    {
+      "name": "at_hia_checks.py",
+      "blob_sha": "261283320e66f8bdd295e570a921efe48cde7672",
+      "bytes": 6061,
+      "sha256": "80e21a243248a29040aea8662202efd53978ad36546b99a31dd2ab06f0a3f388",
+      "lines": 116,
+      "full_readback_equal": true
+    },
+    {
+      "name": "at_profile_control.py",
+      "blob_sha": "475dcc9097bf584540c64f4e4198cd7431deb14b",
+      "bytes": 5414,
+      "sha256": "5f169e0446a4c21924cd9365177064d937fe44e0248f1740540f9a37214c1c63",
+      "lines": 103,
+      "full_readback_equal": true
+    },
+    {
+      "name": "single_path_generate.py",
+      "blob_sha": "978f6dbdc8ea6e6155c89e286ff4e2d311695cc5",
+      "bytes": 10671,
+      "sha256": "648e056723e1efde6fa71ad50112c0cb2b201563b9a3a7c4ea15d93689654e84",
+      "lines": 178,
+      "full_readback_equal": true
+    },
+    {
+      "name": "at_profile_study.py",
+      "blob_sha": "d3bbd8cfb0ba32fc3179aa8480185d4e938100df",
+      "bytes": 21061,
+      "sha256": "df9a5462c3212bc9d231224661cb6439fc309eff8b4a24ad072333f1d0c81a45",
+      "lines": 345,
+      "full_readback_equal": true
+    },
+    {
+      "name": "run_at_hia.py",
+      "blob_sha": "8b293e6f8d295e2d657fdf398569ed935aa2e9f4",
+      "bytes": 27328,
+      "sha256": "0e67627b194d4aa2071d4fc5f6cb81729fd14ec15641bd7fceef192c7e6e236a",
+      "lines": 432,
+      "full_readback_equal": true
+    }
+  ],
+  "patch": {
+    "blob_sha": "de69f8cf797dc20fe69e9d33a644fb2606a5e30e",
+    "bytes": 17652,
+    "sha256": "c55d3afe79145cc62d70721bf0ed629fd1495a68ff9607c4ef8c32dae145eff1"
+  },
+  "diff": [
+    {
+      "name": "at_profile_control.py",
+      "parent_blob": "b0613c9f74397b1d6a78437a1352ba982e5c240b",
+      "hunks": 3,
+      "added": 10,
+      "deleted": 4,
+      "exact_reconstructed": true
+    },
+    {
+      "name": "single_path_generate.py",
+      "parent_blob": "02f28a6b70fc1592ab29cbd1d8d0f69ebfafa4f5",
+      "hunks": 3,
+      "added": 10,
+      "deleted": 3,
+      "exact_reconstructed": true
+    },
+    {
+      "name": "at_profile_study.py",
+      "parent_blob": "06cac44901cf3fb36873d8c5f62ce2d8c3da7f39",
+      "hunks": 2,
+      "added": 3,
+      "deleted": 2,
+      "exact_reconstructed": true
+    },
+    {
+      "name": "run_at_hia.py",
+      "parent_blob": "89867efd7cc573514e842bdb286004378fd5a4fb",
+      "hunks": 13,
+      "added": 60,
+      "deleted": 12,
+      "exact_reconstructed": true
+    }
+  ],
+  "exact_diff_summary": {
+    "old_files": 4,
+    "hunks": 21,
+    "added": 83,
+    "deleted": 21,
+    "new_python_files": 2,
+    "new_python_lines": 369,
+    "old_IO_and_history_helpers_byte_equal": true
+  },
+  "unchanged_epoch": {
+    "blob_sha": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+    "bytes": 17066,
+    "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+    "allowed_roots_rule": "source root, original venv, /usr/lib, /usr/bin; unchanged",
+    "admission": "Only an ordinary canonical single-link source file is materialized. Hold O_RDONLY|O_NOFOLLOW|O_CLOEXEC fd and load /proc/self/fd/N. The new run must observe the canonical source ELF in the unchanged Epoch maps/files with matching dev/inode/full pin before any model call. No memfd, deleted-map exception or additional allowed root.",
+    "after": "Original complete modules/maps/files equality after all numeric work precedes fd close; CDLL and function remain live. Complete ELF fd/path pin and metadata reread at close. Failure is retained, not an isolation waiver.",
+    "actual_mapping_observed": null
+  },
+  "retained_ELF": {
+    "name": "at_q52_control.so",
+    "bytes": 13720,
+    "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5",
+    "source_base64_blob": "e232c4c896231c5d1082bf02b36eaa6b0628c1b3",
+    "source_base64_pin": {
+      "bytes": 18296,
+      "sha256": "5a82a2a6fb36978f72a74105232e22c16da42d84e20c545e162f0d457a8ace88"
+    },
+    "materialization": "Root decodes this exact base64 once into the new ordinary source file; no rebuild.",
+    "binary_roundtrip_claim": false
+  },
+  "original_build": {
+    "blob_sha": "0ecb21993ae490479444a3570fab2d58febd8e0b",
+    "bytes": 8350,
+    "sha256": "02fa8b07d3abd581b7439325ae9f5ce40acf3a85f8a7d88345973e81b50cbb61"
+  },
+  "original_machine_evidence": {
+    "blob_sha": "090d7982ff8c4b87afa6c8741172fe5145891970",
+    "bytes": 18425,
+    "sha256": "91ecd7a35f379441b5c458b15f13d1fe82aadde1f1449e3128f052de4a7570b5"
+  },
+  "finite_new_run": {
+    "pure_argument_rejections": 8,
+    "generator_calls": 1107,
+    "generator_returns": 1102,
+    "expected_original_generator_rejections": 5,
+    "fixed_profile_bindings": 1098,
+    "FFI_calls": 618,
+    "FFI_qualification": 18,
+    "FFI_positive_support": 600,
+    "unbound_legacy_calls": 6,
+    "unbound_bad_profile_rejections": 3,
+    "bound_non_T_returns": 480,
+    "linear_MAC": 13392288,
+    "certified_reward_exp": 1,
+    "ELF_fd_reads": 3,
+    "ELF_read_reservation": 41163,
+    "expected_ELF_read_returned": 41160,
+    "CDLL_loads": 1,
+    "new_random_draws": 0,
+    "old_80_native_replay": 0,
+    "unmodified_model_arithmetic": true
+  },
+  "counting_scope": "load_ns measures CDLL call only; ffi_ns the actual scalar call; comparison_ns the Python reference comparison. Source comparison slots are not hardware instructions. All complete physical costs remain null.",
+  "actual": {
+    "H": null,
+    "tests": null,
+    "FFI": null,
+    "models": null,
+    "result": null
+  },
+  "execution_authority": "Root only; no H, host writes, ref writes or candidate execution by author.",
+  "remaining_for_dispatch": [
+    "final fixed payload freeze/manifest/map",
+    "Root actual publication and AUTH",
+    "Root create-only binary materialization and complete readback",
+    "actual unchanged Epoch qualification"
+  ]
+}

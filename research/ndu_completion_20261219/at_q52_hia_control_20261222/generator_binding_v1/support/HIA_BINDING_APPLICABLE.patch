@@ -1,0 +1,57 @@
+--- a/at_profile_control.py
++++ b/at_profile_control.py
+@@ -17,7 +17,7 @@
+                scalar_flags=2, q52_calls=1, q52_ratio_reserved=3, q52_div_reserved=3)
+ 
+ 
+-def begin(mode, root_counts, ti_continuation, ledger):
++def begin(mode, root_counts, ti_continuation, ledger, *, at_native=None):
+     work = ledger.work
+     record = dict(requested_mode=mode if type(mode) is str else None, profile=None,
+         admitted=False, reached=False, completed=False, node=None,
+@@ -35,10 +35,15 @@
+              "fixed_at_before_first_node")
+         record["profile"], record["admitted"] = PROFILES[mode], True
+         return record
+-    return ledger.call("fixed_at/profile", {"predicates": ADMISSION_SLOTS}, validate)
++    admitted = ledger.call("fixed_at/profile", {"predicates": ADMISSION_SLOTS}, validate)
++    if at_native is not None:
++        from at_hia_native import AtHiaBinding
++        need(type(at_native) is AtHiaBinding, "typed_hia_at_binding")
++        at_native.bind(admitted, ledger.deadline)
++    return admitted
+ 
+ 
+-def choose(mode, initial_token, refined_token, probabilities, tickets, ledger):
++def choose(mode, initial_token, refined_token, probabilities, tickets, ledger, *, at_native=None):
+     work, record = ledger.work, ledger.work["at_control"]
+     need(record["admitted"] and not record["reached"] and mode in MODES,
+          "fixed_at_once_after_admission")
+@@ -74,7 +79,8 @@
+         ticket = tickets[3]
+         node["counts"], node["ticket"] = counts, ticket
+         work["internal_tickets_consumed"] += 1
+-        selected = select_existing_at_ticket(refined_token, ticket)
++        selected = (select_existing_at_ticket(refined_token, ticket) if at_native is None else
++                    at_native.select(refined_token, ticket, initial_token=initial_token, work=work))
+         need(counts[1] == 0 and sum(counts) == Q52 and counts[selected] > 0,
+              "fixed_at_positive_normalized_cell")
+         node["selected"], node["completed"] = selected, True
+--- a/single_path_generate.py
++++ b/single_path_generate.py
+@@ -13,15 +13,18 @@
+ 
+ @torch.no_grad()
+ def generate(policies, inputs, root_counts, root_ticket, internal_tickets, *,
+-             work, deadline, forward_mac_limit=14496, ti_continuation=None, at_control=None):
++             work, deadline, forward_mac_limit=14496, ti_continuation=None, at_control=None,
++             at_native=None):
+     try:
+         ledger = Ledger(work, deadline, forward_mac_limit)
+         need(type(policies) is dict and tuple(policies) == ORDER, "fixed_three_policy_registry")
+         need(type(internal_tickets) is tuple and len(internal_tickets) == 4
+              and all(type(t) is int and 0 <= t < Q52 for t in internal_tickets),
+              "four_external_uint52_tickets")
++        if at_native is not None:
++            need(at_control is not None, "hia_at_requires_fixed_profile")
+         control = None if at_control is None else fixed_at.begin(
