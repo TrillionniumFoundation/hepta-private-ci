@@ -272,3 +272,37 @@ impl Native {
             }
             Err(e)=>self.note(e.to_string()),
         }
+        if let Some(file)=self.file.take() {
+            let result=unsafe{close(file.into_raw_fd())};
+            self.work.close_return=Some(result);
+            if result!=0 { self.note("ELF_close_failed_no_retry".to_owned()); }
+        }
+        if self.first_error.is_some() || !self.cleanup_errors.is_empty() {
+            return Err(bad("native_identity_or_cleanup_failed"));
+        }
+        Ok(())
+    }
+    pub fn ledger(&self)->String {
+        let w=&self.work;
+        format!(concat!(
+            "{{\"schema\":\"hepta.q52-connect.native-ledger.v1\",\"ELF\":{},\"ELF_bytes\":13728,\"ELF_sha256\":{},",
+            "\"ABI\":\"SysV AMD64 (u64,u64,u64,u64)->u64\",\"stamp\":{},\"symbol_address\":{},",
+            "\"work\":{{\"open_attempts\":{},\"open_returned\":{},\"checkpoints\":{},",
+            "\"read_calls\":{},\"requested_bytes\":{},\"returned_bytes\":{},\"compared_bytes\":{},",
+            "\"loads_started\":{},\"loads_returned\":{},\"symbol_lookups\":{},",
+            "\"intents\":{},\"ffi_started\":{},\"ffi_returned\":{},\"close_return\":{},",
+            "\"maps_started\":{},\"maps_returned\":{},\"maps_read_calls\":{},",
+            "\"maps_requested_bytes\":{},\"maps_returned_bytes\":{}}},",
+            "\"maps_before\":{},\"maps_loaded\":{},\"maps_after\":{},\"first_error\":{},\"cleanup_errors\":{},",
+            "\"no_dlclose\":true,\"physical_price\":null}}"),
+            quoted(ELF),quoted(ELF_SHA),self.original.as_ref().map(|s|s.json()).unwrap_or_else(||"null".into()),
+            self.symbol_address.map(|v|quoted(&format!("{:x}",v))).unwrap_or_else(||"null".into()),
+            w.open_attempts,w.open_returned,w.checkpoints,w.read_calls,w.requested_bytes,
+            w.returned_bytes,w.compared_bytes,w.loads_started,w.loads_returned,w.symbol_lookups,
+            w.intents,w.ffi_started,w.ffi_returned,w.close_return.map(|v|v.to_string()).unwrap_or_else(||"null".into()),
+            w.maps_started,w.maps_returned,w.maps_read_calls,w.maps_requested_bytes,w.maps_returned_bytes,
+            list(self.maps_before.iter().map(|r|r.json())),list(self.maps_loaded.iter().map(|r|r.json())),list(self.maps_after.iter().map(|r|r.json())),
+            self.first_error.as_ref().map(|s|quoted(s)).unwrap_or_else(||"null".into()),
+            list(self.cleanup_errors.iter().map(|s|quoted(s))))
+    }
+}
