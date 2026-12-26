@@ -12,6 +12,10 @@
 
 [第二个 HIA 程序](continuation/dynamic/native/RESULTS_ZH.md)在每次到货或失败后分派下一动作。新进程重放 41,660 条路径，四种文件共 166,640 份。实际重放找到了延后发图且购买失败时的训练均图不一致，修复后四个分数逐项相等。可运行 [verify_dynamic.py](continuation/dynamic/verify_dynamic.py) 由聚合表重算控制证书和核对回执。
 
+[把选择纳入训练](continuation/dynamic/learning/RESULTS_ZH.md)后，18 个模型共 288 次更新，12 项对照仅一项通过校正，没有形成优于强监督的跨语料证据。[交付误差分析](continuation/dynamic/learning/gap/RESULTS_ZH.md)显示，仅在规划时把文字换成真正交付的答案，已可恢复 72 个根中的 71 个最优分派。[三树证书](continuation/dynamic/learning/face/RESULTS_ZH.md)给出了不能只留两种选择的实例。
+
+[单次请求实测](continuation/dynamic/learning/execution/RESULTS_ZH.md)处理了 31,176 单，实际还原 124,704 个文件。每种根分别维护余额，零初相时所有预约前缀都能支付。[保持单请求边际的储备证明](continuation/dynamic/learning/execution/FUNDING_ZH.md)表明，真实三树根的任意窗口最低需要 30 字节储备。实际文件试验采用零初相，分开统计随机初相模拟。
+
 ## 先读哪些结果
 
 |想回答的问题|主要证据|适用边界|
@@ -54,4 +58,4 @@
 
 - [确定性修复](DOMINANCE_ZH.md)、[RAVDESS](speech/RESULTS_ZH.md)、[共享生成器](content/shared/RESULTS_ZH.md)、[两句 CREMA-D](external/RESULTS_ZH.md)和[端到端更新](envelope/RESULTS_ZH.md)说明哪些改进未能迁移。
 - [合成动态控制](allocation_tree/GUARDED_ZH.md)、[T4 上的组合试验](allocation_tree/COLAB_ZH.md)、[信息分区](formation/RESULTS_ZH.md)和[有限混合](recourse/mixture/PRIVATE_ZH.md)用于分离信息时机、费用与随机化。
-- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)和[WSP 24](recourse/MAIN24_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
+- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)、[WSP 24](recourse/MAIN24_ZH.md)和[WSP 25](recourse/MAIN25_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
