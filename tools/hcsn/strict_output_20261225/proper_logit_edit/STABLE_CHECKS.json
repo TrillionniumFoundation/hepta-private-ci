@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "precision_digits": 80,
+  "rows": [
+    {
+      "step_norm": 0.001,
+      "stable_difference": 7.069508141762562e-07,
+      "naive_difference": 7.069508138890512e-07,
+      "reference": "0.0000007069508141763011192186871054074861843432",
+      "stable_absolute_error": 4.494272206413298e-20,
+      "naive_absolute_error": 2.8724988645523745e-16,
+      "declared_error_bound": 5.0000000000000005e-17
+    },
+    {
+      "step_norm": 9.999999999999997e-07,
+      "stable_difference": 7.070454047160883e-13,
+      "naive_difference": 7.074341112911497e-13,
+      "reference": "7.070454047089663991818407783711901445121e-13",
+      "stable_absolute_error": 7.121944444275806e-24,
+      "naive_absolute_error": 3.8870658218334836e-16,
+      "declared_error_bound": 4.9999999999999987e-20
+    },
+    {
+      "step_norm": 1e-09,
+      "stable_difference": 7.06838473946039e-19,
+      "naive_difference": 0.0,
+      "reference": "7.068384668239693081670925044340440834836e-19",
+      "stable_absolute_error": 7.12206970993277e-27,
+      "naive_absolute_error": 7.068384668239693e-19,
+      "declared_error_bound": 5e-23
+    },
+    {
+      "step_norm": 9.999999999999998e-13,
+      "stable_difference": 4.998129264909335e-25,
+      "naive_difference": 4.440892098500626e-16,
+      "reference": "4.998058044212439292650394632323076347707e-25",
+      "stable_absolute_error": 7.122069689563475e-30,
+      "naive_absolute_error": 4.440892093502568e-16,
+      "declared_error_bound": 4.999999999999999e-26
+    }
+  ],
+  "inner_stationarity_max": 1.8701706849810762e-13,
+  "optimizer_gap": -4.440892098500626e-16,
+  "development_note": "Initial test incorrectly required the inexact stationary point to have a positive change and naive subtraction to be exactly zero; the independent high-precision error comparison is the relevant check."
+}
