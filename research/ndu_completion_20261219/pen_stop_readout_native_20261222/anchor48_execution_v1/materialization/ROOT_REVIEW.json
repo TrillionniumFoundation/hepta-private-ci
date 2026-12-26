@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.pen-anchor48.materializer-review.v1",
+  "derived_from": "ort157_materializer_body actual successful 0fef1b6c4a2df2570e4e9428194a661484f5eb1b",
+  "changes": [
+    {
+      "before": "CFG[\"root\"]==\"/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2\"",
+      "after": "CFG[\"root\"]==\"/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1\""
+    },
+    {
+      "before": "len(CFG[\"rows\"])==9 and len({(r[\"directory\"],r[\"name\"]) for r in CFG[\"rows\"]})==9",
+      "after": "len(CFG[\"rows\"])==21 and len({(r[\"directory\"],r[\"name\"]) for r in CFG[\"rows\"]})==21"
+    },
+    {
+      "before": "\"exact9files\"",
+      "after": "\"exact21files\""
+    },
+    {
+      "before": "    need(all(r[\"kind\"]==\"embedded\" for r in CFG[\"rows\"]),\"nine_embedded_files_only\")\n",
+      "after": ""
+    },
+    {
+      "before": "    expected={\"source_v1\":set(),\"transport_v1\":{\"AUTH.acquire.json\"}}",
+      "after": "    need(CFG[\"old_source\"]==\"/home/qian-qi/.cache/ndu-pen-stop-readout-fpenv-282018167c22-v1/source_v1\" and\n         os.path.realpath(CFG[\"old_source\"])==CFG[\"old_source\"],\"fixed_readonly_parent_source\")\n    own(\"old\",os.open(CFG[\"old_source\"],os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW))\n    expected={\"source_v1\":set(),\"transport_v1\":{\"AUTH.json\"}}"
+    },
+    {
+      "before": "need(name==\"AUTH.acquire.json\",\"only_authority_transport\")",
+      "after": "need(name==\"AUTH.json\",\"only_authority_transport\")"
+    },
+    {
+      "before": "need(copied==0 and len(expected[\"source_v1\"])==8 and",
+      "after": "need(copied==4 and len(expected[\"source_v1\"])==20 and"
+    },
+    {
+      "before": "auth=json.loads(values[\"transport_v1/AUTH.acquire.json\"])",
+      "after": "auth=json.loads(values[\"transport_v1/AUTH.json\"])"
+    },
+    {
+      "before": "freeze[\"source\"]==CFG[\"root\"]+\"/source_v1\"",
+      "after": "freeze[\"source_root\"]==CFG[\"root\"]+\"/source_v1\""
+    },
+    {
+      "before": "    need(auth[\"approved\"] is True and auth[\"original_failure\"][\"accepted_by_Root\"] is True and\n         auth[\"source_freeze\"]==pin(values[\"source_v1/SOURCE_FREEZE.json\"]) and\n         auth[\"source\"]==CFG[\"root\"]+\"/source_v1\" and\n         auth[\"output\"]==CFG[\"root\"]+\"/run_v1\",\"exact_approved_authority\")",
+      "after": "    need(auth[\"approved\"] is True and auth[\"phase\"]==\"qualification\" and\n         auth[\"source_freeze\"]==pin(values[\"source_v1/SOURCE_FREEZE.json\"]) and\n         auth[\"source_root\"]==CFG[\"root\"]+\"/source_v1\" and\n         auth[\"output_root\"]==CFG[\"root\"]+\"/qualification_v1\" and\n         auth[\"source_publication\"]==CFG[\"source_publication\"],\"exact_approved_authority\")"
+    },
+    {
+      "before": "\"schema\":\"hepta.root.single-ORT-source-materialization.v1\"",
+      "after": "\"schema\":\"hepta.root.anchor48-source-materialization.v1\""
+    },
+    {
+      "before": "len(WRITES)==9 and FINAL==WRITES and len(BEFORE)==0",
+      "after": "len(WRITES)==21 and FINAL==WRITES and len(BEFORE)==4"
+    }
+  ],
+  "configuration_pin": {
+    "bytes": 555929,
+    "sha256": "02514ae9b1dfe0850ae160dc113fea0e5752414e84eb3445e7f8275f25e09543"
+  },
+  "script_pin": {
+    "bytes": 9881,
+    "sha256": "a0c69d0558bca755536b469b8b9b07939828a33a7a0e73e52fb729d0bc4d97e0"
+  },
+  "new_files": 21,
+  "copied_original_bundles": 4,
+  "copy_metadata_bound_to_actual": "b6b3d89282ad067965037895f76b677b40e3f3f5",
+  "complete_new_payload_bytes": 2595454,
+  "old_writes": 0,
+  "network_calls": 0,
+  "model_calls": 0,
+  "Cargo_calls": 0,
+  "transport": "One <=1MiB fixed stdin configuration avoids per-argument size limits; full stdin pin checked before any file access."
+}
