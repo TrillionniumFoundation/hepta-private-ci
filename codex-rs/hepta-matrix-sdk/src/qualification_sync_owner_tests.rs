@@ -58,7 +58,14 @@ async fn rejected_concurrent_sync_cannot_release_the_owning_cycles_barrier()
         sync_timeline_limit: 32,
         sync_timeout: Duration::from_secs(1),
     };
+    #[cfg(windows)]
+    let (paths, session) = MatrixSdkPaths::prepare_retained(&layout, &config)?;
+    #[cfg(windows)]
+    let session = std::sync::Arc::new(session);
+    #[cfg(not(windows))]
     let paths = MatrixSdkPaths::prepare(&layout, &config)?;
+    #[cfg(not(windows))]
+    let session = paths.session().to_path_buf();
     // An in-memory, unauthenticated SDK client suffices: a rejected concurrent
     // call must return before identity verification or any network request.
     let client = matrix_sdk::Client::builder()
@@ -69,6 +76,7 @@ async fn rejected_concurrent_sync_cannot_release_the_owning_cycles_barrier()
         client,
         config: config.clone(),
         paths,
+        session,
         sync_fenced: AtomicBool::new(/*v*/ false),
         qualification_sync_gate: SyncAcknowledgementGate::default(),
     };

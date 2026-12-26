@@ -22,6 +22,8 @@ use crate::MatrixTransportError;
 use crate::content::ROOM_MESSAGE_EVENT_TYPE;
 use crate::content::outbound_message_content;
 
+pub(super) const MATRIX_SESSION_MAX_BYTES: u64 = 16 * 1024;
+
 // Retain the existing session persistence, durable sync and error classifiers
 // byte-for-byte. This module and its Client type cannot escape the facade.
 mod implementation {

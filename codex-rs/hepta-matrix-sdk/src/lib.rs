@@ -52,6 +52,8 @@ mod outbound_v2;
 #[cfg(feature = "qualification-failpoints")]
 mod qualification;
 mod sdk;
+#[cfg(windows)]
+mod sdk_session_windows;
 mod sync;
 
 pub use authority::MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION;

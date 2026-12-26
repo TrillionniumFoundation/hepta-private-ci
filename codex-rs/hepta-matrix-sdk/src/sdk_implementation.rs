@@ -1,5 +1,7 @@
 use std::error::Error as StdError;
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
@@ -39,6 +41,8 @@ use crate::MatrixSidecarConfig;
 use crate::MatrixSidecarConfigError;
 use crate::MatrixTransportError;
 use crate::sync::MatrixSyncComposer;
+#[cfg(not(windows))]
+use super::MATRIX_SESSION_MAX_BYTES;
 
 const MATRIX_ROOM_MESSAGE_EVENT_TYPE: &str = "m.room.message";
 const MATRIX_ROOM_ENCRYPTED_EVENT_TYPE: &str = "m.room.encrypted";
@@ -53,14 +57,19 @@ const MATRIX_STARTUP_REQUEST_TIMEOUT: std::time::Duration = std::time::Duration:
 // initialization, authentication, and any fresh-client fallback; individual
 // requests retain the shorter timeout above.
 const MATRIX_STARTUP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
-const MATRIX_SESSION_MAX_BYTES: u64 = 16 * 1024;
 const MATRIX_MIN_SUCCESSFUL_SYNC_INTERVAL: std::time::Duration =
     std::time::Duration::from_millis(/*millis*/ 100);
+
+#[cfg(windows)]
+type SessionOwner = std::sync::Arc<crate::sdk_session_windows::RetainedSessionStore>;
+#[cfg(not(windows))]
+type SessionOwner = std::path::PathBuf;
 
 pub struct MatrixSdkClient {
     client: Client,
     config: MatrixSidecarConfig,
     paths: MatrixSdkPaths,
+    session: SessionOwner,
     sync_fenced: AtomicBool,
     #[cfg(feature = "qualification-failpoints")]
     qualification_sync_gate: crate::qualification::SyncAcknowledgementGate,
@@ -81,7 +90,7 @@ impl MatrixSdkClient {
             sidecar.client.restore_session(session.clone()),
         )
         .await?;
-        persist_session(sidecar.paths.session(), &session)?;
+        persist_session(&sidecar.session, &session)?;
         sidecar.finish_startup(startup_deadline)?;
         Ok(sidecar)
     }
@@ -129,7 +138,7 @@ impl MatrixSdkClient {
         let response = Self::authenticate_until(startup_deadline, login.send()).await?;
         let session = MatrixSession::from(&response);
         verify_session_identity(&sidecar.config, &session)?;
-        persist_session(sidecar.paths.session(), &session)?;
+        persist_session(&sidecar.session, &session)?;
         sidecar.finish_startup(startup_deadline)?;
         Ok((sidecar, session))
     }
@@ -156,7 +165,7 @@ impl MatrixSdkClient {
         #[cfg(test)]
         startup_diagnostics::event("login_or_restore_build", diagnostic_started, "ready");
 
-        if let Some(session) = load_session(sidecar.paths.session())? {
+        if let Some(session) = load_session(&sidecar.session)? {
             #[cfg(test)]
             startup_diagnostics::event("login_or_restore_session", diagnostic_started, "present");
             verify_session_identity(&sidecar.config, &session)?;
@@ -337,7 +346,14 @@ impl MatrixSdkClient {
         let diagnostic_started = std::time::Instant::now();
         #[cfg(test)]
         startup_diagnostics::event("build", diagnostic_started, "start");
+        #[cfg(windows)]
+        let (paths, session) = MatrixSdkPaths::prepare_retained(layout, &config)?;
+        #[cfg(windows)]
+        let session = std::sync::Arc::new(session);
+        #[cfg(not(windows))]
         let paths = MatrixSdkPaths::prepare(layout, &config)?;
+        #[cfg(not(windows))]
+        let session = paths.session().to_path_buf();
         #[cfg(test)]
         startup_diagnostics::event("build_paths", diagnostic_started, "ready");
         #[cfg(test)]
@@ -383,12 +399,13 @@ impl MatrixSdkClient {
             })?;
         #[cfg(test)]
         startup_diagnostics::event("build_remove_sync_token", diagnostic_started, "ready");
-        let save_session_path = paths.session().to_path_buf();
-        let reload_session_path = paths.session().to_path_buf();
+        // Refresh callbacks retain this exact owner after wrapper/Client clones.
+        let save_session_owner = session.clone();
+        let reload_session_owner = session.clone();
         client
             .set_session_callbacks(
                 Box::new(move |_client| {
-                    let session = load_session(&reload_session_path)
+                    let session = load_session(&reload_session_owner)
                         .map_err(|error| {
                             Box::new(error) as Box<dyn std::error::Error + Send + Sync>
                         })?
@@ -403,7 +420,7 @@ impl MatrixSdkClient {
                         Box::new(MatrixSdkError::Authentication)
                             as Box<dyn std::error::Error + Send + Sync>
                     })?;
-                    persist_session(&save_session_path, &session).map_err(|error| {
+                    persist_session(&save_session_owner, &session).map_err(|error| {
                         Box::new(error) as Box<dyn std::error::Error + Send + Sync>
                     })
                 }),
@@ -427,6 +444,7 @@ impl MatrixSdkClient {
             client,
             config,
             paths,
+            session,
             sync_fenced: AtomicBool::new(false),
             #[cfg(feature = "qualification-failpoints")]
             qualification_sync_gate: crate::qualification::SyncAcknowledgementGate::default(),
@@ -865,6 +883,17 @@ fn verify_homeserver(config: &MatrixSidecarConfig, client: &Client) -> Result<()
     Ok(())
 }
 
+#[cfg(windows)]
+fn load_session(owner: &SessionOwner) -> Result<Option<MatrixSession>, MatrixSdkError> {
+    owner.load()
+}
+
+#[cfg(windows)]
+fn persist_session(owner: &SessionOwner, session: &MatrixSession) -> Result<(), MatrixSdkError> {
+    owner.persist(session)
+}
+
+#[cfg(not(windows))]
 fn load_session(path: &std::path::Path) -> Result<Option<MatrixSession>, MatrixSdkError> {
     #[cfg(test)]
     let diagnostic_started = std::time::Instant::now();
@@ -904,6 +933,7 @@ fn load_session(path: &std::path::Path) -> Result<Option<MatrixSession>, MatrixS
     })
 }
 
+#[cfg(not(windows))]
 #[derive(Debug)]
 enum PersistSessionIoStage {
     ParentMetadata,
@@ -913,6 +943,7 @@ enum PersistSessionIoStage {
     PublishSyncedFile,
 }
 
+#[cfg(not(windows))]
 fn session_persist_io_error(stage: PersistSessionIoStage, error: std::io::Error) -> MatrixSdkError {
     // Unit-test diagnostics must not include paths, session data, or error text.
     #[cfg(test)]
@@ -926,6 +957,7 @@ fn session_persist_io_error(stage: PersistSessionIoStage, error: std::io::Error)
     MatrixSdkError::Initialization
 }
 
+#[cfg(not(windows))]
 fn persist_session(path: &std::path::Path, session: &MatrixSession) -> Result<(), MatrixSdkError> {
     let parent = path.parent().ok_or(MatrixSdkError::Initialization)?;
     let parent_metadata = std::fs::symlink_metadata(parent)
@@ -999,12 +1031,12 @@ fn session_file_is_single_link(metadata: &std::fs::Metadata) -> bool {
     metadata.nlink() == 1
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 fn session_file_is_single_link(_metadata: &std::fs::Metadata) -> bool {
     true
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 fn session_file_mode_is_private(_metadata: &std::fs::Metadata) -> bool {
     true
 }

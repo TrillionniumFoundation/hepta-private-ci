@@ -56,6 +56,36 @@ impl MatrixSdkPaths {
         layout: &HeptaAgentLayout,
         config: &MatrixSidecarConfig,
     ) -> Result<Self, MatrixSidecarConfigError> {
+        let paths = Self::from_layout(layout, config)?;
+        #[cfg(windows)]
+        let _directories =
+            crate::sdk_session_windows::RetainedSessionDirectories::prepare(paths.root())?;
+        #[cfg(not(windows))]
+        {
+            create_private_directory(paths.root())?;
+            create_private_directory(paths.state())?;
+            create_private_directory(paths.cache())?;
+        }
+        paths.validate_store_files()?;
+        Ok(paths)
+    }
+
+    #[cfg(windows)]
+    pub(crate) fn prepare_retained(
+        layout: &HeptaAgentLayout,
+        config: &MatrixSidecarConfig,
+    ) -> Result<(Self, crate::sdk_session_windows::RetainedSessionStore), MatrixSidecarConfigError>
+    {
+        let paths = Self::from_layout(layout, config)?;
+        let owner = crate::sdk_session_windows::RetainedSessionStore::prepare(paths.root())?;
+        paths.validate_store_files()?;
+        Ok((paths, owner))
+    }
+
+    fn from_layout(
+        layout: &HeptaAgentLayout,
+        config: &MatrixSidecarConfig,
+    ) -> Result<Self, MatrixSidecarConfigError> {
         config.validate(layout)?;
         // This is the existing on-disk identity, not a dependency-version selector.
         // Keep it stable so SDK upgrades reopen the same session and encryption keys.
@@ -63,27 +93,28 @@ impl MatrixSdkPaths {
         let state = root.join("state");
         let cache = root.join("cache");
         let session = root.join("session.json");
-        create_private_directory(&root)?;
-        create_private_directory(&state)?;
-        create_private_directory(&cache)?;
-        // SQLite follows existing database and journal links independently of
-        // the enclosing directories. Keep every SDK-owned store in this Agent.
-        for (directory, database) in [
-            (&state, "matrix-sdk-state.sqlite3"),
-            (&state, "matrix-sdk-crypto.sqlite3"),
-            (&cache, "matrix-sdk-event-cache.sqlite3"),
-            (&cache, "matrix-sdk-media.sqlite3"),
-        ] {
-            for suffix in ["", "-wal", "-shm", "-journal"] {
-                validate_store_file(&directory.join(format!("{database}{suffix}")))?;
-            }
-        }
         Ok(Self {
             root,
             state,
             cache,
             session,
         })
+    }
+
+    fn validate_store_files(&self) -> Result<(), MatrixSidecarConfigError> {
+        // SQLite follows existing database and journal links independently of
+        // the enclosing directories. Keep every SDK-owned store in this Agent.
+        for (directory, database) in [
+            (&self.state, "matrix-sdk-state.sqlite3"),
+            (&self.state, "matrix-sdk-crypto.sqlite3"),
+            (&self.cache, "matrix-sdk-event-cache.sqlite3"),
+            (&self.cache, "matrix-sdk-media.sqlite3"),
+        ] {
+            for suffix in ["", "-wal", "-shm", "-journal"] {
+                validate_store_file(&directory.join(format!("{database}{suffix}")))?;
+            }
+        }
+        Ok(())
     }
 
     pub fn root(&self) -> &Path {
@@ -115,6 +146,7 @@ pub enum MatrixSidecarConfigError {
     Unavailable,
 }
 
+#[cfg(not(windows))]
 fn create_private_directory(path: &Path) -> Result<(), MatrixSidecarConfigError> {
     // Check each ancestor before creating a child: create_dir_all followed by
     // canonicalize would already have created children through an ancestor link.

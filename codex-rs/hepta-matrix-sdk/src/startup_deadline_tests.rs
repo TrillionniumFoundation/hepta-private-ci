@@ -119,14 +119,14 @@ async fn expired_finalization_rejects_success_without_erasing_a_written_session(
         },
     };
     let startup_deadline = tokio::time::Instant::now();
-    persist_session(sidecar.paths.session(), &session)
+    persist_session(&sidecar.session, &session)
         .map_err(|error| format!("persist session before finalization: {error}"))?;
     assert_eq!(
         sidecar.finish_startup(startup_deadline),
         Err(MatrixSdkError::Initialization)
     );
     assert_eq!(
-        load_session(sidecar.paths.session())
+        load_session(&sidecar.session)
             .map_err(|error| format!("reload session after finalization: {error}"))?,
         Some(session)
     );
