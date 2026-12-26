@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.at-hia-binding.fixed-materialize.delivery-index.v1",
+  "status": "source_only_stopped_writing_no_execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_publication_prefix": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/single_path_generation_v1/at_hia_binding_materialize_v1/",
+  "manifest": {
+    "blob_sha": "deb578d580fc151cfa2e10e5e05358706920171e",
+    "bytes": 3371,
+    "sha256": "921a42dae237f8abc476fe3ed3e49645887189d1903cee097f277f0313b740cb",
+    "lines": 103
+  },
+  "files": [
+    {
+      "name": "materialize_at_hia.py",
+      "blob_sha": "3b7434d39f9beb0f0659ec1a8bbd1c7f3ca50ff8",
+      "bytes": 26113,
+      "sha256": "77c03688f625a2bbaa4968ae1bf24abf7cfcd93e447a6651335ca2c0bb74e63d",
+      "lines": 337
+    },
+    {
+      "name": "STDIN.json",
+      "blob_sha": "f49d785937dac121791ef4c328e8f8cd79f27871",
+      "bytes": 773692,
+      "sha256": "c1ace4081e1b22ce4369a05b9d99d6789ca3a486aaef247667ee7e58443c31d6",
+      "lines": 1
+    },
+    {
+      "name": "H_REQUEST.json",
+      "blob_sha": "b0913637fcf8e93c6f7bacdec7759340e61d1475",
+      "bytes": 803203,
+      "sha256": "47f9f3761e269b03a2e7227a02238ce2dd00dc740b5e296b6b05de31d17c209e",
+      "lines": 17
+    },
+    {
+      "name": "PLAN.json",
+      "blob_sha": "130abad89d4209a0e8df9d6dd64a2b93706b7471",
+      "bytes": 17862,
+      "sha256": "fe062c505fbe73838c5ba7bb668851d9c9210ab62f51364afc509d47ed00929a",
+      "lines": 235
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "blob_sha": "c8d27da66e6265e03aa582d057a3f1b59f1716fd",
+      "bytes": 5994,
+      "sha256": "4c5a5c4c3dd11ecf4a192dfbdd30f7b555fb8dc8d8cbedca4cf7d19dbb43f503",
+      "lines": 55
+    },
+    {
+      "name": "MATERIALIZER_DELTA.patch",
+      "blob_sha": "fd2d40909b4c1467746efe07ea4a48522541b23e",
+      "bytes": 36086,
+      "sha256": "9843ca895162b185a76d57147d31d7316312076e7be04dace7234a0c94acd3ca",
+      "lines": 470
+    },
+    {
+      "name": "PATCH_RECONSTRUCTION.json",
+      "blob_sha": "8492b72f121f6bb1f9fb89c254ecc9e3b6a304e9",
+      "bytes": 554,
+      "sha256": "f07901b8eb598946ea01ccf69c2dfeeabb2fa4ad5ce7e9083c35e359e0655f92",
+      "lines": 19
+    },
+    {
+      "name": "STATIC_JOIN.json",
+      "blob_sha": "1efeb79494bee7d76a9c21dfabbf8e6834893e49",
+      "bytes": 12613,
+      "sha256": "6453f339642e30df9cc7499ed0aa865ec273ea9d812e6e3de58fb57f4009196c",
+      "lines": 71
+    }
+  ],
+  "native_target": {
+    "base": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "source": "at_hia_binding_source_v1",
+    "authorization": "AUTH_at_hia_binding_v1.json",
+    "scientific_output_must_remain_absent": "at_hia_binding_run_v1",
+    "source_files": 44,
+    "source_bytes": 559107,
+    "auth_bytes": 19408,
+    "total_files": 45,
+    "total_file_bytes": 578515,
+    "scientific_inputs": 15,
+    "scientific_bytes_per_pass": 14817999
+  },
+  "review_order": [
+    "materialize_at_hia.py",
+    "MATERIALIZER_DELTA.patch",
+    "PATCH_RECONSTRUCTION.json",
+    "PLAN.json",
+    "PROTOCOL_ZH.md",
+    "STATIC_JOIN.json",
+    "STDIN.json",
+    "H_REQUEST.json"
+  ],
+  "exact_dispatch_contract": {
+    "tool": "mcp__codex_apps__h_process_start",
+    "argument_object_file": "H_REQUEST.json",
+    "arguments_are_complete": true,
+    "args_source_is_exact_script": true,
+    "stdin_is_exact_STDIN_json": true,
+    "stdin_bytes": 773692,
+    "stdin_sha256": "c1ace4081e1b22ce4369a05b9d99d6789ca3a486aaef247667ee7e58443c31d6",
+    "supervisor_seconds": 120,
+    "work_seconds": 100,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "automatic_retry": false,
+    "Root_only": true
+  },
+  "validation": {
+    "payload_base64_encode_decode_45_exact": true,
+    "ELF_original_13720_full_SHA": true,
+    "original_map_freeze_manifest_join": true,
+    "AUTH_only_3_approved_fields": true,
+    "author_full_readback_all_new_blobs": true,
+    "parent_patch_forward_reverse_exact": true,
+    "parent_patch": {
+      "hunks": 1,
+      "added": 288,
+      "removed": 130
+    },
+    "candidate_python_parse_import_run": false,
+    "scientific_host_inputs_read": false
+  },
+  "fixed_normal_accounting": {
+    "stdinBytes": 773692,
+    "normalStdinCalls": 190,
+    "readCalls": 534,
+    "requested": 31571388,
+    "returned": 31566720,
+    "fileWriteCalls": 45,
+    "fileWriteBytes": 578515,
+    "opens": 233,
+    "closes": 233,

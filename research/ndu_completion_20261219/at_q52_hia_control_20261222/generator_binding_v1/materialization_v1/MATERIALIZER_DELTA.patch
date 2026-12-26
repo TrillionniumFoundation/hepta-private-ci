@@ -313,3 +313,158 @@
 +                tick(); n=len(value)-offset
 +                reserve("write_calls",1); reserve("write_requested",n)
 -                tick(); reserve("write_calls",1,64)
+-                need(C["written"]+len(value)-offset<=WRITE_CAP,"write_bytes")
+                 R["pending"]["phase"]="write"
++                written=os.write(fd,value[offset:]); need(0<written<=n,"nonzero_write")
++                offset+=written; C["written"]+=written; row["bytes_written"]=offset
++            R["pending"]["phase"]="file_fsync"; sync(fd,False)
++            checked={"passed":False}; row["readback"]=checked
++            full_read(fd,parent,spec["name"],spec["bytes"],spec["sha256"],
++                checked,owned=True)
++            row["verified"]=True; R["pending"]["phase"]="directory_fsync"
++            sync(parent,True); row["directory_synced"]=True
++        except BaseException as error:
++            failure("write:"+spec["name"],error); raise
+-                n=os.write(fd,value[offset:]); need(n>0,"nonzero_write")
+-                offset+=n; C["written"]+=n; row["returned_bytes"]=offset
+-            R["pending"]["phase"]="file_fsync"
+-            os.fsync(fd); C["file_fsync"]+=1
+-            checked=read_fd(fd,parent,spec)
+-            row.update(checked); row["verified"]=True
+-            observed[spec["name"]]=checked["stamp"]
+-            R["pending"]["phase"]="directory_fsync"
+-            os.fsync(parent); C["directory_fsync"]+=1
+         finally:
++            closefd(fd)
+-            os.close(fd)
+         R["pending"]=None
+-    for spec in SPEC:
+-        R["after"].append(read_file(roots[spec["root"]],spec,observed[spec["name"]]))
+-    check_base=directory(BASE)
+-    try:
+-        check_source=openfd("preparation_source_v2",
+-            os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=check_base)
+-        try:
+-            for k,fd in (("base",check_base),("source",check_source)):
+-                s=st_fd(fd); need([s.st_dev,s.st_ino]==root_identity[k],"root_identity:"+k)
+-        finally:
+-            os.close(check_source)
+-    finally:
+-        os.close(check_base)
+-    need(len(R["created"])==14 and len(R["after"])==18, "complete_fixed_install")
+-    need(C["written"]==111720 and C["file_fsync"]==C["directory_fsync"]==14,
+-        "complete_write_ledger")
+-    R["passed"]=True
+ except BaseException as error:
++    failure("materialize",error)
+-    R["first_error"]={"type":type(error).__name__,"message":str(error)[:512]}
+ finally:
++    # Read-only closure also runs after a handled partial installation failure.
++    if R["preflight_complete"]:
++        for spec in SCIENCE:
++            try:
++                science_read(spec,R["science_after"],SCIENCE_STAMPS[spec["role"]])
++            except BaseException as error:
++                failure("scientific_after:"+spec["role"],error)
++        for row in R["created"]:
++            if not row["verified"]:
++                continue
++            spec=next(s for s in SPEC if s["name"]==row["name"])
++            parent=ROOTS[BASE+"/"+SOURCE_NAME] if spec["root"]=="source" else ROOTS[BASE]
++            try:
++                read_file(parent,spec["name"],spec["bytes"],spec["sha256"],
++                    R["target_after"],row["readback"]["stamp_before"],True)
++            except BaseException as error:
++                failure("target_after:"+spec["name"],error)
++        try:
++            absent(OUTPUT_NAME,"after_materialization")
++        except BaseException as error:
++            failure("output_absence_after",error)
++        for path,fd in list(ROOTS.items()):
++            try:
++                other=directory(path)
++                try:
++                    observed=st_fd(other); R["roots_after"][path]=stamp(observed)
++                    held=st_fd(fd)
++                    need(dir_key(observed)==dir_key(held),"root_reopen_identity:"+path)
++                    old=R["roots_before"][path]
++                    need(dir_key(held)==[old[0],old[1],old[2],old[4],old[5]],
++                        "held_root_identity:"+path)
++                except BaseException as error:
++                    failure("root_compare:"+path,error); raise
++                finally:
++                    closefd(other)
++            except BaseException as error:
++                failure("root_after:"+path,error)
++        if BASE+"/"+SOURCE_NAME in ROOTS:
++            try:
++                tick(); reserve("scan_calls",1); names=[]
++                with os.scandir(ROOTS[BASE+"/"+SOURCE_NAME]) as entries:
++                    for unused in range(45):
++                        item=next(entries,None)
++                        if item is None:
++                            break
++                        reserve("scan_entries",1); names.append(item.name)
++                R["source_names"]=sorted(names)
++                need(R["source_names"]==sorted(s["name"] for s in SPEC
++                    if s["root"]=="source"),"exact_source_inventory")
++            except BaseException as error:
++                failure("source_inventory_after",error)
++    for fd in list(FDS):
+-    for k,fd in roots.items():
+         try:
++            closefd(fd)
+-            os.close(fd)
+         except BaseException as error:
++            failure("close",error)
++    try:
++        need(R["preflight_complete"] and len(R["created"])==45 and
++            all(r["verified"] and r["directory_synced"] for r in R["created"]) and
++            len(R["science_after"])==15 and len(R["target_after"])==45 and
++            all(r["passed"] for r in R["science_after"]+R["target_after"]),
++            "complete_fixed_materialization")
++        need(C["written"]==578515 and C["file_fsync"]==45 and
++            C["directory_fsync"]==46,"complete_write_ledger")
++        tick()
++    except BaseException as error:
++        failure("completion",error)
++    R["passed"]=R["first_error"] is None and not R["cleanup_errors"]
+-            R["cleanup_errors"].append({"root":k,"type":type(error).__name__,
+-                "message":str(error)[:256]})
+-    if R["cleanup_errors"]:
+-        R["passed"]=False
+ R["wall_before_stdout_seconds"]=time.monotonic()-START
++R["stdout_contract"]={"bytes_cap":131072,"write_calls_cap":32,
++    "counters_snapshot":"before_stdout; emission separately bounded"}
++out=(json.dumps(R,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
++if len(out)>131072:
++    R["passed"]=False
++    failure("report",ValueError("full_report_exceeds_stdout_cap"))
++    compact={k:R[k] for k in ("schema","passed","first_error","pending",
++        "preflight_complete","source_directory","counters","limits","stdin",
++        "model_calls","payload_execution","automatic_retry","rollback")}
++    compact["report_compacted"]=True
++    compact["created"]=[{k:r[k] for k in ("name","root","created",
++        "bytes_written","verified","directory_synced")} for r in R["created"]]
++    compact["errors"]=[{"stage":e["stage"],"type":e["type"]} for e in R["errors"]]
++    compact["science_before"]=[{"role":r["role"],"passed":r["passed"]}
++        for r in R["science_before"]]
++    compact["science_after"]=[{"role":r["role"],"passed":r["passed"]}
++        for r in R["science_after"]]
++    compact["target_after"]=[{"name":r["name"],"passed":r["passed"]}
++        for r in R["target_after"]]
++    out=(json.dumps(compact,sort_keys=True,separators=(",",":"))+"\n").encode()
++try:
++    need(len(out)<=131072,"stdout_cap")
++    offset=0; stdout_calls=0
++    while offset<len(out):
++        need(stdout_calls<32,"stdout_write_calls"); stdout_calls+=1
++        n=os.write(1,out[offset:]); need(n>0,"stdout_nonzero_write"); offset+=n
++except BaseException:
++    os._exit(1)
+-R["no_automatic_retry"]=True
+-R["no_cleanup_or_rollback"]=True
+-out=(json.dumps(R,sort_keys=True,separators=(",",":"))+"\n").encode()
+-need(len(out)<=65536, "bounded_stdout")
+-sys.stdout.buffer.write(out); sys.stdout.buffer.flush()
+ raise SystemExit(0 if R["passed"] else 1)
