@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.english384.q24-norm-export-schema.v1",
+  "entry": "q24NormExportBound(inputText)",
+  "purpose": "Independent pure arithmetic certificate for the existing readout; no changes to stable 24-source package.",
+  "input": {
+    "byte_profile": "ASCII string <=65536 characters; JSON.stringify(JSON.parse(text)) must equal text. This is roundtrip-canonical, not a unique sorted-key encoding.",
+    "exact_keys": [
+      "schema",
+      "action",
+      "pins",
+      "features",
+      "coefficients",
+      "work_limit"
+    ],
+    "schema": "hepta.english384.q24-norm-export-input.v1",
+    "action": "safe JSON integer 0..3; does not choose a policy",
+    "work_limit": "safe JSON integer 0..250000; may intentionally force an early reject",
+    "pins": {
+      "keys": [
+        "left_packet",
+        "right_packet",
+        "state",
+        "master_left",
+        "master_right",
+        "master_control",
+        "export_left",
+        "export_right",
+        "export_control"
+      ],
+      "each": "{bytes: canonical decimal 1..16777216 string, sha256: lowercase nonzero 64 hex}",
+      "meaning": "Caller-bound original identities; this function checks form, not original bytes, not file authority.",
+      "state_binding": "Actual history/P/budget/paid mask/completion/controls and visible left/right packet. A caller must not substitute uncomputed full-state inputs."
+    },
+    "features": {
+      "left_q24": "384 canonical signed decimal strings in [-16777216,16777216]",
+      "right_q24": "same",
+      "controls_q24": "32 canonical signed decimal strings in same interval"
+    },
+    "coefficients": {
+      "left_master_le": "384 lowercase 16-hex little-endian F64 words",
+      "right_master_le": "same",
+      "control_master_le": "32 words",
+      "bias_master_le": "one word",
+      "left_q24": "384 canonical signed decimal export strings",
+      "right_q24": "same",
+      "control_q24": "32 strings",
+      "bias_q24": "one string"
+    },
+    "master_domains": {
+      "head_coordinate": "abs<=1/8",
+      "head_l2_squared": "<=1/64",
+      "control_l1": "<=1/2",
+      "bias": "abs<=1/8",
+      "finite": "NaN/Inf reject; exact subnormal and negative-zero words retained"
+    },
+    "export_domains": {
+      "head_coordinate": "abs<=Q",
+      "head_l1": "<=3Q",
+      "control_l1": "<=Q/2",
+      "bias": "abs<=Q/8"
+    },
+    "export_identity": "Every one of 801 codes must equal exact signed RNE of its master value; no tolerance."
+  },
+  "exact_arithmetic": {
+    "Q": "16777216",
+    "D": "2^1074",
+    "D_over_Q": "2^1050",
+    "half_error_numerator": "2^1049",
+    "geometry": "A=32*(98*(ceil_sqrt(NL)+ceil_sqrt(NR))+5*C1+20*Q); Dg=5*Q^2.",
+    "coefficient_grid": "G=2^48; H_s=sum(E_i^2)*N_s/2^2196; k_s=ceil_sqrt(ceil(sum(E_i^2)*N_s/2^2100)).",
+    "coefficient_L2": "64*((kL+kR)*2^1050+sum_control(abs(E_j)*abs(C_j))+abs(Ebias)*Q+3*2^1073)/2^1098",
+    "coefficient_L1": "64*(Q*sum_all801(abs(E_i))+3*2^1073)/2^1098",
+    "min": "Only after all shape/domain/RNE/full-block checks; choose minimum of universal, geometry, actual L1, actual L2 using exact cross-products.",
+    "tie_order": [
+      "universal",
+      "geometry",
+      "actual_coefficient_l1",
+      "actual_coefficient_l2"
+    ],
+    "universal": [
+      "25728",
+      "16777216"
+    ],
+    "ratio_output": "Nonnegative reduced decimal numerator / positive reduced decimal denominator.",
+    "no_generic_float": "No Number conversion of words, coefficients, full integers or fractions; only safe action/caps, 11-bit exponent and loop/counter indices use Number."
+  },
+  "results": {
+    "complete": "True only after all result/min/rational construction succeeds.",
+    "first_error": "Earliest code/stage/message, otherwise null.",
+    "result": "Null on every rejection, including late work failure; no fallback from failed prerequisites.",
+    "partial": "Complete feature geometry and successfully checked blocks only; geometry is unusable before all coefficient prerequisites.",
+    "counters": "Instrumented data-integer attempted/completed operations and structural prefixes; not all VM instructions or physical runtime cost.",
+    "pins": "Original declared pin objects echoed; original_bytes_authenticated_here=false.",
+    "unknown_fields": [
+      "critic_error_epsilon",
+      "selector_gap_alpha",
+      "F64_evaluator_rounding_error",
+      "physical_cost"
+    ],
+    "fixed_readout_external_requirement": "Authenticated query=key=0, value=local, zero side bias, original control/bias program, original clip and utility scale. This function receives coefficients, not whole arbitrary HEAD programs."
+  },
+  "limits": {
+    "input_ascii_chars": 65536,
+    "features": 800,
+    "master_export_pairs": 801,
+    "integer_attempts_max": 250000,
+    "integer_result_bits_max": 4096,
+    "root_calls_normal": 4,
+    "root_iterations_per_call_max": 64,
+    "gcd_calls_normal": 4,
+    "gcd_steps_per_call_max": 4096,
+    "gcd_steps_total_max": 16384,
+    "state_sqrt_argument_bits_max": 57,
+    "coefficient_sqrt_argument_bits_max": 64
+  },
+  "qualifier": {
+    "entry": "runQ24NormQualification(q24NormExportBound, exact_frozen_fixture_text)",
+    "calls": 16,
+    "complete": 8,
+    "expected_reject": 8,
+    "checks": 104,
+    "unexpected_failure": "stop immediately; retain original input/result prefix; no retry",
+    "new_random_inputs": false,
+    "old_qualifications_replayed": 0,
+    "actual": null
+  },
+  "status": {
+    "source_only": true,
+    "arithmetic_body_invocations": 0,
+    "qualification_body_invocations": 0,
+    "JS_syntax_compilation_only": true,
+    "Rust_or_HIA_compilation": 0,
+    "H": 0,
+    "host": 0,
+    "model": 0,
+    "fit": 0,
+    "CAL_TEST_reads": 0,
+    "normal_refs": 0
+  }
+}
