@@ -1,0 +1,88 @@
+{
+  "schema": "natural400.constant-code.source-handoff.v2",
+  "source_only": true,
+  "source_packet": {
+    "blob": "f4a4d79a9faa2ed5ec63d4e5c243cc42740f49a1",
+    "bytes": 503652,
+    "sha256": "0590fa66730f351448f15a4574b109c346e5bf8c10ee5f51087f239eda8598e5",
+    "full_remote_readback_equal": true
+  },
+  "source_manifest": "61209de159f8171246d72a4a5dc815f81f598d6241fc46c250d0bff194065888",
+  "executor_manifest": "fab6fcdc48f8766c709a45e02c7e325e35fe794c824be4da28dbd38b3c614828",
+  "science_files": 59,
+  "executor_files": 10,
+  "root": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2",
+  "source_path": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/frozen_source",
+  "executor_path": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/frozen_source/execution",
+  "static": {
+    "job": "1a2b18d0ca3-d253-2e062",
+    "key": "ndu-natural400-constant-code-pilot-static-v2-29c21622-20261226",
+    "state": "succeeded",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "timed_out": false,
+    "cancelled": false,
+    "stdout_bytes": 260,
+    "stderr_bytes": 0,
+    "AST_compile": 52,
+    "task_imports": 0,
+    "bank_reads": 0,
+    "receipt": {
+      "path": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/STATIC_PREPARATION.json",
+      "bytes": 13303,
+      "sha256": "5795590619bdc38efd1b2d6634ed38c3bc157dab0257f8c94f8ca8b7accaa3cd"
+    },
+    "stdin": {
+      "path": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/STATIC_INPUT.original.json",
+      "bytes": 509826,
+      "sha256": "1bb8fe5f93ff345649e335d5f0b7c5b98fb4b562b7761cd685a447e9a48f33eb"
+    }
+  },
+  "execution_template": "execution/OPERATOR_REQUEST_TEMPLATE.json",
+  "pending_root_publication": true,
+  "scientific_job_started": false,
+  "fixed_execution_scope": {
+    "pure": {
+      "cases": 7,
+      "score_returns": 517,
+      "exp_returns": 4136,
+      "fsum_returns": 517,
+      "expected_refusals": 4,
+      "reference_integer_squares": 73728,
+      "bank": 0,
+      "model": 0
+    },
+    "actual": {
+      "score_returns": 257,
+      "exp_returns": 2056,
+      "fsum_returns": 257,
+      "atanh_returns": "0 endpoints or1 interior",
+      "static_batches": 2,
+      "examples_per_batch": 8,
+      "allowed_edit_words": 17,
+      "eval": 0,
+      "QP": 0
+    },
+    "combined": {
+      "requested": 1151,
+      "returned": 1147,
+      "expected_failed": 4
+    },
+    "work_seconds": 180,
+    "raw_cap": 536870912,
+    "capture_bound": 9991,
+    "capture_cap": 32768
+  },
+  "capacity_scope": "Count bound is proved; complete aggregate512MiB raw-byte upper bound is not. Same hard resource guard, no automatic enlargement. Finish metadata analysis provided separately.",
+  "earlier_v1": {
+    "blob": "df21d8deeebcd83d46d8d8a34abc8191b149a167",
+    "full_remote_readback_equal": true,
+    "static_job": "1a2b185884b-d253-2df71",
+    "science_executions": 0
+  },
+  "prior_QP_negative_preserved": true,
+  "branch_refs_mutated": false,
+  "publication_prefix": "experiments/multimodal_output_portfolio/natural400_constant_code_pilot_20261226/source_v2",
+  "next": "Root publication then one normal job, fixed template/key. All seven pure cases pass before C restore/static pilot. Unknown only observe original key; first failure retained."
+}

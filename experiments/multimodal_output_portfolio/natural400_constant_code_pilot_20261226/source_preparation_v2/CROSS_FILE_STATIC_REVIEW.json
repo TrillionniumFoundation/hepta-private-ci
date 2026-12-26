@@ -1,0 +1,500 @@
+{
+  "schema": "natural400.constant-code.cross-file-source-review.v2",
+  "status": "static_only_no_science",
+  "source_manifest": "61209de159f8171246d72a4a5dc815f81f598d6241fc46c250d0bff194065888",
+  "executor_manifest": "fab6fcdc48f8766c709a45e02c7e325e35fe794c824be4da28dbd38b3c614828",
+  "packet_blob": "f4a4d79a9faa2ed5ec63d4e5c243cc42740f49a1",
+  "checks": {
+    "protocol_schema_guard": true,
+    "result_profile_plan": true,
+    "source_plan_manifest": true,
+    "success_gate_same": true,
+    "original_supervisor_byte_equal": true,
+    "original_resources_unchanged": true,
+    "pure_before_recovery": true,
+    "pure_before_bank": true,
+    "all_numeric_imports_closed": true,
+    "operator_root_and_key": true,
+    "plan_counts_and_raw_bound": true,
+    "no_first_science_evidence_in_packet": true
+  },
+  "all32_original_dependency_identities": {
+    "natural400_common.py": {
+      "upstream": "natural47",
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "natural400_input.py": {
+      "upstream": "natural47",
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "natural400_readout.py": {
+      "upstream": "natural47",
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "qvi_batch.py": {
+      "upstream": "natural47",
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "natural400_heads.py": {
+      "upstream": "natural47",
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "natural400_media.py": {
+      "upstream": "natural47",
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    "memory_codec.py": {
+      "upstream": "natural47",
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    "neural_media_codecs.py": {
+      "upstream": "natural47",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "natural400_kernel.py": {
+      "upstream": "natural47",
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    "natural400_core.py": {
+      "upstream": "natural47",
+      "bytes": 17327,
+      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+    },
+    "natural400_adjoint.py": {
+      "upstream": "natural47",
+      "bytes": 4427,
+      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+    },
+    "natural400_composed.py": {
+      "upstream": "natural47",
+      "bytes": 3816,
+      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+    },
+    "natural400_terminal.py": {
+      "upstream": "natural47",
+      "bytes": 18422,
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    "natural400_objective.py": {
+      "upstream": "natural47",
+      "bytes": 29272,
+      "sha256": "def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38"
+    },
+    "natural400_bank.py": {
+      "upstream": "natural47",
+      "bytes": 13941,
+      "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
+    },
+    "hcsn_weighted_adapter.py": {
+      "upstream": "natural47",
+      "bytes": 6659,
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+    },
+    "ndu_weighted_driver.py": {
+      "upstream": "natural47",
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    "n4_meter.py": {
+      "upstream": "natural47",
+      "bytes": 7526,
+      "sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507"
+    },
+    "n4_fraction.py": {
+      "upstream": "natural47",
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "n4_return_pack.py": {
+      "upstream": "natural47",
+      "bytes": 17404,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    "n4_retention.py": {
+      "upstream": "natural47",
+      "bytes": 12140,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    "n4_return_reader.py": {
+      "upstream": "natural47",
+      "bytes": 9391,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    "nobj_support.py": {
+      "upstream": "natural47",
+      "bytes": 8601,
+      "sha256": "4d4a8189259b0a33fe5e97e4fdeceb6e74fc00d12cf2e7dab5cb1d7ed5a0b819"
+    },
+    "nobj_matrix.py": {
+      "upstream": "natural47",
+      "bytes": 2997,
+      "sha256": "2bc1544d9102a12998dedc3d031fc42d04759d17c4f32dc21f38432ef28a8537"
+    },
+    "natural400_retained_words.py": {
+      "upstream": "shared_C_recovery_v2",
+      "bytes": 5147,
+      "sha256": "d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe"
+    },
+    "natural400_frozen_c.py": {
+      "upstream": "shared_C_recovery_selector_revision_v3",
+      "bytes": 11558,
+      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
+      "prior_sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5",
+      "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9"
+    },
+    "ntrain_baseline_gate.py": {
+      "upstream": "shared_C_recovery_v2",
+      "bytes": 8148,
+      "sha256": "d4bfa81b7acf9bcb3149290ac7abdd1159ae62692d4b42ab9ca90ce946b8b1ff"
+    },
+    "ntrain_parameters.py": {
+      "upstream": "shared_C_recovery_v2",
+      "bytes": 5874,
+      "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
+    },
+    "checked_io.py": {
+      "upstream": "natural47",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    "outer_support.py": {
+      "upstream": "natural47",
+      "bytes": 4986,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    "natural400_runtime.py": {
+      "upstream": "natural47",
+      "bytes": 7450,
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+    },
+    "natural400_identity.py": {
+      "upstream": "natural47",
+      "bytes": 2837,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+    }
+  },
+  "original_unchanged_files": [
+    {
+      "path": "science/ENVIRONMENT_LOCK.json",
+      "bytes": 1655,
+      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+    },
+    {
+      "path": "science/FROZEN_C_BINDING_original.json",
+      "bytes": 2637,
+      "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+    },
+    {
+      "path": "science/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "science/hcsn_weighted_adapter.py",
+      "bytes": 6659,
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+    },
+    {
+      "path": "science/memory_codec.py",
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    {
+      "path": "science/n4_fraction.py",
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    {
+      "path": "science/n4_meter.py",
+      "bytes": 7526,
+      "sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507"
+    },
+    {
+      "path": "science/n4_retention.py",
+      "bytes": 12140,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    {
+      "path": "science/n4_return_pack.py",
+      "bytes": 17404,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    {
+      "path": "science/n4_return_reader.py",
+      "bytes": 9391,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    {
+      "path": "science/natural400_adjoint.py",
+      "bytes": 4427,
+      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+    },
+    {
+      "path": "science/natural400_bank.py",
+      "bytes": 13941,
+      "sha256": "c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede"
+    },
+    {
+      "path": "science/natural400_common.py",
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    {
+      "path": "science/natural400_composed.py",
+      "bytes": 3816,
+      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+    },
+    {
+      "path": "science/natural400_core.py",
+      "bytes": 17327,
+      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+    },
+    {
+      "path": "science/natural400_frozen_c.py",
+      "bytes": 11558,
+      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+    },
+    {
+      "path": "science/natural400_heads.py",
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    {
+      "path": "science/natural400_identity.py",
+      "bytes": 2837,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+    },
+    {
+      "path": "science/natural400_input.py",
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    {
+      "path": "science/natural400_kernel.py",
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    {
+      "path": "science/natural400_media.py",
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    {
+      "path": "science/natural400_objective.py",
+      "bytes": 29272,
+      "sha256": "def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38"
+    },
+    {
+      "path": "science/natural400_readout.py",
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    {
+      "path": "science/natural400_retained_words.py",
+      "bytes": 5147,
+      "sha256": "d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe"
+    },
+    {
+      "path": "science/natural400_runtime.py",
+      "bytes": 7450,
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+    },
+    {
+      "path": "science/natural400_terminal.py",
+      "bytes": 18422,
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    {
+      "path": "science/ndu_weighted_driver.py",
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "path": "science/neural_media_codecs.py",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    {
+      "path": "science/nhp_owner.py",
+      "bytes": 4224,
+      "sha256": "a818479aebe7ff4d6a5befdd2cf50b2a94d62f61a35d08ad43e940de592203f9"
+    },
+    {
+      "path": "science/nhp_recovery_adapter.py",
+      "bytes": 4377,
+      "sha256": "242de7c2b41d1219b7cfa9b1b47725cf84eca44b98d858227d28364277fedb8a"
+    },
+    {
+      "path": "science/nobj_matrix.py",
+      "bytes": 2997,
+      "sha256": "2bc1544d9102a12998dedc3d031fc42d04759d17c4f32dc21f38432ef28a8537"
+    },
+    {
+      "path": "science/nobj_support.py",
+      "bytes": 8601,
+      "sha256": "4d4a8189259b0a33fe5e97e4fdeceb6e74fc00d12cf2e7dab5cb1d7ed5a0b819"
+    },
+    {
+      "path": "science/ntrain_baseline_gate.py",
+      "bytes": 8148,
+      "sha256": "d4bfa81b7acf9bcb3149290ac7abdd1159ae62692d4b42ab9ca90ce946b8b1ff"
+    },
+    {
+      "path": "science/ntrain_parameters.py",
+      "bytes": 5874,
+      "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
+    },
+    {
+      "path": "science/outer_support.py",
+      "bytes": 4986,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    {
+      "path": "science/qvi_batch.py",
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    {
+      "path": "execution/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "execution/natural400_identity.py",
+      "bytes": 2837,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+    },
+    {
+      "path": "execution/outer_support.py",
+      "bytes": 4986,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    {
+      "path": "execution/supervise.py",
+      "bytes": 8211,
+      "sha256": "f3f3106a951f20e683588cca7f08815bcbe9769a54994a7d0ef1550dc4598148"
+    }
+  ],
+  "mathematics": {
+    "exact_image_quality": "q_i(c)=q_i(old)-missing_i*((c-y_i)^2-(old_i-y_i)^2)/(3072*255^2)",
+    "exact_gross": "sum(q_0..q_3)/8+min(q_0..q_3)/2",
+    "actual_fees": "static15/2000+1/1024+visible_samples/2^24",
+    "proposal_scope": "All256 F64 moments evaluated once plus actual incumbent; no ideal-real discrete argmin claim; actual CE operation order may differ and is separately verified.",
+    "qualification_scope": "Original synthetic7 before C recovery; model state/target proof is actual bank phase only.",
+    "acceptance": "Eight actual chosen codes+exact predictions; candidate CE-old CE>1e-12 and candidate CE>=original C B; preserve regressions and original owner on rejection."
+  },
+  "accounting": {
+    "pure": {
+      "requested": 524,
+      "returned": 520,
+      "expected_failures": 4,
+      "score_returns": 517,
+      "exp_returns": 4136,
+      "fsum_returns": 517,
+      "square_reference_terms": 73728
+    },
+    "actual": {
+      "requested": 627,
+      "returned": 627,
+      "score_returns": 257,
+      "exp_returns": 2056,
+      "fsum_returns": 257,
+      "atanh_returns": "0 endpoints or1 interior",
+      "static_batches": 2,
+      "examples": 16
+    },
+    "combined": {
+      "requested": 1151,
+      "returned": 1147,
+      "expected_failures": 4
+    },
+    "capture_static_bound": {
+      "schema": "natural400.constant-code.static-capture-bound.v2",
+      "source_only": true,
+      "branch": "Complete7pure+two-static8 actual run; failures retain actual prefixes.",
+      "actual_pilot_meter_calls": {
+        "pilot": 626,
+        "restoration_adapter": 1,
+        "total": 627,
+        "captures": 1254,
+        "q_step": 0
+      },
+      "pure_meter_calls": {
+        "score_requests": 520,
+        "score_returns": 517,
+        "select_requests": 3,
+        "select_returns": 2,
+        "whole_qualification_requests": 1,
+        "whole_qualification_returns": 1,
+        "total_requested": 524,
+        "total_returned": 520,
+        "expected_failed_calls": 4,
+        "captures": 1044
+      },
+      "bank_callbacks": {
+        "formula": "405+2*U",
+        "U_upper": 136,
+        "upper": 677
+      },
+      "restoration_callbacks": 21,
+      "major_snapshots": {
+        "pilot": 18,
+        "pure": 10,
+        "total": 28
+      },
+      "primitive_snapshots": {
+        "pure_exp": 4136,
+        "pure_fsum": 517,
+        "actual_exp": 2056,
+        "actual_fsum": 257,
+        "actual_atanh_max": 1,
+        "total_upper": 6967
+      },
+      "total_capture_upper": 9991,
+      "MAX_CAPTURES": 32768,
+      "spare_at_upper": 22777,
+      "frame_upper": 11176,
+      "frame_formula": "9991 captures+1151 call_intents+4 expected call_failed+28 major readback events+2 Meter.finish",
+      "MAX_FRAMES": 200000,
+      "shared_caps_unchanged": true,
+      "resource_limits_unchanged": true,
+      "qualification_source_bytes_unchanged": true,
+      "basis": "Every Meter.call has one request capture, only actual returned calls add return capture. Each primitive return has one snapshot. Bank same8 static profile U<=104 observation/embedding/encoder descriptors+32 targets. Recovery12 metadata+1gate+5snapshots+1restored+2adapter=21.",
+      "excludes": "Separate metadata/ZIP file members are not frames. No claim of a proved wall-time, memory, or aggregate raw-byte bound.",
+      "science_execution": 0
+    },
+    "raw_bound_scope": "Separate CAPACITY_SCOPE_REVIEW.json explicitly does not prove a full aggregate byte bound."
+  },
+  "full_source_read_scope": [
+    "New constant proposal binding/materialization and actual hard checks",
+    "Exact upstream proposal and seven-case source",
+    "Same Meter wrapper and pure-to-Recovery chain",
+    "Counts, source/schema/key/plan/success/outer gates",
+    "Minimal byte inheritance of32 original dependencies and original supervisor"
+  ],
+  "limits": "No numeric model, enumeration, exp/fsum/atanh, codec, bank, C restore or pure test executed by source preparation. Static counts are a control-flow bound, not measured success/time/raw usage. This author review is not independent peer review.",
+  "static_actual": {
+    "job": "1a2b18d0ca3-d253-2e062",
+    "status": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 260,
+    "stderr_bytes": 0,
+    "files": 69,
+    "AST_compile": 52,
+    "receipt": {
+      "bytes": 13303,
+      "sha256": "5795590619bdc38efd1b2d6634ed38c3bc157dab0257f8c94f8ca8b7accaa3cd"
+    }
+  },
+  "old_QP_negative_result_preserved": true,
+  "prior_pilot_only_v1_unexecuted_preserved": true
+}

@@ -1,0 +1,1164 @@
+--- a/science/CAPTURE_BOUND.json
++++ b/science/CAPTURE_BOUND.json
+@@ -1,63 +1,55 @@
+ {
+-  "schema": "natural400.constant-code.static-capture-bound.v1",
++  "schema": "natural400.constant-code.static-capture-bound.v2",
+   "source_only": true,
+-  "branch": "Complete planned two-static8 run; failures retain an actual prefix instead.",
+-  "meter_calls": {
++  "branch": "Complete7pure+two-static8 actual run; failures retain actual prefixes.",
++  "actual_pilot_meter_calls": {
+     "pilot": 626,
+     "restoration_adapter": 1,
+     "total": 627,
+-    "all_have_request_and_return_captures": 1254,
++    "captures": 1254,
+     "q_step": 0
+   },
+-  "bank_callback": {
+-    "constructor": 2,
+-    "descriptor_observation_embedding_encoder_reads": 104,
+-    "descriptor_returns_and_requests": 208,
+-    "memory_admit_requests_and_returns": 64,
+-    "observations_return": 1,
+-    "targets_requests_and_returns": 64,
+-    "target_decode_requests_and_returns": 64,
+-    "postcheck_manifest": 2,
+-    "postcheck_used_file_count_U_bound": 136,
+-    "formula": "405 + 2*U; U <= 104 +32 =136",
++  "pure_meter_calls": {
++    "score_requests": 520,
++    "score_returns": 517,
++    "select_requests": 3,
++    "select_returns": 2,
++    "whole_qualification_requests": 1,
++    "whole_qualification_returns": 1,
++    "total_requested": 524,
++    "total_returned": 520,
++    "expected_failed_calls": 4,
++    "captures": 1044
++  },
++  "bank_callbacks": {
++    "formula": "405+2*U",
++    "U_upper": 136,
+     "upper": 677
+   },
+-  "restoration_callback": {
+-    "metadata_gets": 10,
+-    "outer_and_normal_evidence": 2,
+-    "gate": 1,
+-    "expanded_train_snapshots": 5,
+-    "restored_return": 1,
+-    "adapter_request_and_return": 2,
+-    "total": 21
++  "restoration_callbacks": 21,
++  "major_snapshots": {
++    "pilot": 18,
++    "pure": 10,
++    "total": 28
+   },
+-  "major_capture_snapshots": 18,
+-  "primitive_return_capture_snapshots": {
+-    "exp": 2056,
+-    "fsum": 257,
+-    "atanh_endpoint": 0,
+-    "atanh_interior": 1,
+-    "maximum": 2314
++  "primitive_snapshots": {
++    "pure_exp": 4136,
++    "pure_fsum": 517,
++    "actual_exp": 2056,
++    "actual_fsum": 257,
++    "actual_atanh_max": 1,
++    "total_upper": 6967
+   },
+-  "total_capture_upper": 4284,
++  "total_capture_upper": 9991,
+   "MAX_CAPTURES": 32768,
+-  "spare_at_upper": 28484,
+-  "complete_frame_upper": 4931,
+-  "frame_formula": "4284 capture +627 call_intent +18 final major readbacks +2 Meter.finish events",
++  "spare_at_upper": 22777,
++  "frame_upper": 11176,
++  "frame_formula": "9991 captures+1151 call_intents+4 expected call_failed+28 major readback events+2 Meter.finish",
+   "MAX_FRAMES": 200000,
+   "shared_caps_unchanged": true,
+-  "source_read_basis": [
+-    "nhp_study.py",
+-    "nhp_proposal.py",
+-    "nhp_enum_work.py",
+-    "nhp_evaluate.py",
+-    "run_pilot.py",
+-    "n4_meter.py",
+-    "natural400_bank.py",
+-    "ntrain_baseline_gate.py",
+-    "natural400_frozen_c.py",
+-    "nhp_recovery_adapter.py"
+-  ],
+-  "excludes": "Separate admission files/ZIP members and file hash I/O are retained but are not frames. No claim that this count proves runtime, memory, or raw-byte caps.",
+-  "no_scientific_execution": true
++  "resource_limits_unchanged": true,
++  "qualification_source_bytes_unchanged": true,
++  "basis": "Every Meter.call has one request capture, only actual returned calls add return capture. Each primitive return has one snapshot. Bank same8 static profile U<=104 observation/embedding/encoder descriptors+32 targets. Recovery12 metadata+1gate+5snapshots+1restored+2adapter=21.",
++  "excludes": "Separate metadata/ZIP file members are not frames. No claim of a proved wall-time, memory, or aggregate raw-byte bound.",
++  "science_execution": 0
+ }
+--- a/science/DESIGN_ZH.md
++++ b/science/DESIGN_ZH.md
+@@ -27,3 +27,9 @@
+ 正常16样本、64模态head例、64payload、192decode、32memory-admit、32targetpayload，static抽象总work240。条件评分exp16、原objective附加exp16另列，枚举2056/257和bias0或1实际计数。它不计所有内部数学库指令/NumPy tanh或全部flop；恢复/hash/I/O/CPU/wall/bytes仍保全。每行static费15/2000+1/1024+visible_samples/2²⁴，离线成本不抹为零。
+ 
+ 仅已暴露train8；恢复器可不透明hash旧eval字节，但不恢复eval语义目标。0新foundation/dynamic/C0/QVI tick/VJP/确认集。没有query、泛化或全头全局最优声明。
++
++## v2强制前置纯资格
++
++根在v1静态物化后要求整合原字7项synthetic8资格。其520评分请求/517返回/3拒绝、3选择请求/2返回/1拒绝均真实计费；共4136 exp、517 fsum、0 atanh，独立3072图参考73728整数平方项。P01核SSE/mask/端点/min分支，P02核常数最优仍输incumbent，P03核相邻等矩低码，R01–R04核行数/bool码/非整数SSE/不完整表拒绝。全部原返回先保存后断言，失败停止整个新版本，尚未恢复C。
++
++同Meter/Store及同math primitives，资格namespace qualification_constant与真实constant分开；总774评分返回、6192exp、774fsum，真实bias再0或1atanh。资格不读取bank，不据合成结果声称自然效果。原pilot-only源码/AST receipt保留。CAPTURE_BOUND.json按实际调用点得9991capture、11176frame上界；共享cap和180秒工作期限原样，未执行前不承诺时限内通过。
+--- a/science/PRIOR_SOURCE_ONLY_V1.json
++++ b/science/PRIOR_SOURCE_ONLY_V1.json
+@@ -0,0 +1,21 @@
++{
++  "schema": "natural400.constant-code.prior-source-only.v1",
++  "packet_blob": "df21d8deeebcd83d46d8d8a34abc8191b149a167",
++  "packet_sha256": "5c95d82d7448768c6a268c2f683d1433ebc6db5dadbf2744e12524e81a6b8175",
++  "science_manifest": "7e503ac9eb66f97f09a6f2fbde781a712e492ba91664310f0543d35e598d9a48",
++  "executor_manifest": "b5a07b72711e7485e833e1b117b774e0d897829a0a0eee93ea3587e9ae270d75",
++  "original_owned_root": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1",
++  "static_job": "1a2b185884b-d253-2df71",
++  "static_exit": 0,
++  "static_AST": 50,
++  "static_files": 66,
++  "static_receipt": {
++    "bytes": 12721,
++    "sha256": "c5d1a3971b6134755ff84d16f79aeee841d8920bbdaa76d3f14bbb85c5072a85"
++  },
++  "scientific_runs": 0,
++  "bank_reads": 0,
++  "source_modules_imported": 0,
++  "revision_reason": "Root added original seven pure fixtures as an integrated mandatory pre-model phase. The pilot-only v1 was never executed.",
++  "originals_unchanged": true
++}
+--- a/science/PROTOCOL.json
++++ b/science/PROTOCOL.json
+@@ -1,8 +1,8 @@
+ {
+-  "schema": "hepta.natural400.constant-code-real8.pilot-protocol.v1",
++  "schema": "hepta.natural400.constant-code-real8.pilot-protocol.v2",
+   "source_only": true,
+-  "profile": "natural400.static8.image792.constant-code256.v1",
+-  "status": "Unexecuted new algorithm; source preparation imports no candidate and reads no bank.",
++  "profile": "natural400.static8.image792.constant-code256.v2",
++  "status": "Unexecuted v2: add fixed seven-case pure phase before C recovery/model; keep pilot-only v1 source/static originals.",
+   "sources": {
+     "prior_static_pilot_packet": "7cce9c455f63bc64e4e7bd708c510a749b66722d",
+     "prior_static_pilot_commit": "bc10ecf14031e4d0fd2524f1abcdef58061f2f58",
+@@ -15,7 +15,10 @@
+     "constant_code_proposal_sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844",
+     "recovery_selector_revision_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+     "recovery_selector_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
+-    "original_model_codec_runtime_and_recovery_changes": 0
++    "original_model_codec_runtime_and_recovery_changes": 0,
++    "pure_fixture_packet": "b48ec882e1cbc33ae0d2a83e602bed77847ba490",
++    "pure_fixture_sha256": "285c99703a8bf1633d877d7586cdd2c6b01e605593ee679645463189ba117b68",
++    "prior_unexecuted_pilot_only_v1_blob": "df21d8deeebcd83d46d8d8a34abc8191b149a167"
+   },
+   "input": {
+     "bank_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+@@ -115,6 +118,7 @@
+     "dynamic_or_query_advantage": false
+   },
+   "sequence": [
++    "Run fixed seven pure synthetic8 cases in the same child with original primitive wrappers and complete return preservation; success is mandatory before any C recovery/bank/model.",
+     "Admit original successful47 C binding and exact corrected Recovery selector; restore original17 blocks/kernel/B, not the prior QP candidate.",
+     "Read only complete train8 observations and require fixed selected coordinate missing in all eight.",
+     "Pay original static8 and32 complete generated payloads, retain them before opening32 training targets through the original Bank gate.",
+@@ -158,7 +162,24 @@
+     },
+     "manifest_reads": 1,
+     "postcheck_reads": "1 + actual distinct used_files",
+-    "actual_complete_call_gate": "nhp_counts.report plus independent stdlib success gate; failed prefixes keep observed counts."
++    "actual_complete_call_gate": "nhp_counts.report plus independent stdlib success gate; failed prefixes keep observed counts.",
++    "pure": {
++      "score_requests": 520,
++      "score_returns": 517,
++      "selection_requests": 3,
++      "selection_returns": 2,
++      "expected_refusals": 4,
++      "exp_returns": 4136,
++      "fsum_returns": 517,
++      "reference_integer_squares": 73728
++    },
++    "combined": {
++      "score_returns": 774,
++      "exp_returns": 6192,
++      "fsum_returns": 774,
++      "bias_atanh_returns": "1 interior,0 endpoint",
++      "new_model_batches": 2
++    }
+   },
+   "resources": {
+     "work_seconds": 180,
+@@ -197,7 +218,7 @@
+     "parent_io_deadline_scope": "Late Popen admission and child wait deadline accounting; synchronous parent I/O and OS scheduling are not a hard realtime bound.",
+     "restoration_scan_scope": "Original file hash/typed scan and five train snapshots are inside the fixed child work budget, separately reported as restoration setup; no original numerical replay."
+   },
+-  "cost_scope": "Both cohorts, all257 scores and every attempted primitive/codec/restore/retention operation are paid offline. Each static row has15/2000+1/1024+visible_samples/2^24; no free training or latency claim.",
++  "cost_scope": "Seven pure fixtures pay517 score/4136exp/517fsum returns and4 expected refusals, then both actual static8 cohorts and257 score/2056exp/257fsum returns plus every attempted codec/restore/retention operation. Primitive counts do not count all arithmetic/libm. Each actual static row has15/2000+1/1024+visible_samples/2^24; no free training or latency claim.",
+   "data_scope": "Previously exposed train8 only. No eval semantic reads, confirmation, new foundation or dynamic/query claim.",
+   "new_algorithm_not_old_result_repair": true,
+   "prior_reported_actual47": {
+@@ -244,7 +265,29 @@
+     "nhp_recovery_adapter",
+     "nhp_result",
+     "constant_image_proposal",
+-    "nhp_enum_work"
++    "nhp_enum_work",
++    "qualify_constant_image_proposal",
++    "nhp_qualification"
+   ],
+-  "no_scientific_execution_by_preparation": true
++  "no_scientific_execution_by_preparation": true,
++  "pure_qualification": {
++    "cases": 7,
++    "source": "qualify_constant_image_proposal.py",
++    "caller": "nhp_qualification.run(Meter)",
++    "score_requests": 520,
++    "score_returns": 517,
++    "selection_requests": 3,
++    "selection_returns": 2,
++    "expected_refusals": 4,
++    "exp_returns": 4136,
++    "fsum_returns": 517,
++    "atanh_returns": 0,
++    "independent_integer_square_terms": 73728,
++    "bank_reads": 0,
++    "models": 0,
++    "codecs": 0,
++    "original_C_recovery": 0,
++    "timing": "Same isolated child, Store and actual math.exp/fsum wrappers before any C recovery/bank/model. All seven must pass; no gate replay on refusal.",
++    "accounting": "constant_code_qualification call phase and qualification_constant arithmetic namespace, distinct from actual pilot257 scores."
++  }
+ }
+--- a/science/README_ZH.md
++++ b/science/README_ZH.md
+@@ -1,11 +1,13 @@
+-# Natural400 全8常数图像码 pilot v1
++# Natural400 全8常数图像码 pilot v2
+ 
+ 状态：待发表源码。准备只静态写入、hash、AST/compile，未执行枚举、恢复C、银行或模型。
+ 
+-固定根 /home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1，源在 frozen_source，外层在 frozen_source/execution，唯一输出first_pilot_v1。execution/OPERATOR_REQUEST_TEMPLATE.json给正常ROG请求。根发表科学/执行源并实际回读publication后，才填入commit/executor SHA首跑；已有输出或未知任务不换key重试。
++固定根 /home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2，源在 frozen_source，外层在 frozen_source/execution，唯一输出first_pilot_v2。execution/OPERATOR_REQUEST_TEMPLATE.json给正常ROG请求。根发表科学/执行源并实际回读publication后，才填入commit/executor SHA首跑；已有输出或未知任务不换key重试。
+ 
+-supervise.py沿最终direct-head pilot原字；child仅改新schema/role；success gate加全256枚举、全8命中/精确预测核验。Recovery corrected selector、银行、模型/codec、环境、共同记录器原字，未改旧资格或负结果。
++supervise.py沿最终direct-head pilot原字；child使用新schema/role并在恢复前运行7纯组；success gate加全256枚举、全8命中/精确预测核验。Recovery corrected selector、银行、模型/codec、环境、共同记录器原字，未改旧资格或负结果。
+ 
+-顺序：原C恢复→付费static8完整生成→Bank匹配Tree门读目标→原C比对→incumbent+256评分→合法constant17词owner→第二批付费static8全8硬评分→实际CE严格提升及固定B门→完整原档/真实terminal后采用或原owner回退。
++顺序：7项纯资格完整通过→原C恢复→付费static8完整生成→Bank匹配Tree门读目标→原C比对→incumbent+256评分→合法constant17词owner→第二批付费static8全8硬评分→实际CE严格提升及固定B门→完整原档/真实terminal后采用或原owner回退。
+ 
+ PROTOCOL.json和DESIGN_ZH.md定义执行；CONSTANT_CODE_THEORY_ZH.md只是实数子类证明。NEW_ALGORITHM.json保存原QP负结果的根报告，不改判。真实返回先保存，全部旧资源保持，任何首失败停止此版本。
++
++本v2先在同一child执行原字7项pure资格：517评分返回、4136exp、517fsum、4预期拒绝；全部通过才首次恢复C。后续真实257/2056/257单独phase计账。原v1仅完成AST静态物化，原字保留。资源保持180秒/512MiB；新capture上界9991低于32768，但不是运行时长保证。
+--- a/science/SOURCE_MANIFEST.json
++++ b/science/SOURCE_MANIFEST.json
+@@ -1,29 +1,21 @@
+ {
+-  "schema": "hepta.natural400.constant-code-real8.source.v1",
++  "schema": "hepta.natural400.constant-code-real8.source.v2",
+   "files": {
+     "CAPTURE_BOUND.json": {
+-      "bytes": 1951,
+-      "sha256": "db18928716e7255a648da39667de2d05c10e21943f47466838b1788027204941"
+-    },
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++      "bytes": 1827,
++      "sha256": "034d96233f09de5499000b784e6fc335a5f7f36fe0c568235fcac28718aeda3f"
+     },
+     "CONSTANT_CODE_THEORY_ZH.md": {
+       "bytes": 9276,
+       "sha256": "cf01717424efe5e68594aa644ca50355b2203dcc9b66df44eeb6e046d4bceb94"
+     },
+-    "constant_image_proposal.py": {
+-      "bytes": 8174,
+-      "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844"
+-    },
+     "DEPENDENCIES.json": {
+       "bytes": 6041,
+       "sha256": "1d95b77c101d24690dcd22df80d2f334d8ff8f160693619aa1f7afa4a205767d"
+     },
+     "DESIGN_ZH.md": {
+-      "bytes": 3807,
+-      "sha256": "da6eb7094dfe9094171ca6ccb8eee9eec6d5a434ead1e31dcf363042102d455d"
++      "bytes": 4726,
++      "sha256": "39b106c18e2aef99d2386edacc0428198e57dcdbf1bffb2ee5adba26cd7ad5bd"
+     },
+     "ENVIRONMENT_LOCK.json": {
+       "bytes": 1655,
+@@ -33,14 +25,42 @@
+       "bytes": 2637,
+       "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+     },
+-    "hcsn_weighted_adapter.py": {
+-      "bytes": 6659,
+-      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+-    },
+     "INPUT_BINDING_REQUIREMENTS.json": {
+       "bytes": 1592,
+       "sha256": "fa3a8b4f996bb4608a7b6903f33a1801008fb3e8dc00512e2ee497ea92f253c5"
+     },
++    "NEW_ALGORITHM.json": {
++      "bytes": 2545,
++      "sha256": "48b5eb939cda742efc6521d026ce6c962f4d09bc99c9afdf7fa5e3f46132758e"
++    },
++    "PRIOR_SOURCE_ONLY_V1.json": {
++      "bytes": 980,
++      "sha256": "22132761442800815f120bb815b2e5c49f66d9bc91f17a0811f97922260b0f80"
++    },
++    "PROTOCOL.json": {
++      "bytes": 12146,
++      "sha256": "94cc093454ab22d222b52a6d71a7c723b3e68fad0fc473d598c0bb3cd3898a1d"
++    },
++    "README_ZH.md": {
++      "bytes": 1689,
++      "sha256": "e1c6f5aecf2d951f09deafb9c120ae689445e11d4b368d4559606b1c6de06087"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 3305,
++      "sha256": "3ef9a0d05d5f3e1672fdc39ee945d3f927e55e4d82f30b57f552f08d5cbbbd23"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "constant_image_proposal.py": {
++      "bytes": 8174,
++      "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844"
++    },
++    "hcsn_weighted_adapter.py": {
++      "bytes": 6659,
++      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
++    },
+     "memory_codec.py": {
+       "bytes": 5971,
+       "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+@@ -137,21 +157,17 @@
+       "bytes": 7793,
+       "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+     },
+-    "NEW_ALGORITHM.json": {
+-      "bytes": 2545,
+-      "sha256": "48b5eb939cda742efc6521d026ce6c962f4d09bc99c9afdf7fa5e3f46132758e"
+-    },
+     "nhp_contract.py": {
+       "bytes": 5661,
+-      "sha256": "a3da300d3facca8cba8b9525e2ac08eb25c92693cb2c515b2dfb23fc40477652"
++      "sha256": "cc30c67424ddafd95f1ffa4b9d3143890acd9771d3134a45382fe3e4ec3160e5"
+     },
+     "nhp_counts.py": {
+-      "bytes": 4315,
+-      "sha256": "f38260e733efd693e9fc9f10d5db0b2cb207b2b383762d0129bb71681dd8b5bd"
++      "bytes": 4331,
++      "sha256": "3b31fd77b7a4c715db78c7edefdb2977cd8a600d05a089a635416378c3368632"
+     },
+     "nhp_enum_work.py": {
+-      "bytes": 3489,
+-      "sha256": "b43b7635e5dd6a9f10b29e5e0b8b12c5a85d885bc1d0333cfbb578cdcc963949"
++      "bytes": 3860,
++      "sha256": "61c48465ac6f37b7424757f2068c06192ef9598d0e857e4bbd8573396f80b7cb"
+     },
+     "nhp_evaluate.py": {
+       "bytes": 10327,
+@@ -165,6 +181,10 @@
+       "bytes": 8159,
+       "sha256": "07ff7d86be29356678d56ae92022d7c32e8cbfe5315bcdc07b975a7019c8a6b4"
+     },
++    "nhp_qualification.py": {
++      "bytes": 5069,
++      "sha256": "ec6d8f1238200cbf95649758d822261a2dcb967478718f0746e43add73329a27"
++    },
+     "nhp_recovery_adapter.py": {
+       "bytes": 4377,
+       "sha256": "242de7c2b41d1219b7cfa9b1b47725cf84eca44b98d858227d28364277fedb8a"
+@@ -178,8 +198,8 @@
+       "sha256": "5fe465be8383cccdc693e298275107308cd8e1c6e4567ede148b5d3dfec6f8d8"
+     },
+     "nhp_success.py": {
+-      "bytes": 14446,
+-      "sha256": "68cd4fa2a14b9d7659afb8eb43b1e5b9375a3aba4a1010111d10200b69bc62a5"
++      "bytes": 15780,
++      "sha256": "154ba58bceac5346d9845917605630a591ea3a98d00eb791b59e85ab600c76d5"
+     },
+     "nobj_matrix.py": {
+       "bytes": 2997,
+@@ -201,25 +221,17 @@
+       "bytes": 4986,
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+-    "PROTOCOL.json": {
+-      "bytes": 10210,
+-      "sha256": "92155ed218582ee7c661fe4f9e26a838bc461442cb5f6efabedb535d1bdd8ef4"
++    "qualify_constant_image_proposal.py": {
++      "bytes": 6537,
++      "sha256": "285c99703a8bf1633d877d7586cdd2c6b01e605593ee679645463189ba117b68"
+     },
+     "qvi_batch.py": {
+       "bytes": 15187,
+       "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+     },
+-    "README_ZH.md": {
+-      "bytes": 1312,
+-      "sha256": "1b034cc383a24ccc0d7c7f76905a02ffc4ce4107d79235f6b29e355507f91bee"
+-    },
+     "run_pilot.py": {
+-      "bytes": 12033,
+-      "sha256": "f05ba864030625ea05edaa8485fdbc9910e72c56c3edd85fbacb0e4ac836f423"
+-    },
+-    "SOURCE_PROVENANCE.json": {
+-      "bytes": 2456,
+-      "sha256": "5e69a9ec0371b8f83ce181de0aa41bc29e04c48f1728cbfaa9628ecb2b29caad"
++      "bytes": 12669,
++      "sha256": "82065eea6913ffc70c2e3ebb6b8c5b02d2300a8352828bd07a5860b17f2a5202"
+     }
+   }
+ }
+--- a/science/SOURCE_PROVENANCE.json
++++ b/science/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.natural400.constant-code-pilot.provenance.v1",
++  "schema": "hepta.natural400.constant-code-pilot.provenance.v2",
+   "sources": {
+     "prior_static_pilot_packet": "7cce9c455f63bc64e4e7bd708c510a749b66722d",
+     "prior_static_pilot_commit": "bc10ecf14031e4d0fd2524f1abcdef58061f2f58",
+@@ -47,5 +47,26 @@
+     "QP": 0,
+     "enumeration": 0
+   },
+-  "scope": "New finite constant-code proposal. Complete old packets remain immutable; no previous negative result is relabeled."
++  "scope": "New finite constant-code proposal. Complete old packets remain immutable; no previous negative result is relabeled.",
++  "pure_qualification": {
++    "cases": 7,
++    "source": "qualify_constant_image_proposal.py",
++    "caller": "nhp_qualification.run(Meter)",
++    "score_requests": 520,
++    "score_returns": 517,
++    "selection_requests": 3,
++    "selection_returns": 2,
++    "expected_refusals": 4,
++    "exp_returns": 4136,
++    "fsum_returns": 517,
++    "atanh_returns": 0,
++    "independent_integer_square_terms": 73728,
++    "bank_reads": 0,
++    "models": 0,
++    "codecs": 0,
++    "original_C_recovery": 0,
++    "timing": "Same isolated child, Store and actual math.exp/fsum wrappers before any C recovery/bank/model. All seven must pass; no gate replay on refusal.",
++    "accounting": "constant_code_qualification call phase and qualification_constant arithmetic namespace, distinct from actual pilot257 scores."
++  },
++  "prior_pilot_only_v1": "PRIOR_SOURCE_ONLY_V1.json"
+ }
+--- a/science/nhp_contract.py
++++ b/science/nhp_contract.py
+@@ -12,7 +12,7 @@
+ import struct
+ from natural400_bank import Observations
+ 
+-PROFILE = "natural400.static8.image792.constant-code256.v1"
++PROFILE = "natural400.static8.image792.constant-code256.v2"
+ C_SOURCE = "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec"
+ C_ENVIRONMENT = "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+ BANK = "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc"
+--- a/science/nhp_counts.py
++++ b/science/nhp_counts.py
+@@ -41,7 +41,7 @@
+     checks = {"exact_role_membership_and_calls": actual == wanted,
+         "every_completed_return_retained": retained == roles,
+         "measured_physical_and_original_exp_counts": measured == expected_measured,
+-        "enumeration_arithmetic_attempted_and_returned": meter.ops == expected_arithmetic(code),
++        "enumeration_arithmetic_attempted_and_returned": prefix["arithmetic"] == expected_arithmetic(code),
+         "actual_exp_prefix_2056": len(exp_rows) == 2056,
+         "actual_fsum_prefix_257": len(sums) == 257,
+         "actual_atanh_prefix": len(inverse) == (0 if code in (0, 255) else 1),
+@@ -53,7 +53,7 @@
+         "no_logging_errors": not meter.logging_errors, "no_open_calls": not meter.stack}
+     return {"passed": all(checks.values()), "checks": checks,
+         "phase": PHASE, "actual_calls": actual, "expected_calls": wanted,
+-        "measured_delta": measured, "enumeration_primitive_counts": dict(meter.ops),
++        "measured_delta": measured, "enumeration_primitive_counts": prefix["arithmetic"],
+         "static_batches": 2, "generated_examples": 16, "modality_head_examples": 64,
+         "generated_payloads": 64, "actual_complete_static_path_work": 240,
+         "constant_codes_scored": 256, "incumbent_scores": 1,
+--- a/science/nhp_enum_work.py
++++ b/science/nhp_enum_work.py
+@@ -3,7 +3,10 @@
+ from nhp_contract import word
+ 
+ class EnumerationWork:
+-    def __init__(self, meter):
++    def __init__(self, meter, *, arithmetic_prefix="constant"):
++        if arithmetic_prefix not in ("constant", "qualification_constant"):
++            raise ValueError("One frozen qualification or actual arithmetic namespace")
++        self.prefix = arithmetic_prefix + "_"
+         self.meter = meter
+         self.current = None
+         self.active_primitive = None
+@@ -14,12 +17,12 @@
+ 
+     def exp(self, argument):
+         self.active_primitive = {"operation": "exp", "score": self.current, "input": argument}
+-        self.meter.arithmetic("constant_exp_attempted")
++        self.meter.arithmetic(self.prefix + "exp_attempted")
+         value = math.exp(argument)
+         record = {"score": self.current, "ordinal": len(self.exp_returns),
+                   "input": argument, "returned": value}
+         self.exp_returns.append(record)
+-        self.meter.arithmetic("constant_exp_returned")
++        self.meter.arithmetic(self.prefix + "exp_returned")
+         name = self.meter.snapshot("constant_exp_return", record)
+         self.acknowledged.append(name)
+         self.active_primitive = None
+@@ -28,12 +31,12 @@
+     def fsum(self, values):
+         values = tuple(values)
+         self.active_primitive = {"operation": "fsum", "score": self.current, "inputs": values}
+-        self.meter.arithmetic("constant_fsum_attempted")
++        self.meter.arithmetic(self.prefix + "fsum_attempted")
+         value = math.fsum(values)
+         record = {"score": self.current, "ordinal": len(self.fsum_returns),
+                   "inputs": values, "returned": value}
+         self.fsum_returns.append(record)
+-        self.meter.arithmetic("constant_fsum_returned")
++        self.meter.arithmetic(self.prefix + "fsum_returned")
+         name = self.meter.snapshot("constant_fsum_return", record)
+         self.acknowledged.append(name)
+         self.active_primitive = None
+@@ -49,11 +52,11 @@
+                     "actual_codec_still_required": True}
+         argument = 2.0 * code / 255.0 - 1.0
+         self.active_primitive = {"operation": "atanh", "code": code, "input": argument}
+-        self.meter.arithmetic("constant_atanh_attempted")
++        self.meter.arithmetic(self.prefix + "atanh_attempted")
+         value = math.atanh(argument)
+         record = {"code": code, "input": argument, "returned": value}
+         self.atanh_returns.append(record)
+-        self.meter.arithmetic("constant_atanh_returned")
++        self.meter.arithmetic(self.prefix + "atanh_returned")
+         name = self.meter.snapshot("constant_atanh_return", record)
+         self.acknowledged.append(name)
+         self.active_primitive = None
+@@ -62,7 +65,8 @@
+                 "atanh_calls": 1, "actual_codec_still_required": True}
+ 
+     def record(self):
+-        return {"arithmetic": dict(self.meter.ops),
++        return {"arithmetic": {k:v for k,v in self.meter.ops.items() if k.startswith(self.prefix)},
++                "arithmetic_prefix": self.prefix,
+                 "exp_return_prefix": tuple(self.exp_returns),
+                 "fsum_return_prefix": tuple(self.fsum_returns),
+                 "atanh_return_prefix": tuple(self.atanh_returns),
+--- a/science/nhp_qualification.py
++++ b/science/nhp_qualification.py
+@@ -0,0 +1,85 @@
++"""Seven fixed pure fixtures before original-C restoration or any bank/model."""
++import sys
++from constant_image_proposal import evaluate_code, select_completed
++from qualify_constant_image_proposal import qualify
++from nhp_enum_work import EnumerationWork
++from nobj_support import Meter
++
++PHASE = "constant_code_qualification"
++EXPECTED_CALLS = {
++    "pure_qualification": {"requested": 1, "attempted": 1, "returned": 1, "failed": 0, "refused_before_call": 0},
++    "qualification_score": {"requested": 520, "attempted": 520, "returned": 517, "failed": 3, "refused_before_call": 0},
++    "qualification_select": {"requested": 3, "attempted": 3, "returned": 2, "failed": 1, "refused_before_call": 0}}
++EXPECTED_ARITHMETIC = {"qualification_constant_exp_attempted": 4136,
++    "qualification_constant_exp_returned": 4136, "qualification_constant_fsum_attempted": 517,
++    "qualification_constant_fsum_returned": 517}
++CASE_NAMES = ("P01_full3072_SSE_masks_endpoints_and_min_switch",
++    "P02_global_constant_subclass_can_lose_to_incumbent",
++    "P03_equal_adjacent_minima_choose_lower_code", "R01_no_seven_row_substitute",
++    "R02_bool_is_not_integer_code", "R03_noninteger_full_SSE", "R04_no_partial_candidate_table")
++
++def run(meter):
++    if type(meter) is not Meter or meter.calls or meter.ops or meter.bank_events:
++        raise ValueError("Fresh exact Meter before any actual C recovery or model")
++    meter.phase = PHASE
++    measured_before = dict(meter.measured)
++    work = EnumerationWork(meter, arithmetic_prefix="qualification_constant")
++    sequence = 0
++    def actual_score(rows, code):
++        return evaluate_code(rows, code, exp=work.exp, fsum=work.fsum)
++    def score_call(rows, code):
++        nonlocal sequence
++        sequence += 1
++        meter.case = "pure_score_%03d" % sequence
++        work.current = {"qualification_score_request": sequence, "code": code}
++        return meter.call("qualification_score", actual_score, rows, code)
++    def select_call(table):
++        meter.case = "pure_complete_table_selection"
++        return meter.call("qualification_select", select_completed, table)
++    def retain(label, value):
++        meter.keep("pure_" + label, value)
++    def actual():
++        return qualify(score_call=score_call, select_call=select_call,
++                       retain=retain, check=meter.store.gate)
++    primary = traceback = returned = None
++    try:
++        meter.case = "seven_pure_fixtures"
++        returned = meter.call("pure_qualification", actual)
++    except BaseException as error:
++        primary, traceback = error, sys.exc_info()[2]
++    finally:
++        try: meter.keep("pure_primitive_return_prefix", work.record())
++        except BaseException as error:
++            if primary is None: primary, traceback = error, sys.exc_info()[2]
++            else:
++                try: print("Pure fixture prefix retention failed: " + repr(error), file=sys.stderr, flush=True)
++                except BaseException: pass
++    if primary is not None: raise primary.with_traceback(traceback)
++    calls = {key[len(PHASE)+1:]: dict(value) for key, value in meter.calls.items()
++             if key.startswith(PHASE + ":")}
++    retained = {key[len(PHASE)+1:]: value for key, value in meter.retained_by_role.items()
++                if key.startswith(PHASE + ":")}
++    prefix = work.record()
++    checks = {"original_seven_returned": returned["status"] == "passed"
++        and tuple(row["name"] for row in returned["cases"]) == CASE_NAMES
++        and all(row["passed"] is True for row in returned["cases"]),
++        "actual_calls_and_four_expected_failures": calls == EXPECTED_CALLS,
++        "all_successful_returns_retained": retained == {k:v["returned"] for k,v in EXPECTED_CALLS.items()},
++        "actual_primitive_counts": meter.ops == EXPECTED_ARITHMETIC,
++        "actual_exp_return_prefix": len(prefix["exp_return_prefix"]) == 4136,
++        "actual_fsum_return_prefix": len(prefix["fsum_return_prefix"]) == 517,
++        "no_atanh_in_pure_fixtures": prefix["atanh_return_prefix"] == (),
++        "all_primitives_retained_before_validation": prefix["all_primitive_return_captures_acknowledged"]
++            and len(prefix["primitive_return_captures"]) == 4653,
++        "no_new_bank_or_model": meter.bank_events == [] and meter.measured == measured_before,
++        "no_logging_errors_or_open_calls": not meter.logging_errors and not meter.stack}
++    result = {"schema": "natural400.constant-code.pure-phase.v1", "passed": all(checks.values()),
++        "checks": checks, "original_matrix_result": returned, "actual_calls": calls,
++        "arithmetic": dict(meter.ops), "expected_cases": 7, "actual_score_returns": 517,
++        "actual_exp_returns": 4136, "actual_fsum_returns": 517, "actual_expected_refusals": 4,
++        "new_bank_reads": 0, "new_models": 0, "new_codecs": 0, "new_C_recovery": 0,
++        "qualification_is_not_actual_bank_evidence": True}
++    meter.keep("pure_actual_counts_before_assert", result)
++    if not result["passed"]:
++        raise AssertionError("Complete fixed pure phase failed; no C recovery or actual pilot")
++    return result
+--- a/science/nhp_success.py
++++ b/science/nhp_success.py
+@@ -74,6 +74,24 @@
+             raise ValueError("Saved actual exp/fsum prefix grouping differs")
+     return selected, expected
+ 
++def pure_qualification_gate(result, plan):
++    value=result.get("pure_qualification", {})
++    original=value.get("original_matrix_result", {})
++    names=plan["pure_qualification"]["case_names"]
++    if (value.get("passed") is not True or not all(value.get("checks", {}).values())
++            or value.get("actual_calls")!=plan["pure_qualification"]["calls"]
++            or value.get("arithmetic")!=plan["pure_qualification"]["arithmetic"]
++            or original.get("status")!="passed"
++            or [r.get("name") for r in original.get("cases", [])]!=names
++            or any(r.get("passed") is not True for r in original["cases"])
++            or original.get("counts")!=plan["pure_qualification"]["original_counts"]
++            or value.get("actual_score_returns")!=517 or value.get("actual_exp_returns")!=4136
++            or value.get("actual_fsum_returns")!=517 or value.get("actual_expected_refusals")!=4
++            or any(type(value.get(k)) is not int or value[k]!=0
++                   for k in ("new_bank_reads","new_models","new_codecs","new_C_recovery"))):
++        raise ValueError("Original seven-case pure phase did not fully pass before the pilot")
++    return value["arithmetic"]
++
+ def prediction_matches(row):
+     predicted=row["exact_prediction"]
+     quality=row["candidate_quality"]["per_modality"]
+@@ -151,6 +169,8 @@
+     status=result.get("proposal_status")
+     if status not in plan["expected_counts"]: raise ValueError("Declared one-shot solver outcome")
+     selected_code, expected_arithmetic = enumeration_gate(result, plan)
++    qualified_arithmetic = pure_qualification_gate(result, plan)
++    expected_arithmetic = {**qualified_arithmetic, **expected_arithmetic}
+     counts=result["actual_counts"];expected=plan["expected_counts"][status]
+     if (counts.get("calls")!=expected or counts.get("logging_errors")!=[]
+             or counts.get("open_call_ids")!=[] or counts.get("arithmetic")!=expected_arithmetic
+--- a/science/qualify_constant_image_proposal.py
++++ b/science/qualify_constant_image_proposal.py
+@@ -0,0 +1,144 @@
++"""Seven small fixed source-only cases; only synthetic eight-row fixtures.
++
++The frozen caller must bind score_call to the exact evaluate_code via its
++return-retaining Meter, and select_call to the exact select_completed likewise.
++Primitive exp/fsum wrappers, actual limits and finalization belong to that
++caller. These cases read no bank, model, codec, original training or evaluation.
++"""
++from dataclasses import replace
++from fractions import Fraction as Q
++import constant_image_proposal as proposal
++
++D = 3072 * 255 * 255
++PIXEL = 792
++
++def _row(old, target, *, missing=True, others=(Q(1), Q(1), Q(1)), fee=Q()):
++    return proposal.Row(Q(1) - Q((old-target)**2, D), others,
++                        old, target, missing, fee)
++
++def _full_sse_reference(row, code):
++    actual = [0] * 3072
++    target = [0] * 3072
++    actual[PIXEL], target[PIXEL] = row.old_code, row.target_code
++    if code is not None and row.missing:
++        actual[PIXEL] = code
++    sse = sum((a-b)**2 for a, b in zip(actual, target))
++    qi = Q(1) - Q(sse, D)
++    a = min(row.other_q)
++    # Independent piecewise form of sum(q)/8 + min(q)/2.
++    fixed = sum(row.other_q, Q()) / 8
++    joint = fixed + (5*qi/8 if qi <= a else qi/8+a/2)
++    return qi, joint, joint-row.fee
++
++def qualify(*, score_call, select_call, retain, check):
++    counts = {"score_requested": 0, "score_returned": 0,
++              "selection_requested": 0, "selection_returned": 0,
++              "expected_refusals": 0, "cases_returned": 0}
++    case_rows = []
++
++    def score(rows, code):
++        check()
++        counts["score_requested"] += 1
++        value = score_call(rows, code)
++        counts["score_returned"] += 1
++        return value
++
++    def select(table):
++        check()
++        counts["selection_requested"] += 1
++        value = select_call(table)
++        counts["selection_returned"] += 1
++        return value
++
++    def finish(name, evidence, predicate):
++        row = {"name": name, "evidence": evidence, "counts": dict(counts)}
++        retain("CASE_RETURN_BEFORE_ASSERT", row)
++        if not predicate():
++            raise AssertionError(name)
++        counts["cases_returned"] += 1
++        case_rows.append({"name": name, "passed": True})
++
++    def refusal(name, function, expected_message):
++        check()
++        try:
++            unexpected = function()
++        except (TypeError, ValueError) as exc:
++            evidence = {"type": type(exc).__name__, "message": str(exc)}
++            counts["expected_refusals"] += 1
++            finish(name, evidence, lambda: str(exc) == expected_message)
++        else:
++            finish(name, {"unexpected_return": unexpected}, lambda: False)
++
++    check()
++    old = (0, 17, 31, 127, 128, 200, 254, 255)
++    target = (0, 31, 127, 255, 128, 7, 225, 19)
++    other = (Q(1), Q(1)-Q(1, 6144), Q(1))
++    rows = tuple(_row(old[i], target[i], missing=(i % 2 == 0),
++                      others=other, fee=Q(i, 1 << 16)) for i in range(8))
++    scored = tuple(score(rows, code) for code in (None, 0, 255))
++    refs = tuple(tuple(_full_sse_reference(row, code) for row in rows)
++                 for code in (None, 0, 255))
++    comparisons = []
++    for result, reference in zip(scored, refs):
++        for got, want in zip(result["exact_rows"], reference):
++            comparisons.append((got["image_q"], got["joint"], got["net"]) == want)
++    pivot = other[1]
++    pivot_sides = (scored[1]["exact_rows"][0]["image_q"] > pivot,
++                   scored[2]["exact_rows"][0]["image_q"] < pivot)
++    finish("P01_full3072_SSE_masks_endpoints_and_min_switch",
++           {"reference": refs, "comparisons": tuple(comparisons),
++            "pivot_sides": pivot_sides},
++           lambda: len(comparisons) == 24 and all(comparisons) and all(pivot_sides))
++
++    check()
++    separated_targets = (32,)*4 + (224,)*4
++    separated = tuple(_row(y, y) for y in separated_targets)
++    table = tuple(score(separated, code) for code in (None, *range(256)))
++    chosen = select(table)
++    chosen_score = table[chosen["chosen_score_index"]]
++    finish("P02_global_constant_subclass_can_lose_to_incumbent",
++           {"selection": chosen, "incumbent_moment": table[0]["moment"],
++            "candidate_moment": chosen_score["moment"]},
++           lambda: chosen["selected_code"] == 128
++             and chosen_score["moment"] > table[0]["moment"]
++             and not chosen["saved_F64_moment_strictly_lower"]
++             and chosen["status"] == "unadopted_proposal"
++             and not chosen["hard_generation_or_acceptance_performed"])
++
++    check()
++    adjacent_targets = (127,)*4 + (128,)*4
++    adjacent = tuple(_row(y, y) for y in adjacent_targets)
++    tie_table = tuple(score(adjacent, code) for code in (None, *range(256)))
++    tie = select(tie_table)
++    finish("P03_equal_adjacent_minima_choose_lower_code",
++           {"selection": tie, "moment127": tie_table[128]["moment"],
++            "moment128": tie_table[129]["moment"]},
++           lambda: tie["selected_code"] == 127
++             and tie_table[128]["moment"] == tie_table[129]["moment"])
++
++    refusal("R01_no_seven_row_substitute", lambda: score(rows[:7], None),
++            "Exactly eight ordered rows")
++    refusal("R02_bool_is_not_integer_code", lambda: score(rows, True),
++            "None is incumbent; otherwise integer code0..255")
++    inconsistent = (replace(rows[0], image_q=Q(1)-Q(1, 2*D)), *rows[1:])
++    refusal("R03_noninteger_full_SSE", lambda: score(inconsistent, None),
++            "Image quality and this coordinate must have integer SSE")
++    refusal("R04_no_partial_candidate_table", lambda: select(tie_table[:256]),
++            "Incumbent then all256 code scores are required")
++
++    expected = {"score_requested": 520, "score_returned": 517,
++                "selection_requested": 3, "selection_returned": 2,
++                "expected_refusals": 4, "cases_returned": 7}
++    result = {"schema": "natural400.constant-image-code.qualification.v1",
++              "status": "passed", "cases": tuple(case_rows),
++              "counts": dict(counts), "expected_counts": expected,
++              "expected_actual_exp_returns": 4136,
++              "expected_actual_fsum_returns": 517,
++              "reference_full_image_integer_square_terms": 73728,
++              "bank_reads": 0, "models": 0, "codecs": 0,
++              "actual_hard_acceptance": 0,
++              "scope": "Synthetic eight-row fixtures, not current bank evidence"}
++    retain("COMPLETE_MATRIX_BEFORE_ASSERT", result)
++    if counts != expected:
++        raise AssertionError("Fixed constant-image proposal matrix counts")
++    return result
+--- a/science/run_pilot.py
++++ b/science/run_pilot.py
+@@ -1,4 +1,4 @@
+-"""One real fixed constant-code pilot; no qualification or automatic retry."""
++"""One pure gate then one real fixed constant-code pilot; no automatic retry."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -45,12 +45,13 @@
+     setup={"numpy_import_attempted":False,"numpy_import_returned":False,
+         "source_import_attempted":False,"source_import_returned":False,
+         "original_C_recovery_attempted":0,"original_C_recovery_returned":0,
+-        "pilot_attempted":0,"pilot_returned":0}
++        "pilot_attempted":0,"pilot_returned":0,
++        "pure_qualification_attempted":0,"pure_qualification_returned":0}
+     try:
+         hex_id(args.published_commit,40)
+         sf=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes())
+-        if protocol["schema"]!="hepta.natural400.constant-code-real8.pilot-protocol.v1":
++        if protocol["schema"]!="hepta.natural400.constant-code-real8.pilot-protocol.v2":
+             raise ValueError("Fixed pilot protocol")
+         policy=protocol["resources"]
+         observed=shutil.disk_usage(out)
+@@ -98,6 +99,14 @@
+         if remaining<=0: raise TimeoutError("Work admission deadline")
+         store=modules["n4_retention"].Store(out/"records",seconds=remaining,raw_cap=policy["raw_cap"])
+         meter=modules["nobj_support"].Meter(store)
++        setup["pure_qualification_attempted"]+=1
++        write_json(out/"PURE_QUALIFICATION_INTENT.json",dict(setup))
++        qualification=modules["nhp_qualification"].run(meter)
++        setup["pure_qualification_returned"]+=1
++        write_json(out/"PURE_QUALIFICATION_RETURNED.json",
++            modules["nhp_result"].plain({"setup":dict(setup),"return":qualification}))
++        if qualification["passed"] is not True:
++            raise ValueError("Pure phase must pass before original C recovery or models")
+         meter.phase="restoration";meter.case="original_successful47_C"
+         binding_raw=(source/"FROZEN_C_BINDING_original.json").read_bytes()
+         if record(source/"FROZEN_C_BINDING_original.json")!=protocol["input"]["binding_file"]:
+@@ -130,6 +139,7 @@
+         result={**summary,"source_manifest":args.source_manifest,"published_commit":args.published_commit,
+             "environment_lock":record(source/"ENVIRONMENT_LOCK.json"),"setup_actual":dict(setup),
+             "selected_owner_capture":selected_capture,"complete_major_readbacks":readbacks,
++            "pure_qualification":qualification,
+             "work_wall_seconds":time.monotonic()-ENTERED}
+         write_json(out/"RESULT.json",result)
+         if (result["passed"] is not True or result["counts"]["passed"] is not True
+--- a/execution/EXECUTOR_MANIFEST.json
++++ b/execution/EXECUTOR_MANIFEST.json
+@@ -1,6 +1,18 @@
+ {
+-  "schema": "hepta.natural400.constant-code-real8.executor.v1",
++  "schema": "hepta.natural400.constant-code-real8.executor.v2",
+   "files": {
++    "OPERATOR_REQUEST_TEMPLATE.json": {
++      "bytes": 1159,
++      "sha256": "46a2bc7535927edcb19bdceace27cdd35adcf063220f2a2b957123ff1656bd56"
++    },
++    "PLAN_FIXED.json": {
++      "bytes": 13971,
++      "sha256": "9474f61078a8977b6b9b1bf815a31ff92dfae1f0929e289b7ae1567f4dc5c4b1"
++    },
++    "README.md": {
++      "bytes": 1754,
++      "sha256": "02cc65da4cb887ea0b48febd9ae334527e5f584f58ac9d0713f2ac8f48bae65e"
++    },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+@@ -14,25 +26,13 @@
+       "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+     },
+     "nhp_success.py": {
+-      "bytes": 14446,
+-      "sha256": "68cd4fa2a14b9d7659afb8eb43b1e5b9375a3aba4a1010111d10200b69bc62a5"
+-    },
+-    "OPERATOR_REQUEST_TEMPLATE.json": {
+-      "bytes": 1159,
+-      "sha256": "2a7cb7b84cf3750910407a326663129c194fcbe2886688c0a6593ca5ab3d8974"
++      "bytes": 15780,
++      "sha256": "154ba58bceac5346d9845917605630a591ea3a98d00eb791b59e85ab600c76d5"
+     },
+     "outer_support.py": {
+       "bytes": 4986,
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+-    "PLAN_FIXED.json": {
+-      "bytes": 11519,
+-      "sha256": "0d65287d2308d61442ae41a20613a3403477632288a08ff40bb5d8954fb76145"
+-    },
+-    "README.md": {
+-      "bytes": 1172,
+-      "sha256": "211e5b33c0c0d321a78592658276409f4dae5d05cef950c2e263f429f5839966"
+-    },
+     "supervise.py": {
+       "bytes": 8211,
+       "sha256": "f3f3106a951f20e683588cca7f08815bcbe9769a54994a7d0ef1550dc4598148"
+--- a/execution/OPERATOR_REQUEST_TEMPLATE.json
++++ b/execution/OPERATOR_REQUEST_TEMPLATE.json
+@@ -5,19 +5,19 @@
+     "-I",
+     "-S",
+     "-B",
+-    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1/frozen_source/execution/supervise.py",
++    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/frozen_source/execution/supervise.py",
+     "--commit",
+     "ROOT_ACTUAL_COMMIT_REQUIRED",
+     "--executor-manifest",
+     "ROOT_ACTUAL_EXECUTOR_MANIFEST_REQUIRED",
+     "--publication",
+-    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
++    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+     "--output",
+-    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1/first_pilot_v1",
++    "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/first_pilot_v2",
+     "--bank-root",
+     "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1"
+   ],
+-  "cwd": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1",
++  "cwd": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -25,7 +25,7 @@
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+   },
+-  "idempotency_key": "ndu-natural400-static8-constant-code-pilot-first-29c21622-20261226-v1",
++  "idempotency_key": "ndu-natural400-static8-constant-code-pilot-first-29c21622-20261226-v2",
+   "timeout_seconds": 330,
+   "cpu_quota_percent": 100,
+   "memory_max_bytes": 4294967296,
+--- a/execution/PLAN_FIXED.json
++++ b/execution/PLAN_FIXED.json
+@@ -1,8 +1,8 @@
+ {
+-  "schema": "hepta.natural400.constant-code-real8.executor-plan.v1",
+-  "source_manifest": "7e503ac9eb66f97f09a6f2fbde781a712e492ba91664310f0543d35e598d9a48",
++  "schema": "hepta.natural400.constant-code-real8.executor-plan.v2",
++  "source_manifest": "61209de159f8171246d72a4a5dc815f81f598d6241fc46c250d0bff194065888",
+   "python": "/usr/bin/python3.14",
+-  "result_schema": "natural400.static8.image792.constant-code256.v1.result",
++  "result_schema": "natural400.static8.image792.constant-code256.v2.result",
+   "resources": {
+     "work_seconds": 180,
+     "child_wait_seconds": 240,
+@@ -66,7 +66,9 @@
+     "original_C_recovery_attempted": 1,
+     "original_C_recovery_returned": 1,
+     "pilot_attempted": 1,
+-    "pilot_returned": 1
++    "pilot_returned": 1,
++    "pure_qualification_attempted": 1,
++    "pure_qualification_returned": 1
+   },
+   "expected_counts": {
+     "constant_candidate_materialized": {
+@@ -293,6 +295,27 @@
+         "returned": 1,
+         "failed": 0,
+         "refused_before_call": 0
++      },
++      "constant_code_qualification:pure_qualification": {
++        "requested": 1,
++        "attempted": 1,
++        "returned": 1,
++        "failed": 0,
++        "refused_before_call": 0
++      },
++      "constant_code_qualification:qualification_score": {
++        "requested": 520,
++        "attempted": 520,
++        "returned": 517,
++        "failed": 3,
++        "refused_before_call": 0
++      },
++      "constant_code_qualification:qualification_select": {
++        "requested": 3,
++        "attempted": 3,
++        "returned": 2,
++        "failed": 1,
++        "refused_before_call": 0
+       }
+     }
+   },
+@@ -333,14 +356,14 @@
+     "new_eval_bank_reads",
+     "new_QP_solves"
+   ],
+-  "owned_work_root": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1",
+-  "output_name": "first_pilot_v1",
+-  "operator_key": "ndu-natural400-static8-constant-code-pilot-first-29c21622-20261226-v1",
++  "owned_work_root": "/home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2",
++  "output_name": "first_pilot_v2",
++  "operator_key": "ndu-natural400-static8-constant-code-pilot-first-29c21622-20261226-v2",
+   "automatic_retry": false,
+   "first_actual_use_requires_root_publication": true,
+   "acceptance": "A negative actual candidate is a complete process outcome; selected-owner use requires actual normal terminal and complete archive.",
+   "retained_input_scope": "Shared original C gate and five train snapshots; no new eval semantics or confirmation.",
+-  "new_algorithm_profile": "natural400.static8.image792.constant-code256.v1",
++  "new_algorithm_profile": "natural400.static8.image792.constant-code256.v2",
+   "old_static_pilot": {
+     "prior_static_pilot_packet": "7cce9c455f63bc64e4e7bd708c510a749b66722d",
+     "prior_static_pilot_commit": "bc10ecf14031e4d0fd2524f1abcdef58061f2f58",
+@@ -353,8 +376,62 @@
+     "constant_code_proposal_sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844",
+     "recovery_selector_revision_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+     "recovery_selector_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
+-    "original_model_codec_runtime_and_recovery_changes": 0
++    "original_model_codec_runtime_and_recovery_changes": 0,
++    "pure_fixture_packet": "b48ec882e1cbc33ae0d2a83e602bed77847ba490",
++    "pure_fixture_sha256": "285c99703a8bf1633d877d7586cdd2c6b01e605593ee679645463189ba117b68",
++    "prior_unexecuted_pilot_only_v1_blob": "df21d8deeebcd83d46d8d8a34abc8191b149a167"
+   },
+   "whole_old_negative_result_preserved": true,
+-  "exact_real_discrete_argmin_claimed": false
++  "exact_real_discrete_argmin_claimed": false,
++  "pure_qualification": {
++    "case_names": [
++      "P01_full3072_SSE_masks_endpoints_and_min_switch",
++      "P02_global_constant_subclass_can_lose_to_incumbent",
++      "P03_equal_adjacent_minima_choose_lower_code",
++      "R01_no_seven_row_substitute",
++      "R02_bool_is_not_integer_code",
++      "R03_noninteger_full_SSE",
++      "R04_no_partial_candidate_table"
++    ],
++    "calls": {
++      "pure_qualification": {
++        "requested": 1,
++        "attempted": 1,
++        "returned": 1,
++        "failed": 0,
++        "refused_before_call": 0
++      },
++      "qualification_score": {
++        "requested": 520,
++        "attempted": 520,
++        "returned": 517,
++        "failed": 3,
++        "refused_before_call": 0
++      },
++      "qualification_select": {
++        "requested": 3,
++        "attempted": 3,
++        "returned": 2,
++        "failed": 1,
++        "refused_before_call": 0
++      }
++    },
++    "arithmetic": {
++      "qualification_constant_exp_attempted": 4136,
++      "qualification_constant_exp_returned": 4136,
++      "qualification_constant_fsum_attempted": 517,
++      "qualification_constant_fsum_returned": 517
++    },
++    "original_counts": {
++      "score_requested": 520,
++      "score_returned": 517,
++      "selection_requested": 3,
++      "selection_returned": 2,
++      "expected_refusals": 4,
++      "cases_returned": 7
++    },
++    "inherited_original_source_sha256": "285c99703a8bf1633d877d7586cdd2c6b01e605593ee679645463189ba117b68",
++    "before_original_C_recovery": true
++  },
++  "pure_phase_is_not_a_prior_qualified_run": true
+ }
+--- a/execution/README.md
++++ b/execution/README.md
+@@ -1,10 +1,16 @@
+-# Constant-image-code pilot executor
++# Constant-image-code pilot executor v2
+ 
+-Frozen source manifest: 7e503ac9eb66f97f09a6f2fbde781a712e492ba91664310f0543d35e598d9a48
++Frozen source manifest: 61209de159f8171246d72a4a5dc815f81f598d6241fc46c250d0bff194065888
+ 
+-Use OPERATOR_REQUEST_TEMPLATE.json only after root's actual immutable publication and explicit authorization. The normal job uses a fresh fixed key and first_pilot_v1; never change either after an unknown or failed launch.
++Use OPERATOR_REQUEST_TEMPLATE.json only after root's actual immutable publication and explicit authorization. The normal job uses its fresh fixed key and first_pilot_v2; never change either after an unknown or failed launch.
+ 
+-The unchanged supervise.py launches exactly one child, keeps its complete first prefix, and verifies the independently stored full257 enumeration and two complete actual static8 cohorts through the new nhp_success.py. No qualification replay, QP, eval, dynamic model, or automatic retry is permitted. Original model/runtime/recovery/retention bytes and all resource limits remain fixed.
++The byte-identical supervise.py launches exactly one child. This new child first runs the original seven pure cases with the actual shared Meter/Store and math wrappers. All seven must pass before original-C restoration or any bank/model work. Pure phase:517 score returns,4136 exp,517 fsum,4 expected refusals. Actual pilot phase separately:257 score returns,2056 exp,257 fsum,zero or one atanh and two static8 cohorts.
+ 
+-Source directory: /home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v1/frozen_source
+-Child: /usr/bin/python3.14 -I -B run_pilot.py with this source manifest, actual commit, a fresh science directory and fixed original bank path. Outer: /usr/bin/python3.14 -I -S -B execution/supervise.py using this PLAN_FIXED.json. An internal passed JSON never replaces actual normal terminal and complete archive admission.
++The new nhp_success.py checks both phases' exact paid call membership, complete returned enumeration, full-eight hard integer/quality/CE admission, original C source and complete archive. No old qualification replay, QP, eval, dynamic model or automatic retry. Original model/runtime/recovery/retention bytes and all resource limits remain fixed.
++
++Source directory: /home/qian-qi/work/ndu-natural400-constant-code-pilot-29c21622-20261226-v2/frozen_source
++Child: /usr/bin/python3.14 -I -B run_pilot.py with this source manifest, actual commit, fresh science directory and fixed original bank path.
++Outer: /usr/bin/python3.14 -I -S -B execution/supervise.py using this PLAN_FIXED.json.
++An internal passed JSON never replaces actual normal terminal and complete archive admission.
++
++Prior pilot-only v1 source and AST originals are retained in immutable blob df21d8deeebcd83d46d8d8a34abc8191b149a167 and its separate v1 ROG root. It ran no qualification or scientific operation.
+--- a/execution/nhp_success.py
++++ b/execution/nhp_success.py
+@@ -74,6 +74,24 @@
+             raise ValueError("Saved actual exp/fsum prefix grouping differs")
+     return selected, expected
+ 
++def pure_qualification_gate(result, plan):
++    value=result.get("pure_qualification", {})
++    original=value.get("original_matrix_result", {})
++    names=plan["pure_qualification"]["case_names"]
++    if (value.get("passed") is not True or not all(value.get("checks", {}).values())
++            or value.get("actual_calls")!=plan["pure_qualification"]["calls"]
++            or value.get("arithmetic")!=plan["pure_qualification"]["arithmetic"]
++            or original.get("status")!="passed"
++            or [r.get("name") for r in original.get("cases", [])]!=names
++            or any(r.get("passed") is not True for r in original["cases"])
++            or original.get("counts")!=plan["pure_qualification"]["original_counts"]
++            or value.get("actual_score_returns")!=517 or value.get("actual_exp_returns")!=4136
++            or value.get("actual_fsum_returns")!=517 or value.get("actual_expected_refusals")!=4
++            or any(type(value.get(k)) is not int or value[k]!=0
++                   for k in ("new_bank_reads","new_models","new_codecs","new_C_recovery"))):
++        raise ValueError("Original seven-case pure phase did not fully pass before the pilot")
++    return value["arithmetic"]
++
+ def prediction_matches(row):
+     predicted=row["exact_prediction"]
+     quality=row["candidate_quality"]["per_modality"]
+@@ -151,6 +169,8 @@
+     status=result.get("proposal_status")
+     if status not in plan["expected_counts"]: raise ValueError("Declared one-shot solver outcome")
+     selected_code, expected_arithmetic = enumeration_gate(result, plan)
++    qualified_arithmetic = pure_qualification_gate(result, plan)
++    expected_arithmetic = {**qualified_arithmetic, **expected_arithmetic}
+     counts=result["actual_counts"];expected=plan["expected_counts"][status]
+     if (counts.get("calls")!=expected or counts.get("logging_errors")!=[]
+             or counts.get("open_call_ids")!=[] or counts.get("arithmetic")!=expected_arithmetic
