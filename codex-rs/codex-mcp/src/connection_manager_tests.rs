@@ -5093,3 +5093,6 @@ async fn view_only_changes_reuse_connection_and_preserve_the_old_step() {
     );
     assert_eq!(new_call.tool_approval_mode(), AppToolApproval::Approve);
 }
+
+#[path = "binding_retained_tests.rs"]
+mod binding_retained_tests;
