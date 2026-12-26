@@ -1,0 +1,139 @@
+--- a/source/observe_start.py
++++ b/source/observe_start.py
+@@ -8,7 +8,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4")
+ SOURCE = ROOT / "source_v1"
+ BOOT = {"started_monotonic": time.monotonic(), "opens": 0, "requested_bytes": 0, "returned_bytes": 0,
+         "files": {}, "cleanup_errors": []}
+@@ -82,7 +82,7 @@
+     raw, auth_pin = read(ROOT / "transport_v1/AUTH.observe.json", 65536)
+     need(auth_pin["sha256"] == auth_sha, "Root_selected_observation_AUTH")
+     auth = decode(raw)
+-    need(auth["schema"] == "hepta.minilm.runtime-observation-authority.v3"
++    need(auth["schema"] == "hepta.minilm.runtime-observation-authority.v4"
+          and auth["approved"] is True and auth["source"] == str(SOURCE)
+          and auth["output"] == str(ROOT / "run_v1")
+          and auth["numeric_epoch_admitted"] is False, "Root_explicit_observation_only")
+--- a/source/run_observe.py
++++ b/source/run_observe.py
+@@ -16,7 +16,7 @@
+     NEED(auth["limits"] == support.LIMITS, "one_fixed_observation_budget")
+     work, final = started + 240, started + 280
+     io.READ_CAP, io.READ_CALL_CAP, io.WRITE_CAP = 3 << 30, 131072, 128 << 20
+-    state = {"schema": "hepta.minilm.current-runtime-observation-result.v3",
++    state = {"schema": "hepta.minilm.current-runtime-observation-result.v4",
+         "passed": False, "observation_complete": False, "numeric_epoch_admitted": False,
+         "first_error": None, "cleanup_errors": [], "commands": [],
+         "source_before": None, "source_after": None, "auth_pin": auth_pin,
+--- a/source/observe_runtime.py
++++ b/source/observe_runtime.py
+@@ -95,10 +95,140 @@
+     return rows
+ 
+ 
++def install_v4_evidence(selected, root, result, manifest, values, proofs, deadline, closed_owner):
++    producer, output = root / "source_v4", root / "install_v4"
++    source_pin = {"bytes": 2893, "sha256":
++        "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"}
++    approved_pin = {"bytes": 14490, "sha256":
++        "aa66f5613daf946ee175302ce340dd35cb08dff8e2cca41350e965431b3af195"}
++    NEED(selected["source_freeze"] == source_pin and result["auth_pin"] == approved_pin,
++         "exact_v4_install_source_and_original_approved_authority")
++    frozen, proofs["producer_source_freeze"] = read_json(
++        producer / "SOURCE_FREEZE.json", deadline, source_pin, 65536)
++    NEED(frozen["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
++         and frozen["source"] == str(producer) and len(frozen["files"]) == 19
++         and result["source_before"] == result["source_after"] == frozen["files"],
++         "complete_exact_v4_producer_source_map")
++    approved, proofs["producer_authority"] = read_json(
++        root / "transport_v4/AUTH.install.json", deadline, approved_pin, 65536)
++    NEED(approved["approved"] is True and approved["stage"] == "install"
++         and approved["source"] == str(producer) and approved["output"] == str(output)
++         and approved["source_freeze"] == source_pin and result["limits"] == approved["limits"],
++         "unchanged_v4_offline_install_authority")
++    failed, proofs["retained_install_binding"] = read_json(
++        producer / "FAILED_INSTALL_BINDING.json", deadline, {
++            "bytes": 2713, "sha256":
++            "9d9ac17c45a9ec74b8714b6d03efe2e849035fd2e3e0f57a10f700833c3b279b"}, 16384)
++    NEED(failed == approved["previous_install_failure"] ==
++         selected["retained_install_failure"] and failed["H"]["exit_code"] == 1,
++         "original_v3_install_H1_is_retained")
++    retained = {key: failed[key] for key in
++                ("H", "publication", "Root_review", "result_pin", "manifest_pin", "auth_pin")}
++    retained.update(first_error=failed["first_error"], passed=False, commands=0,
++        old_artifacts_after=None, fresh_artifacts_reverified=27,
++        old_venv_absence_not_inferred=True, current_venv_absent=True,
++        complete_evidence_binding=True)
++    NEED(result["previous_install_failure"] == retained
++         and result["acquisition_source_binding"]["complete"] is True
++         and result["acquisition_source_binding"]["source"] == str(root / "source_v3")
++         and result["acquisition_source_binding"]["freeze_pin"] ==
++             failed["acquisition_source_freeze"], "exact_retained_failure_and_acquisition_epoch")
++    # current_venv_absent above records pre-install admission; it is not a claim
++    # about the environment now read by this observer.
++    files = manifest["files"]
++    NEED(type(files) is dict and 1 <= len(files) <= 256, "bounded_complete_install_manifest")
++    command_names = [row["name"] for row in result["commands"]]
++    required = {"RESULT.json", "INSTALLED_TREE.json", "RESOLVED_INPUTS.json", "WHEEL_CHECKS.json"}
++    for name in command_names:
++        required.update("commands/" + name + suffix for suffix in
++                        (".argv.json", ".stdin.bin", ".stdout.bin", ".stderr.bin", ".receipt.json"))
++    NEED(required <= set(files), "all_four_original_command_objects_in_manifest")
++    already = {"RESULT.json": "result", "INSTALLED_TREE.json": "installed_tree",
++               "RESOLVED_INPUTS.json": "resolved_inputs"}
++    parsed, raw_inputs, total = {}, {}, 0
++    for relative, expected in sorted(files.items()):
++        io.safe_relative(relative)
++        NEED(type(expected) is dict and set(expected) == {"bytes", "sha256"}
++             and type(expected["bytes"]) is int and 0 <= expected["bytes"] <= 32 << 20,
++             "bounded_install_manifest_member")
++        total += expected["bytes"]
++        NEED(total <= 128 << 20, "whole_install_manifest_total_cap")
++        if relative in already:
++            NEED(expected == proofs[already[relative]]["pin"], "already_read_install_member_pin")
++            continue
++        keep = (relative == "WHEEL_CHECKS.json" or relative.endswith((".argv.json", ".receipt.json",
++                ".stdin.bin")) or relative == "commands/installed_distribution_inventory.stdout.bin")
++        actual, raw, metadata = io.read_file(output / relative, deadline, 32 << 20, keep=keep)
++        NEED(actual == expected, "whole_original_install_output:" + relative)
++        proofs["install/" + relative] = {"path": str(output / relative),
++                                        "pin": actual, "metadata": metadata}
++        if relative == "WHEEL_CHECKS.json" or relative.endswith((".argv.json", ".receipt.json")):
++            parsed[relative] = decode(raw)
++        elif keep:
++            raw_inputs[relative] = raw
++    checked = parsed["WHEEL_CHECKS.json"]
++    NEED(checked == result["wheel_checks"] and len(checked["archives"]) == 21
++         and all(row["complete"] is True and row["expected"] == row["actual"]
++                 for row in checked["archives"])
++         and [row["bootstrap"] for row in checked["archives"]] == [False] * 20 + [True]
++         and checked["actual_metadata"]["complete"] is True
++         and checked["bootstrap_metadata_complete"] is True,
++         "all_twenty_normalized_wheels_and_original_bootstrap_complete")
++    resolved = values["resolved_inputs"]["wheels"]
++    checks = checked["tag_checks"]
++    NEED(len(checks) == len(resolved) == 20, "twenty_actual_v4_tag_checks")
++    for item, chosen in zip(checks, resolved):
++        NEED(item["filename"] == chosen["filename"] and item["complete"] is True
++             and item["filename_tags"] == item["metadata_tags"] and item["runtime_matches"]
++             and set(item["runtime_matches"]) <= set(item["filename_tags"]),
++             "saved_atomic_tag_equality_and_runtime_intersection")
++    pip_check = checked["bootstrap_tag_check"]
++    NEED(pip_check["complete"] is True and pip_check["filename_tags"] == pip_check["metadata_tags"]
++         and pip_check["runtime_matches"]
++         and set(pip_check["runtime_matches"]) <= set(pip_check["filename_tags"]),
++         "saved_bootstrap_atomic_tag_compatibility")
++    python = str(root / "venv_v1/bin/python")
++    argv = [
++        ["/usr/bin/python3.14", "-I", "-S", "-B", "-m", "venv", "--copies",
++         "--without-scm-ignore-files", str(root / "venv_v1")],
++        [python, "-I", "-B", "-m", "pip", "--isolated", "--disable-pip-version-check",
++         "install", "--no-index", "--no-cache-dir", "--find-links", str(root / "wheelhouse_v2"),
++         "--no-deps", "--only-binary=:all:", "--require-hashes", "--no-compile", "-r",
++         str(producer / "requirements-cp314.lock")],
++        [python, "-I", "-B", "-m", "pip", "--isolated", "--disable-pip-version-check", "check"],
++        [python, "-I", "-B", str(producer / "inspect_minilm_install.py")]]
