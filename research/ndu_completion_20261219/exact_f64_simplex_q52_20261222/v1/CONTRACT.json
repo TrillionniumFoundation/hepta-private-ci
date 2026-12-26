@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.exact-f64-simplex-q52.contract.v1",
+  "purpose": "Exact candidate implementation of the existing Fraction Euclidean simplex + Hamilton Q52 profile; current training source unchanged",
+  "source_parent": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "d3e163ff339d58d928b5a62c1298ff858e5ec310",
+    "bytes": 19944,
+    "sha256": "8f242e06c436060f016aae3dd1110592dde09390f3a95078a8d1b658627f5b36",
+    "scope": "simplex_q52 lines95..143"
+  },
+  "domain": {
+    "cells": 4,
+    "raw_type": "IEEE binary64 bit words",
+    "absolute_bound": "18446744073709551616",
+    "includes_subnormals": true,
+    "negative_zero": "numeric zero; raw bit identity retained",
+    "invalid": [
+      "NaN",
+      "infinity",
+      "absolute value above 2^64",
+      "noncanonical/missing word",
+      "work budget exhausted"
+    ]
+  },
+  "typed_interfaces": {
+    "JS": {
+      "function": "projectExactQ52",
+      "input_schema": "hepta.exact-f64-simplex-q52.input.v1",
+      "words": "array of four canonical 16-lowercase-hex u64 numeric words; never JS Number",
+      "step_limit": "safe integer 0..4096",
+      "output_counts": "four decimal integer strings; sum 4503599627370496"
+    },
+    "Rust": {
+      "function": "project_q52",
+      "arguments": [
+        "[u64;4] raw bits",
+        "u32 limb_limit in0..8192"
+      ],
+      "return": "Receipt with original words, prefix, work, first_error and optional Output",
+      "status": "source-only; not compiled or run; not a C/HIA ABI",
+      "fixture_mapping": {
+        "typed_word_calls": 24,
+        "wire_only_rejects": [
+          "C24_shape",
+          "C25_word_format"
+        ],
+        "explanation": "The two malformed JSON word cases cannot be represented by [u64;4]; an external adapter must reject them with zero Rust calls."
+      }
+    },
+    "source_byte_mapping": {
+      "source": "Python struct.pack('<d',score).hex(): eight little-endian bytes",
+      "native": "u64::from_le_bytes(eight original bytes)",
+      "example_source": "000000000000f03f",
+      "example_word": "3ff0000000000000"
+    },
+    "limb_layout": "18 little-endian u64 words, signed two's-complement1152-bit"
+  },
+  "constants": {
+    "D": "2^1074",
+    "Q": "2^52",
+    "K": "2^1138"
+  },
+  "exact_algorithm": [
+    "normal k=sign*((1<<52)|fraction)<<(biased_exponent-1); subnormal k=sign*fraction",
+    "stable descending sort; rho=max{j: j*k_sorted[j]>prefix_sum[j]-D}",
+    "A_i=max(rho*k_i-Srho+D,0); sum A=rho*D",
+    "B_i=A_i<<52; q_i=(B_i>>1074)/rho using integer floor",
+    "R_i=B_i-q_i*rho*D; sort R decreasing with original cell tie order",
+    "allocate Q-sum(q) extra units, an integer in0..3",
+    "verify final mass and strict coordinate error"
+  ],
+  "bounds": {
+    "absolute_premax": "<2^1142",
+    "A": "<=rho*D<=2^1076",
+    "B": "<=2^1128",
+    "small_dividend": "<=rho*Q<=2^54",
+    "rho": [
+      1,
+      4
+    ],
+    "machine_signed_range": "[-2^1151,2^1151-1]",
+    "main_large_integer_divisions": 0,
+    "main_gcd": 0,
+    "small_divisions_per_success": 4
+  },
+  "reference_oracle": {
+    "algorithm": "Enumerate all15 nonempty active subsets; solve KKT threshold with independent exact reduced rationals; independent largest-remainder selection",
+    "candidate_rho_or_numerators_reused": false,
+    "max_reduced_bits": 1200,
+    "max_intermediate_bits": 2401,
+    "steps_per_call": 50000,
+    "general_big_integer_division_and_gcd": "oracle only, not attributed to the native candidate"
+  },
+  "logical_caps": {
