@@ -93,3 +93,86 @@ def generate(policies, inputs, root_counts, root_ticket, internal_tickets, *,
         h = op("encoder/output_tanh", "tanh", 16, h.tanh)
         tl, il = linear("text_head", h), linear("image_head", h)
         p0 = op("p0/softmax", "softmax", 10, lambda: tl.softmax(-1))
+        image0 = op("image0/sigmoid", "sigmoid", 64, il.sigmoid)[:, None, :]
+        i = choose("p0", p0)
+        ti = token(i, 2)
+        ctx0 = context(ti, image0)
+        a0 = actor(ctx0, p0[:, None, :], ti, (0, 0), BASE, (1, 1, 1), "a0")
+        action = choose("a0/" + str(i), a0)
+        j, image, at_context = None, image0, None
+        if action == 0:
+            route, leaf, final_token = "STOP", i, i
+        elif action == 1:
+            refined = mlp("text_refiner", ctx0)
+            text_logits = op("pt/add", "add", 10, lambda: tl[:, None, :] + refined)
+            pt = op("pt/softmax", "softmax", 10, lambda: text_logits.softmax(-1))
+            j = choose("pt/" + str(i), pt)
+            tj = token(j, 3)
+            ctx_t = context(tj, image0[:, :, None, :])
+            if control is None:
+                at = actor(ctx_t, pt[:, :, None, :], tj, (1, 0), BASE + ACTOR + TEXT,
+                           (1, 0, 1), "at")
+                last = choose("at/" + str(i) + "/" + str(j), at)
+            else:
+                at_context = ctx_t
+                at = (actor(ctx_t, pt[:, :, None, :], tj, (1, 0), BASE + ACTOR + TEXT,
+                            (1, 0, 1), "at") if at_control == "keep_at" else None)
+                last = fixed_at.choose(at_control, i, j, at, internal_tickets, ledger,
+                                       at_native=at_native)
+            need(last in (0, 2), "text_used_action_zero")
+            if last == 0:
+                route, leaf, final_token = "T", 10 + 10 * i + j, j
+            else:
+                if ti_continuation is None:
+                    correction = mlp("image_refiner", ctx_t)
+                    logits = op("image_ti/add", "add", 64, lambda: il[:, None, None, :] + correction)
+                    image = op("image_ti/sigmoid", "sigmoid", 64, logits.sigmoid)
+                else:
+                    image = ti_continuation.refine(ctx_t, il[:, None, None, :], i, j, ledger)
+                route, leaf, final_token = "TI", 110 + 10 * i + j, j
+        else:
+            need(action == 2, "initial_action_index")
+            correction = mlp("image_refiner", ctx0)
+            logits = op("image_i/add", "add", 64, lambda: il[:, None, :] + correction)
+            image = op("image_i/sigmoid", "sigmoid", 64, logits.sigmoid)
+            ctx_i = context(ti, image)
+            ai = actor(ctx_i, p0[:, None, :], ti, (0, 1), BASE + ACTOR + IMAGE,
+                       (1, 1, 0), "ai")
+            last = choose("ai/" + str(i), ai)
+            need(last in (0, 1), "image_used_action_zero")
+            if last == 0:
+                route, leaf, final_token = "I", 210 + i, i
+            else:
+                refined = mlp("text_refiner", ctx_i)
+                text_logits = op("pit/add", "add", 10, lambda: tl[:, None, :] + refined)
+                pit = op("pit/softmax", "softmax", 10, lambda: text_logits.softmax(-1))
+                j = choose("pit/" + str(i), pit)
+                route, leaf, final_token = "IT", 220 + 10 * i + j, j
+        need(type(image) is torch.Tensor and image.dtype == torch.float64
+             and image.device.type == "cpu" and not image.requires_grad, "single_path_image_float64")
+        need(op("output/domain", "predicates", 192, lambda: bool(torch.isfinite(image).all())
+                and bool((image >= 0).all()) and bool((image <= 1).all())), "finite_unit_image")
+        output = op("output/copy", "copy", 64, lambda: image.reshape(64).clone())
+        expected_mac = (ROUTE_MAC[route] if control is None else
+                        fixed_at.route_mac(at_control, route, ROUTE_MAC))
+        need(work["attempted"] == work["returned"]
+             and work["returned"]["linear_mac"] == expected_mac
+             and work["internal_tickets_consumed"] == ROUTE_TICKETS[route],
+             "complete_single_path_work")
+        if control is not None:
+            fixed_at.finish(work, at_control, route)
+        work["route"], work["leaf_index"], work["completed"] = route, leaf, True
+        result = dict(policy=name, route=route, leaf_index=leaf, token=final_token, image=output,
+                      initial_token=i, refined_token=j, unused_internal_tickets=4 - ROUTE_TICKETS[route],
+                      image_matches_old_snapshot=None, physical_budget_pass=None)
+        if control is not None:
+            result.update(at_profile=control["profile"], at_prefix_context=at_context,
+                          controller_physical_cost=None)
+            if at_native is not None:
+                result.update(at_native_elf_sha256=control["hia_native"]["elf_sha256"],
+                              at_native_call_index=control["hia_native"]["call_index"])
+        return result if ti_continuation is None else ti_continuation.annotate(result, work)
+    except BaseException as error:
+        if type(work) is dict and work.get("schema") == new_work()["schema"] and work.get("first_error") is None:
+            work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        raise
