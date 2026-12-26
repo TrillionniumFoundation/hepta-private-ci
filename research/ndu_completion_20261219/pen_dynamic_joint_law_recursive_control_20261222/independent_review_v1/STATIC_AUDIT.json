@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.joint-trajectory.independent-static-audit.v1",
+  "original_index": "b7ae774c5959d57d3f0c71e403688e795716f17f",
+  "scope": "Independent full candidate mathematical/interface review; Root-authorized minimal documentation correction; no scientific execution.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "interface_blocker_for_claimed_native_schedule",
+      "old": "two original Emits before hybrid heads",
+      "actual": "Emit0; optionalhead0; Emit1; optionalhead1; stop on each error",
+      "status": "minimal documentation/interface correction supplied",
+      "Rust_changed": false
+    },
+    {
+      "id": "F2",
+      "severity": "notation_and_consumer_ambiguity",
+      "old": "undefined negative(g)",
+      "correct": "min(g,0)",
+      "status": "explicit signed negative term supplied",
+      "intended_proof_changed": false
+    }
+  ],
+  "patches": [
+    {
+      "name": "JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md",
+      "parent": {
+        "bytes": 25007,
+        "sha256": "a18c147b085b2b94612cca767c99c5b65a38e74c7ae484c8f49c01e81127364f"
+      },
+      "corrected": {
+        "bytes": 25796,
+        "sha256": "0a23c615e1327fe820454141d197d279d021ed28da4176e1e4ff0bafc2169dfc"
+      },
+      "hunks": 4,
+      "added": 7,
+      "removed": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "JOINT_CONTINUATION_INTERFACE.json",
+      "parent": {
+        "bytes": 17921,
+        "sha256": "1e76f82d817c1851eb3341420f8fa32c42ad275a2981f2e79b76ee4d91cb5e90"
+      },
+      "corrected": {
+        "bytes": 19181,
+        "sha256": "fd5ea048fc3db37741e1bd7089e3f18106c17e76163e46e5922f5945941f6758"
+      },
+      "hunks": 4,
+      "added": 19,
+      "removed": 8,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "aggregate_patch": {
+    "hunks": 8,
+    "added": 26,
+    "removed": 13,
+    "pin": {
+      "bytes": 8055,
+      "sha256": "31c04256997c83f7e8eaa0d39a4dd552a47e68b0874f6303c9c881f7754913a0"
+    }
+  },
+  "changed_contract_paths": [
+    "theorem.bytes",
+    "theorem.sha256",
+    "theorem.lines",
+    "frozen_graph.terminal_program",
+    "frozen_graph.terminal_order_source",
+    "frozen_graph.failed_head0_prefix",
+    "error_and_acceptance.optional_derivative_lower"
+  ],
+  "rational_audit": {
+    "checks": 68,
+    "all_passed": true,
+    "expected_field_comparisons": [
+      {
+        "id": "J1.correlated_moment",
+        "expected": {
+          "n": "5",
+          "d": "8"
+        },
+        "observed": {
+          "numerator": "5",
+          "denominator": "8"
+        },
+        "passed": true
+      },
+      {
+        "id": "J1.anticorrelated_moment",
+        "expected": {
+          "n": "1",
+          "d": "2"
+        },
+        "observed": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "passed": true
+      },
+      {
+        "id": "J1.difference",
+        "expected": {
+          "n": "1",
+          "d": "8"
+        },
+        "observed": {
+          "numerator": "1",
+          "denominator": "8"
+        },
