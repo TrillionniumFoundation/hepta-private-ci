@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.pen-continuation.independent-static-review.v1",
+  "status": "source_and_math_review_only",
+  "original_index": "caf13b3725d0d3ec31a8449036e74bf6c1c66a1a",
+  "reviewed_index": {
+    "blob_sha": "3dc9a08115461f3cc608b76941c17c2810ba6d8b",
+    "bytes": 8153,
+    "sha256": "d9d85284fef48da76263538bed1516ae1a3de3b9b69ea4164635cb8f540d0c6a"
+  },
+  "source_text_and_integer_budget_checks": {
+    "schema": "hepta.pen-continuation.independent-static-checks.v1",
+    "candidate_executions": 0,
+    "scope": "Text/JSON comparisons and independent integer budget arithmetic only.",
+    "checks": {
+      "literal_names_exact": true,
+      "literal_names_unique": true,
+      "reference_calls_5": true,
+      "resource_dimension_bound": true,
+      "resource_component_max": true,
+      "positive_support_guard": true,
+      "physical_clock_guard": true,
+      "rank_guard": true,
+      "deadline_guard": true,
+      "same_incumbent_candidate_menu": true,
+      "true_and_surrogate_boxes": true,
+      "per_portfolio_vector": true,
+      "all8_vector": true,
+      "extra_critic_work": true,
+      "aggregate_caps": true,
+      "fixture_count_4": true,
+      "abstract_clock_separate": true,
+      "scientific_actual_null": true
+    },
+    "literal_check_names": [
+      "F1_01_complete",
+      "F1_02_root_true_gain",
+      "F1_03_actor_gap_and_local_gain",
+      "F1_04_left_continuation",
+      "F1_05_right_continuation",
+      "F1_06_critic_max_is_not_true_DP_max",
+      "F1_07_full_box_exact_model",
+      "F1_08_structural_work",
+      "F2_01_complete",
+      "F2_02_misleading_surrogate",
+      "F2_03_uniform_defect",
+      "F2_04_true_harm_rejected",
+      "F2_05_model_error_not_TD_or_argmax_error",
+      "F2_06_true_and_surrogate_order",
+      "F2_07_no_hidden_work",
+      "F3_01_equal_eta5_moments",
+      "F3_02_different_affine_utility",
+      "F3_03_equal_marginals",
+      "F3_04_joint_deadline_changes_value",
+      "F3_05_failure_mass_not_conditioned_away",
+      "F4_01_physical_and_risk_weights",
+      "F4_02_two_distinct_resource_violations",
+      "F4_03_positive_branch_gate",
+      "F4_04_failure_prefix_preserved",
+      "F4_05_joint_clock_gate",
+      "F4_06_support_binding"
+    ],
+    "literal_call_names": [
+      "F1_bootstrap_with_nonzero_actor_gap",
+      "F2_greedy_surrogate_drift_rejected",
+      "F4_positive_branch_resource_rejection",
+      "F4_joint_clock_rejection",
+      "F4_zero_mass_nonzero_transport_rejection"
+    ],
+    "derived_one_portfolio": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "derived_eight_portfolios": [
+      192,
+      16,
+      2304,
+      4608,
+      4608,
+      2304,
+      2304,
+      2304,
+      2304,
+      7680,
+      384,
+      2304,
+      2304,
+      96,
+      9216
+    ],
+    "derived_aggregate_caps": {
+      "integer_ops": 1275000,
+      "gcd_steps": 765000,
+      "rational_ops": 155000,
+      "comparisons": 101000,
+      "input_rationals": 20736,
+      "states": 80,
+      "actions": 240,
+      "atoms": 1024
+    },
+    "conservative_rational_input_max": 4065,
+    "claimed_output_budget_enforced_here": false,
+    "actual_qualification": null
+  },
+  "exact_revision": {
+    "diffs": [
+      {
+        "name": "pen_continuation_reference_v1.js",
+        "hunks": 2,
+        "additions": 1,
+        "deletions": 1,
+        "forward_full_byte_equal": true,
+        "reverse_full_byte_equal": true,
+        "old": {
+          "bytes": 10020,
+          "sha256": "c44bf0c33fbb6bf1528727b38da2a077357fb0314afba6dcae1ad5c2d197343d"
+        },
+        "revised": {
+          "bytes": 10020,
+          "sha256": "f78fbf5a6a137eb87b8f6d9e298515f29a7ecac08d08f1a0a7ae64f0c1d6b214"
+        }
+      },
+      {
+        "name": "CONTINUATION_BRIDGE_ZH.md",
+        "hunks": 2,
+        "additions": 2,
+        "deletions": 2,
+        "forward_full_byte_equal": true,
+        "reverse_full_byte_equal": true,
+        "old": {
+          "bytes": 15064,
+          "sha256": "3972c0ac74a9135bc7b493b81118df371a703c280ef2cfacc9f1d00b0e91a6cd"
+        },
+        "revised": {
+          "bytes": 15234,
+          "sha256": "4cf907bc1c363c80e71e9139d39f4f85bd5b64f2ad43ece1314e9602f41b1e14"
+        }
+      },
+      {
+        "name": "CONTINUATION_CONTRACT.json",
+        "hunks": 1,
+        "additions": 5,
+        "deletions": 5,
+        "forward_full_byte_equal": true,
+        "reverse_full_byte_equal": true,
+        "old": {
+          "bytes": 13373,

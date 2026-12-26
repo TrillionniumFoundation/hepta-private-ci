@@ -115,3 +115,55 @@ remaining_pre = teacher.remaining_post + EMIT。
 portfolio step第166–243行对Refine预留POINT及全部未付head，然后按真实child差量settle。两个66顺序在合法成功条件下可比较child神经/事件投影、模型账和最终paid logits；admitted_actions、外部时间、失败支撑与一般stopped operator不能自动合并。额外view、复制、比较和控制调用不包含在15模型单位里。
 
 独立推得：
+
+2BEGIN+12POINT+2EMIT =
+[24,2,288,576,576,288,288,288,288,960,48,288,288,12,1152]。
+
+八条固定路线的上界为该向量乘8，与合同逐项相同。hit相关三个分量必须保留真实次数；相同预算上界不等于已观察到相同实际费用。正常结构为16 child begin、96 point、16 paid head。
+
+原critic一次三head工作为[192,192,192,576,576,2]。拟议两相位各两head合计[384,384,384,768,768,2]，额外[192,192,192,192,192,0]。这部分与原15维模型账分开，物理价和额外时延仍未知。
+
+## 7. 算术与有限预算
+
+原rational核未改：输入字符串≤96字符，输入整数≤256位，中间整数≤4096位；运算前检查乘法/加法位界并扣计数。超帽是拒绝，不承诺每个结构合法大数输入都能完成。
+
+每次reference至多16 states、48 actions、192 atoms、15维，资源比较≤2880。把结构上界同时取满时，输入有理数保守上界为4065，低于4096。五次reference加独立代数对象的累计帽为：
+
+| 计数 | 上界 |
+|---|---:|
+| integer_ops | 1,275,000 |
+| gcd_steps | 765,000 |
+| rational_ops | 155,000 |
+| comparisons | 101,000 |
+| input_rationals | 20,736 |
+| states | 80 |
+| actions | 240 |
+| atoms | 1,024 |
+
+这些与最终PLAN逐项相同。无神经、q32产品、策略枚举、RNG或新模型调用。524,288字节是固定结果交付预算；源码没有通用序列化限额或硬wall timer，本审不将该预算提升为任意输入的输出/时间证明。Root需对唯一实际固定运行完整保存结果，并按计划核实际大小、计数和失败前缀。
+
+## 8. 根同μ、CE界和未闭合事项
+
+固定ε=1/512的256个根顶点不是逐state独立最坏分支集合。reference明确root_same_mu_evaluated=false；accept_in_explicit_finite_model不代替原实际256行门、双输出错误门或物理费用门。
+
+固定reward∈[0,1]、η=5时M_old≤1。若全部同μ顶点的ΔM认证上界Umax<0，则对每个相同μ：
+
+CE_new−CE_old
+=−log(1+ΔM/M_old)/5
+≥−ΔM/(5M_old)
+≥−Umax/5。
+
+这使用同一个完整law和固定外部reward，不能套到一般driver Y、平均局部CE或未知额外费用。正moment以及M_new>0是原reward界下的条件，不由有理fixture另行生成实际概率law。
+
+本包没有证明新的192维feature为一般Markov充分状态；未提供真实随机时延/失败/reset完整算子；未执行三相位拟合、八条live路线或新的同μ质量门；未证明独立泛化或全神经全局最优。两对输入的八条机制检查也不能单独当作512/256所有输入的数值等价证据；更广结论仍需源码等价前提及对应实际来源。
+
+## 9. 最终身份与限定验收
+
+- 最终source index：3dc9a08115461f3cc608b76941c17c2810ba6d8b，8,153 B，SHA256 d9d85284fef48da76263538bed1516ae1a3de3b9b69ea4164635cb8f540d0c6a。
+- 最终source MF：bb69081a781ed91098b0d4a53992a74aa6a84d11。
+- 最终proof：f39bcfd81b72707d5d0000c6baa8d53166c41db7。
+- 最终reference：e7b441f29fd5fea4b29c52161eff146df3e5c66f。
+- 原字cases：7faac08b071993937c5c29b672142d31c184f309。
+- 精确revision patch：c83474bc89d64c2d9d5757ea250ce8950152d0ea。
+
+本审关闭F1/F2的源码范围，不改作者冻结文件。READS列出全部原件和首末全文身份，STATIC列出文本/JSON关联、独立预算整数算术、正反差分及四例手算预期。实际诊断结果为null，仍由Root按最终源单次执行。
