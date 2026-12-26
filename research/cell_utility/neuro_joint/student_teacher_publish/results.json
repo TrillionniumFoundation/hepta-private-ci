@@ -1,0 +1,805 @@
+{
+  "candidate_checks": 198,
+  "cleared": true,
+  "consumer_processes": 2,
+  "device_processes": 20,
+  "discrepancies": 0,
+  "files": {
+    "../student_teacher_dynamic/bench.py": "ccff90f5ecf1fae82f55c665df4328ee9d73f65a96460ecf7654ef0d9da821f6",
+    "../student_teacher_dynamic/control.py": "d17c743d0886f62b0b10aeb76041cb8998699a823aa6ed2b20381b9cbdf285e6",
+    "../student_teacher_dynamic/results.json": "842f05c8c97adcb590012136ea3d3286b439ecb134e319cdcc6c67d2ad154d76",
+    "../student_teacher_dynamic/rolling.py": "0a4c14969ae866c926cb175f6e6f2aec1137e169b1f045236f57156c2f7d05fd",
+    "../student_teacher_dynamic/transport.py": "114caba05426a4f00e45b674e69288dec522e418b43dc2a1b74659252240df53",
+    "../student_teacher_dynamic/worker.py": "f5920501349909541ed6cf2a8e499a72ea74810bca01b01d7a097a6b157212ca",
+    "../student_teacher_equivalence/classes.py": "a6b5a59bf540a076ecaf92941086fcb1d38d90fe444e4062c45d7b15598890ec",
+    "../student_teacher_integer/results.json": "08e7a7c498411ef2d220ca299a0aa06e3657df02842d956c56038830da86f8d3",
+    "../student_teacher_integer/table.py": "03ef998793815788eded45b67b5be732550a182ffed09d9c9ab224b81e0addf2",
+    "../student_teacher_suffix/delta.py": "116d9bb59c9cb8804447fe4ab0481bd5d2e1418f3cb44e14cadaacbb4c5a5731",
+    "../student_teacher_withdraw/bench.py": "6e41861e1a8109ae2b99be10db812641247c4c1fea5ee012462e02470d59def5",
+    "PLAN.md": "1884f1fc90ebe34ab2efa127f74778cb6e3e2cb0329683e47081cf5d66350dc9",
+    "bench.py": "564dd5646723df6359ec66ebe2ccdacef9e52e49a0215212d2c3116785ff2e13",
+    "channel.py": "3d39cfc59d1497ae4ea3e5f32b4c913e692499d8802a47fa65f1a39706a92f03",
+    "codec.py": "255aefe3f3d2247636639cc55bb9c755c37731f263f5f3eec020328a963d196b",
+    "fast.py": "eba12af6d97442bf339c8b7d1fa5de2f7d677a36d60ed30afd68ca8563a62d49",
+    "test_codec.py": "2c0b66d72fd3b9916bcf49ceff7c268e3a48872c3837d2a08cac270e997cae4e",
+    "test_fast.py": "bdbe4c59beab342a148e473137360b59f2dfd96eeb39a3fa795a8074463e9f78",
+    "viewer.py": "cab01b92fa27b9073aee0c3d69fc4dad4f86fa2403b5b02272634311d0029a26"
+  },
+  "fixtures": {
+    "consumer": 426557,
+    "devices": 446794
+  },
+  "fold_sets": 358,
+  "methods": {
+    "delta": 11,
+    "delta_zip": 7,
+    "table": 1,
+    "table_zip": 21
+  },
+  "pipe": {
+    "calibration": {
+      "received": 40412,
+      "requests": 110,
+      "sent": 16294
+    },
+    "check": {
+      "received": 54516,
+      "requests": 362,
+      "sent": 3620
+    },
+    "checks": {
+      "received": 1617,
+      "requests": 147,
+      "sent": 2074
+    },
+    "commit": {
+      "received": 551,
+      "requests": 40,
+      "sent": 3231
+    },
+    "control": {
+      "received": 912,
+      "requests": 68,
+      "sent": 1234
+    },
+    "enrolment": {
+      "received": 195236,
+      "requests": 20,
+      "sent": 720
+    },
+    "offline": {
+      "received": 24,
+      "requests": 2,
+      "sent": 159
+    },
+    "predictions": {
+      "received": 9160,
+      "requests": 40,
+      "sent": 591
+    },
+    "process": {
+      "requests": 21,
+      "sent": 189
+    },
+    "publication": {
+      "received": 3231,
+      "requests": 40,
+      "sent": 15717
+    },
+    "retry": {
+      "received": 81,
+      "requests": 1,
+      "sent": 122
+    }
+  },
+  "publication": {
+    "delta": 5076,
+    "delta_zip": 5133,
+    "eligible": 19,
+    "eligible_full": 10747,
+    "plain": 230633,
+    "sent": 15717,
+    "table": 25958,
+    "table_zip": 21375,
+    "zip": 27831
+  },
+  "training": {
+    "accepted": 299,
+    "affected": 1006,
+    "changed_states": 124,
+    "checkpoint_checks": 79414,
+    "checks": 362,
+    "edited": 90,
+    "failed": 73,
+    "indirect": 196,
+    "opened": 20,
+    "peak_pending": 8,
+    "postings": 1006,
+    "replayed": 4785,
+    "reuse": 252,
+    "trials": 536,
+    "turns": 4420,
+    "written": 4229
+  },
+  "turn_checks": 216800,
+  "versions": [
+    {
+      "active": 1,
+      "costs": {
+        "plain": 2363,
+        "table": 295,
+        "table_zip": 292,
+        "zip": 382
+      },
+      "epoch": 1,
+      "kind": "table_zip",
+      "net": -0.10912313788905449,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 2,
+      "costs": {
+        "delta": 386,
+        "delta_zip": 348,
+        "plain": 4265,
+        "table": 410,
+        "table_zip": 364,
+        "zip": 510
+      },
+      "epoch": 2,
+      "kind": "delta_zip",
+      "net": 0.016114401317575536,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 2,
+      "turns": 5420
+    },
+    {
+      "active": 3,
+      "costs": {
+        "delta": 164,
+        "delta_zip": 200,
+        "plain": 4574,
+        "table": 421,
+        "table_zip": 372,
+        "zip": 490
+      },
+      "epoch": 3,
+      "kind": "delta",
+      "net": 0.016114401317575536,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 3,
+      "turns": 5420
+    },
+    {
+      "active": 4,
+      "costs": {
+        "delta": 166,
+        "delta_zip": 204,
+        "plain": 4743,
+        "table": 433,
+        "table_zip": 380,
+        "zip": 498
+      },
+      "epoch": 4,
+      "kind": "delta",
+      "net": 0.003892966643909719,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 4,
+      "turns": 5420
+    },
+    {
+      "active": 5,
+      "costs": {
+        "delta": 302,
+        "delta_zip": 316,
+        "plain": 4888,
+        "table": 582,
+        "table_zip": 504,
+        "zip": 646
+      },
+      "epoch": 5,
+      "kind": "delta",
+      "net": 0.028922176226754578,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 5,
+      "turns": 5420
+    },
+    {
+      "active": 6,
+      "costs": {
+        "delta": 171,
+        "delta_zip": 188,
+        "plain": 6085,
+        "table": 655,
+        "table_zip": 556,
+        "zip": 682
+      },
+      "epoch": 6,
+      "kind": "delta",
+      "net": 0.03651466092030266,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 7,
+      "costs": {
+        "delta": 178,
+        "delta_zip": 212,
+        "plain": 6204,
+        "table": 528,
+        "table_zip": 444,
+        "zip": 578
+      },
+      "epoch": 7,
+      "kind": "delta",
+      "net": 0.03386490238050406,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 6,
+      "turns": 5420
+    },
+    {
+      "active": 8,
+      "costs": {
+        "delta": 165,
+        "delta_zip": 200,
+        "plain": 6220,
+        "table": 528,
+        "table_zip": 440,
+        "zip": 574
+      },
+      "epoch": 8,
+      "kind": "table_zip",
+      "net": 0.03386490238050406,
+      "operation": "join",
+      "publication_fault": "undelivered",
+      "requests": 6,
+      "turns": 5420
+    },
+    {
+      "active": 9,
+      "costs": {
+        "delta": 297,
+        "delta_zip": 304,
+        "plain": 6552,
+        "table": 704,
+        "table_zip": 584,
+        "zip": 702
+      },
+      "epoch": 9,
+      "kind": "delta",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 5,
+      "turns": 5420
+    },
+    {
+      "active": 10,
+      "costs": {
+        "delta": 541,
+        "delta_zip": 425,
+        "plain": 6879,
+        "table": 940,
+        "table_zip": 693,
+        "zip": 823
+      },
+      "epoch": 10,
+      "kind": "delta_zip",
+      "net": 0.0353595152818364,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 4,
+      "turns": 5420
+    },
+    {
+      "active": 9,
+      "costs": {
+        "plain": 6865,
+        "table": 924,
+        "table_zip": 697,
+        "zip": 831
+      },
+      "epoch": 11,
+      "kind": "table_zip",
+      "net": 0.03513306600647409,
+      "operation": "withdraw",
+      "publication_fault": "restart",
+      "requests": 7,
+      "turns": 5420
+    },
+    {
+      "active": 10,
+      "costs": {
+        "delta": 315,
+        "delta_zip": 322,
+        "plain": 6685,
+        "table": 744,
+        "table_zip": 609,
+        "zip": 751
+      },
+      "epoch": 12,
+      "kind": "delta",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 2,
+      "turns": 5420
+    },
+    {
+      "active": 9,
+      "costs": {
+        "plain": 6591,
+        "table": 733,
+        "table_zip": 601,
+        "zip": 739
+      },
+      "epoch": 13,
+      "kind": "table_zip",
+      "net": 0.03689392627132094,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 10,
+      "costs": {
+        "delta": 347,
+        "delta_zip": 338,
+        "plain": 6634,
+        "table": 776,
+        "table_zip": 629,
+        "zip": 771
+      },
+      "epoch": 14,
+      "kind": "delta_zip",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 11,
+      "costs": {
+        "delta": 392,
+        "delta_zip": 378,
+        "plain": 6849,
+        "table": 789,
+        "table_zip": 637,
+        "zip": 807
+      },
+      "epoch": 15,
+      "kind": "delta_zip",
+      "net": 0.03483074946578136,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 6,
+      "turns": 5420
+    },
+    {
+      "active": 12,
+      "costs": {
+        "delta": 122,
+        "delta_zip": 150,
+        "plain": 6865,
+        "table": 789,
+        "table_zip": 641,
+        "zip": 823
+      },
+      "epoch": 16,
+      "kind": "delta",
+      "net": 0.03483074946578136,
+      "operation": "join",
+      "publication_fault": "lost_receipt",
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 13,
+      "costs": {
+        "delta": 375,
+        "delta_zip": 358,
+        "plain": 6976,
+        "table": 796,
+        "table_zip": 637,
+        "zip": 835
+      },
+      "epoch": 17,
+      "kind": "delta_zip",
+      "net": 0.03483074946578136,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 3,
+      "turns": 5420
+    },
+    {
+      "active": 14,
+      "costs": {
+        "delta": 134,
+        "delta_zip": 166,
+        "plain": 6865,
+        "table": 588,
+        "table_zip": 477,
+        "zip": 659
+      },
+      "epoch": 18,
+      "kind": "delta",
+      "net": 0.03386490238050406,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 8,
+      "turns": 5420
+    },
+    {
+      "active": 15,
+      "costs": {
+        "delta": 405,
+        "delta_zip": 386,
+        "plain": 7163,
+        "table": 858,
+        "table_zip": 693,
+        "zip": 891
+      },
+      "epoch": 19,
+      "kind": "delta_zip",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 16,
+      "costs": {
+        "delta": 101,
+        "delta_zip": 122,
+        "plain": 7163,
+        "table": 858,
+        "table_zip": 693,
+        "zip": 891
+      },
+      "epoch": 20,
+      "kind": "delta",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 2,
+      "turns": 5420
+    },
+    {
+      "active": 17,
+      "costs": {
+        "delta": 404,
+        "delta_zip": 382,
+        "plain": 7279,
+        "table": 869,
+        "table_zip": 697,
+        "zip": 907
+      },
+      "epoch": 21,
+      "kind": "delta_zip",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 3,
+      "turns": 5420
+    },
+    {
+      "active": 18,
+      "costs": {
+        "delta": 111,
+        "delta_zip": 134,
+        "plain": 7280,
+        "table": 869,
+        "table_zip": 697,
+        "zip": 907
+      },
+      "epoch": 22,
+      "kind": "delta",
+      "net": 0.03689392627132094,
+      "operation": "join",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 17,
+      "costs": {
+        "plain": 7038,
+        "table": 847,
+        "table_zip": 685,
+        "zip": 899
+      },
+      "epoch": 23,
+      "kind": "table_zip",
+      "net": 0.03603843715496226,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 2,
+      "turns": 5420
+    },
+    {
+      "active": 16,
+      "costs": {
+        "plain": 7037,
+        "table": 847,
+        "table_zip": 685,
+        "zip": 895
+      },
+      "epoch": 24,
+      "kind": "table_zip",
+      "net": 0.03603843715496226,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    },
+    {
+      "active": 15,
+      "costs": {
+        "plain": 7037,
+        "table": 847,
+        "table_zip": 685,
+        "zip": 895
+      },
+      "epoch": 25,
+      "kind": "table_zip",
+      "net": 0.03603843715496226,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    },
+    {
+      "active": 14,
+      "costs": {
+        "plain": 7104,
+        "table": 1051,
+        "table_zip": 789,
+        "zip": 999
+      },
+      "epoch": 26,
+      "kind": "table_zip",
+      "net": 0.0342775768901154,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 6,
+      "turns": 5420
+    },
+    {
+      "active": 13,
+      "costs": {
+        "plain": 6800,
+        "table": 829,
+        "table_zip": 669,
+        "zip": 871
+      },
+      "epoch": 27,
+      "kind": "table_zip",
+      "net": 0.028451716966640044,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 4,
+      "turns": 5420
+    },
+    {
+      "active": 12,
+      "costs": {
+        "plain": 6800,
+        "table": 829,
+        "table_zip": 669,
+        "zip": 871
+      },
+      "epoch": 28,
+      "kind": "table_zip",
+      "net": 0.028451716966640044,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 11,
+      "costs": {
+        "plain": 5603,
+        "table": 756,
+        "table_zip": 621,
+        "zip": 835
+      },
+      "epoch": 29,
+      "kind": "table_zip",
+      "net": 0.020859232273091968,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    },
+    {
+      "active": 10,
+      "costs": {
+        "plain": 5312,
+        "table": 493,
+        "table_zip": 417,
+        "zip": 603
+      },
+      "epoch": 30,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    },
+    {
+      "active": 9,
+      "costs": {
+        "plain": 5258,
+        "table": 493,
+        "table_zip": 417,
+        "zip": 603
+      },
+      "epoch": 31,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    },
+    {
+      "active": 8,
+      "costs": {
+        "plain": 5150,
+        "table": 482,
+        "table_zip": 409,
+        "zip": 599
+      },
+      "epoch": 32,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    },
+    {
+      "active": 7,
+      "costs": {
+        "plain": 5134,
+        "table": 482,
+        "table_zip": 409,
+        "zip": 575
+      },
+      "epoch": 33,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 7,
+      "turns": 5420
+    },
+    {
+      "active": 6,
+      "costs": {
+        "plain": 5344,
+        "table": 764,
+        "table_zip": 625,
+        "zip": 803
+      },
+      "epoch": 34,
+      "kind": "table_zip",
+      "net": 0.02009428164021131,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 4,
+      "turns": 5420
+    },
+    {
+      "active": 5,
+      "costs": {
+        "plain": 4761,
+        "table": 458,
+        "table_zip": 397,
+        "zip": 555
+      },
+      "epoch": 35,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 4,
+      "turns": 5420
+    },
+    {
+      "active": 4,
+      "costs": {
+        "plain": 4752,
+        "table": 458,
+        "table_zip": 397,
+        "zip": 555
+      },
+      "epoch": 36,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 3,
+      "turns": 5420
+    },
+    {
+      "active": 3,
+      "costs": {
+        "plain": 4448,
+        "table": 434,
+        "table_zip": 377,
+        "zip": 547
+      },
+      "epoch": 37,
+      "kind": "table_zip",
+      "net": 0.0191381700963973,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 3,
+      "turns": 5420
+    },
+    {
+      "active": 2,
+      "costs": {
+        "plain": 3505,
+        "table": 345,
+        "table_zip": 325,
+        "zip": 427
+      },
+      "epoch": 38,
+      "kind": "table_zip",
+      "net": 0.017663515786121325,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 2,
+      "turns": 5420
+    },
+    {
+      "active": 1,
+      "costs": {
+        "plain": 3392,
+        "table": 332,
+        "table_zip": 313,
+        "zip": 431
+      },
+      "epoch": 39,
+      "kind": "table_zip",
+      "net": 0.017663515786121325,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 1,
+      "turns": 5420
+    },
+    {
+      "active": 0,
+      "costs": {
+        "plain": 170,
+        "table": 122,
+        "table_zip": 149,
+        "zip": 171
+      },
+      "epoch": 40,
+      "kind": "table",
+      "net": 0.0,
+      "operation": "withdraw",
+      "publication_fault": null,
+      "requests": 0,
+      "turns": 5420
+    }
+  ]
+}
