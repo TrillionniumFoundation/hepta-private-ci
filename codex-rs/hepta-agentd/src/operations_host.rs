@@ -372,3 +372,8 @@ mod tests;
 // Retain the Source missing-receipt/quarantine protocol as a distinct host type.
 #[path = "operations_host_source16d_v1.rs"]
 pub mod source16d_v1;
+
+/// Retained paginated recovery qualification. Missing receipts are not negative
+/// receipts; the existing Current and Source16d hosts keep their own policies.
+#[path = "operations_host_retained_recovery.rs"]
+pub mod retained_recovery;
