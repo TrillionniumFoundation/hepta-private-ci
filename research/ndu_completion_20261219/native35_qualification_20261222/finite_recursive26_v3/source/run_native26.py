@@ -478,3 +478,483 @@ def admit_native35(authorization, evidence, raw, profile, cache_manifest):
               "retained_short_tmp": str(RETAINED_SHORT_TMP)},
          "distinct_fixed_unit29_and_CLI6_runtime_roots")
     original_parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
+        (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT),
+         ("native29_v3", ROOT / "unit29_v3"))}
+    accepted = {}
+    for stage, directory, auth, count, command_count, source, prior_freeze, freeze_pin in (
+        ("unit29", UNIT_OUTPUT, unit_auth, 29, 9, UNIT_SOURCE, unit_freeze, UNIT_FREEZE_PIN),
+        ("cli6", CLI_OUTPUT, cli_auth, 6, 8, PARENT_SOURCE, cli_freeze, PARENT_FREEZE_PIN)):
+        closed_h(auth["H"])
+        row = json.loads(evidence(directory / "RESULT.json", auth["result"]))
+        need(row["schema"] == "hepta.native35.stage.v1" and row["stage"] == stage and
+             row["passed"] is True and row["passed_cases"] == count and
+             row["expected_cases"] == count and row["expected_commands"] == command_count and
+             row["first_error"] is None and row["cleanup_errors"] == row["python_cleanup"] == [] and
+             row["source_before"] == row["source_after"] and row["inputs_before"] == row["inputs_after"] and
+             row["source_freeze_sha256"] == freeze_pin["sha256"] and
+             row["parents"]["pins"] == original_parents and row["tree_after_complete"] is True and
+             row["old_v16_passed"] is row["old40_single_run_passed"] is row["original40_rerun"] is False and
+             row["Cargo_calls"] == (1 if stage == "unit29" else 0) and
+             row["actual_owner_attempts"] == row["actual_started_count"] == command_count,
+             "actual_complete_Native35_stage_not_a_template")
+        phases = {"admission": "completed", "install": "completed" if stage == "unit29" else "not_run",
+                  "compile": "completed" if stage == "unit29" else "not_run", "tests": "completed"}
+        need(row["phases"] == phases and row["Owner_successor_pin"] ==
+             EXTERNAL[str(PARENT_SOURCE / "owned_command.py")] and
+             row["disk_policy"] == "hepta.native35.remaining-growth-free-reserve.v1" and
+             row["headroom_admission"]["admitted"] is True, "same_accepted_parent_epoch_and_free_policy")
+        required_sources = {**{str(source / n): p for n, p in prior_freeze["files"].items()},
+                            str(source / "SOURCE_FREEZE.json"): freeze_pin}
+        need(all(row["source_before"][p]["pin"] == pin for p, pin in required_sources.items()),
+             "saved_parent_source_complete_fixed_pins")
+        need(all(row["inputs_before"][p]["pin"] == pin for p, pin in prior_freeze["external_files"].items()),
+             "saved_parent_all_external_pins")
+        groups = {g["id"]: g for g in parent_tests.GROUPS.values() if g["stage"] == stage}
+        seen = row["tests"]
+        need(seen["stage"] == stage and seen["passed"] is True and seen["passed_cases"] == count and
+             seen["first_error"] is None and seen["after_errors"] == [] and
+             set(seen["groups"]) == set(groups) and
+             seen["artifact_before"] == seen["artifact_after"], "all_parent_test_groups_complete")
+        for name, expected in groups.items():
+            actual = seen["groups"][name]
+            need(actual["passed"] is True and
+                 actual["list_status"] == actual["run_status"] == "completed" and
+                 len(actual["listed_names"]) == len(actual["actual_names"]) == len(actual["passed_names"]) ==
+                 expected["count"] and
+                 sorted(actual["listed_names"]) == sorted(actual["actual_names"]) ==
+                 sorted(actual["passed_names"]) == sorted(expected["names"]) and
+                 actual["cases"] == {n: "passed" for n in expected["names"]},
+                 "exact_preceding_test_names_no_empty_filter")
+        commands = (["compile_native35_three_lib_tests"] + [
+            name + suffix for name in groups for suffix in ("_list", "_run")] if stage == "unit29" else
+            [name + "_list" for name in groups] + [
+                name + "_exact_" + str(i + 1) for name, g in groups.items() for i in range(g["count"])])
+        need([c["name"] for c in row["commands"]] == commands and len(commands) == command_count,
+             "exact_preceding_owner_command_inventory")
+        for command in row["commands"]:
+            need(command["expected_exit"] == 0, "preceding_expected_success")
+            closed_command(command)
+        if stage == "cli6":
+            need(row["CLI_successor"] == "hepta.native35.cli6-short-tmp-exact.v1" and
+                 seen["mode"] == "two-inventories-six-independent-exact-processes" and
+                 seen["expected_commands"] == commands, "new_CLI6_successor_not_old_group_processes")
+            by_name = {c["name"]: c for c in row["commands"]}
+            for name, group in groups.items():
+                executable = row["artifacts"][group["package"]]["path"]
+                actual = seen["groups"][name]
+                need(actual["list_command"] == by_name[name + "_list"] and
+                     by_name[name + "_list"]["argv"] ==
+                     [executable, group["prefix"], "--list", "--color", "never"],
+                     "same_two_exact_inventory_commands")
+                expected_runs = []
+                for i, test_name in enumerate(group["names"], 1):
+                    item = by_name[name + "_exact_" + str(i)]
+                    need(item["argv"] == [executable, test_name, "--exact", "--test-threads=1",
+                         "--color", "never", "--format", "pretty"], "six_independent_exact_test_argv")
+                    expected_runs.append(item)
+                need(actual["run_commands"] == expected_runs, "same_six_original_Owner_run_receipts")
+            short = row["short_tmp"]
+            expected_labels = ["created_empty"] + [
+                command + suffix for command in commands[2:] for suffix in ("_before", "_after")] + ["final_empty"]
+            need(short["created"] is True and short["path"] == str(SHORT_TMP) and
+                 short["mkdir_attempts"] == 1 and len(short["identity"]) == 5 and
+                 [x["label"] for x in short["observations"]] == expected_labels and
+                 all(x["complete"] is True and x["remaining_entries"] == [] and
+                     x["first_error"] is None and x["metadata_before"] == x["metadata_after"]
+                     for x in short["observations"]), "original_CLI6_short_namespace_closed_empty")
+            retained = row["retained_cli6_v5"]
+            need(retained["passed"] is False and retained["passed_cases"] == 0 and
+                 retained["failed_cases"] == retained["unattempted_cases"] == 3 and
+                 retained["result"] == {"bytes":1383931,
+                     "sha256":"c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"} and
+                 retained["startup_error_before_wiremock_Drop_observed"] is None,
+                 "failed_CLI6_v5_remains_failed")
+            failed_v6 = retained_cli6_cache_failure(raw, profile, cache_manifest)
+            need(row["retained_cli6_v6"] == failed_v6, "failed_CLI6_v6_remains_failed")
+            recovery = cache_recovery_binding(row["cache_recovery"]["binding"], cache_manifest, raw, evidence)
+            need(row["cache_recovery"] == recovery, "same_closed_actual_cache_recovery_consumed_by_CLI7")
+        for side in ("before", "after"):
+            snapshot = json.loads(evidence(directory / ("COMPILER_" + side.upper() + ".json"),
+                                           row["compiler_snapshots"][side]))
+            need(snapshot == profile, "same_preceding_complete_compiler_profile")
+        passes = row["cache_snapshots"]
+        need(len(passes) == 2 and all(p["complete"] is True and p["bytes"] == 343508292 and
+             len(p["files"]) == 2268 and {n: v["pin"] for n, v in p["files"].items()} ==
+             cache_manifest["files"] for p in passes), "same_preceding_complete_owned_cache")
+        need(set(row["artifacts"]) == set(parent_tests.PACKAGES) and
+             {p: a["pin"] for p, a in row["artifacts"].items()} == seen["artifact_before"],
+             "three_original_default_artifacts_really_used")
+        if stage == "cli6":
+            need(row["CLI_AppServer_fixed_tests_passed"] is True and row["unit29_parent"] == unit_auth and
+                 seen["CLI_before"] == seen["CLI_after"] ==
+                 {k: parent_tests.CLI[k] for k in ("bytes", "sha256")}, "actual_CLI6_not_version_only")
+        accepted[stage] = row
+    unit, cli = accepted["unit29"], accepted["cli6"]
+    need(unit["source_tree_manifest"] == cli["source_tree_manifest"] == unit_auth["tree"] and
+         unit["artifacts"] == cli["artifacts"], "same_successful_tree_and_default_artifacts")
+    tree = json.loads(evidence(UNIT_OUTPUT / "SOURCE_TREE.json", unit_auth["tree"]))
+    need(len(tree) == 10494 and sum(p["bytes"] for p in tree.values()) == 110737433,
+         "accepted_complete_after_fix_Native35_tree")
+    summary = {stage: {"result": authorization[stage]["result"], "H": authorization[stage]["H"],
+        "passed_cases": accepted[stage]["passed_cases"], "source_tree": accepted[stage]["source_tree_manifest"],
+        "source_freeze": UNIT_FREEZE_PIN if stage == "unit29" else PARENT_FREEZE_PIN,
+        "actual_command_count": len(accepted[stage]["commands"])} for stage in accepted}
+    summary["cli6"]["retained_cli6_v6"] = cli["retained_cli6_v6"]
+    summary["cli6"]["cache_recovery"] = cli["cache_recovery"]
+    return tree, unit["artifacts"], summary, cli["short_tmp"]["identity"]
+
+
+def closed_short_tmp(expected_identity, row, deadline):
+    bio.check_time(deadline)
+    row.update(path=str(SHORT_TMP), complete=False, entries=[], lstat_attempts=0, scandir_attempts=0)
+    row["lstat_attempts"] += 1
+    before = SHORT_TMP.lstat()
+    row["metadata_before"] = list(bio.stamp(before))
+    identity = [before.st_dev, before.st_ino, before.st_mode, before.st_uid, before.st_gid]
+    need(SHORT_TMP.resolve(strict=True) == SHORT_TMP and stat.S_ISDIR(before.st_mode) and
+         stat.S_IMODE(before.st_mode) == 0o700 and before.st_uid == os.getuid() == os.geteuid() == 1000 and
+         before.st_gid == os.getegid() and identity == expected_identity,
+         "same_closed_CLI_short_directory_identity")
+    row["scandir_attempts"] += 1
+    scan, primary = os.scandir(SHORT_TMP), None
+    try:
+        for entry in scan:
+            row["entries"].append(entry.name)
+            raise RuntimeError("closed_CLI_short_directory_not_empty")
+    except BaseException as exc:
+        primary = exc
+        raise
+    finally:
+        bio.close_one(scan, primary)
+    row["lstat_attempts"] += 1
+    row["metadata_after"] = list(bio.stamp(SHORT_TMP.lstat()))
+    need(row["metadata_before"] == row["metadata_after"], "stable_closed_CLI_short_directory")
+    row["complete"] = True
+
+
+def original_artifact_observation(artifacts, deadline):
+    need(set(artifacts) == set(parent_tests.PACKAGES) and
+         all(type(a["pin"]["bytes"]) is int and 0 < a["pin"]["bytes"] <= 512 * 1024 ** 2
+             for a in artifacts.values()) and
+         sum(a["pin"]["bytes"] for a in artifacts.values()) <= 1024 ** 3,
+         "three_previous_default_artifact_read_bound")
+    seen = {}
+    for package, artifact in artifacts.items():
+        path = Path(artifact["path"])
+        before = list(bio.stamp(path.lstat()))
+        pin = parent_tests._artifact(artifact, package, TREE, TARGET, deadline)
+        need(list(bio.stamp(path.lstat())) == before, "previous_default_artifact_stable_read")
+        seen[package] = {"path": str(path), "pin": pin, "metadata": before}
+    return seen
+
+def main():
+    global bio, checks, build_profile, inputs, install, tests, disk, proc, parent_tests
+    global OUTPUT_CREATED, LAST_RESULT
+    need(STAGE == "finite26", "explicit_finite_recursive26_stage")
+    OUTPUT.mkdir(mode=0o700)
+    OUTPUT_CREATED = True
+    result = {"schema": "hepta.native26.stage.v1", "stage": STAGE, "passed": False,
+        "first_error": None, "cleanup_errors": [], "passed_cases": 0,
+        "phases": {k: "not_run" for k in ("admission", "install", "compile", "tests")},
+        "old_v16_passed": False, "old40_single_run_passed": False,
+        "original40_rerun": False, "Native35_rerun": False, "CLI_calls": 0, "Cargo_calls": 0,
+        "expected_cases": 26, "expected_commands": 3, "inputs_before": {},
+        "inputs_after": {}, "source_before": {}, "source_after": {},
+        "compiler_snapshots": {}, "commands": [], "artifact": None,
+        "default_artifacts_before": {}, "default_artifacts_after": {},
+        "source_tree_manifest": None, "tree_after_complete": False, "headroom_admission": None,
+        "disk_policy": "hepta.native35.remaining-growth-free-reserve.v1", "Owner_successor_pin": None,
+        "closed_CLI_short_tmp_before": {}, "closed_CLI_short_tmp_after": {}}
+    LAST_RESULT = result
+    expected_inputs, before_raw = dict(EXTERNAL), {}
+    expected_profile = freeze = authority = cache_manifest = current_tree = meter = None
+    default_artifacts = short_identity = None
+    phase = None
+    def evidence(path, pin):
+        need(type(pin) is dict and set(pin) == {"bytes", "sha256"} and
+             type(pin["bytes"]) is int and 0 <= pin["bytes"] <= 8 * 1024 ** 2 and
+             type(pin["sha256"]) is str and len(pin["sha256"]) == 64 and
+             set(pin["sha256"]) <= set("0123456789abcdef"), "fixed_evidence_pin")
+        raw, metadata = pinned(path, pin, WORK)
+        expected_inputs[str(path)], before_raw[str(path)] = pin, raw
+        result["inputs_before"][str(path)] = {"pin": pin, "metadata": metadata}
+        return raw
+    try:
+        phase = "admission"
+        result["phases"][phase] = "started"
+        need(sys.executable == "/usr/bin/python3.14" and len(sys.argv) == 7 and
+             sys.argv[1] == "--stage" and sys.argv[3] == "--source-freeze-sha256" and
+             sys.argv[5] == "--authority-sha256" and
+             all(len(x) == 64 and set(x) <= set("0123456789abcdef") for x in (sys.argv[4], sys.argv[6])),
+             "fixed_native_python_stage_and_pins")
+        freeze_raw, auth_raw = boot_read(SOURCE / "SOURCE_FREEZE.json"), boot_read(AUTH_PATH)
+        need(sha256(freeze_raw).hexdigest() == sys.argv[4] and
+             sha256(auth_raw).hexdigest() == sys.argv[6], "Root_fixed_freeze_authority")
+        freeze, authority = json.loads(freeze_raw), json.loads(auth_raw)
+        roots = {"root": str(ROOT), "source_root": str(SOURCE), "tree": str(TREE),
+                 "target": str(TARGET), "cache": str(CACHE), "short_tmp": str(SHORT_TMP),
+                 "retained_short_tmp": str(RETAINED_SHORT_TMP)}
+        paths = {**roots, "output_root": str(OUTPUT), "authority": str(AUTH_PATH),
+                 "parent_source": str(PARENT_SOURCE), "unit_parent_source": str(UNIT_SOURCE),
+                 "unit29": str(UNIT_OUTPUT), "cli6": str(CLI_OUTPUT)}
+        parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
+                   (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT),
+                    ("native29_v3", ROOT / "unit29_v3"))}
+        need(freeze["schema"] == "hepta.native26.source-freeze.v1" and
+             freeze["roots"] == roots and freeze["external_files"] == EXTERNAL and
+             set(freeze["files"]) == RUNTIME_NAMES, "complete_fixed_native26_source_closure")
+        need(set(authority) == {"schema", "approved", "source_freeze_sha256", "stage", "paths",
+             "parents", "Native35_actual", "Cargo_allowed", "source_overlay_allowed", "limits"} and
+             authority["schema"] == "hepta.native26.authority.v1" and authority["approved"] is True and
+             authority["source_freeze_sha256"] == sys.argv[4] and authority["stage"] == STAGE and
+             authority["paths"] == paths and authority["parents"] == parents and
+             authority["Cargo_allowed"] is True and authority["source_overlay_allowed"] is True and
+             authority["limits"] == limits(), "exact_native26_authority")
+        need(Path(__file__).resolve() == SOURCE / "run_native26.py", "fixed_entry_location")
+        for name, pin in freeze["files"].items():
+            boot_read(SOURCE / name, pin)
+        for directory, names in ((OLD_SOURCE, OLD_MODULES), (PARENT_SOURCE, PARENT_MODULES)):
+            for name in names:
+                boot_read(directory / (name + ".py"), EXTERNAL[str(directory / (name + ".py"))])
+        sys.path[:0] = [str(SOURCE), str(PARENT_SOURCE), str(OLD_SOURCE)]
+        loaded = {name: importlib.import_module(name) for name in OLD_MODULES + PARENT_MODULES + NEW_MODULES}
+        for name in OLD_MODULES + PARENT_MODULES + NEW_MODULES:
+            directory = (OLD_SOURCE if name in OLD_MODULES else
+                         PARENT_SOURCE if name in PARENT_MODULES else SOURCE)
+            need(Path(loaded[name].__file__).resolve() == directory / (name + ".py"),
+                 "fixed_runtime_import:" + name)
+        bio, checks, build_profile = loaded["byte_inputs"], loaded["worker_checks"], loaded["build_profile"]
+        inputs, install, tests = loaded["worker_inputs"], loaded["native26_install"], loaded["native26_tests"]
+        disk, proc, parent_tests = loaded["native35_disk"], loaded["native35_proc"], loaded["native35_tests"]
+        need(checks.run is loaded["owned_command"].run and
+             disk.FREE_RESERVE == 2 * 1024 ** 3 and disk.FREE_INTERVAL_NS == 1000000000 and
+             disk.FREE_SAMPLE_CAP == 4096 and disk.SHORT_TMP_ROOT == SHORT_TMP and
+             disk.ACTIVE_ROOTS == {"warm_v6": TREE.parent, "new_native35": ROOT, "cli_short_tmp": SHORT_TMP},
+             "fixed_optional_free_monitor_and_closed_short_namespace")
+        need(disk.RETAINED_CLI6_SHORT_ROOT == RETAINED_SHORT_TMP and
+             disk.RETAINED_ROOTS["retained_cli6_v6_short_tmp"] == RETAINED_SHORT_TMP and
+             len(disk.RETAINED_ROOTS) == 19 and len(disk.ACTIVE_ROOTS) == 3,
+             "exact_twenty_three_counted_roots")
+        result["Owner_successor_pin"] = EXTERNAL[str(PARENT_SOURCE / "owned_command.py")]
+        need(bio.SOURCE == OLD_SOURCE and inputs.TREE == TREE and inputs.CACHE == CACHE and
+             disk.RUN_ROOT == ROOT and not install.STATE["started"] and
+             tests.STATE["stage"] is None and parent_tests.STATE["stage"] is None and
+             not checks.OBSERVED and not checks.RESERVATIONS and
+             not inputs.CACHE_PASSES and bio.READ_CAP == 8 * 1024 ** 3 and
+             bio.READ_CALL_CAP == 200000 and bio.WRITE_CAP == 1024 ** 3,
+             "fixed_original_io_and_explicit_current_paths")
+        result["source_before"] = dict(BOOT_SEEN)
+        for path, pin in EXTERNAL.items():
+            evidence(Path(path), pin)
+        expected_profile = json.loads(before_raw[str(PROFILE)])
+        parent, _, cache_manifest = saved_parents(before_raw, expected_profile)
+        result["parents"] = {"pins": parents, "old_v16_passed": False,
+            "separate_observed_case_counts": [6, 1, 33], "old_compile_receipt": parent["commands"][1]["receipt_pin"],
+            "remaining33_separate_actual": True}
+        current_tree, default_artifacts, summary, short_identity = admit_native35(
+            authority["Native35_actual"], evidence, before_raw, expected_profile, cache_manifest)
+        result["Native35_parent"] = summary
+        closed_short_tmp(short_identity, result["closed_CLI_short_tmp_before"], WORK)
+        proc.UNITS += ("hepta-runtime-job-1a2af8d6cf7-d253-2a541.service",)
+        proc.ROOTS += (ROOT / "unit29_v3",)
+        proc.UNITS += tuple("hepta-runtime-job-" + authority["Native35_actual"][stage]["H"]["job_id"] +
+                            ".service" for stage in ("unit29", "cli6"))
+        proc.ROOTS += (UNIT_OUTPUT, CLI_OUTPUT, SHORT_TMP, ROOT / "cli6_v5",
+                       CACHE_FAILURE_OUTPUT, RETAINED_SHORT_TMP)
+        proc.UNITS += ("hepta-runtime-job-1a2afd8a2ca-d253-2ad64.service",
+                       "hepta-runtime-job-1a2b00cf71e-d253-2b20f.service")
+        recovery = summary["cli6"]["cache_recovery"]["binding"]
+        proc.UNITS += tuple("hepta-runtime-job-" + recovery[role]["H"]["job_id"] +
+                            ".service" for role in ("inventory", "repair"))
+        prior = json.loads(before_raw[str(PRIOR)])
+        need(prior["passed"] is True and prior["first_error"] is None and
+             prior["source_tree_before"] == prior["source_tree_after"], "fixed_original_disk_link_source")
+        link = json.loads(json.loads(before_raw[str(OLD_SOURCE / "ORIGINAL_BUILD_AUTH.json")])[
+            "inspection_stdout_utf8"])["links"][0]["metadata_before"]
+        meter = disk.WorkerDisk(link, prior["lineage"]["license_target_metadata"], FINAL)
+        result["source_freeze_sha256"], result["authority_pin"] = sys.argv[4], digest(auth_raw)
+        current = build_profile.snapshot(WORK)
+        result["compiler_snapshots"]["before"] = put("COMPILER_BEFORE.json", current)
+        need(current == expected_profile, "complete_current_compiler_profile_before")
+        inputs.cache_snapshot(cache_manifest, WORK)
+        need(len(inputs.CACHE_PASSES[-1]["files"]) == 2268 and
+             inputs.CACHE_PASSES[-1]["bytes"] == 343508292, "same_owned_cache_inventory")
+        for name in ("commands", "tmp"):
+            (OUTPUT / name).mkdir(mode=0o700)
+        mapping = json.loads(bio.raw_file(SOURCE / "SOURCE_TARGET_MAP.json", WORK, 65536))
+        bundle = json.loads(bio.raw_file(SOURCE / "SOURCE_CANDIDATES.json", WORK, 2 * 1024 ** 2))
+        original_plan = json.loads(bio.raw_file(SOURCE / "TEST_PLAN.json", WORK, 65536))
+        plan = json.loads(bio.raw_file(SOURCE / "EXECUTION_PLAN.json", WORK, 65536))
+        need(original_plan["crate_package"] == tests.PACKAGE and
+             original_plan["feature"] == tests.FEATURE and
+             original_plan["discovery"]["prefix"] == tests.PREFIX and
+             original_plan["discovery"]["required_count"] == 26 and
+             original_plan["discovery"]["required_exact_set"] == tests.NAMES and
+             original_plan["new_dependencies"] == [] and original_plan["cargo_lock_change"] is False,
+             "original_exact_26_Rust_tests_and_default_off_feature")
+        need(plan["schema"] == "hepta.native26.execution-plan.v1" and plan["stage"] == STAGE and
+             plan["paths"] == paths and plan["limits"] == limits() and
+             plan["parent_freeze"] == PARENT_FREEZE_PIN and plan["unit_parent_freeze"] == UNIT_FREEZE_PIN and
+             plan["expected_names"] == tests.NAMES and
+             plan["expected_cases"] == 26 and plan["expected_commands"] == 3 and
+             plan["tree_before"] == {"files": 10494, "bytes": 110737433} and
+             plan["tree_after"] == {"files": 10502, "bytes": 110811945},
+             "complete_fixed_native26_execution_plan")
+        result["default_artifacts_before"] = original_artifact_observation(default_artifacts, WORK)
+        proc.observe("before_warm", WORK)
+        meter.sample(meter.assets, WORK, strict=True)
+        result["headroom_admission"] = meter.admit_headroom(WORK)
+        result["phases"][phase], phase = "completed", "install"
+        result["phases"][phase] = "started"
+        current_tree = install.apply(TREE, OUTPUT, current_tree, mapping, bundle, WORK)
+        result["source_tree_manifest"] = put("SOURCE_TREE.json", current_tree)
+        result["phases"][phase], phase = "completed", "compile"
+        result["phases"][phase] = "started"
+        proc.observe("before_compile", WORK)
+        env = environment(expected_profile)
+        toolchain = Path(expected_profile["toolchain"])
+        argv = [str(toolchain / "bin/cargo"), "test", "--locked", "--offline",
+                "-p", tests.PACKAGE, "--lib", "--no-run", "--features", tests.FEATURE,
+                "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu", "-j", "1",
+                "--message-format=json"]
+        need(argv[1:] == plan["commands"][0]["argv"][1:] and
+             plan["commands"][0]["name"] == "compile_finite_recursive26_lib_test",
+             "exact_single_opt_in_Cargo_command")
+        result["Cargo_calls"] = 1
+        streams, _ = checks.command(argv, TREE / "codex-rs", env, OUTPUT / "commands",
+            "compile_finite_recursive26_lib_test", WORK, 1500, 16 * 1024 ** 2, meter)
+        result["artifact"] = tests.select_feature_lib_test(streams["stdout"], TREE, TARGET, WORK)
+        need(result["artifact"]["path"] not in {a["path"] for a in default_artifacts.values()},
+             "new_feature_artifact_distinct_from_three_default_artifacts")
+        result["phases"][phase], phase = "completed", "tests"
+        result["phases"][phase] = "started"
+        tests.run_stage(result["artifact"], TREE, TARGET, OUTPUT, env, WORK, FINAL, meter)
+        expected_names = ["compile_finite_recursive26_lib_test", "finite_recursive26_list", "finite_recursive26_run"]
+        need([c["name"] for c in checks.OBSERVED] == expected_names and
+             [c["name"] for c in plan["commands"]] == expected_names and
+             len(checks.OBSERVED) == 3, "only_three_fixed_original_owner_commands")
+        for command in checks.OBSERVED:
+            need(command["expected_exit"] == 0, "only_expected_success_commands")
+            closed_command(command)
+        result["phases"][phase], phase = "completed", None
+        result["passed"] = True
+    except BaseException as exc:
+        result["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        if phase is not None:
+            result["phases"][phase] = "incomplete"
+
+    def close_check(name, fn):
+        try:
+            fn()
+        except BaseException as exc:
+            error = {"phase": name, "type": type(exc).__name__, "message": str(exc)}
+            result["cleanup_errors"].append(error)
+            result["first_error"] = result["first_error"] or error
+            result["passed"] = False
+    if bio is not None:
+        if short_identity is not None and result["closed_CLI_short_tmp_before"].get("complete"):
+            def short_after():
+                closed_short_tmp(short_identity, result["closed_CLI_short_tmp_after"], FINAL)
+                need(result["closed_CLI_short_tmp_after"]["metadata_after"] ==
+                     result["closed_CLI_short_tmp_before"]["metadata_before"],
+                     "unused_CLI_short_directory_unchanged_during_Native26")
+            close_check("closed_CLI_short_directory_after", short_after)
+        if default_artifacts is not None and result["default_artifacts_before"]:
+            def defaults_after():
+                result["default_artifacts_after"] = original_artifact_observation(default_artifacts, FINAL)
+                need(result["default_artifacts_after"] == result["default_artifacts_before"],
+                     "three_original_default_artifacts_unchanged_after_feature_compile")
+            close_check("default_artifacts_after", defaults_after)
+        if result["artifact"] is not None and tests is not None:
+            def feature_after():
+                result["feature_artifact_after"] = tests._artifact(result["artifact"], TREE, TARGET, FINAL)
+            close_check("feature_artifact_after", feature_after)
+        if current_tree is not None:
+            def tree_after():
+                bio.tree_identities(TREE, current_tree, FINAL)
+                result["tree_after_complete"] = True
+            close_check("complete_installed_tree_after", tree_after)
+        if cache_manifest is not None and inputs.CACHE_PASSES:
+            close_check("owned_cache_after", lambda: inputs.cache_snapshot(cache_manifest, FINAL))
+        if expected_profile is not None:
+            def compiler_after():
+                current = build_profile.snapshot(FINAL)
+                result["compiler_snapshots"]["after"] = put("COMPILER_AFTER.json", current)
+                need(current == expected_profile, "complete_current_compiler_profile_after")
+            close_check("compiler_after", compiler_after)
+        for path, before in result["inputs_before"].items():
+            def input_after(path=path, before=before):
+                raw, metadata = pinned(Path(path), expected_inputs[path], FINAL)
+                result["inputs_after"][path] = {"pin": digest(raw), "metadata": metadata}
+                need(raw == before_raw[path] and result["inputs_after"][path] == before,
+                     "same_complete_static_input_after")
+            close_check("input:" + path, input_after)
+        for path, before in result["source_before"].items():
+            def source_after(path=path, before=before):
+                raw, metadata = pinned(Path(path), before["pin"], FINAL)
+                result["source_after"][path] = {"pin": digest(raw), "metadata": metadata}
+                need(result["source_after"][path] == before, "same_source_and_authority_after")
+            close_check("source:" + path, source_after)
+        if meter is not None:
+            close_check("complete_disk_after", lambda: meter.sample(meter.assets, FINAL, strict=True))
+        close_check("python_cleanup", lambda: need(not bio.CLEANUP, "no_python_cleanup_error"))
+    result["commands"] = [] if checks is None else checks.OBSERVED
+    result["owned_stdout_read_reservations"] = [] if checks is None else checks.RESERVATIONS
+    result["cache_snapshots"] = [] if inputs is None else inputs.CACHE_PASSES
+    result["install"] = None if install is None else install.STATE
+    result["original_overlay_replayed"] = False
+    result["feature"] = None if tests is None else tests.FEATURE
+    result["tests"] = None if tests is None else tests.STATE
+    result["process_observations"] = [] if proc is None else proc.OBSERVATIONS
+    result["disk"] = None if meter is None else meter.report()
+    result["passed_cases"] = (0 if tests is None else
+        sum(len(g["passed_names"]) for g in tests.STATE["groups"].values()))
+    result["passed"] = (result["passed"] and result["first_error"] is None and
+        result["passed_cases"] == result["expected_cases"] and result["tree_after_complete"] is True)
+    result["actual_owner_attempts"] = len(result["commands"])
+    result["actual_started_count"] = (None if any(c["receipt"] is None for c in result["commands"])
+        else sum(c["receipt"]["started"] is True for c in result["commands"]))
+    result["python_cleanup"] = [] if bio is None else list(bio.CLEANUP)
+    result["IO_before_result"] = None if bio is None else dict(bio.IO)
+    result["bootstrap_IO"] = dict(BOOT)
+    result["wall_ns_before_result"] = int((time.monotonic() - START) * 1000000000)
+    serialized = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+    snapshot = json.loads(serialized)
+    LAST_RESULT = snapshot
+    pin = put("RESULT.json", snapshot)
+    if bio is not None:
+        returned = bio.raw_file(OUTPUT / "RESULT.json", FINAL, 8 * 1024 ** 2)
+        need(returned == serialized and json.loads(returned) == snapshot and digest(returned) == pin,
+             "complete_result_bytes_and_JSON_snapshot")
+        rows, metadata_bytes, payload_bytes = {}, 0, 0
+        def walk_error(exc):
+            raise exc
+        for directory, dirs, files in os.walk(OUTPUT, followlinks=False, onerror=walk_error):
+            need(not any((Path(directory) / n).is_symlink() for n in dirs), "no_output_directory_link")
+            for name in sorted(files):
+                path = Path(directory) / name
+                item = bio.file_identity(path, FINAL, 512 * 1024 ** 2)
+                rows[path.relative_to(OUTPUT).as_posix()] = item
+                payload_bytes += item["bytes"]
+                metadata_bytes += item["bytes"] if name.endswith(".json") else 0
+                need(len(rows) <= 256 and payload_bytes <= 1024 ** 3 and
+                     metadata_bytes <= 8 * 1024 ** 2, "complete_output_inventory_bounds")
+        manifest = put("OUTPUT_MANIFEST.json", {"files": rows, "IO_before_manifest": dict(bio.IO),
+            "metadata_bytes_before_manifest": metadata_bytes,
+            "output_bytes_before_manifest": payload_bytes})
+        need(bio.file_identity(OUTPUT / "OUTPUT_MANIFEST.json", FINAL, 8 * 1024 ** 2) == manifest and
+             metadata_bytes + manifest["bytes"] <= 8 * 1024 ** 2 and
+             payload_bytes + manifest["bytes"] <= 1024 ** 3, "manifest_readback_and_total_limits")
+        if meter is not None:
+            meter.sample(meter.assets, FINAL, strict=True)
+    print(json.dumps({"passed": snapshot["passed"], "stage": STAGE,
+        "passed_cases": snapshot["passed_cases"], "result": pin,
+        "first_error": snapshot["first_error"]}, sort_keys=True), flush=True)
+    return 0 if snapshot["passed"] else 1
+
+if __name__ == "__main__":
+    try:
+        code = main()
+    except BaseException as exc:
+        late = {"type": type(exc).__name__, "message": str(exc)}
+        failure = {"passed": False, "output_root_preserved": OUTPUT_CREATED,
