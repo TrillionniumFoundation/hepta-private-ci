@@ -49,3 +49,62 @@
     },
     {
       "function": "read_fd",
+      "byte_equal": true
+    },
+    {
+      "function": "observed_metadata",
+      "byte_equal": true
+    },
+    {
+      "function": "hash_file",
+      "byte_equal": true
+    },
+    {
+      "function": "small_proc",
+      "byte_equal": true
+    },
+    {
+      "function": "capacity",
+      "byte_equal": true
+    },
+    {
+      "function": "duplicate_safe",
+      "byte_equal": true
+    },
+    {
+      "function": "decode",
+      "byte_equal": true
+    },
+    {
+      "function": "pinned_document",
+      "byte_equal": true
+    },
+    {
+      "function": "pin_ok",
+      "byte_equal": true
+    }
+  ],
+  "delta": {
+    "parent_blob": "f335a91ffdde0eeb4073246799363dde2838e712",
+    "hunks": 12,
+    "added": 218,
+    "removed": 45,
+    "scope": "Source text reconstruction only; not a Python or filesystem execution."
+  },
+  "failure_path_review": [
+    "Malformed/wrong embedded input rejects before OBSERVATION_STARTED; no deferred capacity/proc reads on failed request validation.",
+    "Original reused row drift raises Fatal before any fallback content read; completed historical bytes remain immutable in fixed stdin.",
+    "Original missing item can now be missing, regular, nonregular, overcap; only the fixed 31 paths can get a new content read.",
+    "Work error preserves first_error; final metadata/capacity errors are appended separately and cannot turn it into success.",
+    "All observed negative paths get a separate final negative check; new appearance is a failure.",
+    "Directory identity comparison intentionally excludes mutable child metadata; directory contents are not declared frozen.",
+    "Close errors, final deadline, changed metadata, incomplete work or short stdout prevent accepted H0.",
+    "Caller must accept original new H0/complete/durable/terminal/dualEOF, full stdout pin and complete final fields; stdout alone is insufficient."
+  ],
+  "unproved_boundaries": [
+    "No concurrent-writer exclusion or atomic snapshot.",
+    "Historical prefix parent-chain identities were not present in the old output.",
+    "No whole source/cache directory inventory or semantic runtime import.",
+    "Original13 and new compiler/numeric epoch remain unexecuted/pending."
+  ]
+}
