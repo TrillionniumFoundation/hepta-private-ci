@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.native35.cache-isolation-repair.materialization.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "materialized_by_author": false,
+  "root_only_host_writer": true,
+  "base_existing": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+  "directories": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1",
+      "mode": "0700",
+      "owner_uid": 1000,
+      "owner_gid": 1000,
+      "create_only": true,
+      "phase": "Root source preparation"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1",
+      "mode": "0700",
+      "owner_uid": 1000,
+      "owner_gid": 1000,
+      "create_only": true,
+      "phase": "Root source preparation"
+    }
+  ],
+  "source_files": [
+    {
+      "name": "isolate_cache.py",
+      "blob": "1e8fde0df0737a003d9853037909b93d713be9d9",
+      "bytes": 41727,
+      "sha256": "4069b65a160b0f1dcdacf3af9304208aac503b18e956e545ad1efb8509ababf0",
+      "lines": 766,
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1/isolate_cache.py",
+      "mode": "0600",
+      "creation": "exclusive; exact full readback; no parse/import/exec during materialization"
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "c4b393a2a04a5ebd0b9d926ed95e34d25055b1b3",
+      "bytes": 9681,
+      "sha256": "048cd46c59e66f11178a559b7bbff6ee4d39bd3ea30ecfc18ed59ec67e57df91",
+      "lines": 279,
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1/PLAN.json",
+      "mode": "0600",
+      "creation": "exclusive; exact full readback; no parse/import/exec during materialization"
+    },
+    {
+      "name": "REPAIR_SCOPE.json",
+      "blob": "5436ed38132711a7bd336a8626fd546d9b04e377",
+      "bytes": 5118,
+      "sha256": "d4de0574c74c1f72ca5d6b7d9ba8a9720242e800da1b805542289c9c81986ac5",
+      "lines": 178,
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1/REPAIR_SCOPE.json",
+      "mode": "0600",
+      "creation": "exclusive; exact full readback; no parse/import/exec during materialization"
+    },
+    {
+      "name": "ROOT_REVIEW.json",
+      "blob": "9ed888013cbeb0044e40db709c62345578429ae2",
+      "bytes": 1698,
+      "sha256": "e1f12052954db36bd8d7f3549d32625cb34d3d042484309df7a16ce773e8da1f",
+      "lines": 53,
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1/ROOT_REVIEW.json",
+      "mode": "0600",
+      "creation": "exclusive; exact full readback; no parse/import/exec during materialization"
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "blob": "37192ce1d6c16c6e2bec44c28dda505e6b041d15",
+      "bytes": 633,
+      "sha256": "dcf11d123bea9d02a8f72069c6f47cf920821db09c2ed586bf823e694f1a6fe9",
+      "lines": 21,
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1/SOURCE_FREEZE.json",
+      "mode": "0600",
+      "creation": "exclusive; exact full readback; no parse/import/exec during materialization"
+    }
+  ],
+  "source_file_count": 5,
+  "source_bytes": 58857,
+  "authority": {
+    "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/AUTH.json",
+    "template_blob": "7a102aa4c0671b09765af93ce661bdef5adaedab",
+    "template_approved": false,
+    "final_bytes": null,
+    "final_sha256": null,
+    "max_bytes": 16384,
+    "mode": "0600",
+    "creation": "Root fills only approved authority from actual known closure and exact source publication, then create-only/full-readback; template itself is not dispatchable"
+  },
+  "must_remain_absent_before_repair": [
+    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/run_v1",
+    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/temp_v1"
+  ],
+  "existing_readonly_inputs": [
+    {
+      "role": "python",
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    {
+      "role": "inventory",
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0262154-d253-2b439/stdout.log",
+      "bytes": 2346863,
+      "sha256": "1193568f2eabbc5c8e7b07b602981bce25d72d6e0ef6b9d9ede527f0f31a2b0b",
+      "job_id": "1a2b0262154-d253-2b439",
+      "request_digest": "239421e7c4f5e601d22400855313b4941c1c51cc7576f055a764e5249cd4c226",
+      "exit_code": 0
+    },
+    {
+      "role": "v16_result",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/validation_run_v1/RESULT.json",
+      "bytes": 4740814,
+      "sha256": "e8c7ec7dd7b4eaa25925ef20bb49185c666533bb4c809aaf38f6641b0bd24348"
+    },
+    {
+      "role": "cli6_v6_failure",
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/RESULT.json",
+      "bytes": 49350,
+      "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"
+    },
+    {
+      "role": "pairs",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/CACHE_LINK_PAIRS.json",
+      "bytes": 6302,
+      "sha256": "d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a"
+    },
+    {
+      "role": "worker_inputs",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_inputs.py",
+      "bytes": 74347,
+      "sha256": "f09b86c5bb9860e64a0da44023495d819b3b772957c2d1dedaefd8d5e9e62b61"
+    },

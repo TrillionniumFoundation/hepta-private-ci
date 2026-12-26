@@ -4,3 +4,211 @@
   "caps": {
     "h_seconds": 120,
     "work_seconds": 90,
+    "final_seconds": 110,
+    "rss_bytes": 268435456,
+    "cpu_percent": 100,
+    "chunk_bytes": 1048576,
+    "read_bytes": 671088640,
+    "write_requested_bytes": 134217728,
+    "read_calls": 1024,
+    "write_calls": 512,
+    "opens": 1024,
+    "closes": 1024,
+    "metadata_calls": 4096,
+    "namespace_mutations": 64,
+    "metadata_mutations": 8,
+    "fsync_calls": 256,
+    "journal_bytes": 2097152,
+    "result_bytes": 2097152,
+    "manifest_bytes": 65536,
+    "trace_bytes": 262144,
+    "trace_rows": 2048,
+    "terminal_bytes": 524288,
+    "terminal_write_calls": 1024,
+    "terminal_requested_bytes": 4194304,
+    "new_payload_bytes": 76248916,
+    "peak_extra_payload_bytes_by_name": 194244048,
+    "free_before_bytes": 93026132,
+    "work_read_bytes": 469762048,
+    "work_write_requested_bytes": 100663296,
+    "work_read_calls": 768,
+    "work_write_calls": 448,
+    "work_opens": 896,
+    "work_metadata_calls": 3584,
+    "work_namespace_mutations": 60,
+    "work_metadata_mutations": 8,
+    "work_fsync_calls": 224
+  },
+  "normal_assumptions": [
+    "All four admitted pairs still have extra links and otherwise pass the fresh epoch checks.",
+    "Regular pread/write calls return the full requested block; bounded short/failed calls remain charged if observed.",
+    "AUTH at most16384 B and SOURCE_FREEZE at most65536 B; all other source/input lengths are exact frozen pins.",
+    "JOURNAL and RESULT each at most2MiB, MANIFEST at most65536 B; actual result size is not prefilled."
+  ],
+  "normal": {
+    "copy_bytes": 76248916,
+    "max_pair_bytes": 41746216,
+    "payload_chunk_calls": [
+      29,
+      2,
+      40,
+      3
+    ],
+    "payload_pass_calls": 78,
+    "source_fixed_except_auth_freeze_bytes": 14762595,
+    "source_before_upper_bytes": 14844515,
+    "source_double_upper_bytes": 29689030,
+    "normal_full_payload_passes": 7,
+    "normal_payload_read_bytes": 533742412,
+    "normal_payload_read_calls": 546,
+    "normal_output_read_cap_bytes": 4259840,
+    "normal_input_and_output_EOF_probes": 29,
+    "normal_payload_EOF_probes": 28,
+    "normal_read_requested_upper": 567691339,
+    "normal_read_call_upper": 632,
+    "normal_opens_and_closes": 600,
+    "source_opens": 190,
+    "canonical_parent_opens": 312,
+    "normal_metadata_calls": 957,
+    "metadata_breakdown": [
+      [
+        "source_before_and_after",
+        104
+      ],
+      [
+        "three_output_readbacks",
+        12
+      ],
+      [
+        "private_dir_checks",
+        4
+      ],
+      [
+        "initial_absences",
+        2
+      ],
+      [
+        "prepare_four_pair_reads",
+        48
+      ],
+      [
+        "prepare_old_checks",
+        8
+      ],
+      [
+        "space_check",
+        1
+      ],
+      [
+        "cache_root_stat",
+        1
+      ],
+      [
+        "three_rounds_canonical_parents",
+        72
+      ],
+      [
+        "prepublish_checks",
+        64
+      ],
+      [
+        "copy_stage_checks",
+        112
+      ],
+      [
+        "publish_roles",
+        304
+      ],
+      [
+        "published_pair_checks",
+        16
+      ],
+      [
+        "postpublish_full_pin_checks",
+        32
+      ],
+      [
+        "backup_cleanup",
+        88
+      ],
+      [
+        "final_payloads",
+        60
+      ],
+      [
+        "final_stage_absence",
+        1
+      ],
+      [
+        "final_partial_observations",
+        28
+      ]
+    ],
+    "normal_namespace_mutations": 46,
+    "normal_new_metadata_mutations": 4,
+    "normal_journal_records": 100,
+    "normal_fsync_calls": 160,
+    "normal_copy_write_calls": 74,
+    "normal_file_write_calls_upper": 176,
+    "normal_file_write_requested_upper": 80508756,
+    "temporary_physical_payload_bytes": 76248916,
+    "peak_extra_payload_bytes_counted_by_names": 194244048,
+    "work_read_requested_upper": 396089128,
+    "normal_trace_rows": 386,
+    "normal_trace_reservation_upper": 220856,
+    "tracked_fds_nominal_peak_upper": 24
+  },
+  "read_passes": [
+    "fresh four old full hashes (C)",
+    "four copies read from held old read-only fds (C)",
+    "all staged new pairs full readback after both staging links (C)",
+    "all old full pins again before first cache target publication (C)",
+    "all installed new payloads full hash before removing any old backups (C)",
+    "final new payloads and canonical names (C)",
+    "final old inode payloads, after exactly two owned unlink operations per repaired pair (C)"
+  ],
+  "io_ledger": {
+    "file_reads": "Every pread request is reserved before call; returned bytes and short read requests are cumulative. Each full pass has an additional1-byte EOF request per file.",
+    "file_writes": "Every os.write attempt reserves remaining requested bytes and logs its actual return or error. A partial write may consume more requested budget than returned bytes.",
+    "metadata_mutations": "Four os.utime calls only on new fds; no chmod, chown, utime, write, or truncate on an old payload fd.",
+    "namespace": "46 normal operations include creation of run/journal/temp, four new files+four staging hard links,8 triples of retain/link/unlink,8 old-backup unlinks,empty temp rmdir,2 reports. Four new utime calls have a distinct cap.",
+    "fsync": "100 journal-record fsync +2 bootstrap directory fsync +50 mutation-directory fsync +4 new-payload fsync +4 final file/directory fsync =160.",
+    "trace": "Every write/fsync/namespace/new-utime attempted syscall has a reserved row before the call; complete trace is in terminal stdout, including report generation. RESULT contains its earlier prefix.",
+    "closes": "At most one close attempt per tracked successful open. Close attempts are counted even in timeout cleanup; errors remain fatal. No close retry.",
+    "stdio": "Terminal stdout has an independent512KiB body,1024 call and4MiB requested-byte cap; H captures actual final EOF length. File counters stop before stdout and do not falsely include it."
+  },
+  "work_and_closing": {
+    "work_normal_read_request_upper": 396089128,
+    "work_cap": 469762048,
+    "global_normal_read_request_upper": 567691339,
+    "global_cap": 671088640,
+    "source_and_final_read_reserve": 201326592,
+    "work_body_time_seconds": 90,
+    "closing_deadline_seconds": 110,
+    "outer_H_seconds": 120,
+    "deadlines": "checked before metered operations; not a kernel hard deadline for a blocked syscall; H supervises the process group",
+    "memory_semantics": "CAPS.rss_bytes=268435456 is the requested original H MemoryMax ceiling. This script does not measure RSS; no observed RSS or actual resource enforcement is claimed before H."
+  },
+  "space": {
+    "new_physical_payload_upper": 76248916,
+    "extra_payload_bytes_by_name_upper": 194244048,
+    "derivation": "2*C staged hardlink names + max(pair_bytes) transient link before staging unlink. Moving an existing name to its fixed backup does not add an old link.",
+    "physical_free_observation_lower": 93026132,
+    "formula": "sum(current repair-required sizes)+16MiB; observed before staging, not a filesystem reservation or exclusion of external allocations",
+    "source_and_output_roots": "all inside existing Native35 root; future CLI7 23-root accounting contains source/run/temp residues",
+    "failed_case": "No rollback or recursive deletion; staged/installed/backed-up names and partial file bytes remain under fixed accounted roots."
+  },
+  "reduced_work_branches": {
+    "already_valid": "link2 current pair is full-pin checked and skipped; no new copy or cache name mutation for that pair. The all-four normal upper bound still applies.",
+    "invalid_current_pair": "missing/notregular/wrongowner/mode/nonemptyxattrs/differentinode/badSHA/currentchange rejects; no additional repair name is selected."
+  },
+  "failure_limits": [
+    "A budget or deadline error is fatal and preserves its original operation prefix.",
+    "work vs global caps reserve finite final I/O. Severe failures may prevent files from completing; terminal stdout includes the complete recorded trace/state when within its cap.",
+    "If even the fixed terminal body cap is exceeded, exit1 emits explicit complete_prefix:false and cannot be accepted as complete repair evidence.",
+    "RESULT.passed may precede a later manifest/readback/close/stdout failure. Only full output + terminal + H closed receipt can establish accepted success."
+  ],
+  "source_revision": "2; five cleanup-before-first-error catches only; no normal IO shape change",
+  "source_byte_delta_from_reviewed_core": 369,
+  "normal_double_read_request_delta": 738
+}
