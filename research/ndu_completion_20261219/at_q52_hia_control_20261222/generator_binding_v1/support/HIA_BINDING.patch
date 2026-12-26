@@ -246,3 +246,44 @@
          need(report["passed"] is True and report["completed"] is True
               and report["qualification"] == plan["expected_qualification"]
 @@ -283,6 +318,7 @@
+                   == (1107, 1102, 5)
+              and report["network_returned"]["linear_mac"] == 13392288,
+              "exact_27_then_1080_positive_path_gate")
++        hia_checks_module.audit(native, report, native_checks)
+         identity_after_attempted = True
+         preparation_module.identity_pass(prepared, preparation, "after")
+         put("STUDY.json", json_bytes(report))
+@@ -312,6 +348,10 @@
+         final(lambda: epoch.snapshot("after"))
+     else:
+         record["current_epoch_after_scope"] = "no_complete_before_snapshot; cannot qualify"
++    if native is not None:
++        native_close_attempted = True
++        final(native.close)
++    record["hia_close_attempted"] = native_close_attempted
+     for name, path in input_paths.items():
+         final(lambda n=name, p=path: record["input_after"].__setitem__(n, pin(checked(
+             p, expected_inputs[n], cap=input_caps[n]))))
+@@ -341,13 +381,21 @@
+             "new_log_calls", "new_exp_calls_started", "new_exp_calls_returned",
+             "comparisons", "physical_controller_cost", "loading_and_residency_cost",
+             "decoder_cost", "full_physical_feasibility", "optimality_claim")}
++    if record["hia_native"] is not None:
++        final(lambda: put("HIA_NATIVE.json", json_bytes(record["hia_native"])))
++    if native_checks is not None:
++        final(lambda: put("HIA_CHECKS.json", json_bytes(native_checks)))
+     record["outputs"] = dict(WRITES["files"])
+     stage_complete = (report is not None and report["passed"] is True
+         and report["qualification"] == plan["expected_qualification"]
+         and reward_report is not None and reward_report["completed"] is True
+         and reward_report["first_error"] is None and prepared is not None
+         and record["history_admission"] is not None
+-        and set(record["outputs"]) == {"STUDY.json", "REWARD.json"})
++        and native is not None and native.obs["completed"] is True
++        and record["hia_image_mapped_before"] and native_close_attempted
++        and native_checks is not None and native_checks["qualification_complete"]
++        and native_checks["audit_completed"] and native_checks["first_error"] is None
++        and set(record["outputs"]) == {"STUDY.json", "REWARD.json", "HIA_NATIVE.json", "HIA_CHECKS.json"})
+     success = (record["first_error"] is None and not record["final_errors"]
+         and record["source_before"] == record["source_after"] == sources
+         and record["input_before"] == record["input_after"] == expected_inputs
