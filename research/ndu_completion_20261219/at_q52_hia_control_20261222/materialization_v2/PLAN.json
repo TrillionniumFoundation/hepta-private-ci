@@ -563,3 +563,49 @@
   },
   "actual": {
     "H": null,
+    "result": null,
+    "manifest": null
+  },
+  "future_science_execution": false,
+  "request": {
+    "relative": "at_hia_materialization_v2/H_REQUEST.json",
+    "blob_sha": "6e08d3bf6f2d9ac15d7f2b8c9293637f7d4f6955",
+    "bytes": 805361,
+    "sha256": "083573c322b3291bfc9da9e0b322e280bb560b23c7ff4985e03d136da617c2ee",
+    "lines": 17,
+    "full_readback": "full_equal"
+  },
+  "idempotency_key": "ndu-at-hia-binding-fixed-stdin-v2-282018167c22",
+  "successor_delta": {
+    "hunks": 3,
+    "added": 8,
+    "removed": 8,
+    "control_flow_changed": false,
+    "cap_changes": {},
+    "stdin_byte_growth": 2155,
+    "payload_byte_growth": 1615,
+    "normal_read_calls_growth": 1,
+    "normal_requested_bytes_growth": 7326,
+    "normal_returned_bytes_growth": 5385,
+    "old_source_output_AUTH_untouched": true,
+    "old_failed_science": {
+      "ref": "6ce20e7d0df2483f4fa47b5708a57f3e5d58d616",
+      "H": "1a2b020e2b5-d253-2b40b",
+      "RESULT": {
+        "bytes": 159142,
+        "sha256": "fddbb5aa7ce45e7e1fa9f5b268ea5fb81c615072e2422e6b8489521c53c46b71"
+      },
+      "retained": true
+    }
+  },
+  "namespace_static_gate": {
+    "old_nonpython_ABI_collision": [
+      "at_q52_control.py",
+      "at_q52_control.so"
+    ],
+    "new_nonpython_ELF": "libat_q52_control.so",
+    "python_module": "at_q52_control.py",
+    "no_collision": true,
+    "scientific_existing_actual_frozen_module_paths_unchanged": true
+  }
+}
