@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.at-hia-generator.v2-exact-patch-reconstruction.v1",
+  "candidate_executed": false,
+  "host_mutated": false,
+  "method": "Line LCS unified diff; exact context and exact line counts; forward and reverse reconstruction of full UTF8 text.",
+  "code_and_plan": [
+    {
+      "name": "at_hia_native.py",
+      "new_pin": {
+        "relative": "at_hia_binding_v2/source/at_hia_native.py",
+        "blob_sha": "7b34e3fad6e0c6964f05c5d80e49f2e2ea1a5a0c",
+        "bytes": 12190,
+        "sha256": "e00a3e07dc9b6e5959bfe50590d0335655a74c2b0d07587307be7dfa145bce13",
+        "lines": 253,
+        "full_readback": "full_equal"
+      },
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "name": "run_at_hia.py",
+      "new_pin": {
+        "relative": "at_hia_binding_v2/source/run_at_hia.py",
+        "blob_sha": "ce93c0f0c070f0679e514a78f8ff87d8211ab335",
+        "bytes": 27331,
+        "sha256": "82220bd199eb0f0d87c51fb48a12c66641a48b104020cbbf20ceabd5e8ff1bff",
+        "lines": 432,
+        "full_readback": "full_equal"
+      },
+      "hunks": 4,
+      "added": 5,
+      "deleted": 5,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "new_pin": {
+        "relative": "at_hia_binding_v2/source/EXECUTION_PLAN.json",
+        "blob_sha": "d05033a846b3c866aaba314e8a81f25edebc7366",
+        "bytes": 30008,
+        "sha256": "1766012e70779a16d7a092cf2e4ea2d7605fc79a345b0b086fef1af7912d06fe",
+        "lines": 787,
+        "full_readback": "full_equal"
+      },
+      "hunks": 3,
+      "added": 3,
+      "deleted": 3,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "metadata": [
+    {
+      "file": "SOURCE_FREEZE.json",
+      "hunks": 7,
+      "added": 12,
+      "deleted": 12,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "file": "SOURCE_MANIFEST.json",
+      "hunks": 6,
+      "added": 156,
+      "deleted": 128,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "file": "AUTH.template.json",
+      "hunks": 3,
+      "added": 8,
+      "deleted": 8,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "file": "REQUESTS.json",
+      "hunks": 3,
+      "added": 10,
+      "deleted": 9,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "file": "MATERIALIZATION_MAP.json",
+      "hunks": 40,
+      "added": 152,
+      "deleted": 95,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "file": "BUDGET.json",
+      "hunks": 4,
+      "added": 26,
+      "deleted": 12,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "ELF": "No binary transformation; identical retained base64/artifact, deployment basename changes only.",
+  "bootstrap_and_38_same_name_payloads_unchanged": true,
+  "patches_are_review_only": "Apply to an isolated byte-copy source package; v1 actual host files and evidence must not be modified."
+}
