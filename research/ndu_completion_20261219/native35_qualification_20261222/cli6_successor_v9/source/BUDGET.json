@@ -51,3 +51,355 @@
     "global_work_seconds": 540,
     "global_final_seconds": 580,
     "per_command_stdout_bytes": 1048576,
+    "per_command_stderr_bytes": 1048576,
+    "maximum_all_test_stream_bytes": 16777216,
+    "failed_prior_CLI_replayed": false,
+    "owner_source_replaced_with_qualified_subreaper": true,
+    "owner_qualification_rerun": false,
+    "assertion_count_is_not_closed_case_count": true
+  },
+  "source": {
+    "runtime_payloads": 12,
+    "runtime_payload_bytes": 280371,
+    "native_with_freeze_files": 13,
+    "native_with_freeze_bytes": 290236,
+    "bootstrap_reads": 25,
+    "external_static_files": 32,
+    "external_static_bytes_one_pass": 18977667,
+    "runtime15_bytes": 18965582,
+    "before_import6_bytes": 280598,
+    "bootstrap_normal_known_bytes_excluding_AUTH": 681360,
+    "bootstrap_max_with_AUTH_65536": 746896,
+    "bootstrap_reads_cap": 32,
+    "bootstrap_bytes_cap": 2097152,
+    "AUTH_bytes_cap": 65536,
+    "source_before_after_required": true,
+    "input_before_after_required": true,
+    "runtime_payload_byte_delta_vs_CLI8": 72523,
+    "freeze_byte_delta_vs_CLI8": 360,
+    "source_before_after_roles": 25,
+    "input_before_after_roles": 124,
+    "input_roles": {
+      "original_static": 32,
+      "unit29": 4,
+      "original_cache_recovery": 2,
+      "original_artifact_recovery": 11,
+      "qualified_owner_originals": 36,
+      "new_runtime_dependencies": 15,
+      "retained_CLI8_payloads_plus_manifest": 24
+    },
+    "source_only_actions": {
+      "H": 0,
+      "Cargo": 0,
+      "models": 0,
+      "tests": 0,
+      "host_writes": 0,
+      "ref_writes": 0
+    }
+  },
+  "original_complete_reads": {
+    "tree_files": 10494,
+    "tree_bytes": 110737433,
+    "tree_full_passes": 2,
+    "tree_normal_bytes": 221474866,
+    "cache_files": 2268,
+    "cache_bytes": 343508292,
+    "cache_passes": 2,
+    "old_four_artifact_backups_bytes_each_pass": 546527462,
+    "old_four_artifact_backups_passes": 2,
+    "unchanged_three_artifacts": "Original artifact selector identities from actual unit29; read fully before and after six cases.",
+    "unchanged_CLI_bytes": 286754152,
+    "CLI_full_passes": 2,
+    "cache_fixed_alias_names": 10,
+    "cache_alias_payload_bytes_per_complete_pair_pass": 77310790,
+    "cache_manifest_plus_alias_bytes_per_complete_pair_pass": 420819082,
+    "cache_manifest_plus_alias_bytes_two_passes": 841638164,
+    "cache_alias_scope": "Additional alias payloads are charged by the unchanged original cache reader. The 343508292 number describes the 2268 manifest primaries, not these aliases. No reader algorithm was replaced.",
+    "current_three_artifact_bytes_each_pass": 496730512,
+    "current_three_artifact_bytes_two_passes": 993461024,
+    "CLI_normal_bytes": 573508304
+  },
+  "extra_complete_reads_vs_CLI8": {
+    "owner_qualification": {
+      "files": 36,
+      "bytes_one_pass": 28931,
+      "bytes_two_passes": 57862,
+      "manifest_kind": "Root-collected metadata embedded in fixed OWNER_QUALIFICATION.json; no nonexistent native qualification manifest required"
+    },
+    "retained_CLI8": {
+      "files": 24,
+      "payloads": 23,
+      "manifest": 1,
+      "bytes_one_pass": 1799051,
+      "bytes_two_passes": 3598102
+    },
+    "runtime_dependencies": {
+      "files": 15,
+      "bytes_one_pass": 18965582,
+      "bytes_two_passes": 37931164,
+      "all_full_hash_and_exact_saved_version": true,
+      "acl_xattr_rechecks": 30
+    },
+    "before_import_sources": {
+      "files": 6,
+      "bytes_one_pass": 280598,
+      "extra_bootstrap_and_source_after_bytes": 561196,
+      "scope": "These six are also in the 15 runtime input files, so they are fully read four times across the two ledgers."
+    },
+    "added_input_payload_bytes_two_passes_including_extra_bootstrap": 42148324,
+    "proc_maps": {
+      "snapshots": 2,
+      "maximum_payload_bytes_each": 1048576,
+      "maximum_total_payload_bytes": 2097152,
+      "maximum_rows_each": 8192,
+      "maximum_read_block_calls_each": 17,
+      "maximum_read_block_calls_total": 34,
+      "scope": "Actual /proc/self/maps saved in RESULT. Only the three required library mappings and three module origins are used as the added runtime mapping gate; not whole-process attestation."
+    },
+    "source_runtime_payload_delta_two_passes": 145046,
+    "freeze_payload_delta_two_passes": 720,
+    "authority_size": "Template 6517 B; approved authority remains fully pinned at dispatch. Existing 65536 B bootstrap per-file bound remains.",
+    "reserved_and_failed_reads_charged": true,
+    "not_a_future_total_IO_or_wall_time_guarantee": true
+  },
+  "owner_subreaper_work": {
+    "qualified_source": {
+      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    },
+    "commands": 8,
+    "prctl_calls_per_command_cap": 8,
+    "prctl_calls_all_commands_cap": 64,
+    "waitpid_calls_per_phase_cap": 1024,
+    "phases_per_command_cap": 2,
+    "waitpid_calls_all_commands_cap": 16384,
+    "reaped_children_per_phase_cap": 128,
+    "reaped_children_all_commands_cap": 2048,
+    "natural_settle_seconds_each_upper": 5,
+    "natural_settle_charged_inside_original_deadline": true,
+    "cleanup_seconds_each_upper": 5,
+    "original_cleanup_window_preserved": true,
+    "negative_original_PGID_only": true,
+    "prior_flag_restored_required": true,
+    "same_group_moving_outside_observation_scope_not_claimed_reaped": true,
+    "no_new_owner_or_test_command": true
+  },
+  "short_tmp": {
+    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v4",
+    "create_only": true,
+    "mode": "0700",
+    "filesystem": "must equal counted RUN_ROOT",
+    "normal_observations": 14,
+    "maximum_observations": 20,
+    "maximum_entries_per_observation": 128,
+    "normal_directory_lstats": 58,
+    "normal_scandir_calls": 14,
+    "normal_directory_open_attempts": 2,
+    "normal_fsync_returns": 2,
+    "regular_content_bytes_created_by_runner": 0,
+    "child_temp_files": "Counted in the same active/aggregate disk caps; full strict admission/final scan. No runner rmtree/unlink.",
+    "active_socket_exception": {
+      "paths": "exact tempfile .tmp + six ASCII alphanumeric characters; fixed ctl/app key or cognitive-authority.sock",
+      "max_per_sample": 3,
+      "type": "Unix socket",
+      "uid": 1000,
+      "nlink": 1,
+      "size": 0,
+      "strict_scan_allows_socket": false,
+      "metadata_records_saved": true,
+      "metadata_or_external_writer_upper_bound_proved": false
+    }
+  },
+  "disk": {
+    "roots_before": 24,
+    "roots_after": 25,
+    "active_roots_before": 3,
+    "active_roots_after": 3,
+    "active_limit_L_bytes": 12884901888,
+    "aggregate_limit_bytes": 21474836480,
+    "minimum_free_reserve_bytes": 2147483648,
+    "admission": "Fresh full strict sample: 1 old-assets +21 retained (old empty short v1/v2/v3) +3 active (warm v6, original namespace, new empty short v4)=25. Original active A and F >= (12GiB-A)+2GiB rule remain unchanged; no exclusive free reservation.",
+    "cheap_free_interval_ns": 1000000000,
+    "full_scan_interval_ns": 10000000000,
+    "full_scan_attempt_cap": 600,
+    "free_sample_cap": 4096,
+    "hard_realtime_latency_guarantee": false,
+    "exclusive_free_reservation": false,
+    "retained_roots_before": 20,
+    "retained_roots_after": 21,
+    "old_assets_roots": 1,
+    "retained_old_short": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+      "original_identity": [
+        66306,
+        47633450,
+        16832,
+        1000,
+        1000
+      ],
+      "entries": 0,
+      "regular_bytes": 0,
+      "directories": 1,
+      "strict": true,
+      "metadata_epoch": "fresh first strict scan, then exact same within this run",
+      "per_full_scan_extra_directory": true
+    },
+    "retained_cli7_short": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
+      "original_identity": [
+        66306,
+        47710550,
+        16832,
+        1000,
+        1000
+      ],
+      "entries": 0,
+      "regular_bytes": 0,
+      "directories": 1,
+      "strict": true,
+      "metadata_epoch": "Fresh first strict scan then exact same within this run; original directory identity retained",
+      "per_full_scan_extra_directory": true
+    },
+    "retained_cli8_short": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v3",
+      "original_identity": [
+        66306,
+        47710218,
+        16832,
+        1000,
+        1000
+      ],
+      "entries": 0,
+      "regular_bytes": 0,
+      "directories": 1,
+      "strict": true,
+      "metadata_epoch": "Fresh first strict scan then exact same within this run",
+      "per_full_scan_extra_directory": true
+    }
+  },
+  "output": {
+    "normal_command_files": 40,
+    "compiler_snapshots": 2,
+    "result": 1,
+    "manifest": 1,
+    "normal_total_regular_files": 44,
+    "command_files_per_owner": [
+      "argv.json",
+      "stdin.bin",
+      "stdout.bin",
+      "stderr.bin",
+      "receipt.json"
+    ],
+    "cap_regular_files": 256,
+    "cap_payload_bytes": 1073741824,
+    "cap_json_metadata_bytes": 8388608,
+    "short_tmp_in_output_inventory": false,
+    "short_tmp_separately_counted_and_must_be_empty": true,
+    "additional_failure": "Original FINALIZATION_FAILED.json best-effort path retained under the same aggregate metadata/write caps. It does not overwrite RESULT or clear previous files.",
+    "new_proc_maps_embedded_in_RESULT_bytes_cap": 2097152,
+    "new_qualification_and_failure_evidence": "Pins, metadata and explicitly extracted facts, not repeated complete RESULT originals.",
+    "full_RESULT_under_unchanged_metadata_cap_required": true
+  },
+  "artifact_recovery": {
+    "actual": {
+      "H": {
+        "complete": true,
+        "durable": true,
+        "exit_code": 0,
+        "job_id": "1a2b07e5ced-d253-2be9b",
+        "request_digest": "fe16c53005657586f6e33c8aee7e02acf1dc56209274bfa4a043c782f44a61d7",
+        "stderr_eof": true,
+        "stdout_eof": true,
+        "terminal_confirmed": true
+      },
+      "authority": {
+        "bytes": 5368,
+        "sha256": "755b1e2ec9b56cd0be036a2f4bf0af6bef32093317dad685e8039b2896980f76"
+      },
+      "manifest": {
+        "bytes": 1264,
+        "sha256": "16d05ef4f574695ec459f6a3208c869d2eb8fefe6bdc8ee858d8b0fb58ec8d5b"
+      },
+      "publication_commit": "193700a277ec8c86d48af9619fd306695288af5c",
+      "result": {
+        "bytes": 1362656,
+        "sha256": "51564e01759d6475ea83e0c40980b005266971610e839dc3f63e05595598864c"
+      },
+      "root_review": {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_artifact_recovery_v1/ROOT_REVIEW.json",
+        "pin": {
+          "bytes": 6313,
+          "sha256": "5fc0a930355c9009ab96729c2b5ffbf5008884500ee2e53d29c7e16d0390529e"
+        }
+      },
+      "root_reviewed_success": true
+    },
+    "files": 11,
+    "scope": "Original recovery is already actual and separately published; CLI9 fully reads the same originals twice and runs no recovery or Cargo."
+  },
+  "owner_qualification": {
+    "actual": {
+      "result": {
+        "bytes": 6776,
+        "sha256": "546991e69f86eada0cacdccb4da703a49ac57c61b10af40ed655da2a5ac49e87"
+      },
+      "H": {
+        "job_id": "1a2b0bcf22a-d253-2c6de",
+        "request_digest": "108c616cce4da13c1658d32e054c654f4363fd886c44d18e217805241b0d8e38",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true
+      },
+      "publication_commit": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
+      "root_review_pin": {
+        "bytes": 12975,
+        "sha256": "ab9da5de4f0a9397459ba224c8fd964e4070b5692a6d5de92aba6d077e4f700a"
+      }
+    },
+    "case_count": 7,
+    "owner_successes": 4,
+    "designated_owner_failures": 3,
+    "qualified_reaped_same_group_children": 6,
+    "unrelated_child_exit17_preserved": true,
+    "scope": "Actual separate qualification, not six CLI tests."
+  },
+  "retained_CLI8": {
+    "publication_commit": "df848197c557fc08e152f73c3f1cce202d92eaf5",
+    "result": {
+      "bytes": 1546721,
+      "sha256": "0c851724923ffe8e8cc741d5a5b69d2ff4c2f2dbcf0ce39b95322d84a4809548"
+    },
+    "manifest": {
+      "bytes": 3316,
+      "sha256": "c23d6d9b8d20521f3464373d99182fd7d5cd5d7af9edae7a8a28ce9713abf842"
+    },
+    "H": {
+      "job_id": "1a2b0955cde-d253-2c1b8",
+      "request_digest": "5d9aceb5293aef3fe1fae0c690b483eed3cb1be8ba1bbceccaba3e8bb850d0f3",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "assertion_passed": 2,
+    "fully_closed_exact": 1,
+    "attempted_commands": 4,
+    "fully_closed_commands": 3,
+    "first_error": "closed_original_owner",
+    "failed_receipt_error": "child_group_not_empty",
+    "old_live_vs_zombie": "unknown",
+    "read_bytes_observed": 5234613554,
+    "read_calls_observed": 59205,
+    "scope": "Historical failed run. Its two Rust ok lines are not two complete closed qualifications or a future bound."
+  },
+  "accounting_scope": "8GiB/200000 reads and 1GiB writes are original Python byte_inputs/metadata bounds; they are not all child filesystem IO or physical MAC. File payload limits and disk/Owner limits remain separate.",
+  "finite_scope": "New read/stat/map/prctl/wait work is explicitly accounted under original caps. The 2GiB free sampling reserve does not bound external writers or metadata allocations. No exclusive filesystem or complete physical CPU/MAC attestation.",
+  "completion_guaranteed": false,
+  "actual_successor": null
+}
