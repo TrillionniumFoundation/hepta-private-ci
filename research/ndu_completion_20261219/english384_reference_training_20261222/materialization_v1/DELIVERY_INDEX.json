@@ -50,3 +50,147 @@
       "name": "TARGET_MAP.json",
       "blob_sha": "7f26f3d08d3d854f6fb677a74b7af5fe52d8a1c9",
       "bytes": 9193,
+      "sha256": "91d296dd5e37e2edefec64e5af03d7218e190af7c48a73f6df657ce8b32ed4d0"
+    }
+  ],
+  "manifest": {
+    "blob_sha": "0e414b3421b67ebad0293aa22cfe54a98cf89cdf",
+    "bytes": 2023,
+    "sha256": "5ff612405ccfd88fb9b17004af677753bdfd6fe12e1e6fefb802235c94e26909"
+  },
+  "core": {
+    "blob_sha": "a49453f785ca8738d37200779a500a957bbcbf29",
+    "bytes": 23454,
+    "sha256": "65972198979d7599bff7d1187d9577e1d1bd70371291126746b4bec9655e7d47"
+  },
+  "config_template": {
+    "blob_sha": "f3f06c50c25cd097366e2f0171b50621789c0976",
+    "bytes": 266341,
+    "sha256": "0e2000acd6732f223ada15ddab59ba68c2e079af491ab8a8ad59a2bf3b5e7070"
+  },
+  "request_template": {
+    "blob_sha": "fb3cad92c4fd19a1621bbcb06a0c7ec0600f4a50",
+    "bytes": 335468,
+    "sha256": "eac1f42691472f1b0a96bcaf2067d56b1329dd99ccce43ba5fd2dea3677f1374"
+  },
+  "contract": {
+    "blob_sha": "8fbe974d1ccb9f0c47506354c6ff6b5b8ddbf9f7",
+    "bytes": 5676,
+    "sha256": "a99da3fd3032f12169a32f90ad391a966b90ada458f2947c57ebd141bdbc9a86"
+  },
+  "budget": {
+    "blob_sha": "ceb0cb5d3610a1e096315305554d53281f343b62",
+    "bytes": 1980,
+    "sha256": "9087c6350f76e4b9903c7c1bce20e7de9e3a917605e465c606cb9580c28d38b8"
+  },
+  "target_map": {
+    "blob_sha": "7f26f3d08d3d854f6fb677a74b7af5fe52d8a1c9",
+    "bytes": 9193,
+    "sha256": "91d296dd5e37e2edefec64e5af03d7218e190af7c48a73f6df657ce8b32ed4d0"
+  },
+  "static": {
+    "blob_sha": "7df6e3e28ce0a4807986de0991a2f649e5778909",
+    "bytes": 5441,
+    "sha256": "f7b979862402d683810af21fa65b85cc9b00d93f316c9229889de3168b201ab4"
+  },
+  "documentation_erratum": {
+    "blob_sha": "a6ce880a4217eb0b46db492849a72e68aa9a7435",
+    "bytes": 2548,
+    "sha256": "7aa2b4b9c57c8fd1cd1ecf79f748d64dea958747995b68f79c0359527825c75d"
+  },
+  "parent_science": {
+    "index": "e194198bdc2ee3eba4b5535ced7fff6d5288404f",
+    "source_bundle": {
+      "blob_sha": "254ec9c4fdabbb5d7f345bebc2c3dec202119673",
+      "bytes": 241901,
+      "sha256": "19ab3bc2441b086b73f3c2973ea5765974494bbdcc9cf6713bac87cfbde062d6"
+    },
+    "source_freeze": {
+      "blob_sha": "7823059c5e730a01875e043ef9fe1500a1765c82",
+      "bytes": 3382,
+      "sha256": "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1"
+    },
+    "sources_unchanged": true
+  },
+  "exact_targets": {
+    "root": "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1",
+    "source_files": 23,
+    "source_bytes": 222792,
+    "authority": "transport_v1/AUTH.reference.json",
+    "receipt": "transport_v1/MATERIALIZATION_RECEIPT.json",
+    "source_mode": "0600",
+    "directory_mode": "0700",
+    "run_v1_must_remain_absent": true,
+    "old_tree_or_cache_writes": false
+  },
+  "Root_fills": {
+    "CONFIG_authority_only": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "request_stdin": "Serialize that actual CONFIG UTF8 and use exact resulting bytes; preserve original bundle_utf8 byte-for-byte.",
+    "source_publication": "Root's actual normal science publication40hex",
+    "authority_output_encoding": "Canonical sorted ASCII JSON plusLF; materializer returns exact full AUTH pin",
+    "future_science_request": "Use actual AUTH SHA only after this materializer H/receipt/fullreadback is accepted.",
+    "no_source_or_other_CONFIG_changes": true
+  },
+  "source_semantics": {
+    "duplicate_JSON_rejected": true,
+    "strict_recursive_AUTH_type_equality": true,
+    "whole_input_gates_before_write": true,
+    "Python_compile_only_count": 14,
+    "compile_byte_count": 147844,
+    "compile_before_all_payload_write": true,
+    "candidate_import_or_exec": false,
+    "source_and_AUTH_passes": 2,
+    "files_per_pass": 24,
+    "normal_explicit_open_bound": 85,
+    "normal_peak_owned_fds": 9,
+    "hard_owned_fds": 16,
+    "normal_fsync_bound": 57,
+    "all_explicit_close_errors_fail": true,
+    "receipt_plus_H_and_stdout_required": true,
+    "partial_prefix_retained": true,
+    "no_delete_rename_retry": true
+  },
+  "resources": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "stdin_cap": 1048576,
+    "CONFIG_template_bytes": 266341,
+    "read_requested_bytes_cap": 4194304,
+    "write_bytes_cap": 524288,
+    "max_source_AUTH_receipt_write_bytes": 353864
+  },
+  "independent_science_peer": {
+    "index": "6d13f4e35d8a423c0008f52b33ed7070304ddd06",
+    "scope": "Scientific core/package only, not this new materializer. D1 metadata clarified; no scientific source change."
+  },
+  "verification": {
+    "payload_count": 8,
+    "payload_bytes": 650101,
+    "all_full_readbacks": true,
+    "author_static_checks": 39,
+    "Python_compile_or_execution": false,
+    "H": false,
+    "host": false,
+    "model": false,
+    "fit": false,
+    "normal_ref": false,
+    "materializer_independent_peer": null
+  },
+  "actual": {
+    "source_publication": null,
+    "CONFIG_pin": null,
+    "authority_pin": null,
+    "request": null,
+    "H": null,
+    "receipt": null,
+    "Root_acceptance": null
+  }
+}
