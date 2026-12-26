@@ -1,0 +1,108 @@
+hia-asm.v1 hepta.hia.program.v8 cell_binary_trial_counts_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,work:mutbuf)
+  size:usize = buffer.len(input)
+  min_size:usize = const() {"value":3}
+  max_size:usize = const() {"value":540673}
+  low:bool = compare.ge(size,min_size)
+  high:bool = compare.le(size,max_size)
+  extent:bool = bool.and(low,high)
+  branch extent shape(input,output,size) invalid()
+block shape(si:readbuf,so:mutbuf,sn:usize)
+  zero:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  raw:u8 = buffer.load(si,zero)
+  actions:usize = int.cast(raw) {"mode":"wrap"}
+  max_actions:usize = const() {"value":16}
+  dim:usize = const() {"value":65}
+  stride:usize = const() {"value":130}
+  rows:usize = int.add.wrap(actions,dim)
+  bytes:usize = int.mul.wrap(rows,stride)
+  available:usize = buffer.len(so)
+  room:bool = compare.ge(available,bytes)
+  alow:bool = compare.ge(actions,one)
+  ahigh:bool = compare.le(actions,max_actions)
+  arange:bool = bool.and(alow,ahigh)
+  valid:bool = bool.and(room,arange)
+  branch valid scan(si,so,sn,one,zero,zero,rows,bytes) invalid()
+block scan(vi:readbuf,vo:mutbuf,vn:usize,at:usize,lower:usize,trials:usize,limit:usize,span:usize)
+  x:u8 = buffer.load(vi,at)
+  symbol:usize = int.cast(x) {"mode":"wrap"}
+  inc:usize = const() {"value":1}
+  end:usize = int.add.wrap(at,inc)
+  first_action:usize = const() {"value":65}
+  is_feature:bool = compare.lt(symbol,first_action)
+  ascending:bool = compare.ge(symbol,lower)
+  more:bool = compare.lt(end,vn)
+  good_feature:bool = bool.and(ascending,more)
+  next_lower:usize = int.add.wrap(symbol,inc)
+  bias_seen:bool = compare.eq(lower,first_action)
+  legal:bool = compare.lt(symbol,limit)
+  closed:bool = bool.and(bias_seen,legal)
+  maximum:usize = const() {"value":8192}
+  bounded:bool = compare.lt(trials,maximum)
+  good_action:bool = bool.and(closed,bounded)
+  branch is_feature feature(vi,vo,vn,end,next_lower,trials,limit,span,good_feature) label(vi,vo,vn,end,trials,limit,span,good_action,more)
+block feature(fi:readbuf,fo:mutbuf,fnn:usize,fp:usize,fl:usize,fc:usize,fa:usize,fs:usize,fok:bool)
+  branch fok scan(fi,fo,fnn,fp,fl,fc,fa,fs) invalid()
+block label(ai:readbuf,ao:mutbuf,an:usize,ap:usize,ac:usize,aa:usize,ab:usize,aok:bool,amore:bool)
+  branch aok advance(ai,ao,an,ap,ac,aa,ab,amore) invalid()
+block advance(ci:readbuf,co:mutbuf,cn:usize,cp:usize,cc:usize,ca:usize,cb:usize,cm:bool)
+  next:usize = const() {"value":1}
+  count:usize = int.add.wrap(cc,next)
+  reset:usize = const() {"value":0}
+  branch cm scan(ci,co,cn,cp,reset,count,ca,cb) clear(ci,co,cn,reset,cb)
+block clear(zi:readbuf,zo:mutbuf,zn:usize,zp:usize,zb:usize)
+  blank:u8 = const() {"value":0}
+  _ = buffer.store(zo,zp,blank)
+  step:usize = const() {"value":1}
+  znext:usize = int.add.wrap(zp,step)
+  again:bool = compare.lt(znext,zb)
+  branch again clear(zi,zo,zn,znext,zb) outer(zi,zo,zn,step,step)
+block outer(oi:readbuf,oo:mutbuf,on:usize,base:usize,index:usize)
+  row8:u8 = buffer.load(oi,index)
+  row:usize = int.cast(row8) {"mode":"wrap"}
+  width:usize = const() {"value":130}
+  offset:usize = int.mul.wrap(row,width)
+  stop:usize = const() {"value":65}
+  final:bool = compare.ge(row,stop)
+  jump inner(oi,oo,on,base,index,offset,base,final)
+block inner(ii:readbuf,io:mutbuf,inlen:usize,ib:usize,ix:usize,ir:usize,ip:usize,ilast:bool)
+  field:u8 = buffer.load(ii,ip)
+  col:usize = int.cast(field) {"mode":"wrap"}
+  twice:usize = int.add.wrap(col,col)
+  location:usize = int.add.wrap(ir,twice)
+  plus:usize = const() {"value":1}
+  high_at:usize = int.add.wrap(location,plus)
+  byte:u8 = buffer.load(io,location)
+  unit:u8 = const() {"value":1}
+  byte_next:u8 = int.add.wrap(byte,unit)
+  _ = buffer.store(io,location,byte_next)
+  null_byte:u8 = const() {"value":0}
+  wrapped:bool = compare.eq(byte_next,null_byte)
+  branch wrapped carry(ii,io,inlen,ib,ix,ir,ip,ilast,col,high_at) check(ii,io,inlen,ib,ix,ir,ip,ilast,col)
+block carry(hi:readbuf,ho:mutbuf,hn:usize,hb:usize,hx:usize,hr:usize,hp:usize,hl:bool,hc:usize,ha:usize)
+  old:u8 = buffer.load(ho,ha)
+  delta:u8 = const() {"value":1}
+  new:u8 = int.add.wrap(old,delta)
+  _ = buffer.store(ho,ha,new)
+  jump check(hi,ho,hn,hb,hx,hr,hp,hl,hc)
+block check(ki:readbuf,ko:mutbuf,kn:usize,kb:usize,kx:usize,kr:usize,kp:usize,kl:bool,kc:usize)
+  kstep:usize = const() {"value":1}
+  next_pos:usize = int.add.wrap(kp,kstep)
+  next_idx:usize = int.add.wrap(kx,kstep)
+  bias:usize = const() {"value":64}
+  complete:bool = compare.eq(kc,bias)
+  branch complete check_row(ki,ko,kn,kb,next_idx,kl) inner(ki,ko,kn,kb,kx,kr,next_pos,kl)
+block check_row(ri:readbuf,ro:mutbuf,rn:usize,rb:usize,rx:usize,rl:bool)
+  branch rl check_end(ri,ro,rn,rx) outer(ri,ro,rn,rb,rx)
+block check_end(ei:readbuf,eo:mutbuf,en:usize,ex:usize)
+  done:bool = compare.eq(ex,en)
+  branch done finished() outer(ei,eo,en,ex,ex)
+block finished()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid()
+  error:u32 = const() {"value":1}
+  ret(error)
+end
