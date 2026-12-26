@@ -263,7 +263,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
             Instant::now() + Duration::from_secs(30),
             Arc::new(AtomicBool::new(false)),
         )
-        .await?;
+        .await
+        .map_err(policy_error)?;
     let prepared_ns = started.elapsed().as_nanos();
     prepared.require_ready_for_physical_attempt(&input.attempt_id, &configuration)?;
     assert_eq!(prepared.tokenizer_digest(), identity.identity_digest());
@@ -286,7 +287,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
             Instant::now() + Duration::from_secs(30),
             Arc::new(AtomicBool::new(false)),
         )
-        .await?;
+        .await
+        .map_err(policy_error)?;
     assert!(Arc::ptr_eq(&prepared, &same));
     drop(same);
     if input.mode == "mutation" {
