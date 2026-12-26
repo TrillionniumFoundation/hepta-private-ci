@@ -1,0 +1,242 @@
+//! Use a real daemon lane and signed terminal history. Model output and task
+//! labels are controlled by this test host, not independent external benchmarks.
+use super::*;
+use codex_hepta_agentd::AgentdTerminalComparisonV1 as Item;
+use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
+
+fn assignment(count: usize) -> Vec<Item> {
+    (0..count)
+        .map(|i| Item {
+            task_digest: fixture::digest(&format!("holdout.{i}")),
+            candidate_run: fixture::id(&format!("panel-left-{i}.episode")),
+            parent_run: fixture::id(&format!("panel-right-{i}.episode")),
+        })
+        .collect()
+}
+
+#[test]
+fn plan_binds_every_pair_and_task_in_order() -> TestResult<()> {
+    let plan = assignment(3);
+    let expected = Panel::evaluation_profile(&plan)?;
+    for n in [0, 1, 2, 17] {
+        assert!(Panel::evaluation_profile(&assignment(n)).is_err());
+    }
+    Panel::evaluation_profile(&assignment(16))?;
+    let mut changed = plan.clone();
+    changed.swap(0, 2);
+    assert_ne!(Panel::evaluation_profile(&changed)?, expected);
+    changed = plan.clone();
+    changed[2].task_digest = fixture::digest("reassigned");
+    assert_ne!(Panel::evaluation_profile(&changed)?, expected);
+    changed[2].task_digest = changed[0].task_digest;
+    assert!(Panel::evaluation_profile(&changed).is_err());
+    changed[2].task_digest = Digest32::ZERO;
+    assert!(Panel::evaluation_profile(&changed).is_err());
+    changed = plan.clone();
+    changed[2].candidate_run = plan[0].parent_run.clone();
+    assert!(Panel::evaluation_profile(&changed).is_err());
+    changed[2].candidate_run = plan[2].parent_run.clone();
+    assert!(Panel::evaluation_profile(&changed).is_err());
+    Ok(())
+}
+
+async fn open(ports: &Fit, plan: Vec<Item>, bytes: &[u8]) -> TestResult<Panel> {
+    Ok(Panel::open_models(
+        &ports.handle,
+        ports.pending.as_ref().ok_or("frozen evaluation")?,
+        AgentdTerminalHeadV1 {
+            fitted: ports.fitted.as_ref().ok_or("fit")?,
+            profile: &ports.profile,
+            payload: bytes,
+        },
+        AgentdTerminalParentV1::Constant(fixture::id("abstain")),
+        plan,
+    )
+    .await?)
+}
+
+async fn exercise_panel(
+    labels: &[&'static str],
+    expected: LearningEvaluationDispositionV1,
+) -> TestResult<()> {
+    let plan = assignment(labels.len());
+    let mut request = test_request(Scenario::Stable);
+    request.evaluation_profile = Panel::evaluation_profile(&plan)?;
+    let turns = 3 + 2 * u8::try_from(labels.len())?;
+    let setup::Trained {
+        server,
+        mut host,
+        mut lane,
+        mut control,
+        binding,
+        mut ports,
+    } = setup::through_training(request, turns).await?;
+    let directory = ports.storage.path().to_path_buf();
+    let bytes = std::fs::read(directory.join("candidate"))?;
+    assert!(open(&ports, plan.clone(), &bytes[1..]).await.is_err());
+    let mut wrong = plan.clone();
+    wrong.swap(0, 1);
+    assert!(open(&ports, wrong, &bytes).await.is_err());
+    assert!(
+        ports
+            .begin_models(None, ["panel-left-0", "panel-right-0"], &bytes)
+            .await
+            .is_err()
+    );
+    let window = open(&ports, plan.clone(), &bytes).await?;
+    let (proposal, parent) = window.actions();
+    assert_eq!((proposal.as_str(), parent.as_str()), ("read", "abstain"));
+
+    let mut pairs = Vec::new();
+    for (i, key) in labels.iter().enumerate() {
+        let proposed = trial(
+            &mut host,
+            &mut control,
+            &server,
+            &format!("panel-left-{i}"),
+            "read",
+            key,
+        )
+        .await?;
+        let baseline = trial(
+            &mut host,
+            &mut control,
+            &server,
+            &format!("panel-right-{i}"),
+            "abstain",
+            key,
+        )
+        .await?;
+        pairs.push([proposed, baseline]);
+        if pairs.len() != plan.len() {
+            assert!(window.read_back(&pairs).await.is_err());
+        }
+    }
+    let mut changed = pairs.clone();
+    changed.swap(0, 1);
+    assert!(window.read_back(&changed).await.is_err());
+    changed = pairs.clone();
+    changed[1].swap(0, 1);
+    assert!(window.read_back(&changed).await.is_err());
+    changed[1] = pairs[0].clone();
+    assert!(window.read_back(&changed).await.is_err());
+    let mut trailing = pairs.clone();
+    trailing.push(pairs[0].clone());
+    assert!(window.read_back(&trailing).await.is_err());
+    changed = pairs.clone();
+    changed[0][0].intent.outcome.value = Some(FixedQ32::from_raw(19));
+    assert!(window.read_back(&changed).await.is_err());
+    let decision = window.read_back(&pairs).await?;
+    assert_eq!(decision.0, expected);
+    assert_eq!(window.read_back(&pairs).await?, decision);
+    assert_eq!(host.records().await?.len(), 4 + 4 * pairs.len());
+    ports.evaluation = Some(decision);
+    assert_eq!(
+        lane.drive(&mut ports).await,
+        Ok(Progress::Pending(Stage::NextUse))
+    );
+
+    let update = expected == LearningEvaluationDispositionV1::Qualified;
+    let selected = std::fs::read(directory.join("selection"))?;
+    let parent = binding.request.selected_bundle.digest()?;
+    let action = if selected == parent.as_array() {
+        "abstain"
+    } else {
+        let Obs::Training { candidate, .. } = &ports.fitted.as_ref().ok_or("fit")?.observation
+        else {
+            return Err("training observation".into());
+        };
+        assert_eq!(selected, candidate.digest()?.as_array());
+        let mut handoff = parent.as_array().to_vec();
+        handoff.extend_from_slice(&selected);
+        persist(&directory.join("cutover"), &handoff)?;
+        ports.read_candidate()?
+    };
+    assert_eq!(action, if update { "read" } else { "abstain" });
+    let c = trial(
+        &mut host,
+        &mut control,
+        &server,
+        "c-next-use",
+        action,
+        "read",
+    )
+    .await?;
+    let mut checkpoint = selected.clone();
+    checkpoint.extend_from_slice(c.append.event_digest.as_array());
+    persist(&directory.join("checkpoint"), &checkpoint)?;
+    ports.used = Some(c);
+    let Ok(Progress::Complete(done)) = lane.drive(&mut ports).await else {
+        return Err("missing durable use".into());
+    };
+    assert_eq!(done.receipts.len(), if update { 7 } else { 6 });
+    assert_eq!(ports.dispatched.len(), done.receipts.len());
+    assert_eq!(host.records().await?.len(), usize::from(turns) * 2);
+    assert!(window.read_back(&pairs).await.is_err());
+    drop(window);
+    host.shutdown().await;
+    drop(lane);
+    let recovered = tokio::time::timeout(Duration::from_secs(3), async {
+        loop {
+            match Owner::recover(
+                rw(&directory, "payload")?,
+                rw(&directory, "witness")?,
+                binding.clone(),
+            ) {
+                Ok(owner) => return Ok::<_, std::io::Error>(owner),
+                Err(Error::Unavailable) => tokio::time::sleep(Duration::from_millis(10)).await,
+                Err(error) => panic!("failed recovery {error:?}"),
+            }
+        }
+    })
+    .await??;
+    assert_eq!(recovered.snapshot(), Ok(done.as_ref()));
+    let chosen = recovered
+        .selected()
+        .expect("read")
+        .ok_or("selected")?
+        .clone();
+    assert_eq!(chosen.digest()?.as_array(), selected.as_slice());
+    drop(recovered);
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn unanimous_panel_qualifies_and_recovers_candidate() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise_panel(
+            &["read", "read", "read"],
+            LearningEvaluationDispositionV1::Qualified,
+        ))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn single_margin_keeps_parent_despite_winning_the_first_pair() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise_panel(
+            &["read", "read", "abstain"],
+            LearningEvaluationDispositionV1::NoUpdate,
+        ))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn losing_panel_retains_parent_after_initial_win() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise_panel(
+            &["read", "abstain", "abstain"],
+            LearningEvaluationDispositionV1::NoUpdate,
+        ))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn tied_panel_retains_parent_after_initial_wins() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise_panel(
+            &["read", "read", "abstain", "abstain"],
+            LearningEvaluationDispositionV1::NoUpdate,
+        ))
+        .await
+}

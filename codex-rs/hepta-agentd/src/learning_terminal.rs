@@ -35,7 +35,9 @@ pub use heads::AgentdTerminalParentV1;
 mod pair;
 #[path = "learning_price.rs"]
 mod price;
+pub use pair::AgentdTerminalComparisonV1;
 pub use pair::AgentdTerminalPairV1;
+pub use pair::AgentdTerminalPanelV1;
 pub use pair::AgentdTerminalProbeV1;
 
 /// An immutable, owner-returned snapshot. The caller supplies the signed

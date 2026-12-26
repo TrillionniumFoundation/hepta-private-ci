@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 exact_panel
+exports(panel_accept)
+fn panel_accept(count:u64,w:u64,l:u64,t:u64,r:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,w:u64,l:u64,t:u64,r:u64)
+  min:u64 = const() {"value":3}
+  max:u64 = const() {"value":16}
+  a:bool = compare.le(min,count)
+  b:bool = compare.le(count,max)
+  c:bool = compare.le(w,count)
+  d:bool = compare.le(l,count)
+  e:bool = compare.le(t,count)
+  f:bool = compare.le(r,count)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  bound:bool = bool.and(ab,cd)
+  ok:bool = bool.and(bound,ef)
+  branch ok complete(count,w,l,t,r) invalid()
+block complete(n:u64,win:u64,loss:u64,tie:u64,changes:u64)
+  subtotal:u64 = int.add.checked(win,loss)
+  total:u64 = int.add.checked(subtotal,tie)
+  matches:bool = compare.eq(total,n)
+  branch matches decide(win,loss,changes) invalid()
+block decide(left:u64,right:u64,charge:u64)
+  two:u64 = int.add.checked(charge,charge)
+  floor:u64 = int.add.checked(right,two)
+  better:bool = compare.gt(left,floor)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  result:u64 = select(better,one,zero)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end

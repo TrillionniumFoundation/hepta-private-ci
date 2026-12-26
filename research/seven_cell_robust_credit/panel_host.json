@@ -1,0 +1,56 @@
+{
+  "checked_files": {
+    "src/learning_heads.rs": "c812aed7a100e4830bddc958a75f40b9c23581bbbd1f0d0e596e8d8ac2c0e4b1",
+    "src/learning_pair.rs": "894f6ee2738fb7fbd3f7fbcac2d959f7dc9da5cf8800400823ae59a5aa6130cf",
+    "src/learning_panel.rs": "911389ff07d6c2722464c41df5f5d8dc0ce429be4e59c861f6d4ae6e057c1452",
+    "src/learning_terminal.rs": "b9eba469d1fc6c5b0d605347c18722652000d1cd026aaf7288e5f306d59fdac9",
+    "src/lib.rs": "7bd0d8e04f67f623f0a5f018d4f0b8ac688e98378eb548d04b4ddebc651a74e3",
+    "tests/support/learning_fit.rs": "1af36eb25fbbb1cd446526588d5193631b4f254627c16e19d8c0543b4d9dd1cf",
+    "tests/support/learning_fit_setup.rs": "3d3782b189cb78ad681da34f42ab7d9856399ab68c22ad2bd2bd4a5e7525e9a9",
+    "tests/support/learning_panel.rs": "7525aee5a859fc4b958bfb77ec6954fa64f10f3c43651b693fe161169eaaa234"
+  },
+  "margin_file": "dce905cc3f00035aae48e1db6d5a03b7846fc40e74b43c0c3826567c24b21a7a",
+  "paths": {
+    "losing_panel_retains_parent_after_initial_win": {
+      "decision": "NoUpdate",
+      "losses": 2,
+      "margin": -1,
+      "n": 3,
+      "wins": 1
+    },
+    "single_margin_keeps_parent_despite_winning_the_first_pair": {
+      "decision": "NoUpdate",
+      "losses": 1,
+      "margin": 1,
+      "n": 3,
+      "wins": 2
+    },
+    "tied_panel_retains_parent_after_initial_wins": {
+      "decision": "NoUpdate",
+      "losses": 2,
+      "margin": 0,
+      "n": 4,
+      "wins": 2
+    },
+    "unanimous_panel_qualifies_and_recovers_candidate": {
+      "decision": "Qualified",
+      "losses": 0,
+      "margin": 3,
+      "n": 3,
+      "wins": 3
+    }
+  },
+  "plan": "plan_binds_every_pair_and_task_in_order",
+  "tests": [
+    {
+      "names": "c863b0967ce7aa586b19122b0f53637a074001d5fc8422c39ed1ca818367f0ff",
+      "passed": 5,
+      "skipped": 16
+    },
+    {
+      "names": "078f127fb8c4361c3a7df588054987327f102515898b19d9d608d4b39bdc5f77",
+      "passed": 406,
+      "skipped": 12
+    }
+  ]
+}

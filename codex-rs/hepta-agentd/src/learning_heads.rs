@@ -112,17 +112,46 @@ impl AgentdTerminalPairV1 {
         incumbent: AgentdTerminalParentV1<'_>,
         runs: [StableId; 2],
     ) -> Result<Self, Error> {
+        let profile_id = frozen.request.evaluation_profile;
+        if profile_id != Self::model_evaluation_profile()
+            && profile_id != Self::priced_model_profile()
+        {
+            return Err(INVALID);
+        }
+        let profile = proposal.profile;
+        let (decision, baseline) = Self::pinned_actions(frozen, &proposal, incumbent)?;
+        let [first, second] = runs;
+        Self::bind(
+            terminal,
+            frozen,
+            profile,
+            AgentdTerminalProbeV1 {
+                run: first,
+                action: decision,
+            },
+            AgentdTerminalProbeV1 {
+                run: second,
+                action: baseline,
+            },
+            profile_id,
+        )
+        .await
+    }
+
+    /// Use the same fit, payload and parent checks for single and panel evaluation.
+    /// The caller separately binds the frozen request to its evaluation profile.
+    pub(super) fn pinned_actions(
+        frozen: &Snapshot,
+        proposal: &AgentdTerminalHeadV1<'_>,
+        incumbent: AgentdTerminalParentV1<'_>,
+    ) -> Result<(StableId, StableId), Error> {
         require_stage(frozen, Stage::Evaluation)?;
         let profile = proposal.profile;
         let expected = &frozen.receipts.last().ok_or(INVALID)?.observation;
         let Observation::Training { candidate, .. } = expected else {
             return Err(INVALID);
         };
-        let profile_id = frozen.request.evaluation_profile;
-        if &proposal.fitted.observation != expected
-            || (profile_id != Self::model_evaluation_profile()
-                && profile_id != Self::priced_model_profile())
-        {
+        if &proposal.fitted.observation != expected {
             return Err(INVALID);
         }
         let decision = proposal.action(candidate)?;
@@ -150,21 +179,6 @@ impl AgentdTerminalPairV1 {
                 input.action(parent)?
             }
         };
-        let [first, second] = runs;
-        Self::bind(
-            terminal,
-            frozen,
-            profile,
-            AgentdTerminalProbeV1 {
-                run: first,
-                action: decision,
-            },
-            AgentdTerminalProbeV1 {
-                run: second,
-                action: baseline,
-            },
-            profile_id,
-        )
-        .await
+        Ok((decision, baseline))
     }
 }

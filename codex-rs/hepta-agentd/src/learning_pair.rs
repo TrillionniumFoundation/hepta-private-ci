@@ -24,6 +24,11 @@ use crate::NativeTerminalBoundaryV1;
 use crate::NativeTerminalCaptureAcknowledgementV1 as Capture;
 use crate::NativeTerminalPhysicalStatusV1;
 
+#[path = "learning_panel.rs"]
+mod panel;
+pub use panel::AgentdTerminalComparisonV1;
+pub use panel::AgentdTerminalPanelV1;
+
 /// Predeclared run and action. The host is responsible for running the
 /// designated model and assigning the same held-out task to the two runs.
 pub struct AgentdTerminalProbeV1 {
