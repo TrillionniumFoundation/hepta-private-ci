@@ -100,3 +100,52 @@ joint target 从同一个 pair 的联合正确性构造；不能用两个边际 
 ## 7. 当前数据能与不能识别什么
 
 可识别：固定 body 的4/6/8特征；固定新 head 图的离线类别；真实 pair 联合 M 三原子计数；两输出错误；固定 policy 在这些保存行上的同μ门。现有数据中两输出关联必须保留。
+
+不能仅由数据识别：未保存输入或新噪声下的条件 law、全域风险上界、真实 completion时延/能量/硬件价、改变body后的轨迹、与随机时长NDU driver的完整段算子。由保存的 post-Emit state 也不能识别一个已实际执行的新 live controller。
+
+joint scalar 的信息缺口是严格的：correctness(1,0)与(0,1)具有同 reward=1/2 和同 moment=exp(−5/2)，但 L/R 风险相反。因此至少需要两风险目标，或等价的完整 joint correctness 分布；joint scalar 不可逆地丢失了这些约束信息。
+
+旧恒定完整策略混合的否定结论只对与输入无关的同一w成立。条件policy的端点值是Σ_i μ_iΣ_a w_a(S_i)M_{ia}，一般不能把w_a移出输入求和；更换冻结decoder又改变了各M_{ia}和错误列。因此旧constant-mixture dual或当前16规则校准拒绝不能推出所有条件policy不可能改善，也不授权在已见test后扩搜本轮规则。新readout/risk是预先固定的独立epoch，仍须自己的真实cal/test门，任何失败保留。
+
+
+### 三个真实条件目标足以确定二输出错误的联合表，但回归分数未必是概率
+
+令t=exp(−5/2)∈(0,1)。在任一固定可见状态S及完整动作law下，记q_L=E[e_L|S]、q_R=E[e_R|S]、b=E[e_Le_R|S]。逐个枚举四种(e_L,e_R)可得恒等式
+    M=t²+t(1−t)(q_L+q_R)+(1−t)² b。
+因此若这三个数是**同一条件law的真实值**，则
+    b=[M−t²−t(1−t)(q_L+q_R)]/(1−t)²，
+并由b、q_L−b、q_R−b、1−q_L−q_R+b恢复四格表。其可行性恰为0≤q_L,q_R≤1以及
+    max(0,q_L+q_R−1)≤b≤min(q_L,q_R)。
+这些条件充分，因为四项此时非负且和为1；必要性来自事件交/并界。这也证明joint M单独不可恢复两项risk，而加入两真实risk在二输出二元正确性问题中已包含完整四格信息。
+
+该恒等式中的t和t²是真实exp；若讨论训练用F64原子c1/c2，应分别保留两word，使用c2+(c1−c2)(q_L+q_R)+(1−2c1+c2)b，不能假设两word恰满足c2=c1²。
+
+当前ridge的三个预测分数并不自动满足这套一致性。分别clip到三个区间仍不足：q_L=q_R=0强制真实M=t²，任取另一个clip合法M都会与联合law矛盾。当前代码没有声称这些分数是概率或置信界，其功能只是固定proposal；本补充不添加coherence筛选、不改变已冻结选择规则。原始真实类别产生的targets与最终同μ gate不依赖预测分数恰好满足上述表条件。未来若把三个预测接成递归转移law，必须补这一一致性及误差范围，不能直接把point estimates当作真实联合转移。
+
+## 8. 费用与失败合同
+
+当前新decoder没有沿原F32图：每个额外F64 head需24次原feature F32除法/48次提升、48次标准化减法和除法、480次F64 multiply＋480次F64 add、9次类比较。原paid Emit的480 F32 FMA和24div全部保留，不能拿新图替代或抵扣。每pair另有192维标准化、9×192 F64乘加与固定控制比较；读头/加载/复制/选择价格和频率仍未知。旧15维上限不是这些工作的免费额度。
+
+联合三菜单仍是12个point+2个head的目标路径，仅在每步原shared budget、Emit reserve、failure prefix及同状态约束均通过时有这个模型操作结论。任何非有限新 logits、余额不足、头pin变化或不合法stop都失败；保留已支出账，不能只对成功路径条件化再宣称无条件质量。
+
+训练/离线评价是新的工作：三个49×49多输出ridge、一个193×193九输出ridge、规定次数的新 head 数值评价和保存词比较都须计账。可以复用已验证 body states 避免重跑 body，不能把新 head 计算计为0。
+
+机器合同将 native post-readout/parity、actual trained artifacts、完整物理价格与泛化结果保持null。它们是后续明确的接线项，不是本次方法证明产生的值。
+
+## 9. 同源离线评价何时对应未来live后处理
+
+**命题5（限定同源复用）。** 设一条真实候选live执行按原预算从Ready(4,4)选择固定三菜单之一，直到两次原paid Emit成功；其两个终态sum/last的全部F32 words、stop、输入、body参数均等于保存行。再设新HEADS完整字节、F32 feature转换、F64标准化/逐项乘加/平局规则与本包完全相同，且所有额外资源均预留并实际计入。则保存consumer计算的新两输出类别及由真实标签确定的质量atom，等于该live后处理结果。
+
+**证明。** 相同state words经相同feature图产生同48值。每stop的mean/scale/weights/intercept都由相同HEADS字节确定；逐个浮点操作归纳得到同scores words，进而同argmax。两个类别和固定标签确定同correctness atom及左右错误。比较只针对新输出的确定映射，不把其执行时间或费用由离线数值推定。若任何中途或paid输出失败，前述成功终态假设不成立，必须保留失败支付而非改成只对成功样本归一化。证毕。
+
+本命题不是已经完成的native parity。现有源码只有保存数据后处理，native同源执行/额外资源接线仍null。即使新F64成本恰对两candidate相同，输入依赖的公共成本也不能无证明从根entropic aggregation中删除；本次外部reward严格限质量r，物理price未知，不宣称完整成本NDU提高。
+
+## 10. 具体源码绑定、有限检查与工作量
+
+CORE 17510ca6…的HEADS格式为8-byte magic＋model/data/PREREG三项32-byte摘要＋3×586个F64，共14168 B；每头586=48mean＋48scale＋10×49参数。RISK为8-byte magic＋model/data/HEADS/PREREG四项摘要＋2121个F64，共17104 B；2121=192mean＋192scale＋9×193。旧7776-byte critic格式不复用。
+
+saved consumer 976f06e… L193–217只用states[:512]与labels[:512]拟合头，先真实write/fsync/readback HEADS，再用states[512:1024]和common[256:512]拟合risk；之后永久不改头。L218–255完成cal和六件冻结输出；拒绝时0 test shard reads。L256以后才读取已暴露test，且仅评唯一冻结proposal。Teacher物理文件是80-digit一片，teacher_06跨A/B、teacher_12跨B/cal；可以完整读文件验证SHA，但必须在任何统计前按给定索引过滤。物理读取边界不等于训练角色许可，也不构成独立抽样保证。
+
+作者已有12固定例，覆盖feature舍入/非法词、stop选择、非零F64算术、wire绑定、9target联合与逐输出、风险筛选、clip/tie、常量feature ridge、HEADS错配、test前冻结与joint单独改善不能越过右错误门。该12例/15预期拒绝/1个两行资格ridge均source-only；本补充不执行也不再复制另一套资格。CHECK_PLAN列明它们与各命题的对应。
+
+全成功分支的有限新增算术上界：decoder fitting提取1536个feature；B/cal/test共3840次新head预测，合计5376 feature、129024原F32除法、258048提升；head1,843,200乘和同数add、34560类比较。风险cal128＋test256共384次预测，663552乘及同数add、73728提升/标准化各项、最多6912 clip比较/2304risk比较/768moment比较。三个49维head solve和一个193维9目标solve的normal-equation逻辑dot项为14420992，残差逻辑dot项407271；这些不是实测BLAS指令。原teacher/test验证和旧critic回放、interval gate、序列化/IO另记。所有计数只是冻结有限工作界，不是运行结果或物理时间保证。

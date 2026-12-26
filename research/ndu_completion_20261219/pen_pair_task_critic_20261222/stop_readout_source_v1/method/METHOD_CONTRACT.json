@@ -1,0 +1,431 @@
+{
+  "schema": "hepta.pen.stop-readout-risk.method-contract.v1",
+  "status": "source-only mathematical and implementation contract; not dispatch authority, native binding, or trained artifact",
+  "scientific_epoch": "independent stop-conditioned readout plus risk-critic proposal",
+  "unchanged": {
+    "body_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "old_actor_alpha": [
+      1,
+      8
+    ],
+    "current_backoff_rules": 16,
+    "old_scientific_exit": 1,
+    "old_quality_passed": false,
+    "current_frozen_packages_mutated": false
+  },
+  "external_utility": {
+    "reward": "(correct_left + correct_right) / 2",
+    "reward_atoms": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "eta": 5,
+    "objective": "minimize same-mu joint terminal moment",
+    "separate_hard_metrics": [
+      "left_error",
+      "right_error"
+    ],
+    "physical_price": null,
+    "recursive_NDU_objective_equivalence": false
+  },
+  "source_parents": [
+    {
+      "name": "hcsn_pen_point.rs",
+      "blob_sha": "b421c3b84f95dacabecfe573ca8bff83eb82b56d",
+      "bytes": 12984,
+      "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b",
+      "lines": 318
+    },
+    {
+      "name": "pen_pair_verify.py",
+      "blob_sha": "5150e3dbbdd4f4aac245beb70a10b3a86d83aa98",
+      "bytes": 7123,
+      "sha256": "8494f5faad4d4d9f37526ccbc4368d877ac67b311866ac5967e7d269591e31ca",
+      "lines": 129
+    },
+    {
+      "name": "pen_pair_critic.py",
+      "blob_sha": "6c241e3130bb28a6cd6ced4d7a377ed2a72f62ad",
+      "bytes": 9561,
+      "sha256": "8cbf8428709121cb9d7758079b1f7c04ec4577b225c2d426311d61aed8eba69f",
+      "lines": 193
+    }
+  ],
+  "saved_inputs": {
+    "input_spec_blob": "93a5be7d394bfa6abd74b0ff06898626389bf563",
+    "input_spec_sha256": "c5cb8a89224e931642c264d5ab1dbbd6379a93f1c1aee29acede16aac51383b0",
+    "reconciliation_publication": "09b8d148ba24ffdeb92530a4bbefe520a3a14cf7",
+    "data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "whole_read_is_not_role_permission": true,
+    "author_current_prereg_reconciliation_commit": "366a017cde6eef0e14e9d3dd466332042042a7e8",
+    "scope_note": "This supplement reads source and pins, not a fresh archive transport; actual record admission stays in existing SavedInputs/Teacher/Test/reconciliation."
+  },
+  "split": {
+    "decoder_fit": {
+      "old_pair_range_half_open": [
+        0,
+        256
+      ],
+      "teacher_digit_range_half_open": [
+        0,
+        512
+      ],
+      "pairs": 256,
+      "digits": 512
+    },
+    "critic_fit": {
+      "old_pair_range_half_open": [
+        256,
+        512
+      ],
+      "teacher_digit_range_half_open": [
+        512,
+        1024
+      ],
+      "pairs": 256,
+      "digits": 512
+    },
+    "calibration": {
+      "teacher_digit_range_half_open": [
+        1024,
+        1280
+      ],
+      "pairs": 128,
+      "role": "control and acceptance only; no fitting"
+    },
+    "exposed_test": {
+      "pairs": 256,
+      "role": "one frozen candidate diagnostic only; already exposed"
+    },
+    "grouped_by": "original consecutive pair order; no label-based regrouping",
+    "encoder_original_train_exposure_preserved": true,
+    "relevant_mixed_shards": [
+      {
+        "name": "teacher_06",
+        "digit_range_half_open": [
+          480,
+          560
+        ],
+        "crosses": "decoder_fit / critic_fit"
+      },
+      {
+        "name": "teacher_12",
+        "digit_range_half_open": [
+          960,
+          1040
+        ],
+        "crosses": "critic_fit / calibration"
+      }
+    ],
+    "physical_shard_read_may_include_other_roles": true,
+    "fit_role_gate": "filter exact pair/digit indices before any target, mean, scale, Gram, solver or candidate selection"
+  },
+  "decoder": {
+    "stops": [
+      4,
+      6,
+      8
+    ],
+    "feature_dim": 48,
+    "feature_order": [
+      "original F32 sum[0:24] / original F32 constant 8",
+      "original F32 last[0:24]"
+    ],
+    "teacher_post_Emit_feature_use": "read-only observation; never creates or restores a live Ready session",
+    "solve": {
+      "dtype": "F64",
+      "design": [
+        512,
+        49
+      ],
+      "target": [
+        512,
+        10
+      ],
+      "solves": 3,
+      "lambda": [
+        1,
+        1
+      ],
+      "penalize_slopes": true,
+      "penalize_intercept": false,
+      "method": "same fixed ridge objective; actual solver profile must be pinned",
+      "normalization": "For each stop, only A's512 digits: F64 mean and population std floored1e-6, fixed before ridge."
+    },
+    "required_before_critic_targets": [
+      "all three HEADS bytes including normalization frozen",
+      "fixed F32 feature construction and F64 inference order",
+      "serialized dtype/layout and class tie-break fixed",
+      "write/fsync/fullreadback returned successfully"
+    ],
+    "forbidden": "fit critic with one decoder then refit/replace it using B/cal/test/full-fit",
+    "actual_trained_heads": null,
+    "actual_native_entry": null,
+    "actual_native_parity": null,
+    "actual_source_profile": {
+      "weights_dtype": "F64",
+      "feature_input": "F32(sum/8), F32 last, then exact representable F64 lift",
+      "head_normalization": "Per-stop mean48/scale48, all part of same HEADS identity",
+      "readout_shape": [
+        10,
+        49
+      ],
+      "dot": "Each class starts at F64 intercept; ordered j=0..47 separate F64 multiply then add",
+      "argmax": "finite scores; first maximal class",
+      "selection": "head for current declared stop4/6/8",
+      "equivalent_to_original_F32_FMA": false
+    },
+    "wire": {
+      "magic": "PNPSH001",
+      "header_bytes": 104,
+      "fields": [
+        "model_sha256",
+        "data_receipt_sha256",
+        "PREREG_sha256"
+      ],
+      "per_stop_scalars": 586,
+      "scalar_count": 1758,
+      "bytes": 14168
+    }
+  },
+  "critic": {
+    "input": "Saved common4 pair192 numeric words; live adapter would separately require actual Ready/phase/budget state.",
+    "input_words": 192,
+    "training_pairs": 256,
+    "normalization_fit_role": "critic_fit only",
+    "scale_floor": "1e-6, inherited fixed F64 profile",
+    "design": [
+      256,
+      193
+    ],
+    "targets": [
+      256,
+      9
+    ],
+    "target_order": "action-major: moment, left_error, right_error",
+    "menus": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "lambda": [
+      1,
+      1
+    ],
+    "penalize_slopes": true,
+    "penalize_intercept": false,
+    "solve_calls": 1,
+    "target_decoder_identity": "same final frozen decoder byte identity and arithmetic profile",
+    "target_moment": "one pair correctness atom; not product of separately estimated moments",
+    "fitting_exp": "reuse two original fixed F64 words; no new exp",
+    "acceptance_exp": "reuse original accepted exp160 rational intervals for -5/2 and -5",
+    "confidence_bound_claimed": false,
+    "new_serialization_required": true,
+    "scalar_parameter_count": 2121,
+    "f64_payload_bytes_without_header": 16968,
+    "actual_weights": null,
+    "actual_new_format": "Declared fixed PNPSR001; no actual trained bytes yet",
+    "wire": {
+      "magic": "PNPSR001",
+      "header_bytes": 136,
+      "fields": [
+        "model_sha256",
+        "data_receipt_sha256",
+        "HEADS_sha256",
+        "PREREG_sha256"
+      ],
+      "f64_scalar_count": 2121,
+      "bytes": 17104
+    },
+    "Markov_sufficiency_claimed": false,
+    "full_live_state_fields": [
+      "original input/encoder context when available",
+      "both point cursors",
+      "both hidden-state arrays",
+      "model/head identities",
+      "Ready/Emitted/Failed phase and paid mask",
+      "shared operation balance and retained spent prefix"
+    ],
+    "exogenous_new_observations": "None in current deterministic fixed-input PEN forward; computation reveals already-defined state."
+  },
+  "proposed_controller": {
+    "separate_new_epoch": true,
+    "rule": "Clip M to [original F64 exp(-5),1], errors to [0,1]; keep actions whose two clipped predicted errors <= action2; minimum clipped M, tie by original action index.",
+    "reference_action": 2,
+    "predicted_feasibility_is_proof": false,
+    "labels_or_ids_online": false,
+    "old_baseline_must_be_retained": true,
+    "baseline_decoder": "original frozen PEN decoder",
+    "cal_reject": "retain old decoder and old policy, not unchecked new-head action2",
+    "current_16_backoff_modified": false,
+    "incumbent_or_current_backoff_improvement_claimed": false
+  },
+  "acceptance": {
+    "epsilon": [
+      1,
+      512
+    ],
+    "mu_vertex": "(511/512)*U_n + (1/512)*e_i",
+    "calibration_n": 128,
+    "exposed_test_n": 256,
+    "moments": "same 3-atom coefficient difference combined first, then outward interval",
+    "moment_rule": "all vertex upper endpoints < 0",
+    "left_error_rule": "511*sum(delta_left)+n*max(delta_left) <= 0",
+    "right_error_rule": "511*sum(delta_right)+n*max(delta_right) <= 0",
+    "worst_mu_CE_lower": "-max_vertex_delta_M_upper / 5, only when that upper is negative and reward in [0,1]",
+    "comparisons": [
+      "original fixed baseline2 with original decoder only"
+    ],
+    "policy_or_hyperparameter_after_test_changes": false,
+    "independent_generalization_claimed": false,
+    "pass_values": null,
+    "new_head_static_diagnostics": {
+      "count": 3,
+      "may_replace_sole_candidate": false
+    },
+    "stronger_incumbent_comparison": "Not included; requires separately frozen reference and same gate."
+  },
+  "live_execution": {
+    "ready_required": true,
+    "attempted_logits_before_Emit": null,
+    "terminal_after_Emit": "Emitted or Failed; no resume",
+    "original_emit_cost": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      480,
+      24,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pair_model_operation_cap": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "scalar_dimension": 15,
+    "pair_path": "12 points and 2 paid heads only if all original shared budget and reserves pass",
+    "new_head_selection_load_critic_operations": "separate account; never implicitly covered by old vector or given zero price",
+    "failure": "preserve all spent prefix; no success-conditioning of the objective",
+    "actual": null,
+    "new_decoder_mode": "Future separately paid F64 postprocessor after original paid Emit, same sum/last words; no restoration or old-head cost discount.",
+    "native_new_head_executed": null,
+    "future_sequence": [
+      "actual Ready common44 state",
+      "pay separate nine-score risk inference/selection",
+      "original PortfolioSession refine chosen menu and pay both original Emit",
+      "pay F64 postprocessing of each immutable Emitted state with matching frozen HEADS",
+      "return new F64 logits/classes plus original and extra work; no label access"
+    ],
+    "old_Emit_preserved": true,
+    "additional_post_head_per_output": {
+      "feature_F32_divisions": 24,
+      "feature_F32_to_F64": 48,
+      "F64_subtractions": 48,
+      "F64_divisions": 48,
+      "F64_multiplies": 480,
+      "F64_additions": 480,
+      "class_comparisons": 9
+    },
+    "additional_risk_per_pair": {
+      "F32_to_F64": 192,
+      "F64_subtractions": 192,
+      "F64_divisions": 192,
+      "F64_multiplies": 1728,
+      "F64_additions": 1728,
+      "clip_comparison_slots": 18,
+      "risk_comparisons": 6,
+      "moment_comparisons_upper": 2
+    },
+    "complete_operation_gate": null
+  },
+  "offline_new_work": {
+    "neural_body_replay": 0,
+    "new_native_candidate_calls": 0,
+    "decoder_training_solver_calls": 3,
+    "critic_training_solver_calls": 1,
+    "qualification_synthetic_solver_calls": 1,
+    "qualification_solver_scope": "separate fixed2-row case, not candidate fit",
+    "head_feature_calls_for_training": 1536,
+    "inference_heads_max_by_role": {
+      "critic_fit": 1536,
+      "calibration": 768,
+      "exposed_test": 1536
+    },
+    "total_readout_calls_max": 3840,
+    "feature_calls_total": 5376,
+    "feature_F32_divisions_total": 129024,
+    "feature_F32_to_F64_total": 258048,
+    "head_F64_subtractions": 184320,
+    "head_F64_divisions": 184320,
+    "head_F64_multiplies": 1843200,
+    "head_F64_additions": 1843200,
+    "head_class_comparisons": 34560,
+    "risk_predictions_max": 384,
+    "risk_F32_to_F64": 73728,
+    "risk_standardization_each": 73728,
+    "risk_F64_multiplies": 663552,
+    "risk_F64_additions": 663552,
+    "controller_clip_bound_slots": 6912,
+    "controller_risk_comparisons": 2304,
+    "controller_M_comparisons_upper": 768,
+    "fit_risk_feature_lifts_reserved": 49152,
+    "fit_risk_target_class_comparisons_reserved": 1536,
+    "fit_risk_target_assignments_reserved": 2304,
+    "candidate_normal_equation_logical_dot_terms": 14420992,
+    "candidate_residual_logical_dot_terms": 407271,
+    "accepted_interval_gate_calls_full_path": 5,
+    "vertex_rows_full_path": 768,
+    "interval_coefficient_terms": 2304,
+    "error_terms": 1536,
+    "original_critic_test_reference_calls_full_path": 256,
+    "original_operation_delta_terms_full_path": 5760,
+    "non_arithmetic_work": "Array allocation/loop/serialization/input verification/old decoder receipts/Owner and IO scopes separate; no total hardware price inferred",
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "qualification": null,
+    "fit": null,
+    "score": null
+  },
+  "restrictions": {
+    "H": 0,
+    "host": 0,
