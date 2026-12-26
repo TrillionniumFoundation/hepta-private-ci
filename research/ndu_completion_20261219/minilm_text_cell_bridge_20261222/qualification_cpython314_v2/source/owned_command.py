@@ -1,0 +1,223 @@
+"""Original bounded command owner with Linux subreaper/group-reap completion."""
+from hashlib import sha256
+from pathlib import Path
+import errno
+import ctypes
+import sys
+import threading
+import os
+import selectors
+import signal
+import subprocess
+import time
+
+from byte_inputs import check_time, require, write_json, write_new
+
+DISK_INTERVAL_NS = 10_000_000_000
+
+SUBREAPER_GRACE_SECONDS = 5.0
+SUBREAPER_POLL_SECONDS = 0.01
+SUBREAPER_WAIT_CAP = 1024
+SUBREAPER_REAP_CAP = 128
+_SUBREAPER_LOCK = threading.Lock()
+
+
+class _LinuxSubreaper:
+    """One serialized owner; wait only its session leader's original PGID."""
+    def __init__(self):
+        self.libc = self.prctl = None
+        self.locked = self.enabled = False
+        self.record = {"schema": "hepta.owner.linux-subreaper.v1",
+            "owner_pid": os.getpid(), "prior_flag": None, "restored_flag": None,
+            "enabled_before_spawn": False, "restored": False, "prctl": [],
+            "waitpid_scope": "negative_original_Popen_pid_after_direct_wait",
+            "scope_excludes_processes_that_leave_original_process_group": True,
+            "grace_seconds": SUBREAPER_GRACE_SECONDS,
+            "poll_seconds": SUBREAPER_POLL_SECONDS,
+            "wait_calls_per_phase_cap": SUBREAPER_WAIT_CAP,
+            "reaped_per_phase_cap": SUBREAPER_REAP_CAP, "phases": {}}
+
+    def _call(self, option, value):
+        require(len(self.record["prctl"]) < 8, "subreaper_prctl_call_cap")
+        row = {"option": option, "returned": None, "errno": None}
+        self.record["prctl"].append(row)
+        ctypes.set_errno(0)
+        result = self.prctl(option, value, 0, 0, 0)
+        row["returned"], row["errno"] = result, ctypes.get_errno()
+        if result != 0:
+            raise OSError(row["errno"], "owned_subreaper_prctl")
+        return row
+
+    def _get(self):
+        value = ctypes.c_int(-1)
+        row = self._call(37, ctypes.addressof(value))  # PR_GET_CHILD_SUBREAPER
+        row["observed_flag"] = value.value
+        require(value.value in (0, 1), "subreaper_boolean_flag")
+        return value.value
+
+    def enter(self, deadline):
+        check_time(deadline)
+        require(sys.platform == "linux" and
+                ctypes.sizeof(ctypes.c_ulong) == ctypes.sizeof(ctypes.c_void_p),
+                "linux_subreaper_abi")
+        require(threading.current_thread() is threading.main_thread() and
+                threading.active_count() == 1 and
+                signal.getsignal(signal.SIGCHLD) == signal.SIG_DFL,
+                "single_thread_owner_default_SIGCHLD")
+        require(_SUBREAPER_LOCK.acquire(blocking=False), "one_subreaper_owner_at_a_time")
+        self.locked = True
+        self.libc = ctypes.CDLL(None, use_errno=True)
+        self.prctl = self.libc.prctl
+        self.prctl.restype = ctypes.c_int
+        self.prctl.argtypes = [ctypes.c_int] + [ctypes.c_ulong] * 4
+        self.record["prior_flag"] = self._get()
+        if self.record["prior_flag"] == 0:
+            self._call(36, 1)  # PR_SET_CHILD_SUBREAPER
+        require(self._get() == 1, "subreaper_enabled_before_Popen")
+        self.enabled = self.record["enabled_before_spawn"] = True
+
+    def settle(self, pid, limit, phase, pulse=None):
+        require(self.enabled and type(pid) is int and pid > 1 and
+                pid != os.getpgrp() and phase in ("natural", "cleanup") and
+                phase not in self.record["phases"], "owned_group_wait_scope")
+        row = {"started_ns": time.monotonic_ns(), "finished_ns": None,
+            "deadline": limit, "wait_calls": 0, "group_probes": 0,
+            "ECHILD_observations": 0, "zero_returns": 0, "sleep_calls": 0,
+            "reaped": [], "complete": False, "deadline_reached": False, "first_error": None}
+        self.record["phases"][phase] = row
+        try:
+            # One final nonblocking round remains possible after pipe cleanup used the grace.
+            while True:
+                require(row["wait_calls"] < SUBREAPER_WAIT_CAP and
+                        len(row["reaped"]) < SUBREAPER_REAP_CAP,
+                        "bounded_owned_group_wait")
+                if pulse is not None:
+                    pulse()
+                row["wait_calls"] += 1
+                try:
+                    child_pid, status = os.waitpid(-pid, os.WNOHANG)
+                except ChildProcessError:
+                    child_pid = 0
+                    row["ECHILD_observations"] += 1
+                else:
+                    if child_pid:
+                        item = {"pid": child_pid, "raw_wait_status": status,
+                            "exited": os.WIFEXITED(status), "signaled": os.WIFSIGNALED(status)}
+                        row["reaped"].append(item)
+                        require(child_pid != pid and (item["exited"] or item["signaled"]),
+                                "direct_child_already_waited_and_terminal_descendant")
+                        item["exit_code"] = os.waitstatus_to_exitcode(status)
+                    else:
+                        row["zero_returns"] += 1
+                row["group_probes"] += 1
+                if group_absent(pid):
+                    row["complete"] = True
+                    return True
+                remaining = limit - time.monotonic()
+                if remaining <= 0:
+                    row["deadline_reached"] = True
+                    return False
+                if not child_pid:
+                    row["sleep_calls"] += 1
+                    time.sleep(min(SUBREAPER_POLL_SECONDS, remaining))
+        except BaseException as exc:
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+        finally:
+            row["finished_ns"] = time.monotonic_ns()
+
+    def leave(self):
+        try:
+            previous = self.record["prior_flag"]
+            if previous is not None:
+                if self._get() != previous:
+                    self._call(36, previous)
+                self.record["restored_flag"] = self._get()
+                require(self.record["restored_flag"] == previous, "subreaper_prior_flag_restored")
+            self.record["restored"] = True
+        finally:
+            if self.locked:
+                self.locked = False
+                _SUBREAPER_LOCK.release()
+
+
+def group_absent(pid):
+    try:
+        os.killpg(pid, 0)
+    except ProcessLookupError:
+        return True
+    return False
+
+
+def owned_bytes(root):
+    total = 0
+    for directory, dirs, files in os.walk(root, followlinks=False):
+        require(not any((Path(directory) / name).is_symlink() for name in dirs), "owned_directory_symlink")
+        for name in files:
+            path = Path(directory) / name
+            try:
+                st = path.lstat()
+            except FileNotFoundError:
+                continue
+            require(not path.is_symlink(), "owned_file_symlink")
+            total += st.st_size
+    return total
+
+
+def run(command, cwd, env, logroot, name, deadline, stdout_limit,
+        stdin=b"", sink=None, disk_root=None, disk_limit=3 * 1024 ** 3,
+        stderr_limit=8 * 1024 ** 2, disk_measure=None):
+    check_time(deadline)
+    logroot = Path(logroot)
+    write_json(logroot / (name + ".argv.json"), {"argv": command, "cwd": str(cwd),
+        "stdin_bytes": len(stdin), "stdin_sha256": sha256(stdin).hexdigest(),
+        "environment_values_not_published": True})
+    input_path = logroot / (name + ".stdin.bin")
+    write_new(input_path, stdin)
+    counts = {"stdout": 0, "stderr": 0}
+    kept = dict(counts)
+    hashes = {k: sha256() for k in counts}
+    eof = {k: False for k in counts}
+    limits = {"stdout": stdout_limit, "stderr": stderr_limit}
+    logs, outputs = {}, {}
+    first = cleanup = None
+    child = None
+    subreaper = _LinuxSubreaper()
+    started = time.monotonic_ns()
+    selector = selectors.DefaultSelector()
+    last_disk_sample = getattr(disk_measure, "last_completed_ns", None)
+    carried_source = getattr(disk_measure, "last_completed_source", None)
+    free_check = getattr(disk_measure, "check_free", None)
+    free_attempts_before = getattr(disk_measure, "free_attempted", None)
+    disk_peak_sampled = 0
+    disk_sampling = {"interval_ns": DISK_INTERVAL_NS, "clock": "monotonic_ns",
+        "interval_origin": "completion_of_same_meter_full_sample",
+        "carried_completed_ns": last_disk_sample, "carried_source": carried_source,
+        "attempted": 0, "returned": 0, "accepted": 0, "wall_ns": 0,
+        "minimum_start_gap_ns": None, "last": None,
+        "skipped_calls_are_not_disk_measurements": True}
+    waited = echild = absent = False
+
+    def consume(key, chunk, deliver):
+        nonlocal first
+        counts[key] += len(chunk)
+        hashes[key].update(chunk)
+        remaining = limits[key] - kept[key]
+        if key == "stdout" and sink is not None:
+            if deliver and counts[key] <= limits[key]:
+                sink.feed(chunk)
+            kept[key] = 0
+        else:
+            prefix = chunk[:max(0, remaining)]
+            logs[key].write(prefix)
+            kept[key] += len(prefix)
+        require(counts[key] <= limits[key], key + "_byte_limit")
+
+    def drain_once(timeout, deliver):
+        for item, _ in selector.select(timeout):
+            chunk = os.read(item.fd, 65536)
+            key = item.data
+            if chunk:
+                consume(key, chunk, deliver)
+            else:
+                eof[key] = True
