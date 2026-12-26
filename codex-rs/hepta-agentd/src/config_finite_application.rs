@@ -284,6 +284,7 @@ impl AgentdConfig {
             || self.desktop_thread_tools.is_some()
             || self.compaction_recovery_runtime.is_some()
             || self.shared_terminal_bootstrap.is_some()
+            || self.cell_evidence_bootstrap.is_some()
             || self.native_memory_cell.is_some()
             || self.native_memory_registration.is_some()
             || self.native_memory_process_host.is_some()

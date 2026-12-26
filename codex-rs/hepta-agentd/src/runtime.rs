@@ -154,6 +154,7 @@ async fn run_with_admitted_evidence_store(
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let cell_evidence_runtime = config.take_cell_evidence_runtime();
     let mut learning_iteration = config.take_learning_iteration_bootstrap();
     let circuit_learning_delivery = learning_iteration
         .as_mut()
@@ -868,6 +869,12 @@ async fn run_with_admitted_evidence_store(
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }
+        if let Some(owner) = cell_evidence_runtime {
+            tasks.spawn_required(
+                "cell-evidence-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         if let Some(bootstrap) = neuron_generation {
             crate::neuron_generation_service::spawn_neuron_generation_service(
                 &mut tasks,
@@ -1201,7 +1208,12 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
     let episodic_pending = state.episodic_import_pending_count();
     let episodic_settled = state.episodic_import_drain_clear();
     let terminal_blockers = state.terminal_native_drain_blockers();
-    if unresolved == 0 && generation_blockers == 0 && circuit_blockers == 0 && episodic_settled && terminal_blockers == 0 {
+    if unresolved == 0
+        && generation_blockers == 0
+        && circuit_blockers == 0
+        && episodic_settled
+        && terminal_blockers == 0
+    {
         Ok(())
     } else {
         Err(AgentdError::Protocol(format!(

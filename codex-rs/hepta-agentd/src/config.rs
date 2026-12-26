@@ -241,6 +241,7 @@ pub struct AgentdConfig {
     resident_learning_delivery: Option<crate::AgentdRootResidentDeliveryV3>,
     terminal_learning_bootstrap: Option<crate::TerminalLearningRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
     neuron_generation_bootstrap: Option<crate::NeuronGenerationRuntimeBootstrapV2>,
     circuit_task_bootstrap: Option<crate::CircuitTaskRuntimeBootstrapV1>,
     #[cfg(target_os = "linux")]
@@ -453,6 +454,7 @@ impl AgentdConfig {
             resident_learning_delivery: None,
             terminal_learning_bootstrap: None,
             shared_terminal_bootstrap: None,
+            cell_evidence_bootstrap: None,
             neuron_generation_bootstrap: None,
             circuit_task_bootstrap: None,
             #[cfg(target_os = "linux")]
@@ -1020,6 +1022,27 @@ impl AgentdConfig {
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
     }
 
+    /// Transfer an existing Cell journal to the real host's read-only task.
+    pub fn with_cell_evidence_runtime(
+        mut self,
+        bootstrap: crate::AgentdCellEvidenceBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.cell_evidence_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "Cell evidence owner already configured".into(),
+            ));
+        }
+        self.cell_evidence_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_cell_evidence_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdCellEvidenceBootstrapV1> {
+        self.cell_evidence_bootstrap.take()
+    }
+
     /// Explicit control-owner opt-in. Work runs separately from foreground turns.
     /// The governed plasticity owner must also be attached before runtime start.
     pub fn with_learning_iteration_bootstrap(
@@ -1528,5 +1551,4 @@ impl AgentdConfig {
             .install_paired_preparation(registration)?;
         Ok((self, preparation))
     }
-
 }
