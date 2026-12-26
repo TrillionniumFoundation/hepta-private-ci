@@ -1,0 +1,57 @@
+{
+  "schema": "ndu.f32-text.execution-plan.v1",
+  "role": "f32_text_first_qualification",
+  "source": "/home/qian-qi/work/ndu-natural400-f32-text-29c21622-20261226-v1/frozen_source",
+  "output": "/home/qian-qi/work/ndu-natural400-f32-text-29c21622-20261226-v1/first_f32_v1",
+  "source_manifest_sha256": "569656056e29691e28a76ded6275ea129afc35c6bde5a5ead9db7a1a1b139154",
+  "publication": "/home/qian-qi/work/ndu-natural400-f32-text-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+  "runtime": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "timeout_seconds": 90,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "idempotency_key": "ndu-natural400-f32-text-first-29c21622-20261226"
+  },
+  "child": {
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "wait_seconds": 60,
+    "cooperative_seconds": 45,
+    "CPU": [
+      50,
+      55
+    ],
+    "AS": 805306368,
+    "FSIZE": 134217728,
+    "NOFILE": 256,
+    "CORE": 0,
+    "one_cpu": true
+  },
+  "original_input_normal_success_required": true,
+  "scientific_runs": 1,
+  "retry_count": 0,
+  "result_semantics": "Complete measurement may report old/new mismatch or nonpositive conditional bound",
+  "science_return_gate": {
+    "calls": 101,
+    "captures": 229,
+    "events": 103,
+    "frames": 332
+  },
+  "external_operations": {
+    "encoder": 0,
+    "physical_400": 0,
+    "LP": 0,
+    "targets": 0,
+    "eval": 0,
+    "new_F32_text_heads": 2
+  }
+}
