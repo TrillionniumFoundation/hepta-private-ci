@@ -86,3 +86,98 @@
       (a!17 (and (not (= (bvnot a!1) #x0000000000000000))
                  (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
                  (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 (= (bvadd abi_word_1 abi_word_2 abi_word_3) abi_word_0)
+                 (bvule abi_word_4 (bvadd abi_word_4 abi_word_5))
+                 (not (bvule (bvadd abi_word_4 abi_word_5) abi_word_3))))
+      (a!18 (and (not (= (bvnot a!1) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 (not (= (bvadd abi_word_1 abi_word_2 abi_word_3) abi_word_0)))))
+(let ((a!13 (and (not (= (bvnot a!11) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!12
+                 (not (bvule abi_word_4 (bvadd abi_word_4 abi_word_5)))))
+      (a!14 (and (not (= (bvnot a!11) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (not (bvule (bvadd abi_word_1 abi_word_2)
+                             (bvadd abi_word_1 abi_word_2 abi_word_3)))))
+      (a!15 (and (not (= (bvnot a!11) #x0000000000000000))
+                 (not (bvule abi_word_1 (bvadd abi_word_1 abi_word_2)))))
+      (a!19 (ite a!2
+                 #x0000000000000000
+                 (ite (= (bvnot a!1) #x0000000000000000)
+                      #x0000000000000001
+                      #x0000000000000000)))
+      (a!21 (and (not (= (bvnot a!11) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 (not a!12)))
+      (a!23 (and (not (= (bvnot a!11) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!12
+                 (bvule abi_word_4 (bvadd abi_word_4 abi_word_5))
+                 (not a!22)))
+      (a!24 (and (not (= (bvnot a!11) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!12
+                 (bvule abi_word_4 (bvadd abi_word_4 abi_word_5))
+                 a!22))
+      (a!27 (ite a!2
+                 initial_caller_bytes
+                 (ite (= (bvnot a!1) #x0000000000000000)
+                      initial_caller_bytes
+                      initial_caller_bytes))))
+(let ((a!20 (ite a!17
+                 #x0000000000000003
+                 (ite a!4
+                      #x0000000000000000
+                      (ite a!18
+                           #x0000000000000002
+                           (ite a!3 #x0000000000000000 a!19)))))
+      (a!25 (ite a!21
+                 #x0000000000000002
+                 (ite a!13
+                      #x0000000000000000
+                      (ite a!23
+                           #x0000000000000003
+                           (ite a!24 #x0000000000000000 #x0000000000000000)))))
+      (a!28 (ite a!17
+                 initial_caller_bytes
+                 (ite a!4
+                      initial_caller_bytes
+                      (ite a!18
+                           initial_caller_bytes
+                           (ite a!3 initial_caller_bytes a!27)))))
+      (a!29 (ite a!21
+                 initial_caller_bytes
+                 (ite a!13
+                      initial_caller_bytes
+                      (ite a!23
+                           initial_caller_bytes
+                           (ite a!24 initial_caller_bytes initial_caller_bytes))))))
+(let ((a!26 (distinct (ite a!16 #x0000000000000000 a!20)
+                      (ite (= (bvnot a!11) #x0000000000000000)
+                           #x0000000000000001
+                           (ite a!15
+                                #x0000000000000000
+                                (ite a!14 #x0000000000000000 a!25)))))
+      (a!30 (distinct (ite a!16 initial_caller_bytes a!28)
+                      (ite (= (bvnot a!11) #x0000000000000000)
+                           initial_caller_bytes
+                           (ite a!15
+                                initial_caller_bytes
+                                (ite a!14 initial_caller_bytes a!29))))))
+  (or (distinct (or a!2 a!3 a!4 false) (or a!13 a!14 a!15 false))
+      (and (not (or a!2 a!3 a!4 false)) a!26)
+      a!30)))))))
+
+(check-sat)
