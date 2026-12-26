@@ -11,14 +11,22 @@ from tempfile import TemporaryDirectory
 from . import count as first
 
 HERE,check,digest = first.HERE,first.check,first.old.digest
-FILES = ("VERIFY.md","results.json","direct.rs.in","direct.py","test_direct.py")
+FILES = ("VERIFY.md","results.json","direct.rs.in","direct.py","test_direct.py","FAILURE.md","test_repair.py")
 
 
 def identity():
     return {name:digest((HERE/name).read_bytes()) for name in FILES}
 
 
-def verify(n,params):
+def audit(n,j,zero,crossed,hists,visits):
+    check(0<=j<=n and hists==comb(j+2,2)*(n-j+1))
+    total = comb(j+2,2)*comb(n-j+2,2)
+    check(0<=zero<=total and zero+visits==total)
+    # A prefix can cross even when trailing negative events leave a nonpositive terminal decision.
+    check(visits<=crossed<=n*total)
+
+
+def verify(n,params,checkpoint=None):
     check(0<n<=512 and len(params)==2)
     for a,b,c,d,q,t in params:
         check(q>a>b>c>d>0 and t>=0 and (n+1)*(q+a)+t<2**63)
@@ -39,26 +47,28 @@ def verify(n,params):
         start = first.clock.now()
         output = subprocess.check_output([binary],cwd=folder)
         measured = first.clock.timing(start)
+    if checkpoint is not None:
+        with checkpoint.open("xb") as h:
+            h.write(output)
+    info["output"] = digest(output)
     bins = [[],[]]
     for row in output.splitlines():
         mode,j,zero,crossed,hists,visits = map(int,row.split())
         check(mode in (0,1) and len(bins[mode])==j)
-        check(hists==comb(j+2,2)*(n-j+1))
-        check(zero+visits==comb(j+2,2)*comb(n-j+2,2))
-        check(visits<=crossed<=n*visits)
+        audit(n,j,zero,crossed,hists,visits)
         bins[mode].append((zero,crossed,hists,visits))
     check(all(len(items)==n+1 for items in bins))
     return bins,info,dict(build=built,loop=measured)
 
 
-def run():
+def run(checkpoint=None):
     files = identity()
     expected = json.loads((HERE/"results.json").read_bytes())
     check(first.identity()==expected["files"])
     params = first.real()
     check(expected["params"]==list(map(list,params)))
     n = expected["cap"]
-    bins,info,clock = verify(n,params)
+    bins,info,clock = verify(n,params,checkpoint)
     output = {}
     for name,rows in zip(first.c.MODES,bins,strict=True):
         prior = expected["modes"][name]["slices"]
@@ -75,7 +85,7 @@ def run():
 
 
 if __name__=="__main__":
-    out,clock = run()
+    out,clock = run(Path(sys.argv[2]) if len(sys.argv)>2 else None)
     with Path(sys.argv[1]).open("x") as h:
         print(json.dumps(clock,indent=2,sort_keys=True),file=h)
     print(json.dumps(out,indent=2,sort_keys=True))
