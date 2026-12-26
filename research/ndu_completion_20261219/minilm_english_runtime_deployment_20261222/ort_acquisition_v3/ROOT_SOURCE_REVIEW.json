@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.minilm.ort-v3.root-source-review.v1",
+  "index": {
+    "blob": "bc9c8f2300378c443d4c6aa0899ccb205ea6d40e",
+    "bytes": 12209,
+    "sha256": "e4a9bec957b57dacc7569dcb22f212d11ebea1e6c5d162ba13477fa10c53702d"
+  },
+  "status": "Root_complete_source_review_independent_review_pending_no_execution",
+  "two_changed_network_and_parent_bodies_whole_read": true,
+  "byte_inputs_only_fixed_root_change": true,
+  "exact_parent_deltas": {
+    "SEGMENTED_SOURCE_DELTA.patch": [
+      {
+        "name": "run_ort_acquire.py",
+        "hunks": 12,
+        "adds": 140,
+        "dels": 29
+      },
+      {
+        "name": "ort_response.py",
+        "hunks": 7,
+        "adds": 127,
+        "dels": 65
+      },
+      {
+        "name": "byte_inputs.py",
+        "hunks": 1,
+        "adds": 1,
+        "dels": 1
+      }
+    ],
+    "METADATA_DELTA.patch": [
+      {
+        "name": "AUTH.template.json",
+        "hunks": 3,
+        "adds": 52,
+        "dels": 10
+      },
+      {
+        "name": "REQUEST.template.json",
+        "hunks": 2,
+        "adds": 6,
+        "dels": 6
+      },
+      {
+        "name": "EXECUTION_PLAN.json",
+        "hunks": 2,
+        "adds": 153,
+        "dels": 88
+      },
+      {
+        "name": "BUDGET.json",
+        "hunks": 3,
+        "adds": 61,
+        "dels": 44
+      },
+      {
+        "name": "PROTOCOL_ZH.md",
+        "hunks": 1,
+        "adds": 18,
+        "dels": 8
+      },
+      {
+        "name": "SOURCE_BINDINGS.json",
+        "hunks": 2,
+        "adds": 192,
+        "dels": 46
+      },
+      {
+        "name": "MATERIALIZATION_MAP.json",
+        "hunks": 1,
+        "adds": 32,
+        "dels": 24
+      }
+    ]
+  },
+  "unchanged": [
+    "owned_command.py",
+    "acquire_support.py",
+    "OWNER_RUNTIME.json",
+    "LEGACY_SOURCE_FREEZE.json"
+  ],
+  "exact_v2_failure_publication": "571968ddaee8d1c770d7763d241e10a7e7ed0ab0",
+  "prior_source_freeze_exact": true,
+  "fixed_segments": [
+    {
+      "index": 0,
+      "start": 4980736,
+      "end": 5505023
+    },
+    {
+      "index": 1,
+      "start": 5505024,
+      "end": 6029311
+    },
+    {
+      "index": 2,
+      "start": 6029312,
+      "end": 6553599
+    },
+    {
+      "index": 3,
+      "start": 6553600,
+      "end": 7077887
+    },
+    {
+      "index": 4,
+      "start": 7077888,
+      "end": 7602175
+    },
+    {
+      "index": 5,
+      "start": 7602176,
+      "end": 8126463
+    },
+    {
+      "index": 6,
+      "start": 8126464,
+      "end": 8650751
+    },
+    {
+      "index": 7,
+      "start": 8650752,
+      "end": 9175039
+    },
+    {
+      "index": 8,
+      "start": 9175040,
+      "end": 9699327
+    },
+    {
+      "index": 9,
+      "start": 9699328,
+      "end": 10223615
+    },
+    {
+      "index": 10,
+      "start": 10223616,
+      "end": 10747903
+    },
+    {
+      "index": 11,
+      "start": 10747904,
+      "end": 11272191
+    },
+    {
+      "index": 12,
+      "start": 11272192,
+      "end": 11796479
+    },
+    {
+      "index": 13,
+      "start": 11796480,
+      "end": 12320767
+    },
+    {
+      "index": 14,
+      "start": 12320768,
+      "end": 12845055
+    },
+    {
+      "index": 15,
+      "start": 12845056,
+      "end": 13369343
+    },
+    {
+      "index": 16,
+      "start": 13369344,
+      "end": 13893631
+    },
+    {
+      "index": 17,
+      "start": 13893632,
+      "end": 14417919
+    },
+    {
+      "index": 18,
+      "start": 14417920,
+      "end": 14942207
+    },
+    {
+      "index": 19,
+      "start": 14942208,
+      "end": 15466495
+    },
+    {
+      "index": 20,
+      "start": 15466496,
+      "end": 15990783
+    },
+    {
+      "index": 21,
+      "start": 15990784,
+      "end": 16515071
+    },
+    {
+      "index": 22,
+      "start": 16515072,
+      "end": 17039359
+    },
+    {
+      "index": 23,
+      "start": 17039360,
+      "end": 17097530
+    }
+  ],
+  "full_wheel": {
+    "bytes": 17097531,
+    "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"
+  },
+  "prior_seed": {
+    "bytes": 4980736,
+    "sha256": "d8a12c6efe22f07437964a2383e9f2ed9d3e548bed24b6ed105911c105824e3c"
+  },
+  "limits": {
+    "host_seconds": 1080,
+    "work_seconds": 1020,
+    "final_seconds": 1060,
+    "owner_seconds": 930,
+    "network_seconds": 900,
+    "socket_seconds": 10,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 268435456,
+    "parent_read_calls": 4096,
+    "parent_write_bytes": 16777216,
+    "child_source_and_prefix_read_bytes": 16777216,
+    "network_body_bytes": 12116819,
+    "child_wheel_write_bytes": 17097531,
+    "new_root_disk_bytes": 67108864,
+    "free_reserve_bytes": 2147483648,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 1048576,
+    "owner_attempts": 1,
+    "HTTP_requests": 24,
+    "redirects": 0,
+    "retries": 0,
+    "installations": 0,
+    "numeric_forwards": 0,
+    "segment_bytes": 524288,
+    "segment_seconds": 60
+  },
+  "limits_note": "Only the old unique-input cap and the child two-pass prefix/source bound rise from8MiB to16MiB to cover measured actual inputs; parent256MiB total read unchanged. 60s is a checked per-segment deadline, not an independent hard process deadline.",
+  "request_ceiling": 24,
+  "automatic_retries": 0,
+  "network_source_unchanged": true,
+  "installations": 0,
+  "model_forwards": 0,
+  "current_actual": null
+}

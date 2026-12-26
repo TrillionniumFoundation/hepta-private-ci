@@ -295,3 +295,62 @@
       "free_reserve_bytes": 2147483648,
       "stdout_bytes": 65536,
       "stderr_bytes": 1048576,
+      "owner_attempts": 1,
+      "HTTP_requests": 24,
+      "redirects": 0,
+      "retries": 0,
+      "installations": 0,
+      "numeric_forwards": 0,
+      "segment_bytes": 524288,
+      "segment_seconds": 60
+    },
+    "segment_deadline_note": "60s checked deadline; each blocking socket operation may cross it by up to its<=10s timeout. This is not an independent60s hard process kill; unchanged930s Owner/1080s H close bound remains.",
+    "all_new_inputs_pending_root_approval": true
+  },
+  "producer_consumer": {
+    "result_schema": "hepta.minilm.ort-segmented-acquisition-result.v1",
+    "manifest_schema": "hepta.minilm.ort-segmented-output-manifest.v1",
+    "command": "acquire_ort_segments",
+    "successful_result_field": "wheel_accepted_for_future_deployment=true only after whole fixed wheel, input closure and Owner pass; H0/final summary/MF also required",
+    "next_staged_deployment": "stopped core1aa3d354 assumed v2 success and remains undispatchable. Its explicit successor must bind this v3 schema plus actual H/result/MF; no old30-receipt fabrication."
+  },
+  "unchanged": {
+    "Owner": {
+      "name": "owned_command.py",
+      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    },
+    "disk_support": {
+      "name": "acquire_support.py",
+      "blob": "09681d786905044ec15979d0fd9b8fc7912f4b08",
+      "bytes": 10622,
+      "sha256": "e69416507c7d18b820810fab115d9e78235a5f2704ee2f2af615ee153a0c4370"
+    },
+    "original_owner_runtime": {
+      "name": "OWNER_RUNTIME.json",
+      "blob": "f8b9642239552eb2be883e36588da5d741766a27",
+      "bytes": 2872,
+      "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
+    }
+  },
+  "verification": {
+    "payload_whole_readback": true,
+    "candidate_Python_execution": 0,
+    "H": 0,
+    "host_calls": 0,
+    "HTTP": 0,
+    "installation": 0,
+    "model_forwards": 0,
+    "ref_writes": 0,
+    "peer": null
+  },
+  "actual": {
+    "approval": null,
+    "materialization": null,
+    "H": null,
+    "full_wheel": null,
+    "installation": null,
+    "numeric_epoch": null
+  }
+}
