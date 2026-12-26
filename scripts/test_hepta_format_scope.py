@@ -1077,6 +1077,45 @@ class FormatterScopeTests(unittest.TestCase):
             {neighbor, active},
         )
 
+    def test_full_and_scoped_buildifier_keep_starlark_inputs(self):
+        starlark = [
+            "BUILD",
+            "BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "tools/example.BUILD.bazel",
+            "tools/example.MODULE.bazel",
+            "tools/example.bzl",
+            "tools/example.sky",
+            "tools/example.bzl.in",
+            "tools/example.sky.in",
+            "tools/BUILD.custom.bazel",
+            "tools/WORKSPACE.custom.bazel",
+            "tools/BUILD.foo.bzl",
+            "tools/WORKSPACE.foo.sky",
+        ]
+        non_starlark = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "tools/WORKSPACE.json",
+            "tools/BUILD.md",
+            "tools/WORKSPACE.txt",
+        ]
+        for path in starlark + non_starlark:
+            self.write(path)
+        expected = sorted(starlark)
+        for check in (True, False):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(list(full.commands[0].args[4:]), expected)
+                scoped = FMT.scoped_formatter_groups(
+                    starlark + non_starlark, check=check
+                )
+                bazel = [group for group in scoped if group.name == "Bazel/Starlark"]
+                self.assertEqual(len(bazel), 1)
+                self.assertEqual(list(bazel[0].commands[0].args[4:]), expected)
+
+
 
 if __name__ == "__main__":
     unittest.main()

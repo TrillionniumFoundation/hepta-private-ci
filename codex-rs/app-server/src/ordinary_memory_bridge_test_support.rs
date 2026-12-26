@@ -1,3 +1,5 @@
+#![cfg(test)]
+
 use super::*;
 use codex_core::config::Config;
 use codex_extension_api::ExtensionData;
