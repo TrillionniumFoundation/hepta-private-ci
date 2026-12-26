@@ -1,0 +1,82 @@
+hia-asm.v1 hepta.hia.program.v8 temporal_edge_limit_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  cap:usize = buffer.len(output)
+  low:usize = const() {"value":18}
+  high:usize = const() {"value":65552}
+  offset:usize = const() {"value":16}
+  needed:usize = int.sub.wrap(n,offset)
+  floor:bool = compare.ge(n,low)
+  ceil:bool = compare.le(n,high)
+  room:bool = compare.ge(cap,needed)
+  shape:bool = bool.and(floor,ceil)
+  ok:bool = bool.and(shape,room)
+  branch ok checkstate(input,output,n) invalid()
+block checkstate(a:readbuf,b:mutbuf,length:usize)
+  z:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  max:u8 = const() {"value":6}
+  value:u8 = buffer.load(a,z)
+  flag:bool = compare.le(value,max)
+  balance:usize = int.cast(value) {"mode":"wrap"}
+  branch flag checkbits(a,b,length,one,balance) invalid()
+block checkbits(bi:readbuf,bo:mutbuf,bn:usize,i:usize,bs:usize)
+  upper:u8 = const() {"value":1}
+  byte:u8 = buffer.load(bi,i)
+  valid:bool = compare.le(byte,upper)
+  branch valid nextbit(bi,bo,bn,i,bs) invalid()
+block nextbit(ci:readbuf,co:mutbuf,cn:usize,j:usize,cs:usize)
+  first:usize = const() {"value":17}
+  delta:usize = const() {"value":1}
+  jnext:usize = int.add.wrap(j,delta)
+  done:bool = compare.eq(jnext,first)
+  branch done checkevents(ci,co,cn,first,cs) checkbits(ci,co,cn,jnext,cs)
+block checkevents(di:readbuf,do0:mutbuf,dn:usize,t:usize,ds:usize)
+  lastkey:u8 = const() {"value":15}
+  key:u8 = buffer.load(di,t)
+  legal:bool = compare.le(key,lastkey)
+  branch legal more(di,do0,dn,t,ds) invalid()
+block more(ei:readbuf,eo:mutbuf,en:usize,pos:usize,es:usize)
+  head:usize = const() {"value":17}
+  inc:usize = const() {"value":1}
+  advance:usize = int.add.wrap(pos,inc)
+  endcheck:bool = compare.eq(advance,en)
+  branch endcheck step(ei,eo,en,head,es) checkevents(ei,eo,en,advance,es)
+block step(fi:readbuf,fo:mutbuf,fn0:usize,idx:usize,fs:usize)
+  unit:usize = const() {"value":1}
+  limit:usize = const() {"value":6}
+  tag:u8 = buffer.load(fi,idx)
+  address:usize = int.cast(tag) {"mode":"wrap"}
+  lookup:usize = int.add.wrap(address,unit)
+  want:u8 = buffer.load(fi,lookup)
+  fresh:usize = int.add.wrap(fs,unit)
+  over:bool = compare.gt(fresh,limit)
+  branch over decide(fi,fo,fn0,idx,limit,want) decide(fi,fo,fn0,idx,fresh,want)
+block decide(gi:readbuf,go:mutbuf,gn:usize,gx:usize,gs:usize,ask:u8)
+  enabled:u8 = const() {"value":1}
+  stopped:u8 = const() {"value":0}
+  price:usize = const() {"value":3}
+  pays:bool = compare.ge(gs,price)
+  chosen:bool = compare.eq(ask,enabled)
+  grant:bool = bool.and(pays,chosen)
+  rem:usize = int.sub.wrap(gs,price)
+  branch grant commit(gi,go,gn,gx,rem,enabled) commit(gi,go,gn,gx,gs,stopped)
+block commit(hi:readbuf,ho:mutbuf,hn:usize,hx:usize,hs:usize,answer:u8)
+  skip:usize = const() {"value":16}
+  stride:usize = const() {"value":1}
+  dest:usize = int.sub.wrap(hx,skip)
+  _ = buffer.store(ho,dest,answer)
+  next:usize = int.add.wrap(hx,stride)
+  final:bool = compare.eq(next,hn)
+  branch final finish(ho,hs) step(hi,ho,hn,next,hs)
+block finish(zo:mutbuf,zs:usize)
+  begin:usize = const() {"value":0}
+  result:u8 = int.cast(zs) {"mode":"wrap"}
+  _ = buffer.store(zo,begin,result)
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
