@@ -38,6 +38,7 @@ pub(crate) struct ThreadMetadataSync {
     last_touch_persisted_at: Option<Instant>,
     defer_create_update_until_history_exists: bool,
     defer_resume_update_until_append: bool,
+    preserve_existing_source_on_resume: bool,
 }
 
 pub(crate) struct PendingThreadMetadataPatch {
@@ -84,6 +85,7 @@ impl ThreadMetadataSync {
             last_touch_persisted_at: None,
             defer_create_update_until_history_exists: true,
             defer_resume_update_until_append: false,
+            preserve_existing_source_on_resume: false,
         }
     }
 
@@ -109,6 +111,7 @@ impl ThreadMetadataSync {
             last_touch_persisted_at: None,
             defer_create_update_until_history_exists: false,
             defer_resume_update_until_append: false,
+            preserve_existing_source_on_resume: metadata.is_some(),
         };
         if let Some(history) = params.history.as_deref() {
             sync.record_resume_history(history);
@@ -207,6 +210,12 @@ impl ThreadMetadataSync {
             // initial metadata when resume history is flushed after the first append.
             update.git_info = None;
             update.memory_mode = None;
+            if self.preserve_existing_source_on_resume {
+                // SQLite owns paginated display metadata. Replaying initial
+                // SessionMeta must not overwrite an existing display source;
+                // canonical parent authority is read separately from history.
+                update.source = None;
+            }
         }
         Some(update)
     }
@@ -392,6 +401,10 @@ fn git_info_patch_from_observation(git_info: GitInfo) -> GitInfoPatch {
         origin_url: git_info.repository_url.map(Some),
     }
 }
+
+#[cfg(test)]
+#[path = "thread_metadata_source_tests.rs"]
+mod source_tests;
 
 #[cfg(test)]
 mod tests {
@@ -770,7 +783,7 @@ mod tests {
         ThreadMetadataSync::for_resume(&resume_params(thread_id, history), /*metadata*/ None)
     }
 
-    fn resume_params(thread_id: ThreadId, history: Vec<RolloutItem>) -> ResumeThreadParams {
+    pub(super) fn resume_params(thread_id: ThreadId, history: Vec<RolloutItem>) -> ResumeThreadParams {
         ResumeThreadParams {
             thread_id,
             rollout_path: None,
@@ -784,7 +797,7 @@ mod tests {
         }
     }
 
-    fn user_message(message: &str) -> UserMessageEvent {
+    pub(super) fn user_message(message: &str) -> UserMessageEvent {
         UserMessageEvent {
             client_id: None,
             message: message.to_string(),
@@ -795,7 +808,7 @@ mod tests {
         }
     }
 
-    fn session_meta(thread_id: ThreadId) -> SessionMetaLine {
+    pub(super) fn session_meta(thread_id: ThreadId) -> SessionMetaLine {
         SessionMetaLine {
             meta: SessionMeta {
                 session_id: thread_id.into(),

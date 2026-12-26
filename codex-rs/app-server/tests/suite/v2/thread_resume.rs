@@ -150,6 +150,9 @@ use super::analytics::wait_for_matching_analytics_event;
 #[path = "thread_resume_permission_roots_tests.rs"]
 mod permission_roots;
 
+#[path = "thread_resume_materialization_tests.rs"]
+mod materialization;
+
 #[cfg(windows)]
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(25);
 #[cfg(not(windows))]
