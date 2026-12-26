@@ -6,7 +6,7 @@ import numpy as np
 from prefix import DOMAINS
 from stream_owner import require
 from ..support.dataset import Rows
-from ..support.transfer import SEEDS, fit, ranked
+from ..support.transfer import SEEDS, fit, plans, ranked, select
 
 DESIGNS = ("exact","original","redraw","reshuffle")
 CONDITIONS = ("same","swap","wider","both")
@@ -93,7 +93,9 @@ class Training:
         first = blocks[h,e][0]
         selections, sizes = {}, []
         for name,(other,port) in zip(CONDITIONS,((h,e),(h,1-e),(1-h,e),(1-h,1-e)),strict=True):
-            second = blocks[other,port][1]
+            # In the original fixed-budget design only the already sampled pool needs its remainder.
+            offset = int(design == "exact" or (other,port) == (h,e))
+            second = blocks[other,port][offset]
             idx = np.r_[first,second]
             n,p = (96,16) if design == "exact" else (240,24)
             require(len(np.unique(idx)) == len(idx) == n and rows.parallel[idx].sum() == p, "budget")
@@ -111,6 +113,14 @@ class Training:
             selections[name] = [rows.x[idx],rows.state[idx],rows.fine[idx],rows.y[idx]]
         return selections, sizes
 
+    def verify_original(self,seed,h,e,models):
+        data = {(self.d,"gpt",*k):v for k,v in self.groups.items()}
+        assignments = plans(self.d,h,e)
+        order = ranked(data,seed)
+        for name, model in (("same",models[0]), ("mixed",models[3])):
+            selected = select(data,order,self.d,assignments[name])
+            require(fit(self.d,selected).digest() == model.digest(), "different original training draw")
+
     def build(self,design):
         fits, digests, inventory, retries = {}, [], [], []
         for seed in seeds(design):
@@ -121,6 +131,8 @@ class Training:
                     chosen, sizes = self.choose(blocks,h,e,design)
                     inventory.append(sizes)
                     models = [fit(self.d,chosen[k]) for k in CONDITIONS]
+                    if design == "original":
+                        self.verify_original(seed,h,e,models)
                     fits[seed,h,e] = models
                     digests.append([m.digest() for m in models])
         summary = dict(draws=len(retries), rejected_partitions=sum(retries), max_rejected=max(retries),

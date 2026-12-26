@@ -32,6 +32,12 @@ class Balance(unittest.TestCase):
                     for _,state,_,_ in chosen.values():
                         self.assertEqual(len(state),96 if design == "exact" else 240)
 
+    def test_old_budget_reconstruction(self):
+        seed = 51027
+        blocks,_ = self.train.blocks("original",seed)
+        data,_ = self.train.choose(blocks,0,1,"original")
+        self.train.verify_original(seed,0,1,[fit("airline",v) for v in data.values()])
+
     def test_identity(self):
         p = np.random.default_rng(81).uniform(size=(7,2,4,3,17))
         y = np.arange(17)%2
