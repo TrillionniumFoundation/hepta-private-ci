@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.root.original-kaggle-account-observation.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--json"
+    ],
+    "cwd": "/home/qian-qi",
+    "timeout_seconds": 300,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-cloud-kaggle-account-evaluate-282018167c22-v1"
+  },
+  "prerequisites": {
+    "original_base_probe_and_parser_semantic_read": true,
+    "original_interface_manifest": "d7e8111207763aa056c46740217563a0bb0777a0",
+    "selected_provider": "kaggle",
+    "selected_account": "qiqian",
+    "provider_allocation": false,
+    "science_submission": false,
+    "local_Store_and_lock_bookkeeping_allowed": true,
+    "Colab_source_contract_not_relabelled": true
+  },
+  "actual": null
+}
