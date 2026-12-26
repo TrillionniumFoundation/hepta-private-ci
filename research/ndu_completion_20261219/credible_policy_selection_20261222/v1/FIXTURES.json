@@ -797,3 +797,118 @@
             "residual": "0",
             "lipschitz": "1/2"
           },
+          {
+            "rank": 3,
+            "children": [],
+            "terminal_error": "1"
+          }
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.error_by_node": [
+          "1/2",
+          "1"
+        ],
+        "result.root_error": "1/2",
+        "result.root_interval": [
+          "0",
+          "1"
+        ],
+        "result.nodewise_max_child": true,
+        "result.adjacent_rank_assumed": false,
+        "result.mu_changed_at_nodes": false
+      },
+      "hand_derivation": "The actual rank-3 child's error one is transported by 1/2. No fictitious rank-1 bound is substituted."
+    },
+    {
+      "id": "C15_zero_count_child_capital",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "capital",
+        "law_id": "mu0",
+        "reference_profile": "one_reference_law_with_terminal_density",
+        "density_bound": "1",
+        "nodes": [
+          {
+            "rank": 0,
+            "edges": [
+              {
+                "to": 1,
+                "p": "1"
+              },
+              {
+                "to": 2,
+                "p": "0"
+              }
+            ],
+            "tv_radius": "1"
+          },
+          {
+            "rank": 1,
+            "edges": [],
+            "terminal_upper": "0"
+          },
+          {
+            "rank": 1,
+            "edges": [],
+            "terminal_upper": "1"
+          }
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.capital_by_node": [
+          "1",
+          "0",
+          "1"
+        ],
+        "result.root_capital": "1",
+        "result.root_risk_comparison_not_inferred": true,
+        "result.physical_zero_mass_branches_not_certified_by_statistics": true
+      },
+      "hand_derivation": "Empirical risk zero plus span one times TV one yields root capital one. A zero empirical frequency cannot erase a costly branch."
+    },
+    {
+      "id": "C16_parent_must_cover_child_upper",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "capital",
+        "law_id": "mu0",
+        "reference_profile": "one_reference_law_with_terminal_density",
+        "density_bound": "1",
+        "nodes": [
+          {
+            "rank": 0,
+            "edges": [
+              {
+                "to": 1,
+                "p": "1"
+              }
+            ],
+            "tv_radius": "0"
+          },
+          {
+            "rank": 1,
+            "edges": [],
+            "terminal_upper": "4/5"
+          }
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.capital_by_node": [
+          "4/5",
+          "4/5"
+        ],
+        "result.root_capital": "4/5",
+        "result.root_risk_comparison_not_inferred": true,
+        "result.physical_zero_mass_branches_not_certified_by_statistics": true
+      },
+      "hand_derivation": "Even if a separately fitted parent conditional mean upper were 1/5, a parent of the selected 4/5 child envelope must cover 4/5."
+    }
+  ]
+}

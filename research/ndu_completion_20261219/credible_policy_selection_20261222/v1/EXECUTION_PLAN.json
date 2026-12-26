@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.credible-policy-rule.execution-plan.v1",
+  "state": "frozen_source_only",
+  "new_candidate_executions": 0,
+  "fixed_entry": "runCrediblePortfolioFixed(crediblePortfolioRule, fixtures, binding)",
+  "bind_before_execution": {
+    "core": {
+      "name": "credible_policy_rule.js",
+      "bytes": 15421,
+      "sha256": "a10e34b2b316509adbc8f2da4b0784a052edbdf74a88f5759fd3c331603ffb36"
+    },
+    "driver": {
+      "name": "fixed_credible_entry.js",
+      "bytes": 2267,
+      "sha256": "fa3ff4b800b953d110896422121b8fcfb821dae52a6646eb753672ac46574ba5"
+    },
+    "fixtures": {
+      "name": "FIXTURES.json",
+      "bytes": 22506,
+      "sha256": "850d10c7a4d9354e8195f7f33f423e8938446a5980e311257eb8c89e7e054bde"
+    },
+    "binding": {
+      "run_key": "credible_policy_fixed16_v1",
+      "core_sha256": "a10e34b2b316509adbc8f2da4b0784a052edbdf74a88f5759fd3c331603ffb36",
+      "fixtures_sha256": "850d10c7a4d9354e8195f7f33f423e8938446a5980e311257eb8c89e7e054bde"
+    },
+    "source_bytes": "Root must verify complete immutable source/fixture bytes before constructing the functions.",
+    "old_functions": "Do not import/call the old oracle, old verifier, old 19 cases or Q52 cases."
+  },
+  "fixed_call_budget": {
+    "public_rule_calls": 16,
+    "internal_formula_passes": {
+      "risk": 5,
+      "mixture": 7,
+      "kernel_tv": 2,
+      "value": 1,
+      "capital": 2,
+      "total": 17
+    },
+    "expected_complete": 12,
+    "expected_specified_rejects": 4,
+    "expected_field_checks": 111,
+    "driver_entries": 1,
+    "qualification_repeats": 0,
+    "models": 0,
+    "fits": 0,
+    "data_fetches": 0,
+    "random_draws": 0,
+    "host_H": 0,
+    "Rust_HIA": 0,
+    "exp_log_float_sqrt": 0
+  },
+  "algorithmic_caps": {
+    "input_ascii_bytes_per_call": 2097152,
+    "independent_units_per_risk_call": 65536,
+    "compressed_rows": 1024,
+    "policies_including_baseline": 8,
+    "outputs": 4,
+    "laws": 4,
+    "complete_vector_weighted_cells_per_risk_call": 114688,
+    "DAG_nodes": 64,
+    "edges_per_node": 64,
+    "rank": 64,
+    "joint_atoms_per_row": 64,
+    "input_rational_bits": 256,
+    "guarded_intermediate_integer_bits": 4096,
+    "tail_bits": 64,
+    "radius_grid_bits": 24,
+    "per_call": {
+      "guards": 8000000,
+      "rational": 2000000,
+      "integer": 16000000,
+      "gcd": 16000000,
+      "comparisons": 2000000,
+      "prefix": 128
+    },
+    "counting_scope": "Explicit guarded helper operations and dimensions; not a measurement of all V8 primitives or physical execution cost.",
+    "physical_wall_seconds": null,
+    "physical_memory_bytes": null,
+    "no_native_or_runtime_sufficiency_claim": true
+  },
+  "future_execution": {
+    "sole_dispatcher": "Root",
+    "actual": null,
+    "fixed_suite": "One call of the frozen driver only, after Root source review.",
+    "failure": "Keep the full return, phase/counters/input identity and every returned case. Do not revise expected fields and replay the same failed package.",
+    "success_scope": "Synthetic arithmetic/mechanism qualification only; not actual independent calibration or a policy quality result.",
+    "independent_calibration": "Not authorized or supplied by this finite synthetic execution; requires the separate frozen data/policy design in the proof."
+  },
+  "source_construction_checks": {
+    "checks": "Full authored source inspection, explicit hand fixture arithmetic, fixture identity/field counts, immutable whole-byte readback.",
+    "candidate_or_driver_called": false,
+    "source_native_parser_executed": false,
+    "old_source_edits": false
+  }
+}

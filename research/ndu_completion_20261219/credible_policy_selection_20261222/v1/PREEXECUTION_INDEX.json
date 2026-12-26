@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.credible-policy-rule.index.v1",
+  "title": "Frozen-policy independent calibration, shared-root mixtures, and recursive NDU/capital envelopes",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_normal_prefix": "research/ndu_completion_20261219/credible_policy_selection_20261222/v1/",
+  "status": "Complete immutable source package; no new candidate/driver/data/model/H execution.",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "9542d7a5070766a30481d70f859f3483df49cb90",
+    "bytes": 1898,
+    "sha256": "82cfbc702fe9dbf2322813706f2cbacba569e5e83b431c0e6ae97b89e6ce230a"
+  },
+  "read_order": [
+    {
+      "name": "CREDIBLE_POLICY_SELECTION_ZH.md",
+      "blob": "8b4f53912fbbb591acee034da404b47b0c73375c",
+      "bytes": 26001,
+      "sha256": "9db08b40f4bb06bef35c04da642a060ccc58196cdbc59012fccafc226a9de9d1",
+      "lines": 215
+    },
+    {
+      "name": "CONTRACT.json",
+      "blob": "7ddc318cfedbafe985a81472d4dce4ae3893350d",
+      "bytes": 6106,
+      "sha256": "7986d8dd14645286c30184428b12f806b1a298c761a943f907d27c2f2ebd13ae",
+      "lines": 108
+    },
+    {
+      "name": "credible_policy_rule.js",
+      "blob": "a5d07537e86e4f2d376cbd003c2a844a68f9b47a",
+      "bytes": 15421,
+      "sha256": "a10e34b2b316509adbc8f2da4b0784a052edbdf74a88f5759fd3c331603ffb36",
+      "lines": 318
+    },
+    {
+      "name": "FIXTURES.json",
+      "blob": "da584557bc6e1dc5a089b3a57e75ac92a27155ca",
+      "bytes": 22506,
+      "sha256": "850d10c7a4d9354e8195f7f33f423e8938446a5980e311257eb8c89e7e054bde",
+      "lines": 914
+    },
+    {
+      "name": "fixed_credible_entry.js",
+      "blob": "c0d3db3aa4a0a34ae858e6f1910e4c7f7b571102",
+      "bytes": 2267,
+      "sha256": "fa3ff4b800b953d110896422121b8fcfb821dae52a6646eb753672ac46574ba5",
+      "lines": 44
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "blob": "078ac48319094f5ffc17838e5e0610cac5cae919",
+      "bytes": 3588,
+      "sha256": "c565890f4d6f9fd9d06c8bf04a67f8c9efae58f7c666a4fa7534c26af4cecdbc",
+      "lines": 96
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "602b233cf8d144155ef341ad78d76e1858cd6308",
+      "bytes": 3307,
+      "sha256": "de18f4b0e181fa4b192124497b8206946f93d97c288cd06a81a5360852dffa97",
+      "lines": 73
+    }
+  ],
+  "mathematical_results": [
+    "Conditional on training, M frozen complete policies and an independent complete-vector calibration sample yield simultaneous one-sided paired risk upper bounds across policies/outputs/fixed laws.",
+    "Exact rational Hoeffding sufficient inequality 5*n*r^2 >= 7*q*B^2 and union M*J*K/2^q <= delta_R; baseline has structural zero difference.",
+    "Every calibration-dependent common simplex vector inherits sum(w*U) as a risk upper bound on the same event; independent weight vectors for different mu are rejected.",
+    "A nonnegative bound row forces each strictly positive column's weight to zero; zero observed mean is not structural equality or a proof of true infeasibility.",
+    "NDU gain linearity requires the explicitly affine early-public seed entry; gain certificates are same-law full-Episode bounds, never a difference of two minima.",
+    "The kernel TV event and risk capital recurrence are uniform over the complete bounded child box, retain zero-count atoms and do not replace pathwise resource admission.",
+    "Finite recursive value errors use the actual nodewise max child and the same root law, including skipped ranks; encoder/joint law/driver/numeric defects remain separately justified.",
+    "Empirical fixed-sample reweighting, fixed-design conditional inference and population calibration are distinct; no old exposed calibration or UJI is recycled."
+  ],
+  "executable_scope": {
+    "entry": "crediblePortfolioRule(boundedAsciiJSON)",
+    "integrated": "calibrated_selection derives U from its own calibration input before verifying the one shared vector.",
+    "fixed_driver": "runCrediblePortfolioFixed",
+    "public_calls": 16,
+    "internal_formula_passes": 17,
+    "expected_checks": 111,
+    "expected_complete": 12,
+    "expected_rejected": 4,
+    "state": "Only hand expectations frozen; not run or syntax-compiled by this author.",
+    "prototype_is_not": "A data provenance verifier, a new trained policy, an LP optimizer, a physical scheduler, or native/HIA support."
+  },
+  "old_result_reference": {
+    "normal_ref": "20cf99a2b60f97942b57acc2d3d778d2e8573da1",
+    "ROOT_REVIEW_blob": "cbaaa6bcd9a7a698dd3f592ef7c5ce4811209067",
+    "reported": {
+      "oracle": 8,
