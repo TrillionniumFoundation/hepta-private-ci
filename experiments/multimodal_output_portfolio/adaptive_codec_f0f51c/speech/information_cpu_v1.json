@@ -1,0 +1,49 @@
+{
+  "task": "observed-after-A-v1",
+  "synthetic": true,
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "hardware": "CPU",
+  "optimum": {
+    "fixed": 0.8667198682759352,
+    "fixed_table": [
+      0.1,
+      0.7434145922715995,
+      0.5062369947202442,
+      0.8667198682759352,
+      0.8665318557048304
+    ],
+    "adaptive": 0.8913001459970424,
+    "strict_value": 0.02458027772110727
+  },
+  "arms": {
+    "open": {
+      "updates": 96,
+      "new_pairs": 1024,
+      "ndu": 0.8544104716178968,
+      "gap_to_own_bound": 0.012309396658038319,
+      "first_directional_error": 1.0430800781490238e-13,
+      "a_then_right_followup": 992,
+      "fit_and_eval_s": 20.922913810999944
+    },
+    "direct": {
+      "updates": 96,
+      "new_pairs": 1024,
+      "ndu": 0.8498051798283438,
+      "gap_to_own_bound": 0.04149496616869863,
+      "first_directional_error": 5.2893486032074e-13,
+      "a_then_right_followup": 988,
+      "fit_and_eval_s": 0.842028570000366
+    },
+    "qvi": {
+      "updates": 96,
+      "new_pairs": 1024,
+      "ndu": 0.8544689499137528,
+      "gap_to_own_bound": 0.03683119608328966,
+      "first_directional_error": 5.170094224699745e-13,
+      "a_then_right_followup": 992,
+      "fit_and_eval_s": 61.80394599100009
+    }
+  },
+  "wall_s": 86.05660819500008
+}

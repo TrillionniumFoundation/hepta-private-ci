@@ -41,7 +41,7 @@ def pack(entry, names, destination):
                 raise ValueError("reference source mismatch")
         else:
             data = (HERE / (name + ".py")).read_bytes()
-        contents[name + ".py"] = data.decode("utf8")
+        contents[Path(name).name + ".py"] = data.decode("utf8")
     header = """# Generated source bundle. The output location is the invocation directory.
 import tempfile, sys, runpy
 from pathlib import Path
@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as d:
 """
     payload = (
         header.replace("SOURCES", json.dumps(contents, ensure_ascii=True))
-        .replace("/ENTRY", "/" + repr(entry + ".py"))
+        .replace("/ENTRY", "/" + repr(Path(entry).name + ".py"))
         .encode()
     )
     compile(payload, str(destination), "exec")
@@ -65,11 +65,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "entry",
-        choices=["qualify", "natural", "certificate", "verify_native", "gate_study"],
+        choices=[
+            "qualify",
+            "natural",
+            "certificate",
+            "verify_native",
+            "gate_study",
+            "speech/information",
+        ],
     )
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     deps = {
+        "speech/information": ["qvi_torch", "policy", "speech/control"],
         "qualify": ["qvi_torch", "qvi_batch"],
         "natural": [
             "qvi_torch",
