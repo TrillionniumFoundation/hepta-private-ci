@@ -30,3 +30,483 @@
     },
     "lowering": {
       "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "exact_read_rule": "Selected profiles were independently hia_read from the server-issued LIVE manifest. Do not replace them using repository HEAD or an old receipt. Future calls must still match these fixed identities.",
+  "requests": [
+    {
+      "sequence": 1,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.assembly",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-artifact-assembly",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "d8bc14d23c8a565b5d06edec26fb270d6865ed17"
+          }
+        }
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_artifact"
+    },
+    {
+      "sequence": 2,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.authored_core",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-artifact-authored_core",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "0e4d397fc75b7259b97c4f6c64b1d82fe133739f"
+          }
+        }
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_artifact"
+    },
+    {
+      "sequence": 3,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.workload",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-artifact-workload",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "c1198629a12a2390c1a341f1fdad79cb7d294709"
+          }
+        }
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_artifact"
+    },
+    {
+      "sequence": 4,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.objective",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-artifact-objective",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "cd144e8516357a8b302e090d1b7c9e652b2d5b68"
+          }
+        }
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_artifact"
+    },
+    {
+      "sequence": 5,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.cost_policy",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-artifact-cost_policy",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "c123ab4db60c347fbbecb7bb6258eaac07a124a2"
+          }
+        }
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_artifact"
+    },
+    {
+      "sequence": 6,
+      "tool": "h_hia_context",
+      "bind_response_as": "context",
+      "args_template": {
+        "baseline_program": {
+          "$bind": "retained.authored_core"
+        },
+        "budget": {
+          "max_candidates": 1,
+          "max_memory_bytes": "268435456",
+          "max_model_tokens": 0,
+          "max_native_wall_ms": 60000,
+          "max_total_wall_ms": 300000,
+          "cost_policy": {
+            "$bind": "retained.cost_policy"
+          }
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+        },
+        "objective": {
+          "$bind": "retained.objective"
+        },
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-context",
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+        },
+        "workload": {
+          "$bind": "retained.workload"
+        }
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_context"
+    },
+    {
+      "sequence": 7,
+      "tool": "h_hia_candidate",
+      "bind_response_as": "candidate",
+      "args_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "change": {
+          "format": "hia-asm.v1",
+          "kind": "import",
+          "source": {
+            "$bind": "retained.assembly"
+          }
+        },
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-candidate"
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_candidate"
+    },
+    {
+      "sequence": 8,
+      "tool": "h_hia_verify",
+      "bind_response_as": "core_verification",
+      "args_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-verify-core",
+        "candidate": {
+          "$bind": "candidate"
+        },
+        "base_program": {
+          "$bind": "retained.authored_core"
+        },
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission",
+          "behavior_equivalence"
+        ]
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_verify"
+    },
+    {
+      "sequence": 9,
+      "tool": "h_hia_emit",
+      "bind_response_as": "build",
+      "args_template": {
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+        },
+        "candidate": {
+          "$bind": "candidate"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+          }
+        },
+        "context": {
+          "$bind": "context"
+        },
+        "output_kind": "shared",
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-emit",
+        "verification_receipts": [
+          {
+            "$bind": "core_verification"
+          }
+        ]
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_emit"
+    },
+    {
+      "sequence": 10,
+      "tool": "h_hia_verify",
+      "bind_response_as": "native_verification",
+      "args_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-verify-native",
+        "candidate": {
+          "$bind": "candidate"
+        },
+        "base_program": {
+          "$bind": "retained.authored_core"
+        },
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": {
+            "id": "hia-backend-v1",
+            "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+          },
+          "native_artifact": {
+            "$bind": "build.native_artifact"
+          },
+          "build_receipt": {
+            "$bind": "build.receipt"
+          }
+        },
+        "claims": [
+          "encoding_check",
+          "lowering_refinement"
+        ]
+      },
+      "mcp_tool": "mcp__codex_apps__h_hia_verify"
+    },
+    {
+      "sequence": 11,
+      "tool": "h_hia_evaluate",
+      "mcp_tool": "mcp__codex_apps__h_hia_evaluate",
+      "bind_response_as": "evaluation",
+      "args_template": {
+        "baseline_artifact": {
+          "$bind": "build.native_artifact"
+        },
+        "candidate_artifact": {
+          "$bind": "build.native_artifact"
+        },
+        "build_receipt": {
+          "$bind": "build.receipt"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-q52-four-mass-hia-282018167c22-v1-evaluate",
+        "verification_receipts": [
+          {
+            "$bind": "core_verification"
+          },
+          {
+            "$bind": "native_verification"
+          }
+        ]
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "sequence": 1,
+      "bind_response_as": "retained.assembly",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 2,
+      "bind_response_as": "retained.authored_core",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 3,
+      "bind_response_as": "retained.workload",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 4,
+      "bind_response_as": "retained.objective",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 5,
+      "bind_response_as": "retained.cost_policy",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 6,
+      "bind_response_as": "context",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "context"
+      ]
+    },
+    {
+      "sequence": 7,
+      "bind_response_as": "candidate",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "candidate"
+      ]
+    },
+    {
+      "sequence": 8,
+      "bind_response_as": "core_verification",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "verification_receipt"
+      ]
+    },
+    {
+      "sequence": 9,
+      "bind_response_as": "build.native_artifact",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "native_artifact"
+      ],
+      "additional": [
+        {
+          "bind_response_as": "build.receipt",
+          "path": [
+            "report",
+            "response",
+            "result",
+            "build_receipt"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 10,
+      "bind_response_as": "native_verification",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "verification_receipt"
+      ]
+    },
+    {
+      "sequence": 11,
+      "bind_response_as": "evaluation",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "evaluation_receipt"
+      ],
+      "additional": [
+        {
+          "bind_response_as": "measurements",
+          "path": [
+            "report",
+            "response",
+            "result",
+            "measurements"
+          ]
+        },
+        {
+          "bind_response_as": "full_cost_ledger",
+          "path": [
+            "report",
+            "response",
+            "result",
+            "full_cost_ledger"
+          ]
+        }
+      ]
+    }
+  ],
+  "binding_guards": [
+    "Local $bind names are not API fields; copy exact full reference objects from complete saved responses.",
+    "Require original request identity, terminal success, complete and durable stdout/stderr and both EOFs before binding.",
+    "Require report.complete=true, response.status=completed and the selected installed profile identities. A launch acknowledgement is insufficient.",
+    "build.receipt is extracted from result.build_receipt, never result.receipt.",
+    "Evaluate baseline_artifact and candidate_artifact are the same new build.native_artifact; never an old ELF.",
+    "Retain all source/Core/workload bytes, build and verification receipts, full proof assumptions and SMT artifacts, native bytes, and all 16 per-case observations in both arms.",
+    "Failure or unknown operation stops the chain; reconcile only the original identity. No implicit retry, new key, expired-context replacement, workload reduction or fallback.",
+    "The 300000 ms context limit starts at context creation and includes delays. Retain inputs before creating the single context.",
+    "No adopt/rollback, slot mutation, extra projection, model, Cargo, Rust adapter invocation or Rust compilation is requested."
+  ],
+  "total_logical_requests": 11,
+  "expected_full_native_calls": 32,
+  "expected_full_vm_calls": 32,
+  "expected_distinct_inputs": 16,
+  "expected_all_returns_no_traps": true,
+  "actual_bindings": {
+    "retained.assembly": null,
