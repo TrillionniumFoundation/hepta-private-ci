@@ -1,0 +1,107 @@
+// Exact state count by three positive coordinates and a positive prefix length.
+// All arithmetic is built with overflow checks enabled.
+use std::thread;
+
+const CAP: u64 = $cap;
+const MODES: [[i64;6];2] = [$pre, $post];
+
+#[derive(Default, Clone, Copy)]
+struct Census {
+    zero: u64,
+    positive: u64,
+    scanned: u64,
+    doubles: u64,
+}
+
+#[inline(always)]
+fn triangle(remaining: u64) -> u64 {
+    (remaining + 1) * (remaining + 2) / 2
+}
+
+#[inline(always)]
+fn fill<const M: usize>(b: u64, c: u64, d: u64, r: u64, k: u64, goal: i64) -> u64 {
+    let [a0,b0,c0,d0,_,_] = MODES[M];
+    let deficit = r as i64*a0 - goal - 1;
+    if deficit < 0 { return 0; }
+    // A minimal number of A items is equivalent to the largest possible number
+    // of lower-valued items affordable under the strict score requirement.
+    let take_b = b.min((deficit / (a0-b0)) as u64);
+    let after_b = deficit - take_b as i64*(a0-b0);
+    let take_c = c.min((after_b / (a0-c0)) as u64);
+    let after_c = after_b - take_c as i64*(a0-c0);
+    let take_d = d.min((after_c / (a0-d0)) as u64);
+    let minimum = r.saturating_sub(take_b+take_c+take_d);
+    let consumed = b+c+d+k+minimum;
+    if consumed <= CAP { triangle(CAP-consumed) } else { 0 }
+}
+
+fn slice<const M: usize>(n: u64) -> Census {
+    let [a0,b0,c0,d0,q,t] = MODES[M];
+    let mut report = Census::default();
+    let free = CAP-n;
+    let mut margins = Vec::with_capacity(triangle(free) as usize);
+    for a in 0..=free {
+        for e in 0..=free-a {
+            margins.push(a as i64*a0 - e as i64*q);
+        }
+    }
+    margins.sort_unstable();
+    let first = (t/a0) as u64+1;
+    for d in 0..=n {
+        for c in 0..=n-d {
+            let b = n-d-c;
+            let common = b as i64*b0+c as i64*c0+d as i64*d0;
+            report.zero += margins.partition_point(|&x| x <= t-common) as u64;
+            let mut lower = 0;
+            let mut prev = 0;
+            'bands: for (end,weight) in [(d,d0),(d+c,c0),(n,b0),(CAP,a0)] {
+                let start = (prev+1).max(first);
+                if start > end {
+                    lower += (end-prev) as i64*weight;
+                    prev = end;
+                    continue;
+                }
+                lower += (start-prev-1) as i64*weight;
+                for r in start..=end {
+                    // lower and upper are the sums of the least r-1 and least r values.
+                    let upper = lower + weight;
+                    let k = ((lower-t+q-1).max(0)/q) as u64;
+                    let base = n.max(r)+k;
+                    if base > CAP { break 'bands; }
+                    let goal = t + k as i64*q;
+                    if upper > goal {
+                        // The least r items already cross. Any composition containing
+                        // r positives works. The next k also satisfies the prior constraint.
+                        report.positive += triangle(CAP-base);
+                        if base < CAP {
+                            report.positive += fill::<M>(b,c,d,r,k+1,goal+q);
+                            report.doubles += 1;
+                        }
+                    } else {
+                        report.positive += fill::<M>(b,c,d,r,k,goal);
+                    }
+                    report.scanned += 1;
+                    lower = upper;
+                }
+                prev = end;
+            }
+        }
+    }
+    report
+}
+
+fn collect<const M: usize>() -> Vec<Census> {
+    let [a,b,c,d,q,t] = MODES[M];
+    assert!(q>a && a>b && b>c && c>d && d>0 && t>=0 && CAP<=512);
+    (0..=CAP).map(slice::<M>).collect()
+}
+
+fn main() {
+    let first = thread::spawn(collect::<0>);
+    let second = collect::<1>();
+    for (mode,bins) in [first.join().unwrap(),second].iter().enumerate() {
+        for (n,s) in bins.iter().enumerate() {
+            println!("{} {} {} {} {} {}",mode,n,s.zero,s.positive,s.scanned,s.doubles);
+        }
+    }
+}
