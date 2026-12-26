@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.minilm.continued-deployment-requests.v1",
+  "Root_only": true,
+  "dispatch_ready": false,
+  "stages": {
+    "acquire": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/run_minilm_continued.py",
+        "--stage",
+        "acquire",
+        "--auth-sha256",
+        null
+      ],
+      "cwd": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3",
+      "timeout_seconds": 5400,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "idempotency_key": "ndu-minilm-continued-acquire-282018167c22-v3",
+      "authority_path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.acquire.json",
+      "authority_template": {
+        "name": "AUTH.acquire.template.json",
+        "blob": "dc024af5a2a01cb27453808dbb1e71ce10861853",
+        "bytes": 9625,
+        "sha256": "909ae3c615f93879dd8c799b702b7b92593eeb225eff26fa4c754984470fed92"
+      },
+      "actual": null
+    },
+    "install": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/run_minilm_continued.py",
+        "--stage",
+        "install",
+        "--auth-sha256",
+        null
+      ],
+      "cwd": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3",
+      "timeout_seconds": 900,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "idempotency_key": "ndu-minilm-continued-install-282018167c22-v3",
+      "authority_path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.install.json",
+      "authority_template": {
+        "name": "AUTH.install.template.json",
+        "blob": "4c21a025a33b184177e8dee4de412946874e6014",
+        "bytes": 9763,
+        "sha256": "0775da5617b7760f94ce033adafe41392467a149a847cfa2f351c2b0352d80f3"
+      },
+      "actual": null
+    }
+  },
+  "preconditions": {
+    "acquire": [
+      "Exact18 source files fully materialized and pinned; new acquire_v3/wheelhouse_v2/model_v2 absent",
+      "Actual old failed134 originals and22 complete reusable files remain intact",
+      "Root-approved fixed single-hostaddition; originalH1/302 observation retained"
+    ],
+    "install": [
+      "Current four-fetch continuation H0 + fullterminal summary/MF/rawOwner logs accepted byRoot",
+      "Fixed22 copy +4 fetch artifacts complete/fullSHA; no oldH1 substituted",
+      "Authority writer output H0+receipt+summary; install_v3/venv_v1 absent"
+    ]
+  }
+}
