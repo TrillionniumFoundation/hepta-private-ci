@@ -954,3 +954,206 @@
 +  },
 +  "compile_successor_v3": {
 +    "parent_index": "cd87f3e368fb92c443aeaf2ee7159ffe3fbccc1c",
++    "reason": "Two E0282 closure type annotations only; separate source/build/science roots; reuse already accepted data.",
++    "runtime_source_bytes_delta": 113,
++    "rust_overlay_bytes_delta": 40,
++    "source_and_plan_bytes_delta": 7822,
++    "source_first_last_read_delta_bytes": 15644,
++    "current_native_files": 32,
++    "current_native_bytes": 2480344,
++    "current_joined_workspace_bytes": 2008492,
++    "build_python_write_upper": 261105068,
++    "build_python_write_cap": 1073741824,
++    "build_python_write_margin": 812636756,
++    "source_phase_names_dispatched": [
++      "build",
++      "science"
++    ],
++    "data_replay": false,
++    "additional_source_member_reads": 0,
++    "additional_model_or_exp_calls": 0,
++    "added_data_read_operations": 0,
++    "caps_unchanged": true,
++    "actual_new_Cargo_time": null,
++    "prior_Cargo_failure_seconds": 15.91153248,
++    "prior_duration_is_not_a_new_time_guarantee": true,
++    "original_failed_source_output_unchanged": true
+   }
+ }
+--- a/ARTIFACT_INTERFACE.json
++++ b/ARTIFACT_INTERFACE.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.pen-pair.artifact-interface.v1",
+   "actual": null,
+-  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and original source/runtime first/last pins. Execution completion and quality gain remain separate. Artifact retention v2 additionally requires the two independent owned executable files and exact original/copy/manifest joins; old v1 build results cannot satisfy the new source-freeze identity.",
++  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and source/runtime first/last pins. Revision v3 reuses accepted original data_run_v1 and requires a new same-v3-freeze successful build in compile_run_v2. Its two independent executable copies and original/copy/manifest joins remain mandatory. Old failed build is retained and cannot satisfy this gate. Execution completion and quality gain remain separate.",
+   "source": "run_pen_pair.py / pen_pair_science.py / pen_pair_verify.py / original pen_pair_critic.py",
+   "data": {
+     "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+@@ -12,7 +12,50 @@
+     "data_sha256": "SHA256 of full original DATA_RECEIPT.json bytes; embeds exact split/member provenance",
+     "labels": "LABELS.json, never serialized into native inference stdin",
+     "inference": "INFERENCE.json: critic_fit[512][2][16], baseline_calibration[128][2][16], exposed_test[256][2][16]",
+-    "actual_pins": null
++    "actual_pins": {
++      "DATA_MANIFEST.json": {
++        "bytes": 678,
++        "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75"
++      },
++      "DATA_RECEIPT.json": {
++        "bytes": 208980,
++        "sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85"
++      },
++      "DATA_RESULT.json": {
++        "bytes": 1180,
++        "sha256": "d4cb46200d6752483ae096f6f0c33cb00f5896d117bad542401484e27c39fb65"
++      },
++      "ENTRY_RESULT.json": {
++        "bytes": 21475,
++        "sha256": "523a4f978449d07f1225c01a8e156aa9343cacf627665bccef18d313fb063ee3"
++      },
++      "INFERENCE.json": {
++        "bytes": 89831,
++        "sha256": "e1bc03bfca52b5fdbc0b468490214cd9e1d56f760f4fc08ef9146fbbbe53d96b"
++      },
++      "LABELS.json": {
++        "bytes": 5435,
++        "sha256": "4a19ff6b2399afd865ac4f300840012f49933b213271ff4d171e6fd92817b687"
++      },
++      "ENTRY_MANIFEST.json": {
++        "bytes": 735,
++        "sha256": "3b676d038ee9dc0aef071b838bf8c5f9e99049bad7aa81b507bc5395512adffb"
++      }
++    },
++    "actual_publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
++    "H": {
++      "job_id": "1a2b13457a7-d253-2d53f",
++      "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "cancelled": false,
++      "timed_out": false
++    },
++    "replayed": false
+   },
+   "teacher": {
+     "names": [
+@@ -157,8 +200,8 @@
+   "scope": "Fixed existing experiment artifacts only; a future rank update requires its own source review and actual execution. No consumer may change this frozen policy/split/acceptance.",
+   "compile": {
+     "schema": "hepta.pen-pair.compile-result.v1",
+-    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/RESULT.json",
+-    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/MANIFEST.json",
++    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/RESULT.json",
++    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/MANIFEST.json",
+     "original_artifacts": "artifacts[name] preserves Cargo path, full pin, metadata, compiler_artifact and build_finished; artifacts_after[name] rechecks those originals.",
+     "retained_artifacts": "artifacts[name].execution_artifact and execution_artifacts_after[name] identify the separate copy and exact full pin/metadata; artifact_retention retains reservations, attempts and partial failures.",
+     "names": [
+@@ -166,8 +209,8 @@
+       "wire_tests"
+     ],
+     "paths": {
+-      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/inference",
+-      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/wire_tests"
++      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/inference",
++      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/wire_tests"
+     },
+     "manifest_members": [
+       "execution_artifacts/inference",
+@@ -177,5 +220,15 @@
+     "required": "passed=true, complete source/compiler/vendor/original/copy first-last checks, two complete retained attempts, all four original Owner commands closed and all eight tests passed. Root still accepts the full H/EOF/RESULT/MANIFEST independently.",
+     "science_source": "Only the retained inference path/pin from the same new source-freeze build; the native target path is evidence, not the execution dependency.",
+     "actual_pins": null
+-  }
++  },
++  "current_source_freeze": {
++    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/SOURCE_FREEZE.json",
++    "blob_sha": "d0dc3b1d68791c7db93c9ef832eb80ecf56d10d3",
++    "bytes": 4511,
++    "sha256": "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
++    "lines": 130,
++    "full_readback": true
++  },
++  "science_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2",
++  "native_type_annotation_change": "The two existing error-returning policy closures now explicitly return Result<(), String>; serialized scientific field names and operation/order contracts are unchanged."
+ }
+--- a/IO_CONTRACT_ZH.md
++++ b/IO_CONTRACT_ZH.md
+@@ -2,25 +2,25 @@
+ 
+ 本包只连接已冻结四科学核与原 point / portfolio 库，未执行候选。父实际 b39bae672901ccbba7d6d90ac995ca77436e88e1 的 3 测试/40 行计数对照不替代本次真实标签评价。
+ 
+-## 三个独立阶段
++## 两个新阶段与已接受的数据阶段
+ 
+-根为 /home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1。32 个物化文件只在 source_v1；AUTH 位于根。build/data/science 分别创建 compile_run_v1、data_run_v1、science_run_v1，已有输出一律拒绝。不重试、不恢复、不扩大预算。
++根为 /home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1。32 个物化文件 create-only 放在 source_v2；新 build/science 分别创建 compile_run_v2、science_run_v2，使用 AUTH_build_v2.json / AUTH_science_v2.json。原 source_v1、compile_run_v1 失败原件保留；data_run_v1 已被 Root 接受，后继只读复用，不发新的 data AUTH 或 request。已有新目标一律拒绝，不覆盖、不自动重试、不扩大预算。
+ 
+-build 与 data 可分别准备。science 必须等待 Root 全文接受二者实际原 H、双 EOF、完整输出和最后 source 门。模板空槽不是派发许可；Root 冻结实际 AUTH 后将完整 SHA 填进固定 request。不得换 key 重放终态任务。
++data 原 H 1a2b13457a7-d253-2d53f 已实际完成，正常提交 4859a5202773a46abf2224fa6bfa193d5556d764。DATA_MANIFEST 为678 B / ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75，DATA_RECEIPT 为208980 B / 8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85。新 science 还须等 Root 接受新 build H、全部 source/Owner/产物闭合；其 compile 输入必须属于本次新 freeze。模板空槽不是派发许可。build/science 使用 v3 新逻辑 key，原终态任务不重放。
+ 
+ ### build
+ 
+-原 4 bundles、183 文件/1,987,197 B、24 locked archives、31 外部输入不改。原 pen_prepare 完整验证后只添真实 bin 和 pen_pair_support/mod.rs 两路径，变为 185 文件/2,008,452 B。原 Cargo 已有 serde/serde_json 正常依赖，辅助目录没有 main.rs，不构成新自动 bin。
++原 4 bundles、183 文件/1,987,197 B、24 locked archives、31 外部输入不改。原 pen_prepare 完整验证后只添真实 bin 和 pen_pair_support/mod.rs 两路径，变为 185 文件/2,008,492 B。原 Cargo 已有 serde/serde_json 正常依赖，辅助目录没有 main.rs，不构成新自动 bin。
+ 
+ 两次原 Cargo --offline --locked、ci-test、x86_64-unknown-linux-gnu、-j1，分别产生真实 inference bin 与该 bin 的 test executable。另一次完整 list 和一次运行全部恰好8名：8 passed/0 filtered。合计4原 Owner；20原 argv/stdin/stdout/stderr/receipt 保存。不写旧 target/cache/source，不运行旧 portfolio 测试或模型。
+ 
+-RESULT schema=hepta.pen-pair.compile-result.v1；artifacts 与 artifacts_after 保留原 Cargo 路径、完整 pin 和 metadata。每件产物第一次完整读取时，原 create-only materialize 把原字节保全到 compile_run_v1/execution_artifacts/inference 或 wire_tests，mode0755、nlink1、不同 inode，完整读回及 file/parent fsync。两件合计≤16 MiB，原目标仍做末次完整核验；副本另做首末完整 pin/metadata 门。list 与8例直接执行 wire_tests 副本。
++RESULT schema=hepta.pen-pair.compile-result.v1；artifacts 与 artifacts_after 保留原 Cargo 路径、完整 pin 和 metadata。每件产物第一次完整读取时，原 create-only materialize 把原字节保全到 compile_run_v2/execution_artifacts/inference 或 wire_tests，mode0755、nlink1、不同 inode，完整读回及 file/parent fsync。两件合计≤16 MiB，原目标仍做末次完整核验；副本另做首末完整 pin/metadata 门。list 与8例直接执行 wire_tests 副本。
+ 
+ MANIFEST schema=hepta.pen-pair.compile-manifest.v1，新纳入 execution_artifacts/inference 与 execution_artifacts/wire_tests。execution_artifacts_after 给后续 science 的唯一 executable 路径；science 要求它逐字等于原 Cargo pin、保存记录、MANIFEST和实际 metadata，并绑定本次新freeze。必须 Root 接受完整 source/compiler/vendor/原产物/副本与全部 Owner closure，不能只看 Cargo exit0。
+ 
+ ### data
+ 
+-完整原 ZIP：1668118 B / 1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64。新路径 inputs/pendigits.zip。历史 native 路径未知，不猜补。独立 DOWNLOAD_INDEX 保留为一次 bounded request；相同 SHA 也可由 Root create-only 准入，不能换数据。
++完整原 ZIP：1668118 B / 1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64。原 inputs/pendigits.zip 的下载和 data_run_v1 已成功；本后继不下载、不重新解析、不重新写数据。下面是已完成数据合同，science 沿原五件读取及首末门复用真实输入/标签。
+ 
+ 原 prepare_archive 读取 train7494/test3498。raw16去重，冲突标签拒绝；SHA(domain||raw16)后raw16排序，不按标签排序。train前1024+后256组成512 fit/128 calibration pairs。test先排除全部train复制，再固定512个组成256 pairs。不能补样本/换种子/按输出重选。
+ 
+@@ -48,8 +48,8 @@
+ 
+ RESULT schema=hepta.pen-pair.science-result.v1；MANIFEST schema=hepta.pen-pair.science-manifest.v1。结果接source/runtime/inputs首末、Owner/sink/partial work、fit/exp账与QUALITY pin。MANIFEST逐文件完整bytes/SHA，含8Owner文件。正常30科学文件，最多32，科学写48MiB、含Owner52MiB；RESULT单件6MiB是ROG限制，不假称可直接进入云private600的4MiB单件门。
+ 
+-后继必须通过actual RESULT/MANIFEST和Root H接受记录绑定teacher shards、DATA_RECEIPT、FIT、critic、QUALITY；当前输出pins全空。不能用FIT预测代替真实测试输出，不能在此改变固定split/菜单/λ。
+-## 两个可执行产物的保全后继
++后继必须通过actual RESULT/MANIFEST和Root H接受记录绑定teacher shards、DATA_RECEIPT、FIT、critic、QUALITY；新 build/science 输出pins仍空；data 原实际pins已固定。不能用FIT预测代替真实测试输出，不能在此改变固定split/菜单/λ。
++## 历史 v2：两个可执行产物保全（原文边界保留）
+ 
+ 本 v2 只改 pen_pair_build.py 和 run_pen_pair.py 的 artifact 读写/消费链；四科学核、四薄 IO 核、原 Owner、模型、数据、菜单、case 数与 exp 调用不改。旧 8d0d7bea 整包保留。v2 是源码修订号；native source_v1/三个 run_v1 原提案名称保持，只允许 create-only，不能据本包推断宿主路径仍为空。Root 必须先核路径准入；已有目标停止，不覆盖旧包。请求使用明确 v2 的新逻辑 key，但全部模板 approved=false/actual=null。
+ 
+@@ -58,3 +58,9 @@
+ 正常23个manifest成员、加manifest为24文件；把34 MiB stdout、34 MiB stderr、4 MiB已准入receipt、32768 B argv、6 MiB RESULT、16 MiB副本及65536 B manifest全部合计98,664,448 B，低于96 MiB帽1,998,848 B。该式使用已准入receipt≤1 MiB；失败Owner可能先写更大receipt再拒绝，因此不将这个正常上界冒称所有失败前缀的事前硬界。失败保留既有partial和首错；末次manifest或deadline失败可以没有完整manifest，原H失败具有最终否决权。
+ 
+ 后续science只依赖受保全的inference副本、原固定model和成功build原件，不需继续存在Cargo target中的binary。compile内仍要求原产物从选择到最后核查不变；本修复不允许故意删除target、改任何旧证据或跳过原门。
++
++## 本次 v3：两个 E0282 与独立新目录
++
++原 build H 1a2b13405b6-d253-2d539 仅执行第一 Cargo，返回101，两个 E0282 位于 policy 的54/190行；0 wire test、0 model。原件正常提交 e193f18d8da0b858c665580c44e91712baa233ce，保留为失败。仅这两处闭包声明增加 Result<(), String>，共40 B；闭包体、错误保留、操作顺序、三菜单、固定fit和两个认证exp原字不改。entry 路径变更73 B，transport仅 science 根替换；build helper、Owner和原24锁包不改。
++
++新运行源32件合计2480344 B，较cd87 v2多7822 B；全部首末完整读增15644 B。新185文件源码多40 B，保守Python写上界261105068 B，仍在1 GiB原帽。二产物保全16 MiB、正常96 MiB证据、48/52 MiB科学写、所有case/调用/时间/内存帽不变。15.911532480秒是原失败Cargo的实际耗时，不保证后继成功时限。没有新的执行结果或收益声明。
+--- a/NATIVE_ADDITIONS.patch
++++ b/NATIVE_ADDITIONS.patch
+@@ -277,7 +277,7 @@
+ +        || r.first_error.is_some() || r.class_comparisons != 0 || r.done {
+ +        return Err("fresh_prefix_receipt".into());
+ +    }
+-+    let answer = (|| {
+++    let answer: Result<(), String> = (|| {
+ +        for stop in [4, 6, 8] {
+ +            r.begin_attempts += 1;
+ +            let mut s = model.model.start_point_session_v1(&input,
+@@ -413,7 +413,7 @@
+ +        }
+ +    };
+ +    r.latest = Some(s.view());
+-+    let answer = (|| {
+++    let answer: Result<(), String> = (|| {
+ +        for _ in 0..4 { step(&mut s, Action::Refine(0), r)?; step(&mut s, Action::Refine(1), r)?; }
+ +        let v = s.view();
+ +        let mut words = [0; 192];
