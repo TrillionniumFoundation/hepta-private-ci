@@ -6,6 +6,7 @@ async function(sequence){
  if(!load("hia144_origin_guard_publication"))throw Error("missing published origin guard");
  const t=c.parse(load("hia142_prerequisite_payloads")["HIA_REQUEST_TEMPLATES.json"].content).requests.find(r=>r.sequence===sequence);
  if(!t||sequence<6||sequence>10)throw Error("fixed sequence");
+ if(sequence>6&&!load("hia144_semantic_gate_"+(sequence-1)))throw Error("previous semantic gate not closed");
  const bindings=load("hia144_bindings");
  function resolve(v){if(Array.isArray(v))return v.map(resolve);if(v&&typeof v==="object"){if(Object.keys(v).length===1&&v.$bind){const r=bindings[v.$bind];if(!r)throw Error("missing original binding "+v.$bind);return JSON.parse(JSON.stringify(r));}return Object.fromEntries(Object.entries(v).map(([k,z])=>[k,resolve(z)]));}return v;}
  const request={sequence,tool:t.tool,bind_response_as:t.bind_response_as,args:resolve(t.args_template),source_publication:load("hia144_source_publication").commit,origin_guard_publication:load("hia144_origin_guard_publication").commit,prior_completions_publication:load("hia144_latest_completion_publication").commit};
