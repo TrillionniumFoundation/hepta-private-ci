@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.exact-f64-simplex-q52.execution-plan.v1",
+  "status": "source frozen before any new qualification",
+  "relationship": "Independent exact arithmetic candidate; current Fraction Python training source, original19 NDU calls and all scientific gates remain unchanged",
+  "fixed_workload": {
+    "entry": "runExactQ52Fixed",
+    "cases": 26,
+    "checks": 275,
+    "candidate_calls": 26,
+    "oracle_calls": 26,
+    "candidate_accepts": 19,
+    "candidate_rejects": 7,
+    "oracle_accepts": 20,
+    "oracle_rejects": 6,
+    "exact_projection_cross_products": 152,
+    "random_inputs": 0
+  },
+  "expected_source_tests": "Hand-derived counts/rho and independent all15-active-subset KKT oracle; candidate and oracle must agree before success",
+  "bounds": {
+    "candidate_step_limit": 4096,
+    "candidate_signed_bits": 1152,
+    "oracle_step_limit": 50000,
+    "oracle_reduced_result_bits": 1200,
+    "oracle_intermediate_bits": 2401,
+    "comparison_product_bits": 2401,
+    "Rust_source_limb_limit": 8192,
+    "Rust_derived_limb_visit_bound": 2390
+  },
+  "execution_boundary": {
+    "pure_V8_entry_invocations": 1,
+    "tools_or_imports_inside_functions": 0,
+    "clock_inside_functions": 0,
+    "Python_candidate_runs": 0,
+    "Rust_compiles": 0,
+    "Rust_runs": 0,
+    "HIA_runs": 0,
+    "models": 0,
+    "H_or_host": 0,
+    "PEN_CAL_UJI_reads": 0,
+    "normal_refs": 0,
+    "performance_claim": false
+  },
+  "preconditions": [
+    "Complete immutable source/fixtures/expected outputs/proof freeze",
+    "Complete UTF8 byte/SHA readback",
+    "Exact original-word interpretation; no JS Number F64 roundtrip",
+    "Use new store namespace; do not call old19 reference"
+  ],
+  "sequence": [
+    "Verify frozen bytes and hashes",
+    "Instantiate only the fixed pure JS candidate/oracle/driver",
+    "Call fixed driver once for all26 frozen cases",
+    "Preserve complete result and failure prefix",
+    "Create immutable RESULT and final manifest"
+  ],
+  "failure_rule": "Any unexpected failure preserves the first result and stops. No automatic repeat, threshold relaxation, or replacement of raw words.",
+  "Rust_scope": "Standalone no-allocation source candidate for a future build. JS result cannot be reported as Rust compilation or native/HIA qualification.",
+  "future_native_checks": [
+    "Compile the exact retained Rust source",
+    "Run24 representable typed cases through Rust; C24/C25 are adapter-only rejection cases with zero native calls",
+    "Compare counts/rho/active set; compare signed limb interpretation where exported",
+    "Exercise lower-budget first-error prefix",
+    "Bind upstream <d little-endian bytes and original affine/source/runtime epoch"
+  ],
+  "actual": null,
+  "next_execution_authority": "Root's instruction permits a single new qualification after source freeze; this source-only delivery records it as not yet invoked pending Root's explicit go-ahead"
+}

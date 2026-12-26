@@ -92,3 +92,42 @@
     "general_big_integer_division_and_gcd": "oracle only, not attributed to the native candidate"
   },
   "logical_caps": {
+    "JS_steps": 4096,
+    "Rust_limb_visits": 8192,
+    "Rust_derived_visit_upper": 2390,
+    "Rust_additions_at_most": 58,
+    "Rust_negations_at_most": 28,
+    "Rust_comparisons_at_most": 41
+  },
+  "qualification": {
+    "fixed_cases": 26,
+    "manual_and_cross_checks": 275,
+    "candidate_calls": 26,
+    "oracle_calls": 26,
+    "candidate_expected_accepts": 19,
+    "candidate_expected_rejects": 7,
+    "oracle_expected_accepts": 20,
+    "oracle_expected_rejects": 6,
+    "new_pure_V8_entry_invocations": 1,
+    "old_19_NDU_calls_replayed": 0,
+    "random_cases": 0
+  },
+  "prefix_semantics": "All result fields and counters reflect completed work; final complete set only after validation; first error stops this invocation; no automatic retry",
+  "separation": {
+    "python_candidate_executed": false,
+    "Rust_compiled": false,
+    "Rust_executed": false,
+    "HIA_executed": false,
+    "current_training_replaced": false,
+    "performance_improvement_claim": false,
+    "model_or_data_access": false,
+    "physical_cost": null
+  },
+  "required_before_production": [
+    "Actual Rust compilation",
+    "Compare the24 representable typed word cases in Rust; retain two malformed-wire rejects in the adapter with zero native calls",
+    "Original upstream F64 word identity and endianness binding",
+    "Real failure-prefix/work accounting",
+    "Explicit call site and source epoch; no reuse of approximate i128 profile qualification"
+  ]
+}
