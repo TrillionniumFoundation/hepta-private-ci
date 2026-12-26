@@ -215,15 +215,31 @@ impl<W: AnchorWitnessStore + Send> OriginalVersion for CellGenerationJournalV2<W
         coordinator: &LearningIterationCoordinatorV1,
         previous_manifest: &CellBackendManifestV2,
     ) -> Result<LearningIterationObservationV1, AgentdError> {
+        // The original journal is bound to the task's exact LiveGenerationCurrent.
+        // Hold its mutex across the unworked-state check, complete selection
+        // validation and final live fence; no observation is retained between reads.
+        let observed = self.observe_generation().map_err(invalid)?;
+        if observed.snapshot().revision != 0
+            || observed.pending_request_digest().is_some()
+            || observed.pending_output().is_some()
+            || !observed.snapshot().prefix.is_empty()
+            || observed.snapshot().stopped
+        {
+            return Err(invalid("published task already contains GenerationV2 work"));
+        }
         let view = GenerationLearningReadbackV1 {
             journal: self,
             publication: original,
         };
-        if coordinator.next_task_bundle() == Some(&coordinator.snapshot().request.selected_bundle) {
+        let result = if coordinator.next_task_bundle()
+            == Some(&coordinator.snapshot().request.selected_bundle)
+        {
             view.read_selection(coordinator)
         } else {
             view.read_updated_selection(coordinator, previous_manifest)
-        }
+        }?;
+        self.require_current().map_err(invalid)?;
+        Ok(result)
     }
 }
 
@@ -334,6 +350,10 @@ impl PublishedCircuitFeatureTaskV1 {
             ));
         }
         current.check_current(target).map_err(invalid)?;
+        // Keep the boxed original journal on the same concrete authority chain.
+        // Later read checks can use its complete before/after CURRENT validation.
+        let guard: Arc<dyn CellGenerationCurrentV1> = current.clone();
+        let journal = journal.rebind_current(guard).map_err(invalid)?;
         let result: Self = Self(Arc::new(PublishedTask {
             original: Mutex::new(Box::new(journal)),
             current,
@@ -393,15 +413,9 @@ impl PublishedCircuitFeatureTaskV1 {
     }
 
     fn require_current(&self) -> Result<(), AgentdError> {
-        self.0
-            .current
-            .check_current(self.0.publication.target())
-            .map_err(invalid)?;
-        OriginalVersion::require_current(self.0.original.lock().map_err(invalid)?.as_ref())?;
-        self.0
-            .current
-            .check_current(self.0.publication.target())
-            .map_err(invalid)
+        // OriginalVersion validates the held journal's unchanged task state and
+        // the same live CURRENT chain before and after that observation.
+        OriginalVersion::require_current(self.0.original.lock().map_err(invalid)?.as_ref())
     }
 
     fn require_active(&self) -> Result<(), AgentdError> {

@@ -14,7 +14,6 @@ impl<W: AnchorWitnessStore> PublishedCircuitCellOwnerV1<W> {
     ) -> Result<LearningIterationObservationV1, AgentdError> {
         LearningIterationCoordinatorV1::from_snapshot(coordinator.snapshot().clone())
             .map_err(invalid)?;
-        self.task.require_current()?;
         let Publication::Update { original, previous } = &self.task.0.publication else {
             return Err(invalid("initial Feature task is not a learning selection"));
         };
@@ -29,12 +28,13 @@ impl<W: AnchorWitnessStore> PublishedCircuitCellOwnerV1<W> {
                 "learning selection differs from original completed source",
             ));
         }
+        // The original journal's selection method owns the complete live
+        // before/after fence while this one mutex remains held.
         let result = self.task.0.original.lock().map_err(invalid)?.selection(
             original,
             coordinator,
             &previous.manifest,
         )?;
-        self.task.require_current()?;
         Ok(result)
     }
 
