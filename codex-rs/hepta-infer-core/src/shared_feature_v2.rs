@@ -114,7 +114,7 @@ struct RetiredFeatureSnapshot {
     bytes: usize,
 }
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 struct ScopeFence {
     minimum_epoch: u64,
     generation: Option<Generation>,
@@ -992,3 +992,10 @@ mod original_capacity_tests {
         assert_eq!(cache.resident_bytes(), 16);
     }
 }
+
+#[path = "shared_feature_v2_batch.rs"]
+mod batch;
+
+#[cfg(test)]
+#[path = "shared_feature_v2_batch_tests.rs"]
+mod batch_tests;

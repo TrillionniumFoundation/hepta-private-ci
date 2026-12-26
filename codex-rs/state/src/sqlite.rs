@@ -186,6 +186,24 @@ impl SqliteConfig {
             .await
     }
 
+    /// Open a single in-memory database for fixture-level migration checks.
+    ///
+    /// Keep foreign keys enabled and the original single-connection pool.
+    /// Enable recursive triggers to preserve the current append-only constraints.
+    /// This non-durable fixture pool must not hold production evidence.
+    pub async fn open_in_memory_test_pool() -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(/*max*/ 1)
+            .connect_with(
+                SqliteConnectOptions::new()
+                    .in_memory(/*in_memory*/ true)
+                    .foreign_keys(/*on*/ true)
+                    .pragma(/*key*/ "recursive_triggers", /*value*/ "ON")
+                    .log_statements(LevelFilter::Off),
+            )
+            .await
+    }
+
     pub fn home(&self) -> &Path {
         self.sqlite_home.as_path()
     }
@@ -458,6 +476,11 @@ impl SqliteConfig {
             .max_connections(4)
             .connect_with(options)
             .await
+    }
+
+    /// Open a compaction owner with the original four-connection durable profile.
+    pub async fn open_compaction_pool(database_url: &str) -> Result<SqlitePool, Error> {
+        Self::open_durable_evidence_url(database_url).await
     }
 
     /// Configure a lazy pool for an existing owner database, preserving any

@@ -65,7 +65,7 @@ jobs:
         with:
           tool: nextest@0.9.111
 
-      - name: Retained State and Infer Core native regressions
+      - name: Retained State, Types, Windows owner, and Infer Core regressions
         shell: bash
         run: |
           set -euo pipefail
@@ -78,6 +78,8 @@ jobs:
           sha256sum Cargo.lock ../MODULE.bazel.lock > "$evidence_dir/locks.sha256"
           just test --locked \
             -p codex-state \
+            -p codex-hepta-types \
+            -p codex-utils-windows-private-state \
             -p codex-hepta-infer-core \
             --all-targets --test-threads 1 --retries 0 --no-tests fail \
             2>&1 | tee "$evidence_dir/default-tests.log"
@@ -91,7 +93,7 @@ jobs:
           git diff --exit-code
           git diff --cached --exit-code
 
-      - name: Retain State and Infer Core native evidence
+      - name: Retain native regression evidence
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
