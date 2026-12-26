@@ -364,7 +364,7 @@ fn cold_new_generation_recovers_original_ledger_ack_without_repeating_effects() 
             else {
                 anyhow::bail!("existing witnessed append remains a readonly response")
             };
-            assert_eq!(again, original.append);
+            assert_eq!(*again, original.append);
         }
         let stored = cold
             .fixture

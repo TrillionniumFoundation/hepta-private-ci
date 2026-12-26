@@ -30,7 +30,7 @@ async fn binding() -> crate::CanonicalProviderOutputCaptureBindingV1 {
     let (selected_candidate_id, selected_propensity) = observed
         .selected_decision()
         .expect("actual canonical selection");
-    let agent = AgentId::new("agent.recovery").expect("fixture identity");
+    let agent = AgentId::parse("00000000-0000-4000-8000-000000000009").expect("fixture identity");
     let output = crate::CanonicalProviderOutputFactsV1 {
         agent_id: agent.clone(),
         spawn_generation: 9,

@@ -62,7 +62,7 @@ impl LearningOwners {
         };
         let objective = admit_and_compile_objective_v1(&source, &profile, &context)?
             .compile_result
-            .ok_or_else(|| anyhow::anyhow!("actual Objective compilation"))?;
+            .map_err(|error| anyhow::anyhow!("actual Objective compilation: {error:?}"))?;
         let root = tempfile::tempdir()?;
         let (writer, signing) = original(owners::learning_with_objective(
             &root.path().join("learning"),

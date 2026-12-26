@@ -361,14 +361,11 @@ impl LearningFixture {
                 crate::authbus_ingress::now_ms()?,
             )
             .await?;
-        let run = fixture
-            .state
-            .runs
-            .lock()
-            .map_err(|_| anyhow::anyhow!("run lock"))?
-            .run(&request.body.run_id)
+        let run = client
+            .run_status(request.body.run_id.clone())
+            .await?
             .ok_or_else(|| anyhow::anyhow!("original cold projection"))?;
-        assert_eq!(run.phase, crate::RunPhase::Indeterminate);
+        assert_eq!(run.phase, crate::AgentRunPhase::Indeterminate);
         assert!(!run.terminal_observed);
         assert!(
             fixture.state.cognitive_ranker.get().is_none(),
