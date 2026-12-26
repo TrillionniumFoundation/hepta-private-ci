@@ -1,0 +1,18 @@
+{
+  "schema": "hcsn.explicit_fisher.protocol.v1",
+  "frozen_before_formal_fit": true,
+  "phase": "exploratory continuation after marked-event EM training cost results",
+  "source_model": "../coupled_force_20261225/PROTOCOL.json",
+  "data_rule": "reuse exact frozen Call/Put generator, all four seeds, both sample sizes, both initializations; test diagnostic only",
+  "methods": ["analytic_lbfgsb", "explicit_fisher"],
+  "fits": 32,
+  "cpu_affinity": [2],
+  "threads": 1,
+  "budgets": {"max_filter_calls": 96, "max_outer_iterations": 40, "wall_seconds": 15},
+  "fisher": {"metric": "endpoint Bernoulli Fisher plus the existing ridge", "box_step": "enumerate all 3^d faces, solve their linear systems and check KKT; d<=6", "armijo": 0.0001, "backtrack_factor": 0.5, "max_backtracks": 30, "stationarity": 0.0000001},
+  "selection": "minimum completed feasible penalized training objective for both methods",
+  "comparisons": "same inputs, labels, grid, curves, reset, Lambda, Poisson plans, parameter box and initialization; baseline rerun paired, not historical timing",
+  "accounting": "Fisher sensitivity filters and trial objective filters each count once; record their actual unequal costs, small linear solves, every failure and cap",
+  "claim_scope": "analytic full-observation credit assignment for one five-parameter structured neuron; not a replacement for learning arbitrary encoder features or a new natural-gradient principle",
+  "reference": "Amari, Karakida and Oizumi (AISTATS 2019), https://proceedings.mlr.press/v89/amari19a.html; this task does not use that paper's random-network approximation"
+}
