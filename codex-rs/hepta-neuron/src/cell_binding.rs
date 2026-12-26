@@ -5,7 +5,8 @@ use std::collections::BTreeSet;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
-use crate::SparseCheckpoint;
+use crate::CellCheckpointV1;
+use crate::CellKernelV1;
 use crate::canonical_feature_vector_digest_v1;
 use crate::cell_types::*;
 
@@ -20,11 +21,9 @@ impl CellScopeV1 {
     }
 }
 
-impl CellDefinitionV1 {
+impl<K: CellKernelV1> CellDefinitionV1<K> {
     pub fn semantic_digest(&self) -> Result<Digest32, CellExecutionError> {
-        self.runtime
-            .validate_native(&self.native)
-            .map_err(|_| CellExecutionError::InvalidDefinition)?;
+        self.native.validate_runtime(&self.runtime)?;
         if self.bundle_digest.is_zero()
             || self.state_schema_digest.is_zero()
             || !(1..=65_536).contains(&self.max_input_bytes)
@@ -124,9 +123,9 @@ impl CellDefinitionV1 {
     }
 }
 
-pub(crate) fn operation_digest(
+pub(crate) fn operation_digest<K: CellKernelV1>(
     definition_digest: Digest32,
-    snapshot: &CellOwnerSnapshotV1,
+    snapshot: &CellOwnerSnapshotV1<K>,
     input: &CellStepInputV1,
     encoded: &CellEncodedInputV1,
 ) -> Digest32 {
@@ -141,7 +140,7 @@ pub(crate) fn operation_digest(
         snapshot
             .checkpoint
             .as_ref()
-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
+            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
         Digest32::of_bytes(&input.observation),
         canonical_feature_vector_digest_v1(&encoded.feature_vector_q24),
     ] {
@@ -166,8 +165,8 @@ pub(crate) fn operation_digest(
 
 /// Bind an external operation to its complete frozen definition and semantic
 /// input, without including the current owner revision or checkpoint.
-pub fn canonical_cell_step_request_digest_v1(
-    definition: &CellDefinitionV1,
+pub fn canonical_cell_step_request_digest_v1<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
     input: &CellStepInputV1,
 ) -> Result<Digest32, CellExecutionError> {
     Ok(semantic_request_digest(

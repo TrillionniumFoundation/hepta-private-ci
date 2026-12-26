@@ -1,29 +1,29 @@
 //! Native prepare -> shared inference -> legal policy -> owner CAS pipeline.
-//! The sparse kernel and calibration are the same mechanisms as NeuronRuntime.
+//! Kernel state is typed; the default Sparse mechanism and policy are unchanged.
 
 use std::sync::Arc;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 
+use crate::CellCheckpointV1;
+use crate::CellKernelFrontierV1;
+use crate::CellKernelV1;
 use crate::NeuronModelRequestV1;
-use crate::SparseCheckpoint;
 use crate::SparseTick;
 use crate::cell_binding::inference_request_id;
 use crate::cell_binding::operation_digest;
 use crate::cell_binding::semantic_request_digest;
 use crate::cell_types::*;
-use crate::runtime_types::calibrate;
-use crate::sparse::validate_sparse_frontier;
-use crate::sparse_tick;
+use crate::runtime_types::calibrate_kernel_signal;
 
-pub fn prepare_cell_step(
-    definition: &CellDefinitionV1,
-    owner: &impl CellStateOwnerV1,
-    encoder: &impl CellInputEncoderV1,
+pub fn prepare_cell_step<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
+    owner: &impl CellStateOwnerV1<K>,
+    encoder: &impl CellInputEncoderV1<K>,
     input: CellStepInputV1,
     now_micros: u64,
-) -> Result<PreparedCellStepV1, CellExecutionError> {
+) -> Result<PreparedCellStepV1<K>, CellExecutionError> {
     let definition_digest = definition.semantic_digest()?;
     let request_digest = semantic_request_digest(definition_digest, &input);
     if owner
@@ -48,14 +48,14 @@ pub(crate) enum CellPreparationModeV1 {
     AdmittedRecovery,
 }
 
-pub(crate) fn prepare_from_snapshot(
-    definition: &CellDefinitionV1,
-    snapshot: CellOwnerSnapshotV1,
-    encoder: &impl CellInputEncoderV1,
+pub(crate) fn prepare_from_snapshot<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
+    snapshot: CellOwnerSnapshotV1<K>,
+    encoder: &impl CellInputEncoderV1<K>,
     input: CellStepInputV1,
     now_micros: u64,
     mode: CellPreparationModeV1,
-) -> Result<PreparedCellStepV1, CellExecutionError> {
+) -> Result<PreparedCellStepV1<K>, CellExecutionError> {
     let definition_digest = definition.semantic_digest()?;
     if input.scope.cell_id != definition.cell_id || input.scope.principal_digest.is_zero() {
         return Err(CellExecutionError::ScopeMismatch);
@@ -97,19 +97,22 @@ pub(crate) fn prepare_from_snapshot(
     let sequence = snapshot
         .checkpoint
         .as_ref()
-        .map_or(0, SparseCheckpoint::sequence)
+        .map_or(0, CellCheckpointV1::sequence)
         .checked_add(1)
         .ok_or(CellExecutionError::CapacityExceeded)?;
-    validate_sparse_frontier(
-        definition.runtime.native_config_digest,
-        input.scope.digest(),
-        input.objective_digest,
-        definition.bundle_digest,
-        sequence,
-        input.monotonic_micros,
-        snapshot.checkpoint.as_ref(),
-    )
-    .map_err(|_| CellExecutionError::StateTransitionRejected)?;
+    definition
+        .native
+        .validate_frontier(
+            &CellKernelFrontierV1 {
+                scope: input.scope.digest(),
+                objective: input.objective_digest,
+                body: definition.bundle_digest,
+                sequence,
+                monotonic_micros: input.monotonic_micros,
+            },
+            snapshot.checkpoint.as_ref(),
+        )
+        .map_err(|_| CellExecutionError::StateTransitionRejected)?;
     let encoded = encoder.encode(&CellEncodingRequestV1 {
         scope: &input.scope,
         source_frontier: input.source_frontier,
@@ -152,13 +155,13 @@ pub(crate) fn prepare_from_snapshot(
 
 /// Entry point for retry-aware hosts. A replay returns the exact committed
 /// receipt without calling the encoder, model, numerical kernel or state writer.
-pub fn enter_cell_step(
-    definition: &CellDefinitionV1,
-    owner: &impl CellStateOwnerV1,
-    encoder: &impl CellInputEncoderV1,
+pub fn enter_cell_step<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
+    owner: &impl CellStateOwnerV1<K>,
+    encoder: &impl CellInputEncoderV1<K>,
     input: CellStepInputV1,
     now_micros: u64,
-) -> Result<CellStepEntryV1, CellExecutionError> {
+) -> Result<CellStepEntryV1<K>, CellExecutionError> {
     let digest = semantic_request_digest(definition.semantic_digest()?, &input);
     if let Some(receipt) = owner.lookup(&input.scope, &input.operation_id, digest)? {
         return Ok(CellStepEntryV1::Replayed(Box::new(receipt)));
@@ -168,10 +171,10 @@ pub fn enter_cell_step(
         .map(CellStepEntryV1::Ready)
 }
 
-pub fn decide_cell(
-    inferred: InferredCellStepV1,
+pub fn decide_cell<K: CellKernelV1>(
+    inferred: InferredCellStepV1<K>,
     now_micros: u64,
-) -> Result<CellStateProposalV1, CellExecutionError> {
+) -> Result<CellStateProposalV1<K>, CellExecutionError> {
     let InferredCellStepV1 {
         prepared,
         output,
@@ -190,7 +193,7 @@ pub fn decide_cell(
     let sequence = snapshot
         .checkpoint
         .as_ref()
-        .map_or(0, SparseCheckpoint::sequence)
+        .map_or(0, CellCheckpointV1::sequence)
         .checked_add(1)
         .ok_or(CellExecutionError::CapacityExceeded)?;
     let tick = SparseTick {
@@ -204,11 +207,18 @@ pub fn decide_cell(
         drive_q24: output.drive_q24.clone(),
         prediction_q24: output.prediction_q24.clone(),
     };
-    let (checkpoint, signal) = sparse_tick(&definition.native, &tick, snapshot.checkpoint.as_ref())
+    let (checkpoint, signal) = definition
+        .native
+        .step(&tick, snapshot.checkpoint.as_ref())
         .map_err(|_| CellExecutionError::StateTransitionRejected)?;
-    let (confidence_ppm, ood_ppm, calibrated_abstain) =
-        calibrate(&definition.runtime.calibration, &signal, sequence)
-            .map_err(|_| CellExecutionError::StateTransitionRejected)?;
+    let (confidence_ppm, ood_ppm, calibrated_abstain) = calibrate_kernel_signal(
+        &definition.runtime.calibration,
+        signal.prediction_error_q24,
+        signal.active_fraction_ppm,
+        signal.projection_count,
+        sequence,
+    )
+    .map_err(|_| CellExecutionError::StateTransitionRejected)?;
     let checkpoint_bytes = checkpoint.bounded_encoded_bytes() as u64;
     let resource = &definition.runtime.resource_envelope;
     let deadline_exceeded = now_micros >= input.deadline_micros;
@@ -262,7 +272,7 @@ pub fn decide_cell(
         checkpoint_before: snapshot
             .checkpoint
             .as_ref()
-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
+            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
         checkpoint_after: checkpoint.digest(),
         model_output_digest: output.output_digest,
         representation: Arc::new(CellRepresentationV1 {
@@ -298,9 +308,9 @@ pub fn decide_cell(
     })
 }
 
-pub fn commit_cell_step(
-    owner: &mut impl CellStateOwnerV1,
-    proposal: CellStateProposalV1,
+pub fn commit_cell_step<K: CellKernelV1>(
+    owner: &mut impl CellStateOwnerV1<K>,
+    proposal: CellStateProposalV1<K>,
     now_micros: u64,
 ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
     owner.commit(proposal, now_micros)
