@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.pen-dynamic.joint-v2.saved-diagnostic-delivery.v1",
+  "title": "Joint Q52 v2 retained-negative-result diagnosis and next constrained-training interface",
+  "status": "complete_source_delivery__diagnostic_execution_pending",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author_agent": "repository_audit_v3",
+  "manifest": {
+    "filename": "MANIFEST.json",
+    "blob": "e411f873efe92778537195a73034ae60c0ee391c",
+    "bytes": 1784,
+    "sha256": "1aebb9c3ab807d89e767809481f9430e0182819fa701101412ee6f7d9e85ed94"
+  },
+  "payloads": [
+    {
+      "filename": "diagnose_joint_v2_saved.js",
+      "blob": "01f89d72caa8a59b37a8881c93c6b8ec211b7e12",
+      "bytes": 28198,
+      "sha256": "ce1439dcb35d316b3175d695f85813ea5a96a2c04b333e5a7dc66f7ffb353767",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "diagnostic_identity.js",
+      "blob": "2793b0f2c47905718cc4ef9d4c6af03920c80526",
+      "bytes": 1998,
+      "sha256": "0485b091c8d603a2d13f1f2607f000f0c074c99bd85689e076f22de338ba4692",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "run_joint_v2_saved_diagnostic.js",
+      "blob": "0af7ba783af3f2a8c2a6295b600dbdf2fe310222",
+      "bytes": 370,
+      "sha256": "f759853fef1ee195fef66336ff3026e681edf9f7df7456fd3b41eed85eabaab7",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "DIAGNOSIS_AND_NEXT_METHOD_ZH.md",
+      "blob": "7702f8ba1bd1efb65c9244657388190506565734",
+      "bytes": 10928,
+      "sha256": "eaf9f2a16a60213708b48ab4dfe7ea1a0e4af4e13f85ee4339ddf5d75ac2a34c",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "INPUTS.json",
+      "blob": "6e00635bf210caa5c6bbd15268ddf635df990005",
+      "bytes": 13158,
+      "sha256": "0df0e7d806237e9643ac46235411b665862c10c1ef206727c7f6395cf8362d50",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "EXECUTION_PLAN.json",
+      "blob": "251101cf307744c4157cfd8e324551f78b14857b",
+      "bytes": 4561,
+      "sha256": "23b51e2f833730a8085d41ebbbd8ddb3d792788341a32c76110c40370538adbb",
+      "full_readback_equal": true
+    },
+    {
+      "filename": "READS.json",
+      "blob": "9a95cf2a9315c3288e567c613aea1782663645b0",
+      "bytes": 14332,
+      "sha256": "03a1ecdf8a5a9f5abf8ff77a7fc3935ca890c7034f18d35ae2bbfc73d4d9eabb",
+      "full_readback_equal": true
+    }
+  ],
+  "source_execution_order": [
+    "diagnostic_identity.js",
+    "diagnose_joint_v2_saved.js",
+    "run_joint_v2_saved_diagnostic.js"
+  ],
+  "exact_entry": "runJointV2SavedDiagnostic(rawByName)",
+  "entry_count": 1,
+  "Root_review_required_before_call": true,
+  "reads": {
+    "objects": 27,
+    "bytes_one_pass": 1607886,
+    "first_and_last_whole_bytes_equal": true,
+    "actual_files": 15,
+    "source_files": 10,
+    "parent_files": 2
+  },
+  "inputs": {
+    "file": "INPUTS.json",
+    "objects": 18,
+    "bytes": 1510050,
+    "saved_prediction_records": 256,
+    "simplex_vectors": 512,
+    "identifiable_law_outcomes": 448
+  },
+  "original_actual": {
+    "commit": "58553e15fffe7a274609f3408f6513af2d0bd333",
+    "H": "1a2b3b236c1-d253-32d2c",
+    "exit_code": 0,
+    "strict_internal_moment_improvement": true,
+    "right_risk_support": {
+      "numerator": "1",
+      "denominator": "512"
+    },
+    "left_risk_support": {
+      "numerator": "-2555",
+      "denominator": "32768"
+    },
+    "accepted": false,
+    "status": "internal_rejected_parked",
+    "additional_CAL_reads": 0,
+    "history_preserved": true
+  },
+  "already_deduced_from_original_formula": {
+    "left_net_error_change": -5,
+    "left_max_row_error_change": 0,
+    "right_net_error_change": 0,
+    "right_max_row_error_change": 1,
+    "constant_positive_candidate_anchor_mixture": "right support t/512 for t>0; infeasible under the unchanged right gate",
+    "conditional_policy_excluded": false,
+    "new_prediction_or_data_selection": false
+  },
+  "diagnostic_scope": [
+    "Exact original input identities, H EOF/result join, stage/bundle wire",
+    "B-only saved labels and class/HEADS score joins",
+    "Independent saved F64 Fraction simplex and Q52 mass/choice reconstruction",
+    "Empirical joint/risk errors on observed histories only",
+    "Every same-root interval vertex and output-risk support",
+    "Explicit missing counterfactual predictions and no new affine evaluation"
+  ],
+  "next_method_scope": "Source-level shared-root constrained policy/dual/capital interface; no new multipliers, fit, policy catalogue search, thresholds, cal selection or proof of improvement",
+  "preserved_limits": {
+    "missing_predictions_not_filled": true,
+    "logical_Q52_coherence_not_true_conditional_calibration": true,
+    "normal_equation_residual_not_predictive_error": true,
+    "internal64_is_development": true,
+    "historical_CAL_bytes_in_projection": true,
+    "CAL_values_consumed": false,
+    "legacy_test_values_consumed": false,
+    "UJI_access": false,
+    "full_physical_cost": null,
+    "independent_generalization": null
+  },
+  "mutation_scope": {
+    "new_immutable_blobs_only": true,
+    "ordinary_ref_writes": 0,
+    "old_source_edits": 0,
+    "host_calls": 0,
+    "H": 0,
+    "fit_calls": 0,
+    "model_calls": 0,
+    "exp_calls": 0
+  },
+  "new_actual": {
+    "diagnostic_result": null,
+    "next_training": null,
+    "next_CAL": null,
+    "native": null,
+    "HIA": null,
+    "UJI": null
+  },
+  "fresh_payload_readbacks_equal": true,
+  "payload_count": 7,
+  "payload_bytes": 73545
+}
