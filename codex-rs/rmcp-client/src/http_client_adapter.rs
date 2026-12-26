@@ -147,17 +147,19 @@ impl StreamableHttpClientAdapter {
     }
 }
 
-impl StreamableHttpClient for StreamableHttpClientAdapter {
-    type Error = StreamableHttpClientAdapterError;
-
-    async fn post_message(
+impl StreamableHttpClientAdapter {
+    async fn post_message_with_explicit_sse_limit(
         &self,
         uri: Arc<str>,
         message: ClientJsonRpcMessage,
         session_id: Option<Arc<str>>,
         auth_token: Option<String>,
         custom_headers: HashMap<HeaderName, HeaderValue>,
-    ) -> std::result::Result<StreamableHttpPostResponse, StreamableHttpError<Self::Error>> {
+        maximum_sse_event_bytes: Option<usize>,
+    ) -> std::result::Result<
+        StreamableHttpPostResponse,
+        StreamableHttpError<StreamableHttpClientAdapterError>,
+    > {
         let (mcp_method, mcp_request_id) = client_jsonrpc_message_fields(&message);
         let has_session_id = session_id.is_some();
         let mut headers = self.default_headers.clone();
@@ -370,7 +372,12 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
         }
         match content_type.as_deref() {
             Some(content_type) if content_type.starts_with(EVENT_STREAM_MIME_TYPE) => {
-                let mut event_stream = sse_stream_from_body(body_stream, maximum_response_bytes);
+                let maximum_event_bytes = match (maximum_response_bytes, maximum_sse_event_bytes) {
+                    (Some(profile), Some(explicit)) => Some(profile.min(explicit)),
+                    (Some(profile), None) => Some(profile),
+                    (None, explicit) => explicit,
+                };
+                let mut event_stream = sse_stream_from_body(body_stream, maximum_event_bytes);
                 if mcp_method.as_deref() == Some(DiscoverRequestMethod::VALUE) {
                     while let Some(event) = event_stream.next().await {
                         let event = event.map_err(StreamableHttpError::Sse)?;
@@ -456,71 +463,17 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
         }
     }
 
-    async fn delete_session(
-        &self,
-        uri: Arc<str>,
-        session: Arc<str>,
-        auth_token: Option<String>,
-        custom_headers: HashMap<HeaderName, HeaderValue>,
-    ) -> std::result::Result<(), StreamableHttpError<Self::Error>> {
-        let mut headers = self.default_headers.clone();
-        headers.extend(custom_headers);
-        self.add_auth_headers(&mut headers);
-        if let Some(auth_token) = auth_token {
-            insert_header(
-                &mut headers,
-                AUTHORIZATION,
-                format!("Bearer {auth_token}"),
-                StreamableHttpClientAdapterError::Header,
-            )?;
-        }
-        insert_header(
-            &mut headers,
-            HeaderName::from_static("mcp-session-id"),
-            session.to_string(),
-            StreamableHttpClientAdapterError::Header,
-        )?;
-        let redirect_policy = self.redirect_policy(&headers);
-
-        let (response, body_stream) = self
-            .http_client
-            .http_request_stream(HttpRequestParams {
-                method: "DELETE".to_string(),
-                url: uri.to_string(),
-                headers: protocol_headers(&headers),
-                body: None,
-                timeout_ms: None,
-                redirect_policy,
-                request_id: "buffered-request".to_string(),
-                stream_response: true,
-            })
-            .await
-            .map_err(StreamableHttpClientAdapterError::from)
-            .map_err(StreamableHttpError::Client)?;
-        // Session deletion uses only the status; never buffer an unused response body.
-        drop(body_stream);
-
-        if response.status == StatusCode::METHOD_NOT_ALLOWED.as_u16() {
-            return Ok(());
-        }
-        if !status_is_success(response.status) {
-            return Err(StreamableHttpError::UnexpectedServerResponse(
-                format!("DELETE returned HTTP {}", response.status).into(),
-            ));
-        }
-        Ok(())
-    }
-
-    async fn get_stream(
+    async fn get_stream_with_explicit_sse_limit(
         &self,
         uri: Arc<str>,
         session_id: Option<Arc<str>>,
         last_event_id: Option<String>,
         auth_token: Option<String>,
         custom_headers: HashMap<HeaderName, HeaderValue>,
+        maximum_sse_event_bytes: Option<usize>,
     ) -> std::result::Result<
         BoxStream<'static, std::result::Result<Sse, sse_stream::Error>>,
-        StreamableHttpError<Self::Error>,
+        StreamableHttpError<StreamableHttpClientAdapterError>,
     > {
         let mut headers = self.default_headers.clone();
         headers.extend(custom_headers);
@@ -604,7 +557,155 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
             .and_then(|value| value.to_str().ok())
             .is_some_and(|version| version == ProtocolVersion::V_2026_07_28.as_str());
         let maximum_response_bytes = uses_modern_protocol.then_some(MAX_MCP_STDIO_LINE_BYTES);
-        Ok(sse_stream_from_body(body_stream, maximum_response_bytes))
+        let maximum_event_bytes = match (maximum_response_bytes, maximum_sse_event_bytes) {
+            (Some(profile), Some(explicit)) => Some(profile.min(explicit)),
+            (Some(profile), None) => Some(profile),
+            (None, explicit) => explicit,
+        };
+        Ok(sse_stream_from_body(body_stream, maximum_event_bytes))
+    }
+}
+
+impl StreamableHttpClient for StreamableHttpClientAdapter {
+    type Error = StreamableHttpClientAdapterError;
+
+    async fn post_message(
+        &self,
+        uri: Arc<str>,
+        message: ClientJsonRpcMessage,
+        session_id: Option<Arc<str>>,
+        auth_token: Option<String>,
+        custom_headers: HashMap<HeaderName, HeaderValue>,
+    ) -> std::result::Result<StreamableHttpPostResponse, StreamableHttpError<Self::Error>> {
+        self.post_message_with_explicit_sse_limit(
+            uri,
+            message,
+            session_id,
+            auth_token,
+            custom_headers,
+            None,
+        )
+        .await
+    }
+
+    async fn post_message_with_max_sse_event_size(
+        &self,
+        uri: Arc<str>,
+        message: ClientJsonRpcMessage,
+        session_id: Option<Arc<str>>,
+        auth_token: Option<String>,
+        custom_headers: HashMap<HeaderName, HeaderValue>,
+        max_sse_event_size: usize,
+    ) -> std::result::Result<StreamableHttpPostResponse, StreamableHttpError<Self::Error>> {
+        self.post_message_with_explicit_sse_limit(
+            uri,
+            message,
+            session_id,
+            auth_token,
+            custom_headers,
+            Some(max_sse_event_size),
+        )
+        .await
+    }
+
+    async fn delete_session(
+        &self,
+        uri: Arc<str>,
+        session: Arc<str>,
+        auth_token: Option<String>,
+        custom_headers: HashMap<HeaderName, HeaderValue>,
+    ) -> std::result::Result<(), StreamableHttpError<Self::Error>> {
+        let mut headers = self.default_headers.clone();
+        headers.extend(custom_headers);
+        self.add_auth_headers(&mut headers);
+        if let Some(auth_token) = auth_token {
+            insert_header(
+                &mut headers,
+                AUTHORIZATION,
+                format!("Bearer {auth_token}"),
+                StreamableHttpClientAdapterError::Header,
+            )?;
+        }
+        insert_header(
+            &mut headers,
+            HeaderName::from_static("mcp-session-id"),
+            session.to_string(),
+            StreamableHttpClientAdapterError::Header,
+        )?;
+        let redirect_policy = self.redirect_policy(&headers);
+
+        let (response, body_stream) = self
+            .http_client
+            .http_request_stream(HttpRequestParams {
+                method: "DELETE".to_string(),
+                url: uri.to_string(),
+                headers: protocol_headers(&headers),
+                body: None,
+                timeout_ms: None,
+                redirect_policy,
+                request_id: "buffered-request".to_string(),
+                stream_response: true,
+            })
+            .await
+            .map_err(StreamableHttpClientAdapterError::from)
+            .map_err(StreamableHttpError::Client)?;
+        // Session deletion uses only the status; never buffer an unused response body.
+        drop(body_stream);
+
+        if response.status == StatusCode::METHOD_NOT_ALLOWED.as_u16() {
+            return Ok(());
+        }
+        if !status_is_success(response.status) {
+            return Err(StreamableHttpError::UnexpectedServerResponse(
+                format!("DELETE returned HTTP {}", response.status).into(),
+            ));
+        }
+        Ok(())
+    }
+
+    async fn get_stream(
+        &self,
+        uri: Arc<str>,
+        session_id: Option<Arc<str>>,
+        last_event_id: Option<String>,
+        auth_token: Option<String>,
+        custom_headers: HashMap<HeaderName, HeaderValue>,
+    ) -> std::result::Result<
+        BoxStream<'static, std::result::Result<Sse, sse_stream::Error>>,
+        StreamableHttpError<Self::Error>,
+    > {
+        self.get_stream_with_explicit_sse_limit(
+            uri,
+            session_id,
+            last_event_id,
+            auth_token,
+            custom_headers,
+            None,
+        )
+        .await
+    }
+
+    async fn get_stream_with_max_sse_event_size(
+        &self,
+        uri: Arc<str>,
+        session_id: Option<Arc<str>>,
+        last_event_id: Option<String>,
+        auth_token: Option<String>,
+        custom_headers: HashMap<HeaderName, HeaderValue>,
+        max_sse_event_size: usize,
+    ) -> std::result::Result<
+        BoxStream<'static, std::result::Result<Sse, sse_stream::Error>>,
+        StreamableHttpError<Self::Error>,
+    > {
+        self.get_stream_with_explicit_sse_limit(
+            uri,
+            session_id,
+            last_event_id,
+            auth_token,
+            custom_headers,
+            Some(max_sse_event_size),
+        )
+        .await
     }
 }
 
