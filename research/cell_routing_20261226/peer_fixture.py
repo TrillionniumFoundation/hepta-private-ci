@@ -92,7 +92,7 @@ def episode(api,case,student,full,witnesses):
     return raw,body([session.actions,complete(z),query,bit]),z
 
 
-def collect(api,path,groups=range(GROUPS)):
+def collect(api,path,groups=range(GROUPS),*,start=70000):
     catalog,states,tests = read(path)
     students = [(s,m,Student(catalog,s,states[s,m][1])) for s in SEEDS for m in range(4)]
     traces = [sha256() for _ in students]
@@ -100,7 +100,7 @@ def collect(api,path,groups=range(GROUPS)):
     names,witnesses,raw = [],{},bytearray()
     for r in groups:
         for j in range(BLOCK):
-            c = scenario("dev",70000+BLOCK*r+j)
+            c = scenario("dev",start+BLOCK*r+j)
             names.append(c.public_key())
             raw.extend(sum(g.state==name for g in c.requests) for name in ("Closed","Resolved"))
             for i,(seed,m,student) in enumerate(students):
