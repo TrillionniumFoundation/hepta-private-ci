@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 terminal_q30
+exports(terminal_q30)
+fn terminal_q30(conf:u64,shift:u64) -> (u64) effects(trap) entry(entry)
+block entry(conf:u64,shift:u64)
+  q:u64 = const() {"value":1073741824}
+  two:u64 = const() {"value":2147483648}
+  a:bool = compare.le(conf,q)
+  b:bool = compare.le(shift,two)
+  ok:bool = bool.and(a,b)
+  branch ok score(conf,shift,q) reject()
+block score(p:u64,y:u64,unit:u64)
+  base:u64 = const() {"value":6917529027641081856}
+  five:u64 = const() {"value":5}
+  held:bool = compare.le(y,unit)
+  loss:u64 = select(held,y,unit)
+  gain:u64 = int.sub.checked(y,loss)
+  f:u64 = int.mul.checked(gain,five)
+  g:u64 = int.mul.checked(loss,five)
+  good:u64 = int.add.checked(unit,f)
+  bad:u64 = int.add.checked(unit,g)
+  miss:u64 = int.sub.checked(unit,p)
+  plus:u64 = int.mul.checked(good,p)
+  minus:u64 = int.mul.checked(bad,miss)
+  raised:u64 = int.add.checked(base,plus)
+  result:u64 = int.sub.checked(raised,minus)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
