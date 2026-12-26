@@ -218,5 +218,9 @@ test-threads = 1
 [[profile.default.overrides]]
 filter = 'package(=codex-hepta-agentd) & binary(=cell_head_gen4_source_authority)'
 test-group = "hepta_durable_capacity"
+# These cases rebuild real durable owners within fixed source windows.
+# Reserve the whole test pool so unrelated filesystem work does not consume
+# their original per-entry budgets or source grants.
+threads-required = "num-test-threads"
 slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0
