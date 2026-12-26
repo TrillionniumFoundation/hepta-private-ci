@@ -232,3 +232,46 @@ def parsed_stdout(raw,request,record,deadline):
                 bio.require(row["teacher_parse_rows"]==4 and row["teacher_parse_bytes_are_original"] is True
                     and row["model_load_calls"]==1 and row["model_load_gain_checks"]==48
                     and row["original_loader_gain_predicates"]==row["extra_loader_branch_audit_predicates"]==48
+                    and type(row["model_load_softplus_exp"]) is int and 0<=row["model_load_softplus_exp"]<=48
+                    and row["model_load_softplus_exp"]==row["model_load_softplus_ln1p"]
+                    and row["model_loading_other_work_priced"] is False and row["physical_price"] is None
+                    and row["quality_gain"] is None and row["critic_training"] is False
+                    and row["replayed_teacher_forward"] is False and row["no_label_fields_in_request"] is True,
+                    "unpriced_control_and_no_new_quality_or_fit_claim")
+        record["parse_complete"]=True
+    except BaseException as exc:
+        record["parse_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+        raise
+
+def run(admitted,artifact,workspace,env,output,deadline,meter,record):
+    record.update(started=False,complete=False,first_error=None,request=None,owner=None,comparison={})
+    try:
+        model_path=workspace/"codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"
+        p,model,meta=bio.read_file(model_path,deadline,10664,keep=True)
+        bio.require(p==MODEL_PIN,"original_whole_PEN_model_in_new_workspace")
+        record["model"]=dict(path=str(model_path),pin=p,metadata=meta)
+        request=dict(schema="hepta.pen-pair.continuation-input.v1",phase="continuation",
+            data_sha256=DATA_PINS["data_receipt"]["sha256"],inference_sha256=DATA_PINS["inference"]["sha256"],
+            model=list(model),fit_pair_indices=[0,1],inputs=admitted["inputs"],
+            teacher_shard_sha256=admitted["teacher_shard_sha256"],
+            teacher_rows=admitted["teacher_rows"],
+            teacher_row_sha256=[pin(x.encode("ascii"))["sha256"] for x in admitted["teacher_rows"]])
+        raw=(json.dumps(request,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode("ascii")
+        bio.require(len(raw)<=262144,"bounded_original_native_stdin")
+        record["request"]=pin(raw);record["started"]=True
+        streams,owner=checks.command([artifact["path"],"--stdin-sha256",pin(raw)["sha256"]],
+            workspace/"codex-rs",env,output,"live_continuation8",deadline,60,4*1024**2,meter,
+            stdin=raw,stderr_cap=65536)
+        record["owner"]=owner
+        bio.require(streams["stderr"]==b"","successful_native_has_no_error_record")
+        parsed_stdout(streams["stdout"],raw,record["comparison"],deadline)
+        batch=record["comparison"]["batch"]
+        bio.require(batch["teacher_shard_sha256"]==request["teacher_shard_sha256"]
+            and batch["teacher_row_sha256"]==request["teacher_row_sha256"],"exact_native_teacher_input_identity")
+        record["complete"]=True
+    except BaseException as exc:
+        record["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+        # The original Owner/checks retain raw failed stdout/stderr and closure receipts.
+        if checks.OBSERVED and checks.OBSERVED[-1]["name"]=="live_continuation8":
+            record["owner"]=checks.OBSERVED[-1]
+        raise
