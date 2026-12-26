@@ -211,3 +211,15 @@ python3 -B main17.py "$HEPTA_8d24b825" | cmp - main17_results.json
 ~~~sh
 python3 -B main18.py "$HEPTA_d4f35325" | cmp - main18_results.json
 ~~~
+
+## 15:40 UTC 注册容器与旧世界诊断
+
+[三个新提交](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/d4f3532506da2951b5b8f04645e04063eaf97b05...01bc80c8ef7d4fb28a38fddcfe5f33ec4b907d6e)增加 30 个文件、191,490 字节，累计 20,540 个文件。Chain 主线仍为 660e56dd。逐个核对[Git 对象](main_files19.json)和七个本次可见的执行源文件。另十项继承源只比较两个版本的绑定。[独立程序](main19.mjs)与[核对结果](main19_results.json)针对公开回执，无新模型运行。实验工作盘离线后在 JavaScript 中完成计算，复算入口使用 Node 内置模块。
+
+1. [新版 E6 容器资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/01bc80c8ef7d4fb28a38fddcfe5f33ec4b907d6e/research/wsp_continuation_20261226_e044/registered_e6_profile_v1/RESULTS.zh.md)的 32 项全部记录为通过，含 27 项预期拒绝。两个方向各改变 147 个词、保护 4,177 个。原始和返回网络的摘要交叉相等，精确位移相同且在登记半径内。两个方向的返回容器均与对方完整基底文件不同，网络与容器有不同的版本边界。没有证明运行时授权、模型质量或实际采用。
+2. [48 个旧世界诊断](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/01bc80c8ef7d4fb28a38fddcfe5f33ec4b907d6e/research/wsp_continuation_20261226_e044/terminal_offset_development_v7)的首个请求在创建运行目录前因磁盘余量不足退出，科学子进程、Actor 和拟合都为零。第二份存储附录的协议只改执行身份和存储附录两个顶层字段。17 个源绑定、三种阈值和 48 个记录仍相同，六个分块恰好覆盖全部索引。不能把旧世界诊断当作独立测试。
+3. 相邻分支分别新增 [HIA 浮点验证计划](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d90634d91cdd947a1ee59b6ee760e1d84c6225a4)、[流式接收程序](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/990c9cc843dc5f467bb3d489bb6e30cc77f1b88d)和 [Chain 路径更新](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/805eeec6ba2901d4440ae139eb96337c5fc721a8)。未将准备材料算作新运行。
+
+~~~sh
+node main19.mjs "$HEPTA_01bc80c8" | cmp - main19_results.json
+~~~
