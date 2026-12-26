@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.minilm13.desktop-continuation-static-checks.v1",
+  "candidate_executed": false,
+  "Python_parser_executed": false,
+  "host_requests": 0,
+  "checks": {
+    "original_stdin_raw_exact": true,
+    "original_stdout_raw_exact": true,
+    "original_H_raw_exact": true,
+    "original_Root_review_raw_exact": true,
+    "nested_original_compiler_profile_raw_exact": true,
+    "request_complete_stdin": true,
+    "request_complete_source": true,
+    "request_no_shell": true,
+    "source_does_not_import_subprocess_or_run_compiler": true,
+    "source_does_not_open_writable": true,
+    "source_has_no_directory_enumeration": true,
+    "source_has_no_network_clients": true,
+    "new_key_distinct": true,
+    "all_pinned_set_partition": true,
+    "inherited_function_full_byte_equality": true,
+    "diff_forward_exact": true,
+    "diff_reverse_exact": true
+  },
+  "inherited_full_byte_function_comparisons": [
+    {
+      "function": "close_fd",
+      "byte_equal": true
+    },
+    {
+      "function": "open_fd",
+      "byte_equal": true
+    },
+    {
+      "function": "fstat",
+      "byte_equal": true
+    },
+    {
+      "function": "lstat_at",
+      "byte_equal": true
+    },
+    {
+      "function": "parts",
+      "byte_equal": true
+    },
+    {
+      "function": "parent_of",
+      "byte_equal": true
+    },
+    {
+      "function": "read_fd",
