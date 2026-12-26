@@ -1,0 +1,1171 @@
+{
+  "folds": [
+    {
+      "reader_pipe": {
+        "json_bytes": 1083,
+        "ns": 22432266659,
+        "received": 5350,
+        "sent": 574
+      },
+      "service": {
+        "audit": {
+          "all_options": 1260,
+          "checked": {
+            "DD": {
+              "calls": 1103,
+              "early": 104,
+              "found": 126,
+              "unavailable": 294,
+              "valid": 420
+            },
+            "DS": {
+              "calls": 1087,
+              "early": 120,
+              "found": 126,
+              "unavailable": 294,
+              "valid": 420
+            },
+            "SD": {
+              "calls": 1143,
+              "early": 64,
+              "found": 126,
+              "unavailable": 294,
+              "valid": 420
+            },
+            "SS": {
+              "calls": 1127,
+              "early": 80,
+              "found": 126,
+              "unavailable": 294,
+              "valid": 420
+            },
+            "student": {
+              "calls": 1087,
+              "early": 120,
+              "found": 126,
+              "unavailable": 294,
+              "valid": 420
+            },
+            "withdraw": {
+              "calls": 1127,
+              "early": 80,
+              "found": 126,
+              "unavailable": 294,
+              "valid": 420
+            }
+          },
+          "opportunities": {
+            "E--": 254,
+            "E-D": 40,
+            "P--": 40,
+            "P-D": 6,
+            "PS-": 22,
+            "PSD": 5,
+            "first": 53
+          }
+        },
+        "audit_wire": {
+          "json_bytes": 29408,
+          "ns": 407883713,
+          "received": 566,
+          "sent": 29408
+        },
+        "choice": "DS",
+        "results": {
+          "DD": {
+            "by_group": {
+              "E": {
+                "D": 294,
+                "D_third": 254,
+                "later": 0
+              },
+              "P": {
+                "D": 73,
+                "D_third": 62,
+                "later": 22
+              }
+            },
+            "cpu_ns": 2769430978,
+            "service_ns": 2834275782,
+            "tasks": {
+              "early": 104,
+              "first": 53,
+              "found": 126,
+              "miss": 367,
+              "no_match": 294,
+              "tasks": 420,
+              "third": 316
+            },
+            "total_cpu_ns": 2770016543,
+            "total_ns": 3179856647,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 39594,
+                "activate_ns": 280899984,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 9127,
+                "close_ns": 44493,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1103,
+                "search_cpu_ns": 12518466,
+                "search_ns": 73891558,
+                "search_received": 2206,
+                "search_sent": 113609
+              },
+              "service": {
+                "cpu_load_ns": 25195883,
+                "cpu_ns": 48571098,
+                "load_ns": 25194584,
+                "ns": 48751137,
+                "received": 113696,
+                "requests": 1103,
+                "sent": 2208
+              }
+            }
+          },
+          "DS": {
+            "by_group": {
+              "E": {
+                "D": 294,
+                "D_third": 254,
+                "later": 0
+              },
+              "P": {
+                "S": 73,
+                "S_third": 46,
+                "later": 6
+              }
+            },
+            "cpu_ns": 2620656158,
+            "service_ns": 2697884281,
+            "tasks": {
+              "early": 120,
+              "first": 53,
+              "found": 126,
+              "miss": 367,
+              "no_match": 294,
+              "tasks": 420,
+              "third": 300
+            },
+            "total_cpu_ns": 2621224611,
+            "total_ns": 3117819725,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 97403,
+                "activate_ns": 355739521,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 6392,
+                "close_ns": 58430,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1087,
+                "search_cpu_ns": 11572113,
+                "search_ns": 84355906,
+                "search_received": 2174,
+                "search_sent": 111961
+              },
+              "service": {
+                "cpu_load_ns": 28524528,
+                "cpu_ns": 56122079,
+                "load_ns": 44001310,
+                "ns": 56069640,
+                "received": 112048,
+                "requests": 1087,
+                "sent": 2176
+              }
+            }
+          },
+          "SD": {
+            "by_group": {
+              "E": {
+                "S": 294,
+                "S_third": 294,
+                "later": 40
+              },
+              "P": {
+                "D": 73,
+                "D_third": 62,
+                "later": 22
+              }
+            },
+            "cpu_ns": 2846585432,
+            "service_ns": 2919962208,
+            "tasks": {
+              "early": 64,
+              "first": 53,
+              "found": 126,
+              "miss": 367,
+              "no_match": 294,
+              "tasks": 420,
+              "third": 356
+            },
+            "total_cpu_ns": 2847207005,
+            "total_ns": 3379895365,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 57929,
+                "activate_ns": 395191752,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 6462,
+                "close_ns": 47018,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1143,
+                "search_cpu_ns": 12362002,
+                "search_ns": 82195830,
+                "search_received": 2286,
+                "search_sent": 117729
+              },
+              "service": {
+                "cpu_load_ns": 32219932,
+                "cpu_ns": 52870908,
+                "load_ns": 42363704,
+                "ns": 55450558,
+                "received": 117816,
+                "requests": 1143,
+                "sent": 2288
+              }
+            }
+          },
+          "SS": {
+            "by_group": {
+              "E": {
+                "S": 294,
+                "S_third": 294,
+                "later": 40
+              },
+              "P": {
+                "S": 73,
+                "S_third": 46,
+                "later": 6
+              }
+            },
+            "cpu_ns": 2813557919,
+            "service_ns": 2885260765,
+            "tasks": {
+              "early": 80,
+              "first": 53,
+              "found": 126,
+              "miss": 367,
+              "no_match": 294,
+              "tasks": 420,
+              "third": 340
+            },
+            "total_cpu_ns": 2813940294,
+            "total_ns": 3295867039,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 50484,
+                "activate_ns": 346869029,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 6322,
+                "close_ns": 43141,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1127,
+                "search_cpu_ns": 11903912,
+                "search_ns": 81648029,
+                "search_received": 2254,
+                "search_sent": 116081
+              },
+              "service": {
+                "cpu_load_ns": 25760900,
+                "cpu_ns": 52114020,
+                "load_ns": 25759412,
+                "ns": 52177751,
+                "received": 116168,
+                "requests": 1127,
+                "sent": 2256
+              }
+            }
+          },
+          "student": {
+            "by_group": {
+              "E": {
+                "D": 294,
+                "D_third": 254,
+                "later": 0
+              },
+              "P": {
+                "S": 73,
+                "S_third": 46,
+                "later": 6
+              }
+            },
+            "cpu_ns": 3377781916,
+            "service_ns": 3559805717,
+            "tasks": {
+              "early": 120,
+              "first": 53,
+              "found": 126,
+              "miss": 367,
+              "no_match": 294,
+              "tasks": 420,
+              "third": 300
+            },
+            "total_cpu_ns": 3378368322,
+            "total_ns": 3958916993,
+            "usage": {
+              "selected": 367
+            },
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 82034,
+                "activate_ns": 335026461,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 8876,
+                "close_ns": 51296,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1087,
+                "search_cpu_ns": 14640134,
+                "search_ns": 98746633,
+                "search_received": 2174,
+                "search_sent": 111961
+              },
+              "service": {
+                "cpu_load_ns": 28806691,
+                "cpu_ns": 62585388,
+                "load_ns": 39304146,
+                "ns": 62868377,
+                "received": 112048,
+                "requests": 1087,
+                "sent": 2176
+              }
+            }
+          },
+          "withdraw": {
+            "by_group": {
+              "E": {
+                "S": 294,
+                "S_third": 294,
+                "later": 40
+              },
+              "P": {
+                "S": 73,
+                "S_third": 46,
+                "later": 6
+              }
+            },
+            "cpu_ns": 2766201417,
+            "service_ns": 2882140926,
+            "tasks": {
+              "early": 80,
+              "first": 53,
+              "found": 126,
+              "miss": 367,
+              "no_match": 294,
+              "tasks": 420,
+              "third": 340
+            },
+            "total_cpu_ns": 2766939729,
+            "total_ns": 3351902795,
+            "usage": {
+              "fallback": 367,
+              "revocations": 1
+            },
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 207197,
+                "activate_ns": 404965843,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 6692,
+                "close_ns": 75712,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1127,
+                "search_cpu_ns": 12362038,
+                "search_ns": 80236270,
+                "search_received": 2254,
+                "search_sent": 116081
+              },
+              "service": {
+                "cpu_load_ns": 28872274,
+                "cpu_ns": 50887716,
+                "load_ns": 49253461,
+                "ns": 50964977,
+                "received": 116168,
+                "requests": 1127,
+                "sent": 2256
+              }
+            }
+          }
+        },
+        "startup": {
+          "cpu_ns": 12921381,
+          "ns": 34347579,
+          "work": {
+            "ED": {
+              "Score_in": 46,
+              "Score_ns": 1787817,
+              "Score_out": 96,
+              "Score_processes": 1
+            },
+            "ES": {
+              "Score_in": 47,
+              "Score_ns": 1824566,
+              "Score_out": 97,
+              "Score_processes": 1
+            },
+            "PD": {
+              "Score_in": 44,
+              "Score_ns": 1575409,
+              "Score_out": 94,
+              "Score_processes": 1
+            },
+            "PS": {
+              "Score_in": 43,
+              "Score_ns": 1586119,
+              "Score_out": 93,
+              "Score_processes": 1
+            }
+          }
+        }
+      },
+      "source": 0,
+      "training": {
+        "actions": "DS",
+        "by_group": {
+          "E": {
+            "D": 102,
+            "D_third": 91,
+            "S": 116,
+            "S_third": 116,
+            "later": 14
+          },
+          "P": {
+            "D": 19,
+            "D_third": 18,
+            "S": 16,
+            "S_third": 6,
+            "later": 8
+          }
+        },
+        "counts": {
+          "ED": [
+            11,
+            91
+          ],
+          "ES": [
+            0,
+            116
+          ],
+          "PD": [
+            1,
+            18
+          ],
+          "PS": [
+            10,
+            6
+          ]
+        },
+        "cpu_ns": 3583850463,
+        "fixed": "DD",
+        "profile": {
+          "ED": {
+            "Learn_in": 1712,
+            "Learn_ns": 100898451,
+            "Learn_out": 9373,
+            "Learn_processes": 102,
+            "Score_in": 46,
+            "Score_ns": 554919,
+            "Score_out": 96,
+            "Score_processes": 1
+          },
+          "ES": {
+            "Learn_in": 1972,
+            "Learn_ns": 116151270,
+            "Learn_out": 10672,
+            "Learn_processes": 116,
+            "Score_in": 47,
+            "Score_ns": 1176272,
+            "Score_out": 97,
+            "Score_processes": 1
+          },
+          "PD": {
+            "Learn_in": 321,
+            "Learn_ns": 19946949,
+            "Learn_out": 1747,
+            "Learn_processes": 19,
+            "Score_in": 44,
+            "Score_ns": 1676348,
+            "Score_out": 94,
+            "Score_processes": 1
+          },
+          "PS": {
+            "Learn_in": 252,
+            "Learn_ns": 15989190,
+            "Learn_out": 1462,
+            "Learn_processes": 16,
+            "Score_in": 43,
+            "Score_ns": 1841317,
+            "Score_out": 93,
+            "Score_processes": 1
+          }
+        },
+        "service_ns": 5019735757,
+        "tasks": {
+          "early": 49,
+          "first": 27,
+          "found": 71,
+          "miss": 253,
+          "no_match": 209,
+          "tasks": 280,
+          "third": 231
+        },
+        "total_cpu_ns": 3584393659,
+        "total_ns": 5403818385,
+        "whole_cpu_ns": 3607796865,
+        "whole_ns": 5543431212,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 53610,
+            "activate_ns": 319321736,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 7553,
+            "close_ns": 74029,
+            "close_received": 120,
+            "close_sent": 2,
+            "requests": 764,
+            "search_cpu_ns": 9791280,
+            "search_ns": 74479097,
+            "search_received": 1528,
+            "search_sent": 78692
+          },
+          "service": {
+            "cpu_load_ns": 27617714,
+            "cpu_ns": 45776843,
+            "load_ns": 40817551,
+            "ns": 45978793,
+            "received": 78779,
+            "requests": 764,
+            "sent": 1530
+          }
+        }
+      },
+      "training_audit": {
+        "all_options": 840,
+        "checked": {
+          "training": {
+            "calls": 764,
+            "early": 49,
+            "found": 71,
+            "unavailable": 209,
+            "valid": 280
+          }
+        },
+        "opportunities": {
+          "E--": 193,
+          "E-D": 25,
+          "P--": 16,
+          "PS-": 17,
+          "PSD": 2,
+          "first": 27
+        }
+      },
+      "training_check": {
+        "json_bytes": 3298,
+        "ns": 312788678,
+        "received": 182,
+        "sent": 3298
+      }
+    },
+    {
+      "reader_pipe": {
+        "json_bytes": 1083,
+        "ns": 22260682155,
+        "received": 5350,
+        "sent": 574
+      },
+      "service": {
+        "audit": {
+          "all_options": 1260,
+          "checked": {
+            "DD": {
+              "calls": 1136,
+              "early": 85,
+              "found": 110,
+              "unavailable": 310,
+              "valid": 420
+            },
+            "DS": {
+              "calls": 1112,
+              "early": 109,
+              "found": 110,
+              "unavailable": 310,
+              "valid": 420
+            },
+            "SD": {
+              "calls": 1179,
+              "early": 42,
+              "found": 110,
+              "unavailable": 310,
+              "valid": 420
+            },
+            "SS": {
+              "calls": 1155,
+              "early": 66,
+              "found": 110,
+              "unavailable": 310,
+              "valid": 420
+            },
+            "student": {
+              "calls": 1112,
+              "early": 109,
+              "found": 110,
+              "unavailable": 310,
+              "valid": 420
+            },
+            "withdraw": {
+              "calls": 1155,
+              "early": 66,
+              "found": 110,
+              "unavailable": 310,
+              "valid": 420
+            }
+          },
+          "opportunities": {
+            "E--": 285,
+            "E-D": 43,
+            "P--": 25,
+            "P-D": 1,
+            "PS-": 25,
+            "PSD": 2,
+            "first": 39
+          }
+        },
+        "audit_wire": {
+          "json_bytes": 29583,
+          "ns": 384445255,
+          "received": 565,
+          "sent": 29583
+        },
+        "choice": "DS",
+        "results": {
+          "DD": {
+            "by_group": {
+              "E": {
+                "D": 328,
+                "D_third": 285,
+                "later": 0
+              },
+              "P": {
+                "D": 53,
+                "D_third": 50,
+                "later": 25
+              }
+            },
+            "cpu_ns": 2741823412,
+            "service_ns": 2812731332,
+            "tasks": {
+              "early": 85,
+              "first": 39,
+              "found": 110,
+              "miss": 381,
+              "no_match": 310,
+              "tasks": 420,
+              "third": 335
+            },
+            "total_cpu_ns": 2742647512,
+            "total_ns": 3164976653,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 368379,
+                "activate_ns": 287769728,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 6733,
+                "close_ns": 74059,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1136,
+                "search_cpu_ns": 12570335,
+                "search_ns": 82926387,
+                "search_received": 2272,
+                "search_sent": 117008
+              },
+              "service": {
+                "cpu_load_ns": 26038237,
+                "cpu_ns": 51231880,
+                "load_ns": 30374149,
+                "ns": 51350766,
+                "received": 117095,
+                "requests": 1136,
+                "sent": 2274
+              }
+            }
+          },
+          "DS": {
+            "by_group": {
+              "E": {
+                "D": 328,
+                "D_third": 285,
+                "later": 0
+              },
+              "P": {
+                "S": 53,
+                "S_third": 26,
+                "later": 1
+              }
+            },
+            "cpu_ns": 2836535390,
+            "service_ns": 2911674038,
+            "tasks": {
+              "early": 109,
+              "first": 39,
+              "found": 110,
+              "miss": 381,
+              "no_match": 310,
+              "tasks": 420,
+              "third": 311
+            },
+            "total_cpu_ns": 2837135644,
+            "total_ns": 3284043097,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 49954,
+                "activate_ns": 307947998,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 11451,
+                "close_ns": 85650,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1112,
+                "search_cpu_ns": 12905480,
+                "search_ns": 86956468,
+                "search_received": 2224,
+                "search_sent": 114536
+              },
+              "service": {
+                "cpu_load_ns": 26471469,
+                "cpu_ns": 57433235,
+                "load_ns": 29632500,
+                "ns": 57631946,
+                "received": 114623,
+                "requests": 1112,
+                "sent": 2226
+              }
+            }
+          },
+          "SD": {
+            "by_group": {
+              "E": {
+                "S": 328,
+                "S_third": 328,
+                "later": 43
+              },
+              "P": {
+                "D": 53,
+                "D_third": 50,
+                "later": 25
+              }
+            },
+            "cpu_ns": 3120038495,
+            "service_ns": 3206172658,
+            "tasks": {
+              "early": 42,
+              "first": 39,
+              "found": 110,
+              "miss": 381,
+              "no_match": 310,
+              "tasks": 420,
+              "third": 378
+            },
+            "total_cpu_ns": 3120648136,
+            "total_ns": 3568394209,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 72606,
+                "activate_ns": 297878527,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 8826,
+                "close_ns": 48370,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1179,
+                "search_cpu_ns": 14851338,
+                "search_ns": 98904609,
+                "search_received": 2358,
+                "search_sent": 121437
+              },
+              "service": {
+                "cpu_load_ns": 27111195,
+                "cpu_ns": 65992889,
+                "load_ns": 27138531,
+                "ns": 66171190,
+                "received": 121524,
+                "requests": 1179,
+                "sent": 2360
+              }
+            }
+          },
+          "SS": {
+            "by_group": {
+              "E": {
+                "S": 328,
+                "S_third": 328,
+                "later": 43
+              },
+              "P": {
+                "S": 53,
+                "S_third": 26,
+                "later": 1
+              }
+            },
+            "cpu_ns": 2864796324,
+            "service_ns": 2936725640,
+            "tasks": {
+              "early": 66,
+              "first": 39,
+              "found": 110,
+              "miss": 381,
+              "no_match": 310,
+              "tasks": 420,
+              "third": 354
+            },
+            "total_cpu_ns": 2865291452,
+            "total_ns": 3329226198,
+            "usage": {},
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 43642,
+                "activate_ns": 328621642,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 7173,
+                "close_ns": 57377,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1155,
+                "search_cpu_ns": 11863526,
+                "search_ns": 82156448,
+                "search_received": 2310,
+                "search_sent": 118965
+              },
+              "service": {
+                "cpu_load_ns": 31334204,
+                "cpu_ns": 52958862,
+                "load_ns": 41239368,
+                "ns": 53039781,
+                "received": 119052,
+                "requests": 1155,
+                "sent": 2312
+              }
+            }
+          },
+          "student": {
+            "by_group": {
+              "E": {
+                "D": 328,
+                "D_third": 285,
+                "later": 0
+              },
+              "P": {
+                "S": 53,
+                "S_third": 26,
+                "later": 1
+              }
+            },
+            "cpu_ns": 2999503731,
+            "service_ns": 3181679046,
+            "tasks": {
+              "early": 109,
+              "first": 39,
+              "found": 110,
+              "miss": 381,
+              "no_match": 310,
+              "tasks": 420,
+              "third": 311
+            },
+            "total_cpu_ns": 2999969352,
+            "total_ns": 3549359905,
+            "usage": {
+              "selected": 381
+            },
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 41829,
+                "activate_ns": 303151065,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 6863,
+                "close_ns": 47860,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1112,
+                "search_cpu_ns": 11930326,
+                "search_ns": 71124548,
+                "search_received": 2224,
+                "search_sent": 114536
+              },
+              "service": {
+                "cpu_load_ns": 28792319,
+                "cpu_ns": 44330609,
+                "load_ns": 44183207,
+                "ns": 44435975,
+                "received": 114623,
+                "requests": 1112,
+                "sent": 2226
+              }
+            }
+          },
+          "withdraw": {
+            "by_group": {
+              "E": {
+                "S": 328,
+                "S_third": 328,
+                "later": 43
+              },
+              "P": {
+                "S": 53,
+                "S_third": 26,
+                "later": 1
+              }
+            },
+            "cpu_ns": 2733409521,
+            "service_ns": 2837715418,
+            "tasks": {
+              "early": 66,
+              "first": 39,
+              "found": 110,
+              "miss": 381,
+              "no_match": 310,
+              "tasks": 420,
+              "third": 354
+            },
+            "total_cpu_ns": 2733988414,
+            "total_ns": 3202672035,
+            "usage": {
+              "fallback": 381,
+              "revocations": 1
+            },
+            "wire": {
+              "host": {
+                "activate_cpu_ns": 49653,
+                "activate_ns": 300252887,
+                "activate_received": 2,
+                "activate_sent": 85,
+                "close_cpu_ns": 14437,
+                "close_ns": 102802,
+                "close_received": 122,
+                "close_sent": 2,
+                "requests": 1155,
+                "search_cpu_ns": 11644018,
+                "search_ns": 74399066,
+                "search_received": 2310,
+                "search_sent": 118965
+              },
+              "service": {
+                "cpu_load_ns": 26118111,
+                "cpu_ns": 45934905,
+                "load_ns": 29052464,
+                "ns": 46001386,
+                "received": 119052,
+                "requests": 1155,
+                "sent": 2312
+              }
+            }
+          }
+        },
+        "startup": {
+          "cpu_ns": 15007195,
+          "ns": 32644519,
+          "work": {
+            "ED": {
+              "Score_in": 44,
+              "Score_ns": 1655178,
+              "Score_out": 94,
+              "Score_processes": 1
+            },
+            "ES": {
+              "Score_in": 47,
+              "Score_ns": 2006497,
+              "Score_out": 97,
+              "Score_processes": 1
+            },
+            "PD": {
+              "Score_in": 44,
+              "Score_ns": 803494,
+              "Score_out": 94,
+              "Score_processes": 1
+            },
+            "PS": {
+              "Score_in": 45,
+              "Score_ns": 1927949,
+              "Score_out": 94,
+              "Score_processes": 1
+            }
+          }
+        }
+      },
+      "source": 1,
+      "training": {
+        "actions": "DS",
+        "by_group": {
+          "E": {
+            "D": 93,
+            "D_third": 87,
+            "S": 104,
+            "S_third": 104,
+            "later": 16
+          },
+          "P": {
+            "D": 23,
+            "D_third": 22,
+            "S": 28,
+            "S_third": 15,
+            "later": 7
+          }
+        },
+        "counts": {
+          "ED": [
+            6,
+            87
+          ],
+          "ES": [
+            0,
+            104
+          ],
+          "PD": [
+            1,
+            22
+          ],
+          "PS": [
+            13,
+            15
+          ]
+        },
+        "cpu_ns": 3411031544,
+        "fixed": "SS",
+        "profile": {
+          "ED": {
+            "Learn_in": 1569,
+            "Learn_ns": 87161804,
+            "Learn_out": 8550,
+            "Learn_processes": 93,
+            "Score_in": 44,
+            "Score_ns": 1122231,
+            "Score_out": 94,
+            "Score_processes": 1
+          },
+          "ES": {
+            "Learn_in": 1768,
+            "Learn_ns": 109359776,
+            "Learn_out": 9568,
+            "Learn_processes": 104,
+            "Score_in": 47,
+            "Score_ns": 740126,
+            "Score_out": 97,
+            "Score_processes": 1
+          },
+          "PD": {
+            "Learn_in": 389,
+            "Learn_ns": 23285529,
+            "Learn_out": 2115,
+            "Learn_processes": 23,
+            "Score_in": 44,
+            "Score_ns": 1872314,
+            "Score_out": 94,
+            "Score_processes": 1
+          },
+          "PS": {
+            "Learn_in": 450,
+            "Learn_ns": 26650800,
+            "Learn_out": 2563,
+            "Learn_processes": 28,
+            "Score_in": 45,
+            "Score_ns": 550330,
+            "Score_out": 94,
+            "Score_processes": 1
+          }
+        },
+        "service_ns": 5501076828,
+        "tasks": {
+          "early": 52,
+          "first": 32,
+          "found": 75,
+          "miss": 248,
+          "no_match": 205,
+          "tasks": 280,
+          "third": 228
+        },
+        "total_cpu_ns": 3411439748,
+        "total_ns": 5840882821,
+        "whole_cpu_ns": 3441225917,
+        "whole_ns": 6104387932,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 48561,
+            "activate_ns": 307617307,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 7745,
+            "close_ns": 55714,
+            "close_received": 120,
+            "close_sent": 2,
+            "requests": 756,
+            "search_cpu_ns": 9732941,
+            "search_ns": 70923474,
+            "search_received": 1512,
+            "search_sent": 77868
+          },
+          "service": {
+            "cpu_load_ns": 26341707,
+            "cpu_ns": 43182032,
+            "load_ns": 28280580,
+            "ns": 43385756,
+            "received": 77955,
+            "requests": 756,
+            "sent": 1514
+          }
+        }
+      },
+      "training_audit": {
+        "all_options": 840,
+        "checked": {
+          "training": {
+            "calls": 756,
+            "early": 52,
+            "found": 75,
+            "unavailable": 205,
+            "valid": 280
+          }
+        },
+        "opportunities": {
+          "E--": 175,
+          "E-D": 22,
+          "P--": 30,
+          "P-D": 2,
+          "PS-": 15,
+          "PSD": 4,
+          "first": 32
+        }
+      },
+      "training_check": {
+        "json_bytes": 3290,
+        "ns": 350113329,
+        "received": 190,
+        "sent": 3290
+      }
+    }
+  ],
+  "ns": 57008204994,
+  "sdk": "0.28.0"
+}
