@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.english384.q24-norm-export-delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "d444258ff91d419b7c332ebec8696ed63ab28f0c",
+    "bytes": 2481,
+    "sha256": "14dcd862e8d02c01a3e834f46daaf92f711488f9029b9ed97e0965a779187f9e",
+    "lines": 81
+  },
+  "freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob": "577729b1a8c7aef920bfea46195025198d90ce5b",
+    "bytes": 3603,
+    "sha256": "90a9743ff412010a96168462b72a131d47d2aca8ef4aa66ca4142f2fab2fc44e",
+    "lines": 122
+  },
+  "files": [
+    {
+      "name": "q24_norm_export.js",
+      "blob": "89c337fa0593cdb7f553b0894b2dca77a5058520",
+      "bytes": 12044,
+      "sha256": "51594b6ccb8af8df2cd47e10434ccc65a285ff2715df31f6632ba0564ad1477b",
+      "lines": 228
+    },
+    {
+      "name": "qualify_q24_norm_export.js",
+      "blob": "a4243c410fd7d5f6a9f4f12d4fb2f7d4f24b67cc",
+      "bytes": 6638,
+      "sha256": "d798adc2f9e328bdbffdb2eae6d72910a4ceff1320cea05bbce190ccb11f0f62",
+      "lines": 127
+    },
+    {
+      "name": "FIXTURES.json",
+      "blob": "818a65a8efcf54c09fd2ef0d976a230d6ef8839f",
+      "bytes": 479991,
+      "sha256": "1169d67eba3b77396ff62461d35b0f0b834d9841ac8d8de422e5ef64944f5ccb",
+      "lines": 574
+    },
+    {
+      "name": "SCHEMA.json",
+      "blob": "7a589d93c6aaaa701be6c5764ada0a5764ab8d80",
+      "bytes": 5731,
+      "sha256": "cf2f39198960d4d9891ea9056af23ec214482b2c3c5fe755d0d391af69de73e2",
+      "lines": 140
+    },
+    {
+      "name": "TEST_PLAN.json",
+      "blob": "15a8bfdc6a42b5b83eaaba28ee386ed670f28f3c",
+      "bytes": 9989,
+      "sha256": "da96f7ee4e45070740f53df361ee08868117a3e33050fed21ba21b45da96a64b",
+      "lines": 270
+    },
+    {
+      "name": "Q24_NORM_ERROR_ZH.md",
+      "blob": "b01456b373300f88635280cddfd302c26dd168df",
+      "bytes": 18178,
+      "sha256": "415e927c829956ba2221a27950c1c0d441ebda2b53947ecffb514494e39eed9f",
+      "lines": 215
+    },
+    {
+      "name": "PROOF_DELTA.patch",
+      "blob": "9a866e38315cbf84997887f655b795da1cf65729",
+      "bytes": 8570,
+      "sha256": "1b72779195a883aa6dbc7caf0baa2e8a1a914a70c1a19b9c9f4fc0f2c869de67",
+      "lines": 91
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "7272b2389a3b707bd9798484accf5594a5a6128f",
+      "bytes": 4981,
+      "sha256": "dc9dcbd096837b1e6563d6e4a55016ce6e9a3d32147b36e659474536e1faf324",
+      "lines": 158
+    }
+  ],
+  "read_first": [
+    "q24_norm_export.js",
+    "PROOF_DELTA.patch",
+    "SCHEMA.json",
+    "qualify_q24_norm_export.js",
+    "FIXTURES.json",
+    "TEST_PLAN.json"
+  ],
+  "purpose": "Unexecuted pure exact-integer/rational admission supplement to the existing Q24 norm error theorem. Does not modify stable fit source or accept a policy.",
+  "parent": {
+    "index": {
+      "name": "INDEX.json",
+      "blob": "33b2a77ba6d0d8f6347dd2419878b4028c5fb856",
+      "bytes": 2401,
+      "sha256": "f2cb1c08ba0fe5939a41ddac2286884aa5e3b592534a917756113960ae13589c",
+      "lines": 54
+    },
+    "proof": {
+      "name": "Q24_NORM_ERROR_ZH.md",
+      "blob": "ef38699db45115ffdc8c702536f2b8019784a05a",
+      "bytes": 10484,
+      "sha256": "67731179abad44d6a7320234a668dc2aeb66c43b5bb27e6e97e5378766b43c7f",
+      "lines": 130
+    },
+    "api": {
+      "name": "Q24_NORM_ERROR_API.json",
+      "blob": "dd8fc2ae9a10584e571a2d0393fffb9e41fd25fc",
+      "bytes": 10387,
+      "sha256": "ba3190403ae98c45876b2243fb8234b7ef3c8a8484d5216ca227effc193d9c55",
+      "lines": 240
+    }
+  },
+  "delta": {
+    "forward": {
+      "hunks": 1,
+      "plus": 85,
+      "minus": 0,
+      "exact": true
+    },
+    "reverse": {
+      "hunks": 1,
+      "plus": 0,
+      "minus": 85,
+      "exact": true
+    }
+  },
+  "qualification": {
+    "entry": "runQ24NormQualification(q24NormExportBound, exact FIXTURES.json text)",
+    "calls": 16,
+    "complete_expected": 8,
+    "rejected_expected": 8,
+    "checks_expected": 104,
+    "full_input_bytes": 383011,
+    "max_input_bytes": 31713,
+    "first_unexpected_stop": true,
+    "actual_invocations": 0,
+    "actual_result": null
+  },
+  "limits": {
+    "module_input_chars": 65536,
+    "module_integer_attempts": 250000,
+    "module_integer_bits": 4096,
+    "driver_operations": 20000,
+    "full_result_chars": 2097152,
+    "physical_time_or_RSS_measured": false
+  },
+  "boundary_notes": [
+    "All 801 master/export pairs are checked by exact signed RNE; invalid domain or export never receives a universal fallback result.",
+    "Fixed 2^48 outer sqrt grid for actual coefficient L2 uses two upward roundings and retains subnormal error via the exact L1 minimum.",
+    "Pins are shape-checked and echoed; original byte provenance/readout structure/state visibility require the existing caller binder.",
+    "Critic epsilon, selector alpha, real F64-evaluator rounding and physical cost remain unknown; numeric bounds do not certify policy risk or NDU gain.",
+    "Only JS syntax compilation occurred. No arithmetic/qualification function body, old case, model, H, host, Rust, HIA or normal ref was executed.",
+    "The actual fixed inputs are wholly synthetic; no saved FIT, CAL, TEST, PEN or UJI scientific contents were opened."
+  ],
+  "totals": {
+    "payload_files": 9,
+    "payload_bytes": 549725
+  },
+  "actual": {
+    "qualification": null,
+    "performance": null,
+    "policy_acceptance": false
+  }
+}
