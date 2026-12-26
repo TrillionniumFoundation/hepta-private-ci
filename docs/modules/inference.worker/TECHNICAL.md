@@ -2,7 +2,7 @@
 
 Current executable behavior, component owners and implementation gaps: [Lane B native host](../../readiness/LANE_B_NATIVE_HOST.md).
 
-The native App Server worker now calls the same durable control owner for explicit local-slot admission, persisted dispatch identity, cancellation intent and actual observed settlement. Optional observed tokens remain unknown when absent; restarting a possibly dispatched request never replays it. This does not close economic quota, local weights/device or trusted post-crash provider-reconciliation gaps. The [native host guide](../../readiness/LANE_B_NATIVE_HOST.md#durable-inference-journal) specifies journal limits, CLI requirements and recovery semantics.
+The native App Server worker now calls the same durable control owner for explicit local-slot admission, persisted dispatch identity, cancellation intent and actual observed settlement. Optional observed tokens remain unknown when absent; restarting a possibly dispatched request never replays it. This preserves unknown execution and usage. The current verified recovery contracts and signed-evidence archive provide a bounded post-crash recovery path; deployment of trusted provider/target-host authorities, real local weights/device qualification and independent acceptance remain separate obligations. The [native host guide](../../readiness/LANE_B_NATIVE_HOST.md#durable-inference-journal) specifies journal limits, CLI requirements and recovery semantics.
 
 **Plan:** `HEPTA-GLOBAL-MODULAR-DEVELOPMENT-PLAN` v8.0.0
 
@@ -46,7 +46,7 @@ Declared roots not yet present:
 
 None.
 
-`existing_bound` is a source-location fact. The declared roots above are materialized in the bounded V8 source candidate and are covered by the dedicated closed-world inventory, focused tests, all-target compilation, strict lint and exact-head qualification. This status does not activate `inference.worker`, create a production caller, grant runtime or effect authority, issue independent acceptance, select or promote a candidate, or authorize release. Any later source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide in one candidate.
+`existing_bound` is a source-location fact. The declared roots above are materialized in the bounded V8 source candidate. The dedicated closed-world inventory, focused tests, all-target compilation, strict lint and exact-head qualification are required evidence; this source-location statement is not their execution receipt. This status does not activate `inference.worker`, create a production caller, grant runtime or effect authority, issue independent acceptance, select or promote a candidate, or authorize release. Any later source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide in one candidate.
 
 ## 3. Boundary, responsibilities and non-goals
 
@@ -324,4 +324,18 @@ The bootstrap source-location obligation for `inference.worker` is implemented b
 
 - `codex-rs/hepta-infer-worker-host`
 
-The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This section records source locations and evidence requirements only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Persisted signed recovery and exact retries
+
+The existing `hepta-infer-recovery reconcile|retire` CLI uses the current four-authority execution bundle and recovery verifier. It does not revive the historical v1 grant wire or use an archive file as a substitute for signature, identity, freshness, quota or revision checks.
+
+Before entering `NativeReconcilerActor`, `RecoveryEvidenceStore` writes the complete signed execution bundle and complete signed receipt/approvals to an owner-private archive. Files are create-only, bounded to 2 MiB, mode 0600 and single-link; the directory is mode 0700. The file and its directory are synchronized before actor admission. Exact existing bytes are accepted; incomplete, changed or aliased files fail without overwrite or cleanup of uncertain evidence. Held descriptors and pathname/relative identity checks do not create an atomic lease over every ancestor or protect against later mutation by the same trusted operating-system owner.
+
+By default the archive is the absolute journal filename with `.recovery-evidence` appended. `--evidence-archive ABSOLUTE_DIRECTORY` selects an explicit archive. Its existing parent must be canonical. This filesystem adapter is Unix-only; other platforms fail closed. The existing CLI arguments and writer queue/deadline limits remain unchanged.
+
+The actor still owns the only journal writer, checks freshness at final use and preserves its accepted-but-uncertain result semantics. A retry is observational only when the original complete binding, signed digest, signer identity and committed state match. Reconciliation requires the same authenticated key and a released record with no retirement. Retirement requires the same two approval identities and exactly the revision immediately following the signed original revision. These retries append no event and release no resource twice. Changed evidence, future or expired receipts and mismatched revisions remain errors.
+
+The current digest-only journal output remains `hepta-reconciled-output-v1:<digest>`; restoring the historical empty-output projection would change that wire contract. Current compaction retains complete history and does not enable historical terminal pruning or replace retained records with a Bloom summary.
+
+The restored qualification workflows preserve their Linux/macOS, ARM core, explicit experimental profile and exact source/merge requirements. They use current repository test commands, runtime helper bindings and command records. The tracked `CURRENT_STATUS.json` remains a conservative template; a generated workflow-outcome summary is not a native test, target-hardware, deployment or independent-acceptance receipt.

@@ -10,11 +10,10 @@ use codex_hepta_infer_core::control_contracts::TrustKey;
 use codex_hepta_infer_core::recovery_contracts::SignedRecoveryIndeterminateRetirement;
 use codex_hepta_infer_core::recovery_contracts::SignedRecoveryReconciliationReceipt;
 use codex_hepta_infer_core::recovery_contracts::verify_execution_plan_for_recovery;
-use codex_hepta_infer_core::recovery_contracts::verify_recovery_reconciliation_receipt;
-use codex_hepta_infer_core::recovery_contracts::verify_recovery_retirement;
 use codex_hepta_infer_worker_host::NativeJournalWriterActor;
 use codex_hepta_infer_worker_host::NativeReconcilerActor;
 use codex_hepta_infer_worker_host::NativeWriterLimits;
+use codex_hepta_infer_worker_host::RecoveryEvidenceStore;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
@@ -51,6 +50,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let mut trust_store = None;
     let mut execution_bundle = None;
     let mut evidence = None;
+    let mut evidence_archive = None;
     while let Some(flag) = args.next() {
         if flag == "--help" {
             print_help();
@@ -77,6 +77,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             "--trust-store" => trust_store = Some(PathBuf::from(value)),
             "--execution-authority-bundle" => execution_bundle = Some(PathBuf::from(value)),
             "--evidence" => evidence = Some(PathBuf::from(value)),
+            "--evidence-archive" => evidence_archive = Some(PathBuf::from(value)),
             _ => return Err(format!("unknown argument: {flag}").into()),
         }
     }
@@ -85,6 +86,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let trust_store = required_absolute(trust_store, "--trust-store")?;
     let execution_bundle = required_absolute(execution_bundle, "--execution-authority-bundle")?;
     let evidence = required_absolute(evidence, "--evidence")?;
+    let evidence_archive = match evidence_archive {
+        Some(path) => required_absolute(Some(path), "--evidence-archive")?,
+        None => {
+            let mut sibling = journal.as_os_str().to_os_string();
+            sibling.push(".recovery-evidence");
+            PathBuf::from(sibling)
+        }
+    };
 
     let trust: TrustStoreDocument = read_owner_only_json(&trust_store, "trust store")?;
     if trust.schema_version != 1 {
@@ -96,8 +105,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         &trust.keys,
         &signed_bundle,
     )?);
-    let request_id = recovery_plan.request_id().to_string();
     let now_unix_ms = unix_time_ms()?;
+    let archive = RecoveryEvidenceStore::open(&evidence_archive)?;
 
     let actor =
         NativeJournalWriterActor::spawn_with_limits(journal, JOURNAL_CAPACITY, writer_limits)?;
@@ -112,14 +121,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                         "reconciliation receipt request does not match execution bundle".into(),
                     );
                 }
-                let verified = Arc::new(verify_recovery_reconciliation_receipt(
-                    now_unix_ms,
-                    &trust.keys,
-                    &recovery_plan,
-                    &signed,
-                )?);
-                Ok(reconciler
-                    .reconcile(request_id, Arc::clone(&recovery_plan), verified)
+                Ok(archive
+                    .reconcile(
+                        &reconciler,
+                        now_unix_ms,
+                        &trust.keys,
+                        &signed_bundle,
+                        &signed,
+                    )
                     .await?)
             }
             Operation::Retire => {
@@ -128,14 +137,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 if signed.retirement.request_id != recovery_plan.request_id() {
                     return Err("retirement request does not match execution bundle".into());
                 }
-                let verified = Arc::new(verify_recovery_retirement(
-                    now_unix_ms,
-                    &trust.keys,
-                    &recovery_plan,
-                    &signed,
-                )?);
-                Ok(reconciler
-                    .retire(request_id, Arc::clone(&recovery_plan), verified)
+                Ok(archive
+                    .retire(
+                        &reconciler,
+                        now_unix_ms,
+                        &trust.keys,
+                        &signed_bundle,
+                        &signed,
+                    )
                     .await?)
             }
         }
@@ -152,7 +161,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
 fn print_help() {
     println!(
-        "hepta-infer-recovery <reconcile|retire> --journal ABSOLUTE_PATH --trust-store ABSOLUTE_JSON --execution-authority-bundle ABSOLUTE_JSON --evidence ABSOLUTE_JSON [--writer-ordinary-capacity N] [--writer-terminal-capacity N] [--writer-record-observation-capacity N] [--writer-reply-timeout-ms N] [--writer-shutdown-timeout-ms N]\n\nNo force-release mode exists. `reconcile` requires a fresh signed terminal/usage receipt. `retire` requires two distinct operator signatures over the exact request, dispatch digest and current record revision."
+        "hepta-infer-recovery <reconcile|retire> --journal ABSOLUTE_PATH --trust-store ABSOLUTE_JSON --execution-authority-bundle ABSOLUTE_JSON --evidence ABSOLUTE_JSON [--evidence-archive ABSOLUTE_DIRECTORY] [--writer-ordinary-capacity N] [--writer-terminal-capacity N] [--writer-record-observation-capacity N] [--writer-reply-timeout-ms N] [--writer-shutdown-timeout-ms N]\n\nNo force-release mode exists. `reconcile` requires a fresh signed terminal/usage receipt. `retire` requires two distinct operator signatures over the exact request, dispatch digest and current record revision. Complete signed evidence is synchronized before actor admission. The default archive is JOURNAL.recovery-evidence; existing conflicting evidence is never overwritten."
     );
 }
 

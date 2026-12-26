@@ -57,16 +57,6 @@ impl DurableInferenceControl {
             .records
             .get(request_id)
             .ok_or(Error::RequestNotFound)?;
-        if !matches!(
-            record.state,
-            NativeReservationState::Dispatching
-                | NativeReservationState::Running
-                | NativeReservationState::Cancelling
-                | NativeReservationState::Indeterminate
-        ) || record.dispatch_rejection.is_some()
-        {
-            return Err(Error::InvalidTransition);
-        }
         let binding = record
             .execution_binding
             .as_ref()
@@ -94,11 +84,29 @@ impl DurableInferenceControl {
         if let Some(previous) = &record.reconciliation
             && receipt.terminal_sequence <= previous.terminal_sequence
         {
-            return if previous.receipt_digest == verified.receipt_digest() {
+            return if record.state == NativeReservationState::Released
+                && previous.receipt_digest == verified.receipt_digest()
+                && previous.authenticated_key_id == verified.authenticated_key_id()
+                && record.retirement.is_none()
+                && record.dispatch_rejection.is_none()
+            {
+                // Observe the exact committed transition without appending or
+                // releasing resources again. Freshness and identity are still
+                // checked above on every retry.
                 Ok(record.clone())
             } else {
                 Err(Error::Conflict)
             };
+        }
+        if !matches!(
+            record.state,
+            NativeReservationState::Dispatching
+                | NativeReservationState::Running
+                | NativeReservationState::Cancelling
+                | NativeReservationState::Indeterminate
+        ) || record.dispatch_rejection.is_some()
+        {
+            return Err(Error::InvalidTransition);
         }
         let (status, boundary_status) = match receipt.terminal_status {
             ReconciledTerminalStatus::Completed => {
@@ -168,6 +176,27 @@ impl DurableInferenceControl {
             .ok_or(Error::RequestNotFound)?;
         let dispatch = record.dispatch.as_ref().ok_or(Error::AssignmentMismatch)?;
         let retirement = verified.retirement();
+        if let Some(previous) = &record.retirement {
+            return if record.state == NativeReservationState::Released
+                && record.reconciliation.is_none()
+                && record.dispatch_rejection.is_none()
+                && previous.retirement_digest == verified.retirement_digest()
+                && &previous.operator_ids == verified.operator_ids()
+                && &previous.key_ids == verified.key_ids()
+                && retirement.record_revision.checked_add(/* rhs */ 1) == Some(record.revision)
+                && retirement.request_id == request_id
+                && retirement.principal_id == record.request.principal_id
+                && retirement.dispatch_digest == native_dispatch_digest(dispatch)?
+                && retirement.execution_binding_digest == plan.execution_binding_digest()
+                && retirement.execution_authority_epoch == plan.execution_authority_epoch()
+            {
+                // This exact approval authenticates the preceding revision.
+                // Its already committed release is returned without a new event.
+                Ok(record.clone())
+            } else {
+                Err(Error::Conflict)
+            };
+        }
         if record.state != NativeReservationState::Indeterminate
             || record.retirement.is_some()
             || retirement.request_id != request_id

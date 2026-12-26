@@ -108,6 +108,9 @@ pub use output_protection::NativeOutputProtector;
 pub use unix_output_protector::UnixOutputProtector;
 pub use unix_output_protector::UnixOutputProtectorConfig;
 pub mod private_documents;
+mod recovery_evidence;
+pub use recovery_evidence::RecoveryEvidenceError;
+pub use recovery_evidence::RecoveryEvidenceStore;
 
 use std::error::Error as StdError;
 use std::fmt;

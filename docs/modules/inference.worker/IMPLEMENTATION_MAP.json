@@ -509,6 +509,152 @@
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
       "sourcePathExists": true,
       "sourceBlob": "406cbc8055eba865a50898917d8addf20e934437"
+    },
+    {
+      "designOperation": "archive_and_reconcile_signed_recovery",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+        "symbol": "pub async fn reconcile(",
+        "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_storage.rs",
+          "symbol": "pub(super) fn persist(",
+          "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-core/src/native_control_v2_recovery.rs",
+          "symbol": "pub fn reconcile_native_recovery(",
+          "buildTarget": "codex-hepta-infer-core::DurableInferenceControl",
+          "ownerModule": "inference.control"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "verified_receipt_is_archived_before_current_digest_only_mapping",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "exact_receipt_retry_and_cold_reopen_do_not_append_or_release_twice",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "changed_signed_evidence_and_identity_leave_unknown_execution_owned",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "stale_future_and_tampered_receipts_fail_before_archive_or_admission",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "changed_receipt_or_signing_identity_cannot_rewrite_committed_recovery",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "actual_archive_open_error_blocks_the_actor_transition",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "incomplete_existing_archive_is_preserved_and_never_admitted",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "symlink_or_hardlink_evidence_never_substitutes_for_a_private_file",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "replaced_archive_directory_retains_the_unknown_record_and_original_files",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "non_private_directory_cannot_become_recovery_evidence",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "The current recovery CLI calls this explicit adapter. The original execution-authority and fresh signed terminal/usage evidence are verified, then the complete signed bytes and authenticated key identity are durably persisted through retained Unix directory/file handles before invoking the unchanged actor. The actor again checks live time and exact stored execution identity. A retry returns only the exact already committed released record, with the same receipt digest and signing key; it cannot append another event or release another reservation. The current output remains a digest marker and is not recovered provider plaintext. Failed archive IO or byte/owner/identity validation prevents actor dispatch.",
+      "operation": "archive_and_reconcile_signed_recovery",
+      "nativeSymbol": "pub async fn reconcile(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3986b85f67fde8d0381044fcd9c997de17c620d3"
+    },
+    {
+      "designOperation": "archive_and_retire_signed_unknown_execution",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+        "symbol": "pub async fn retire(",
+        "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_storage.rs",
+          "symbol": "pub(super) fn persist(",
+          "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-core/src/native_control_v2_recovery.rs",
+          "symbol": "pub fn retire_native_indeterminate_recovery(",
+          "buildTarget": "codex-hepta-infer-core::DurableInferenceControl",
+          "ownerModule": "inference.control"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+          "symbol": "exact_two_person_retirement_retry_observes_one_committed_revision",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+          "symbol": "revision_identity_freshness_and_quorum_failures_cannot_retire_unknown_execution",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+          "symbol": "changed_retirement_or_new_terminal_receipt_cannot_release_again",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "The explicit recovery CLI verifies the original execution authority plus a fresh revision-bound two-person retirement, durably archives the entire signed bundle and approval, and only then submits to the current reconciler actor. Exact retry requires the same committed approval digest, operator and key identities, original revision plus one, and the same execution/dispatch binding. Changed evidence, stale/future approval or another revision cannot release again. Unknown output usage remains unknown; this port neither dispatches a provider request nor authorizes retry.",
+      "operation": "archive_and_retire_signed_unknown_execution",
+      "nativeSymbol": "pub async fn retire(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3986b85f67fde8d0381044fcd9c997de17c620d3"
     }
   ],
   "repositoryControlledGaps": [
@@ -578,7 +724,16 @@
     "codex-rs/hepta-infer-worker-host/src/local_model_measurement_driver.rs",
     "codex-rs/hepta-infer-worker-host/src/local_model_measurement_grant.rs",
     "codex-rs/hepta-infer-worker-host/src/local_model_measurement_tests.rs",
-    "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs"
+    "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+    "codex-rs/hepta-infer-core/src/native_control_v2_recovery.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_storage.rs",
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-recovery.rs",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_test_support.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs"
   ],
   "profiles": {
     "HostedAppServerWorker": "production-candidate; profile eligibility is not execution evidence",
