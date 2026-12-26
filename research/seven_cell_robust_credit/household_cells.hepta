@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v8 household
+exports(household_risk)
+fn household_risk(own:u64,others:u64,strength:u64) -> (u64) effects(trap) entry(entry)
+block entry(own:u64,others:u64,strength:u64)
+  single:u64 = const() {"value":2000000}
+  rest:u64 = const() {"value":72000000}
+  four:u64 = const() {"value":4}
+  one:bool = compare.le(own,single)
+  many:bool = compare.le(others,rest)
+  rate:bool = compare.le(strength,four)
+  sums:bool = bool.and(one,many)
+  valid:bool = bool.and(sums,rate)
+  branch valid price(own,others,strength,four) invalid()
+block price(x:u64,y:u64,k:u64,full:u64)
+  n:u64 = const() {"value":36}
+  other:u64 = int.sub.checked(full,k)
+  local:u64 = int.mul.checked(k,n)
+  past:u64 = int.mul.checked(local,x)
+  group:u64 = int.mul.checked(other,y)
+  risk:u64 = int.add.checked(past,group)
+  ret(risk)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
