@@ -1,0 +1,96 @@
+hia-asm.v1 hepta.hia.program.v8 paid_telecom
+exports(tele_order,tele_next,tele_data)
+fn tele_order(line:u64,device:u64,mixed:u64,n:u64) -> (u64) effects(trap) entry(entry)
+block entry(line:u64,device:u64,mixed:u64,n:u64)
+  zero:u64 = const() {"value":0}
+  cap:u64 = const() {"value":4096}
+  alive:bool = compare.gt(n,zero)
+  small:bool = compare.le(n,cap)
+  good:bool = bool.and(alive,small)
+  branch good bound(line,device,mixed,n) invalid()
+block bound(a:u64,b:u64,c:u64,size:u64)
+  span:u64 = const() {"value":20000}
+  limit:u64 = int.mul.checked(span,size)
+  x:bool = compare.le(a,limit)
+  y:bool = compare.le(b,limit)
+  z:bool = compare.le(c,limit)
+  xy:bool = bool.and(x,y)
+  ok:bool = bool.and(xy,z)
+  branch ok choose(a,b,c) invalid()
+block choose(first:u64,second:u64,third:u64)
+  none:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  more:bool = compare.gt(second,first)
+  base:u64 = select(more,second,first)
+  index:u64 = select(more,one,none)
+  better:bool = compare.gt(third,base)
+  answer:u64 = select(better,two,index)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn tele_next(mode:u64,line:u64,sim:u64) -> (u64) effects(trap) entry(entry)
+block entry(mode:u64,line:u64,sim:u64)
+  max_mode:u64 = const() {"value":2}
+  max_state:u64 = const() {"value":3}
+  vm:bool = compare.le(mode,max_mode)
+  vl:bool = compare.le(line,max_state)
+  vs:bool = compare.le(sim,max_state)
+  pair:bool = bool.and(vm,vl)
+  valid:bool = bool.and(pair,vs)
+  branch valid decide(mode,line,sim) invalid()
+block decide(route:u64,account:u64,card:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  pay:u64 = const() {"value":12}
+  refer:u64 = const() {"value":16}
+  check_line:u64 = const() {"value":32}
+  check_card:u64 = const() {"value":33}
+  retry:u64 = const() {"value":34}
+  urgent:bool = compare.eq(account,three)
+  locked:bool = compare.eq(card,two)
+  finished:bool = bool.or(urgent,locked)
+  suspended:bool = compare.eq(account,two)
+  result:u64 = select(suspended,pay,zero)
+  missing:bool = compare.eq(card,three)
+  blank:bool = compare.eq(card,zero)
+  absent:bool = compare.eq(account,zero)
+  line_first:bool = compare.eq(route,zero)
+  device_first:bool = compare.eq(route,one)
+  early:bool = bool.and(device_first,missing)
+  ask:u64 = select(early,retry,check_line)
+  start:u64 = select(blank,check_card,ask)
+  first:u64 = select(line_first,check_line,start)
+  after:u64 = select(missing,retry,result)
+  known:u64 = select(blank,check_card,after)
+  next:u64 = select(absent,first,known)
+  output:u64 = select(finished,refer,next)
+  ret(output)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn tele_data(away:u64,enabled:u64,usage:u64) -> (u64) effects(trap) entry(entry)
+block entry(away:u64,enabled:u64,usage:u64)
+  max:u64 = const() {"value":1}
+  a:bool = compare.le(away,max)
+  b:bool = compare.le(enabled,max)
+  c:bool = compare.le(usage,max)
+  ab:bool = bool.and(a,b)
+  good:bool = bool.and(ab,c)
+  branch good think(away,enabled,usage) invalid()
+block think(where:u64,roaming:u64,over:u64)
+  unit:u64 = const() {"value":1}
+  off:u64 = int.sub.checked(unit,roaming)
+  activate:u64 = int.mul.checked(where,off)
+  amount:u64 = int.add.checked(over,over)
+  choice:u64 = int.add.checked(amount,activate)
+  ret(choice)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
