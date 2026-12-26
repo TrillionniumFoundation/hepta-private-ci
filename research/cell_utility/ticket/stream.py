@@ -16,14 +16,15 @@ def measured(f):
     return p,interval(start)
 
 
-def fresh(p,block,seed,i):
+def fresh(p,block,seed,i,*,epochs=8):
+    need(epochs in (1,8))
     x,t=block
     y=np.eye(K)[t]
     rng=np.random.default_rng([seed,i])
     params=tuple(z.copy() for z in p)
     m,v=([np.zeros_like(z) for z in params] for _ in range(2))
     step=0
-    for _ in range(8):
+    for _ in range(epochs):
         perm=rng.permutation(len(x))
         for idx in range(0,len(perm),512):
             j=perm[idx:idx+512]
