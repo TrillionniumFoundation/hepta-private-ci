@@ -148,7 +148,8 @@ impl Fixture {
             ResourceBudget::local_default(),
         )?)?;
         let stopped = registry.load()?.agents[&agent].lifecycle.generation;
-        let starting = registry.compare_and_transition(&agent, stopped, AgentLifecycle::Starting)?;
+        let starting =
+            registry.compare_and_transition(&agent, stopped, AgentLifecycle::Starting)?;
         match lifecycle {
             AgentLifecycle::Starting => {}
             AgentLifecycle::Failed => {
@@ -271,9 +272,15 @@ fn failed_recovery_stop_retains_exact_handle_and_retries() -> Result<()> {
     // Keep current immediate containment after a Failed-state Stop error:
     // retry its exact emergency Kill, never revive the obsolete Stop intent.
     assert_eq!(f.process.lock().expect("process state").signals, [0, 1, 3]);
-    assert_eq!(f.control_events(&supervisor), vec![SupervisorEventKind::KillRequested]);
     assert_eq!(
-        supervisor.snapshot(&f.agent).expect("snapshot").runtime_phase,
+        f.control_events(&supervisor),
+        vec![SupervisorEventKind::KillRequested]
+    );
+    assert_eq!(
+        supervisor
+            .snapshot(&f.agent)
+            .expect("snapshot")
+            .runtime_phase,
         Some(ControlRuntimePhase::Killing)
     );
     Ok(())
@@ -289,7 +296,10 @@ fn failed_recovery_kill_retains_exact_handle_and_retries() -> Result<()> {
     f.process.lock().expect("process state").fail = None;
     assert!(supervisor.tick(f.now).faults.is_empty());
     assert_eq!(f.process.lock().expect("process state").signals, [0, 0, 2]);
-    assert_eq!(f.control_events(&supervisor), vec![SupervisorEventKind::KillRequested]);
+    assert_eq!(
+        f.control_events(&supervisor),
+        vec![SupervisorEventKind::KillRequested]
+    );
     Ok(())
 }
 
@@ -303,7 +313,10 @@ fn recovered_draining_state_does_not_fabricate_a_drain_acknowledgement() -> Resu
     f.process.lock().expect("process state").fail = None;
     assert!(supervisor.tick(f.now).faults.is_empty());
     assert_eq!(f.process.lock().expect("process state").signals, [2, 0, 0]);
-    assert_eq!(f.control_events(&supervisor), vec![SupervisorEventKind::DrainRequested]);
+    assert_eq!(
+        f.control_events(&supervisor),
+        vec![SupervisorEventKind::DrainRequested]
+    );
     Ok(())
 }
 
@@ -316,12 +329,23 @@ fn recovered_failed_stop_is_contained_without_extending_its_deadline() -> Result
     // reaching the old deadline cannot renew grace or reissue its ACKed Kill.
     assert_eq!(f.process.lock().expect("process state").signals, [0, 1, 1]);
     assert_eq!(
-        supervisor.snapshot(&f.agent).expect("snapshot").runtime_phase,
+        supervisor
+            .snapshot(&f.agent)
+            .expect("snapshot")
+            .runtime_phase,
         Some(ControlRuntimePhase::Killing)
     );
-    assert!(supervisor.tick(f.now + Duration::from_secs(1)).faults.is_empty());
+    assert!(
+        supervisor
+            .tick(f.now + Duration::from_secs(1))
+            .faults
+            .is_empty()
+    );
     assert_eq!(f.process.lock().expect("process state").signals, [0, 1, 1]);
-    assert_eq!(f.control_events(&supervisor), vec![SupervisorEventKind::KillRequested]);
+    assert_eq!(
+        f.control_events(&supervisor),
+        vec![SupervisorEventKind::KillRequested]
+    );
     Ok(())
 }
 
@@ -331,13 +355,21 @@ fn unadmitted_release_fence_does_not_disable_failed_kill_retry() -> Result<()> {
     let (mut supervisor, report) = f.recover()?;
     assert!(!report.faults.is_empty());
     f.assert_owned(&supervisor);
-    assert!(supervisor.snapshot(&f.agent).expect("snapshot").runtime_fenced);
+    assert!(
+        supervisor
+            .snapshot(&f.agent)
+            .expect("snapshot")
+            .runtime_fenced
+    );
     assert!(!supervisor.tick(f.now).faults.is_empty());
     f.process.lock().expect("process state").fail = None;
     assert!(supervisor.tick(f.now).faults.is_empty());
     f.assert_owned(&supervisor);
     assert_eq!(f.process.lock().expect("process state").signals, [0, 0, 3]);
-    assert_eq!(f.control_events(&supervisor), vec![SupervisorEventKind::KillRequested]);
+    assert_eq!(
+        f.control_events(&supervisor),
+        vec![SupervisorEventKind::KillRequested]
+    );
     Ok(())
 }
 
@@ -374,7 +406,9 @@ fn generation_fence_signal_error_does_not_hide_an_observed_exit() -> Result<()> 
     let (mut supervisor, report) = f.recover()?;
     assert!(report.faults.is_empty());
     let old = f.registry.load()?.agents[&f.agent].lifecycle.generation;
-    let newer = f.registry.compare_and_transition(&f.agent, old, AgentLifecycle::Draining)?;
+    let newer = f
+        .registry
+        .compare_and_transition(&f.agent, old, AgentLifecycle::Draining)?;
     f.process.lock().expect("process state").observation = ProcessState::Exited(ProcessExit {
         success: false,
         code: None,
@@ -391,7 +425,12 @@ fn acknowledged_fenced_kill_is_not_reissued_and_never_becomes_healthy() -> Resul
     let f = Fixture::new(AgentLifecycle::Running, "not-admitted", None)?;
     let (mut supervisor, _) = f.recover()?;
     assert!(supervisor.tick(f.now).faults.is_empty());
-    assert!(supervisor.tick(f.now + Duration::from_secs(5)).faults.is_empty());
+    assert!(
+        supervisor
+            .tick(f.now + Duration::from_secs(5))
+            .faults
+            .is_empty()
+    );
     f.assert_owned(&supervisor);
     assert_eq!(f.process.lock().expect("process state").signals, [0, 0, 1]);
     Ok(())
@@ -411,14 +450,15 @@ fn rejected_identity_never_gets_a_termination_signal() -> Result<()> {
     Ok(())
 }
 
-
 #[test]
 fn generation_revocation_retains_kill_retry_across_poll_and_signal_failures() -> Result<()> {
     let f = Fixture::new(AgentLifecycle::Running, "unversioned", Some(Signal::Kill))?;
     let (mut supervisor, report) = f.recover()?;
     assert!(report.faults.is_empty());
     let old = f.registry.load()?.agents[&f.agent].lifecycle.generation;
-    let newer = f.registry.compare_and_transition(&f.agent, old, AgentLifecycle::Draining)?;
+    let newer = f
+        .registry
+        .compare_and_transition(&f.agent, old, AgentLifecycle::Draining)?;
     f.process.lock().expect("process state").poll_fails = true;
 
     assert!(!supervisor.tick(f.now).faults.is_empty());
@@ -433,7 +473,10 @@ fn generation_revocation_retains_kill_retry_across_poll_and_signal_failures() ->
     assert!(!supervisor.tick(f.now).faults.is_empty());
     assert_eq!(f.process.lock().expect("process state").signals, [0, 0, 2]);
     assert_eq!(
-        supervisor.snapshot(&f.agent).expect("same owner").runtime_phase,
+        supervisor
+            .snapshot(&f.agent)
+            .expect("same owner")
+            .runtime_phase,
         Some(ControlRuntimePhase::Killing)
     );
     assert!(!supervisor.tick(f.now).faults.is_empty());
@@ -442,7 +485,10 @@ fn generation_revocation_retains_kill_retry_across_poll_and_signal_failures() ->
     {
         let mut process = f.process.lock().expect("process state");
         process.poll_fails = false;
-        process.observation = ProcessState::Exited(ProcessExit { success: false, code: None });
+        process.observation = ProcessState::Exited(ProcessExit {
+            success: false,
+            code: None,
+        });
     }
     assert!(supervisor.tick(f.now).faults.is_empty());
     assert!(!supervisor.snapshot(&f.agent).expect("closed owner").active);

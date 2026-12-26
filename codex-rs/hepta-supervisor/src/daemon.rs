@@ -557,9 +557,7 @@ async fn handle_request<D: ProcessDriver>(
                 Ok(state) => state,
                 Err(error) => {
                     return safe_rejection(
-                        error,
-                        /*actual*/ None,
-                        /*mutation_started*/ false,
+                        error, /*actual*/ None, /*mutation_started*/ false,
                     );
                 }
             };

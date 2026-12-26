@@ -36,7 +36,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         if let Err(error) = self.restore_release_state(agent_id, slot, record) {
             // An unreadable catalog does not authorize serving, but must not
             // prevent an independent attempt to retain either exact owner.
-            self.contain_recovery_owners(agent_id, slot, record, now, /*main_attempted*/ false);
+            self.contain_recovery_owners(
+                agent_id, slot, record, now, /*main_attempted*/ false,
+            );
             return Err(error);
         }
         let mut process_faults = Vec::new();
@@ -152,7 +154,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         let spawn_generation = runtime.spawn_generation;
         // The current incarnation-bound Kill remains retryable on a retained
         // slot if the signal fails. Only its ACK changes the phase to Killing.
-        pending::stage(agent_id, slot, pending::PendingControl::Kill { spawn_generation })?;
+        pending::stage(
+            agent_id,
+            slot,
+            pending::PendingControl::Kill { spawn_generation },
+        )?;
         pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace)
     }
 
@@ -218,8 +224,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         })?;
         let mut ownership_ready = true;
         for (agent_id, record) in snapshot.agents {
-            ownership_ready &=
-                crate::recovery::process_ownership_ready(&record, self.snapshot(&agent_id).as_ref())?;
+            ownership_ready &= crate::recovery::process_ownership_ready(
+                &record,
+                self.snapshot(&agent_id).as_ref(),
+            )?;
         }
         Ok((
             registered_agents,
@@ -228,11 +236,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     }
 }
 
-fn record_containment_fault<P>(
-    slot: &mut AgentSlot<P>,
-    generation: u64,
-    error: &SupervisorError,
-) {
+fn record_containment_fault<P>(slot: &mut AgentSlot<P>, generation: u64, error: &SupervisorError) {
     slot.event(
         generation,
         SupervisorEventKind::DriverFault(bounded_message(error.to_string())),

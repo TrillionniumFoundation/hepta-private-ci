@@ -105,7 +105,10 @@ pub fn start_generation_continuation_v1(
     expected_scope: GenerationContinuationScopeV1,
     payoffs: GenerationContinuationPayoffsV1,
 ) -> Result<
-    (GenerationExecutionSessionV1, GenerationContinuationReceiptV1),
+    (
+        GenerationExecutionSessionV1,
+        GenerationContinuationReceiptV1,
+    ),
     GenerationContinuationInputError,
 > {
     use GenerationContinuationInputError as E;
@@ -152,7 +155,10 @@ pub fn start_generation_continuation_v1(
             }
             terminal_values += 1;
         }
-        if charges.iter().any(|value| !value.is_finite() || !(0.0..=1.0).contains(value)) {
+        if charges
+            .iter()
+            .any(|value| !value.is_finite() || !(0.0..=1.0).contains(value))
+        {
             return Err(E::InvalidPayoff);
         }
         refinement_charges += charges.len() as u16;
@@ -172,8 +178,8 @@ pub fn start_generation_continuation_v1(
             refinement.utility_charge = charge;
         }
     }
-    let session = GenerationExecutionSessionV1::new(config, structural_model)
-        .map_err(E::Execution)?;
+    let session =
+        GenerationExecutionSessionV1::new(config, structural_model).map_err(E::Execution)?;
     let receipt = GenerationContinuationReceiptV1 {
         scope: expected_scope,
         admitted_model_digest: session.observed_path().finite_model_projection_digest(),

@@ -83,9 +83,15 @@ impl ManagedProcess for Process {
         let state = self.0.lock().expect("process state");
         Ok(ProcessObservation {
             state: if state.exited {
-                ProcessState::Exited(ProcessExit { success: false, code: None })
+                ProcessState::Exited(ProcessExit {
+                    success: false,
+                    code: None,
+                })
             } else {
-                ProcessState::Running { healthy: true, drained: false }
+                ProcessState::Running {
+                    healthy: true,
+                    drained: false,
+                }
             },
             logs: Vec::new(),
         })
@@ -147,7 +153,10 @@ impl ProcessDriver for Driver {
         adopt(&self.main)
     }
 
-    fn adopt_matrixd(&mut self, _spec: &MatrixAdoptSpec) -> Result<Adoption<Process>, ProcessDriverError> {
+    fn adopt_matrixd(
+        &mut self,
+        _spec: &MatrixAdoptSpec,
+    ) -> Result<Adoption<Process>, ProcessDriverError> {
         adopt(&self.matrix)
     }
 }
@@ -182,9 +191,18 @@ impl Fixture {
         };
         let now = Instant::now();
         let config = SupervisorConfig::local_default();
-        let (supervisor, report) = Supervisor::recover(registry.clone(), driver.clone(), config.clone(), now)?;
+        let (supervisor, report) =
+            Supervisor::recover(registry.clone(), driver.clone(), config.clone(), now)?;
         assert!(report.faults.is_empty());
-        Ok(Self { _temp: temp, registry, agent, driver, supervisor, slot: AgentSlot::new(&config), now })
+        Ok(Self {
+            _temp: temp,
+            registry,
+            agent,
+            driver,
+            supervisor,
+            slot: AgentSlot::new(&config),
+            now,
+        })
     }
 
     fn record(&self) -> Result<AgentRecord> {
@@ -193,8 +211,14 @@ impl Fixture {
 
     fn publish_main(&self, release: &str) -> Result<ProcessLease> {
         let stopped = self.record()?.lifecycle.generation;
-        let starting = self.registry.compare_and_transition(&self.agent, stopped, AgentLifecycle::Starting)?;
-        self.registry.compare_and_transition(&self.agent, starting.generation, AgentLifecycle::Running)?;
+        let starting =
+            self.registry
+                .compare_and_transition(&self.agent, stopped, AgentLifecycle::Starting)?;
+        self.registry.compare_and_transition(
+            &self.agent,
+            starting.generation,
+            AgentLifecycle::Running,
+        )?;
         let lease = ProcessLease {
             schema_version: PROCESS_LEASE_SCHEMA_VERSION,
             agent_id: self.agent.clone(),
@@ -224,12 +248,12 @@ impl Fixture {
 
     fn recover(&mut self) -> Result<(), crate::SupervisorError> {
         let record = self.registry.load_agent(&self.agent)?;
-        match self.supervisor.recover_ownership_and_hydration(
-            &self.agent,
-            &mut self.slot,
-            &record,
-            self.now,
-        )?.into_iter().next() {
+        match self
+            .supervisor
+            .recover_ownership_and_hydration(&self.agent, &mut self.slot, &record, self.now)?
+            .into_iter()
+            .next()
+        {
             Some(error) => Err(error),
             None => Ok(()),
         }
@@ -240,10 +264,18 @@ impl Fixture {
     }
 
     fn assert_matrix_retained(&self, lease: &MatrixProcessLease) -> Result<()> {
-        let runtime = self.slot.matrix.runtime.as_ref().expect("retained Matrix owner");
+        let runtime = self
+            .slot
+            .matrix
+            .runtime
+            .as_ref()
+            .expect("retained Matrix owner");
         assert!(runtime.fenced && !runtime.healthy);
         assert_eq!(&runtime.identity, &lease.identity);
-        assert_eq!(read_matrix_lease(self.record()?.layout.matrixd_process_lease())?, Some(lease.clone()));
+        assert_eq!(
+            read_matrix_lease(self.record()?.layout.matrixd_process_lease())?,
+            Some(lease.clone())
+        );
         assert_eq!(self.driver.matrix.lock().expect("matrix state").drops, 0);
         self.assert_no_spawn();
         Ok(())
@@ -255,8 +287,13 @@ fn rejected_main_identity_preserves_lease_and_unresolved_control() -> Result<()>
     let mut f = Fixture::new()?;
     let lease = f.publish_main("unversioned")?;
     let record = f.record()?;
-    control_intent::prepare_kill(record.layout.run_root(), &f.agent, lease.spawn_generation,
-        &lease.identity, record.lifecycle.generation)?;
+    control_intent::prepare_kill(
+        record.layout.run_root(),
+        &f.agent,
+        lease.spawn_generation,
+        &lease.identity,
+        record.lifecycle.generation,
+    )?;
     f.driver.main.lock().expect("main state").adoption = AdoptionResult::Rejected;
     f.recover()?;
     assert!(f.slot.runtime.is_none());
@@ -264,7 +301,11 @@ fn rejected_main_identity_preserves_lease_and_unresolved_control() -> Result<()>
     assert!(control_intent::has_unresolved(record.layout.run_root())?);
     assert_eq!(f.driver.main.lock().expect("main state").signals, 0);
     let command = AgentCommand::new(f._temp.path().join("unused-agentd"), Vec::new())?;
-    assert!(f.supervisor.start_slot(&f.agent, &mut f.slot, command, f.now).is_err());
+    assert!(
+        f.supervisor
+            .start_slot(&f.agent, &mut f.slot, command, f.now)
+            .is_err()
+    );
     f.assert_no_spawn();
     Ok(())
 }
@@ -276,10 +317,17 @@ fn rejected_matrix_identity_preserves_lease_and_blocks_main_start() -> Result<()
     f.driver.matrix.lock().expect("matrix state").adoption = AdoptionResult::Rejected;
     f.recover()?;
     assert!(f.slot.matrix.runtime.is_none());
-    assert_eq!(read_matrix_lease(f.record()?.layout.matrixd_process_lease())?, Some(lease));
+    assert_eq!(
+        read_matrix_lease(f.record()?.layout.matrixd_process_lease())?,
+        Some(lease)
+    );
     assert_eq!(f.driver.matrix.lock().expect("matrix state").signals, 0);
     let command = AgentCommand::new(f._temp.path().join("unused-agentd"), Vec::new())?;
-    assert!(f.supervisor.start_slot(&f.agent, &mut f.slot, command, f.now).is_err());
+    assert!(
+        f.supervisor
+            .start_slot(&f.agent, &mut f.slot, command, f.now)
+            .is_err()
+    );
     f.assert_no_spawn();
     Ok(())
 }
@@ -296,7 +344,10 @@ fn main_release_rejection_still_acquires_and_contains_matrix() -> Result<()> {
     assert!(runtime.fenced && !runtime.healthy);
     assert_eq!(runtime.identity, main.identity);
     assert_eq!(f.driver.main.lock().expect("main state").drops, 0);
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     assert_eq!(f.driver.matrix.lock().expect("matrix state").signals, 1);
     f.assert_matrix_retained(&matrix)?;
     Ok(())
@@ -307,13 +358,22 @@ fn main_control_parse_fault_cannot_skip_matrix_ownership() -> Result<()> {
     let mut f = Fixture::new()?;
     let main = f.publish_main("unversioned")?;
     let matrix = f.publish_matrix(main.spawn_generation)?;
-    std::fs::write(f.record()?.layout.run_root().join(control_intent::CONTROL_INTENT_FILE), b"{")?;
+    std::fs::write(
+        f.record()?
+            .layout
+            .run_root()
+            .join(control_intent::CONTROL_INTENT_FILE),
+        b"{",
+    )?;
     f.driver.matrix.lock().expect("matrix state").fail_kill = true;
     assert!(f.recover().is_err());
     // Current durable-intent recovery retains the exact main owner before
     // reporting semantic intent corruption; it never skips the Matrix owner.
     assert_eq!(f.driver.main.lock().expect("main state").adoption_count, 1);
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     assert_eq!(read_lease(f.record()?.layout.run_root())?, Some(main));
     f.assert_matrix_retained(&matrix)?;
     Ok(())
@@ -326,7 +386,10 @@ fn main_driver_error_cannot_skip_matrix_ownership() -> Result<()> {
     let matrix = f.publish_matrix(main.spawn_generation)?;
     f.driver.main.lock().expect("main state").adoption = AdoptionResult::Error;
     assert!(f.recover().is_err());
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     f.assert_matrix_retained(&matrix)?;
     Ok(())
 }
@@ -338,10 +401,15 @@ fn invalid_matrix_binding_is_checked_after_acquiring_exact_owner() -> Result<()>
     std::fs::write(f.record()?.layout.matrix_public_binding(), b"not json")?;
     f.driver.matrix.lock().expect("matrix state").fail_kill = true;
     assert!(f.recover().is_err());
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     f.assert_matrix_retained(&matrix)?;
-    assert!(!matches!(f.slot.matrix.runtime.as_ref().expect("matrix owner").phase,
-        MatrixRuntimePhase::Killing));
+    assert!(!matches!(
+        f.slot.matrix.runtime.as_ref().expect("matrix owner").phase,
+        MatrixRuntimePhase::Killing
+    ));
     Ok(())
 }
 
@@ -351,10 +419,13 @@ fn acknowledged_matrix_kill_preserves_owner_and_lease_until_exit() -> Result<()>
     let matrix = f.publish_matrix(1)?;
     assert!(f.recover().is_err());
     f.assert_matrix_retained(&matrix)?;
-    assert!(matches!(f.slot.matrix.runtime.as_ref().expect("matrix owner").phase,
-        MatrixRuntimePhase::Killing));
+    assert!(matches!(
+        f.slot.matrix.runtime.as_ref().expect("matrix owner").phase,
+        MatrixRuntimePhase::Killing
+    ));
     f.driver.matrix.lock().expect("matrix state").exited = true;
-    f.supervisor.tick_matrix_companion(&f.agent, &mut f.slot, f.now)?;
+    f.supervisor
+        .tick_matrix_companion(&f.agent, &mut f.slot, f.now)?;
     assert!(f.slot.matrix.runtime.is_none());
     assert!(read_matrix_lease(f.record()?.layout.matrixd_process_lease())?.is_none());
     assert_eq!(f.driver.matrix.lock().expect("matrix state").drops, 1);
@@ -382,7 +453,10 @@ fn repeated_matrix_recovery_cannot_replace_retained_owner() -> Result<()> {
     f.driver.matrix.lock().expect("matrix state").fail_kill = true;
     assert!(f.recover().is_err());
     assert!(f.recover().is_err());
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     f.assert_matrix_retained(&matrix)?;
     Ok(())
 }
@@ -392,19 +466,31 @@ fn rejected_process_ownership_is_not_reported_ready() -> Result<()> {
     let f = Fixture::new()?;
     let main = f.publish_main("unversioned")?;
     f.driver.main.lock().expect("main state").adoption = AdoptionResult::Rejected;
-    let (supervisor, _) = Supervisor::recover(f.registry.clone(), f.driver.clone(),
-        SupervisorConfig::local_default(), f.now)?;
+    let (supervisor, _) = Supervisor::recover(
+        f.registry.clone(),
+        f.driver.clone(),
+        SupervisorConfig::local_default(),
+        f.now,
+    )?;
     let record = f.record()?;
-    assert!(!super::process_ownership_ready(&record, supervisor.snapshot(&f.agent).as_ref())?);
+    assert!(!super::process_ownership_ready(
+        &record,
+        supervisor.snapshot(&f.agent).as_ref()
+    )?);
     // This is the same bounded computation now used by public Health dispatch.
     assert_eq!(supervisor.health_ownership_state()?, (1, false));
     assert_eq!(read_lease(record.layout.run_root())?, Some(main));
-    assert!(supervisor.snapshot(&f.agent).expect("snapshot").events.iter()
-        .any(|event| event.kind == SupervisorEventKind::OrphanRejected));
+    assert!(
+        supervisor
+            .snapshot(&f.agent)
+            .expect("snapshot")
+            .events
+            .iter()
+            .any(|event| event.kind == SupervisorEventKind::OrphanRejected)
+    );
     assert_eq!(f.driver.main.lock().expect("main state").signals, 0);
     Ok(())
 }
-
 
 #[test]
 fn corrupt_release_hydration_acquires_both_exact_owners_without_repairing_bytes() -> Result<()> {
@@ -419,19 +505,28 @@ fn corrupt_release_hydration_acquires_both_exact_owners_without_repairing_bytes(
         None,
     )?;
     // This is the real Fleet release-allowance path, not an injected resolver.
-    let allowance = record.layout.releases_root().join("allow-broken-catalog.json");
+    let allowance = record
+        .layout
+        .releases_root()
+        .join("allow-broken-catalog.json");
     std::fs::write(&allowance, b"{")?;
     f.driver.main.lock().expect("main state").fail_kill = true;
     f.driver.matrix.lock().expect("matrix state").fail_kill = true;
 
     assert!(f.recover().is_err());
     assert_eq!(std::fs::read(&allowance)?, b"{");
-    assert_eq!(f.record()?.release_state.current, Some(main.release_id.clone()));
+    assert_eq!(
+        f.record()?.release_state.current,
+        Some(main.release_id.clone())
+    );
     assert_eq!(read_lease(record.layout.run_root())?, Some(main.clone()));
     let runtime = f.slot.runtime.as_ref().expect("retained main owner");
     assert_eq!(runtime.identity, main.identity);
     assert!(runtime.fenced && !runtime.healthy);
-    assert!(!matches!(runtime.phase, crate::runtime::RuntimePhase::Killing));
+    assert!(!matches!(
+        runtime.phase,
+        crate::runtime::RuntimePhase::Killing
+    ));
     assert!(matches!(
         f.slot.pending_control,
         Some(crate::control::pending::PendingControl::Kill { spawn_generation })
@@ -440,7 +535,10 @@ fn corrupt_release_hydration_acquires_both_exact_owners_without_repairing_bytes(
     assert_eq!(f.driver.main.lock().expect("main state").adoption_count, 1);
     assert_eq!(f.driver.main.lock().expect("main state").signals, 1);
     assert_eq!(f.driver.main.lock().expect("main state").drops, 0);
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     assert_eq!(f.driver.matrix.lock().expect("matrix state").signals, 1);
     f.assert_matrix_retained(&matrix)?;
     Ok(())
@@ -452,7 +550,10 @@ fn corrupt_canonical_budget_preserves_both_leases_and_retryable_owners() -> Resu
     let main = f.publish_main("unversioned")?;
     let matrix = f.publish_matrix(main.spawn_generation)?;
     let record = f.record()?;
-    let path = record.layout.run_root().join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let path = record
+        .layout
+        .run_root()
+        .join(crate::restart_journal::RESTART_JOURNAL_FILE);
     std::fs::write(&path, b"{")?;
     f.driver.main.lock().expect("main state").fail_kill = true;
     f.driver.matrix.lock().expect("matrix state").fail_kill = true;
@@ -463,7 +564,10 @@ fn corrupt_canonical_budget_preserves_both_leases_and_retryable_owners() -> Resu
     let runtime = f.slot.runtime.as_ref().expect("retained main owner");
     assert_eq!(runtime.identity, main.identity);
     assert!(runtime.fenced && !runtime.healthy);
-    assert!(!matches!(runtime.phase, crate::runtime::RuntimePhase::Killing));
+    assert!(!matches!(
+        runtime.phase,
+        crate::runtime::RuntimePhase::Killing
+    ));
     assert!(matches!(
         f.slot.pending_control,
         Some(crate::control::pending::PendingControl::Kill { spawn_generation })
@@ -472,7 +576,10 @@ fn corrupt_canonical_budget_preserves_both_leases_and_retryable_owners() -> Resu
     assert_eq!(f.driver.main.lock().expect("main state").adoption_count, 1);
     assert_eq!(f.driver.main.lock().expect("main state").signals, 1);
     assert_eq!(f.driver.main.lock().expect("main state").drops, 0);
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     assert_eq!(f.driver.matrix.lock().expect("matrix state").signals, 1);
     f.assert_matrix_retained(&matrix)?;
     Ok(())
@@ -484,7 +591,10 @@ fn a_main_driver_error_does_not_hide_matrix_on_corrupt_budget() -> Result<()> {
     let main = f.publish_main("unversioned")?;
     let matrix = f.publish_matrix(main.spawn_generation)?;
     let record = f.record()?;
-    let path = record.layout.run_root().join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let path = record
+        .layout
+        .run_root()
+        .join(crate::restart_journal::RESTART_JOURNAL_FILE);
     std::fs::write(&path, b"{")?;
     f.driver.main.lock().expect("main state").adoption = AdoptionResult::Error;
     f.driver.matrix.lock().expect("matrix state").fail_kill = true;
@@ -493,7 +603,10 @@ fn a_main_driver_error_does_not_hide_matrix_on_corrupt_budget() -> Result<()> {
     assert!(f.slot.runtime.is_none());
     assert_eq!(f.driver.main.lock().expect("main state").adoption_count, 1);
     assert_eq!(f.driver.main.lock().expect("main state").signals, 0);
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     assert_eq!(std::fs::read(&path)?, b"{");
     assert_eq!(read_lease(record.layout.run_root())?, Some(main));
     f.assert_matrix_retained(&matrix)?;
@@ -506,7 +619,10 @@ fn public_recovery_rejects_corrupt_budget_after_containment_attempts() -> Result
     let main = f.publish_main("unversioned")?;
     let matrix = f.publish_matrix(main.spawn_generation)?;
     let record = f.record()?;
-    let path = record.layout.run_root().join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let path = record
+        .layout
+        .run_root()
+        .join(crate::restart_journal::RESTART_JOURNAL_FILE);
     std::fs::write(&path, b"{")?;
 
     let recovered = Supervisor::recover(
@@ -518,10 +634,16 @@ fn public_recovery_rejects_corrupt_budget_after_containment_attempts() -> Result
     assert!(recovered.is_err());
     assert_eq!(std::fs::read(&path)?, b"{");
     assert_eq!(read_lease(record.layout.run_root())?, Some(main));
-    assert_eq!(read_matrix_lease(record.layout.matrixd_process_lease())?, Some(matrix));
+    assert_eq!(
+        read_matrix_lease(record.layout.matrixd_process_lease())?,
+        Some(matrix)
+    );
     assert_eq!(f.driver.main.lock().expect("main state").adoption_count, 1);
     assert_eq!(f.driver.main.lock().expect("main state").signals, 1);
-    assert_eq!(f.driver.matrix.lock().expect("matrix state").adoption_count, 1);
+    assert_eq!(
+        f.driver.matrix.lock().expect("matrix state").adoption_count,
+        1
+    );
     assert_eq!(f.driver.matrix.lock().expect("matrix state").signals, 1);
     // The existing fatal API returns no controller. Do not confuse its rejected
     // construction with ownership retained by a successfully returned daemon.
@@ -543,16 +665,22 @@ fn companion_termination_failure_cannot_hide_a_generation_fenced_main_exit() -> 
     f.assert_matrix_retained(&matrix)?;
 
     let newer = f.registry.compare_and_transition(
-        &f.agent, running.generation, AgentLifecycle::Draining,
+        &f.agent,
+        running.generation,
+        AgentLifecycle::Draining,
     )?;
     f.driver.main.lock().expect("main state").exited = true;
-    assert!(f.supervisor.tick_slot(
-        &f.agent,
-        &mut f.slot,
-        f.now,
-        #[cfg(unix)]
-        &crate::process_launch_settlement::TickLaunchFleet::new(),
-    ).is_err());
+    assert!(
+        f.supervisor
+            .tick_slot(
+                &f.agent,
+                &mut f.slot,
+                f.now,
+                #[cfg(unix)]
+                &crate::process_launch_settlement::TickLaunchFleet::new(),
+            )
+            .is_err()
+    );
 
     // The companion fault is still reported, after the exact main exit has
     // completed its own durable cleanup without sending another main signal.
@@ -574,58 +702,89 @@ fn companion_termination_failure_keeps_the_exact_main_kill_retry_owned() -> Resu
     f.driver.matrix.lock().expect("Matrix state").fail_kill = true;
     assert!(f.recover().is_err());
     let newer = f.registry.compare_and_transition(
-        &f.agent, running.generation, AgentLifecycle::Draining,
+        &f.agent,
+        running.generation,
+        AgentLifecycle::Draining,
     )?;
     f.driver.main.lock().expect("main state").fail_kill = true;
 
-    assert!(f.supervisor.tick_slot(
-        &f.agent,
-        &mut f.slot,
-        f.now,
-        #[cfg(unix)]
-        &crate::process_launch_settlement::TickLaunchFleet::new(),
-    ).is_err());
-    let runtime = f.slot.runtime.as_ref().expect("main owner after both failures");
+    assert!(
+        f.supervisor
+            .tick_slot(
+                &f.agent,
+                &mut f.slot,
+                f.now,
+                #[cfg(unix)]
+                &crate::process_launch_settlement::TickLaunchFleet::new(),
+            )
+            .is_err()
+    );
+    let runtime = f
+        .slot
+        .runtime
+        .as_ref()
+        .expect("main owner after both failures");
     assert!(runtime.fenced && !runtime.healthy);
-    assert!(!matches!(runtime.phase, crate::runtime::RuntimePhase::Killing));
-    assert!(matches!(f.slot.pending_control, Some(crate::control::pending::PendingControl::Kill { .. })));
-    assert_eq!(read_lease(f.record()?.layout.run_root())?, Some(main.clone()));
+    assert!(!matches!(
+        runtime.phase,
+        crate::runtime::RuntimePhase::Killing
+    ));
+    assert!(matches!(
+        f.slot.pending_control,
+        Some(crate::control::pending::PendingControl::Kill { .. })
+    ));
+    assert_eq!(
+        read_lease(f.record()?.layout.run_root())?,
+        Some(main.clone())
+    );
     assert_eq!(f.driver.main.lock().expect("main state").signals, 1);
     assert_eq!(f.driver.main.lock().expect("main state").drops, 0);
     f.assert_matrix_retained(&matrix)?;
 
     f.driver.main.lock().expect("main state").fail_kill = false;
-    assert!(f.supervisor.tick_slot(
-        &f.agent,
-        &mut f.slot,
-        f.now,
-        #[cfg(unix)]
-        &crate::process_launch_settlement::TickLaunchFleet::new(),
-    ).is_err());
+    assert!(
+        f.supervisor
+            .tick_slot(
+                &f.agent,
+                &mut f.slot,
+                f.now,
+                #[cfg(unix)]
+                &crate::process_launch_settlement::TickLaunchFleet::new(),
+            )
+            .is_err()
+    );
     assert!(matches!(
         f.slot.runtime.as_ref().expect("same main owner").phase,
         crate::runtime::RuntimePhase::Killing
     ));
     assert!(f.slot.pending_control.is_none());
-    assert!(f.supervisor.tick_slot(
-        &f.agent,
-        &mut f.slot,
-        f.now,
-        #[cfg(unix)]
-        &crate::process_launch_settlement::TickLaunchFleet::new(),
-    ).is_err());
+    assert!(
+        f.supervisor
+            .tick_slot(
+                &f.agent,
+                &mut f.slot,
+                f.now,
+                #[cfg(unix)]
+                &crate::process_launch_settlement::TickLaunchFleet::new(),
+            )
+            .is_err()
+    );
     assert_eq!(f.driver.main.lock().expect("main state").signals, 2);
     assert_eq!(read_lease(f.record()?.layout.run_root())?, Some(main));
     f.assert_matrix_retained(&matrix)?;
 
     f.driver.main.lock().expect("main state").exited = true;
-    assert!(f.supervisor.tick_slot(
-        &f.agent,
-        &mut f.slot,
-        f.now,
-        #[cfg(unix)]
-        &crate::process_launch_settlement::TickLaunchFleet::new(),
-    ).is_err());
+    assert!(
+        f.supervisor
+            .tick_slot(
+                &f.agent,
+                &mut f.slot,
+                f.now,
+                #[cfg(unix)]
+                &crate::process_launch_settlement::TickLaunchFleet::new(),
+            )
+            .is_err()
+    );
     assert!(f.slot.runtime.is_none());
     assert!(read_lease(f.record()?.layout.run_root())?.is_none());
     assert_eq!(f.record()?.lifecycle, newer);

@@ -358,7 +358,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                     outcome => {
                         let fault = outcome.err();
                         let message = fault.as_ref().map_or_else(
-                            || "Matrix orphan is attached to a non-running main generation".to_string(),
+                            || {
+                                "Matrix orphan is attached to a non-running main generation"
+                                    .to_string()
+                            },
                             ToString::to_string,
                         );
                         // Rejected serving eligibility never discards ownership.
@@ -382,7 +385,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                         if let Err(signal) = &termination {
                             slot.event(
                                 record.lifecycle.generation,
-                                SupervisorEventKind::DriverFault(bounded_message(signal.to_string())),
+                                SupervisorEventKind::DriverFault(bounded_message(
+                                    signal.to_string(),
+                                )),
                             );
                         }
                         return match fault {

@@ -1887,10 +1887,23 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     // exit and let the ordinary tick remove its exact lease before replacing.
     control.set_matrix_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
-    assert!(!supervisor.snapshot(&fleet.first).expect("settled Matrix").matrix.active);
-    assert!(crate::lease::read_matrix_lease(
-        fleet.registry.load_agent(&fleet.first)?.layout.matrixd_process_lease(),
-    )?.is_none());
+    assert!(
+        !supervisor
+            .snapshot(&fleet.first)
+            .expect("settled Matrix")
+            .matrix
+            .active
+    );
+    assert!(
+        crate::lease::read_matrix_lease(
+            fleet
+                .registry
+                .load_agent(&fleet.first)?
+                .layout
+                .matrixd_process_lease(),
+        )?
+        .is_none()
+    );
 
     let now = now + config().restart_backoff_base;
     assert_eq!(supervisor.tick(now), TickReport::default());

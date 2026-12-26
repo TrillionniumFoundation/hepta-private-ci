@@ -128,7 +128,8 @@ pub(crate) fn stage_runtime<P>(
     let spawn_generation = runtime.spawn_generation;
     if !requested.applies_to(runtime) {
         return Err(SupervisorError::Invalid(
-            "control intent does not name the current process or is weaker than its fence".to_string(),
+            "control intent does not name the current process or is weaker than its fence"
+                .to_string(),
         ));
     }
     let current = match runtime.phase {

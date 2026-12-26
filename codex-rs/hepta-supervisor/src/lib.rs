@@ -153,13 +153,13 @@ pub use model::SupervisorEvent;
 pub use model::SupervisorEventKind;
 pub use model::TickReport;
 pub use module_runtime::RuntimeModuleInitializationWitnessV1;
-pub use module_runtime::RuntimeModuleRetirementWitnessV1;
-pub use module_runtime::RuntimeModuleSupervisorErrorV1;
-pub use module_runtime::RuntimeModuleSupervisorV1;
 pub use module_runtime::RuntimeModulePendingPromotionCheckpointV1;
 pub use module_runtime::RuntimeModuleRetirementCheckpointV1;
+pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSelectionCheckpointV1;
 pub use module_runtime::RuntimeModuleSupervisorCheckpointV1;
+pub use module_runtime::RuntimeModuleSupervisorErrorV1;
+pub use module_runtime::RuntimeModuleSupervisorV1;
 pub use module_runtime_store::DurableRuntimeModuleSupervisorErrorV1;
 pub use module_runtime_store::DurableRuntimeModuleSupervisorV1;
 #[cfg(unix)]
