@@ -1,0 +1,3370 @@
+{
+  "checks": {
+    "feedback": 8385,
+    "trajectory": 8385
+  },
+  "cost": {
+    "standard": {
+      "always": {
+        "bill": "650.142361111111",
+        "color": "128.000000000000",
+        "fee": "0.710100308641",
+        "items": "35.712234224965",
+        "ok": "76.806455761316",
+        "reads": "243.215063443072"
+      },
+      "feedback": {
+        "bill": "579.132330246913",
+        "color": "56.989969135802",
+        "fee": "0.000000000000",
+        "items": "35.712234224965",
+        "local_bytes": "556.205032578875",
+        "ok": "76.806455761316",
+        "reads": "243.215063443072"
+      },
+      "needed": {
+        "bill": "589.877395190329",
+        "color": "67.735034079218",
+        "fee": "0.107450649434",
+        "items": "35.712234224965",
+        "ok": "76.806455761316",
+        "reads": "243.215063443072"
+      },
+      "reward": {
+        "bill": "708.841735253772",
+        "color": "43.702160493827",
+        "fee": "1.297094050068",
+        "items": "25.139574759945",
+        "ok": "76.806455761316",
+        "reads": "320.000000000000"
+      },
+      "trajectory": {
+        "bill": "579.132330246913",
+        "color": "56.989969135802",
+        "fee": "0.000000000000",
+        "items": "35.712234224965",
+        "local_bytes": "428.205032578875",
+        "ok": "76.806455761316",
+        "reads": "243.215063443072"
+      }
+    },
+    "varied": {
+      "always": {
+        "bill": "612.787979408546",
+        "color": "128.000000000000",
+        "fee": "0.500072580973",
+        "items": "20.024815469121",
+        "ok": "72.163535129876",
+        "reads": "232.381581969712"
+      },
+      "feedback": {
+        "bill": "562.780721311216",
+        "color": "77.992741902669",
+        "fee": "0.000000000000",
+        "items": "20.024815469121",
+        "local_bytes": "566.374323872381",
+        "ok": "72.163535129876",
+        "reads": "232.381581969712"
+      },
+      "needed": {
+        "bill": "577.821171407346",
+        "color": "93.033191998799",
+        "fee": "0.150404500961",
+        "items": "20.024815469121",
+        "ok": "72.163535129876",
+        "reads": "232.381581969712"
+      },
+      "reward": {
+        "bill": "679.934978594995",
+        "color": "60.974375406901",
+        "fee": "1.171542572837",
+        "items": "12.687165688094",
+        "ok": "72.163535129876",
+        "reads": "303.136718750000"
+      },
+      "trajectory": {
+        "bill": "562.780721311216",
+        "color": "77.992741902669",
+        "fee": "0.000000000000",
+        "items": "20.024815469121",
+        "local_bytes": "438.374323872381",
+        "ok": "72.163535129876",
+        "reads": "232.381581969712"
+      }
+    }
+  },
+  "criteria": {
+    "standard": {
+      "improved": true,
+      "positive": true,
+      "protected": true
+    },
+    "varied": {
+      "improved": true,
+      "positive": true,
+      "protected": true
+    }
+  },
+  "files": {
+    "../student_teacher_guard/selection.json": "5c82d5a75063567d6f3ed3ec0fdf39d5e0b81fcbd9e589502c31e756d9aebfe7",
+    "../student_teacher_owner/evaluate.py": "2dabcc441308181dfab7601f6c374b3ffbf3a77634c571e804fbe83e591fedaf",
+    "../student_teacher_owner/power.py": "90a55bc6ed00f1224fc8139571ab0be8021b52e2340a2cc5367509ca2472da5a",
+    "../student_teacher_owner/results.json": "6f62d43399164fc7c29013a844b7679a13ecea033d226993119e9a8fed67a63f",
+    "PLAN.md": "f0b8bc212be3bbea25eca9e0e4d999d8a87888050c1c7ca6f0a5f7b531ac5fa7",
+    "capture.py": "b2886d2189be7f8c3fb5d8f443f69e5013c2cee1c46b117002ce2a730e84ca5d",
+    "evaluate.py": "ed2bb07c4411f07e1ca8fe9780adb74320e2840a30ce46c9c267cecd83804410",
+    "likelihood.py": "4120d4e3a4d6017d4704a194896b8d0a10b15cf3b6cbf7f172ed0700f9fe5f69",
+    "observer.py": "a68d9be2786049e5eabe5afaedc79524d9def0670460c7248a595cd8658aeab0",
+    "test_capture.py": "fad655d8c0ea43a86bff6d1512cdbf967fc26d640aa25965006966e94351b8da",
+    "test_evaluate.py": "bf26e2f48d323e8e34c9a532b3826fd9ae15b5fd7a1f4e02eb1f7c1becaa4f1f",
+    "test_likelihood.py": "1f099f7a14f0bc267d4f3a6fdf0a7d277cbaef365bdbc81adb244ff59ba10b65",
+    "test_observer.py": "fc8cc589e0b0415e899a5743750377c61b535be576ada77b8db52ab9130d6626"
+  },
+  "observations": {
+    "feedback": {
+      "bounds": {
+        "blind": "1/12",
+        "high": "1/96",
+        "low": "1/6144",
+        "tight": 3,
+        "vertices": 81
+      },
+      "capture": {
+        "blocks": 24,
+        "data_bytes": 2,
+        "events": 3024,
+        "frames": 12678,
+        "local_bytes": 12678,
+        "network": 0,
+        "progress_bytes": 1
+      },
+      "complete": {
+        "ambiguous": 2,
+        "packets": 33,
+        "paths": 518,
+        "ratio": "1/8"
+      }
+    },
+    "trajectory": {
+      "bounds": {
+        "blind": "1/6",
+        "high": "1/96",
+        "low": "1/6144",
+        "tight": 3,
+        "vertices": 81
+      },
+      "capture": {
+        "blocks": 24,
+        "data_bytes": 2,
+        "events": 3024,
+        "frames": 9654,
+        "local_bytes": 9654,
+        "network": 0,
+        "progress_bytes": 1
+      },
+      "complete": {
+        "ambiguous": 2,
+        "packets": 20,
+        "paths": 470,
+        "ratio": "1/16"
+      }
+    }
+  },
+  "passed": true,
+  "power": {
+    "0": {
+      "feedback": {
+        "grid": {
+          "1024": {
+            "boundary_randomization": "0.198754849869",
+            "cutoff": [
+              836,
+              74,
+              114
+            ],
+            "randomized": "0.999999998626",
+            "risk": "0.001038575261",
+            "strict": "0.999999998618",
+            "tied": 1
+          },
+          "128": {
+            "boundary_randomization": "0.284917713726",
+            "cutoff": [
+              108,
+              13,
+              7
+            ],
+            "randomized": "0.432537111553",
+            "risk": "0.001022715914",
+            "strict": "0.429328964685",
+            "tied": 1
+          },
+          "256": {
+            "boundary_randomization": "0.654078792908",
+            "cutoff": [
+              220,
+              15,
+              21
+            ],
+            "randomized": "0.890047485945",
+            "risk": "0.001011397650",
+            "strict": "0.888636242435",
+            "tied": 1
+          },
+          "32": {
+            "boundary_randomization": "0.531445291068",
+            "cutoff": [
+              31,
+              1,
+              0
+            ],
+            "randomized": "0.020040163511",
+            "risk": "0.000403916357",
+            "strict": "0.007831535056",
+            "tied": 1
+          },
+          "512": {
+            "boundary_randomization": "0.588553539059",
+            "cutoff": [
+              418,
+              44,
+              50
+            ],
+            "randomized": "0.999275758122",
+            "risk": "0.001029908425",
+            "strict": "0.999263918631",
+            "tied": 1
+          },
+          "64": {
+            "boundary_randomization": "0.661395198674",
+            "cutoff": [
+              59,
+              3,
+              2
+            ],
+            "randomized": "0.114510332941",
+            "risk": "0.000819348895",
+            "strict": "0.102170748100",
+            "tied": 1
+          },
+          "96": {
+            "boundary_randomization": "0.441145035551",
+            "cutoff": [
+              81,
+              11,
+              4
+            ],
+            "randomized": "0.268657152186",
+            "risk": "0.001015518782",
+            "strict": "0.264759190547",
+            "tied": 1
+          }
+        },
+        "minimum": {
+          "1/2": {
+            "at": "0.500374227815",
+            "events": 140,
+            "previous": "0.492053975745"
+          },
+          "4/5": {
+            "at": "0.804128829633",
+            "events": 217,
+            "previous": "0.798770896398"
+          }
+        }
+      },
+      "trajectory": {
+        "grid": {
+          "1024": {
+            "boundary_randomization": "0.727609210282",
+            "cutoff": [
+              762,
+              148,
+              114
+            ],
+            "randomized": "0.999999998615",
+            "risk": "0.001033454150",
+            "strict": "0.999999998595",
+            "tied": 1
+          },
+          "128": {
+            "boundary_randomization": "0.215944059562",
+            "cutoff": [
+              97,
+              24,
+              7
+            ],
+            "randomized": "0.432005677320",
+            "risk": "0.001030612576",
+            "strict": "0.430112452104",
+            "tied": 1
+          },
+          "256": {
+            "boundary_randomization": "0.549029392267",
+            "cutoff": [
+              202,
+              33,
+              21
+            ],
+            "randomized": "0.889904065401",
+            "risk": "0.001022694389",
+            "strict": "0.889037615272",
+            "tied": 1
+          },
+          "32": {
+            "boundary_randomization": "0.652301709198",
+            "cutoff": [
+              29,
+              3,
+              0
+            ],
+            "randomized": "0.019896392429",
+            "risk": "0.000530534807",
+            "strict": "0.010175222074",
+            "tied": 1
+          },
+          "512": {
+            "boundary_randomization": "0.689404726763",
+            "cutoff": [
+              378,
+              84,
+              50
+            ],
+            "randomized": "0.999272585030",
+            "risk": "0.001031166481",
+            "strict": "0.999261781667",
+            "tied": 1
+          },
+          "64": {
+            "boundary_randomization": "0.146609583496",
+            "cutoff": [
+              54,
+              8,
+              2
+            ],
+            "randomized": "0.114214042065",
+            "risk": "0.001000035438",
+            "strict": "0.111933470265",
+            "tied": 1
+          },
+          "96": {
+            "boundary_randomization": "0.095649643095",
+            "cutoff": [
+              72,
+              20,
+              4
+            ],
+            "randomized": "0.268331756266",
+            "risk": "0.001037649528",
+            "strict": "0.267725787073",
+            "tied": 1
+          }
+        },
+        "minimum": {
+          "1/2": {
+            "at": "0.500324451448",
+            "events": 140,
+            "previous": "0.491682365458"
+          },
+          "4/5": {
+            "at": "0.803919642748",
+            "events": 217,
+            "previous": "0.798387145595"
+          }
+        }
+      }
+    },
+    "1/32": {
+      "feedback": {
+        "grid": {
+          "1024": {
+            "boundary_randomization": "0.487351306359",
+            "cutoff": [
+              867,
+              71,
+              86
+            ],
+            "randomized": "0.997240998102",
+            "risk": "0.001035539624",
+            "strict": "0.997227022816",
+            "tied": 1
+          },
+          "128": {
+            "boundary_randomization": "0.448336418480",
+            "cutoff": [
+              116,
+              7,
+              5
+            ],
+            "randomized": "0.109870198167",
+            "risk": "0.000974969261",
+            "strict": "0.106542295713",
+            "tied": 1
+          },
+          "256": {
+            "boundary_randomization": "0.310085973369",
+            "cutoff": [
+              228,
+              13,
+              15
+            ],
+            "randomized": "0.381373365359",
+            "risk": "0.001033807248",
+            "strict": "0.380644500701",
+            "tied": 1
+          },
+          "32": {
+            "boundary_randomization": "0.817132340623",
+            "cutoff": [
+              32,
+              0,
+              0
+            ],
+            "randomized": "0.006399400571",
+            "risk": "0.000000000000",
+            "strict": "0.000000000000",
+            "tied": 1
+          },
+          "512": {
+            "boundary_randomization": "0.372524586978",
+            "cutoff": [
+              436,
+              39,
+              37
+            ],
+            "randomized": "0.833158523846",
+            "risk": "0.001027933774",
+            "strict": "0.832102249122",
+            "tied": 1
+          },
+          "64": {
+            "boundary_randomization": "0.524315090155",
+            "cutoff": [
+              60,
+              3,
+              1
+            ],
+            "randomized": "0.027886382703",
+            "risk": "0.000804092777",
+            "strict": "0.023355728266",
+            "tied": 1
+          },
+          "96": {
+            "boundary_randomization": "0.298829815061",
+            "cutoff": [
+              89,
+              4,
+              3
+            ],
+            "randomized": "0.064442370101",
+            "risk": "0.000990964896",
+            "strict": "0.062866304569",
+            "tied": 1
+          }
+        },
+        "minimum": {
+          "1/2": {
+            "at": "0.500807694402",
+            "events": 311,
+            "previous": "0.498155238834"
+          },
+          "4/5": {
+            "at": "0.801341882989",
+            "events": 483,
+            "previous": "0.799381030663"
+          }
+        }
+      },
+      "trajectory": {
+        "grid": {
+          "1024": {
+            "boundary_randomization": "0.701903037587",
+            "cutoff": [
+              792,
+              146,
+              86
+            ],
+            "randomized": "0.997236198628",
+            "risk": "0.001035299930",
+            "strict": "0.997221946877",
+            "tied": 1
+          },
+          "128": {
+            "boundary_randomization": "0.498833813546",
+            "cutoff": [
+              107,
+              16,
+              5
+            ],
+            "randomized": "0.109733128924",
+            "risk": "0.000989632499",
+            "strict": "0.107157704217",
+            "tied": 1
+          },
+          "256": {
+            "boundary_randomization": "0.603899515818",
+            "cutoff": [
+              211,
+              30,
+              15
+            ],
+            "randomized": "0.381296213542",
+            "risk": "0.001032061209",
+            "strict": "0.380419632607",
+            "tied": 1
+          },
+          "32": {
+            "boundary_randomization": "0.486144679842",
+            "cutoff": [
+              30,
+              2,
+              0
+            ],
+            "randomized": "0.006362149264",
+            "risk": "0.000449902406",
+            "strict": "0.002754703767",
+            "tied": 1
+          },
+          "512": {
+            "boundary_randomization": "0.531843752633",
+            "cutoff": [
+              397,
+              78,
+              37
+            ],
+            "randomized": "0.832905360518",
+            "risk": "0.001027168603",
+            "strict": "0.831792260543",
+            "tied": 1
+          },
+          "64": {
+            "boundary_randomization": "0.035036916174",
+            "cutoff": [
+              55,
+              8,
+              1
+            ],
+            "randomized": "0.027811353428",
+            "risk": "0.001028435739",
+            "strict": "0.027561012296",
+            "tied": 1
+          },
+          "96": {
+            "boundary_randomization": "0.544735139909",
+            "cutoff": [
+              83,
+              10,
+              3
+            ],
+            "randomized": "0.064385853650",
+            "risk": "0.000986553614",
+            "strict": "0.062686182005",
+            "tied": 1
+          }
+        },
+        "minimum": {
+          "1/2": {
+            "at": "0.500370950627",
+            "events": 311,
+            "previous": "0.497713317967"
+          },
+          "4/5": {
+            "at": "0.801130159119",
+            "events": 483,
+            "previous": "0.799116531958"
+          }
+        }
+      }
+    }
+  },
+  "results": {
+    "standard": {
+      "0/0": {
+        "always/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "7.162098149630",
+          "fee": "0.710100308641",
+          "gain": "0.000283655145",
+          "group_max": "0.000850965437",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "17.879523333065",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000478065935",
+            "short": "-0.005389233888"
+          },
+          "positive_panels": 16,
+          "short": "-0.129174569838",
+          "worst": "-0.000000000000"
+        },
+        "always/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "4.887535980654",
+          "fee": "0.710100308641",
+          "gain": "0.000193571032",
+          "group_max": "0.000580713096",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.975770858922",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.045986885736",
+            "short": "-0.006811384507"
+          },
+          "positive_panels": 16,
+          "short": "-0.313666834655",
+          "worst": "-0.000000000000"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.920593784863",
+          "fee": "0.000000000000",
+          "gain": "0.000274090357",
+          "group_max": "0.000822271071",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "17.962785646045",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000172420884",
+            "short": "0.000005388152"
+          },
+          "positive_panels": 16,
+          "short": "0.561337051438",
+          "worst": "-0.000000000000"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.869263434962",
+          "fee": "0.000000000000",
+          "gain": "0.000272057416",
+          "group_max": "0.000816172250",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "17.829554871192",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000254198140",
+            "short": "-0.000007943691"
+          },
+          "positive_panels": 16,
+          "short": "0.557173589724",
+          "worst": "-0.000000000000"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "7.162098149630",
+          "fee": "0.107450649434",
+          "gain": "0.000283655145",
+          "group_max": "0.000850965437",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "18.482172992273",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.004230134526",
+            "short": "-0.000681033426"
+          },
+          "positive_panels": 16,
+          "short": "0.473475089369",
+          "worst": "-0.000000000000"
+        },
+        "needed/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "4.887535980654",
+          "fee": "0.107450649434",
+          "gain": "0.000193571032",
+          "group_max": "0.000580713096",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "12.578420518130",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.041278685273",
+            "short": "-0.002103184044"
+          },
+          "positive_panels": 16,
+          "short": "0.288982824552",
+          "worst": "-0.000000000000"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "3.798035190469",
+          "fee": "1.297094050068",
+          "gain": "0.000150421315",
+          "group_max": "0.000451263946",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "8.560917288750",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.073279675656",
+            "short": "-0.012106863778"
+          },
+          "positive_panels": 16,
+          "short": "-0.989031195730",
+          "worst": "-0.000000000000"
+        },
+        "reward/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "3.647763099261",
+          "fee": "1.297094050068",
+          "gain": "0.000144469784",
+          "group_max": "0.000433409352",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "8.170877727570",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.075712613324",
+            "short": "-0.012182893080"
+          },
+          "positive_panels": 16,
+          "short": "-1.001219932017",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.912090837134",
+          "fee": "0.000000000000",
+          "gain": "0.000273753597",
+          "group_max": "0.000821260792",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "17.940715772828",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.560647367900",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.881799233666",
+          "fee": "0.000000000000",
+          "gain": "0.000272553897",
+          "group_max": "0.000817661692",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "17.862092233161",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.558190382286",
+          "worst": "-0.000000000000"
+        }
+      },
+      "0/1": {
+        "always/randomized": {
+          "any_injury": "0.999924895308",
+          "any_injury_possible": true,
+          "any_wrong": "0.999924895308",
+          "benefit": "0.000000000000",
+          "fee": "0.710100308641",
+          "gain": "-0.002922036571",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008766109714",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "7.162098149630",
+          "long": "-192.208689056094",
+          "max_any_wrong": "0.999924895308",
+          "max_wrong": "0.447631134351",
+          "per_event_room": {
+            "long": "-0.057771408382",
+            "short": "-0.007179650840"
+          },
+          "positive_panels": 0,
+          "short": "-6.694431206999",
+          "worst": "-0.008766109714"
+        },
+        "always/strict": {
+          "any_injury": "0.997068795206",
+          "any_injury_possible": true,
+          "any_wrong": "0.997068795206",
+          "benefit": "0.000000000000",
+          "fee": "0.710100308641",
+          "gain": "-0.001994046797",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.005982140392",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "4.887535980654",
+          "long": "-131.391951240262",
+          "max_any_wrong": "0.997068795206",
+          "max_wrong": "0.305470998790",
+          "per_event_room": {
+            "long": "0.411031776412",
+            "short": "0.007470448684"
+          },
+          "positive_panels": 0,
+          "short": "-4.793908150255",
+          "worst": "-0.005982140392"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.999884388927",
+          "any_injury_possible": true,
+          "any_wrong": "0.999884388927",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.002823506144",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008470518434",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "6.920593784863",
+          "long": "-185.041298709947",
+          "max_any_wrong": "0.999884388927",
+          "max_wrong": "0.432537111553",
+          "per_event_room": {
+            "long": "-0.001776171303",
+            "short": "-0.000055505353"
+          },
+          "positive_panels": 0,
+          "short": "-5.782540584685",
+          "worst": "-0.008470518434"
+        },
+        "feedback/strict": {
+          "any_injury": "0.999873475891",
+          "any_injury_possible": true,
+          "any_wrong": "0.999873475891",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.002802564075",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008407692225",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "6.869263434962",
+          "long": "-183.668839221050",
+          "max_any_wrong": "0.999873475891",
+          "max_wrong": "0.429328964685",
+          "per_event_room": {
+            "long": "0.002618589062",
+            "short": "0.000081830908"
+          },
+          "positive_panels": 0,
+          "short": "-5.739651225657",
+          "worst": "-0.008407692225"
+        },
+        "needed/randomized": {
+          "any_injury": "0.999924895308",
+          "any_injury_possible": true,
+          "any_wrong": "0.999924895308",
+          "benefit": "0.000000000000",
+          "fee": "0.107450649434",
+          "gain": "-0.002922036571",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008766109714",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "7.162098149630",
+          "long": "-191.606039396886",
+          "max_any_wrong": "0.999924895308",
+          "max_wrong": "0.447631134351",
+          "per_event_room": {
+            "long": "-0.053063207920",
+            "short": "-0.002471450377"
+          },
+          "positive_panels": 0,
+          "short": "-6.091781547792",
+          "worst": "-0.008766109714"
+        },
+        "needed/strict": {
+          "any_injury": "0.997068795206",
+          "any_injury_possible": true,
+          "any_wrong": "0.997068795206",
+          "benefit": "0.000000000000",
+          "fee": "0.107450649434",
+          "gain": "-0.001994046797",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.005982140392",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "4.887535980654",
+          "long": "-130.789301581054",
+          "max_any_wrong": "0.997068795206",
+          "max_wrong": "0.305470998790",
+          "per_event_room": {
+            "long": "0.415739976875",
+            "short": "0.012178649147"
+          },
+          "positive_panels": 0,
+          "short": "-4.191258491047",
+          "worst": "-0.005982140392"
+        },
+        "reward/randomized": {
+          "any_injury": "0.986909489964",
+          "any_injury_possible": true,
+          "any_wrong": "0.986909489964",
+          "benefit": "0.000000000000",
+          "fee": "1.297094050068",
+          "gain": "-0.001549545607",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.004648636821",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "3.798035190469",
+          "long": "-102.848114965026",
+          "max_any_wrong": "0.986909489964",
+          "max_wrong": "0.237377199404",
+          "per_event_room": {
+            "long": "0.640358076703",
+            "short": "0.010194315982"
+          },
+          "positive_panels": 0,
+          "short": "-4.470563453661",
+          "worst": "-0.004648636821"
+        },
+        "reward/strict": {
+          "any_injury": "0.984077543377",
+          "any_injury_possible": true,
+          "any_wrong": "0.984077543377",
+          "benefit": "0.000000000000",
+          "fee": "1.297094050068",
+          "gain": "-0.001488236681",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.004464710043",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "3.647763099261",
+          "long": "-98.830173184100",
+          "max_any_wrong": "0.984077543377",
+          "max_wrong": "0.227985193703",
+          "per_event_room": {
+            "long": "0.665420667476",
+            "short": "0.010977521944"
+          },
+          "positive_panels": 0,
+          "short": "-4.345002773007",
+          "worst": "-0.004464710043"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.999882644373",
+          "any_injury_possible": true,
+          "any_wrong": "0.999882644373",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.002820037060",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008460111180",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "6.912090837134",
+          "long": "-184.813948783113",
+          "max_any_wrong": "0.999882644373",
+          "max_wrong": "0.432005677320",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-5.775435899472",
+          "worst": "-0.008460111180"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.999876226781",
+          "any_injury_possible": true,
+          "any_wrong": "0.999876226781",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.002807678506",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008423035520",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "6.881799233666",
+          "long": "-184.004018621065",
+          "max_any_wrong": "0.999876226781",
+          "max_wrong": "0.430112452104",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-5.750125581908",
+          "worst": "-0.008423035520"
+        }
+      },
+      "0/1/32": {
+        "always/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "7.162098149630",
+          "fee": "0.710100308641",
+          "gain": "0.000183477279",
+          "group_max": "0.000550431839",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.314266695904",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.002268482887",
+            "short": "-0.005445184418"
+          },
+          "positive_panels": 16,
+          "short": "-0.334338839749",
+          "worst": "-0.000000000000"
+        },
+        "always/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "4.887535980654",
+          "fee": "0.710100308641",
+          "gain": "0.000125207975",
+          "group_max": "0.000375623925",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "7.495529543322",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.031705052544",
+            "short": "-0.006365077220"
+          },
+          "positive_panels": 16,
+          "short": "-0.453674375768",
+          "worst": "-0.000000000000"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.920593784863",
+          "fee": "0.000000000000",
+          "gain": "0.000177290466",
+          "group_max": "0.000531871399",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.618908009920",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000111527378",
+            "short": "0.000003485230"
+          },
+          "positive_panels": 16,
+          "short": "0.363090875310",
+          "worst": "-0.000000000000"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.869263434962",
+          "fee": "0.000000000000",
+          "gain": "0.000175975495",
+          "group_max": "0.000527926485",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.532730055809",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000164423540",
+            "short": "-0.000005138235"
+          },
+          "positive_panels": 16,
+          "short": "0.360397814244",
+          "worst": "-0.000000000000"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "7.162098149630",
+          "fee": "0.107450649434",
+          "gain": "0.000183477279",
+          "group_max": "0.000550431839",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.916916355112",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.002439717575",
+            "short": "-0.000736983955"
+          },
+          "positive_panels": 16,
+          "short": "0.268310819457",
+          "worst": "-0.000000000000"
+        },
+        "needed/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "4.887535980654",
+          "fee": "0.107450649434",
+          "gain": "0.000125207975",
+          "group_max": "0.000375623925",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "8.098179202530",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.026996852081",
+            "short": "-0.001656876757"
+          },
+          "positive_panels": 16,
+          "short": "0.148975283439",
+          "worst": "-0.000000000000"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "3.798035190469",
+          "fee": "1.297094050068",
+          "gain": "0.000097297349",
+          "group_max": "0.000291892047",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "5.079385030819",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.050978495895",
+            "short": "-0.011409951910"
+          },
+          "positive_panels": 16,
+          "short": "-1.097829078790",
+          "worst": "-0.000000000000"
+        },
+        "reward/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "3.647763099261",
+          "fee": "1.297094050068",
+          "gain": "0.000093447707",
+          "group_max": "0.000280343121",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "4.827094886580",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.052552198299",
+            "short": "-0.011459130110"
+          },
+          "positive_panels": 16,
+          "short": "-1.105713145798",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.912090837134",
+          "fee": "0.000000000000",
+          "gain": "0.000177072639",
+          "group_max": "0.000531217918",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.604632505455",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.362644765795",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "6.881799233666",
+          "fee": "0.000000000000",
+          "gain": "0.000176296634",
+          "group_max": "0.000528889904",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "11.553776268967",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.361055508405",
+          "worst": "-0.000000000000"
+        }
+      },
+      "1/32/0": {
+        "always/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.770190588732",
+          "fee": "0.710100308641",
+          "gain": "0.000070108459",
+          "group_max": "0.000210325379",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "3.884527708334",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.005254431329",
+            "short": "-0.005538495307"
+          },
+          "positive_panels": 16,
+          "short": "-0.566518183111",
+          "worst": "-0.000000000000"
+        },
+        "always/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.478285986797",
+          "fee": "0.710100308641",
+          "gain": "0.000058547567",
+          "group_max": "0.000175642703",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "3.126873097090",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.010338025741",
+            "short": "-0.005697357632"
+          },
+          "positive_panels": 16,
+          "short": "-0.590194889712",
+          "worst": "-0.000000000000"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.757923170676",
+          "fee": "0.000000000000",
+          "gain": "0.000069622608",
+          "group_max": "0.000208867824",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "4.562787251888",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000044471354",
+            "short": "0.000001389729"
+          },
+          "positive_panels": 16,
+          "short": "0.142587101621",
+          "worst": "-0.000000000000"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.704676731408",
+          "fee": "0.000000000000",
+          "gain": "0.000067513781",
+          "group_max": "0.000202541343",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "4.424583160634",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000199665870",
+            "short": "-0.000006239558"
+          },
+          "positive_panels": 16,
+          "short": "0.138268223769",
+          "worst": "-0.000000000000"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.770190588732",
+          "fee": "0.107450649434",
+          "gain": "0.000070108459",
+          "group_max": "0.000210325379",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "4.487177367542",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000546230866",
+            "short": "-0.000830294844"
+          },
+          "positive_panels": 16,
+          "short": "0.036131476096",
+          "worst": "-0.000000000000"
+        },
+        "needed/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.478285986797",
+          "fee": "0.107450649434",
+          "gain": "0.000058547567",
+          "group_max": "0.000175642703",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "3.729522756298",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.005629825279",
+            "short": "-0.000989157169"
+          },
+          "positive_panels": 16,
+          "short": "0.012454769494",
+          "worst": "-0.000000000000"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "0.915865775929",
+          "fee": "1.297094050068",
+          "gain": "0.000036272895",
+          "group_max": "0.000108818687",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "1.080086452787",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.027164128638",
+            "short": "-0.010665752934"
+          },
+          "positive_panels": 16,
+          "short": "-1.222807159354",
+          "worst": "-0.000000000000"
+        },
+        "reward/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "0.899515525876",
+          "fee": "1.297094050068",
+          "gain": "0.000035625343",
+          "group_max": "0.000106876030",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "1.037648470429",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.026660093137",
+            "short": "-0.010650001824"
+          },
+          "positive_panels": 16,
+          "short": "-1.224133346303",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.755730062784",
+          "fee": "0.000000000000",
+          "gain": "0.000069535750",
+          "group_max": "0.000208607250",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "4.557094918516",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.142409216203",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.714523267476",
+          "fee": "0.000000000000",
+          "gain": "0.000067903753",
+          "group_max": "0.000203711260",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "4.450140392027",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.139066887250",
+          "worst": "-0.000000000000"
+        }
+      },
+      "1/32/1": {
+        "always/randomized": {
+          "any_injury": "0.846797585104",
+          "any_injury_possible": true,
+          "any_wrong": "0.846797585104",
+          "benefit": "0.000000000000",
+          "fee": "0.710100308641",
+          "gain": "-0.000722213174",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.002166639522",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.770190588732",
+          "long": "-48.041062894482",
+          "max_any_wrong": "0.846797585104",
+          "max_wrong": "0.110636911795",
+          "per_event_room": {
+            "long": "-0.008568301859",
+            "short": "-0.005642053761"
+          },
+          "positive_panels": 0,
+          "short": "-2.189192889449",
+          "worst": "-0.002166639522"
+        },
+        "always/strict": {
+          "any_injury": "0.787985115565",
+          "any_injury_possible": true,
+          "any_wrong": "0.787985115565",
+          "benefit": "0.000000000000",
+          "fee": "0.710100308641",
+          "gain": "-0.000603120150",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.001809360452",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.478285986797",
+          "long": "-40.236182515640",
+          "max_any_wrong": "0.787985115565",
+          "max_wrong": "0.092392874174",
+          "per_event_room": {
+            "long": "0.043799684413",
+            "short": "-0.004005554190"
+          },
+          "positive_panels": 0,
+          "short": "-1.945290377610",
+          "worst": "-0.001809360452"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.844670671205",
+          "any_injury_possible": true,
+          "any_wrong": "0.844670671205",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.000717208238",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.002151624714",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.757923170676",
+          "long": "-47.002959087943",
+          "max_any_wrong": "0.844670671205",
+          "max_wrong": "0.109870198167",
+          "per_event_room": {
+            "long": "-0.000458115870",
+            "short": "-0.000014316120"
+          },
+          "positive_panels": 0,
+          "short": "-1.468842471498",
+          "worst": "-0.002151624714"
+        },
+        "feedback/strict": {
+          "any_injury": "0.835113928924",
+          "any_injury_possible": true,
+          "any_wrong": "0.835113928924",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.000695484430",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.002086453291",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.704676731408",
+          "long": "-45.579267627355",
+          "max_any_wrong": "0.835113928924",
+          "max_wrong": "0.106542295713",
+          "per_event_room": {
+            "long": "0.002056831978",
+            "short": "0.000064275999"
+          },
+          "positive_panels": 0,
+          "short": "-1.424352113354",
+          "worst": "-0.002086453291"
+        },
+        "needed/randomized": {
+          "any_injury": "0.846797585104",
+          "any_injury_possible": true,
+          "any_wrong": "0.846797585104",
+          "benefit": "0.000000000000",
+          "fee": "0.107450649434",
+          "gain": "-0.000722213174",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.002166639522",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.770190588732",
+          "long": "-47.438413235274",
+          "max_any_wrong": "0.846797585104",
+          "max_wrong": "0.110636911795",
+          "per_event_room": {
+            "long": "-0.003860101396",
+            "short": "-0.000933853298"
+          },
+          "positive_panels": 0,
+          "short": "-1.586543230241",
+          "worst": "-0.002166639522"
+        },
+        "needed/strict": {
+          "any_injury": "0.787985115565",
+          "any_injury_possible": true,
+          "any_wrong": "0.787985115565",
+          "benefit": "0.000000000000",
+          "fee": "0.107450649434",
+          "gain": "-0.000603120150",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.001809360452",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.478285986797",
+          "long": "-39.633532856432",
+          "max_any_wrong": "0.787985115565",
+          "max_wrong": "0.092392874174",
+          "per_event_room": {
+            "long": "0.048507884876",
+            "short": "0.000702646272"
+          },
+          "positive_panels": 0,
+          "short": "-1.342640718402",
+          "worst": "-0.001809360452"
+        },
+        "reward/randomized": {
+          "any_injury": "0.610590547218",
+          "any_injury_possible": true,
+          "any_wrong": "0.610590547218",
+          "benefit": "0.000000000000",
+          "fee": "1.297094050068",
+          "gain": "-0.000373660516",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.001120981548",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "0.915865775929",
+          "long": "-25.785309641132",
+          "max_any_wrong": "0.610590547218",
+          "max_wrong": "0.057241610995",
+          "per_event_room": {
+            "long": "0.165304770432",
+            "short": "-0.004651099838"
+          },
+          "positive_panels": 0,
+          "short": "-2.062350787289",
+          "worst": "-0.001120981548"
+        },
+        "reward/strict": {
+          "any_injury": "0.603781841007",
+          "any_injury_possible": true,
+          "any_wrong": "0.603781841007",
+          "benefit": "0.000000000000",
+          "fee": "1.297094050068",
+          "gain": "-0.000366989841",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.001100969523",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "0.899515525876",
+          "long": "-25.348140288627",
+          "max_any_wrong": "0.603781841007",
+          "max_wrong": "0.056219720367",
+          "per_event_room": {
+            "long": "0.160112514312",
+            "short": "-0.004813357841"
+          },
+          "positive_panels": 0,
+          "short": "-2.048689245023",
+          "worst": "-0.001100969523"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.844287527439",
+          "any_injury_possible": true,
+          "any_wrong": "0.844287527439",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.000716313480",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.002148940441",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.755730062784",
+          "long": "-46.944320256499",
+          "max_any_wrong": "0.844287527439",
+          "max_wrong": "0.109733128924",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-1.467010008015",
+          "worst": "-0.002148940441"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.836921732824",
+          "any_injury_possible": true,
+          "any_wrong": "0.836921732824",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.000699501680",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.002098505040",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "1.714523267476",
+          "long": "-45.842542120614",
+          "max_any_wrong": "0.836921732824",
+          "max_wrong": "0.107157704217",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-1.432579441269",
+          "worst": "-0.002098505040"
+        }
+      },
+      "1/32/1/32": {
+        "always/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.770190588732",
+          "fee": "0.710100308641",
+          "gain": "0.000045348408",
+          "group_max": "0.000136045226",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.261853001996",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.005357989783",
+            "short": "-0.005541731508"
+          },
+          "positive_panels": 16,
+          "short": "-0.617226767684",
+          "worst": "-0.000000000000"
+        },
+        "always/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.478285986797",
+          "fee": "0.710100308641",
+          "gain": "0.000037870451",
+          "group_max": "0.000113611354",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "1.771777609192",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.008646222299",
+            "short": "-0.005644488774"
+          },
+          "positive_panels": 16,
+          "short": "-0.632541623709",
+          "worst": "-0.000000000000"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.757923170676",
+          "fee": "0.000000000000",
+          "gain": "0.000045034144",
+          "group_max": "0.000135102432",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.951357678768",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000028765503",
+            "short": "0.000000898921"
+          },
+          "positive_panels": 16,
+          "short": "0.092229927461",
+          "worst": "-0.000000000000"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.704676731408",
+          "fee": "0.000000000000",
+          "gain": "0.000043670087",
+          "group_max": "0.000131010261",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.861962823509",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000129150312",
+            "short": "-0.000004035947"
+          },
+          "positive_panels": 16,
+          "short": "0.089436338234",
+          "worst": "-0.000000000000"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.770190588732",
+          "fee": "0.107450649434",
+          "gain": "0.000045348408",
+          "group_max": "0.000136045226",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.864502661204",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.000649789321",
+            "short": "-0.000833531046"
+          },
+          "positive_panels": 16,
+          "short": "-0.014577108476",
+          "worst": "-0.000000000000"
+        },
+        "needed/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.478285986797",
+          "fee": "0.107450649434",
+          "gain": "0.000037870451",
+          "group_max": "0.000113611354",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.374427268400",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.003938021836",
+            "short": "-0.000936288312"
+          },
+          "positive_panels": 16,
+          "short": "-0.029891964501",
+          "worst": "-0.000000000000"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "0.915865775929",
+          "fee": "1.297094050068",
+          "gain": "0.000023462476",
+          "group_max": "0.000070387430",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "0.240542824852",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.021149475542",
+            "short": "-0.010477795024"
+          },
+          "positive_panels": 16,
+          "short": "-1.249042897727",
+          "worst": "-0.000000000000"
+        },
+        "reward/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "0.899515525876",
+          "fee": "1.297094050068",
+          "gain": "0.000023043619",
+          "group_max": "0.000069130857",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "0.213092571709",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "-0.020823449154",
+            "short": "-0.010467606700"
+          },
+          "positive_panels": 16,
+          "short": "-1.249900718138",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.755730062784",
+          "fee": "0.000000000000",
+          "gain": "0.000044977961",
+          "group_max": "0.000134933884",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.947675694297",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.092114865446",
+          "worst": "-0.000000000000"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000000000000",
+          "any_injury_possible": true,
+          "any_wrong": "0.000000000000",
+          "benefit": "1.714523267476",
+          "fee": "0.000000000000",
+          "gain": "0.000043922333",
+          "group_max": "0.000131767001",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 24,
+          "hidden_harm": 16,
+          "injured": "0.000000000000",
+          "long": "2.878494063507",
+          "max_any_wrong": "0.000000000000",
+          "max_wrong": "0.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.089952939484",
+          "worst": "-0.000000000000"
+        }
+      }
+    },
+    "varied": {
+      "0/0": {
+        "always/randomized": {
+          "any_injury": "0.000173733974",
+          "any_injury_possible": true,
+          "any_wrong": "0.000173733974",
+          "benefit": "12.291820708699",
+          "fee": "0.500072580973",
+          "gain": "0.000750312295",
+          "group_max": "0.002099433396",
+          "group_min": "-0.000000000020",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000173739468",
+          "long": "48.672394036558",
+          "max_any_wrong": "0.000843298762",
+          "max_wrong": "0.000778668581",
+          "per_event_room": {
+            "long": "0.002669651389",
+            "short": "-0.003701302400"
+          },
+          "positive_panels": 16,
+          "short": "1.036567000824",
+          "worst": "-0.000000088281"
+        },
+        "always/strict": {
+          "any_injury": "0.000051229633",
+          "any_injury_possible": true,
+          "any_wrong": "0.000051229633",
+          "benefit": "10.828895175638",
+          "fee": "0.500072580973",
+          "gain": "0.000672253040",
+          "group_max": "0.001950774771",
+          "group_min": "-0.000000000003",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000051230058",
+          "long": "43.556702679840",
+          "max_any_wrong": "0.000257901738",
+          "max_wrong": "0.000241514839",
+          "per_event_room": {
+            "long": "-0.036774930877",
+            "short": "-0.004933945596"
+          },
+          "positive_panels": 16,
+          "short": "0.876701645927",
+          "worst": "-0.000000025894"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000175728835",
+          "any_injury_possible": true,
+          "any_wrong": "0.000175728835",
+          "benefit": "12.071205500727",
+          "fee": "0.000000000000",
+          "gain": "0.000737883176",
+          "group_max": "0.002075493568",
+          "group_min": "-0.000000000022",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000175734572",
+          "long": "48.357911851268",
+          "max_any_wrong": "0.000848179132",
+          "max_wrong": "0.000781057063",
+          "per_event_room": {
+            "long": "0.000212759316",
+            "short": "0.000006648728"
+          },
+          "positive_panels": 16,
+          "short": "1.511184745352",
+          "worst": "-0.000000089300"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000172387228",
+          "any_injury_possible": true,
+          "any_wrong": "0.000172387228",
+          "benefit": "12.038832006632",
+          "fee": "0.000000000000",
+          "gain": "0.000736166053",
+          "group_max": "0.002072226821",
+          "group_min": "-0.000000000022",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000172392742",
+          "long": "48.245378455370",
+          "max_any_wrong": "0.000832394438",
+          "max_wrong": "0.000766655247",
+          "per_event_room": {
+            "long": "-0.000144651381",
+            "short": "-0.000004520355"
+          },
+          "positive_panels": 16,
+          "short": "1.507668076730",
+          "worst": "-0.000000087598"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000173733974",
+          "any_injury_possible": true,
+          "any_wrong": "0.000173733974",
+          "benefit": "12.291820708699",
+          "fee": "0.150404500961",
+          "gain": "0.000750312295",
+          "group_max": "0.002099433396",
+          "group_min": "-0.000000000020",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000173739468",
+          "long": "49.022062116570",
+          "max_any_wrong": "0.000843298762",
+          "max_wrong": "0.000778668581",
+          "per_event_room": {
+            "long": "0.005401433264",
+            "short": "-0.000969520525"
+          },
+          "positive_panels": 16,
+          "short": "1.386235080836",
+          "worst": "-0.000000088281"
+        },
+        "needed/strict": {
+          "any_injury": "0.000051229633",
+          "any_injury_possible": true,
+          "any_wrong": "0.000051229633",
+          "benefit": "10.828895175638",
+          "fee": "0.150404500961",
+          "gain": "0.000672253040",
+          "group_max": "0.001950774771",
+          "group_min": "-0.000000000003",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000051230058",
+          "long": "43.906370759852",
+          "max_any_wrong": "0.000257901738",
+          "max_wrong": "0.000241514839",
+          "per_event_room": {
+            "long": "-0.034043149002",
+            "short": "-0.002202163721"
+          },
+          "positive_panels": 16,
+          "short": "1.226369725939",
+          "worst": "-0.000000025894"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000214751412",
+          "any_injury_possible": true,
+          "any_wrong": "0.000214751412",
+          "benefit": "9.692350849007",
+          "fee": "1.171542572837",
+          "gain": "0.000604976513",
+          "group_max": "0.001815283184",
+          "group_min": "-0.000000000118",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000214763095",
+          "long": "38.476198243826",
+          "max_any_wrong": "0.000944908726",
+          "max_wrong": "0.000820699353",
+          "per_event_room": {
+            "long": "-0.076988128241",
+            "short": "-0.011272534221"
+          },
+          "positive_panels": 16,
+          "short": "0.067449327682",
+          "worst": "-0.000000107511"
+        },
+        "reward/strict": {
+          "any_injury": "0.000195272226",
+          "any_injury_possible": true,
+          "any_wrong": "0.000195272226",
+          "benefit": "9.568849758697",
+          "fee": "1.171542572837",
+          "gain": "0.000598177977",
+          "group_max": "0.001802795350",
+          "group_min": "-0.000000000106",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000195281848",
+          "long": "38.030649362287",
+          "max_any_wrong": "0.000860715953",
+          "max_wrong": "0.000748410905",
+          "per_event_room": {
+            "long": "-0.079947222421",
+            "short": "-0.011365005915"
+          },
+          "positive_panels": 16,
+          "short": "0.053525925134",
+          "worst": "-0.000000097775"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000175807908",
+          "any_injury_possible": true,
+          "any_wrong": "0.000175807908",
+          "benefit": "12.063793419519",
+          "fee": "0.000000000000",
+          "gain": "0.000737467630",
+          "group_max": "0.002074694341",
+          "group_min": "-0.000000000022",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000175813655",
+          "long": "48.330678658715",
+          "max_any_wrong": "0.000848372734",
+          "max_wrong": "0.000781149925",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "1.510333708084",
+          "worst": "-0.000000089340"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000173861832",
+          "any_injury_possible": true,
+          "any_wrong": "0.000173861832",
+          "benefit": "12.044599139127",
+          "fee": "0.000000000000",
+          "gain": "0.000736448575",
+          "group_max": "0.002072755245",
+          "group_min": "-0.000000000022",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000173867449",
+          "long": "48.263893832176",
+          "max_any_wrong": "0.000839173026",
+          "max_wrong": "0.000772752932",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "1.508246682255",
+          "worst": "-0.000000088349"
+        }
+      },
+      "0/1": {
+        "always/randomized": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.500072580973",
+          "gain": "-0.005014963012",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.013498710189",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "12.291994448168",
+          "long": "-329.160688581781",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "-0.051538750837",
+            "short": "-0.005395314970"
+          },
+          "positive_panels": 0,
+          "short": "-10.770716830998",
+          "worst": "-0.019583333333"
+        },
+        "always/strict": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.500072580973",
+          "gain": "-0.004418059731",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.012387199992",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "10.828946405696",
+          "long": "-290.042035143942",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.250065850700",
+            "short": "0.004029828828"
+          },
+          "positive_panels": 0,
+          "short": "-9.548258911066",
+          "worst": "-0.019583333333"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.004924955885",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.013329879452",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "12.071381235300",
+          "long": "-322.761908940295",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "-0.001548284888",
+            "short": "-0.000048383902"
+          },
+          "positive_panels": 0,
+          "short": "-10.086309654384",
+          "worst": "-0.019583333333"
+        },
+        "feedback/strict": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.004911746586",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.013305307264",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "12.039004399375",
+          "long": "-321.896224296188",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.001204997948",
+            "short": "0.000037656185"
+          },
+          "positive_panels": 0,
+          "short": "-10.059257009255",
+          "worst": "-0.019583333333"
+        },
+        "needed/randomized": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.150404500961",
+          "gain": "-0.005014963012",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.013498710189",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "12.291994448168",
+          "long": "-328.811020501769",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "-0.048806968962",
+            "short": "-0.002663533094"
+          },
+          "positive_panels": 0,
+          "short": "-10.421048750986",
+          "worst": "-0.019583333333"
+        },
+        "needed/strict": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.150404500961",
+          "gain": "-0.004418059731",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.012387199992",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "10.828946405696",
+          "long": "-289.692367063930",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.252797632575",
+            "short": "0.006761610703"
+          },
+          "positive_panels": 0,
+          "short": "-9.198590831054",
+          "worst": "-0.019583333333"
+        },
+        "reward/randomized": {
+          "any_injury": "0.999999995877",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999995877",
+          "benefit": "0.000000000000",
+          "fee": "1.171542572837",
+          "gain": "-0.003954432150",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.011454931798",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "9.692565612102",
+          "long": "-260.329208005775",
+          "max_any_wrong": "0.999999999999",
+          "max_wrong": "0.999994000323",
+          "per_event_room": {
+            "long": "0.486207191162",
+            "short": "0.006327319509"
+          },
+          "positive_panels": 0,
+          "short": "-9.270219617617",
+          "worst": "-0.019583215839"
+        },
+        "reward/strict": {
+          "any_injury": "0.999999994259",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999994259",
+          "benefit": "0.000000000000",
+          "fee": "1.171542572837",
+          "gain": "-0.003904037473",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.011363634832",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "9.569045040545",
+          "long": "-257.026542412491",
+          "max_any_wrong": "0.999999999999",
+          "max_wrong": "0.999994000323",
+          "per_event_room": {
+            "long": "0.507999387665",
+            "short": "0.007008325650"
+          },
+          "positive_panels": 0,
+          "short": "-9.167011317826",
+          "worst": "-0.019583215839"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.004921931892",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.013324211933",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "12.063969233175",
+          "long": "-322.563728474589",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-10.080116514830",
+          "worst": "-0.019583333333"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.999999999999",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999999999",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.004914100098",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.013309641187",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "12.044773006576",
+          "long": "-322.050464033614",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-10.064077001050",
+          "worst": "-0.019583333333"
+        }
+      },
+      "0/1/32": {
+        "always/randomized": {
+          "any_injury": "0.003537779984",
+          "any_injury_possible": true,
+          "any_wrong": "0.003537779984",
+          "benefit": "12.288452992184",
+          "fee": "0.500072580973",
+          "gain": "0.000570147442",
+          "group_max": "0.001611991409",
+          "group_min": "-0.000000000026",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.003541455983",
+          "long": "36.865110204734",
+          "max_any_wrong": "0.014480212986",
+          "max_wrong": "0.009598059917",
+          "per_event_room": {
+            "long": "0.000975638819",
+            "short": "-0.003754240293"
+          },
+          "positive_panels": 16,
+          "short": "0.667589381080",
+          "worst": "-0.000001188815"
+        },
+        "always/strict": {
+          "any_injury": "0.001312325711",
+          "any_injury_possible": true,
+          "any_wrong": "0.001312325711",
+          "benefit": "10.827633591599",
+          "fee": "0.500072580973",
+          "gain": "0.000513180766",
+          "group_max": "0.001502713060",
+          "group_min": "-0.000000000005",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.001312814097",
+          "long": "33.131742122847",
+          "max_any_wrong": "0.005443853949",
+          "max_wrong": "0.003682521876",
+          "per_event_room": {
+            "long": "-0.027811156453",
+            "short": "-0.004653827645"
+          },
+          "positive_panels": 16,
+          "short": "0.550921628521",
+          "worst": "-0.000000427933"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.003476141234",
+          "any_injury_possible": true,
+          "any_wrong": "0.003476141234",
+          "benefit": "12.067901530731",
+          "fee": "0.000000000000",
+          "gain": "0.000560919455",
+          "group_max": "0.001594075661",
+          "group_min": "-0.000000000029",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.003479704568",
+          "long": "36.760417451532",
+          "max_any_wrong": "0.014205841330",
+          "max_wrong": "0.009393885167",
+          "per_event_room": {
+            "long": "0.000157726685",
+            "short": "0.000004928958"
+          },
+          "positive_panels": 16,
+          "short": "1.148763045360",
+          "worst": "-0.000001170719"
+        },
+        "feedback/strict": {
+          "any_injury": "0.003419296169",
+          "any_injury_possible": true,
+          "any_wrong": "0.003419296169",
+          "benefit": "12.035581656991",
+          "fee": "0.000000000000",
+          "gain": "0.000559668783",
+          "group_max": "0.001591678881",
+          "group_min": "-0.000000000028",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.003422742383",
+          "long": "36.678453369384",
+          "max_any_wrong": "0.013976277576",
+          "max_wrong": "0.009244253692",
+          "per_event_room": {
+            "long": "-0.000102474839",
+            "short": "-0.000003202338"
+          },
+          "positive_panels": 16,
+          "short": "1.146201667793",
+          "worst": "-0.000001151156"
+        },
+        "needed/randomized": {
+          "any_injury": "0.003537779984",
+          "any_injury_possible": true,
+          "any_wrong": "0.003537779984",
+          "benefit": "12.288452992184",
+          "fee": "0.150404500961",
+          "gain": "0.000570147442",
+          "group_max": "0.001611991409",
+          "group_min": "-0.000000000026",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.003541455983",
+          "long": "37.214778284746",
+          "max_any_wrong": "0.014480212986",
+          "max_wrong": "0.009598059917",
+          "per_event_room": {
+            "long": "0.003707420694",
+            "short": "-0.001022458418"
+          },
+          "positive_panels": 16,
+          "short": "1.017257461092",
+          "worst": "-0.000001188815"
+        },
+        "needed/strict": {
+          "any_injury": "0.001312325711",
+          "any_injury_possible": true,
+          "any_wrong": "0.001312325711",
+          "benefit": "10.827633591599",
+          "fee": "0.150404500961",
+          "gain": "0.000513180766",
+          "group_max": "0.001502713060",
+          "group_min": "-0.000000000005",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.001312814097",
+          "long": "33.481410202859",
+          "max_any_wrong": "0.005443853949",
+          "max_wrong": "0.003682521876",
+          "per_event_room": {
+            "long": "-0.025079374578",
+            "short": "-0.001922045770"
+          },
+          "positive_panels": 16,
+          "short": "0.900589708533",
+          "worst": "-0.000000427933"
+        },
+        "reward/randomized": {
+          "any_injury": "0.002642494413",
+          "any_injury_possible": true,
+          "any_wrong": "0.002642494413",
+          "benefit": "9.689920902095",
+          "fee": "1.171542572837",
+          "gain": "0.000462494993",
+          "group_max": "0.001400588966",
+          "group_min": "-0.000000000155",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.002644710007",
+          "long": "29.138529298526",
+          "max_any_wrong": "0.010460190132",
+          "max_wrong": "0.006634694334",
+          "per_event_room": {
+            "long": "-0.059388274509",
+            "short": "-0.010722538792"
+          },
+          "positive_panels": 16,
+          "short": "-0.224352826857",
+          "worst": "-0.000000913643"
+        },
+        "reward/strict": {
+          "any_injury": "0.002432649754",
+          "any_injury_possible": true,
+          "any_wrong": "0.002432649754",
+          "benefit": "9.566610517354",
+          "fee": "1.171542572837",
+          "gain": "0.000457483744",
+          "group_max": "0.001391344407",
+          "group_min": "-0.000000000139",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.002434523190",
+          "long": "28.810112119325",
+          "max_any_wrong": "0.009641311658",
+          "max_wrong": "0.006123769230",
+          "per_event_room": {
+            "long": "-0.061573890855",
+            "short": "-0.010790839303"
+          },
+          "positive_panels": 16,
+          "short": "-0.234615863707",
+          "worst": "-0.000000840041"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.003473821035",
+          "any_injury_possible": true,
+          "any_wrong": "0.003473821035",
+          "benefit": "12.060491853009",
+          "fee": "0.000000000000",
+          "gain": "0.000560611395",
+          "group_max": "0.001593478519",
+          "group_min": "-0.000000000029",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.003477380165",
+          "long": "36.740228435799",
+          "max_any_wrong": "0.014195503001",
+          "max_wrong": "0.009386207736",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "1.148132138618",
+          "worst": "-0.000001170032"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.003440570106",
+          "any_injury_possible": true,
+          "any_wrong": "0.003440570106",
+          "benefit": "12.041328946019",
+          "fee": "0.000000000000",
+          "gain": "0.000559868929",
+          "group_max": "0.001592055357",
+          "group_min": "-0.000000000029",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.003444060557",
+          "long": "36.691570148870",
+          "max_any_wrong": "0.014061184989",
+          "max_wrong": "0.009298618762",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "1.146611567152",
+          "worst": "-0.000001158594"
+        }
+      },
+      "1/32/0": {
+        "always/randomized": {
+          "any_injury": "0.000004756740",
+          "any_injury_possible": true,
+          "any_wrong": "0.000004756740",
+          "benefit": "8.265987630966",
+          "fee": "0.500072580973",
+          "gain": "0.000528186637",
+          "group_max": "0.001678622461",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000004756743",
+          "long": "34.115166867411",
+          "max_any_wrong": "0.000025239978",
+          "max_wrong": "0.000024023226",
+          "per_event_room": {
+            "long": "-0.001981702016",
+            "short": "-0.003846657194"
+          },
+          "positive_panels": 16,
+          "short": "0.581653651788",
+          "worst": "-0.000000002402"
+        },
+        "always/strict": {
+          "any_injury": "0.000002692714",
+          "any_injury_possible": true,
+          "any_wrong": "0.000002692714",
+          "benefit": "7.980778757953",
+          "fee": "0.500072580973",
+          "gain": "0.000511831156",
+          "group_max": "0.001648219419",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000002692715",
+          "long": "33.043294063428",
+          "max_any_wrong": "0.000014569350",
+          "max_wrong": "0.000013939872",
+          "per_event_room": {
+            "long": "-0.009192807420",
+            "short": "-0.004072004238"
+          },
+          "positive_panels": 16,
+          "short": "0.548157626664",
+          "worst": "-0.000000001372"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000004836114",
+          "any_injury_possible": true,
+          "any_wrong": "0.000004836114",
+          "benefit": "8.208841265222",
+          "fee": "0.000000000000",
+          "gain": "0.000524647751",
+          "group_max": "0.001672064512",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000004836117",
+          "long": "34.383315058309",
+          "max_any_wrong": "0.000025596725",
+          "max_wrong": "0.000024343462",
+          "per_event_room": {
+            "long": "0.000113205724",
+            "short": "0.000003537678"
+          },
+          "positive_panels": 16,
+          "short": "1.074478595572",
+          "worst": "-0.000000002438"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000004419669",
+          "any_injury_possible": true,
+          "any_wrong": "0.000004419669",
+          "benefit": "8.157302305157",
+          "fee": "0.000000000000",
+          "gain": "0.000521693893",
+          "group_max": "0.001666576567",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000004419671",
+          "long": "34.189730991776",
+          "max_any_wrong": "0.000023456717",
+          "max_wrong": "0.000022325308",
+          "per_event_room": {
+            "long": "-0.000236268917",
+            "short": "-0.000007383403"
+          },
+          "positive_panels": 16,
+          "short": "1.068429093493",
+          "worst": "-0.000000002231"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000004756740",
+          "any_injury_possible": true,
+          "any_wrong": "0.000004756740",
+          "benefit": "8.265987630966",
+          "fee": "0.150404500961",
+          "gain": "0.000528186637",
+          "group_max": "0.001678622461",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000004756743",
+          "long": "34.464834947423",
+          "max_any_wrong": "0.000025239978",
+          "max_wrong": "0.000024023226",
+          "per_event_room": {
+            "long": "0.000750079858",
+            "short": "-0.001114875319"
+          },
+          "positive_panels": 16,
+          "short": "0.931321731800",
+          "worst": "-0.000000002402"
+        },
+        "needed/strict": {
+          "any_injury": "0.000002692714",
+          "any_injury_possible": true,
+          "any_wrong": "0.000002692714",
+          "benefit": "7.980778757953",
+          "fee": "0.150404500961",
+          "gain": "0.000511831156",
+          "group_max": "0.001648219419",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000002692715",
+          "long": "33.392962143440",
+          "max_any_wrong": "0.000014569350",
+          "max_wrong": "0.000013939872",
+          "per_event_room": {
+            "long": "-0.006461025545",
+            "short": "-0.001340222363"
+          },
+          "positive_panels": 16,
+          "short": "0.897825706676",
+          "worst": "-0.000000001372"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000011680857",
+          "any_injury_possible": true,
+          "any_wrong": "0.000011680857",
+          "benefit": "6.195792233929",
+          "fee": "1.171542572837",
+          "gain": "0.000401795253",
+          "group_max": "0.001432019281",
+          "group_min": "-0.000000000003",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000011680886",
+          "long": "25.160511159728",
+          "max_any_wrong": "0.000054773566",
+          "max_wrong": "0.000049478320",
+          "per_event_room": {
+            "long": "-0.071939949732",
+            "short": "-0.011114778643"
+          },
+          "positive_panels": 16,
+          "short": "-0.348665893695",
+          "worst": "-0.000000005890"
+        },
+        "reward/strict": {
+          "any_injury": "0.000011277699",
+          "any_injury_possible": true,
+          "any_wrong": "0.000011277699",
+          "benefit": "6.163230898981",
+          "fee": "1.171542572837",
+          "gain": "0.000399826444",
+          "group_max": "0.001428191654",
+          "group_min": "-0.000000000003",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000011277726",
+          "long": "25.031483304102",
+          "max_any_wrong": "0.000052926390",
+          "max_wrong": "0.000047830147",
+          "per_event_room": {
+            "long": "-0.071785078977",
+            "short": "-0.011109938932"
+          },
+          "positive_panels": 16,
+          "short": "-0.352698014183",
+          "worst": "-0.000000005687"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000004851212",
+          "any_injury_possible": true,
+          "any_wrong": "0.000004851212",
+          "benefit": "8.205132750293",
+          "fee": "0.000000000000",
+          "gain": "0.000524426646",
+          "group_max": "0.001671652305",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000004851215",
+          "long": "34.368824725517",
+          "max_any_wrong": "0.000025664329",
+          "max_wrong": "0.000024404011",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "1.074025772672",
+          "worst": "-0.000000002445"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000004523957",
+          "any_injury_possible": true,
+          "any_wrong": "0.000004523957",
+          "benefit": "8.165481194981",
+          "fee": "0.000000000000",
+          "gain": "0.000522155356",
+          "group_max": "0.001667432695",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 27,
+          "injured": "0.000004523960",
+          "long": "34.219973413237",
+          "max_any_wrong": "0.000023984231",
+          "max_wrong": "0.000022820091",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "1.069374169163",
+          "worst": "-0.000000002283"
+        }
+      },
+      "1/32/1": {
+        "always/randomized": {
+          "any_injury": "0.999999986594",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999986594",
+          "benefit": "0.000000000000",
+          "fee": "0.500072580973",
+          "gain": "-0.003372410088",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010434143915",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "8.265992387709",
+          "long": "-221.514340156349",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "-0.016618705711",
+            "short": "-0.004304063559"
+          },
+          "positive_panels": 0,
+          "short": "-7.406768442703",
+          "worst": "-0.019583333333"
+        },
+        "always/strict": {
+          "any_injury": "0.999999966269",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999966269",
+          "benefit": "0.000000000000",
+          "fee": "0.500072580973",
+          "gain": "-0.003256047987",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010219132162",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "7.980781450668",
+          "long": "-213.888433501955",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.034675852333",
+            "short": "-0.002701108620"
+          },
+          "positive_panels": 0,
+          "short": "-7.168458859754",
+          "worst": "-0.019583333333"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.999999982706",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999982706",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.003349095197",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010391615027",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "8.208846101340",
+          "long": "-219.486302869618",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "-0.000774664409",
+            "short": "-0.000024208262"
+          },
+          "positive_panels": 0,
+          "short": "-6.858946964675",
+          "worst": "-0.019583333333"
+        },
+        "feedback/strict": {
+          "any_injury": "0.999999979523",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999979523",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.003328067847",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010352783262",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "8.157306724828",
+          "long": "-218.108254473644",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.001708500992",
+            "short": "0.000053390656"
+          },
+          "positive_panels": 0,
+          "short": "-6.815882952301",
+          "worst": "-0.019583333333"
+        },
+        "needed/randomized": {
+          "any_injury": "0.999999986594",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999986594",
+          "benefit": "0.000000000000",
+          "fee": "0.150404500961",
+          "gain": "-0.003372410088",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010434143915",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "8.265992387709",
+          "long": "-221.164672076337",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "-0.013886923836",
+            "short": "-0.001572281684"
+          },
+          "positive_panels": 0,
+          "short": "-7.057100362691",
+          "worst": "-0.019583333333"
+        },
+        "needed/strict": {
+          "any_injury": "0.999999966269",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999966269",
+          "benefit": "0.000000000000",
+          "fee": "0.150404500961",
+          "gain": "-0.003256047987",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010219132162",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "7.980781450668",
+          "long": "-213.538765421943",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.037407634208",
+            "short": "0.000030673254"
+          },
+          "positive_panels": 0,
+          "short": "-6.818790779742",
+          "worst": "-0.019583333333"
+        },
+        "reward/randomized": {
+          "any_injury": "0.999855978789",
+          "any_injury_possible": true,
+          "any_wrong": "0.999855978789",
+          "benefit": "0.000000000000",
+          "fee": "1.171542572837",
+          "gain": "-0.002527801944",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008790082366",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "6.195803914815",
+          "long": "-166.833570801859",
+          "max_any_wrong": "0.999999999999",
+          "max_wrong": "0.998378555958",
+          "per_event_room": {
+            "long": "0.410574804870",
+            "short": "0.003963807437"
+          },
+          "positive_panels": 0,
+          "short": "-6.348480954994",
+          "worst": "-0.019551580054"
+        },
+        "reward/strict": {
+          "any_injury": "0.999844650620",
+          "any_injury_possible": true,
+          "any_wrong": "0.999844650620",
+          "benefit": "0.000000000000",
+          "fee": "1.171542572837",
+          "gain": "-0.002514517207",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.008764424115",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "6.163242176708",
+          "long": "-165.962942284295",
+          "max_any_wrong": "0.999999999999",
+          "max_wrong": "0.998378555958",
+          "per_event_room": {
+            "long": "0.409093752471",
+            "short": "0.003917524550"
+          },
+          "positive_panels": 0,
+          "short": "-6.321273813820",
+          "worst": "-0.019551580054"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.999999982463",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999982463",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.003347582181",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010388821601",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "8.205137601508",
+          "long": "-219.387145825232",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-6.855848307038",
+          "worst": "-0.019583333333"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.999999980031",
+          "any_injury_possible": true,
+          "any_wrong": "0.999999980031",
+          "benefit": "0.000000000000",
+          "fee": "0.000000000000",
+          "gain": "-0.003331404763",
+          "group_max": "-0.000000000000",
+          "group_min": "-0.010358946171",
+          "harmful_groups": 48,
+          "hidden_harm": 0,
+          "injured": "8.165485718941",
+          "long": "-218.326942600688",
+          "max_any_wrong": "1.000000000000",
+          "max_wrong": "1.000000000000",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 0,
+          "short": "-6.822716956271",
+          "worst": "-0.019583333333"
+        }
+      },
+      "1/32/1/32": {
+        "always/randomized": {
+          "any_injury": "0.000172056693",
+          "any_injury_possible": true,
+          "any_wrong": "0.000172056693",
+          "benefit": "8.265820323041",
+          "fee": "0.500072580973",
+          "gain": "0.000406292989",
+          "group_max": "0.001300098512",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000172064668",
+          "long": "26.126744772918",
+          "max_any_wrong": "0.000724704706",
+          "max_wrong": "0.000505628367",
+          "per_event_room": {
+            "long": "-0.002439108381",
+            "short": "-0.003860951143"
+          },
+          "positive_panels": 16,
+          "short": "0.332015461335",
+          "worst": "-0.000000053260"
+        },
+        "always/strict": {
+          "any_injury": "0.000110007831",
+          "any_injury_possible": true,
+          "any_wrong": "0.000110007831",
+          "benefit": "7.980671439633",
+          "fee": "0.500072580973",
+          "gain": "0.000394084932",
+          "group_max": "0.001277364682",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000110011035",
+          "long": "25.326677577010",
+          "max_any_wrong": "0.000465325607",
+          "max_wrong": "0.000327883728",
+          "per_event_room": {
+            "long": "-0.007821911803",
+            "short": "-0.004029163750"
+          },
+          "positive_panels": 16,
+          "short": "0.307013361463",
+          "worst": "-0.000000033524"
+        },
+        "feedback/randomized": {
+          "any_injury": "0.000172654692",
+          "any_injury_possible": true,
+          "any_wrong": "0.000172654692",
+          "benefit": "8.208673438604",
+          "fee": "0.000000000000",
+          "gain": "0.000403593284",
+          "group_max": "0.001295074527",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000172662735",
+          "long": "26.449889498061",
+          "max_any_wrong": "0.000726899602",
+          "max_wrong": "0.000506715592",
+          "per_event_room": {
+            "long": "0.000085459783",
+            "short": "0.000002670618"
+          },
+          "positive_panels": 16,
+          "short": "0.826559046814",
+          "worst": "-0.000000053522"
+        },
+        "feedback/strict": {
+          "any_injury": "0.000160566711",
+          "any_injury_possible": true,
+          "any_wrong": "0.000160566711",
+          "benefit": "8.157146151177",
+          "fee": "0.000000000000",
+          "gain": "0.000401388838",
+          "group_max": "0.001290971572",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000160573651",
+          "long": "26.305418945982",
+          "max_any_wrong": "0.000676444020",
+          "max_wrong": "0.000472238697",
+          "per_event_room": {
+            "long": "-0.000175494857",
+            "short": "-0.000005484214"
+          },
+          "positive_panels": 16,
+          "short": "0.822044342061",
+          "worst": "-0.000000049644"
+        },
+        "needed/randomized": {
+          "any_injury": "0.000172056693",
+          "any_injury_possible": true,
+          "any_wrong": "0.000172056693",
+          "benefit": "8.265820323041",
+          "fee": "0.150404500961",
+          "gain": "0.000406292989",
+          "group_max": "0.001300098512",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000172064668",
+          "long": "26.476412852930",
+          "max_any_wrong": "0.000724704706",
+          "max_wrong": "0.000505628367",
+          "per_event_room": {
+            "long": "0.000292673493",
+            "short": "-0.001129169268"
+          },
+          "positive_panels": 16,
+          "short": "0.681683541347",
+          "worst": "-0.000000053260"
+        },
+        "needed/strict": {
+          "any_injury": "0.000110007831",
+          "any_injury_possible": true,
+          "any_wrong": "0.000110007831",
+          "benefit": "7.980671439633",
+          "fee": "0.150404500961",
+          "gain": "0.000394084932",
+          "group_max": "0.001277364682",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000110011035",
+          "long": "25.676345657022",
+          "max_any_wrong": "0.000465325607",
+          "max_wrong": "0.000327883728",
+          "per_event_room": {
+            "long": "-0.005090129927",
+            "short": "-0.001297381875"
+          },
+          "positive_panels": 16,
+          "short": "0.656681441475",
+          "worst": "-0.000000033524"
+        },
+        "reward/randomized": {
+          "any_injury": "0.000213758707",
+          "any_injury_possible": true,
+          "any_wrong": "0.000213758707",
+          "benefit": "6.195590142553",
+          "fee": "1.171542572837",
+          "gain": "0.000310245341",
+          "group_max": "0.001112578604",
+          "group_min": "-0.000000000004",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000213772262",
+          "long": "19.160696098428",
+          "max_any_wrong": "0.000872580301",
+          "max_wrong": "0.000576607190",
+          "per_event_room": {
+            "long": "-0.056861363651",
+            "short": "-0.010643572828"
+          },
+          "positive_panels": 16,
+          "short": "-0.536160114360",
+          "worst": "-0.000000071137"
+        },
+        "reward/strict": {
+          "any_injury": "0.000207427828",
+          "any_injury_possible": true,
+          "any_wrong": "0.000207427828",
+          "benefit": "6.163034736127",
+          "fee": "1.171542572837",
+          "gain": "0.000308753205",
+          "group_max": "0.001109672411",
+          "group_min": "-0.000000000004",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000207440581",
+          "long": "19.062907504465",
+          "max_any_wrong": "0.000847004566",
+          "max_wrong": "0.000559985246",
+          "per_event_room": {
+            "long": "-0.056757615494",
+            "short": "-0.010640330698"
+          },
+          "positive_panels": 16,
+          "short": "-0.539216007922",
+          "worst": "-0.000000068992"
+        },
+        "trajectory/randomized": {
+          "any_injury": "0.000172766307",
+          "any_injury_possible": true,
+          "any_wrong": "0.000172766307",
+          "benefit": "8.204964827144",
+          "fee": "0.000000000000",
+          "gain": "0.000403426370",
+          "group_max": "0.001294762496",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000172774363",
+          "long": "26.438950645806",
+          "max_any_wrong": "0.000727308151",
+          "max_wrong": "0.000506917316",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.826217207681",
+          "worst": "-0.000000053571"
+        },
+        "trajectory/strict": {
+          "any_injury": "0.000163318522",
+          "any_injury_possible": true,
+          "any_wrong": "0.000163318522",
+          "benefit": "8.165322393233",
+          "fee": "0.000000000000",
+          "gain": "0.000401731602",
+          "group_max": "0.001291608356",
+          "group_min": "-0.000000000000",
+          "harmful_groups": 9,
+          "hidden_harm": 30,
+          "injured": "0.000163325708",
+          "long": "26.327882287802",
+          "max_any_wrong": "0.000687881872",
+          "max_wrong": "0.000479988853",
+          "per_event_room": {
+            "long": "0.000000000000",
+            "short": "0.000000000000"
+          },
+          "positive_panels": 16,
+          "short": "0.822746321493",
+          "worst": "-0.000000050538"
+        }
+      }
+    }
+  }
+}
