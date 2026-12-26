@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.pen-point.isolated-source-work.v1",
+  "status": "source_only_no_candidate_execution",
+  "source_plan": {
+    "blob_sha": "9b45393462fd5a879bde71c18a69134a0105299b",
+    "bytes": 9666,
+    "sha256": "664a7d55bc39727653fcbf2519791195b7d5875d27b8b2140a46eb95ee2276e6"
+  },
+  "semantics": {
+    "complete_input_already_known": true,
+    "stopping_rows_fixed": true,
+    "early_points": [
+      0,
+      1,
+      4,
+      7
+    ],
+    "feature_denominator": 8,
+    "paid_emit_fma": 480,
+    "no_trace_qualification_replay": true,
+    "old_full_trace_reference_calls": 1,
+    "actual_counter_dump": null
+  },
+  "method": "Manual fixed-loop and API-call accounting over the exact published Rust tests; no model, exp/log, candidate Python, AST, compiler or test execution.",
+  "per_case": [
+    {
+      "name": "point_full_eight_rows_preserve_words",
+      "api": {
+        "start": 8,
+        "refine": 73,
+        "emit": 16,
+        "total": 97
+      },
+      "new_complete_points": 64,
+      "old_reference_points": 64,
+      "trace_reference_points": 0,
+      "partial_projection_failures": 0,
+      "decay_f64_exp": 16,
+      "readout_attempts": 16,
+      "closed_refine": 8,
+      "horizon_refine": 1,
+      "closed_emit": 8
+    },
+    {
+      "name": "point_early_emit_retains_prefix_and_stops_work",
+      "api": {
+        "start": 4,
+        "refine": 16,
+        "emit": 8,
+        "total": 28
+      },
+      "new_complete_points": 12,
+      "old_reference_points": 0,
+      "trace_reference_points": 8,
+      "partial_projection_failures": 0,
+      "decay_f64_exp": 5,
+      "readout_attempts": 9,
+      "closed_refine": 4,
+      "closed_emit": 4,
+      "separately_paid_raw_heads": 4
+    },
+    {
+      "name": "point_budget_rejections_and_failed_head_preserve_account",
+      "api": {
+        "start": 7,
+        "refine": 14,
+        "emit": 5,
+        "total": 26
+      },
+      "new_complete_points": 9,
+      "old_reference_points": 0,
+      "trace_reference_points": 0,
+      "partial_projection_failures": 1,
+      "decay_f64_exp": 4,
+      "readout_attempts": 3,
+      "start_rejections": 3,
+      "budget_refine": 2,
+      "closed_refine": 2,
+      "arithmetic_refine": 1,
+      "closed_emit": 2,
+      "arithmetic_emit": 1
+    }
+  ],
+  "total": {
+    "api_counts": {
+      "start": 19,
+      "start_complete": 16,
+      "start_rejected": 3,
+      "refine": 103,
+      "refine_complete": 85,
+      "refine_closed": 14,
+      "refine_budget": 2,
+      "refine_horizon": 1,
+      "refine_arithmetic": 1,
+      "emit": 29,
+      "emit_complete": 14,
+      "emit_closed": 14,
+      "emit_arithmetic": 1,
+      "total": 151
+    },
+    "external_reference": {
+      "old_predict": 8,
+      "full_trace": 1,
+      "raw_artifact_head": 4
+    },
+    "complete_points": 157,
+    "new_session_complete_points": 85,
+    "old_predict_points": 64,
+    "trace_points": 8,
+    "partial_projection_failures": 1,
+    "normalized_coordinates": 316,
+    "decay_f64_exp": 25,
+    "projection_fma": 3769,
+    "table_fma": 7536,
+    "sigmoid_exp": 7536,
+    "shape_exp": 3768,
+    "cells_started": 3769,
+    "cells_completed": 3768,
+    "readout_fma": 13440,
+    "feature_divisions": 672,
+    "new_boundary_finite_words": 8160,
+    "hit_ln_exp_expm1_each": "actual hit count across the executed paths, <= 3768",
+    "model_loads": 5,
+    "softplus_entries": 240,
+    "softplus_exp_upper": 240,
+    "softplus_ln1p_upper": 240,
+    "class_calls": 16,
+    "class_comparisons": 144,
+    "raw_model_reference_fields_decoded": 1960,
+    "model_byte_hashes_in_tests": 10,
+    "row_byte_hashes_in_tests": 3,
+    "failure_mutants": [
+      "original first-head-row 48 weights replaced with f32::MAX",
+      "mean[0]=0, sd[0]=f32::MIN_POSITIVE, all raw coordinates100; first projection must be nonfinite"
+    ],
+    "other_work": "all copies, scalar arithmetic, validation/view/event exports, counters, allocation, test framework, Owner, compile/I/O and physical time remain additional; not claimed zero",
+    "mutant_byte_pins": {
+      "head": {
+        "bytes": 10664,
+        "sha256": "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1"
+      },
+      "projection": {
+        "bytes": 10664,
+        "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b"
+      }
+    }
+  },
+  "operation_labels": [
+    "normalized_coordinates",
+    "decay_f64_exp",
+    "projection_fma",
+    "table_fma",
+    "sigmoid_exp",
+    "shape_exp",
+    "hit_ln",
+    "hit_exp",
+    "hit_expm1",
+    "readout_fma",
+    "feature_divisions",
+    "cells_started",
+    "cells_completed",
+    "points_completed",
+    "boundary_state_finite_words"
+  ],
+  "source_inputs": {
+    "files": 180,
+    "bytes": 1954659,
+    "unchanged_parent_members": 176,
+    "changed_existing_members": 2,
+    "new_members": 2,
+    "source_bytes_added": 24641,
+    "archive_count": 24,
+    "archive_bytes": 2210471
+  },
+  "runtime": {
+    "names": [
+      "point_full_eight_rows_preserve_words",
+      "point_early_emit_retains_prefix_and_stops_work",
+      "point_budget_rejections_and_failed_head_preserve_account"
+    ],
+    "compile": 1,
+    "list": 1,
+    "exact": 3,
+    "original_owner_calls": 5,
+    "command_names": [
+      "compile_real_pen_point",
+      "pen_point_list",
+      "pen_point_case1",
+      "pen_point_case2",
+      "pen_point_case3"
+    ]
+  },
