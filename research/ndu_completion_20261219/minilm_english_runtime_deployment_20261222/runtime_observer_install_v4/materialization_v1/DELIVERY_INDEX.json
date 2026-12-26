@@ -1,0 +1,218 @@
+{
+  "schema": "hepta.minilm.observer-materialization-delivery-index.v4",
+  "title": "Observer v4 fixed source/AUTH and one producer Root-review sidecar: create-only materializer",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "execution_ready_request": true,
+  "actual": {
+    "materialization_H": null,
+    "materialization_receipt": null,
+    "observer_H": null,
+    "numeric_epoch": null
+  },
+  "peer_review": null,
+  "publication_prefix_proposal": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/runtime_observer_install_v4/materialization_v1/",
+  "delivery": {
+    "payload_count": 9,
+    "payload_bytes": 569711,
+    "manifest": {
+      "blob": "c29bacc9f3768658cf8a07b41a9f124571949c57",
+      "bytes": 2439,
+      "sha256": "f6b9dd219c7618e858cad2d3d5832507f56d02295fe7df5b24ffbf9786bf8f38"
+    },
+    "delivery_freeze": {
+      "blob": "6cd48afdecf05373e4b82d4988eea74de810ea9e",
+      "bytes": 2059,
+      "sha256": "af2b9bc9a4fcc924bcbcd58e144d1c7b6aef4dc49429ec9e0fd86707473da8b3"
+    },
+    "files": [
+      {
+        "name": "materialize_observer_v4.py",
+        "blob": "25fed6e3c7f7e097f51f3398f2f8eb18d0c5c837",
+        "bytes": 28464,
+        "sha256": "e9ef33b2174b719d63b529743931a213af30d5526d33efd795523e4df7c4f261"
+      },
+      {
+        "name": "CONFIG.json",
+        "blob": "7e73210a74fe31c7099880b4c546c497ed14f4c8",
+        "bytes": 214375,
+        "sha256": "759ad3ef238ecadd331168929705cc4fff015d295ae447d1c4d26c79e8e5e30a"
+      },
+      {
+        "name": "REQUEST.json",
+        "blob": "e0ec339c7b12064cdd699a7e6bbfc63c0360b9ca",
+        "bytes": 265434,
+        "sha256": "6f106747b8d45e244858134cbaf012a203988d3334b16633020d17bc6c8c979b"
+      },
+      {
+        "name": "SOURCE_DELTA.patch",
+        "blob": "dcf841318c54adee7b0433cc6b80b68a71e1edd4",
+        "bytes": 28887,
+        "sha256": "a7caea2037688c7e2d1db05bda7317b7519d4c431dc6cab67f134043341a5cf7"
+      },
+      {
+        "name": "SOURCE_MAP.json",
+        "blob": "6fdfc0319b796682e41c5b7b02797d112a3fb9e4",
+        "bytes": 11695,
+        "sha256": "9d660046f6eab6d54e793f3ed60784c229b1e7aec0c9d2b0ae5a6c308ae71231"
+      },
+      {
+        "name": "BUDGET.json",
+        "blob": "ac7848ad7599520d93d2dde6e2f919190b435c1d",
+        "bytes": 3082,
+        "sha256": "1e83087fde21384e52fb6531cb22caf0cbed7152bd4e806a8237fb32b50e546e"
+      },
+      {
+        "name": "CONTRACT_ZH.md",
+        "blob": "6021343013e8856d8aff9c888c5b934d4f6dadb5",
+        "bytes": 5523,
+        "sha256": "b1709e336bcd64df228f00fa75586e94d54b4289e23b1c545f579a7d9f4fbc2a"
+      },
+      {
+        "name": "EXECUTION_PLAN.json",
+        "blob": "8b748c396e340a11d7643a8ef167a986ae3dbb76",
+        "bytes": 5396,
+        "sha256": "271b0a6ad0711c665af52c6bcb322495c9eadc12979a6df21196df41a82b2399"
+      },
+      {
+        "name": "STATIC_REVIEW.json",
+        "blob": "fc42da17016f40af6fd3d18aad2abcd83b716e37",
+        "bytes": 6855,
+        "sha256": "1604742a76d26dfa7ef0363fe34d56eb7e5450ed4db4839839528864cc4821c2"
+      },
+      {
+        "name": "SOURCE_FREEZE.json",
+        "blob": "6cd48afdecf05373e4b82d4988eea74de810ea9e",
+        "bytes": 2059,
+        "sha256": "af2b9bc9a4fcc924bcbcd58e144d1c7b6aef4dc49429ec9e0fd86707473da8b3"
+      },
+      {
+        "name": "READBACKS.json",
+        "blob": "2e69af65000ec40334e07d53327939fb55dc661d",
+        "bytes": 3707,
+        "sha256": "e9003dd287bcc520fc47be4e82e5d2e83423edc75ede694c927745fbff92244c"
+      },
+      {
+        "name": "MANIFEST.json",
+        "blob": "c29bacc9f3768658cf8a07b41a9f124571949c57",
+        "bytes": 2439,
+        "sha256": "f6b9dd219c7618e858cad2d3d5832507f56d02295fe7df5b24ffbf9786bf8f38"
+      }
+    ]
+  },
+  "core": {
+    "source": {
+      "blob": "25fed6e3c7f7e097f51f3398f2f8eb18d0c5c837",
+      "bytes": 28464,
+      "sha256": "e9ef33b2174b719d63b529743931a213af30d5526d33efd795523e4df7c4f261"
+    },
+    "parent": {
+      "blob": "da1e5c992acbed2970346632961607bb51f45b98",
+      "bytes": 18846,
+      "sha256": "53d7da7ca9c2534fe14f22dcec03c6dde0c9f4051469abea1e6054bba2b57e1d",
+      "actual": "0fc28448776cd150b603ef49889d3fadecf8d18e"
+    },
+    "patch": {
+      "blob": "dcf841318c54adee7b0433cc6b80b68a71e1edd4",
+      "bytes": 28887,
+      "sha256": "a7caea2037688c7e2d1db05bda7317b7519d4c431dc6cab67f134043341a5cf7"
+    },
+    "exact_delta": {
+      "hunks": 8,
+      "added": 265,
+      "removed": 88,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "old_IO_functions_verbatim": 18,
+    "nested_helpers_verbatim": 3,
+    "candidate_compile_executed_by_author": false
+  },
+  "dispatch": {
+    "request": {
+      "blob": "e0ec339c7b12064cdd699a7e6bbfc63c0360b9ca",
+      "bytes": 265434,
+      "sha256": "6f106747b8d45e244858134cbaf012a203988d3334b16633020d17bc6c8c979b"
+    },
+    "config": {
+      "blob": "7e73210a74fe31c7099880b4c546c497ed14f4c8",
+      "bytes": 214375,
+      "sha256": "759ad3ef238ecadd331168929705cc4fff015d295ae447d1c4d26c79e8e5e30a"
+    },
+    "idempotency_key": "ndu-minilm-observer-source-materialize-282018167c22-v4",
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "arguments": "-I -S -B -c <exact embedded materializer> 214375 759ad3ef238ecadd331168929705cc4fff015d295ae447d1c4d26c79e8e5e30a",
+    "stdin": "exact CONFIG.json bytes",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "executions_allowed_by_plan": 1,
+    "retry_policy": "none; do not repeat an unknown/failed/terminal identity under a fresh key",
+    "actual_H": null
+  },
+  "bindings": {
+    "observer_source_commit": "5197d81f35d2e8c68a3683b350eac77702c4a541",
+    "observer_source_index": {
+      "blob": "dfb5d7401c395537af1a9ab08818af5c052a39ae",
+      "bytes": 25583,
+      "sha256": "2b72d2e85cd1366e9ccb71c332b5ee28425fcdfa2b3db159acf0190d85378c88"
+    },
+    "approved_AUTH_commit": "fba45f2ac5a80da4e36440425ca04988cb5877dc",
+    "approved_AUTH": {
+      "blob": "b9423afe6f0488f78c63a7182d06436a789debf0",
+      "bytes": 12526,
+      "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
+    },
+    "original_install_actual_commit": "acba85e37d2cb8586640201db761d0da34d57a50",
+    "root_review": {
+      "blob": "a6c336bb7e9d84a2923b31664bdc7d2328755628",
+      "bytes": 5373,
+      "sha256": "32b8dde8ae54f69548a88b6847ba027642ea694d3ab671b28df733aecf65cf6f"
+    }
+  },
+  "layout": {
+    "root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4",
+    "source": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/source_v1",
+    "transport": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/transport_v1",
+    "authority": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/transport_v1/AUTH.observe.json",
+    "runner_output_must_remain_absent": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/run_v1",
+    "deployment": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+    "review_parent": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v4",
+    "review": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v4/ROOT_REVIEW.json",
+    "receipt": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/MATERIALIZATION_OBSERVER_SOURCE_v4.json",
+    "actual_install_publication": "acba85e37d2cb8586640201db761d0da34d57a50",
+    "source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
+    "approval_publication": "fba45f2ac5a80da4e36440425ca04988cb5877dc",
+    "approved_AUTH_pin": {
+      "bytes": 12526,
+      "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
+    },
+    "native_source_count": 17,
+    "native_source_bytes": 167729,
+    "review_bytes": 5373,
+    "full_data_files_before_receipt": 19,
+    "Python_compiles": 13,
+    "request_fully_bound": true,
+    "actual_materialization": null
+  },
+  "budget": {
+    "original_caps_unchanged": true,
+    "H_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "read_requested_cap": 1048576,
+    "write_cap": 524288,
+    "config_cap": 393216,
+    "receipt_cap": 65536,
+    "actual_CONFIG_bytes": 214375,
+    "source_files": 17,
+    "source_bytes": 167729,
+    "AUTH_bytes": 12526,
+    "review_bytes": 5373,
+    "data_files": 19,
+    "data_bytes": 185628,
+    "additional_receipt": 1,
+    "compile_only": 13,
