@@ -819,3 +819,16 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
 #[cfg(feature = "qualification-owned-file-read")]
 #[path = "native_prepared_input_v2_tests.rs"]
 mod prepared_input_v2;
+
+#[path = "native_control_original_retention_tests.rs"]
+mod original_retention;
+
+#[path = "native_incremental_original_tests.rs"]
+mod original_incremental;
+
+#[path = "native_commit_original_fence_tests.rs"]
+mod original_commit_fences;
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "native_usage_tests.rs"]
+mod usage;

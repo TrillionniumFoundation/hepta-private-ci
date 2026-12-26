@@ -266,3 +266,81 @@ fn checkpoint_and_existing_archive_reads_reject_fifo_without_waiting_for_a_write
         assert!(observed.unwrap(), "{name} accepted a FIFO");
     }
 }
+
+#[test]
+fn bound_rejection_keeps_every_observation_port_closed_until_dual_retirement() {
+    let paths = TestPaths::new("bound-rejection-original-compatibility");
+    let fixture = authority_fixture("request-1");
+    let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("request-1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    control
+        .bind_native_execution("request-1", &fixture.plan, NOW)
+        .unwrap();
+    control
+        .dispatch_native_authorized("request-1", dispatch("thread-1"), &fixture.plan, NOW)
+        .unwrap();
+    let rejection = NativeDispatchRejection {
+        status: NativeDispatchRejectionStatus::Rejected,
+        reason: "provider acceptance remains unknown".to_string(),
+        response_digest: "9".repeat(/*n*/ 64),
+        retry_safe_before_admission: false,
+    };
+    let held = control
+        .reject_native_before_start("request-1", rejection.clone())
+        .unwrap();
+    assert_eq!(held.state, NativeReservationState::Indeterminate);
+    let before = owned_bytes(&mut control.file).unwrap();
+    let liability = control.native.required_headroom_bytes().unwrap();
+    assert_eq!(
+        control.settle_native("request-1", terminal_output("thread-1", "turn-1", "")),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(
+        control.settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            NOW,
+            terminal_output("thread-1", "turn-1", "must not enter the journal"),
+            /*protected_output*/ None,
+        ),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(
+        control.commit_native(
+            "request-1",
+            Event::Observe {
+                request_id: "request-1".to_string(),
+                output: terminal_output("thread-1", "turn-1", ""),
+                protected_output: None,
+            },
+        ),
+        Err(Error::InvalidTransition)
+    );
+    let signed_terminal = reconciliation(&fixture, &held, NOW + 100);
+    assert_eq!(
+        control.reconcile_native("request-1", &fixture.plan, NOW, &signed_terminal),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(control.native_record("request-1"), Some(&held));
+    assert_eq!(control.native.required_headroom_bytes().unwrap(), liability);
+    assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
+
+    let verified = retirement(&fixture, &held, NOW + 100);
+    let released = control
+        .retire_native_indeterminate("request-1", &fixture.plan, NOW, &verified)
+        .unwrap();
+    assert_eq!(released.state, NativeReservationState::Released);
+    assert_eq!(released.dispatch_rejection, Some(rejection));
+    assert!(released.observation.is_none());
+    assert!(released.protected_output.is_none());
+    assert!(released.reconciliation.is_none());
+    assert!(released.retirement.is_some());
+    assert_eq!(control.native.required_headroom_bytes().unwrap(), 0);
+    control.compact_native_journal().unwrap();
+    drop(control);
+    let reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
+    assert_eq!(reopened.native_record("request-1"), Some(&released));
+    assert_eq!(reopened.native.required_headroom_bytes().unwrap(), 0);
+}

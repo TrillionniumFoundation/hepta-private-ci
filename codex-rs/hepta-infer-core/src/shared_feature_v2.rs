@@ -792,6 +792,14 @@ mod tests {
                 .expect("fallback lookup")
                 .is_none()
         );
+        assert_eq!(
+            cache.insert_batch_atomically(
+                /*now_ms*/ 2,
+                /*expires_at_ms*/ 100,
+                vec![(identity_a, Arc::from([2_i64]))]
+            ),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
     }
 
     #[test]
@@ -999,3 +1007,7 @@ mod batch;
 #[cfg(test)]
 #[path = "shared_feature_v2_batch_tests.rs"]
 mod batch_tests;
+
+#[cfg(test)]
+#[path = "shared_feature_v2_original_fence_tests.rs"]
+mod original_fence_tests;

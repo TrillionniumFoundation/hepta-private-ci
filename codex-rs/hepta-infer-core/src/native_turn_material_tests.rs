@@ -525,6 +525,17 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
     assert!(dispatch_bytes <= native_space - native_after_dispatch);
     assert_eq!(control.capture.pending_response_bytes(), response_space);
     assert_eq!(control.material.pending_completion_bytes(), material_space);
+    assert_eq!(native_after_dispatch + 32 * 1024, native_space);
+    assert!(
+        control.journal_bytes
+            + control
+                .required_append_bytes(
+                    /*next_bytes*/ 0,
+                    control.generation.reserved_bytes().unwrap(),
+                )
+                .unwrap()
+            <= MAX_JOURNAL_BYTES
+    );
 
     fill_with_native_observations(
         &mut control,
@@ -574,6 +585,34 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
         Some(&completed)
     );
     assert_eq!(completed.authority(), AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        control.native_record("r1").unwrap().state,
+        NativeReservationState::Released
+    );
+    assert_eq!(
+        control.native_record("filler").unwrap().state,
+        NativeReservationState::Indeterminate
+    );
+    assert_eq!(
+        control.native_record("r3").unwrap().state,
+        NativeReservationState::Dispatching
+    );
+    assert_eq!(control.native_record("r4").unwrap(), &dispatched);
+    assert_eq!(control.native.in_flight_count, 3);
+    assert_eq!(
+        control.native.required_headroom_bytes().unwrap(),
+        native_after_dispatch
+    );
+    assert!(
+        control.journal_bytes
+            + control
+                .required_append_bytes(
+                    /*next_bytes*/ 0,
+                    control.generation.reserved_bytes().unwrap(),
+                )
+                .unwrap()
+            <= MAX_JOURNAL_BYTES
+    );
     drop(control);
     std::fs::remove_file(path).unwrap();
 }

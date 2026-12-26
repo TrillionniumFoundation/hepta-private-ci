@@ -75,6 +75,33 @@ impl DurableInferenceControl {
     }
 
     fn commit_native(&mut self, request_id: &str, event: Event) -> Result<NativeRunRecord, Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        // A single-record commit cannot apply another request's event or the
+        // independent whole-journal evidence/checkpoint entries.
+        let event_request_id = match &event {
+            Event::Reserve { request, .. } | Event::ReservePreparedV2 { request, .. } => {
+                request.request_id.as_str()
+            }
+            Event::BindExecution { request_id, .. }
+            | Event::Dispatch { request_id, .. }
+            | Event::Started { request_id, .. }
+            | Event::RejectBeforeStart { request_id, .. }
+            | Event::Cancel { request_id }
+            | Event::Stop { request_id, .. }
+            | Event::AbortBeforeEffect { request_id, .. }
+            | Event::Observe { request_id, .. }
+            | Event::RefineUsage { request_id, .. }
+            | Event::Reconcile { request_id, .. }
+            | Event::Retire { request_id, .. } => request_id.as_str(),
+            Event::NduFinalUseEvidence { .. } | Event::CheckpointReference { .. } => {
+                return Err(Error::AssignmentMismatch);
+            }
+        };
+        if event_request_id != request_id {
+            return Err(Error::AssignmentMismatch);
+        }
         // Stage one predecessor while retaining global admission and liability
         // totals. Unrelated reservations remain fully charged without cloning
         // the retained history on every transition.

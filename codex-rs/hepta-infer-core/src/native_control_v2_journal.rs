@@ -220,7 +220,13 @@ impl NativeJournal {
                 protected_output,
                 ..
             } => {
-                if record.dispatch_rejection.is_some() {
+                // Historical trusted-host dispatches have no execution binding.
+                // An uncertain refusal keeps its evidence while exact original
+                // observation checks reconcile the actual terminal. A proven
+                // pre-admission refusal and every bound rejection stay closed.
+                if record.dispatch_rejection.as_ref().is_some_and(|rejection| {
+                    rejection.retry_safe_before_admission || record.execution_binding.is_some()
+                }) {
                     return Err(Error::InvalidTransition);
                 }
                 // Empty execution facts, including terminals, do not invent a
@@ -261,7 +267,7 @@ impl NativeJournal {
                 }
                 if observation
                     .observed_output_tokens
-                    .is_some_and(|previous| observed_output_tokens < previous)
+                    .is_some_and(|previous| observed_output_tokens <= previous)
                 {
                     return Err(Error::Conflict);
                 }
@@ -431,8 +437,10 @@ impl NativeJournal {
             validate_checkpoint_record(owner)?;
             ndu_evidence::require_dispatch(owner)?;
             ndu_evidence::validate_body(&saved.evidence)?;
-            if saved.evidence.owner_record_digest != ndu_evidence::native_ndu_record_digest_v1(owner)?.to_string()
-                || saved.evidence.evidence_digest != ndu_evidence::evidence_digest(&saved.evidence).to_string()
+            if saved.evidence.owner_record_digest
+                != ndu_evidence::native_ndu_record_digest_v1(owner)?.to_string()
+                || saved.evidence.evidence_digest
+                    != ndu_evidence::evidence_digest(&saved.evidence).to_string()
             {
                 return Err(Error::CorruptJournal("native NDU checkpoint evidence"));
             }
