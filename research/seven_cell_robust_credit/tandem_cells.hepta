@@ -1,0 +1,70 @@
+hia-asm.v1 hepta.hia.program.v8 two_uses
+exports(tandem_margin,tandem_initial,tandem_final)
+fn tandem_margin(current:u64,negative:u64,neutral:u64,positive:u64) -> (u64) effects(trap) entry(entry)
+block entry(current:u64,negative:u64,neutral:u64,positive:u64)
+  max:u64 = const() {"value":140737488355328}
+  a:bool = compare.le(current,max)
+  b:bool = compare.le(negative,max)
+  c:bool = compare.le(neutral,max)
+  d:bool = compare.le(positive,max)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid compute(current,negative,neutral,positive) invalid()
+block compute(first:u64,left:u64,tie:u64,right:u64)
+  center:u64 = const() {"value":70368744177664}
+  n:bool = compare.gt(left,center)
+  p:bool = compare.lt(right,center)
+  gain:u64 = select(n,left,center)
+  loss:u64 = select(p,right,center)
+  base:u64 = int.add.checked(first,tie)
+  options:u64 = int.add.checked(gain,loss)
+  diff:u64 = int.add.checked(base,options)
+  ret(diff)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn tandem_initial(low:u64,high:u64) -> (u64) effects(trap) entry(entry)
+block entry(low:u64,high:u64)
+  limit:u64 = const() {"value":562949953421312}
+  a:bool = compare.le(low,limit)
+  b:bool = compare.le(high,limit)
+  valid:bool = bool.and(a,b)
+  branch valid compare_sum(low,high,limit) invalid()
+block compare_sum(x:u64,y:u64,mid:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  total:u64 = int.add.checked(x,y)
+  choose:bool = compare.gt(total,mid)
+  answer:u64 = select(choose,one,zero)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn tandem_final(parent:u64,negative:u64,positive:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,negative:u64,positive:u64)
+  max:u64 = const() {"value":140737488355328}
+  unit:u64 = const() {"value":1}
+  a:bool = compare.le(parent,unit)
+  b:bool = compare.le(negative,max)
+  c:bool = compare.le(positive,max)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid choose(parent,negative,positive) invalid()
+block choose(u:u64,l:u64,r:u64)
+  center:u64 = const() {"value":70368744177664}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  hold:bool = compare.eq(u,one)
+  under:bool = compare.lt(l,center)
+  over:bool = compare.gt(r,center)
+  keep:u64 = select(under,zero,one)
+  shift:u64 = select(over,one,zero)
+  answer:u64 = select(hold,keep,shift)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
