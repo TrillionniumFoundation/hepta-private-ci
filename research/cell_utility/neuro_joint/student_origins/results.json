@@ -1,0 +1,2989 @@
+{
+  "disjoint": true,
+  "results": {
+    "all": {
+      "overall": {
+        "contributions": {
+          "claude": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "increment": "0",
+            "shapley": "14401807475291/153780146219700"
+          },
+          "gpt": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "increment": "0",
+            "shapley": "14401807475291/153780146219700"
+          },
+          "o4": {
+            "ci": [
+              0.024214832068092933,
+              0.05055899515138647
+            ],
+            "delta": 0.0371690909734388,
+            "increment": "168037/4520880",
+            "shapley": "80470702880159/615120584878800"
+          }
+        },
+        "scores": {
+          "0": {
+            "exact_mean": "0",
+            "mean": 0.0,
+            "users": 23
+          },
+          "1": {
+            "exact_mean": "14401807475291/51260048739900",
+            "mean": 0.2809557897294948,
+            "users": 23
+          },
+          "2": {
+            "exact_mean": "14401807475291/51260048739900",
+            "mean": 0.2809557897294948,
+            "users": 23
+          },
+          "3": {
+            "exact_mean": "14401807475291/51260048739900",
+            "mean": 0.2809557897294948,
+            "users": 23
+          },
+          "4": {
+            "exact_mean": "65228387560829/205040194959600",
+            "mean": 0.3181248807029336,
+            "users": 23
+          },
+          "5": {
+            "exact_mean": "65228387560829/205040194959600",
+            "mean": 0.3181248807029336,
+            "users": 23
+          },
+          "6": {
+            "exact_mean": "65228387560829/205040194959600",
+            "mean": 0.3181248807029336,
+            "users": 23
+          },
+          "7": {
+            "exact_mean": "65228387560829/205040194959600",
+            "mean": 0.3181248807029336,
+            "users": 23
+          }
+        }
+      },
+      "panels": {
+        "claude": {
+          "contributions": {
+            "claude": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "6464017391/69176853900",
+              "wrong": 0
+            },
+            "gpt": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "6464017391/69176853900",
+              "wrong": 0
+            },
+            "o4": {
+              "ci": [
+                0.0,
+                0.005434782608695652
+              ],
+              "delta": 0.0018115942028985507,
+              "hits": 1,
+              "increment": "1/552",
+              "shapley": "13178675557/138353707800",
+              "wrong": 1
+            }
+          },
+          "exposure": {
+            "by_tool": {
+              "cancel_pending_order": {
+                "absent": 14,
+                "both": 10,
+                "tool": 22,
+                "user": 2
+              },
+              "find_user_id_by_email": {
+                "user": 24
+              },
+              "find_user_id_by_name_zip": {
+                "user": 360
+              },
+              "get_order_details": {
+                "absent": 12,
+                "tool": 334,
+                "user": 1
+              },
+              "modify_pending_order_address": {
+                "both": 65,
+                "empty": 4,
+                "tool": 92
+              },
+              "return_delivered_order_items": {
+                "both": 5,
+                "tool": 145
+              }
+            },
+            "calls": {
+              "all_reachable": 395,
+              "all_visible": 558,
+              "contains_absent": 26,
+              "contains_empty": 4,
+              "total": 588
+            },
+            "slots": {
+              "absent": 26,
+              "both": 80,
+              "candidate_exact": 879,
+              "empty": 4,
+              "future_only": 26,
+              "tool": 593,
+              "total": 1090,
+              "user": 387
+            }
+          },
+          "scores": {
+            "0": {
+              "abstained": 588,
+              "calls": 588,
+              "covered": 0,
+              "exact": 0,
+              "exact_mean": "0",
+              "given": 0,
+              "hits": 0,
+              "mean": 0.0,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 0
+            },
+            "1": {
+              "abstained": 446,
+              "calls": 588,
+              "covered": 142,
+              "exact": 139,
+              "exact_mean": "6464017391/23058951300",
+              "given": 526,
+              "hits": 478,
+              "mean": 0.28032573150887397,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 3
+            },
+            "2": {
+              "abstained": 446,
+              "calls": 588,
+              "covered": 142,
+              "exact": 139,
+              "exact_mean": "6464017391/23058951300",
+              "given": 486,
+              "hits": 457,
+              "mean": 0.28032573150887397,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 3
+            },
+            "3": {
+              "abstained": 446,
+              "calls": 588,
+              "covered": 142,
+              "exact": 139,
+              "exact_mean": "6464017391/23058951300",
+              "given": 486,
+              "hits": 453,
+              "mean": 0.28032573150887397,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 3
+            },
+            "4": {
+              "abstained": 444,
+              "calls": 588,
+              "covered": 144,
+              "exact": 140,
+              "exact_mean": "13011581707/46117902600",
+              "given": 563,
+              "hits": 484,
+              "mean": 0.2821373257117725,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 2,
+                  "exact": 1
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 4
+            },
+            "5": {
+              "abstained": 444,
+              "calls": 588,
+              "covered": 144,
+              "exact": 140,
+              "exact_mean": "13011581707/46117902600",
+              "given": 578,
+              "hits": 495,
+              "mean": 0.2821373257117725,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 2,
+                  "exact": 1
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 4
+            },
+            "6": {
+              "abstained": 444,
+              "calls": 588,
+              "covered": 144,
+              "exact": 140,
+              "exact_mean": "13011581707/46117902600",
+              "given": 532,
+              "hits": 471,
+              "mean": 0.2821373257117725,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 2,
+                  "exact": 1
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 4
+            },
+            "7": {
+              "abstained": 444,
+              "calls": 588,
+              "covered": 144,
+              "exact": 140,
+              "exact_mean": "13011581707/46117902600",
+              "given": 488,
+              "hits": 454,
+              "mean": 0.2821373257117725,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1090,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 120,
+                  "covered": 116,
+                  "exact": 115
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 2,
+                  "exact": 1
+                },
+                "modify_pending_order_address": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 4
+            }
+          }
+        },
+        "gpt": {
+          "contributions": {
+            "claude": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "206313337/2409402996",
+              "wrong": 0
+            },
+            "gpt": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "206313337/2409402996",
+              "wrong": 0
+            },
+            "o4": {
+              "ci": [
+                0.0,
+                0.014492753623188404
+              ],
+              "delta": 0.004830917874396135,
+              "hits": 4,
+              "increment": "1/207",
+              "shapley": "217952965/2409402996",
+              "wrong": 5
+            }
+          },
+          "exposure": {
+            "by_tool": {
+              "cancel_pending_order": {
+                "absent": 14,
+                "both": 14,
+                "tool": 13,
+                "user": 7
+              },
+              "find_user_id_by_email": {
+                "user": 24
+              },
+              "find_user_id_by_name_zip": {
+                "user": 348
+              },
+              "get_order_details": {
+                "absent": 1,
+                "both": 4,
+                "tool": 342
+              },
+              "modify_pending_order_address": {
+                "both": 68,
+                "empty": 4,
+                "tool": 61,
+                "user": 7
+              },
+              "return_delivered_order_items": {
+                "both": 9,
+                "tool": 141
+              }
+            },
+            "calls": {
+              "all_reachable": 401,
+              "all_visible": 562,
+              "contains_absent": 15,
+              "contains_empty": 4,
+              "total": 581
+            },
+            "slots": {
+              "absent": 15,
+              "both": 95,
+              "candidate_exact": 867,
+              "empty": 4,
+              "future_only": 15,
+              "tool": 557,
+              "total": 1057,
+              "user": 386
+            }
+          },
+          "scores": {
+            "0": {
+              "abstained": 581,
+              "calls": 581,
+              "covered": 0,
+              "exact": 0,
+              "exact_mean": "0",
+              "given": 0,
+              "hits": 0,
+              "mean": 0.0,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 0
+            },
+            "1": {
+              "abstained": 442,
+              "calls": 581,
+              "covered": 139,
+              "exact": 137,
+              "exact_mean": "206313337/803134332",
+              "given": 508,
+              "hits": 485,
+              "mean": 0.2568852168057983,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 2
+            },
+            "2": {
+              "abstained": 442,
+              "calls": 581,
+              "covered": 139,
+              "exact": 137,
+              "exact_mean": "206313337/803134332",
+              "given": 478,
+              "hits": 455,
+              "mean": 0.2568852168057983,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 2
+            },
+            "3": {
+              "abstained": 442,
+              "calls": 581,
+              "covered": 139,
+              "exact": 137,
+              "exact_mean": "206313337/803134332",
+              "given": 478,
+              "hits": 461,
+              "mean": 0.2568852168057983,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 2
+            },
+            "4": {
+              "abstained": 433,
+              "calls": 581,
+              "covered": 148,
+              "exact": 141,
+              "exact_mean": "210193213/803134332",
+              "given": 554,
+              "hits": 500,
+              "mean": 0.26171613468019445,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 9,
+                  "exact": 4
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 7
+            },
+            "5": {
+              "abstained": 433,
+              "calls": 581,
+              "covered": 148,
+              "exact": 141,
+              "exact_mean": "210193213/803134332",
+              "given": 567,
+              "hits": 519,
+              "mean": 0.26171613468019445,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 9,
+                  "exact": 4
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 7
+            },
+            "6": {
+              "abstained": 433,
+              "calls": 581,
+              "covered": 148,
+              "exact": 141,
+              "exact_mean": "210193213/803134332",
+              "given": 527,
+              "hits": 483,
+              "mean": 0.26171613468019445,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 9,
+                  "exact": 4
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 7
+            },
+            "7": {
+              "abstained": 433,
+              "calls": 581,
+              "covered": 148,
+              "exact": 141,
+              "exact_mean": "210193213/803134332",
+              "given": 487,
+              "hits": 465,
+              "mean": 0.26171613468019445,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 1057,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 24,
+                  "covered": 3,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 24,
+                  "covered": 24,
+                  "exact": 24
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 116,
+                  "covered": 112,
+                  "exact": 112
+                },
+                "get_order_details": {
+                  "calls": 347,
+                  "covered": 9,
+                  "exact": 4
+                },
+                "modify_pending_order_address": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 50,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 7
+            }
+          }
+        },
+        "o4": {
+          "contributions": {
+            "claude": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "115153/1130220",
+              "wrong": 0
+            },
+            "gpt": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "115153/1130220",
+              "wrong": 0
+            },
+            "o4": {
+              "ci": [
+                0.06869220151828849,
+                0.14412481087752826
+              ],
+              "delta": 0.10486476084302171,
+              "hits": 44,
+              "increment": "158027/1506960",
+              "shapley": "934693/4520880",
+              "wrong": 6
+            }
+          },
+          "exposure": {
+            "by_tool": {
+              "cancel_pending_order": {
+                "absent": 3,
+                "both": 10,
+                "tool": 12,
+                "user": 9
+              },
+              "find_user_id_by_email": {
+                "user": 23
+              },
+              "find_user_id_by_name_zip": {
+                "empty": 3,
+                "user": 354
+              },
+              "get_order_details": {
+                "absent": 11,
+                "both": 34,
+                "tool": 224,
+                "user": 11
+              },
+              "modify_pending_order_address": {
+                "both": 81,
+                "empty": 5,
+                "tool": 44,
+                "user": 3
+              },
+              "return_delivered_order_items": {
+                "both": 19,
+                "tool": 128
+              }
+            },
+            "calls": {
+              "all_reachable": 365,
+              "all_visible": 487,
+              "contains_absent": 14,
+              "contains_empty": 6,
+              "total": 507
+            },
+            "slots": {
+              "absent": 14,
+              "both": 144,
+              "candidate_exact": 809,
+              "empty": 8,
+              "future_only": 10,
+              "tool": 408,
+              "total": 974,
+              "user": 400
+            }
+          },
+          "scores": {
+            "0": {
+              "abstained": 507,
+              "calls": 507,
+              "covered": 0,
+              "exact": 0,
+              "exact_mean": "0",
+              "given": 0,
+              "hits": 0,
+              "mean": 0.0,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 0
+            },
+            "1": {
+              "abstained": 370,
+              "calls": 507,
+              "covered": 137,
+              "exact": 129,
+              "exact_mean": "115153/376740",
+              "given": 494,
+              "hits": 455,
+              "mean": 0.3056564208738122,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 8
+            },
+            "2": {
+              "abstained": 370,
+              "calls": 507,
+              "covered": 137,
+              "exact": 129,
+              "exact_mean": "115153/376740",
+              "given": 474,
+              "hits": 439,
+              "mean": 0.3056564208738122,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 8
+            },
+            "3": {
+              "abstained": 370,
+              "calls": 507,
+              "covered": 137,
+              "exact": 129,
+              "exact_mean": "115153/376740",
+              "given": 474,
+              "hits": 441,
+              "mean": 0.3056564208738122,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 8
+            },
+            "4": {
+              "abstained": 320,
+              "calls": 507,
+              "covered": 187,
+              "exact": 173,
+              "exact_mean": "29459/71760",
+              "given": 581,
+              "hits": 508,
+              "mean": 0.4105211817168339,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 50,
+                  "exact": 44
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 14
+            },
+            "5": {
+              "abstained": 320,
+              "calls": 507,
+              "covered": 187,
+              "exact": 173,
+              "exact_mean": "29459/71760",
+              "given": 593,
+              "hits": 522,
+              "mean": 0.4105211817168339,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 50,
+                  "exact": 44
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 14
+            },
+            "6": {
+              "abstained": 320,
+              "calls": 507,
+              "covered": 187,
+              "exact": 173,
+              "exact_mean": "29459/71760",
+              "given": 557,
+              "hits": 496,
+              "mean": 0.4105211817168339,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 50,
+                  "exact": 44
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 14
+            },
+            "7": {
+              "abstained": 320,
+              "calls": 507,
+              "covered": 187,
+              "exact": 173,
+              "exact_mean": "29459/71760",
+              "given": 524,
+              "hits": 485,
+              "mean": 0.4105211817168339,
+              "missing_tasks": 0,
+              "missing_users": 0,
+              "slots": 974,
+              "tasks": 33,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 17,
+                  "covered": 6,
+                  "exact": 1
+                },
+                "find_user_id_by_email": {
+                  "calls": 23,
+                  "covered": 23,
+                  "exact": 23
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 119,
+                  "covered": 108,
+                  "exact": 105
+                },
+                "get_order_details": {
+                  "calls": 280,
+                  "covered": 50,
+                  "exact": 44
+                },
+                "modify_pending_order_address": {
+                  "calls": 19,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 49,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 23,
+              "wrong": 14
+            }
+          }
+        }
+      }
+    },
+    "successful": {
+      "overall": {
+        "contributions": {
+          "claude": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "increment": "0",
+            "shapley": "553077971/6340534200"
+          },
+          "gpt": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "increment": "0",
+            "shapley": "553077971/6340534200"
+          },
+          "o4": {
+            "ci": [
+              0.01607533820849038,
+              0.07298977743271222
+            ],
+            "delta": 0.04099489479924263,
+            "increment": "185333/4520880",
+            "shapley": "1626015007/12681068400"
+          }
+        },
+        "scores": {
+          "0": {
+            "exact_mean": "0",
+            "mean": 0.0,
+            "users": 23
+          },
+          "1": {
+            "exact_mean": "553077971/2113511400",
+            "mean": 0.26168676970467253,
+            "users": 23
+          },
+          "2": {
+            "exact_mean": "553077971/2113511400",
+            "mean": 0.26168676970467253,
+            "users": 23
+          },
+          "3": {
+            "exact_mean": "553077971/2113511400",
+            "mean": 0.26168676970467253,
+            "users": 23
+          },
+          "4": {
+            "exact_mean": "182777471/603860400",
+            "mean": 0.30268166450391515,
+            "users": 23
+          },
+          "5": {
+            "exact_mean": "182777471/603860400",
+            "mean": 0.30268166450391515,
+            "users": 23
+          },
+          "6": {
+            "exact_mean": "182777471/603860400",
+            "mean": 0.30268166450391515,
+            "users": 23
+          },
+          "7": {
+            "exact_mean": "182777471/603860400",
+            "mean": 0.30268166450391515,
+            "users": 23
+          }
+        }
+      },
+      "panels": {
+        "claude": {
+          "contributions": {
+            "claude": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "4761199/47124000",
+              "wrong": 0
+            },
+            "gpt": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "4761199/47124000",
+              "wrong": 0
+            },
+            "o4": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "4761199/47124000",
+              "wrong": 0
+            }
+          },
+          "exposure": {
+            "by_tool": {
+              "cancel_pending_order": {
+                "absent": 6,
+                "both": 3,
+                "tool": 10,
+                "user": 1
+              },
+              "find_user_id_by_email": {
+                "user": 22
+              },
+              "find_user_id_by_name_zip": {
+                "user": 231
+              },
+              "get_order_details": {
+                "absent": 8,
+                "tool": 202
+              },
+              "modify_pending_order_address": {
+                "both": 46,
+                "empty": 3,
+                "tool": 70
+              },
+              "return_delivered_order_items": {
+                "both": 5,
+                "tool": 97
+              }
+            },
+            "calls": {
+              "all_reachable": 265,
+              "all_visible": 353,
+              "contains_absent": 14,
+              "contains_empty": 3,
+              "total": 370
+            },
+            "slots": {
+              "absent": 14,
+              "both": 54,
+              "candidate_exact": 590,
+              "empty": 3,
+              "future_only": 14,
+              "tool": 379,
+              "total": 704,
+              "user": 254
+            }
+          },
+          "scores": {
+            "0": {
+              "abstained": 370,
+              "calls": 370,
+              "covered": 0,
+              "exact": 0,
+              "exact_mean": "0",
+              "given": 0,
+              "hits": 0,
+              "mean": 0.0,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 0
+            },
+            "1": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 358,
+              "hits": 328,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "2": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 329,
+              "hits": 308,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "3": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 329,
+              "hits": 307,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "4": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 380,
+              "hits": 327,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "5": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 392,
+              "hits": 338,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "6": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 358,
+              "hits": 315,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "7": {
+              "abstained": 269,
+              "calls": 370,
+              "covered": 101,
+              "exact": 98,
+              "exact_mean": "4761199/15708000",
+              "given": 329,
+              "hits": 307,
+              "mean": 0.30310663356251594,
+              "missing_tasks": 4,
+              "missing_users": 3,
+              "slots": 704,
+              "tasks": 29,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 10,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 22,
+                  "covered": 22,
+                  "exact": 22
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 77,
+                  "covered": 77,
+                  "exact": 76
+                },
+                "get_order_details": {
+                  "calls": 210,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 17,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 34,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            }
+          }
+        },
+        "gpt": {
+          "contributions": {
+            "claude": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "1389103/15315300",
+              "wrong": 0
+            },
+            "gpt": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "1389103/15315300",
+              "wrong": 0
+            },
+            "o4": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "1389103/15315300",
+              "wrong": 1
+            }
+          },
+          "exposure": {
+            "by_tool": {
+              "cancel_pending_order": {
+                "absent": 8,
+                "both": 4,
+                "tool": 8,
+                "user": 4
+              },
+              "find_user_id_by_email": {
+                "user": 20
+              },
+              "find_user_id_by_name_zip": {
+                "user": 207
+              },
+              "get_order_details": {
+                "absent": 1,
+                "tool": 218
+              },
+              "modify_pending_order_address": {
+                "both": 52,
+                "empty": 4,
+                "tool": 40,
+                "user": 2
+              },
+              "return_delivered_order_items": {
+                "both": 6,
+                "tool": 102
+              }
+            },
+            "calls": {
+              "all_reachable": 260,
+              "all_visible": 357,
+              "contains_absent": 9,
+              "contains_empty": 4,
+              "total": 370
+            },
+            "slots": {
+              "absent": 9,
+              "both": 62,
+              "candidate_exact": 561,
+              "empty": 4,
+              "future_only": 9,
+              "tool": 368,
+              "total": 676,
+              "user": 233
+            }
+          },
+          "scores": {
+            "0": {
+              "abstained": 370,
+              "calls": 370,
+              "covered": 0,
+              "exact": 0,
+              "exact_mean": "0",
+              "given": 0,
+              "hits": 0,
+              "mean": 0.0,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 0
+            },
+            "1": {
+              "abstained": 279,
+              "calls": 370,
+              "covered": 91,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 323,
+              "hits": 305,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 2
+            },
+            "2": {
+              "abstained": 279,
+              "calls": 370,
+              "covered": 91,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 301,
+              "hits": 284,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 2
+            },
+            "3": {
+              "abstained": 279,
+              "calls": 370,
+              "covered": 91,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 301,
+              "hits": 288,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 2
+            },
+            "4": {
+              "abstained": 278,
+              "calls": 370,
+              "covered": 92,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 350,
+              "hits": 311,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 1,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "5": {
+              "abstained": 278,
+              "calls": 370,
+              "covered": 92,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 360,
+              "hits": 325,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 1,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "6": {
+              "abstained": 278,
+              "calls": 370,
+              "covered": 92,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 332,
+              "hits": 301,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 1,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            },
+            "7": {
+              "abstained": 278,
+              "calls": 370,
+              "covered": 92,
+              "exact": 89,
+              "exact_mean": "1389103/5105100",
+              "given": 302,
+              "hits": 288,
+              "mean": 0.27210103621868326,
+              "missing_tasks": 6,
+              "missing_users": 3,
+              "slots": 676,
+              "tasks": 27,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 12,
+                  "covered": 2,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 20,
+                  "covered": 20,
+                  "exact": 20
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 69,
+                  "covered": 69,
+                  "exact": 69
+                },
+                "get_order_details": {
+                  "calls": 219,
+                  "covered": 1,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 14,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 36,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 3
+            }
+          }
+        },
+        "o4": {
+          "contributions": {
+            "claude": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "262799/2784600",
+              "wrong": 0
+            },
+            "gpt": {
+              "ci": [
+                0.0,
+                0.0
+              ],
+              "delta": 0.0,
+              "hits": 0,
+              "increment": "0",
+              "shapley": "262799/2784600",
+              "wrong": 0
+            },
+            "o4": {
+              "ci": [
+                0.04806919642857144,
+                0.14787618284493287
+              ],
+              "delta": 0.09559905372405372,
+              "hits": 20,
+              "increment": "125273/1310400",
+              "shapley": "325541/1713600",
+              "wrong": 5
+            }
+          },
+          "exposure": {
+            "by_tool": {
+              "cancel_pending_order": {
+                "absent": 3,
+                "both": 7,
+                "tool": 12,
+                "user": 8
+              },
+              "find_user_id_by_email": {
+                "user": 21
+              },
+              "find_user_id_by_name_zip": {
+                "user": 234
+              },
+              "get_order_details": {
+                "absent": 6,
+                "both": 15,
+                "tool": 170,
+                "user": 5
+              },
+              "modify_pending_order_address": {
+                "both": 55,
+                "empty": 3,
+                "tool": 25,
+                "user": 1
+              },
+              "return_delivered_order_items": {
+                "both": 16,
+                "tool": 104
+              }
+            },
+            "calls": {
+              "all_reachable": 253,
+              "all_visible": 350,
+              "contains_absent": 9,
+              "contains_empty": 3,
+              "total": 362
+            },
+            "slots": {
+              "absent": 9,
+              "both": 93,
+              "candidate_exact": 562,
+              "empty": 3,
+              "future_only": 9,
+              "tool": 311,
+              "total": 685,
+              "user": 269
+            }
+          },
+          "scores": {
+            "0": {
+              "abstained": 362,
+              "calls": 362,
+              "covered": 0,
+              "exact": 0,
+              "exact_mean": "0",
+              "given": 0,
+              "hits": 0,
+              "mean": 0.0,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 0
+            },
+            "1": {
+              "abstained": 265,
+              "calls": 362,
+              "covered": 97,
+              "exact": 92,
+              "exact_mean": "262799/928200",
+              "given": 343,
+              "hits": 316,
+              "mean": 0.28312755871579404,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 5
+            },
+            "2": {
+              "abstained": 265,
+              "calls": 362,
+              "covered": 97,
+              "exact": 92,
+              "exact_mean": "262799/928200",
+              "given": 333,
+              "hits": 308,
+              "mean": 0.28312755871579404,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 5
+            },
+            "3": {
+              "abstained": 265,
+              "calls": 362,
+              "covered": 97,
+              "exact": 92,
+              "exact_mean": "262799/928200",
+              "given": 333,
+              "hits": 308,
+              "mean": 0.28312755871579404,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 5
+            },
+            "4": {
+              "abstained": 240,
+              "calls": 362,
+              "covered": 122,
+              "exact": 112,
+              "exact_mean": "8436817/22276800",
+              "given": 400,
+              "hits": 346,
+              "mean": 0.37872661243984773,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 25,
+                  "exact": 20
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 10
+            },
+            "5": {
+              "abstained": 240,
+              "calls": 362,
+              "covered": 122,
+              "exact": 112,
+              "exact_mean": "8436817/22276800",
+              "given": 408,
+              "hits": 354,
+              "mean": 0.37872661243984773,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 25,
+                  "exact": 20
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 10
+            },
+            "6": {
+              "abstained": 240,
+              "calls": 362,
+              "covered": 122,
+              "exact": 112,
+              "exact_mean": "8436817/22276800",
+              "given": 384,
+              "hits": 338,
+              "mean": 0.37872661243984773,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 25,
+                  "exact": 20
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 10
+            },
+            "7": {
+              "abstained": 240,
+              "calls": 362,
+              "covered": 122,
+              "exact": 112,
+              "exact_mean": "8436817/22276800",
+              "given": 358,
+              "hits": 328,
+              "mean": 0.37872661243984773,
+              "missing_tasks": 5,
+              "missing_users": 3,
+              "slots": 685,
+              "tasks": 28,
+              "tools": {
+                "cancel_pending_order": {
+                  "calls": 15,
+                  "covered": 4,
+                  "exact": 0
+                },
+                "find_user_id_by_email": {
+                  "calls": 21,
+                  "covered": 21,
+                  "exact": 21
+                },
+                "find_user_id_by_name_zip": {
+                  "calls": 78,
+                  "covered": 72,
+                  "exact": 71
+                },
+                "get_order_details": {
+                  "calls": 196,
+                  "covered": 25,
+                  "exact": 20
+                },
+                "modify_pending_order_address": {
+                  "calls": 12,
+                  "covered": 0,
+                  "exact": 0
+                },
+                "return_delivered_order_items": {
+                  "calls": 40,
+                  "covered": 0,
+                  "exact": 0
+                }
+              },
+              "users": 20,
+              "wrong": 10
+            }
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "../student_slot_credit/edit.py": "44845d3b8843ebef7e1c43a4c4f356428adb59a43e4fb416a6d6ec06710a683c",
+    "live.py": "112c92f6c9ec1e07c487c098d2658ec67c10ad8a113f0b758be7a599fb35a1c5",
+    "lock.json": "6d32ed02809e4bb16c4195abd6fd36b0662a3e0259645232e5f8a7517a1cadf4"
+  }
+}
