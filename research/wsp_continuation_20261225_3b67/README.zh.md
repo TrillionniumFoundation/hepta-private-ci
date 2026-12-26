@@ -74,3 +74,18 @@
 - [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
 
 上述五篇论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
+
+
+## 2026-12-25 19:16 America/New_York 更新：固定源容量与正式 Runtime 质量路由
+
+最新完整说明见 [研究报告第十六节](Hepta_WSP_Research_20261225_ZH.md)。原 secondary、原 mean/CVaR/calls 预算下，相对自身根 SUBMIT_0 的最优增益已由完整 192-η 覆盖和四个新精确对偶收紧为 **[0,0]**，并通过独立矩阵/对偶复核。该参照不是 E6，也不覆盖新的当前 episode 信息或其他世界。
+
+- [四阈值闭合与数学范围](secondary_capacity/four_eta_duals/RESULTS.zh.md)
+- [独立四对偶审核](secondary_capacity/root_four_eta_audit/RESULT.json)
+- [完整 all-η 及旧外界](secondary_capacity/all_eta_q64/RESULTS.zh.md)
+- [正式 Runtime quality 结果](formal_quality/PUBLIC_RESULT.json)：原72条完成前缀已独立审核，新144条成功，总216 owned分属两个session；stage拒绝、inverse接受，0新模型/训练，无生产收益声明。
+- [Pocket4实际启动阻塞诊断](pocket4_status/readonly_diagnosis/README.zh.md)
+- [broker reconciliation来源与恢复边界](pocket4_status/reconciliation_design/README.zh.md)
+- [旧177输入搜寻结论](old177_recovery/STATUS.zh.md)：真实归档已定位，但checkpoint不同，不能替代缺失的旧D/A精确输入。
+
+历史设计和旧上界保留原字节。当前状态优先采用本更新及各新结果，不把旧文档中的“尚未执行/尚未闭合”误读为本次最终数学状态。新LS159同条件实验和controller自动回滚集成仍在推进，未将准备源码算作实测收益。
