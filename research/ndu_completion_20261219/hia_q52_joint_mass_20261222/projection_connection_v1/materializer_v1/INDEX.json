@@ -221,3 +221,86 @@
       "phase_source_fsyncs": 67,
       "phase_authority_fsyncs": 4,
       "peak_owned_fds": 5
+    },
+    "normal_bound_conditions": "File reads/writes make full regular-file progress. Short reads/writes are still governed by hard requested-byte/call/deadline caps; no automatic enlargement. Path stats counted here are explicit stated() calls, not every implicit metadata or physical I/O operation.",
+    "parent_delta": {
+      "parent_blob": "a49453f785ca8738d37200779a500a957bbcbf29",
+      "old_source_files": 23,
+      "old_source_bytes": 222792,
+      "new_source_files": 31,
+      "new_source_bytes": 936872,
+      "old_write_cap": 524288,
+      "new_write_cap": 1048576,
+      "justification": "A writes exactly936872B source plus<=65536B receipt:1002408B<1048576B. B writes<=65536B AUTH plus<=65536B receipt. All other main per-phase caps retained."
+    },
+    "normal_read_formula": {
+      "stdin_conservative_requests": 1114113,
+      "source_first_last": 1873744,
+      "source_EOF_overhead_upper": 124,
+      "each_bounded_receipt_or_AUTH_read_upper": 65538,
+      "phase_A": "1114113+1873744+124+65538=3053519",
+      "phase_B": "1114113+1873744+124+3*65538+3*65538+65538=3446747"
+    },
+    "unmeasured": [
+      "Actual phase wall time/capacity",
+      "Physical I/O and interpreter implicit library reads",
+      "Filesystem durability under hardware failure"
+    ],
+    "actual": {
+      "source": null,
+      "authority": null
+    }
+  },
+  "template_assembly": {
+    "schema": "hepta.q52-connect.template-assembly.v1",
+    "scope": "Raw envelope construction/JSON parsing only; no materializer execution.",
+    "rows": [
+      {
+        "phase": "source",
+        "template_valid_JSON": true,
+        "dispatchable": false,
+        "bytes": 1008185,
+        "sha256": "776c6d148e138fe0a88b51a97670000cec0edbbf37cac4c4e6e22b589bde5ed6",
+        "AUTH_segment_bytes": 4,
+        "under_1MiB": true,
+        "why_not_dispatchable": "Root authority fields and/or accepted-source actuals remain false/null."
+      },
+      {
+        "phase": "authority",
+        "template_valid_JSON": true,
+        "dispatchable": false,
+        "bytes": 1009977,
+        "sha256": "0efd84e3efa0f0e80207803c960417daea76c8a5c433390f56a4efa38c7571b5",
+        "AUTH_segment_bytes": 1790,
+        "under_1MiB": true,
+        "why_not_dispatchable": "Root authority fields and/or accepted-source actuals remain false/null."
+      }
+    ],
+    "actual": null
+  },
+  "stable_operation_keys": {
+    "source": "ndu-q52-connection-source-materialize-282018167c22-v1",
+    "authority": "ndu-q52-connection-authority-materialize-282018167c22-v1"
+  },
+  "validation": {
+    "payloads_and_manifest_full_literal_readback": true,
+    "exact_diff_forward_reverse": true,
+    "scope": "Author source/diff/metadata review only. No Python compiler/parser/candidate execution here. Each future phase will compile8 frozen Python payloads before writes.",
+    "independent_peer": null
+  },
+  "actual": {
+    "source_publication": null,
+    "source_preparation": null,
+    "source_request": null,
+    "source_H": null,
+    "source_receipt": null,
+    "source_acceptance": null,
+    "qualification_AUTH": null,
+    "authority_preparation": null,
+    "authority_request": null,
+    "authority_H": null,
+    "authority_receipt": null,
+    "bridge_qualification": null
+  },
+  "ordinary_refs_written": 0
+}
