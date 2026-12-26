@@ -829,7 +829,9 @@ class ConfidenceOracleHistoryTests(unittest.TestCase):
         environment = {**os.environ, "GIT_CONFIG_COUNT": "2",
                        "GIT_CONFIG_KEY_0": "remote.origin.promisor", "GIT_CONFIG_VALUE_0": "true",
                        "GIT_CONFIG_KEY_1": "remote.origin.partialclonefilter",
-                       "GIT_CONFIG_VALUE_1": "blob:none"}
+                       "GIT_CONFIG_VALUE_1": "blob:none", "GIT_ALLOW_PROTOCOL": "file"}
+        # Only this file:// fixture may lazily fetch its declared historical blobs.
+        environment.pop("GIT_NO_LAZY_FETCH", None)
         namespace = {"rows": validate.git_oracles(source), "env": environment,
                      "subprocess": subprocess, "hashlib": hashlib, "Path": Path, "os": os,
                      "privacy_revisions": [self.revision], "privacy": privacy,
