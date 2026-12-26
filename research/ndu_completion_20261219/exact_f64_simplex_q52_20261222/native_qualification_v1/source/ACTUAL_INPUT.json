@@ -378,3 +378,363 @@
           "schema": "hepta.exact-f64-simplex-q52.input.v1",
           "words": [
             "3ff0000000000000",
+            "3ff0000000000000",
+            "3ff0000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": true,
+          "error": null,
+          "oracle_complete": true,
+          "counts": [
+            "1501199875790166",
+            "1501199875790165",
+            "1501199875790165",
+            "0"
+          ],
+          "rho": 3,
+          "extra": []
+        }
+      },
+      {
+        "id": "C15_positive_subnormal_breaks_tie",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000001",
+            "bff0000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": true,
+          "error": null,
+          "oracle_complete": true,
+          "counts": [
+            "1501199875790165",
+            "1501199875790165",
+            "1501199875790166",
+            "0"
+          ],
+          "rho": 3,
+          "extra": [
+            {
+              "path": [
+                "prefix",
+                "remainder_order"
+              ],
+              "equals": [
+                2,
+                0,
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C16_negative_subnormal_breaks_tie",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "8000000000000001",
+            "0000000000000000",
+            "0000000000000000",
+            "bff0000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": true,
+          "error": null,
+          "oracle_complete": true,
+          "counts": [
+            "1501199875790165",
+            "1501199875790166",
+            "1501199875790165",
+            "0"
+          ],
+          "rho": 3,
+          "extra": [
+            {
+              "path": [
+                "prefix",
+                "remainder_order"
+              ],
+              "equals": [
+                1,
+                2,
+                0,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C17_subnormal_normal_boundary",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "0000000000000001",
+            "8000000000000001",
+            "000fffffffffffff",
+            "0010000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": true,
+          "error": null,
+          "oracle_complete": true,
+          "counts": [
+            "1125899906842624",
+            "1125899906842624",
+            "1125899906842624",
+            "1125899906842624"
+          ],
+          "rho": 4,
+          "extra": []
+        }
+      },
+      {
+        "id": "C18_unequal_coordinate_equal_remainders",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "3fe0000000000000",
+            "3fd0000000000000",
+            "0000000000000000",
+            "bff0000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": true,
+          "error": null,
+          "oracle_complete": true,
+          "counts": [
+            "2627099782632790",
+            "1501199875790165",
+            "375299968947541",
+            "0"
+          ],
+          "rho": 3,
+          "extra": []
+        }
+      },
+      {
+        "id": "C19_exact_common_translation",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "4059400000000000",
+            "4059400000000000",
+            "4059400000000000",
+            "4059000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": true,
+          "error": null,
+          "oracle_complete": true,
+          "counts": [
+            "1501199875790166",
+            "1501199875790165",
+            "1501199875790165",
+            "0"
+          ],
+          "rho": 3,
+          "extra": []
+        }
+      },
+      {
+        "id": "C20_positive_over_bound",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "43f0000000000001",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": false,
+          "error": "score_bound",
+          "oracle_complete": false,
+          "counts": null,
+          "rho": null,
+          "extra": []
+        }
+      },
+      {
+        "id": "C21_negative_over_bound",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "c3f0000000000001",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": false,
+          "error": "score_bound",
+          "oracle_complete": false,
+          "counts": null,
+          "rho": null,
+          "extra": []
+        }
+      },
+      {
+        "id": "C22_infinity",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "7ff0000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": false,
+          "error": "nonfinite_score",
+          "oracle_complete": false,
+          "counts": null,
+          "rho": null,
+          "extra": []
+        }
+      },
+      {
+        "id": "C23_nan",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "7ff8000000000001",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": false,
+          "error": "nonfinite_score",
+          "oracle_complete": false,
+          "counts": null,
+          "rho": null,
+          "extra": []
+        }
+      },
+      {
+        "id": "C24_shape",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": false,
+          "error": "four_canonical_u64_words",
+          "oracle_complete": false,
+          "counts": null,
+          "rho": null,
+          "extra": []
+        }
+      },
+      {
+        "id": "C25_word_format",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "0",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 4096
+        },
+        "expected": {
+          "complete": false,
+          "error": "four_canonical_u64_words",
+          "oracle_complete": false,
+          "counts": null,
+          "rho": null,
+          "extra": []
+        }
+      },
+      {
+        "id": "C26_budget_prefix",
+        "input": {
+          "schema": "hepta.exact-f64-simplex-q52.input.v1",
+          "words": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "step_limit": 0
+        },
+        "expected": {
+          "complete": false,
+          "error": "work_budget",
+          "oracle_complete": true,
+          "counts": null,
+          "rho": null,
+          "extra": [
+            {
+              "path": [
+                "phase"
+              ],
+              "equals": "decode"
+            },
+            {
+              "path": [
+                "prefix",
+                "decoded"
+              ],
+              "equals": []
+            },
+            {
+              "path": [
+                "work",
+                "decode_attempts"
+              ],
+              "equals": 1
+            },
+            {
+              "path": [
+                "work",
+                "decode_returns"
+              ],
+              "equals": 0
+            },
+            {
+              "path": [
+                "work",
+                "steps"
+              ],
+              "equals": 0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
