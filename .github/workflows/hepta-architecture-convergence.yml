@@ -177,7 +177,7 @@ jobs:
       - name: Repository-control rejection regressions
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow scripts.test_hepta_merge_identity_records
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow scripts.test_hepta_merge_identity_records scripts.tests.test_hepta_architecture_pinned_dbus
       - name: P5 exact-head scale evidence fail-closed regressions
         shell: bash
         run: |
@@ -192,7 +192,7 @@ jobs:
       - name: Frozen-source CellSplit measurement matrix capture regressions
         run: python3 -m unittest discover -s .github/scripts -p 'test_hepta_cell_split_matrix_capture.py' -v
       - name: Prepare native prerequisites
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.native == 'true' || steps.scope.outputs.effects == 'true')
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -221,6 +221,21 @@ jobs:
             /bin/true
           printf 'AppArmor userns restriction remains %s; confined bwrap smoke passed\n' "$before" \
             | tee "$RUNNER_TEMP/hepta-command-records/bwrap-apparmor.log"
+      - name: Qualify pinned native D-Bus client for original browser semantics
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          client="$RUNNER_TEMP/architecture-pinned-dbus"
+          receipt="$RUNNER_TEMP/hepta-command-records/architecture-pinned-dbus-receipt.json"
+          trap 'if [[ -f "$client/receipt.json" ]]; then cp "$client/receipt.json" "$receipt"; fi' EXIT
+          python3 qualification/keyring-sync-provider/build_pinned_client.py --output "$client"
+          test "$(jq -er '.status' "$client/receipt.json")" = PASS
+          test -s "$client/lib/libdbus-1.a"
+          test -s "$client/lib/pkgconfig/dbus-1.pc"
+          test -x "$client/native-identity"
+          test "$(PKG_CONFIG_PATH="$client/lib/pkgconfig" pkg-config --modversion dbus-1)" = "1.16.2"
+          printf 'PKG_CONFIG_PATH=%s\n' "$client/lib/pkgconfig" >> "$GITHUB_ENV"
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
         if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
       - name: Expose DotSlash for existing integration tests
