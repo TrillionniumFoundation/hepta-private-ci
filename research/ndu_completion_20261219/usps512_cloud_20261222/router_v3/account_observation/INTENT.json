@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.root.original-cloud-account-observation.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--json"
+    ],
+    "cwd": "/home/qian-qi",
+    "timeout_seconds": 300,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-cloud-colab-account-evaluate-282018167c22-v3"
+  },
+  "prerequisites": {
+    "original_installed_entry_sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+    "interface_index": "6d03dc8969c58edaa13d5c3f0e63ada7f0c5fc10",
+    "original_evaluate_probe_account_identity_and_parser_semantic_read": true,
+    "selected_provider": "colab",
+    "selected_account": "qiqian",
+    "provider_allocation": false,
+    "local_Store_and_lock_bookkeeping_allowed": true,
+    "credential_file_read_by_agent": false
+  },
+  "actual": null
+}
