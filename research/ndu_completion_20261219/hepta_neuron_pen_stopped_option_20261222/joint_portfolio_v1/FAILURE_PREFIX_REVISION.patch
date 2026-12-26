@@ -1,0 +1,27 @@
+--- a/hcsn_pen_portfolio.rs
++++ b/hcsn_pen_portfolio.rs
+@@ -155,11 +155,12 @@
+     }
+ 
+     fn reject(&mut self, error: HcsnPenPortfolioErrorV1) -> HcsnPenPortfolioErrorV1 {
+-        self.last_error = Some(error); error
++        if self.mode != HcsnPenPortfolioModeV1::Failed { self.last_error = Some(error); }
++        error
+     }
+ 
+     fn fatal(&mut self, error: HcsnPenPortfolioErrorV1) -> HcsnPenPortfolioErrorV1 {
+-        self.mode = HcsnPenPortfolioModeV1::Failed; self.reject(error)
++        self.mode = HcsnPenPortfolioModeV1::Failed; self.last_error = Some(error); error
+     }
+ 
+     pub fn step(&mut self, action: HcsnPenPortfolioActionV1)
+--- a/hcsn_pen_portfolio_tests.rs
++++ b/hcsn_pen_portfolio_tests.rs
+@@ -208,6 +208,7 @@
+     assert_eq!(v.used.units,[2,2,1,0,0,0,0,0,0,0,0,1,0,0,0]);
+     assert_eq!(v.held.units,[0;15]); assert_eq!(v.output_words,[None,None]);
+     assert_eq!(failed.step(A::Emit(1)),Err(E::Closed)); assert_eq!(failed.view().used,v.used);
++    assert_eq!(failed.view().last_error,v.last_error);
+     println!("{}",serde_json::json!({"schema":"hepta.pen-portfolio.failure-prefix.v1",
+         "budget_used":p.view().used.units,"budget_output_spikes":p.view().output_spikes,
+         "budget_attempts_recorded":p.view().control.attempts,"budget_step_invocations":41,

@@ -1,0 +1,30 @@
+--- a/hcsn_pen_phase.rs
++++ b/hcsn_pen_phase.rs
+@@ -470,3 +470,6 @@
+ 
+ #[path = "hcsn_pen_point.rs"]
+ pub(crate) mod point;
++
++#[path = "hcsn_pen_portfolio.rs"]
++pub(crate) mod portfolio;
+--- a/lib.rs
++++ b/lib.rs
+@@ -145,6 +145,18 @@
+ pub use hcsn_pen_phase::point::HcsnPenPointStageV1;
+ pub use hcsn_pen_phase::point::HcsnPenPointViewV1;
+ pub use hcsn_pen_phase::point::HcsnPenPointWorkV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioActionV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioModeV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioErrorV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioStartFailureV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioControlWorkV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioViewV1;
++pub use hcsn_pen_phase::portfolio::HcsnPenPortfolioV1;
++pub use hcsn_pen_phase::portfolio::dp::HcsnPenPortfolioTableV1;
++pub use hcsn_pen_phase::portfolio::dp::HcsnPenPortfolioDpErrorV1;
++pub use hcsn_pen_phase::portfolio::dp::HcsnPenPortfolioDpWorkV1;
++pub use hcsn_pen_phase::portfolio::dp::HcsnPenPortfolioDpRowV1;
++pub use hcsn_pen_phase::portfolio::dp::HcsnPenPortfolioDpV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseV1;
+ pub use hcsn_pen_phase::HcsnPenPredictionV1;
