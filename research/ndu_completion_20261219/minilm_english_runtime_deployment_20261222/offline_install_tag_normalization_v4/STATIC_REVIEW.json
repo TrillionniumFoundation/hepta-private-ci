@@ -132,3 +132,207 @@
       },
       "hunks": 1,
       "added": 214,
+      "removed": 170,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "parent": "producer/EXECUTION_PLAN.json",
+      "target": "producer/EXECUTION_PLAN.json",
+      "parent_pin": {
+        "bytes": 7469,
+        "sha256": "fd898c73e0ba3e4906d4b071e3b145ec926d81e255ebbf64ce346518c1dfc866"
+      },
+      "target_pin": {
+        "bytes": 7228,
+        "sha256": "6e0d52a4c7a33c6ee6b70ddcb811a55fc6b8041cb848699418435754cf78e9b4"
+      },
+      "hunks": 1,
+      "added": 179,
+      "removed": 186,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "parent": "producer/REQUESTS.template.json",
+      "target": "producer/REQUEST.template.json",
+      "parent_pin": {
+        "bytes": 2735,
+        "sha256": "40492a4d215ef5ab2b53d9bc90d2816006406024c31a9eed2f6649a2b56c6b38"
+      },
+      "target_pin": {
+        "bytes": 1639,
+        "sha256": "612cd032676954400eb7895dbbc9f34a79372461a5f1f8d5d842a54559b86809"
+      },
+      "hunks": 1,
+      "added": 45,
+      "removed": 68,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "new_source_targets": [
+    {
+      "name": "ACQUISITION_SOURCE_FREEZE.json",
+      "blob": "dd6e683a5f231b203245de3cc2a44d711e9abfdf",
+      "bytes": 2594,
+      "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
+    },
+    {
+      "name": "FAILED_INSTALL_BINDING.json",
+      "blob": "e1a1a7f02115e52ca865de373cd9281540e6eed5",
+      "bytes": 2713,
+      "sha256": "9d9ac17c45a9ec74b8714b6d03efe2e849035fd2e3e0f57a10f700833c3b279b"
+    }
+  ],
+  "new_source_patch": {
+    "name": "NEW_SOURCE.patch",
+    "blob": "497ffe530ae8b9007f671d17a1b12d0af0692eba",
+    "bytes": 5615,
+    "sha256": "b381f485c1cf4d97ca3bf17bdd12a314d243dc18f7152074effb26faae7afbc5"
+  },
+  "checks": [
+    {
+      "name": "native20_exact195929",
+      "passed": true
+    },
+    {
+      "name": "freeze19_complete_pins",
+      "passed": true
+    },
+    {
+      "name": "source_map_exact_source4",
+      "passed": true
+    },
+    {
+      "name": "AUTH_approved_false",
+      "passed": true
+    },
+    {
+      "name": "future_current_request_actual_null",
+      "passed": true
+    },
+    {
+      "name": "two_explicit_Root_review_slots",
+      "passed": true
+    },
+    {
+      "name": "same_install_limits",
+      "passed": true
+    },
+    {
+      "name": "original_Owner_exact",
+      "passed": true
+    },
+    {
+      "name": "runtime15_exact",
+      "passed": true
+    },
+    {
+      "name": "all14_unchanged_parent_payloads",
+      "passed": true
+    },
+    {
+      "name": "only_install_argument",
+      "passed": true
+    },
+    {
+      "name": "fixed_v4_paths",
+      "passed": true
+    },
+    {
+      "name": "old_acquisition_uses_old_source",
+      "passed": true
+    },
+    {
+      "name": "original_redirect_path",
+      "passed": true
+    },
+    {
+      "name": "failure_before_wheel_gate",
+      "passed": true
+    },
+    {
+      "name": "two_live_venv_absence_gates",
+      "passed": true
+    },
+    {
+      "name": "old_failure_H1_0_Owner",
+      "passed": true
+    },
+    {
+      "name": "old_missing_artifact_after_not_fabricated",
+      "passed": true
+    },
+    {
+      "name": "fresh27_full_after_failure",
+      "passed": true
+    },
+    {
+      "name": "exact_tag_set_equality20",
+      "passed": true
+    },
+    {
+      "name": "exact_tag_set_equality_bootstrap",
+      "passed": true
+    },
+    {
+      "name": "verified_parser_before_import",
+      "passed": true
+    },
+    {
+      "name": "no_raw_string_tag_equality",
+      "passed": true
+    },
+    {
+      "name": "bounded_atomic_cartesian_expansion",
+      "passed": true
+    },
+    {
+      "name": "old_ACQUISITION_freeze_exact_copy",
+      "passed": true
+    },
+    {
+      "name": "old_file_sets_budget",
+      "passed": true
+    },
+    {
+      "name": "retained_failure_root_exact",
+      "passed": true
+    },
+    {
+      "name": "all27_original_artifact_pins",
+      "passed": true
+    },
+    {
+      "name": "four_actual_Owner_command_bodies_parent_exact",
+      "passed": true
+    },
+    {
+      "name": "original_close_summary_tail_exact",
+      "passed": true
+    }
+  ],
+  "finite_tag_analysis": {
+    "name": "TAG_NORMALIZATION_REVIEW.json",
+    "blob": "00398890f308daf463994032a1055b7c3b62f9e2",
+    "bytes": 21151,
+    "sha256": "de9fd90f32eda7ef92647c777945b91a8c145d6270191cee8c038915c1857ca8"
+  },
+  "scope": {
+    "old_failure_result_full_bytes_and_SHA": true,
+    "old_H_read_and_status_full": true,
+    "old_wheel_raw_headers20": true,
+    "candidate_Python": false,
+    "new_runtime_tags": false,
+    "venv_absence_observed": false,
+    "old_auth_exact_live_read_pending": true
+  },
+  "negative_boundaries": [
+    "Old archive integrity completion is not runtime ABI admission.",
+    "Saved artifacts_after=null is not filled retrospectively.",
+    "V4 added failure tail cannot prove global writer absence.",
+    "Late summary/MF/H closure remains necessary.",
+    "Existing v3 observer/source writer not claimed compatible."
+  ]
+}
