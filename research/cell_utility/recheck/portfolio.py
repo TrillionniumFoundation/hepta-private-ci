@@ -48,5 +48,5 @@ path = "reference.rs"
 
 
 if __name__=="__main__":
-    lock = Path(sys.argv[2]) if len(sys.argv)==3 else HERE.parent/"native"/"Cargo.lock"
+    lock = Path(sys.argv[2]) if len(sys.argv)==3 else HERE/"native196.lock"
     print(json.dumps(run(Path(sys.argv[1]),lock.read_bytes()),indent=2,sort_keys=True))

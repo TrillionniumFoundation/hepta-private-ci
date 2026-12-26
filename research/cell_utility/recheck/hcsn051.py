@@ -51,5 +51,5 @@ def build(repo,lock):
 
 
 if __name__=="__main__":
-    lock = Path(sys.argv[2]) if len(sys.argv)==3 else HERE.parent/"native"/"Cargo.lock"
+    lock = Path(sys.argv[2]) if len(sys.argv)==3 else HERE/"native196.lock"
     print(json.dumps(build(Path(sys.argv[1]),lock.read_bytes()),sort_keys=True,indent=2))
