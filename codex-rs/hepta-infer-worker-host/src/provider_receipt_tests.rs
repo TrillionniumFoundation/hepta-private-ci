@@ -139,9 +139,9 @@ fn verified_receipt_preserves_owner_authority_and_zero_usage() {
 
 #[test]
 fn forged_or_cross_request_receipt_fails_closed() {
-    let (verifier, mut signed) = signed();
-    signed.claims.request_id = "request.other".to_string();
-    assert!(verifier.verify_at(&signed, 200).is_err());
+    let (verifier, mut tampered) = signed();
+    tampered.claims.request_id = "request.other".to_string();
+    assert!(verifier.verify_at(&tampered, 200).is_err());
 
     let (verifier, signed) = signed();
     let verified = verifier.verify_at(&signed, 200).unwrap();

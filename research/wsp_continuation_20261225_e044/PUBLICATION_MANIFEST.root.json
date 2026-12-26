@@ -1,11 +1,13 @@
 {
-  "schema": "hepta-wsp-e044-publication-v3-results",
+  "schema": "hepta-wsp-e044-publication-v4-preregistration",
   "contains_private_checkpoint_bytes": false,
   "v3_completed": true,
   "v3_preregistration_commit": "61ff275323f68a5f520acc704f79b832ab46025c",
   "v3_scientific_origin": "local_explicit_fallback",
   "v3_selected_candidates_restored": true,
   "v3_production_adoption": false,
+  "v4_protocol_sha256": "778dc8081a20c12d83cf0696da5e224e07b1a96f09a89a443bf3528452506cb7",
+  "v4_science_executed": false,
   "files": [
     {
       "path": "HEAD147_V3_RESULTS.zh.md",
@@ -29,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17492,
-      "sha256": "6722f19140a73f21f0a57eeed7dc71acbda90f444b8ac92cfb9108f7bf5366f0"
+      "bytes": 19831,
+      "sha256": "f914862ae37e8fed9e3c6d4bb7bcfe62b74852460614d4b6e5616172974dc586"
     },
     {
       "path": "SEMANTIC_CONTINUATION_GATE_DERIVATION.zh.md",
@@ -93,9 +95,144 @@
       "sha256": "db0a75e69e14b82bfb88c66a3531764b70a2316b65215272c20a1f4996f05318"
     },
     {
+      "path": "bias3_v4/BIAS3_V4_DESIGN.zh.md",
+      "bytes": 5902,
+      "sha256": "5624d194126c43ee7204006fc7e343b9365e89ac87b13e2549794209d6c8451f"
+    },
+    {
+      "path": "bias3_v4/BIAS3_V4_FUNCTIONAL_QUALIFICATION.json",
+      "bytes": 19093,
+      "sha256": "93915c936e28cc526cfe84a5746580993440340eac75f048084b9d684e37a369"
+    },
+    {
+      "path": "bias3_v4/BIAS3_V4_FUNCTIONAL_QUALIFICATION_initial.json",
+      "bytes": 17418,
+      "sha256": "e420632525b480fd687ebbfe079043cdd7b329a1f81fa73650797b86f1b05e9d"
+    },
+    {
+      "path": "bias3_v4/PROTOCOL.json",
+      "bytes": 7674,
+      "sha256": "778dc8081a20c12d83cf0696da5e224e07b1a96f09a89a443bf3528452506cb7"
+    },
+    {
+      "path": "bias3_v4/RESOURCE_DECISION.json",
+      "bytes": 1149,
+      "sha256": "a1c483d06fa29fb05d61364e71ad8afba6a793e29b88257c21c64433cfd3daf8"
+    },
+    {
+      "path": "bias3_v4/ROOT_STATIC_REVIEW.json",
+      "bytes": 3265,
+      "sha256": "2e3c4e8105fcd89fbdb3871528a5d89bcec251d990fa5dc615f60262fec0c62d"
+    },
+    {
+      "path": "bias3_v4/bias_program.py",
+      "bytes": 2242,
+      "sha256": "d4126e0228d2af901d2e4b2f6d2ca1e679c1327ef397d14b74ef802fac4d380d"
+    },
+    {
+      "path": "bias3_v4/checkpoint_edit.py",
+      "bytes": 3786,
+      "sha256": "c619d468b039f6e2717a570d661828729a8a18e0c2f2a9b4464693c9ef699a66"
+    },
+    {
+      "path": "bias3_v4/cloud_entry.py",
+      "bytes": 5177,
+      "sha256": "84ec39151c090c872397bcdf8a13b8e4510ab79bb71ac981282e879a1d4d7b9c"
+    },
+    {
+      "path": "bias3_v4/context.py",
+      "bytes": 2649,
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f"
+    },
+    {
+      "path": "bias3_v4/io_helpers.py",
+      "bytes": 552,
+      "sha256": "cf3a6b0a35018f6eed0dde1c34b72fc414d21c0ca356ac233e201228ddd7b15c"
+    },
+    {
+      "path": "bias3_v4/review/V4_STATIC_REVIEW.json",
+      "bytes": 4253,
+      "sha256": "d069ff7ed96c6f9ff522ab929a722b6732b403a51463ff5341cb09e78a131deb"
+    },
+    {
+      "path": "bias3_v4/review/V4_STATIC_REVIEW.zh.md",
+      "bytes": 6159,
+      "sha256": "75b393a4a4b6475ddd2e0929d1ade56b0cf307046b4f462a8ccb25774337939f"
+    },
+    {
+      "path": "bias3_v4/run.py",
+      "bytes": 17409,
+      "sha256": "17c10f62c304240c1856df827c4d2c3c0cf3a8c5b5eff617240985054023ad01"
+    },
+    {
+      "path": "bias3_v4/semantic_actor.py",
+      "bytes": 4259,
+      "sha256": "8a1fac224554f8da871a01858133d4250b59b9af978bfce358adf8867349e166"
+    },
+    {
+      "path": "bias3_v4/source/joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    {
+      "path": "bias3_v4/source/joint_law.py",
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+    },
+    {
+      "path": "bias3_v4/source/joint_task.py",
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    {
+      "path": "bias3_v4/source/legacy_task.py",
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    {
+      "path": "bias3_v4/source/planning.py",
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    {
+      "path": "bias3_v4/source/policy.py",
+      "bytes": 991,
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d"
+    },
+    {
+      "path": "bias3_v4/source/risk_graph.py",
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    },
+    {
+      "path": "bias3_v4/source/risk_summary.py",
+      "bytes": 1916,
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11"
+    },
+    {
+      "path": "bias3_v4/statistics.py",
+      "bytes": 4708,
+      "sha256": "34562a8a60cd701894016ac5445b7c7f05e1f9de3b7771ed0fac90b99421c45e"
+    },
+    {
+      "path": "bias3_v4/worlds.py",
+      "bytes": 8414,
+      "sha256": "12f219fd3ede5261756eb2fac4ab3b9601362e5000c7bd0ae2aa1425dfc9203d"
+    },
+    {
+      "path": "build_bias3_v4_next.py",
+      "bytes": 3843,
+      "sha256": "a72d868ec24b9810fbafc320d97ab565d35d087756e93bdcc0c04a97fc56c4a7"
+    },
+    {
       "path": "build_head147_v3_next.py",
       "bytes": 3831,
       "sha256": "63f4939147db405c5b52cc7ca3d69f1e3a5c701b1ad6fa127adf765d476f498e"
+    },
+    {
+      "path": "execute_bias3_v4_local_stage.py",
+      "bytes": 2413,
+      "sha256": "5a16c1f0235f189e785ae354cc19e955fb8938cdee98e48e4e86cf823111e983"
     },
     {
       "path": "execute_head147_v3_local_stage.py",
@@ -863,9 +1000,19 @@
       "sha256": "e54ed5d4ac967649afdd0acd0196efd907e1a4b0b7eade2252ea3a969e1066d9"
     },
     {
+      "path": "prepare_bias3_v4.py",
+      "bytes": 7257,
+      "sha256": "d1d44cdc848dbf2caca528ba6c0a1629822c230bc0d2664d90a9a3b8f84a53ff"
+    },
+    {
       "path": "prepare_head147_v3.py",
       "bytes": 6007,
       "sha256": "757166154ee2e055125d8c5df611b4fbea6834cbf7d889073858205189515ec3"
+    },
+    {
+      "path": "qualify_bias3_v4.py",
+      "bytes": 4436,
+      "sha256": "d53ae8859a2a684d60c825087c067d821cc66a54841859d766795b219d6b056a"
     },
     {
       "path": "qualify_head147_v3_backend.py",

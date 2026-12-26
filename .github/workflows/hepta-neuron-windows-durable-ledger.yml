@@ -1,0 +1,170 @@
+name: Hepta Neuron Windows Durable Ledger Conformance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-intelligence/**"
+      - "codex-rs/hepta-agentd/**"
+      - "codex-rs/hepta-memory/**"
+      - "codex-rs/hepta-learning-ledger/**"
+      - "codex-rs/utils/path-utils/**"
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/rust-toolchain.toml"
+      - ".github/actions/setup-ci/**"
+      - ".github/actions/setup-rusty-v8/**"
+      - ".github/workflows/hepta-neuron-windows-durable-ledger.yml"
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: 1.96.0
+  RUST_MIN_STACK: "8388608"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: never
+
+jobs:
+  windows-durable-learning:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Enable long paths before checkout
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Checkout the exact source head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Place durability fixtures on verified local NTFS
+        shell: python
+        run: |
+          import ctypes
+          import json
+          import os
+          from ctypes import wintypes
+          from pathlib import Path
+          from uuid import uuid4
+
+          kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+          get_volume_path = kernel32.GetVolumePathNameW
+          get_volume_path.argtypes = [wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD]
+          get_volume_path.restype = wintypes.BOOL
+          get_drive_type = kernel32.GetDriveTypeW
+          get_drive_type.argtypes = [wintypes.LPCWSTR]
+          get_drive_type.restype = wintypes.UINT
+          get_volume_info = kernel32.GetVolumeInformationW
+          get_volume_info.argtypes = [
+              wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD,
+              ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD),
+              ctypes.POINTER(wintypes.DWORD), wintypes.LPWSTR, wintypes.DWORD,
+          ]
+          get_volume_info.restype = wintypes.BOOL
+
+          def require_fixed_ntfs(path):
+              volume = ctypes.create_unicode_buffer(32768)
+              if not get_volume_path(str(path), volume, len(volume)):
+                  raise ctypes.WinError(ctypes.get_last_error())
+              filesystem = ctypes.create_unicode_buffer(256)
+              if not get_volume_info(volume.value, None, 0, None, None, None,
+                                     filesystem, len(filesystem)):
+                  raise ctypes.WinError(ctypes.get_last_error())
+              drive_type = get_drive_type(volume.value)
+              if drive_type != 3 or filesystem.value.casefold() != "ntfs":
+                  raise RuntimeError(
+                      f"durability fixtures require fixed local NTFS: "
+                      f"path={path}, volume={volume.value}, "
+                      f"filesystem={filesystem.value}, drive_type={drive_type}"
+                  )
+              return {"volume": volume.value, "filesystem": filesystem.value,
+                      "drive_type": drive_type}
+
+          temporary_roots = [
+              Path(os.environ["RUNNER_TEMP"]),
+              Path(os.environ["LOCALAPPDATA"]) / "Temp",
+          ]
+          failures = []
+          for temporary_root in temporary_roots:
+              try:
+                  resolved = temporary_root.resolve(strict=True)
+                  if not resolved.is_dir():
+                      raise RuntimeError("temporary root is not a directory")
+                  require_fixed_ntfs(resolved)
+                  fixture_temp = resolved / ("hepta-durable-ledger-" + uuid4().hex)
+                  fixture_temp.mkdir()
+                  fixture_temp = fixture_temp.resolve(strict=True)
+                  observation = require_fixed_ntfs(fixture_temp)
+                  break
+              except (OSError, RuntimeError) as error:
+                  failures.append(f"{temporary_root}: {error}")
+          else:
+              raise RuntimeError("no verified local NTFS temporary root: " + "; ".join(failures))
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8", newline="\n") as stream:
+              stream.write(f"TEMP={fixture_temp}\nTMP={fixture_temp}\n")
+          print(json.dumps({"fixture_temp": str(fixture_temp), **observation}))
+      - name: Install the current pinned native compiler
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+          targets: x86_64-pc-windows-msvc
+          components: rustfmt
+      - name: Install the repository test runner
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.111
+      - name: Configure the verified sandbox V8 artifact
+        uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-pc-windows-msvc
+      - name: Verify the exact checked-out source
+        shell: pwsh
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($head -ne $env:EXPECTED_HEAD) { throw "source head changed" }
+          git diff --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify source formatting
+        shell: pwsh
+        working-directory: codex-rs
+        run: |
+          cargo fmt --all -- --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Real generation pointer publication and invalid-root rejection
+        shell: pwsh
+        working-directory: codex-rs
+        run: |
+          just test --locked -p codex-hepta-memory --lib -E 'test(cognitive_store::directory_durability_tests::)' --no-tests fail --retries 0 --success-output final --failure-output immediate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Real signed Decision Ledger segmented WAL rotation and recovery
+        shell: pwsh
+        working-directory: codex-rs
+        run: |
+          just test --locked -p codex-hepta-intelligence --lib -E 'test(evaluated_shadow::tests::)' --no-tests fail --retries 0 --success-output final --failure-output immediate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Real Agentd retrieval-learning Ledger and witness persistence
+        shell: pwsh
+        working-directory: codex-rs
+        run: |
+          just test --locked -p codex-hepta-agentd --lib -E 'test(cognitive_retrieval_learning::tests::)' --no-tests fail --retries 0 --success-output final --failure-output immediate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Real terminal Cell owner decision and outcome WAL restart
+        shell: pwsh
+        working-directory: codex-rs
+        run: |
+          just test --locked -p codex-hepta-agentd --test terminal_cell_owner --no-tests fail --retries 0 --success-output final --failure-output immediate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify the worktree is unchanged
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
