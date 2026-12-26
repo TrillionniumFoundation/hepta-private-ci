@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.pen-point.root-dispatch-review.v1",
+  "approved": true,
+  "user_authorized": true,
+  "source_publication": "89f89746407a0caa4503f6962b7fefabad021782",
+  "index": "2d14f0eb0d8b0f72e1dbd74c8360604c0edac394",
+  "source_freeze": {
+    "blob_sha": "fe43f1558fd20b52f2bae685453c88633a4773db",
+    "bytes": 10449,
+    "sha256": "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7"
+  },
+  "approved_AUTH": {
+    "bytes": 2667,
+    "sha256": "473cad747472b5f488e35a95b5161836211ebc8d39684ba70ebd7e308ef40be5"
+  },
+  "AUTH_changes": [
+    "approved false -> true",
+    "source_publication null -> exact normal commit"
+  ],
+  "parent_actual": {
+    "result": {
+      "bytes": 78290,
+      "sha256": "90b9cd2c4ae29b346c03c270febb44a6abe2ce019094569a2aaca0bac97996d9"
+    },
+    "manifest": {
+      "bytes": 3797,
+      "sha256": "aa16081d5e7cbf8315de4cb84d0bc6d2a05e72a43b2a4a07235b54a9beaab391"
+    },
+    "H": {
+      "job_id": "1a2b0a9f127-d253-2c47b",
+      "request_digest": "1c5163bfacc74f0b15e3e84ca7fa867075a18bcb7831b28b8dc0586d5545e730",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "publication": "0f44a28f6d6950f3432618eebb99ee1b3cf1f86e"
+  },
+  "source_checks": {
+    "files": 180,
+    "bytes": 1954659,
+    "source_binding_digest": "9ed97d9210098db1a4caac946fea461737e7a578861edcc866ca725ebd2fcadd",
+    "unchanged": 176,
+    "changed": [
+      "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "added": [
+      "codex-rs/hepta-neuron/src/hcsn_pen_point.rs",
+      "codex-rs/hepta-neuron/tests/hcsn_pen_point.rs"
+    ],
+    "full_payloads_and_production_equal": true,
+    "original_external_inputs_equal": true,
+    "caps_unchanged": true,
+    "parent_actual_full_pins_equal": true,
+    "documentation_note": "source_binding_digest_definition retains the prior phrase 178-file; actual complete map has 180 verified entries"
+  },
+  "python_exact_delta": [
+    {
+      "file": "run_pen_point.py",
+      "hunks": 8,
+      "added": 106,
+      "removed": 19,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "pen_prepare.py",
+      "hunks": 1,
+      "added": 4,
+      "removed": 4,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "pen_checks.py",
+      "hunks": 7,
+      "added": 14,
+      "removed": 101,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/source_v1/run_pen_point.py",
+      "--source-freeze-sha256",
+      "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7",
+      "--authority-sha256",
+      "473cad747472b5f488e35a95b5161836211ebc8d39684ba70ebd7e308ef40be5"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-point-isolated-282018167c22-v1"
+  },
+  "scope": "One locked offline compile, one complete list and three fixed point-state tests using original v16 Owner; independent output/workspace/vendor/target",
+  "counts_are_planned_until_actual": true,
+  "actual_primitive_dump": null,
+  "physical_price": null,
+  "actual": null
+}
