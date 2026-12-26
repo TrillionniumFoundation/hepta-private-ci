@@ -108,3 +108,57 @@ def unit_word(word):
     need(S % d == 0, "binary64_dyadic_scale")
     return n * (S // d), struct.pack("<d", value)
 
+
+def target_record(words, label, binding, group, account):
+    need(type(words) in (tuple, list) and len(words) == 64
+         and type(label) is int and 0 <= label < 10, "fixed_target_label")
+    keys = ("law_sha256", "canonical_freeze_sha256", "input_archive_sha256",
+            "public_sha256", "target_sha256", "label_sha256", "index", "identity")
+    need(type(binding) is dict and set(binding) == set(keys), "reward_binding_keys")
+    for name in keys[:6]:
+        value = binding[name]
+        need(type(value) is str and len(value) == 64
+             and all(c in "0123456789abcdef" for c in value), "reward_binding_sha256")
+    need(type(binding["index"]) is int and type(binding["identity"]) is int
+         and 0 <= binding["index"] < 1078 and 0 <= binding["identity"] < (1 << 63)
+         and binding["index"] == group["index"] and binding["identity"] == group["identity"],
+         "reward_context_identity")
+    decoded = tuple(unit_word(word) for word in words)
+    target = tuple(row[0] for row in decoded)
+    raw = b"".join(row[1] for row in decoded)
+    need(hashlib.sha256(raw).hexdigest() == binding["target_sha256"]
+         and hashlib.sha256(struct.pack("<q", label)).hexdigest() == binding["label_sha256"],
+         "reward_target_label_words")
+    weights = tuple(S + 3 * value for value in target)
+    denominator = account.integer(S * S * sum(weights))
+    need(64 * S**3 <= denominator <= 256 * S**3, "positive_pixel_normalizer")
+    return target, weights, denominator
+
+
+def pixel_numerator(image_words, target, weights, denominator, account):
+    need(type(image_words) in (tuple, list) and len(image_words) == 64, "image_64_words")
+    total = 0
+    for word, clean, weight in zip(image_words, target, weights):
+        value, _ = unit_word(word)
+        difference = value - clean
+        total = account.integer(total + difference * difference * weight)
+    need(0 <= total <= denominator, "exact_pixel_unit_range")
+    return total
+
+
+def ratio_record(numerator, denominator):
+    need(type(numerator) is int and type(denominator) is int and denominator > 0
+         and max(numerator.bit_length(), denominator.bit_length()) <= 3584,
+         "reward_exact_ratio_bits")
+    return dict(numerator_hex=hex(numerator), denominator_hex=hex(denominator),
+                reduction_required=False)
+
+
+def interval_record(lo, hi):
+    need(type(lo) is int and type(hi) is int and lo <= hi, "reward_interval")
+    return dict(lo=str(lo), hi=str(hi), denominator_power=160)
+
+
+def ceil_div(n, d):
+    need(type(n) is int and type(d) is int and d > 0, "reward_division")
+    return -((-n) // d)
