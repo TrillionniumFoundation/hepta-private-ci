@@ -1,0 +1,52 @@
+--- a/isolate_cache.py
++++ b/isolate_cache.py
+@@ -110,7 +110,8 @@
+             nxt=opened(part,os.O_RDONLY|os.O_DIRECTORY,parent=fd)
+             closed(fd); fd=nxt
+         return fd
+-    except BaseException:
++    except BaseException as exc:
++        fail("directory:"+str(path),exc)
+         closed(fd); raise
+ def relparent(root,relative):
+     parts=relative.split("/")
+@@ -124,7 +125,8 @@
+                 closed(parent)
+             parent=nxt
+         return parent,parts[-1]
+-    except BaseException:
++    except BaseException as exc:
++        fail("relative_parent:"+relative,exc)
+         if parent!=root:
+             closed(parent)
+         raise
+@@ -166,6 +168,9 @@
+         need(identity==shown(before)==shown(lst(parent,Path(path).name)),"input_name_fd_stable")
+         need(expected is None or found==expected,"fixed_input_pin:"+str(path))
+         return found,raw,identity
++    except BaseException as exc:
++        fail("input_read:"+str(path),exc)
++        raise
+     finally:
+         if fd is not None:
+             closed(fd)
+@@ -395,6 +400,9 @@
+         parent,name=relparent(cache,g[role])
+         need(name==g[role+"_name"] and shown(fst(parent))[:5]==
+              shown(fst(g[role+"_parent"]))[:5],"canonical_parent_changed")
++    except BaseException as exc:
++        fail("canonical_parent:"+g[role],exc)
++        raise
+     finally:
+         if parent is not None:
+             closed(parent)
+@@ -652,6 +660,9 @@
+     fd=traced("create",name,lambda:opened(name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,parent=out))
+     try:
+         write_all(fd,raw); sync(fd)
++    except BaseException as exc:
++        fail("output_write:"+name,exc)
++        raise
+     finally:
+         closed(fd)
+     sync(out)

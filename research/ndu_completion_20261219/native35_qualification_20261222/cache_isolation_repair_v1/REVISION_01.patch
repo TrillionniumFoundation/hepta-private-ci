@@ -1122,3 +1122,71 @@
 +        "state":STATE,"source_before":INPUTS,"cleanup_errors":ERRORS,
 +        "work_before_outputs":dict(WORK),"syscall_trace_before_outputs":TRACE,
 +        "namespace_exclusion_verified_by_script":False,"unknown_names_addressed":False,
++        "old_payload_write_calls":0,"old_failure_rewritten":False,
++        "current_epoch_not_failure_time":True,"automatic_rollback":False,"automatic_retry":False,
++        "complete_2278_live_guard":None,"CLI7_authorized":False,
++        "new_retained_epoch_established_for_future_job":False}
++    code=0 if result["passed"] else 1
+     try:
+-        need(out is not None and journal is not None, "no_output_owner_before_admission")
+-        jp, _, _ = file_read(OUTPUT/"JOURNAL.jsonl", 1048576)
+-        result["journal"] = dict(pin=jp, complete_records_written=journal.written,
+-                                 complete_records_fsynced=journal.durable)
+-        rp = output_json(out, "RESULT.json", result, 1048576)
+-        output_json(out, "MANIFEST.json", {"schema":"ndu.worker-cache-isolation.files.v1",
+-                    "files":{"RESULT.json":rp,"JOURNAL.jsonl":jp}}, 65536)
++        need(out is not None and journal is not None,"no_report_namespace_before_admission")
++        jp,_,_=file_read(OUTPUT/"JOURNAL.jsonl",CAPS["journal_bytes"])
++        report_pins["JOURNAL.jsonl"]=jp
++        result["journal"]={"pin":jp,"complete_records_written":journal.written,
++                          "complete_records_fsynced":journal.durable}
++        report_pins["RESULT.json"]=output_json(out,"RESULT.json",result,CAPS["result_bytes"])
++        report_pins["MANIFEST.json"]=output_json(out,"MANIFEST.json",{
++            "schema":"hepta.native35.cache-isolation-repair.files.v1",
++            "files":dict(report_pins)},CAPS["manifest_bytes"])
+     except BaseException as exc:
+-        code = 1
+-        ERRORS.append({"phase":"final_outputs", "type":type(exc).__name__, "message":str(exc)})
++        code=1; fail("final_outputs",exc)
+     for fd in list(FDS):
+-        try:
+-            closed(fd)
+-        except BaseException as exc:
+-            code = 1
+-            ERRORS.append({"phase":"close", "type":type(exc).__name__, "message":str(exc)})
+-    if ERRORS:
+-        code = 1
+-    print(json.dumps({"schema":"ndu.worker-cache-isolation.terminal.v1", "exit_code":code,
+-          "phase":STATE["phase"],"first_error":STATE["first_error"],"errors":ERRORS,
+-          "work_after_outputs":WORK,"elapsed_seconds":time.monotonic()-START},
+-          sort_keys=True, allow_nan=False), flush=True)
++        closed(fd)
++    if ERRORS or FDS or STATE["first_error"] is not None:
++        code=1
++    terminal={"schema":"hepta.native35.cache-isolation-repair.terminal.v1",
++        "exit_code":code,"phase":STATE["phase"],"first_error":STATE["first_error"],
++        "errors":ERRORS,"state":STATE,"work_after_outputs":WORK,"syscall_trace":TRACE,
++        "report_pins":report_pins,"tracked_descriptors_remaining":len(FDS),
++        "complete_prefix":True,"elapsed_seconds":time.monotonic()-START,
++        "stdout_emission":"independently bounded below; counters above precede stdout"}
++    raw=encode(terminal)
++    if len(raw)>CAPS["terminal_bytes"]:
++        code=1
++        raw=encode({"schema":terminal["schema"],"exit_code":1,"complete_prefix":False,
++            "phase":STATE["phase"],"first_error":STATE["first_error"],"work_after_outputs":WORK,
++            "report_pins":report_pins,"terminal_error":"terminal_bytes_cap"})
++    calls,requested,offset=0,0,0
++    try:
++        need(len(raw)<=CAPS["terminal_bytes"],"bounded_terminal")
++        while offset<len(raw):
++            need(calls<CAPS["terminal_write_calls"] and
++                 len(raw)-offset<=CAPS["terminal_requested_bytes"]-requested,"stdout_budget")
++            calls+=1; requested+=len(raw)-offset
++            n=os.write(1,raw[offset:]); need(0<n<=len(raw)-offset,"stdout_short_zero")
++            offset+=n
++    except BaseException:
++        return 1
+     return code
+-if __name__ == "__main__":
++if __name__=="__main__":
+     raise SystemExit(main())

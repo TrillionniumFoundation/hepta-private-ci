@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.native35.cache-isolation-repair.core-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "state": "source_only; final corrected core; no candidate execution",
+  "proposed_prefix": "research/ndu_completion_20261219/native35_qualification_20261222/cache_isolation_repair_v1/",
+  "files": [
+    {
+      "name": "isolate_cache.py",
+      "blob": "1e8fde0df0737a003d9853037909b93d713be9d9",
+      "bytes": 41727,
+      "sha256": "4069b65a160b0f1dcdacf3af9304208aac503b18e956e545ad1efb8509ababf0",
+      "lines": 766
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "c4b393a2a04a5ebd0b9d926ed95e34d25055b1b3",
+      "bytes": 9681,
+      "sha256": "048cd46c59e66f11178a559b7bbff6ee4d39bd3ea30ecfc18ed59ec67e57df91",
+      "lines": 279
+    },
+    {
+      "name": "REVISION_01.patch",
+      "blob": "4c5ae4d4e286131d97d7465a46b1aab36a85a400",
+      "bytes": 67643,
+      "sha256": "406b390132cbb71af6f41f8e65e282f2ae4dda44ac904b0ef245827b5fb755fe",
+      "lines": 1192
+    },
+    {
+      "name": "ERROR_ORDER_FIX.patch",
+      "blob": "9f908975692d57a9b8e9788ead4a5a437c8ea647",
+      "bytes": 1729,
+      "sha256": "325ab4696ddede8a206339c8838eeedfd1b7d46740ec2da11ea39ccdca4cf3ff",
+      "lines": 52
+    }
+  ],
+  "fixed_inputs": [
+    {
+      "name": "REPAIR_SCOPE.json",
+      "blob": "5436ed38132711a7bd336a8626fd546d9b04e377",
+      "bytes": 5118,
+      "sha256": "d4de0574c74c1f72ca5d6b7d9ba8a9720242e800da1b805542289c9c81986ac5",
+      "lines": 178
+    },
+    {
+      "name": "ROOT_REVIEW.json",
+      "blob": "9ed888013cbeb0044e40db709c62345578429ae2",
+      "bytes": 1698,
+      "sha256": "e1f12052954db36bd8d7f3549d32625cb34d3d042484309df7a16ce773e8da1f",
+      "lines": 53
+    }
+  ],
+  "parent": {
+    "name": "isolate_cache.py",
+    "blob": "a277a941a766cb851db3efc025aaf03d9120388c",
+    "bytes": 26214,
+    "sha256": "cda62d8c45fc6d835643795794f11cbd90182003aed9efd660c8ac0e900267b1",
+    "lines": 499
+  },
+  "patch": {
+    "hunks": 2,
+    "added": 691,
+    "removed": 424,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "scope": {
+    "fixed_pairs": 4,
+    "fixed_names": 8,
+    "new_copy_bytes": 76248916,
+    "ordinary_names_written": 0,
+    "other_good_pairs_written": 0,
+    "fresh_link2": "skip with complete pin checks",
+    "fresh_link_gt2": "copy four bounded staged pairs before publishing any fixed cache target",
+    "cross_run_stamps": "diagnostic only",
+    "unknown_names_addressed": false,
+    "external_writer_exclusion": null,
+    "pair_atomic_transaction": false,
+    "automatic_retry": false,
+    "complete_cache_guard": null
+  },
+  "execution_metadata": "freeze/AUTH/request/material map and full budget follow; this core is not dispatch authority",
+  "actions": {
+    "candidate_execution": 0,
+    "host_operations": 0,
+    "H_calls": 0,
+    "Git_ref_changes": 0
+  },
+  "source_revision": 2,
+  "error_order_fix": {
+    "parent": {
+      "name": "isolate_cache.py",
+      "blob": "e19f4e67cd7e36a434c7d29508caa06ae79a052b",
+      "bytes": 41358,
+      "sha256": "ecd6ef70071cded89b4320df576bc3701093a477a2b6e0fb8acc0123a3685dd7",
+      "lines": 755
+    },
+    "patch": {
+      "hunks": 5,
+      "added": 13,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "normal_behavior_unchanged": true,
+    "source_byte_increase": 369,
+    "original_blob_retained": true
+  }
+}

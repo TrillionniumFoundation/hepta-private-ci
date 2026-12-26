@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.native35.cache-isolation-repair.request.v1",
+  "source_only": true,
+  "automatic_dispatch": false,
+  "actual_H": null,
+  "approved_authority_sha256": null,
+  "tool": "h.process_start",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1/isolate_cache.py",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/AUTH.json",
+      "<ROOT_APPROVED_AUTH_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/source_v1",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-native35-four-pair-isolation-282018167c22-v1"
+  },
+  "preconditions": [
+    "Root reads and approves exact frozen source/PLAN/scope/review and publishes it; AUTH.template.json is unapproved and not dispatchable.",
+    "Root preserves and references inventory d9d3a5d2916af97e8dfa84b175738b2fb8b5dde2 and CLI6 v6 failure 9b5004288985f81155f23b6a9c472babdf3a42fc; historical nlink is not a future precondition.",
+    "Known tasks using these cache names are closed/serialized by Root. Populate bounded actual known_H_statuses and scope statements. external_writer_exclusion stays null.",
+    "Create only fixed repair root/source_v1 and five exact source files, then separate approved AUTH. The repair run_v1 and temp_v1 must be absent; neither old cache nor old failure evidence is prepared or rewritten.",
+    "One actual request; preserve same original identity/digest and full stdout/stderr through terminal+EOF. Never submit a new idempotency key to replay a failed or unknown repair.",
+    "Admit success only from full RESULT/JOURNAL/MANIFEST plus terminal.exit_code0, no errors, closed H and output EOF. Complete current 2278 cache qualification remains CLI7's unchanged guard."
+  ],
+  "changed_environment": {
+    "new_owner": false,
+    "Cargo": false,
+    "models": false,
+    "subprocesses": false,
+    "runtime_dependency_installation": false,
+    "default_process_umask": "set locally to 0077 after admission",
+    "stdlib_complete_epoch_claimed": false
+  }
+}

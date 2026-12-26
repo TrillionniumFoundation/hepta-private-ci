@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Approved AUTH only; delivered template intentionally remains unapproved. Root may append actual closed known cache jobs. IDs must be distinct (Python enforces this). Unknown external-writer exclusion remains null. Source publication is the exact approved Git commit; no future repair H is prefilled.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "key",
+    "approved",
+    "source_freeze",
+    "source_publication",
+    "root_only_known_dispatcher",
+    "known_H_inventory_complete",
+    "known_H_statuses",
+    "shared_inode_effect_ack",
+    "observational_race_limits_ack",
+    "external_writer_exclusion"
+  ],
+  "properties": {
+    "schema": {
+      "const": "hepta.native35.cache-isolation-repair.authority.v1"
+    },
+    "key": {
+      "const": "ndu-native35-four-pair-isolation-282018167c22-v1"
+    },
+    "approved": {
+      "const": true
+    },
+    "source_freeze": {
+      "const": {
+        "bytes": 633,
+        "sha256": "dcf11d123bea9d02a8f72069c6f47cf920821db09c2ed586bf823e694f1a6fe9"
+      }
+    },
+    "source_publication": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "root_only_known_dispatcher": {
+      "const": true
+    },
+    "known_H_inventory_complete": {
+      "const": true
+    },
+    "known_H_statuses": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id",
+          "request_digest",
+          "exit_code",
+          "terminal_confirmed",
+          "complete",
+          "durable",
+          "stdout_eof",
+          "stderr_eof"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-z-]{1,96}$"
+          },
+          "request_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "terminal_confirmed": {
+            "const": true
+          },
+          "complete": {
+            "const": true
+          },
+          "durable": {
+            "const": true
+          },
+          "stdout_eof": {
+            "const": true
+          },
+          "stderr_eof": {
+            "const": true
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "job_id",
+              "request_digest",
+              "exit_code"
+            ],
+            "properties": {
+              "job_id": {
+                "const": "1a2b0262154-d253-2b439"
+              },
+              "request_digest": {
+                "const": "239421e7c4f5e601d22400855313b4941c1c51cc7576f055a764e5249cd4c226"
+              },
+              "exit_code": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": [
+              "job_id",
+              "request_digest",
+              "exit_code"
+            ],
+            "properties": {
+              "job_id": {
+                "const": "1a2b00cf71e-d253-2b20f"
+              },
+              "request_digest": {
+                "const": "80a00bd50fd8a10949b7e834e45b3a090e033bbbde227ceff37ddebc88fb1e58"
+              },
+              "exit_code": {
+                "const": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shared_inode_effect_ack": {
+      "const": true
+    },
+    "observational_race_limits_ack": {
+      "const": true
+    },
+    "external_writer_exclusion": {
+      "type": "null"
+    }
+  }
+}
