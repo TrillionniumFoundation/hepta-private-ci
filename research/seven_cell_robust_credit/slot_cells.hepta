@@ -1,0 +1,76 @@
+hia-asm.v1 hepta.hia.program.v8 confirmed_position
+exports(slot_decay,slot_share,slot_draw)
+fn slot_decay(weight:u64,extra:u64) -> (u64) effects(trap) entry(entry)
+block entry(weight:u64,extra:u64)
+  scale:u64 = const() {"value":1048576}
+  pairs:u64 = const() {"value":2}
+  x:bool = compare.le(weight,scale)
+  y:bool = compare.le(extra,pairs)
+  ok:bool = bool.and(x,y)
+  branch ok apply(weight,extra) invalid()
+block apply(p:u64,l:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  full:u64 = const() {"value":256}
+  half:u64 = const() {"value":240}
+  low:u64 = const() {"value":225}
+  first:bool = compare.eq(l,zero)
+  next:bool = compare.eq(l,one)
+  tail:u64 = select(next,half,low)
+  factor:u64 = select(first,full,tail)
+  answer:u64 = int.mul.checked(p,factor)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn slot_share(numerator:u64,mass:u64) -> (u64) effects(trap) entry(entry)
+block entry(numerator:u64,mass:u64)
+  cap:u64 = const() {"value":268435456}
+  zero:u64 = const() {"value":0}
+  enabled:bool = compare.gt(mass,zero)
+  x:bool = compare.le(numerator,mass)
+  y:bool = compare.le(mass,cap)
+  xy:bool = bool.and(x,y)
+  ok:bool = bool.and(enabled,xy)
+  branch ok split(numerator,mass,cap) invalid()
+block split(a:u64,b:u64,stride:u64)
+  old:u64 = const() {"value":1046528}
+  base:u64 = const() {"value":256}
+  product:u64 = int.mul.checked(a,old)
+  q:u64 = int.div.checked(product,b)
+  amount:u64 = int.mul.checked(q,b)
+  residual:u64 = int.sub.checked(product,amount)
+  retained:u64 = int.add.checked(q,base)
+  position:u64 = int.mul.checked(retained,stride)
+  answer:u64 = int.add.checked(position,residual)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn slot_draw(left:u64,width:u64,sample:u64) -> (u64) effects(trap) entry(entry)
+block entry(left:u64,width:u64,sample:u64)
+  cap:u64 = const() {"value":1048576}
+  x:bool = compare.le(left,cap)
+  y:bool = compare.le(width,cap)
+  z:bool = compare.lt(sample,cap)
+  xy:bool = bool.and(x,y)
+  ok:bool = bool.and(xy,z)
+  branch ok bound(left,width,sample,cap) invalid()
+block bound(a:u64,b:u64,k:u64,limit:u64)
+  edge:u64 = int.add.checked(a,b)
+  accept:bool = compare.le(edge,limit)
+  branch accept include(a,edge,k) invalid()
+block include(low:u64,high:u64,value:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  ge:bool = compare.ge(value,low)
+  lt:bool = compare.lt(value,high)
+  yes:bool = bool.and(ge,lt)
+  answer:u64 = select(yes,one,zero)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
