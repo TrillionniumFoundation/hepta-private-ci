@@ -1,0 +1,111 @@
+hia-asm.v1 hepta.hia.program.v9 flight_meter_v1
+fn replay(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  n:usize = buffer.len(frame)
+  m:usize = buffer.len(result)
+  bytes_in:usize = const() {"value":1072}
+  bytes_out:usize = const() {"value":4224}
+  fin:bool = compare.eq(n,bytes_in)
+  fout:bool = compare.eq(m,bytes_out)
+  valid:bool = bool.and(fin,fout)
+  branch valid params(frame,result) malformed()
+block params(a:readbuf,b:mutbuf)
+  begin:usize = const() {"value":0}
+  second:usize = const() {"value":8}
+  item:u64 = buffer.load.u64.le(a,begin)
+  phase:u64 = buffer.load.u64.le(a,second)
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  six:u64 = const() {"value":6}
+  rank0:bool = compare.eq(phase,zero)
+  rank4:bool = compare.eq(phase,four)
+  rankok:bool = bool.or(rank0,rank4)
+  narrow:bool = compare.eq(item,four)
+  broad:bool = compare.eq(item,six)
+  proper:bool = bool.or(narrow,broad)
+  settings:bool = bool.and(rankok,proper)
+  start:usize = const() {"value":16}
+  cash:u64 = const() {"value":336}
+  branch settings verify(a,b,item,phase,start,cash) invalid()
+block verify(vsrc:readbuf,vdst:mutbuf,unit:u64,spin:u64,off:usize,amount:u64)
+  actual:u64 = buffer.load.u64.le(vsrc,off)
+  seven:u64 = const() {"value":7}
+  eight:u64 = const() {"value":8}
+  rate:u64 = int.mul.wrap(unit,seven)
+  slots:u64 = int.div.checked(amount,rate)
+  small:bool = compare.lt(slots,eight)
+  count:u64 = select(small,slots,eight)
+  ok:bool = compare.le(actual,count)
+  branch ok settle(vsrc,vdst,unit,spin,off,amount,actual,count) invalid()
+block settle(osrc:readbuf,odst:mutbuf,width:u64,delta:u64,pos:usize,old:u64,changes:u64,allowed:u64)
+  nil:u64 = const() {"value":0}
+  factor:u64 = const() {"value":6}
+  leg:u64 = int.mul.wrap(changes,factor)
+  terms:u64 = int.add.wrap(leg,allowed)
+  cost:u64 = int.mul.wrap(terms,width)
+  empty:bool = compare.eq(changes,nil)
+  charge:u64 = select(empty,nil,cost)
+  left:u64 = int.sub.wrap(old,charge)
+  skip:usize = const() {"value":8}
+  end:usize = const() {"value":1072}
+  following:usize = int.add.wrap(pos,skip)
+  ended:bool = compare.eq(following,end)
+  origin:usize = const() {"value":16}
+  output:usize = const() {"value":0}
+  full:u64 = const() {"value":336}
+  branch ended apply(osrc,odst,width,delta,origin,output,full,nil) verify(osrc,odst,width,delta,following,left)
+block apply(src:readbuf,dst:mutbuf,c:u64,offset:u64,p:usize,q:usize,balance:u64,index:u64)
+  changed:u64 = buffer.load.u64.le(src,p)
+  none:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  mul:u64 = const() {"value":6}
+  links:u64 = const() {"value":7}
+  cells:u64 = const() {"value":8}
+  date:u64 = const() {"value":11}
+  byte:u64 = const() {"value":255}
+  risk:u64 = int.mul.wrap(c,links)
+  affordable:u64 = int.div.checked(balance,risk)
+  below:bool = compare.lt(affordable,cells)
+  size:u64 = select(below,affordable,cells)
+  held:u64 = int.mul.wrap(risk,size)
+  days:u64 = int.div.checked(index,date)
+  barrier:u64 = int.add.wrap(index,days)
+  relative:u64 = int.add.wrap(barrier,offset)
+  step:u64 = bit.and(relative,links)
+  raw:u64 = int.shl.checked(one,size)
+  base:u64 = int.sub.wrap(raw,one)
+  carry:u64 = int.sub.wrap(cells,step)
+  lo:u64 = int.shl.checked(base,step)
+  hi:u64 = int.shr.checked(base,carry)
+  both:u64 = bit.or(lo,hi)
+  mask:u64 = bit.and(both,byte)
+  edges:u64 = int.mul.wrap(mul,changed)
+  items:u64 = int.add.wrap(edges,size)
+  priced:u64 = int.mul.wrap(c,items)
+  idle:bool = compare.eq(changed,none)
+  spent:u64 = select(idle,none,priced)
+  remaining:u64 = int.sub.wrap(balance,spent)
+  stride:usize = const() {"value":8}
+  out1:usize = int.add.wrap(q,stride)
+  out2:usize = int.add.wrap(out1,stride)
+  out3:usize = int.add.wrap(out2,stride)
+  nextdst:usize = int.add.wrap(out3,stride)
+  nextsrc:usize = int.add.wrap(p,stride)
+  _ = buffer.store.u64.le(dst,q,mask)
+  _ = buffer.store.u64.le(dst,out1,held)
+  _ = buffer.store.u64.le(dst,out2,spent)
+  _ = buffer.store.u64.le(dst,out3,remaining)
+  limit:usize = const() {"value":1072}
+  done:bool = compare.eq(nextsrc,limit)
+  advancing:u64 = int.add.wrap(index,one)
+  branch done success() apply(src,dst,c,offset,nextsrc,nextdst,remaining,advancing)
+block success()
+  good:u32 = const() {"value":0}
+  ret(good)
+block invalid()
+  wrong:u32 = const() {"value":101}
+  ret(wrong)
+block malformed()
+  error:u32 = const() {"value":100}
+  ret(error)
+end
