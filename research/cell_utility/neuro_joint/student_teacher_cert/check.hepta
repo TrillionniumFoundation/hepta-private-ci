@@ -1,0 +1,237 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_research_q24_grid_certificate
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, scratch:mutbuf)
+  length:usize = buffer.len(input)
+  capacity:usize = buffer.len(output)
+  required:usize = const() {"value":29924}
+  room:usize = const() {"value":1}
+  exact:bool = compare.eq(length,required)
+  holds:bool = compare.ge(capacity,room)
+  fit:bool = bool.and(exact,holds)
+  branch fit read(input,output) invalid()
+block read(ri:readbuf,ro:mutbuf)
+  at:usize = const() {"value":0}
+  p:u64 = call(ri,at) {"function":"word"}
+  b12:u64 = const() {"value":12}
+  b16:u64 = const() {"value":16}
+  b20:u64 = const() {"value":20}
+  b24:u64 = const() {"value":24}
+  b28:u64 = const() {"value":28}
+  b30:u64 = const() {"value":30}
+  v12:bool = compare.eq(p,b12)
+  v16:bool = compare.eq(p,b16)
+  v20:bool = compare.eq(p,b20)
+  v24:bool = compare.eq(p,b24)
+  v28:bool = compare.eq(p,b28)
+  v30:bool = compare.eq(p,b30)
+  lower:bool = bool.or(v12,v16)
+  middle:bool = bool.or(v20,v24)
+  upper:bool = bool.or(v28,v30)
+  small:bool = bool.or(lower,middle)
+  listed:bool = bool.or(small,upper)
+  branch listed valid(ri,ro,p) wrong_field()
+block valid(vi:readbuf,vo:mutbuf,vp:u64)
+  one:u64 = const() {"value":1}
+  s:u64 = int.shl.checked(one,vp)
+  status:u32 = call(vi,s) {"function":"certify"}
+  zero:u32 = const() {"value":0}
+  success:bool = compare.eq(status,zero)
+  branch success accept(vo,zero) finish(status)
+block accept(ao:mutbuf,ok:u32)
+  dest:usize = const() {"value":0}
+  active:u8 = const() {"value":1}
+  _ = buffer.store(ao,dest,active)
+  ret(ok)
+block finish(code:u32)
+  ret(code)
+block invalid()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+block wrong_field()
+  outside:u32 = const() {"value":101}
+  ret(outside)
+end
+
+fn certify(input:readbuf, scale:u64) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf, scale:u64)
+  zero:usize = const() {"value":0}
+  jump bounds(input,scale,zero,scale)
+block bounds(bi:readbuf,bs:u64,bj:usize,bg:u64)
+  first:usize = const() {"value":1}
+  fp:usize = const() {"value":86}
+  qa:usize = int.add.wrap(bj,first)
+  fa:usize = int.add.wrap(bj,fp)
+  q:u64 = call(bi,qa) {"function":"word"}
+  f:u64 = call(bi,fa) {"function":"word"}
+  limit:u64 = const() {"value":268435456}
+  valid:bool = compare.le(q,limit)
+  branch valid fraction(bi,bs,bj,bg,f) bad()
+block fraction(fi:readbuf,fs:u64,fj:usize,fg:u64,fv:u64)
+  empty:u64 = const() {"value":0}
+  above:bool = compare.gt(fv,empty)
+  below:bool = compare.lt(fv,fs)
+  interior:bool = bool.and(above,below)
+  branch interior update(fi,fs,fj,fg,fv) endpoint()
+block update(ui:readbuf,us:u64,uj:usize,ug:u64,uf:u64)
+  gap_right:u64 = int.sub.wrap(us,uf)
+  radius:u64 = call(uf,gap_right) {"function":"minimum"}
+  gap:u64 = int.add.wrap(radius,radius)
+  least:u64 = call(ug,gap) {"function":"minimum"}
+  count:usize = const() {"value":85}
+  incr:usize = const() {"value":1}
+  next:usize = int.add.wrap(uj,incr)
+  complete:bool = compare.eq(next,count)
+  threshold:u64 = int.add.wrap(least,least)
+  budget:u64 = int.mul.wrap(threshold,threshold)
+  start:usize = const() {"value":0}
+  null:u64 = const() {"value":0}
+  branch complete row(ui,us,start,threshold,budget,null) bounds(ui,us,next,least)
+block row(ri:readbuf,rs:u64,rj:usize,rt:u64,rb:u64,rn:u64)
+  residual:u64 = call(ri,rj,rs) {"function":"residual"}
+  flag:u64 = const() {"value":1152921504606846976}
+  mistake:bool = compare.eq(residual,flag)
+  branch mistake bad() checked(ri,rs,rj,rt,rb,rn,residual)
+block checked(ci:readbuf,cs:u64,cj:usize,ct:u64,cb:u64,cn:u64,cr:u64)
+  sentinel:u64 = const() {"value":2305843009213693952}
+  large:bool = compare.eq(cr,sentinel)
+  branch large coarse() guard(ci,cs,cj,ct,cb,cn,cr)
+block guard(gi:readbuf,gs:u64,gj:usize,gt:u64,gb:u64,gn:u64,gr:u64)
+  can_square:bool = compare.lt(gr,gt)
+  branch can_square add(gi,gs,gj,gt,gb,gn,gr) fail()
+block add(ai:readbuf,asv:u64,aj:usize,at:u64,ab:u64,an:u64,ar:u64)
+  term:u64 = int.mul.wrap(ar,ar)
+  total:u64 = int.add.wrap(an,term)
+  tight:bool = compare.lt(total,ab)
+  branch tight advance(ai,asv,aj,at,ab,total) fail()
+block advance(ni:readbuf,ns:u64,nj:usize,nt:u64,nb:u64,nn:u64)
+  step:usize = const() {"value":1}
+  width:usize = const() {"value":85}
+  later:usize = int.add.wrap(nj,step)
+  done:bool = compare.eq(later,width)
+  branch done accept() row(ni,ns,later,nt,nb,nn)
+block accept()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block bad()
+  out:u32 = const() {"value":101}
+  ret(out)
+block endpoint()
+  half:u32 = const() {"value":102}
+  ret(half)
+block coarse()
+  overflow:u32 = const() {"value":103}
+  ret(overflow)
+block fail()
+  reject:u32 = const() {"value":104}
+  ret(reject)
+end
+
+fn residual(input:readbuf, row:usize, scale:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf, row:usize, scale:u64)
+  begin:usize = const() {"value":171}
+  rhs_at:usize = int.add.wrap(begin,row)
+  rhs:u64 = call(input,rhs_at) {"function":"word"}
+  cap:u64 = const() {"value":1048576}
+  fits:bool = compare.lt(rhs,cap)
+  base:usize = const() {"value":256}
+  n:usize = const() {"value":85}
+  offset:usize = int.mul.wrap(row,n)
+  start:usize = int.add.wrap(base,offset)
+  zero:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  branch fits dot(input,scale,rhs,start,zero,empty,empty,empty) bad()
+block dot(di:readbuf,ds:u64,db:u64,dp:usize,dj:usize,dh:u64,dq:u64,df:u64)
+  h:u64 = call(di,dp) {"function":"word"}
+  top:u64 = const() {"value":1048576}
+  bounded:bool = compare.lt(h,top)
+  branch bounded accumulate(di,ds,db,dp,dj,dh,dq,df,h) bad()
+block accumulate(ai:readbuf,asv:u64,ab:u64,ap:usize,aj:usize,ah:u64,aq:u64,af:u64,elem:u64)
+  unit:usize = const() {"value":1}
+  tail:usize = const() {"value":86}
+  qi:usize = int.add.wrap(aj,unit)
+  fi:usize = int.add.wrap(aj,tail)
+  q:u64 = call(ai,qi) {"function":"word"}
+  f:u64 = call(ai,fi) {"function":"word"}
+  u:u64 = int.mul.wrap(elem,q)
+  v:u64 = int.mul.wrap(elem,f)
+  sum:u64 = int.add.wrap(ah,elem)
+  qsum:u64 = int.add.wrap(aq,u)
+  fsum:u64 = int.add.wrap(af,v)
+  width:usize = const() {"value":85}
+  next:usize = int.add.wrap(ap,unit)
+  complete:bool = compare.eq(qi,width)
+  branch complete check(asv,ab,sum,qsum,fsum) dot(ai,asv,ab,next,qi,sum,qsum,fsum)
+block check(cs:u64,cb:u64,ch:u64,cq:u64,cf:u64)
+  bias:u64 = const() {"value":134217728}
+  quant:u64 = const() {"value":16777216}
+  pad:u64 = int.mul.wrap(ch,bias)
+  target:u64 = int.mul.wrap(cb,quant)
+  base_rhs:u64 = int.add.wrap(pad,target)
+  delta:u64 = call(cq,base_rhs) {"function":"distance"}
+  bound:u64 = const() {"value":67108864}
+  safe:bool = compare.lt(delta,bound)
+  branch safe finish(cs,ch,cq,cf,base_rhs,bound) coarse()
+block finish(s:u64,k:u64,qx:u64,fx:u64,y:u64,t:u64)
+  unit64:u64 = const() {"value":1}
+  shifted:u64 = int.add.wrap(qx,t)
+  left:u64 = int.sub.wrap(shifted,y)
+  high:u64 = int.mul.wrap(left,s)
+  full:u64 = int.add.wrap(high,fx)
+  half:u64 = int.shr.checked(s,unit64)
+  base_f:u64 = int.mul.wrap(k,half)
+  base_q:u64 = int.mul.wrap(t,s)
+  reference:u64 = int.add.wrap(base_f,base_q)
+  result:u64 = call(full,reference) {"function":"distance"}
+  ret(result)
+block bad()
+  err:u64 = const() {"value":1152921504606846976}
+  ret(err)
+block coarse()
+  high_err:u64 = const() {"value":2305843009213693952}
+  ret(high_err)
+end
+
+fn distance(x:u64, y:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,y:u64)
+  ge:bool = compare.ge(x,y)
+  branch ge subtract(x,y) subtract(y,x)
+block subtract(high:u64,low:u64)
+  value:u64 = int.sub.wrap(high,low)
+  ret(value)
+end
+
+fn minimum(a:u64, b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  le:bool = compare.le(a,b)
+  branch le emit(a) emit(b)
+block emit(small:u64)
+  ret(small)
+end
+
+fn word(input:readbuf, index:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,index:usize)
+  four:usize = const() {"value":4}
+  one:usize = const() {"value":1}
+  first:usize = int.mul.wrap(index,four)
+  b0:u8 = buffer.load(input,first)
+  p1:usize = int.add.wrap(first,one)
+  b1:u8 = buffer.load(input,p1)
+  p2:usize = int.add.wrap(p1,one)
+  b2:u8 = buffer.load(input,p2)
+  p3:usize = int.add.wrap(p2,one)
+  b3:u8 = buffer.load(input,p3)
+  u0:u64 = int.cast(b0) {"mode":"wrap"}
+  u1:u64 = int.cast(b1) {"mode":"wrap"}
+  u2:u64 = int.cast(b2) {"mode":"wrap"}
+  u3:u64 = int.cast(b3) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  twentyfour:u64 = const() {"value":24}
+  v1:u64 = int.shl.checked(u1,eight)
+  v2:u64 = int.shl.checked(u2,sixteen)
+  v3:u64 = int.shl.checked(u3,twentyfour)
+  low:u64 = bit.or(u0,v1)
+  high:u64 = bit.or(v2,v3)
+  value:u64 = bit.or(low,high)
+  ret(value)
+end
