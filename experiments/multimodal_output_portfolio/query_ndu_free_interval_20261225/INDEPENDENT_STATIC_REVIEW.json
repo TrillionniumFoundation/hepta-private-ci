@@ -1,0 +1,351 @@
+{
+  "schema": "hepta.query_free_ndu_interval.independent_static_review.v1",
+  "reviewer": "runtime_hia",
+  "review_date": "2026-12-25",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_packet": {
+    "blob": "f26d668d4559e4b6738a40c93090cfbaf40aa98b",
+    "bytes": 156131,
+    "sha256": "c755adec4094555713c4e5a5bab43fe0845d260ac0aa0166899e38f5743761bf"
+  },
+  "git_prefix": "experiments/multimodal_output_portfolio/query_ndu_free_interval_20261225",
+  "science_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
+  "executor_manifest": "595c887e1d3a5e9a5ab13d08053e871d4d2728bae900f1d16134e339921a1749",
+  "verdict": {
+    "status": "NO_BLOCKER_IDENTIFIED_WITHIN_DECLARED_FIXED_SOURCE_SCOPE",
+    "summary_zh": "完整读取本候选所有 science/executor 文本并核对全部成员身份，未发现本次声明范围内的确定数学、准入或执行保全阻断。此结论是静态审查，不是36项资格或两次新系数调用已通过；实际首资格与后续诊断仍须分别按已冻结合同授权、执行和读取原件。",
+    "source_changes_by_reviewer": 0,
+    "numerical_qualification_performed_by_reviewer": false,
+    "diagnostic_performed_by_reviewer": false,
+    "confirmation_or_new_model_execution": false,
+    "tree_commit_ref_mutations": 0,
+    "immutable_review_blob_only": true
+  },
+  "coverage": {
+    "science_paths": 20,
+    "executor_paths": 5,
+    "total_paths": 25,
+    "total_utf8_bytes": 147575,
+    "every_text_read_in_full": true,
+    "all_manifest_members_bytes_and_sha256_checked": true,
+    "both_manifest_file_hashes_checked": true,
+    "duplicate_source_executor_helpers": [
+      "checked_io.py",
+      "outer_support.py"
+    ],
+    "duplicate_helpers_identical": true,
+    "metadata_checks": {
+      "science_members_exact": true,
+      "executor_members_exact": true,
+      "plan_science_manifest": true,
+      "roles_equal": true,
+      "case_names_equal": true,
+      "threads_equal": true,
+      "qualification_raw_cap_equal": true,
+      "input_head_equal": true,
+      "input_oracle_equal": true,
+      "file_paths": 25,
+      "total_text_bytes": 147575,
+      "scientific_execution": 0
+    },
+    "actual_scope_zh": "阅读25个路径的完整文本；两个重复helper按相同原字核对。核对19个science payload、4个executor payload及两个manifest。这里只对已给候选与其中固定输入清单做静态审查，未再次下载或CRC遍历两份历史大ZIP，未重算18个旧终端解、576次旧迭代或任何模型。",
+    "source_member_identities": [
+      {
+        "path": "science_files/INPUT_PINS.json",
+        "bytes": 5205,
+        "sha256": "261e74d1f1fe89668daca8014df3af551d966ab934cf3995bb9b76822da929a5",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/PROTOCOL.json",
+        "bytes": 10371,
+        "sha256": "b17c7c11f6e873869f4e140d13b4c9c19bbcff23de72dc48a15a037a00f5cd82",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/REPRODUCE.md",
+        "bytes": 2674,
+        "sha256": "fd040435a17931c9803d1f73d5b13450059129e980bae61e5ee5fa629c7fc93e",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/SOURCE_PROVENANCE.json",
+        "bytes": 2480,
+        "sha256": "b89b98e1011d0a09729c0c1c22002508ada7e57c8ada31bda1d055e607914b12",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/THEORY_ZH.md",
+        "bytes": 8636,
+        "sha256": "416cd7fda629f741cf1c52396b9375b906b90aabbcc0d379816c99fb092b8e4c",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/assembly_analysis.py",
+        "bytes": 4915,
+        "sha256": "747fa8375775375dc91440451672ac266a674e10b10916c7b4f25ac233c175c0",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/assembly_arithmetic.py",
+        "bytes": 7793,
+        "sha256": "445c3c7a58b75a005ed79bcde58f60cee463710a13216d8f58706e38257e3f65",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/assembly_coefficients.py",
+        "bytes": 4365,
+        "sha256": "9775e84d8c68d287e655db8cf928bb33fd7274dd7e81dada37c1fc61d60a0387",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/assembly_identity.py",
+        "bytes": 4818,
+        "sha256": "744448e7e921094f5c93aba8d8077f4e81523172d0e6544790b351c6b81a43b8",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/assembly_inputs.py",
+        "bytes": 12603,
+        "sha256": "82aa9974a0b44234a8e7c60247dbb00d5d64eb0b877200815d545d934bc1ff44",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/assembly_store.py",
+        "bytes": 2297,
+        "sha256": "6af8705733693286cc20fc1910b60ec010eda3447faabeca2b65d19cd1a9b720",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/checked_io.py",
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/exact_arithmetic.py",
+        "bytes": 6027,
+        "sha256": "7e9c9fcba75879a290f0b407ca0200825d61110f9b65af730d35d43fbabca012",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/outer_support.py",
+        "bytes": 4017,
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/qualification_cases.py",
+        "bytes": 10869,
+        "sha256": "03db8c6c6f627dd56e57d41d3c5edd19981a71f2d1e95316a8644f56dfbd6368",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/qualification_reference.py",
+        "bytes": 5792,
+        "sha256": "1a354c02430010760dbac175e3fae002f2c30d66bb26b88babed3f25de8a3060",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/retained_arrays.py",
+        "bytes": 5572,
+        "sha256": "077810aeecc493353694ad058c47444fab48e5e70e777f2f5af088572277fab2",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/run_assembly.py",
+        "bytes": 7129,
+        "sha256": "0cbcb98a92314cedfd2ad63985e3b2658004292fb0375a546a1b10a50d675b54",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/weighted_implicit_feedback.py",
+        "bytes": 16665,
+        "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+        "identity_passed": true
+      },
+      {
+        "path": "science_files/SOURCE_MANIFEST.json",
+        "bytes": 2760,
+        "sha256": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
+        "identity_passed": true
+      },
+      {
+        "path": "executor_files/PLAN_FIXED.json",
+        "bytes": 3189,
+        "sha256": "f9207d88f6cdc2f49d63077bda10f651b7695b00959cf80d229bcc5bbb7f2491",
+        "identity_passed": true
+      },
+      {
+        "path": "executor_files/checked_io.py",
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+        "identity_passed": true
+      },
+      {
+        "path": "executor_files/outer_support.py",
+        "bytes": 4017,
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+        "identity_passed": true
+      },
+      {
+        "path": "executor_files/supervise.py",
+        "bytes": 12142,
+        "sha256": "98cea1270a9ffaca15675b97577f5e251e2a4c8e3221b206b9f29dd0d2a9992c",
+        "identity_passed": true
+      },
+      {
+        "path": "executor_files/EXECUTOR_MANIFEST.json",
+        "bytes": 627,
+        "sha256": "595c887e1d3a5e9a5ab13d08053e871d4d2728bae900f1d16134e339921a1749",
+        "identity_passed": true
+      }
+    ]
+  },
+  "mathematical_review": [
+    {
+      "id": "M1-LEAF-PRODUCT",
+      "files": [
+        "THEORY_ZH.md",
+        "assembly_inputs.py",
+        "assembly_analysis.py"
+      ],
+      "finding_zh": "给定旧原件中每个token的合法最优矩区间[L_j,U_j]，min_j L_j <= m* <= min_j U_j。token simplex上的指数矩是纯token矩的线性组合；支持外token在同图像下受支持内token严格支配。每历史独立输出形成自由产品类，有界共享head只能给其中一个受限子类。该包含关系不提供共享head达到自由最优值的见证。",
+      "conditions_zh": "条件依赖此前被固定源与原档绑定的18个终端区间有效，以及32个缺失坐标、MSE分母64、三项visible误差零和像素[0,1]的原合同。当前代码重新检查这些输入字段，但不重新证明或执行旧求解器。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M2-CE-ORIENTATION",
+      "files": [
+        "assembly_arithmetic.py",
+        "assembly_analysis.py",
+        "exact_arithmetic.py"
+      ],
+      "finding_zh": "eta=4且moment为正时，CE=-log(moment)/4，故下界取-log(upper)/4、上界取-log(lower)/4。奖励[1/4,1]仅作与已核合同一致的区间交集。两个context的根聚合使用完整效用的pooled CE，不是平均conditional CE；exp的递减和log的递增方向在代码中正确。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M3-H1-MONOTONICITY",
+      "files": [
+        "assembly_arithmetic.py",
+        "THEORY_ZH.md",
+        "weighted_implicit_feedback.py"
+      ],
+      "finding_zh": "F(y)=(1+rho)y+kappa*y^3在rho,kappa>=0时严格递增且满射。令t=sqrt(p(1-p))、z=t(v_plus-v_minus)、phi=tanh(z)sech(z)^2；两个分子的偏导为(1-p)+2At phi与p-2At phi。利用|phi|<=|z|和R=box宽度，分别下界为(1-p)(1-2ApR)与p(1-2A(1-p)R)。冻结2AR<1给内点严格单调；和为1/F'(H)。因此两个区间孩子的最小/最大角点足以包络，前提是概率和偏好参数固定、不随候选叶输出改变。",
+      "endpoint_zh": "p=0或1时，零概率slot必须None；保留slot仍经F逆映射，代码没有把它误当恒等映射。实际两个诊断事件因K的固定内部范围均为正，端点是纯资格语义测试。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M4-SQRT-TANH-CUBIC",
+      "files": [
+        "assembly_arithmetic.py",
+        "qualification_reference.py"
+      ],
+      "finding_zh": "sqrt通过isqrt(floor(x*2^192))取得floor(2^96 sqrt(x))，平方相等时退化为点，否则加一格。tanh²按偶性处理，跨零区间的下界为0，非跨零取最小绝对值端点；对非负t使用(exp(2t)-1)/(exp(2t)+1)的单调性。cubic初始括号[min(0,s/(1+rho)),max(0,s/(1+rho))]在正负s均成立，128次有理二分及最终多项式符号复核保留有向性。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M5-REFERENCE",
+      "files": [
+        "exact_arithmetic.py",
+        "qualification_reference.py",
+        "qualification_cases.py"
+      ],
+      "finding_zh": "候选保留96bit逐步有向exp/log引擎；参考采用独立96项精确Taylor和几何尾界、仅末端80bit外舍入，sqrt/cubic采用独立括号和96步二分，log通过独立exp反解。若exp(mid)区间跨目标，使用exp' >= exp(-8) > 1/4096得到安全反解半径。固定point输入要求两区间相交且各宽度<=2^-60；有实际宽度的interval输入不被误作point。",
+      "limit_zh": "有限36例只构成固定数值资格。相交和宽度检查本身不能证明全域正确性、任意IEEE实现误差或旧模型数值等价；严格有向性依赖已写明的实数/有理算术论证。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M6-FEES-AND-FEASIBILITY",
+      "files": [
+        "assembly_analysis.py",
+        "qualification_cases.py",
+        "THEORY_ZH.md"
+      ],
+      "finding_zh": "query孩子先扣18*PRICE，H反解后再扣19*PRICE；static扣19*PRICE。PRICE是binary64 .0005的精确dyadic，而不是自动替换为十进制1/2000。H非平移等变，不能把query全部37费用移到H外。外部CE另以exp(4*37*PRICE)乘gross moment，方向正确。synthetic_fee_assembly明确比较错误flat-fee负例；另有删除tanh风险的负例。",
+      "feasibility_zh": "每叶最优terminal CE同时改善固定单调NDU与外部CE，但下界达到B19仅给自由产品输出类的可行见证；不保证单一共享head可达。固定B19未被重选、下调或重训。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M7-LAW-IDENTITY",
+      "files": [
+        "assembly_inputs.py",
+        "PROTOCOL.json",
+        "THEORY_ZH.md",
+        "INPUT_PINS.json"
+      ],
+      "finding_zh": "父事件p来自保存raw prior字的精确归一与保存K_plus字。22次Fraction到binary64转换需恢复旧event/prior/posterior字。叶beta遵从旧oracle另行归一后的保存F64 posterior/prior。代码保留这两层之间的Bayes混合缺陷及旧event-word差，不把其归一混合误作一个未经舍入的潜在目标联合分布。",
+      "limit_zh": "22字roundtrip不是exact Bayes mixture恒等的证明。这棵明确指定的实数树可以被严格包络，但未自动包络原NumPy全图及其所有浮点舍入。共享head子集结论也必须在同一声明树上理解。",
+      "conclusion": "consistent"
+    },
+    {
+      "id": "M8-NEW-COEFFICIENTS",
+      "files": [
+        "assembly_coefficients.py",
+        "weighted_implicit_feedback.py",
+        "assembly_inputs.py",
+        "SOURCE_PROVENANCE.json"
+      ],
+      "finding_zh": "原Step未保存完整rho/kappa/A字，当前候选不从导数反求历史参数。diagnose只在准入两原档与既成资格后，对保存parent.features调用原SHA12ac94函数恰好两次；完整六返回字和输入字、实际Python/math/libm身份先保存，再进行外部范围检查。新返回binary64字解释为精确dyadic参数。",
+      "counts_zh": "两次完成函数对应12次math.exp是对固定函数结构的推导，不是运行spy；未完成函数内部exp计数明确未知。资格role不接受旧科学输入路径且0coeff调用。当前本审查没有执行任何新coeff。",
+      "limit_zh": "新快照不等于恢复历史word，也不是libm精度定理。资格与诊断需实际runtime记录完全一致。",
+      "conclusion": "consistent"
+    }
+  ],
+  "admission_and_preservation_review": [
+    {
+      "id": "A1-PUBLICATION-SNAPSHOT",
+      "finding_zh": "supervise要求实际完整commit、两manifest和逐成员publication原件完全相符；新create-only目录复制固定science与executor原字。child再次严格source membership与SHA准入，才导入科学模块。qualify拒绝所有旧输入参数；diagnose必须提供两固定ZIP与完整首资格目录及manifest。",
+      "scope_zh": "publication布尔值仍须由root真实Git读回事实提供；此静态审查不生成或替代该事实收据。"
+    },
+    {
+      "id": "A2-PRIOR-QUALIFICATION",
+      "finding_zh": "诊断准入完整资格目录、全部成员和science manifest，检查child真实记录exit0/terminal/timeout、PROCESS无error/finalization错误、RESULT的36/21/15与全部固定名称、source/commit/runtime/limits/threads相符，以及完整source字节。它明确要求父另外核实际宿主进程退出与完整ZIP，不用内部JSON替代外层事实。"
+    },
+    {
+      "id": "A3-RESOURCE",
+      "finding_zh": "两个role均使用声明CPython3.14.4/executable SHA、stdlib、4线程变量1、单affinity。child CPU100/105s、AS768MiB、FSIZE32MiB、NOFILE64、CORE0；cooperative110s、Popen wait120s、outer admission deadline150s、operator180s/1CPU/1GiB/nice15。未发现plan与protocol的role/limits/case/input差异。",
+      "caveat_zh": "没有静态断言固定36例必然在实际时限内完成。父I/O/调度非硬实时；archive cap为构建后的运输门，不是事前内存/时长证明。"
+    },
+    {
+      "id": "A4-WORK-COUNTS",
+      "finding_zh": "命名Work与独立reference有固定cap、deadline、输入/结果位宽检查；额外两个resource refusal fixture使用独立计数并保存。协议明确这些不是全部Fraction、Python整数、比较、hash、日志和libm操作的总计数，也不是对每个中间大整数的事前分配证明。实际CPU/AS仍是额外资源边界。"
+    },
+    {
+      "id": "A5-RETURN-FIRST",
+      "finding_zh": "每case保存输入、实际返回/异常、候选与参考前后计数，然后断言；cubic逐probe在分支前保存。两coeff记录entered/completed并保存完整返回字；诊断先保存组装返回再核固定计数。Store.event立即把对象转精确JSON字节，不保留可被后续修改的LAST别名；Fraction保留十进制分子/分母，不转浮点或含混字符串。"
+    },
+    {
+      "id": "A6-FAILURE-EXIT",
+      "finding_zh": "科学、outer、journal close、manifest、archive或completion写入失败会阻止最终exit0。第一次异常与当前prefix不被重试或删除。计数尚未返回时outer保留null；timeout先停原child并观察原终态，不创建新的逻辑尝试。异常发生在返回对象内部构造之前时不声称已取得完整返回。"
+    },
+    {
+      "id": "A7-ARCHIVE",
+      "finding_zh": "manifest构建失败不抑制独立ZIP尝试。原件保留后检查CRC、membership、每成员bytes/SHA与manifest原字；超cap仍保留原包并失败，不截断。qualify cap64MiB、diagnose128MiB。原head/oracle ZIP以完整bytes/SHA准入，选中成员再按CRC/成员SHA解码；这不等于本审阅人重新CRC遍历了旧大ZIP。"
+    }
+  ],
+  "retained_nonblocking_limits": [
+    "本候选还没有36例实际结果、实际time/counters或两次新coeff返回，必须保留0执行状态直到真实首跑。",
+    "叶端区间正确性依赖此前固定源/原档的已完成证明和原结果，本轮不重新运行18解或576迭代。",
+    "不得把自由产品输出的上下界、存在性或未排除结论写成共享有界神经头的可达性、训练改进或NDU全局最优。",
+    "本声明混合树不是原latent精确Bayes joint，也不是旧NumPy全图IEEE误差包络。",
+    "两次新coeff必须算新增科学工作；12exp仅为已完成固定函数的源码推算，partial内部计数未知。",
+    "固定源码与完整宿主/归档成功之后才可解锁下一个role；此审查不授权越过root既定的单独诊断门。"
+  ],
+  "actual_review_operations": {
+    "Git_source_fetch_and_store": true,
+    "UTF8_size_SHA256_and_JSON_metadata_checks": true,
+    "scientific_Python_import_or_compile": false,
+    "scientific_function_evaluation": false,
+    "old_archive_download_or_decompression": false,
+    "new_operator_job_or_cloud_resource": false,
+    "qualification_or_diagnostic": false,
+    "automatic_retry": false,
+    "transport_note": "一次只读functions请求在dispatch前被消息边界中止，随后同缓存读取完成；不涉及源码执行、外部任务或科学首次失败。"
+  },
+  "author_state_observation": {
+    "author_report": "候选f26d原字未变；作者已完成独立静态AST/compile物化，尚未资格或诊断。",
+    "independent_actual_job_claim": false,
+    "note": "该作者状态仅用于交接，不替代本审查对来源/数值资格的证据。"
+  }
+}

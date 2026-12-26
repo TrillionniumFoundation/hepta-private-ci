@@ -1,0 +1,42 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,platform,sys,zipfile\nfrom pathlib import Path\np=json.loads(sys.stdin.read())\npacket=p[\"packet\"]\nroot=Path(\"/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v1\")\nos.umask(0o077)\nroot.mkdir(parents=True,exist_ok=False)\nrecords={}\ndef put(name,raw):\n    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        view=memoryview(raw)\n        while view:\n            n=os.write(fd,view)\n            if n is None or n<=0:raise OSError(\"No write progress\")\n            view=view[n:]\n        os.fsync(fd)\n    finally:os.close(fd)\n    if target.read_bytes()!=raw:raise OSError(\"Static write readback differs\")\n    records[name]={\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef encoded(x):\n    return (json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2)+\"\\n\").encode()\nput(\"SOURCE_PAYLOAD.json\",p[\"packet_text\"].encode())\nif json.loads(p[\"packet_text\"])!=packet:raise ValueError(\"Input text/object mismatch\")\nput(\"STATIC_PREPARER.py\",p[\"preparer_source\"].encode())\nfor name,text in packet[\"science_files\"].items():put(\"source/\"+name,text.encode())\nfor name,text in packet[\"executor_files\"].items():put(\"source/execution/\"+name,text.encode())\nfor group,mname,expected in ((packet[\"science_files\"],\"SOURCE_MANIFEST.json\",packet[\"science_manifest\"]),\n                              (packet[\"executor_files\"],\"EXECUTOR_MANIFEST.json\",packet[\"executor_manifest\"])):\n    if hashlib.sha256(group[mname].encode()).hexdigest()!=expected:raise ValueError(\"Manifest hash\")\n    m=json.loads(group[mname])\n    if set(group)!=set(m[\"files\"])|{mname}:raise ValueError(\"Complete source inventory\")\n    for name,want in m[\"files\"].items():\n        raw=group[name].encode()\n        if {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}!=want:raise ValueError(\"Member hash\")\nparsed=[]\nfor name,row in list(records.items()):\n    if name.startswith(\"source/\") and name.endswith(\".py\"):\n        text=(root/name).read_text()\n        ast.parse(text,filename=name)\n        compile(text,name,\"exec\",dont_inherit=True,optimize=0)\n        parsed.append(name)\nstatic={\"passed\":True,\"scope\":\"create-only bytes, AST and compile only; no candidate import or scientific call\",\n        \"python\":platform.python_version(),\"executable\":sys.executable,\n        \"source_manifest\":packet[\"science_manifest\"],\"executor_manifest\":packet[\"executor_manifest\"],\n        \"parsed_python\":parsed,\"members_before_receipt\":dict(records),\n        \"new_model_calls\":0,\"new_coefficient_calls\":0,\"new_oracle_calls\":0,\"new_qualification_cases\":0}\nput(\"STATIC_CHECKS.json\",encoded(static))\nzip_path=root/\"Source_Candidate_v1.zip\"\nwith zipfile.ZipFile(zip_path,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n    for name in records:z.write(root/name,name)\nwith zipfile.ZipFile(zip_path) as z:\n    if z.testzip() is not None or set(z.namelist())!=set(records):raise OSError(\"Archive CRC/members\")\n    for name,want in records.items():\n        raw=z.read(name)\n        if {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}!=want:raise OSError(\"Archive bytes\")\nraw=zip_path.read_bytes()\nhandoff={\"status\":\"complete_source_candidate_static_only\",\"root\":str(root),\n \"source_directory\":str(root/\"source\"),\"packet_path\":str(root/\"SOURCE_PAYLOAD.json\"),\n \"science_manifest\":packet[\"science_manifest\"],\"executor_manifest\":packet[\"executor_manifest\"],\n \"source_members\":len(packet[\"science_files\"]),\"executor_members\":len(packet[\"executor_files\"]),\n \"parsed_python_count\":len(parsed),\"files\":records,\n \"archive\":{\"path\":str(zip_path),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()},\n \"scientific_execution\":0,\"qualification_or_diagnostic_not_executed\":True}\nput(\"STATIC_HANDOFF.json\",encoded(handoff))\nprint(json.dumps({\"status\":handoff[\"status\"],\"root\":str(root),\"archive\":handoff[\"archive\"],\n \"source_manifest\":packet[\"science_manifest\"],\"executor_manifest\":packet[\"executor_manifest\"],\n \"parsed_python_count\":len(parsed),\"handoff\":records[\"STATIC_HANDOFF.json\"]},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798257225046,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b07bad56-d253-2be47",
+    "idempotency_key": "ndu-free-ndu-assembly-static-create-29c216-20261225-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b07bad56-d253-2be47",
+    "request_digest": "916bdd3dab0d429ea4fd5766a7d06dc8bd47bf0d5ae2316fdb10429401393ab4",
+    "request_fingerprint": 10478712214940107422,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b07bad56-d253-2be47"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b07bad56-d253-2be47"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

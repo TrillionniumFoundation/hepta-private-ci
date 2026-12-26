@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.query-free-ndu-interval-executor.v1",
+  "source_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
+  "python": "/usr/bin/python3.14",
+  "roles": {
+    "qualify": {
+      "child_limits": {
+        "CPU": [
+          100,
+          105
+        ],
+        "AS": [
+          805306368,
+          805306368
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 110,
+      "child_wait_seconds": 120,
+      "outer_deadline_seconds": 150,
+      "operator_timeout_seconds": 180,
+      "operator_cpu_quota_percent": 100,
+      "operator_memory_max_bytes": 1073741824,
+      "operator_nice": 15,
+      "archive_cap_bytes": 67108864
+    },
+    "diagnose": {
+      "child_limits": {
+        "CPU": [
+          100,
+          105
+        ],
+        "AS": [
+          805306368,
+          805306368
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 110,
+      "child_wait_seconds": 120,
+      "outer_deadline_seconds": 150,
+      "operator_timeout_seconds": 180,
+      "operator_cpu_quota_percent": 100,
+      "operator_memory_max_bytes": 1073741824,
+      "operator_nice": 15,
+      "archive_cap_bytes": 134217728
+    }
+  },
+  "thread_variables": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "case_names": [
+    "sqrt_zero",
+    "sqrt_one",
+    "sqrt_two",
+    "sqrt_nine_sixteenths",
+    "tanh_zero",
+    "tanh_crosses_zero",
+    "tanh_negative_interval",
+    "cubic_zero",
+    "cubic_positive",
+    "cubic_negative",
+    "cubic_known_half",
+    "h1_endpoint_zero",
+    "h1_endpoint_one",
+    "h1_equal_children",
+    "h1_half_unequal",
+    "h1_quarter_unequal",
+    "h1_rare_event",
+    "h1_monotone_intervals",
+    "pooled_constant",
+    "pooled_unequal",
+    "synthetic_fee_assembly",
+    "reject_negative_sqrt",
+    "reject_float_sqrt",
+    "reject_tanh_domain",
+    "reject_negative_cubic_rho",
+    "reject_negative_probability",
+    "reject_bool_probability",
+    "reject_missing_possible_child",
+    "reject_present_impossible_child",
+    "reject_child_box",
+    "reject_coefficient_box",
+    "reject_coefficient_type",
+    "reject_reversed_interval",
+    "reject_log_zero",
+    "reject_zero_work_cap",
+    "reject_elapsed_deadline"
+  ],
+  "inputs": {
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "oracle_archive": {
+      "bytes": 5482909,
+      "sha256": "2fd95896e412566f8dae1568b89745faff6d1823a2e27ace9e920a0df415fdf1"
+    }
+  },
+  "qualification_input_raw_cap": 134217728,
+  "prerequisite": "Root actual immutable publication receipt and separate first-role authorization. Diagnostic only after root independently reads successful complete qualification originals.",
+  "old_scientific_replays": 0,
+  "automatic_retry": false
+}
