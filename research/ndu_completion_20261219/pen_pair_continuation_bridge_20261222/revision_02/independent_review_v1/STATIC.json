@@ -157,3 +157,252 @@
         "reverse_full_byte_equal": true,
         "old": {
           "bytes": 13373,
+          "sha256": "84a10bef8e498644a70ceae98ae6cdc037867109284c5ff52538528f039a6683"
+        },
+        "revised": {
+          "bytes": 13373,
+          "sha256": "4d08e18652397b6f324664b465e5b46dd48b63c031ab33aec82c6628f477ebb5"
+        }
+      },
+      {
+        "name": "FIXED_DIAGNOSTIC_PLAN.json",
+        "hunks": 1,
+        "additions": 2,
+        "deletions": 2,
+        "forward_full_byte_equal": true,
+        "reverse_full_byte_equal": true,
+        "old": {
+          "bytes": 7683,
+          "sha256": "2169e712acbc90de93e34c1a8d6fabc0dcc3d4cccf4275be5e0196a80120eee6"
+        },
+        "revised": {
+          "bytes": 7683,
+          "sha256": "22bfbe0b2850c1a83fca5e138aab7ede6625f4efb0020717e770f0749f5a65cf"
+        }
+      },
+      {
+        "name": "STATIC_ONLY_REVIEW.json",
+        "hunks": 4,
+        "additions": 33,
+        "deletions": 11,
+        "forward_full_byte_equal": true,
+        "reverse_full_byte_equal": true,
+        "old": {
+          "bytes": 11594,
+          "sha256": "9c5cccb9fe82beafa8b14dff67fc79c0bc57a11a4b233dd5051754866699f75b"
+        },
+        "revised": {
+          "bytes": 12788,
+          "sha256": "8ab21e3bd204d6ca86ed8cb3d1536e0b0d1996b3c03ec848837a17c6edd3b6f6"
+        }
+      }
+    ],
+    "checks": {
+      "forward_reverse_all": true,
+      "files_five": true,
+      "hunks_10": true,
+      "additions_43": true,
+      "deletions_21": true,
+      "final_complete_after_metered_positive": true,
+      "single_complete_true": true,
+      "enclosure_limit_explicit": true,
+      "cases_unchanged": true,
+      "arithmetic_unchanged": true,
+      "plan_expected_unchanged": true,
+      "plan_caps_unchanged": true,
+      "all9_payload_manifest_exact": true,
+      "source_bytes_total": true
+    }
+  },
+  "independent_static_check_count": 32,
+  "hand_expected": {
+    "interpretation": "Independent static/manual expected arithmetic; no reference or fixture function was evaluated.",
+    "fixed_cases": 4,
+    "unique_assertions": 26,
+    "reference_calls": 5,
+    "completed_expected": 2,
+    "specified_rejections_expected": 3,
+    "per_call": [
+      {
+        "name": "F1_bootstrap_with_nonzero_actor_gap",
+        "parsed": [
+          6,
+          6,
+          6
+        ],
+        "resource_checks": 12,
+        "value_records": 6,
+        "menu_records": 3,
+        "old": "-3/4",
+        "candidate": "-1/4",
+        "optimum": "-1/4",
+        "gain": "1/2",
+        "E": "0",
+        "L": "1/2",
+        "A": "0",
+        "alpha": "1/4",
+        "accept": true
+      },
+      {
+        "name": "F2_greedy_surrogate_drift_rejected",
+        "parsed": [
+          6,
+          6,
+          6
+        ],
+        "resource_checks": 12,
+        "value_records": 6,
+        "menu_records": 3,
+        "old": "-1/4",
+        "candidate": "-1/2",
+        "optimum": "-1/4",
+        "gain": "-1/4",
+        "E": "0",
+        "L": "-1/4",
+        "A": "0",
+        "alpha": "0",
+        "accept": false
+      },
+      {
+        "name": "F4_positive_branch_resource_rejection",
+        "parsed": [
+          6,
+          6,
+          7
+        ],
+        "resource_checks": 14,
+        "value_records": 5,
+        "menu_records": 3,
+        "error": "candidate_resource_or_name"
+      },
+      {
+        "name": "F4_joint_clock_rejection",
+        "parsed": [
+          6,
+          6,
+          6
+        ],
+        "resource_checks": 0,
+        "value_records": 0,
+        "menu_records": 0,
+        "error": "same_joint_duration_and_child_clock"
+      },
+      {
+        "name": "F4_zero_mass_nonzero_transport_rejection",
+        "parsed": [
+          6,
+          6,
+          6
+        ],
+        "resource_checks": 0,
+        "value_records": 0,
+        "menu_records": 0,
+        "error": "zero_physical_mass_has_zero_transport"
+      }
+    ],
+    "aggregate": {
+      "parsed_states": 30,
+      "parsed_actions": 30,
+      "parsed_atoms": 31,
+      "resource_checks": 38,
+      "value_records": 17,
+      "menu_records": 9,
+      "algebra_atoms": 18
+    },
+    "F3": {
+      "moment_constant": "1/2",
+      "moment_lottery": "1/2",
+      "reward_constant_units": "1",
+      "reward_lottery_units": "4/3",
+      "duration_mean": "1",
+      "original_moments": [
+        "5/8",
+        "5/8"
+      ],
+      "deadline_moments": [
+        "5/8",
+        "1"
+      ],
+      "failure_mass": [
+        "1/2",
+        "1/2"
+      ],
+      "exp_calls": 0,
+      "log_calls": 0
+    },
+    "F4": {
+      "risk_weighted_cost": "1/2",
+      "physical_expected_cost": "1",
+      "expected_budget": "3/4",
+      "path_cost": "2",
+      "path_budget": "3/2"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "claim_precision_not_invalid_bound",
+      "original_scope": "reference29-36; proof98,159; author STATIC full_box detail",
+      "witness": {
+        "child_box": [
+          "-1",
+          "1"
+        ],
+        "p": [
+          "1/2",
+          "1/2"
+        ],
+        "weight": [
+          "1",
+          "0"
+        ],
+        "approx_weight": [
+          "0",
+          "1"
+        ],
+        "true_defect": "0",
+        "per_atom_outer": [
+          "-2",
+          "2"
+        ],
+        "outer_eta": "2"
+      },
+      "correction": "Explicit rational per-atom enclosure, not necessarily tight for repeated child.",
+      "closed_in_source": true,
+      "not_executed": true
+    },
+    {
+      "id": "F2",
+      "severity": "late_success_flag_order",
+      "original_scope": "reference173 before metered positive at182; catch184-186",
+      "correction": "Move sole complete=true after successful summary and caps construction.",
+      "reference": "e7b441f29fd5fea4b29c52161eff146df3e5c66f",
+      "closed_in_source": true,
+      "trigger_execution_observed": false
+    }
+  ],
+  "theorem_conditions": [
+    "finite strict rank and actual branch support",
+    "same fixed external driver/terminal and common feasible pasteable menu",
+    "all true continuations and critic in declared closed boxes",
+    "uniform full-box operator defect, not fitted MSE",
+    "nonnegative approximate transport",
+    "same physical p for resources and clock, not risk weights",
+    "root same-mu gates separate from nodewise DP"
+  ],
+  "remaining_limits": [
+    "No live new continuation/fit or full joint time/failure law certified.",
+    "No general y,z recursive driver or global neural optimum certified.",
+    "Fixed result output budget and lack of hard wall timer preserved; no general arbitrary-input serialization bound proved."
+  ],
+  "execution": {
+    "candidate_invocations": 0,
+    "H": 0,
+    "host": 0,
+    "Cargo": 0,
+    "PEN": 0,
+    "exp_or_log": 0,
+    "ref_writes": 0,
+    "actual_fixed_result": null
+  }
+}
