@@ -273,3 +273,7 @@ fn wide_leaf(canonical_parent: &Path, path: &Path) -> io::Result<Vec<u16>> {
 #[cfg(test)]
 #[path = "durable_windows_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "durable_windows_private_tests.rs"]
+mod private_tests;

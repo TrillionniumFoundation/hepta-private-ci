@@ -272,6 +272,9 @@ pub(crate) fn write_private_atomic_replace(
     let rename_result = directory.replace(temporary_path, path);
     #[cfg(not(windows))]
     let rename_result = std::fs::rename(temporary_path, path);
+    // Windows publication can fail after the native replacement or its postcheck.
+    // Retain the original private stage until its outcome can be inspected.
+    #[cfg(not(windows))]
     if rename_result.is_err() {
         let _ = std::fs::remove_file(temporary_path);
     }
