@@ -1,0 +1,34 @@
+hia-asm.v2 hepta.hia.program.v8 advance_reservation
+fn advance(initial:u32,deep:u32,purchases:u32,doubles:u32) -> (u64) effects(trap) entry(entry)
+block entry(*)
+  r:u64 = int.cast(initial) {"mode":"checked"}
+  s:u64 = int.cast(deep) {"mode":"checked"}
+  p:u64 = int.cast(purchases) {"mode":"checked"}
+  g:u64 = int.cast(doubles) {"mode":"checked"}
+  unit:u64 = const 4294967296
+  capacity:u64 = const 34359738368
+  step:u64 = const 17
+  zero:u64 = const 0
+  total:u64 = int.add.checked(p,g)
+  funded:u64 = int.mul.checked(total,step)
+  eligible:bool = compare.le(funded,capacity)
+  correct:bool = compare.le(g,p)
+  residue:bool = compare.lt(s,p)
+  cap:bool = bool.and(eligible,correct)
+  proper:bool = bool.and(cap,residue)
+  a:u64 = int.add.checked(r,p)
+  first:bool = compare.ge(a,unit)
+  delta:u64 = select(first,g,zero)
+  b:u64 = int.add.checked(s,delta)
+  second:bool = compare.ge(b,p)
+  debit:u64 = select(first,unit,zero)
+  remaining:u64 = int.sub.checked(a,debit)
+  debit2:u64 = select(second,p,zero)
+  remainder:u64 = int.sub.checked(b,debit2)
+  hi:u64 = const 32
+  packed:u64 = int.shl.checked(remaining,hi)
+  pair:u64 = bit.or(packed,remainder)
+  failure:u64 = const 18446744073709551615
+  result:u64 = select(proper,pair,failure)
+  ret(result)
+end
