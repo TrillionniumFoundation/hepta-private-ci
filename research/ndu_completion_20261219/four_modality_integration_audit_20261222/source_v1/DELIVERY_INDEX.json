@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.four-modality.source-audit.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_publication_prefix": "research/ndu_completion_20261219/four_modality_integration_audit_20261222/source_v1/",
+  "manifest": {
+    "relative": "four_modality_integration_audit_v1/SOURCE_MANIFEST.json",
+    "blob_sha": "fdfad3ea88fedea286994d4a83d9de64086fc837",
+    "bytes": 2215,
+    "sha256": "3931397b87ca0647dd0c6d5295ab7eedf54b1a36afa0c0063929b652c3f428c2",
+    "lines": 66,
+    "full_readback": true
+  },
+  "files": [
+    {
+      "relative": "four_modality_integration_audit_v1/FOUR_MODALITY_AUDIT_ZH.md",
+      "blob_sha": "b1c8df5ff8a9f06b8badd07f7c8a5472792d7dbe",
+      "bytes": 19246,
+      "sha256": "c269eebf535b65c34e34408798024bbb18908af91ea20954e84f0fbef89b800c",
+      "lines": 74,
+      "full_readback": true
+    },
+    {
+      "relative": "four_modality_integration_audit_v1/SOURCE_COVERAGE.json",
+      "blob_sha": "982b83cb358017a2744b241cff75bec431a3d9cd",
+      "bytes": 29370,
+      "sha256": "531fa7dd09b63629fb9bddd81c6043ffe6f86191fc57dc28a53066768a088798",
+      "lines": 787,
+      "full_readback": true
+    },
+    {
+      "relative": "four_modality_integration_audit_v1/TRACKED_SCOPE_INVENTORY.tsv",
+      "blob_sha": "aa1750f1eff8018f2921e31dd141b054e3f545f2",
+      "bytes": 128527,
+      "sha256": "ffec0e2a9abcb64b68e53abf273f38158601544182398d3a8b0828237a31d183",
+      "lines": 703,
+      "full_readback": true
+    },
+    {
+      "relative": "four_modality_integration_audit_v1/RESTORE_MODEL_SOURCE.patch",
+      "blob_sha": "57f3e26dfb1d5cca516af00bd2b55111f4e06380",
+      "bytes": 2464,
+      "sha256": "47eff89d4479804c66b787d1243bf306a34156618d282e3a4517dc82c985193c",
+      "lines": 49,
+      "full_readback": true
+    },
+    {
+      "relative": "four_modality_integration_audit_v1/RESTORED_MODEL_SOURCE.json",
+      "blob_sha": "70f5098e380df4e1e561871cf7b30cc08edb21a2",
+      "bytes": 2151,
+      "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279",
+      "lines": 43,
+      "full_readback": true
+    },
+    {
+      "relative": "four_modality_integration_audit_v1/CURRENT_RESEARCH_STATUS_DELTA.md",
+      "blob_sha": "2a754627980f0273da82de857756890914f0a86b",
+      "bytes": 2216,
+      "sha256": "399ee6cf390b3335b6fbdef8cb3849abd48d30cc20849b43cdbf0b37556814c8",
+      "lines": 10,
+      "full_readback": true
+    }
+  ],
+  "fixed_refs": {
+    "main": "e0f15093e1411aae4421ff3db32a60bd2f550029",
+    "main_tree": "0657b009ebbe75be9d0fffa84081739d182ce3fa",
+    "research": "5f0ba79111f34e02966fa874678ecbac79bd134b",
+    "research_branch": "research/ndu-completion-control-20261219-ec2b",
+    "research_tree": "cb850aac4797273463bc62fe3d5f7e60dfd9ae6c"
+  },
+  "reading_order": [
+    "FOUR_MODALITY_AUDIT_ZH.md",
+    "CURRENT_RESEARCH_STATUS_DELTA.md",
+    "SOURCE_COVERAGE.json",
+    "RESTORE_MODEL_SOURCE.patch",
+    "RESTORED_MODEL_SOURCE.json",
+    "TRACKED_SCOPE_INVENTORY.tsv"
+  ],
+  "summary": {
+    "full_semantic_objects": 36,
+    "full_semantic_utf8_bytes": 373576,
+    "selected_function_objects": 8,
+    "selected_objects_full_utf8_bytes": 475866,
+    "complete_primary_inventory_scopes": 9,
+    "complete_primary_path_at_ref_count": 702,
+    "inventory_coverage": {
+      "inventory_only": 675,
+      "full_text_semantic": 16,
+      "selected_functions_only": 1,
+      "identical_blob_other_ref_only": 10
+    },
+    "branch_delta": {
+      "different": 43,
+      "research_only": 65,
+      "main_only": 1
+    },
+    "whole_repository_inventory_complete": false,
+    "whole_repository_semantic_complete": false,
+    "current_execution_evidence_added": false,
+    "findings": [
+      "Main Hepta worker CLI constructs only text input; research CLI adds text/JSON generation rather than raw four-modal input.",
+      "Q24 projection and nonlinear classification are real arithmetic; source bytes plus externally supplied features do not implement/tokenize a pretrained frontend.",
+      "Broader Codex has real Images API and realtime audio transport. Their audited tests do not prove real decoder quality or Hepta completion integration.",
+      "No complete video frontend/decoder/receipt edge was identified in the audited Hepta/protocol scope; not a global repository absence claim.",
+      "Both fixed branches lack the historical MODEL_SOURCE.json unconditionally required by V6 MiniLM and formal code_bindings."
+    ]
+  },
+  "proposed_fix": {
+    "path": "qualification/memory-cell-v2/MODEL_SOURCE.json",
+    "required_current_state": "absent",
+    "target_parent": "e0f15093e1411aae4421ff3db32a60bd2f550029",
+    "mode": "100644",
+    "source_commit": "856c77f8f29e84e0fdcae43e1c2171aaaaac14ee",
+    "blob_sha": "70f5098e380df4e1e561871cf7b30cc08edb21a2",
+    "bytes": 2151,
+    "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279",
+    "lines": 43,
+    "current_absence_tree": "86289d1b5f46d96172eeabc669b0f1c4cfe2d2e0",
+    "current_content_and_directory_requests": "404 NOT_FOUND",
+    "freeze_blob": "d5680b3b7bcd683c3086521b718b0ac525cbe0a1",
+    "publication_map_blob": "d3c0eda5704bd457dd269d4b8f2dd9654117e6eb",
+    "patch_new_file_exact_reconstruction": true,
+    "execution": false,
+    "ref_applied": false,
+    "also_research_parent": "5f0ba79111f34e02966fa874678ecbac79bd134b",
+    "research_absence_tree": "204bfdf275d5f7bf417311d8727bd068e6547eb1",
+    "research_content_request": "404 NOT_FOUND"
+  },
+  "implementation_priorities": [
+    "Create-only restore the exact historical model source descriptor, with unchanged model/runtime gates.",
+    "Reuse existing Native owner and research Cell/completion components for one explicit real frontend profile, carrying input, actual features, model/runtime identity and paid resource observations.",
+    "Bind one real decoder result and its complete output bytes to original completion; retain cancellation, partial output and repeated/stale receipt rejection.",
+    "Do not turn Video enum or other placeholders into a completion claim.",
+    "Keep actual task labels/training/evaluation and physical cost separate from finite PEN/USPS/HIA evidence."
+  ],
+  "important_branch_objects": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "main": "e1722f4f219ef60c0672159508239531c106be58",
+      "research": "0427a78d5b1bd7f2f6506b386084eaf0e599d40b",
+      "this_pass": "both CLI full semantic"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "main": null,
+      "research": "11ee56308dacd2dea56841f23431a5c98d0592dc",
+      "this_pass": "inventory only"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_encoder_completion.rs",
+      "main": null,
+      "research": "86c786b48b7c948bf7f5004a961932b3176a9f75",
+      "this_pass": "inventory only"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_v1.rs",
+      "main": null,
+      "research": "1c684ee6a8d29e55df9a8454ff15e9326391753e",
+      "this_pass": "inventory only"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_generation_continuation.rs",
+      "main": null,
+      "research": "779f7f8d05b99fea6c728664b2c3c5609e63db9b",
+      "this_pass": "inventory only"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/CELL_SEQUENCE_BRIDGE_V1.md",
+      "main": "c8bcdb69dcdab5ebec3abda12f7f3364f0231bdb",
+      "research": null,
+      "this_pass": "main-only path; exact actual blob in TRACKED_SCOPE_INVENTORY"
+    }
+  ],
+  "pen_retention_v2": {
+    "source_unchanged": true,
+    "delivery_index": "cd87f3e368fb92c443aeaf2ee7159ffe3fbccc1c",
+    "metadata_patch": "d30cc593486cd905a60600e0fea4c6017d8c2149",
+    "eof_marker": "standard literal \\ No newline at end of file after the old IO_CONTRACT_ZH.md final removed line; exact bytes, no implicit normalization",
+    "independent_literal_eof_review": "2f352a1146b314d2f40fbd37ce13eaaf73c9a98e",
+    "peer_index": "7670627742680b32674a541ef51416881adcb56e"
+  },
+  "operations": {
+    "H": 0,
+    "Cargo": 0,
+    "tests": 0,
+    "models": 0,
+    "FFI": 0,
+    "host_writes": 0,
+    "ref_writes": 0
+  },
+  "publication": null
+}
