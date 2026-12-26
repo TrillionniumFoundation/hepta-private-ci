@@ -42,3 +42,78 @@
           "LC_ALL": "C.UTF-8"
         },
         "idempotency_key": "ndu-pen-pair-compile-282018167c22-v3",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200
+      }
+    },
+    "science": {
+      "dispatch_ready": false,
+      "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+      "template": {
+        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/AUTH_science.template.json",
+        "blob_sha": "62fadd72b2e8cc022b131630f03689e2a73e1150",
+        "bytes": 2338,
+        "sha256": "96ac584fa8aca6c3dcf0534f4a865cd19e121f94f35576059126632f17f1d76c",
+        "lines": 73,
+        "full_readback": true
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "-X",
+          "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2/pycache",
+          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/run_pen_pair.py",
+          "--phase",
+          "science",
+          "--source-freeze-sha256",
+          "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
+          "--authority-sha256",
+          "ROOT_APPROVED_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "idempotency_key": "ndu-pen-pair-science-282018167c22-v3",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 100
+      }
+    }
+  },
+  "reused_data": {
+    "actual_publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "H": {
+      "job_id": "1a2b13457a7-d253-2d53f",
+      "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+      "pin": {
+        "bytes": 678,
+        "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75"
+      }
+    },
+    "dispatch": false,
+    "replay_allowed": false
+  }
+}
