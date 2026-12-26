@@ -56,3 +56,27 @@
 ~~~sh
 python3 -B main_delta.py "$HEPTA_NEW" "$NETWORKS" | cmp - main_delta.json
 ~~~
+
+## 13:52–13:58 UTC 继续复查
+
+[Hepta 三个新提交](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f18f3635228b79e35f3406f5dd4fa98581dc9a39...f36123c1ea558187fd893dab88b332d9dec0e718)增加 63 个文件共 417,948 字节，主线清单增到 20,368 个文件。没有改写或删除旧文件。Chain 主线仍为 660e56dd。[逐文件对象](main_files14.json) · [独立有理数计算](main14.py) · [两次复算相同的记录](main14_results.json)
+
+- [递归编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f36123c1ea558187fd893dab88b332d9dec0e718/research/wsp_continuation_20261226_e044/root_theory/RECURSIVE_NDU_SAFE_EDITING.zh.md)的三张图各 64 对。约束全部状态时每图 27 对合格，其中 14 对起点严格改善。新增对照只约束旧策略会访问的状态，三图分别允许 41、39、41 对，其中 3、4、3 对起点退步。直接写入动作权重后，有必要重新检查新到达的后继。这里的策略枚举只是有限算子例子。
+- Q32 六个折扣的 2,268 对乘法、6,804 对投影和九种双驱动的 729 个有序对均符合预期。格点上不扩大原距离不能推出距离按折扣同比缩小。折扣半数时，原值 1 和 3 取偶后相距 2。两个后继的非单调算子可把局部改善传成根部 −1/2，改短步长的给定例子为 +1/4。
+- [v6 动作约束](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f36123c1ea558187fd893dab88b332d9dec0e718/research/wsp_continuation_20261226_e044/safe_action_margin_v6/METHODOLOGY_AND_EXECUTION.zh.md)保护 4,177 个网络字，允许编辑 147 个字。本次核对 27 个科学源文件与协议，按七个小型平方铰链问题重新计算三种解的目标和对偶下界，用精确分数检验了全部 21 组证书。六项人工分布在两种精度下以所有损失断点求最小风险，48 项区间均包含点值。原 32 训练世界资格材料报告 8,969 个表示类，4,354 类含别名，1,327 类有其他安全动作，5,626 行约束。此处未重跑该 32 世界数据构建。预注册拟合和测试不能视为已完成，未见完整 1,024 世界新测试结论，未执行 Actor、变更授权或调用设备。
+
+按提交检出完整文件后可运行下列命令。没有导入主线执行器。
+
+~~~sh
+python3 -B main14.py "$HEPTA_F36123C1" | cmp - main14_results.json
+python3 -B -m unittest test_main14
+~~~
+
+[六个候选复查](status14.json)都仍开放。Hepta #8811 与 #8795 分别 5/47 和 4/47 项检查失败。#8806 有 9 项排队，#8809 两项成功、86 项排队。Chain #1107 有 8/20 次工作流失败、33/136 项检查失败。#1118 的 32 次工作流中仍有 31 次等待，87 项检查中一项 CodeQL 已失败。一次工作流的检查与整次运行可处在不同状态。
+
+以下来自相邻四条研究分支的固定报告，本次未重跑其全部实验。
+
+- [Hepta 同伴独立抽样](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/773ec8c2ca76ffe6ffc897bb4453954b905a3e24/research/cell_utility/neuro_joint/student_teacher_paired/README.md)覆盖 3,145,728 个配对窗口。两种同伴构成都有更多小幅获胜，均值却为 −0.000231409 和 −0.000466143。累计奖励不能只数获胜次数。
+- [Hepta 按位原生推理](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f6b4ed36b600005ab13833cd2e042295cd649cbd/research/cell_utility/circuit_transfer/PLANES.md)在 64 条满批报告相对宿主遍历快 2.17 至 2.33 倍。单条图访问与小域预展开另有优势。本文[重选](RESELECT_HIA.md)的对照是同算法 C++，比较对象和负载不同。
+- [Chain 的 330 个混合界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/RISK.md)显示相对全查在原构成获益约 0.146 的学生，在某种构成下可损失约 0.1807。
+- [Chain 432 个分支头的后续清单](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/545fcd8d03cd06427c07953c6264bea97d0ed084/qualification/trajectory-useful-learning/public_fit_next.md)涉及 305,100 个不同路径与对象组合，相关研究所需 60 个位置中独立容量乐观上限仍为 31。这个门槛属于该研究。

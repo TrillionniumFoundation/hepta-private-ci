@@ -1,0 +1,73 @@
+{
+  "arithmetic": {
+    "half_rate_output_gap": 2,
+    "multiplied": 2268,
+    "projected": 6804,
+    "words": [
+      5755256177,
+      4509715661,
+      4294967296
+    ]
+  },
+  "drivers": {
+    "pairs": 729,
+    "two_atom_controls": 2
+  },
+  "envelopes": {
+    "cases": 12,
+    "intervals": 48
+  },
+  "head": "f36123c1ea558187fd893dab88b332d9dec0e718",
+  "inputs": {
+    "blobs": 63,
+    "bytes": 417948,
+    "editable": 147,
+    "model_words": 4324,
+    "protected": 4177,
+    "protocol": "ea3981b2befb5bf46ccaa443816633bf0468cc3be8c42e09bf357df32fada875",
+    "scientific": 27
+  },
+  "methods": {
+    "apg": {
+      "cases": 7,
+      "exact": 2,
+      "maximum_excess": "6597069766659/154742504910672534362390528"
+    },
+    "direct": {
+      "cases": 7,
+      "exact": 2,
+      "maximum_excess": "442775900964759060483/10384593717069655257060992658440192"
+    },
+    "head_adam": {
+      "cases": 7,
+      "exact": 2,
+      "maximum_excess": "6597069766659/154742504910672534362390528"
+    }
+  },
+  "policies": [
+    {
+      "all_policy_pairs": 64,
+      "baseline_coverage_accepted": 41,
+      "profile": "linear_discounted",
+      "root_regressions_among_these": 3,
+      "safe_pairs": 27,
+      "strict_root_improvements": 14
+    },
+    {
+      "all_policy_pairs": 64,
+      "baseline_coverage_accepted": 39,
+      "profile": "worst_of_two_positive_kernels",
+      "root_regressions_among_these": 4,
+      "safe_pairs": 27,
+      "strict_root_improvements": 14
+    },
+    {
+      "all_policy_pairs": 64,
+      "baseline_coverage_accepted": 41,
+      "profile": "clipped_positive_kernel",
+      "root_regressions_among_these": 3,
+      "safe_pairs": 27,
+      "strict_root_improvements": 14
+    }
+  ]
+}
