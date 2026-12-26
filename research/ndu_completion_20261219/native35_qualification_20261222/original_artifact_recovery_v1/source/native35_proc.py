@@ -182,3 +182,12 @@ def observe(label, deadline):
                 require(len(row["matches"]) <= 64, "proc_match_record_cap")
             except (FileNotFoundError, ProcessLookupError):
                 row["vanished"] += 1
+        require(not row["matches"], "no_observed_bound_unit_or_readable_same_uid_retained_root_match")
+        row.update(complete=True, identity_sha256=digest.hexdigest())
+    except BaseException as exc:
+        row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        raise
+    finally:
+        row["elapsed_ns"] = time.monotonic_ns() - row["started_ns"]
+        row["IO_delta"] = {k: IO[k] - before_io[k] for k in before_io}
+    return row
