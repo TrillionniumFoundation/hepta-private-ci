@@ -705,7 +705,7 @@ where
         attempt: Option<ExecutionAttemptV1>,
     ) -> Result<ControlRuntimePublicationReceiptV1, ControlRuntimeOwnerErrorV1> {
         let expected = self.publication_head;
-        let record = ControlRuntimePublicationV1::new(
+        let record = ControlRuntimePublicationV1::from_payload(
             self.owner_id.clone(),
             expected,
             self.policy_epoch,

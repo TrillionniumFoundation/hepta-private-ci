@@ -2,6 +2,7 @@ use super::TurnInput as PendingTurnInput;
 use super::session::Session;
 use super::turn_context::TurnContext;
 use crate::codex_thread::InjectIfRunningError;
+use crate::state::ActiveTurn;
 use crate::tasks::TERMINALIZER_WATCHDOG_TIMEOUT;
 use codex_features::Feature;
 use codex_history::CodexHarnessMetadata;
@@ -99,7 +100,15 @@ impl Session {
         input: Vec<ResponseItem>,
     ) -> Result<(), InjectIfRunningError> {
         let mut active = self.active_turn.lock().await;
-        match active.as_mut() {
+        self.inject_into_running_turn(active.as_mut(), input).await
+    }
+
+    async fn inject_into_running_turn(
+        &self,
+        active: Option<&mut ActiveTurn>,
+        input: Vec<ResponseItem>,
+    ) -> Result<(), InjectIfRunningError> {
+        match active {
             Some(active_turn) => {
                 if active_turn.task_terminalization.is_some() || active_turn.task.is_none() {
                     return Err(InjectIfRunningError::NoActiveTurn(input));
@@ -329,7 +338,15 @@ impl Session {
         items: Vec<ResponseItem>,
         current_turn_context: Option<&TurnContext>,
     ) -> Option<Vec<ResponseItem>> {
-        let items = match self.inject_if_running(items).await {
+        let mut active = self.active_turn.lock().await;
+        if self.shutdown_started() {
+            tracing::error!("session is shutting down; idle context injection was not recorded");
+            return None;
+        }
+        let items = match self
+            .inject_into_running_turn(active.as_mut(), items)
+            .await
+        {
             Ok(()) => return None,
             Err(InjectIfRunningError::NoActiveTurn(items)) => items,
             Err(InjectIfRunningError::RecoveryRevocation(err)) => {
@@ -340,7 +357,6 @@ impl Session {
         if self.has_pending_task_terminalization() && !self.shutdown_started() {
             return Some(items);
         }
-        let active = self.active_turn.lock().await;
         if self.shutdown_started() {
             tracing::error!("session is shutting down; idle context injection was not recorded");
             return None;
@@ -371,6 +387,10 @@ impl Session {
         None
     }
 }
+
+#[cfg(test)]
+#[path = "inject_subagent_notification_original_tests.rs"]
+mod original_subagent_notification_tests;
 
 #[cfg(test)]
 mod tests {

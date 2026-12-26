@@ -140,12 +140,14 @@ pub(crate) fn write_cached_directory_plugins(
     // preserving atomic publication and propagating persistent failures.
     let mut attempts_left = if cfg!(windows) { 8 } else { 1 };
     loop {
-        match codex_utils_path::write_atomically(&cache_path, &contents) {
+        match codex_utils_path::write_atomically_with_error_stage(&cache_path, &contents) {
             Ok(()) => return Ok(()),
-            Err(error) => {
+            Err(failure) => {
+                let error = failure.error;
                 attempts_left -= 1;
                 if attempts_left == 0
                     || !cfg!(windows)
+                    || !matches!(failure.stage, codex_utils_path::AtomicWriteStage::Persist)
                     || !matches!(error.raw_os_error(), Some(5) | Some(32))
                     || !cache_path.is_file()
                 {
