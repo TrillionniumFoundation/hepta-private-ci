@@ -516,11 +516,13 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
     let mut host = host::DriverHost::start_configured(
         &server.uri(),
         8 + 2 * u8::try_from(scenario.probes().len())?,
-        |config, ledger, signing| {
-            let (worker, driver) =
-                AgentdLearningRuntimeV1::channel(ledger.clone(), Arc::clone(&signing.verifier));
-            handle = Some(driver);
-            Ok(config.with_learning_runtime(worker)?)
+        |mut config, _, _| {
+            handle = Some(config.install_terminal_learning()?);
+            assert!(matches!(
+                config.install_terminal_learning(),
+                Err(codex_hepta_agentd::AgentdError::Invalid(_))
+            ));
+            Ok(config)
         },
     )
     .await?;

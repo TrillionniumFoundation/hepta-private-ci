@@ -52,6 +52,7 @@ mod pen_tests;
 /// No request executes until the real daemon runs this exact owner composition.
 pub struct SharedTerminalRuntimeBootstrapV1 {
     owner: SharedTerminalRuntimeOwnerV1,
+    terminal: SharedTerminalRuntimeHandleV1,
 }
 
 impl SharedTerminalRuntimeBootstrapV1 {
@@ -69,8 +70,10 @@ impl SharedTerminalRuntimeBootstrapV1 {
             ));
         }
         let (sender, receiver) = mpsc::channel(capacity);
+        let terminal = SharedTerminalRuntimeHandleV1 { sender };
         Ok((
             Self {
+                terminal: terminal.clone(),
                 owner: SharedTerminalRuntimeOwnerV1 {
                     agent_id,
                     spawn_generation,
@@ -82,7 +85,27 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     models: Vec::new(),
                 },
             },
-            SharedTerminalRuntimeHandleV1 { sender },
+            terminal,
+        ))
+    }
+
+    pub(crate) fn learning_channel(
+        &self,
+    ) -> Result<
+        (
+            crate::AgentdLearningRuntimeV1,
+            crate::AgentdLearningHandleV1,
+        ),
+        AgentdError,
+    > {
+        let verifier = self
+            .owner
+            .learning
+            .with_writer(|writer| Arc::new(writer.verifier().clone()))
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        Ok(crate::AgentdLearningRuntimeV1::channel(
+            self.terminal.clone(),
+            verifier,
         ))
     }
 

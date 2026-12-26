@@ -450,19 +450,39 @@ impl AgentdConfig {
         self.cognitive_retrieval_learning.clone()
     }
 
+    /// Install the learning worker for the already bound product terminal.
+    /// Keep the returned driver in the trusted host. It still needs a native
+    /// capture, a frozen operation and the designated stage owners.
+    pub fn install_terminal_learning(
+        &mut self,
+    ) -> Result<crate::AgentdLearningHandleV1, AgentdError> {
+        self.require_empty_learning_runtime()?;
+        let terminal = self.shared_terminal_bootstrap.as_ref().ok_or_else(|| {
+            AgentdError::Invalid("configure shared terminal learning first".into())
+        })?;
+        let (runtime, driver) = terminal.learning_channel()?;
+        self.learning_runtime = Some(runtime);
+        Ok(driver)
+    }
+
     /// Arm one lane for a subsequently captured, frozen operation.
     /// There is no default operation, effect adapter or deployment permission.
     pub fn with_learning_runtime(
         mut self,
         runtime: crate::AgentdLearningRuntimeV1,
     ) -> Result<Self, AgentdError> {
+        self.require_empty_learning_runtime()?;
+        self.learning_runtime = Some(runtime);
+        Ok(self)
+    }
+
+    fn require_empty_learning_runtime(&self) -> Result<(), AgentdError> {
         if self.learning_runtime.is_some() {
             return Err(AgentdError::Invalid(
                 "learning runtime already configured".to_string(),
             ));
         }
-        self.learning_runtime = Some(runtime);
-        Ok(self)
+        Ok(())
     }
 
     pub(crate) fn take_learning_runtime(&mut self) -> Option<crate::AgentdLearningRuntimeV1> {

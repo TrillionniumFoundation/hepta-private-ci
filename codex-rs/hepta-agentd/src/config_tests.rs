@@ -68,6 +68,11 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         config.take_production_operations().is_none(),
         "default config must not manufacture production-operation authority"
     );
+    assert!(matches!(
+        config.install_terminal_learning(),
+        Err(AgentdError::Invalid(_))
+    ));
+    assert!(config.take_learning_runtime().is_none());
 
     let duplicate_writer_error = AgentdConfig::load(
         fleet_path.clone(),
