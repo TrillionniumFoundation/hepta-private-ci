@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.risk-policy-portfolio.preexecution-plan.v1",
+  "run_key": "risk_policy_portfolio_fixed8_v1",
+  "authorization": {
+    "Root_review_required": true,
+    "execution_authorized": false,
+    "actual": null,
+    "forbidden": [
+      "H/host",
+      "model",
+      "PEN/CAL/UJI data",
+      "Rust compilation",
+      "HIA",
+      "normal Git ref update",
+      "random samples",
+      "replaying old 19 or Q52 26"
+    ]
+  },
+  "stages": [
+    {
+      "order": 1,
+      "task": "Full-read frozen sources and fixture bytes and compare length/SHA256 with SOURCE_FREEZE; preserve exact ordinary JSON. Builder is provenance only, not an execution-stage call."
+    },
+    {
+      "order": 2,
+      "task": "Root reviews proof/core/verifier/driver/fixtures and explicitly authorizes one new pure V8 invocation; publish normal source if desired by Root."
+    },
+    {
+      "order": 3,
+      "task": "Before candidate call record started=true under a unique invocation marker. Bind all runtime source and fixture SHA256, full freeze/index pins, and Root authorization. Do not prefill success."
+    },
+    {
+      "order": 4,
+      "task": "Compile the exact three runtime sources to obtain their named functions, then call runRiskPortfolioFixed once with the exact frozen fixture object and binding. No other code/model/old qualification called."
+    },
+    {
+      "order": 5,
+      "task": "Retain returned full object, first error, every record and every counter. If passed is false, stop without modification or replay; expected rejection cases are included by the frozen driver."
+    },
+    {
+      "order": 6,
+      "task": "Serialize complete actual input/binding/result and preserve immutable blobs; independently read exact bytes and SHA. Root alone decides publication or acceptance."
+    }
+  ],
+  "runtime_sources": [
+    {
+      "filename": "risk_policy_portfolio.js",
+      "blob": "b383532cd14802e5ed9ffc3eb4f41e4a67990c96",
+      "bytes": 21856,
+      "sha256": "3b62f954bf4b000ef3410845717982d4f4c2735b59e8a89501b6aa483425d5a3",
+      "lines": 230
+    },
+    {
+      "filename": "verify_lp_certificate.js",
+      "blob": "09a253909439e6278698e3ad67ab5e34f502b31f",
+      "bytes": 3442,
+      "sha256": "54f493fdf5d49f3473b4879b90032495f0f8382ffd587c0af25bb873820ab8fa",
+      "lines": 38
+    },
+    {
+      "filename": "fixed_risk_entry.js",
+      "blob": "3b2ba50a855369adfe2781378ee1c92e73160ddc",
+      "bytes": 3804,
+      "sha256": "2bff3a53bc77d5497332d3087a173f484adfcce03fc2a58ad5dc9b5dbd9ae25b",
+      "lines": 49
+    }
+  ],
+  "fixture": {
+    "filename": "FIXTURES.json",
+    "blob": "dd70192954b1e1e57507ae944eb94f2d6f3fbcf2",
+    "bytes": 60988,
+    "sha256": "9d630f4b912051c7f4a7dc873bb8ec0528231b699833d9e229e90324a5710bb0",
+    "lines": 1
+  },
+  "provenance_builder": {
+    "filename": "fixed_fixture_builder.js",
+    "blob": "b1be5e66a84fb4e3f0a68f81cb51a4d75b304f08",
+    "bytes": 7347,
+    "sha256": "cade37d95083e29325b7945c69765a71e109260433f69e9628cb00d436926f56",
+    "lines": 84
+  },
+  "entry_expression": "runRiskPortfolioFixed(riskPortfolioOracle, verifyPortfolioLP, JSON.parse(exact_fixture_utf8), exact_source_binding)",
+  "binding_fields": [
+    "run_key",
+    "core_sha256",
+    "verifier_sha256",
+    "driver_sha256",
+    "fixtures_sha256",
+    "SOURCE_FREEZE_blob",
+    "SOURCE_FREEZE_sha256",
+    "PREEXECUTION_INDEX_blob",
+    "PREEXECUTION_INDEX_sha256",
+    "Root_authorization"
+  ],
+  "expected_cases": [
+    {
+      "id": "F1_capital_cross_funding",
+      "result": "complete",
+      "lp_weights": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "value": "7/16",
+      "deterministic_value": "3/8",
+      "scope": "1/16 nonlinear recursive utility gain; no accuracy gain"
+    },
+    {
+      "id": "F2_positive_mixture_cannot_repair_right",
+      "result": "complete",
+      "lp_weights": [
+        "1",
+        "0"
+      ],
+      "value": "1/2",
+      "scope": "positive candidate weight has right-risk increase t/512"
+    },
+    {
+      "id": "F3_one_shared_weight_vector_for_two_mu",
+      "result": "complete",

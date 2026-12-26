@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.risk-policy-portfolio.source-freeze.v1",
+  "run_key": "risk_policy_portfolio_fixed8_v1",
+  "status": "preexecution_source_only",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "filename": "risk_policy_portfolio.js",
+      "blob": "b383532cd14802e5ed9ffc3eb4f41e4a67990c96",
+      "bytes": 21856,
+      "sha256": "3b62f954bf4b000ef3410845717982d4f4c2735b59e8a89501b6aa483425d5a3",
+      "lines": 230
+    },
+    {
+      "filename": "verify_lp_certificate.js",
+      "blob": "09a253909439e6278698e3ad67ab5e34f502b31f",
+      "bytes": 3442,
+      "sha256": "54f493fdf5d49f3473b4879b90032495f0f8382ffd587c0af25bb873820ab8fa",
+      "lines": 38
+    },
+    {
+      "filename": "fixed_risk_entry.js",
+      "blob": "3b2ba50a855369adfe2781378ee1c92e73160ddc",
+      "bytes": 3804,
+      "sha256": "2bff3a53bc77d5497332d3087a173f484adfcce03fc2a58ad5dc9b5dbd9ae25b",
+      "lines": 49
+    },
+    {
+      "filename": "fixed_fixture_builder.js",
+      "blob": "b1be5e66a84fb4e3f0a68f81cb51a4d75b304f08",
+      "bytes": 7347,
+      "sha256": "cade37d95083e29325b7945c69765a71e109260433f69e9628cb00d436926f56",
+      "lines": 84
+    },
+    {
+      "filename": "FIXTURES.json",
+      "blob": "dd70192954b1e1e57507ae944eb94f2d6f3fbcf2",
+      "bytes": 60988,
+      "sha256": "9d630f4b912051c7f4a7dc873bb8ec0528231b699833d9e229e90324a5710bb0",
+      "lines": 1
+    },
+    {
+      "filename": "RISK_CAPITAL_PORTFOLIO_ZH.md",
+      "blob": "2d0150466ed2dfc92155f68a67c9b058228cecf1",
+      "bytes": 13975,
+      "sha256": "eb40c680c4ce77463143ad8788630a68dd52e785073e2d0a3a99a74bd97d1de6",
+      "lines": 159
+    },
+    {
+      "filename": "ACCEPTANCE_CONTRACT.json",
+      "blob": "78a8de68a4c61ad80a2b5fa798a51179e0dd27ac",
+      "bytes": 8185,
+      "sha256": "1b131bf11da3d4b1fa0abc362e74d6726c3d214e9757112103ace0ba5659536c",
+      "lines": 152
+    },
+    {
+      "filename": "WORK_BUDGET.json",
+      "blob": "e9bb8a365843b03dab402ab1e4fb08ab3159f2b9",
+      "bytes": 3230,
+      "sha256": "b7555e1adb1d08303e7f769d416a88b145d7dd9c9c0c43948ddda507e7701b3a",
+      "lines": 99
+    },
+    {
+      "filename": "EXECUTION_PLAN.json",
+      "blob": "1a51525a1ecc639a88dfecfc1a8e9cd208d11c4a",
+      "bytes": 5923,
+      "sha256": "4ed4192f020e5a928720b9427dc22aa9f9e0d0d05abe008a5efb3ae7474783f6",
+      "lines": 187
+    },
+    {
+      "filename": "SOURCE_BINDINGS.json",
+      "blob": "990afabfeaf9dccd25ae16be81b76f90acad67f1",
+      "bytes": 5429,
+      "sha256": "68a26ba02eafc65cc1929e56cd4a93eeb4cb32424c677a7f712a9b4e135961cc",
+      "lines": 141
+    },
+    {
+      "filename": "UTF8_SHA256.js",
+      "blob": "d50575c66eb0150867fe8ff139816457a8e5eab8",
+      "bytes": 1742,
+      "sha256": "6ce60990ad592c1bda7be2d3ed14f54c2924a2455efdc3be06fafcd621b09691",
+      "lines": 9
+    }
+  ],
+  "total_files": 11,
+  "total_bytes": 135921,
+  "direct_runtime": [
+    "risk_policy_portfolio.js",
+    "verify_lp_certificate.js",
+    "fixed_risk_entry.js"
+  ],
+  "exact_input": "FIXTURES.json",
+  "nonruntime_provenance": [
+    "fixed_fixture_builder.js",
+    "RISK_CAPITAL_PORTFOLIO_ZH.md",
+    "SOURCE_BINDINGS.json"
+  ],
+  "integrity_support": "UTF8_SHA256.js",
+  "data_source": "Fixed literal finite synthetic worlds only.",
+  "no_actual": {
+    "candidate_calls": 0,
+    "verifier_calls": 0,
+    "model_calls": 0,
+    "H_host_calls": 0,
+    "Rust_HIA_calls": 0,
+    "random_draws": 0,
+    "normal_ref_writes": 0
+  },
+  "root_review_then_one_call": {
+    "oracle_calls": 8,
+    "verifier_calls": 3,
+    "checks": 98,
+    "authorization_pending": true
+  },
+  "actual": null
+}

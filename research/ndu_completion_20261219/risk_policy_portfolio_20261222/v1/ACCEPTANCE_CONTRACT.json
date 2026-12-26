@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.risk-policy-portfolio.contract.v1",
+  "scope": {
+    "subject": "Episode",
+    "hierarchy": "System/Domain/Agent/Episode only",
+    "preference_profile": "frozen_no_update; deliberately fixed forward preference in this mathematical profile",
+    "shared_utility": "one scalar whole-Episode recursive utility over both terminal outputs",
+    "nodes_and_outputs_are_NDU_subjects": false,
+    "latent_Markov_closure_assumed_from_encoder": false,
+    "temporal_recursion_is_parameter_BP": false,
+    "stochastic_Z_implemented": false,
+    "production_Q32_protocol_compatibility_claim": false
+  },
+  "sources": {
+    "current_main": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+    "NDU_FBSDE_SPEC": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "lines": 373,
+      "full_read": true
+    },
+    "finite_joint_parent": {
+      "blob": "47fbe500367b4509fc7da250240c264bab60afc7",
+      "bytes": 18105,
+      "sha256": "75b5513b91bb2012bd3c8a748d97197fe4c1368c0849f5533b0b2f31f684a9a0",
+      "lines": 210,
+      "full_read": true,
+      "modified": false
+    }
+  },
+  "input": {
+    "schema": "hepta.risk-policy-portfolio.input.v1",
+    "format": "frozen JSON ordinary data; no functions/getters/accessors",
+    "modes": [
+      "portfolio",
+      "timing_witness"
+    ],
+    "subject": "Episode",
+    "preference_profile": "frozen_no_update",
+    "model": {
+      "worlds": "1..8 structural worlds, including zero-mass worlds",
+      "laws": "1..3 explicitly listed normalized rational root laws",
+      "nodes": "1..64, canonical ids, unique complete visible history, adjacent rank<=8",
+      "terminal": "singleton structural world; no further action; success/failure/deadline and fixed two binary errors",
+      "utility": "one shared four-cell rational table in[0,1], indexed eL+2*eR",
+      "baseline": "one declared complete-policy serial with exact same-world error equality",
+      "actions": "complete finite information/physical menus,<=3 per node; product of menu cardinalities<=4",
+      "resources": "exact three integer coordinates point/paid-Emit/aux; used+held+remaining=limit at every node",
+      "state": "history, two cursors, used/held/remaining, paid/completed masks, logical clock; seed id retained externally as policy-column id",
+      "policy": "one action per visible history, common across root laws; no actual hidden world or labels as policy arguments",
+      "recursion": "sum conditional-root-law probabilities times declared zero/convex/concave y-only Phi"
+    },
+    "seed": {
+      "timing": "before_policy",
+      "visible": true,
+      "independent_of_world_and_mu": true,
+      "aggregator": "affine_expectation",
+      "driver_flow": "zero in mathematical seed prefix",
+      "cost_mode": "resource_only",
+      "debit": "[0,0,a positive synthetic aux integer], included in initial used",
+      "physical_price": null,
+      "execution_premise": "Exact uniform seed law and actual resource/time/failure realization remain external prerequisites, not certified by a true JSON flag",
+      "changed_strategy_class": "Explicit early-public randomization enlargement, not an original deterministic-actor improvement"
+    },
+    "lp_basis_limit": "integer0..1365; lower limit is an explicit failure test"
+  },
+  "risk_capital": {
+    "input_capital_labels": false,
+    "reference_measure": "uniform structural worlds 1/N times shared policy weights",
+    "density": "N*mu_k(world)",
+    "terminal_assessment": "density times each output error, including declared failure/deadline errors",
+    "per_policy_recursion": "reference-conditional mean of the selected-action child capitals",
+    "root_allocation": "weighted sum across policy columns before seed, selected-column risk after seed reveal",
+    "root_bounds": "same-world baseline expected errors for every listed mu and each output",
+    "exact_tower": true,
+    "physical_resources_may_be_cross_subsidized": false,
+    "capital_is_probability": false,
+    "production_mapping": "Density-weighted capitals can lie in[0,N], so they cannot be silently written into canonical R in[0,1]. A separate scoped conversion/support contract would be needed."
+  },
+  "optimization": {
+    "variables": "one shared full-policy probability vector and a scalar lower bound t",
+    "objective": "maximize minimum root recursive value over the finite listed laws",
+    "constraints": "simplex; each law/output expected risk no worse than same-world baseline;0<=t<=1",
+    "elimination": "last weight=1-sum other weights",
+    "max_dimension": 4,
+    "max_rows": 15,
+    "max_bases": 1365,
+    "method": "all independent active-row bases; exact rational Gaussian; exact primal feasibility and a nonnegative dual",
+    "verifier": "separate rational implementation; all rows, simplex, A^T*y=c, zero duality gap",
+    "uniqueness": "all optimal vertex weights identical after completed full enumeration",
+    "capital_optimality_scope": "Root feasibility iff conditional risk-supermartingale allocation exists, for this fixed program and root expectation risk contract",
+    "infinite_convex_mu_solved": false,
+    "arbitrary_randomization_filtrations_optimized": false,
+    "ridge_or_neural_parameters_optimized": false,
+    "cap_exhaustion_means": "incomplete computation; never LP infeasibility"
+  },
+  "seed_output": {
+    "denominator": "exact LCM of weight denominators, bounded by the integer profile",
+    "counts": "nonnegative integers summing to denominator",
+    "selection": "first exclusive upper cut greater than uniform ticket,<=4 comparisons",
+    "dyadic_profile": "bit width reported; direct-u64 flag only if dyadic and<=64bits",
+    "nondyadic": "no implemented finite-runtime uniform sampler claimed"
+  },
+  "cost_modes": {
+    "B": "Only the declared common pathwise synthetic absolute cap is checked",
+    "A": "No assertion that full physical cost is no greater than original baseline",
+    "solver_work": "offline oracle integer counters are separate from modeled path debits and physical implementation cost",
+    "physical_cost": null
+  },
+  "failure": {
+    "validation": "first failed condition stops; no model or missing-support reconstruction",
+    "LP": "policy columns and completed basis prefix survive",
+    "complete_flag": "only after primal/dual/root-risk/seed-representation joins",
+    "retry": false
+  },
+  "fixed_cases": {
+    "count": 8,
+    "oracle_calls": 8,
+    "verifier_calls": 3,
+    "complete": 4,
+    "rejected": 4,
+    "checks": 98,
+    "full_LP_bases": 242,
+    "retained_failed_bases": 1,
+    "expected_work": {
+      "atoms": 70,
+      "policies": 11,
+      "backups": 134,
+      "forward_steps": 136,
+      "capital_nodes": 250,
+      "lp_bases": 243
+    },
+    "random_or_empirical_inputs": 0
+  },
+  "actual": null,
+  "outcome_and_improvement_scope": {
+    "external_outcome": "Every terminal.errors pair is supplied by the fixed external outcome contract, including failure/deadline.",
+    "incomplete_output_mapping": "If incomplete required output counts as an error, that mapping must explicitly be imposed by the producer. The current core checks success has paid=completed=3; it does not force every failure/deadline error to 1.",
+    "all_paths_success_claim": false,
+    "F1": "The 1/16 gain is in the declared nonlinear recursive utility. Both output error probabilities and the mean terminal reward remain 1/2; no accuracy improvement is claimed.",
+    "same_mu": "LP maximizes worst absolute root value, not worst gain. An adoption comparison must separately use each law's lp.values_by_mu[k] minus columns[baseline_serial].values[k]; subtracting two independent minima is invalid.",
+    "native_same_mu_adoption_gate_implemented": false
+  },
+  "execution_status": {
+    "candidate_or_verifier_invoked": false,
+    "actual": null,
+    "Root_authorization_pending": true,
+    "source_construction_only": "Literal fixture JSON was constructed and byte-joined; source syntax was checked without invoking oracle, verifier or fixed driver."
+  }
+}
