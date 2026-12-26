@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.root.complete-diagnostic-output-review.v1",
+  "source_publication": "eebd468b838ed4548952fc32c4caeae9eb8fd3fe",
+  "original_job": {
+    "host": "rog",
+    "id": "1a2b4a79852-d253-35fbd",
+    "request_digest": "b632f1687360b8034c9e048db18c998ae6a694cd1d7801e45acdfe3463c75cbd"
+  },
+  "terminal_stdout": {
+    "bytes": 1859,
+    "sha256": "7aded56da79942613fcbaae92d2bb9243147bbff5713161db1968aa47b392498",
+    "pages": 1
+  },
+  "full_manifest": {
+    "bytes": 1655,
+    "sha256": "a37d0c5e0976a746ef2472f7180ef84874bcddf3fd7687f6faa6f189937c1dd8"
+  },
+  "retained_output_files": 14,
+  "retained_output_bytes": 3345359,
+  "source_files_same_before_after": 24,
+  "original_saved_files_archive_pin_and_nine_metadata_match": 401,
+  "conditioned_fit_files_original_full_pin_and_same_before_after": 34,
+  "runtime_epoch_files_same_before_after": 206,
+  "closed_output_prefix_members": 12,
+  "all_new_outputs_committed_before_label_open": true,
+  "historical_calibration_test_exposed": true,
+  "new_IID_evidence": false,
+  "finite_table": {
+    "calibration": {
+      "baseline": {
+        "errors": [
+          4,
+          5
+        ],
+        "joint": [
+          25,
+          2,
+          3,
+          2
+        ],
+        "mean_utility": [
+          -209,
+          512
+        ]
+      },
+      "learned": {
+        "errors": [
+          4,
+          5
+        ],
+        "joint": [
+          25,
+          2,
+          3,
+          2
+        ],
+        "mean_utility": [
+          -1677,
+          4096
+        ],
+        "paired_utility_difference": [
+          -5,
+          4096
+        ]
+      },
+      "P0": {
+        "errors": [
+          4,
+          5
+        ],
+        "mean_utility": [
+          -1677,
+          4096
+        ],
+        "paired_utility_difference": [
+          -5,
+          4096
+        ]
+      }
+    },
+    "test": {
+      "baseline": {
+        "errors": [
+          4,
+          5
+        ],
+        "joint": [
+          26,
+          1,
+          2,
+          3
+        ],
+        "mean_utility": [
+          -209,
+          512
+        ]
+      },
+      "learned": {
+        "errors": [
+          4,
+          5
+        ],
+        "joint": [
+          26,
+          1,
+          2,
+          3
+        ],
+        "mean_utility": [
+          -1677,
+          4096
+        ],
+        "paired_utility_difference": [
+          -5,
+          4096
+        ]
+      },
+      "P0": {
+        "errors": [
+          4,
+          5
+        ],
+        "mean_utility": [
+          -1677,
+          4096
+        ],
+        "paired_utility_difference": [
+          -5,
+          4096
+        ]
+      }
+    }
+  },
+  "extra_nominal_cost_each_row": {
+    "critic_decisions": 3,
+    "P_steps": 2,
+    "utility_cost": [
+      5,
+      4096
+    ]
+  },
+  "all14_original_retention_complete": true,
+  "interpretation": "Conditioned critic restores original baseline outputs and errors, while all learned/P0 complete trajectories incur an exact additional 5/4096 utility cost. No positive gain over the cheap baseline.",
+  "new_scientific_run_for_retention": false,
+  "Root_verification_note": "SCIENCE_STATE saved/fitted read tables contain pins only; RESULT supplies the separately compared nine-field metadata."
+}
