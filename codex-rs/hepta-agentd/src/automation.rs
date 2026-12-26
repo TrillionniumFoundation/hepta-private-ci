@@ -358,6 +358,7 @@ async fn stop_after_automation_error(
             "automation owner or generation boundary was violated".to_string(),
         ));
     }
+    tracing::error!(error = %error, "Automation scheduler stopped before owner drain");
     state.mark_automation_unavailable()?;
     wait_for_cancellation(cancellation).await
 }
@@ -371,6 +372,7 @@ async fn stop_after_recovery_error(
         state.mark_fenced();
         return Err(error);
     }
+    tracing::error!(error = %error, "Automation recovery stopped before owner drain");
     state.mark_automation_unavailable()?;
     wait_for_cancellation(cancellation).await
 }
