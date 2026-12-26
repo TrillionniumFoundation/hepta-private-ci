@@ -1,0 +1,130 @@
+{
+  "compiler": [
+    {
+      "bytes": 15640,
+      "compiler": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "digest": "b893c856dccfd322c9dd27cbfed72c4d3ff01f4f5fb99174ac35c03fbd9008a9",
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-shared",
+        "-fPIC"
+      ],
+      "version": "14.2.0",
+      "zlib": 4081
+    },
+    {
+      "binary": "e7d7a7b188ea5a91196e946d51832243728f12986ee5d87d089cfdb87a8d29ff",
+      "compiler": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-shared",
+        "-fPIC"
+      ],
+      "version": "14.2.0"
+    }
+  ],
+  "files": {
+    "PLAN.md": "039c779cdb8ef01b7cf9e9851bc4ac880a58ed976485340ef3c6e465d7bdcdfb",
+    "compare.py": "409a20d2f8fce9c14108b1bac12bf8a9cca7525ad748691aae531fcac6f8bd31",
+    "kernel.py": "08012e17b07584ef5c21f37c5b16aa231cdaa387704bbd18bd754a92f1bdd179",
+    "scan.py": "43d71291f9d6863696d9611f981c43a79aeffe9e409b9bb77db33dd22e04c63a",
+    "scan_128.json": "23f454ead15f657d56e9f00278ad7853ff85c5184c90c0e6a43ea7509f9d0950",
+    "scan_256.json": "e2c8ee5cf4a45f05849d25fcd2364b78cc1ec793c2faef63601474a18652e60a",
+    "scan_64.json": "359309a042bd83dcead0d02139c778853b525cf4698b122997cdda4989c3b4e9",
+    "tail.cc": "79e01518d6c55c6f42bc16c3a942a8fc85c027067543d95bd8add0f9fc245d1a",
+    "test_compare.py": "7481d307f8012134f26464d6fe9e4d7e0d3289371fcbdc96fedd707009919e67",
+    "upper.cc": "7269afd01a68623a72a40335b3d08953de261f23a8bdac4e90f65992264186b9",
+    "upper.py": "fb46159f38bb5e531af6a836d60a7957a0ccd98c35e8b582e0075b870eabdd7a",
+    "verified_128.json": "f41eb55701befc37ba0cc3c3d34685d97ce53241e994975271c0158e80ee92a6",
+    "verified_256.json": "53ea94024f4a2be825e31493d7271398ea164679c6f7f5fb9af1f7642bbb69b7",
+    "verified_64.json": "5f75210700e4954dc5ca31b2f59279f423ed52f5a5f82dbaf89ee896476fbfba",
+    "verify.py": "0557e699111d30c442b8a4930a9ed8a4407cd0146bbffc977c09f92e2b358f80"
+  },
+  "results": {
+    "128": {
+      "both": 209,
+      "differences": {
+        "1006": {
+          "certified": [
+            674,
+            480
+          ],
+          "down": [
+            [
+              674,
+              480
+            ],
+            [
+              675,
+              480
+            ]
+          ],
+          "possible": [
+            674,
+            480
+          ],
+          "up": [
+            [
+              674,
+              480
+            ],
+            [
+              674,
+              480
+            ]
+          ]
+        }
+      },
+      "first": 1152,
+      "largest_gap": 462367,
+      "points": 1712546
+    },
+    "256": {
+      "both": 122,
+      "differences": {
+        "1035": {
+          "certified": [
+            899,
+            811
+          ],
+          "down": [
+            [
+              899,
+              811
+            ],
+            [
+              900,
+              811
+            ]
+          ],
+          "possible": [
+            899,
+            811
+          ],
+          "up": [
+            [
+              899,
+              811
+            ],
+            [
+              899,
+              811
+            ]
+          ]
+        }
+      },
+      "first": 1065,
+      "largest_gap": 458162,
+      "points": 1999092
+    }
+  },
+  "unit": 70368744177664
+}
