@@ -93,13 +93,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
         slot.deferred_agent_action = None;
         self.prepare_termination(agent_id, slot)?;
+        // An expired main deadline cannot wait for companion containment.
+        let main = pending::stage(agent_id, slot, control)
+            .and_then(|()| pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace));
         let companion = if urgent {
             self.kill_matrix_now(agent_id, slot)
         } else {
             Ok(())
         };
-        let main = pending::stage(agent_id, slot, control)
-            .and_then(|()| pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace));
         let acknowledgement = if main.is_ok() {
             acknowledge_durable_request(record.layout.run_root(), durable)
         } else {

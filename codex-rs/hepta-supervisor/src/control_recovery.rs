@@ -7,6 +7,9 @@ use codex_hepta_fleet::AgentLifecycle;
 
 use crate::ManagedProcess;
 use crate::ProcessDriver;
+use crate::ProcessDriverError;
+use crate::ProcessObservation;
+use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
@@ -81,14 +84,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(true)
     }
 
-    /// Called only after the current exit/launch and generation admission checks.
-    /// The caller still polls after an error and gives observed exit cleanup priority.
+    /// Reconcile durable control against the actual poll result. Terminal
+    /// observations retain restart cancellation without another process signal.
     pub(crate) fn retry_operator_control(
         &mut self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
         runtime: &mut AgentRuntime<D::Process>,
         now: Instant,
+        observation: &Result<ProcessObservation, ProcessDriverError>,
     ) -> Result<ControlProgress, SupervisorError> {
         if runtime.fenced {
             slot.pending_control = None;
@@ -103,9 +107,19 @@ impl<D: ProcessDriver> Supervisor<D> {
             now,
         )
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+        let terminal_observed = matches!(
+            observation,
+            Ok(ProcessObservation {
+                state: ProcessState::Exited(_) | ProcessState::ExitedPendingLogs(_),
+                ..
+            })
+        );
         let mut urgent = false;
         if let Some(control) = durable {
             self.cancel_pending_restart(agent_id, slot)?;
+            if terminal_observed {
+                return Ok(ControlProgress::Handled);
+            }
             urgent = control_is_urgent(control, now);
             if !urgent && slot.matrix.runtime.is_some() {
                 // Keep the existing companion-first continuation, bounded by the
@@ -164,14 +178,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             pending::stage_runtime(runtime, &mut slot.pending_control, control)?;
         }
-        if slot.pending_control.is_none() {
+        if terminal_observed || slot.pending_control.is_none() {
             return Ok(ControlProgress::Unchanged);
         }
-        let companion = if urgent {
-            self.kill_matrix_now(agent_id, slot)
-        } else {
-            Ok(())
-        };
         let main = pending::apply(
             agent_id,
             runtime,
@@ -184,6 +193,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 slot.events.push(event);
             }
         });
+        // Retain both results so a companion failure cannot suppress the main signal.
+        let companion = if urgent {
+            self.kill_matrix_now(agent_id, slot)
+        } else {
+            Ok(())
+        };
         let acknowledgement = if main.is_ok() {
             acknowledge_durable_request(record.layout.run_root(), durable)
         } else {

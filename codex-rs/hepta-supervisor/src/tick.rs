@@ -282,19 +282,20 @@ impl<D: ProcessDriver> Supervisor<D> {
                 SupervisorEventKind::DriverFault(crate::runtime::bounded_message(error.to_string())),
             );
         }
-        // The fenced owner's exact Kill is applied after a live poll, or after
-        // a failed probe. An actual terminal observation must never be signaled again.
+        // Read the process state before retrying any control signal. A terminal
+        // observation keeps its exact exit owner even when durable cleanup fails.
+        let observation = runtime.process.poll(self.config.driver_poll_batch);
         let control_result = if runtime.fenced {
             Ok(ControlProgress::Unchanged)
         } else {
-            self.retry_operator_control(agent_id, slot, runtime, now)
+            self.retry_operator_control(agent_id, slot, runtime, now, &observation)
         };
         // A successful termination CAS changed the exact exit pre-state.
         if observed_record.lifecycle.generation != runtime.generation {
             observed_record = self.record(agent_id)?;
         }
         let control_blocks_restart = !matches!(&control_result, Ok(ControlProgress::Unchanged));
-        let observation = match runtime.process.poll(self.config.driver_poll_batch) {
+        let observation = match observation {
             Ok(observation) => observation,
             Err(error) => {
                 if runtime.fenced
