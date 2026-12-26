@@ -1,0 +1,117 @@
+{
+  "actual_io_probe_count": 1,
+  "actual_return_reconciliation": {
+    "actual_returns_checked": 1380,
+    "adopted": false,
+    "candidate_native_calls": 345,
+    "candidate_vm_calls": 345,
+    "core": {
+      "id": "a-46789d3783b0475fbe244b4e9a8b49a6",
+      "sha256": "94538f8f884fbeb075c14bedfacc64027f97d81bc2f239be5014e785c3b26cbe",
+      "uri": "hia://artifacts/77ae8a17315e4af48527abe643077806"
+    },
+    "counts": {
+      "defined": 287,
+      "domain_rejected": 56,
+      "impossible_evidence": 2
+    },
+    "external_costs_complete": false,
+    "full_search_cost_complete": false,
+    "host_fraction_decode_is_not_hia_float": true,
+    "independent_native_scope": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+    "native_artifact": {
+      "id": "a-dead0ac5210e4e55b0702f71d313fc91",
+      "sha256": "a10834dea5fee7ebc34e2fa7ef99e2e9939c6a18fe1969a948cc8ca57676a117",
+      "uri": "hia://artifacts/78925714dd6a481cb52a52179b4febb8"
+    },
+    "new_native_or_vm_calls_by_this_reader": 0,
+    "same_artifact_baseline_native_calls": 345,
+    "same_core_baseline_vm_calls": 345,
+    "source_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+    "status": "passed",
+    "unique_cases": 345
+  },
+  "adapter_commit": "b01fc9d8127f53fe8bc40e14367e3d1f80b1f442",
+  "adapter_manifest_sha256": "5a45d7211a96117337ee31ac72ec0baceceb0f5461c9db462c7bfd609ead7971",
+  "adopted": false,
+  "baseline_value": "13720",
+  "boundaries": [
+    "Exact dyadic binary symmetric-likelihood posterior numerator/denominator only.",
+    "Host Fraction decoding is not HIA floating point.",
+    "No full400 tensor state, trained model, multimedia generation or performance claim.",
+    "Native refinement stays within the retained independent scalar safe-core assumptions.",
+    "Complete model/search/external orchestration cost is not established."
+  ],
+  "budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 30000,
+    "max_total_wall_ms": 1200000
+  },
+  "candidate_value": "13720",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "complete_original_artifacts": {
+    "all_sha256_verified": true,
+    "bytes": 2115659,
+    "count": 29
+  },
+  "core_inventory": {
+    "blocks": 3,
+    "effects": [],
+    "functions": 1,
+    "operations": 56,
+    "parameters": [
+      "u8",
+      "u8"
+    ],
+    "returns": [
+      "u32"
+    ]
+  },
+  "execution_scope": "Normal authorized HIA MCP route with exact published remote file adapter; one newly admitted candidate, one evaluation.",
+  "fresh_prepare": {
+    "cases": 345,
+    "defined": 287,
+    "domain_rejected": 56,
+    "host_fraction_checks": 14,
+    "impossible": 2
+  },
+  "frozen_reader_result": {
+    "bytes": 1120,
+    "sha256": "7e8c6cf65efa779ac8d7ee5861e4874948bf8ad35c8ab34e3c96e6d70b4d8a04"
+  },
+  "metric": "artifact_bytes",
+  "net_optimization_benefit_proved": false,
+  "new_native_vm_solver_model_calls_by_readback_or_packaging": 0,
+  "outcome": "unchanged",
+  "proof_checks": {
+    "core_admission": "proved",
+    "encoding_check": "proved",
+    "encoding_scope": "Same-implementation complete byte rederivation; not an independent checker.",
+    "lowering_deadline_met": true,
+    "lowering_obligation_results": [
+      "sat",
+      "unsat",
+      "unsat",
+      "unsat",
+      "unsat"
+    ],
+    "lowering_refinement": "proved",
+    "lowering_scope": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+    "same_core_behavior_equivalence": "proved"
+  },
+  "pure_identity_checks": {
+    "malformed_formats": 11,
+    "namespace": 20,
+    "python": 66,
+    "same_executor_javascript": 66
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "same_artifact_baseline_and_candidate": true,
+  "schema": "hepta-posterior16-v4-public-execution-receipt-v1",
+  "science_commit": "53ff686b7077bcffc27117cebc9b6c1ba5902630",
+  "science_manifest_sha256": "4deb41e9de606383216cbf1cb4747663b16d2986e11df728529dd14828af77d3",
+  "status": "passed",
+  "transport_prechecks": 56
+}
