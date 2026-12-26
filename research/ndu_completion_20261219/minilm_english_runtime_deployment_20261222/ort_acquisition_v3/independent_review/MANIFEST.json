@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.minilm.ort-v3.independent-review-manifest.v1",
+  "reviewed_index": "bc9c8f2300378c443d4c6aa0899ccb205ea6d40e",
+  "reviewed_manifest": "199c923cf9547d07bf8606a54d80a097606f00f8",
+  "reviewer": "ndu_theory_v2",
+  "conclusion": "No definite normal-path source blocker found within the reviewed scope.",
+  "timing_qualification": "No <=70s per-segment guarantee; socket timeout does not bound whole urllib open/read. Original Owner930/H1080 close contract retained.",
+  "read_accounting_qualification": "16MiB child structural bound is successful returned application bytes, not the aggregate requested amount or physical IO.",
+  "source_delta": {
+    "targets": 3,
+    "hunks": 20,
+    "added": 268,
+    "removed": 95,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "metadata_delta": {
+    "targets": 7,
+    "hunks": 14,
+    "added": 514,
+    "removed": 226,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "whole_read_roles": 45,
+  "whole_read_bytes": 368130,
+  "payloads": [
+    {
+      "name": "REVIEW_ZH.md",
+      "blob": "3b8121ee0652ceeec97ca917c3e145cab57f2840",
+      "bytes": 7533,
+      "sha256": "0c5b83e9815542057858723d94f040be8815ae5fa2445bebb2268819a9031117",
+      "lines": 51
+    },
+    {
+      "name": "READS_AND_CHECKS.json",
+      "blob": "08bf8ba06332e58660f6be6f8806e8b5dd11a068",
+      "bytes": 30116,
+      "sha256": "b3b3e2e018f99b74db5edf299fc7fb808380acc4e0ee444368bd8a6a6e2b07d4",
+      "lines": 928
+    }
+  ],
+  "payload_bytes": 37649,
+  "whole_payload_readback": true,
+  "new_execution": null,
+  "host_calls": 0,
+  "H_calls": 0,
+  "model_calls": 0,
+  "acquisition_HTTP": 0,
+  "ref_writes": 0,
+  "proposed_normal_prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/ort_acquisition_v3/peer_ndu_theory_v1/"
+}
