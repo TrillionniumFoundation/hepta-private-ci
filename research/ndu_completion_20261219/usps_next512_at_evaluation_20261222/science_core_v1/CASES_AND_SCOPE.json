@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.usps-next512.science-cases-plan.v1",
+  "source_only": true,
+  "entry": "holdout_at_cases.run_cases(record, deadline)",
+  "case_count": 16,
+  "expected_returns": 7,
+  "expected_designated_rejections": 9,
+  "cases": [
+    {
+      "index": 0,
+      "name": "kept_node_is_diagnostic",
+      "rejection": null
+    },
+    {
+      "index": 1,
+      "name": "omitted_node_has_no_fake_actor",
+      "rejection": null
+    },
+    {
+      "index": 2,
+      "name": "repeated_context_word_rejected",
+      "rejection": "repeated_fixed_at_prefix_word_identity"
+    },
+    {
+      "index": 3,
+      "name": "fixed_table_is_not_soft_probability",
+      "rejection": "fixed_at_table_not_old_soft_law"
+    },
+    {
+      "index": 4,
+      "name": "old_zero_leaf_anchors_in_keep",
+      "rejection": null
+    },
+    {
+      "index": 5,
+      "name": "zero_union_has_no_fake_output",
+      "rejection": null
+    },
+    {
+      "index": 6,
+      "name": "changed_output_word_rejected",
+      "rejection": "strict_actual_leaf_output_word_equality"
+    },
+    {
+      "index": 7,
+      "name": "wrong_omit_cost_delta_rejected",
+      "rejection": "actual_keep_omit_operation_delta:linear_mac"
+    },
+    {
+      "index": 8,
+      "name": "fixed_group_boundary",
+      "rejection": null
+    },
+    {
+      "index": 9,
+      "name": "partial_context_resume_rejected",
+      "rejection": "only_authenticated_complete_context_prefix"
+    },
+    {
+      "index": 10,
+      "name": "second_context_begin_rejected",
+      "rejection": "one_unrepeated_context_before_model"
+    },
+    {
+      "index": 11,
+      "name": "audit_reconstruction_is_lossless",
+      "rejection": null
+    },
+    {
+      "index": 12,
+      "name": "unverified_owner_write_rejected",
+      "rejection": "owner_complete_bytes_readback_receipt"
+    },
+    {
+      "index": 13,
+      "name": "all512_same_mu_fold",
+      "rejection": null
+    },
+    {
+      "index": 14,
+      "name": "different_resume_namespace_rejected",
+      "rejection": "one_create_only_context_namespace"
+    },
+    {
+      "index": 15,
+      "name": "duplicate_factor_key_rejected",
+      "rejection": "canonical_original_factor_bytes"
+    }
+  ],
+  "work": {
+    "neural_forwards": 0,
+    "model_initializations": 0,
+    "model_exp": 0,
+    "certified_exp": 0,
+    "log": 0,
+    "training": 0,
+    "reverse": 0,
+    "filesystem_calls": 0,
+    "synthetic_saved_comparisons": 1,
+    "synthetic_context_pairs": 512,
+    "synthetic_vertices": 512,
+    "comparison_integer_expression_units": 6295552
+  },
+  "not_qualified_by_old": {
+    "data_only_8": true,
+    "original_27": true,
+    "original_1080": true
+  },
+  "scope": "source boundary dictionaries and exact saved-value fold only; neither real file ownership nor cloud numeric/model equivalence is established",
+  "actual": null,
+  "H": null,
+  "requirements": [
+    "load all helpers before numerical/source before-snapshot",
+    "record all16 names and each actual error",
+    "preserve failure and actual work before model stage",
+    "separate qualification charge from 512 scientific reservations",
+    "no automatic old-case replay"
+  ]
+}
