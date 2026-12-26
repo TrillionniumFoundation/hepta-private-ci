@@ -46,7 +46,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA" --commit "$HEAD_SHA"
+          python3 scripts/hepta_ci_history.py --merge-base --with-blobs --commit "$BASE_SHA" --commit "$HEAD_SHA"
 
       - name: Resolve exact v8 crate version
         id: v8_version
