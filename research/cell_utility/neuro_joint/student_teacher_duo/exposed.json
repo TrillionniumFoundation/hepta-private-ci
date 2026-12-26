@@ -1,0 +1,700 @@
+{
+  "compiler": {
+    "bytes": 19432,
+    "compiler": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "digest": "ae944fa43114b84022486e3c0a08fa0a2884fb8095ea548e9d3fda45cf82215e",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared"
+    ],
+    "version": "14.2.0",
+    "zlib": 4674
+  },
+  "files": {
+    "../student_teacher_admit/replay.py": "3e13b4b530d748f250481fc6635dc87bc998a1fe7158522c700e70226796d551",
+    "../student_teacher_admit/results.json": "5bde0025700707931dde3af1ad8aca81cdfcc6b7f3a21c7f09d10f0ebf2b6ef8",
+    "../student_teacher_alphabet/selection.json": "509313cd8560b6a4cd98a209c639debcc8243e4052cbeb11579c3bda389f81c0",
+    "../student_teacher_decide/evaluate.py": "d170acad25184901bebcc9d55314024226d668f38fd20dc4b4bed84c7c567c27",
+    "../student_teacher_watch/monitor.cc": "8c285e0cc8a3d83e70b0237006108d21d8afe4e3251589ed7ddfa939bca72a48",
+    "../student_teacher_watch/monitor.py": "332f9dca40586f25d91f91c351160c257c9e116a71eed1ad82d9870a66f24054",
+    "PLAN.md": "31864b1a5733430945da6bb647288504d245ea4da01724598a6872a326fefce9",
+    "exposed.py": "ddce4a7e2af25688656f1dffd1ebeb5b74b942d6dad21be26adcce7355341a09",
+    "fit.py": "b379210f09e29f339d0929922aee82da54190bc9e0ffe3791ba740f2fad273f1",
+    "receiver.py": "695877694c9a97b9fec5ac4d04d2e576b57c4cc1b2a14988c7ed449cdd095ac0",
+    "selection.json": "95022cc44ef218b9cd95d53ca1ff0553016b44b8b1a1acd54a3ee7fb3e63c8c3",
+    "test_receiver.py": "9152a4369f25e41197a668db3cecfe52264d4ffc1d32268ad2455f72892d3639"
+  },
+  "masks": {
+    "admit": "4df78c94a211a2536202ff24ca70dbf94f546813b3722ecf4bf40b2d856448e5",
+    "duo": "a6e3b857428522f88618473135700f49a1d64f59b7bd8b4ee12a48b1dac4d340"
+  },
+  "packet": {
+    "config": "3b024002",
+    "diff": {
+      "bytes": 6884,
+      "digest": "b427118e33f4a4ef32e950fd49fe0ad496e388576994e9380346e36c4a626e57",
+      "zlib": 6359
+    },
+    "table": {
+      "bytes": 59861,
+      "digest": "a182b1ebbb3ab027913731a11c6e90568ef889189657943e6fba475b00866d41",
+      "zlib": 22839
+    }
+  },
+  "results": {
+    "hidden": {
+      "pairs": {
+        "admit_local": {
+          "best": "83709/102400",
+          "delta": "912299/1174405120",
+          "different_arms": 24864,
+          "different_first": 15695,
+          "down": 3458,
+          "panels_down": 491,
+          "panels_same": 1735,
+          "panels_up": 1358,
+          "periods_down": 1,
+          "periods_same": 0,
+          "periods_up": 55,
+          "same": 156337,
+          "up": 12237,
+          "worst": "-497209/614400"
+        },
+        "duo_admit": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 3584,
+          "panels_up": 0,
+          "periods_down": 0,
+          "periods_same": 56,
+          "periods_up": 0,
+          "same": 172032,
+          "up": 0,
+          "worst": "0"
+        },
+        "duo_four": {
+          "best": "12151/20480",
+          "delta": "-11674139/105696460800",
+          "different_arms": 2530,
+          "different_first": 1647,
+          "down": 1327,
+          "panels_down": 135,
+          "panels_same": 3407,
+          "panels_up": 42,
+          "periods_down": 46,
+          "periods_same": 2,
+          "periods_up": 8,
+          "same": 170385,
+          "up": 320,
+          "worst": "-7961/12800"
+        },
+        "duo_local": {
+          "best": "83709/102400",
+          "delta": "912299/1174405120",
+          "different_arms": 24864,
+          "different_first": 15695,
+          "down": 3458,
+          "panels_down": 491,
+          "panels_same": 1735,
+          "panels_up": 1358,
+          "periods_down": 1,
+          "periods_same": 0,
+          "periods_up": 55,
+          "same": 156337,
+          "up": 12237,
+          "worst": "-497209/614400"
+        },
+        "four_local": {
+          "best": "83709/102400",
+          "delta": "93781049/105696460800",
+          "different_arms": 27394,
+          "different_first": 17342,
+          "down": 3778,
+          "panels_down": 533,
+          "panels_same": 1558,
+          "panels_up": 1493,
+          "periods_down": 0,
+          "periods_same": 0,
+          "periods_up": 56,
+          "same": 154690,
+          "up": 13564,
+          "worst": "-497209/614400"
+        }
+      },
+      "stats": {
+        "admit": {
+          "drift": "478077315209/1127428915200",
+          "drift_losses": 72,
+          "early": 67290,
+          "eligible": 52096,
+          "error_panels": 2,
+          "errors": 2,
+          "future": "148298981/51609600",
+          "lowest": "-57/512",
+          "opportunities": 35938547,
+          "terminal": 0,
+          "triggered": 91897,
+          "within": "60214340101/105696460800"
+        },
+        "duo": {
+          "drift": "478077315209/1127428915200",
+          "drift_losses": 72,
+          "early": 67290,
+          "eligible": 52096,
+          "error_panels": 2,
+          "errors": 2,
+          "future": "148298981/51609600",
+          "lowest": "-57/512",
+          "opportunities": 35938547,
+          "terminal": 0,
+          "triggered": 91897,
+          "within": "60214340101/105696460800"
+        },
+        "four": {
+          "drift": "1793128783/4227858432",
+          "drift_losses": 73,
+          "early": 67337,
+          "eligible": 52096,
+          "error_panels": 2,
+          "errors": 2,
+          "future": "148306549/51609600",
+          "lowest": "-57/512",
+          "opportunities": 35946095,
+          "terminal": 0,
+          "triggered": 91908,
+          "within": "5974803/10485760"
+        },
+        "local": {
+          "drift": "1432159428857/3382286745600",
+          "drift_losses": 73,
+          "early": 66797,
+          "eligible": 52096,
+          "error_panels": 2,
+          "errors": 2,
+          "future": "49453777/17203200",
+          "lowest": "-57/512",
+          "opportunities": 35899252,
+          "terminal": 0,
+          "triggered": 91942,
+          "within": "60132233191/105696460800"
+        }
+      },
+      "usage": {
+        "admit": {
+          "active": 3288,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 177,
+          "stopped": 8,
+          "wire": 502425
+        },
+        "duo": {
+          "active": 3288,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 177,
+          "stopped": 8,
+          "wire": 502425
+        }
+      }
+    },
+    "independent": {
+      "pairs": {
+        "admit_local": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "periods_down": 0,
+          "periods_same": 16,
+          "periods_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "duo_admit": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "periods_down": 0,
+          "periods_same": 16,
+          "periods_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "duo_four": {
+          "best": "541997/614400",
+          "delta": "956707/3019898880",
+          "different_arms": 2694,
+          "different_first": 1609,
+          "down": 1004,
+          "panels_down": 146,
+          "panels_same": 708,
+          "panels_up": 170,
+          "periods_down": 2,
+          "periods_same": 0,
+          "periods_up": 14,
+          "same": 47543,
+          "up": 605,
+          "worst": "-1547/3200"
+        },
+        "duo_local": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "periods_down": 0,
+          "periods_same": 16,
+          "periods_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "four_local": {
+          "best": "1547/3200",
+          "delta": "-956707/3019898880",
+          "different_arms": 2694,
+          "different_first": 1609,
+          "down": 605,
+          "panels_down": 170,
+          "panels_same": 708,
+          "panels_up": 146,
+          "periods_down": 14,
+          "periods_same": 0,
+          "periods_up": 2,
+          "same": 47543,
+          "up": 1004,
+          "worst": "-541997/614400"
+        }
+      },
+      "stats": {
+        "admit": {
+          "drift": "408749325991/966367641600",
+          "drift_losses": 20,
+          "early": 19168,
+          "eligible": 14774,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "4707097/1638400",
+          "lowest": "0",
+          "opportunities": 10261281,
+          "terminal": 0,
+          "triggered": 26291,
+          "within": "17168163193/30198988800"
+        },
+        "duo": {
+          "drift": "408749325991/966367641600",
+          "drift_losses": 20,
+          "early": 19168,
+          "eligible": 14774,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "4707097/1638400",
+          "lowest": "0",
+          "opportunities": 10261281,
+          "terminal": 0,
+          "triggered": 26291,
+          "within": "17168163193/30198988800"
+        },
+        "four": {
+          "drift": "408597912901/966367641600",
+          "drift_losses": 20,
+          "early": 19207,
+          "eligible": 14774,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "42302117/14745600",
+          "lowest": "0",
+          "opportunities": 10249216,
+          "terminal": 0,
+          "triggered": 26224,
+          "within": "5719532041/10066329600"
+        },
+        "local": {
+          "drift": "408749325991/966367641600",
+          "drift_losses": 20,
+          "early": 19168,
+          "eligible": 14774,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "4707097/1638400",
+          "lowest": "0",
+          "opportunities": 10261281,
+          "terminal": 0,
+          "triggered": 26291,
+          "within": "17168163193/30198988800"
+        }
+      },
+      "usage": {
+        "admit": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 79,
+          "stopped": 0,
+          "wire": 11455
+        },
+        "duo": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 79,
+          "stopped": 0,
+          "wire": 11455
+        }
+      }
+    },
+    "one": {
+      "pairs": {
+        "admit_local": {
+          "best": "102641/204800",
+          "delta": "1628527/7549747200",
+          "different_arms": 945,
+          "different_first": 584,
+          "down": 107,
+          "panels_down": 3,
+          "panels_same": 1003,
+          "panels_up": 18,
+          "periods_down": 0,
+          "periods_same": 8,
+          "periods_up": 8,
+          "same": 48568,
+          "up": 477,
+          "worst": "-5551/12800"
+        },
+        "duo_admit": {
+          "best": "2263/3200",
+          "delta": "254593297/30198988800",
+          "different_arms": 37948,
+          "different_first": 18612,
+          "down": 3941,
+          "panels_down": 56,
+          "panels_same": 361,
+          "panels_up": 607,
+          "periods_down": 0,
+          "periods_same": 0,
+          "periods_up": 16,
+          "same": 30540,
+          "up": 14671,
+          "worst": "-103309/153600"
+        },
+        "duo_four": {
+          "best": "40859/76800",
+          "delta": "-57871/419430400",
+          "different_arms": 663,
+          "different_first": 300,
+          "down": 223,
+          "panels_down": 10,
+          "panels_same": 1012,
+          "panels_up": 2,
+          "periods_down": 10,
+          "periods_same": 4,
+          "periods_up": 2,
+          "same": 48852,
+          "up": 77,
+          "worst": "-127381/307200"
+        },
+        "duo_local": {
+          "best": "2263/3200",
+          "delta": "52221481/6039797760",
+          "different_arms": 38893,
+          "different_first": 19196,
+          "down": 4048,
+          "panels_down": 59,
+          "panels_same": 340,
+          "panels_up": 625,
+          "periods_down": 0,
+          "periods_same": 0,
+          "periods_up": 16,
+          "same": 29956,
+          "up": 15148,
+          "worst": "-103309/153600"
+        },
+        "four_local": {
+          "best": "2263/3200",
+          "delta": "265274117/30198988800",
+          "different_arms": 39556,
+          "different_first": 19496,
+          "down": 4125,
+          "panels_down": 61,
+          "panels_same": 328,
+          "panels_up": 635,
+          "periods_down": 0,
+          "periods_same": 0,
+          "periods_up": 16,
+          "same": 29656,
+          "up": 15371,
+          "worst": "-103309/153600"
+        }
+      },
+      "stats": {
+        "admit": {
+          "drift": "391549934749/966367641600",
+          "drift_losses": 17,
+          "early": 18145,
+          "eligible": 14256,
+          "error_panels": 1,
+          "errors": 1,
+          "future": "5163953/1843200",
+          "lowest": "-3017/102400",
+          "opportunities": 10065844,
+          "terminal": 0,
+          "triggered": 26148,
+          "within": "5512496449/10066329600"
+        },
+        "duo": {
+          "drift": "99253810987/241591910400",
+          "drift_losses": 34,
+          "early": 18240,
+          "eligible": 14256,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "6980713/2457600",
+          "lowest": "0",
+          "opportunities": 10267563,
+          "terminal": 0,
+          "triggered": 26871,
+          "within": "4198020661/7549747200"
+        },
+        "four": {
+          "drift": "99275878813/241591910400",
+          "drift_losses": 36,
+          "early": 18236,
+          "eligible": 14256,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "4654903/1638400",
+          "lowest": "0",
+          "opportunities": 10270962,
+          "terminal": 0,
+          "triggered": 26884,
+          "within": "4199062339/7549747200"
+        },
+        "local": {
+          "drift": "391401972953/966367641600",
+          "drift_losses": 18,
+          "early": 18135,
+          "eligible": 14256,
+          "error_panels": 1,
+          "errors": 1,
+          "future": "13766539/4915200",
+          "lowest": "-3017/102400",
+          "opportunities": 10061358,
+          "terminal": 0,
+          "triggered": 26134,
+          "within": "16530975239/30198988800"
+        }
+      },
+      "usage": {
+        "admit": {
+          "active": 27,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 16,
+          "stopped": 9,
+          "wire": 6235
+        },
+        "duo": {
+          "active": 1008,
+          "episodes": 16,
+          "openings": 16,
+          "periods": 16,
+          "probe": 16,
+          "stopped": 0,
+          "wire": 148480
+        }
+      }
+    },
+    "sizes": {
+      "pairs": {
+        "admit_local": {
+          "best": "31543/196608",
+          "delta": "2617339/483183820800",
+          "different_arms": 10,
+          "different_first": 4,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "periods_down": 0,
+          "periods_same": 15,
+          "periods_up": 1,
+          "same": 49148,
+          "up": 4,
+          "worst": "0"
+        },
+        "duo_admit": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "periods_down": 0,
+          "periods_same": 16,
+          "periods_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "duo_four": {
+          "best": "204157/153600",
+          "delta": "16555933/30198988800",
+          "different_arms": 2868,
+          "different_first": 1674,
+          "down": 1060,
+          "panels_down": 164,
+          "panels_same": 703,
+          "panels_up": 157,
+          "periods_down": 0,
+          "periods_same": 0,
+          "periods_up": 16,
+          "same": 47478,
+          "up": 614,
+          "worst": "-33575/32768"
+        },
+        "duo_local": {
+          "best": "31543/196608",
+          "delta": "2617339/483183820800",
+          "different_arms": 10,
+          "different_first": 4,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "periods_down": 0,
+          "periods_same": 15,
+          "periods_up": 1,
+          "same": 49148,
+          "up": 4,
+          "worst": "0"
+        },
+        "four_local": {
+          "best": "33575/32768",
+          "delta": "-87425863/161061273600",
+          "different_arms": 2878,
+          "different_first": 1678,
+          "down": 614,
+          "panels_down": 157,
+          "panels_same": 702,
+          "panels_up": 165,
+          "periods_down": 16,
+          "periods_same": 0,
+          "periods_up": 0,
+          "same": 47474,
+          "up": 1064,
+          "worst": "-204157/153600"
+        }
+      },
+      "stats": {
+        "admit": {
+          "drift": "815847062927/1717986918400",
+          "drift_losses": 10,
+          "early": 18732,
+          "eligible": 4999,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "18853579/5898240",
+          "lowest": "0",
+          "opportunities": 10096022,
+          "terminal": 0,
+          "triggered": 25857,
+          "within": "299555772697/483183820800"
+        },
+        "duo": {
+          "drift": "815847062927/1717986918400",
+          "drift_losses": 10,
+          "early": 18732,
+          "eligible": 4999,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "18853579/5898240",
+          "lowest": "0",
+          "opportunities": 10096022,
+          "terminal": 0,
+          "triggered": 25857,
+          "within": "299555772697/483183820800"
+        },
+        "four": {
+          "drift": "1467315324203/3092376453120",
+          "drift_losses": 10,
+          "early": 18778,
+          "eligible": 4999,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "1672631/524288",
+          "lowest": "0",
+          "opportunities": 10084777,
+          "terminal": 0,
+          "triggered": 25799,
+          "within": "99763625923/161061273600"
+        },
+        "local": {
+          "drift": "1223759830811/2576980377600",
+          "drift_losses": 10,
+          "early": 18731,
+          "eligible": 4999,
+          "error_panels": 0,
+          "errors": 0,
+          "future": "18853579/5898240",
+          "lowest": "0",
+          "opportunities": 10095936,
+          "terminal": 0,
+          "triggered": 25857,
+          "within": "49925525893/80530636800"
+        }
+      },
+      "usage": {
+        "admit": {
+          "active": 4,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 12180
+        },
+        "duo": {
+          "active": 4,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 12180
+        }
+      }
+    }
+  },
+  "windows": 319488
+}
