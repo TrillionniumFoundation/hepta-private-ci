@@ -152,9 +152,24 @@ fn validate_request_identity(
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "canonical intelligence provider requires published RunStart facts".to_string(),
+        ))
+    }
+
+    /// Receive the original authenticated publication, including its replay receipt.
+    /// Existing identity/record providers retain their build implementation.
+    /// A publication-aware provider overrides this method; direct legacy calls
+    /// then refuse unless that provider also explicitly implements build.
+    fn build_published(
+        &self,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(published.identity(), published.record())
+    }
 
     /// Open the original run's Cell journal/witness and authenticated control,
     /// readback and scoring owners. Missing deployment bindings cannot fall back

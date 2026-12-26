@@ -991,12 +991,18 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
+        let record = published.record();
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
+        if published.identity() != self.identity() {
+            return Err(AgentdError::Invalid(
+                "published RunStart belongs to another Agentd host".to_string(),
+            ));
+        }
         let (Some(runner), Some(provider)) = (
             self.intelligence_product.get(),
             self.intelligence_invocation.get(),
@@ -1022,17 +1028,16 @@ impl AgentdState {
         let (invocation, source16d_evaluation, cell_material) = match provider {
             crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Cell(provider) => {
                 let (invocation, cell) = runner
-                    .build_cell_host_invocation(
+                    .build_published_cell_host_invocation(
                         std::sync::Arc::clone(provider),
-                        self.identity.clone(),
-                        record.clone(),
+                        published.retain_for_worker(),
                     )
                     .await?;
                 (invocation, None, Some(cell))
             }
             _ => {
                 let (invocation, evaluation) = provider
-                    .build(runner, self.identity.clone(), record.clone())
+                    .build_published(runner, published.retain_for_worker())
                     .await?;
                 (invocation, evaluation, None)
             }

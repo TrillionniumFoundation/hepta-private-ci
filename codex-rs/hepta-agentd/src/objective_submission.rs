@@ -13,6 +13,7 @@ trait ObjectiveExecutionProfile {
     fn execute<'a>(
         agentd: &'a AgentdState,
         record: &'a RunStartRecordV1,
+        published: Option<&'a AgentdPublishedRunStartV1<'a>>,
     ) -> impl std::future::Future<Output = Result<&'static str, AgentdError>> + Send + 'a;
 }
 
@@ -33,6 +34,7 @@ impl ObjectiveExecutionProfile for FullObjectiveExecution {
     async fn execute<'a>(
         agentd: &'a AgentdState,
         record: &'a RunStartRecordV1,
+        published: Option<&'a AgentdPublishedRunStartV1<'a>>,
     ) -> Result<&'static str, AgentdError> {
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
@@ -48,7 +50,10 @@ impl ObjectiveExecutionProfile for FullObjectiveExecution {
                         None => Err(invalid("Circuit task has no terminal outcome")),
                     };
                 }
-                match agentd.start_canonical_intelligence(record).await? {
+                let published = published.ok_or_else(|| {
+                    invalid("canonical intelligence requires the authenticated publication")
+                })?;
+                match agentd.start_canonical_intelligence(published).await? {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process
@@ -85,6 +90,7 @@ impl ObjectiveExecutionProfile for FiniteDesktopExecution {
     async fn execute<'a>(
         agentd: &'a AgentdState,
         record: &'a RunStartRecordV1,
+        _published: Option<&'a AgentdPublishedRunStartV1<'a>>,
     ) -> Result<&'static str, AgentdError> {
         match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
@@ -106,6 +112,7 @@ impl ObjectiveExecutionProfile for FiniteNotesExecution {
     async fn execute<'a>(
         agentd: &'a AgentdState,
         record: &'a RunStartRecordV1,
+        _published: Option<&'a AgentdPublishedRunStartV1<'a>>,
     ) -> Result<&'static str, AgentdError> {
         match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
@@ -418,7 +425,20 @@ impl ObjectiveRuntimeHost {
         self.retain_original_run_start_before_execution(agentd, &record, &published)
             .await?;
 
-        let disposition = P::execute(agentd, &record).await?;
+        let published_run_start = match record.disposition {
+            RunStartObjectiveDispositionV1::Compiled => Some(
+                AgentdPublishedRunStartV1::from_authenticated_publication(
+                    agentd.identity(),
+                    &authenticated.claims().subject_id,
+                    &run_id,
+                    current_generation,
+                    &record,
+                    &published.publication,
+                )?,
+            ),
+            RunStartObjectiveDispositionV1::ExplicitAbstain => None,
+        };
+        let disposition = P::execute(agentd, &record, published_run_start.as_ref()).await?;
 
         Ok(ObjectiveStartResult::Admitted(ObjectiveRunAdmission {
             run_id: published.run_start.run_id.to_string(),

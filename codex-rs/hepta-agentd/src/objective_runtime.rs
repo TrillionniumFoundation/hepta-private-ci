@@ -80,6 +80,11 @@ pub use input::AgentdObjectiveInputOwnerV1;
 pub use input::AgentdObservedObjectiveInputV1;
 pub use input::ObjectiveInputCapacityV1;
 
+#[path = "objective_published_run_start.rs"]
+mod published;
+pub use published::AgentdPublishedRunStartV1;
+pub(crate) use published::RetainedPublishedRunStartV1;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {

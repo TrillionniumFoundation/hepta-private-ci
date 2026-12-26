@@ -128,3 +128,6 @@ impl AgentdIntelligenceProductRunnerV1 {
         result
     }
 }
+
+#[path = "intelligence_invocation_published_worker.rs"]
+mod published;

@@ -98,6 +98,33 @@ impl RegisteredIntelligenceInvocationProviderV1 {
             }
         }
     }
+
+    pub(crate) async fn build_published(
+        &self,
+        runner: &AgentdIntelligenceProductRunnerV1,
+        published: crate::objective_runtime::RetainedPublishedRunStartV1,
+    ) -> Result<
+        (
+            AgentdIntelligenceInvocationV1,
+            Option<Box<AgentdSignedEvaluationV1>>,
+        ),
+        AgentdError,
+    > {
+        match self {
+            Self::Cell(_) => Err(AgentdError::Invalid(
+                "Cell provider requires the explicit Cell build route".to_string(),
+            )),
+            Self::Current(provider) => runner
+                .build_published_host_invocation(Arc::clone(provider), published)
+                .await
+                .map(|invocation| (invocation, None)),
+            Self::Source16d(_) => {
+                let view = published.view();
+                self.build(runner, view.identity().clone(), view.record().clone())
+                    .await
+            }
+        }
+    }
 }
 
 pub(crate) struct CellInvocationMaterialV1 {
