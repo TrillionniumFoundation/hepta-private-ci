@@ -1,0 +1,73 @@
+block count(ct:readbuf,cd:readbuf,co:mutbuf,cj:u64,ci:u64,cb:u64,sums:u64)
+  cone:u64 = const() {"value":1}
+  cpos:usize = int.cast(ci) {"mode":"wrap"}
+  cbyte:u8 = buffer.load(cd,cpos)
+  cdigit:usize = int.cast(cbyte) {"mode":"wrap"}
+  cthree:usize = const() {"value":3}
+  cscaled:usize = int.shl.checked(cdigit,cthree)
+  cbase:usize = const() {"value":912}
+  coffset:usize = int.add.wrap(cbase,cscaled)
+  val:u64 = buffer.load.u64.le(ct,coffset)
+  more:u64 = int.add.wrap(sums,val)
+  incr:u64 = int.add.wrap(ci,cone)
+  limit:u64 = const() {"value":16}
+  bound:u64 = int.add.wrap(cj,limit)
+  enough:bool = compare.eq(incr,bound)
+  reserved:u64 = const() {"value":0}
+  legal:bool = compare.ne(val,reserved)
+  continue:bool = bool.and(legal,enough)
+  branch continue choose(ct,cd,co,cj,cb,more) again(ct,cd,co,cj,incr,cb,more,legal)
+block again(at:readbuf,ad:readbuf,ao:mutbuf,aj:u64,ai:u64,ab:u64,total:u64,passed:bool)
+  branch passed count(at,ad,ao,aj,ai,ab,total) bad()
+block choose(st:readbuf,sd:readbuf,so:mutbuf,sj:u64,sb:u64,widths:u64)
+  lane:u64 = const() {"value":65535}
+  k0:u64 = const() {"value":0}
+  min0:u64 = bit.and(widths,lane)
+@CHOICE@
+  s_shift:u64 = const() {"value":3}
+  pos:u64 = int.shr.checked(sj,s_shift)
+  offset:usize = const() {"value":0}
+  already:u64 = buffer.load.u64.le(so,offset)
+  mode:u64 = int.shl.checked(k3,pos)
+  selected:u64 = bit.or(already,mode)
+  _ = buffer.store.u64.le(so,offset,selected)
+  s_lane:u64 = const() {"value":11}
+  scaled:u64 = int.shl.checked(k3,s_lane)
+  lookup:u64 = const() {"value":2960}
+  base:u64 = int.add.wrap(lookup,scaled)
+  jump emit(st,sd,so,sj,sb,base)
+block emit(et:readbuf,ed:readbuf,eo:mutbuf,ei:u64,eb:u64,first:u64)
+  eone:u64 = const() {"value":1}
+  ethree:u64 = const() {"value":3}
+  epos:usize = int.cast(ei) {"mode":"wrap"}
+  ebyte:u8 = buffer.load(ed,epos)
+  edigit:usize = int.cast(ebyte) {"mode":"wrap"}
+  eamount:usize = const() {"value":3}
+  eoffset:usize = int.shl.checked(edigit,eamount)
+  idx:usize = int.cast(first) {"mode":"wrap"}
+  cell:usize = int.add.wrap(idx,eoffset)
+  option:u64 = buffer.load.u64.le(et,cell)
+  eight:u64 = const() {"value":8}
+  byte:u64 = const() {"value":255}
+  seven_bits:u64 = const() {"value":7}
+  value:u64 = int.shr.checked(option,eight)
+  width:u64 = bit.and(option,byte)
+  pointer:u64 = int.shr.checked(eb,ethree)
+  amount:u64 = bit.and(eb,seven_bits)
+  addr:usize = int.cast(pointer) {"mode":"wrap"}
+  old:u64 = buffer.load.u64.le(eo,addr)
+  shifted:u64 = int.shl.checked(value,amount)
+  new:u64 = bit.or(old,shifted)
+  _ = buffer.store.u64.le(eo,addr,new)
+  advanced:u64 = int.add.wrap(eb,width)
+  next:u64 = int.add.wrap(ei,eone)
+  low:u64 = const() {"value":15}
+  lower:u64 = bit.and(next,low)
+  none:u64 = const() {"value":0}
+  last:bool = compare.eq(lower,none)
+  branch last blockend(et,ed,eo,next,advanced) emit(et,ed,eo,next,advanced,first)
+block blockend(bt:readbuf,bd:readbuf,bo:mutbuf,bj:u64,bb:u64)
+  endpos:u64 = const() {"value":128}
+  empty:u64 = const() {"value":0}
+  complete:bool = compare.eq(bj,endpos)
+  branch complete done(bb) count(bt,bd,bo,bj,bj,bb,empty)
