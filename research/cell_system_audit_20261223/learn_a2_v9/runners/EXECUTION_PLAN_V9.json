@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.research.har.a2-concrete-execution-plan.v9",
+  "status": "STATIC_ONLY_V9_NEW_CLEAN_CHECKOUT_REQUIRED_NO_PREPARE_OR_CARGO_EXECUTED",
+  "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+  "product_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+  "source_manifest_sha256": "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d",
+  "host": "pocket4",
+  "source_root": "/home/alex/work/cell-fcf2-learn-a2-static-v9-20261223",
+  "checkout": "/home/alex/work/cell-fcf2-learn-a2-owner-v9-20261223",
+  "evidence": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223",
+  "shared_target": "/home/alex/work/cell-fcf2-canary-target-20261223",
+  "runners": "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223",
+  "transport": "/home/alex/work/a2q9",
+  "queue": "V8 original build succeeded; its sole artificial qualification failed and ended. V9 is an isolated caller-runtime repair. Every stage still requires exact root GO; no automatic retry.",
+  "commands": {
+    "prepare": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/prepare_v9.py"
+    ],
+    "observe": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/observe_tools_v9.py"
+    ],
+    "build": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/build_v9.py"
+    ],
+    "qualify": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/qualify_v9.py"
+    ],
+    "fix": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/finalize_v9.py",
+      "fix"
+    ],
+    "fmt": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/finalize_v9.py",
+      "fmt"
+    ],
+    "collect": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/collect_v9.py"
+    ]
+  },
+  "process_limits": {
+    "prepare": {
+      "timeout_seconds": 1800,
+      "memory_max_bytes": 1073741824
+    },
+    "observe": {
+      "timeout_seconds": 180,
+      "memory_max_bytes": 536870912
+    },
+    "build_and_fix": {
+      "timeout_seconds": 5400,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "nice": 5
+    },
+    "qualification": {
+      "timeout_seconds": 720,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "nice": 5
+    },
+    "fmt": {
+      "timeout_seconds": 600,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 200,
+      "nice": 5
+    },
+    "collect": {
+      "timeout_seconds": 600,
+      "memory_max_bytes": 1073741824
+    }
+  },
+  "cargo_command": [
+    "/home/alex/.cargo/bin/cargo",
+    "build",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--example",
+    "learn_r1_a2"
+  ],
+  "new_explicit_profile_inputs": {
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_DEV_INCREMENTAL": "false",
+    "CARGO_INCREMENTAL": "0",
+    "other_dev_defaults": "unchanged, including original overflow/debug-assertions; no release profile/no all-features"
+  },
+  "scope": {
+    "cargo_build_attempts": 1,
+    "qualification_attempts": 1,
+    "successful_roster_reader": 133,
+    "first_failure_reader_upper": 198,
+    "positive_invocations": 11,
+    "expected_rejections": 19,
+    "native": 0,
+    "dataset": 0,
+    "training": 0,
+    "auto_retries": 0,
+    "tests_after_fix_fmt": 0
+  },
+  "root_go_fields": {
+    "common": [
+      "status=GO",
+      "stage",
+      "product_head",
+      "product_tree",
+      "source_manifest_sha256",
+      "runner_manifest_sha256",
+      "tool_observation_sha256"
+    ],
+    "build": [
+      "shared_target_release_confirmed=true"
+    ],
+    "qualification": [
+      "build_result_sha256",
+      "binary_sha256"
+    ],
+    "scope_restoration": "Only if fix changes existing parent files: stop; retain full dirty snapshot; root may approve exact parent restoration, never rerun fix."
+  },
+  "partial_failure": "First unexpected failure ends this version; original process logs, BEGIN, compiler exit or Reader unknown state retained. Do not launch a duplicate after channel timeout.",
+  "qualification_deadline": "Original600s checked after per-call retained verification, source/tree checks, RESULT write and full wrapper checks;720s is outer process timeout only",
+  "source_change": {
+    "original_v8_preserved": true,
+    "Rust_changed": 1,
+    "other_Rust_unchanged": 17,
+    "qualification_python_changed": 0,
+    "qualification_python_unchanged": 3,
+    "qualification_protocol_unchanged": true,
+    "read_only_product_references": 58,
+    "mechanism": "Research driver new_multi_thread + worker_threads(1), original max_blocking_threads(1). Existing managed token/permit, issuer future, all deadlines, production and finite numerical roster unchanged."
+  },
+  "previous_target_release": {
+    "path": "/home/alex/work/cell-fcf2-a1-reader555b-20261223-v1/TARGET_RELEASE_V1.json",
+    "bytes": 1833,
+    "sha256": "c9c6467c994b3ab7de6c4576ddc65f085b2c64e9043236dd4b3ff8b6c43e127c"
+  },
+  "prior_failed_build": {
+    "job_id": "1a2a5215767-d253-16719",
+    "source_manifest_sha256": "06ad99e1eb52f3f487718e76cc61acdd4dc4870f52845133f13c072d87aa2536",
+    "returncode": 101,
+    "result": {
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v6-20261223/BUILD_RESULT_V6.json",
+      "bytes": 10658,
+      "sha256": "bcb23b4616da5e10bdf96732c3054004ba17068dfb3f21445312dcf9f5d2fee4"
+    },
+    "elapsed_ns": 389947902875,
+    "Reader": 0,
+    "native": 0,
+    "data": 0,
+    "training": 0
+  },
+  "prior_failed_qualification": {
+    "job_id": "1a2a535e25f-d253-16909",
+    "source_manifest_sha256": "98996fb3e7ddced912c87a8c3cd305f161adc051113ccd349a8163e57d839d72",
+    "returncode": 1,
+    "result": {
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v7-20261223/artificial-qualification/RESULT.json",
+      "bytes": 4153,
+      "sha256": "e74d362c59ac2f40273d3b245a4154a186b7c88b2b064e205f3b0fdc73a65c48"
+    },
+    "checked_Reader": 32,
+    "unverified_roster_phase": {
+      "name": "owned_tie_64",
+      "exact_count": null,
+      "input_upper": 64
+    },
+    "original_partial": {
+      "stage_begins": 1,
+      "complete_rows": 0,
+      "Reader_exact": null,
+      "unknown_upper": 1,
+      "unattempted": 63
+    },
+    "native": 0,
+    "data": 0,
+    "training": 0,
+    "automatic_retries": 0
+  },
+  "prior_successful_build_v7": {
+    "job_id": "1a2a52f2e30-d253-16864",
+    "result": {
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v7-20261223/BUILD_RESULT_V7.json",
+      "bytes": 10702,
+      "sha256": "5c0ae7f8bbf543dbdb22bba6a0026bc4b1aaae718db3469c00ff23631ec11899"
+    },
+    "binary_sha256": "5d103605ae9799d14c6a022744fa55d9d5997a136555db293f3dd7b16b7b7b12",
+    "qualified": false
+  },
+  "child_deadline_scope": "V8 conservative per-window child bounds are unchanged; same original600s qualification/1200s unit. No old pending input or deadline is rebound. V8 failure remains original unknown.",
+  "prior_failed_qualification_v8": {
+    "job_id": "1a2a552c859-d253-16b99",
+    "source_manifest_sha256": "d745284a47f480af0b59f8f70b3801fd5acde831a59e764697375e1283db4a5a",
+    "returncode": 1,
+    "result": {
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v8-20261223/artificial-qualification/RESULT.json",
+      "bytes": 4143,
+      "sha256": "39fe555dd881d4220efc3c6a49f800cbad96c7e5e26862698b086e98a48b1844"
+    },
+    "checked_Reader": 32,
+    "unverified_roster_phase": {
+      "name": "owned_tie_64",
+      "exact_count": null,
+      "input_upper": 64
+    },
+    "original_partial": {
+      "stage_begins": 1,
+      "complete_rows": 0,
+      "Reader_exact": null,
+      "unknown_upper": 1,
+      "unattempted": 63
+    },
+    "native": 0,
+    "data": 0,
+    "training": 0,
+    "automatic_retries": 0,
+    "original_label": "Cell managed worker context"
+  },
+  "prior_successful_build_v8": {
+    "job_id": "1a2a54ac836-d253-16adf",
+    "result": {
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v8-20261223/BUILD_RESULT_V8.json",
+      "bytes": 10694,
+      "sha256": "786d2f4e1c8c67e64a5946d9694c9d80479767082914896c47aaa730ad0968a4"
+    },
+    "binary_sha256": "9fdd0613cab274523884dadbf10abe6e09d267a18f571d7d5843ab3269aed21e",
+    "qualified": false
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.research.har.a2-capacity-qualification.b2",
+  "state": "STATIC_ZERO_B2_EXECUTION",
+  "parent": {
+    "source_manifest": "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d",
+    "binary": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e",
+    "qualification": "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad",
+    "old_30_133_roster_reexecuted": false
+  },
+  "candidate_source": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+  "core_source": "a0235c57aae45bb69aa18f39b6da9b116cd72c6e0354da1aca935c40dc6e84e7",
+  "only_Rust_change": "MAX_OUTPUT 128MiB -> 512MiB;17 other Rust and58 product references exact",
+  "unchanged": {
+    "units": 56,
+    "active_ns_per_unit": 1200000000000,
+    "memory_bytes": 2147483648,
+    "tree_entries": 131072,
+    "numeric_algorithm": true,
+    "seeds": true,
+    "normalizer": true,
+    "candidates": true,
+    "thresholds": true,
+    "E_gate": true
+  },
+  "python_roster": [
+    "cap_minus_one",
+    "cap_exact",
+    "cap_plus_one",
+    "old_cap_plus_one",
+    "retained_decrease_rejected",
+    "unknown_prefix_blocks_followup"
+  ],
+  "python_counts": {
+    "retained": 4,
+    "audit": 7,
+    "expected_returns": 9,
+    "expected_ValueError": 2,
+    "reader": 0,
+    "native": 0
+  },
+  "a2_roster": [
+    [
+      "old_reject",
+      "old_V9",
+      134217729,
+      "pre-Ledger cap refusal;output absent",
+      0
+    ],
+    [
+      "cap_minus",
+      "new_B2",
+      536870911,
+      "Ledger admitted,then fixed invalid profile refusal before head/Reader;terminal cap also fails",
+      0
+    ],
+    [
+      "cap_exact",
+      "new_B2",
+      536870912,
+      "inclusive initial gate;then same profile refusal;terminal cap fails after records",
+      0
+    ],
+    [
+      "cap_plus",
+      "new_B2",
+      536870913,
+      "pre-Ledger cap refusal;output absent",
+      0
+    ],
+    [
+      "actual_train",
+      "new_B2",
+      134217729,
+      "actual train_batch16 on independent new padded unit",
+      16
+    ],
+    [
+      "actual_owned",
+      "new_B2",
+      "same previous unit/no padding decrease",
+      "actual R1 owner/CURRENT/committed axis0/ordinary consumer",
+      1
+    ]
+  ],
+  "expected_total": {
+    "actual_children": 6,
+    "success": 2,
+    "refusal": 4,
+    "Reader": 17,
+    "native": 0,
+    "official_rows": 0,
+    "training_updates": 0,
+    "first_failure_Reader_upper": 17
+  },
+  "numeric_reference": {
+    "original_V9_tie_head": true,
+    "all_QKVL_zero": true,
+    "bias_q24": 8388608,
+    "actual_expected_score": 8388608,
+    "owned_choice": "action.read",
+    "owned_cell_frames": 3,
+    "owned_witness_frames": 3,
+    "owned_metrics_frames": 2
+  },
+  "resources": {
+    "internal_whole_wrapper_ns": 180000000000,
+    "h_outer_seconds": 240,
+    "memory_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "qualification_logical_bytes": 4294967296,
+    "python_padding_logical_bytes": 1744830465,
+    "a2_padding_logical_bytes": 1879048194,
+    "total_padding_logical_bytes": 3623878659,
+    "padding_content_read_or_hash": false,
+    "FSIZE": "observe inherited cap;fail if below536870913;never modify"
+  },
+  "retention": "Create-only distinct sparse units and all original inputs/BEGIN/process stdout/stderr/RESULT/CHECK/owner/journal/witness/metrics. No truncate/delete/compressed replacement.",
+  "limits": "cap-1/cap prove initial Ledger inclusion only, not full successful computation at cap. Sparse st_size is not physical allocation/cumulative writes. Unchanged131072-entry limit only source-verified, no130k-file test.",
+  "stop": "First unexpected failure, mismatch, deadline, resource or unresolved work stops;no adaptation/retry. Preserve partial actual counts and unknown upper.",
+  "deadline": "Same original180s covers guards,actual work,RESULT verification and wrapper retention. Final bounded observation receipt write is explicitly outside its own measured interval.",
+  "dependency_scope": "Original fixtures/verify/PROTOCOL are byte copies;old qualifier never imported/run. Parent30/133 remains distinct;only actual new results may qualify newbinary.",
+  "prospective_study": "No B2 study/official data/HIA/optimizer/E. B1 remains failed with all cost and unknown tail."
+}

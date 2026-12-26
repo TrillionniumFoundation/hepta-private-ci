@@ -1,0 +1,234 @@
+{
+  "schema": "hepta.research.har.a2-qualification.protocol.v4",
+  "status": "FROZEN_CANDIDATE_ZERO_RUST_DATA_READER_NATIVE_EXECUTION",
+  "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+  "product_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+  "purpose": "Qualify only the bounded original Reader/R1-owner/committed-axis consumer interface with fixed artificial inputs.",
+  "scope": {
+    "dataset_rows": 0,
+    "training_updates": 0,
+    "hia_native_calls": 0,
+    "model": "original published SequenceReader",
+    "runtime_generation": 1,
+    "logical_cell_id": "research.har.fixed.reader",
+    "separate_learning_generation": true,
+    "head_json_reserialization_after_selection": false,
+    "original_global_normalizer": "one shared profile across all seven nominal arms and all eight declared seeds",
+    "new_science_adoption_authority": false
+  },
+  "success_roster": [
+    {
+      "name": "train_low",
+      "mode": "train_batch",
+      "reader_calls": 16,
+      "expected_q24_bias": "Q/4"
+    },
+    {
+      "name": "train_high",
+      "mode": "train_batch",
+      "reader_calls": 16,
+      "expected_q24_bias": "3Q/4"
+    },
+    {
+      "name": "owned_tie_64",
+      "mode": "owned_chunk",
+      "reader_calls": 64,
+      "expected_q24_bias": "Q/2",
+      "expected_agentd": "action.read",
+      "expected_frames": 192,
+      "witness_frames": 192,
+      "metrics_frames": 128,
+      "original_control_records": 64
+    },
+    {
+      "name": "owned_low",
+      "mode": "owned_chunk",
+      "reader_calls": 1,
+      "expected_q24_bias": "Q/4",
+      "expected_agentd": "abstain"
+    },
+    {
+      "name": "owned_high",
+      "mode": "owned_chunk",
+      "reader_calls": 1,
+      "expected_q24_bias": "3Q/4",
+      "expected_agentd": "action.read"
+    },
+    {
+      "name": "original_readback",
+      "mode": "owner_head_readback",
+      "reader_calls": 0,
+      "from": "owned_low actual original Artifact Owner/CURRENT/head payload",
+      "full_json_bytes_unchanged": true
+    },
+    {
+      "name": "next_scope_use",
+      "mode": "owned_chunk",
+      "reader_calls": 1,
+      "from": "owned_low actual original Artifact Owner/CURRENT/head payload",
+      "new_runtime_generation": 1,
+      "learning_generation": 2,
+      "full_json_bytes_unchanged": true,
+      "expected_agentd": "abstain"
+    },
+    {
+      "name": "train_boundary_low",
+      "mode": "train_batch",
+      "reader_calls": 16,
+      "expected_score_q24": 4,
+      "expected_agentd": null,
+      "nonzero_coefficients": true,
+      "domain_boundary_input": -349525
+    },
+    {
+      "name": "owned_boundary_low",
+      "mode": "owned_chunk",
+      "reader_calls": 1,
+      "expected_score_q24": 4,
+      "expected_agentd": "abstain",
+      "nonzero_coefficients": true,
+      "domain_boundary_input": -349525
+    },
+    {
+      "name": "train_boundary_high",
+      "mode": "train_batch",
+      "reader_calls": 16,
+      "expected_score_q24": 16777212,
+      "expected_agentd": null,
+      "nonzero_coefficients": true,
+      "domain_boundary_input": 349525
+    },
+    {
+      "name": "owned_boundary_high",
+      "mode": "owned_chunk",
+      "reader_calls": 1,
+      "expected_score_q24": 16777212,
+      "expected_agentd": "action.read",
+      "nonzero_coefficients": true,
+      "domain_boundary_input": 349525
+    }
+  ],
+  "expected_rejections": [
+    "unknown_label_field",
+    "sixty_five_windows",
+    "duplicate_window",
+    "bad_numeric_pin",
+    "wrong_boot",
+    "wrong_time_namespace",
+    "expired_original_deadline",
+    "renewed_unit_budget",
+    "wrong_full_head_pin",
+    "wrong_head_cell",
+    "wrong_global_normalizer",
+    "out_of_domain_bias",
+    "wrong_head_width",
+    "wrong_producer_pin",
+    "old_owner_manifest_drift",
+    "old_owner_head_floor_drift",
+    "owner_wrong_unit",
+    "input_above_original_bound",
+    "input_below_original_bound"
+  ],
+  "counts": {
+    "successful_invocations": 11,
+    "expected_rejections": 19,
+    "total_invocations": 30,
+    "expected_reader_calls_on_complete_success": 133,
+    "actual_reader_upper_if_first_failure_in_a_rejection_reaches_its_maximum_input": 198,
+    "expected_owned_reader_calls": 69,
+    "expected_owned_cell_frames": 207,
+    "expected_owned_witness_frames": 207,
+    "expected_owned_metrics_frames": 138,
+    "hia_native_calls": 0
+  },
+  "numerical_reference": {
+    "original_seven_positive_invocations": "all four twelve-element weight vectors zero; biases Q/4, Q/2 or 3Q/4",
+    "original_window_formula": "((row*12+col+n)%7-3)*1024",
+    "additional_boundary_heads": {
+      "low": {
+        "query_q24": "12 * +Q/2",
+        "key_q24": "12 * +Q/2",
+        "value_q24": "12 * +Q",
+        "local_q24": "12 * +Q",
+        "bias_q24": "Q/4",
+        "input_q24": "192 * -349525",
+        "expected_score_q24": 4
+      },
+      "high": {
+        "query_q24": "12 * +Q/2",
+        "key_q24": "12 * -Q/2",
+        "value_q24": "12 * +Q",
+        "local_q24": "12 * +Q",
+        "bias_q24": "3Q/4",
+        "input_q24": "192 * +349525",
+        "expected_score_q24": 16777212
+      }
+    },
+    "window_shape": [
+      16,
+      12
+    ],
+    "feature_abs_bound": 349525,
+    "actual_maximum_row_l1": 4194300,
+    "masked_rows": 0,
+    "coordinates": "actual ImmutableFeatureSequenceV3 getter: x=y=0; time_micros=i*160000 for i=0..15",
+    "time_distance_in_original_reader": "1+floor(abs(time_i-time_j)/100000); not only a provenance tag",
+    "attention": "causal",
+    "pairs_per_reader": 136,
+    "no_parameter_search": true,
+    "boundary_rejections": "one actual input coordinate at +/-349526, with actual full numeric pin recomputed; must reject before CALL_BEGIN",
+    "general_paper_domain": "B=12*349525=Q/4-4; score in [4,Q-4]; exact integer RNE/toward-zero proof in IMPLEMENTATION_ZH.md",
+    "artificial_scope": "Extremal signed matrices probe the Reader input domain. They are not claimed to be actual transformed HAR rows."
+  },
+  "resource_contract": {
+    "actual_cgroup_memory_max_bytes": 2147483648,
+    "actual_cgroup_cpu_quota_at_most_cpus": 1,
+    "original_qualification_active_deadline_ns": 600000000000,
+    "original_science_unit_active_ceiling_ns": 1200000000000,
+    "output_gate_bytes": 134217728,
+    "model_workers": 1,
+    "blas_threads": 1,
+    "automatic_retries": 0,
+    "process_termination_on_original_timeout": "one TERM, wait at most5s, then KILL and wait at most5s; original unknown kept, no new attempt",
+    "artifact_lease_horizon_ms": 259200000,
+    "artifact_lease_is_not_active_compute_budget": true,
+    "aggregate_output_limit_scope": "original admission/per-call/terminal checkpoints plus independent final check; not a filesystem quota"
+  },
+  "invariants": [
+    "One exact immutable selected head JSON survives readback and next scope without reserialization.",
+    "Original ArtifactOwnerCurrentReader rechecks the exact signed CURRENT, all three full manifest projections, then actual head bytes, then original CURRENT again.",
+    "Every owned window loads actual original three-component R1 closure and checks currentness before Ready admission/attempt and after ACK before scoring.",
+    "One original CJ03 Sparse definition/owner/witness/control/metrics persists across at most64 windows; distinct operations follow actual window NDU/context; no wrapper clone replaces the owner.",
+    "The original actual committed axis0 alone sets fixed confidence p*256 and the independent Q/2 policy threshold; labels are absent from Rust inputs.",
+    "Currentness, numerical correctness, and artificial checked canonical preparation do not establish production RunStart/V3/effect authority or experimental adoption.",
+    "The HAR branch is bound to the original protocol digest, original eight seeds and original +/-Q/2 Q/K magnitudes; immutable per-seed Q/K equality is checked by A3.",
+    "No head bytes are reserialized when run/scope changes; all six encoding digests and the sole T1 normalizer remain shared across all seven arms and eight seeds."
+  ],
+  "identity_guards": [
+    "All candidate Rust files and Python qualification/protocol source are pinned before and after.",
+    "The actual compiled executable SHA and source-bound build receipt are independent inputs.",
+    "A new isolated checkout is pinned to exact published555b commit/tree; all57 product references and original17 R1 final identities are checked before and after."
+  ],
+  "raw_evidence": [
+    "Every subprocess original stdout/stderr, BEGIN and terminal process record.",
+    "All input JSON and shared profile/head exact bytes.",
+    "All per-invocation original Artifact Owner/CURRENT/payloads, CJ03 journal/witness/control/metrics/attempt/FinalUse stores.",
+    "Head full JSON, original-decoder semantic,49-value LE and frozen Q/K24-value LE identities recorded separately; actual immutable coordinates retained in every original BEGIN.",
+    "Unknown/open phases retain exact_count=null and original input upper bound, never silently zero.",
+    "Literal independent CJ03 frame/witness/metrics parsing from fixed source pins; no model reexecution."
+  ],
+  "stop_rule": "First unexpected failure, mismatch, original deadline or resource failure ends the roster; retain all originals; never retry/adapt seeds, heads, input values, thresholds, scopes, or parameters.",
+  "execution_status": {
+    "rust_builds": 0,
+    "reader_calls": 0,
+    "native_calls": 0,
+    "har_rows": 0
+  },
+  "preserved_preexecution_source_version": "V3; never built or numerically executed",
+  "original_har_protocol": {
+    "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/PROTOCOL.json",
+    "bytes": 9605,
+    "sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b"
+  },
+  "original_data_source_manifest_sha256": "818e71113ea0dc4b4a500e7534e6301d198e050e98c7c450031a0ca9fa2b6a88"
+}
