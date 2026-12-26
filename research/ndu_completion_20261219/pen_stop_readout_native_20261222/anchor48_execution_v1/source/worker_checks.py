@@ -198,3 +198,78 @@ def borrow_checks(toolchain, source, tree, target, output, env, artifacts, deadl
         argv = [str(toolchain / "bin/rustc"), "--edition=2024", "--crate-type=lib",
                 "--emit=metadata", "--error-format=json", "--target", "x86_64-unknown-linux-gnu",
                 "--crate-name", "worker_borrow_" + ident.lower(), str(source / name),
+                "-o", str(metadata), "-L", "dependency=" + artifacts["dependency_directory"]]
+        for crate in sorted(artifacts["libraries"]):
+            argv.extend(["--extern", crate + "=" + artifacts["libraries"][crate]["path"]])
+        streams, receipt = command(argv, tree / "codex-rs", env, output / "commands",
+            ident, deadline, 30, 1024 ** 2, meter, expected)
+        require(streams["stdout"] == b"", "rustc_diagnostic_stdout_empty")
+        checked = diagnostics(streams["stderr"], source / name, code)
+        pin = artifact_pin(metadata, output, deadline) if expected == 0 else None
+        if expected != 0:
+            require(not metadata.exists() and not metadata.is_symlink(), "no_negative_rmeta")
+        case.update(passed=True, diagnostics=checked, rmeta=pin, owner_receipt=receipt)
+    return list(BORROW_OBSERVED)
+
+
+def runtime_tests(artifacts, tree, output, env, deadline, meter):
+    argv = [artifacts["test"]["path"], "observed_path_tests::",
+            "--test-threads=1", "--color", "never", "--format", "pretty"]
+    streams, receipt = command(argv, tree / "codex-rs/hepta-infer-worker-host", env,
+        output / "commands", "four_worker_host_paths", deadline, 60, 1024 ** 2, meter)
+    text = streams["stdout"].decode("utf-8", "strict")
+    actual = re.findall(r"^test (\S+) \.\.\. ok$", text, flags=re.MULTILINE)
+    RUNTIME_OBSERVED.update(actual_names=actual, owner_receipt=receipt,
+        passed_expected_names=[n for n in RUNTIME_NAMES if actual.count(n) == 1])
+    require(len(actual) == 4 and sorted(actual) == sorted(RUNTIME_NAMES), "four_exact_runtime_names")
+    require(len(re.findall(r"^running 4 tests$", text, flags=re.MULTILINE)) == 1 and
+            len(re.findall(r"^test result: ok\. 4 passed; 0 failed; 0 ignored; 0 measured; "
+                           r"[0-9]+ filtered out; finished in [0-9.]+s$", text,
+                           flags=re.MULTILINE)) == 1, "four_actual_not_zero_tests")
+    RUNTIME_OBSERVED["passed"] = True
+    return dict(RUNTIME_OBSERVED)
+
+
+def profile_tests(toolchain, tree, output, env, compile_deadline, meter):
+    argv = [str(toolchain / "bin/cargo"), "test", "--locked", "--offline",
+            "-p", "codex-hepta-ndu", "--lib", "--profile", "ci-test",
+            "--target", "x86_64-unknown-linux-gnu", "-j", "1", "explicit_profile_",
+            "--", "--test-threads=1", "--color", "never", "--format", "pretty"]
+    streams, receipt = command(argv, tree / "codex-rs", env, output / "commands",
+        "six_explicit_profile_tests", compile_deadline, 1500, 16 * 1024 ** 2, meter)
+    text = streams["stdout"].decode("utf-8", "strict")
+    actual = re.findall(r"^test (\S+) \.\.\. ok$", text, flags=re.MULTILINE)
+    PROFILE_OBSERVED.update(actual_names=actual, owner_receipt=receipt,
+        passed_expected_names=[n for n in PROFILE_NAMES if actual.count(n) == 1])
+    require(len(actual) == 6 and sorted(actual) == sorted(PROFILE_NAMES), "six_exact_profile_names")
+    require(len(re.findall(r"^running 6 tests$", text, flags=re.MULTILINE)) == 1 and
+            len(re.findall(r"^test result: ok\. 6 passed; 0 failed; 0 ignored; 0 measured; "
+                           r"[0-9]+ filtered out; finished in [0-9.]+s$", text,
+                           flags=re.MULTILINE)) == 1, "six_actual_not_zero_tests")
+    PROFILE_OBSERVED["passed"] = True
+    return dict(PROFILE_OBSERVED)
+
+
+def memory_tests(artifacts, tree, output, env, deadline, meter):
+    MEMORY_OBSERVED["status"] = "started"
+    try:
+        argv = [artifacts["lib_test"]["path"], "model_worker::tests::ordinary_",
+                "--test-threads=1", "--color", "never", "--format", "pretty"]
+        streams, receipt = command(argv, tree / "codex-rs/hepta-infer-worker-host", env,
+            output / "commands", "three_worker_memory_tests", deadline, 60, 1024 ** 2, meter)
+        text = streams["stdout"].decode("utf-8", "strict")
+        actual = re.findall(r"^test (\S+) \.\.\. ok$", text, flags=re.MULTILINE)
+        MEMORY_OBSERVED.update(actual_names=actual, owner_receipt=receipt,
+            test_result_observed=True,
+            passed_expected_names=[n for n in MEMORY_NAMES if actual.count(n) == 1])
+        require(len(actual) == 3 and sorted(actual) == sorted(MEMORY_NAMES), "three_exact_memory_names")
+        require(len(re.findall(r"^running 3 tests$", text, flags=re.MULTILINE)) == 1 and
+                len(re.findall(r"^test result: ok\. 3 passed; 0 failed; 0 ignored; 0 measured; "
+                               r"[0-9]+ filtered out; finished in [0-9.]+s$", text,
+                               flags=re.MULTILINE)) == 1, "three_actual_not_zero_lib_tests")
+        MEMORY_OBSERVED.update(passed=True, status="completed")
+        return dict(MEMORY_OBSERVED)
+    except BaseException as exc:
+        MEMORY_OBSERVED.update(status="incomplete",
+            first_error={"type": type(exc).__name__, "message": str(exc)})
+        raise
