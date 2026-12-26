@@ -1,0 +1,160 @@
+{
+  "adoptions": 0,
+  "checked_python": 19,
+  "counts": {
+    "fit": {
+      "augmented_states": 16526,
+      "original_actor_bit_qualifications": 96,
+      "original_encoder_forward_rows": 15803,
+      "teacher_exact_argmax_checks": 66104,
+      "worlds_prepared": 32
+    },
+    "materialize_actual_original_predict_calls": 72,
+    "select": {
+      "actual_original_predict_calls": 191575,
+      "augmented_states": 8106,
+      "checkpoint_world_evaluations": 400,
+      "logical_candidate_world_evaluations": 400,
+      "original_actor_bit_qualifications": 48,
+      "original_encoder_forward_rows": 7615,
+      "representation_cache_hits": 190375,
+      "uncached_predict_qualifications": 1200,
+      "worlds_prepared": 16,
+      "zero_edit_score_word_checks": 7615
+    },
+    "test": {
+      "actual_original_predict_calls": 342396,
+      "augmented_states": 29826,
+      "checkpoint_world_evaluations": 768,
+      "identical_checkpoint_action_reuses": 128,
+      "logical_candidate_world_evaluations": 896,
+      "original_actor_bit_qualifications": 192,
+      "original_encoder_forward_rows": 28341,
+      "representation_cache_hits": 340092,
+      "uncached_predict_qualifications": 2304,
+      "worlds_prepared": 64,
+      "zero_edit_score_word_checks": 28341
+    }
+  },
+  "full_checkpoints": 14,
+  "gates": {
+    "independent": {
+      "selected_adam": {
+        "calls": false,
+        "mean": false,
+        "risk": false
+      },
+      "selected_direct": {
+        "calls": false,
+        "mean": true,
+        "risk": false
+      }
+    },
+    "learned": {
+      "selected_adam": {
+        "calls": false,
+        "mean": false,
+        "risk": false
+      },
+      "selected_direct": {
+        "calls": false,
+        "mean": true,
+        "risk": false
+      }
+    }
+  },
+  "gradient_calls": {
+    "adam": 16384,
+    "direct": 0,
+    "encoder": 0
+  },
+  "main": "6d5a8bf82d759059b71fd3bceec0faa4602bfeb6",
+  "matched_metrics": 168,
+  "new_worlds": 0,
+  "outcomes": {
+    "independent": {
+      "e6": {
+        "F_eta": -0.2606885715592651,
+        "J": -0.23618909582436254,
+        "calls": 3.057973438327792,
+        "eta_gap": 0.02449947573490258,
+        "mean": 0.08762424368256659,
+        "pooled_CVaR95": 1.1729344204946048
+      },
+      "selected_adam": {
+        "F_eta": -0.30776422702144485,
+        "J": -0.2562553488964358,
+        "calls": 3.8680882933286913,
+        "eta_gap": 0.051508878125009025,
+        "mean": 0.08749523961396072,
+        "pooled_CVaR95": 1.2202788223084384
+      },
+      "selected_direct": {
+        "F_eta": -0.30772791511103675,
+        "J": -0.2538146605830703,
+        "calls": 3.8591981404920817,
+        "eta_gap": 0.053913254527966456,
+        "mean": 0.08842156388383479,
+        "pooled_CVaR95": 1.214576972247937
+      }
+    },
+    "learned": {
+      "e6": {
+        "F_eta": -0.14308251270720518,
+        "J": -0.12144991585251093,
+        "calls": 3.0630518886759774,
+        "eta_gap": 0.021632596854694264,
+        "mean": 0.2019762117038902,
+        "pooled_CVaR95": 1.1711824346785655
+      },
+      "selected_adam": {
+        "F_eta": -0.18779881183421807,
+        "J": -0.14344996198722584,
+        "calls": 3.8686071694864035,
+        "eta_gap": 0.044348849846992215,
+        "mean": 0.19943571713311692,
+        "pooled_CVaR95": 1.216798429701915
+      },
+      "selected_direct": {
+        "F_eta": -0.1848981821817717,
+        "J": -0.1382771614780047,
+        "calls": 3.8525323650816796,
+        "eta_gap": 0.046621020703766995,
+        "mean": 0.20304181886559444,
+        "pooled_CVaR95": 1.2111746267711294
+      }
+    }
+  },
+  "resamples": 4000,
+  "rollback": {
+    "selected_adam": "rejected_and_restored_before_bytes",
+    "selected_direct": "rejected_and_restored_before_bytes"
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "observed_pools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30"
+      }
+    ],
+    "python": "3.12.16",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threads_requested": 1,
+    "zlib": "1.4"
+  },
+  "selected": {
+    "noprice_adam": "adam_l0_a0.25",
+    "noprice_direct": "direct_l0_a0.25",
+    "selected_adam": "adam_l0_a0.25",
+    "selected_direct": "direct_l2_a0.5"
+  },
+  "zero_action_matches": 64
+}
