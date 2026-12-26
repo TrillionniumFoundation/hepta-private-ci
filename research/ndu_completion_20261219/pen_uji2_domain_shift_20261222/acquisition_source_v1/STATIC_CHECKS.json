@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.pen.uji2.acquisition-source-static.v1",
+  "candidate_executed": false,
+  "Python_compile_or_parse": false,
+  "exact_parent_patch": {
+    "hunks": 1,
+    "additions": 335,
+    "deletions": 147,
+    "scope": "whole-file exact successor from fixed PEN downloader; explicitly renamed target; forward/reverse full bytes equal"
+  },
+  "checks": [
+    "only frozen source/outputs are local read/write arguments",
+    "one fixed official HTML GET precedes at most one same-dataset ZIP GET",
+    "complete saved HTML preserves actual locator provenance; no guessed archive SHA",
+    "ProxyHandler({}) and NoRedirect reuse parent HTTPS behavior; no retry or credentials",
+    "bounded EOCD before ZipFile; two exact ordinary members, no extraction",
+    "archive identity observed before member decompression, size/CRC/EOF/full member SHA recorded",
+    "create-only source-independent input/output roots and fixed modes",
+    "source full identity first/last; all successful created files full readback",
+    "separate requested reservations/attempted calls/returned bytes",
+    "work_before_RESULT is a detached flat snapshot; final work is stdout-only",
+    "failure prefix retained without cleanup or automatic replay",
+    "no converter/model/fit/labels selection/candidate scientific package import",
+    "all actual pins/H/current runtime acceptance remain unfilled"
+  ],
+  "arithmetic_budget": {
+    "schema": "hepta.pen.uji2.acquisition-static-budget.v1",
+    "source_bytes": 16325,
+    "source_sha256": "b646b9c92bea457c92955edcc4dbbc4b633d2764d314a27cc50ea50541fbd73d",
+    "source_lines": 335,
+    "parent_lines": 147,
+    "delta": {
+      "hunks": 1,
+      "additions": 335,
+      "deletions": 147,
+      "scope": "whole-file exact successor from fixed PEN downloader; explicitly renamed target; forward/reverse full bytes equal"
+    },
+    "network": {
+      "requests": 2,
+      "page_requests": 1,
+      "ZIP_requests": 1,
+      "retries": 0,
+      "redirects": 0,
+      "attempt_order": [
+        "official dataset 177 HTML metadata",
+        "unique same-host same-dataset ZIP linked by that HTML"
+      ],
+      "page_cap": 1048576,
+      "archive_cap": 8388608,
+      "returned_bytes_upper": 9437186,
+      "read_calls_upper": 320,
+      "read_requested_bytes_cap": 20971520,
+      "socket_timeout_seconds": 10,
+      "absolute_work_seconds": 100
+    },
+    "archive": {
+      "exact_regular_members": 2,
+      "text_cap": 16777216,
+      "names_cap": 65536,
+      "expanded_bytes_cap": 16842752,
+      "member_read_reservations": 4,
+      "member_requested_bytes_cap": 16842756,
+      "central_directory_cap": 8192,
+      "archive_comment_cap": 1024,
+      "local_extra_cap_each": 2048,
+      "ZIP64": false,
+      "methods": [
+        0,
+        8
+      ],
+      "filesystem_extraction": false
+    },
+    "local": {
+      "read_attempt_cap": 8,
+      "normal_complete_file_reads": 5,
+      "worst_complete_file_reads_for_one_failure_prefix": 6,
+      "read_requested_bytes_cap": 33554432,
+      "normal_read_requested_bound": 9600911,
+      "late_failure_read_requested_bound": 17989521,
+      "write_attempt_cap": 4,
+      "normal_file_count": 3,
+      "write_reserved_bytes_cap": 20971520,
+      "normal_write_bound": 9568256,
+      "late_failure_write_bound": 17956865,
+      "fsync_attempt_cap": 10,
+      "mkdir_cap": 2,
+      "file_mode": "0600",
+      "new_directory_mode": "0700",
+      "O_EXCL": true,
+      "nofollow_and_full_readback": true
+    },
+    "process": {
+      "H_seconds": 120,
+      "work_seconds": 100,
+      "final_seconds": 115,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "Owner": "same original H process owner; no subprocess/Cargo/model owner added",
+      "timing_sufficiency_observed": false,
+      "memory_peak_observed": null
+    },
+    "accounting_scope": "Python application-level read/write attempts, reservations and returned bytes. Python/TLS/CA/import/kernel internal I/O is not represented as measured syscall totals; process limits remain authoritative.",
+    "candidate_executions": 0,
+    "downloads": 0,
+    "model_calls": 0
+  },
+  "limitations": [
+    "No actual page HTML or ZIP was read; changed official layout can cause an honest bounded failure.",
+    "120/100/115 seconds and 256 MiB are proposed enforced limits, not observed sufficiency.",
+    "Parent source was reused but this successor has not run or been independently peer reviewed.",
+    "Full process module/TLS/CA/kernel I/O is outside application read/write counters; no numeric qualification is claimed."
+  ]
+}

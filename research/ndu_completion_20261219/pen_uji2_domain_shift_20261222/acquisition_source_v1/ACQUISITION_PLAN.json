@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.pen.uji2.fixed-acquisition-plan.v1",
+  "status": "source_only_exact_request_for_Root_review",
+  "approved": false,
+  "source": {
+    "relative": "research/ndu_completion_20261219/pen_uji2_domain_shift_20261222/acquisition_source_v1/acquire_uji2.py",
+    "blob_sha": "23daff3afff021811ec4f46e0375d3cbcfa76596",
+    "bytes": 16325,
+    "sha256": "b646b9c92bea457c92955edcc4dbbc4b633d2764d314a27cc50ea50541fbd73d",
+    "lines": 335,
+    "full_readback": true
+  },
+  "source_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquisition_source_v1/acquire_uji2.py",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquisition_source_v1/acquire_uji2.py",
+      "--source-sha256",
+      "b646b9c92bea457c92955edcc4dbbc4b633d2764d314a27cc50ea50541fbd73d"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-pen-uji2-official-acquisition-282018167c22-v1",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100
+  },
+  "parent": {
+    "source": "85f85160326ecf60bd37c488dfe272c910553264",
+    "bytes": 8663,
+    "sha256": "d9a4af518a5e0b973bf42a8cf2736551e068e7ae2ddd59a99eced834b962c909",
+    "successful_actual_ref": "e3d1911ec66abb7eed37392b011882b2aa7f596e",
+    "reuse": "same stdlib urllib HTTPS defaults/NoRedirect/ProxyHandler({}), nofollow+O_EXCL single-file writer/full readback, source first/last identity, same H Owner; no new subprocess or execution framework"
+  },
+  "acquisition": {
+    "stage": "identity_observation_only",
+    "dataset_id": 177,
+    "page_url": "https://archive.ics.uci.edu/dataset/177/uji%2Bpen%2Bcharacters%2Bversion%2B2",
+    "metadata_GET_count": 1,
+    "ZIP_GET_count": 1,
+    "resolved_archive_url": null,
+    "archive_before_observation": {
+      "bytes": null,
+      "sha256": null
+    },
+    "member_before_observation": [
+      {
+        "name": "uji2.names",
+        "bytes": null,
+        "sha256": null
+      },
+      {
+        "name": "ujipenchars2.txt",
+        "bytes": null,
+        "sha256": null
+      }
+    ],
+    "exact_URL_rule": "Resolve the one Download anchor from the fully saved official HTML; HTTPS archive.ics.uci.edu, /static/public/177/<one ASCII basename>.zip only, no query/fragment/userinfo/port. No guessed ZIP URL, alternate mirror or version.",
+    "failed_layout_policy": "Reject; preserve observation/prefix. No automatic change to dataset, paths, members, or caps.",
+    "archive_verified_by": "TLS + exact official-page provenance + full observed ZIP hash + exactly two ordinary members + CRC/size/EOF; there is no independent preexisting ZIP hash in this stage",
+    "future_identity_freeze": "Root must accept the complete original H/RESULT/page/ZIP pins before binding this exact SHA into a later converter. passed here never authorizes model evaluation."
+  },
+  "outputs": {
+    "normal": [
+      {
+        "path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquisition_run_v1/OFFICIAL_PAGE.html",
+        "cap": 1048576
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquired_v1/uji2.zip",
+        "cap": 8388608
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquisition_run_v1/RESULT.json",
+        "cap": 131072
+      }
+    ],
+    "failure_prefix_alternatives": [
+      {
+        "path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquisition_run_v1/PAGE_PARTIAL.html",
+        "cap": 1048577
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/acquisition_run_v1/ZIP_PARTIAL.bin",
+        "cap": 8388609
+      }
+    ],
+    "modes": {
+      "directories": "0700",
+      "files": "0600"
+    },
+    "create_only": true,
+    "full_readback_and_fsync": true,
+    "max_files_written": 4,
+    "no_cleanup_or_overwrite": true,
+    "no_member_files_extracted": true
+  },
+  "caps": {
+    "schema": "hepta.pen.uji2.acquisition-static-budget.v1",
+    "source_bytes": 16325,
+    "source_sha256": "b646b9c92bea457c92955edcc4dbbc4b633d2764d314a27cc50ea50541fbd73d",
+    "source_lines": 335,
+    "parent_lines": 147,
+    "delta": {
+      "hunks": 1,
+      "additions": 335,
+      "deletions": 147,
+      "scope": "whole-file exact successor from fixed PEN downloader; explicitly renamed target; forward/reverse full bytes equal"
+    },
+    "network": {
+      "requests": 2,
+      "page_requests": 1,
+      "ZIP_requests": 1,
+      "retries": 0,
+      "redirects": 0,
+      "attempt_order": [
+        "official dataset 177 HTML metadata",
+        "unique same-host same-dataset ZIP linked by that HTML"
+      ],
+      "page_cap": 1048576,
+      "archive_cap": 8388608,
+      "returned_bytes_upper": 9437186,
+      "read_calls_upper": 320,
+      "read_requested_bytes_cap": 20971520,
+      "socket_timeout_seconds": 10,
+      "absolute_work_seconds": 100
+    },
+    "archive": {
+      "exact_regular_members": 2,
+      "text_cap": 16777216,
+      "names_cap": 65536,
+      "expanded_bytes_cap": 16842752,
+      "member_read_reservations": 4,
+      "member_requested_bytes_cap": 16842756,
+      "central_directory_cap": 8192,
+      "archive_comment_cap": 1024,
+      "local_extra_cap_each": 2048,
+      "ZIP64": false,
+      "methods": [
+        0,
+        8
+      ],
+      "filesystem_extraction": false
+    },
+    "local": {
+      "read_attempt_cap": 8,
+      "normal_complete_file_reads": 5,
+      "worst_complete_file_reads_for_one_failure_prefix": 6,
+      "read_requested_bytes_cap": 33554432,
+      "normal_read_requested_bound": 9600911,
+      "late_failure_read_requested_bound": 17989521,
+      "write_attempt_cap": 4,
+      "normal_file_count": 3,
+      "write_reserved_bytes_cap": 20971520,
+      "normal_write_bound": 9568256,
+      "late_failure_write_bound": 17956865,
+      "fsync_attempt_cap": 10,
+      "mkdir_cap": 2,
+      "file_mode": "0600",
+      "new_directory_mode": "0700",
+      "O_EXCL": true,
+      "nofollow_and_full_readback": true
+    },
+    "process": {
+      "H_seconds": 120,
+      "work_seconds": 100,
+      "final_seconds": 115,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "Owner": "same original H process owner; no subprocess/Cargo/model owner added",
+      "timing_sufficiency_observed": false,
+      "memory_peak_observed": null
+    },
+    "accounting_scope": "Python application-level read/write attempts, reservations and returned bytes. Python/TLS/CA/import/kernel internal I/O is not represented as measured syscall totals; process limits remain authoritative.",
+    "candidate_executions": 0,
+    "downloads": 0,
+    "model_calls": 0
+  },
+  "Root_preconditions": [
+    "Publish/read back the exact source and request; use no new key for an unknown original request.",
+    "Verify current fixed interpreter /usr/bin/python3.14 and its execution authority; no guessed venv, installation or model runtime.",
+    "Create only the fixed ROOT and acquisition_source_v1 plus the exact source before dispatch. acquired_v1 and acquisition_run_v1 must be absent.",
+    "Persist one request intent, then Root alone may dispatch the exact request. An unknown/terminal H is reconciled by original identity, never automatically restarted.",
+    "Collect complete H exit/durable/terminal and both EOFs; full RESULT and declared outputs; whole archive/page pins and native metadata. A JSON passed flag without closure is insufficient."
+  ],
+  "preservation": {
+    "original_UJI_converter_index": "b6378e05a1a490acb705bef524b3d34a23217bf0",
+    "converter_unchanged": true,
+    "stop_readout_index": "255325137115c4abd823eaf1291d77872443e66b",
+    "fit_cal_test_unchanged": true,
+    "HEADS_pin": null,
+    "RISK_pin": null,
+    "model_calls": 0,
+    "sample_selection": 0,
+    "statistical_or_accuracy_claim": false
+  },
+  "runtime_scope": "Source/read/write/network application bounds and original H limits, not a claimed full numerical runtime qualification or measured physical I/O/latency.",
+  "actual": {
+    "H": null,
+    "page_pin": null,
+    "ZIP_pin": null,
+    "members": null,
+    "Root_acceptance": null
+  }
+}
