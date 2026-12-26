@@ -1,3 +1,146 @@
 {
   "schema": "hepta.minilm.deployment-delivery-manifest.v1",
   "status": "source_only",
+  "files": [
+    {
+      "relative": "source/run_minilm_deploy.py",
+      "blob": "5c2285d8038b8506a593ef7c73529aec179bd973",
+      "bytes": 23741,
+      "sha256": "2e9a78ae6f979afea3b1b3227b17c57f0e25e3002b963868cbccfb38d41fb9c8"
+    },
+    {
+      "relative": "source/deploy_network.py",
+      "blob": "52e6763f3c4966bfcae3bdad82f14885ebfa045c",
+      "bytes": 8053,
+      "sha256": "a8bca87384fc9a40317fba3f564c6dbe8e1a8cdefa2188b9f8b1426a7e6dc5d8"
+    },
+    {
+      "relative": "source/deploy_wheels.py",
+      "blob": "fc1356098b8c5ac73ecce5263fc7b28a9c2ac3ca",
+      "bytes": 12494,
+      "sha256": "377c33ad9a002fd8b078cc47a7394ff5571e2293d49485bfa00eda7e42e0ec42"
+    },
+    {
+      "relative": "source/deploy_support.py",
+      "blob": "b025b4ecd36ec7ff205a0fbffcf3491f0da1af28",
+      "bytes": 10960,
+      "sha256": "bac8af651a3af80f446639730ae3be4a4f033b02555a21eed9191e9db41bc7c8"
+    },
+    {
+      "relative": "source/inspect_minilm_install.py",
+      "blob": "6d1e6128d1503df681afc0c690cd01138d390ed0",
+      "bytes": 2862,
+      "sha256": "bf290f819ecfbaa8f1ca77070925096eb11596d60e4ba4c5a9b8ab1eafc4470e"
+    },
+    {
+      "relative": "source/byte_inputs.py",
+      "blob": "b3bcd0074c02b81ec9da752cf35dd498c3a14338",
+      "bytes": 9429,
+      "sha256": "51f2bc75c02d96977ce9989c25a0947e35428b815a0e82152bad4aba3381d30a"
+    },
+    {
+      "relative": "source/owned_command.py",
+      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    },
+    {
+      "relative": "source/WHEEL_INPUTS.json",
+      "blob": "c239549a53b0211ba78caf996d0ba839607eabc6",
+      "bytes": 10065,
+      "sha256": "382045b7e492235024ed9553d51503525b71720a6ce1a43a3c84aeab8850d6d6"
+    },
+    {
+      "relative": "source/DEPENDENCY_GRAPH.json",
+      "blob": "23c3343225bc566839aaa98bb7e4f61e49715e9e",
+      "bytes": 7240,
+      "sha256": "28faa1449231b3ccb35d1169e839b58c118712b1cfe4dad33499a6dbf7d8fae3"
+    },
+    {
+      "relative": "source/requirements-cp314.lock",
+      "blob": "feccb441b55026562bdf46c9a75274c91642e202",
+      "bytes": 2140,
+      "sha256": "a31d47bfa8735b02cbd4b12cae78d9d175bdc4ce859766d345de2ca0e3600a7c"
+    },
+    {
+      "relative": "source/MODEL_SOURCE.json",
+      "blob": "70f5098e380df4e1e561871cf7b30cc08edb21a2",
+      "bytes": 2151,
+      "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279"
+    },
+    {
+      "relative": "source/SOURCE_FREEZE.json",
+      "blob": "bc02f8b83d09f025e5e007d20cc87ba19666b959",
+      "bytes": 2015,
+      "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
+    },
+    {
+      "relative": "EXECUTION_PLAN.json",
+      "blob": "65aa7685d8abf7fcc9c7ad4baedcf5657abff10f",
+      "bytes": 7150,
+      "sha256": "753bba4c9d6604487e0d0d35a10bc6ab6b4a6489454d0198fdc1ab450eb982ed"
+    },
+    {
+      "relative": "BUDGET.json",
+      "blob": "a59a8083bf4fba06d6454a6b76de331844ebc3be",
+      "bytes": 5654,
+      "sha256": "cc54f52c49f79552eb35774d20001d813bd7415e727bf8dc5dc431c84b1514c7"
+    },
+    {
+      "relative": "AUTH.resolve.template.json",
+      "blob": "e6b2444fc853d9f473ef0007143e865689af13a8",
+      "bytes": 2640,
+      "sha256": "a5498805c1050c5e158c2b51058a2b2ffafeff78e2da744c46fc6126511435ba"
+    },
+    {
+      "relative": "AUTH.deploy.template.json",
+      "blob": "879493963ec7d61666f95a1873eb08ad57273938",
+      "bytes": 2895,
+      "sha256": "ef9877ee225be9ec4957fb1348c60d0d42fdac851b5ee9e30d154c16e44eeb9f"
+    },
+    {
+      "relative": "REQUESTS.template.json",
+      "blob": "55ac21833c4046789617d1b724f086ea807e033c",
+      "bytes": 2252,
+      "sha256": "cbd454079ff0084dad063fb9de0bd14fd46e25129f759a22048d30ef9ed6f986"
+    },
+    {
+      "relative": "MATERIALIZATION_MAP.json",
+      "blob": "6ad4b4ace61daf541b8d395e8c1f097e994d028b",
+      "bytes": 4936,
+      "sha256": "a536eef74c48162f75b1c394da211f9b1ee598a438f131b280c870960789fe88"
+    },
+    {
+      "relative": "PROTOCOL_ZH.md",
+      "blob": "bbde1062f02fb187d7bc42d24bf01ae22c74b19e",
+      "bytes": 4640,
+      "sha256": "85386cbacc6cfa47031289d6a87bbe8bd2caf9cdecac86d5d03614f3d9bebc78"
+    },
+    {
+      "relative": "SOURCE_BINDINGS.json",
+      "blob": "ba1b637dd7b63da1ffb0480a29e00ce11b97d47f",
+      "bytes": 5758,
+      "sha256": "60af9980483e3e100a4b3df4dc80f421e2e23b1dee3efb6d0d6f67cb80aca517"
+    },
+    {
+      "relative": "STATIC_REVIEW.json",
+      "blob": "c1588b7425557ba43067099858e14b72303e44a9",
+      "bytes": 3013,
+      "sha256": "f6d3ca5a09f8cf2cf22fe0a05b6433f7e1ad5e5d463f17e5c067a356e77438b3"
+    },
+    {
+      "relative": "DEPLOYMENT_PARENT_DELTA.patch",
+      "blob": "edc7e53d5c82c2a15b7bec72289fe7025b35c03b",
+      "bytes": 587,
+      "sha256": "480ee189e0531627f241876316b0db160e805a2068ae9e09f356701696ab897a"
+    },
+    {
+      "relative": "inputs/ABI_ORIGINAL.json",
+      "blob": "a8f46bb9cbae6cba20d346e667e2cf5483da40f7",
+      "bytes": 1282,
+      "sha256": "b61353ddf301ba1cb8ea5f2fd937d03499fe3119037b745540ba3444aefc2ca9"
+    }
+  ],
+  "total_files": 23,
+  "total_bytes": 150111
+}
