@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 delayed
+exports(delayed_read)
+fn delayed_read(count:u64,error:u64,price:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,error:u64,price:u64)
+  cap:u64 = const() {"value":1000000}
+  length:u64 = const() {"value":32}
+  zero:u64 = const() {"value":0}
+  okn:bool = compare.le(count,length)
+  high:bool = compare.le(price,cap)
+  low:bool = compare.gt(price,zero)
+  okp:bool = bool.and(high,low)
+  ok:bool = bool.and(okn,okp)
+  branch ok measures(count,error,price,cap) invalid()
+block measures(n:u64,d:u64,p:u64,m:u64)
+  ceiling:u64 = int.mul.checked(n,m)
+  valid:bool = compare.le(d,ceiling)
+  branch valid choose(n,d,p) invalid()
+block choose(a:u64,b:u64,c:u64)
+  cost:u64 = int.mul.checked(a,c)
+  read:bool = compare.le(cost,b)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  decision:u64 = select(read,yes,no)
+  ret(decision)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end

@@ -1,0 +1,130 @@
+{
+  "access": "2026-12-26",
+  "database": "Europe PMC",
+  "options": {
+    "format": "json",
+    "pageSize": 52,
+    "resultType": "core",
+    "sort": "P_PDATE_D desc"
+  },
+  "queries": {
+    "context": {
+      "query": "(TITLE_ABS:\"latent cause\" OR TITLE_ABS:\"latent state\" OR TITLE_ABS:\"context inference\" OR TITLE_ABS:\"latent context\") AND (TITLE_ABS:learning OR TITLE_ABS:decision) AND (TITLE_ABS:brain OR TITLE_ABS:hippocamp* OR TITLE_ABS:inference OR TITLE_ABS:human) AND FIRST_PDATE:[2026-01-01 TO 2026-12-26]",
+      "records": 45,
+      "returned": 45
+    },
+    "drift": {
+      "query": "(TITLE_ABS:\"representational drift\" OR TITLE_ABS:\"context-dependent\" OR TITLE_ABS:\"representation drift\") AND (TITLE_ABS:\"generalization\" OR TITLE_ABS:\"reversal learning\" OR TITLE_ABS:\"sensory adaptation\" OR TITLE_ABS:\"continual learning\") AND (TITLE_ABS:neural OR TITLE_ABS:cortex OR TITLE_ABS:brain) AND FIRST_PDATE:[2026-01-01 TO 2026-12-26]",
+      "records": 28,
+      "returned": 28
+    },
+    "map": {
+      "query": "(TITLE_ABS:\"sensory adaptation\" OR TITLE_ABS:\"adaptive coding\" OR TITLE_ABS:\"prediction errors\") AND (TITLE_ABS:volatility OR TITLE_ABS:uncertainty OR TITLE_ABS:surprise) AND (TITLE_ABS:cortex OR TITLE_ABS:prefrontal OR TITLE_ABS:brain) AND FIRST_PDATE:[2026-01-01 TO 2026-12-26]",
+      "records": 31,
+      "returned": 31
+    },
+    "transfer": {
+      "query": "(TITLE_ABS:\"negative transfer\" OR TITLE_ABS:\"proactive interference\" OR TITLE_ABS:\"task interference\") AND (TITLE_ABS:memory OR TITLE_ABS:cortical OR TITLE_ABS:reinforcement OR TITLE_ABS:hippocamp*) AND FIRST_PDATE:[2026-01-01 TO 2026-12-26]",
+      "records": 50,
+      "returned": 50
+    }
+  },
+  "selected": [
+    {
+      "abstract_sha256": "36dcedecce4343e98b2520b0e75dbb72171b2a2298d162ef94818efff54d4b05",
+      "doi": "10.1016/j.isci.2026.116640",
+      "firstAuthor": "Peck FC",
+      "firstPublicationDate": "2026-08-12",
+      "id": "42666690",
+      "index": 5,
+      "indexedJournal": "iScience",
+      "query": "context",
+      "source": "MED",
+      "title": "Spontaneous emergence of context-dependent statistical learning in humans and neural networks."
+    },
+    {
+      "abstract_sha256": "5a321317d5764752f37d0213b37f59a0b14e94725fe344ee53ac891eb077225f",
+      "doi": "10.1007/s00422-026-01055-3",
+      "firstAuthor": "Howard IS.",
+      "firstPublicationDate": "2026-08-05",
+      "id": "42554782",
+      "index": 6,
+      "indexedJournal": "Biological cybernetics",
+      "query": "context",
+      "source": "MED",
+      "title": "Feasible cognition requires latent state."
+    },
+    {
+      "abstract_sha256": "09d21b9c1a289cb554fae7c8566cd3930b111e56d4e0864d4d2479ddb5c808f8",
+      "doi": "10.64898/2026.09.09.750332",
+      "firstAuthor": "Ben Houidi Z",
+      "firstPublicationDate": "2026-09-15",
+      "id": "PPR1319965",
+      "index": 24,
+      "indexedJournal": null,
+      "query": "context",
+      "source": "PPR",
+      "title": "The Reuse-and-Append Memory Principle: Application to Latent Cause Inference"
+    },
+    {
+      "abstract_sha256": "46f949766bf681c7a6fc62e66be0bae66b240600e2f96555113831d62cef05ba",
+      "doi": "10.7554/elife.110685",
+      "firstAuthor": "McGaughey KD",
+      "firstPublicationDate": "2026-07-27",
+      "id": "42504837",
+      "index": 7,
+      "indexedJournal": "eLife",
+      "query": "drift",
+      "source": "MED",
+      "title": "Sensory adaptation and pupil-linked arousal support flexible evidence accumulation during perceptual decision making."
+    },
+    {
+      "abstract_sha256": "4c2c15021eceba9262f75cf2f319df8d4030ee4c707d4159ee707082a6a729fc",
+      "doi": "10.64898/2026.09.11.750704",
+      "firstAuthor": "Gao Y",
+      "firstPublicationDate": "2026-09-14",
+      "id": "PPR1319145",
+      "index": 19,
+      "indexedJournal": null,
+      "query": "drift",
+      "source": "PPR",
+      "title": "Discrete synaptic states and context-modulated readouts support continual learning"
+    },
+    {
+      "abstract_sha256": "3eac15f9f33a8252193d691910d26f0bfebe82c4fce72ea5d845ab9d1d027dc1",
+      "doi": "10.1016/j.neunet.2026.108752",
+      "firstAuthor": "Liu Y",
+      "firstPublicationDate": "2026-02-26",
+      "id": "41780280",
+      "index": 18,
+      "indexedJournal": "Neural networks : the official journal of the International Neural Network Society",
+      "query": "transfer",
+      "source": "MED",
+      "title": "A Multi-Agent Continual reinforcement learning framework with multi-Timescale replay and dynamic task classification."
+    },
+    {
+      "abstract_sha256": "5a17c16b7c658dc8a37d8c4c5c4567cb0d8d52b948b74105094a7f66ee5630a1",
+      "doi": "10.1038/s41593-026-02345-6",
+      "firstAuthor": "Frank D",
+      "firstPublicationDate": "2026-06-25",
+      "id": "42350816",
+      "index": 7,
+      "indexedJournal": "Nature neuroscience",
+      "query": "map",
+      "source": "MED",
+      "title": "Human hippocampal ripples tune cortical responses based on predicted uncertainty."
+    },
+    {
+      "abstract_sha256": "cf9320c20106792a9ee3202f5a55f66244eefe48f6a5b65bb749d40e4e454fc9",
+      "doi": "10.64898/2026.11.07.765111",
+      "firstAuthor": "Matias S",
+      "firstPublicationDate": "2026-11-10",
+      "id": "PPR1363773",
+      "index": 18,
+      "indexedJournal": null,
+      "query": "map",
+      "source": "PPR",
+      "title": "The neural circuit implementation of distributional reinforcement learning"
+    }
+  ]
+}
