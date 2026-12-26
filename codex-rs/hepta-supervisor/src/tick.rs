@@ -43,12 +43,33 @@ impl<D: ProcessDriver> Supervisor<D> {
         #[cfg(unix)]
         self.resume_launch_refusal(agent_id, slot, launch_fleet)?;
         let mut post_exit_fault = None;
-        if let Some(mut runtime) = slot.runtime.take() {
-            #[cfg(unix)]
-            if let Err(error) = self.acknowledge_runtime_launch(agent_id, &mut runtime) {
-                slot.runtime = Some(runtime);
-                return Err(error);
+        #[cfg(unix)]
+        if slot.runtime.is_some()
+            && let Err(error) = self.acknowledge_runtime_launch(agent_id, slot)
+        {
+            // Publication failure never discards the exact owner or its failed
+            // Kill. Retry only that retained signal while durable ACK is blocked.
+            if let Some(runtime) = slot.runtime.as_ref()
+                && runtime.fenced
+            {
+                let generation = runtime.generation;
+                if let Err(signal) = pending::apply_to_slot(
+                    agent_id,
+                    slot,
+                    now,
+                    self.config.stop_grace,
+                ) {
+                    slot.event(
+                        generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            signal.to_string(),
+                        )),
+                    );
+                }
             }
+            return Err(error);
+        }
+        if let Some(mut runtime) = slot.runtime.take() {
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
                 Ok(outcome) => outcome,
                 Err(error) => {

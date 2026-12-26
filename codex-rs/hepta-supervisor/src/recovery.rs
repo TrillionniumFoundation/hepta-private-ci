@@ -192,7 +192,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             release.release_id().clone(),
             slot.restart_attempt,
         )?;
-        let mut spawned = match self.driver.spawn(&spec) {
+        let spawned = match self.driver.spawn(&spec) {
             Ok(spawned) => spawned,
             Err(error) => {
                 #[cfg(unix)]
@@ -220,26 +220,98 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: release.release_id().clone(),
             identity: spawned.identity.clone(),
         };
-        #[cfg(unix)]
-        if let Err(error) =
-            crate::process_launch_witness::bind_owner(record.layout.run_root(), &launch, &lease)
-        {
-            // The retained return value is exact ownership; failure to persist it
-            // still cannot be classified as a pre-creation refusal.
-            let _ = spawned.process.kill();
-            return Err(error);
-        }
-        if let Err(error) = write_lease(record.layout.run_root(), &lease) {
-            let _ = spawned.process.kill();
-            // A kill request is not an exit or absence proof. The Unix launch
-            // fence remains unresolved until exact ownership is recovered.
-            #[cfg(not(unix))]
-            self.transition_without_runtime(
-                agent_id,
-                slot,
-                starting.generation,
-                AgentLifecycle::Failed,
+        let publication = (|| -> Result<(), SupervisorError> {
+            #[cfg(unix)]
+            crate::process_launch_witness::bind_owner(
+                record.layout.run_root(),
+                &launch,
+                &lease,
             )?;
+            write_lease(record.layout.run_root(), &lease)
+        })();
+        if let Err(error) = publication {
+            #[cfg(unix)]
+            {
+                // The returned handle is exact live ownership, even when its
+                // durable publication failed. Retain it before any signal or
+                // additional filesystem operation; neither failure proves exit.
+                slot.last_command = Some(release.command().clone());
+                slot.active_release = Some(release);
+                slot.runtime = Some(AgentRuntime {
+                    process: spawned.process,
+                    identity: spawned.identity,
+                    spawn_generation: starting.generation,
+                    release_id: lease.release_id.clone(),
+                    generation: starting.generation,
+                    phase: RuntimePhase::Stopping { deadline: now },
+                    healthy: false,
+                    fenced: true,
+                    pending_exit: None,
+                    pending_launch_ack: true,
+                });
+                slot.pending_control = Some(crate::control::pending::PendingControl::Kill {
+                    spawn_generation: starting.generation,
+                });
+                slot.restart_pending = false;
+                slot.restart_not_before = None;
+                if let Err(signal) = crate::control::pending::apply_to_slot(
+                    agent_id,
+                    slot,
+                    now,
+                    self.config.stop_grace,
+                ) {
+                    slot.event(
+                        starting.generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            signal.to_string(),
+                        )),
+                    );
+                }
+                // A durable bound owner can retire only its own canonical
+                // claim. Invoking without a bound owner stays unresolved until
+                // the retained runtime publishes that identity on a later tick.
+                let retirement = (|| -> Result<(), SupervisorError> {
+                    let current = crate::process_launch_witness::read(
+                        record.layout.run_root(),
+                    )?
+                    .ok_or_else(|| SupervisorError::UnresolvedLaunch(agent_id.clone()))?;
+                    if current.starting != launch.starting
+                        || current.restart_attempt != launch.restart_attempt
+                    {
+                        return Err(SupervisorError::CorruptLease(
+                            "failed launch no longer owns its original attempt".to_owned(),
+                        ));
+                    }
+                    if current.bound_owner() == Some(&lease) {
+                        crate::process_launch_witness::cancel_owned_restart(
+                            record.layout.run_root(),
+                            &current,
+                            &self.record(agent_id)?.lifecycle,
+                        )?;
+                    }
+                    Ok(())
+                })();
+                if let Err(retirement) = retirement {
+                    slot.event(
+                        starting.generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            retirement.to_string(),
+                        )),
+                    );
+                }
+            }
+            #[cfg(not(unix))]
+            {
+                // The portable launch path keeps its existing contract.
+                let mut spawned = spawned;
+                let _ = spawned.process.kill();
+                self.transition_without_runtime(
+                    agent_id,
+                    slot,
+                    starting.generation,
+                    AgentLifecycle::Failed,
+                )?;
+            }
             return Err(error);
         }
         slot.last_command = Some(release.command().clone());
@@ -261,14 +333,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             pending_launch_ack: true,
         });
         #[cfg(unix)]
-        self.acknowledge_runtime_launch(
-            agent_id,
-            slot.runtime.as_mut().ok_or_else(|| {
-                SupervisorError::Invalid(
-                    "spawned runtime disappeared before lease handoff".to_owned(),
-                )
-            })?,
-        )?;
+        self.acknowledge_runtime_launch(agent_id, slot)?;
         slot.event(starting.generation, SupervisorEventKind::Spawned);
         Ok(())
     }

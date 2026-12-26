@@ -791,3 +791,6 @@ fn tick_sweep_revalidates_peers_before_resuming_refusal() -> Result<(), Supervis
 
 #[path = "process_recovery_owner_tests.rs"]
 mod process_recovery_owner_tests;
+
+#[path = "process_launch_publication_tests.rs"]
+mod publication_tests;

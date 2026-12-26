@@ -578,6 +578,54 @@ pub(crate) fn bind_owner(
     Ok(())
 }
 
+/// Retire only the canonical attempt owned by this returned process. The
+/// caller has retained the live return value or acknowledged its bound owner;
+/// an Invoking-only record and a normal HandedOff launch are not this proof.
+pub(crate) fn cancel_owned_restart(
+    root: &Path,
+    expected: &LaunchWitness,
+    lifecycle: &AgentLifecycleState,
+) -> Result<(), SupervisorError> {
+    let current = read(root)?.ok_or_else(|| corrupt("owned launch disappeared"))?;
+    if current != *expected
+        || !matches!(
+            current.phase,
+            Phase::OwnerBound | Phase::RecoveringOwner | Phase::FencedHandedOff
+        )
+    {
+        return Err(corrupt("restart cancellation has no exact failed launch owner"));
+    }
+    let lease = current
+        .handed_off_lease
+        .as_ref()
+        .ok_or_else(|| corrupt("failed launch lost its returned owner"))?;
+    if let Some(actual) = read_lease(root)?
+        && actual != *lease
+    {
+        return Err(corrupt("failed launch cannot cancel through a foreign lease"));
+    }
+    if current.restart_attempt == 0 {
+        return Ok(());
+    }
+    if lifecycle != &current.starting && lifecycle != &current.failed {
+        return Err(corrupt(
+            "failed replacement claim does not own the current lifecycle",
+        ));
+    }
+    let budget = crate::restart_journal::read_main_restart_budget(root)?
+        .ok_or_else(|| corrupt("failed replacement has no canonical restart claim"))?;
+    if budget.attempts != current.restart_attempt {
+        return Err(corrupt("failed replacement does not own this restart attempt"));
+    }
+    let proof = acknowledge(root, &current)?;
+    // Preserve the consumed attempt, its window/eligibility and the companion
+    // projection. An unchanged record still obtains the real durable ACK.
+    crate::restart_budget::cancel_restart(root)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    proof.guard()
+}
+
+
 /// Recovery of a returned owner is always fenced. Publish that decision before
 /// reconstructing a missing lease, so a second crash cannot turn it into readiness.
 pub(crate) fn recover_bound_owner(
@@ -615,6 +663,7 @@ pub(crate) fn recover_bound_owner(
         publish(root, Some(&current), &recovering)?
     };
     proof.guard()?;
+    cancel_owned_restart(root, &proof.record, lifecycle)?;
     if read_lease(root)?.is_none() {
         crate::lease::write_lease(root, &lease)?;
     }
