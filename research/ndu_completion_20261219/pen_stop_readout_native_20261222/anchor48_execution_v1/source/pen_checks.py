@@ -181,3 +181,90 @@ def record_shape(index, value):
                         for i, stop in enumerate(value["stops"])), "selected_paid_reference_word_parity")
     else:
         bio.require(set(value) == {"schema", "budget_used", "budget_output_spikes",
+            "budget_attempts_recorded", "budget_step_invocations", "partial_used", "partial_held",
+            "partial_error", "physical_price", "task_utility"} and vector(value["budget_used"], 15) and
+            vector(value["budget_output_spikes"], 2, 65535) and value["budget_attempts_recorded"] == 40 and
+            value["budget_step_invocations"] == 41 and
+            value["partial_used"] == [2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0] and
+            value["partial_held"] == [0] * 15 and value["partial_error"] == "Some(Child(Native(Arithmetic)))",
+            "retained_failed_projection_prefix_and_first_error")
+    if index:
+        bio.require(value["physical_price"] is None and value["task_utility"] is None,
+                    "physical_price_and_real_task_utility_unknown")
+
+
+def capture_record(stdout, index, name, row, deadline):
+    bio.require(len(stdout) <= 1024 ** 2, "original_test_stdout_cap")
+    clean, count = [], 0
+    lines = stdout.decode("utf-8").splitlines(keepends=True)
+    bio.require(len(lines) <= 256, "fixed_test_line_bound")
+    for line in lines:
+        bio.check_time(deadline)
+        at = line.find("{")
+        if at < 0:
+            clean.append(line)
+            continue
+        prefix, raw = line[:at], line[at:].rstrip("\r\n")
+        bio.require(prefix in ("", "test " + name + " ... ") and count == 0 and
+                    len(raw.encode("utf-8")) <= 65536, "one_bounded_record_and_original_harness_prefix")
+        value = json.loads(raw)
+        saved = {"case": name, "record_pin": {"bytes": len(raw.encode("utf-8")),
+                 "sha256": sha256(raw.encode("utf-8")).hexdigest()}, "record": value, "accepted": False}
+        OBSERVED["records"].append(saved)
+        row["record_index"] = len(OBSERVED["records"]) - 1
+        record_shape(index, value)
+        saved["accepted"] = True
+        count += 1
+        clean.append(prefix)
+    bio.require(count == 1, "exactly_one_complete_portfolio_record")
+    return "".join(clean)
+
+
+def run(plan, workspace, output, env, compiler, deadline, meter):
+    target = output / "target"
+    argv = [str(Path(compiler["toolchain"]) / "bin/cargo"), "test", "--offline", "--locked",
+        "--manifest-path", str(workspace / "codex-rs/Cargo.toml"), "-p",
+        "codex-hepta-neuron", "--test", "hcsn_pen_portfolio", "--no-run",
+        "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu", "-j", "1", "--message-format=json"]
+    bio.require(plan["names"] == list(NAMES) and argv[1:] == plan["compile_argv"][1:],
+                "same_fixed_PEN_names_and_compile_profile")
+    OBSERVED["compile"] = "started"
+    streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
+        "compile_real_pen_portfolio", deadline, 420, 16 * 1024 ** 2, meter)
+    artifact = select(streams["stdout"], workspace, target, deadline)
+    OBSERVED.update(compile="completed", artifact=artifact)
+    OBSERVED["listing"] = "started"
+    streams, _ = checks.command([artifact["path"], "--list"], workspace / "codex-rs", env,
+        output, "pen_portfolio_list", deadline, 10, 1024 ** 2, meter)
+    text = streams["stdout"].decode("utf-8")
+    names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+    OBSERVED["actual_list_names"] = names
+    bio.require(len(names) == 3 and set(names) == set(NAMES) and
+        re.search(r"(?m)^3 tests, 0 benchmarks$", text) is not None,
+        "exact_three_PEN_names_no_empty_filter")
+    OBSERVED["listing"] = "completed"
+    for index, row in enumerate(OBSERVED["cases"]):
+        row["status"] = "started"
+        try:
+            streams, item = checks.command([artifact["path"], row["name"], "--exact",
+                "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+                "pen_portfolio_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
+            text = capture_record(streams["stdout"], index, row["name"], row, deadline)
+            actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+            row["actual_names"] = actual
+            row["summary_present"] = re.search(
+                r"(?m)^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out;", text) is not None
+            bio.require(actual == [row["name"]] and row["summary_present"] and
+                "running 1 test" in text, "exact_nonempty_test_count_no_skips")
+            row.update(status="completed", passed=True,
+                       command=item["name"], stdout_pin=item["stdout_pin"])
+        except BaseException as exc:
+            row["status"] = "incomplete"
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+    bio.require(len(checks.OBSERVED) == 5 and all(c["complete"] is True for c in checks.OBSERVED),
+                "exact_five_original_owner_commands")
+    bio.require(len(OBSERVED["records"]) == 3 and all(r["accepted"] for r in OBSERVED["records"]),
+                "three_original_full_records_retained")
+    OBSERVED["portfolio_assertions_complete"] = True
+    return artifact
