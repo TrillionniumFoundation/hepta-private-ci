@@ -1,0 +1,43 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_paid_observation
+fn order(stop:u32,a:u32,v:u32,held:u8,credits:u8,valid:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  zero:u8 = const 0
+  one:u8 = const 1
+  two:u8 = const 2
+  three:u8 = const 3
+  stop_a:u8 = const 4
+  start_a:u8 = const 5
+  stop_v:u8 = const 8
+  start_v:u8 = const 10
+  stop_av:u8 = const 12
+  add_a:u8 = const 13
+  add_v:u8 = const 14
+  reject:u8 = const 255
+  a_better:bool = compare.lt(stop,a)
+  v_better:bool = compare.lt(stop,v)
+  best_value:u32 = select(a_better,a,stop)
+  best_order:u8 = select(a_better,start_a,zero)
+  take_v:bool = compare.lt(best_value,v)
+  root:u8 = select(take_v,start_v,best_order)
+  next_a:u8 = select(v_better,add_v,stop_a)
+  next_v:u8 = select(a_better,add_a,stop_v)
+  c_root:bool = compare.eq(credits,three)
+  c_a:bool = compare.eq(credits,two)
+  c_v:bool = compare.eq(credits,one)
+  c_av:bool = compare.eq(credits,zero)
+  admit_root:u8 = select(c_root,root,reject)
+  admit_a:u8 = select(c_a,next_a,reject)
+  admit_v:u8 = select(c_v,next_v,reject)
+  admit_av:u8 = select(c_av,stop_av,reject)
+  is_root:bool = compare.eq(held,zero)
+  is_a:bool = compare.eq(held,one)
+  is_v:bool = compare.eq(held,two)
+  is_av:bool = compare.eq(held,three)
+  final_av:u8 = select(is_av,admit_av,reject)
+  final_v:u8 = select(is_v,admit_v,final_av)
+  final_a:u8 = select(is_a,admit_a,final_v)
+  result:u8 = select(is_root,admit_root,final_a)
+  ok:bool = compare.eq(valid,one)
+  output:u8 = select(ok,result,reject)
+  ret(output)
+end
