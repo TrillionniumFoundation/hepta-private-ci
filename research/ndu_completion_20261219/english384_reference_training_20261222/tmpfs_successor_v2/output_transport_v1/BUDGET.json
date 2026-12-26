@@ -108,3 +108,26 @@
   ],
   "accounting_separation": {
     "old_science_write_budget_unchanged": 268435456,
+    "transport_new_write_budget": 301989888,
+    "compression_and_decompression_CPU_separate": true,
+    "stdio_and_interpreter_reads_counted": true,
+    "implicit_stdlib_import_IO_and_allocator_cost_not_measured": true,
+    "physical_IO_not_inferred_from_syscalls": true,
+    "wall_or_memory_sufficiency_not_observed": true
+  },
+  "compression": {
+    "streaming": true,
+    "whole_tar_or_original_set_not_buffered": true,
+    "level": 6,
+    "mtime": 0,
+    "max_tar_part": 50331648,
+    "Root_gunzip_hard_cap": 67108864,
+    "member_upper": 16777216,
+    "per_gzip_actual_cap": "min(49MiB, planned_tar_bytes+1MiB)",
+    "aggregate_gzip_cap": 285212672
+  },
+  "write_proof": "The original set cap includes MF and the two auxiliary files. Entry sum<=S+1023N; every nonfinal greedy group has entry sum>33550848, so at most9 groups. Total tar<=272727031B; sum of enforced per-part gzip caps<=282164215B; terminal metadata<=12648448B. Combined<=294812663B<288MiB. Compression exceeding a per-part cap fails; no assumed compression ratio.",
+  "read_proof": "3*S+6*N EOF overhead, stdin<=131072 requested, Python2*(7477160+2), initial MF<=2MiB+2, gzip<=272MiB+18, terminal<=12648448+6:1120374638B<2GiB.",
+  "failure": "Bounded cleanup may reread originals after a failure; the original error stays first and no failure becomes success. Hard byte/call/deadline limits apply to these reads too. All partially created files remain; no deletes/overwrite/retry.",
+  "actual": null
+}

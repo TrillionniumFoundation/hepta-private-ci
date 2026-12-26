@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.english384.saved-transport-source-bindings.v1",
+  "original_source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+  "original_terminal_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+  "scope": "Source read plus original manifest/terminal logs only. No full RESULT contents, scientific scores, model output inference, or transport execution.",
+  "source_reads": [
+    {
+      "name": "minilm_start.py",
+      "blob_sha": "a067ca10a7736ca14d138e8cc5d03b1a64023d1a",
+      "bytes": 38452,
+      "sha256": "87f95003a7e45205024a71e89d56b51389869b06e1c7e6bfb21c59271f62732e"
+    },
+    {
+      "name": "OUTPUT_RETENTION.json",
+      "blob_sha": "d4883f766b360358e0eb994c362818556bec859d",
+      "bytes": 3490,
+      "sha256": "4bed7504758223cb5f073d73179f120d2f83ad6d1aa2ca919fd9596893062708"
+    },
+    {
+      "name": "pack_saved_pen.py",
+      "blob_sha": "ceb8caf54bb902ec7c6a876282fac09f49871672",
+      "bytes": 16906,
+      "sha256": "1c5af0e32ddd63ac88960019e59c3526e64fc789f015a6ae3480216fe228021f"
+    }
+  ],
+  "terminal_reads": [
+    {
+      "name": "OUTPUT_MANIFEST.json",
+      "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+      "bytes": 232415,
+      "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+    },
+    {
+      "name": "H_STATUS.json",
+      "blob_sha": "b8f9051e99e6f631f9ae9f22d7d28d7ad4d11a63",
+      "bytes": 560,
+      "sha256": "c88777c857026c224ca9d47aa9825db21632e6dc3d74c63a80aa7d81d91e3848"
+    },
+    {
+      "name": "H_READ.json",
+      "blob_sha": "e8d4bc26dbbf9d10c7e774a69250bdf5909dbdf4",
+      "bytes": 2688,
+      "sha256": "33a6573e04f97f0725e74312ad63e09a3fc60d10ccdeb46922df5cb17a680c98"
+    }
+  ],
+  "auxiliary_Root_observations": {
+    "scope": "Pins supplied by Root after independent full binary reads; author has not fetched these two raw objects.",
+    "AUTH": {
+      "publication": "579e6d8a3a014bcd5380f8151bcf7b1e4981aa9d",
+      "pin": {
+        "bytes": 2423,
+        "sha256": "d6fbc9d0e276ed3fcd92bda59aab9cae99d64a86b0e38646a35820699721a113"
+      }
+    },
+    "MATERIALIZATION_RECEIPT": {
+      "publication": "c1c116bfc6de7bfdb64705688600adb75a4041aa",
+      "pin": {
+        "bytes": 21273,
+        "sha256": "bf5b37b1276236989aafde1d112bf8afdc92bc39b56d1df924280f8938fc4a41"
+      }
+    }
+  },
+  "old_compression_lineage": "Uses the former deterministic USTAR mode0600/uid0/gid0/mtime0 plus gzip level6/mtime0 convention. Replaces whole-buffer old PEN packaging with bounded streaming and new roots; does not inherit PEN scientific, resource or actual success claims.",
+  "exact_delta": {
+    "parent": {
+      "name": "pack_saved_pen.py",
+      "blob_sha": "ceb8caf54bb902ec7c6a876282fac09f49871672",
+      "bytes": 16906,
+      "sha256": "1c5af0e32ddd63ac88960019e59c3526e64fc789f015a6ae3480216fe228021f"
+    },
+    "target": {
+      "name": "transport_saved_english384.py",
+      "blob_sha": "d578995e8b5c092700ecb254d74968e5425dcb40",
+      "bytes": 30989,
+      "sha256": "2066556f922dc898294c19831bf6ac2f82655e2de0625b780b6a1434f1ca119b"
+    },
+    "hunks": 1,
+    "added": 669,
+    "removed": 262,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "original_science_changed": false,
+  "actual_transport": null
+}
