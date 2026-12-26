@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.root.minilm-observer-qualification-source-review.v1",
+  "user_date": "2026-12-22",
+  "index": "d8fcff0f13c9cc3d82cb2dc50a81d10da6cd8114",
+  "full_payload_byte_identities_verified": true,
+  "Root_full_semantic_review": [
+    "source/run_minilm.py",
+    "source/minilm_guards.py",
+    "source/build_profile.py",
+    "SOURCE_DELTA.patch",
+    "METADATA_DELTA.patch",
+    "SCIENTIFIC_SCOPE_ZH.md",
+    "OBSERVER_CONSUMER_CONTRACT_ZH.md"
+  ],
+  "source_delta": {
+    "hunks": 4,
+    "adds": 234,
+    "dels": 4,
+    "forward": true,
+    "reverse": true
+  },
+  "metadata_delta": [
+    {
+      "name": "source/SOURCE_FREEZE.json",
+      "hunks": 1,
+      "adds": 2,
+      "dels": 2
+    },
+    {
+      "name": "AUTH_build.template.json",
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1
+    },
+    {
+      "name": "AUTH_integration.template.json",
+      "hunks": 2,
+      "adds": 26,
+      "dels": 2
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "hunks": 7,
+      "adds": 73,
+      "dels": 9
+    },
+    {
+      "name": "BUDGET.json",
+      "hunks": 2,
+      "adds": 36,
+      "dels": 2
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "hunks": 4,
+      "adds": 52,
+      "dels": 19
+    },
+    {
+      "name": "REQUESTS.template.json",
+      "hunks": 6,
+      "adds": 12,
+      "dels": 16
+    }
+  ],
+  "unchanged_frozen_source_members": [
+    "minilm_start.py",
+    "minilm_guards.py",
+    "minilm_disk.py",
+    "minilm_epoch.py",
+    "minilm_numeric.py",
+    "byte_inputs.py",
+    "worker_checks.py",
+    "owned_command.py",
+    "build_profile.py",
+    "recovered_runtime.py",
+    "rescore_runtime.py",
+    "bootstrap.py",
+    "TREE.json",
+    "CACHE_PLAN.json",
+    "CACHE_LINK_PAIRS.json",
+    "TOOL_PLAN.json",
+    "OWNER_RUNTIME.json",
+    "MODEL_SOURCE.json",
+    "empty_git_config"
+  ],
+  "changed_frozen_source_members": [
+    "run_minilm.py"
+  ],
+  "source_freeze": {
+    "blob": "0a387904200c94dad5d2a240907b32898b936e4c",
+    "bytes": 3989,
+    "sha256": "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4"
+  },
+  "compiler_profile": {
+    "blob": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+    "bytes": 64682,
+    "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+    "rows": 97,
+    "objects": 97,
+    "tool_bytes": 637943421,
+    "original_text_must_be_preserved": true,
+    "current_live_whole_checks_required_by_each_stage": true
+  },
+  "cache": {
+    "members": 2268,
+    "declared_total_bytes": 343508292,
+    "known_sizes": 1283,
+    "known_size_sum": 159400052,
+    "unknown_sizes": 985,
+    "unknown_sizes_are_permitted_by_original_guard": true,
+    "actual_all_members_and_total_required": true
+  },
+  "admission": {
+    "observer_actual": "40511cb32d802a6a75a6e167335cfbb5f6286c4b",
+    "only_candidate_field_fills": [
+      "actual",
+      "runtime.actual",
+      "observation_H",
+      "observation_record_pin"
+    ],
+    "fresh_numeric_epoch_required": true
+  },
+  "original_science": {
+    "pure_Rust_cases": 8,
+    "actual_ORT_forwards": 4,
+    "ignored_Rust_Cell_case": 1,
+    "semantic_decoder": false,
+    "trained_head": false,
+    "learned_continuation": false
+  },
+  "source_publication_accepted": true,
+  "host_materialization_actual": null,
+  "build_actual": null,
+  "integration_actual": null,
+  "dispatch_approved": false
+}
