@@ -1,0 +1,137 @@
+{
+  "schema": "natural400.fixed-text-coordinate.qualification-plan.v1",
+  "status": "fixed_pure_matrix_draft_not_executed",
+  "entrypoint": "qualify_text_replace.run(retain)",
+  "side_effects": "caller-retain only; no file/network/bank/model/codec access",
+  "groups": [
+    {
+      "id": "G01",
+      "name": "exhaustive_small_grid",
+      "source_alphabet": [
+        33,
+        65
+      ],
+      "source_lengths": [
+        1,
+        2,
+        3
+      ],
+      "target_lengths": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_positions": true,
+      "replacement_bytes": [
+        33,
+        65,
+        66
+      ],
+      "table_returns": 510,
+      "full_dp_returns": 1530
+    },
+    {
+      "id": "G02",
+      "name": "boundaries_all94",
+      "contexts": [
+        {
+          "x_hex": "41",
+          "y_hex": "",
+          "j": 0
+        },
+        {
+          "x_hex": "414241",
+          "y_hex": "414141",
+          "j": 0
+        },
+        {
+          "x_hex": "414241",
+          "y_hex": "4142414241",
+          "j": 2
+        },
+        {
+          "x_hex": "c3a941",
+          "y_hex": "c3a9",
+          "j": 2
+        }
+      ],
+      "table_returns": 4,
+      "full_dp_returns": 376
+    },
+    {
+      "id": "G03",
+      "name": "synthetic_full8_fixed_position",
+      "j": 1,
+      "rows": 8,
+      "candidates": 95,
+      "baseline_full_dp": 8,
+      "candidate_full_dp": 760,
+      "table_returns": 8,
+      "exp_returns": 760,
+      "fsum_returns": 95,
+      "real_bank": false
+    },
+    {
+      "id": "G04",
+      "name": "ordering_ties",
+      "cases": 3,
+      "exp_returns": 0
+    },
+    {
+      "id": "G05",
+      "name": "constant_head_descriptors",
+      "cases": 2,
+      "head_calls": 0
+    },
+    {
+      "id": "G06",
+      "name": "contract_refusals",
+      "cases": 20,
+      "table_returns_before_old_quality_refusal": 1
+    },
+    {
+      "id": "G07",
+      "name": "callback_failure_after_first_table_return",
+      "cases": 1,
+      "table_returns": 1,
+      "filesystem_fault_test": false
+    }
+  ],
+  "counts": {
+    "distance_table_returns": 524,
+    "ascii_values_returned": 49256,
+    "incumbent_queries": 524,
+    "independent_full_dp_returns": 2674,
+    "direct_distance_or_exact_score_comparisons": 2666,
+    "synthetic_old_quality_constructions": 8,
+    "exp_returns": 760,
+    "fsum_returns": 95,
+    "ordinary_refusals": 20,
+    "callback_failure": 1,
+    "models": 0,
+    "codec_calls": 0,
+    "bank_reads": 0,
+    "old37_reruns": 0
+  },
+  "acceptance": {
+    "exact_integer_fraction_equalities": true,
+    "f64_scope": "returned moment ordering only",
+    "reference": "full edit grid, no P/S/A/B/B_a formula",
+    "returns_retained_before_checks": true,
+    "no_retry": true,
+    "actual_owner_pairing_certified": false
+  },
+  "suggested_executor": {
+    "status": "proposal_only; executor/environment admission absent",
+    "cpu_seconds": 30,
+    "child_wall_seconds": 45,
+    "outer_wall_seconds": 60,
+    "address_space_bytes": 268435456,
+    "raw_cap_bytes": 67108864,
+    "archive_cap_bytes": 134217728,
+    "first_failure_retained": true,
+    "retries": 0,
+    "completion_guaranteed_by_counts": false
+  }
+}

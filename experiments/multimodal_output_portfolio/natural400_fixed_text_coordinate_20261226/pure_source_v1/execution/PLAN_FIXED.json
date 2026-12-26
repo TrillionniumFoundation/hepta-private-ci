@@ -1,0 +1,124 @@
+{
+  "schema": "natural400.fixed-text.execution-plan.v1",
+  "source_manifest": "f6255cf629e9fd4ae977329d566bfaaf7b965663484ec4d727f7a038f85635d9",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "natural400.fixed-text-coordinate.pure-qualification.v1",
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 420,
+    "outer_deadline_seconds": 480,
+    "normal_operator_seconds": 510,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        120,
+        150
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 268435456,
+    "archive_cap": 536870912,
+    "outer_archive_cap": 1073741824,
+    "min_new_free_disk": 2147483648,
+    "four_thread_vars_one": true,
+    "parent_IO_and_scheduling_not_hard_realtime": true
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "qualification_attempted": 1,
+    "qualification_returned": 1
+  },
+  "group_names": [
+    "G01_exhaustive_small_grid",
+    "G02_boundaries_all94",
+    "G03_full8_exact_and_f64_proposal",
+    "G04_incumbent_then_ascii_ties",
+    "G05_constant_head_descriptors",
+    "G06_contract_refusals",
+    "G07_return_prefix_failure"
+  ],
+  "expected_counts": {
+    "algorithm": {
+      "distance_returns": 524,
+      "reference_returns": 2674,
+      "exp_returns": 760,
+      "fsum_returns": 95,
+      "refusals": 20,
+      "expected_sink_failures": 1
+    },
+    "algorithm_callbacks": 12075,
+    "total_captures": 12076,
+    "checks": 3719,
+    "tags_with_complete_return": {
+      "call_intent": 3194,
+      "call_return": 3194,
+      "check": 3719,
+      "nested.cohort_request": 3,
+      "nested.levenshtein_request": 10,
+      "nested.levenshtein_return": 10,
+      "nested.exact_candidate_return": 95,
+      "nested.exact_cohort_return": 1,
+      "nested.primitive_intent": 855,
+      "nested.primitive_return": 855,
+      "nested.f64_candidate_return": 95,
+      "nested.proposal_return": 1,
+      "refusal_intent": 20,
+      "refusal_exception": 20,
+      "sink_failure_intent": 1,
+      "sink_failure_observed": 1,
+      "qualification_return": 1,
+      "complete_function_return": 1
+    },
+    "observed_returns": {
+      "distance_returns": 524,
+      "reference_returns": 2674,
+      "exp_returns": 760,
+      "fsum_returns": 95,
+      "refusal_exceptions": 20,
+      "sink_exception_records": 1
+    }
+  },
+  "expected_result_fields": {
+    "exhaustive_distance_comparisons": 1530,
+    "boundary_distance_comparisons": 376,
+    "cohort_exact_comparisons": 760,
+    "model_calls": 0,
+    "codec_calls": 0,
+    "bank_reads": 0,
+    "real_generation_or_owner_validation": false,
+    "real_position_selected": false,
+    "old37_repeated": false,
+    "continuous_exp_accuracy_or_real_argmin_proved": false
+  },
+  "automatic_retry": false,
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-fixed-text-29c21622-20261226-v1",
+  "output_name": "first_qualification_v1",
+  "actual_normal_operator_terminal_required": true,
+  "qualification_does_not_authorize_natural_owner_adoption": true
+}
