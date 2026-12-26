@@ -1,0 +1,71 @@
+hia-asm.v1 hepta.hia.program.v8 recursive_words
+exports(recursive_discount,recursive_clip)
+fn recursive_discount(word:u64,gamma:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64,gamma:u64)
+  unit:u64 = const() {"value":4294967296}
+  valid:bool = compare.le(gamma,unit)
+  branch valid product(word,gamma,unit) invalid()
+block product(x:u64,g:u64,q:u64)
+  half:u64 = const() {"value":2147483648}
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  hi:u64 = int.div.checked(x,q)
+  part:u64 = int.mul.checked(hi,q)
+  lo:u64 = int.sub.checked(x,part)
+  major:u64 = int.mul.checked(hi,g)
+  minor:u64 = int.mul.checked(lo,g)
+  carry:u64 = int.div.checked(minor,q)
+  prev:u64 = int.mul.checked(carry,q)
+  rem:u64 = int.sub.checked(minor,prev)
+  whole:u64 = int.add.checked(major,carry)
+  split:u64 = int.div.checked(whole,two)
+  back:u64 = int.mul.checked(split,two)
+  odd:bool = compare.gt(whole,back)
+  tied:bool = compare.eq(rem,half)
+  above:bool = compare.gt(rem,half)
+  next:bool = bool.and(tied,odd)
+  up:bool = bool.or(above,next)
+  delta:u64 = select(up,one,zero)
+  rounded:u64 = int.add.checked(whole,delta)
+  gap:u64 = int.sub.checked(q,g)
+  offset:u64 = int.mul.checked(gap,half)
+  value:u64 = int.add.checked(rounded,offset)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":0}
+  ret(bad)
+end
+fn recursive_clip(base:u64,instant:u64,lower:u64,upper:u64,flag:u64) -> (u64) effects(trap) entry(entry)
+block entry(base:u64,instant:u64,lower:u64,upper:u64,flag:u64)
+  bias:u64 = const() {"value":9223372036854775808}
+  nonnegative:bool = compare.le(bias,instant)
+  branch nonnegative plus(base,instant,bias,lower,upper,flag) minus(base,instant,bias,lower,upper,flag)
+block plus(b:u64,r:u64,s:u64,l:u64,h:u64,f:u64)
+  cap:u64 = const() {"value":18446744073709551615}
+  amount:u64 = int.sub.checked(r,s)
+  room:u64 = int.sub.checked(cap,amount)
+  overflow:bool = compare.gt(b,room)
+  safe:u64 = select(overflow,room,b)
+  y:u64 = int.add.checked(safe,amount)
+  jump clamp(y,l,h,f,overflow)
+block minus(b0:u64,r0:u64,s0:u64,l0:u64,h0:u64,f0:u64)
+  amount0:u64 = int.sub.checked(s0,r0)
+  underflow:bool = compare.gt(amount0,b0)
+  safe0:u64 = select(underflow,amount0,b0)
+  y0:u64 = int.sub.checked(safe0,amount0)
+  jump clamp(y0,l0,h0,f0,underflow)
+block clamp(raw:u64,bot:u64,top:u64,mode:u64,outside:bool)
+  c1:u64 = const() {"value":1}
+  c0:u64 = const() {"value":0}
+  low:bool = compare.gt(bot,raw)
+  high:bool = compare.gt(raw,top)
+  cut:bool = bool.or(low,high)
+  changed:bool = bool.or(cut,outside)
+  word1:u64 = select(low,bot,raw)
+  word2:u64 = select(high,top,word1)
+  projected:u64 = select(changed,c1,c0)
+  count:bool = compare.eq(mode,c1)
+  answer:u64 = select(count,projected,word2)
+  ret(answer)
+end
