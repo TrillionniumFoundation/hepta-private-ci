@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.joint-trajectory.recursive-control.delivery-index.v1",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_source_prefix": "research/ndu_completion_20261219/pen_dynamic_joint_law_recursive_control_20261222/source_v1/",
+  "status": "frozen_source_and_mathematical_proofs_only",
+  "publication_ref": null,
+  "read_first": [
+    "JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md",
+    "JOINT_CONTINUATION_INTERFACE.json",
+    "COUNTEREXAMPLES.json",
+    "SOURCE_BINDINGS.json",
+    "STATIC_SCOPE.json"
+  ],
+  "payload_count": 5,
+  "payload_bytes": 67524,
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "f2ca73c96b18c631fff1570b70451e29296b1c80",
+    "bytes": 1840,
+    "sha256": "6ef8701708bc640c7bf5bdf3d1090c729e67d0cc74ea312e1ae684400fab95e8",
+    "lines": 54,
+    "full_readback_equal": true
+  },
+  "files": [
+    {
+      "name": "JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md",
+      "blob": "3b4f656cf1e77756c0e83e67b0c29cd5ff4a600b",
+      "bytes": 25007,
+      "sha256": "a18c147b085b2b94612cca767c99c5b65a38e74c7ae484c8f49c01e81127364f",
+      "lines": 317,
+      "full_readback_equal": true
+    },
+    {
+      "name": "JOINT_CONTINUATION_INTERFACE.json",
+      "blob": "e76bc6725fea1af6f123202413a23dee270557d6",
+      "bytes": 17921,
+      "sha256": "1e76f82d817c1851eb3341420f8fa32c42ad275a2981f2e79b76ee4d91cb5e90",
+      "lines": 465,
+      "full_readback_equal": true
+    },
+    {
+      "name": "COUNTEREXAMPLES.json",
+      "blob": "8613a47cd6b16e14ff0b6af942025efa3ca8bf85",
+      "bytes": 10975,
+      "sha256": "d434601b7e9a2a53f7e34808eb8050eea0243f7fb45df079fab8d9903a2eb26d",
+      "lines": 544,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "a2d2fc87c2b87c2f50401c6981d559af0b1ffd6b",
+      "bytes": 10103,
+      "sha256": "3d330e1105b42236b61f2b279b1eef500f2aa7313057cfcf36b575930ddbf2f6",
+      "lines": 260,
+      "full_readback_equal": true
+    },
+    {
+      "name": "STATIC_SCOPE.json",
+      "blob": "8c2c50cd10369e09da199842341277a4378dc8fb",
+      "bytes": 3518,
+      "sha256": "f0417a3ff264835d1c659147441dd29e9ec01bdd13757cd91bc3e74e473528a7",
+      "lines": 83,
+      "full_readback_equal": true
+    }
+  ],
+  "existing_dynamic_parent": {
+    "index_blob": "a66856cf89bf62abad44a0abd582b9ffa712b2be",
+    "index_bytes": 6010,
+    "index_sha256": "24ac18714a6f32f130e6adc6bd6527c437c07a90e5127e59d3ddb0561019043f",
+    "manifest_blob": "931f091889d36c6afec46f12b52906c7575718ab",
+    "contract_blob": "106760a8b903b149ced23cce5abed8c47d4b3a26",
+    "training_core_blob": "1b0eb6ff65297982399f4208f3c212cf58c91c4a",
+    "relationship": "read-only mathematical/interface binding; no change to frozen training core, HEADS, split, menus or current native implementation"
+  },
+  "principal_results": [
+    "Per-stop output marginals do not identify joint terminal utility.",
+    "Even each fixed action's terminal joint law does not identify continuation Q without its coupling to the actually observable next state.",
+    "Endpoint/duration/cost joint law alone does not identify a nonlinear stopped recursive operator when internal revelation differs.",
+    "Complete observable-history/action conditional joint kernels plus fixed recursive operators identify all policies in the specified implementable class; a cross-policy joint potential-outcome table is not universally required.",
+    "The frozen paired deterministic PEN teacher can identify a finite empirical terminal joint table only with exact digit/pair/stop/source joins and the stated prefix invariance; its post-Emit states do not authorize live Ready restoration.",
+    "With initially known full input x and deterministic computed H_k, sigma(x,H_k)=sigma(x); incremental computation changes available paid state and program cost, not Bayesian information about labels.",
+    "One reference root law with explicit likelihood weights and conditional per-output capital preserves the original root risk constraints. Independent nodewise worst-mu choices generally change the problem.",
+    "Monotone common-box recursive Bellman control is optimal relative to a finite feasible catalogue closed under the specified pasting. The frozen ridge parameter family is not assumed closed or globally optimal.",
+    "Uniform operator/representation defects, incumbent critic residuals and exact same-menu action gaps give a computable one-step gain lower bound and signed multi-step propagation.",
+    "The peer's suffix-then-root terminal-moment targets instantiate a fixed terminal-entropic subclass; a general recursive NDU target must apply its stopped operator, including timing, boundary and failure semantics."
+  ],
+  "fixed_graph": {
+    "root": "44",
+    "first_actions": [
+      "64",
+      "46"
+    ],
+    "successors": {
+      "46": [
+        "66_RL",
+        "48"
+      ],
+      "64": [
+        "84",
+        "66_LR"
+      ]
+    },
+    "success_work_per_portfolio": {
+      "begins": 2,
+      "original_point_advances": 12,
+      "original_paid_emits": 2
+    },
+    "early_emit_learning": false,
+    "hybrid_decoder": "new frozen F64 head at stop4/6 after original paid head; original F32 at stop8; two new heads at 66 and one at 84/48",
+    "state_input_dimension": 224,
+    "physical_price": null
+  },
+  "mathematical_counterexamples": {
+    "count": 4,
+    "names": [
+      "J1_same_output_marginals_different_joint_moment",
+      "J2_same_fixed_action_joint_terminal_laws_different_continuation_Q",
+      "J3_same_endpoint_duration_different_revelation_operator",
+      "J4_root_mu_not_rectangular"
+    ],
+    "mode": "closed analytic statements and exact rational illustrations; no candidate or fixture execution",
+    "j1_rational_illustration": {
+      "a": "1/2",
+      "correlated_moment": "5/8",
+      "anticorrelated_moment": "1/2",
+      "difference": "1/8"
+    },
+    "j2_rational_illustration": {
+      "a": "1/2",
+      "fixed_policy_moment_P": "1/4",
+      "fixed_policy_moment_Q": "1"
+    },
+    "j3_rational_illustration": {
+      "early_revelation": "1/2",
+      "late_revelation": "3/8"
+    },
+    "j4_rational_illustration": {
+      "epsilon": "1/512",
+      "original_root_worst": "513/1024",
+      "pasted_conditional_worst": "515/1026",
+      "excess": "511/525312"
+    },
+    "rational_a_is_actual_eta5_exponential": false
+  },
+  "minimum_runtime_records": [
+    "global pair/digit/source identities, paired raw inputs and exact stop words",
+    "visible history and stage, exact budget/held/used, paid mask, completion and failure status",
+    "one joint outcome record binding observation, next state, duration, work, output and internal marks",
+    "original paid Emit result, additional hybrid-head work, and unresolved failure prefix",
+    "same root law, immutable external utility, per-output risk capital and admissible programme",
+    "frozen suffix and root artefact identities and same-row training targets"
+  ],
+  "scope": {
+    "new_scientific_source_execution": false,
+    "new_model_or_fit": false,
+    "H_or_host_calls": false,
+    "HIA_or_SMT_calls": false,
+    "Git_ref_mutations": false,
+    "UJI_sample_or_label_reads": false,
+    "modifications_to_existing_scientific_packages": false,
+    "independent_review_of_this_new_theorem_claimed": false,
+    "previous_science_H1_and_QUALITY_false_preserved": true,
+    "actual_dynamic_native_or_external_quality_success_claimed": false,
+    "full_readback_performed_for_all_payloads": true,
+    "reference_checks": "source text review, exact stored identities and hand-derived finite mathematics only",
+    "whole_framework_or_continuous_NDU_optimality_claimed": false
+  },
+  "actual": {
+    "execution": null,
+    "dynamic_native": null,
+    "UJI_comparison": null,
+    "physical_cost": null
+  },
+  "handoff": "Root reviews and publishes. The implementation author may consume this contract without changing its already frozen training core; any later actual qualification remains separate."
+}
