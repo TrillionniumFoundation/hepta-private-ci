@@ -1,0 +1,132 @@
+{
+ "archive": {
+  "coefficients": "a9876a470f1dcada29933d2a09d3cdbb4bffc1547d98b59dbbf36ca1605b991f",
+  "labels": "0d75b549857e97b3bd2ebb23a75d96f0e94408dbda1e73a4bede1f8f685b4070",
+  "nearest": "04754ae32d8e77dec9192a33bda88b6f36369136ad4b16f661138691d494a5d2",
+  "oof": "4cc0f2c32e7aa0c6d93c0a81d1fd37a7c5cdb537e56b940265250405110e22e0",
+  "predicted": "97b0e0f1961c6bf2cec785730a653b16dcb7d43e114d99d96057564a5f061364",
+  "selected": "c2b8616a76834074da6515425fb9aeaa8043075e20044af5a3abfa09f644d525",
+  "weights": "3dfcc142e23ddbb1fef6b600cf0ec3d624a9f3e25e2563307d8303cdfd6436ee"
+ },
+ "direct": [
+  "no_group",
+  "nearest4",
+  "pooled",
+  "local",
+  "global"
+ ],
+ "gates": [
+  "sparse",
+  "nearest_shrink",
+  "hard",
+  "fixed_group"
+ ],
+ "inputs": {
+  "donor_digest": "eda6bd45432fbda59c98a50570c44cf469ef5529ca30b59351ae81edd5d4faa3",
+  "exposure": {
+   "after_first": 9151,
+   "all_clean": 6151,
+   "any_frame": 3000,
+   "distinct": 5238,
+   "exact_exposure": 0,
+   "excluded": 13,
+   "later_call": 3000,
+   "listed": 3000,
+   "max_pool": 1376,
+   "min_pool": 150,
+   "prior_receiver": 418,
+   "removed_first": 6991,
+   "removed_full": 3000,
+   "retained": 5733,
+   "reused_supply": 4492,
+   "source_digest": "6168b198b0b160abbdc0f7a8b2effa3a4c21345124757255b51a877b47f96801",
+   "surviving_sources": 13
+  },
+  "targets": {
+   "dev": {
+    "assignment": "a184e327e01b31a793a272e10fa6a9b7e56015a02ac3fd4fed12368466de82f1",
+    "files": "703f988a983c7023d3a18ea7197429f375d2f471402920c0ef3409f4e1be2089",
+    "held": 1197,
+    "maximum": 350,
+    "minimum": 19,
+    "prior_overlap": 0,
+    "repeated": 0,
+    "sources": 9,
+    "support": 144
+   },
+   "test": {
+    "assignment": "00e6531a3478afcae057b96474759e49d6cbc058b5064bea3df207035b353496",
+    "files": "e070c238628bbcb5733d38006ffdbd9b32a028d7e04d3d128618a046f1aab3fd",
+    "held": 1078,
+    "maximum": 379,
+    "minimum": 47,
+    "prior_overlap": 0,
+    "repeated": 0,
+    "sources": 6,
+    "support": 96
+   }
+  }
+ },
+ "program": {
+  "../hierarchy/training.json": "272d9b160830dad53e747471755a37296587b28708b4a2f5aa70de4f0da1945b",
+  "../links.py": "1f0ba1ac93da8cb677904d33e8e8aff50420563201d9c104e92a0f95ea08d0b4",
+  "../samples.py": "4ddc77912ebb2e956a8e7f852b97d8c6ec6531c7431b53d52efa8c2732ffa37a",
+  "../training.json": "019bcfdc63792c39c0e40dc6decdab56cd3d593decb2b7afbd22a7704f201dff",
+  "PLAN.md": "1390aafdc20adea7787b90c1c6c3e060d5a4b39f65225bfed8af9fe5b4740680",
+  "fit.py": "ea79ae96bcfa8e40aa176fd4e0db87263dfc1735d875c78731ec590c106910cb",
+  "gate.py": "3e48fa99c76d86a4331e39b567c14a78ed1ddc5ce4270cca859f66a145c7ed7f",
+  "panels.py": "006cb175b42a7540db071575d906c2ae78346caaf8b6e4ee49178e51fc3a8762"
+ },
+ "rounds": 32,
+ "support": {
+  "dev": {
+   "dialogues": 144,
+   "touches_provider_service": 0
+  },
+  "test": {
+   "dialogues": 96,
+   "touches_provider_service": 0
+  }
+ },
+ "wire": {
+  "15": {
+   "cached_centroids": 499200,
+   "candidate_downlink": 539280,
+   "clients": 15,
+   "direct_global": 38520,
+   "discovery_profiles": 133120,
+   "fixed_downlink": 77040,
+   "one_head": 2568,
+   "one_statistic": 416016,
+   "public_candidate_copy": 35952,
+   "public_centroid_copy": 33280,
+   "upstream": 21632832
+  },
+  "6": {
+   "cached_centroids": 199680,
+   "candidate_downlink": 215712,
+   "clients": 6,
+   "direct_global": 15408,
+   "discovery_profiles": 133120,
+   "fixed_downlink": 30816,
+   "one_head": 2568,
+   "one_statistic": 416016,
+   "public_candidate_copy": 35952,
+   "public_centroid_copy": 33280,
+   "upstream": 21632832
+  },
+  "9": {
+   "cached_centroids": 299520,
+   "candidate_downlink": 323568,
+   "clients": 9,
+   "direct_global": 23112,
+   "discovery_profiles": 133120,
+   "fixed_downlink": 46224,
+   "one_head": 2568,
+   "one_statistic": 416016,
+   "public_candidate_copy": 35952,
+   "public_centroid_copy": 33280,
+   "upstream": 21632832
+  }
+ }
+}
