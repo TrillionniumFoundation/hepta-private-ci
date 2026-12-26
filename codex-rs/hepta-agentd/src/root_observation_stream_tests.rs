@@ -123,20 +123,23 @@ async fn cancelled_original_exchange_discards_late_reply_and_stays_closed() {
 async fn malformed_oversized_and_partial_frames_permanently_close_the_lane() {
     for scenario in 0..3 {
         let (client, mut server) = fixture(Duration::from_millis(40));
+        // Queue the malformed frame before the client's original 40 ms deadline.
+        // Keep the peer open through both refusals, so the partial prefix tests
+        // that deadline instead of depending on server-thread scheduling or EOF.
+        match scenario {
+            0 => reply(&mut server, b"[]"),
+            1 => server.write_all(&16_385u32.to_be_bytes()).unwrap(),
+            2 => server.write_all(&[0, 0]).unwrap(),
+            _ => unreachable!(),
+        }
+        let (release_tx, release_rx) = std::sync::mpsc::channel();
         let peer = std::thread::spawn(move || {
             read_request(&mut server);
-            match scenario {
-                0 => reply(&mut server, b"[]"),
-                1 => server.write_all(&16_385u32.to_be_bytes()).unwrap(),
-                2 => {
-                    server.write_all(&[0, 0]).unwrap();
-                    std::thread::sleep(Duration::from_millis(100));
-                }
-                _ => unreachable!(),
-            }
+            release_rx.recv().unwrap();
         });
         assert!(client.read::<u64>(&request()).await.is_err());
         assert!(client.read::<u64>(&request()).await.is_err());
+        release_tx.send(()).unwrap();
         peer.join().unwrap();
     }
 }
