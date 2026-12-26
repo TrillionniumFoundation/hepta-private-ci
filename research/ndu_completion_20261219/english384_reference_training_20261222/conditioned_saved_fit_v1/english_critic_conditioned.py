@@ -240,3 +240,119 @@ def fit_matrix(np, X, target, mask, blocks, bias_bound, trace, tick):
         last_candidate=None, last_accepted=None, actual_epoch_required=True,
         projection_interior_factor="65535/65536", actual_numerical_convergence_proved=False)
     try:
+        X, Y, M = (np.asarray(value, dtype=np.float64) for value in (X, target, mask))
+        need(X.shape == (320, 800) and Y.shape == M.shape == (320, 4)
+             and tuple(tuple(x) for x in blocks) == BLOCKS and bias_bound == 1 / 8,
+             "unchanged fixed critic shape/convex set")
+        need(np.isfinite(X).all() and (np.abs(X) <= 1).all()
+             and np.isfinite(Y).all() and (np.abs(Y) <= 1 / 16).all()
+             and np.isin(M, [0.0, 1.0]).all(), "finite critic inputs and original target range")
+        qrows = []
+        for row in X:
+            tick()
+            values = []
+            for value in row:
+                n, d = float(value).as_integer_ratio()
+                need((n * Q24) % d == 0, "unchanged exact Q24 feature lattice")
+                values.append(n * Q24 // d)
+            qrows.append(values)
+        masks = [[int(x) for x in row] for row in M]
+        bounds = lipschitz_bounds(qrows, masks)
+        need([row["n"] for row in bounds] == [320, 128, 128, 320],
+             "original masked action column counts")
+        trace["column_bounds"] = bounds
+        trace["step_source"] = "fit-only exact trace bound, rounded down to one power of two"
+        trace["objective"] = "masked-column MSE + (1/1024)||W||_2^2; bias is not penalized"
+        active_x, active_y = [], []
+        for column in range(4):
+            selected = [i for i, row in enumerate(masks) if row[column]]
+            active_x.append([qrows[i] for i in selected])
+            active_y.append([float(Y[i, column]) for i in selected])
+        previous = [zero_objective(ys) for ys in active_y]
+        trace["initial_objectives"] = [rat_json(x) for x in previous]
+        trace["initial_zero_target_square_terms"] = sum(len(ys) for ys in active_y)
+        W, B = np.zeros((800, 4), dtype=np.float64), np.zeros(4, dtype=np.float64)
+        divisor = np.asarray([row["n"] for row in bounds], dtype=np.float64)
+        eta = np.asarray([row["step_f64"] for row in bounds], dtype=np.float64)
+        trace["last_accepted"] = {"iteration": -1,
+            "weights_f64_le_columns": [f64words(W[:, j]) for j in range(4)],
+            "bias_f64_le": f64words(B)}
+        terms = 320 * 800 * 4
+        for iteration in range(STEPS):
+            tick()
+            trace["attempted_updates"] += 1
+            item = {"iteration": iteration, "complete": False, "projections": [],
+                    "objectives_before": [rat_json(x) for x in previous],
+                    "objectives_after": [], "descent_passed": []}
+            trace["iterations"].append(item)
+            trace["matrix_multiply_attempts"] += 1
+            trace["logical_multiply_terms_attempted"] += terms
+            projected = X @ W
+            trace["matrix_multiply_returns"] += 1
+            trace["logical_multiply_terms_returned"] += terms
+            error = (projected + B - Y) * M
+            trace["matrix_multiply_attempts"] += 1
+            trace["logical_multiply_terms_attempted"] += terms
+            product = X.T @ error
+            trace["matrix_multiply_returns"] += 1
+            trace["logical_multiply_terms_returned"] += terms
+            gradient = (2.0 * product / divisor) + (2.0 / RIDGE_DENOMINATOR) * W
+            gb = 2.0 * error.sum(axis=0) / divisor
+            candidate_w, candidate_b = W - gradient * eta, B - gb * eta
+            need(np.isfinite(candidate_w).all() and np.isfinite(candidate_b).all(),
+                 "finite proposed coefficients")
+            for start, end, kind, radius in BLOCKS:
+                for column in range(4):
+                    tick()
+                    trace["projection_attempts"] += 1
+                    trace["projected_coordinates_reserved"] += end - start
+                    values = [float(x) for x in candidate_w[start:end, column]]
+                    transform = project_l2 if kind == "l2" else project_l1
+                    output, certificate = transform(values, radius * INTERIOR)
+                    candidate_w[start:end, column] = output
+                    trace["projection_returns"] += 1
+                    item["projections"].append({"column": column, "start": start, "end": end,
+                                                "kind": kind, "certificate": certificate})
+            for column in range(4):
+                trace["bias_box_attempts"] += 1
+                candidate_b[column] = project_bias(candidate_b[column], bias_bound * INTERIOR)
+                trace["bias_box_returns"] += 1
+            trace["last_candidate"] = {"iteration": iteration,
+                "weights_f64_le_columns": [f64words(candidate_w[:, j]) for j in range(4)],
+                "bias_f64_le": f64words(candidate_b)}
+            after = []
+            for column in range(4):
+                objective = column_objective(active_x[column], active_y[column],
+                    list(candidate_w[:, column]), candidate_b[column], trace["exact_work"], tick)
+                accepted = descent_gate(previous[column], objective)
+                item["objectives_after"].append(rat_json(objective))
+                item["descent_passed"].append(accepted)
+                need(accepted, "actual_dyadic_objective_increase:column=" + str(column))
+                after.append(objective)
+            # No column is committed until all four actual objective checks pass.
+            W, B, previous = candidate_w, candidate_b, after
+            trace["last_accepted"] = trace["last_candidate"]
+            trace["completed_updates"] += 1
+            item["complete"] = True
+        need(trace["completed_updates"] == trace["attempted_updates"] == STEPS
+             and trace["matrix_multiply_attempts"] == trace["matrix_multiply_returns"] == 400
+             and trace["logical_multiply_terms_attempted"] ==
+                 trace["logical_multiply_terms_returned"] == DENSE_TERMS
+             and trace["projection_attempts"] == trace["projection_returns"] == 2400
+             and trace["projected_coordinates_reserved"] == 640000
+             and trace["bias_box_attempts"] == trace["bias_box_returns"] == 800,
+             "complete fixed200 proposal and projection accounting")
+        work = trace["exact_work"]
+        need(work["objective_attempts"] == work["objective_returns"] == 800
+             and work["dot_terms_reserved"] == work["dot_terms_completed"] == EXACT_DOT_TERMS
+             and work["rows_completed"] == 179200 and work["ridge_square_terms"] == 640000
+             and work["pending_row"] is None, "complete exact-objective accounting")
+        trace["weights_f64_le_columns"] = [f64words(W[:, j]) for j in range(4)]
+        trace["bias_f64_le"] = f64words(B)
+        trace["final_objectives"] = [rat_json(x) for x in previous]
+        trace["complete"] = True
+        return W, B
+    except BaseException as error:
+        if trace["first_error"] is None:
+            trace["first_error"] = {"type": type(error).__name__, "message": str(error)[:2000]}
+        raise
