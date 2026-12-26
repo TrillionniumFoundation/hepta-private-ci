@@ -1,0 +1,583 @@
+{
+  "code": {
+    "DIALOGUE_METHOD.md": "6f8b6e6d1ff8378adda652de801de4d5960b9db4e735f2b84da2c5519c461b76",
+    "DIALOGUE_PLAN.md": "3b4c1ac6f0387ec0182667226abba7d8a272dbbb49b0b5b622fcfb79cec9cc56",
+    "compact.py": "ebb3d290638e54d7b23031509f25862164b612f6d3a62c5a8b85e540caecd1c4",
+    "construct.py": "08472c88d35824dad8ed608826071f01d1e7d6cb9788946115d806e8e093f394",
+    "dialogue_data.py": "7e74d5b3d726b9336bcbacc64fd17e8f1913565af5d905b4b91c08634005cbb2",
+    "dialogue_fit.py": "3f6eca09f94010117123e8239c7b48a925cdf8dd6c44978ea8a3578410a1d13b",
+    "dialogue_inputs.json": "8fe4035f4d485b603c6adf82d7649ef39b903b7b3430d481efa7b2d350961b98",
+    "dialogue_model.py": "a76e97d369f5c70262fc1beacff24d46028e2427940d0d94e0fe4498fc4b2bce",
+    "dialogue_sources.json": "9d42818b25d65fd79b4545fef9feffd9967b6707ff18ac187eb93e30a1bc50d3",
+    "optimizers.py": "19049cc3dd50faa4fc88203ccef1f50b34e4215dfb79e472edc5d276074bb10e",
+    "prefix.py": "8b86720fbb2ef4d3854851993c065aa39d896a33cb7317423c71303c1bc6af6d",
+    "sources.json": "be3c9e6cd1ec6c60ebba4df4cb6aa284940f7b464327dc4c5fdf3351b5faf5eb"
+  },
+  "methods": {
+    "average": {
+      "denominator": 255998404,
+      "digest": [
+        "f2726ba3483ff3e8bcf5bdba1ad22dd04cf520e06d764b53b4508f5f39d77b76"
+      ],
+      "numerator": 186833147,
+      "threshold": 35,
+      "true_call": 5193,
+      "true_skip": 13061
+    },
+    "bp": {
+      "denominator": 255998404,
+      "digest": [
+        "99174f417014797ae5ba558f77d03d1269b071e30dcf203ec9deabccab318cf9",
+        "15fb88008af50965d6c7a9f84f03c0d44ff81edc9f8efefe63960fc8fbda5aee",
+        "dfee20d622fd76f88dd22eea7c21cbd298dbd3c204b97ccf815ad8ce28e435ce"
+      ],
+      "numerator": 210585765,
+      "stages": [
+        {
+          "denominator": 255998404,
+          "numerator": 188006724,
+          "step": 0,
+          "threshold": 33,
+          "true_call": 5508,
+          "true_skip": 12528
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 188514666,
+          "step": 1,
+          "threshold": 27,
+          "true_call": 5560,
+          "true_skip": 12481
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 186844701,
+          "step": 2,
+          "threshold": 54,
+          "true_call": 5179,
+          "true_skip": 13093
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 188605526,
+          "step": 4,
+          "threshold": 26,
+          "true_call": 5430,
+          "true_skip": 12776
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 187994232,
+          "step": 8,
+          "threshold": 37,
+          "true_call": 5482,
+          "true_skip": 12583
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 189407784,
+          "step": 16,
+          "threshold": 27,
+          "true_call": 5692,
+          "true_skip": 12310
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 197176049,
+          "step": 32,
+          "threshold": 34,
+          "true_call": 5795,
+          "true_skip": 13099
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 207828444,
+          "step": 64,
+          "threshold": 31,
+          "true_call": 6298,
+          "true_skip": 13393
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 210585765,
+          "step": 128,
+          "threshold": 34,
+          "true_call": 6431,
+          "true_skip": 13463
+        }
+      ],
+      "step": 128,
+      "threshold": 34,
+      "true_call": 6431,
+      "true_skip": 13463
+    },
+    "construct": {
+      "denominator": 255998404,
+      "digest": [
+        "1b282af3277fc8793f7ea627ceacde08b04bf72dcb919dad284f5d02f103fce7",
+        "c9546b8090602160d0f1aab33636448e2d5d4d8df8adbfd648bd3195cc14eab3",
+        "091e8ec0550d943fe50a6dd2b4949f2b171ac55b07fe76319fb2a25951cad743"
+      ],
+      "numerator": 204802496,
+      "stages": [
+        {
+          "denominator": 255998404,
+          "numerator": 190535320,
+          "step": 1,
+          "threshold": 31,
+          "true_call": 5670,
+          "true_skip": 12505
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 192293370,
+          "step": 2,
+          "threshold": 32,
+          "true_call": 5582,
+          "true_skip": 12926
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 194138508,
+          "step": 4,
+          "threshold": 30,
+          "true_call": 5906,
+          "true_skip": 12461
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 197148736,
+          "step": 8,
+          "threshold": 32,
+          "true_call": 5848,
+          "true_skip": 12980
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 200084348,
+          "step": 16,
+          "threshold": 30,
+          "true_call": 6106,
+          "true_skip": 12801
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 202337311,
+          "step": 32,
+          "threshold": 31,
+          "true_call": 6111,
+          "true_skip": 13084
+        },
+        {
+          "denominator": 255998404,
+          "numerator": 204802496,
+          "step": 64,
+          "threshold": 32,
+          "true_call": 6176,
+          "true_skip": 13264
+        }
+      ],
+      "step": 64,
+      "threshold": 32,
+      "true_call": 6176,
+      "true_skip": 13264
+    },
+    "gate": {
+      "denominator": 255998404,
+      "digest": [
+        "7e9092dededaecca8d6a300e5365e5335acf110494a70a8731984a3c0dfe2840",
+        "58325ed9cf850631deba5af9d385c106bc915fbd35bda4aa4967b1157af34018"
+      ],
+      "numerator": 185974723,
+      "threshold": 32,
+      "true_call": 5429,
+      "true_skip": 12435
+    },
+    "joint": {
+      "denominator": 255998404,
+      "digest": [
+        "dec0f6a00fb0500c4b39792a4bfc0676e1182cf61208ad3e3713b4edf09be0ec"
+      ],
+      "numerator": 187656857,
+      "threshold": 35,
+      "true_call": 5291,
+      "true_skip": 12955
+    },
+    "links": {
+      "denominator": 255998404,
+      "digest": [
+        "7e9092dededaecca8d6a300e5365e5335acf110494a70a8731984a3c0dfe2840",
+        "3eee123edc499429da2828ead7a31b37ae7c43bbb29556c6265b45919d744034"
+      ],
+      "numerator": 189698775,
+      "threshold": 32,
+      "true_call": 5703,
+      "true_skip": 12324
+    },
+    "oracle": {
+      "denominator": 255998404,
+      "digest": [
+        "04402a32bfb7ec4d00c1b1aca11e509b6a9b27700a1780f79f46ac8d0882ec41",
+        "58325ed9cf850631deba5af9d385c106bc915fbd35bda4aa4967b1157af34018"
+      ],
+      "numerator": 194324724,
+      "threshold": 33,
+      "true_call": 5756,
+      "true_skip": 12812
+    },
+    "prior_airline": {
+      "digest": [
+        "cd0f76e30d4fde9ab508e0aedc5fc26b78f86263f290d6c3f4b66fc26911bf28"
+      ],
+      "threshold": 50
+    },
+    "prior_merged": {
+      "digest": [
+        "92d74a4b4193dcc7bd1a9efa4aeb89e566604a4fe288eb17342684be65894360"
+      ],
+      "threshold": 50
+    },
+    "prior_retail": {
+      "digest": [
+        "69b5fe6ef6acbd0350ad11f3c1792762693801c916aa8f3ed15347ae9af7dd4a"
+      ],
+      "threshold": 50
+    },
+    "route_pooled": {
+      "denominator": 255998404,
+      "digest": [
+        "04402a32bfb7ec4d00c1b1aca11e509b6a9b27700a1780f79f46ac8d0882ec41"
+      ],
+      "numerator": 187887199,
+      "threshold": 32,
+      "true_call": 5617,
+      "true_skip": 12275
+    },
+    "shared": {
+      "denominator": 255998404,
+      "digest": [
+        "c8109e5c348328969d769d18f839c3f62e7cd1cc946066aaa756363b8cf60f7c"
+      ],
+      "numerator": 188006724,
+      "threshold": 33,
+      "true_call": 5508,
+      "true_skip": 12528
+    },
+    "structure": {
+      "denominator": 255998404,
+      "digest": [
+        "3f9fb5e0a23a570cb9ce4071997d2685422cdb0ce2a1737ecbda96e8e9bfbf51"
+      ],
+      "numerator": 171729743,
+      "threshold": 30,
+      "true_call": 4709,
+      "true_skip": 12145
+    },
+    "wide": {
+      "denominator": 255998404,
+      "digest": [
+        "fd66595f00dfebd2c5912df757a20b79c68b18b2d58f79c38bc7d5bd4ad4fbe5"
+      ],
+      "numerator": 226349396,
+      "threshold": 26,
+      "true_call": 6882,
+      "true_skip": 14537
+    }
+  },
+  "ns": {
+    "bp": {
+      "cumulative": [
+        15112731,
+        456692113,
+        715734172,
+        1196415122,
+        2182273659,
+        4566235488,
+        11029214085,
+        21017420099,
+        42825101977
+      ],
+      "total": 42825268158
+    },
+    "construct": {
+      "cumulative": [
+        1093086538,
+        1117139602,
+        1163339192,
+        1301844961,
+        1438839900,
+        1718302790,
+        2345081625
+      ],
+      "total": 2345412006
+    },
+    "joint": 91225972,
+    "prior_airline": 1486452,
+    "prior_merged": 2284260,
+    "prior_retail": 1807357,
+    "routing": 481619528,
+    "shared": 74038488,
+    "structure": 27749343,
+    "wide": 1451021186
+  },
+  "numpy": "2.3.5",
+  "pools": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.30"
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.30"
+    }
+  ],
+  "python": "3.12.16",
+  "route": {
+    "edges": 30,
+    "held": 33864,
+    "invited": 20,
+    "links": [
+      {
+        "after_error": 88.49404110454432,
+        "bucket": 0,
+        "held": 597,
+        "prior_error": 109.12117062326188,
+        "selected": [
+          0
+        ]
+      },
+      {
+        "after_error": 0.6266673468183402,
+        "bucket": 1,
+        "held": 11,
+        "prior_error": 0.8506239240484672,
+        "selected": [
+          17,
+          19
+        ]
+      },
+      {
+        "after_error": 0.12211903941893941,
+        "bucket": 2,
+        "held": 1,
+        "prior_error": 0.5069089265839749,
+        "selected": [
+          20,
+          19
+        ]
+      },
+      {
+        "after_error": 0.41211919383668516,
+        "bucket": 3,
+        "held": 7,
+        "prior_error": 1.45883681215602,
+        "selected": [
+          3
+        ]
+      },
+      {
+        "after_error": 8.659487951261054,
+        "bucket": 4,
+        "held": 65,
+        "prior_error": 10.34733528160766,
+        "selected": [
+          4,
+          10
+        ]
+      },
+      {
+        "after_error": 2078.7276911606846,
+        "bucket": 5,
+        "held": 14031,
+        "prior_error": 2078.7276911606846,
+        "selected": []
+      },
+      {
+        "after_error": 1734.6473426204723,
+        "bucket": 6,
+        "held": 11251,
+        "prior_error": 1734.6473426204723,
+        "selected": []
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 7,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 67.88146453366818,
+        "bucket": 8,
+        "held": 497,
+        "prior_error": 72.28735834193215,
+        "selected": [
+          2,
+          15
+        ]
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 9,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 10,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 11,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 0.7765818813849532,
+        "bucket": 12,
+        "held": 7,
+        "prior_error": 0.9588240962773267,
+        "selected": [
+          14,
+          15
+        ]
+      },
+      {
+        "after_error": 259.23861284216764,
+        "bucket": 13,
+        "held": 1572,
+        "prior_error": 266.223041240859,
+        "selected": [
+          13,
+          15
+        ]
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 14,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 21.33921866404787,
+        "bucket": 15,
+        "held": 182,
+        "prior_error": 25.01847433478115,
+        "selected": [
+          15,
+          20
+        ]
+      },
+      {
+        "after_error": 11.59788589917323,
+        "bucket": 16,
+        "held": 69,
+        "prior_error": 14.26286767291774,
+        "selected": [
+          20,
+          16
+        ]
+      },
+      {
+        "after_error": 17.370279517561453,
+        "bucket": 17,
+        "held": 139,
+        "prior_error": 20.26805966451777,
+        "selected": [
+          6,
+          7
+        ]
+      },
+      {
+        "after_error": 274.980299933863,
+        "bucket": 18,
+        "held": 2711,
+        "prior_error": 297.829519588253,
+        "selected": [
+          18,
+          22
+        ]
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 19,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 20,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 34.42008908195572,
+        "bucket": 21,
+        "held": 322,
+        "prior_error": 38.549893752660644,
+        "selected": [
+          23,
+          20
+        ]
+      },
+      {
+        "after_error": 0.0,
+        "bucket": 22,
+        "held": 0,
+        "prior_error": 0.0,
+        "selected": []
+      },
+      {
+        "after_error": 71.27186421233142,
+        "bucket": 23,
+        "held": 599,
+        "prior_error": 84.32770928433054,
+        "selected": [
+          22,
+          21
+        ]
+      },
+      {
+        "after_error": 232.33807541478458,
+        "bucket": 24,
+        "held": 1557,
+        "prior_error": 237.73591338450237,
+        "selected": [
+          24,
+          16
+        ]
+      },
+      {
+        "after_error": 43.52055473560605,
+        "bucket": 25,
+        "held": 246,
+        "prior_error": 51.07344482172785,
+        "selected": [
+          25,
+          3
+        ]
+      }
+    ],
+    "rows": 131118,
+    "sources": 26,
+    "used_buckets": 18
+  },
+  "scipy": "1.17.0",
+  "wide": {
+    "converged": false,
+    "evaluations": 63,
+    "max_gradient": 137.50033028131654,
+    "objective": 33915.637736096935,
+    "steps": 60
+  }
+}
