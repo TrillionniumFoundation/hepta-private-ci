@@ -1,3 +1,4 @@
+use std::sync::LazyLock;
 use std::time::Instant;
 
 use crate::facts::AppInvocation;
@@ -1424,11 +1425,12 @@ fn analytics_hook_source(source: HookSource) -> &'static str {
 }
 
 pub(crate) fn current_runtime_metadata() -> CodexRuntimeMetadata {
-    let os_info = os_info::get();
+    // The OS version describes this process. Some platforms run subprocesses to read it.
+    static OS_VERSION: LazyLock<String> = LazyLock::new(|| os_info::get().version().to_string());
     CodexRuntimeMetadata {
         codex_rs_version: env!("CARGO_PKG_VERSION").to_string(),
         runtime_os: std::env::consts::OS.to_string(),
-        runtime_os_version: os_info.version().to_string(),
+        runtime_os_version: OS_VERSION.clone(),
         runtime_arch: std::env::consts::ARCH.to_string(),
     }
 }
