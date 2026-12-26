@@ -1,0 +1,199 @@
+hia-asm.v1 hepta.hia.program.v8 dialogue_cells
+exports(talk_act,talk_credit,talk_group,talk_memory,talk_predict)
+fn talk_group(p:u64,q:u64,r:u64,age:u64,services:u64) -> (u64) effects(trap) entry(entry)
+block entry(p:u64,q:u64,r:u64,age:u64,services:u64)
+  cap:u64 = const() {"value":1024}
+  zero:u64 = const() {"value":0}
+  multiple:u64 = const() {"value":8}
+  a:bool = compare.le(p,cap)
+  b:bool = compare.le(q,cap)
+  c:bool = compare.le(r,cap)
+  d:bool = compare.le(age,cap)
+  e:bool = compare.gt(services,zero)
+  f:bool = compare.le(services,multiple)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  first:bool = bool.and(ab,cd)
+  valid:bool = bool.and(first,ef)
+  branch valid choose(p,q,r,age,services) reject()
+block choose(x:u64,y:u64,z:u64,n:u64,k:u64)
+  low:u64 = const() {"value":1023}
+  high:u64 = const() {"value":1025}
+  xy:u64 = int.add.checked(x,y)
+  sum:u64 = int.add.checked(xy,z)
+  left:bool = compare.ge(sum,low)
+  right:bool = compare.le(sum,high)
+  simplex:bool = bool.and(left,right)
+  branch simplex rank(x,y,z,n,k) reject()
+block rank(wait:u64,query:u64,transaction:u64,clock:u64,options:u64)
+  idle:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  width:u64 = const() {"value":6}
+  top:u64 = const() {"value":15}
+  buckets:u64 = const() {"value":16}
+  stride:u64 = const() {"value":8}
+  order:bool = compare.gt(query,wait)
+  best:u64 = select(order,query,wait)
+  worst:u64 = select(order,wait,query)
+  index:u64 = select(order,one,idle)
+  act:bool = compare.gt(transaction,best)
+  runner:bool = compare.gt(transaction,worst)
+  next:u64 = select(runner,transaction,worst)
+  second:u64 = select(act,best,next)
+  winner:u64 = select(act,transaction,best)
+  label:u64 = select(act,two,index)
+  margin:u64 = int.sub.checked(winner,second)
+  raw:u64 = int.shr.checked(margin,width)
+  extra:bool = compare.gt(raw,top)
+  bucket:u64 = select(extra,top,raw)
+  start:u64 = int.mul.checked(label,buckets)
+  coarse:u64 = int.add.checked(start,bucket)
+  beyond:bool = compare.gt(clock,one)
+  more:bool = compare.gt(clock,two)
+  old:bool = compare.gt(clock,four)
+  many:bool = compare.gt(options,one)
+  short:u64 = select(beyond,one,idle)
+  middle:u64 = select(more,two,short)
+  depth:u64 = select(old,three,middle)
+  multi:u64 = select(many,one,idle)
+  doubled:u64 = int.mul.checked(depth,two)
+  local:u64 = int.add.checked(doubled,multi)
+  base:u64 = int.mul.checked(coarse,stride)
+  result:u64 = int.add.checked(base,local)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn talk_credit(free:u64,paid:u64) -> (u64) effects(trap) entry(entry)
+block entry(free:u64,paid:u64)
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(free,one)
+  b:bool = compare.le(paid,one)
+  ok:bool = bool.and(a,b)
+  branch ok delta(free,paid) reject()
+block delta(x:u64,y:u64)
+  unit:u64 = const() {"value":32}
+  lift:u64 = int.mul.checked(unit,y)
+  held:u64 = int.mul.checked(unit,x)
+  gross:u64 = int.add.checked(lift,unit)
+  result:u64 = int.sub.checked(gross,held)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn talk_memory(state:u64,code:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,code:u64)
+  bits:u64 = const() {"value":16}
+  cap:u64 = const() {"value":65535}
+  limit:u64 = const() {"value":64}
+  mid:u64 = const() {"value":32}
+  none:u64 = const() {"value":0}
+  count:u64 = bit.and(state,cap)
+  total:u64 = int.shr.checked(state,bits)
+  max:u64 = int.mul.checked(count,limit)
+  a:bool = compare.le(total,max)
+  b:bool = compare.lt(count,cap)
+  c:bool = compare.eq(code,limit)
+  d:bool = compare.eq(code,mid)
+  e:bool = compare.eq(code,none)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.or(c,d)
+  valid:bool = bool.or(cd,e)
+  both:bool = bool.and(ab,valid)
+  branch both add(state,code) reject()
+block add(held:u64,val:u64)
+  stride:u64 = const() {"value":65536}
+  one:u64 = const() {"value":1}
+  mass:u64 = int.mul.checked(val,stride)
+  shift:u64 = int.add.checked(mass,one)
+  result:u64 = int.add.checked(held,shift)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn talk_predict(parent:u64,leaf:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,leaf:u64)
+  bits:u64 = const() {"value":16}
+  mask:u64 = const() {"value":65535}
+  none:u64 = const() {"value":0}
+  cap:u64 = const() {"value":64}
+  n:u64 = bit.and(parent,mask)
+  m:u64 = bit.and(leaf,mask)
+  u:u64 = int.shr.checked(parent,bits)
+  v:u64 = int.shr.checked(leaf,bits)
+  limit:u64 = int.mul.checked(m,cap)
+  a:bool = compare.gt(n,none)
+  b:bool = compare.ge(n,m)
+  c:bool = compare.ge(u,v)
+  d:bool = compare.le(v,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok check(n,m,u,v) reject()
+block check(nx:u64,mx:u64,ux:u64,vx:u64)
+  maximum:u64 = const() {"value":64}
+  count:u64 = int.sub.checked(nx,mx)
+  rest:u64 = int.sub.checked(ux,vx)
+  bound:u64 = int.mul.checked(count,maximum)
+  valid:bool = compare.le(rest,bound)
+  branch valid predict(nx,mx,ux,vx) reject()
+block predict(size:u64,support:u64,global:u64,local:u64)
+  price:u64 = const() {"value":33}
+  prior:u64 = const() {"value":32}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  base:u64 = int.mul.checked(size,price)
+  fine:u64 = int.mul.checked(support,price)
+  left:u64 = int.mul.checked(size,local)
+  right:u64 = int.mul.checked(prior,global)
+  gross:u64 = int.add.checked(left,right)
+  mass:u64 = int.add.checked(support,prior)
+  hurdle:u64 = int.mul.checked(mass,base)
+  chosen:bool = compare.gt(gross,hurdle)
+  pooled:bool = compare.gt(global,base)
+  split:bool = compare.gt(local,fine)
+  primary:u64 = select(chosen,one,zero)
+  coarse:u64 = select(pooled,two,zero)
+  detailed:u64 = select(split,four,zero)
+  pair:u64 = int.add.checked(primary,coarse)
+  votes:u64 = int.add.checked(pair,detailed)
+  ret(votes)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn talk_act(request:u64,age:u64,bytes:u64) -> (u64) effects(trap) entry(entry)
+block entry(request:u64,age:u64,bytes:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  max:u64 = const() {"value":65535}
+  clock:u64 = const() {"value":1024}
+  a:bool = compare.eq(request,zero)
+  b:bool = compare.eq(request,one)
+  c:bool = compare.gt(age,zero)
+  d:bool = compare.eq(bytes,zero)
+  e:bool = compare.gt(bytes,zero)
+  f:bool = compare.le(bytes,max)
+  g:bool = compare.le(age,clock)
+  hold:bool = bool.and(a,d)
+  paid:bool = bool.and(b,c)
+  parcel:bool = bool.and(e,f)
+  delivered:bool = bool.and(paid,parcel)
+  route:bool = bool.or(hold,delivered)
+  valid:bool = bool.and(route,g)
+  branch valid apply(bytes) reject()
+block apply(received:u64)
+  ret(received)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
