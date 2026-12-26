@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.english384.constrained-family.plan.v1",
+  "status": "source_only_root_execution_not_authorized_by_this_file",
+  "qualification": {
+    "entry": "runConstrainedEnglishFamilyQualification(constrainedEnglishFamily, exactFixtureText)",
+    "source_order": [
+      "constrained_english_family.js",
+      "qualify_constrained_english_family.js"
+    ],
+    "fixture_file": "FIXTURES.json",
+    "calls": 8,
+    "checks": 49,
+    "original_parent_calls": 0,
+    "expected_results": [
+      "selected1",
+      "baseline0",
+      "selected2",
+      "same_baseline_role rejection",
+      "baseline0",
+      "baseline0",
+      "fresh_calibration_required rejection",
+      "selected1"
+    ],
+    "expected_accounting": {
+      "laws": 7,
+      "policies": 13,
+      "gain_cells": 15,
+      "risk_cells": 30,
+      "resource_cells": 65,
+      "rational": 45,
+      "comparisons": 174,
+      "integer": 438,
+      "prefix_records": 40
+    },
+    "arithmetic_predictions": "The expected helper totals were derived by static loop counting, not by invoking the candidate.",
+    "raw_preservation": "Keep each exact input and full result before checking; unexpected error stops future cases. No auto retry, patch-and-replay or replacement inputs.",
+    "future_outer": "Root first verifies full source and input pins; only then may choose one pure V8 call and save its complete raw result. No H/host/model/PEN/UJI/cal/test."
+  },
+  "bounds": {
+    "per_candidate": {
+      "input_ascii_bytes": 65536,
+      "input_rational_bits": 256,
+      "intermediate_bits": 1024,
+      "guards": 50000,
+      "rational": 10000,
+      "integer": 50000,
+      "gcd": 50000,
+      "comparisons": 10000,
+      "prefix": 128
+    },
+    "total_candidate_caps": {
+      "guards": 400000,
+      "rational": 80000,
+      "integer": 400000,
+      "gcd": 400000,
+      "comparisons": 80000,
+      "prefix_records": 1024
+    },
+    "fixed_structural": {
+      "laws": 7,
+      "policies": 13,
+      "gain_cells": 15,
+      "risk_cells": 30,
+      "resource_cells": 65,
+      "prefix_records": 40
+    },
+    "expected_normal_helper_counts": {
+      "rational": 45,
+      "comparisons": 174,
+      "integer": 438
+    },
+    "driver_input_bytes": 65536,
+    "driver_cases": 8,
+    "checks_per_case": 6,
+    "driver_source_only_parse": "Two V8 Function constructors parsed definitions only; neither wrapper nor candidate was invoked.",
+    "no_hard_wall_timer": true,
+    "physical_runtime_memory_and_time_unmeasured": true
+  },
+  "case_explanations": [
+    {
+      "id": "C01",
+      "premise": "All same-law gain/risk/resource input bounds pass.",
+      "expected": "candidate index1"
+    },
+    {
+      "id": "C02",
+      "premise": "Nonzero Phi gain136821/262144, right paired risk+1/2.",
+      "expected": "baseline retained"
+    },
+    {
+      "id": "C03",
+      "premise": "Higher gain fails right risk; second candidate is feasible.",
+      "expected": "candidate index2 with guaranteed gain1/16"
+    },
+    {
+      "id": "C04",
+      "premise": "Requested original-cheap baseline but supplied common-paid role.",
+      "expected": "admission rejection before resource/bound rows"
+    },
+    {
+      "id": "C05",
+      "premise": "Same-law gains1/4 and-1/4.",
+      "expected": "baseline retained, despite positive difference of separate worst values"
+    },
+    {
+      "id": "C06",
+      "premise": "Candidate resource coordinate25 exceeds common cap24.",
+      "expected": "baseline retained"
+    },
+    {
+      "id": "C07",
+      "premise": "Population scope with exposed calibration.",
+      "expected": "admission rejection"
+    },
+    {
+      "id": "C08",
+      "premise": "Both risk increments0; fixed convex Phi dispersion gain1/64.",
+      "expected": "candidate selected as utility-only gain"
+    }
+  ],
+  "scope": "Synthetic mathematical contract checks only; no empirical English384 result or actual policy execution.",
+  "actual": null
+}
