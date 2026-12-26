@@ -1,0 +1,79 @@
+{
+  "digest": "ac84a70d68e8bab1c5ea073e48799ba76481a649b9dd0a7e520e2ff092c9cba7",
+  "domain": {
+    "blind": {
+      "maximum": 2,
+      "minimum": 2,
+      "tested": 24
+    },
+    "prefix": {
+      "maximum": 3,
+      "minimum": 1,
+      "tested": 24
+    },
+    "sender": {
+      "maximum": 3,
+      "minimum": 3,
+      "tested": 24
+    },
+    "shared": {
+      "maximum": 2,
+      "minimum": 1,
+      "tested": 24
+    }
+  },
+  "labels": 74,
+  "received": 303,
+  "sent": 410,
+  "setup": {
+    "approved": 3,
+    "cache_grants": 1,
+    "entered": 3,
+    "identify": 1,
+    "interruptions": 3,
+    "line": 1,
+    "model_calls": 4,
+    "permissions": 1,
+    "plan": 1,
+    "tasks": 1
+  },
+  "structure": {
+    "blind": 4,
+    "sender": 5,
+    "sizes": [
+      4,
+      4,
+      2
+    ],
+    "train_prefix_bits": 131
+  },
+  "tables": {
+    "blind": {
+      "decoder_bytes": 8,
+      "encoder_bytes": 3
+    },
+    "prefix": {
+      "decoder_bytes": 12,
+      "encoder_bytes": 10
+    },
+    "sender": {
+      "decoder_bytes": 4,
+      "encoder_bytes": 10
+    },
+    "shared": {
+      "decoder_bytes": 8,
+      "encoder_bytes": 7
+    }
+  },
+  "training": {
+    "approved": 148,
+    "entered": 148,
+    "identify": 74,
+    "interruptions": 148,
+    "line": 74,
+    "model_calls": 222,
+    "permissions": 74,
+    "reply_bits": 222,
+    "tasks": 74
+  }
+}
