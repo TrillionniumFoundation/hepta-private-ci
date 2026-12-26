@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.minilm.continuation-v3-author-static-review.v1",
+  "review_kind": "Author static source/data-interface review; not independentpeer and no candidateexecution",
+  "actual_checks": {
+    "old_H1_exact": true,
+    "old_22_commands": true,
+    "old_complete_21": true,
+    "old_full_manifest_count": true,
+    "old_body_zero": true,
+    "old_302_target_unknown": true,
+    "old_empty_not_accepted": true,
+    "old_no_install_forwards": true,
+    "actual_observation_first_last_raw_exact": true
+  },
+  "raw_nanosecond_safe_subtree_comparisons": [
+    {
+      "left": "source_before",
+      "right": "source_after",
+      "raw_JSON_subtree_equal": true
+    },
+    {
+      "left": "ABI_before",
+      "right": "ABI_after",
+      "raw_JSON_subtree_equal": true
+    },
+    {
+      "left": "bootstrap_before",
+      "right": "bootstrap_after",
+      "raw_JSON_subtree_equal": true
+    },
+    {
+      "left": "resolve_inputs_before",
+      "right": "resolve_inputs_after",
+      "raw_JSON_subtree_equal": true
+    },
+    {
+      "left": "prior_inputs_before",
+      "right": "prior_inputs_after",
+      "raw_JSON_subtree_equal": true
+    },
+    {
+      "left": "owner_runtime_before",
+      "right": "owner_runtime_after",
+      "raw_JSON_subtree_equal": true
+    }
+  ],
+  "source_and_metadata_checks": {
+    "producer_freeze_exact": true,
+    "producer_count_bytes": true,
+    "observer_count_bytes": true,
+    "observer_joins_producer": true,
+    "templates_future_not_success": true,
+    "actual_redirect_bound": true,
+    "all_writer_documents_exact": true,
+    "writer_read_budget": true,
+    "unchanged_owner": true,
+    "unchanged_wheel_graph_and_pip": true,
+    "unchanged_numeric_constructor": true,
+    "no_broad_host_rule": true,
+    "known_observation_raw_preserved": true
+  },
+  "exact_source_deltas": [
+    {
+      "scope": "producer_v3",
+      "files": [
+        {
+          "name": "run_minilm_continued.py",
+          "parent_name": "run_minilm_staged.py",
+          "parent": {
+            "bytes": 42536,
+            "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+          },
+          "candidate": {
+            "bytes": 67447,
+            "sha256": "2763a1661a62505ca51debb0b44d07a90626a89681c8b7ab399db09a37cfc659"
+          },
+          "hunks": 16,
+          "added": 432,
+          "removed": 68,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "deploy_network.py",
+          "parent_name": "deploy_network.py",
+          "parent": {
+            "bytes": 13881,
+            "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+          },
+          "candidate": {
+            "bytes": 14518,
+            "sha256": "8c4a5096ec4a1f3602a0c0e89be0a760f68414d9fd49b996f54fd80ccaf73faf"
+          },
+          "hunks": 9,
+          "added": 25,
+          "removed": 13,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "byte_inputs.py",
+          "parent_name": "byte_inputs.py",
+          "parent": {
+            "bytes": 9429,
+            "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1"
+          },
+          "candidate": {
+            "bytes": 9429,
+            "sha256": "7184de7a540fd43cf6af790043bfd662cf6c7e6fd736ea3248ce09fbd5b081cf"
+          },
+          "hunks": 1,
+          "added": 1,
+          "removed": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    },
+    {
+      "scope": "observer_v3",
+      "files": [
+        {
+          "name": "observe_start.py",
+          "parent_name": "observe_start.py",
+          "parent": {
+            "bytes": 4696,
+            "sha256": "a9adf44e7b26fb2e2d8f8b357cde76de9b76732118e3db2a37d424f78859fa96"
+          },
+          "candidate": {
+            "bytes": 4696,
+            "sha256": "cf690c6914e0782554dcc48ddec1950c044f00c6e271a22a01611046dea66d6d"
+          },
+          "hunks": 2,
+          "added": 2,
+          "removed": 2,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "run_observe.py",
+          "parent_name": "run_observe.py",
+          "parent": {
+            "bytes": 12062,
+            "sha256": "6b219a7a532fea5afcfa0395120dbc8111349e2d3d649a1d47bb6a2ab26e31ad"
+          },
+          "candidate": {
+            "bytes": 12062,
+            "sha256": "30e27f6300fcffe20eae89816f981378ef4719de5c3cf0b0c6d0e4a70ee41347"
+          },
+          "hunks": 1,
+          "added": 1,
+          "removed": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "observe_runtime.py",
+          "parent_name": "observe_runtime.py",
+          "parent": {
+            "bytes": 25015,
+            "sha256": "d69e39aa204830dd98049bbc98e9ae82e9cf6a2e120b52f7b0242f526d71d197"
+          },
+          "candidate": {
+            "bytes": 29006,
+            "sha256": "6e4d6e76ace32b2873d5f34a6fe3e5c604afbf3b291d1d8f49e595eff3ef2720"
+          },
+          "hunks": 5,
+          "added": 57,
+          "removed": 16,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "byte_inputs.py",
+          "parent_name": "byte_inputs.py",
+          "parent": {
+            "bytes": 9435,
+            "sha256": "55a56f567de63f8c2ce1b79254eed11bd484dc1da9545c41cfbd360132c426ac"
+          },
+          "candidate": {
+            "bytes": 9435,
+            "sha256": "7aba990a3809c306c04dc182a4aae46ab98c406cd13d725214caf13355f802e1"
+          },
+          "hunks": 1,
+          "added": 1,
+          "removed": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    },
+    {
+      "scope": "writer_v3",
+      "files": [
+        {
+          "name": "write_install_authority.py",
+          "parent_name": "write_install_authority.py",
+          "parent": {
+            "bytes": 19618,
+            "sha256": "95dfb475e4b5254abc9da8b339cc0df9d8a40aafa7c4a1850d0122bcc7a32bf4"
+          },
+          "candidate": {
+            "bytes": 20069,
+            "sha256": "3e5813024a338079eaeb9fcab54fe3c61c96190a5765ab6a698601b02733de81"
+          },
+          "hunks": 9,
+          "added": 30,
+          "removed": 24,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    }
+  ],
+  "normal_counts": {
+    "old_successful_downloads": 21,
+    "prior_ORT": 1,
+    "total_reused_files": 22,
+    "reused_bytes": 49701002,
+    "new_downloads": 4,
+    "new_main_GETs": 47,
+    "new_HTTP_open_cap": 235,
+    "new_payload_bytes": 23513498,
+    "all27_artifact_bytes": 73216651,
+    "offline_Owners": 4,
