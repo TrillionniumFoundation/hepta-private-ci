@@ -112,7 +112,7 @@ id = "memory_production_writer_open"
 symbol = "ProductionDurableWriter::open_with_live_verifier"
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionDurableWriter", "pub async fn open_with_live_verifier", "ProductionAuthorityVerifier"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
 caller_markers = ["ProductionDurableWriter::open_with_live_verifier", "verifier"]
 
 [[boundary]]
@@ -120,7 +120,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_protected_host.rs", "codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_protected_host.rs", "codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -129,11 +129,8 @@ symbol = "ProductionDurableWriter::cognitive_mutation_capability"
 call_pattern = '\bcognitive_mutation_capability\s*\('
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionCognitiveMutationCapability", "pub fn cognitive_mutation_capability", "production_cognitive_mutation_sealed"]
-product_callers = [
-  "codex-rs/hepta-agentd/src/production_writer_host.rs",
-  "codex-rs/hepta-memory/src/production_typed_memory.rs",
-]
-caller_markers = ["cognitive_mutation_capability", "production_mutation"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-agentd/src/dev_native_record.rs"]
+caller_markers = ["cognitive_mutation_capability"]
 
 [[boundary]]
 id = "agentd_production_writer_host"
@@ -225,7 +222,7 @@ id = "final_use_claim"
 symbol = "claim_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim_final_use(", "authority.claim(signed, expected)"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs"]
+product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
 caller_markers = ["claim_final_use"]
 
 [[boundary]]
@@ -234,7 +231,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs", "codex-rs/hepta-neuron/src/runtime_durable.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -302,8 +299,8 @@ id = "final_use_dispatch_witness"
 symbol = "dispatch_final_use_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn dispatch_final_use_with_witness", "VerifiedUseTokenWitnessV1", "DispatchEntry"]
-product_callers = ["codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs"]
-caller_markers = ["dispatch_final_use_with_witness", "claim_final_use", "self.store.replace"]
+product_callers = ["codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs", "codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
+caller_markers = ["dispatch_final_use_with_witness", "claim_final_use"]
 
 [[boundary]]
 id = "final_use_dispatch_raw"
@@ -320,7 +317,7 @@ symbol = "FinalUseAuthority::update_revocations"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn update_revocations", "StaleRevocationHead", "store.persist"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/root_authority_session_feed.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-contracts/src/final_use_control_pq.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/root_authority_session_feed.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-contracts/src/final_use_control_pq.rs", "codex-rs/hepta-agentd/src/browser_revocation_feed.rs"]
 caller_markers = ["update_revocations"]
 
 [[boundary]]
@@ -491,7 +488,7 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs", "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs", "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs", "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs", "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/deployment_paired.rs"]
 caller_markers = [".verify_use("]
 
 [[boundary]]
@@ -732,7 +729,7 @@ symbol = "FinalUseAuthority::with_verified_effect"
 call_pattern = '(?:\bauthority\s*\.\s*|\bFinalUseAuthority\s*::\s*)with_verified_effect\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-neuron/src/runtime_durable.rs"]
 caller_markers = ["with_verified_effect"]
 
 [[protected_file]]
@@ -823,7 +820,7 @@ sequence = ["witness.current()?.is_some()", "return Err(Error::Binding(", "Self:
 
 [[protected_file.required_function_order]]
 function = "fn create_empty_original("
-sequence = ["LockedFileProductEvaluationExecutionStoreV1::create(file, binding)?", "compare_and_swap(None, anchor(journal.anchor())?)", "Ok(Self"]
+sequence = ["LockedFileProductEvaluationExecutionStoreV1::create(file, binding)?", "compare_and_swap(             None, anchor(journal.anchor())?)", "Ok(Self"]
 
 [[protected_file.required_function_order]]
 function = "fn recover_bound("
@@ -1368,23 +1365,7 @@ definition_path = "codex-rs/hepta-learning-ledger/src/production.rs"
 definition_markers = [
   "pub fn read_dataset_records(",
 ]
-product_callers = [
-  "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
-  "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
-  "codex-rs/hepta-agentd/src/cell_q24_profile_dataset.rs",
-  "codex-rs/hepta-agentd/src/cell_q24_source_receipt_derivation.rs",
-  "codex-rs/hepta-agentd/src/cell_q24_dataset.rs",
-  "codex-rs/hepta-agentd/src/cell_q24_material_receipt_binding.rs",
-  "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs",
-  "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_read.rs",
-  "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_readback.rs",
-  "codex-rs/hepta-agentd/src/circuit_original_evaluation_provider_read.rs",
-  "codex-rs/hepta-agentd/src/circuit_original_evaluation_cohort_readback.rs",
-  "codex-rs/hepta-agentd/src/cell_q24_dataset_materializer.rs",
-  "codex-rs/hepta-learning-ledger/src/feedback_projection.rs",
-  "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
-  "codex-rs/hepta-bellman-operator/src/memory_training.rs",
-]
+product_callers = ["codex-rs/hepta-agentd/src/shared_terminal_cell.rs", "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs", "codex-rs/hepta-agentd/src/cell_q24_profile_dataset.rs", "codex-rs/hepta-agentd/src/cell_q24_source_receipt_derivation.rs", "codex-rs/hepta-agentd/src/cell_q24_dataset.rs", "codex-rs/hepta-agentd/src/cell_q24_material_receipt_binding.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs", "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_read.rs", "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_readback.rs", "codex-rs/hepta-agentd/src/circuit_original_evaluation_provider_read.rs", "codex-rs/hepta-agentd/src/circuit_original_evaluation_cohort_readback.rs", "codex-rs/hepta-agentd/src/cell_q24_dataset_materializer.rs", "codex-rs/hepta-learning-ledger/src/feedback_projection.rs", "codex-rs/hepta-bellman-operator/src/owner_terminal.rs", "codex-rs/hepta-bellman-operator/src/memory_training.rs", "codex-rs/hepta-agentd/src/shared_dense_source.rs", "codex-rs/hepta-learning-ledger/src/reserved_dataset.rs"]
 caller_markers = []
 
 [[boundary]]
@@ -2228,11 +2209,11 @@ sequence = [
   "r.take(MAGIC.len())? != MAGIC",
   "return Err(invalid())",
   "AgentId::parse(r.read_text()?)",
-  "r.read_count(64)?",
+  "r.read_count(          64)?",
   "Vec::with_capacity(n)",
-  "r.read_count(64)?",
+  "r.read_count(          64)?",
   "Vec::with_capacity(n)",
-  "r.take(1)? != [2]",
+  "r.take(      1)? != [2]",
   "return Err(invalid())",
   "LearningEvidenceRoleV1::Evaluator",
   "signature: r.array()?",
@@ -2466,6 +2447,7 @@ required = [
   "pub struct ProfiledCellQ24TrainingSourceV1",
   "Arc<Mutex<LedgerWriter>>",
   "enum ProfiledTrainingPreparation",
+  "Completed(Box<OriginalCellQ24TrainingCompletionV1>)",
 ]
 forbidden = [
   "SigningKey",
@@ -2486,8 +2468,8 @@ required_order = [
   ["fn execute_training_from_original_dataset<","self.require_dataset(dataset)?","let operation_started_at","super::super::now()",".in_lane(move |owners, _source|","owners.execute_profiled_training(","&source","&cancellation","operation_started_at",".await??","if let Some(started_at)","let fresh_now = super::super::now()","fresh_now < started_at","fresh_now >= dataset.request.envelope.expiry_unix_seconds","return Err(OriginalCellQ24TrainingStageErrorV1::CommitUncertain.into())","Ok(completed)","fn readback_from_original_dataset<"],
   ["fn readback_from_original_dataset<","self.require_dataset(dataset)?","self.in_lane(move |owners, _source|","owners.read_profiled_completion(&source)",".await?","fn receipt_attestation_from_original_dataset<"],
   ["fn receipt_attestation_from_original_dataset<","self.readback_from_original_dataset(dataset, source).await?","if &completed.receipt != expected","return Err(OriginalCellQ24TrainingStageErrorV1::Binding(","Ok(completed.attestation)","fn execute_profiled_training<"],
-  ["fn execute_profiled_training<","source.require_current(&self.receipts.config.dataset)?","self.training.require_profiled_batch(","source.material.batch()","self.prepare_profiled_training(cancellation, operation_started_at)?","source.require_current(&self.receipts.config.dataset)?","self.complete_profiled_training(prepared, operation_started_at)?","source.require_current(&self.receipts.config.dataset)?","self.read_original_completion()?","Ok((completed, new_work_started_at))","fn read_profiled_completion<"],
-  ["fn read_profiled_completion<","source.require_current(&self.receipts.config.dataset)?","self.training.require_profiled_batch(","source.material.batch()","self.read_original_completion()?","source.require_current(&self.receipts.config.dataset)?","self.read_original_completion()?","fn prepare_profiled_training("],
+  ["fn execute_profiled_training<","source.require_current(&self.receipts.config.dataset)?","let batch = source.material.batch();","self.training.require_profiled_batch(batch)?","self.prepare_profiled_training(cancellation, operation_started_at)?","source.require_current(&self.receipts.config.dataset)?","self.complete_profiled_training(prepared, operation_started_at)?","source.require_current(&self.receipts.config.dataset)?","self.read_original_completion()?","Ok((completed, new_work_started_at))","fn read_profiled_completion<"],
+  ["fn read_profiled_completion<","source.require_current(&self.receipts.config.dataset)?","let batch = source.material.batch();","self.training.require_profiled_batch(batch)?","self.read_original_completion()?","source.require_current(&self.receipts.config.dataset)?","self.read_original_completion()?","fn prepare_profiled_training("],
 ]
 
 [[protected_file.required_function_order]]
@@ -2507,10 +2489,10 @@ sequence = [
   ".require_request_source(",
   "&request.source_run_id",
   "request.completed_task_receipt",
-  "self.ledger.try_lock()",
-  "let before = ledger.read_current_durable_snapshot()",
+  "self\n            .ledger\n            .try_lock()",
+  "let before = ledger\n            .read_current_durable_snapshot()",
   ".revalidate(&ledger, &self.source, &self.identity)?",
-  "let after = ledger.read_current_durable_snapshot()",
+  "let after = ledger\n            .read_current_durable_snapshot()",
   "if before.head_digest != after.head_digest",
   "before.records().len() != after.records().len()",
   "return Err(ProfiledCellQ24DatasetErrorV1::Binding(",
@@ -2522,11 +2504,12 @@ function = "fn prepare_profiled_training("
 sequence = [
   "self.receipts.journal.read(&self.receipts.saved)",
   ".read_original_completion()",
+  ".map(Box::new)",
   ".map(ProfiledTrainingPreparation::Completed)",
   "Err(LearningOriginalOwnerErrorV1::Store(",
   "ProductEvaluationExecutionStoreErrorV1::Missing",
   "let retained_outcome",
-  "CellQ24TrainingOwnerV1::readback_with_source(training, &OriginalQ24OwnerReadV1)",
+  "CellQ24TrainingOwnerV1::readback_with_source(\n                    training,\n                    &OriginalQ24OwnerReadV1,\n                )",
   "Ok(outcome) => Some(outcome)",
   "Err(CellQ24TrainingOwnerErrorV1::Store(",
   "ProductEvaluationExecutionStoreErrorV1::Missing",
@@ -2540,7 +2523,7 @@ sequence = [
   "return Err(OriginalCellQ24TrainingStageErrorV1::DeadlineExceeded)",
   "let outcome = match retained_outcome",
   "Some(outcome) => outcome",
-  "None => training.fit_or_readback_with_source(cancellation, &OriginalQ24OwnerReadV1)?",
+  "None => training\n                        .fit_or_readback_with_source(cancellation, &OriginalQ24OwnerReadV1)?",
   "training.require_live_source_if_captured()?",
   "Ok(ProfiledTrainingPreparation::Unattested",
   "checked_at: now",
@@ -2550,16 +2533,16 @@ sequence = [
 function = "fn complete_profiled_training("
 sequence = [
   "match prepared",
-  "ProfiledTrainingPreparation::Completed(completed) => Ok((completed, None))",
-  "ProfiledTrainingPreparation::Unattested { outcome, checked_at }",
-  "let fresh_now = super::super::now()",
+  "ProfiledTrainingPreparation::Completed(completed) => Ok((*completed, None))",
+  "ProfiledTrainingPreparation::Unattested {\n                outcome,\n                checked_at,\n            }",
+  "let fresh_now =\n                    super::super::now()",
   "fresh_now < checked_at",
-  "fresh_now >= self.receipts.config.dataset.request.envelope.expiry_unix_seconds",
+  "fresh_now\n                        >= self\n                            .receipts\n                            .config\n                            .dataset\n                            .request\n                            .envelope\n                            .expiry_unix_seconds",
   "return Err(OriginalCellQ24TrainingStageErrorV1::DeadlineExceeded)",
-  "self.receipts.attest_completion_with_source(",
+  "self\n                    .receipts\n                    .attest_completion_with_source(",
   "&mut self.training",
   "&OriginalQ24OwnerReadV1",
-  "Ok((OriginalCellQ24TrainingCompletionV1",
+  "Ok((\n                    OriginalCellQ24TrainingCompletionV1",
   "Some(operation_started_at)",
 ]
 top_level = [
@@ -2673,3 +2656,190 @@ forbidden = ["permit_all", "AllowVerifier"]
 path = "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs"
 required = ["self.activation.verifier.verify_use(", "self.activation.verifier.with_verified_use(", "current_registry_view", "activation_postcheck"]
 forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record_host.rs"
+required = ["impl ProductionAuthorityVerifier for ActivePending", "CognitiveRecoveryRequirement::ExactCurrentCut(ticket.cut())", "current_generation != control_generation"]
+forbidden = ["AllowVerifier", "permit_all", "ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_bytes"]
+required_function_order = [
+  { function = "fn open(", sequence = ["DevMemoryOwnerClientV1::load", "state.refresh_generation()?", "client.begin_bootstrap(operation)?", "Some(Arc::clone(&ticket))", "CognitiveStore::open_with_recovery", "CognitiveRecoveryRequirement::ExactCurrentCut(ticket.cut())", "ProductionDurableWriter::open_with_live_verifier", "writer.recovery_anchor().await?", "state.refresh_generation()?", "ticket.acknowledge", " = None"] },
+  { function = "fn remember(", sequence = [".acquire()", "self.unresolved.load(Ordering::SeqCst)", "current_ready_running_generation(state)", "self.unresolved.store(", "true, Ordering::SeqCst)", ".begin_record(operation.clone())", "ticket.authority() != *self.writer.authority()", "Some(Arc::clone(&ticket))", ".persist(&self.writer, ticket.cut(), &operation)", "current_ready_running_generation(state)", "current_generation != control_generation", ".acknowledge(cut, Some(receipt))", " = None", "self.unresolved.store(", "false, Ordering::SeqCst)"] },
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_memory_owner_client.rs"
+required = ["impl ProductionAuthorityVerifier for DevMemoryOwnerTicketV1", "OFlags::NOFOLLOW", "current.dev() == held.dev()", "current.ino() == held.ino()", "Sha256Digest::for_bytes(&raw) == self.descriptor_sha256", "meta.mode() & 0o7777 == 0o640"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey::from_bytes"]
+required_function_order = [
+  { function = "fn exchange(", sequence = ["self.check_descriptor()?", "nonce: random_nonce()?", "stream.peer_cred()?.uid() == client.pin.owner_uid", ".verify_strict(", "reply.request_digest == request_digest", "client.validate_cut(&reply.head.cut)?"] },
+  { function = "fn begin(", sequence = ["matches!(*local, LocalState::Idle)", "self.exchange(Action::Current", "current.grant.is_none() && current.head.phase == Phase::Ready", "*local = LocalState::Unknown;", "Action::Begin {", "pending.operation_digest == operation", ".verify_strict(", "binding.lease == self.pin.lease", "ProductionAuthorityLease::from_verified_parts(", "*local = LocalState::Pending"] },
+  { function = "fn acknowledge(", sequence = ["self.client.validate_cut(&cut)?", "Mutation::RememberNativeRecord, Some(_)", "matches!(&*local, LocalState::Pending", "*local = LocalState::Unknown;", "Action::Ack {", "reply.grant.is_none()", "reply.head.cut == cut", "ack.pending == self.pending", "ack.mutation_receipt_digest == receipt", "ack.request_nonce == reply.request.nonce", "ack.request_digest == reply.request_digest", "*local = LocalState::Idle;"] },
+  { function = "fn verify(", sequence = ["authority == &self.authority && agent == &self.authority.agent_id", "matches!(&*local, LocalState::Pending", "Action::Check {", "reply.grant.is_none() && reply.head == self.head", "*local = LocalState::Unknown;"] },
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/config_dev_memory.rs"
+required = ["cfg!(feature = \"qualification-cognitive-write\")", "self.native_memory_process_host.is_some()", "memory_service_attached"]
+forbidden = []
+required_function_order = [
+  { function = "fn require_dev_memory_owner_compatibility(", sequence = ["self.dev_memory_owner_file.is_none()", "!cfg!(unix)", "self.production_writer_host.is_some()", "self.production_operations.is_some()", "memory_service_attached", "self.native_memory_process_host.is_some()"] },
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/runtime_dev_memory.rs"
+required = ["let Some(descriptor) = descriptor else", "return Ok(None);", "#[cfg(unix)]", "#[cfg(not(unix))]"]
+forbidden = ["ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_bytes"]
+required_function_order = [
+  { function = "fn open(", sequence = ["let Some(descriptor) = descriptor else", "return Ok(None);", "DevNativeRecordHostV1::open(state, descriptor)", "host.cognitive_runtime()", "state.dev_native_record_host.set(host)"] },
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/state_control.rs"
+required = ["self.dev_native_record_host.get().is_some()", "crate::AgentdMethod::MemoryFederationGrant", "crate::AgentdMethod::MemoryFederationRevoke"]
+forbidden = []
+required_function_order = [
+  { function = "fn response_with_execution(", sequence = ["self.dev_native_record_host.get().is_some()", "crate::AgentdMethod::MemoryFederationGrant", "crate::AgentdMethod::MemoryFederationRevoke", "return Err(AgentdError::Protocol(", "crate::AgentdMethod::DevNativeRecordRemember", "require_cognitive_control_ready(", "self.dev_native_record_host.get()", ".remember(self, request_id, record_json)"] },
+]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_typed_memory.rs"
+required = ["production_mutation"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record.rs"
+required = ["pub(crate) struct PreparedDevNativeRecordV1", "pub(crate) async fn persist(\n        self,", "receipt.mutation_kind == \"remember\"", "profile: \"hepta.dev.owner-approved-native-record.v1\"", "source: SourceDraft {", "kind: LedgerSourceKind::PersistedToolResult", "scope: CognitiveScope::AgentPrivate", "verification: MemoryVerification::Provisional"]
+forbidden = ["AllowVerifier", "permit_all", "ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_bytes"]
+required_function_order = [
+  { function = "fn prepare(", sequence = ["wire::validate(&record_json, owner, generation)?", "let record_sha256 = Sha256Digest::for_bytes(record_json.as_bytes())", "let operation_digest = Sha256Digest::for_bytes(", "source: SourceDraft {", "scope: CognitiveScope::AgentPrivate", "kind: LedgerSourceKind::PersistedToolResult", "observed_at_unix_seconds: saved_at_unix_seconds", "draft: MemoryDraft {", "scope: CognitiveScope::AgentPrivate", "verification: MemoryVerification::Provisional", "lifecycle: MemoryLifecycleState::Active"] },
+  { function = "fn persist(", sequence = ["writer.owner_agent_id() != &self.owner", "writer.generation() != self.generation", "pending_operation_digest != &self.operation_digest", "expected_cut.owner_agent_id != self.owner", "return Err(DevNativeRecordStage::BeforeMemoryBinding);", ".verify_current_authority()", ".recovery_anchor()", "!= *expected_cut", "return Err(DevNativeRecordStage::BeforeMemoryCutMatch);", "let facts = KgFactSetDraft::default();", "let expected_input = Sha256Digest::for_bytes(", ".cognitive_mutation_capability()", ".remember_with_kg(", "&CognitiveAccess::agent_private(self.owner.clone())", ".validate()", "self.require_receipt(writer, &receipt, &expected_input)", "let cut = writer", ".recovery_anchor()", "cut.owner_agent_id != expected_cut.owner_agent_id", "cut.profile != expected_cut.profile", "cut.schema_digest != expected_cut.schema_digest", "cut.state_digest == expected_cut.state_digest", "return Err(DevNativeRecordStage::AfterMemoryReturnCutMatch);", ".verify_current_authority()", "Ok(DevNativeRecordStoredV1 {", "mutation: receipt", "cut,"] },
+  { function = "fn require_receipt(", sequence = ["let grant = writer.authority();", "let memory = &receipt.write.memory;", "anyhow::ensure!(", "receipt.mutation_kind ==", "receipt.expected_predecessor_revision.is_none()", "receipt.input_payload_sha256 == *expected_input", "receipt.source_content_sha256 == self.record_sha256", "receipt.source_observed_at_unix_seconds == self.source.observed_at_unix_seconds", "receipt.owner_agent_id == self.owner", "receipt.authority_grant_digest == grant.grant_digest", "receipt.authority_epoch == grant.authority_epoch", "receipt.owner_epoch == grant.owner_epoch", "receipt.lease_id == writer.lease_id()", "receipt.generation == self.generation", "!receipt.provenance_event_id.is_empty()", "!receipt.provenance_outbox_id.is_empty()", "!receipt.provenance_commit_event_id.is_empty()", "receipt.write.source == self.source.expected_revision_id(&self.owner)", "memory.id.memory_id == self.draft.expected_memory_id(&self.owner)", "memory.id.revision == 1", "memory.supersedes_revision.is_none()", "memory.scope == CognitiveScope::AgentPrivate", "memory.content == self.draft.revision.content", "memory.content_sha256 == self.record_sha256", "memory.verification == MemoryVerification::Provisional", "memory.lifecycle == MemoryLifecycleState::Active", "memory.valid_from_unix_seconds == self.source.observed_at_unix_seconds", "memory.valid_to_unix_seconds.is_none()", "memory.citations.as_slice() == std::slice::from_ref(&receipt.write.source)", "receipt.write.projection.generation.get() > 0", "Ok(())"] },
+]
+
+# Retained ordinary owners remain bound to their actual authority and receipt paths.
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_generation_current.rs"
+required = ["self.store.replace"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs"
+required = ["self.store.replace"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/registered_software_runtime.rs"
+required = ["claim_final_use", "dispatch_final_use_with_witness", "admission.disposition() == \"canonical_ready\" && self.registered_software.get().is_some()", "context.require_record(record)?;", "context.require_writer()?;", "self.require_current_run_start(record)?;", "current != expected_run", "current.deadline_ms <= now", "current.terminal_observed", "current.cancel_reason.is_some()", "runtime.fenced", "!runtime.revocation_ready", "!runtime.required_ports_ready"]
+forbidden = ["AllowVerifier", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn finish_registered_software_owner_work("
+sequence = ["self.registered_software.get().is_some()", "self.execute_registered_software_on_owner_worker(", "AdmissionFailedAfterPolicy", "receipt: Box::new(receipt)", "source: Box::new(source)", "Ok(admission)"]
+[[protected_file.required_function_order]]
+function = "fn execute_registered_software_on_owner_worker("
+sequence = [".registered_software\n            .get()", "context.require_record(record)?", "context.require_writer()?", "self.require_current_run_start(record)?", ".require_selected_policy_calibration()", ".require_learning_sink(&host.learning)", ".cell_learning_observation_owner\n            .get()", ".get(&record.snapshot.run_id)?", "admission.policy_receipt() != Some(observation.policy())", "AgentdIntelligenceAdmittedOutcomeV1::Ready { run_receipt, .. }", "expected_run.idempotent = false", "PreparedRegisteredSoftwareActionV1::from_original_decision(", "host.process.stage(Arc::clone(&action))", "context.require_live()?", "host.grants.signed_grant(action.final_use_binding())?", "staged.record_grant(&grant)", "claim_final_use(&host.final_use, &grant, action.final_use_binding())", "dispatch_final_use_with_witness(", "context.require_record(record)?", "context.require_writer()?", "self.require_current_run_start(record)?", "runtime.current_generation != record.snapshot.generation", "current != expected_run", "current.deadline_ms <= now", "current.context_digest.is_none()", "current.compilation_receipt_digest.is_none()", "action.require_current_decision(writer)", "runs.mark_dispatched(", "staged.spawn(witness)", "pending.wait()", "runs.observe_terminal(", "observed.map_err(error)?", ".record_actual(&action, &observation, self, record)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/registered_software_action.rs"
+required = ["pub struct PreparedRegisteredSoftwareActionV1", "pub(crate) final_use: codex_hepta_contracts::FinalUseAuthority", "pub(crate) grants: Arc<dyn crate::AgentdFinalUseGrantProvider>", "learning: Arc::clone(&outcomes.learning)"]
+forbidden = ["AllowVerifier", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn from_original_decision("
+sequence = [".require_owner_run(identity, observation.run_id())?", "qualification.require_selected_policy_input(prediction, &request)?", "qualification.registered_episode(prediction.request())?", ".original_decision()", "ProductionDispositionV1::Selected(selected)", "observation.semantic_source()", "selected != &qualified_winner", "semantic_digest != prediction.source_digest()", "semantic_bytes != prediction.source_bytes()", "prediction.checkpoint_digest() != qualification.pins().checkpoint", "original.decision.selected_candidate_id != *selected", "let binding = FinalUseBinding", ".historical_decision_receipt(", "history.state != HistoricalAppendStateV1::WitnessAcknowledged", "append.sequence == history.append.sequence", "append.event_digest == history.append.event_digest", "append.chain_digest == history.append.chain_digest", "writer.verify_active_decision_binding(", "ledger_binding: historical.ledger_binding_digest", "decision_event: historical.append.event_digest"]
+[[protected_file.required_function_order]]
+function = "fn require_current_decision("
+sequence = [".historical_decision_receipt(", "history.state != HistoricalAppendStateV1::WitnessAcknowledged", "history.ledger_binding_digest != self.ledger_binding", "history.append.event_digest != self.decision_event", "writer.verify_active_decision_binding("]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/config.rs"
+required = ["registered_software: None"]
+forbidden = []
+[[protected_file.required_function_order]]
+function = "fn with_registered_software_execution("
+sequence = ["self.require_no_circuit_task_profile()?", "if self.registered_software.is_some()", "return Err(", "self.registered_software = Some(host)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/state.rs"
+required = []
+forbidden = []
+[[protected_file.required_function_order]]
+function = "fn start_canonical_intelligence("
+sequence = ["let custody = physical_custody.or(invocation_custody)", "deadline.min(invocation_context.deadline())", ".run_retained_owner_work_until(deadline, move ||", "custody.state.finish_canonical_semantic_owner_work(", "custody.state.finish_registered_software_owner_work(", "drop(custody)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/browser_revocation_feed.rs"
+required = ["#[serde(deny_unknown_fields)]", "const MAX_FEED_BYTES: u64 = 1_048_576;", "const MAX_REVOKED_GRANTS: usize = 65_536;"]
+forbidden = ["AllowVerifier", "permit_all", "FinalUseAuthority::open_state_dir", "FinalUseAuthority::open_state_dir_with_issuer_keys"]
+[[protected_file.required_function_order]]
+function = "fn into_head("
+sequence = ["self.schema != FEED_SCHEMA || self.version != FEED_VERSION", "self.authority_epoch == 0 || self.revision == 0", "self.revoked_grant_ids.len() > MAX_REVOKED_GRANTS", "Ok(FinalUseRevocations"]
+[[protected_file.required_function_order]]
+function = "fn refresh("
+sequence = [".refresh_lock\n            .lock()", "let bytes = self.source.read()?", "serde_json::from_slice::<WireHead>(&bytes)?.into_head()?", "next != self.authority.revocation_head()?", "self.authority.update_revocations(next.clone())?", ".last_error\n            .lock()", "result.as_ref().err().map(ToString::to_string)", "result"]
+[[protected_file.required_function_order]]
+function = "fn start("
+sequence = ["SharedState::open(authority, path)?", "shared.refresh()?", "thread::Builder::new()"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_paired.rs"
+required = ["let verifier = self.registry.verifier();", "with_pinned_issuer_paired_dispatch_boundary", "fn bindings("]
+forbidden = ["AllowVerifier", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn bindings("
+sequence = ["writer.validate()?", "self.request.original.validate()", "r.original.study != p.study", "r.original.expected_principal != p.principal_id", "r.materials != p.frozen_materials", "self.original_route.agent_id != writer.registered_agent_id", "self.permission_revision != writer.authority_lease.revision", "!(1..=10_000).contains(&self.effect_lifetime_ms)", "match r.original.usage", "if operation != r.operation", "let enrollment = AuthorityLeaseBinding", "let effect = AuthorityLeaseBinding", "Ok((enrollment, effect, policy))"]
+[[protected_file.required_function_order]]
+function = "fn from_registered("
+sequence = ["libc::geteuid()", "!= 0", "return Err(", "Self::open(issuer, registry, writer, registration)"]
+[[protected_file.required_function_order]]
+function = "fn open("
+sequence = ["registration.bindings(&writer)?", ".read_lease(&registration.enrollment_id()?)", ".read_lease(&registration.effect_id())", "enrollment.binding != expected_enrollment", "effect.binding != expected_effect", "enrollment.revision != registration.enrollment_revision", "effect.revision != registration.effect_revision", "effect.expires_at_unix_ms > registration.human_expires_at_ms", "issuer.retained_writer_authorization(&writer)?", "owner.observe()?", "Ok(owner)"]
+[[protected_file.required_function_order]]
+function = "fn inspect("
+sequence = ["let pinned = self\n            .issuer\n            .lease\n            .as_ref()", "let verifier = self.registry.verifier()", ".verify_use(&lease.lease_id, lease.revision, &lease.binding)", ".with_pinned_issuer_paired_dispatch_boundary(", "pinned.identity()", "token(&self.writer.authority_lease)?", "token(&self.effect)?", "token(&self.enrollment)?", "writer != &self.writer.authority_lease", "effect != &self.effect", "enrollment != &self.enrollment", "effect.expires_at_unix_ms > issuer.expires_at_unix_ms", ".issuer\n                        .request_lock\n                        .lock()", ".load(STATE_OWNER)", "routes != vec![&self.policy]", "self.issuer.retained_writer_authorization(&self.writer)? != self.proof", "now < entered_now", "now >= self.registration.human_expires_at_ms", "inspection.verify(self, &state, now)?", "now >= self.registration.human_expires_at_ms", "Ok(PairedRootObservation"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_paired_live.rs"
+required = ["held.recheck_original_human_lifetime(&human)?"]
+forbidden = []
+[[protected_file.required_function_order]]
+function = "fn verify("
+sequence = ["let Self::OriginalHuman", "let human = held.binding()", "identity.agent_id != owner.writer.registered_agent_id", "identity.spawn_generation != owner.writer.spawn_generation", "human.route != registration.original_route", "human.principal_id != registration.preparation.principal_id", "human.permission_revision != registration.permission_revision", "human.expires_at_ms != registration.human_expires_at_ms", "ingress.body.text != original.usage.consent_text(original.study)", "codex_hepta_authbus::SignedMessage", "message.delivery_id() != original.delivery_id", "state.verify_retained_human_text_at(", "held.recheck_original_human_lifetime(&human)?", "now < entered_now || now >= expires_at_ms", "Ok(now)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-neuron/src/runtime_durable.rs"
+required = ["FinalUseAuthority::claim", "FinalUseAuthority::with_verified_effect", "DurableNeuronEffectIntentV1"]
+forbidden = ["AllowVerifier", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn tick_with_durable_ndu_snapshot("
+sequence = ["signed_grant.grant.authority_epoch != snapshot.revocation_epoch", "crate::bind_ndu_snapshot_stage_v1(", "effect_intent\n            .verify_bound_owner_path()", "!effect_intent.matches_tick_scope(", "effect_intent.can_prepare(tick_digest).is_err()", "self.preflight(&input)?", "neuron_tick_final_use_binding_v1(", "FinalUseAuthority::claim(authority, signed_grant, &binding)", "verify_live_ndu_read()? != admitted_read_receipt_digest", "FinalUseAuthority::with_verified_effect(authority, token, &binding, ||", "effect_intent\n                .prepare(tick_digest, previous_checkpoint)", "verify_live_ndu_read()? != admitted_read_receipt_digest", "self.prepare_with_inference_control(model, input)?", "verify_live_ndu_read()? != admitted_read_receipt_digest", "self.commit_prepared(prepared)?", "verify_live_ndu_read()? != admitted_read_receipt_digest", "publish_control_checkpoint(", "effect_intent\n                .resolve(tick_digest, outcome.tick.checkpoint_after)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/shared_dense_source.rs"
+required = ["const MAX_SOURCE_BYTES: usize = 1_048_576;", "const MAX_SOURCE_RECORDS: usize = 4096;", "SharedExperiencePurposeV1::Replay", "artifact_consumer == consumer.agent_id()"]
+forbidden = ["AllowVerifier", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn freeze_shared_dense_source_v1("
+sequence = ["dataset.snapshot.source_record_digests.len() > MAX_SOURCE_RECORDS", "SharedExperiencePurposeV1::Replay", ".read_shared_experience(consumer, policy_id, purpose)", "verify_dataset_snapshot_receipt_against_ledger_v3(dataset, &ledger.snapshot()?, now)", "project(source, ledger, dataset, now)?", ".revalidate(source_owner, consumer, purpose, ledger, now)"]
+[[protected_file.required_function_order]]
+function = "fn project("
+sequence = ["content.len() > MAX_SOURCE_BYTES", "dataset.snapshot.source_record_digests.len() > MAX_SOURCE_RECORDS", "serde_json::from_slice(content)", "serde_json::to_vec(&document)", "document.profile != SHARED_DENSE_SOURCE_PROFILE_V1", "document.rows.len() > 512", "for record in ledger.read_dataset_records(dataset, now)?", "if !frozen.contains(&record.event_digest)", "LedgerEvent::AuthenticatedDecisionV2", "value.support_digest != support", "LedgerEvent::AuthenticatedOutcomeV2", "value.terminality != AuthenticatedOutcomeTerminality::Terminal", "if found != frozen", "outcomes.len() != decisions.len()", "decision.generator_controller_id == outcome.observer_controller_id", "rescale_signal(", "counts[0] == 0", "counts[2] == 0", "Ok(FrozenSharedDenseSourceV1"]
+[[protected_file.required_function_order]]
+function = "fn revalidate("
+sequence = [".read_shared_experience(consumer, self.source.policy_id(), purpose)", "if current != self.source", "ledger.revalidate_dataset_snapshot(&self.dataset, now)?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-ledger/src/reserved_dataset.rs"
+required = ["ReservedDatasetSnapshotReceiptV1", "freeze_evidence: SignedLearningEvidenceV1", "LearningEvidenceRoleV1::Evaluator"]
+forbidden = ["AllowVerifier", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn freeze_reserved_dataset_v1("
+sequence = ["self.require_reserved_dataset_witness()?", "plan.objective_digest != self.trust.verifier().objective_digest()", "self.backend.snapshot()?", "reserved_dataset_freeze_signing_payload_v1(&snapshot, &plan)?", "self.verify_current_evidence(", "require_role(&verified, LearningEvidenceRoleV1::Evaluator)?", "self.revalidate_reserved_dataset_v1(&receipt, now)?"]
+[[protected_file.required_function_order]]
+function = "fn revalidate_reserved_dataset_authority_v1("
+sequence = ["self.require_reserved_dataset_witness()?", "verify_dataset_snapshot_receipt_v3(dataset, now)?", "dataset.snapshot.objective_digest != self.trust.verifier().objective_digest()", "dataset.snapshot.source_record_digests.len() > 4096", "self.backend.core()?.records()", "prefix\n                    .last()", "last.chain_digest == dataset.snapshot.ledger_head_digest", "let payload = freeze_payload(", "self.verify_current_evidence(", "require_role(&verified, LearningEvidenceRoleV1::Evaluator)?", "verified.principal() != &dataset.producer", "projected_receipt(&frozen, plan, dataset.producer.clone(), now)? != *dataset", "self.read_dataset_records(dataset, now)?", "input.context.ledger_binding != self.backend.binding()"]
+[[protected_file.required_function_order]]
+function = "fn read_reserved_dataset_records_with_authority_v1("
+sequence = ["self.revalidate_reserved_dataset_authority_v1(receipt, now)?", "self.read_dataset_records(&receipt.dataset, now)?"]
+[[protected_file.required_function_order]]
+function = "fn require_reserved_dataset_witness("
+sequence = ["validate_witness_state(", "self.backend.core()?.records()", "self.backend.frontier()?", "self.witness.frontier()?", "!= 0", "ProductionLedgerError::WitnessLag"]

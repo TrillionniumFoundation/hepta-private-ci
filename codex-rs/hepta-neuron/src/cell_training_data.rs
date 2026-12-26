@@ -114,7 +114,7 @@ impl<P: CellTrainingDataProfileV1, W: AnchorWitnessStore> CellTrainingDataJourna
     /// Reconcile data through the original lock/witness recovery mechanism.
     /// A complete lost-ack frame can be read; no live permission is recovered.
     pub fn recover(&mut self) -> Result<(), E> {
-        self.store.recover()
+        frame_store::Store::recover(&mut self.store)
     }
 }
 

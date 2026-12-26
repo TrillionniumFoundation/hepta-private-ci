@@ -113,7 +113,7 @@ impl<W: AnchorWitnessStore> CellHeadSourceSetTrainingJournalV1<W> {
         })
     }
     pub fn recover(&mut self) -> Result<(), E> {
-        self.store.recover()
+        super::frame_store::Store::recover(&mut self.store)
     }
     pub fn readback(
         &mut self,
