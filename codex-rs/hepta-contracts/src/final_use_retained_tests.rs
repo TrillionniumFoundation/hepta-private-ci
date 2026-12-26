@@ -404,3 +404,48 @@ fn retained_frontier_reads_reject_a_different_physical_snapshot_without_repair()
         Err(FinalUseError::Unavailable)
     );
 }
+
+#[test]
+fn retained_classical_owner_rejects_a_resigned_pq_schema() {
+    let fixture = Fixture::new().unwrap();
+    let authority = fixture.open().unwrap();
+    let witness = fixture.enter(&authority).unwrap();
+    let before = authority.current_external_frontier().unwrap();
+    let mut changed = fixture.signed.clone();
+    changed.grant.schema_version = 2;
+    changed.signature = fixture
+        .issuer
+        .sign(&changed.grant.signing_bytes().unwrap())
+        .to_bytes()
+        .to_vec();
+
+    assert_eq!(
+        authority.verify_retained_use(&changed, &changed.grant.binding, &witness),
+        Err(FinalUseError::InvalidGrant)
+    );
+    assert_eq!(authority.current_external_frontier().unwrap(), before);
+    assert_eq!(authority.capacity().unwrap().used_nonces, 1);
+}
+
+#[test]
+fn retained_classical_owner_rejects_pq_schema_with_a_classical_signature()
+-> Result<(), FinalUseError> {
+    let fixture = Fixture::new()?;
+    let authority = fixture.open()?;
+    let witness = fixture.enter(&authority)?;
+    let before = authority.current_external_frontier()?;
+    let mut wrong_profile = fixture.signed.clone();
+    wrong_profile.grant.schema_version = 2;
+    wrong_profile.signature = fixture
+        .issuer
+        .sign(&wrong_profile.grant.signing_bytes()?)
+        .to_bytes()
+        .to_vec();
+    assert_eq!(
+        authority.verify_retained_use(&wrong_profile, &wrong_profile.grant.binding, &witness,),
+        Err(FinalUseError::InvalidGrant),
+    );
+    assert_eq!(authority.current_external_frontier()?, before);
+    assert_eq!(authority.capacity()?.used_nonces, 1);
+    Ok(())
+}

@@ -21,6 +21,10 @@ use std::io::Write;
 use std::path::Path;
 #[cfg(unix)]
 use std::sync::Mutex;
+#[cfg(not(unix))]
+use std::sync::atomic::AtomicU64;
+#[cfg(not(unix))]
+use std::sync::atomic::Ordering;
 
 #[cfg(target_os = "linux")]
 #[path = "final_use_root_observer.rs"]
@@ -119,6 +123,10 @@ pub(super) struct Store {
     trust: StoreTrust,
     #[cfg(unix)]
     claims: Mutex<Option<ClaimJournal>>,
+    // Preserve the original non-Unix expected-length fence alongside the
+    // Unix retained journal. The authority state mutex serializes mutations.
+    #[cfg(not(unix))]
+    claim_journal_bytes: AtomicU64,
     _lock: Option<File>,
 }
 
@@ -159,6 +167,12 @@ impl Store {
         initial: FinalUseRevocations,
         frontier: &dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>,
     ) -> Result<(Self, State), FinalUseError> {
+        if !matches!(
+            trust,
+            StoreTrust::SingleKey(_) | StoreTrust::IssuerKeyRing(_)
+        ) {
+            return Err(FinalUseError::InvalidTrust);
+        }
         Self::open_locked(
             io::LockedDirectory::from_windows(directory)?,
             signer_id,
@@ -182,6 +196,18 @@ impl Store {
             initial,
             /*allow_startup_head_advance*/ false,
         )
+    }
+
+    /// Explicit Windows owners retain the same marker and namespace checks.
+    /// Ordinary path owners keep their existing platform I/O contract.
+    #[cfg(windows)]
+    pub(super) fn revalidate_owner(&self) -> Result<(), FinalUseError> {
+        match &self.root {
+            Directory::Path(_) => Ok(()),
+            Directory::Explicit(owner) => owner
+                .revalidate_shared()
+                .map_err(|_| FinalUseError::Unavailable),
+        }
     }
 
     /// Permanently fence a replaced or resized live journal.
@@ -290,6 +316,8 @@ impl Store {
             trust,
             #[cfg(unix)]
             claims: Mutex::new(None),
+            #[cfg(not(unix))]
+            claim_journal_bytes: AtomicU64::default(),
             _lock: opened.lock,
         };
         let has_state = entry_exists(&store.root, "authority.json")?;
@@ -462,8 +490,20 @@ impl Store {
             return Err(FinalUseError::Unavailable);
         }
         #[cfg(not(unix))]
-        file.seek(SeekFrom::End(0))
-            .map_err(|_| FinalUseError::Unavailable)?;
+        let next = {
+            let expected = self.claim_journal_bytes.load(Ordering::Relaxed);
+            let observed = file
+                .seek(SeekFrom::End(0))
+                .map_err(|_| FinalUseError::Unavailable)?;
+            if observed != expected {
+                return Err(FinalUseError::InvalidTrust);
+            }
+            expected
+                .checked_add(
+                    u64::try_from(CLAIM_FRAME_BYTES).map_err(|_| FinalUseError::InvalidTrust)?,
+                )
+                .ok_or(FinalUseError::InvalidTrust)?
+        };
         file.write_all(&authority_epoch.to_be_bytes())
             .and_then(|()| file.write_all(&nonce))
             .and_then(|()| file.sync_all())
@@ -477,6 +517,8 @@ impl Store {
             journal.revalidate(&self.root)?;
             *claims = Some(journal);
         }
+        #[cfg(not(unix))]
+        self.claim_journal_bytes.store(next, Ordering::Relaxed);
         Ok(())
     }
 
@@ -519,8 +561,18 @@ impl Store {
             return Err(FinalUseError::Unavailable);
         }
         #[cfg(not(unix))]
-        file.seek(SeekFrom::End(0))
-            .map_err(|_| FinalUseError::Unavailable)?;
+        let next = {
+            let expected = self.claim_journal_bytes.load(Ordering::Relaxed);
+            let observed = file
+                .seek(SeekFrom::End(0))
+                .map_err(|_| FinalUseError::Unavailable)?;
+            if observed != expected {
+                return Err(FinalUseError::InvalidTrust);
+            }
+            expected
+                .checked_add(u64::try_from(bytes.len()).map_err(|_| FinalUseError::InvalidTrust)?)
+                .ok_or(FinalUseError::InvalidTrust)?
+        };
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(|_| FinalUseError::Unavailable)?;
@@ -533,6 +585,8 @@ impl Store {
             journal.revalidate(&self.root)?;
             *claims = Some(journal);
         }
+        #[cfg(not(unix))]
+        self.claim_journal_bytes.store(next, Ordering::Relaxed);
         Ok(())
     }
 
@@ -615,6 +669,11 @@ impl Store {
             journal.revalidate(&self.root)?;
             *self.claims.lock().map_err(|_| FinalUseError::Unavailable)? = Some(journal);
         }
+        #[cfg(not(unix))]
+        self.claim_journal_bytes.store(
+            u64::try_from(bytes.len()).map_err(|_| FinalUseError::InvalidTrust)?,
+            Ordering::Relaxed,
+        );
         Ok(claims)
     }
 
@@ -626,6 +685,11 @@ impl Store {
         if authority_epoch == 0 || claims.len() > MAX_CLAIMS || claims.contains(&[0; 32]) {
             return Err(FinalUseError::InvalidTrust);
         }
+        let next_bytes = claims
+            .len()
+            .checked_mul(CLAIM_FRAME_BYTES)
+            .and_then(|value| u64::try_from(value).ok())
+            .ok_or(FinalUseError::InvalidTrust)?;
         #[cfg(unix)]
         let mut current = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
         #[cfg(unix)]
@@ -650,11 +714,14 @@ impl Store {
         {
             let journal = ClaimJournal {
                 file,
-                durable_length: (claims.len() * CLAIM_FRAME_BYTES) as u64,
+                durable_length: next_bytes,
             };
             journal.revalidate(&self.root)?;
             *current = Some(journal);
         }
+        #[cfg(not(unix))]
+        self.claim_journal_bytes
+            .store(next_bytes, Ordering::Relaxed);
         Ok(())
     }
 }

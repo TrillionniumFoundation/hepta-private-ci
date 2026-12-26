@@ -165,8 +165,10 @@ perform live verification but cannot mutate authority state.
 
 A verified token is rechecked against the **exact current lease record**.
 Replacing a lease invalidates an outstanding token from an older revision.
-An identical lease put is idempotent only with the original predecessor
-revision. Revocation retry is idempotent only for the same lease id, original
+After shape, epoch and revocation checks, putting an exactly retained lease
+is a no-op that returns the existing store revision. The expected predecessor
+revision is checked for insertion or replacement. Revocation retry is idempotent
+only for the same lease id, original
 expected revision and reason digest. The caller never supplies the revocation
 timestamp; the authority clock creates it once and an exact retry returns the
 original receipt.
@@ -225,6 +227,15 @@ handle. The store retains its exclusive `authority-leases.lock` lock and
 publishes the bounded state through file synchronization and replacement.
 It does not fall back to an ordinary inherited-ACL `File::open` path.
 Unsupported non-Unix/non-Windows storage remains fail-closed.
+
+The explicit FinalUse Windows factories additionally require the opaque
+`PrivateStoreDirectory` from `codex-utils-windows-private-state`. Their live
+owner revalidates the same retained marker and namespace at each original
+token, consumer, effect and dispatch entry. Marker drift permanently fences
+that owner; restoring attributes does not revive it. The ordinary path
+factories retain their existing platform I/O contract. Both append paths
+retain the original physical claim-journal length observation, including
+the bounded batch path, and update it only after the durable append succeeds.
 
 The Windows regression source covers exact lease/frontier reopen, durable
 revocation across owner reopen, rejection of a future frontier or foreign

@@ -268,3 +268,159 @@ fn compacted_claim_journal_keeps_the_new_descriptor_through_append_and_reopen() 
     owner.append_claim(10, [6; 32]).unwrap();
     owner.revalidate_owner().unwrap();
 }
+
+fn observed_claim_journal_bytes(owner: &Store) -> Result<u64, FinalUseError> {
+    let claims = owner
+        .claims
+        .lock()
+        .map_err(|_| FinalUseError::Unavailable)?;
+    claims
+        .as_ref()
+        .map(|journal| journal.durable_length)
+        .ok_or(FinalUseError::Unavailable)
+}
+
+#[test]
+fn journal_length_observation_tracks_normal_append_and_reopen() {
+    let directory = private_tempdir();
+    let head = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let frame_bytes = u64::try_from(CLAIM_FRAME_BYTES).expect("fixed claim frame fits u64");
+    let (owner, initial) =
+        Store::open_exact(directory.path(), "owner", [47; 32], head.clone()).unwrap();
+    assert!(initial.used_nonces.is_empty());
+    assert_eq!(observed_claim_journal_bytes(&owner).unwrap(), 0);
+    owner.append_claim(9, [5; 32]).unwrap();
+    owner.append_claim(9, [6; 32]).unwrap();
+    assert_eq!(
+        observed_claim_journal_bytes(&owner).unwrap(),
+        2 * frame_bytes
+    );
+    drop(owner);
+
+    let (reopened, state) = Store::open_exact(directory.path(), "owner", [47; 32], head).unwrap();
+    assert_eq!(state.used_nonces, BTreeSet::from([[5; 32], [6; 32]]));
+    assert_eq!(
+        observed_claim_journal_bytes(&reopened).unwrap(),
+        2 * frame_bytes
+    );
+    reopened.append_claim(9, [7; 32]).unwrap();
+    assert_eq!(
+        observed_claim_journal_bytes(&reopened).unwrap(),
+        3 * frame_bytes
+    );
+}
+
+#[test]
+fn journal_length_observation_tracks_physical_frames_and_compaction() {
+    let directory = private_tempdir();
+    let head = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let frame_bytes = u64::try_from(CLAIM_FRAME_BYTES).expect("fixed claim frame fits u64");
+    let (owner, _) = Store::open_exact(directory.path(), "owner", [47; 32], head).unwrap();
+    owner.append_claim(9, [5; 32]).unwrap();
+
+    // Reading a later epoch filters the logical set, but retains the observed
+    // physical bytes so the next append uses the complete journal length.
+    assert!(owner.read_claims(10).unwrap().is_empty());
+    assert_eq!(observed_claim_journal_bytes(&owner).unwrap(), frame_bytes);
+    let next = State {
+        head: FinalUseRevocations {
+            authority_epoch: 10,
+            revision: 2,
+            revoked_grant_ids: BTreeSet::new(),
+        },
+        used_nonces: BTreeSet::new(),
+        failed: false,
+    };
+    owner.persist(&next).unwrap();
+    assert_eq!(observed_claim_journal_bytes(&owner).unwrap(), 0);
+    owner.append_claim(10, [6; 32]).unwrap();
+    assert_eq!(observed_claim_journal_bytes(&owner).unwrap(), frame_bytes);
+    drop(owner);
+
+    let (reopened, state) =
+        Store::open_exact(directory.path(), "owner", [47; 32], next.head).unwrap();
+    assert_eq!(state.used_nonces, BTreeSet::from([[6; 32]]));
+    assert_eq!(
+        observed_claim_journal_bytes(&reopened).unwrap(),
+        frame_bytes
+    );
+}
+
+#[test]
+fn journal_length_observation_mismatch_refuses_append_without_writing() {
+    let directory = private_tempdir();
+    let head = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let (owner, _) = Store::open_exact(directory.path(), "owner", [47; 32], head).unwrap();
+    let frame_bytes = u64::try_from(CLAIM_FRAME_BYTES).expect("fixed claim frame fits u64");
+    // Exercise the private observation contract without modifying journal
+    // files, owner permissions, paths, or production authority state.
+    owner
+        .claims
+        .lock()
+        .unwrap()
+        .as_mut()
+        .unwrap()
+        .durable_length = frame_bytes;
+    assert!(matches!(
+        owner.append_claim(9, [5; 32]),
+        Err(FinalUseError::Unavailable)
+    ));
+    assert!(
+        read_bounded(&owner.root, "authority.claims", CLAIM_FRAME_BYTES)
+            .unwrap()
+            .is_empty()
+    );
+    // A failed live descriptor check consumes the retained owner; changing
+    // the observation back must not revive the same owner after refusal.
+    assert!(owner.claims.lock().unwrap().is_none());
+    assert_eq!(owner.revalidate_owner(), Err(FinalUseError::Unavailable));
+}
+
+#[test]
+fn incompatible_experimental_pq_store_is_rejected_without_resetting_claims() {
+    let directory = private_tempdir();
+    let head = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let (owner, _) =
+        Store::open_pq_key_ring_exact(directory.path(), "owner", [91; 32], head.clone()).unwrap();
+    owner.append_claim(/*authority_epoch*/ 9, [7; 32]).unwrap();
+    drop(owner);
+    // The earlier raw-key experimental profile used schema 3 and a distinct
+    // trust namespace. Canonical PQ cannot reinterpret it as a fresh owner.
+    let legacy = serde_json::json!({
+        "schema": 3,
+        "signer_id": "owner",
+        "trust": { "MlDsa65IssuerKeyRingV2": ([91; 32]) },
+        "head": head,
+    });
+    let state_path = directory.path().join("authority.json");
+    std::fs::write(&state_path, serde_json::to_vec(&legacy).unwrap()).unwrap();
+    let state = std::fs::read(&state_path).unwrap();
+    let claims_path = directory.path().join("authority.claims");
+    let claims = std::fs::read(&claims_path).unwrap();
+    assert!(matches!(
+        Store::open_pq_key_ring_exact(directory.path(), "owner", [91; 32], head.clone()),
+        Err(FinalUseError::InvalidTrust)
+    ));
+    assert!(matches!(
+        Store::open_key_ring_exact(directory.path(), "owner", [91; 32], head),
+        Err(FinalUseError::InvalidTrust)
+    ));
+    assert_eq!(std::fs::read(state_path).unwrap(), state);
+    assert_eq!(std::fs::read(claims_path).unwrap(), claims);
+}

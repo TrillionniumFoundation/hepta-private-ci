@@ -246,3 +246,267 @@ fn native_legacy_zero_nonce_preserves_original_staged_and_committed_bytes() -> R
     }
     Ok(())
 }
+
+// Restore only this fixture's already-held marker attributes on every unwind.
+// This is not a namespace/ACL repair and provides no production trust source.
+struct RestoreOwnedMarkerPermissions {
+    path: PathBuf,
+    original: fs::Permissions,
+}
+impl RestoreOwnedMarkerPermissions {
+    fn restore(&self) -> io::Result<()> {
+        fs::set_permissions(&self.path, self.original.clone())
+    }
+}
+impl Drop for RestoreOwnedMarkerPermissions {
+    fn drop(&mut self) {
+        if let Err(error) = self.restore() {
+            eprintln!("owned final-use fixture marker attribute restore failed: {error}");
+        }
+    }
+}
+
+#[test]
+fn native_retained_owner_drift_fences_preclaimed_entries_and_stays_failed() -> Result {
+    #[derive(Debug)]
+    enum Boundary {
+        TokenEntry,
+        RevocationRead,
+        ConsumerEntry,
+        EffectEntry,
+        DispatchEntry,
+    }
+    // The original in-memory frontier and system clock remain test fixtures.
+    // Each case uses a distinct real NTFS owner and original signed claim path.
+    for boundary in [
+        Boundary::TokenEntry,
+        Boundary::RevocationRead,
+        Boundary::ConsumerEntry,
+        Boundary::EffectEntry,
+        Boundary::DispatchEntry,
+    ] {
+        let (fixture, input) = Fixture::new()?;
+        let frontier = Arc::new(Frontier(Mutex::new(FinalUseFrontier::for_initial_head(
+            &head(),
+        )?)));
+        let owner = open(input, frontier)?;
+        let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
+        let grant = FinalUseGrant {
+            schema_version: 1,
+            signer_id: "security-owner".into(),
+            authority_epoch: 9,
+            grant_id: "held-owner-probe".into(),
+            nonce: [7; 32],
+            binding: FinalUseBinding {
+                subject_id: "agent-one".into(),
+                destination_id: "provider:heptabao".into(),
+                request_sha256: [1; 32],
+                scope_sha256: [2; 32],
+                payload_sha256: [3; 32],
+            },
+            not_before_unix_ms: now - 1000,
+            expires_at_unix_ms: now + 30_000,
+        };
+        let signed = SignedFinalUseGrant {
+            signature: SigningKey::from_bytes(&[47; 32])
+                .sign(&grant.signing_bytes()?)
+                .to_bytes()
+                .to_vec(),
+            grant,
+        };
+        let expected = signed.grant.binding.clone();
+        let token = owner.claim(&signed, &expected)?;
+        let marker = fixture.path("authority.lock");
+        let original = fs::metadata(&marker)?.permissions();
+        assert!(!original.readonly());
+        let restore = RestoreOwnedMarkerPermissions {
+            path: marker.clone(),
+            original: original.clone(),
+        };
+        let mut changed = original;
+        changed.set_readonly(/*readonly*/ true);
+        fs::set_permissions(&marker, changed)?;
+        assert!(fs::metadata(&marker)?.permissions().readonly());
+        let callbacks = std::sync::atomic::AtomicUsize::new(/*v*/ 0);
+        let outcome = match boundary {
+            Boundary::TokenEntry => token.enter(&expected).map(|_| ()),
+            Boundary::RevocationRead => {
+                drop(token);
+                owner.revocation_head().map(|_| ())
+            }
+            Boundary::ConsumerEntry => owner.with_verified_use(token, &expected, || {
+                callbacks.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            }),
+            Boundary::EffectEntry => owner.with_verified_effect(token, &expected, || {
+                callbacks.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            }),
+            Boundary::DispatchEntry => owner.with_dispatch_boundary(token, &expected, || {
+                callbacks.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            }),
+        };
+        assert!(
+            matches!(outcome, Err(FinalUseError::Unavailable)),
+            "{boundary:?}"
+        );
+        assert_eq!(callbacks.load(Ordering::SeqCst), 0, "{boundary:?}");
+        assert!(
+            owner
+                .0
+                .state
+                .lock()
+                .map_err(|_| "authority state poisoned")?
+                .failed
+        );
+        restore.restore()?;
+        assert!(!fs::metadata(&marker)?.permissions().readonly());
+        assert!(matches!(owner.frontier(), Err(FinalUseError::Unavailable)));
+    }
+    Ok(())
+}
+
+mod journal_regressions {
+    use super::*;
+    use pretty_assertions::assert_eq;
+    use pretty_assertions::assert_ne;
+
+    fn native_journal_signed_claim(nonce_byte: u8) -> Result<SignedFinalUseGrant> {
+        let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
+        let grant = FinalUseGrant {
+            schema_version: 1,
+            signer_id: "security-owner".into(),
+            authority_epoch: head().authority_epoch,
+            grant_id: format!("native-journal-{nonce_byte}"),
+            nonce: [nonce_byte; 32],
+            binding: FinalUseBinding {
+                subject_id: "agent-one".into(),
+                destination_id: "provider:heptabao".into(),
+                request_sha256: [1; 32],
+                scope_sha256: [2; 32],
+                payload_sha256: [3; 32],
+            },
+            not_before_unix_ms: now - 1000,
+            expires_at_unix_ms: now + 30_000,
+        };
+        let signature = SigningKey::from_bytes(&[47; 32])
+            .sign(&grant.signing_bytes()?)
+            .to_bytes()
+            .to_vec();
+        Ok(SignedFinalUseGrant { grant, signature })
+    }
+
+    #[test]
+    fn native_single_and_batch_claims_keep_physical_frames_across_cold_reopen() -> Result {
+        let (fixture, input) = Fixture::new()?;
+        let frontier = Arc::new(Frontier(Mutex::new(FinalUseFrontier::for_initial_head(
+            &head(),
+        )?)));
+        let owner = open(input, Arc::clone(&frontier))?;
+        let first = native_journal_signed_claim(/*nonce_byte*/ 11)?;
+        let second = native_journal_signed_claim(/*nonce_byte*/ 12)?;
+        let third = native_journal_signed_claim(/*nonce_byte*/ 13)?;
+        let token = owner.claim(&first, &first.grant.binding)?;
+        assert_eq!(
+            owner.with_verified_use(token, &first.grant.binding, || 11),
+            Ok(11)
+        );
+        let entries = [
+            (&second, &second.grant.binding),
+            (&third, &third.grant.binding),
+        ];
+        let tokens = owner.claim_batch(&entries)?;
+        assert_eq!(tokens.len(), entries.len());
+        for (token, (_, binding)) in tokens.into_iter().zip(entries) {
+            assert_eq!(owner.with_verified_use(token, binding, || 17), Ok(17));
+        }
+        let before = fs::read(fixture.path("authority.claims"))?;
+        assert_eq!(before.len(), 3 * 40);
+        let mut expected = Vec::new();
+        for signed in [&first, &second, &third] {
+            expected.extend_from_slice(&signed.grant.authority_epoch.to_be_bytes());
+            expected.extend_from_slice(&signed.grant.nonce);
+        }
+        assert_eq!(before, expected);
+        drop(owner);
+        let reopened = open(fixture.cold()?, frontier)?;
+        for signed in [&first, &second, &third] {
+            assert!(matches!(
+                reopened.claim(signed, &signed.grant.binding),
+                Err(FinalUseError::AlreadyClaimed)
+            ));
+        }
+        assert!(matches!(
+            reopened.claim_batch(&entries),
+            Err(FinalUseError::AlreadyClaimed)
+        ));
+        assert_eq!(fs::read(fixture.path("authority.claims"))?, before);
+        Ok(())
+    }
+
+    #[test]
+    fn native_physical_length_drift_refuses_single_and_batch_without_appending() -> Result {
+        for batch in [false, true] {
+            let (fixture, input) = Fixture::new()?;
+            let frontier = Arc::new(Frontier(Mutex::new(FinalUseFrontier::for_initial_head(
+                &head(),
+            )?)));
+            let owner = open(input, Arc::clone(&frontier))?;
+            let initial = native_journal_signed_claim(/*nonce_byte*/ 21)?;
+            drop(owner.claim(&initial, &initial.grant.binding)?);
+            let before_frontier = frontier.load("security-owner")?;
+            {
+                let mut changed = fs::OpenOptions::new()
+                    .append(/*append*/ true)
+                    .open(fixture.path("authority.claims"))?;
+                changed.write_all(&[0xff])?;
+                changed.sync_all()?;
+            }
+            let changed = fs::read(fixture.path("authority.claims"))?;
+            assert_eq!(changed.len(), 41);
+
+            // Exercise both physical-length append guards directly on the retained
+            // original Store; neither call may repair or extend the changed file.
+            assert_eq!(
+                owner.0.store.append_claim(head().authority_epoch, [22; 32]),
+                Err(FinalUseError::InvalidTrust)
+            );
+            assert_eq!(
+                owner
+                    .0
+                    .store
+                    .append_claims(head().authority_epoch, &[[22; 32], [23; 32]]),
+                Err(FinalUseError::InvalidTrust)
+            );
+            assert_eq!(fs::read(fixture.path("authority.claims"))?, changed);
+            assert_eq!(frontier.load("security-owner")?, before_frontier);
+            let next = native_journal_signed_claim(/*nonce_byte*/ 22)?;
+            if batch {
+                // Batch admission verifies the retained snapshot before its CAS.
+                assert!(matches!(
+                    owner.claim_batch(&[(&next, &next.grant.binding)]),
+                    Err(FinalUseError::InvalidTrust)
+                ));
+                assert_eq!(frontier.load("security-owner")?, before_frontier);
+            } else {
+                // The original single-claim order burns the independent frontier
+                // before append. Uncertain local persistence fences this owner.
+                assert!(matches!(
+                    owner.claim(&next, &next.grant.binding),
+                    Err(FinalUseError::Unavailable)
+                ));
+                assert_ne!(frontier.load("security-owner")?, before_frontier);
+            }
+            assert!(matches!(
+                owner.check_unclaimed_grant(&next, &next.grant.binding),
+                Err(FinalUseError::Unavailable)
+            ));
+            assert_eq!(fs::read(fixture.path("authority.claims"))?, changed);
+            drop(owner);
+            assert!(
+                matches!(open(fixture.cold()?, Arc::clone(&frontier)), Err(error)
+                if error.downcast_ref::<FinalUseError>() == Some(&FinalUseError::InvalidTrust))
+            );
+            assert_eq!(fs::read(fixture.path("authority.claims"))?, changed);
+        }
+        Ok(())
+    }
+}
