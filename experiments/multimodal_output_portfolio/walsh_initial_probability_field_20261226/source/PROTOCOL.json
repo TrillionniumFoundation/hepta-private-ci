@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.walsh.initial-qualification.protocol.v1",
+  "status": "source_only_not_executed",
+  "authority": "DENY_ALL",
+  "host": "rog",
+  "python": "/usr/bin/python3.14",
+  "source_originals": {
+    "initial_walsh_field.py": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    "walsh_initial_exact_rank.py": {
+      "bytes": 6465,
+      "sha256": "6ee208de667fd94202b347afcf538fcde967ebc8fe9556b190bd1057db6dfb34"
+    },
+    "qualify_walsh_initial.py": {
+      "bytes": 16095,
+      "sha256": "a884ac2643d66d32048d3604bc73c2019f8f181ded46bed7cc65e8690f040a31"
+    }
+  },
+  "seed": 20261226,
+  "rows": 2,
+  "new_parameters": 792,
+  "missing_domain": "fixed for exact rank; continuous extension only for synthetic differential",
+  "scientific_matrix": {
+    "central_FD_rows": 22,
+    "one_sided_FD_rows": 4,
+    "central_steps": [
+      0.0001,
+      0.00005
+    ],
+    "central_tolerance": "5e-9 + 2e-5*abs(analytic)",
+    "one_sided_steps": [
+      0.000002,
+      0.000001
+    ],
+    "one_sided_tolerance": "1e-5 + 2e-5*abs(analytic)",
+    "initial_forward": 54,
+    "initial_pullback": 6,
+    "physical_rollout16": 10,
+    "physical_pullback": 2,
+    "input_forward": 5,
+    "input_pullback": 1,
+    "physical_steps": 160,
+    "physical_step_examples": 320,
+    "rank_cases": 5,
+    "dyadic_projection_forward_reference": 1,
+    "dyadic_projection_transpose_reference": 1,
+    "softmax_minor_eigenvalues": 1,
+    "check_groups": 19,
+    "old19_tests_replayed": 0,
+    "old25_tests_replayed": 0,
+    "old10_tests_replayed": 0,
+    "real_natural_inputs": 0,
+    "new_bank_or_eval_or_target_reads": 0,
+    "training_updates": 0,
+    "native_C0": 0,
+    "expanded_21_node_tree": 0
+  },
+  "exact_rank": {
+    "natural_rows": [
+      0,
+      391
+    ],
+    "input_shape": [
+      4,
+      768
+    ],
+    "input_dtype": "<f8",
+    "abs_input_cap": 2,
+    "max_denominator_exponent": 1074,
+    "integer_bits": 16384,
+    "integer_operations": 120000,
+    "margin_max_denominator": 65536,
+    "fixed_cases": [
+      [
+        "anchor_rank",
+        0,
+        1,
+        true
+      ],
+      [
+        "anchor_margin_half",
+        1,
+        2,
+        true
+      ],
+      [
+        "anchor_strict_margin_two_thirds",
+        2,
+        3,
+        false
+      ],
+      [
+        "actual_word_counterexample",
+        0,
+        1,
+        false
+      ],
+      [
+        "synthetic_input_margin_quarter",
+        1,
+        4,
+        true
+      ]
+    ],
+    "resource_refusal_is_not_rank_verdict": true,
+    "rank_does_not_prove_encoder_controllability_or_quality": true
+  },
+  "retention": {
+    "original_scientific_modules_unchanged": true,
+    "temporarily_wrapped_functions_only": "calls original function exactly once with original actual args",
+    "wrapped_success_API_calls": 368,
+    "complete_success_frames": 738,
+    "frame_cap_bytes": 16777216,
+    "event_cap": 4096,
+    "actual_return_written_fsynced_and_read_back_before_assertion_or_deadline_check": true,
+    "recording_failures_and_refusals_counted": true,
+    "partial_stream_retained_on_failure": true,
+    "source_qualifier_final_or_failure_NPZ_retained": true,
+    "raw_array_dtype_shape_bytes_and_SHA": true,
+    "api_stream_all_requests_returns_and_exceptions": true,
+    "low_level_numpy_or_every_Python_instruction_claim": false,
+    "original_byte_cap": 134217728,
+    "science_data_cap": 125829120,
+    "science_with_final_metadata_cap": 130023424,
+    "outer_source_and_control_reserve": 4194304,
+    "separate_full_archive_cap": 134217728,
+    "no_retry": true
+  },
+  "resources": {
+    "normal_seconds": 180,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_bytes": 1073741824,
+    "nice": 15,
+    "all_threads": 1,
+    "science_cooperative_seconds": 115,
+    "science_parent_wait_seconds": 120,
+    "science_cpu_seconds": [
+      115,
+      120
+    ],
+    "science_AS_bytes": 1073741824,
+    "science_FSIZE_bytes": 134217728,
+    "outer_CPU_seconds": [
+      150,
+      155
+    ],
+    "outer_AS_bytes": 1073741824,
+    "outer_FSIZE_bytes": 134217728,
+    "each_actual_stream_cap": 1048576,
+    "minimum_free_disk_bytes": 536870912,
+    "scientific_cpu_time_includes_recording_and_original_readback": true,
+    "hard_realtime_completion_guarantee": false
+  },
+  "success": {
+    "actual_child_exit_zero": true,
+    "actual_normal_exit_zero_complete_durable_required": true,
+    "all_frozen_checks_original_tolerances": true,
+    "exact_scientific_and_wrapped_call_counts": true,
+    "complete_reader_and_no_open_calls": true,
+    "loaded_original_files_unchanged": true,
+    "source_manifest_unchanged": true,
+    "archive_all_members_SHA_CRC": true,
+    "negative_results_and_failed_prefix_never_relabelled": true
+  },
+  "production_adoption": false,
+  "tariff_calibration": false,
+  "quality_advantage": false
+}
