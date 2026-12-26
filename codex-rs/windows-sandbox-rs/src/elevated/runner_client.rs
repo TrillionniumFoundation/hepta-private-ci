@@ -275,8 +275,12 @@ impl RunnerTransport {
     }
 
     pub(crate) fn read_spawn_ready(&mut self) -> Result<()> {
+        self.read_spawn_ready_before(Instant::now() + RUNNER_SPAWN_READY_TIMEOUT)
+    }
+
+    fn read_spawn_ready_before(&mut self, deadline: Instant) -> Result<()> {
         self.managed_base.revalidate()?;
-        wait_for_complete_frame(&self.pipe_read, RUNNER_SPAWN_READY_TIMEOUT)?;
+        wait_for_complete_frame(&self.pipe_read, deadline)?;
         let msg = read_frame(&mut self.pipe_read)?
             .ok_or_else(|| anyhow::anyhow!("runner pipe closed before spawn_ready"))?;
         match msg.message {
@@ -627,12 +631,15 @@ pub(crate) fn spawn_runner_transport(
     Ok(transport)
 }
 
-fn wait_for_complete_frame(pipe_read: &File, timeout: Duration) -> Result<()> {
+fn wait_for_complete_frame(pipe_read: &File, deadline: Instant) -> Result<()> {
     let handle = pipe_read.as_raw_handle() as HANDLE;
-    let deadline = Instant::now() + timeout;
     let mut len_buf = [0u8; 4];
 
     loop {
+        anyhow::ensure!(
+            Instant::now() < deadline,
+            "original runner spawn_ready deadline exhausted"
+        );
         let mut bytes_read = 0u32;
         let mut total_available = 0u32;
         let ok = unsafe {
@@ -664,12 +671,14 @@ fn wait_for_complete_frame(pipe_read: &File, timeout: Duration) -> Result<()> {
 
         if Instant::now() >= deadline {
             return Err(anyhow::anyhow!(
-                "timed out after {}ms waiting for runner spawn_ready",
-                timeout.as_millis()
+                "original runner spawn_ready deadline exhausted"
             ));
         }
 
-        std::thread::sleep(RUNNER_SPAWN_READY_POLL_INTERVAL);
+        std::thread::sleep(std::cmp::min(
+            RUNNER_SPAWN_READY_POLL_INTERVAL,
+            deadline.saturating_duration_since(Instant::now()),
+        ));
     }
 }
 
