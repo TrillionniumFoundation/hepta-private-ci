@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.root.minilm-preparation-failed-actual-review.v1",
+  "user_date": "2026-12-22",
+  "source_publication": "aadc18eff470716adfd4f6e0495c647f047fd11c",
+  "H": {
+    "job_id": "1a2b3e97ac4-d253-336e8",
+    "request_digest": "bf89efd7eb126289cef951a23cc65447cc7509fcbc33b74a2b2371d8e15343c9",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "accepted": false,
+  "first_error": {
+    "message": "unchanged_qualification_free_floor",
+    "type": "RuntimeError"
+  },
+  "late_output_error": null,
+  "cleanup_errors": [],
+  "python_cleanup": [],
+  "full_original_outputs": {
+    "PREPARATION.json": {
+      "bytes": 3807870,
+      "sha256": "e11515c6f5c91dcc851b8aea7ac6a7fc8f9712283d92331833e446b28da5868a"
+    },
+    "RESULT.json": {
+      "bytes": 1238375,
+      "sha256": "fba57ea229249c6d4a5221c74388d2bd4994d5eee47f89e4b64a00e154ac8ac5"
+    }
+  },
+  "whole_original_readback": true,
+  "lossless_preparation_transport": {
+    "original_bytes": 3807870,
+    "original_sha256": "e11515c6f5c91dcc851b8aea7ac6a7fc8f9712283d92331833e446b28da5868a",
+    "compressed_bytes": 1015198,
+    "compressed_sha256": "828a80c3cf79c412bf4cb9dd329974478e9f4598d29979c6579751bccf5177f6",
+    "decoder_crc_and_original_SHA_verified": true
+  },
+  "copied": {
+    "source": 10505,
+    "cache": 2268,
+    "flat": 23,
+    "compile_only": 17,
+    "work_prepared": true
+  },
+  "stable": {
+    "old_source": true,
+    "old_cache": true,
+    "all23flat": false,
+    "inputs": true,
+    "new_source_metadata": true,
+    "new_cache": true
+  },
+  "free_observations": [
+    12968992768,
+    12423667712
+  ],
+  "min_free": 12884901888,
+  "preflight_defect": {
+    "initial_extra": 84090880,
+    "payload_bytes_written": 456572826,
+    "required": "admission free >= unchanged floor + remaining write upper bound; final free >= unchanged floor",
+    "existing_complete_copies": "preserve; only separate read-only acceptance successor after adequate current free space",
+    "replayed": false
+  },
+  "qualification_execution": {
+    "Cargo": 0,
+    "Owner": 0,
+    "model": 0,
+    "training": 0,
+    "accepted_materialization": false
+  }
+}
