@@ -482,6 +482,21 @@ fn ordinary_delete_control_child() -> Result<()> {
     let reply = match serde_json::from_slice::<Request>(&bytes)? {
         Request::Native(paths) => {
             ensure!(paths.len() == 4, "native control requires all four cells");
+            {
+                let mut observations = Vec::with_capacity(/*capacity*/ 12);
+                for (index, [file, directory]) in paths.iter().enumerate() {
+                    observations.push((format!("host-{index}-file"), file.as_path()));
+                    observations.push((format!("host-{index}-directory"), directory.as_path()));
+                    if let Some(parent) = file.parent() {
+                        observations.push((format!("host-{index}-parent"), parent));
+                    }
+                }
+                let borrowed = observations
+                    .iter()
+                    .map(|(label, path)| (label.as_str(), *path))
+                    .collect::<Vec<_>>();
+                crate::token::delete_diagnostics::observe_host(&borrowed);
+            }
             let errors = paths
                 .into_iter()
                 .map(|[file, directory]| {

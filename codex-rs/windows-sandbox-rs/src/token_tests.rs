@@ -440,6 +440,21 @@ fn legacy_workspace_capability_refuses_all_four_native_delete_routes() -> Result
     let host = DeleteMatrix::new(&fixture.path().join("host"))?;
     let restricted = DeleteMatrix::new(&fixture.path().join("restricted"))?;
     host.assert_same_acls(&restricted);
+    {
+        let mut observations = Vec::with_capacity(/*capacity*/ 12);
+        for (index, (file, directory)) in host.paths().enumerate() {
+            observations.push((format!("host-{index}-file"), file));
+            observations.push((format!("host-{index}-directory"), directory));
+            if let Some(parent) = file.parent() {
+                observations.push((format!("host-{index}-parent"), parent));
+            }
+        }
+        let borrowed = observations
+            .iter()
+            .map(|(label, path)| (label.as_str(), *path))
+            .collect::<Vec<_>>();
+        super::delete_diagnostics::observe_host(&borrowed);
+    }
     let host_access_context = host.access_diagnostics();
     let host_errors = crate::delete_permission_control::native(&host)?;
     let host_outcomes = host.finish("ordinary-host")?;
