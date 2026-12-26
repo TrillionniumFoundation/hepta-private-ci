@@ -1,8 +1,8 @@
 # 从智能体示范到独立学生
 
-**目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
+**目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE38.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE46.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -121,6 +121,8 @@
 [复用 C 会话](LIMIT_BUFFER.md)在同轮计时中比逐包调用快 3.80 倍，仍需普通 Python 耗时的 1.82 倍。
 
 [固定四字节读写](LIMIT_WORD.md)经过全状态核对，同轮 CPU 降约 8.3%，仍比普通 Python 多约 42%。
+
+两份真实 E6 的[主机重放](REGISTERED.md)和[HIA 双向修补](PATCH.md)均通过。原生终端分数在[临界输入](TERMINAL.md)会改变动作，[精确比较](TERMINAL_EXACT.md)消除了已见差异。[固定分布重新计价](UPDATE46.md)显示选择组的三个偏移程序都无法同时严格胜过原 E6 和立即停止。
 
 ## 阻碍真实部署的证据缺口
 
