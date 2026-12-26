@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.pen-portfolio.isolated-root-request.v1",
+  "dispatchable": false,
+  "reason": "Root must first accept/publish the complete original point run and fill all five AUTH.point_parent fields. Then approve only this independent portfolio root, publish source, set AUTH.approved and AUTH.source_publication, materialize/verify the nine source files and separate AUTH, and bind its complete SHA. Source approval alone is not point qualification.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/source_v1/run_pen_portfolio.py",
+      "--source-freeze-sha256",
+      "e78f12516d0268dfe9e628a614f6e3651e34e20f4a530b53f595bd6a16bc2b51",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-portfolio-isolated-282018167c22-v1"
+  },
+  "source_freeze": {
+    "blob_sha": "315d20baa5388d8f041a63df52466e9cb83374af",
+    "bytes": 10490,
+    "sha256": "e78f12516d0268dfe9e628a614f6e3651e34e20f4a530b53f595bd6a16bc2b51"
+  },
+  "actual": {
+    "point_prerequisite": null,
+    "job_id": null,
+    "request_digest": null,
+    "result": null,
+    "output_manifest": null,
+    "publication": null
+  },
+  "unknown_launch_rule": "Keep the exact original request/key and receipt. Reconcile that operation only; no replacement key or replay of a failed/unknown run."
+}

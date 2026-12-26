@@ -368,3 +368,106 @@ def main():
             def input_after(path=path, before=before):
                 raw, observed = read(Path(path), expected_inputs[path], FINAL)
                 result["inputs_after"][path] = observed
+                need(raw == raw_inputs[path] and observed == before, "input_full_before_after")
+            close_check("input:" + path, input_after)
+        if preparation is not None and preparation["workspace_after"] is not None:
+            close_check("workspace_after", lambda: bio.tree_identities(
+                OUTPUT / "workspace", plan["workspace_after"], FINAL))
+        if vendor_expected is not None:
+            close_check("vendor_after", lambda: bio.tree_identities(OUTPUT / "vendor", vendor_expected, FINAL))
+        if config is not None:
+            def config_after():
+                raw, _ = read(OUTPUT / "cargo_home/config.toml", pin(config), FINAL)
+                need(raw == config and not os.path.lexists(OUTPUT / "cargo_home/config"),
+                     "unchanged_only_owned_cargo_config")
+                result["ancestor_configs_after"] = no_ancestor_configs(workspace / "codex-rs", FINAL)
+                need(result["ancestor_configs_after"] == result["ancestor_configs_before"],
+                     "same_ancestor_configuration_absence")
+            close_check("configuration_after", config_after)
+        if test_module is not None and test_module.OBSERVED["artifact"] is not None:
+            artifact = test_module.OBSERVED["artifact"]
+            result["artifact_before"] = artifact
+            def artifact_after():
+                actual, _, metadata = bio.read_file(artifact["path"], FINAL, artifact["pin"]["bytes"])
+                result["artifact_after"] = {"path": artifact["path"], "pin": actual, "metadata": metadata}
+                need(actual == artifact["pin"] and metadata == artifact["metadata"],
+                     "actual_executed_artifact_unchanged")
+            close_check("artifact_after", artifact_after)
+        close_check("python_cleanup", lambda: need(not bio.CLEANUP, "all_python_closes"))
+    if preparation is not None:
+        result["preparation_summary"] = {key: preparation[key] for key in
+            ("prepared", "directories_created", "inflated_bytes", "payload_bytes",
+             "tar_members", "regular_members", "archives", "vendor_packages")}
+        result["preparation_summary"].update(
+            write_attempts=len(preparation["writes"]),
+            complete_writes=sum(row["complete"] is True for row in preparation["writes"]),
+            last_write=None if not preparation["writes"] else preparation["writes"][-1])
+        close_check("save_preparation", lambda: result.update(
+            preparation=put("PREPARATION.json", preparation)))
+    if test_module is not None:
+        close_check("save_portfolio_records", lambda: result.update(portfolio_records=put(
+            "PORTFOLIO_RECORDS.json", {"schema": "hepta.pen-portfolio.observed-records.v1",
+                "records": test_module.OBSERVED["records"],
+                "all_three_accepted": len(test_module.OBSERVED["records"]) == 3 and
+                    all(r["accepted"] for r in test_module.OBSERVED["records"]),
+                "Root_JS_oracle_comparison": None, "physical_price": None, "real_task_utility": None})))
+    result["tests"] = None if test_module is None else test_module.OBSERVED
+    result["commands"] = [] if checks is None else checks.OBSERVED
+    result["owned_stdout_reservations"] = [] if checks is None else checks.RESERVATIONS
+    result["passed_cases"] = 0 if test_module is None else sum(
+        row["passed"] is True for row in test_module.OBSERVED["cases"])
+    result["passed"] = result["passed"] and result["first_error"] is None and result["passed_cases"] == 3
+    result["original_owner_metadata_reservation_bytes"] = OWNER_METADATA_RESERVED
+    result["IO_before_RESULT"] = None if bio is None else dict(bio.IO)
+    result["bootstrap_IO"] = BOOT
+    result["python_cleanup"] = [] if bio is None else list(bio.CLEANUP)
+    result["disk"] = None if meter is None else meter.report()
+    result["wall_ns_before_RESULT"] = int((time.monotonic() - START) * 1000000000)
+    frozen = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+    snapshot = json.loads(frozen)
+    result_pin = put("RESULT.json", snapshot)
+    if bio is not None:
+        actual = bio.raw_file(OUTPUT / "RESULT.json", FINAL, 6 * 1024 ** 2)
+        need(actual == frozen and json.loads(actual) == snapshot, "whole_result_bytes_and_snapshot")
+        files = {}
+        json_bytes = 0
+        for path in sorted(OUTPUT.iterdir()):
+            bio.check_time(FINAL)
+            if path.is_dir() and not path.is_symlink():
+                need(path.name in ("workspace", "vendor", "cargo_home", "target", "tmp"),
+                     "only_declared_generated_directories")
+                continue
+            need(not path.is_symlink(), "ordinary_evidence_file")
+            files[path.name] = bio.file_identity(path, FINAL, 32 * 1024 ** 2)
+            if path.suffix == ".json":
+                json_bytes += files[path.name]["bytes"]
+            need(len(files) <= 64 and sum(p["bytes"] for p in files.values()) <= 64 * 1024 ** 2,
+                 "retained_evidence_output_count_and_bytes")
+        manifest = put("OUTPUT_MANIFEST.json", {"files": files,
+            "generated_trees": {"workspace": "PREPARATION.json/workspace_after",
+                "vendor": "PREPARATION.json/vendor_before", "target": "RESULT.json/artifact_before"},
+            "target_other_files": "disk-sampled build outputs retained; not all content-hashed"})
+        need(json_bytes + manifest["bytes"] <= LIMITS["controlled_metadata_bytes"] and
+            bio.file_identity(OUTPUT / "OUTPUT_MANIFEST.json", FINAL, 6 * 1024 ** 2) == manifest,
+            "complete_evidence_manifest_and_metadata_budget")
+        meter.sample(OUTPUT, FINAL, strict=True)
+    print(json.dumps({"passed": snapshot["passed"], "passed_cases": snapshot["passed_cases"],
+        "RESULT": result_pin, "first_error": snapshot["first_error"]}, sort_keys=True), flush=True)
+    return 0 if snapshot["passed"] else 1
+
+
+if __name__ == "__main__":
+    try:
+        code = main()
+    except BaseException as exc:
+        late = {"type": type(exc).__name__, "message": str(exc)}
+        failure = {"passed": False, "first_error": (LAST_RESULT or {}).get("first_error") or late,
+                   "late_error": late, "output_preserved": OUTPUT_CREATED}
+        if OUTPUT_CREATED:
+            try:
+                put("FINALIZATION_FAILED.json", failure)
+            except BaseException:
+                pass
+        print(json.dumps(failure, sort_keys=True), flush=True)
+        code = 1
+    raise SystemExit(code)
