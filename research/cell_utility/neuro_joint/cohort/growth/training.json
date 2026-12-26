@@ -1,0 +1,507 @@
+{
+ "archive": {
+  "dev_heads": "79b8629798a2ef5a6609e0d9303b6f17b209d06632f22e468f4d8b5847db3a10",
+  "dev_local": "22d7cb5650214fb6619b89e6b9517c86c55e717f13736b673ec905f99b218c75",
+  "dev_orders": "fd4ffcd9c5072639b79bfc79edae294c581bd436a4c249e5c529e7a5b84ce6ce",
+  "dev_paths": "d50efe40789897414b061a708d922283ca2fdba25fe180539b877f1afc8700dc",
+  "dev_scores": "caf18db1a20db9d183946dd29a70c89f01200dd7254c5ca28367cad0572fb786",
+  "groups": "4ff3a1bb6e5ed9254b86762ba8d2a6304b6ee1fd21fe95919ae661052e5e9902",
+  "keys": "bc279d2a049e79747920b392f8c8ad1e0f815dc69d10bbe71148f5ba9ecb3740",
+  "labels": "29fa684531fa7be25ceb5f06b381633b02bd365f38cdac4099bc0f048049030e",
+  "learned": "e221adb18f59b6516dae42ef3357a8bc6e376d34c3e07eba1cce959499b45775",
+  "pure_root": "38c4d845af08fb8ffc6823e1f0193e813e09e5255b57c45b0e48f6a70ceef489",
+  "test_heads": "5a1b39841185dc73ac74418b7f9b8515f522905e8e5b3ea4502ac6830ec8fb38",
+  "test_local": "e70ae6cee0014471c3049bcbd0ff4f492c027ca314299e5a8690eac3b48da402",
+  "test_orders": "803f53646a4011afc65e30c97f8ac7174720dbb9db2b0f4efe7bbfc2e084d244",
+  "test_paths": "c0d745f4c52aabc1c8398267275cfa386ccab2a8e5160488ee2844ae6abcb86f",
+  "test_scores": "ed39fda5205749d45bbbfd5a7582ebd0ace71eff71e8f01b4b9e5a7b05ea8d78"
+ },
+ "arms": [
+  "growth",
+  "static",
+  "free",
+  "permuted",
+  "random_tree",
+  "global",
+  "local",
+  "pure_root"
+ ],
+ "cost": {
+  "4": {
+   "adaptations_per_order": 90,
+   "bank_down": 3389760,
+   "candidates_per_order": 90,
+   "central": 14407312,
+   "clients": 22,
+   "collect": 349248,
+   "decisions_per_order": 6,
+   "descend": 143808,
+   "distributed": 20832448,
+   "distributed_root": 4402384,
+   "global_only": 11242704,
+   "group_extra": 5932080,
+   "outputs": 4,
+   "per_head": 10272,
+   "per_stat": 423720,
+   "profile": 832,
+   "root_down": 225984,
+   "single_endpoint": 154080,
+   "train_upload": 11016720
+  },
+  "5": {
+   "adaptations_per_order": 90,
+   "bank_down": 4237200,
+   "candidates_per_order": 90,
+   "central": 15321520,
+   "clients": 22,
+   "collect": 436560,
+   "decisions_per_order": 6,
+   "descend": 179760,
+   "distributed": 21905872,
+   "distributed_root": 5296048,
+   "global_only": 11365968,
+   "group_extra": 5968032,
+   "outputs": 5,
+   "per_head": 12840,
+   "per_stat": 426288,
+   "profile": 832,
+   "root_down": 282480,
+   "single_endpoint": 192600,
+   "train_upload": 11083488
+  }
+ },
+ "diagnostics": {
+  "dev": {
+   "actions": {
+    "degree": [
+     34,
+     47,
+     50,
+     51,
+     48,
+     47
+    ],
+    "grow": [
+     34,
+     18,
+     8,
+     5,
+     2,
+     3
+    ],
+    "grow_estimated": [
+     0.08979421488423528,
+     0.011029860723149758,
+     0.006378955838912598,
+     0.0014753432236709468,
+     0.0012191106496375476,
+     0.0001532517447405679
+    ],
+    "grow_realized": [
+     0.03894927383872189,
+     0.004784900061676055,
+     0.005374022180264941,
+     0.005654267024059613,
+     0.002729130848935543
+    ],
+    "prune": [
+     0,
+     5,
+     5,
+     4,
+     5,
+     4
+    ],
+    "prune_estimated": [
+     0.0,
+     0.0036817681350790332,
+     0.002548781408011909,
+     0.0005877772154820396,
+     0.0015102632411085198,
+     0.0008596627227531323
+    ],
+    "prune_realized": [
+     0.0,
+     -0.003814234822653445,
+     -0.0019782907020061274,
+     -0.004592374750159292,
+     -0.0020692060706307136
+    ],
+    "reversal": [
+     5,
+     4,
+     4,
+     1,
+     1
+    ],
+    "stay": [
+     30,
+     41,
+     51,
+     55,
+     57,
+     57
+    ],
+    "stay_estimated": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stay_realized": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "turn": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "changed_static": 51,
+   "comparisons": 1283,
+   "decisions": 384,
+   "final_depth": [
+    31,
+    26,
+    0,
+    7
+   ],
+   "permutable": 0.20833333333333326,
+   "same_endpoint": 0.7544642857142857,
+   "support": {
+    "free": [
+     0.06777447541527036,
+     0.06795050296201127,
+     0.06472391752558979,
+     0.06186439619928406,
+     0.06657800263674857,
+     0.06209320031593203
+    ],
+    "global_root": [
+     0.06777447541527036,
+     0.06862295787859839,
+     0.06625594757512467,
+     0.06312256109498661,
+     0.06797677327699944,
+     0.06308112348453217
+    ],
+    "growth": [
+     0.06777447541527036,
+     0.06801437547486838,
+     0.06533431275274165,
+     0.06219131221612424,
+     0.06711877699825296,
+     0.0622688138825883
+    ],
+    "random_tree": [
+     0.06777447541527036,
+     0.06840879239450315,
+     0.0657846327823274,
+     0.06262463654124288,
+     0.06741422326846312,
+     0.06255352527878183
+    ],
+    "static": [
+     0.06777447541527036,
+     0.06795050296201127,
+     0.06497699419111663,
+     0.06181557434664778,
+     0.0666840268244565,
+     0.061864814231855025
+    ]
+   },
+   "trials": 64
+  },
+  "test": {
+   "actions": {
+    "degree": [
+     68,
+     93,
+     108,
+     111,
+     115,
+     117
+    ],
+    "grow": [
+     68,
+     41,
+     27,
+     17,
+     11,
+     5
+    ],
+    "grow_estimated": [
+     0.11662749202944876,
+     0.03709063559383548,
+     0.02012885764528289,
+     0.008859462439844187,
+     0.004034065602518178,
+     0.001007451780992652
+    ],
+    "grow_realized": [
+     0.04042028597157266,
+     0.03880182030554373,
+     0.030393776863862403,
+     0.013589874929774867,
+     0.004910062039121199
+    ],
+    "prune": [
+     0,
+     16,
+     12,
+     14,
+     7,
+     3
+    ],
+    "prune_estimated": [
+     0.0,
+     0.015172017380860991,
+     0.004216735841690904,
+     0.0054695679351169785,
+     0.002038361408815928,
+     0.0024252833627562975
+    ],
+    "prune_realized": [
+     0.0,
+     -0.005563123413805132,
+     0.0007841012770717116,
+     -0.0006042484068302309,
+     -0.002270375030751788
+    ],
+    "reversal": [
+     16,
+     13,
+     6,
+     5,
+     4
+    ],
+    "stay": [
+     44,
+     55,
+     73,
+     81,
+     94,
+     104
+    ],
+    "stay_estimated": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stay_realized": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "turn": [
+     0,
+     2,
+     0,
+     0,
+     0
+    ]
+   },
+   "changed_static": 70,
+   "comparisons": 2290,
+   "decisions": 672,
+   "final_depth": [
+    31,
+    61,
+    4,
+    16
+   ],
+   "permutable": 0.3176020408163266,
+   "same_endpoint": 0.826530612244898,
+   "support": {
+    "free": [
+     0.07102118427316248,
+     0.0718663473998481,
+     0.06655518534863805,
+     0.06762009176728055,
+     0.06768321926017297,
+     0.06652449959885051
+    ],
+    "global_root": [
+     0.07102118427316248,
+     0.07270418161621493,
+     0.06799006138739923,
+     0.06887061997633705,
+     0.0689992142093989,
+     0.06743506692320686
+    ],
+    "growth": [
+     0.07102118427316248,
+     0.07234328620575448,
+     0.06694004757761851,
+     0.06817190516817263,
+     0.06788173869880977,
+     0.06659285004147861
+    ],
+    "random_tree": [
+     0.07102118427316248,
+     0.07256078020946166,
+     0.06760719675604729,
+     0.0684043211959083,
+     0.06852462447363021,
+     0.06703314481622849
+    ],
+    "static": [
+     0.07102118427316248,
+     0.0718663473998481,
+     0.06700671069569565,
+     0.06818837001813682,
+     0.06796878177666466,
+     0.06663927548961675
+    ]
+   },
+   "trials": 112
+  }
+ },
+ "prepared": {
+  "archive": {
+   "dev_sizes": "92aba387cbfb95138dadc54b4693d684014812e8e91cfc8ab1177fa33294fb12",
+   "dev_x": "6567ea003f8203554ce6709933c19eb218e34f4720f79189c61f362a6a972365",
+   "dev_y": "9f22f33ee5e5c3855517158b113201ec5db6d43b6000c5bb285dedef661d99fa",
+   "keys": "bc279d2a049e79747920b392f8c8ad1e0f815dc69d10bbe71148f5ba9ecb3740",
+   "labels": "29fa684531fa7be25ceb5f06b381633b02bd365f38cdac4099bc0f048049030e",
+   "test_sizes": "712be61c6209adc0d50bd84db123e737cb15b675333b37b9b6d9d1b571bb0809",
+   "test_x": "1a61cd3a8a430e4a808410f957a035ce350fc87797a732018e12e904343fd333",
+   "test_y": "b38946d5c0bc31ce656cee5f7b5ebed7b84688d64e6d64a07cf88585d97aebfc",
+   "train_sizes": "137b0fa0929395820ad1e457a239bce1acbd99afb8e434d9205d13c0bfbaab80",
+   "train_x": "e1d2efcbe5a0aa117431e832b4ec3c8f2d6e71fb8c5ca098fa8e2bb7bc6cd5cb",
+   "train_y": "e3e98a66b63c63dbdd07a50eee55068ae85a3fb5bdcd2b50bdc1af93ef5e887a"
+  },
+  "panels": {
+   "common_services": 4,
+   "dev": {
+    "clients": 8,
+    "counts": [
+     103,
+     13,
+     117,
+     121,
+     168,
+     177,
+     155,
+     95
+    ],
+    "evaluation": "2f4812674f7c4e4e9296008e88d6e9c9316ac6ea42f15fd5ecd438b7b69aac42",
+    "files": "703f988a983c7023d3a18ea7197429f375d2f471402920c0ef3409f4e1be2089",
+    "held": 949,
+    "novel_domain": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "omitted": 1341,
+    "raw": 2482,
+    "support": "af0b653be094d1212dc81f5f70c06148563efdeea2f6edcb44259a0b880f9912"
+   },
+   "test": {
+    "clients": 14,
+    "counts": [
+     171,
+     271,
+     231,
+     203,
+     349,
+     237,
+     87,
+     265,
+     90,
+     170,
+     146,
+     186,
+     180,
+     105
+    ],
+    "evaluation": "e59938c32fda62c14f8bf020a2e260ac006ad758a4d3742445dbdc47e46342ad",
+    "files": "e070c238628bbcb5733d38006ffdbd9b32a028d7e04d3d128618a046f1aab3fd",
+    "held": 2691,
+    "novel_domain": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "omitted": 1174,
+    "raw": 4201,
+    "support": "6918d2995635e991026797ef3d9a9b2cdaa9529c650499e651998c0f610fc709"
+   }
+  },
+  "source": {
+   "../../../transfer_domain/dialogue/events.py": "384c5ed5c8d18fd69074272955e1966afed199a1c5e5a50433279591b0589d25",
+   "../../../transfer_domain/freeze.py": "9a9906fb410200d6b08976459f0a54b3aa9f495128a062ef263b7fa5b2d3b41d",
+   "../hierarchy/panels.py": "449da6dd8e4ca929a7dd1f697784105daaacfddd9947c42952ef61c8f2c9d96a",
+   "../hierarchy/training.json": "272d9b160830dad53e747471755a37296587b28708b4a2f5aa70de4f0da1945b",
+   "../samples.py": "4ddc77912ebb2e956a8e7f852b97d8c6ec6531c7431b53d52efa8c2732ffa37a",
+   "../support/panels.py": "006cb175b42a7540db071575d906c2ae78346caaf8b6e4ee49178e51fc3a8762",
+   "PLAN.md": "4afedfa3231c57795ee5b3902e8b7d0a8b0d32d8a7cc931d4a10f3302d1b6fd2",
+   "panels.py": "ad3b4b7e714d02042873ea7a3ed0d243325c60dc7a5a664a8e5f6d9bdbf0b9be",
+   "prepare.py": "6bad881c8093cb9d15c29cf1ea2a35db4ec309508fd9b4abce44468245aaaaea"
+  },
+  "train": {
+   "allowed": 26,
+   "assignment": "2f60b0a65585182c7e6442c19757be898756aed361f507c1710d3778f454607b",
+   "discover": 832,
+   "files": "fb9e7ff7178e56fc6cf32d993bda5fcd4bff23341ab318eb5d683cd77a1878fa",
+   "fit": 2496,
+   "history": "2f3698641fc212942d0a3f9903620ed6a9240355d1160c35c2c973d0aa8cee8d",
+   "raw": 16142,
+   "role_sizes": [
+    26,
+    26,
+    26
+   ],
+   "steps": [
+    6086,
+    18182
+   ]
+  }
+ },
+ "program": {
+  "../../../transfer_domain/dialogue/events.py": "384c5ed5c8d18fd69074272955e1966afed199a1c5e5a50433279591b0589d25",
+  "../../../transfer_domain/freeze.py": "9a9906fb410200d6b08976459f0a54b3aa9f495128a062ef263b7fa5b2d3b41d",
+  "../hierarchy/panels.py": "449da6dd8e4ca929a7dd1f697784105daaacfddd9947c42952ef61c8f2c9d96a",
+  "../hierarchy/training.json": "272d9b160830dad53e747471755a37296587b28708b4a2f5aa70de4f0da1945b",
+  "../samples.py": "4ddc77912ebb2e956a8e7f852b97d8c6ec6531c7431b53d52efa8c2732ffa37a",
+  "../support/fit.py": "ea79ae96bcfa8e40aa176fd4e0db87263dfc1735d875c78731ec590c106910cb",
+  "../support/panels.py": "006cb175b42a7540db071575d906c2ae78346caaf8b6e4ee49178e51fc3a8762",
+  "PLAN.md": "4afedfa3231c57795ee5b3902e8b7d0a8b0d32d8a7cc931d4a10f3302d1b6fd2",
+  "fit.py": "4b3d1c2805acb305bf15cf8f7615c8e8b1cefa06b5b0316d6458869465a90160",
+  "model.py": "1b8203320a14cf9f888aac13c63367f7b8e73932ed83638e72c1e00e3632741e",
+  "panels.py": "ad3b4b7e714d02042873ea7a3ed0d243325c60dc7a5a664a8e5f6d9bdbf0b9be",
+  "prepare.py": "6bad881c8093cb9d15c29cf1ea2a35db4ec309508fd9b4abce44468245aaaaea",
+  "scoring.py": "51e6e14305f80cdeaa9ff8a83fab2ad71250b0b2e551d7ec0084cecbf6102bf8"
+ },
+ "random_trees": 8,
+ "regroup_error": 6.995064250059357e-13
+}
