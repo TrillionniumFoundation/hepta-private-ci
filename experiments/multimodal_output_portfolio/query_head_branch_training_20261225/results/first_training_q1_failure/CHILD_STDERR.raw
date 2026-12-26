@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/run_head_only.py", line 70, in main
+    result = run(store, args.qualification_root, admitted_qualification, ledgers)
+  File "/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/hq_study.py", line 31, in run
+    menu = select(baseline, query, static, hard_reference, store.child("menu"))
+  File "/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/hq_training.py", line 87, in select
+    sink.event("selection_sealed", selected=selected, candidate_count=5,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               scope="two reused development contexts; no generalization claim")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1/source/qualified_optional/qualified_observation/observation_store.py", line 152, in event
+    self.store.event(phase, scope=self.name, **fields)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: observation_store.Store.event() got multiple values for keyword argument 'scope'
