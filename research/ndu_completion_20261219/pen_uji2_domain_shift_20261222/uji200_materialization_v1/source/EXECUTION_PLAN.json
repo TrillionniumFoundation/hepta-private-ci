@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.uji200.materialization-plan.v1",
+  "status": "source_only_not_dispatch_ready",
+  "exact_paths": {
+    "existing_root": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1",
+    "new_source": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1",
+    "new_authority": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/AUTH_fixed48_v1.json",
+    "unique_receipt": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/MATERIALIZATION_UJI200_v1.json",
+    "must_remain_absent": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_run_v1"
+  },
+  "Root_binding": {
+    "fields": [
+      "materialization_approved",
+      "source_publication",
+      "approval_publication",
+      "authority.content",
+      "authority.pin"
+    ],
+    "unchanged": "The 18 embedded rows and exact original authority_template string stay byte-identical.",
+    "sequence": "Root reviews real data H0 and corrected parity H0, publishes the original source and approval, then serializes the approved CONFIG once. Its full UTF8 bytes, length and SHA256 are published and passed unchanged in one H request.",
+    "no_actual_substitution_from_expectations": true
+  },
+  "stages": [
+    "Before any filesystem write: validate whole config length/SHA, reject duplicate JSON keys/nonfinite constants, join all18 source bytes and original17-entry freeze, preserve immutable authority fields, and require both typed Root-bound prior H0/RESULT/MANIFEST records.",
+    "Open each fixed ancestor with O_DIRECTORY|O_NOFOLLOW. Require the ordinary owned existing root and equal path/opened identity. Inventory its ordinary top-level names/metadata; source,AUTH,receipt,output must all be absent.",
+    "Set process-local umask077. Create only fixed48_source_v1 mode0700, 18 source files and AUTH mode0600 via O_EXCL|O_NOFOLLOW. Each file is fsynced, closed and read fully. Record every attempted/partial write.",
+    "Second complete pass reads all19 files with exact first-pass metadata and EOF/SHA. Verify exactly18 source names, unchanged old top-level entries and onlysource+AUTH additions; fsync source/root/parent and close source.",
+    "Create one receipt≤65536B, read it fully, fsyncroot, verify old entries and exactly3 additions again, close allFDs, then emit one final summary. Receipt/close/summary errors cannot become success."
+  ],
+  "authority_binding": {
+    "original_template_blob": "68f11ffff5be905c1fb17cd48d966260c1559f0f",
+    "mutable_template_fields": [
+      "approved",
+      "source_publication",
+      "data_results_review_complete",
+      "parity_results_review_complete",
+      "prerequisites"
+    ],
+    "prerequisites": [
+      "data",
+      "parity"
+    ],
+    "each_fields": [
+      "publication",
+      "H",
+      "RESULT",
+      "MANIFEST"
+    ],
+    "H_fields": [
+      "job_id",
+      "request_digest",
+      "exit_code",
+      "complete",
+      "durable",
+      "terminal_confirmed",
+      "stdout_eof",
+      "stderr_eof",
+      "timed_out",
+      "cancelled"
+    ],
+    "H_gate": "Nonzero lowercase publicationSHA40 and requestSHA256; integer exit0; complete/durable/terminal_confirmed/stdout_eof/stderr_eof true; timed_out/cancelled false.",
+    "result_caps": {
+      "data": 2097152,
+      "parity": 6291456
+    },
+    "manifest_cap": 65536,
+    "provenance_limit": "Typed bindings and exact approved bytes are checked here. No remote H lookup occurs; Root reviews actual originals, and the original UJI200 runner separately reads/admit-checks them before science."
+  },
+  "budget": {
+    "H_seconds": 60,
+    "work_deadline_seconds": 30,
+    "final_deadline_seconds": 50,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "configuration_bytes_max": 524288,
+    "authority_bytes_max": 65536,
+    "receipt_bytes_max": 65536,
+    "stdout_summary_bytes_max": 65536,
+    "requested_read_bytes_hard": 2097152,
+    "read_calls_hard": 4096,
+    "write_bytes_hard": 524288,
+    "write_calls_hard": 4096,
+    "tracked_live_FDs_hard": 16,
+    "os_open_calls_hard": 128,
+    "metadata_calls_hard": 1024,
+    "directory_entries_hard": 512,
+    "fsync_calls_hard": 128,
+    "old_top_level_members_max": 61,
+    "new_source_directory_members": 18,
+    "new_top_level_members": 3,
+    "full_readback": {
+      "files": 19,
+      "passes": 2,
+      "file_readbacks": 38,
+      "receipt_readbacks": 1,
+      "EOF_probes": 39,
+      "config_stdin_reads": 1
+    },
+    "normal_request_bound_without_short_reads": {
+      "formula": "C + 1 + 2 * (S + A) + 38 + R + 1",
+      "C": 524288,
+      "S": 249435,
+      "A": 65536,
+      "R": 65536,
+      "bytes": 1219806,
+      "returned_bytes_upper": 1219766
+    },
+    "payload_write_upper": {
+      "formula": "S + A + R",
+      "bytes": 380507,
+      "includes_receipt": true
+    },
+    "normal_full_return_counts": {
+      "os_open_calls": 65,
+      "tracked_peak_FDs": 7,
+      "fsync_calls": 24,
+      "read_calls": 79,
+      "write_calls": 20,
+      "metadata_calls_at_61_old_members": 348,
+      "directory_entries_at_61_old_members": 206
+    },
+    "counter_scope": "Counters cover explicit source calls. os.scandir may hold one internal iterator descriptor and stdio/interpreter have their own descriptors; no all-process FD or physical-disk claim.",
+    "limits": "Short reads add requested bytes and calls and can reject before completion. The Python deadlines are cooperative checks, not syscall-duration proofs; the original H provides the outer 60 s bound. Directory metadata/allocation and interpreter import/read overhead are not included in logical payload bytes."
+  },
+  "acceptance": {
+    "required": "Original H0 terminal/durable/complete and dual EOF, final summary.complete=true, exact full receipt readback, 19 first+final entries, unchanged config/publication pins, empty first_error/cleanup_errors/receipt_error, final_inventory_complete=true.",
+    "receipt_alone_insufficient": true,
+    "scientific_execution": "Separate original UJI200 H only after materialization acceptance; this materializer does not import/execute payloads, launch Owner/native/model, createoutput/workspace/target or change originalsciencecaps."
+  },
+  "failure": {
+    "first_error_preserved": true,
+    "no_retry_or_rollback": true,
+    "prefix": "Keep all completed and partial new writes. No unlink/rmtree/rename or cleanup replay.",
+    "before_root_open": "Only rejection stdout may exist; do not invent a receipt.",
+    "late_error": "An earlier complete receipt can remain after a late close/inventory/summary failure; final summary and H must also pass.",
+    "output_failure": "Missing/failed final stdout is not accepted even if earlier files exist."
+  },
+  "scope": {
+    "old_root": "Top-level names and nine metadata fields only, before and twice after. No recursive hash audit of old scientific evidence.",
+    "new_files": "Whole bytes/SHA/EOF, ordinary single-link owned0600, heldFD/path identity and identical first/second metadata.",
+    "concurrency": "FD-relative observations do not guarantee exclusive access or global writer absence; transient external writes are not comprehensively excluded.",
+    "dependencies": "Only stdlib imports in materializer. Interpreter/stdlib implicit I/O is outside payload counters and bounded by outer H."
+  },
+  "unchanged_scientific_contract": {
+    "source_files": 18,
+    "source_bytes": 249435,
+    "source_freeze": {
+      "bytes": 2049,
+      "sha256": "7659a94995a21d2ae02af4e5a383fda542af02db38c0b831ede4e448d273024f"
+    },
+    "H_seconds": 600,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "Owner_native_science_unchanged": true
+  },
+  "actual": {
+    "approved_config": null,
+    "approved_authority": null,
+    "source_publication": null,
+    "approval_publication": null,
+    "materialization_H": null,
+    "receipt": null,
+    "summary": null,
+    "scientific_execution": null
+  },
+  "validation_scope": "Full static source read, exact12hunk+83/-65 bidirectional parent reconstruction, embedded byte/freeze/schema joins and arithmetic only; no candidate/Python/AST/compile/H/host/model/ref execution."
+}
