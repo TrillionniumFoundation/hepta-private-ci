@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.encoder-recursive-state-contract.v1",
+  "status": "source_and_mathematics_only",
+  "purpose": "A finite-horizon encoder/belief/critic interface around existing authoritative sessions; no new runner or execution authorization.",
+  "theorem": {
+    "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+    "bytes": 40610,
+    "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f",
+    "lines": 409
+  },
+  "scope": {
+    "decision_rank": "finite 0..N; early terminal nodes may be padded mathematically without executing additional actions",
+    "physical_deadline": "separate from decision rank",
+    "value_target": "one fixed external terminal/driver/boundary/unit/law contract",
+    "generator": "fixed weights, numerical operator profile and full filtered segment semantics",
+    "optimality": "relative to the declared executable, pasting-closed action/allocation catalogue",
+    "actual_runtime_results": "none in this delivery",
+    "mutable_refs_written": false,
+    "new_H_or_host_or_models_or_candidate_runs": false
+  },
+  "exact_value_encoding": {
+    "operation_counters": "source-native checked integers; JSON decimal strings when not exactly representable as safe integers",
+    "neural_state": "original F32/F64 word identity retained in authoritative state",
+    "risk_capital": "exact rational promises or an explicitly chosen conservative endpoint; no silent nearest rounding",
+    "clock": "retain original observed monotonic ticks, deadline and measurement profile; identity does not assert zero physical measurement error",
+    "mathematical_bounds": "nonnegative exact rationals or outward intervals with a declared validity domain"
+  },
+  "protected_state": [
+    {
+      "field": "epoch",
+      "meaning": "task, generator, decoder, numerical profile, representation and catalogue identities",
+      "compress": false
+    },
+    {
+      "field": "input_identity",
+      "meaning": "opaque provenance binding; no undeclared unmetered lookup side channel",
+      "compress": false
+    },
+    {
+      "field": "children[].completed_points",
+      "source": "S4.children/S5.completed_points",
+      "compress": false
+    },
+    {
+      "field": "children[].mode/stage/active_cell",
+      "source": "S5",
+      "compress": false
+    },
+    {
+      "field": "portfolio.mode/last_error",
+      "source": "S4",
+      "compress": false
+    },
+    {
+      "field": "paid_mask/output existence/output identity",
+      "source": "S4.paid_mask/output_words/output_spikes",
+      "compress": false
+    },
+    {
+      "field": "attempted_logits",
+      "source": "S5; never promoted to successful output by the encoder",
+      "compress": false
+    },
+    {
+      "field": "limit/used/remaining/held",
+      "source": "S4 all 15 operation coordinates",
+      "compress": false
+    },
+    {
+      "field": "control/admitted_actions",
+      "source": "S4; retain any component affecting permission or future law",
