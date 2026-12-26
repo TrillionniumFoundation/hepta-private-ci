@@ -176,6 +176,7 @@ pub(super) fn tiny_current_case() -> TestResult<Case> {
             row.actions[1].evaluation_probability = ProbabilityQ32::from_raw((1 << 32) - 1)?;
         }
     }
+    case.freeze_authored_holdout_cohort()?;
     Ok(case)
 }
 
@@ -238,12 +239,6 @@ pub(super) fn quantized_support_case() -> TestResult<Case> {
         plan.ope.maximum_weight = FixedQ32::from_raw(5_i64 << 32);
         plan.plan_digest = plan.canonical_digest()?;
     }
-    case.frozen = freeze_product_evaluation_plan_v1(
-        case.fixture.cross_fold.clone(),
-        case.fixture.roles.clone(),
-        case.fixture.sources.clone(),
-        &case.fixture.candidate_plan,
-        &case.fixture.baseline_plan,
-    )?;
+    case.freeze_authored_holdout_cohort()?;
     Ok(case)
 }

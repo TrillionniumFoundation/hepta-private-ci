@@ -176,6 +176,7 @@ pub(super) fn tiny_current_case() -> TestResult<Case> {
             row.actions[1].evaluation_probability = ProbabilityQ32::from_raw((1 << 32) - 1)?;
         }
     }
+    case.freeze_authored_holdout_cohort()?;
     Ok(case)
 }
 

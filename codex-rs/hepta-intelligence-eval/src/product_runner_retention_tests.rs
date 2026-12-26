@@ -188,6 +188,43 @@ impl Case {
         })
     }
 
+    // Author the fresh cohort before any runner or retained file is created.
+    // Historical readers use the plan from the original captured result.
+    fn freeze_authored_holdout_cohort(&mut self) -> TestResult {
+        let inputs = self
+            .fixture
+            .provider
+            .inputs
+            .as_ref()
+            .ok_or_else(|| std::io::Error::other("fresh authored holdout inputs"))?;
+        let final_window = &self.fixture.cross_fold.final_holdout_window_id;
+        let final_fold = self
+            .fixture
+            .cross_fold
+            .folds
+            .iter_mut()
+            .find(|fold| fold.holdout_windows.contains(final_window))
+            .ok_or_else(|| std::io::Error::other("fresh final holdout fold"))?;
+        final_fold.holdout_principals = inputs
+            .targets
+            .iter()
+            .map(|row| row.principal_lineage.clone())
+            .collect();
+        final_fold.holdout_episodes = inputs
+            .targets
+            .iter()
+            .map(|row| row.episode_lineage.clone())
+            .collect();
+        self.frozen = freeze_product_evaluation_plan_v1(
+            self.fixture.cross_fold.clone(),
+            self.fixture.roles.clone(),
+            self.fixture.sources.clone(),
+            &self.fixture.candidate_plan,
+            &self.fixture.baseline_plan,
+        )?;
+        Ok(())
+    }
+
     fn runner(&self, namespace: &str) -> TestResult<Runner> {
         let store = LockedFileFinalHoldoutCasStoreV1::create(
             self.files.create(&format!("{namespace}-holdout"))?,
