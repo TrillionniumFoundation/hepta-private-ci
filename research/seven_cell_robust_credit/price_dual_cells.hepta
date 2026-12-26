@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v8 price_dual
+exports(dual_key)
+fn dual_key(a:u64,b:u64,m:u64,n:u64,old:u64,early:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,m:u64,n:u64,old:u64,early:u64)
+  maxa:u64 = const() {"value":28000000}
+  maxb:u64 = const() {"value":2000000}
+  maxm:u64 = const() {"value":56000000}
+  maxn:u64 = const() {"value":4000000}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  last:u64 = const() {"value":27}
+  oka:bool = compare.le(a,maxa)
+  okb:bool = compare.le(b,maxb)
+  okm:bool = compare.le(m,maxm)
+  okn:bool = compare.le(n,maxn)
+  oko:bool = compare.le(old,one)
+  oke:bool = compare.le(early,last)
+  mp:bool = compare.gt(m,zero)
+  np:bool = compare.gt(n,zero)
+  ratio:bool = bool.or(mp,np)
+  left:bool = bool.and(oka,okb)
+  middle:bool = bool.and(okm,okn)
+  right:bool = bool.and(oko,oke)
+  coeff:bool = bool.and(left,middle)
+  addr:bool = bool.and(right,ratio)
+  valid:bool = bool.and(coeff,addr)
+  branch valid compute(a,b,m,n,old,early) invalid()
+block compute(intercept:u64,slope:u64,num:u64,den:u64,keep:u64,order:u64)
+  x:u64 = int.mul.checked(intercept,den)
+  y:u64 = int.mul.checked(slope,num)
+  score:u64 = int.add.checked(x,y)
+  double:u64 = int.add.checked(score,score)
+  loyal:u64 = int.add.checked(double,keep)
+  radix:u64 = const() {"value":32}
+  high:u64 = int.mul.checked(loyal,radix)
+  value:u64 = int.add.checked(high,order)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
