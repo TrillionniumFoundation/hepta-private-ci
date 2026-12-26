@@ -9,3 +9,218 @@
   ],
   "finalization_fix": {
     "old_unexecuted_index": "5467bb9deb0693e30b8130f3831a0485f861d796",
+    "hunks": 4,
+    "additions": 5,
+    "deletions": 5,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "reason": "archive not started: preserve checkpoint first error rather than KeyError during finalization"
+  },
+  "independent_review": {
+    "blob": "7cc44c928ae6f20d5f97ed359d3de61c78d6a371",
+    "bytes": 4350,
+    "sha256": "aa2bdf4e68f440684f631e68f68d7c2f325b705ba59c1789321b880d70cfb5cc",
+    "full_read": true
+  },
+  "current_inputs": {
+    "raw": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-raw-recovered-282018167c22-v1/usps.bz2",
+      "sha256": "3771e9dd6ba685185f89867b6e249233dd74652389f263963b3b741e994b034f",
+      "size": 6579383,
+      "version": "66306:42404022:6579383:1798173396565804446:1798173418313905851"
+    },
+    "known_index": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/exposure_index_v1/index_run_v1/KNOWN_EXPOSURE_INDEX.json",
+      "sha256": "3b00f123c0e615c806d25c9c8f9cdbe0be699e10d2583b12b2c3d95b44414271",
+      "size": 1159045,
+      "version": "66306:42010575:1159045:1798174360059218432:1798174360059218432"
+    },
+    "known_result": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/exposure_index_v1/index_run_v1/RESULT.json",
+      "sha256": "88b605a6c9fe8868ad095ef9e36cccb5b564ce49d712687ed58a52c278985ae8",
+      "size": 29267,
+      "version": "66306:42010577:29267:1798174360088218270:1798174360088218270"
+    },
+    "known_manifest": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/exposure_index_v1/index_run_v1/OUTPUT_MANIFEST.json",
+      "sha256": "26ca6eae5394f433544029b59f42a31a306883ba497a07172df53e4c7fc03e49",
+      "size": 410,
+      "version": "66306:42010578:410:1798174360090218259:1798174360090218259"
+    },
+    "old_cohort": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/COHORT.npz",
+      "sha256": "5de3313b036ba3d89f13c2f5a8ed647321ba4be3021a04dffdda1457de63201a",
+      "size": 795526,
+      "version": "66306:30331904:795526:1798174628780143595:1798174628780143595"
+    },
+    "old_cohort_receipt": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/COHORT_RECEIPT.json",
+      "sha256": "3d187a0eb2d4ad748a75e4d9aef4ed81065eee44c568cf38fd9f54ff5c918fc4",
+      "size": 665,
+      "version": "66306:30331905:665:1798174628795143555:1798174628795143555"
+    },
+    "old_cohort_result": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/RESULT.json",
+      "sha256": "112319bc58df401664297542add37114e301932a539c33414b0dab7bd9762c52",
+      "size": 600742,
+      "version": "66306:30331906:600742:1798174628808143520:1798174628808143520"
+    },
+    "old_cohort_manifest": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-train-external-candidate-source-282018167c22-v1/cohort_prepare_v1/cohort_run_v1/OUTPUT_MANIFEST.json",
+      "sha256": "a0dbe2908e74a5b7f86e5b35948b1c3aa7567a1561e8e3b76a6f459629e91e98",
+      "size": 389,
+      "version": "66306:30331907:389:1798174628819143491:1798174628819143491"
+    }
+  },
+  "native": {
+    "files": 17,
+    "bytes": 181650
+  },
+  "budget": {
+    "H_seconds": 300,
+    "work_seconds": 240,
+    "final_seconds": 280,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "ordinary_input": {
+      "opens": 192,
+      "requested_bytes": 33554432
+    },
+    "output_readback": {
+      "opens": 16,
+      "requested_bytes": 8388624
+    },
+    "output": {
+      "attempts": 16,
+      "total_bytes": 8388608,
+      "late_failure_reserved_bytes": 1048576,
+      "result_bytes": 6291456,
+      "cases_bytes": 65536,
+      "cohort_bytes": 795526,
+      "cohort_receipt_bytes": 65536,
+      "manifest_bytes": 65536
+    },
+    "numeric_epoch": {
+      "bytes": 2147483648,
+      "calls": 16384,
+      "opens": 4100,
+      "reader_count": 8,
+      "files_per_reader": 512,
+      "loaded_files": 2048,
+      "modules": 4096
+    },
+    "original_bzip": {
+      "raw_cap": 8388608,
+      "plain_returned_sentinel_cap": 33554433,
+      "positive_rows_exact": 7291
+    },
+    "NPZ": {
+      "archives": 2,
+      "members": 8,
+      "old_inherited_uncompressed_cap": 16777216
+    },
+    "model_calls": 0,
+    "training_updates": 0,
+    "reverse_calls": 0,
+    "random_draws": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0
+  },
+  "actual_H": null,
+  "actual_cases": null,
+  "model_calls": 0,
+  "limits": [
+    "Only fixed raw rows [512,1024), no replacement and no score/label selection",
+    "All 7291 rows were decoded previously; private exposure history and semantic holdout are not established",
+    "Runtime preflight and data preparation remain actual execution requirements"
+  ],
+  "branch_publication_before_H": true
+}
