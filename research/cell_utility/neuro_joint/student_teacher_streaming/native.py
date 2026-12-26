@@ -80,7 +80,7 @@ def run(packet,raw):
         controls=model.controls
         expected={tag:np.column_stack((a,a>0,a==2)).astype(np.uint8) for tag,a in target.items()}
         for tag,x in target.items():
-            check(sha256(x.tobytes()).hexdigest()==reference["policies"][str(tag)]["future"]["digest"])
+            check(sha256(x.tobytes()).hexdigest()==reference["policies"][str(tag)]["digest"])
     configs=[(width,mode,tag) for width in (1,count) for mode in MODES for tag in r.TAGS]
     clocks={key:[] for key in configs}
     with compiled() as (fn,meta):

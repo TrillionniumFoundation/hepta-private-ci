@@ -27,3 +27,10 @@ class Native(TestCase):
     def test_threshold(self):
         row=n.describe([48*64000-1,48*64000,48*64000+1],1)
         self.assertEqual((row["over"],row["median_ns_per_endpoint_period"]),(1,64000))
+
+    def test_request_digest_schema(self):
+        result=n.json.loads((n.HERE/"results.json").read_bytes())
+        expected=n.r.live.old.read("../student_teacher_rollin/results")
+        for tag in n.r.TAGS:
+            digest=result["policies"][str(tag)]["digest"]
+            self.assertEqual(digest,expected["policies"][str(tag)]["future"]["digest"])
