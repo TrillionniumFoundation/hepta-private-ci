@@ -221,3 +221,21 @@ def _bounded_decimal_read(text, signed):
         if len(s) <= _EXACT_RECORD_CHUNK:
             return int(s)
         middle = len(s) // 2
+        return parse(s[:middle]) * 10 ** (len(s) - middle) + parse(s[middle:])
+
+    value = parse(digits)
+    if value.bit_length() > EXACT_RECORD_MAX_BITS:
+        raise ValueError("exact_record_integer_limit")
+    return -value if negative else value
+
+
+def read_bounded_exact_record(text):
+    """Read bounded canonical decimal n/d without a global int-limit change."""
+    if type(text) is not str or len(text) > EXACT_RECORD_MAX_BYTES or text.count("/") != 1:
+        raise ValueError("exact_record_size_or_shape")
+    numerator, denominator = text.split("/", 1)
+    n = _bounded_decimal_read(numerator, True)
+    d = _bounded_decimal_read(denominator, False)
+    if d <= 0:
+        raise ValueError("exact_record_denominator")
+    return Fraction(n, d)
