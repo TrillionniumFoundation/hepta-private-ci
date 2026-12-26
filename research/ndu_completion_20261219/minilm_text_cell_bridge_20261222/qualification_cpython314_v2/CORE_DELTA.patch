@@ -1,0 +1,35 @@
+--- a/source/minilm_start.py
++++ b/source/minilm_start.py
+@@ -8,7 +8,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v2")
+ SOURCE = ROOT/"source_v1"
+ OBS = {"opens": 0, "requested_bytes": 0, "returned_bytes": 0, "files": {}}
+ 
+--- a/source/byte_inputs.py
++++ b/source/byte_inputs.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v2")
+ SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+--- a/source/minilm_epoch.py
++++ b/source/minilm_epoch.py
+@@ -29,8 +29,8 @@
+              and sys.exec_prefix == p["exec_prefix"] and sys.version == p["version"]
+              and sys.byteorder == "little", "current_interpreter_identity")
+         need(set(b["versions"]) == {"numpy", "onnxruntime", "tokenizers"}
+-             and b["versions"] == {"numpy": "2.3.5", "onnxruntime": "1.23.2",
+-                                    "tokenizers": "0.22.1"}, "declared_v6_package_versions")
++             and b["versions"] == {"numpy": "2.3.5", "onnxruntime": "1.24.1",
++                                    "tokenizers": "0.22.1"}, "declared_cpython314_candidate_package_versions")
+         need(type(b["files"]) is dict and 1 <= len(b["files"]) <= 2048
+              and len(b["critical"]) <= 32 and len(b["aliases"]) <= 32,
+              "bounded_complete_runtime_catalog")

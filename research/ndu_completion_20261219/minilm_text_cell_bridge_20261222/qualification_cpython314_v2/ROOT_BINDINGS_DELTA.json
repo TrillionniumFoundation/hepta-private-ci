@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.minilm.exact-root-field-delta.v1",
+  "parent_index": "e8e74c944f81b9b6d6a6f401f26b3d7a641fd7e0",
+  "format": "Exact UTF-8 byte offsets with full parent/child pins; reverse swaps insert/remove. Full one-line unified patches are also provided.",
+  "targets": [
+    {
+      "relative": "source/TREE.json",
+      "parent": {
+        "relative": "source/TREE.json",
+        "blob_sha": "cc2456f414c10bbf481027875846bdf4cb24a9a2",
+        "bytes": 1559859,
+        "sha256": "c865f96ccfa49d1a73201fd7404387c9fac8223abf3e54071f6be2847ac4a157"
+      },
+      "child": {
+        "relative": "source/TREE.json",
+        "blob_sha": "2e39e5469d09e7218cfadc1c9e436eae612a7785",
+        "bytes": 1559859,
+        "sha256": "e4c981180f109815f6cb91e386876d717535c1937f3671528d08574ec78b4027",
+        "lines": 1,
+        "full_readback": true
+      },
+      "edits": [
+        {
+          "offset_bytes": 110,
+          "remove_bytes": 52,
+          "remove_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v1/checkout_v1",
+          "insert_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1"
+        }
+      ],
+      "all_other_bytes_preserved": true,
+      "all_member_fields_preserved": true,
+      "whole_forward_and_reverse_equal": true,
+      "full_unified_patch": {
+        "relative": "TREE_ROOT_DELTA.patch",
+        "blob_sha": "8c99b551a529bcab8df448477ff2bfb37051c0f4",
+        "bytes": 3119782,
+        "sha256": "8b9fbcd19a7f05ed8c69c430aae1c698be3f69805f6df61d7abacaa7627b4159",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "full_readback": true
+      }
+    },
+    {
+      "relative": "source/CACHE_PLAN.json",
+      "parent": {
+        "relative": "source/CACHE_PLAN.json",
+        "blob_sha": "4fe56e6b2dbed50e056c335572d76f9887cdea5e",
+        "bytes": 377236,
+        "sha256": "a62f2b36e2514fca8d4d5e7bf1d68281d26ad97bda63836d2b80c8cae1084484"
+      },
+      "child": {
+        "relative": "source/CACHE_PLAN.json",
+        "blob_sha": "62e86b34182fd7f4bb4e3322ab57cf09064c057b",
+        "bytes": 377236,
+        "sha256": "8b83a79f2ba04cba0031d6c38ed327dac541c4476d512a45a644a00c01c1615a",
+        "lines": 1,
+        "full_readback": true
+      },
+      "edits": [
+        {
+          "offset_bytes": 255,
+          "remove_bytes": 51,
+          "remove_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v1/cargo_home",
+          "insert_utf8": "/home/qian-qi/.cache/ndu-mm384-282018-v2/cargo_home"
+        }
+      ],
+      "all_other_bytes_preserved": true,
+      "all_member_fields_preserved": true,
+      "whole_forward_and_reverse_equal": true,
+      "full_unified_patch": {
+        "relative": "CACHE_ROOT_DELTA.patch",
+        "blob_sha": "370d92361d922b51e1eb01997566f5627d30bd59",
+        "bytes": 754548,
+        "sha256": "a5c89dda1d60d05e2cd0ee25bf7ed21fdcf6e28b531e52b0a9bd9684e6436f53",
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "full_readback": true
+      }
+    }
+  ],
+  "semantic_scope": "Only each top-level root changes to the new qualification root. All 10505 source and 2268 cache member rows, historical roots and payload identities remain byte-identical.",
+  "executed": false
+}

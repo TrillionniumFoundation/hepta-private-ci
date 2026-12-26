@@ -22,3 +22,16 @@ NUMERIC_BINDING 至少包含：
 - 在将实际使用的 `-I -S -B` 解释器下观察的 executable/prefix/exec_prefix/version；
 - 唯一显式 site、允许的canonical roots≤8、完整文件catalog≤2048（含实际Python/stdlib/NumPy/ORT/tokenizers/BLAS/其它mappedELF的全SHA）、critical≤32、精确aliases≤32；
 - 原声明版本 numpy2.3.5/onnxruntime1.24.1/tokenizers0.22.1，实际 module_origins、available_providers；
+- 独立只读观察 provenance，actual=true。模板本身不是准入结果。
+
+runtime.files 只列外部运行库文件；本包自动加入21个SOURCE文件和5个固定numeric源码文件，不能在外部catalog重复列入它们。合并后仍≤2048。allowed_roots也必须覆盖固定SOURCE与checkout内这5件源码；目录允许范围不是自行批准未知文件，所有实际文件仍须逐件出现在合并catalog。
+
+新H会在 import 前全读这个catalog，加载后与末次再对所有实际module/map文件核同。目录SHA相同不代替实际loaded closure。Root若没有这样的当前闭包，就不能批准 integration；不得借用PEN/旧Torch环境名或自动pip。
+
+Root在integration批准时填两个完整scope的 `expires_at_ms`，须覆盖计划H和两次原Cell使用，保持request_id=text-emit-0/1和其它固定identity。过期真实失败，不续期重生成packet。随后冻结 AUTH 原字节SHA填入REQUEST最后一参。packet/manifest/result pins只来自该次实际输出，仍为未来空槽。
+
+## 当前独立部署与旧失败的边界
+
+本后继将当前资格根改为 /home/qian-qi/.cache/ndu-mm384-282018-v2，并同步两份源/缓存清单的顶层root；全部成员原字保持，根长度与旧v1相同；原Unix socket预算不变。English部署候选 c1c042a89a0f6a547111470c5dad4439f38b115b 使用 /home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1 的私有 venv_v1/model_v1。只有实际部署及当前模块/ELF观察完成后，Root才可填写上面的真实路径和原始pin。
+
+ABI原件 c9cae113a56df959dffb768faa698125a55bd69b 已通过，仅证明普通CPython3.14和stdlib可用；不代替该私有venv、ORT1.24.1、真实CPU/模型、完整loaded闭包。此资格入口不安装或下载，也不消费预计wheel值。旧失败06474b3c67729c8eb1edffc263c2944547e60ff4及原ORT1.23.2外层不改。

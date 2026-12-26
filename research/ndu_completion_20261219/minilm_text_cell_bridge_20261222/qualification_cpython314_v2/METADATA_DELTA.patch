@@ -1,0 +1,286 @@
+--- a/source/SOURCE_FREEZE.json
++++ b/source/SOURCE_FREEZE.json
+@@ -1,11 +1,11 @@
+ {
+   "schema": "hepta.minilm.qualification-freeze.v1",
+-  "source_root": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1",
++  "source_root": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1",
+   "science_index": "65b8b62099a644c2040b3a7075100862d0eca23b",
+   "files": {
+     "minilm_start.py": {
+       "bytes": 3182,
+-      "sha256": "badb2c626fc61da872f92a9c6f8701b49c5032ae417e9d6b17b2c3b3e9718dde"
++      "sha256": "cf4d8606a42698908a009e7429219ff544a4feb1da16989a7a224cb42dcd2feb"
+     },
+     "minilm_guards.py": {
+       "bytes": 13706,
+@@ -16,8 +16,8 @@
+       "sha256": "79294d3a60c2118b8f5a2c99b9d28424cb6d46bf482ffdea90804289cc26dac0"
+     },
+     "minilm_epoch.py": {
+-      "bytes": 5433,
+-      "sha256": "32fecaa58d5c597c0458c8afe18202a89d1ff194e021d29c7ac4392e7cdd1baa"
++      "bytes": 5451,
++      "sha256": "f3c4e3953d5d52ee9d6f7a17b366992190770785d96393d97e266e2947c1a817"
+     },
+     "minilm_numeric.py": {
+       "bytes": 10551,
+@@ -29,7 +29,7 @@
+     },
+     "byte_inputs.py": {
+       "bytes": 9423,
+-      "sha256": "fa61766d5ea167c7484cb80610479e443194007b29abe05c039a40d370a394c8"
++      "sha256": "3debf6972beace72e0cdb663067ab259c01b40addefb86e2d4c871a24ef53a03"
+     },
+     "worker_checks.py": {
+       "bytes": 15924,
+@@ -57,11 +57,11 @@
+     },
+     "TREE.json": {
+       "bytes": 1559859,
+-      "sha256": "c865f96ccfa49d1a73201fd7404387c9fac8223abf3e54071f6be2847ac4a157"
++      "sha256": "e4c981180f109815f6cb91e386876d717535c1937f3671528d08574ec78b4027"
+     },
+     "CACHE_PLAN.json": {
+       "bytes": 377236,
+-      "sha256": "a62f2b36e2514fca8d4d5e7bf1d68281d26ad97bda63836d2b80c8cae1084484"
++      "sha256": "8b83a79f2ba04cba0031d6c38ed327dac541c4476d512a45a644a00c01c1615a"
+     },
+     "CACHE_LINK_PAIRS.json": {
+       "bytes": 6302,
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -2,18 +2,18 @@
+   "schema": "hepta.minilm.bounded-qualification-plan.v1",
+   "status": "source_only_no_build_no_ORT_no_Rust_execution",
+   "roots": {
+-    "root": "/home/qian-qi/.cache/ndu-mm384-282018-v1",
+-    "source": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1",
+-    "tree": "/home/qian-qi/.cache/ndu-mm384-282018-v1/checkout_v1",
+-    "cache": "/home/qian-qi/.cache/ndu-mm384-282018-v1/cargo_home",
+-    "build": "/home/qian-qi/.cache/ndu-mm384-282018-v1/build_run_v1",
+-    "integration": "/home/qian-qi/.cache/ndu-mm384-282018-v1/integration_run_v1",
+-    "target": "/home/qian-qi/.cache/ndu-mm384-282018-v1/build_run_v1/target"
++    "root": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
++    "source": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1",
++    "tree": "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1",
++    "cache": "/home/qian-qi/.cache/ndu-mm384-282018-v2/cargo_home",
++    "build": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1",
++    "integration": "/home/qian-qi/.cache/ndu-mm384-282018-v2/integration_run_v1",
++    "target": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/target"
+   },
+   "source_freeze": {
+     "bytes": 3989,
+-    "sha256": "3ac82e12a4210ac1b7edfd36bd03dd8576a9d1f7753df8288b30a2238c10962e",
+-    "blob_sha": "a1865dca3d783b9b8590090862748eadd04c67d1"
++    "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929",
++    "blob_sha": "b7408d178db1dd64da2c4561be0ef8fd92cd9372"
+   },
+   "science_source_index": "65b8b62099a644c2040b3a7075100862d0eca23b",
+   "shared_owner": {
+@@ -23,7 +23,7 @@
+   },
+   "source_input": {
+     "native_count": 21,
+-    "native_bytes": 2106624,
++    "native_bytes": 2106642,
+     "workspace_count": 10505,
+     "workspace_bytes": 110829486,
+     "workspace_parent": "70d18433fd973274b3a679f0824e3dc73fff5df7",
+@@ -39,7 +39,7 @@
+   "stages": [
+     {
+       "name": "build",
+-      "request_key": "ndu-minilm384-build-282018167c22-v1",
++      "request_key": "ndu-minilm384-build-282018167c22-v2",
+       "outer_seconds": 1800,
+       "work_seconds": 1680,
+       "final_seconds": 1760,
+@@ -83,7 +83,7 @@
+       "artifact": {
+         "source": "actual compiler-artifact lib-test inside fixed target/deps",
+         "source_nlink": 1,
+-        "copy": "/home/qian-qi/.cache/ndu-mm384-282018-v1/build_run_v1/execution_artifacts/worker_host_lib_test",
++        "copy": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/execution_artifacts/worker_host_lib_test",
+         "max_bytes": 536870912,
+         "copy_mode": "0755",
+         "copy_nlink": 1,
+@@ -95,7 +95,7 @@
+     },
+     {
+       "name": "integration",
+-      "request_key": "ndu-minilm384-integration-282018167c22-v1",
++      "request_key": "ndu-minilm384-integration-282018167c22-v2",
+       "requires": "Root accepted build H0 + complete closed receipts + 8 exact cases + retained artifact whole pin",
+       "outer_seconds": 600,
+       "work_seconds": 540,
+@@ -170,5 +170,14 @@
+   ],
+   "scoped_success": "Protocol transport/currentness/completion on two true MiniLM outputs, not trained semantic quality or production CLI deployment.",
+   "proposed_limits_are_not_measured_sufficiency": true,
+-  "actuals": null
++  "actuals": null,
++  "numeric_epoch_revision": {
++    "old_ORT": "1.23.2",
++    "new_ORT": "1.24.1",
++    "numpy": "2.3.5",
++    "tokenizers": "0.22.1",
++    "candidate_Python": "ordinary CPython3.14",
++    "actual_new_numeric_epoch": null,
++    "old_qualification_source_preserved": true
++  }
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -5,10 +5,10 @@
+     "per_process_opens": 68,
+     "per_process_requested_bytes": 16777216,
+     "source_files": 21,
+-    "actual_source_bytes": 2106624
++    "actual_source_bytes": 2106642
+   },
+   "disk": {
+-    "owned_root": "/home/qian-qi/.cache/ndu-mm384-282018-v1",
++    "owned_root": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+     "aggregate_cap": 21474836480,
+     "active_root_cap": 12884901888,
+     "minimum_free_floor": 12884901888,
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -1,19 +1,19 @@
+ {
+   "schema": "hepta.minilm.materialization-map.v1",
+   "create_only": true,
+-  "root": "/home/qian-qi/.cache/ndu-mm384-282018-v1",
++  "root": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+   "native_source": [
+     {
+       "relative": "minilm_start.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/minilm_start.py",
+-      "blob_sha": "2708d5d544251181cc83b95734d5276f3d75dce4",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_start.py",
++      "blob_sha": "6e766782b873179db365ec00781660e709826a0d",
+       "bytes": 3182,
+-      "sha256": "badb2c626fc61da872f92a9c6f8701b49c5032ae417e9d6b17b2c3b3e9718dde",
++      "sha256": "cf4d8606a42698908a009e7429219ff544a4feb1da16989a7a224cb42dcd2feb",
+       "mode": "0600"
+     },
+     {
+       "relative": "minilm_guards.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/minilm_guards.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_guards.py",
+       "blob_sha": "d2fa370c0a560feaa0cb6062bebd290e46869e4c",
+       "bytes": 13706,
+       "sha256": "fbffa7f31925fc15a1e91a52fc395547a7ee9cb0be53daaae71bb01d23feda83",
+@@ -21,7 +21,7 @@
+     },
+     {
+       "relative": "minilm_disk.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/minilm_disk.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_disk.py",
+       "blob_sha": "eadbc8ad6eaa5ba3d42ba6cbd81c6af8d003363c",
+       "bytes": 11455,
+       "sha256": "79294d3a60c2118b8f5a2c99b9d28424cb6d46bf482ffdea90804289cc26dac0",
+@@ -29,15 +29,15 @@
+     },
+     {
+       "relative": "minilm_epoch.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/minilm_epoch.py",
+-      "blob_sha": "4eaeeaf4f29d6f8a2e9cf075d4fc2816a1ac8b38",
+-      "bytes": 5433,
+-      "sha256": "32fecaa58d5c597c0458c8afe18202a89d1ff194e021d29c7ac4392e7cdd1baa",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_epoch.py",
++      "blob_sha": "a5f122db50c4e1baf02d6020aebe4deb3429b7d0",
++      "bytes": 5451,
++      "sha256": "f3c4e3953d5d52ee9d6f7a17b366992190770785d96393d97e266e2947c1a817",
+       "mode": "0600"
+     },
+     {
+       "relative": "minilm_numeric.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/minilm_numeric.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_numeric.py",
+       "blob_sha": "afb4b50ee589ef017d40ca4dbe4075b2be43a28c",
+       "bytes": 10551,
+       "sha256": "87c355b19145b8fc5cfdb76ad9ba3c3800e38bf4d30c8a8e7b114f8f1adcf2ef",
+@@ -45,7 +45,7 @@
+     },
+     {
+       "relative": "run_minilm.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/run_minilm.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/run_minilm.py",
+       "blob_sha": "8c4cc937a963989e3c8e3aa8ff7849dfdeb9def2",
+       "bytes": 18525,
+       "sha256": "010fa193bb18287ec72e2f96282f160cb6504105f04f6619adc7febea6a9c02e",
+@@ -53,15 +53,15 @@
+     },
+     {
+       "relative": "byte_inputs.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/byte_inputs.py",
+-      "blob_sha": "93e1a1aa5d33713f5a4a52fdd0cc19d1a64a960a",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/byte_inputs.py",
++      "blob_sha": "b856e743fecbbd44efefabc91c91bb2e593d21df",
+       "bytes": 9423,
+-      "sha256": "fa61766d5ea167c7484cb80610479e443194007b29abe05c039a40d370a394c8",
++      "sha256": "3debf6972beace72e0cdb663067ab259c01b40addefb86e2d4c871a24ef53a03",
+       "mode": "0600"
+     },
+     {
+       "relative": "worker_checks.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/worker_checks.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/worker_checks.py",
+       "blob_sha": "b0e94e140fd023632d6ade1e73d9dd7a0a57b812",
+       "bytes": 15924,
+       "sha256": "d3f4b0e2efc8d9e42272e89673a18fe7e7d3e3cca66b702354afdc0f5fc79967",
+@@ -69,7 +69,7 @@
+     },
+     {
+       "relative": "owned_command.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/owned_command.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/owned_command.py",
+       "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+       "bytes": 18154,
+       "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+@@ -77,7 +77,7 @@
+     },
+     {
+       "relative": "build_profile.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/build_profile.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/build_profile.py",
+       "blob_sha": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+       "bytes": 1778,
+       "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+@@ -85,7 +85,7 @@
+     },
+     {
+       "relative": "recovered_runtime.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/recovered_runtime.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/recovered_runtime.py",
+       "blob_sha": "14bc62ea36985ae392dfb1c02967837b8a44ed7e",
+       "bytes": 11678,
+       "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6",
+@@ -93,7 +93,7 @@
+     },
+     {
+       "relative": "rescore_runtime.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/rescore_runtime.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/rescore_runtime.py",
+       "blob_sha": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+       "bytes": 17066,
+       "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+@@ -101,7 +101,7 @@
+     },
+     {
+       "relative": "bootstrap.py",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/bootstrap.py",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/bootstrap.py",
+       "blob_sha": "a2ae85711a815b0424674cd4eb661dd214a79173",
+       "bytes": 3560,
+       "sha256": "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b",
+@@ -109,23 +109,23 @@
+     },
+     {
+       "relative": "TREE.json",
+-      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v1/source_v1/TREE.json",
+-      "blob_sha": "cc2456f414c10bbf481027875846bdf4cb24a9a2",
++      "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/TREE.json",
++      "blob_sha": "2e39e5469d09e7218cfadc1c9e436eae612a7785",
