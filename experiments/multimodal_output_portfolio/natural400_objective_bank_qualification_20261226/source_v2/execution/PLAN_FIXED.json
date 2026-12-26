@@ -1,0 +1,494 @@
+{
+  "schema": "hepta.natural400.objective-terminal-bank-executor-plan.v2",
+  "source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "python": "/usr/bin/python3.14",
+  "resources": {
+    "work_seconds": 1200,
+    "child_wait_seconds": 1560,
+    "outer_deadline_seconds": 1800,
+    "operator_timeout_seconds": 1920,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 4294967296,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        1470,
+        1500
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        4294967296,
+        4294967296
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 3221225472,
+    "recorder_content_record_cap": 2000000,
+    "storage_fixture_raw_cap_bytes": 33554432,
+    "science_zip_cap_bytes": 4294967296,
+    "outer_zip_cap_bytes": 8589934592,
+    "minimum_free_disk_bytes": 21474836480,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576,
+    "archive_compression": "ZIP_STORED",
+    "clock_scope": "1200s includes all imports, new storage tests, all numerical calls and retained-return readback; child CPU and outer deadlines additionally bound finalization; never an instruction to wait",
+    "reader_capture_cap": 32768,
+    "one_completed_frame_cooperative_overshoot_bound_bytes": 67108863,
+    "one_frame_cap_bytes": 67108863,
+    "event_metadata_cap_bytes": 8388608,
+    "capture_begin_commit_cap_bytes": 1048576,
+    "post_cap_administrative_event_reserve_bytes": 1048576,
+    "frame_count_cap": 200000,
+    "reader_total_file_cap_bytes": 3289382912
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "storage_case_names": [
+    "typed_words_fraction_alias",
+    "cross_capture_fresh_reuse",
+    "fraction_canonical_refusals",
+    "logical_failure_prefix",
+    "frame_integrity_refusals",
+    "short_writes_single_sync",
+    "partial_write_and_fsync",
+    "acknowledgement_and_cap"
+  ],
+  "case_names": {
+    "A": [
+      "gross_direction_both_objectives",
+      "moment_direction_both_objectives",
+      "actor_weight_direction_both_objectives",
+      "kernel_weight_direction_both_objectives",
+      "body_direction_both_objectives",
+      "isolated_preference_state_direction",
+      "forced_emit_and_zero_independent_head_bars",
+      "local_preference_full400_layout",
+      "fees_and_physical_reach",
+      "two_complete_physical_vjps",
+      "reject_nonfinite_gross",
+      "reject_nonpositive_moment",
+      "reject_missing_terminal_path",
+      "reject_other_tree_objective",
+      "reject_changed_objective",
+      "reject_unknown_objective",
+      "reject_equal_state_unequal_continuation",
+      "retain_request_callback_failure",
+      "retain_returned_callback_failure"
+    ],
+    "B": [
+      "static_actual_fee_and_ce",
+      "pair_row0_algebra",
+      "pair_row1_algebra",
+      "conditional_score_bar_algebra",
+      "proposal_consumer_bars",
+      "static_proposal_physical_vjp",
+      "exact_fraction_snapshot",
+      "reject_epsilon_shape",
+      "reject_zero_sigma",
+      "reject_changed_pair",
+      "reject_invalid_sign",
+      "reject_target_probability_mass",
+      "reject_target_order",
+      "reject_pair_fee",
+      "reject_other_head_mean",
+      "reject_mixed_pair_count",
+      "reject_mixed_scales",
+      "reject_proposal_as_actual",
+      "reject_actual_tree_binding",
+      "reject_actual_fee"
+    ],
+    "C": [
+      "original_manifest",
+      "complete_train_observations",
+      "complete_exposed_eval_observations",
+      "reject_targets_before_emissions",
+      "reject_other_split_tree",
+      "reject_incomplete_modality_return",
+      "complete_generations_then_targets_and_scores",
+      "complete_original_postcheck"
+    ]
+  },
+  "expected_actual_call_totals": {
+    "fixture_build": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "c0_adapter_construct": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_owner": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "head_owner": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "core_owner": {
+      "requested": 6,
+      "attempted": 6,
+      "returned": 6,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_owner": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "synthetic_target_build": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "fixed_epsilon_fixture": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "bank_construct": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_forward": {
+      "requested": 11,
+      "attempted": 11,
+      "returned": 11,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_rollout": {
+      "requested": 160,
+      "attempted": 160,
+      "returned": 160,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_step": {
+      "requested": 2560,
+      "attempted": 2560,
+      "returned": 2560,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_initial": {
+      "requested": 11,
+      "attempted": 11,
+      "returned": 11,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_forward": {
+      "requested": 11,
+      "attempted": 11,
+      "returned": 11,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "composed_forward": {
+      "requested": 171,
+      "attempted": 171,
+      "returned": 171,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "readout_forward": {
+      "requested": 171,
+      "attempted": 171,
+      "returned": 171,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "actor": {
+      "requested": 171,
+      "attempted": 171,
+      "returned": 171,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_forward": {
+      "requested": 80,
+      "attempted": 80,
+      "returned": 80,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_pullback": {
+      "requested": 3,
+      "attempted": 3,
+      "returned": 3,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_pullback": {
+      "requested": 40,
+      "attempted": 40,
+      "returned": 40,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_initial_pullback": {
+      "requested": 3,
+      "attempted": 3,
+      "returned": 3,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_pullback": {
+      "requested": 3,
+      "attempted": 3,
+      "returned": 3,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "head_pullback": {
+      "requested": 43,
+      "attempted": 43,
+      "returned": 43,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "readout_pullback": {
+      "requested": 43,
+      "attempted": 43,
+      "returned": 43,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_pullback": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 20,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "c0_forward": {
+      "requested": 113,
+      "attempted": 113,
+      "returned": 113,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "c0_reverse": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "compose": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "serialize": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "decode": {
+      "requested": 320,
+      "attempted": 320,
+      "returned": 320,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "score_leaf": {
+      "requested": 26,
+      "attempted": 26,
+      "returned": 26,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "score_tree": {
+      "requested": 3,
+      "attempted": 3,
+      "returned": 3,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "memory_admit": {
+      "requested": 64,
+      "attempted": 64,
+      "returned": 64,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "bank_observations": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "bank_targets": {
+      "requested": 5,
+      "attempted": 5,
+      "returned": 2,
+      "failed": 3,
+      "refused_before_call": 0
+    },
+    "bank_postcheck": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "conditional_actual": {
+      "requested": 23,
+      "attempted": 23,
+      "returned": 22,
+      "failed": 1,
+      "refused_before_call": 0
+    },
+    "emit_all": {
+      "requested": 3,
+      "attempted": 3,
+      "returned": 3,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "objective_independent": {
+      "requested": 17,
+      "attempted": 17,
+      "returned": 11,
+      "failed": 6,
+      "refused_before_call": 0
+    },
+    "objective_actual": {
+      "requested": 6,
+      "attempted": 6,
+      "returned": 3,
+      "failed": 3,
+      "refused_before_call": 0
+    },
+    "objective_proposal": {
+      "requested": 4,
+      "attempted": 4,
+      "returned": 1,
+      "failed": 3,
+      "refused_before_call": 0
+    },
+    "objective_cotangents": {
+      "requested": 9,
+      "attempted": 9,
+      "returned": 6,
+      "failed": 3,
+      "refused_before_call": 0
+    },
+    "proposal_pair": {
+      "requested": 6,
+      "attempted": 6,
+      "returned": 4,
+      "failed": 2,
+      "refused_before_call": 0
+    },
+    "proposal_compose": {
+      "requested": 6,
+      "attempted": 6,
+      "returned": 4,
+      "failed": 2,
+      "refused_before_call": 0
+    },
+    "proposal_output_bars": {
+      "requested": 5,
+      "attempted": 5,
+      "returned": 2,
+      "failed": 3,
+      "refused_before_call": 0
+    }
+  },
+  "expected_arithmetic": {
+    "central_difference_attempted": 11,
+    "central_difference_returned": 11,
+    "scalar_promotion_attempted": 49152,
+    "scalar_promotion_returned": 49152
+  },
+  "expected_measured": {
+    "c0_scalar_forwards_returned": 226,
+    "c0_scalar_reverses_returned": 20,
+    "qvi_step_examples_returned": 5120,
+    "complete_head_examples_returned": 354,
+    "complete_tree_examples_returned": 34,
+    "conditional_exp_terms_returned": 26,
+    "actual_objective_exp_terms_returned": 18
+  },
+  "expected_result_scope": {
+    "complete_objective_FDs": 10,
+    "isolated_preference_FDs": 1,
+    "dynamic_trees": 8,
+    "static_trees": 3,
+    "qvi_rollouts": 160,
+    "qvi_forward_batched_ticks": 2560,
+    "qvi_forward_example_ticks": 5120,
+    "physical_VJPs": 3,
+    "qvi_reverse_rollouts": 40,
+    "complete_reverse_batched_ticks_derived": 640,
+    "initial_reverse_calls": 3,
+    "input_reverse_calls": 3,
+    "actual_C0_scalar_forwards": 226,
+    "actual_C0_scalar_reverses": 20,
+    "explicit_terminal_and_actual_exp_terms": 44,
+    "explicit_exp_counter_is_not_all_numpy_or_C0_arithmetic": true
+  },
+  "expected_bank_read_counts": {
+    "observation": 64,
+    "embedding": 16,
+    "encoder-record": 64,
+    "encoder-vectors": 64,
+    "reward-target": 64
+  },
+  "expected_terminal_scope": {
+    "normal_pairs": 2,
+    "additional_negative_pair_constructions": 2,
+    "fixed_epsilon_consumed_coordinates_per_pair": 15288,
+    "hard_FD_or_unbiased_nonlinear_gradient_claim": false,
+    "Gaussian_rng_calls": 0
+  },
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "operator_key": "ndu-natural400-objective-bank-47-first-29c21622-20261226-v2",
+  "output_name": "first_qualification_v2",
+  "input_paths_accepted": {
+    "bank_root": "Explicit original owned bank absolute path supplied once; original manifest fixed above, all contents independently admitted by unchanged Bank."
+  },
+  "automatic_retry": false,
+  "prerequisite": "Actual complete publication, root authorization and normal resource admission. Observe original job on unknown; do not retry scientific work. Require root acceptance of the actual finalizer-only gate and original fullchain readback; original fullchain overall FAILED remains.",
+  "retention_scope": "Private original bank/targets/encoder records remain in complete original archive; only reviewed anonymous result metadata may be public."
+}

@@ -1,0 +1,304 @@
+--- v1/RUN_FIRST_QUALIFICATION.md
++++ v2/RUN_FIRST_QUALIFICATION.md
+@@ -1,18 +1,18 @@
+-# 唯一首次 objective / terminal / bank 资格 v1
++# 唯一首次 objective / terminal / bank 资格 v2
+ 
+ 这是 source-only 执行说明。固定矩阵47科学组和共享格式的8个新纯存储组都尚未在此包执行。root 逐字审查、发表完整 source/executor 并给真实 PUBLICATION 收据后，才可启动一次正常已授权 ROG process。不得在旧39任务身份上替换源码，也不把旧25/28/10视为本包实际完成。
+ 
+ ## 固定入口
+ 
+ 目录采用全新 owned 根：
+-`/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v1-final/`。
++`/home/qian-qi/work/ndu-natural400-objective-bank-qualification-29c21622-20261226-v2/`。
+ 其中 `frozen_source/` 含 SOURCE_MANIFEST 的全部成员及 `execution/`；所有源原字，既有原始 bank 只读。
+ 
+ 实际 normal h process：
+ - executable: `/usr/bin/python3.14`
+-- args: `-I -S -B frozen_source/execution/supervise.py --commit PUBLISHED_COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ROOT_ACTUAL_PUBLICATION.json --bank-root ORIGINAL_OWNED_BANK_ROOT --output first_qualification_v1`
++- args: `-I -S -B frozen_source/execution/supervise.py --commit PUBLISHED_COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ROOT_ACTUAL_PUBLICATION.json --bank-root ORIGINAL_OWNED_BANK_ROOT --output first_qualification_v2`
+ - cwd: 上述 owned 根；command 中路径必须替换成核实的绝对路径，不把本文符号当值。
+-- stable key: `ndu-natural400-objective-bank-47-first-29c21622-20261226-v1`。
++- stable key: `ndu-natural400-objective-bank-47-first-29c21622-20261226-v2`。
+ - timeout_seconds1920、CPUquota100%、memory4GiB、nice15。
+ - 不使用 shell，不修改全局环境，不申请或冒称 Colab/Kaggle。
+ - output 必须不存在；若存在或原进程 unknown，只观察该原 job，绝不换名重试。
+@@ -32,3 +32,7 @@
+ 一个已返回失败也计实际调用/CPU。首拒绝、超时、序列化/部分帧、close或归档失败均保留原前缀与异常，停止本版本科学；没有自动重试、补齐矩阵、调h/tol或删失败项。fullchain v1的独立首失败仍单独保存。
+ 
+ outer exit0、实际 normal h terminal succeeded、stdout/stderr complete/durable/no-truncation、完整 ZIP/成员 SHA 与 source/environment 连续性都要核对。源码中的 expected 数量不能代替 ACTUAL_COUNTS；null/未返回不能猜为0。任何成功只表示该47组有限接口资格，不表示训练收益、自然泛化、纯HIA或Rust full400执行。
++
++## 封口修订边界
++
++旧47候选未执行；新v2仅修共享Meter.finish的整数键出口并更新来源/执行身份，数值Python、五个存储模块、47矩阵、8纯存储组与全部限额逐字或逐值不变。fullchain v2实际数值返回完整但最终封口失败，整体FAILED永久保留。root须先核新四组finalizer实际资格和旧完整结果的独立只读审计，再授权本v2唯一首次47；本源包不捏造上游成功回执。原矩阵返回schema仍v1，新的执行source manifest及此execution_revision=2明确区分修订。
+--- v1/n4_meter.py
++++ v2/n4_meter.py
+@@ -83,7 +83,7 @@
+ 
+     def finish(self):
+         self.store.event("final_actual_counts",self.record())
+-        self.store.event("complete_return_index",{"calls":self.completed,
++        self.store.event("complete_return_index",{"calls":{str(call_id):row for call_id,row in sorted(self.completed.items())},
+             "captures_attempted":self.store.capture_sequence,
+             "last_return_sha256":self.store.last_return_sha256,
+             "total_raw_bytes":self.store.bytes})
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -519,5 +519,11 @@
+     "magic": "HN4AF02\\n",
+     "normal_reader_rejects_incomplete_failed_tail": true,
+     "magic_hex": "484e34414630320a"
++  },
++  "execution_revision": 2,
++  "finalizer_revision": {
++    "file": "FINALIZER_REVISION.json",
++    "new_meter_sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507",
++    "old_fullchain_overall_status_remains": "FAILED"
+   }
+ }
+--- v1/SOURCE_PROVENANCE.json
++++ v2/SOURCE_PROVENANCE.json
+@@ -123,5 +123,23 @@
+   "new_work": "nobj modules and one original-bank bounded runner; shared peer framed format plus Meter",
+   "scope": "No adopted physical/objective/source change; source/ordinary immutable-byte provenance, not a security assertion",
+   "shared_storage_packet_blob": "73c0fca9e803c12b3accc966d6fc679cd6ce7b8a",
+-  "shared_meter_blob": "d76c5452d368c512bc47371ff945767ab2342ab4"
++  "shared_meter_blob": "d76c5452d368c512bc47371ff945767ab2342ab4",
++  "finalizer_revision": {
++    "schema": "hepta.natural400.objective-qualification-finalizer-revision.v2",
++    "prior_packet_blob": "9db13a1d15d3de35752f510bcdb8e1c279c69072",
++    "prior_source_manifest_sha256": "ac5bad3fb6272f3ad1bcbf68299951aba6d2f131509b98289cceeb14dfd8d4b7",
++    "prior_executor_manifest_sha256": "9fc6237d53f0fd8404c0cf8245faa825ff0f3834b243d0e7970a14990765f518",
++    "prior_47_scientific_execution": false,
++    "original_fullchain_v2_status": "FAILED",
++    "original_fullchain_v2_commit": "9bdd21c5b0e3319468e1641b85715dec9fff21e2",
++    "original_fullchain_failure_publication": "e34d2086",
++    "old_meter_sha256": "664923016113d1c26f015944f2b34285da4dad76adaf8dacaa420a50d8e142a9",
++    "new_meter_sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507",
++    "only_production_change": "Meter.finish completed index uses canonical string keys sorted by numeric call IDs; all actual computations/counts/budgets and five recorder modules unchanged.",
++    "fixed_finalizer_candidate_packet": "ec43f72bca79edda1ffc6e0002db422a381fcd90",
++    "fixed_finalizer_science_manifest": "3700fbc53cae70cdf294121a512a83a7decb84d42b64568c1a98c8eae01bee88",
++    "execution_gate": "Root must first accept the actual new four-group finalizer result and independent readback of the completed fullchain numerical subgate. This document is not an actual gate receipt.",
++    "new_science_execution": 0,
++    "old_sources_and_originals_overwritten": false
++  }
+ }
+--- /dev/null
++++ v2/FINALIZER_REVISION.json
+@@ -0,0 +1,18 @@
++{
++  "schema": "hepta.natural400.objective-qualification-finalizer-revision.v2",
++  "prior_packet_blob": "9db13a1d15d3de35752f510bcdb8e1c279c69072",
++  "prior_source_manifest_sha256": "ac5bad3fb6272f3ad1bcbf68299951aba6d2f131509b98289cceeb14dfd8d4b7",
++  "prior_executor_manifest_sha256": "9fc6237d53f0fd8404c0cf8245faa825ff0f3834b243d0e7970a14990765f518",
++  "prior_47_scientific_execution": false,
++  "original_fullchain_v2_status": "FAILED",
++  "original_fullchain_v2_commit": "9bdd21c5b0e3319468e1641b85715dec9fff21e2",
++  "original_fullchain_failure_publication": "e34d2086",
++  "old_meter_sha256": "664923016113d1c26f015944f2b34285da4dad76adaf8dacaa420a50d8e142a9",
++  "new_meter_sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507",
++  "only_production_change": "Meter.finish completed index uses canonical string keys sorted by numeric call IDs; all actual computations/counts/budgets and five recorder modules unchanged.",
++  "fixed_finalizer_candidate_packet": "ec43f72bca79edda1ffc6e0002db422a381fcd90",
++  "fixed_finalizer_science_manifest": "3700fbc53cae70cdf294121a512a83a7decb84d42b64568c1a98c8eae01bee88",
++  "execution_gate": "Root must first accept the actual new four-group finalizer result and independent readback of the completed fullchain numerical subgate. This document is not an actual gate receipt.",
++  "new_science_execution": 0,
++  "old_sources_and_originals_overwritten": false
++}
+--- /dev/null
++++ v2/MINIMAL_FINALIZER.patch
+@@ -0,0 +1,11 @@
++--- v2/n4_meter.py
+++++ finalizer_revision_v1/n4_meter.py
++@@ -83,7 +83,7 @@
++ 
++     def finish(self):
++         self.store.event("final_actual_counts",self.record())
++-        self.store.event("complete_return_index",{"calls":self.completed,
+++        self.store.event("complete_return_index",{"calls":{str(call_id):row for call_id,row in sorted(self.completed.items())},
++             "captures_attempted":self.store.capture_sequence,
++             "last_return_sha256":self.store.last_return_sha256,
++             "total_raw_bytes":self.store.bytes})
+--- v1/SOURCE_MANIFEST.json
++++ v2/SOURCE_MANIFEST.json
+@@ -1,10 +1,14 @@
+ {
+-  "schema": "hepta.natural400.objective-terminal-bank-source.v1",
++  "schema": "hepta.natural400.objective-terminal-bank-source.v2",
+   "files": {
+     "AGGREGATE_SOURCE_MANIFEST.json": {
+       "bytes": 1344,
+       "sha256": "425bdb0c553a8849fd6bb48908cffcfc241517fd698bb62cecd169db3eb1f08f"
+     },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
+     "DERIVATIVES_AND_SCOPE_ZH.md": {
+       "bytes": 9021,
+       "sha256": "3aa664741a7a6ece75199d829b77e88953ee269a8ba82706d7c7e962f06b6828"
+@@ -13,38 +17,14 @@
+       "bytes": 1655,
+       "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+     },
++    "FINALIZER_REVISION.json": {
++      "bytes": 1418,
++      "sha256": "14c8daf3de4957ea9e0e01e7a84b6a13b82c62ecc474ee0dd882edcbe9db0694"
++    },
+     "FORMAT_AND_SCOPE_ZH.md": {
+       "bytes": 7789,
+       "sha256": "c6bd636226604c598f7a71bf65ea61bb9414eb329ba790d601eb04910ffba19e"
+     },
+-    "PREFREEZE_REFINEMENTS.json": {
+-      "bytes": 2154,
+-      "sha256": "a2f68758e1d2280c2a5c64d12e5970c5001f5230fa36970194bd1f56d5bb8bbc"
+-    },
+-    "PROTOCOL.json": {
+-      "bytes": 13861,
+-      "sha256": "db3b7f5e2e0ac7ea85bfee5d9f883362432b08adff697f8d15861567cb42b794"
+-    },
+-    "RUN_FIRST_QUALIFICATION.md": {
+-      "bytes": 3643,
+-      "sha256": "ec86dfa9f709aa5d03d95c9d9fae4dd70c6a64d09dd1781d6f682816d67f8762"
+-    },
+-    "SOURCE_CHANGE_MAP.json": {
+-      "bytes": 1921,
+-      "sha256": "47f30c262e8c14a1c76e025fead8d7eb9b1f7a35a2cb42de1df9791099d7cc0c"
+-    },
+-    "SOURCE_PROVENANCE.json": {
+-      "bytes": 4952,
+-      "sha256": "77d733381f6f25cecbfc2089a1fe8baa607611cb49ec571f279ad80881804bbf"
+-    },
+-    "STORAGE_PLAN.json": {
+-      "bytes": 2580,
+-      "sha256": "7b36e999ca1e9d222d6a6189fbd425d20350a427c8d8563491125a82346c6fac"
+-    },
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+-    },
+     "hcsn_weighted_adapter.py": {
+       "bytes": 6659,
+       "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+@@ -53,6 +33,10 @@
+       "bytes": 5971,
+       "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+     },
++    "MINIMAL_FINALIZER.patch": {
++      "bytes": 545,
++      "sha256": "06be6c68cd40ed7870b1d2ec7db2ca6a97bdf5223c68d4717b3ae05d2ecb957f"
++    },
+     "n4_fixtures.py": {
+       "bytes": 5319,
+       "sha256": "9322e658ecdfb6d8e7d2603761b9d572e08cc3d5f288f206da0043c396d58962"
+@@ -62,17 +46,17 @@
+       "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+     },
+     "n4_meter.py": {
+-      "bytes": 7472,
+-      "sha256": "664923016113d1c26f015944f2b34285da4dad76adaf8dacaa420a50d8e142a9"
+-    },
+-    "n4_retention.py": {
+-      "bytes": 12140,
+-      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++      "bytes": 7526,
++      "sha256": "e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507"
+     },
+     "n4_retention_cases.py": {
+       "bytes": 14033,
+       "sha256": "a18b53603740e3db6956df33b7e881cc570d6b056cd08c87041bd862eca426ad"
+     },
++    "n4_retention.py": {
++      "bytes": 12140,
++      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++    },
+     "n4_return_pack.py": {
+       "bytes": 17404,
+       "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+@@ -169,6 +153,14 @@
+       "bytes": 4986,
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
++    "PREFREEZE_REFINEMENTS.json": {
++      "bytes": 2154,
++      "sha256": "a2f68758e1d2280c2a5c64d12e5970c5001f5230fa36970194bd1f56d5bb8bbc"
++    },
++    "PROTOCOL.json": {
++      "bytes": 14103,
++      "sha256": "23ae604d9d31476fe2fa07671d1c9d36e1c8f603a107baa8401718b7dfd6f499"
++    },
+     "qualify_objective_bank.py": {
+       "bytes": 5104,
+       "sha256": "7743f429cfe8fd8da021d5e198a973616c4b251819f0287ef1a60dfe3ae48fda"
+@@ -193,9 +185,25 @@
+       "bytes": 94540,
+       "sha256": "806c9fdef12b839c923dc33e775dd82889c13fddc788cc745f3a08635ac57365"
+     },
++    "RUN_FIRST_QUALIFICATION.md": {
++      "bytes": 4207,
++      "sha256": "d3f14e859ff8d68f742b1dd0d915e5246120d29300c7679007b82c38bd80ff53"
++    },
+     "run_first_qualification.py": {
+       "bytes": 11660,
+       "sha256": "480d4330f4cb2b98086a1b8abf8b058723fcc7521b6e8bbd1d51a6ed0d846638"
++    },
++    "SOURCE_CHANGE_MAP.json": {
++      "bytes": 1921,
++      "sha256": "47f30c262e8c14a1c76e025fead8d7eb9b1f7a35a2cb42de1df9791099d7cc0c"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 6429,
++      "sha256": "5768d8d4494c8f3efdbd583fb421ad9811387b9a5f3345b6e5ba78967105763d"
++    },
++    "STORAGE_PLAN.json": {
++      "bytes": 2580,
++      "sha256": "7b36e999ca1e9d222d6a6189fbd425d20350a427c8d8563491125a82346c6fac"
+     }
+   }
+ }
+--- v1/execution/PLAN_FIXED.json
++++ v2/execution/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.natural400.objective-terminal-bank-executor-plan.v1",
+-  "source_manifest": "ac5bad3fb6272f3ad1bcbf68299951aba6d2f131509b98289cceeb14dfd8d4b7",
++  "schema": "hepta.natural400.objective-terminal-bank-executor-plan.v2",
++  "source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+   "python": "/usr/bin/python3.14",
+   "resources": {
+     "work_seconds": 1200,
+@@ -483,12 +483,12 @@
+     "Gaussian_rng_calls": 0
+   },
+   "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+-  "operator_key": "ndu-natural400-objective-bank-47-first-29c21622-20261226-v1",
+-  "output_name": "first_qualification_v1",
++  "operator_key": "ndu-natural400-objective-bank-47-first-29c21622-20261226-v2",
++  "output_name": "first_qualification_v2",
+   "input_paths_accepted": {
+     "bank_root": "Explicit original owned bank absolute path supplied once; original manifest fixed above, all contents independently admitted by unchanged Bank."
+   },
+   "automatic_retry": false,
+-  "prerequisite": "Actual complete publication, root authorization and normal resource admission. Observe original job on unknown; do not retry scientific work.",
++  "prerequisite": "Actual complete publication, root authorization and normal resource admission. Observe original job on unknown; do not retry scientific work. Require root acceptance of the actual finalizer-only gate and original fullchain readback; original fullchain overall FAILED remains.",
+   "retention_scope": "Private original bank/targets/encoder records remain in complete original archive; only reviewed anonymous result metadata may be public."
+ }
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.natural400.objective-terminal-bank-executor.v1",
++  "schema": "hepta.natural400.objective-terminal-bank-executor-source.v2",
+   "files": {
+     "checked_io.py": {
+       "bytes": 1306,
+@@ -14,8 +14,8 @@
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+     "PLAN_FIXED.json": {
+-      "bytes": 12891,
+-      "sha256": "2536bcb78a79e2607cb4bc5c0de1658235243fd892a28ed368e96d3f89ad8e21"
++      "bytes": 13025,
++      "sha256": "006bd01c242212f96523759a911a8d61d27e4479fd255759c031884b4514c1eb"
+     },
+     "supervise.py": {
+       "bytes": 14351,
