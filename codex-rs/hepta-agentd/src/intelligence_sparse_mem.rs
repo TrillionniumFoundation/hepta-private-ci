@@ -38,6 +38,7 @@ pub struct AgentdCommittedSparseMemFeaturesV1 {
     readset: CellSparseMemWitnessedReadSetV1,
     state_digest: Digest32,
     read_use_digest: Digest32,
+    pub(crate) template_digest: Digest32,
     feature_snapshot_digest: Digest32,
 }
 

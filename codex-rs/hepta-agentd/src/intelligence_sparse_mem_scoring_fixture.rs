@@ -23,7 +23,7 @@ impl crate::AgentdSparseMemScoringPortV1 for CompositeScorer {
     fn score_committed(
         &mut self,
         features: &crate::AgentdCommittedSparseMemFeaturesV1,
-        mut request: CalibratedDecisionRequestV1,
+        request: CalibratedDecisionRequestV1,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
         let readset = features.readset();
         self.capture.lock().expect("capture").push(readset.clone());
@@ -55,6 +55,25 @@ impl crate::AgentdSparseMemScoringPortV1 for CompositeScorer {
         )
         .expect("nonnegative bounded values")
             << 6;
+        self.with_score(
+            features,
+            request,
+            confidence,
+            digest("fixture-composite-scorer"),
+            digest("fixture-mean-confidence"),
+        )
+    }
+}
+
+impl CompositeScorer {
+    pub(super) fn with_score(
+        &self,
+        features: &crate::AgentdCommittedSparseMemFeaturesV1,
+        mut request: CalibratedDecisionRequestV1,
+        confidence: u64,
+        model_digest: Digest32,
+        score_semantics_digest: Digest32,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
         request.state_digest = features.state_digest();
         for candidate in &mut request.candidates {
             match candidate.candidate_id.as_str() {
@@ -81,10 +100,10 @@ impl crate::AgentdSparseMemScoringPortV1 for CompositeScorer {
             maximum_in_domain_score: request.ood.maximum_in_domain_score,
             risk_rule: CanonicalRiskRuleV1::HighOnlySlowPath,
             scorer: LearnedScorerContractV1 {
-                model_digest: digest("fixture-composite-scorer"),
+                model_digest,
                 feature_schema_digest: digest("fixture-sparse-mem-values"),
                 output_schema_digest: digest("fixture-outputs"),
-                score_semantics_digest: digest("fixture-mean-confidence"),
+                score_semantics_digest,
                 scorer_contract_digest: digest("fixture-composite-contract"),
             },
             calibration_dataset_digest: digest("fixture-calibration-data"),
