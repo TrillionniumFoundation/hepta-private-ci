@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.ndu.hia-q52-proof-read-session.v1",
+  "artifact": {
+    "id": "a-857000c8ee1542c9b004a01ae89ab536",
+    "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+    "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+  },
+  "source_encoding": "utf8",
+  "artifact_pin": {
+    "bytes": 243,
+    "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83"
+  },
+  "page_max_bytes": 65536,
+  "page_count": 1,
+  "read_only": true,
+  "mutation_calls": 0,
+  "candidate_execution_calls": 0,
+  "solver_calls": 0,
+  "tool_result_objects_serialized_here": true,
+  "original_stream_bytes_preserved_in_hex": true,
+  "pages": [
+    {
+      "page_index": 0,
+      "hia_read_request": {
+        "artifact": {
+          "id": "a-857000c8ee1542c9b004a01ae89ab536",
+          "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+          "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "hia_read_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-7c06a24c771f1eaf024d59d12b25eb7693af643b6772b59b85bef9db76e60fd5",
+        "result": {
+          "artifact": {
+            "id": "a-857000c8ee1542c9b004a01ae89ab536",
+            "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+            "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+          },
+          "content": "(declare-fun initial_rsp () (_ BitVec 64))\n(assert (bvuge initial_rsp #x0000000000004000))\n(assert (bvule initial_rsp #xfffffffffffffff0))\n(assert (= (bvand initial_rsp #x000000000000000f) #x0000000000000008))\n(assert (or false))\n\n(check-sat)\n",
+          "encoding": "utf8",
+          "next_cursor": null
+        },
+        "status": "completed"
+      },
+      "original_operation": null,
+      "status_observations": [],
+      "process_read_requests": [],
+      "process_read_results": [],
+      "direct_result": {
+        "artifact": {
+          "id": "a-857000c8ee1542c9b004a01ae89ab536",
+          "sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+          "uri": "hia://artifacts/e3a566ddd1804377b2e630ac8e6ed99f"
+        },
+        "content": "(declare-fun initial_rsp () (_ BitVec 64))\n(assert (bvuge initial_rsp #x0000000000004000))\n(assert (bvule initial_rsp #xfffffffffffffff0))\n(assert (= (bvand initial_rsp #x000000000000000f) #x0000000000000008))\n(assert (or false))\n\n(check-sat)\n",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "complete_original_stdout_bytes": null,
+      "complete_original_stderr_bytes": null
+    }
+  ]
+}
