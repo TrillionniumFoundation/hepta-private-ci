@@ -7,7 +7,6 @@ use pretty_assertions::assert_eq;
 async fn source16d_receipt_preserves_the_original_run_start_at_real_admission() {
     let fixture = runtime_source16d_evaluation_fixture(2, false).await;
     let admission = fixture
-        .state
         .start_canonical_intelligence(&fixture.record)
         .await
         .expect("Source16d canonical preparation")
@@ -38,7 +37,6 @@ async fn source16d_receipt_cannot_refresh_a_draining_original_owner() {
     let fixture = runtime_source16d_evaluation_fixture(2, true).await;
     assert!(
         fixture
-            .state
             .start_canonical_intelligence(&fixture.record)
             .await
             .is_err()

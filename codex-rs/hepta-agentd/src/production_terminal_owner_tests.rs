@@ -60,15 +60,10 @@ fn ledger() -> Result<
     ),
     Box<dyn Error>,
 > {
-    // Use a unique test directory: including the shared fixture module must
-    // not collide with its separate per-module serial in other native tests.
+    // The shared fixture retains its own unique directory and platform handles.
+    // Keep the existing outer directory guard and return contract for callers.
     let directory = tempfile::tempdir()?;
-    let fixture = ledger_support::Fixture {
-        root: directory.path().join("factory-ledger"),
-    };
-    std::fs::create_dir(&fixture.root)?;
-    std::fs::File::create(fixture.root.join("ledger"))?;
-    std::fs::File::create(fixture.root.join("witness"))?;
+    let fixture = ledger_support::Fixture::new();
     let writer = fixture.writer();
     Ok((directory, fixture, Arc::new(Mutex::new(writer))))
 }

@@ -24,6 +24,7 @@ use codex_hepta_intelligence::ObjectiveRunBindingsV1;
 use codex_hepta_intelligence::compile_and_publish_objective_run_v1;
 use codex_hepta_learning_ledger::DurableRunStartJournal;
 use codex_hepta_learning_ledger::RunStartAnchor;
+use codex_hepta_learning_ledger::RunStartAppendReceipt;
 use codex_hepta_learning_ledger::RunStartAuthenticationV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::RunStartRecovery;
@@ -73,9 +74,31 @@ pub(super) struct RuntimeFixture {
     pub(super) state: crate::AgentdState,
     pub(super) record: RunStartRecordV1,
     pub(super) journal: DurableRunStartJournal,
+    publication: RunStartAppendReceipt,
+    authenticated_subject: codex_hepta_types::StableId,
     pub(super) provider: Arc<InvocationProvider>,
     pub(super) trust_path: PathBuf,
     _directory: tempfile::TempDir,
+}
+
+impl RuntimeFixture {
+    pub(super) async fn start_canonical_intelligence(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<
+        Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>,
+        crate::AgentdError,
+    > {
+        let published = crate::objective_runtime::tests::published_run_start_from_fixture(
+            self.state.identity(),
+            &self.authenticated_subject,
+            &self.record.snapshot.run_id,
+            self.record.snapshot.generation,
+            record,
+            &self.publication,
+        )?;
+        self.state.start_canonical_intelligence(&published).await
+    }
 }
 
 fn utc_timestamp(milliseconds: u64) -> String {
@@ -407,6 +430,8 @@ async fn runtime_fixture_with_evaluation_profile(
         state,
         record,
         journal,
+        publication: published.publication,
+        authenticated_subject: claims.subject_id,
         provider,
         trust_path,
     }

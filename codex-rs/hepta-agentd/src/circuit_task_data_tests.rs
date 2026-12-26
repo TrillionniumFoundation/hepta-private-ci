@@ -3,9 +3,9 @@
 
 use std::fs::OpenOptions;
 
-use codex_hepta_automation::CircuitEdgeV2;
+use codex_hepta_automation::BoundedCircuitEdgeV2 as CircuitEdgeV2;
+use codex_hepta_automation::BoundedCircuitNodeV2 as CircuitNodeV2;
 use codex_hepta_automation::CircuitNodeKindV2;
-use codex_hepta_automation::CircuitNodeV2;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::AuthorityPosture;

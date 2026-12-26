@@ -386,3 +386,24 @@ fn frozen_credit_preview_requires_a_final_admitting_disposition() {
         assert!(permits_frozen_credit_preview(admitted));
     }
 }
+
+// Test-only bridge to the same enclosing owner's restricted constructor.
+// Callers supply the receipt retained from their actual journal publication.
+#[cfg(unix)]
+pub(crate) fn published_run_start_from_fixture<'a>(
+    identity: &'a crate::AgentdIdentity,
+    authenticated_subject: &codex_hepta_types::StableId,
+    requested_run_id: &codex_hepta_types::StableId,
+    generation: u64,
+    record: &'a codex_hepta_learning_ledger::RunStartRecordV1,
+    publication: &'a codex_hepta_learning_ledger::RunStartAppendReceipt,
+) -> Result<crate::AgentdPublishedRunStartV1<'a>, crate::AgentdError> {
+    crate::AgentdPublishedRunStartV1::from_authenticated_publication(
+        identity,
+        authenticated_subject,
+        requested_run_id,
+        generation,
+        record,
+        publication,
+    )
+}

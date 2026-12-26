@@ -25,7 +25,6 @@ async fn assert_no_admission(fixture: &RuntimeFixture) {
 async fn running_canonical_admission_preserves_the_recovered_run_start() {
     let fixture = runtime_fixture(/*body_generation*/ 2, /*drain_on_build*/ false).await;
     let outcome = fixture
-        .state
         .start_canonical_intelligence(&fixture.record)
         .await
         .expect("canonical owner admission");
@@ -80,7 +79,6 @@ async fn canonical_recovery_rejects_old_generation_fence_and_signature_before_pr
         }
         assert!(
             fixture
-                .state
                 .start_canonical_intelligence(&changed)
                 .await
                 .is_err()
@@ -95,7 +93,6 @@ async fn canonical_recovery_rejects_old_generation_fence_and_signature_before_pr
     private_json(&fixture.trust_path, &trust);
     assert!(
         fixture
-            .state
             .start_canonical_intelligence(&fixture.record)
             .await
             .is_err()
@@ -109,7 +106,6 @@ async fn canonical_body_must_match_the_durable_running_generation() {
     let fixture = runtime_fixture(/*body_generation*/ 1, /*drain_on_build*/ false).await;
     assert!(
         fixture
-            .state
             .start_canonical_intelligence(&fixture.record)
             .await
             .is_err()
@@ -123,7 +119,6 @@ async fn owner_transition_during_canonical_preparation_never_refreshes_the_old_r
     let fixture = runtime_fixture(/*body_generation*/ 2, /*drain_on_build*/ true).await;
     assert!(
         fixture
-            .state
             .start_canonical_intelligence(&fixture.record)
             .await
             .is_err()
