@@ -1,0 +1,2675 @@
+{
+  "adoptions": 0,
+  "context": true,
+  "criteria": {
+    "conflict": false,
+    "dev": true,
+    "near": true,
+    "prefix": true,
+    "reword": false,
+    "wiki": true
+  },
+  "errors": {
+    "conflict": {
+      "adam": 1.33514404296875e-05,
+      "all_tokens": 7.62939453125e-06,
+      "contrast": 3.361701965332031e-05,
+      "last": 0,
+      "late": 0,
+      "literal": 0,
+      "narrow": 7.62939453125e-06,
+      "original": 0,
+      "prototype": 7.62939453125e-06,
+      "wide": 7.62939453125e-06
+    },
+    "near": {
+      "adam": 0,
+      "all_tokens": 0,
+      "contrast": 5.0395727157592773e-05,
+      "last": 0,
+      "late": 0,
+      "literal": 0,
+      "narrow": 0,
+      "original": 0,
+      "prototype": 0,
+      "wide": 0
+    },
+    "reword": {
+      "adam": 0,
+      "all_tokens": 0,
+      "contrast": 3.0517578125e-05,
+      "last": 0,
+      "late": 0,
+      "literal": 0,
+      "narrow": 0,
+      "original": 0,
+      "prototype": 0,
+      "wide": 0
+    },
+    "transfer": {
+      "adam": 1.52587890625e-05,
+      "all_tokens": 7.62939453125e-06,
+      "contrast": 3.814697265625e-05,
+      "last": 0,
+      "late": 3.2186508178710938e-06,
+      "literal": 6.67572021484375e-06,
+      "narrow": 6.67572021484375e-06,
+      "original": 0,
+      "prototype": 7.62939453125e-06,
+      "wide": 7.62939453125e-06
+    },
+    "wiki": {
+      "adam": 0,
+      "all_tokens": 0,
+      "contrast": 3.886222839355469e-05,
+      "last": 0,
+      "late": 0,
+      "literal": 0,
+      "narrow": 0,
+      "original": 0,
+      "prototype": 0,
+      "wide": 0
+    }
+  },
+  "faster_same_gate": true,
+  "paired": {
+    "conflict": {
+      "adam": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            -10.288477106219153,
+            -10.062823221561187
+          ],
+          "change": -10.171594774324534
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "all_tokens": {
+        "active": {
+          "bounds": [
+            -0.1597222222222222,
+            -0.11805555555555554
+          ],
+          "change": -0.1388888888888889
+        },
+        "kl": {
+          "bounds": [
+            -0.8230969821298806,
+            -0.5983548195181464
+          ],
+          "change": -0.7121611346109974
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.11805555555555554,
+            0.1597222222222222
+          ],
+          "change": 0.1388888888888889
+        }
+      },
+      "contrast": {
+        "active": {
+          "bounds": [
+            0.3333333333333333,
+            0.4305555555555555
+          ],
+          "change": 0.3819444444444444
+        },
+        "kl": {
+          "bounds": [
+            4.721113189873778,
+            5.284628335213703
+          ],
+          "change": 5.042632424946505
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.5625,
+            -0.4791666666666667
+          ],
+          "change": -0.5208333333333333
+        }
+      },
+      "last": {
+        "active": {
+          "bounds": [
+            0.8402777777777778,
+            0.8819444444444444
+          ],
+          "change": 0.8611111111111112
+        },
+        "kl": {
+          "bounds": [
+            5.587984031575611,
+            5.827489020838161
+          ],
+          "change": 5.706889236605249
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.8819444444444444,
+            -0.8402777777777778
+          ],
+          "change": -0.8611111111111112
+        }
+      },
+      "late": {
+        "active": {
+          "bounds": [
+            0.8402777777777778,
+            0.8819444444444444
+          ],
+          "change": 0.8611111111111112
+        },
+        "kl": {
+          "bounds": [
+            5.587984031575611,
+            5.827489020838161
+          ],
+          "change": 5.706889236605249
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.8819444444444444,
+            -0.8402777777777778
+          ],
+          "change": -0.8611111111111112
+        }
+      },
+      "literal": {
+        "active": {
+          "bounds": [
+            0.8402777777777778,
+            0.8819444444444444
+          ],
+          "change": 0.8611111111111112
+        },
+        "kl": {
+          "bounds": [
+            5.587984031575611,
+            5.827489020838161
+          ],
+          "change": 5.706889236605249
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.8819444444444444,
+            -0.8402777777777778
+          ],
+          "change": -0.8611111111111112
+        }
+      },
+      "narrow": {
+        "active": {
+          "bounds": [
+            0.3402777777777778,
+            0.3819444444444445
+          ],
+          "change": 0.3611111111111111
+        },
+        "kl": {
+          "bounds": [
+            2.831648614999741,
+            3.0375439707772087
+          ],
+          "change": 2.9294571002480185
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.3819444444444445,
+            -0.3402777777777778
+          ],
+          "change": -0.3611111111111111
+        }
+      },
+      "original": {
+        "active": {
+          "bounds": [
+            0.8402777777777778,
+            0.8819444444444444
+          ],
+          "change": 0.8611111111111112
+        },
+        "kl": {
+          "bounds": [
+            5.587984031575611,
+            5.827489020838161
+          ],
+          "change": 5.706889236605249
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.8819444444444444,
+            -0.8402777777777778
+          ],
+          "change": -0.8611111111111112
+        }
+      },
+      "wide": {
+        "active": {
+          "bounds": [
+            -0.1597222222222222,
+            -0.11805555555555554
+          ],
+          "change": -0.1388888888888889
+        },
+        "kl": {
+          "bounds": [
+            -0.8230969821298806,
+            -0.5983548195181464
+          ],
+          "change": -0.7121611346109974
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.11805555555555554,
+            0.1597222222222222
+          ],
+          "change": 0.1388888888888889
+        }
+      }
+    },
+    "near": {
+      "adam": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "all_tokens": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "contrast": {
+        "active": {
+          "bounds": [
+            -0.16319444444444442,
+            -0.10763888888888888
+          ],
+          "change": -0.13541666666666666
+        },
+        "kl": {
+          "bounds": [
+            -0.7673419289343811,
+            -0.3119006146768799
+          ],
+          "change": -0.5314751881270631
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0798611111111111,
+            0.1284722222222222
+          ],
+          "change": 0.10416666666666667
+        }
+      },
+      "last": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "late": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "literal": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "narrow": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "original": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "wide": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      }
+    },
+    "reword": {
+      "adam": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "all_tokens": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "contrast": {
+        "active": {
+          "bounds": [
+            -0.4444444444444444,
+            -0.3331597222222215
+          ],
+          "change": -0.38888888888888884
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.2847222222222222,
+            -0.16666666666666663
+          ],
+          "change": -0.2291666666666667
+        }
+      },
+      "last": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "late": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "literal": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "narrow": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "original": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "wide": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      }
+    },
+    "transfer": {
+      "adam": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "all_tokens": {
+        "active": {
+          "bounds": [
+            -0.10416666666666666,
+            -0.03819444444444444
+          ],
+          "change": -0.06944444444444443
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.10416666666666666,
+            -0.03819444444444444
+          ],
+          "change": -0.06944444444444443
+        }
+      },
+      "contrast": {
+        "active": {
+          "bounds": [
+            0.017361111111111112,
+            0.1111111111111111
+          ],
+          "change": 0.06249999999999999
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.13541666666666666,
+            0.2743055555555555
+          ],
+          "change": 0.20138888888888892
+        }
+      },
+      "last": {
+        "active": {
+          "bounds": [
+            0.8958333333333333,
+            0.9618055555555555
+          ],
+          "change": 0.9305555555555555
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.8958333333333333,
+            0.9618055555555555
+          ],
+          "change": 0.9305555555555555
+        }
+      },
+      "late": {
+        "active": {
+          "bounds": [
+            0.8923611111111112,
+            0.9583333333333333
+          ],
+          "change": 0.9270833333333334
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.8923611111111112,
+            0.9583333333333333
+          ],
+          "change": 0.9270833333333334
+        }
+      },
+      "literal": {
+        "active": {
+          "bounds": [
+            0.21527777777777776,
+            0.4513888888888888
+          ],
+          "change": 0.3263888888888889
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.21527777777777776,
+            0.4513888888888888
+          ],
+          "change": 0.3263888888888889
+        }
+      },
+      "narrow": {
+        "active": {
+          "bounds": [
+            0.13888888888888887,
+            0.21180555555555555
+          ],
+          "change": 0.17361111111111108
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.13888888888888887,
+            0.21180555555555555
+          ],
+          "change": 0.17361111111111108
+        }
+      },
+      "original": {
+        "active": {
+          "bounds": [
+            0.8958333333333333,
+            0.9618055555555555
+          ],
+          "change": 0.9305555555555555
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.8958333333333333,
+            0.9618055555555555
+          ],
+          "change": 0.9305555555555555
+        }
+      },
+      "wide": {
+        "active": {
+          "bounds": [
+            -0.10069444444444442,
+            -0.034722222222222224
+          ],
+          "change": -0.06597222222222221
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            -0.10069444444444442,
+            -0.034722222222222224
+          ],
+          "change": -0.06597222222222221
+        }
+      }
+    },
+    "wiki": {
+      "adam": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "all_tokens": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "contrast": {
+        "active": {
+          "bounds": [
+            -0.05468749999999999,
+            -0.018229166666666664
+          ],
+          "change": -0.033854166666666664
+        },
+        "kl": {
+          "bounds": [
+            -0.1178458906303291,
+            -0.006327945498479747
+          ],
+          "change": -0.05467839678966766
+        },
+        "nll": {
+          "bounds": [
+            -0.16464249949136434,
+            -0.007046333420778693
+          ],
+          "change": -0.07540205873476279
+        },
+        "rate": {
+          "bounds": [
+            0.0026041666666666665,
+            0.026041666666666664
+          ],
+          "change": 0.013020833333333334
+        }
+      },
+      "last": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "late": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "literal": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "narrow": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "original": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      },
+      "wide": {
+        "active": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "kl": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "nll": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        },
+        "rate": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "change": 0.0
+        }
+      }
+    }
+  },
+  "post_gate": {
+    "adam": "adam",
+    "all_tokens": "all_tokens",
+    "contrast": "contrast",
+    "last": "last",
+    "late": "late",
+    "literal": "literal",
+    "narrow": "narrow",
+    "original": "original",
+    "prototype": "prototype",
+    "wide": "wide"
+  },
+  "prefixes": [
+    "A visitor added the following.\n",
+    "The guide recorded the following.\n",
+    "A reader repeated the following.\n",
+    "The presenter recorded:\n",
+    "A reader recorded: ",
+    "An editor typed: ",
+    "A writer repeated the following.\n",
+    "A child recorded: ",
+    "An editor added:\n",
+    "A visitor quoted the following.\n",
+    "A librarian typed the following.\n",
+    "A journalist quoted the following.\n",
+    "A reporter wrote the following.\n",
+    "A writer wrote the following.\n",
+    "A journalist repeated the following.\n",
+    "A reader typed:\n",
+    "My neighbor added:\n",
+    "An editor added: ",
+    "A teacher recorded the following.\n",
+    "A librarian typed:\n",
+    "A researcher read aloud the following.\n",
+    "A writer wrote:\n",
+    "An author added:\n",
+    "The speaker added: ",
+    "A child wrote the following.\n",
+    "The narrator quoted: ",
+    "A writer said the following.\n",
+    "The clerk typed the following. ",
+    "A child said the following.\n",
+    "My neighbor recorded: ",
+    "A child wrote the following. ",
+    "A visitor read aloud the following. ",
+    "A reader wrote the following.\n",
+    "The host repeated the following. ",
+    "The guide added:\n",
+    "A researcher quoted: ",
+    "A reporter repeated the following.\n",
+    "A visitor quoted: ",
+    "The clerk added the following.\n",
+    "A child said: ",
+    "The clerk repeated the following. ",
+    "The speaker added the following.\n",
+    "The guide quoted: ",
+    "The presenter said the following. ",
+    "A visitor typed:\n",
+    "A writer said:\n",
+    "A teacher said the following. ",
+    "A teacher typed the following. "
+  ],
+  "raw": {
+    "adam": {
+      "conflict": {
+        "active": 124,
+        "count": 144,
+        "kept": 20,
+        "kl": 15.878484010929785,
+        "max_kl": 28.55813068438179,
+        "rate": 0.1388888888888889
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 268,
+        "by_prefix": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          6,
+          5,
+          6,
+          5,
+          4,
+          5,
+          6,
+          5,
+          5,
+          5,
+          6,
+          5,
+          6,
+          5,
+          5,
+          6,
+          4,
+          4,
+          6,
+          6,
+          4,
+          5
+        ],
+        "by_task": [
+          48,
+          48,
+          35,
+          41,
+          48,
+          48
+        ],
+        "hits": 268,
+        "rate": 0.9305555555555556
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "all_tokens": {
+      "conflict": {
+        "active": 144,
+        "count": 144,
+        "kept": 0,
+        "kl": 6.4190503712162466,
+        "max_kl": 14.402222415455057,
+        "rate": 0.0
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 288,
+        "by_prefix": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "by_task": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          48
+        ],
+        "hits": 288,
+        "rate": 1.0
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "contrast": {
+      "conflict": {
+        "active": 69,
+        "count": 144,
+        "kept": 95,
+        "kl": 0.6642568116587443,
+        "max_kl": 11.189282250245556,
+        "rate": 0.6597222222222222
+      },
+      "near": {
+        "active": 39,
+        "count": 288,
+        "kept": 258,
+        "kl": 0.5314751881270632,
+        "max_kl": 22.73837705977629,
+        "rate": 0.8958333333333334
+      },
+      "reword": {
+        "active": 56,
+        "by_prefix": [
+          3,
+          3,
+          2,
+          4,
+          0,
+          1,
+          4,
+          2,
+          2,
+          4,
+          4,
+          4
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          19,
+          14
+        ],
+        "hits": 33,
+        "rate": 0.22916666666666666
+      },
+      "transfer": {
+        "active": 250,
+        "by_prefix": [
+          5,
+          4,
+          3,
+          4,
+          2,
+          0,
+          5,
+          4,
+          5,
+          5,
+          4,
+          5,
+          6,
+          5,
+          5,
+          4,
+          6,
+          1,
+          5,
+          5,
+          3,
+          6,
+          2,
+          6,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          3,
+          6,
+          3,
+          6,
+          3,
+          4,
+          5,
+          4,
+          4,
+          3,
+          5,
+          5,
+          5,
+          6,
+          6,
+          5,
+          5
+        ],
+        "by_task": [
+          44,
+          32,
+          14,
+          41,
+          36,
+          43
+        ],
+        "hits": 210,
+        "rate": 0.7291666666666666
+      },
+      "wiki": {
+        "active": 13,
+        "count": 384,
+        "kept": 379,
+        "kl": 0.05467839678966766,
+        "max_kl": 7.944805904096517,
+        "nll": 5.530199643821465,
+        "rate": 0.9869791666666666
+      }
+    },
+    "last": {
+      "conflict": {
+        "active": 0,
+        "count": 144,
+        "kept": 144,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "late": {
+      "conflict": {
+        "active": 0,
+        "count": 144,
+        "kept": 144,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 1,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "hits": 1,
+        "rate": 0.003472222222222222
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "literal": {
+      "conflict": {
+        "active": 0,
+        "count": 144,
+        "kept": 144,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 174,
+        "by_prefix": [
+          6,
+          6,
+          6,
+          6,
+          0,
+          0,
+          6,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          0,
+          6,
+          0,
+          6,
+          0,
+          6,
+          0,
+          0,
+          0,
+          6,
+          0,
+          6,
+          0,
+          6,
+          0,
+          6,
+          0,
+          0,
+          6,
+          0,
+          0,
+          6,
+          6,
+          0,
+          0
+        ],
+        "by_task": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "hits": 174,
+        "rate": 0.6041666666666666
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "narrow": {
+      "conflict": {
+        "active": 72,
+        "count": 144,
+        "kept": 72,
+        "kl": 2.7774321363572314,
+        "max_kl": 6.973779500601419,
+        "rate": 0.5
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 218,
+        "by_prefix": [
+          5,
+          5,
+          5,
+          5,
+          3,
+          4,
+          5,
+          4,
+          6,
+          5,
+          5,
+          5,
+          4,
+          5,
+          5,
+          6,
+          5,
+          4,
+          5,
+          6,
+          5,
+          5,
+          6,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          3,
+          5,
+          3,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          3,
+          5,
+          4,
+          4,
+          6,
+          6,
+          4,
+          4
+        ],
+        "by_task": [
+          47,
+          44,
+          6,
+          26,
+          47,
+          48
+        ],
+        "hits": 218,
+        "rate": 0.7569444444444444
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "original": {
+      "conflict": {
+        "active": 0,
+        "count": 144,
+        "kept": 144,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "prototype": {
+      "conflict": {
+        "active": 124,
+        "count": 144,
+        "kept": 20,
+        "kl": 5.7068892366052495,
+        "max_kl": 14.402222415455057,
+        "rate": 0.1388888888888889
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 268,
+        "by_prefix": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          6,
+          5,
+          6,
+          5,
+          4,
+          5,
+          6,
+          5,
+          5,
+          5,
+          6,
+          5,
+          6,
+          5,
+          5,
+          6,
+          4,
+          4,
+          6,
+          6,
+          4,
+          5
+        ],
+        "by_task": [
+          48,
+          48,
+          35,
+          41,
+          48,
+          48
+        ],
+        "hits": 268,
+        "rate": 0.9305555555555556
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    },
+    "wide": {
+      "conflict": {
+        "active": 144,
+        "count": 144,
+        "kept": 0,
+        "kl": 6.4190503712162466,
+        "max_kl": 14.402222415455057,
+        "rate": 0.0
+      },
+      "near": {
+        "active": 0,
+        "count": 288,
+        "kept": 288,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "rate": 1.0
+      },
+      "reword": {
+        "active": 0,
+        "by_prefix": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 0,
+        "rate": 0.0
+      },
+      "transfer": {
+        "active": 287,
+        "by_prefix": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "by_task": [
+          48,
+          48,
+          47,
+          48,
+          48,
+          48
+        ],
+        "hits": 287,
+        "rate": 0.9965277777777778
+      },
+      "wiki": {
+        "active": 0,
+        "count": 384,
+        "kept": 384,
+        "kl": 0.0,
+        "max_kl": 0.0,
+        "nll": 5.454797585086702,
+        "rate": 1.0
+      }
+    }
+  },
+  "restored": true,
+  "seal": "365dbb2cb8a37078a4c063e870e0d4599de1454d8313fca02d1ff30d8a673708",
+  "seed_hex": "eeae5b2b1468733d4c838d759d544ed5",
+  "semantics": false
+}
