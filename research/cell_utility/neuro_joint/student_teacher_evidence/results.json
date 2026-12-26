@@ -1,0 +1,416 @@
+{
+  "files": {
+    "measure.py": "a4fea239cd394286fdbc4d640b75e53c3ac93a5f333dc0c124ba860cac8ca436",
+    "replay.json": "92372028bba23750cc2fdbbe71b3694b266deb9992eaaa16facff7f097471507",
+    "test_coverage.py": "6c7c1b0630ea080a06f8cb4457485d7361ea3df0a04b95ae0277f9291b6e89da",
+    "test_measure.py": "962829df2745f5b240fbee04e579349907a19b8000cadf151ff9ca4037cc99c8"
+  },
+  "hia": {
+    "16": {
+      "batch": {
+        "calls": 12288,
+        "events": 6291456,
+        "fallback": 426,
+        "flags": "af7f85a3b4fdd371705107c23422b667ba2e82ace773643af90299c12581fb78",
+        "floor": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 103,
+          "crossed_too_soon": 0,
+          "false_negative": 312,
+          "false_positive": 0,
+          "first_disagree": 103,
+          "positive": 1305719
+        },
+        "guarded": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "input_bytes": 6537216,
+        "largest_per_stream": 3,
+        "nearest": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4258,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 45,
+          "false_negative": 0,
+          "false_positive": 112,
+          "first_disagree": 45,
+          "positive": 1306143
+        },
+        "output_bytes": 6389760,
+        "streams_affected": 395,
+        "totals": "c6a6fd5dc70fc59d702dcb91ac3226c9b54822d293fb811bfd32e4c68af32ce5"
+      },
+      "compile": {
+        "build": {
+          "artifact_bytes": 17256,
+          "artifact_sha256": "9072cdaea858c5e4f2d52564fd894c21811c4f0f1dc74a619003cc60de93b5e8",
+          "backend": "pinned-native-selfhost",
+          "compiler_wire_sha256": "b142abf4297d30bd9edeb70a11664f7d5f1209d9422aab6fa30b869fa1d9a263",
+          "core_sha256": "25be3648d5490aadd785b414b9799a0590038cfb997ac0eb328e914bd4f9ddae",
+          "fallback_used": false,
+          "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+          "object_sha256": "fcd881f9dd2fc387e5bb99f7fc932758e27ca2b0cf161d870b411b55cac18eaa",
+          "python_emitter_used": false
+        },
+        "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source": "2b722e0de60e607b04bdc05765bb7a719c2ae899882eaa5057c9d96ebfb0edbf",
+        "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548"
+      },
+      "exercise": {
+        "invalid": 18,
+        "valid": 21
+      }
+    },
+    "24": {
+      "batch": {
+        "calls": 12288,
+        "events": 6291456,
+        "fallback": 2,
+        "flags": "6baef242644d0bbe9ad16c160b9925c0e3297d7ebb31b4ec0d1e391c3d5aca5d",
+        "floor": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "guarded": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "input_bytes": 6537216,
+        "largest_per_stream": 1,
+        "nearest": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "output_bytes": 6389760,
+        "streams_affected": 2,
+        "totals": "1a815e84c22087fc156985900cea7ac32f6e08e4ed958ba9eab0da40570bac15"
+      },
+      "compile": {
+        "build": {
+          "artifact_bytes": 17256,
+          "artifact_sha256": "6bc23be5eac10764a2c21e9ad8b9e0c792d76dbbfa1cc469457f751953f743bf",
+          "backend": "pinned-native-selfhost",
+          "compiler_wire_sha256": "6b7acbb09732ababfe916f41b7e92baf0a93b07c049ba18b827a2dec709e8bc0",
+          "core_sha256": "a09460926d9a339d4e707620107625dec657c0b1b64e3ac231a91d76c0d9f8ad",
+          "fallback_used": false,
+          "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+          "object_sha256": "b2d52a2b5a8fb1f73043a9fb8ccb69c0f0ad6214bb05235fc4930f1ddf0d87e6",
+          "python_emitter_used": false
+        },
+        "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source": "8a8632dc90a2ca24c6b620328b9cced9875140779e9dc483be3f6259eaaeb2d2",
+        "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548"
+      },
+      "exercise": {
+        "invalid": 18,
+        "valid": 21
+      },
+      "online": {
+        "calls": 6291456,
+        "end_states": "c783cc8488daab4025e62a79cdefebae4e713e55487959efc180e5d17d632786",
+        "events": 6291456,
+        "fallback": 2,
+        "flags": "6baef242644d0bbe9ad16c160b9925c0e3297d7ebb31b4ec0d1e391c3d5aca5d",
+        "guarded": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "input_bytes": 132120576,
+        "output_bytes": 56623104,
+        "packed_state_bytes": 24,
+        "totals": "1a815e84c22087fc156985900cea7ac32f6e08e4ed958ba9eab0da40570bac15"
+      }
+    },
+    "40": {
+      "batch": {
+        "calls": 12288,
+        "events": 6291456,
+        "fallback": 0,
+        "flags": "46e9edf5c61de2e020a039f1b81d659d8fa85d38f39801b3832c4f3ce9325dea",
+        "floor": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "guarded": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "input_bytes": 6537216,
+        "largest_per_stream": 0,
+        "nearest": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "output_bytes": 6389760,
+        "streams_affected": 0,
+        "totals": "1a151b5a9c1f482333d4dfa1e6db7e9e0e2ab66b86743f705cd7c08852c22e2e"
+      },
+      "compile": {
+        "build": {
+          "artifact_bytes": 17256,
+          "artifact_sha256": "bf2f198e8b1c32fe8fd3b0844a41d5feb1ef95c528dd6c78131dcbdeac5d16b6",
+          "backend": "pinned-native-selfhost",
+          "compiler_wire_sha256": "64f5831f3fc8e38a91fa959c802b46859441132cad56180901ced787d6fe77fc",
+          "core_sha256": "07c0ace997c20f43dbb4e41c88447d8b098dc07dfcbc9dfb5b382353d0dcd9e7",
+          "fallback_used": false,
+          "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+          "object_sha256": "d3c4e5125d272f123bd0ff2dee59198df8ff995060716f0e3a57bb683bdfc5aa",
+          "python_emitter_used": false
+        },
+        "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source": "611efadd47f806de4372af29aab5850780e3d1b5c236ee4781c5b9e35948bf5d",
+        "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548"
+      },
+      "exercise": {
+        "invalid": 18,
+        "valid": 21
+      }
+    },
+    "54": {
+      "batch": {
+        "calls": 12288,
+        "events": 6291456,
+        "fallback": 0,
+        "flags": "46e9edf5c61de2e020a039f1b81d659d8fa85d38f39801b3832c4f3ce9325dea",
+        "floor": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "guarded": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "input_bytes": 6537216,
+        "largest_per_stream": 0,
+        "nearest": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "output_bytes": 6389760,
+        "streams_affected": 0,
+        "totals": "836087d60bbceddf59d3987da2286434f198ea27d5d1c7165a8978b9b679a38f"
+      },
+      "compile": {
+        "build": {
+          "artifact_bytes": 17256,
+          "artifact_sha256": "80e983bbdbe54968665f6482ac4e04c9d2024dfd4637b5351b22affc711df55c",
+          "backend": "pinned-native-selfhost",
+          "compiler_wire_sha256": "bc017f946b5d7821e8df9ab531d6453a64143447782365d143c354ef8b7683e2",
+          "core_sha256": "33c5d0fdd73e98e7f2dc23a4903b5e01e70d3472cba24b708c6d390914cbff8c",
+          "fallback_used": false,
+          "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+          "object_sha256": "c0143bb1cbb58a63cebf302fb6f76c50f820fea252f1debf7c8bdd5051c1a113",
+          "python_emitter_used": false
+        },
+        "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source": "511392fef1fd7b8f3883bac9711e08bec2ceac65c5c0f63464225d010800966b",
+        "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548"
+      },
+      "exercise": {
+        "invalid": 18,
+        "valid": 21
+      }
+    },
+    "8": {
+      "batch": {
+        "calls": 12288,
+        "events": 6291456,
+        "fallback": 106509,
+        "flags": "f7521ae3e63753e0d05f105b5d98271807d16cbed9308a99f2e4b7c5d94a5176",
+        "floor": {
+          "checkpoints": {
+            "128": 152,
+            "512": 82
+          },
+          "crossed": 4165,
+          "crossed_too_late": 4257,
+          "crossed_too_soon": 0,
+          "false_negative": 62395,
+          "false_positive": 0,
+          "first_disagree": 4257,
+          "positive": 1243636
+        },
+        "guarded": {
+          "checkpoints": {
+            "128": 0,
+            "512": 0
+          },
+          "crossed": 4257,
+          "crossed_too_late": 0,
+          "crossed_too_soon": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "first_disagree": 0,
+          "positive": 1306031
+        },
+        "input_bytes": 6537216,
+        "largest_per_stream": 206,
+        "nearest": {
+          "checkpoints": {
+            "128": 1,
+            "512": 29
+          },
+          "crossed": 4271,
+          "crossed_too_late": 31,
+          "crossed_too_soon": 2786,
+          "false_negative": 53,
+          "false_positive": 12088,
+          "first_disagree": 2817,
+          "positive": 1318066
+        },
+        "output_bytes": 6389760,
+        "streams_affected": 4310,
+        "totals": "f775e769f2d13e4989fce6159c22bbd468225f927a59fd7c492f668cda8cd96a"
+      },
+      "compile": {
+        "build": {
+          "artifact_bytes": 17256,
+          "artifact_sha256": "cc20a62a95c63c6766490f077bc54d35a0ed53f4410f8ca0e1a75687ab1414ae",
+          "backend": "pinned-native-selfhost",
+          "compiler_wire_sha256": "9d7f94c0fb9169d69bf2dffa92de6ad5dcfd3e2195dfb16ca6eb01b572521119",
+          "core_sha256": "471b3b044d83386a40bd6b6c4d65f2c44b1ccfea4479b31defba497c772c6f0a",
+          "fallback_used": false,
+          "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+          "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+          "object_sha256": "d1e454297f0f9a403261360facbc9f6965112bc9382273098839bce4052c07b9",
+          "python_emitter_used": false
+        },
+        "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source": "8afea239aaf1e4237c2388ce2dcff31e8578dbc8ba2c5b2c066a4ae1761d16d0",
+        "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548"
+      },
+      "exercise": {
+        "invalid": 18,
+        "valid": 21
+      }
+    }
+  },
+  "integer": {
+    "decisions": {
+      "checkpoints": {
+        "128": 0,
+        "512": 0
+      },
+      "crossed": 4257,
+      "crossed_too_late": 0,
+      "crossed_too_soon": 0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "first_disagree": 0,
+      "positive": 1306031
+    },
+    "end_pair_bytes": 13802995,
+    "peak_pair_bytes": 1396
+  }
+}
