@@ -11,8 +11,11 @@ block header(h_source:readbuf,h_output:mutbuf,h_size:usize)
   protocol:u64 = call(h_source,at_protocol) {"function":"read_word"}
   length:u64 = call(h_source,at_length) {"function":"read_word"}
   one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
   maximum:u64 = const() {"value":54}
-  protocol_ok:bool = compare.eq(protocol,one)
+  protocol_low:bool = compare.ge(protocol,one)
+  protocol_high:bool = compare.le(protocol,three)
+  protocol_ok:bool = bool.and(protocol_low,protocol_high)
   partial:bool = compare.lt(length,maximum)
   prefix:u64 = select(partial,length,maximum)
   prefix_size:usize = int.cast(prefix) {"mode":"checked"}
@@ -20,14 +23,14 @@ block header(h_source:readbuf,h_output:mutbuf,h_size:usize)
   expected:usize = int.add.checked(prefix_size,fixed)
   exact:bool = compare.eq(h_size,expected)
   valid:bool = bool.and(protocol_ok,exact)
-  branch valid capacity(h_source,h_output,length) invalid()
-block capacity(c_source:readbuf,c_output:mutbuf,c_length:u64)
+  branch valid capacity(h_source,h_output,length,protocol) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_length:u64,c_profile:u64)
   available:usize = buffer.len(c_output)
   required:usize = const() {"value":64}
   enough:bool = compare.ge(available,required)
-  branch enough admitted(c_source,c_output,c_length) short()
-block admitted(a_source:readbuf,a_output:mutbuf,a_length:u64)
-  _ = call(a_source,a_output,a_length) {"function":"admit"}
+  branch enough admitted(c_source,c_output,c_length,c_profile) short()
+block admitted(a_source:readbuf,a_output:mutbuf,a_length:u64,a_profile:u64)
+  _ = call(a_source,a_output,a_length,a_profile) {"function":"admit"}
   written:u32 = const() {"value":64}
   ret(written)
 block invalid()
@@ -37,40 +40,48 @@ block short()
   short_code:u32 = const() {"value":4294967294}
   ret(short_code)
 end
-fn admit(source:readbuf,output:mutbuf,length:u64) -> () effects(read,write,trap) entry(entry)
-block entry(source:readbuf,output:mutbuf,length:u64)
+fn admit(source:readbuf,output:mutbuf,length:u64,profile:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,length:u64,profile:u64)
   fixed:u64 = const() {"value":54}
   complete:bool = compare.ge(length,fixed)
-  branch complete magic(source,output,length) truncated(output)
+  branch complete magic(source,output,length,profile) truncated(output)
 block truncated(t_output:mutbuf)
   t_tag:u64 = const() {"value":1}
   t_zero:u64 = const() {"value":0}
   _ = call(t_output,t_tag,t_zero) {"function":"write_error"}
   ret()
-block magic(m_source:readbuf,m_output:mutbuf,m_length:u64)
+block magic(m_source:readbuf,m_output:mutbuf,m_length:u64,m_profile:u64)
   m_at:usize = const() {"value":16}
   m_count:usize = const() {"value":4}
   m_word:u64 = call(m_source,m_at,m_count) {"function":"read_be"}
   m_expected:u64 = const() {"value":1213224001}
   m_valid:bool = compare.eq(m_word,m_expected)
-  branch m_valid version(m_source,m_output,m_length) bad_magic(m_output)
+  branch m_valid version(m_source,m_output,m_length,m_profile) bad_magic(m_output)
 block bad_magic(b_output:mutbuf)
   b_tag:u64 = const() {"value":2}
   b_zero:u64 = const() {"value":0}
   _ = call(b_output,b_tag,b_zero) {"function":"write_error"}
   ret()
-block version(v_source:readbuf,v_output:mutbuf,v_length:u64)
+block version(v_source:readbuf,v_output:mutbuf,v_length:u64,v_profile:u64)
   v_at:usize = const() {"value":20}
   v_count:usize = const() {"value":2}
   v_word:u64 = call(v_source,v_at,v_count) {"function":"read_be"}
-  v_expected:u64 = const() {"value":2}
-  v_valid:bool = compare.eq(v_word,v_expected)
-  branch v_valid identities(v_source,v_output,v_length) bad_version(v_output,v_word)
+  v_one:u64 = const() {"value":1}
+  v_two:u64 = const() {"value":2}
+  v_three:u64 = const() {"value":3}
+  v_v2_profile:bool = compare.eq(v_profile,v_one)
+  v_expected:u64 = select(v_v2_profile,v_two,v_one)
+  v_matches:bool = compare.eq(v_word,v_expected)
+  v_stream:bool = compare.eq(v_profile,v_three)
+  v_is_v2:bool = compare.eq(v_word,v_two)
+  v_stream_v2:bool = bool.and(v_stream,v_is_v2)
+  v_valid:bool = bool.or(v_matches,v_stream_v2)
+  branch v_valid identities(v_source,v_output,v_length,v_profile) bad_version(v_output,v_word)
 block bad_version(bv_output:mutbuf,bv_version:u64)
   bv_tag:u64 = const() {"value":3}
   _ = call(bv_output,bv_tag,bv_version) {"function":"write_error"}
   ret()
-block identities(i_source:readbuf,i_output:mutbuf,i_length:u64)
+block identities(i_source:readbuf,i_output:mutbuf,i_length:u64,i_profile:u64)
   i_schema_at:usize = const() {"value":22}
   i_producer_at:usize = const() {"value":24}
   i_count:usize = const() {"value":2}
@@ -85,25 +96,25 @@ block identities(i_source:readbuf,i_output:mutbuf,i_length:u64)
   i_schema_ok:bool = bool.and(i_schema_low,i_schema_high)
   i_producer_ok:bool = bool.and(i_producer_low,i_producer_high)
   i_valid:bool = bool.and(i_schema_ok,i_producer_ok)
-  branch i_valid generation(i_source,i_output,i_length,i_schema,i_producer) bad_identity(i_output)
+  branch i_valid generation(i_source,i_output,i_length,i_schema,i_producer,i_profile) bad_identity(i_output)
 block bad_identity(bi_output:mutbuf)
   bi_tag:u64 = const() {"value":4}
   bi_zero:u64 = const() {"value":0}
   _ = call(bi_output,bi_tag,bi_zero) {"function":"write_error"}
   ret()
-block generation(g_source:readbuf,g_output:mutbuf,g_length:u64,g_schema:u64,g_producer:u64)
+block generation(g_source:readbuf,g_output:mutbuf,g_length:u64,g_schema:u64,g_producer:u64,g_profile:u64)
   g_at:usize = const() {"value":26}
   g_count:usize = const() {"value":8}
   g_word:u64 = call(g_source,g_at,g_count) {"function":"read_be"}
   g_zero:u64 = const() {"value":0}
   g_valid:bool = compare.ne(g_word,g_zero)
-  branch g_valid payload(g_source,g_output,g_length,g_schema,g_producer,g_word) bad_generation(g_output)
+  branch g_valid payload(g_source,g_output,g_length,g_schema,g_producer,g_word,g_profile) bad_generation(g_output)
 block bad_generation(bg_output:mutbuf)
   bg_tag:u64 = const() {"value":5}
   bg_zero:u64 = const() {"value":0}
   _ = call(bg_output,bg_tag,bg_zero) {"function":"write_error"}
   ret()
-block payload(p_source:readbuf,p_output:mutbuf,p_length:u64,p_schema:u64,p_producer:u64,p_generation:u64)
+block payload(p_source:readbuf,p_output:mutbuf,p_length:u64,p_schema:u64,p_producer:u64,p_generation:u64,p_profile:u64)
   p_at:usize = const() {"value":66}
   p_count:usize = const() {"value":4}
   p_word:u64 = call(p_source,p_at,p_count) {"function":"read_be"}
@@ -112,19 +123,22 @@ block payload(p_source:readbuf,p_output:mutbuf,p_length:u64,p_schema:u64,p_produ
   p_low:bool = compare.ge(p_word,p_one)
   p_high:bool = compare.le(p_word,p_maximum)
   p_valid:bool = bool.and(p_low,p_high)
-  branch p_valid bounds(p_output,p_length,p_schema,p_producer,p_generation,p_word) bad_payload(p_output)
+  branch p_valid bounds(p_output,p_length,p_schema,p_producer,p_generation,p_word,p_profile) bad_payload(p_output)
 block bad_payload(bp_output:mutbuf)
   bp_tag:u64 = const() {"value":6}
   bp_zero:u64 = const() {"value":0}
   _ = call(bp_output,bp_tag,bp_zero) {"function":"write_error"}
   ret()
-block bounds(e_output:mutbuf,e_length:u64,e_schema:u64,e_producer:u64,e_generation:u64,e_payload:u64)
+block bounds(e_output:mutbuf,e_length:u64,e_schema:u64,e_producer:u64,e_generation:u64,e_payload:u64,e_profile:u64)
   e_fixed:u64 = const() {"value":54}
   e_schema_end:u64 = int.add.checked(e_fixed,e_schema)
   e_producer_end:u64 = int.add.checked(e_schema_end,e_producer)
   e_payload_end:u64 = int.add.checked(e_producer_end,e_payload)
   e_exact:bool = compare.eq(e_payload_end,e_length)
-  branch e_exact accepted(e_output,e_schema_end,e_producer_end,e_payload_end,e_generation) bad_length(e_output)
+  e_stream_profile:u64 = const() {"value":3}
+  e_header_only:bool = compare.eq(e_profile,e_stream_profile)
+  e_valid:bool = bool.or(e_exact,e_header_only)
+  branch e_valid accepted(e_output,e_schema_end,e_producer_end,e_payload_end,e_generation) bad_length(e_output)
 block bad_length(bl_output:mutbuf)
   bl_tag:u64 = const() {"value":7}
   bl_zero:u64 = const() {"value":0}

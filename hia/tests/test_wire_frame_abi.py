@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Check native V2 frame admission against complete frozen Rust owners."""
+"""Check native V1, V2 and stream header admission against complete frozen Rust owners."""
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import ctypes
+from functools import partial
 import itertools
 import json
 from pathlib import Path
@@ -24,58 +25,61 @@ def header(*, version=2, schema=1, producer=1, generation=1, payload=1):
         + bytes(32) + struct.pack(">I", payload)
 
 
-def frame(length, prefix=None):
+def frame(length, prefix=None, *, profile=1):
     if prefix is None:
-        prefix = header()
-    return struct.pack("<QQ", 1, length) + prefix[:min(length, 54)]
+        prefix = header(version=1 if profile == 2 else 2)
+    return struct.pack("<QQ", profile, length) + prefix[:min(length, 54)]
 
 
 def canonical(raw):
     if len(raw) < 16:
         return False
     protocol, length = struct.unpack("<QQ", raw[:16])
-    return protocol == 1 and len(raw) == 16 + min(length, 54)
+    return protocol in (1, 2, 3) and len(raw) == 16 + min(length, 54)
 
 
-def cases():
+def cases(profile=1):
+    expected_version = 1 if profile == 2 else 2
+    make_header = partial(header, version=expected_version)
+    make_frame = partial(frame, profile=profile)
     for field in ("version", "schema", "producer"):
         for value in range(65536):
-            yield field, frame(57, header(**{field: value})), 64, b""
+            yield field, make_frame(57, make_header(**{field: value})), 64, b""
     for index, value in itertools.product(range(4), range(256)):
-        changed = bytearray(header())
+        changed = bytearray(make_header())
         changed[index] = value
-        yield "magic", frame(57, changed), 64, b""
+        yield "magic", make_frame(57, changed), 64, b""
     for generation in (0, MAX, *(1 << bit for bit in range(64))):
-        yield "generation", frame(57, header(generation=generation)), 64, b""
+        yield "generation", make_frame(57, make_header(generation=generation)), 64, b""
     for payload in (0, 1, 1048576, 1048577, (1 << 32) - 1, *(1 << bit for bit in range(32))):
-        yield "payload", frame(57, header(payload=payload)), 64, b""
+        yield "payload", make_frame(57, make_header(payload=payload)), 64, b""
     for schema, producer, generation, payload in itertools.product(
             (1, 128), (1, 128), (1, MAX), (1, 2, 4096, 1048576)):
-        prefix = header(schema=schema, producer=producer, generation=generation, payload=payload)
-        yield "admitted-bounds", frame(54 + schema + producer + payload, prefix), 64, b""
+        prefix = make_header(schema=schema, producer=producer, generation=generation, payload=payload)
+        yield "admitted-bounds", make_frame(54 + schema + producer + payload, prefix), 64, b""
     for version, schema, producer, generation, payload, length in itertools.product(
-            (0, 2, 3), (0, 1, 129), (0, 1, 129), (0, 1), (0, 1, 1048577), (54, 57, 58)):
-        prefix = header(version=version, schema=schema, producer=producer,
+            (0, expected_version, 3), (0, 1, 129), (0, 1, 129), (0, 1), (0, 1, 1048577), (54, 57, 58)):
+        prefix = make_header(version=version, schema=schema, producer=producer,
                         generation=generation, payload=payload)
-        yield "error-order", frame(length, prefix), 64, b""
+        yield "error-order", make_frame(length, prefix), 64, b""
     for length in (*range(60), 1048887, (1 << 32) - 1, 1 << 32, 1 << 63, MAX):
-        yield "encoded-length", frame(length), 64, b""
+        yield "encoded-length", make_frame(length), 64, b""
 
-    valid = frame(57)
+    valid = make_frame(57)
     for size in range(133):
         yield "source-extent", (valid + bytes(133))[:size], 64, b""
-    for raw, capacity in itertools.product((valid, frame(0)), range(64)):
+    for raw, capacity in itertools.product((valid, make_frame(0)), range(64)):
         yield "short-output", raw, capacity, b""
     for capacity, workspace in itertools.product((64, 65, 128, 2048),
                                                  (b"", b"\xa5", bytes(range(256)))):
         yield "guards", valid, capacity, workspace
-    for protocol, capacity in itertools.product((0, 2, MAX), (0, 63, 64)):
+    for protocol, capacity in itertools.product((0, 4, MAX), (0, 63, 64)):
         yield "protocol-precedence", struct.pack("<Q", protocol) + valid[8:], capacity, b""
     rng = random.Random(0x4652414D45)
     for index in range(1024):
         if index % 2:
             length = rng.randrange(513) if index % 3 else rng.getrandbits(64)
-            raw = frame(length, rng.randbytes(54))
+            raw = make_frame(length, rng.randbytes(54))
         else:
             raw = rng.randbytes(rng.randrange(133))
         yield "random", raw, rng.choice((0, 63, 64, 128)), b"\x5a" * (index % 17)
@@ -120,16 +124,23 @@ def exercise(library, contract, work, report):
     sources, fixture_inputs = oracle.frozen_sources(contract)
     report["original_fixture_inputs"] = fixture_inputs
     binary = oracle.build_original(sources, work, report)
-    corpus = list(cases())
+    corpus = [(label if profile == 1 else f"profile-{profile}-{label}", raw, capacity, workspace)
+              for profile in (1, 2, 3)
+              for label, raw, capacity, workspace in cases(profile)]
     requests = [raw for _, raw, capacity, _ in corpus if capacity >= 64 and canonical(raw)]
     expected = oracle.evaluate(binary, requests, work, report)
-    require({struct.unpack("<8Q", value)[1] for value in expected.values()} == set(range(8)),
-            "all admission decisions must be exercised")
+    for profile in (1, 2, 3):
+        tags = {struct.unpack("<8Q", value)[1] for raw, value in expected.items()
+                if struct.unpack("<Q", raw[:8])[0] == profile}
+        require(tags == set(range(7 if profile == 3 else 8)),
+                f"all original admission decisions must be exercised for profile {profile}")
     probe = NativeProbe(library)
     try:
         for case in corpus:
             probe.call(case, expected)
-        concurrent = [("concurrent", *case[1:]) for case in corpus[:512]]
+        concurrent = [(f"concurrent-profile-{profile}", *case[1:])
+                      for profile in (1, 2, 3)
+                      for case in itertools.islice(cases(profile), 512)]
         with ThreadPoolExecutor(max_workers=8) as pool:
             list(pool.map(lambda case: probe.call(case, expected), concurrent))
     finally:
@@ -182,8 +193,9 @@ def main():
     args.report.parent.mkdir(parents=True, exist_ok=True)
     report = dict(schema="codex.hia.wire-frame-abi.v1", passed=False, skipped=0,
                   native_calls=0, native_abi_passed=False,
-                  scope="V2 frame header and bounds against complete frozen Rust decode; "
-                        "ABI guards. UTF-8, identity and digest remain Rust consumer checks.")
+                  scope="V1/V2 complete frame headers and stream header admission against "
+                        "complete frozen Rust owners; all three request profiles and ABI guards. "
+                        "UTF-8, identity, digest, payload and transport state retain their consumers.")
     try:
         verify(args, report)
         report["passed"] = True

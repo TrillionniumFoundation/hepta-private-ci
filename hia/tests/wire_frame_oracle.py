@@ -1,4 +1,4 @@
-"""Execute the frozen EnvelopeV2 owner and its unchanged primitive source closure."""
+"""Execute complete frozen V1, V2 and stream owners with their primitive source closure."""
 import gzip
 import hashlib
 import json
@@ -22,6 +22,41 @@ SOURCES = (
     ("bounded.rs", "wire_frame_bounded_original.rs.gz", "codex-rs/hepta-types/src/bounded.rs",
      "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"),
 )
+STREAM_REVISION = "a2ac71983989b513103cbc077178ae31f969a179"
+STREAM_SOURCES = (
+    ("stream.rs", "wire_stream_original.rs.gz", "codex-rs/hepta-wire/src/stream.rs",
+     "d02c4ffec3e9d6e2be1322c5f8f5726d3305275130f2deb93bc947391c1b5984"),
+    ("frame.rs", "wire_stream_frame_original.rs.gz", "codex-rs/hepta-wire/src/frame.rs",
+     "52c0bc229f1c275c877e47843717a66a8da9f9e65a701586a3de9ce25a598695"),
+    ("version.rs", "wire_stream_version_original.rs.gz", "codex-rs/hepta-wire/src/version.rs",
+     "23ea53610e9343c1ed9914cff83f38bb68f0740fc62357bf8e23a6c0d94670c4"),
+)
+STREAM_OBSERVER = r"""
+pub fn observe_header(prefix: Vec<u8>, _declared: u64) -> [u64; 10] {
+    let (tag, value, frame_length) = match inspect_header(&prefix) {
+        Ok(header) => (0, 0, header.frame_length as u64),
+        Err(StreamDecodeError::TruncatedHeader) => (1, 0, 0),
+        Err(StreamDecodeError::Magic) => (2, 0, 0),
+        Err(StreamDecodeError::Version(version)) => (3, u64::from(version), 0),
+        Err(StreamDecodeError::IdentityLength) => (4, 0, 0),
+        Err(StreamDecodeError::Generation) => (5, 0, 0),
+        Err(StreamDecodeError::PayloadLength) => (6, 0, 0),
+        Err(StreamDecodeError::LengthOverflow) => (7, 0, 0),
+        Err(error @ (StreamDecodeError::InvalidBufferFrameLimit(_)
+            | StreamDecodeError::BufferLimit { .. }
+            | StreamDecodeError::Frame(_))) => panic!("unexpected original header outcome: {error}"),
+    };
+    let mut words = [1, tag, value, 0, 0, 0, 0, 0, tag, 0];
+    if tag == 0 {
+        words[2] = WIRE_HEADER_BYTES as u64 + u64::from(read_u16(&prefix, 6).unwrap());
+        words[3] = words[2] + u64::from(read_u16(&prefix, 8).unwrap());
+        words[4] = frame_length;
+        words[5] = read_u64(&prefix, 10).unwrap();
+    }
+    words
+}
+"""
+
 TYPES = """mod bounded;
 mod identity;
 mod digest;
@@ -62,7 +97,13 @@ pub fn observe(prefix: Vec<u8>, declared: u64) -> [u64; 10] {
 DRIVER = r"""
 mod envelope;
 mod envelope_v2;
-pub use envelope::MAX_WIRE_PAYLOAD_BYTES;
+mod frame;
+mod stream;
+mod version;
+pub use envelope::{MAX_WIRE_PAYLOAD_BYTES, WireEnvelope, WireError};
+pub use envelope_v2::{WireEnvelopeV2, WireV2Error};
+pub use frame::{decode_frame, DecodeFrameError, DecodedEnvelope};
+pub use version::WireVersion;
 use std::io::BufRead;
 use std::io::Write;
 
@@ -71,12 +112,20 @@ fn main() {
     for line in std::io::stdin().lock().lines() {
         let line = line.expect("input line");
         let (length, hex) = line.split_once(' ').expect("length and prefix");
+        let (profile, length) = length.split_once(':').map_or((1, length), |(profile, length)| {
+            (profile.parse::<u64>().expect("request profile"), length)
+        });
         let declared = length.parse::<u64>().expect("encoded length");
         assert_eq!(hex.len() % 2, 0);
         let prefix = hex.as_bytes().chunks_exact(2)
             .map(|word| u8::from_str_radix(std::str::from_utf8(word).unwrap(), 16).unwrap())
             .collect();
-        let words = envelope_v2::observe(prefix, declared);
+        let words = match profile {
+            1 => envelope_v2::observe(prefix, declared),
+            2 => envelope::observe(prefix, declared),
+            3 => stream::observe_header(prefix, declared),
+            _ => panic!("unsupported request profile"),
+        };
         for (index, word) in words.iter().enumerate() {
             if index != 0 { write!(output, " ").unwrap(); }
             write!(output, "{word}").unwrap();
@@ -110,6 +159,18 @@ def frozen_sources(contract):
                 f"original authority changed: {owner}")
         result[name] = raw
         inputs[str(path)] = digest(path.read_bytes())
+    extra = contract["stream_source_authorities"]
+    require(len(extra) == len(STREAM_SOURCES), "complete frozen stream closure differs")
+    for row, (name, fixture, owner, expected) in zip(extra, STREAM_SOURCES):
+        path = ROOT / "hia/tests/fixtures" / fixture
+        raw = gzip.decompress(path.read_bytes())
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        require(digest(raw) == expected, f"frozen stream original changed: {owner}")
+        require(row == dict(revision=STREAM_REVISION, path=owner, blob=blob, sha256=expected,
+                            bytes=len(raw), fixture=str(path.relative_to(ROOT))),
+                f"stream source authority changed: {owner}")
+        result[name] = raw
+        inputs[str(path)] = digest(path.read_bytes())
     return result, inputs
 
 
@@ -118,6 +179,11 @@ def build_original(sources, work, report):
         (work / name).write_bytes(raw)
     with (work / "envelope_v2.rs").open("ab") as stream:
         stream.write(OBSERVER.encode())
+    with (work / "envelope.rs").open("ab") as stream:
+        stream.write(OBSERVER.replace("WireEnvelopeV2", "WireEnvelope")
+                     .replace("WireV2Error", "WireError").encode())
+    with (work / "stream.rs").open("ab") as stream:
+        stream.write(STREAM_OBSERVER.encode())
     (work / "types.rs").write_text(TYPES)
     (work / "main.rs").write_text(DRIVER)
     rustc = os.environ.get("RUSTC") or shutil.which("rustc")
@@ -165,11 +231,12 @@ def build_original(sources, work, report):
 def evaluate(binary, requests, work, report):
     unique = dict.fromkeys(requests)
     require(unique, "no canonical requests in the differential corpus")
-    lines = [f"{struct.unpack('<Q', raw[8:16])[0]} {raw[16:].hex()}" for raw in unique]
+    lines = [f"{struct.unpack('<Q', raw[:8])[0]}:{struct.unpack('<Q', raw[8:16])[0]} "
+             f"{raw[16:].hex()}" for raw in unique]
     result = subprocess.run([str(binary)], input=("\n".join(lines) + "\n").encode(),
                             capture_output=True, timeout=180)
     (work / "oracle.stderr").write_bytes(result.stderr)
-    require(result.returncode == 0, "complete frozen EnvelopeV2 execution failed")
+    require(result.returncode == 0, "complete frozen V1, V2 and stream execution failed")
     replies = result.stdout.splitlines()
     require(len(replies) == len(unique), "frozen oracle returned incomplete results")
     outputs, outcomes, projected = {}, {}, 0
