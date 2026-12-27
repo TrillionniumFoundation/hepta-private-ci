@@ -58,8 +58,11 @@ def admit(directory, build, source_root=HIA):
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
     import native_source_batches as batches
     if receipt.get("schema") == batches.SCHEMA:
-        admitted = batches.admit(selected, receipt, compiler_sha256=build["compiler_sha256"],
-                                 source_root=source_root, names=batches.expected_names(build))
+        try:
+            admitted = batches.admit(selected, receipt, compiler_sha256=build["compiler_sha256"],
+                                     source_root=source_root, names=batches.expected_names(build))
+        except ValueError as error:
+            raise RuntimeError(str(error)) from error
         inputs.update(admitted["inputs"])
         for name, source in admitted["sources"].items():
             require(bind(directory / (name + ".input.bin"), hashlib.sha256(source).hexdigest()) == source,
