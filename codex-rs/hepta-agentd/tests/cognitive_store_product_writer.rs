@@ -75,6 +75,9 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
 
+#[path = "support/cognitive_recovery_publication.rs"]
+mod recovery_publication;
+
 #[tokio::test]
 #[cfg(feature = "qualification-cognitive-write")]
 async fn agentd_product_host_persists_queued_intent_and_fences_release()
@@ -163,8 +166,25 @@ async fn agentd_product_host_persists_queued_intent_and_fences_release()
 #[tokio::test]
 async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
 -> Result<(), Box<dyn Error>> {
+    recover_exact_cut_into_fenced_writer_generation(/*guarded_publication*/ false).await
+}
+
+#[tokio::test]
+async fn agentd_product_host_recovers_exact_cut_with_guarded_publication()
+-> Result<(), Box<dyn Error>> {
+    recover_exact_cut_into_fenced_writer_generation(/*guarded_publication*/ true).await
+}
+
+async fn recover_exact_cut_into_fenced_writer_generation(
+    guarded_publication: bool,
+) -> Result<(), Box<dyn Error>> {
     let temp = TempDir::new()?;
     let root = temp.path().canonicalize()?;
+    let publication = if guarded_publication {
+        Some(recovery_publication::PublicationFixture::new(&root.join("recovery-owner"))?)
+    } else {
+        None
+    };
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
@@ -256,15 +276,29 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     store.close().await;
     let retained_source = fs::read(&source_path)?;
 
-    let stale = AgentdProductionWriterHost::open_with_recovery(
-        &config,
-        CognitiveRecoveryRequirement::ExactCurrentCut(&before_acquisition),
-        authority.clone(),
-        Arc::clone(&verifier),
-        "agentd-product-recovery-test",
-        1,
-    )
-    .await;
+    let stale = if let Some(publication) = &publication {
+        AgentdProductionWriterHost::open_with_recovery_guarded(
+            &config,
+            CognitiveRecoveryRequirement::ExactCurrentCut(&before_acquisition),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            1,
+            &publication.owner,
+            publication,
+        )
+        .await
+    } else {
+        AgentdProductionWriterHost::open_with_recovery(
+            &config,
+            CognitiveRecoveryRequirement::ExactCurrentCut(&before_acquisition),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            1,
+        )
+        .await
+    };
     let stale_error = stale.err().ok_or("pre-acquisition cut was accepted")?;
     assert!(
         stale_error
@@ -274,15 +308,62 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     );
     assert_eq!(fs::read(&source_path)?, retained_source);
 
-    let host = AgentdProductionWriterHost::open_with_recovery(
-        &config,
-        CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
-        authority,
-        Arc::clone(&verifier),
-        "agentd-product-recovery-test",
-        1,
-    )
-    .await?;
+    if let Some(publication) = &publication {
+        publication.reject();
+        let rejected = AgentdProductionWriterHost::open_with_recovery_guarded(
+            &config,
+            CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            1,
+            &publication.owner,
+            publication,
+        )
+        .await;
+        let rejection = rejected
+            .err()
+            .ok_or("missing signed publication grant was accepted")?;
+        assert!(
+            rejection
+                .to_string()
+                .contains("qualification publication issuer refused")
+        );
+        assert_eq!(fs::read(&source_path)?, retained_source);
+        assert!(
+            !config
+                .identity()
+                .layout
+                .cognitive_root()
+                .join(".cognitive-active-v1")
+                .exists()
+        );
+        publication.allow();
+    }
+
+    let host = if let Some(publication) = &publication {
+        AgentdProductionWriterHost::open_with_recovery_guarded(
+            &config,
+            CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
+            authority,
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            1,
+            &publication.owner,
+            publication,
+        )
+        .await?
+    } else {
+        AgentdProductionWriterHost::open_with_recovery(
+            &config,
+            CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
+            authority,
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            1,
+        )
+        .await?
+    };
     let recovered_anchor = host.writer().recovery_anchor().await?;
     assert_eq!(recovered_anchor, expected);
     assert_eq!(host.writer().generation(), 1);
@@ -338,7 +419,11 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     .await?;
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
-    let compaction_clock = FixtureCompactionClock(compaction_now * 1_000);
+    let compaction_clock = FixtureCompactionClock(
+        compaction_now
+            .checked_mul(/*rhs*/ 1_000)
+            .ok_or("test compaction timestamp exceeds the clock range")?,
+    );
     assert_eq!(
         compaction
             .query_publication_operation("operation:qualification:absent", &compaction_clock)

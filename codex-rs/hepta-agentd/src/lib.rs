@@ -480,6 +480,7 @@ mod control_engineering_terminal_journal;
 mod control_engineering_terminal_records;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
+mod dense_cell_head_model;
 #[cfg(unix)]
 mod dev_memory_owner;
 #[cfg(unix)]
@@ -516,6 +517,8 @@ mod intuition_policy_service;
 mod intuition_policy_serving;
 mod iteration_envelope_wire;
 mod lane_b_runtime;
+#[cfg(target_os = "linux")]
+mod learning_withdrawal;
 mod memory_cell_persistence;
 mod memory_process_custody;
 mod memory_serving_process;
@@ -717,6 +720,11 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+pub use dense_cell_head_model::DenseCellHeadLoadErrorV1;
+pub use dense_cell_head_model::DenseCellHeadLoadSpecV1;
+pub use dense_cell_head_model::DenseCellHeadPredictionV1;
+pub use dense_cell_head_model::DenseCellHeadProfileV1;
+pub use dense_cell_head_model::PublishedDenseCellHeadV1;
 pub use hcsn_native24_model::HcsnNative24LoadV1;
 pub use hcsn_native24_model::HcsnNative24ModelErrorV1;
 pub use hcsn_native24_model::HcsnNative24ModelPredictionV1;
@@ -725,6 +733,18 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalErrorV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalIntentV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalPhaseV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalReceiptV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::recover_learning_dataset_withdrawal_v1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::withdraw_learning_dataset_v1;
 pub use native_capture_process_bootstrap::NativeCaptureProcessBootstrapV1;
 pub use native_capture_process_bootstrap::load_native_capture_process_bootstrap_v1;
 pub use native_capture_process_client::NativeCaptureProcessClientV1;

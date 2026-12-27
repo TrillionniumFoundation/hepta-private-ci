@@ -36,6 +36,67 @@ fn recovery(fixture: &RuntimeFixture) -> Result<AgentdCompactionRecoveryRuntimeC
 }
 
 #[tokio::test]
+async fn compaction_runtime_preserves_distinct_authenticated_process_and_writer_generations()
+-> Result<()> {
+    use super::compaction_recovery_test_support::REVOKED;
+    use super::compaction_recovery_test_support::verifier;
+
+    let mut fixture = RuntimeFixture::with_lease_generation(/*lease_generation*/ 7).await?;
+    let bound = fixture.writer.writer();
+    assert_eq!(
+        (
+            fixture.writer.spawn_generation(),
+            bound.generation(),
+            fixture.fleet.config()?.identity().spawn_generation,
+        ),
+        (1, 7, 1),
+    );
+    // Possessing the durable writer alone still cannot authorize this split.
+    assert!(
+        verifier(Arc::clone(&fixture.live))
+            .verify_sender_process_binding(
+                bound.authority(),
+                bound.owner_agent_id(),
+                bound.lease_id(),
+                bound.generation(),
+                fixture.fleet.config()?.identity().spawn_generation,
+            )
+            .is_err()
+    );
+    let mut config = fixture
+        .fleet
+        .take_config()?
+        .with_compaction_recovery_runtime(recovery(&fixture)?)?;
+    let mut wrong_process = config.identity().clone();
+    wrong_process.spawn_generation = bound.generation();
+    assert!(matches!(
+        fixture
+            .compaction
+            .require_runtime_writer(&wrong_process, fixture.writer.as_ref()),
+        Err(AgentdError::GenerationFenced(reason)) if reason == WRONG_WRITER,
+    ));
+    let runtime = config
+        .take_compaction_recovery_runtime()
+        .context("configured registered owner")?;
+    runtime.require_configuration(&config)?;
+    let owner = runtime.attach(config.identity(), Arc::clone(&fixture.writer))?;
+    let before = bound.recovery_anchor().await?;
+    let (identity, registry, _writer_lock) = config.into_parts();
+    let state = AgentdState::new(identity, registry, /*event_capacity*/ 128)?;
+    owner.reconcile_once(&state).await?;
+    assert_eq!(bound.recovery_anchor().await?, before);
+    fixture.live.store(false, std::sync::atomic::Ordering::SeqCst);
+    assert!(matches!(
+        owner.reconcile_once(&state).await,
+        Err(AgentdError::ProductionWriter(
+            codex_hepta_cognitive_store::ProductionWriterError::AuthorityRejected(reason),
+        )) if reason == REVOKED,
+    ));
+    assert_eq!(bound.recovery_anchor().await?, before);
+    Ok(())
+}
+
+#[tokio::test]
 async fn compaction_runtime_rejects_independent_writer_with_the_same_text_identity() -> Result<()> {
     let bound = RuntimeFixture::new().await?;
     let mut replacement = RuntimeFixture::new().await?;

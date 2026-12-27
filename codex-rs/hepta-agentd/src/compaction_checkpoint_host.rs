@@ -160,8 +160,8 @@ impl AgentdCompactionCheckpointHostV1 {
         if self.owner_id != identity.agent_id.as_str()
             || bound.owner_agent_id() != &identity.agent_id
             || supplied.owner_agent_id() != &identity.agent_id
-            || bound.generation() != identity.spawn_generation
-            || supplied.generation() != identity.spawn_generation
+            || self.production_writer.spawn_generation() != identity.spawn_generation
+            || writer.spawn_generation() != identity.spawn_generation
             || !Arc::ptr_eq(&bound, &supplied)
         {
             return Err(AgentdError::GenerationFenced(

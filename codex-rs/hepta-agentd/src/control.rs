@@ -199,11 +199,16 @@ impl AgentdControlServer {
         state: Arc<AgentdState>,
         cancellation: CancellationToken,
     ) -> Result<Self, AgentdError> {
+        let socket_identity = control_socket_identity(socket_path)?.ok_or_else(|| {
+            AgentdError::Protocol("Root control rendezvous is not its original socket".into())
+        })?;
         let socket = crate::listen_root_bound_socket(socket, socket_path)?;
         let listener = UnixListener::from_inherited(socket, socket_path)?;
-        let socket_identity = control_socket_identity(socket_path)?.ok_or_else(|| {
-            AgentdError::Protocol("inherited control path is not a socket".into())
-        })?;
+        if control_socket_identity(socket_path)? != Some(socket_identity) {
+            return Err(AgentdError::Protocol(
+                "Root control rendezvous changed during adoption".into(),
+            ));
+        }
         Ok(Self {
             listener,
             socket_path: socket_path.to_path_buf(),
@@ -712,6 +717,10 @@ mod native_tests;
 #[cfg(all(test, windows))]
 #[path = "control_peer_tests.rs"]
 mod peer_auth_tests;
+
+#[cfg(all(test, unix))]
+#[path = "control_lifecycle_tests.rs"]
+mod lifecycle_tests;
 
 #[cfg(all(test, unix))]
 #[path = "control_join_tests.rs"]

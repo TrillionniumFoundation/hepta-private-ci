@@ -295,6 +295,65 @@ pub(super) fn authority(owner: AgentId, now: u64) -> Result<ProductionAuthorityL
     )?)
 }
 
+// Explicitly authenticated process/lease split for this private fixture.
+// The ordinary verifier below retains its equal-generation contract.
+struct RegisteredFixtureVerifier {
+    inner: Arc<dyn ProductionAuthorityVerifier>,
+    authority: ProductionAuthorityLease,
+    lease_generation: u64,
+    spawn_generation: u64,
+}
+
+impl ProductionAuthorityVerifier for RegisteredFixtureVerifier {
+    fn verify(&self, authority: &ProductionAuthorityLease, owner: &AgentId) -> Result<(), String> {
+        self.inner.verify(authority, owner)?;
+        if authority != &self.authority {
+            return Err("registered compaction fixture authority changed".to_string());
+        }
+        Ok(())
+    }
+
+    fn verify_sender_process_binding(
+        &self,
+        authority: &ProductionAuthorityLease,
+        owner: &AgentId,
+        lease_id: &str,
+        lease_generation: u64,
+        spawn_generation: u64,
+    ) -> Result<(), String> {
+        self.verify(authority, owner)?;
+        if lease_id != "a6-runtime-recovery-writer"
+            || lease_generation != self.lease_generation
+            || spawn_generation != self.spawn_generation
+        {
+            return Err("registered compaction fixture process binding changed".to_string());
+        }
+        Ok(())
+    }
+}
+
+fn authority_for_generation(
+    owner: AgentId,
+    now: u64,
+    generation: u64,
+) -> Result<ProductionAuthorityLease> {
+    if generation == 1 {
+        return authority(owner, now);
+    }
+    Ok(ProductionAuthorityLease::from_verified_parts(
+        owner,
+        Sha256Digest::for_bytes(b"a6-runtime-recovery-explicit-fixture-grant"),
+        /*authority_epoch*/ 13,
+        generation
+            .checked_add(/*rhs*/ 16)
+            .ok_or_else(|| anyhow::anyhow!("fixture owner epoch overflow"))?,
+        now + 300,
+        ProductionAuthorityToken::from_verified_bytes(
+            format!("a6-runtime-recovery-explicit-fixture-token:{generation}").into_bytes(),
+        )?,
+    )?)
+}
+
 pub(super) fn verifier(live: Arc<AtomicBool>) -> Arc<dyn ProductionAuthorityVerifier> {
     Arc::new(
         move |lease: &ProductionAuthorityLease, owner: &AgentId| -> Result<(), String> {
@@ -365,24 +424,57 @@ pub(super) struct RuntimeFixture {
 
 impl RuntimeFixture {
     pub(super) async fn new() -> Result<Self> {
+        Self::with_lease_generation(/*lease_generation*/ 1).await
+    }
+
+    pub(super) async fn with_lease_generation(lease_generation: u64) -> Result<Self> {
+        ensure!(lease_generation != 0);
         let mut fleet = FleetFixture::new()?;
         let now = now_seconds()?;
         let live = Arc::new(AtomicBool::new(true));
         let retained_verifier = verifier(Arc::clone(&live));
         let config = fleet.config()?;
-        let lease = authority(config.identity().agent_id.clone(), now)?;
+        let lease = authority_for_generation(
+            config.identity().agent_id.clone(),
+            now,
+            lease_generation,
+        )?;
         let store = DurableCognitiveStore::open(&config.identity().layout).await?;
+        // Advance the actual lease CAS through exact released predecessors.
+        // No lease table, token, owner epoch or generation is patched by this fixture.
+        for generation in 1..lease_generation {
+            let predecessor = ProductionDurableWriter::open_with_live_verifier(
+                store.clone(),
+                authority_for_generation(config.identity().agent_id.clone(), now, generation)?,
+                Arc::clone(&retained_verifier),
+                "a6-runtime-recovery-writer",
+                generation,
+            )
+            .await?;
+            predecessor.release().await?;
+            drop(predecessor);
+        }
         let predecessor = ProductionDurableWriter::open_with_live_verifier(
             store.clone(),
             lease.clone(),
             Arc::clone(&retained_verifier),
             "a6-runtime-recovery-writer",
-            /*generation*/ 1,
+            lease_generation,
         )
         .await?;
         let expected = predecessor.recovery_anchor().await?;
         drop(predecessor);
         store.close().await;
+        let retained_verifier: Arc<dyn ProductionAuthorityVerifier> = if lease_generation == 1 {
+            retained_verifier
+        } else {
+            Arc::new(RegisteredFixtureVerifier {
+                inner: retained_verifier,
+                authority: lease.clone(),
+                lease_generation,
+                spawn_generation: config.identity().spawn_generation,
+            })
+        };
         let writer = Arc::new(
             AgentdProductionWriterHost::open_with_recovery(
                 config,
@@ -390,7 +482,7 @@ impl RuntimeFixture {
                 lease,
                 retained_verifier,
                 "a6-runtime-recovery-writer",
-                /*lease_generation*/ 1,
+                lease_generation,
             )
             .await?,
         );
