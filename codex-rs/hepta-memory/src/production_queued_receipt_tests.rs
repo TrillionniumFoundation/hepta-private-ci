@@ -38,12 +38,39 @@ async fn fixture(
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .unwrap();
+    let expiry = now_unix_seconds().unwrap() + 3600;
+    // Preserve the original generation-seven receipt with a real append-only
+    // history: a fresh production lease must start at generation one.
+    for generation in 1..7 {
+        let predecessor_authority = ProductionAuthorityLease::from_verified_parts(
+            owner.clone(),
+            grant.clone(),
+            /*authority_epoch*/ generation,
+            /*owner_epoch*/ 4,
+            expiry,
+            ProductionAuthorityToken::from_verified_bytes(
+                format!("independently supplied predecessor token {generation}").into_bytes(),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+        let predecessor = ProductionDurableWriter::open(
+            store.clone(),
+            predecessor_authority,
+            &Allow,
+            lease_id,
+            generation,
+        )
+        .await
+        .unwrap();
+        predecessor.release().await.unwrap();
+    }
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner,
         grant,
         /*authority_epoch*/ 9,
         /*owner_epoch*/ 4,
-        now_unix_seconds().unwrap() + 3600,
+        expiry,
         ProductionAuthorityToken::from_verified_bytes(b"independently supplied token".to_vec())
             .unwrap(),
     )
