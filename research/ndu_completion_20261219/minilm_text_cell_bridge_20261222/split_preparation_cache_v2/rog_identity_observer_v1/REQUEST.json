@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.minilm.rog-identity-observer-request.v1",
+  "state": "source_only_unexecuted",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "filename": "rog_identity_observer.py",
+    "bytes": 56532,
+    "sha256": "9b33ad3e148aef5006dc256e167f160db4d2351d07bcdcbfb3d893d90682cc4d",
+    "git_blob": "1d4e365c01c7e9ccb48e8f3dc760b88d0e649d1a"
+  },
+  "host_alias": "rog",
+  "dispatch_authority": "Root only; this request is not an H observation",
+  "invocation": {
+    "argv_prefix": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "final_argv_utf8_from_exact_source_blob": {
+      "bytes": 56532,
+      "sha256": "9b33ad3e148aef5006dc256e167f160db4d2351d07bcdcbfb3d893d90682cc4d",
+      "git_blob": "1d4e365c01c7e9ccb48e8f3dc760b88d0e649d1a"
+    },
+    "extra_arguments": [],
+    "stdin": "unused by helper",
+    "working_directory": "no filesystem discovery or data dependency on cwd",
+    "source_is_self_contained": true,
+    "application_output": "one JSON document to stdout only"
+  },
+  "embedded_inputs": {
+    "original_tool_plan": {
+      "bytes": 13780,
+      "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473",
+      "git_blob": "51ca68590cb2a6fc17979cbff36af1e1a630d946"
+    },
+    "build_profile": {
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+      "git_blob": "6e6b62e24ac1bb67b50f9476056031d6167c3007"
+    }
+  },
+  "budgets": {
+    "work_wall_seconds": 420,
+    "final_wall_seconds_from_start": 470,
+    "outer_H_wall_seconds": 500,
+    "process_address_space_bytes": 536870912,
+    "outer_H_memory_bytes": 536870912,
+    "application_returned_bytes": 2147483648,
+    "application_requested_bytes": 3221225472,
+    "per_ordinary_file_bytes": 536870912,
+    "per_owner_role_bytes": 33554432,
+    "ordinary_read_block_bytes": 1048576,
+    "kernel_read_block_max_bytes": 65536,
+    "read_calls": 32768,
+    "open_attempts": 1024,
+    "metadata_calls": 32768,
+    "readlink_calls": 4096,
+    "statvfs_calls": 2,
+    "canonical_objects": 128,
+    "named_aliases": 128,
+    "proc_self_maps_bytes_per_sample": 1048576,
+    "proc_self_maps_lines_per_sample": 4096,
+    "matched_map_paths_per_sample": 128,
+    "matched_map_lines_per_sample": 512,
+    "mountinfo_bytes_per_sample": 262144,
+    "meminfo_and_membership_bytes_per_file": 65536,
