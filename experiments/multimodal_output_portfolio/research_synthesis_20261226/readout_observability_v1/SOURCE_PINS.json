@@ -1,0 +1,361 @@
+{
+  "FD_calls": 0,
+  "VJP_calls": 0,
+  "all_425_427_payloads_hashed_but_not_all_semantically_reviewed": true,
+  "candidate_imports": 0,
+  "codec_calls": 0,
+  "complete_packet_delta": [
+    {
+      "new": {
+        "bytes": 7849,
+        "sha256": "c3f6195eae93cf808732348b12df31ef96e99785a579cc277b46374a314963d5"
+      },
+      "old": null,
+      "path": "INPUT_SELECTION_REPAIR_V2.json"
+    },
+    {
+      "new": {
+        "bytes": 7485,
+        "sha256": "3fc54d38b1714f11eaaaf8ca4bb2affe8d90001444b0c2083575045744c6ef45"
+      },
+      "old": {
+        "bytes": 6938,
+        "sha256": "de628464f8259b2107f65b95fbd36db213567f4bb4f167d26f27194441522820"
+      },
+      "path": "MATHEMATICS_AND_SCOPE_ZH.md"
+    },
+    {
+      "new": {
+        "bytes": 7667,
+        "sha256": "a80c86c4f55163f3c42d63d766e24df1d2b6d58773101941c438c65cdedcdd05"
+      },
+      "old": {
+        "bytes": 7536,
+        "sha256": "986c98fa7bdf8ee6a3c8d145fb729f39c030df0fdb2550831ce295bd61c0cff9"
+      },
+      "path": "PROTOCOL.json"
+    },
+    {
+      "new": {
+        "bytes": 2652,
+        "sha256": "4559a8167624b66557a4c7833df770a9420f55add02d31849bb8b9f897258238"
+      },
+      "old": {
+        "bytes": 2057,
+        "sha256": "c66cf78bd0d2bc3c28e9ef14e4156c55d2a7bd1b3422bcc119ebe1ba3c497cac"
+      },
+      "path": "REPRODUCE.md"
+    },
+    {
+      "new": {
+        "bytes": 14038,
+        "sha256": "8878b247575062ddb551f71a1d17c1fdf0045beb7040ba061538c953fd752724"
+      },
+      "old": {
+        "bytes": 13887,
+        "sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580"
+      },
+      "path": "SOURCE_MANIFEST.json"
+    },
+    {
+      "new": {
+        "bytes": 12101,
+        "sha256": "2b91fec9b89491d02fa4bf37833ef433c5358ff408c4bcf47e101dd2ecf53fee"
+      },
+      "old": {
+        "bytes": 11723,
+        "sha256": "f4b659056a0fe0ecdb0bea09cf9c6d467005d4cccd6fc71fc2ed67d7338888ec"
+      },
+      "path": "SOURCE_PROVENANCE.json"
+    },
+    {
+      "new": {
+        "bytes": 1500,
+        "sha256": "5b9e07e647298995668029d70bef8b4e7faca5bca7a4a93694b7db2c6b0b0cf3"
+      },
+      "old": {
+        "bytes": 1500,
+        "sha256": "4e1bfc103a2858f324154ffc4306de53cf1e363a3d8f9d4f40edb5a5c012af45"
+      },
+      "path": "bindings/INPUT_BINDING.json"
+    },
+    {
+      "new": {
+        "bytes": 8577,
+        "sha256": "2d7b086f3e076533762bff2f59035afbe955bca9cc224774bb37f75fc4652e83"
+      },
+      "old": {
+        "bytes": 8561,
+        "sha256": "c110e2c9a533c5ef0b65de65ed77839fcaecaabdb8b69e7c1da762fe4df55366"
+      },
+      "path": "research/walsh_tree_inputs.py"
+    }
+  ],
+  "git_mutations": 0,
+  "inputs": [
+    {
+      "bytes": 785333,
+      "git_prefix": "experiments/multimodal_output_portfolio/walsh_native_ndu_real_tree_20261226/source/",
+      "manifest_all_payload_bytes_verified": true,
+      "manifest_payload_count": 88,
+      "path": "/workspace/scratch/29c21622cfa1/root_published_walsh_context/STAGE_425_SOURCE.json",
+      "sha256": "31462d396d057f47814fe888f23b4731c984436b3449a8f718c655a86516e002",
+      "source_commit": "a194696fee4a692ea9e92a408e82d79f5b8307a2",
+      "source_file_count": 89,
+      "source_manifest_sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580"
+    },
+    {
+      "bytes": 795741,
+      "git_prefix": "experiments/multimodal_output_portfolio/walsh_native_ndu_real_tree_20261226/input_selection_v2/source/",
+      "manifest_all_payload_bytes_verified": true,
+      "manifest_payload_count": 89,
+      "path": "/workspace/scratch/29c21622cfa1/root_published_walsh_context/STAGE_427_SOURCE.json",
+      "sha256": "e6657929778668a4d406b1d9bf7fe7d5dff3c11d2937884828ce9feae1a82c50",
+      "source_commit": "96918b6537ec8251308bec2578cca77eeae5a943",
+      "source_file_count": 90,
+      "source_manifest_sha256": "8878b247575062ddb551f71a1d17c1fdf0045beb7040ba061538c953fd752724"
+    }
+  ],
+  "model_calls": 0,
+  "new_qualifications": 0,
+  "only_changed_python": [
+    "research/walsh_tree_inputs.py"
+  ],
+  "peer_adaptive_abi": {
+    "extra_parameters": 3144,
+    "gate_not_independently_executed": true,
+    "mix_shape": [
+      8
+    ],
+    "new_gate_as_reported": "exact F64-word per-cell absolute mass sum <= 1+2^-28; actual mixed features <=1+2^-24",
+    "output_features": 16,
+    "potentials_shape": [
+      8,
+      8,
+      49
+    ],
+    "status": "planned; no frozen implementation was supplied or approved"
+  },
+  "related_runtime_sources_unchanged": true,
+  "review_type": "source text and mathematics only",
+  "schema": "ndu.readout-observability.source-pins.v1",
+  "source_rows": [
+    {
+      "bytes": 3691,
+      "git_blob_sha1": "667091b8cf9b15b042154e8d033bbaf818c22feb",
+      "id": "S1",
+      "member_path": "vendor_c0/legacy/natural400_readout.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "StateWords.validate",
+        "forward",
+        "pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    {
+      "bytes": 15187,
+      "git_blob_sha1": "740f0f1cb1ce7e3231e62ab99c062a9fcda50e8a",
+      "id": "S2",
+      "member_path": "vendor_c0/legacy/qvi_batch.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "State.validate",
+        "step",
+        "Rollout.state",
+        "Rollout.features",
+        "rollout",
+        "feature_cotangents",
+        "pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    {
+      "bytes": 4196,
+      "git_blob_sha1": "38b20ee5f2a88e58c03756b57ef8476137bcad71",
+      "id": "S3",
+      "member_path": "vendor_c0/legacy/natural400_heads.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "DIMENSIONS",
+        "HEAD_PARAMETERS",
+        "make_owner",
+        "forward",
+        "pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    {
+      "bytes": 3816,
+      "git_blob_sha1": "1e46370d2c94f9bca8ce295f147a9932bcfd77d9",
+      "id": "S4",
+      "member_path": "vendor_c0/legacy/natural400_composed.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "forward",
+        "pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+    },
+    {
+      "bytes": 4464,
+      "git_blob_sha1": "64ba60d16a9df0f7febdac76bda3b373b01e785b",
+      "id": "S5",
+      "member_path": "vendor_c0/legacy/natural400_media.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "compose",
+        "exact_reward"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    {
+      "bytes": 20455,
+      "git_blob_sha1": "1fdd9fc7f67dd46f4cb2a3ffafc81a2ef979606f",
+      "id": "S6",
+      "member_path": "research/natural400_walsh_core.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "Owner",
+        "actor",
+        "Tree.validate",
+        "forward",
+        "emit_all",
+        "work"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "3745f73868183b58ec07fdd76467518a0171c197cf2896e437356d3957590f52"
+    },
+    {
+      "bytes": 4957,
+      "git_blob_sha1": "f81f5e1898b9b1150c17c99537807a523addd4e1",
+      "id": "S7",
+      "member_path": "research/natural400_walsh_adjoint.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "proposal_pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "bca69d4281b904b193375e126610f18d3ae21163546efba74218e1de3ee73358"
+    },
+    {
+      "bytes": 12659,
+      "git_blob_sha1": "8005b8c960ad9c9f76f3a238c68435fd7d5272b3",
+      "id": "S8",
+      "member_path": "research/initial_walsh_field.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "project_pullback",
+        "forward",
+        "pullback",
+        "work"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    {
+      "bytes": 3442,
+      "git_blob_sha1": "f884cd9caa7d348ef45faf6972409d2b4ec6a98a",
+      "id": "S9",
+      "member_path": "vendor_c0/legacy/natural400_kernel.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "FrozenInnovationKernel.evaluate",
+        "FrozenInnovationKernel.pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    {
+      "bytes": 11039,
+      "git_blob_sha1": "c1812f7c22f764f850b4ab7a33582508fd48eb11",
+      "id": "S10",
+      "member_path": "vendor_c0/research/native_weighted_adapter.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "NativeWeightedAdapter.forward",
+        "NativeWeightedAdapter.pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6"
+    },
+    {
+      "bytes": 24327,
+      "git_blob_sha1": "ae75243e41d408c310f3a1835840a508e09dec2b",
+      "id": "S11",
+      "member_path": "research/natural400_objective_walsh_native.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "_evaluate",
+        "evaluate_independent_inputs",
+        "evaluate_actual",
+        "cotangents"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "9190d807fbf31d48a98150d7cef11ff684f954d4beacd8ec917e30b0b844cea5"
+    },
+    {
+      "bytes": 13565,
+      "git_blob_sha1": "67cbcec0832e643b458e38ab31c07fc462d2a9ea",
+      "id": "S12",
+      "member_path": "research/walsh_tree_study.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "_guard",
+        "_bind",
+        "count_summary",
+        "run"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "a1ff915df9ad0f2e4bfa1f395d646815fa2f6e620ee36177a764ad17b9775dec"
+    },
+    {
+      "bytes": 3328,
+      "git_blob_sha1": "ac0957c5877f4a3d634d08a06d8ecd2f77b67ffd",
+      "id": "S13",
+      "member_path": "research/walsh_tree_parameters.py",
+      "read_scope": "full",
+      "relevant_symbols": [
+        "NAMES",
+        "PARAMETER_WORDS",
+        "admit",
+        "flatten_gradient"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "1ec7d51d4aa5938c82836491a5837c95853f129702a316bf2bebd77c78b021eb"
+    },
+    {
+      "bytes": 6659,
+      "git_blob_sha1": "a22e547197003dd7dc6a15542bac5e87b74502ec",
+      "id": "S14",
+      "member_path": "vendor_c0/legacy/hcsn_weighted_adapter.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "HcsnWeightedAdapter.forward",
+        "HcsnWeightedAdapter.pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+    },
+    {
+      "bytes": 4190,
+      "git_blob_sha1": "baad6d9de0bdbe715da02567c89f3fcbd579a504",
+      "id": "S15",
+      "member_path": "vendor_c0/legacy/natural400_input.py",
+      "read_scope": "selected regions",
+      "relevant_symbols": [
+        "SHAPES",
+        "forward",
+        "pullback"
+      ],
+      "same_in_425_and_427": true,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    }
+  ],
+  "target_reads": 0
+}

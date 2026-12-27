@@ -1,0 +1,714 @@
+{
+  "child": {
+    "exit_code": 0,
+    "normal_operator_complete_exit0_separately_required": true,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 686,
+      "sha256": "db4a5dd5b15442c554f2055186ab42c3e0beeea7d1496730f9572b0fcde750b8"
+    },
+    "timed_out": false,
+    "wall_seconds": 202.4127399429999
+  },
+  "child_complete_archive": {
+    "actual_process_exit_is_authoritative": true,
+    "archive": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v4/first_qualification_v4/science.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 682578218,
+        "sha256": "3a5227e1468ea4d61507a9e898f42321dbc299a0bb34b3ae2cc62d3526cffcee"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 55,
+      "partial_files_are_retained": true,
+      "payload_files": 54,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "finalization_errors": [],
+    "passed": true,
+    "process": {
+      "actual_counts": {
+        "actual_returned_calls": 3868,
+        "actual_returned_without_complete_capture_ids": [],
+        "arithmetic": {
+          "analytic_dot_attempted": 23,
+          "analytic_dot_completed": 23,
+          "analytic_joint_fsum_attempted": 1,
+          "analytic_joint_fsum_completed": 1,
+          "central_difference_attempted": 4,
+          "central_difference_completed": 4,
+          "critic_dot_attempted": 1800,
+          "critic_dot_completed": 1800,
+          "critic_fsum_attempted": 10,
+          "critic_fsum_completed": 10
+        },
+        "calls": {
+          "dynamic:actor": {
+            "attempted": 189,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 189,
+            "returned": 189
+          },
+          "dynamic:composed_forward": {
+            "attempted": 189,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 189,
+            "returned": 189
+          },
+          "dynamic:core_owner": {
+            "attempted": 4,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 4,
+            "returned": 4
+          },
+          "dynamic:critic_build": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "dynamic:critic_evaluate": {
+            "attempted": 9,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 9,
+            "returned": 9
+          },
+          "dynamic:head_owner": {
+            "attempted": 4,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 4,
+            "returned": 4
+          },
+          "dynamic:initial_forward": {
+            "attempted": 9,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 9,
+            "returned": 9
+          },
+          "dynamic:initial_owner": {
+            "attempted": 4,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 4,
+            "returned": 4
+          },
+          "dynamic:input_forward": {
+            "attempted": 9,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 9,
+            "returned": 9
+          },
+          "dynamic:input_owner": {
+            "attempted": 4,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 4,
+            "returned": 4
+          },
+          "dynamic:kernel_forward": {
+            "attempted": 90,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 90,
+            "returned": 90
+          },
+          "dynamic:q_rollout": {
+            "attempted": 180,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 180,
+            "returned": 180
+          },
+          "dynamic:q_step": {
+            "attempted": 2880,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2880,
+            "returned": 2880
+          },
+          "dynamic:readout_forward": {
+            "attempted": 189,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 189,
+            "returned": 189
+          },
+          "dynamic:tree_forward": {
+            "attempted": 9,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 9,
+            "returned": 9
+          },
+          "dynamic_reverse:head_pullback": {
+            "attempted": 21,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 21,
+            "returned": 21
+          },
+          "dynamic_reverse:initial_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "dynamic_reverse:input_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "dynamic_reverse:kernel_pullback": {
+            "attempted": 10,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 10,
+            "returned": 10
+          },
+          "dynamic_reverse:q_pullback": {
+            "attempted": 20,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 20,
+            "returned": 20
+          },
+          "dynamic_reverse:readout_pullback": {
+            "attempted": 21,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 21,
+            "returned": 21
+          },
+          "dynamic_reverse:tree_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "identity_refusal:type_guard_cases": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "setup:core_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "setup:directions": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "setup:fixture_load": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "setup:head_owner": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "setup:initial_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "setup:input_owner": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "setup:original_core_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:actor": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:composed_forward": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:critic_build": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:critic_evaluate": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:initial_forward": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:input_forward": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:readout_forward": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static:tree_forward": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static_reverse:head_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static_reverse:initial_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static_reverse:input_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static_reverse:readout_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "static_reverse:tree_pullback": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "tariff_refusal:uncalibrated_tariff": {
+            "attempted": 4,
+            "failed": 4,
+            "refused_before_call": 0,
+            "requested": 4,
+            "returned": 0
+          }
+        },
+        "durable_return_calls": 3868,
+        "frontier": {
+          "append_bytes": 678588331,
+          "completed_frames": 7818,
+          "durable_bytes": 678588331,
+          "durable_frames": 7818,
+          "open_frame": null,
+          "pending_complete_frames": 0,
+          "poisoned": false
+        },
+        "last_call_id": 3919,
+        "logging_errors": [],
+        "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+        "open_call_ids": [],
+        "pending_return_ids": [],
+        "recorded_by_role": {
+          "dynamic:actor": 189,
+          "dynamic:composed_forward": 189,
+          "dynamic:core_owner": 4,
+          "dynamic:critic_build": 1,
+          "dynamic:critic_evaluate": 9,
+          "dynamic:head_owner": 4,
+          "dynamic:initial_forward": 9,
+          "dynamic:initial_owner": 4,
+          "dynamic:input_forward": 9,
+          "dynamic:input_owner": 4,
+          "dynamic:kernel_forward": 90,
+          "dynamic:q_rollout": 180,
+          "dynamic:q_step": 2880,
+          "dynamic:readout_forward": 189,
+          "dynamic:tree_forward": 9,
+          "dynamic_reverse:head_pullback": 21,
+          "dynamic_reverse:initial_pullback": 1,
+          "dynamic_reverse:input_pullback": 1,
+          "dynamic_reverse:kernel_pullback": 10,
+          "dynamic_reverse:q_pullback": 20,
+          "dynamic_reverse:readout_pullback": 21,
+          "dynamic_reverse:tree_pullback": 1,
+          "identity_refusal:type_guard_cases": 1,
+          "setup:core_owner": 1,
+          "setup:directions": 1,
+          "setup:fixture_load": 1,
+          "setup:head_owner": 2,
+          "setup:initial_owner": 1,
+          "setup:input_owner": 2,
+          "setup:original_core_owner": 1,
+          "static:actor": 1,
+          "static:composed_forward": 1,
+          "static:critic_build": 1,
+          "static:critic_evaluate": 1,
+          "static:initial_forward": 1,
+          "static:input_forward": 1,
+          "static:readout_forward": 1,
+          "static:tree_forward": 1,
+          "static_reverse:head_pullback": 1,
+          "static_reverse:initial_pullback": 1,
+          "static_reverse:input_pullback": 1,
+          "static_reverse:readout_pullback": 1,
+          "static_reverse:tree_pullback": 1
+        },
+        "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+        "recorded_return_calls": 3868,
+        "retained_by_role": {
+          "dynamic:actor": 189,
+          "dynamic:composed_forward": 189,
+          "dynamic:core_owner": 4,
+          "dynamic:critic_build": 1,
+          "dynamic:critic_evaluate": 9,
+          "dynamic:head_owner": 4,
+          "dynamic:initial_forward": 9,
+          "dynamic:initial_owner": 4,
+          "dynamic:input_forward": 9,
+          "dynamic:input_owner": 4,
+          "dynamic:kernel_forward": 90,
+          "dynamic:q_rollout": 180,
+          "dynamic:q_step": 2880,
+          "dynamic:readout_forward": 189,
+          "dynamic:tree_forward": 9,
+          "dynamic_reverse:head_pullback": 21,
+          "dynamic_reverse:initial_pullback": 1,
+          "dynamic_reverse:input_pullback": 1,
+          "dynamic_reverse:kernel_pullback": 10,
+          "dynamic_reverse:q_pullback": 20,
+          "dynamic_reverse:readout_pullback": 21,
+          "dynamic_reverse:tree_pullback": 1,
+          "identity_refusal:type_guard_cases": 1,
+          "setup:core_owner": 1,
+          "setup:directions": 1,
+          "setup:fixture_load": 1,
+          "setup:head_owner": 2,
+          "setup:initial_owner": 1,
+          "setup:input_owner": 2,
+          "setup:original_core_owner": 1,
+          "static:actor": 1,
+          "static:composed_forward": 1,
+          "static:critic_build": 1,
+          "static:critic_evaluate": 1,
+          "static:initial_forward": 1,
+          "static:input_forward": 1,
+          "static:readout_forward": 1,
+          "static:tree_forward": 1,
+          "static_reverse:head_pullback": 1,
+          "static_reverse:initial_pullback": 1,
+          "static_reverse:input_pullback": 1,
+          "static_reverse:readout_pullback": 1,
+          "static_reverse:tree_pullback": 1
+        },
+        "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+      },
+      "automatic_retry": false,
+      "error": null,
+      "finalization_errors": [],
+      "max_rss_kib": 463248,
+      "outer_normal_exit0_and_complete_archive_separately_required": true,
+      "science_returned_passed": true,
+      "self_system_cpu": 4.507437,
+      "self_user_cpu": 149.278236,
+      "setup": {
+        "environment_returned": true,
+        "fixture_load_attempted": 1,
+        "fixture_load_returned": 1,
+        "numerical_imports_returned": true,
+        "storage_prior_attempted": 1,
+        "storage_prior_returned": 1
+      },
+      "status": "PASSED",
+      "wall_before_archive": 191.3296854049986
+    },
+    "total_wall_seconds": 201.61085506699965
+  },
+  "error": null,
+  "finalization_errors": [],
+  "passed_before_archive": true,
+  "validation": {
+    "ACTUAL_COUNTS": {
+      "bytes": 12212,
+      "sha256": "ca725f04d0d2295e020bc6fd173587d4910ada3fd64b0a49a47f9d52ccaf7eee"
+    },
+    "FD_rows_verified": 4,
+    "GROUP_CLOSE": {
+      "bytes": 70638,
+      "sha256": "cd162f61dedfaab052062d2890a1005031cbb04203902d24b97f76dabfe87fa4"
+    },
+    "PROCESS": {
+      "bytes": 12469,
+      "sha256": "6f1ce2642b53824b72206042d1b072a63707290d9373dc938865da04db105721"
+    },
+    "RESULT": {
+      "bytes": 673936,
+      "sha256": "3af751df6424d433586b6423a043d0e89e99317b3eb843ecb3aadf2c0f53a5fa"
+    },
+    "actual_call_totals": {
+      "actor": {
+        "attempted": 190,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 190,
+        "returned": 190
+      },
+      "composed_forward": {
+        "attempted": 190,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 190,
+        "returned": 190
+      },
+      "core_owner": {
+        "attempted": 5,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 5,
+        "returned": 5
+      },
+      "critic_build": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "critic_evaluate": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "directions": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "fixture_load": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "head_owner": {
+        "attempted": 6,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 6,
+        "returned": 6
+      },
+      "head_pullback": {
+        "attempted": 22,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 22,
+        "returned": 22
+      },
+      "initial_forward": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "initial_owner": {
+        "attempted": 5,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 5,
+        "returned": 5
+      },
+      "initial_pullback": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "input_forward": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "input_owner": {
+        "attempted": 6,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 6,
+        "returned": 6
+      },
+      "input_pullback": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "kernel_forward": {
+        "attempted": 90,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 90,
+        "returned": 90
+      },
+      "kernel_pullback": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "original_core_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "q_pullback": {
+        "attempted": 20,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 20,
+        "returned": 20
+      },
+      "q_rollout": {
+        "attempted": 180,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 180,
+        "returned": 180
+      },
+      "q_step": {
+        "attempted": 2880,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2880,
+        "returned": 2880
+      },
+      "readout_forward": {
+        "attempted": 190,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 190,
+        "returned": 190
+      },
+      "readout_pullback": {
+        "attempted": 22,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 22,
+        "returned": 22
+      },
+      "tree_forward": {
+        "attempted": 10,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 10,
+        "returned": 10
+      },
+      "tree_pullback": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "type_guard_cases": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "uncalibrated_tariff": {
+        "attempted": 4,
+        "failed": 4,
+        "refused_before_call": 0,
+        "requested": 4,
+        "returned": 0
+      }
+    },
+    "actual_recorded_durable_returned_calls": 3868,
+    "linear_only_not_NDU_CE_tariff_or_quality": true,
+    "max_absolute_FD_error": 9.496203302872264e-11,
+    "max_scaled_FD_error": 0.0005390552261016563,
+    "normal_success_and_complete_archives_separately_required": true,
+    "passed": true,
+    "published_commit": "70d061b24a41567eb1bb2c2b94b40e8885810463",
+    "scope": "Recorded fixed continuous linear fulltree; no new forward/gradient",
+    "source_manifest_sha256": "fedcd604913fc049c46798d27f309a798cb1a8aaab8da5a1dd1e02a423c4293e"
+  }
+}

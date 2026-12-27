@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.initial-law.fulltree.root-actual-review.v4",
+  "passed": true,
+  "source_commit": "70d061b24a41567eb1bb2c2b94b40e8885810463",
+  "source_manifest_sha256": "fedcd604913fc049c46798d27f309a798cb1a8aaab8da5a1dd1e02a423c4293e",
+  "normal": {
+    "job_id": "1a2b4bf8c35-d253-364fe",
+    "stdout": 740,
+    "stderr": 0
+  },
+  "result": {
+    "bytes": 673936,
+    "sha256": "3af751df6424d433586b6423a043d0e89e99317b3eb843ecb3aadf2c0f53a5fa"
+  },
+  "source_after": {
+    "science_payloads": 42,
+    "executor_payloads": 6,
+    "science_manifest": {
+      "bytes": 5908,
+      "sha256": "fedcd604913fc049c46798d27f309a798cb1a8aaab8da5a1dd1e02a423c4293e"
+    },
+    "executor_manifest": {
+      "bytes": 904,
+      "sha256": "399e2f50ff285722c03af511ddb5feee18059147fad4da5de47b81dd1b5bc92d"
+    },
+    "source50_equal_published": true,
+    "small_manifest_members_verified": 12,
+    "large_result_and_close_whole_sha_verified": true
+  },
+  "matrix": {
+    "dynamic_trees": 9,
+    "static_trees": 1,
+    "whole_tree_VJP": 2,
+    "edge_reverse_sweeps": 20,
+    "root_initial_reverses": 2,
+    "FD": [
+      {
+        "case": "joint_h",
+        "direction": "joint",
+        "h": 0.0001220703125,
+        "analytic": -0.008308191388076707,
+        "central_difference": -0.00830819148303874,
+        "absolute_error": 9.496203302872264e-11,
+        "tolerance": 1.7616382966077483e-7,
+        "scaled_error": 0.0005390552261016563
+      },
+      {
+        "case": "joint_half",
+        "direction": "joint",
+        "h": 0.00006103515625,
+        "analytic": -0.008308191388076707,
+        "central_difference": -0.008308191411813937,
+        "absolute_error": 2.3737229196130194e-11,
+        "tolerance": 1.7616382823627876e-7,
+        "scaled_error": 0.00013474519391286596
+      },
+      {
+        "case": "embedding_h",
+        "direction": "embedding_only",
+        "h": 0.0001220703125,
+        "analytic": -0.000002433185005394749,
+        "central_difference": -0.00000243318500992018,
+        "absolute_error": 4.525431068834289e-15,
+        "tolerance": 1.0048663700198404e-8,
+        "scaled_error": 4.5035152970090313e-7
+      },
+      {
+        "case": "embedding_half",
+        "direction": "embedding_only",
+        "h": 0.00006103515625,
+        "analytic": -0.000002433185005394749,
+        "central_difference": -0.000002433185002814753,
+        "absolute_error": 2.579996288766713e-15,
+        "tolerance": 1.0048663700107896e-8,
+        "scaled_error": 2.5675018746413124e-7
+      }
+    ],
+    "parameter_blocks": 22,
+    "parameter_F64_words": 2056135
+  },
+  "calls": {
+    "attempted": 3872,
+    "failed": 4,
+    "refused_before_call": 0,
+    "requested": 3872,
+    "returned": 3868
+  },
+  "final_return_counts": [
+    3868,
+    3868,
+    3868
+  ],
+  "full_original_RESULT_and_GROUP_CLOSE_read": true,
+  "group_close": {
+    "file": {
+      "bytes": 678588331,
+      "name": "RETURNS.frames",
+      "sha256": "fdccf877b121739f398c8949990fb3906615cf9292c244c0c7fd836e1505fc2e"
+    },
+    "whole_close": {
+      "bytes": 70638,
+      "sha256": "cd162f61dedfaab052062d2890a1005031cbb04203902d24b97f76dabfe87fa4"
+    },
+    "groups": 279,
+    "continuous_group_byte_frame_intervals_checked": true,
+    "captures": 4907,
+    "events": 2911,
+    "frames": 7818,
+    "all_pending_empty": true
+  },
+  "all16_original_typed_readbacks_passed": true,
+  "new_model_codec_target_C0_training_calls": 0,
+  "tariff_refusals": 4,
+  "type_guard_negative_cases": 2,
+  "numerical_scope": "Four fixed F64 central direction comparisons at two step sizes of a fixed linear full-tree objective. Joint direction does not establish each Jacobian column or rule out cancellation. No hard-codec derivative, global derivative theorem, NDU gain or quality advantage.",
+  "work_wall_seconds": 179.5389704549998,
+  "science_CPU_seconds": 153.785673,
+  "science_wall_before_archive_seconds": 191.3296854049986,
+  "child_wall_seconds": 202.4127399429999,
+  "outer_total_wall_seconds": 431.471627207,
+  "timing_layers_not_additive": true,
+  "concurrent_encoder_failure_overlap": "The separate encoder recovery failed before model execution after about12s; no fully isolated paired performance claim.",
+  "archives": {
+    "science": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v4/first_qualification_v4/science.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 682578218,
+        "sha256": "3a5227e1468ea4d61507a9e898f42321dbc299a0bb34b3ae2cc62d3526cffcee"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 55,
+      "partial_files_are_retained": true,
+      "payload_files": 54,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "outer": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v4/first_qualification_v4.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 1365617404,
+        "sha256": "ef7a3184d98b3ffe68f1c6240f86ba8b6b19264a4463801db0afc3cd196d6cad"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 118,
+      "partial_files_are_retained": true,
+      "payload_files": 117,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    }
+  },
+  "root_archive_scope": "Whole outer archive SHA independently read; source-bound producer checked all member SHA/CRC/EOF. Root did not re-download either large ZIP or scan the678588331-byte frames file.",
+  "final_index_scope": "Full FINAL_CALL_INDEX independent agent readback pending this root review; source-bound original validator compared it with process/final counts. No duplicate root whole-index scan claimed.",
+  "all_original_blockers_closed": false
+}
