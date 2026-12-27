@@ -62,32 +62,41 @@ function createTwoRiskIntervalPortfolioSolver(createSolver) {
       return { programs: programs.map(p => ({ id: p.id, moment: p.moment[endpoint],
         risks: p.risks.map(r => r[endpoint]) })), budgets: budgets.map(fmt) };
     }
-    // Preserve any solver exception. Exhaustion or an algebra error never
-    // becomes evidence that the original model is infeasible.
-    lowerSolves++;
-    const optimistic = engine.solve(matrix("lower"));
-    if (optimistic.status === "infeasible") {
-      return { status: "infeasible_under_interval_coverage", conditionalOnSimultaneousCoverage: true,
-        candidate: null, optimistic, conservative: null };
+    let optimistic = null, conservative = null, lower = ell, stage = "optimistic";
+    try {
+      lowerSolves++;
+      optimistic = engine.solve(matrix("lower"));
+      if (optimistic.status === "infeasible") {
+        return { status: "infeasible_under_interval_coverage", conditionalOnSimultaneousCoverage: true,
+          candidate: null, optimistic, conservative: null };
+      }
+      if (optimistic.status !== "optimal" || optimistic.dual.gap !== "0") throw Error("lower_solver_not_qualified");
+      lower = parse(optimistic.dual.bound);
+      if (cmp(lower, ell) < 0) throw Error("lower_moment_floor_inconsistent");
+      stage = "conservative";
+      upperSolves++;
+      conservative = engine.solve(matrix("upper"));
+      if (conservative.status === "infeasible") {
+        return { status: "no_robust_candidate", conditionalOnSimultaneousCoverage: true,
+          candidate: null, lowerMoment: fmt(lower), optimistic, conservative };
+      }
+      if (conservative.status !== "optimal" || conservative.dual.gap !== "0") throw Error("upper_solver_not_qualified");
+      stage = "bounds";
+      const upper = parse(conservative.moment);
+      if (cmp(lower, upper) > 0 || cmp(upper, one) > 0) throw Error("moment_sandwich_inconsistent");
+      return { status: "robust_feasible", conditionalOnSimultaneousCoverage: true,
+        candidate: conservative.support, riskUpperBounds: conservative.risks,
+        lowerMoment: fmt(lower), upperMoment: fmt(upper),
+        ceRegret: { exactLogRatio: fmt(div(upper, lower)), formula: "log(exactLogRatio)/eta",
+          etaRequirement: "the same externally fixed positive eta and reward units" },
+        optimistic, conservative };
+    } catch (error) {
+      // Keep completed bounds and stages, never qualify a new candidate after
+      // an interrupted or internally inconsistent solve.
+      return { status: "incomplete", stage, reason: String(error?.message ?? error),
+        conditionalOnSimultaneousCoverage: true, candidate: null,
+        lowerMoment: fmt(lower), optimistic, conservative };
     }
-    if (optimistic.status !== "optimal" || optimistic.dual.gap !== "0") throw Error("lower_solver_not_qualified");
-    const lower = parse(optimistic.dual.bound);
-    if (cmp(lower, ell) < 0) throw Error("lower_moment_floor_inconsistent");
-    upperSolves++;
-    const conservative = engine.solve(matrix("upper"));
-    if (conservative.status === "infeasible") {
-      return { status: "no_robust_candidate", conditionalOnSimultaneousCoverage: true,
-        candidate: null, lowerMoment: fmt(lower), optimistic, conservative };
-    }
-    if (conservative.status !== "optimal" || conservative.dual.gap !== "0") throw Error("upper_solver_not_qualified");
-    const upper = parse(conservative.moment);
-    if (cmp(lower, upper) > 0 || cmp(upper, one) > 0) throw Error("moment_sandwich_inconsistent");
-    return { status: "robust_feasible", conditionalOnSimultaneousCoverage: true,
-      candidate: conservative.support, riskUpperBounds: conservative.risks,
-      lowerMoment: fmt(lower), upperMoment: fmt(upper),
-      ceRegret: { exactLogRatio: fmt(div(upper, lower)), formula: "log(exactLogRatio)/eta",
-        etaRequirement: "the same externally fixed positive eta and reward units" },
-      optimistic, conservative };
   }
   return { solve, limits, get work() {
     return Object.freeze({ rationalConstructions: arithmetic, maximumBits, lowerSolves, upperSolves,

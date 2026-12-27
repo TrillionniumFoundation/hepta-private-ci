@@ -9,13 +9,13 @@
   },
   "intervalSolver": {
     "filename": "TWO_RISK_INTERVAL_PORTFOLIO.js",
-    "bytes": 5497,
-    "sha256": "d907f342081b37c845ff88b4a85f754a61b2c241bc0c261120b424a160e74fd5"
+    "bytes": 5913,
+    "sha256": "748767fde96b5842612e746be54bf3868466937af98db9a8b9d98f5342a5bd29"
   },
   "checks": {
     "filename": "TWO_RISK_INTERVAL_CHECKS.js",
-    "bytes": 7277,
-    "sha256": "1451c2120e8cc47f50ddd4c79cf1e4b04e49f372620d4275084ba040c53c9181"
+    "bytes": 8861,
+    "sha256": "9acc212f543e86e09e59598e65c4497578c13cecdbcb7c6a6668588eeb840429"
   },
   "priorTheory": {
     "completeProgramBlob": "7e45b60cc06e51611c642091a44e39d593cb7fd5",
@@ -26,11 +26,19 @@
   "executionPlan": {
     "intervalExactLpSolves": 9,
     "separateTruthLpSolves": 1,
-    "errorPropagationTestDoubleCalls": 1,
+    "partialFailureDelegatedExactLpSolves": 1,
+    "testDoubleDriverCalls": 3,
+    "injectedFailureCalls": 2,
     "oldFixtureInvocations": 0,
     "randomDraws": 0,
     "modelForwards": 0,
     "trainingUpdates": 0,
     "remoteCalls": 0
+  },
+  "intervalTheory": {
+    "commit": "edc634b7d9cb8b5b8f43138bd4f5cf441387cbaf",
+    "filename": "FINITE_PROGRAM_INTERVAL_RISK_CE_COROLLARY_ZH.md",
+    "bytes": 12595,
+    "sha256": "ee0dc524a54d399233b4a4f727360dab138022908877db0a47bc8e3deb095c74"
   }
 }

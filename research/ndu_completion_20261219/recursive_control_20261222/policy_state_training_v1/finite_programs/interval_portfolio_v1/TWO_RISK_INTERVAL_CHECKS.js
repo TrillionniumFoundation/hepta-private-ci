@@ -29,7 +29,7 @@ function runTwoRiskIntervalChecks(createInterval, createExact) {
     {id:"a",weight:"10/41"},{id:"b",weight:"10/41"},{id:"safe",weight:"21/41"}]);
   eq("lower_moment", cases.interval.lowerMoment, "987/1300");
   eq("upper_moment", cases.interval.upperMoment, "161/205");
-  eq("exact_ce_log_ratio", cases.interval.ceRegret.exactLogRatio, "41860/40467");
+  eq("exact_ce_log_ratio", cases.interval.ceRegret.exactLogRatio, "5980/5781");
   eq("conservative_upper_risks", cases.interval.riskUpperBounds, ["1/10","1/10"]);
   eq("optimistic_prices", cases.interval.optimistic.dual.lambda, ["15/13","15/13"]);
   eq("conservative_prices", cases.interval.conservative.dual.lambda, ["44/41","44/41"]);
@@ -100,11 +100,33 @@ function runTwoRiskIntervalChecks(createInterval, createExact) {
   eq("private_work_count_unchanged", solver.work.rationalConstructions, savedCount);
   let errorDriverCalls=0;
   const fault=createInterval(()=>({solve(){errorDriverCalls++;throw Error("arithmetic_budget");},work:Object.freeze({})}));
-  rejects("solver_exhaustion_propagates",()=>fault.solve(clipped),"arithmetic_budget");
-  eq("fault_test_double_called_once",errorDriverCalls,1);
+  cases.lowerInterrupted=fault.solve(clipped);
+  eq("lower_exhaustion_is_incomplete",cases.lowerInterrupted.status,"incomplete");
+  eq("lower_exhaustion_stage",cases.lowerInterrupted.stage,"optimistic");
+  eq("lower_exhaustion_reason",cases.lowerInterrupted.reason,"arithmetic_budget");
+  eq("lower_exhaustion_retains_prior_floor",cases.lowerInterrupted.lowerMoment,"1/2");
+  eq("lower_exhaustion_has_no_candidate_or_completed_lp",
+    [cases.lowerInterrupted.candidate,cases.lowerInterrupted.optimistic,cases.lowerInterrupted.conservative],
+    [null,null,null]);
+  eq("lower_fault_test_double_called_once",errorDriverCalls,1);
+  const partialExact=createExact();let partialDriverCalls=0;
+  const partial=createInterval(()=>({solve(input){
+    partialDriverCalls++;if(partialDriverCalls===2)throw Error("arithmetic_budget");
+    return partialExact.solve(input);
+  },get work(){return partialExact.work;}}));
+  cases.upperInterrupted=partial.solve(canonical);
+  eq("upper_exhaustion_is_incomplete",cases.upperInterrupted.status,"incomplete");
+  eq("upper_exhaustion_stage",cases.upperInterrupted.stage,"conservative");
+  eq("upper_exhaustion_reason",cases.upperInterrupted.reason,"arithmetic_budget");
+  eq("upper_exhaustion_preserves_completed_lower",cases.upperInterrupted.lowerMoment,"987/1300");
+  eq("upper_exhaustion_preserves_optimistic_lp",cases.upperInterrupted.optimistic,cases.interval.optimistic);
+  eq("upper_exhaustion_qualifies_no_candidate",cases.upperInterrupted.candidate,null);
+  eq("upper_exhaustion_keeps_unfinished_upper_null",cases.upperInterrupted.conservative,null);
+  eq("upper_fault_driver_exactly_two_calls",partialDriverCalls,2);
   return {schema:"hepta.ndu.two-risk-interval-portfolio-checks.v1",
     scope:"Declared finite interval inputs and exact LPs; no confidence coverage experiment, sampler, model or dispatch.",
     checksPassed:checks.filter(x=>x.pass).length,checksTotal:checks.length,
-    intervalWork:solver.work,truthWork:truth.work,exactLpSolves:10,errorPropagationTestDoubleCalls:errorDriverCalls,
+    intervalWork:solver.work,truthWork:truth.work,partialExactWork:partialExact.work,exactLpSolves:11,
+    testDoubleDriverCalls:errorDriverCalls+partialDriverCalls,injectedFailureCalls:2,
     oldFixtureInvocations:0,randomDraws:0,modelForwards:0,trainingUpdates:0,remoteCalls:0,cases,checks};
 }
