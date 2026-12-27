@@ -1,0 +1,774 @@
+{
+  "schema": "hepta.cell.T4.local-cloud-comparison.v1",
+  "passed": true,
+  "checks": {
+    "archive_manifest_complete": true,
+    "SOURCE_LOCK.json": true,
+    "PROTOCOL.json": true,
+    "TRAINING_INPUTS.json": true,
+    "ASSESSMENT_INPUTS.json": true,
+    "EXACT_CHECKS.json": true,
+    "TRAINING_CURVES.jsonl": true,
+    "journal_events_excluding_monotonic_clock": true,
+    "native_receipt_excluding_verified_journal_bytes_and_digest": true,
+    "all_96_fits_excluding_timing": true,
+    "all_scientific_results_excluding_declared_timing_and_journal_identity": true,
+    "successful_cloud_child": true,
+    "source_lock_bound": true
+  },
+  "archive": {
+    "bytes": 1069870,
+    "sha256": "0157fd8e4449fcccf954c4af6d24c5108a93f9bdb93f849237671b0ff8452290"
+  },
+  "verified_manifest": {
+    "CLOUD_EXECUTION.json": {
+      "bytes": 732,
+      "sha256": "cbed08b64263acbe56778218661801e8125106db3581de00beda6fc8a30f2891"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3542,
+      "sha256": "16171364c75b3697485623ef4cf6ccfc5c1251be59ef5a12fdf8abda0911e30d"
+    },
+    "SOURCE_LOCK.json": {
+      "bytes": 2183,
+      "sha256": "fb8cea776573099c62637b3a7350159ab8ebb8fbce4a7ad756a91045d140575d"
+    },
+    "results/ASSESSMENT_INPUTS.json": {
+      "bytes": 645279,
+      "sha256": "8a17d6f2e3d0b7f5fec78bf6215bc66f5cb54e7d212794fbae8806372b65ea14"
+    },
+    "results/CHILD_ENVIRONMENT.json": {
+      "bytes": 301,
+      "sha256": "7bd756dd42790d5c9681c58d363dbad52c3fbb172a32f83b289f4dd6b8099a4e"
+    },
+    "results/EXACT_CHECKS.json": {
+      "bytes": 6083,
+      "sha256": "8b246c660beeac314f0ebc7adebf6580f610cb84e34ffe6156974ab603334074"
+    },
+    "results/FIT_RESULTS.json": {
+      "bytes": 75995,
+      "sha256": "8aa5cc8eb4210d7d3835f6ced030a7cf591b8d443e073abd867d33752cb2f4ff"
+    },
+    "results/NATIVE_CALLS.jsonl": {
+      "bytes": 2607890,
+      "sha256": "55ac45e740a50ed764b96c993613748dca133f3fd7a3f0517362148203f7a48b"
+    },
+    "results/NATIVE_RECEIPT.json": {
+      "bytes": 803,
+      "sha256": "2d438035c8c325a5aadca1b6e571082981721ddab0577a72ab9bb04e94d8470c"
+    },
+    "results/RESULT.json": {
+      "bytes": 19379,
+      "sha256": "9a3f10b7e904cd1ac893c3b13ef36042d4f47883534ec4df7147bfcde5e14f79"
+    },
+    "results/TRAINING_CURVES.jsonl": {
+      "bytes": 2445400,
+      "sha256": "ec06508b68950f72f2d4a93a3a379ec75d4202573178e12776f2f22c899a65d3"
+    },
+    "results/TRAINING_INPUTS.json": {
+      "bytes": 277905,
+      "sha256": "13bb7968d19ee2113b0f1b939445039ef3bc1896d6c05db19c4169d23d920fb2"
+    },
+    "t4-child.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "t4-child.stdout": {
+      "bytes": 3555,
+      "sha256": "ff97444cf1d23dbb4d306171bae90bc80b9ff64a6a349f80e671517cf7c7791d"
+    }
+  },
+  "cloud_execution": {
+    "child_cpu_seconds": 29.098429,
+    "child_started": true,
+    "exit_code": 0,
+    "finished_unix": 1798367652.7587123,
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "child_cpu_seconds": 220,
+      "child_wall_seconds": 240,
+      "file_bytes": 33554432
+    },
+    "payload_sha256": "1b28c863c71b0ece90893383bac0f19ac9f1445c0217d030f103b95303b91935",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "schema": "hepta.cell.T4.cloud-launch.v1",
+    "source_lock_sha256": "fb8cea776573099c62637b3a7350159ab8ebb8fbce4a7ad756a91045d140575d",
+    "started_unix": 1798367555.836035,
+    "successful_child": true,
+    "timeout": false,
+    "wall_seconds": 96.92267727851868
+  },
+  "cloud_result": {
+    "all_fits_completed_before_assessment_generation": true,
+    "families": [
+      {
+        "gamma": 0.15,
+        "initial_ndu": 0.04118752732800227,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.021354825912083895,
+            "ndu": 0.06254235324008617
+          },
+          "recursive": {
+            "gain_over_initial": 0.022424346080022466,
+            "ndu": 0.06361187340802474
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0019504479026916793,
+            "ndu": 0.04313797523069395
+          },
+          "unit": {
+            "gain_over_initial": 0.08525677188392625,
+            "ndu": 0.1264442992119285
+          }
+        },
+        "seed": 274001
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.021167847578939577,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.014471283715683212,
+            "ndu": -0.006696563863256365
+          },
+          "recursive": {
+            "gain_over_initial": 0.014485935455437277,
+            "ndu": -0.0066819121235023
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.013599154715803441,
+            "ndu": -0.007568692863136136
+          },
+          "unit": {
+            "gain_over_initial": 0.06090576125064669,
+            "ndu": 0.03973791367170711
+          }
+        },
+        "seed": 274002
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.06941757950668283,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.015825699377468284,
+            "ndu": -0.05359188012921454
+          },
+          "recursive": {
+            "gain_over_initial": 0.015179894835593684,
+            "ndu": -0.054237684671089144
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.013786443040391338,
+            "ndu": -0.05563113646629149
+          },
+          "unit": {
+            "gain_over_initial": 0.05311884113438803,
+            "ndu": -0.016298738372294796
+          }
+        },
+        "seed": 274003
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": 0.08326349135334986,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.002670562688571035,
+            "ndu": 0.0859340540419209
+          },
+          "recursive": {
+            "gain_over_initial": 0.0024715419937228894,
+            "ndu": 0.08573503334707275
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0008267819800377857,
+            "ndu": 0.08409027333338764
+          },
+          "unit": {
+            "gain_over_initial": 0.012016304107665451,
+            "ndu": 0.09527979546101531
+          }
+        },
+        "seed": 274004
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": 0.026570296660189605,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.053301706906414364,
+            "ndu": 0.07987200356660397
+          },
+          "recursive": {
+            "gain_over_initial": 0.05495441824116688,
+            "ndu": 0.08152471490135649
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.05382290823381418,
+            "ndu": 0.08039320489400378
+          },
+          "unit": {
+            "gain_over_initial": 0.1867227567621294,
+            "ndu": 0.213293053422319
+          }
+        },
+        "seed": 274005
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": 0.07355169814503627,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.004847282359459193,
+            "ndu": 0.07839898050449547
+          },
+          "recursive": {
+            "gain_over_initial": 0.004644483462603322,
+            "ndu": 0.0781961816076396
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.00030387649315785636,
+            "ndu": 0.07385557463819413
+          },
+          "unit": {
+            "gain_over_initial": 0.01830927923720843,
+            "ndu": 0.0918609773822447
+          }
+        },
+        "seed": 274006
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.06489778827774548,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.0046487450033844205,
+            "ndu": -0.06024904327436106
+          },
+          "recursive": {
+            "gain_over_initial": 0.004484290420820172,
+            "ndu": -0.060413497856925305
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.00028822257636404447,
+            "ndu": -0.06460956570138143
+          },
+          "unit": {
+            "gain_over_initial": 0.01612413705430847,
+            "ndu": -0.048773651223437006
+          }
+        },
+        "seed": 274007
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.0970265849144615,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.02996544950274417,
+            "ndu": -0.06706113541171733
+          },
+          "recursive": {
+            "gain_over_initial": 0.03212905382984832,
+            "ndu": -0.06489753108461319
+          },
+          "shared_broadcast": {
+            "gain_over_initial": -5.0452332214775963e-05,
+            "ndu": -0.09707703724667628
+          },
+          "unit": {
+            "gain_over_initial": 0.11215012259350764,
+            "ndu": 0.015123537679046128
+          }
+        },
+        "seed": 274008
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": 0.1069190476458302,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.007515677171039514,
+            "ndu": 0.11443472481686971
+          },
+          "recursive": {
+            "gain_over_initial": 0.008172253188990439,
+            "ndu": 0.11509130083482064
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0033115826191675163,
+            "ndu": 0.11023063026499771
+          },
+          "unit": {
+            "gain_over_initial": 0.032673509064806996,
+            "ndu": 0.1395925567106372
+          }
+        },
+        "seed": 274009
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.022231703828043715,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.004880660111272486,
+            "ndu": -0.01735104371677123
+          },
+          "recursive": {
+            "gain_over_initial": 0.004998199516733418,
+            "ndu": -0.017233504311310297
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0027203313765982173,
+            "ndu": -0.019511372451445498
+          },
+          "unit": {
+            "gain_over_initial": 0.018210441065024185,
+            "ndu": -0.00402126276301953
+          }
+        },
+        "seed": 274010
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.08400352976544989,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.03254165114042771,
+            "ndu": -0.05146187862502218
+          },
+          "recursive": {
+            "gain_over_initial": 0.030947422293690394,
+            "ndu": -0.0530561074717595
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0010854430272395077,
+            "ndu": -0.08291808673821038
+          },
+          "unit": {
+            "gain_over_initial": 0.12092658823115657,
+            "ndu": 0.03692305846570668
+          }
+        },
+        "seed": 274011
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": 0.013871600922859778,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.019464955936442194,
+            "ndu": 0.03333655685930197
+          },
+          "recursive": {
+            "gain_over_initial": 0.0191915352302792,
+            "ndu": 0.03306313615313898
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.008430755343474669,
+            "ndu": 0.022302356266334446
+          },
+          "unit": {
+            "gain_over_initial": 0.06894331270513132,
+            "ndu": 0.0828149136279911
+          }
+        },
+        "seed": 274012
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.058810019990449915,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.045904216168233716,
+            "ndu": -0.012905803822216202
+          },
+          "recursive": {
+            "gain_over_initial": 0.04478601772143197,
+            "ndu": -0.014024002269017944
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0020751206005597267,
+            "ndu": -0.05673489938989019
+          },
+          "unit": {
+            "gain_over_initial": 0.14177066858037962,
+            "ndu": 0.08296064858992971
+          }
+        },
+        "seed": 274013
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": 0.03030861198582444,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.01752153869776415,
+            "ndu": 0.04783015068358859
+          },
+          "recursive": {
+            "gain_over_initial": 0.016898721806684187,
+            "ndu": 0.047207333792508625
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0005282289336720584,
+            "ndu": 0.030836840919496497
+          },
+          "unit": {
+            "gain_over_initial": 0.07024240866790889,
+            "ndu": 0.10055102065373332
+          }
+        },
+        "seed": 274014
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.07356689846588267,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.01565373299459749,
+            "ndu": -0.05791316547128518
+          },
+          "recursive": {
+            "gain_over_initial": 0.014842537127377625,
+            "ndu": -0.058724361338505046
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0017145265806973453,
+            "ndu": -0.07185237188518533
+          },
+          "unit": {
+            "gain_over_initial": 0.0747470391973625,
+            "ndu": 0.0011801407314798336
+          }
+        },
+        "seed": 274015
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.18126418174287606,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.02260508047327936,
+            "ndu": -0.1586591012695967
+          },
+          "recursive": {
+            "gain_over_initial": 0.02598757474170918,
+            "ndu": -0.15527660700116688
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.017956443784201803,
+            "ndu": -0.16330773795867426
+          },
+          "unit": {
+            "gain_over_initial": 0.08328218064198187,
+            "ndu": -0.0979820011008942
+          }
+        },
+        "seed": 274016
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.08211317572017807,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.004885108359310317,
+            "ndu": -0.07722806736086775
+          },
+          "recursive": {
+            "gain_over_initial": 0.004642588555167901,
+            "ndu": -0.07747058716501017
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0038151429730494124,
+            "ndu": -0.07829803274712865
+          },
+          "unit": {
+            "gain_over_initial": 0.020452366265369677,
+            "ndu": -0.06166080945480839
+          }
+        },
+        "seed": 274017
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.10452237351693919,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.00200008191993159,
+            "ndu": -0.1025222915970076
+          },
+          "recursive": {
+            "gain_over_initial": 0.0021048430957102404,
+            "ndu": -0.10241753042122895
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0012320302604326289,
+            "ndu": -0.10329034325650656
+          },
+          "unit": {
+            "gain_over_initial": 0.007046816130635375,
+            "ndu": -0.09747555738630381
+          }
+        },
+        "seed": 274018
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": -0.1543096664704727,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.013255833646912962,
+            "ndu": -0.14105383282355974
+          },
+          "recursive": {
+            "gain_over_initial": 0.011966887189693548,
+            "ndu": -0.14234277928077915
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.010341784453970049,
+            "ndu": -0.14396788201650265
+          },
+          "unit": {
+            "gain_over_initial": 0.05499085451615035,
+            "ndu": -0.09931881195432235
+          }
+        },
+        "seed": 274019
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.056931017373653726,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.010901245022943845,
+            "ndu": -0.04602977235070988
+          },
+          "recursive": {
+            "gain_over_initial": 0.01121505952241978,
+            "ndu": -0.045715957851233946
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.011101984919559778,
+            "ndu": -0.04582903245409395
+          },
+          "unit": {
+            "gain_over_initial": 0.04248143429417528,
+            "ndu": -0.014449583079478448
+          }
+        },
+        "seed": 274020
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": 0.056131346934506304,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.055517940712146524,
+            "ndu": 0.11164928764665283
+          },
+          "recursive": {
+            "gain_over_initial": 0.058809186332549265,
+            "ndu": 0.11494053326705557
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.05835396387050863,
+            "ndu": 0.11448531080501494
+          },
+          "unit": {
+            "gain_over_initial": 0.18307060994919316,
+            "ndu": 0.23920195688369947
+          }
+        },
+        "seed": 274021
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.0202866172443251,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.00045873045523372666,
+            "ndu": -0.019827886789091375
+          },
+          "recursive": {
+            "gain_over_initial": 0.00046717326598486736,
+            "ndu": -0.019819443978340234
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0003826675853082599,
+            "ndu": -0.019903949659016842
+          },
+          "unit": {
+            "gain_over_initial": 0.0019956094729395406,
+            "ndu": -0.01829100777138556
+          }
+        },
+        "seed": 274022
+      },
+      {
+        "gamma": 0.15,
+        "initial_ndu": 0.15120750554701945,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.05543858958266365,
+            "ndu": 0.2066460951296831
+          },
+          "recursive": {
+            "gain_over_initial": 0.06345156763595278,
+            "ndu": 0.21465907318297223
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.057193140484670335,
+            "ndu": 0.20840064603168978
+          },
+          "unit": {
+            "gain_over_initial": 0.16455257629186398,
+            "ndu": 0.31576008183888343
+          }
+        },
+        "seed": 274023
+      },
+      {
+        "gamma": -0.15,
+        "initial_ndu": -0.08842453856669978,
+        "methods": {
+          "fixed_discount": {
+            "gain_over_initial": 0.028810239338864542,
+            "ndu": -0.05961429922783524
+          },
+          "recursive": {
+            "gain_over_initial": 0.030274842724106764,
+            "ndu": -0.05814969584259302
+          },
+          "shared_broadcast": {
+            "gain_over_initial": 0.0003274612262352816,
+            "ndu": -0.0880970773404645
+          },
+          "unit": {
+            "gain_over_initial": 0.1042869557878259,
+            "ndu": 0.01586241722112612
+          }
+        },
+        "seed": 274024
+      }
+    ],
+    "full_lifecycle_net_benefit_claimed": false,
+    "independent_data_custody": false,
+    "methods": {
+      "fixed_discount": {
+        "actual_adverse_first_order_updates": 0,
+        "equal_families": 0,
+        "gradient_wrong_directions": 0,
+        "improved_families": 24,
+        "mean_assessment_ndu": -0.0046467316351379035,
+        "mean_gain_over_initial": 0.020185034883203015,
+        "training_cpu_seconds_including_reference": 7.36097921,
+        "training_wall_seconds_including_reference": 24.23044801799915,
+        "worsened_families": 0,
+        "worst_gain_over_initial": 0.00045873045523372666
+      },
+      "recursive": {
+        "actual_adverse_first_order_updates": 0,
+        "equal_families": 0,
+        "gradient_wrong_directions": 0,
+        "improved_families": 24,
+        "mean_assessment_ndu": -0.00401800092385356,
+        "mean_gain_over_initial": 0.020813765594487357,
+        "training_cpu_seconds_including_reference": 7.406739955,
+        "training_wall_seconds_including_reference": 24.6747045900006,
+        "worsened_families": 0,
+        "worst_gain_over_initial": 0.00046717326598486736
+      },
+      "shared_broadcast": {
+        "actual_adverse_first_order_updates": 0,
+        "equal_families": 0,
+        "gradient_wrong_directions": 0,
+        "improved_families": 23,
+        "mean_assessment_ndu": -0.013786016907949636,
+        "mean_gain_over_initial": 0.011045749610391281,
+        "training_cpu_seconds_including_reference": 6.9763090519999995,
+        "training_wall_seconds_including_reference": 23.722395979998055,
+        "worsened_families": 1,
+        "worst_gain_over_initial": -5.0452332214775963e-05
+      },
+      "unit": {
+        "actual_adverse_first_order_updates": 0,
+        "equal_families": 0,
+        "gradient_wrong_directions": 0,
+        "improved_families": 24,
+        "mean_assessment_ndu": 0.047429789518562644,
+        "mean_gain_over_initial": 0.07226155603690357,
+        "training_cpu_seconds_including_reference": 6.958033573000001,
+        "training_wall_seconds_including_reference": 23.848002834998624,
+        "worsened_families": 0,
+        "worst_gain_over_initial": 0.0019956094729395406
+      }
+    },
+    "native": {
+      "calls": 9216,
+      "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+      "journal": {
+        "all_intents_completed": true,
+        "bytes": 2607890,
+        "durability": "flush and fsync before invocation and after validated return",
+        "intent_sequences": 9216,
+        "schema": "hepta.cell.native-call-journal.v1",
+        "sha256": "55ac45e740a50ed764b96c993613748dca133f3fd7a3f0517362148203f7a48b",
+        "unresolved_intent_means": "native call may or may not have executed; do not retry or count as zero",
+        "validated_return_sequences": 9216
+      },
+      "loading": "sealed memfd; RTLD_LOCAL|RTLD_NOW; bounded research child",
+      "mismatches": 0,
+      "production_owner_or_adoption_authority": false,
+      "trace_sha256": "ad7fc3c9fcc64b7dcaa04a53338681c0355c5f62e09b211edf1ba687201511f0"
+    },
+    "native_forward_or_gradient": false,
+    "new_agentd_acknowledgements": 0,
+    "paired_comparisons": {
+      "fixed_discount": {
+        "mean_recursive_minus_other": 0.0006287307112843424,
+        "recursive_losses": 11,
+        "recursive_wins": 13,
+        "ties": 0,
+        "worst_recursive_minus_other": -0.0015942288467373153
+      },
+      "shared_broadcast": {
+        "mean_recursive_minus_other": 0.009768015984096075,
+        "recursive_losses": 0,
+        "recursive_wins": 24,
+        "ties": 0,
+        "worst_recursive_minus_other": 8.450568067660744e-05
+      },
+      "unit": {
+        "mean_recursive_minus_other": -0.05144779044241621,
+        "recursive_losses": 24,
+        "recursive_wins": 0,
+        "ties": 0,
+        "worst_recursive_minus_other": -0.1317683385209625
+      }
+    },
+    "production_nonlinear_ndu_registered": false,
+    "protocol": "cells-ndu-T4-20261227-v2",
+    "schema": "hepta.cell.ndu-credit-T4-results.v1",
+    "scope": "Finite known two-state nonlinear recursive-utility model; four fixed credit rules and exact-image HIA scalar updates. Development experiment, not production NDU or RSI qualification.",
+    "total_child_cpu_seconds": 29.003193273,
+    "total_child_wall_seconds": 96.77775543899998,
+    "true_model_known": true
+  },
+  "native_calls": 9216,
+  "comparison_scope": "All scientific values, input worlds, curves, integer native traces, 96 fits and full 18432-event journal. Exclusions only timing and independently verified journal byte identity; no numeric tolerances or omitted negative outcomes.",
+  "excluded_fields": [
+    "monotonic_ns in native journal",
+    "journal.bytes and journal.sha256 after independent verification",
+    "training_cpu_seconds_including_reference",
+    "training_wall_seconds_including_reference",
+    "total_child_cpu_seconds",
+    "total_child_wall_seconds"
+  ],
+  "new_real_world_tasks": 0,
+  "production_adoption": false,
+  "verifier_sha256": "00fde1b6e3ea96eb77c8aecdf939fc6d235798216778d7b24d204ecbb1a3d6d0"
+}

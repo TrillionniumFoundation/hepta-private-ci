@@ -141,10 +141,9 @@ def build(args):
         files["r3_candidates/CANDIDATE_SEAL.json"] = locator_contract(index["r3_result"][key], "CANDIDATE_SEAL.json", joint_gate["candidate_seals"][key])
         for name, expected in joint_gate["candidate_files"][key].items():
             files["r3_candidates/" + name + ".npz"] = locator_contract(index["r3_result"][key], name + ".npz", expected)
-        qualifier_local = "qualification_seed" + key + "_final/CANDIDATE_PATH_QUALIFICATION.json"
         qualifier_git = "qualification/seed_" + key + ".json"
         files["CANDIDATE_PATH_QUALIFICATION.json"] = contract(EVAL_COMMIT, REPO_ROOT + "joint_evaluation_20261227/" + qualifier_git,
-                                                              args.eval_source / qualifier_local, joint_gate["qualification_files"][key])
+                                                              args.eval_source / qualifier_git, joint_gate["qualification_files"][key])
         if args.phase == "evaluate":
             files["EXPECTED_DATA_IDENTITY.json"] = locator_contract(index["expected_data_identity"])
             identity = json.loads(Path(index["expected_data_identity"]["local_path"]).read_text())
