@@ -41,20 +41,20 @@ fn two_point_laws_attain_the_modulus() {
                     evidence_digest: Digest32::of_bytes(format!("evidence-{sample}").as_bytes()),
                 })
                 .collect();
-            let model = fit_joint_transition_model(
-                id("model"),
-                Digest32::of_bytes(b"dataset"),
-                rows,
-            )
-            .unwrap();
+            let model =
+                fit_joint_transition_model(id("model"), Digest32::of_bytes(b"dataset"), rows)
+                    .unwrap();
             let estimate =
                 evaluate_joint_entropic(&model, &id("state"), &id("action"), &target).unwrap();
             let delta = f64::from(low_count) / 8.0;
-            let modulus = joint_entropic_tv_modulus_f64_v1(eta, /*payoff_range*/ 1.0, delta)
-                .unwrap();
+            let modulus =
+                joint_entropic_tv_modulus_f64_v1(eta, /*payoff_range*/ 1.0, delta).unwrap();
             close(1.0 - estimate.value_f64, modulus);
             assert_eq!(
-                (estimate.population_error_bound, estimate.numerical_error_bound),
+                (
+                    estimate.population_error_bound,
+                    estimate.numerical_error_bound
+                ),
                 (None, None)
             );
         }
@@ -92,8 +92,8 @@ fn bound_covers_all_small_three_point_count_laws() {
                     .map(|(left, right)| (left - right).abs())
                     .sum::<f64>()
                     / 2.0;
-                let modulus = joint_entropic_tv_modulus_f64_v1(eta, /*payoff_range*/ 2.0, delta)
-                    .unwrap();
+                let modulus =
+                    joint_entropic_tv_modulus_f64_v1(eta, /*payoff_range*/ 2.0, delta).unwrap();
                 assert!((ce(first) - ce(second)).abs() <= modulus + 2e-14);
             }
         }
@@ -109,8 +109,7 @@ fn improves_the_previous_linear_bound_and_preserves_units() {
     let old_bound = (delta * (eta * range).exp_m1() / eta).min(range);
     assert!(modulus < 0.7 * old_bound);
     for scale in [1e-200, 0.01, 1.0, 100.0, 1e200] {
-        let rescaled = joint_entropic_tv_modulus_f64_v1(eta / scale, range * scale, delta)
-            .unwrap();
+        let rescaled = joint_entropic_tv_modulus_f64_v1(eta / scale, range * scale, delta).unwrap();
         close(rescaled, scale * modulus);
     }
 }
@@ -130,19 +129,13 @@ fn small_risk_limit_survives_scaled_range_underflow() {
     let smallest = f64::from_bits(/*v*/ 1);
     close(
         joint_entropic_tv_modulus_f64_v1(
-            smallest,
-            /*payoff_range*/ 0.5,
-            /*total_variation_bound*/ 0.25,
+            smallest, /*payoff_range*/ 0.5, /*total_variation_bound*/ 0.25,
         )
         .unwrap(),
         /*expected*/ 0.125,
     );
     assert_eq!(
-        joint_entropic_tv_modulus_f64_v1(
-            f64::MAX,
-            smallest,
-            /*total_variation_bound*/ 0.5,
-        ),
+        joint_entropic_tv_modulus_f64_v1(f64::MAX, smallest, /*total_variation_bound*/ 0.5,),
         Ok(smallest)
     );
 }
@@ -157,19 +150,13 @@ fn large_risk_and_tiny_mass_do_not_overflow_intermediates() {
         range + delta.ln() / eta,
     );
     assert_eq!(
-        joint_entropic_tv_modulus_f64_v1(
-            f64::MAX,
-            f64::MAX,
-            /*total_variation_bound*/ 0.5,
-        ),
+        joint_entropic_tv_modulus_f64_v1(f64::MAX, f64::MAX, /*total_variation_bound*/ 0.5,),
         Ok(f64::MAX)
     );
     let smallest = f64::from_bits(/*v*/ 1);
     close(
         joint_entropic_tv_modulus_f64_v1(
-            /*eta*/ 1e-300,
-            /*payoff_range*/ 1e300,
-            smallest,
+            /*eta*/ 1e-300, /*payoff_range*/ 1e300, smallest,
         )
         .unwrap(),
         smallest / 1e-300 * 1.0_f64.exp_m1(),
@@ -182,19 +169,13 @@ fn exact_boundaries_and_invalid_domains_are_explicit() {
         assert_eq!(
             (
                 joint_entropic_tv_modulus_f64_v1(
-                    eta,
-                    /*payoff_range*/ 3.0,
-                    /*total_variation_bound*/ 0.0,
+                    eta, /*payoff_range*/ 3.0, /*total_variation_bound*/ 0.0,
                 ),
                 joint_entropic_tv_modulus_f64_v1(
-                    eta,
-                    /*payoff_range*/ 0.0,
-                    /*total_variation_bound*/ 0.5,
+                    eta, /*payoff_range*/ 0.0, /*total_variation_bound*/ 0.5,
                 ),
                 joint_entropic_tv_modulus_f64_v1(
-                    eta,
-                    /*payoff_range*/ 3.0,
-                    /*total_variation_bound*/ 1.0,
+                    eta, /*payoff_range*/ 3.0, /*total_variation_bound*/ 1.0,
                 ),
             ),
             (Ok(0.0), Ok(0.0), Ok(3.0))
@@ -203,9 +184,7 @@ fn exact_boundaries_and_invalid_domains_are_explicit() {
     for eta in [0.0, -1.0, f64::NAN, f64::INFINITY] {
         assert_eq!(
             joint_entropic_tv_modulus_f64_v1(
-                eta,
-                /*payoff_range*/ 0.0,
-                /*total_variation_bound*/ 0.0,
+                eta, /*payoff_range*/ 0.0, /*total_variation_bound*/ 0.0,
             ),
             Err(JointEntropicError::InvalidEta)
         );
@@ -213,17 +192,14 @@ fn exact_boundaries_and_invalid_domains_are_explicit() {
     for range in [-1.0, f64::NAN, f64::INFINITY] {
         assert!(
             joint_entropic_tv_modulus_f64_v1(
-                /*eta*/ 1.0,
-                range,
-                /*total_variation_bound*/ 0.0,
+                /*eta*/ 1.0, range, /*total_variation_bound*/ 0.0,
             )
             .is_err()
         );
     }
     for delta in [-0.01, 1.01, f64::NAN, f64::INFINITY] {
         assert!(
-            joint_entropic_tv_modulus_f64_v1(/*eta*/ 1.0, /*payoff_range*/ 0.0, delta)
-                .is_err()
+            joint_entropic_tv_modulus_f64_v1(/*eta*/ 1.0, /*payoff_range*/ 0.0, delta).is_err()
         );
     }
     assert!(

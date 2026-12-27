@@ -222,48 +222,74 @@ mod tests {
             let mut samples = Vec::new();
             for (state_id, state) in &live {
                 let mut actions = Vec::new();
-                for spec in state.owner.action_specs().unwrap().into_iter().filter(|s| s.eligible) {
+                for spec in state
+                    .owner
+                    .action_specs()
+                    .unwrap()
+                    .into_iter()
+                    .filter(|s| s.eligible)
+                {
                     let action = action_id(spec.action);
                     actions.push(action.clone());
                     let branches = match spec.action {
                         Action::Emit => vec![(
                             terminal_id.clone(),
-                            FixedQ32::from_raw((quantized_terminal(state) * FixedQ32::ONE.raw() as f64) as i64),
+                            FixedQ32::from_raw(
+                                (quantized_terminal(state) * FixedQ32::ONE.raw() as f64) as i64,
+                            ),
                         )],
-                        Action::Refine(modality) => [-1.0, 1.0].into_iter().map(|noise| {
-                            let next = hypothetical(state, modality, noise);
-                            let successor = joint_portfolio_state_id_v1(&next.owner, next.context).unwrap();
-                            next_live.entry(successor.clone()).or_insert(next);
-                            (successor, FixedQ32::from_raw(-FixedQ32::ONE.raw() / 64))
-                        }).collect(),
+                        Action::Refine(modality) => [-1.0, 1.0]
+                            .into_iter()
+                            .map(|noise| {
+                                let next = hypothetical(state, modality, noise);
+                                let successor =
+                                    joint_portfolio_state_id_v1(&next.owner, next.context).unwrap();
+                                next_live.entry(successor.clone()).or_insert(next);
+                                (successor, FixedQ32::from_raw(-FixedQ32::ONE.raw() / 64))
+                            })
+                            .collect(),
                     };
                     for (next_state_id, outcome) in branches {
                         let sample_name = format!("full-tree-{stage_index}-{}", samples.len());
                         samples.push(WorldModelSampleV1 {
-                            sample_id: id(&sample_name), state_id: state_id.clone(),
-                            action_id: action.clone(), next_state_id, outcome,
+                            sample_id: id(&sample_name),
+                            state_id: state_id.clone(),
+                            action_id: action.clone(),
+                            next_state_id,
+                            outcome,
                             evidence_digest: digest(sample_name.as_bytes()),
                         });
                     }
                 }
-                declarations.push(JointFiniteStateActionsV1 { state_id: state_id.clone(), actions });
+                declarations.push(JointFiniteStateActionsV1 {
+                    state_id: state_id.clone(),
+                    actions,
+                });
             }
             if stage_index > 0 {
                 let hold = id("mp1-absorbing-hold-v1");
                 declarations.push(JointFiniteStateActionsV1 {
-                    state_id: terminal_id.clone(), actions: vec![hold.clone()],
+                    state_id: terminal_id.clone(),
+                    actions: vec![hold.clone()],
                 });
                 let sample_name = format!("absorbing-{stage_index}");
                 samples.push(WorldModelSampleV1 {
-                    sample_id: id(&sample_name), state_id: terminal_id.clone(), action_id: hold,
-                    next_state_id: terminal_id.clone(), outcome: FixedQ32::ZERO,
+                    sample_id: id(&sample_name),
+                    state_id: terminal_id.clone(),
+                    action_id: hold,
+                    next_state_id: terminal_id.clone(),
+                    outcome: FixedQ32::ZERO,
                     evidence_digest: digest(sample_name.as_bytes()),
                 });
             }
-            models.push(fit_joint_transition_model(
-                id(&format!("finite-forward-stage-{stage_index}")),
-                digest(format!("{}-stage-{stage_index}", initial.context).as_bytes()), samples,
-            ).unwrap());
+            models.push(
+                fit_joint_transition_model(
+                    id(&format!("finite-forward-stage-{stage_index}")),
+                    digest(format!("{}-stage-{stage_index}", initial.context).as_bytes()),
+                    samples,
+                )
+                .unwrap(),
+            );
             layers.push(declarations);
             live = next_live;
         }
@@ -369,117 +395,221 @@ mod tests {
             let initial = encoded(condition);
             let mut oracle = BTreeMap::new();
             let mut oracle_samples = Vec::new();
-            let oracle_root = reference(&initial, &mut oracle, &mut oracle_samples, quantized_terminal);
+            let oracle_root = reference(
+                &initial,
+                &mut oracle,
+                &mut oracle_samples,
+                quantized_terminal,
+            );
             let (models, declarations) = finite_forward_laws(&initial, &terminal_id);
             let plan = JointFiniteHorizonPlanV1 {
-                plan_id: id("finite-mp1-forward-plan"), contract_digest: contract, eta: ETA,
-                stages: models.iter().zip(declarations).map(|(model, states)| {
-                    JointFiniteHorizonStageV1 { model, states }
-                }).collect(),
+                plan_id: id("finite-mp1-forward-plan"),
+                contract_digest: contract,
+                eta: ETA,
+                stages: models
+                    .iter()
+                    .zip(declarations)
+                    .map(|(model, states)| JointFiniteHorizonStageV1 { model, states })
+                    .collect(),
                 terminal_values: vec![(terminal_id.clone(), 0.0)],
             };
             let (work, _) = WorkControlV1::new(
                 /*max_duration_millis*/ 60_000, /*max_operations*/ 10_000,
-            ).unwrap();
+            )
+            .unwrap();
             let receipt = solve_joint_finite_horizon_controlled_v1(&plan, &work).unwrap();
             for layer in &receipt.stages {
                 for state in &layer.states {
-                    let expected = if state.state_id == terminal_id { 0.0 } else { oracle[&state.state_id] };
+                    let expected = if state.state_id == terminal_id {
+                        0.0
+                    } else {
+                        oracle[&state.state_id]
+                    };
                     assert!((state.value_f64 - expected).abs() < 1e-11);
                 }
             }
             // Only planner values feed these targets; oracle values are used for assertions.
-            let valuators = models.iter().enumerate().map(|(depth, model)| {
-                let continuation = if depth + 1 == models.len() {
-                    plan.terminal_values.clone()
-                } else {
-                    receipt.stages[depth + 1].states.iter()
-                        .map(|state| (state.state_id.clone(), state.value_f64)).collect()
-                };
-                let target = FrozenJointEntropicTargetV1::new(
-                    id(&format!("planned-mp1-next-layer-{depth}")), contract, ETA, continuation,
-                ).unwrap();
-                let target_digest = target.digest();
-                let valuator = JointPortfolioValuatorV1::new(
-                    model.clone(), target, /*objective_index*/ 0,
-                    digest(b"joint fixture objective v1"),
-                ).unwrap();
-                (valuator, target_digest)
-            }).collect::<Vec<_>>();
+            let valuators = models
+                .iter()
+                .enumerate()
+                .map(|(depth, model)| {
+                    let continuation = if depth + 1 == models.len() {
+                        plan.terminal_values.clone()
+                    } else {
+                        receipt.stages[depth + 1]
+                            .states
+                            .iter()
+                            .map(|state| (state.state_id.clone(), state.value_f64))
+                            .collect()
+                    };
+                    let target = FrozenJointEntropicTargetV1::new(
+                        id(&format!("planned-mp1-next-layer-{depth}")),
+                        contract,
+                        ETA,
+                        continuation,
+                    )
+                    .unwrap();
+                    let target_digest = target.digest();
+                    let valuator = JointPortfolioValuatorV1::new(
+                        model.clone(),
+                        target,
+                        /*objective_index*/ 0,
+                        digest(b"joint fixture objective v1"),
+                    )
+                    .unwrap();
+                    (valuator, target_digest)
+                })
+                .collect::<Vec<_>>();
             let mut path_moments = Vec::new();
             for noises in [[-1.0, -1.0], [-1.0, 1.0], [1.0, -1.0], [1.0, 1.0]] {
                 let mut state = initial.clone();
                 let mut net_utility = 0.0;
                 let mut refinements = 0_u64;
-                for (depth, noise) in noises.into_iter().map(Some).chain(std::iter::once(None)).enumerate() {
+                for (depth, noise) in noises
+                    .into_iter()
+                    .map(Some)
+                    .chain(std::iter::once(None))
+                    .enumerate()
+                {
                     let before = state.owner.snapshot();
-                    let state_id = joint_portfolio_state_id_v1(&state.owner, state.context).unwrap();
-                    let planned = receipt.stages[depth].states.iter().find(|s| s.state_id == state_id).unwrap();
-                    let scores = state.owner.action_specs().unwrap().into_iter()
-                        .filter(|spec| spec.eligible).map(|spec| {
+                    let state_id =
+                        joint_portfolio_state_id_v1(&state.owner, state.context).unwrap();
+                    let planned = receipt.stages[depth]
+                        .states
+                        .iter()
+                        .find(|s| s.state_id == state_id)
+                        .unwrap();
+                    let scores = state
+                        .owner
+                        .action_specs()
+                        .unwrap()
+                        .into_iter()
+                        .filter(|spec| spec.eligible)
+                        .map(|spec| {
                             let value = match spec.action {
                                 Action::Emit => quantized_terminal(&state),
                                 Action::Refine(modality) => {
-                                    let moment = [-1.0, 1.0].into_iter().map(|noise| {
-                                        let next = hypothetical(&state, modality, noise);
-                                        let next_id = joint_portfolio_state_id_v1(&next.owner, next.context).unwrap();
-                                        (-ETA * (-FEE + oracle[&next_id])).exp() / 2.0
-                                    }).sum::<f64>();
+                                    let moment = [-1.0, 1.0]
+                                        .into_iter()
+                                        .map(|noise| {
+                                            let next = hypothetical(&state, modality, noise);
+                                            let next_id = joint_portfolio_state_id_v1(
+                                                &next.owner,
+                                                next.context,
+                                            )
+                                            .unwrap();
+                                            (-ETA * (-FEE + oracle[&next_id])).exp() / 2.0
+                                        })
+                                        .sum::<f64>();
                                     -moment.ln() / ETA
                                 }
                             };
                             (spec.action, value)
-                        }).collect::<Vec<_>>();
+                        })
+                        .collect::<Vec<_>>();
                     let mut ranked = scores.clone();
                     ranked.sort_by(|left, right| right.1.total_cmp(&left.1));
-                    let context = PortfolioJointContextV1 { snapshot: before, generation_context: state.context };
+                    let context = PortfolioJointContextV1 {
+                        snapshot: before,
+                        generation_context: state.context,
+                    };
                     let (valuator, target_digest) = &valuators[depth];
-                    let decision = valuator.choose_joint_emit(&mut state.owner, context, &work).unwrap();
-                    assert_eq!((decision.before, decision.model_digest, decision.target_digest),
-                        (before, receipt.stages[depth].model_digest, *target_digest));
+                    let decision = valuator
+                        .choose_joint_emit(&mut state.owner, context, &work)
+                        .unwrap();
+                    assert_eq!(
+                        (
+                            decision.before,
+                            decision.model_digest,
+                            decision.target_digest
+                        ),
+                        (before, receipt.stages[depth].model_digest, *target_digest)
+                    );
                     assert_eq!(decision.table.estimates().len(), scores.len());
                     for estimate in decision.table.estimates() {
-                        let expected = scores.iter().find(|(action, _)| action_id(*action) == estimate.source.action_id).unwrap().1;
+                        let expected = scores
+                            .iter()
+                            .find(|(action, _)| action_id(*action) == estimate.source.action_id)
+                            .unwrap()
+                            .1;
                         assert!((estimate.value_f64 - expected).abs() < 1e-11);
                     }
                     assert!((planned.value_f64 - ranked[0].1).abs() < 1e-11);
                     // MP1 uses 1e-12, while the planner retains exact F64 ties.
                     // Compare actions only under a larger independently computed gap.
                     if ranked.len() == 1 || ranked[0].1 - ranked[1].1 > 1e-9 {
-                        assert_eq!((decision.selected.action, planned.selected_action_id.clone()),
-                            (ranked[0].0, action_id(ranked[0].0)));
+                        assert_eq!(
+                            (decision.selected.action, planned.selected_action_id.clone()),
+                            (ranked[0].0, action_id(ranked[0].0))
+                        );
                         if matches!(decision.selected.action, Action::Refine(_)) {
                             strict_refinement_choices += 1;
                         }
                     }
-                    assert_eq!(decision.after.remaining_macs, before.remaining_macs - decision.selected.cost_macs);
+                    assert_eq!(
+                        decision.after.remaining_macs,
+                        before.remaining_macs - decision.selected.cost_macs
+                    );
                     match decision.selected.action {
                         Action::Refine(modality) => {
-                            assert_eq!(state.owner.snapshot().phase, Phase::AwaitRefinement(modality));
+                            assert_eq!(
+                                state.owner.snapshot().phase,
+                                Phase::AwaitRefinement(modality)
+                            );
                             net_utility -= FEE;
                             refinements += 1;
-                            execute_refinement(&mut state, modality, noise.expect("at most two refinements"));
-                            assert_eq!((state.owner.snapshot().phase, state.owner.snapshot().remaining_macs,
-                                state.owner.snapshot().latent_digests),
-                                (Phase::Ready, decision.after.remaining_macs, latent_hashes(state.latent)));
+                            execute_refinement(
+                                &mut state,
+                                modality,
+                                noise.expect("at most two refinements"),
+                            );
+                            assert_eq!(
+                                (
+                                    state.owner.snapshot().phase,
+                                    state.owner.snapshot().remaining_macs,
+                                    state.owner.snapshot().latent_digests
+                                ),
+                                (
+                                    Phase::Ready,
+                                    decision.after.remaining_macs,
+                                    latent_hashes(state.latent)
+                                )
+                            );
                         }
                         Action::Emit => {
-                            assert_eq!((state.owner.snapshot().phase, state.owner.output_digests()),
-                                (Phase::AwaitOutputs, None));
+                            assert_eq!(
+                                (state.owner.snapshot().phase, state.owner.output_digests()),
+                                (Phase::AwaitOutputs, None)
+                            );
                             let decoded = outputs(&state);
                             let actual_digests = latent_hashes(decoded);
                             net_utility += quantize(quality(state.condition, decoded));
                             let pending = state.owner.snapshot();
-                            state.owner.confirm_emission(pending.session_id, pending.version,
-                                pending.joint_digest(), actual_digests).unwrap();
+                            state
+                                .owner
+                                .confirm_emission(
+                                    pending.session_id,
+                                    pending.version,
+                                    pending.joint_digest(),
+                                    actual_digests,
+                                )
+                                .unwrap();
                             assert_eq!(state.owner.output_digests(), Some(actual_digests));
                             emitted_paths += 1;
                             break;
                         }
                     }
                 }
-                assert_eq!((state.owner.snapshot().phase, state.owner.snapshot().remaining_macs),
-                    (Phase::Sealed, 351_232 - 3_584 - 330_240 - 8_704 * refinements));
+                assert_eq!(
+                    (
+                        state.owner.snapshot().phase,
+                        state.owner.snapshot().remaining_macs
+                    ),
+                    (
+                        Phase::Sealed,
+                        351_232 - 3_584 - 330_240 - 8_704 * refinements
+                    )
+                );
                 path_moments.push((-ETA * net_utility).exp());
             }
             // These are independently executed paths, with one fee per actual refine

@@ -94,14 +94,40 @@ pub enum JointFiniteHorizonError {
     TerminalCount,
     DuplicateTerminal(String),
     NonfiniteTerminal(String),
-    StateCount { stage: usize },
-    DuplicateState { stage: usize, state: String },
-    ActionCount { stage: usize, state: String },
-    DuplicateAction { stage: usize, state: String, action: String },
-    MissingSuccessor { stage: usize, state: String, action: String, successor: String },
-    Model { stage: usize, state: String, action: String, source: WorldModelError },
+    StateCount {
+        stage: usize,
+    },
+    DuplicateState {
+        stage: usize,
+        state: String,
+    },
+    ActionCount {
+        stage: usize,
+        state: String,
+    },
+    DuplicateAction {
+        stage: usize,
+        state: String,
+        action: String,
+    },
+    MissingSuccessor {
+        stage: usize,
+        state: String,
+        action: String,
+        successor: String,
+    },
+    Model {
+        stage: usize,
+        state: String,
+        action: String,
+        source: WorldModelError,
+    },
     Target(JointEntropicError),
-    Evaluation { stage: usize, state: String, source: JointActionTableError },
+    Evaluation {
+        stage: usize,
+        state: String,
+        source: JointActionTableError,
+    },
     WorkControl(WorkControlError),
     Arithmetic,
 }
@@ -119,10 +145,18 @@ impl Error for JointFiniteHorizonError {
             Self::Target(source) => Some(source),
             Self::Evaluation { source, .. } => Some(source),
             Self::WorkControl(source) => Some(source),
-            Self::Horizon | Self::InvalidEta | Self::EmptyContractDigest | Self::TerminalCount
-            | Self::DuplicateTerminal(_) | Self::NonfiniteTerminal(_) | Self::StateCount { .. }
-            | Self::DuplicateState { .. } | Self::ActionCount { .. } | Self::DuplicateAction { .. }
-            | Self::MissingSuccessor { .. } | Self::Arithmetic => None,
+            Self::Horizon
+            | Self::InvalidEta
+            | Self::EmptyContractDigest
+            | Self::TerminalCount
+            | Self::DuplicateTerminal(_)
+            | Self::NonfiniteTerminal(_)
+            | Self::StateCount { .. }
+            | Self::DuplicateState { .. }
+            | Self::ActionCount { .. }
+            | Self::DuplicateAction { .. }
+            | Self::MissingSuccessor { .. }
+            | Self::Arithmetic => None,
         }
     }
 }
@@ -170,8 +204,12 @@ pub fn solve_joint_finite_horizon_controlled_v1(
         let target_id = StableId::new(format!("joint-finite-target-{stage_index}"))
             .map_err(|_| JointFiniteHorizonError::Arithmetic)?;
         let target = FrozenJointEntropicTargetV1::new(
-            target_id, plan.contract_digest, plan.eta, continuation,
-        ).map_err(JointFiniteHorizonError::Target)?;
+            target_id,
+            plan.contract_digest,
+            plan.eta,
+            continuation,
+        )
+        .map_err(JointFiniteHorizonError::Target)?;
         let input_digest = Digest32::of_parts(&[
             b"hepta.bellman.joint-finite-stage-input.v1",
             prepared.stage_digests[stage_index].as_array(),
@@ -182,17 +220,28 @@ pub fn solve_joint_finite_horizon_controlled_v1(
         for (state_index, state) in stage.states.iter().enumerate() {
             control.checkpoint(completed)?;
             let table = evaluate_joint_action_table_controlled_v1(
-                stage.model, &state.state_id, &state.actions, &target, control,
-            ).map_err(|source| JointFiniteHorizonError::Evaluation {
-                stage: stage_index, state: state.state_id.to_string(), source,
+                stage.model,
+                &state.state_id,
+                &state.actions,
+                &target,
+                control,
+            )
+            .map_err(|source| JointFiniteHorizonError::Evaluation {
+                stage: stage_index,
+                state: state.state_id.to_string(),
+                source,
             })?;
             if table.structural_work_units() != prepared.state_work[stage_index][state_index] {
                 return Err(JointFiniteHorizonError::Arithmetic);
             }
-            completed = completed.checked_add(table.structural_work_units())
+            completed = completed
+                .checked_add(table.structural_work_units())
                 .ok_or(JointFiniteHorizonError::Arithmetic)?;
             control.checkpoint(completed)?;
-            let mut best = table.estimates().first().ok_or(JointFiniteHorizonError::Arithmetic)?;
+            let mut best = table
+                .estimates()
+                .first()
+                .ok_or(JointFiniteHorizonError::Arithmetic)?;
             for estimate in table.estimates().iter().skip(1) {
                 if estimate.value_f64 > best.value_f64 {
                     best = estimate;
@@ -207,8 +256,11 @@ pub fn solve_joint_finite_horizon_controlled_v1(
             });
         }
         stages.push(JointFiniteStageDecisionV1 {
-            stage_index, model_digest: stage.model.digest(),
-            continuation_target_digest: target.digest(), input_digest, states,
+            stage_index,
+            model_digest: stage.model.digest(),
+            continuation_target_digest: target.digest(),
+            input_digest,
+            states,
         });
         continuation = next_continuation;
     }
@@ -232,9 +284,14 @@ pub fn solve_joint_finite_horizon_controlled_v1(
     let output_digest = Digest32::of_bytes(&bytes);
     control.checkpoint(completed)?;
     Ok(JointFiniteHorizonReceiptV1 {
-        plan_id: plan.plan_id.clone(), input_digest: prepared.input_digest, output_digest,
-        stages, structural_work_units: completed, numerical_error_bound: None,
-        population_error_bound: None, authority: AuthorityPosture::DENY_ALL,
+        plan_id: plan.plan_id.clone(),
+        input_digest: prepared.input_digest,
+        output_digest,
+        stages,
+        structural_work_units: completed,
+        numerical_error_bound: None,
+        population_error_bound: None,
+        authority: AuthorityPosture::DENY_ALL,
     })
 }
 
@@ -259,10 +316,14 @@ fn prepare(
     for (state, value) in &plan.terminal_values {
         control.checkpoint(/*completed_operations*/ 0)?;
         if !value.is_finite() {
-            return Err(JointFiniteHorizonError::NonfiniteTerminal(state.to_string()));
+            return Err(JointFiniteHorizonError::NonfiniteTerminal(
+                state.to_string(),
+            ));
         }
         if terminal.insert(state.clone(), *value).is_some() {
-            return Err(JointFiniteHorizonError::DuplicateTerminal(state.to_string()));
+            return Err(JointFiniteHorizonError::DuplicateTerminal(
+                state.to_string(),
+            ));
         }
     }
     let mut state_sets = Vec::with_capacity(plan.stages.len() + 1);
@@ -275,19 +336,23 @@ fn prepare(
             control.checkpoint(/*completed_operations*/ 0)?;
             if !ids.insert(state.state_id.clone()) {
                 return Err(JointFiniteHorizonError::DuplicateState {
-                    stage: index, state: state.state_id.to_string(),
+                    stage: index,
+                    state: state.state_id.to_string(),
                 });
             }
             if state.actions.is_empty() || state.actions.len() > MAX_ACTIONS {
                 return Err(JointFiniteHorizonError::ActionCount {
-                    stage: index, state: state.state_id.to_string(),
+                    stage: index,
+                    state: state.state_id.to_string(),
                 });
             }
             let mut actions = BTreeSet::new();
             for action in &state.actions {
                 if !actions.insert(action) {
                     return Err(JointFiniteHorizonError::DuplicateAction {
-                        stage: index, state: state.state_id.to_string(), action: action.to_string(),
+                        stage: index,
+                        state: state.state_id.to_string(),
+                        action: action.to_string(),
                     });
                 }
             }
@@ -306,8 +371,11 @@ fn prepare(
     }
     bytes.extend_from_slice(&(plan.stages.len() as u64).to_be_bytes());
     let mut prepared = PreparedPlan {
-        input_digest: Digest32::ZERO, stage_digests: Vec::new(), state_work: Vec::new(),
-        total_work: 0, terminal: terminal.into_iter().collect(),
+        input_digest: Digest32::ZERO,
+        stage_digests: Vec::new(),
+        state_work: Vec::new(),
+        total_work: 0,
+        terminal: terminal.into_iter().collect(),
     };
     for (index, stage) in plan.stages.iter().enumerate() {
         let mut stage_bytes = b"hepta.bellman.joint-finite-stage-spec.v1".to_vec();
@@ -322,20 +390,31 @@ fn prepare(
             for action in &state.actions {
                 control.checkpoint(prepared.total_work)?;
                 push_id(&mut stage_bytes, action);
-                let law = predict_joint_transition(stage.model, &state.state_id, action)
-                    .map_err(|source| JointFiniteHorizonError::Model {
-                        stage: index, state: state.state_id.to_string(), action: action.to_string(), source,
-                    })?;
-                let action_work = (law.atoms.len() as u64).checked_mul(3)
+                let law = predict_joint_transition(stage.model, &state.state_id, action).map_err(
+                    |source| JointFiniteHorizonError::Model {
+                        stage: index,
+                        state: state.state_id.to_string(),
+                        action: action.to_string(),
+                        source,
+                    },
+                )?;
+                let action_work = (law.atoms.len() as u64)
+                    .checked_mul(3)
                     .ok_or(JointFiniteHorizonError::Arithmetic)?;
-                prepared.total_work = prepared.total_work.checked_add(action_work)
+                prepared.total_work = prepared
+                    .total_work
+                    .checked_add(action_work)
                     .ok_or(JointFiniteHorizonError::Arithmetic)?;
-                work = work.checked_add(action_work).ok_or(JointFiniteHorizonError::Arithmetic)?;
+                work = work
+                    .checked_add(action_work)
+                    .ok_or(JointFiniteHorizonError::Arithmetic)?;
                 control.checkpoint(prepared.total_work)?;
                 for atom in &law.atoms {
                     if !state_sets[index + 1].contains(&atom.next_state_id) {
                         return Err(JointFiniteHorizonError::MissingSuccessor {
-                            stage: index, state: state.state_id.to_string(), action: action.to_string(),
+                            stage: index,
+                            state: state.state_id.to_string(),
+                            action: action.to_string(),
                             successor: atom.next_state_id.to_string(),
                         });
                     }

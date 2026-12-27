@@ -2,7 +2,7 @@
 
 本附录接续 [THEORY_ZH.md](THEORY_ZH.md) 的有限模型误差讨论。结论针对给定有限模型、固定正 η、无隐式折扣的精确表格回扫；不证明自然生成任务效果，也不推广到一般 NDU driver。
 
-2026-12-27 源码状态补记：本轮 main 基线为 `4da5a690c24b92d3ff7d073cd14516bea6ac1036`，MP1 研究接缝首次移植自已发布 `6e802aa9b714ecb400f4489b619693816728859d`；候选 `a9bf6194d5a67be7b83416626e12a821c8b2c992` 已新增原生有限时域回扫实现。第 1–6 节仍是具有独立采样与真实总体界前提的数学结果，第 7 节说明源码对应范围。本次文档更新时，当前候选 Rust 编译/测试待实际回执；源码存在不视为当前候选测试通过，也不启用总体保证。
+2026-12-27 源码状态补记：本轮 main 基线为 `4da5a690c24b92d3ff7d073cd14516bea6ac1036`，MP1 研究接缝首次移植自已发布 `6e802aa9b714ecb400f4489b619693816728859d`；候选 `a9bf6194d5a67be7b83416626e12a821c8b2c992` 已新增原生有限时域回扫实现。第 1–6 节仍是具有独立采样与真实总体界前提的数学结果，第 7 节说明源码对应范围。后续候选 `cef464c359e62e6c2ca8cd261a208b352bc2a317` 已完成本轮定向 Rust 验证：265 项通过、0 项跳过，包含第 7 节全部新增测试，见 [REMOTE_VALIDATION_20261227.json](REMOTE_VALIDATION_20261227.json)；测试通过不启用总体保证。
 
 ## 1. 模型、停止与确定性范围
 
@@ -175,8 +175,8 @@ e^{-2}=0.135335283236613,\quad
 
 该 API 没有接收或核验本附录统计结果所需的总体 payoff 界、alpha、预定每单元 N、terminal 误差或阶段采样独立性，也不负责将 terminal 裁剪到真实总体范围。它允许复用冻结模型；这一实现选择不能证明复用数据满足分阶段独立。经验模型的回扫可以成立，而第 3–4 节对真实核的误差界仍没有获得适用证据。
 
-[joint_finite_horizon_tests.rs](../../../codex-rs/hepta-bellman-operator/src/joint_finite_horizon_tests.rs) 已编写 10 项待执行测试。其中一项两步 recourse 的预期值为 0.75，myopic 与最佳固定 schedule 均为 0.25；另一项随机 continuation 的完整路径总奖励为 `(0.5, -0.375, 1)`，精确质量为 `(4/9, 2/9, 1/3)`，eta=1 时手算 CE 为 `0.33473582192420537`。两项均用不调用 Bellman/max backup 的全路径指数矩 oracle 枚举全部 16 个确定性 Markov 策略。其余测试覆盖风险翻转、全计划预算、取消/超时、支持缺失、非法输入、数值失败、绑定和平局、64 层吸收。这些数字是测试预期及手算值，不是当前候选已经运行通过的报告。
+[joint_finite_horizon_tests.rs](../../../codex-rs/hepta-bellman-operator/src/joint_finite_horizon_tests.rs) 已有 10 项测试在该候选上实际执行通过。其中一项两步 recourse 的预期值为 0.75，myopic 与最佳固定 schedule 均为 0.25；另一项随机 continuation 的完整路径总奖励为 `(0.5, -0.375, 1)`，精确质量为 `(4/9, 2/9, 1/3)`，eta=1 时手算 CE 为 `0.33473582192420537`。两项均用不调用 Bellman/max backup 的全路径指数矩 oracle 枚举全部 16 个确定性 Markov 策略。其余测试覆盖风险翻转、全计划预算、取消/超时、支持缺失、非法输入、数值失败、绑定和平局、64 层吸收。上述预期及手算值已由该候选的实际测试执行核验；独立 reference 与被测 backup 保持分离。
 
 在 `a9bf…` 后新增的 C1b 跨 crate 测试 `planned_continuations_drive_actual_mp1_forwards_and_match_independent_paths`，已将 planner 下一层值表接入 `JointPortfolioValuatorV1::choose_joint_emit`，然后实际执行 selected forward 并提交 acknowledgement。3 层模型显式支持即时 Emit、零后续 reward 吸收与零 terminal continuation；Q32 终端质量和每次 refinement 的净费用各计一次。原独立全树 reference 保留为比较基准，不向新轨迹提供中间 target；4 个 condition × 4 条实际噪声路径的净收益指数矩另行复核根值。动作身份只在独立 oracle 的最佳 gap 大于 `1e-9` 或唯一合法动作时比较，MP1 的 `1e-12` tie 容差未修改。
 
-上述新增测试源码仍待实际 Rust 执行回执；关闭的是有限合成 profile 的分层值表接线缺口。新 planner 不认证输出完成，也不自动安装生产策略。自然四模态训练与独立质量评价、总体误差前提和完整估值/执行延迟仍需完成，见 [INTEGRATION_ZH.md](INTEGRATION_ZH.md) 与 [BLOCKERS_ZH.md](BLOCKERS_ZH.md)。
+上述新增测试已取得实际 Rust 通过回执；关闭的是有限合成 profile 的分层值表接线缺口。新 planner 不认证输出完成，也不自动安装生产策略。自然四模态训练与独立质量评价、总体误差前提和完整估值/执行延迟仍需完成，见 [INTEGRATION_ZH.md](INTEGRATION_ZH.md) 与 [BLOCKERS_ZH.md](BLOCKERS_ZH.md)。

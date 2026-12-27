@@ -1,0 +1,276 @@
+{
+  "schema": "hepta.ndu.remote-validation.v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tested_commit": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+    "tested_tree": "e23476233e2cfdcbe8638428f4126adcf7b5adf9",
+    "format_base": "c56c787266bb3f56fc28bab0330014bd4688e9c8",
+    "host": "pocket4",
+    "checkout": "/home/alex/work/hepta-ndu-output-control-84ab"
+  },
+  "tooling": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo_nextest": "0.9.154 (9849ad241 2026-12-14)",
+    "just": "1.58.0",
+    "cargo_target_dir": "/home/alex/work/hepta-ndu-output-control-84ab-target",
+    "cargo_build_jobs": 2
+  },
+  "test": {
+    "command": "just test --locked -p codex-hepta-ndu -p codex-hepta-bellman-operator",
+    "job_id": "1a2b6b37134-d253-3c1d4",
+    "exit_code": 0,
+    "nextest_run_id": "5683f9dc-f581-41a8-b130-7f49ce9b4f41",
+    "declared_test_binaries": 8,
+    "tests_run": 265,
+    "passed": 265,
+    "skipped": 0,
+    "named_nonempty_binary_counts": {
+      "codex-hepta-bellman-operator": 81,
+      "codex-hepta-ndu": 176,
+      "codex-hepta-ndu::joint_portfolio_trajectory": 2,
+      "codex-hepta-ndu::bin/ndu-modality-portfolio": 6
+    },
+    "binary_inventory_note": "The run header reports 8 binaries. Per-test PASS lines name 4 nonempty binaries accounting for all 265 tests; the remaining binary names are not emitted in this log.",
+    "log_tail": "        PASS [   0.003s] (264/265) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::profiles_and_committed_action_order_cannot_be_replaced\n        PASS [   0.069s] (265/265) codex-hepta-ndu::joint_portfolio_trajectory tests::planned_continuations_drive_actual_mp1_forwards_and_match_independent_paths\n────────────\n     Summary [   0.641s] 265 tests run: 265 passed, 0 skipped\n",
+    "completed_utc": "2026-12-27T08:52:37.776Z",
+    "full_log_bytes": {
+      "stdout": 1524,
+      "stderr": 38120
+    },
+    "full_logs_durable": true,
+    "full_logs_truncated": false
+  },
+  "development_docs": {
+    "command": "python3 scripts/hepta-docs.py verify --profile development",
+    "job_id": "1a2b6b37134-d253-3c1d4",
+    "exit_code": 0,
+    "status": "PASS_HEPTA_DEVELOPMENT_DOCS_V8",
+    "modules": 40,
+    "contracts": 205,
+    "unresolvedPathConflicts": 0,
+    "log_result": {
+      "adaptiveSpecifications": 6,
+      "cnsOrgans": 24,
+      "cnsReferenceGaps": 22,
+      "contracts": 205,
+      "dataDomains": 67,
+      "declaredLeaseCount": 1,
+      "externallyAttestedLeaseCount": 0,
+      "historicalEvidenceRevalidated": false,
+      "hnmfReferenceGaps": 18,
+      "leaseActivationEvaluated": false,
+      "leasedPathCount": 1,
+      "legacyPaths": 0,
+      "moduleTechnicalDocuments": 40,
+      "modules": 40,
+      "paperSources": 4,
+      "planVersion": "8.0.0",
+      "protocols": 58,
+      "readinessDocumentationGaps": 54,
+      "readinessProtocols": 31,
+      "readinessSpecifications": 9,
+      "sourceBindings": 40,
+      "status": "PASS_HEPTA_DEVELOPMENT_DOCS_V8",
+      "touchedLeaseCount": 0,
+      "unresolvedPathConflicts": 0,
+      "verificationProfile": "development",
+      "workPackages": 91
+    }
+  },
+  "fix_and_format": {
+    "commands": [
+      "just fix --locked -p codex-hepta-ndu -p codex-hepta-bellman-operator",
+      "just fmt --base c56c787266bb3f56fc28bab0330014bd4688e9c8"
+    ],
+    "job_id": "1a2b6b5b36f-d253-3c20c",
+    "fix_exit_code": 0,
+    "fmt_exit_code": 0,
+    "stderr_tail": "    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `codex-hepta-ndu` (bin \"ndu-modality-portfolio\" test) generated 1 warning\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.51s\n",
+    "format_only": true,
+    "no_tests_rerun_after_format": true,
+    "conformance_job_id": "1a2b6ba7021-d253-3c2de",
+    "conformance_method": "Read each original file from git show cef464:<path>; pipe its unchanged bytes through Rust 1.96.0 rustfmt --edition 2024 --config imports_granularity=Item,skip_children=true --config-path codex-rs/rustfmt.toml; compare output byte-for-byte with the final worktree file.",
+    "conformance": {
+      "format_only": true,
+      "files": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_entropic_sensitivity_tests.rs",
+          "original_rustfmt_matches_worktree": true,
+          "formatted_sha256": "205881b1dea54c7a7fe9a7bf646fe4dc81256546e7d0873d135e26e80ff984e6",
+          "observed_sha256": "205881b1dea54c7a7fe9a7bf646fe4dc81256546e7d0873d135e26e80ff984e6"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_finite_horizon.rs",
+          "original_rustfmt_matches_worktree": true,
+          "formatted_sha256": "e67dd0ef1876482486bcb6bed90b7a8bba0a8f358a04d20c2b671300347c08e1",
+          "observed_sha256": "e67dd0ef1876482486bcb6bed90b7a8bba0a8f358a04d20c2b671300347c08e1"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/joint_finite_horizon_tests.rs",
+          "original_rustfmt_matches_worktree": true,
+          "formatted_sha256": "b3d917bbffeea6a784b8681e653e14557d5fc0e00e64d020e57dd0678a0f5536",
+          "observed_sha256": "b3d917bbffeea6a784b8681e653e14557d5fc0e00e64d020e57dd0678a0f5536"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/tests/joint_portfolio_trajectory.rs",
+          "original_rustfmt_matches_worktree": true,
+          "formatted_sha256": "cb665dcb4f23758d068e448d866c98e8af5959af0f09dfa77453b1ae237a8328",
+          "observed_sha256": "cb665dcb4f23758d068e448d866c98e8af5959af0f09dfa77453b1ae237a8328"
+        }
+      ]
+    },
+    "uploaded_blobs": [
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/joint_entropic_sensitivity_tests.rs",
+        "sha": "ecc975783c567358fbbd618a1dbc3cfca2596071",
+        "sha256": "205881b1dea54c7a7fe9a7bf646fe4dc81256546e7d0873d135e26e80ff984e6",
+        "size": 6975
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/joint_finite_horizon.rs",
+        "sha": "62bf497262adec86a5bcc3180ff3b6fc44c041b2",
+        "sha256": "e67dd0ef1876482486bcb6bed90b7a8bba0a8f358a04d20c2b671300347c08e1",
+        "size": 16708
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/joint_finite_horizon_tests.rs",
+        "sha": "a013d653a5d901d907b0de5cea094a480d0b72ea",
+        "sha256": "b3d917bbffeea6a784b8681e653e14557d5fc0e00e64d020e57dd0678a0f5536",
+        "size": 19277
+      },
+      {
+        "path": "codex-rs/hepta-ndu/tests/joint_portfolio_trajectory.rs",
+        "sha": "b18d1fdb9c7a1dc96cc365e642d8c4fca58f363b",
+        "sha256": "cb665dcb4f23758d068e448d866c98e8af5959af0f09dfa77453b1ae237a8328",
+        "size": 27339
+      }
+    ]
+  },
+  "bazel": {
+    "version": "9.0.0",
+    "binary_bytes": 65821854,
+    "binary_sha256": "c44a93f25398c68f904fa1d19b61d321de6c0d2f09dca375d7bc0dc9b9428403",
+    "binary_source": "https://releases.bazel.build/9.0.0/release/bazel-9.0.0-linux-x86_64",
+    "binary_install_job_id": "1a2b6b5d40f-d253-3c217",
+    "binary_install_exit_code": 0,
+    "commands": [
+      "just bazel-lock-update",
+      "just bazel-lock-check"
+    ],
+    "job_id": "1a2b6bb740e-d253-3c318",
+    "update_exit_code": 0,
+    "check_exit_code": 0,
+    "independent_output_user_root": "/home/alex/work/hepta-ndu-bazel-output-84ab",
+    "independent_repo_contents_cache": "/home/alex/work/hepta-ndu-bazel-repo-contents-84ab",
+    "cache_wrapper": "/home/alex/work/hepta-ndu-tools-84ab/cache-isolated-bin/bazel",
+    "cache_wrapper_effect": "Only adds task-specific --output_user_root and --repo_contents_cache; retains pinned Bazel, workspace configuration, dependency checks and original just recipes.",
+    "lock_before_sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+    "lock_after_sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+    "lock_changed": false,
+    "stdout_tail": "\nRUN just bazel-lock-check\n<root> (codex@_)\n\n{\"update_exit_code\": 0, \"check_exit_code\": 0, \"before_lock_sha256\": \"0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29\", \"after_lock_sha256\": \"0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29\", \"lock_changed\": false, \"completed_unix\": 1798362083.084476}\n",
+    "stderr_tail": "/home/alex/work/hepta-ndu-output-control-84ab/scripts/check-module-bazel-lock.sh\nBuildBuddy key unavailable; using local Bazel configuration.\nINFO: Invocation ID: 09fce0b9-9df5-4c00-98a2-0246ee5284b9\nWARNING: For repository 'platforms', the root module requires module version platforms@1.0.0, but got platforms@1.1.0 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off\nWARNING: For repository 'rules_cc', the root module requires module version rules_cc@0.2.18, but got rules_cc@0.2.20 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off\n",
+    "first_attempt": {
+      "job_id": "1a2b6b804f8-d253-3c26f",
+      "exit_code": 2,
+      "reason": "Shared repository-contents cache failed to materialize BUILD/package files for external extensions; existing cache was left untouched.",
+      "recovered": true
+    },
+    "original_download_failure": {
+      "job_id": "1a2b6ac4120-d253-3c135",
+      "exit_code": 1,
+      "reason": "Read timeout before binary installation; one bounded official-mirror attempt succeeded after exact SHA256 verification."
+    }
+  },
+  "cleanup": {
+    "job_id": "1a2b6bd6fe7-d253-3c36a",
+    "exit_code": 0,
+    "task_bazel_servers_shutdown": true,
+    "other_tasks_modified_or_stopped": false,
+    "remote_durable_logs_preserved": true,
+    "shared_caches_manually_modified_or_deleted": false
+  },
+  "scope": {
+    "whole_workspace_test_suite_run": false,
+    "production_activation": false,
+    "cloud_scientific_job_run": false
+  },
+  "derived_module_docs": {
+    "command": "python3 scripts/hepta-module-docs.py refresh-derived --check",
+    "source_commit": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+    "job_id": "1a2b6bf41bd-d253-3c3bf",
+    "exit_code": 0,
+    "result": {
+      "updatedDerived": [],
+      "checkOnly": true
+    },
+    "stdout": "{\"source_head\": \"cef464c359e62e6c2ca8cd261a208b352bc2a317\", \"command\": [\"/usr/bin/python3\", \"scripts/hepta-module-docs.py\", \"refresh-derived\", \"--check\"], \"started_unix\": 1798362318.0698946}\n{\"updatedDerived\": [], \"checkOnly\": true}\n{\"source_head\": \"cef464c359e62e6c2ca8cd261a208b352bc2a317\", \"exit_code\": 0, \"completed_unix\": 1798362318.13742}\n",
+    "stderr": ""
+  },
+  "cloud_priority_observations": {
+    "existing_entrypoint": {
+      "host_alias": "rog",
+      "tool": "hepta-compute",
+      "command_template": "hepta-compute evaluate --provider <colab|kaggle> --account <existing-configured-account> --accelerator T4 --timeout 20 --json",
+      "account_name_omitted": true
+    },
+    "discovered_operator_hosts": [
+      "ai395",
+      "desktop",
+      "mac",
+      "main",
+      "pocket4",
+      "rog",
+      "x230"
+    ],
+    "operator_host_observation": "pocket4 and ai395 returned authenticated, reachable, healthy. Cloud provider adapters are accessed through hepta-compute, not operator host aliases.",
+    "provider_evaluations": [
+      {
+        "provider": "colab",
+        "job_id": "1a2b69ad153-d253-3be1b",
+        "resource": {
+          "accelerator": "T4"
+        },
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ],
+        "candidate_observed_at_utc": "2026-12-27T08:25:30.093759+00:00",
+        "completed_at_utc": "2026-12-27T08:25:30.094027+00:00",
+        "result_observed_at_utc": "2026-12-27T08:25:30.094140+00:00",
+        "elapsed_seconds": 0.001,
+        "automatic_account_rotation": false,
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1",
+        "process_state": "succeeded",
+        "process_exit_code": 0
+      },
+      {
+        "provider": "kaggle",
+        "job_id": "1a2b69ad85f-d253-3be1f",
+        "resource": {
+          "accelerator": "T4"
+        },
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "candidate_observed_at_utc": "2026-12-27T08:25:31.919991+00:00",
+        "completed_at_utc": "2026-12-27T08:25:34.326021+00:00",
+        "result_observed_at_utc": "2026-12-27T08:25:34.326271+00:00",
+        "elapsed_seconds": 2.407,
+        "automatic_account_rotation": false,
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1",
+        "process_state": "succeeded",
+        "process_exit_code": 0
+      }
+    ],
+    "gpu_lease_requested": false,
+    "cloud_scientific_job_submitted": false,
+    "credentials_read_or_rotated": false,
+    "fallback_reason": "Neither preferred provider returned ready=true. Validation therefore used the already authenticated Pocket4 operator host with Rust 1.96.0 and a new isolated checkout/target directory.",
+    "interpretation": "Probe process exit 0 means evaluation completed, not cloud resource readiness. ACCOUNT_OR_REQUEST_BUSY is the returned Colab blocker; HTTP_ERROR is the returned Kaggle blocker without a status code or root cause. No cloud training or GPU allocation is claimed."
+  }
+}

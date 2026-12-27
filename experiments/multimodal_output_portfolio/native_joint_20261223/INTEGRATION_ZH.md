@@ -2,7 +2,7 @@
 
 更新日期：2026-12-27。本目录 [SCOPE.json](SCOPE.json) 保留 12/23 的历史审计与执行记录。本轮以 main `4da5a690c24b92d3ff7d073cd14516bea6ac1036` 为基线，首次接缝移植复用已发布研究提交 `6e802aa9b714ecb400f4489b619693816728859d` 的实现；新有限时域 planner 的首个源码候选为 `a9bf6194d5a67be7b83416626e12a821c8b2c992`。后续在同一研究线新增下述 C1b 跨 crate 轨迹测试，不将新增内容或测试结果归入旧提交。这些候选不等于已合并 main，也不能沿用历史提交的通过数作为本轮测试结果。
 
-`JointPortfolioValuatorV1`、exact-state 编码、两种 Emit 入口及实际 forward 后的确认轨迹现已有源码。新增 planner 能在声明的有限经验模型上回扫中间最优 continuation。本次文档更新时，候选 Rust 编译和测试仍待实际执行回执；这里仅记录源码状态，不预填通过结论。自然四模态训练、总体保证、完整 latency 与生产装配仍未闭合。
+`JointPortfolioValuatorV1`、exact-state 编码、两种 Emit 入口及实际 forward 后的确认轨迹现已有源码。新增 planner 能在声明的有限经验模型上回扫中间最优 continuation。候选 `cef464c359e62e6c2ca8cd261a208b352bc2a317` 已在隔离 Pocket4 checkout 完成定向 Rust 验证：265 项通过、0 项跳过；包括新增 planner 与跨 crate 轨迹测试。详见 [REMOTE_VALIDATION_20261227.json](REMOTE_VALIDATION_20261227.json)。自然四模态训练、总体保证、完整 latency 与生产装配仍未闭合。
 
 ## 1. 复用的代码与一个必要区分
 
@@ -82,18 +82,18 @@ MP1 controller 的 `1e-12` 比较容差不是数值误差界；新 planner 的�
 
 这关闭了“只能单步估值、所有中间 continuation 需外填”的原生算法缺口。它不新增 NDU owner，也不自动安装在线策略。调用方将 planner 的分层值表转换为当前轮冻结 target 的 C1b 接缝，现已在新增跨 crate 合成测试中实现；原独立穷举 reference 保留为比较基准，不作为新轨迹的 target 来源。
 
-[joint_portfolio_trajectory.rs](../../../codex-rs/hepta-ndu/tests/joint_portfolio_trajectory.rs) 已有有限 tanh encoder/refiner/decoder 合成轨迹源码：4 个输入 condition、两步二元噪声的全部 4 条路径，先估值选动作，再独立执行被选 forward，然后用实际 latent/output digest 调用 `confirm_refinement` 或 `confirm_emission`。因此模型预测的 successor 没有被当成执行 acknowledgement。它输出的是 4 个标量通道，不是自然文字、声音、图片和视频；本次候选测试结果仍待执行记录。
+[joint_portfolio_trajectory.rs](../../../codex-rs/hepta-ndu/tests/joint_portfolio_trajectory.rs) 已有有限 tanh encoder/refiner/decoder 合成轨迹源码：4 个输入 condition、两步二元噪声的全部 4 条路径，先估值选动作，再独立执行被选 forward，然后用实际 latent/output digest 调用 `confirm_refinement` 或 `confirm_emission`。因此模型预测的 successor 没有被当成执行 acknowledgement。它输出的是 4 个标量通道，不是自然文字、声音、图片和视频；该候选的跨 crate 测试已实际通过，观测范围仍是该合成 profile。
 
 同文件新增 `planned_continuations_drive_actual_mp1_forwards_and_match_independent_paths`：独立枚举 forward 构造 3 个决策层，Emit 在当前层取得 Q32 终端质量，随后进入专用吸收态并以零 reward 保持到末层，terminal continuation 为零。运行 `solve_joint_finite_horizon_controlled_v1` 后，下一层的 `receipt.stages[..].states[..].value_f64` 是各轮冻结 target 的唯一中间值来源；再调用 `choose_joint_emit`、实际 selected forward 和实际 acknowledgement。每个 refinement 只计一次净费用，四路 decoder 的物理 MAC 也只扣一次，ack 不再次扣费。
 
-交叉核验保留原独立全树 reference：逐状态比较 planner 值，逐动作比较 owner 收到的估值；只有 oracle 的最佳 gap 大于 `1e-9` 或仅有一个合法动作时才比较选择身份，不修改 MP1 的 `1e-12` 容差。最后从 4 个 condition × 4 条实际噪声路径的终端输出质量及已执行 refinement 费用，重新计算根指数矩并与 planner/reference 比较。提前 Emit 后未使用的噪声按原概率合并，费用与终端质量不会随吸收层重复。这里关闭的是有限合成 profile 的接线源码缺口，Rust 执行验证和自然任务推广仍待各自证据。
+交叉核验保留原独立全树 reference：逐状态比较 planner 值，逐动作比较 owner 收到的估值；只有 oracle 的最佳 gap 大于 `1e-9` 或仅有一个合法动作时才比较选择身份，不修改 MP1 的 `1e-12` 容差。最后从 4 个 condition × 4 条实际噪声路径的终端输出质量及已执行 refinement 费用，重新计算根指数矩并与 planner/reference 比较。提前 Emit 后未使用的噪声按原概率合并，费用与终端质量不会随吸收层重复。这里关闭了有限合成 profile 的分层接线与实际执行验证缺口；自然任务推广仍需独立证据。
 
-新 planner 已编写 10 项测试，包含两步 recourse 相对 myopic/固定 schedule 的手算值、随机 continuation 的完整路径指数矩、全策略独立穷举、风险翻转、whole-plan 预算、取消、缺支持、数值失败及显式吸收。预期数值和断言是待执行的测试合同，不是本次运行观测。
+新 planner 的 10 项测试已实际通过，包含两步 recourse 相对 myopic/固定 schedule 的手算值、随机 continuation 的完整路径指数矩、全策略独立穷举、风险翻转、whole-plan 预算、取消、缺支持、数值失败及显式吸收。这些预期数值和断言已由上述候选的实际测试执行核验；该回执不扩展其模型与数值范围。
 
 ## 7. 信任与剩余验收出口
 
 新 verified joint wrapper 复用 frozen evidence membership，但不独立认证 outcome 或状态语义。适配器的记录是绑定和追溯信息，保持 synthetic/DENY_ALL；它不授予 production dispatch 或修改目标的权限。
 
-已编写的适配器和合成轨迹测试覆盖合法动作支持、终端约束、model/target/state 映射、实际 forward 后的确认、decoder reserve 及 choose 前失败不变更 session。当前候选先取得实际 Rust 编译/测试回执，之后仍需在真实自然 generator trajectory 上验证同样性质，并测量完整估值、传输、refinement 和 decoder 延迟。
+已编写的适配器和合成轨迹测试覆盖合法动作支持、终端约束、model/target/state 映射、实际 forward 后的确认、decoder reserve 及 choose 前失败不变更 session。当前候选已取得实际 Rust 编译/测试回执；仍需在真实自然 generator trajectory 上验证同样性质，并测量完整估值、传输、refinement 和 decoder 延迟。
 
 E64 特征 bank、一个正确的 Bellman 原语或一个通过的人工 fixture，分别只能支持自己的范围。完整自然四模态生成与普通 Agentd 生产装配仍须独立完成。
