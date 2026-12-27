@@ -1,0 +1,369 @@
+--- 44f8fa6e4e05bca1a347cba2a08407ddecc8b167/solver.py
++++ adaptive/solver.py
+@@ -199,6 +199,8 @@
+     theta = theta0.copy()
+     history = []
+     iterations = []
++    damping_records = []
++    initial_target_residual = None
+     bounds = model.bounds(theta0, settings["parameter_ball_radius"])
+     status = "BUDGET_EXHAUSTED"
+     reason = "outer_iteration_budget"
+@@ -210,6 +212,8 @@
+             error = target_linear.value - target
+             hold_error = protection_linear.value - protected
+             residual = float(np.linalg.norm(error))
++            if initial_target_residual is None:
++                initial_target_residual = residual
+             hold = float(np.linalg.norm(hold_error))
+             objective = 0.5 * float(error @ error)
+             history.append({
+@@ -239,7 +243,46 @@
+             if projected_norm <= settings["stationary_projected_gradient_tolerance"]:
+                 status, reason = "STATIONARY_UNSOLVED", "boundary_residual_remains"
+                 break
+-            step, cg = projected_cg(target_linear, projection, gradient, settings)
++            # The existing target gate above handles a zero initial residual.
++            # No damping floor, alternate step, retry or changed budget is used.
++            model.ledger.add("adaptive_damping_evaluations")
++            base_damping = float(settings["search_damping"])
++            damping_record = {
++                "outer_iteration": outer,
++                "mu0": base_damping,
++                "initial_residual_l2": initial_target_residual,
++                "current_residual_l2": residual,
++                "residual_ratio": None,
++                "mu_used": None,
++                "positive_subnormal_damping": False,
++                "used_in_cg": False,
++                "status": "NOT_EVALUATED",
++            }
++            damping_records.append(damping_record)
++            if (
++                not np.isfinite(initial_target_residual) or initial_target_residual <= 0.0
++                or not np.isfinite(residual) or not np.isfinite(base_damping)
++                or base_damping <= 0.0
++            ):
++                damping_record["status"] = "INVALID_DAMPING_INPUT"
++                status, reason = "NUMERICAL_REJECTED", "adaptive_damping_invalid_input"
++                break
++            residual_ratio = residual / initial_target_residual
++            actual_damping = base_damping * min(1.0, residual_ratio)
++            damping_record["residual_ratio"] = residual_ratio if np.isfinite(residual_ratio) else None
++            damping_record["mu_used"] = actual_damping if np.isfinite(actual_damping) else None
++            damping_record["positive_subnormal_damping"] = bool(
++                np.isfinite(actual_damping) and 0.0 < actual_damping < np.finfo(float).tiny
++            )
++            if not np.isfinite(residual_ratio) or not np.isfinite(actual_damping) or actual_damping <= 0.0:
++                damping_record["status"] = "NONFINITE_OR_NONPOSITIVE_DAMPING"
++                status, reason = "NUMERICAL_REJECTED", "adaptive_damping_nonfinite_or_nonpositive"
++                break
++            damping_record["status"] = "FINITE_POSITIVE"
++            damping_record["used_in_cg"] = True
++            current_settings = dict(settings)
++            current_settings["search_damping"] = actual_damping
++            step, cg = projected_cg(target_linear, projection, gradient, current_settings)
+             entry = {
+                 "outer_iteration": outer,
+                 "theta_before": theta.tolist(),
+@@ -251,6 +294,7 @@
+                 "protection_gram_eigenvalues": projection.eigenvalues.tolist(),
+                 "protection_gram_asymmetry": projection.asymmetry,
+                 "cg": cg,
++                "damping": dict(damping_record),
+                 "line_search": [],
+             }
+             iterations.append(entry)
+@@ -320,5 +364,12 @@
+         "history": history,
+         "iterations": iterations,
+         "accepted_steps": sum("theta_after" in row for row in iterations),
++        "initial_target_residual_l2": initial_target_residual,
++        "damping_schedule": {
++            "rule": "mu0 * min(1, current_residual_l2 / initial_residual_l2)",
++            "mu0": settings["search_damping"],
++            "history": damping_records,
++            "failure_policy": "No floor, clipping beyond the declared min(1,ratio), alternate target, retry or larger budget.",
++        },
+         "wall_seconds": time.perf_counter() - started,
+     }
+--- 44f8fa6e4e05bca1a347cba2a08407ddecc8b167/audit.py
++++ adaptive/audit.py
+@@ -141,6 +141,19 @@
+         ),
+     }
+     step_records = []
++    damping_schedule_records = []
++    native_initial_residual = float(solution["history"][0]["target_residual_l2"])
++    independent_initial_residual = float(np.linalg.norm(initial["value"][3:] - target))
++    native_initial_values = np.asarray(solution["history"][0]["target"])
++    initial_forward_gap = float(np.max(np.abs(native_initial_values - initial["value"][3:])))
++    recomputed_native_initial_residual = float(np.linalg.norm(native_initial_values - target))
++    initial_norm_rounding_allowance = settings["linear_arithmetic_slack_factor"] * np.finfo(float).eps * (
++        abs(native_initial_residual) + abs(recomputed_native_initial_residual)
++    )
++    initial_residual_identity_pass = (
++        solution["initial_target_residual_l2"] == native_initial_residual
++        and abs(native_initial_residual - recomputed_native_initial_residual) <= initial_norm_rounding_allowance
++    )
+     normal_reference_errors = []
+     normal_envelope_excess = []
+     normal_domain_passes = []
+@@ -149,21 +162,91 @@
+     armijo_passes = []
+     actual_nonlinear_correction = False
+     for row in solution["iterations"]:
++        before = np.asarray(row["theta_before"])
++        local = auditor.point(before)
++        damping = row["damping"]
++        used_damping = damping["mu_used"]
++        with model.ledger.operation("independent_damping_schedule"):
++            base_damping = float(settings["search_damping"])
++            native_current_residual = float(np.linalg.norm(np.asarray(row["target_before"]) - target))
++            independent_current_residual = float(np.linalg.norm(local["value"][3:] - target))
++            current_forward_gap = float(np.max(np.abs(np.asarray(row["target_before"]) - local["value"][3:])))
++            valid_inputs = (
++                native_initial_residual > 0.0 and independent_initial_residual > 0.0
++                and used_damping is not None and np.isfinite(used_damping) and used_damping > 0.0
++            )
++            if valid_inputs:
++                expected_native = base_damping * min(1.0, native_current_residual / native_initial_residual)
++                expected_independent = base_damping * min(1.0, independent_current_residual / independent_initial_residual)
++                # Both residual norms may differ by at most this fixed forward
++                # comparison allowance. min(1,x) is 1-Lipschitz.
++                residual_allowance = tolerances["forward_reference_absolute_tolerance"] * np.sqrt(float(target.size))
++                rounding_allowance = settings["linear_arithmetic_slack_factor"] * np.finfo(float).eps * (
++                    abs(used_damping) + abs(expected_native) + abs(expected_independent)
++                )
++                independent_allowance = base_damping * residual_allowance * (
++                    1.0 / native_initial_residual
++                    + independent_current_residual / (native_initial_residual * independent_initial_residual)
++                ) + rounding_allowance
++                observation_rounding_allowance = settings["linear_arithmetic_slack_factor"] * np.finfo(float).eps * (
++                    abs(damping["current_residual_l2"]) + abs(native_current_residual)
++                )
++                expected_ratio = native_current_residual / native_initial_residual
++                ratio_rounding_allowance = settings["linear_arithmetic_slack_factor"] * np.finfo(float).eps * (
++                    abs(damping["residual_ratio"]) + abs(expected_ratio)
++                )
++                native_pass = (
++                    damping["status"] == "FINITE_POSITIVE" and damping["used_in_cg"]
++                    and damping["mu0"] == base_damping
++                    and damping["initial_residual_l2"] == native_initial_residual
++                    and abs(damping["current_residual_l2"] - native_current_residual) <= observation_rounding_allowance
++                    and abs(damping["residual_ratio"] - expected_ratio) <= ratio_rounding_allowance
++                    and abs(used_damping - expected_native) <= rounding_allowance
++                )
++                independent_pass = abs(used_damping - expected_independent) <= independent_allowance
++            else:
++                expected_native = expected_independent = None
++                residual_allowance = rounding_allowance = independent_allowance = None
++                observation_rounding_allowance = ratio_rounding_allowance = None
++                native_pass = independent_pass = False
++            damping_schedule_records.append({
++                "outer_iteration": row["outer_iteration"],
++                "mu_used": used_damping,
++                "expected_from_native_observations": expected_native,
++                "expected_from_independent_forward": expected_independent,
++                "native_current_residual_l2": native_current_residual,
++                "independent_current_residual_l2": independent_current_residual,
++                "native_vs_independent_forward_maximum_gap": current_forward_gap,
++                "residual_norm_comparison_allowance": residual_allowance,
++                "schedule_rounding_allowance": rounding_allowance,
++                "native_observation_rounding_allowance": observation_rounding_allowance,
++                "native_ratio_rounding_allowance": ratio_rounding_allowance,
++                "independent_schedule_comparison_allowance": independent_allowance,
++                "native_schedule_pass": bool(native_pass),
++                "independent_schedule_pass": bool(independent_pass),
++            })
+         if "raw_step" not in row:
+             continue
+-        before = np.asarray(row["theta_before"])
+-        local = auditor.point(before)
+         J = local["J"][3:]
+         D = local["J"][:3]
+         P = local["P"]
+         error = local["value"][3:] - target
+         gradient = J.T @ error
+         step = np.asarray(row["raw_step"])
+-        true_projected = P @ (J.T @ (J @ step) + settings["search_damping"] * step + gradient)
++        true_projected = P @ (J.T @ (J @ step) + used_damping * step + gradient)
+         logged = np.asarray(row["cg"].get("true_projected_residual", []))
+         last = row["cg"]["history"][-1]
++        expected_relative_threshold = settings["projected_linear_relative_factor"] * used_damping * float(np.linalg.norm(step))
++        threshold_rounding_allowance = settings["linear_arithmetic_slack_factor"] * np.finfo(float).eps * (
++            abs(expected_relative_threshold) + abs(last["relative_threshold"])
++        )
+         step_records.append({
+             "outer_iteration": row["outer_iteration"],
++            "mu_used": used_damping,
++            "cg_recorded_arithmetic_slack": last["linear_arithmetic_slack"],
++            "expected_mu_scaled_relative_threshold": expected_relative_threshold,
++            "relative_threshold_comparison_allowance": threshold_rounding_allowance,
++            "relative_threshold_uses_recorded_mu": abs(last["relative_threshold"] - expected_relative_threshold) <= threshold_rounding_allowance,
+             "independent_projected_linear_residual_l2": float(np.linalg.norm(true_projected)),
+             "logged_residual_vector_difference_l2": (
+                 float(np.linalg.norm(true_projected - logged)) if logged.shape == (27,) else None
+@@ -235,6 +318,18 @@
+                 )
+     records = auditor.point_records
+     checks.update({
++        "adaptive_initial_residual_identity": initial_residual_identity_pass,
++        "adaptive_native_forward_matches_independent": (
++            initial_forward_gap <= tolerances["forward_reference_absolute_tolerance"]
++            and all(row["native_vs_independent_forward_maximum_gap"] <= tolerances["forward_reference_absolute_tolerance"] for row in damping_schedule_records)
++        ),
++        "adaptive_mu_native_schedule_checked": all(row["native_schedule_pass"] for row in damping_schedule_records),
++        "adaptive_mu_independent_forward_schedule_checked": all(row["independent_schedule_pass"] for row in damping_schedule_records),
++        "adaptive_mu_trace_matches_cg_attempts": (
++            [row for row in solution["damping_schedule"]["history"] if row["used_in_cg"]]
++            == [row["damping"] for row in solution["iterations"]]
++        ),
++        "adaptive_cg_threshold_uses_recorded_mu": all(row["relative_threshold_uses_recorded_mu"] for row in step_records),
+         "all_coordinate_jvp_checked": all(
+             row["jvp_max_absolute_error"] <= tolerances["full_coordinate_derivative_absolute_tolerance"]
+             for row in records
+@@ -432,6 +527,10 @@
+         "all_required_checks_passed": bool(all(checks.values())),
+         "derivative_points": records,
+         "accepted_step_independent_checks": step_records,
++        "adaptive_damping_independent_checks": damping_schedule_records,
++        "independent_initial_target_residual_l2": independent_initial_residual,
++        "adaptive_initial_forward_maximum_gap": initial_forward_gap,
++        "adaptive_initial_norm_rounding_allowance": initial_norm_rounding_allowance,
+         "independent_final_target_residual_l2": float(np.linalg.norm(final_residual)),
+         "independent_final_protection_residual_l2": float(np.linalg.norm(final_protection)),
+         "independent_final_projected_gradient_l2": float(np.linalg.norm(final["P"] @ final_gradient)),
+--- 44f8fa6e4e05bca1a347cba2a08407ddecc8b167/qualify.py
++++ adaptive/qualify.py
+@@ -198,7 +198,7 @@
+         and len(guards["checks"]) == 2
+     )
+     output = {
+-        "schema": "hepta.pft.protected-matrix-free-multitarget-results.v1",
++        "schema": "hepta.pft.protected-matrix-free-multitarget-adaptive-results.v1",
+         "source_identity": source_identity,
+         "execution": {
+             "declared_runtime": args.runtime_label,
+@@ -223,7 +223,7 @@
+         "exception": error,
+         "cost_ledger_through_scientific_work": ledger.snapshot(),
+         "excluded_claims": protocol["excluded_claims"],
+-        "qualification_scope": "One fixed artificial representation-capacity case; no success is presumed and no natural held-out generalization is measured.",
++        "qualification_scope": "Residual-scaled damping development comparison on the same already-exposed fixed artificial case; no new held-out or independent task evidence and no success is presumed.",
+         "representation_capacity_demonstrated": success,
+         "acceptance_semantics": "All declared audits, true nonlinear endpoint/protection conditions, and the fixed-U residual lower-bound separation gate must pass. A failed scientific condition is retained without retry.",
+     }
+@@ -251,7 +251,7 @@
+     }
+     hashing_seconds = time.perf_counter() - hash_started
+     measurement = {
+-        "schema": "hepta.pft.protected-matrix-free-multitarget-measure.v1",
++        "schema": "hepta.pft.protected-matrix-free-multitarget-adaptive-measure.v1",
+         "source_identity": source_identity,
+         "internal_wall_through_results_write_and_hash_seconds": time.perf_counter() - DRIVER_STARTED,
+         "process_cpu_through_results_write_and_hash_seconds": time.process_time() - CPU_STARTED,
+--- 44f8fa6e4e05bca1a347cba2a08407ddecc8b167/PROTOCOL.json
++++ adaptive/PROTOCOL.json
+@@ -2,7 +2,7 @@
+   "baseline": {
+     "candidate_count_per_case": 1,
+     "dual_bound": "For target shift T, protected row h, P=I-h^T h/(h h^T), A=H_target P, g=H_target h^T/(h h^T), any nonzero W gives residual >= max(0,(<W,T>-R||A^T W||_F-epsilon||g^T W||_2)/||W||_F) for readout edits of norm<=R and protection error<=epsilon. Use the independent left-space residual as W; evaluate ordinary F64 and report all terms.",
+-    "dual_replay_evidence": "Persist W, the independent protected row h, target design H, desired shift T, all lower-bound terms, independent rank and singular values; no such quantity is evaluated before freeze/GO.",
++    "dual_replay_evidence": "Persist W, the independent protected row h, target design H, desired shift T, all lower-bound terms, independent rank and singular values. This profile makes no new evaluation before freeze/GO; the parent fixed-task results are already exposed.",
+     "independent_irreducible_residual": "Independently form scalar hidden features and the protection projection; record the SVD left-space residual, rank, constrained stationarity and minimum-edit residual. Report actual best readout errors even when it solves the task.",
+     "information_parity": "Same frozen initialization, inputs and endpoint values as the nonlinear solver. It receives no witness parameters.",
+     "method": "Use the exact fixed-U protection-row nullspace, then one SVD-based least-squares solve for all allowed V,b coordinates. This minimizes the true target residual under the same hard protection and chooses the minimum-norm readout edit, including rank-deficient cases.",
+@@ -37,8 +37,19 @@
+       "Independent finite-difference and nonlinear replay checks",
+       "Internal wall and process CPU time, phase timings, peak process RSS, output serialization",
+       "All source/protocol/input hashes and exact Python/NumPy/BLAS information",
+-      "Independent fixed-U irreducible residual, dual lower-bound terms and whole-ball scalar formula audit"
++      "Independent fixed-U irreducible residual, dual lower-bound terms and whole-ball scalar formula audit",
++      "Adaptive damping evaluation events and independent per-attempt schedule audits, including any rejected damping computation"
+     ]
++  },
++  "damping_schedule": {
++    "conditional_theory": "mu_k=O(||r_k||) supports a local quadratic bound only with uniform projected-Jacobian regularity, residual-range compatibility, O(||r||) steps, accurate protection and eventual full steps. Existing finite precision and fixed protection tolerances do not provide an unconditional asymptotic guarantee.",
++    "evaluation_order": "After existing target, outer-budget and stationarity gates, before each projected-CG attempt.",
++    "failure_policy": "Reject nonfinite/nonpositive computed damping, including underflow to zero; no damping floor, alternate target, retry or extra iterations.",
++    "initial_residual": "The native initial target residual from the first solver history row, fixed once; not a rolling denominator.",
++    "mu0_source": "solver.search_damping, unchanged at 1e-5",
++    "records": "Every evaluated ratio and actual mu, status, CG-use flag, actual CG arithmetic slack and true residual history. Existing CG curvature/conditioning failures and stationarity statuses remain unchanged.",
++    "rule": "mu_k = mu0 * min(1, current_target_residual_l2 / initial_target_residual_l2)",
++    "zero_initial_residual": "Handled first by the existing target gate; a nonpositive/nonfinite reference that survives that gate is an explicit numerical rejection."
+   },
+   "date": "2026-12-27",
+   "excluded_claims": [
+@@ -51,17 +62,21 @@
+     "27 independently identifiable weight directions",
+     "New natural held-out data or generalization from this artificial fixture",
+     "Baseline failure inferred from dimension count without actual residual evidence",
+-    "Presumed superiority or guaranteed convergence of the all-parameter method"
++    "Presumed superiority or guaranteed convergence of the all-parameter method",
++    "A new held-out test or independent artificial task after observing the fixed-damping failure",
++    "Unconditional convergence from residual-scaled damping alone",
++    "A result obtained by changing the old failed run or expanding its budget"
+   ],
+   "execution_gate": {
+     "freeze_manifest": "External JSON must bind authorization, source_commit, protocol_sha256, and exact sha256 for adapter.py, solver.py, audit.py, qualify.py, PROTOCOL.json and ARTIFICIAL_INPUTS.json. Inherited theta0 fixture bytes must separately match before scientific evaluation.",
+     "output_policy": "Require a new output directory; retain all trials, failures and baseline outcomes. Do not overwrite prior results.",
+-    "required_authorization_value": "GO_PROTECTED_MATRIX_FREE_MULTITARGET_V1"
++    "required_authorization_value": "GO_PROTECTED_MATRIX_FREE_MULTITARGET_ADAPTIVE_V1"
+   },
+   "independent_checks": {
+     "adjoint_dot_absolute_tolerance": 2e-13,
+-    "audit_points": "Full-coordinate finite differences at every accepted step base and both case endpoints; independent scalar nonlinear replay at every recorded normal-correction candidate. Duplicate derivative audits may be reused only with exact parameter-byte equality.",
++    "audit_points": "Full-coordinate finite differences at every base of an attempted projected-CG solve and both case endpoints; these bases are the initial point or a previously accepted iterate. Independent scalar nonlinear replay at every recorded normal-correction candidate. Duplicate derivative audits may be reused only with exact parameter-byte equality.",
+     "baseline_optimality_absolute_tolerance": 3e-09,
++    "damping_schedule": "Independently recompute mu from stored native observations and scalar-reference initial/current residuals. Check native versus scalar forward discrepancies against the inherited forward tolerance. Compare independent schedules using that tolerance propagated through the ratio plus inherited 128*machine-epsilon rounding scales; native norm/ratio metadata comparisons use the same inherited rounding factor. Use each recorded actual mu in the true projected normal-equation residual; independently check the recorded relative threshold and retain absolute CG slack.",
+     "dense_reference_scope": "The independent auditor may materialize a 21 by 27 finite-difference Jacobian and a 27 by 27 reference projection. Neither enters target construction, solver or baseline. Calls, bytes and times are separate cost items.",
+     "finite_difference_step": 1e-05,
+     "fixed_guard_checks": [
+@@ -89,13 +104,14 @@
+     "target_input_count": 6
+   },
+   "profile_changes": {
+-    "new_gate": "Fixed-U same-ball/tolerance dual separation uses the existing target and baseline-audit tolerances; no post-observation threshold selection.",
+-    "numeric_solver_settings": "All inherited solver numbers, target/protection tolerances, independent tolerances, radius and budgets are unchanged.",
+-    "structural_changes": "Target rows 2->6, total input rows 3->7, dense audit rows 9->21; one case instead of two. Zero base logits are artificial bookkeeping only."
++    "extra_logging_and_audit": "Record actual mu and verify the schedule independently, accounting for inherited forward comparison error; added audit work consumes the same global oracle budget.",
++    "same_exposed_task": "Adapter and artificial input file are byte-identical; case name, theta0, witness, targets and all baseline/separation criteria are unchanged.",
++    "sole_search_update": "Per-step residual-scaled damping passed into the unchanged projected_cg implementation; no other step, normal map, line-search or stopping-threshold change.",
++    "solver_numeric_constants": "All prior numeric solver/tolerance/budget fields remain identical. solver.search_damping is the unchanged mu0=1e-5, not the per-step mu."
+   },
+-  "purpose": "One fixed artificial representation-capacity qualification: six target inputs, one true nonlinear protection input, all 27 parameters editable, and an optimal fixed-U readout baseline. Failure is retained.",
++  "purpose": "Controlled algorithm-development comparison on the same already-exposed six-target artificial task: change only the search damping schedule; preserve targets, initialization, witness rule, parameter radius, all numeric tolerances and budgets. No guaranteed convergence or new held-out claim.",
+   "runtime_profile": "Linux, Python 3.10 or later, NumPy binary64 and threadpoolctl enforcing one BLAS thread; record exact runtime/library versions.",
+-  "schema": "hepta.pft.protected-matrix-free-multitarget-protocol.v1",
++  "schema": "hepta.pft.protected-matrix-free-multitarget-adaptive-protocol.v1",
+   "solver": {
+     "armijo_arithmetic_slack_factor": 128.0,
+     "armijo_factor": 0.0001,
+@@ -106,7 +122,7 @@
+     "max_normal_iterations": 40,
+     "max_outer_steps": 20,
+     "maximum_total_oracle_calls": 50000,
+-    "method": "Projected damped Gauss-Newton with matrix-free JVP/VJP; fixed-base D-dagger normal correction; actual nonlinear Armijo.",
++    "method": "Projected Gauss-Newton with residual-scaled damping, unchanged matrix-free JVP/VJP, fixed-base D-dagger correction and actual nonlinear Armijo.",
+     "minimum_observed_protection_gram_eigenvalue": 0.5,
+     "normal_domain_rule": "E=base_protection_error+norm(D delta)+L_C*norm(delta)^2/2; require L_C*(norm(delta)+2E)<=1/2 and norm(theta-theta0)+norm(delta)+2E<=radius, using analytic gamma=1.",
+     "normal_map": "z <- z - (C(theta + delta + D^T solve(D D^T,z))-C0), with D fixed at the current accepted theta.",
+@@ -130,12 +146,16 @@
+   "source_binding": {
+     "artificial_inputs_relative_path": "ARTIFICIAL_INPUTS.json",
+     "artificial_inputs_sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5",
++    "comparison_constructed_fixture_sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7",
++    "comparison_fixture_policy": "The inherited adapter, initialization, artificial inputs and witness rule remain byte/value identical. After authorized execution, compare the saved FROZEN_INPUTS bytes to this parent artifact; do not choose or adjust targets.",
++    "development_parent_source_commit": "44f8fa6e4e05bca1a347cba2a08407ddecc8b167",
++    "exposed_fixed_task": "Parent fixed-damping run completed with outer_iteration_budget at 20 steps. This is explicitly development on that same exposed task, not a new sample or blind validation.",
+     "fixture_case_index": 0,
+     "fixture_default_relative_path": "../nonlinear/NONLINEAR_FIXTURES.json",
+     "fixture_sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297",
+     "inherited_scope": "Only theta0 from the old normal case; old input rows and base logits are not reused.",
+     "previous_qualified_source_commit": "9ee3c96ff5904a0eb5193ba62563c4c5b58f9445",
+-    "reuse_scope": "Known manual JVP/VJP and bounded solver mechanics are reused. Seven rational artificial inputs are fixed before any target/rank evaluation. No new natural held-out data or foundation-model evidence."
++    "reuse_scope": "Known manual JVP/VJP and bounded solver mechanics are reused. The seven rational artificial inputs were fixed before the parent profile's target/rank evaluation and are now reused without selection after its outcome is known. No new natural held-out data or foundation-model evidence."
+   },
+   "stage": "SOURCE_DRAFT_REQUIRES_REVIEW_FREEZE_AND_EXPLICIT_GO",
+   "witness_rule": {

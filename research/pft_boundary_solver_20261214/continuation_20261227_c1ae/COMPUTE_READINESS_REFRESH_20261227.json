@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.pft.compute-readiness-refresh.v1",
+  "observation_date": "2026-12-27",
+  "purpose": "Read-only readiness evaluation through the previously documented installed hepta-compute router; no cloud plan or scientific execute.",
+  "process_job_id": "1a2b8fce0ec-49c7-cf0",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "argv": [
+    "evaluate",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "120",
+    "--json"
+  ],
+  "idempotency_key": "pft-c1ae0dcd7982-compute-readiness-refresh-20261227-v1",
+  "created_utc": "2026-12-27T19:31:50.124Z",
+  "terminal_utc": "2026-12-27T19:31:54.781Z",
+  "state": "cancelled",
+  "exit_code": -15,
+  "timed_out": false,
+  "cancelled": true,
+  "stdout_bytes": 0,
+  "stderr_bytes": 0,
+  "application_readiness_payload_received": false,
+  "cancellation_reason_observed": null,
+  "resource_request": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "timeout_seconds": 150
+  },
+  "created_to_terminal_record_seconds": 4.657,
+  "prior_account_observation": {
+    "utc": "2026-12-27T17:11:43.222482+00:00",
+    "error": "NO_READY_ACCOUNT",
+    "blocker": "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+    "source": "peer_owned/execution/COLAB_STATUS.json"
+  },
+  "interpretation": "This cancelled empty-output process is not evidence of current account availability or unavailability. Prior account observation remains historical; no new cloud allocation, training or sample was obtained.",
+  "rejected_preliminary_call": {
+    "executable": "hepta-compute",
+    "argv": [
+      "--help"
+    ],
+    "error_code": "INVALID_ARGUMENT",
+    "reason": "Process API requires an absolute executable path.",
+    "job_started": false
+  },
+  "scientific_execution_calls": 0,
+  "cloud_plan_calls": 0,
+  "automatic_retry": false
+}

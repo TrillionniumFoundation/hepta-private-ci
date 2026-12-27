@@ -1,0 +1,211 @@
+{
+  "all_static_checks_passed": true,
+  "checks": {
+    "adapter_byte_identical": true,
+    "all_protocol_numeric_fields_identical": true,
+    "all_reused_top_level_nodes_ast_identical": true,
+    "artificial_inputs_byte_identical": true,
+    "audit_module_except_audit_case_ast_identical": true,
+    "baseline_identical_except_exposure_description": true,
+    "cases_identical": true,
+    "independent_numeric_tolerances_identical": true,
+    "model_identical": true,
+    "no_future_imports": true,
+    "qualify_ast_identical_except_three_declared_strings": true,
+    "runtime_profile_identical": true,
+    "solver_module_except_solve_ast_identical": true,
+    "solver_settings_identical_except_method_description": true,
+    "witness_rule_identical": true
+  },
+  "development_parent_source_commit": "44f8fa6e4e05bca1a347cba2a08407ddecc8b167",
+  "limitations": "AST reuse checks do not prove new solve/audit_case logic correct. Full textual review and explicit frozen GO are required before the single scientific attempt.",
+  "method": "Standard-library byte hashing, JSON parsing, AST comparison and textual diff only. No imports of model/solver/audit/NumPy, no target construction, rank evaluation or scientific solve.",
+  "qualify_declared_string_changes": {
+    "Residual-scaled damping development comparison on the same already-exposed fixed artificial case; no new held-out or independent task evidence and no success is presumed.": "One fixed artificial representation-capacity case; no success is presumed and no natural held-out generalization is measured.",
+    "hepta.pft.protected-matrix-free-multitarget-adaptive-measure.v1": "hepta.pft.protected-matrix-free-multitarget-measure.v1",
+    "hepta.pft.protected-matrix-free-multitarget-adaptive-results.v1": "hepta.pft.protected-matrix-free-multitarget-results.v1"
+  },
+  "reused_ast_node_count": 23,
+  "reused_ast_nodes": [
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "BudgetExceeded"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "SnapshotMismatch"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "Ledger"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "vector"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "unpack"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "pack"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "require_same_snapshot"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "Linearization"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "TanhFamily"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "load_frozen_input"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "construct_case"
+    },
+    {
+      "ast_identical": true,
+      "file": "adapter.py",
+      "name": "fixed_readout_baseline"
+    },
+    {
+      "ast_identical": true,
+      "file": "solver.py",
+      "name": "Projection"
+    },
+    {
+      "ast_identical": true,
+      "file": "solver.py",
+      "name": "projected_cg"
+    },
+    {
+      "ast_identical": true,
+      "file": "solver.py",
+      "name": "correct_protection"
+    },
+    {
+      "ast_identical": true,
+      "file": "audit.py",
+      "name": "scalar_reference"
+    },
+    {
+      "ast_identical": true,
+      "file": "audit.py",
+      "name": "IndependentAudit"
+    },
+    {
+      "ast_identical": true,
+      "file": "audit.py",
+      "name": "guard_checks"
+    },
+    {
+      "ast_identical": true,
+      "file": "qualify.py",
+      "name": "digest"
+    },
+    {
+      "ast_identical": true,
+      "file": "qualify.py",
+      "name": "authorize"
+    },
+    {
+      "ast_identical": true,
+      "file": "qualify.py",
+      "name": "plain_case"
+    },
+    {
+      "ast_identical": true,
+      "file": "qualify.py",
+      "name": "write_bytes"
+    },
+    {
+      "ast_identical": true,
+      "file": "qualify.py",
+      "name": "encode_json"
+    }
+  ],
+  "schema": "hepta.pft.multitarget-adaptive-static-review.v1",
+  "source_diff_sha256": "8003141599c735baf412a60ea8fd7bf0cea48f175663988e1a43453d8341c38c",
+  "source_hashes": {
+    "ARTIFICIAL_INPUTS.json": {
+      "bytes": 1082,
+      "sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5"
+    },
+    "PROTOCOL.json": {
+      "bytes": 15123,
+      "sha256": "bb7d2c69b0b79642ae26a6023fda4d1ccd4023a3cbe2159ab75fd48c4c337107"
+    },
+    "adapter.py": {
+      "bytes": 12991,
+      "sha256": "10709bc47aec09a54e8f05041cfcf858462cb7beed8a0744efe644ec67098fad"
+    },
+    "audit.py": {
+      "bytes": 32262,
+      "sha256": "f85434ec8994e6669c29b1ea1b442fe1c4c9ce29f3b2b4ed0ddf2c029d2ae85c"
+    },
+    "qualify.py": {
+      "bytes": 12578,
+      "sha256": "56702e3cf20d2cb8d41631d3b42e4a7adb134c20650451b1589cd6d2ef1c656a"
+    },
+    "solver.py": {
+      "bytes": 17693,
+      "sha256": "33b7c253260fa2f7a6642ab89a2e3199ae20b7fab89ed57dd93bf3b199bd98f2"
+    }
+  },
+  "unchanged_protocol_numeric_fields": {
+    "/baseline/candidate_count_per_case": 1,
+    "/baseline/rcond": 1e-12,
+    "/independent_checks/adjoint_dot_absolute_tolerance": 2e-13,
+    "/independent_checks/baseline_optimality_absolute_tolerance": 3e-09,
+    "/independent_checks/finite_difference_step": 1e-05,
+    "/independent_checks/forward_reference_absolute_tolerance": 5e-15,
+    "/independent_checks/full_coordinate_derivative_absolute_tolerance": 3e-09,
+    "/independent_checks/minimum_changed_parameter_block_max_absolute": 1e-10,
+    "/independent_checks/projected_linear_reference_absolute_tolerance": 3e-09,
+    "/independent_checks/tangent_reference_absolute_tolerance": 3e-09,
+    "/model/feature_width_with_bias": 5,
+    "/model/group_count": 3,
+    "/model/grouped_vocabulary_size": 12,
+    "/model/hidden_width": 3,
+    "/model/input_count": 7,
+    "/model/parameter_count": 27,
+    "/model/target_input_count": 6,
+    "/solver/armijo_arithmetic_slack_factor": 128.0,
+    "/solver/armijo_factor": 0.0001,
+    "/solver/backtrack_factor": 0.5,
+    "/solver/linear_arithmetic_slack_factor": 128.0,
+    "/solver/max_backtracks": 20,
+    "/solver/max_cg_iterations": 64,
+    "/solver/max_normal_iterations": 40,
+    "/solver/max_outer_steps": 20,
+    "/solver/maximum_total_oracle_calls": 50000,
+    "/solver/minimum_observed_protection_gram_eigenvalue": 0.5,
+    "/solver/parameter_ball_radius": 0.25,
+    "/solver/projected_linear_relative_factor": 0.1,
+    "/solver/protection_l2_tolerance": 2e-12,
+    "/solver/search_damping": 1e-05,
+    "/solver/stationary_projected_gradient_tolerance": 1e-14,
+    "/solver/target_l2_tolerance": 2e-10,
+    "/source_binding/fixture_case_index": 0,
+    "/witness_rule/amplitude": 0.05
+  }
+}
