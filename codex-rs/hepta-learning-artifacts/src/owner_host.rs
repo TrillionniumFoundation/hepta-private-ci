@@ -6,7 +6,6 @@
 //! remain outside this component.
 
 use std::collections::BTreeMap;
-use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs;
@@ -64,6 +63,11 @@ mod drain_control;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+#[path = "owner_publication_capacity.rs"]
+mod publication_capacity;
+#[path = "owner_publication_history.rs"]
+mod publication_history;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
@@ -517,6 +521,7 @@ impl LearningArtifactOwnerHost {
             expected_registry_predecessor_head,
             now,
         )?;
+        self.require_publication_capacity(registry, Some(&transaction.intent().operation_id))?;
         self.persist_checkpoint(&transaction)?;
         Ok(transaction)
     }
@@ -966,34 +971,9 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        let mut operation_ids = BTreeSet::new();
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
-            let path = entry.path();
-            let metadata = fs::symlink_metadata(&path)?;
-            if metadata.file_type().is_symlink() || !metadata.is_file() {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
-                continue;
-            }
-            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
-            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            operation_ids.insert(checkpoint.operation_id);
-        }
-        // Startup and explicit recovery must agree on the latest valid phase.
-        let mut pending = Vec::new();
-        for operation_id in operation_ids {
-            let recovery = self
-                .recover_publication(&operation_id)?
-                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
-            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
-                pending.push(recovery.checkpoint);
-            }
-        }
-        Ok(pending)
+        Ok(self.publication_inventory()?.checkpoints.into_iter()
+            .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
+            .collect())
     }
 
     pub fn recover_publication(
