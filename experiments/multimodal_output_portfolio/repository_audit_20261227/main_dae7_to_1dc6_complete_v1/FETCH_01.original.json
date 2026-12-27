@@ -1,0 +1,210 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/PUBLIC_MANIFEST.json",
+      "entry": {
+        "path": "belief_stop_structure/PUBLIC_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "325607dc983b2b07eb1d8734075853f3a1c4d8c0",
+        "size": 1761,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/325607dc983b2b07eb1d8734075853f3a1c4d8c0"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"files\": {\n    \"BELIEF_STOP_AND_RISK_OFFSET.zh.md\": {\n      \"bytes\": 11290,\n      \"sha256\": \"224d23a6d5ddc319ca0332af7f051da4c534e4bed223ab43c61a34da875d625e\"\n    },\n    \"PRIOR_WORK_ALIGNMENT.zh.md\": {\n      \"bytes\": 6314,\n      \"sha256\": \"37362f9b49079a5c3951907f8a8952a9aa6108315c5fc997782513ab70774dff\"\n    },\n    \"PRIOR_WORK_REVISION.public.json\": {\n      \"bytes\": 881,\n      \"sha256\": \"8f8ae46abcc3370ae1c9f25e3964c53f32ed1391e19a666471d02ce8148829ff\"\n    },\n    \"REVIEW_FOLLOWUP.public.json\": {\n      \"bytes\": 1194,\n      \"sha256\": \"cdbb47f4a2fab87d1853c4a78799ab5359415182c668de647a4dcf4278302404\"\n    },\n    \"SOURCE_SCOPE.public.json\": {\n      \"bytes\": 1413,\n      \"sha256\": \"88a27e26cfbf5d1494a315f8e80d6d3ed03cd44978d77032bb3c41cddb4a8648\"\n    },\n    \"independent_review/REVIEW.public.json\": {\n      \"bytes\": 3122,\n      \"sha256\": \"20992d2b5a9682c29847885f85c679f059d85acd315a2cec06e55d165f364ba0\"\n    },\n    \"inspect_saved_actions.py\": {\n      \"bytes\": 5766,\n      \"sha256\": \"48a6a2588852b9aae78d00a7575d5471ec6aa99f2b96266dfff76eb5fe5b39f3\"\n    },\n    \"qualify_risk_terminal.py\": {\n      \"bytes\": 3500,\n      \"sha256\": \"7a4478764862e826a753ed59972828a25b77bd693b4474d603c0771420111762\"\n    },\n    \"risk_reference_v1/RESULT.public.json\": {\n      \"bytes\": 3506,\n      \"sha256\": \"28a8990bfbdd3f95f3487b7751915094eddc9ada6f1d766e4c3c88ec9a1df670\"\n    },\n    \"risk_terminal_reference.py\": {\n      \"bytes\": 1361,\n      \"sha256\": \"8ea37787f5fe692e47cd12450b84a2176f681c4861c2e9318a3d59ea2319d764\"\n    },\n    \"run_v1/RESULT.public.json\": {\n      \"bytes\": 4305,\n      \"sha256\": \"de17c29c5cb163d60db44f8f02b55511490addb9ed238353cf36079b0b49a931\"\n    }\n  },\n  \"private_weights_or_actor_words_included\": false,\n  \"schema\": \"hepta.wsp.public-component.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/REVIEW_FOLLOWUP.public.json",
+      "entry": {
+        "path": "belief_stop_structure/REVIEW_FOLLOWUP.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f82a8419403574a2a5f8a6e5a564c0dc77b68f28",
+        "size": 1194,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f82a8419403574a2a5f8a6e5a564c0dc77b68f28"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"all_original_formulas_preserved\": true,\n  \"changes\": [\n    \"该例中的 STOP 提高了 J、降低了风险，同时把均值从 0.2 降到 0。因此它不通过本轮其他实验所用的“均值、风险与调用次数分别不退化”质量门。这里说明的是全局 J 目标与现有头的可表示性差异，不能把它计作严格分量质量成功。\",\n    \"接口还必须统一分数的基线：既然终端使用相对 STOP 的 \\\\(V_a\\\\)，继续动作也必须减同一个 STOP 值。若 \\\\(Q_\\\\eta(s,a)\\\\) 已计入当前这一次决策的调用成本，则要减 \\\\(Q_\\\\eta(s,\\\\mathrm{STOP})=T_0-\\\\kappa\\\\)。只有所有动作都已共同省略本次 \\\\(\\\\kappa\\\\) 时，才可以统一减 \\\\(T_0\\\\)。混用绝对 continuation 值和相对终端值会改变 argmax，不能视为无害的数值平移。\"\n  ],\n  \"current_report\": {\n    \"bytes\": 10795,\n    \"sha256\": \"7b69618e0642bc021db91d83dc9470e9cabae09a23f607b29ee911bb41f188df\"\n  },\n  \"implementation_and_results_changed\": false,\n  \"reviewed_report\": {\n    \"bytes\": 10047,\n    \"sha256\": \"425f24b907fffb9c255b907909e41fa24af1dcef4df339d81a07ebd1364f6075\"\n  },\n  \"schema\": \"hepta.wsp.prose-review-followup.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/SOURCE_SCOPE.public.json",
+      "entry": {
+        "path": "belief_stop_structure/SOURCE_SCOPE.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66f9d3154be99dad8b1893a580c1fee70190e734",
+        "size": 1413,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/66f9d3154be99dad8b1893a580c1fee70190e734"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"archive_origin\": {\n    \"library_file_id\": \"libfile_fde3_f-a0fcead95a188191aa8820271ab4bb55_8da960a3c0b48191a74898256d846263\",\n    \"nested_archive_sha256\": \"96c21c24a2b71d30a77a41cb1ba97349619afb8c81d45f2dbc3a9fe8d8226506\"\n  },\n  \"formal_scope\": \"Exact-real unclipped affine-logit rigidity on a nonempty open hidden set; F64 STOP statement conditional on finite valid outputs and legal argmax. No claim that reachable hidden support contains an open set.\",\n  \"new_model_calls\": 0,\n  \"new_training_steps\": 0,\n  \"new_weight_edits\": 0,\n  \"new_worlds\": 0,\n  \"saved_action_batch\": \"complete exposed original three-arm 128 IID/OOD pairs\",\n  \"schema\": \"hepta.wsp.belief-stop-source-scope.v1\",\n  \"sources\": {\n    \"joint_deploy.py\": {\n      \"byte_exact_remote_match\": true,\n      \"bytes\": 4445,\n      \"github_url\": \"https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5b69a046d886cf4c2a73c50e58197360ea15d8f5/tools/hcsn/digital_joint_20261102/joint_deploy.py\",\n      \"sha256\": \"c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26\"\n    },\n    \"joint_task.py\": {\n      \"byte_exact_remote_match\": true,\n      \"bytes\": 12845,\n      \"github_url\": \"https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5b69a046d886cf4c2a73c50e58197360ea15d8f5/tools/hcsn/digital_joint_20261102/joint_task.py\",\n      \"sha256\": \"51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5\"\n    }\n  }\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/independent_review/REVIEW.public.json",
+      "entry": {
+        "path": "belief_stop_structure/independent_review/REVIEW.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d86c48c3f91a0635a88e62cbfe35cf7f071a8f9",
+        "size": 3122,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2d86c48c3f91a0635a88e62cbfe35cf7f071a8f9"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"CPU_seconds\": 0.0012632919999999992,\n  \"formal_checks\": [\n    \"STOP iff p=.5 and all legal continuation scores<=0, under finite valid output and original smallest-index argmax.\",\n    \"Real unclipped affine-logit rigidity follows from polynomial identity on nonempty open hidden support; no extension to clipping, F64 plateaus or arbitrary finite reachable sets.\",\n    \"Fixed-global-eta CVaR representation, terminal A/B/C formulas, m-d/m+d decomposition and triangular common offset have correct signs and coefficients.\",\n    \"Probability-interval worst-case endpoints have correct directions for lambda>=0 and alpha>0.\",\n    \"One-decision CVaR example concerns a complete population, not an average of per-state CVaRs.\"\n  ],\n  \"new_Actor_calls\": 0,\n  \"new_entropy\": 0,\n  \"new_native_calls\": 0,\n  \"new_reference_qualification_cases\": 0,\n  \"new_worlds\": 0,\n  \"original_80_decompositions_and_9_interval_qualifications_not_reexecuted\": true,\n  \"original_source_local_identity_match\": true,\n  \"recommended_clarifications\": [\n    \"When terminal scores are relative to STOP, continuation scores must use the same reference. For an absolute transformed Q including the current call cost, subtract Q_stop=T0-kappa (with common past call constants treated consistently); subtracting only T0 is appropriate only if that common current-call cost was already omitted from every action.\",\n    \"The p=3/5 STOP example improves J and risk but reduces mean from 1/5 to 0. It is not a success under the separate all-component mean/risk/N nondegradation rule.\"\n  ],\n  \"remote_Git_match_independently_requeried\": false,\n  \"saved_scan_aggregate_checks\": {\n    \"STOP_or_half_or_saturation\": 0,\n    \"deadline\": 1454,\n    \"mild_self_belief_deadline\": 763,\n    \"rows\": 5620,\n    \"rows_reread_in_this_review\": 0\n  },\n  \"saved_terminal_case_values_independently_checked\": 16,\n  \"schema\": \"hepta.wsp.belief-stop-risk-independent-review.v1\",\n  \"source_pins\": {\n    \"BELIEF_STOP_AND_RISK_OFFSET.zh.md\": {\n      \"bytes\": 10047,\n      \"sha256\": \"425f24b907fffb9c255b907909e41fa24af1dcef4df339d81a07ebd1364f6075\"\n    },\n    \"SOURCE_SCOPE.public.json\": {\n      \"bytes\": 1413,\n      \"sha256\": \"88a27e26cfbf5d1494a315f8e80d6d3ed03cd44978d77032bb3c41cddb4a8648\"\n    },\n    \"inspect_saved_actions.py\": {\n      \"bytes\": 5766,\n      \"sha256\": \"48a6a2588852b9aae78d00a7575d5471ec6aa99f2b96266dfff76eb5fe5b39f3\"\n    },\n    \"qualify_risk_terminal.py\": {\n      \"bytes\": 3500,\n      \"sha256\": \"7a4478764862e826a753ed59972828a25b77bd693b4474d603c0771420111762\"\n    },\n    \"risk_reference_v1/RESULT.public.json\": {\n      \"bytes\": 3506,\n      \"sha256\": \"28a8990bfbdd3f95f3487b7751915094eddc9ada6f1d766e4c3c88ec9a1df670\"\n    },\n    \"risk_terminal_reference.py\": {\n      \"bytes\": 1361,\n      \"sha256\": \"8ea37787f5fe692e47cd12450b84a2176f681c4861c2e9318a3d59ea2319d764\"\n    },\n    \"run_v1/RESULT.public.json\": {\n      \"bytes\": 4305,\n      \"sha256\": \"de17c29c5cb163d60db44f8f02b55511490addb9ed238353cf36079b0b49a931\"\n    }\n  },\n  \"verdict\": \"mathematical statements and declared real/F64/support boundaries passed; two future-integration clarifications recommended\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/inspect_saved_actions.py",
+      "entry": {
+        "path": "belief_stop_structure/inspect_saved_actions.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8992b2d70015da6346c12c2f5d4ea6072ef1cd9d",
+        "size": 5766,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8992b2d70015da6346c12c2f5d4ea6072ef1cd9d"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Read original, exposed action receipts without executing a model or environment.\"\"\"\nfrom pathlib import Path\nfrom collections import Counter\nimport argparse, gzip, hashlib, json, math, struct, time\n\n\ndef require(ok, name):\n    if not ok:\n        raise ValueError(name)\n\n\ndef doubles(hex_string, n):\n    require(type(hex_string) is str and len(hex_string) == 16*n, 'F64_EXTENT')\n    values = struct.unpack('<'+'d'*n, bytes.fromhex(hex_string))\n    require(all(math.isfinite(x) for x in values), 'FINITE_F64')\n    return values\n\n\ndef new_counts():\n    return {'rows':0, 'action_counts':Counter(), 'deadline_rows':0,\n            'stop_rows':0, 'belief_exact_half':0, 'belief_logit_exact_zero':0,\n            'half_with_nonzero_logit':0, 'saturated_belief':0,\n            'terminal_rows':0, 'terminal_with_self_belief_between_3_8_and_5_8':0,\n            'deadline_terminal_rows':0,\n            'deadline_terminal_with_self_belief_between_3_8_and_5_8':0,\n            'negative_terminal_max':0}\n\n\ndef main():\n    p=argparse.ArgumentParser()\n    p.add_argument('--saved-actions',type=Path,required=True)\n    p.add_argument('--output',type=Path,required=True)\n    a=p.parse_args()\n    require(not a.output.exists(),'NEW_OUTPUT_REQUIRED')\n    t0=time.perf_counter();c0=time.process_time()\n    files=sorted(a.saved_actions.rglob('*.jsonl.gz'))\n    require(len(files)==256,'FIXED_COMPLETE_EXPOSED_BATCH_256')\n    source_rows=[];by={};total=0;invariants=Counter()\n    for path in files:\n        raw=path.read_bytes()\n        source_rows.append({'path':str(path.relative_to(a.saved_actions)),\n                            'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})\n        cohort=path.relative_to(a.saved_actions).parts[0]\n        require(cohort in ('iid','ood'),'COHORT_DIRECTORY')\n        for line in gzip.decompress(raw).splitlines():\n            row=json.loads(line)\n            require(row['original_full_predict'] is True,'ORIGINAL_FULL_PREDICT')\n            require(row['no_law_or_exact_fee_model_input'] is True,'SAVED_INPUT_SCOPE')\n            label=row['label'];require(label in ('e6','direct','adam'),'FROZEN_THREE_ARMS')\n            pred=row['prediction_f64le_hex']\n            q=doubles(pred['q6'],6);belief,=doubles(pred['belief'],1)\n            out=doubles(pred['out4'],4)\n            doubles(pred['mass'],33);doubles(pred['bank'],9)\n            legal=row['legal']\n            require(type(legal) is list and legal==sorted(set(legal)),'ORDERED_LEGAL')\n            require(all(type(x) is int and 0<=x<=5 for x in legal),'LEGAL_RANGE')\n            require(all(x in legal for x in (0,4,5)),'STOP_AND_BOTH_TERMINALS_LEGAL')\n            require(pred['q6'][:16]=='0000000000000000','POSITIVE_ZERO_STOP')\n            require(0<=belief<=1,'BELIEF_PROBABILITY')\n            require(q[1:4]==out[:3],'CONTINUATION_OUTPUT_IDENTITY')\n            require(q[4]==1-2*belief and q[5]==2*belief-1,'ACTUAL_TERMINAL_CONSTRUCTION')\n            require(q[4]==-q[5],'EXACT_OPPOSITE_TERMINAL_VALUES')\n            expected=min(legal,key=lambda act:(-q[act],act))\n            require(expected==row['action'],'SAVED_ARGMAX_WITH_FIRST_TIE')\n            is_stop=(expected==0)\n            stop_condition=(belief==0.5 and all(q[k]<=0 for k in legal if k in (1,2,3)))\n            require(is_stop==stop_condition,'EXACT_STOP_CHARACTERIZATION')\n            require((max(q[4:])==0)==(belief==0.5),'TERMINAL_ZERO_EQ_HALF')\n            require(row['tick'] in range(7),'TASK_TICK')\n            k=cohort+'/'+label\n            z=by.setdefault(k,new_counts());z['rows']+=1\n            z['action_counts'][str(expected)]+=1\n            z['deadline_rows']+=row['tick']==6\n            z['stop_rows']+=is_stop\n            z['belief_exact_half']+=belief==0.5\n            z['belief_logit_exact_zero']+=out[3]==0\n            z['half_with_nonzero_logit']+=(belief==0.5 and out[3]!=0)\n            z['saturated_belief']+=belief in (0,1)\n            z['negative_terminal_max']+=max(q[4:])<0\n            term=expected in (4,5)\n            mild=3/8<belief<5/8\n            z['terminal_rows']+=term\n            z['terminal_with_self_belief_between_3_8_and_5_8']+=term and mild\n            z['deadline_terminal_rows']+=term and row['tick']==6\n            z['deadline_terminal_with_self_belief_between_3_8_and_5_8']+=term and mild and row['tick']==6\n            total+=1\n            invariants['complete_F64_output_rows']+=1\n    require(len(by)==6,'ALL_THREE_LABELS_AND_TWO_COHORTS')\n    result={'schema':'hepta.wsp.saved-belief-stop-structure.v1',\n            'status':'complete_saved_receipt_inspection',\n            'input_files':len(files),'input_action_rows':total,'groups':by,\n            'invariants':dict(invariants),'new_model_forward_calls':0,\n            'new_environment_calls':0,'new_worlds':0,'new_training_steps':0,\n            'new_weight_edits':0,'population_quality_claim':False,\n            'scope':'All saved action rows in the complete exposed three-arm batch; not unique states, occupancies, rewards or fresh validation.',\n            'self_belief_range_is_not_true_posterior_or_realized_regret':True,\n            'source_files':{'bytes':sum(x['bytes'] for x in source_rows),\n                            'sha256_of_canonical_manifest':hashlib.sha256(json.dumps(source_rows,sort_keys=True,separators=(',',':')).encode()).hexdigest()},\n            'internal_process_CPU_seconds':time.process_time()-c0,\n            'internal_wall_seconds':time.perf_counter()-t0}\n    a.output.mkdir(parents=True)\n    (a.output/'INPUT_MEMBERS.private.json').write_text(json.dumps(source_rows,indent=2,sort_keys=True)+'\\n')\n    (a.output/'RESULT.public.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\\n')\n    print(json.dumps(result,sort_keys=True))\n\n\nif __name__=='__main__':\n    main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/qualify_risk_terminal.py",
+      "entry": {
+        "path": "belief_stop_structure/qualify_risk_terminal.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0569c19c281a722f9a41ae0a1f15dd6187a066f1",
+        "size": 3500,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0569c19c281a722f9a41ae0a1f15dd6187a066f1"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Small exact checks against independently accumulated tail mass.\"\"\"\nfrom fractions import Fraction as F\nfrom pathlib import Path\nimport argparse,json,time\nfrom risk_terminal_reference import terminal_scores,interval_relative_scores\n\n\ndef cvar_loss(payoff,alpha=F(1,20)):\n    assert sum(payoff.values(),F())==1\n    left=alpha;total=F()\n    for reward,mass in sorted(payoff.items()):\n        used=min(left,mass);total-=reward*used;left-=used\n        if left==0:break\n    assert left==0\n    return total/alpha\n\n\ndef pmfs(p,c):\n    return {0:{-c:F(1)},4:{1-c:1-p,-1-c:p},5:{1-c:p,-1-c:1-p}}\n\n\ndef main():\n    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)\n    args=parser.parse_args();assert not args.output.exists()\n    start=time.process_time();cases=[];decompositions=0;interval_cases=0\n    for p in (F(),F(1,8),F(3,8),F(1,2),F(3,5),F(5,8),F(19,20),F(1)):\n        for c in (F(),F(3,16)):\n            laws=pmfs(p,c);direct={}\n            for action,law in laws.items():\n                mean=sum((r*v for r,v in law.items()),F())\n                direct[action]=mean-F(1,4)*cvar_loss(law)-F(1,100)\n            dual={a:None for a in (0,4,5)}\n            for eta in (c-2,c-1,c,c+1,c+2):\n                scores=terminal_scores(p,c,eta)\n                assert scores['submit0']-scores['stop']==scores['relative_submit0']\n                assert scores['submit1']-scores['stop']==scores['relative_submit1']\n                assert scores['common_offset']==-F(5,2)*max(F(),1-abs(c-eta))\n                assert scores['common_offset']<=0\n                decompositions+=1\n                for action,name in ((0,'stop'),(4,'submit0'),(5,'submit1')):\n                    val=scores[name]-F(1,4)*eta-F(1,100)\n                    dual[action]=val if dual[action] is None else max(dual[action],val)\n            assert direct==dual\n            best=min(direct,key=lambda a:(-direct[a],a))\n            cases.append({'p':str(p),'fee':str(c),'J':{str(a):str(v) for a,v in direct.items()},'best_terminal_action':best})\n    for low,high in ((F(),F(1)),(F(2,5),F(3,5)),(F(7,8),F(1))):\n        for eta in (F(-1),F(),F(1)):\n            v=interval_relative_scores(low,high,F(),eta)\n            for a,key in ((4,'relative_submit0'),(5,'relative_submit1')):\n                observations=[terminal_scores(p,F(),eta)[key] for p in (low,(low+high)/2,high)]\n                assert v['submit0' if a==4 else 'submit1']==min(observations)\n            interval_cases+=1\n    example=next(c for c in cases if c['p']=='3/5' and c['fee']=='0')\n    assert example['J']['0']=='-1/100' and example['J']['5']=='-3/50' and example['best_terminal_action']==0\n    result={'schema':'hepta.wsp.risk-terminal-exact-reference.v1','status':'passed',\n            'exact_terminal_population_cases':len(cases),'fixed_eta_decomposition_cases':decompositions,\n            'probability_interval_endpoint_cases':interval_cases,'cases':cases,\n            'one_decision_example':example,'new_model_calls':0,'new_worlds':0,'training_steps':0,\n            'quality_adoption':False,'internal_CPU_seconds':time.process_time()-start,\n            'scope':'Exact finite arithmetic examples and terminal fixed-eta formula; no actual policy performance or calibrated intervals.'}\n    args.output.mkdir(parents=True);(args.output/'RESULT.public.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\\n')\n    print(json.dumps({k:v for k,v in result.items() if k!='cases'},sort_keys=True))\n\n\nif __name__=='__main__':main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/risk_reference_v1/RESULT.public.json",
+      "entry": {
+        "path": "belief_stop_structure/risk_reference_v1/RESULT.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "df6b7ead45e38656ca6615529cf341889951b68a",
+        "size": 3506,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/df6b7ead45e38656ca6615529cf341889951b68a"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"cases\": [\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"31/25\",\n        \"5\": \"-63/50\"\n      },\n      \"best_terminal_action\": 4,\n      \"fee\": \"0\",\n      \"p\": \"0\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"1609/1600\",\n        \"5\": \"-2391/1600\"\n      },\n      \"best_terminal_action\": 4,\n      \"fee\": \"3/16\",\n      \"p\": \"0\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"49/100\",\n        \"5\": \"-101/100\"\n      },\n      \"best_terminal_action\": 4,\n      \"fee\": \"0\",\n      \"p\": \"1/8\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"409/1600\",\n        \"5\": \"-1991/1600\"\n      },\n      \"best_terminal_action\": 4,\n      \"fee\": \"3/16\",\n      \"p\": \"1/8\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"-1/100\",\n        \"5\": \"-51/100\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"0\",\n      \"p\": \"3/8\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"-391/1600\",\n        \"5\": \"-1191/1600\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"3/16\",\n      \"p\": \"3/8\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"-13/50\",\n        \"5\": \"-13/50\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"0\",\n      \"p\": \"1/2\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"-791/1600\",\n        \"5\": \"-791/1600\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"3/16\",\n      \"p\": \"1/2\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"-23/50\",\n        \"5\": \"-3/50\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"0\",\n      \"p\": \"3/5\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"-1111/1600\",\n        \"5\": \"-471/1600\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"3/16\",\n      \"p\": \"3/5\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"-51/100\",\n        \"5\": \"-1/100\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"0\",\n      \"p\": \"5/8\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"-1191/1600\",\n        \"5\": \"-391/1600\"\n      },\n      \"best_terminal_action\": 0,\n      \"fee\": \"3/16\",\n      \"p\": \"5/8\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"-29/25\",\n        \"5\": \"16/25\"\n      },\n      \"best_terminal_action\": 5,\n      \"fee\": \"0\",\n      \"p\": \"19/20\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"-2231/1600\",\n        \"5\": \"649/1600\"\n      },\n      \"best_terminal_action\": 5,\n      \"fee\": \"3/16\",\n      \"p\": \"19/20\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-1/100\",\n        \"4\": \"-63/50\",\n        \"5\": \"31/25\"\n      },\n      \"best_terminal_action\": 5,\n      \"fee\": \"0\",\n      \"p\": \"1\"\n    },\n    {\n      \"J\": {\n        \"0\": \"-391/1600\",\n        \"4\": \"-2391/1600\",\n        \"5\": \"1609/1600\"\n      },\n      \"best_terminal_action\": 5,\n      \"fee\": \"3/16\",\n      \"p\": \"1\"\n    }\n  ],\n  \"exact_terminal_population_cases\": 16,\n  \"fixed_eta_decomposition_cases\": 80,\n  \"internal_CPU_seconds\": 0.01774102100000001,\n  \"new_model_calls\": 0,\n  \"new_worlds\": 0,\n  \"one_decision_example\": {\n    \"J\": {\n      \"0\": \"-1/100\",\n      \"4\": \"-23/50\",\n      \"5\": \"-3/50\"\n    },\n    \"best_terminal_action\": 0,\n    \"fee\": \"0\",\n    \"p\": \"3/5\"\n  },\n  \"probability_interval_endpoint_cases\": 9,\n  \"quality_adoption\": false,\n  \"schema\": \"hepta.wsp.risk-terminal-exact-reference.v1\",\n  \"scope\": \"Exact finite arithmetic examples and terminal fixed-eta formula; no actual policy performance or calibrated intervals.\",\n  \"status\": \"passed\",\n  \"training_steps\": 0\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/belief_stop_structure/run_v1/RESULT.public.json",
+      "entry": {
+        "path": "belief_stop_structure/run_v1/RESULT.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9a03413b1c28e1746f1da29aba96c69c02a183c",
+        "size": 4305,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a9a03413b1c28e1746f1da29aba96c69c02a183c"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"groups\": {\n    \"iid/adam\": {\n      \"action_counts\": {\n        \"1\": 614,\n        \"2\": 184,\n        \"3\": 98,\n        \"4\": 266,\n        \"5\": 230\n      },\n      \"belief_exact_half\": 0,\n      \"belief_logit_exact_zero\": 0,\n      \"deadline_rows\": 377,\n      \"deadline_terminal_rows\": 377,\n      \"deadline_terminal_with_self_belief_between_3_8_and_5_8\": 204,\n      \"half_with_nonzero_logit\": 0,\n      \"negative_terminal_max\": 0,\n      \"rows\": 1392,\n      \"saturated_belief\": 0,\n      \"stop_rows\": 0,\n      \"terminal_rows\": 496,\n      \"terminal_with_self_belief_between_3_8_and_5_8\": 221\n    },\n    \"iid/direct\": {\n      \"action_counts\": {\n        \"1\": 596,\n        \"2\": 173,\n        \"3\": 92,\n        \"4\": 255,\n        \"5\": 219\n      },\n      \"belief_exact_half\": 0,\n      \"belief_logit_exact_zero\": 0,\n      \"deadline_rows\": 359,\n      \"deadline_terminal_rows\": 359,\n      \"deadline_terminal_with_self_belief_between_3_8_and_5_8\": 194,\n      \"half_with_nonzero_logit\": 0,\n      \"negative_terminal_max\": 0,\n      \"rows\": 1335,\n      \"saturated_belief\": 0,\n      \"stop_rows\": 0,\n      \"terminal_rows\": 474,\n      \"terminal_with_self_belief_between_3_8_and_5_8\": 215\n    },\n    \"iid/e6\": {\n      \"action_counts\": {\n        \"1\": 630,\n        \"2\": 191,\n        \"3\": 102,\n        \"4\": 273,\n        \"5\": 237\n      },\n      \"belief_exact_half\": 0,\n      \"belief_logit_exact_zero\": 0,\n      \"deadline_rows\": 394,\n      \"deadline_terminal_rows\": 394,\n      \"deadline_terminal_with_self_belief_between_3_8_and_5_8\": 213,\n      \"half_with_nonzero_logit\": 0,\n      \"negative_terminal_max\": 0,\n      \"rows\": 1433,\n      \"saturated_belief\": 0,\n      \"stop_rows\": 0,\n      \"terminal_rows\": 510,\n      \"terminal_with_self_belief_between_3_8_and_5_8\": 224\n    },\n    \"ood/adam\": {\n      \"action_counts\": {\n        \"1\": 151,\n        \"2\": 61,\n        \"3\": 30,\n        \"4\": 153,\n        \"5\": 95\n      },\n      \"belief_exact_half\": 0,\n      \"belief_logit_exact_zero\": 0,\n      \"deadline_rows\": 107,\n      \"deadline_terminal_rows\": 107,\n      \"deadline_terminal_with_self_belief_between_3_8_and_5_8\": 52,\n      \"half_with_nonzero_logit\": 0,\n      \"negative_terminal_max\": 0,\n      \"rows\": 490,\n      \"saturated_belief\": 0,\n      \"stop_rows\": 0,\n      \"terminal_rows\": 248,\n      \"terminal_with_self_belief_between_3_8_and_5_8\": 118\n    },\n    \"ood/direct\": {\n      \"action_counts\": {\n        \"1\": 144,\n        \"2\": 54,\n        \"3\": 23,\n        \"4\": 138,\n        \"5\": 94\n      },\n      \"belief_exact_half\": 0,\n      \"belief_logit_exact_zero\": 0,\n      \"deadline_rows\": 97,\n      \"deadline_terminal_rows\": 97,\n      \"deadline_terminal_with_self_belief_between_3_8_and_5_8\": 45,\n      \"half_with_nonzero_logit\": 0,\n      \"negative_terminal_max\": 0,\n      \"rows\": 453,\n      \"saturated_belief\": 0,\n      \"stop_rows\": 0,\n      \"terminal_rows\": 232,\n      \"terminal_with_self_belief_between_3_8_and_5_8\": 109\n    },\n    \"ood/e6\": {\n      \"action_counts\": {\n        \"1\": 158,\n        \"2\": 67,\n        \"3\": 32,\n        \"4\": 160,\n        \"5\": 100\n      },\n      \"belief_exact_half\": 0,\n      \"belief_logit_exact_zero\": 0,\n      \"deadline_rows\": 120,\n      \"deadline_terminal_rows\": 120,\n      \"deadline_terminal_with_self_belief_between_3_8_and_5_8\": 55,\n      \"half_with_nonzero_logit\": 0,\n      \"negative_terminal_max\": 0,\n      \"rows\": 517,\n      \"saturated_belief\": 0,\n      \"stop_rows\": 0,\n      \"terminal_rows\": 260,\n      \"terminal_with_self_belief_between_3_8_and_5_8\": 122\n    }\n  },\n  \"input_action_rows\": 5620,\n  \"input_files\": 256,\n  \"internal_process_CPU_seconds\": 0.38001867500000003,\n  \"internal_wall_seconds\": 0.4998539099979098,\n  \"invariants\": {\n    \"complete_F64_output_rows\": 5620\n  },\n  \"new_environment_calls\": 0,\n  \"new_model_forward_calls\": 0,\n  \"new_training_steps\": 0,\n  \"new_weight_edits\": 0,\n  \"new_worlds\": 0,\n  \"population_quality_claim\": false,\n  \"schema\": \"hepta.wsp.saved-belief-stop-structure.v1\",\n  \"scope\": \"All saved action rows in the complete exposed three-arm batch; not unique states, occupancies, rewards or fresh validation.\",\n  \"self_belief_range_is_not_true_posterior_or_realized_regret\": true,\n  \"source_files\": {\n    \"bytes\": 1497353,\n    \"sha256_of_canonical_manifest\": \"3f48dbd0e57c62b98c58f75986a8003af0e045a8e0d88ab1d0e97931075d7b23\"\n  },\n  \"status\": \"complete_saved_receipt_inspection\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  }
+]

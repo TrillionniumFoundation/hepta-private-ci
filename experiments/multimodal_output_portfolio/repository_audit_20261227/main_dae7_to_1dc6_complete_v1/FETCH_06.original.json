@@ -1,0 +1,210 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/laya_lineage_dependency/PUBLIC_MANIFEST.json",
+      "entry": {
+        "path": "laya_lineage_dependency/PUBLIC_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0a4ade2b08aed6b2ace22f2b3a8be24228d7b7a",
+        "size": 1277,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f0a4ade2b08aed6b2ace22f2b3a8be24228d7b7a"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"files\": {\n    \"CURRENT_IDENTITY_REFRESH.public.json\": {\n      \"bytes\": 1268,\n      \"sha256\": \"64c6a9c1b0e2dcf492a9ce39420873c3edbaec249ffe780f70bf2709149988e1\"\n    },\n    \"FINDINGS_ZH.md\": {\n      \"bytes\": 7269,\n      \"sha256\": \"92ff8eaef3f061a8fd9ea634addb2fde69669671d8e6836b80ef34343833e7fa\"\n    },\n    \"PROCESS_COST.public.json\": {\n      \"bytes\": 282,\n      \"sha256\": \"24b78ac78bef054c44803ef743e9b953bbddf5137f24e970496c95e2c8b3def4\"\n    },\n    \"PROTOCOL.public.json\": {\n      \"bytes\": 1363,\n      \"sha256\": \"69be335c8effa418ef949cd4974485e7f0369170a200217ed1b39cf3ef9bcd25\"\n    },\n    \"RESULT.public.json\": {\n      \"bytes\": 3276,\n      \"sha256\": \"969d7b76826c23f5cba30615622ee0977d16b497883fc346932ea3faf974e457\"\n    },\n    \"SOURCE_AND_INPUT_BINDINGS.public.json\": {\n      \"bytes\": 4480,\n      \"sha256\": \"1b8c3c662b9c1a2f7f4fa769a454cb0dca057f32e9f7d9f8dc2607aa14dcd3dc\"\n    },\n    \"lineage_dependency_preflight.py\": {\n      \"bytes\": 8828,\n      \"sha256\": \"6ca206b4e3fd32ff20a4b806f2e81fabe399175eb2d1f0ec4b3904c1a7b12c9a\"\n    },\n    \"qualify_preflight.py\": {\n      \"bytes\": 5561,\n      \"sha256\": \"e6f8d99dfe98e8ea2db3af83d7af899f7f0391d35c24c3e3901bcbb965d7199d\"\n    }\n  },\n  \"full_parameters_and_raw_rows_excluded\": true,\n  \"schema\": \"hepta.public.whitelist.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/laya_lineage_dependency/RESULT.public.json",
+      "entry": {
+        "path": "laya_lineage_dependency/RESULT.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2e984c03f3e405e7c6e1a3195a8a23ce501781e5",
+        "size": 3276,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2e984c03f3e405e7c6e1a3195a8a23ce501781e5"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"ACT_known_unique_ids\": 40,\n  \"ACT_presentations\": 160,\n  \"CPU_seconds\": 0.162205877,\n  \"PRICE_known_unique_ids\": 32,\n  \"PRICE_presentations\": 128,\n  \"actual_hidden_capture_available\": false,\n  \"cases\": [\n    {\n      \"actual_input\": true,\n      \"case\": \"actual_episode_consistent_but_incomplete\",\n      \"passed\": true\n    },\n    {\n      \"actual_input\": false,\n      \"case\": \"wrong_parent\",\n      \"passed\": true,\n      \"rejection\": \"PARENT_ROLE_BINDING\"\n    },\n    {\n      \"actual_input\": false,\n      \"case\": \"missing_saved_price_receipt\",\n      \"passed\": true,\n      \"rejection\": \"PRICE_FORWARD_IDS\"\n    },\n    {\n      \"actual_input\": false,\n      \"case\": \"changed_epoch_order\",\n      \"passed\": true,\n      \"rejection\": \"PRICE_REPEAT_ORDER\"\n    },\n    {\n      \"actual_input\": false,\n      \"case\": \"extra_self_assertion_does_not_complete_exposure\",\n      \"passed\": true\n    },\n    {\n      \"actual_input\": true,\n      \"case\": \"identical_ACT_tensors_do_not_permit_stale_ACT_hidden\",\n      \"changed_PRICE_upstream_tensors\": 4,\n      \"passed\": true\n    },\n    {\n      \"actual_input\": true,\n      \"case\": \"same_weights_do_not_manufacture_activation_artifact\",\n      \"passed\": true\n    }\n  ],\n  \"checkpoint_writes\": 0,\n  \"complete_exposure_ledger_proved\": false,\n  \"completed\": true,\n  \"failure\": null,\n  \"new_GPU_calls\": 0,\n  \"new_dataset_or_world_samples\": 0,\n  \"new_model_calls\": 0,\n  \"new_native_calls\": 0,\n  \"parameter_dependency_results\": {\n    \"act_head.2_input\": {\n      \"actual_cache_reuse_admitted\": false,\n      \"adapter_prefix_compatible\": false,\n      \"additional_required_evidence\": [\n        \"ACTUAL_CAPTURED_INPUT_BYTES\",\n        \"EXACT_FULL_TOKENIZED_INPUT_AND_MASK\",\n        \"FROZEN_BASE_AND_ORIGINAL_SOURCE\",\n        \"MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE\"\n      ],\n      \"changed_upstream_adapter_tensors\": [\n        \"model.scorer.1.A\",\n        \"model.scorer.1.B\",\n        \"model.scorer.3.A\",\n        \"model.scorer.3.B\"\n      ],\n      \"quality_proved\": false,\n      \"stage\": \"act_head.2_input\"\n    },\n    \"scorer.1_input\": {\n      \"actual_cache_reuse_admitted\": false,\n      \"adapter_prefix_compatible\": true,\n      \"additional_required_evidence\": [\n        \"ACTUAL_CAPTURED_INPUT_BYTES\",\n        \"EXACT_FULL_TOKENIZED_INPUT_AND_MASK\",\n        \"FROZEN_BASE_AND_ORIGINAL_SOURCE\",\n        \"MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE\"\n      ],\n      \"changed_upstream_adapter_tensors\": [],\n      \"quality_proved\": false,\n      \"stage\": \"scorer.1_input\"\n    },\n    \"scorer.3_input\": {\n      \"actual_cache_reuse_admitted\": false,\n      \"adapter_prefix_compatible\": false,\n      \"additional_required_evidence\": [\n        \"ACTUAL_CAPTURED_INPUT_BYTES\",\n        \"EXACT_FULL_TOKENIZED_INPUT_AND_MASK\",\n        \"FROZEN_BASE_AND_ORIGINAL_SOURCE\",\n        \"MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE\"\n      ],\n      \"changed_upstream_adapter_tensors\": [\n        \"model.scorer.1.A\",\n        \"model.scorer.1.B\"\n      ],\n      \"quality_proved\": false,\n      \"stage\": \"scorer.3_input\"\n    }\n  },\n  \"request\": {\n    \"bytes\": 4569,\n    \"sha256\": \"c2f02b093302ef510924505dc2e41d56f8a6358fe32f0113cb999b31cf656841\"\n  },\n  \"schema\": \"hepta.laya.lineage-dependency-qualification.v1\",\n  \"unseen_paired_quality_evaluation_admitted\": false,\n  \"wall_seconds\": 0.16355813900008798\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/laya_lineage_dependency/SOURCE_AND_INPUT_BINDINGS.public.json",
+      "entry": {
+        "path": "laya_lineage_dependency/SOURCE_AND_INPUT_BINDINGS.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c9e00fbb5ecc743a2a3efb98d16bd4043c7c0e24",
+        "size": 4480,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/c9e00fbb5ecc743a2a3efb98d16bd4043c7c0e24"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"actual_historical_source_files_matched_to_job\": {\n    \"frozen_price_numpy.py\": {\n      \"bytes\": 2393,\n      \"sha256\": \"c738794612f1af496ffb9f92506d18fa4e68702011d6647814e2d6b48589235d\"\n    },\n    \"resident_evaluate.py\": {\n      \"bytes\": 48529,\n      \"sha256\": \"953e43e2df527f48ae02dcff392e696871c61ac7d651ded48c582b916f00359e\"\n    },\n    \"resident_parent_action_cache.py\": {\n      \"bytes\": 14816,\n      \"sha256\": \"141d26b11d1cbef0ec9bfb14de684969c3c379aaa6a62f04e0ea40a9bc6a1dbb\"\n    },\n    \"resident_predict.py\": {\n      \"bytes\": 22255,\n      \"sha256\": \"5aeaf0649edc3e9064b94e250c52962a6b19cc36518365230ac58135e5bf88c7\"\n    },\n    \"resident_row_accounting.py\": {\n      \"bytes\": 3389,\n      \"sha256\": \"4cc0bd78fcc8990e1ba61be7eb1b206fe0e7dcc2283ffa84a444c3199005cea5\"\n    },\n    \"resident_train.py\": {\n      \"bytes\": 32959,\n      \"sha256\": \"cfea96538a918048fa76e6e117f08e932968aca9cf0ef93f4139031bd2bb745d\"\n    },\n    \"resident_training_v4.py\": {\n      \"bytes\": 13302,\n      \"sha256\": \"ea28b2fd74f7a59641a30b50732dcfbe610046dfc5b4c7234d6de2e7ad8409f8\"\n    },\n    \"resident_training_v8.py\": {\n      \"bytes\": 8456,\n      \"sha256\": \"ea634519076d8293cf51faac6fbaf3346bbae477d60be042229c533d29c8b21d\"\n    }\n  },\n  \"actual_input_files\": {\n    \"parameter_inputs/CURRENT_CANDIDATE.safetensors\": {\n      \"bytes\": 9988,\n      \"sha256\": \"94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0\"\n    },\n    \"parameter_inputs/SCORER_PARENT_ACT_CURRENT.diagnostic.safetensors\": {\n      \"bytes\": 9988,\n      \"sha256\": \"9df4e4f18d21c76fc0c661e20e7970733a41e1ee86be34ef83ec48882fbdb3e2\"\n    },\n    \"received/CURRENT_CANDIDATE.private.json\": {\n      \"bytes\": 219353,\n      \"sha256\": \"4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9\"\n    },\n    \"received/CURRENT_JOB.private.json\": {\n      \"bytes\": 33745,\n      \"sha256\": \"6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5\"\n    },\n    \"received/PARENT_MANIFEST.private.json\": {\n      \"bytes\": 15726,\n      \"sha256\": \"e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904\"\n    }\n  },\n  \"code_sources\": {\n    \"lineage_dependency_preflight.py\": {\n      \"bytes\": 8828,\n      \"sha256\": \"6ca206b4e3fd32ff20a4b806f2e81fabe399175eb2d1f0ec4b3904c1a7b12c9a\"\n    },\n    \"qualify_preflight.py\": {\n      \"bytes\": 5561,\n      \"sha256\": \"e6f8d99dfe98e8ea2db3af83d7af899f7f0391d35c24c3e3901bcbb965d7199d\"\n    },\n    \"received/frozen_price_numpy.py\": {\n      \"bytes\": 2393,\n      \"sha256\": \"c738794612f1af496ffb9f92506d18fa4e68702011d6647814e2d6b48589235d\"\n    },\n    \"received/resident_evaluate.py\": {\n      \"bytes\": 48529,\n      \"sha256\": \"953e43e2df527f48ae02dcff392e696871c61ac7d651ded48c582b916f00359e\"\n    },\n    \"received/resident_parent_action_cache.py\": {\n      \"bytes\": 14816,\n      \"sha256\": \"141d26b11d1cbef0ec9bfb14de684969c3c379aaa6a62f04e0ea40a9bc6a1dbb\"\n    },\n    \"received/resident_predict.py\": {\n      \"bytes\": 22255,\n      \"sha256\": \"5aeaf0649edc3e9064b94e250c52962a6b19cc36518365230ac58135e5bf88c7\"\n    },\n    \"received/resident_row_accounting.py\": {\n      \"bytes\": 3389,\n      \"sha256\": \"4cc0bd78fcc8990e1ba61be7eb1b206fe0e7dcc2283ffa84a444c3199005cea5\"\n    },\n    \"received/resident_train.py\": {\n      \"bytes\": 32959,\n      \"sha256\": \"cfea96538a918048fa76e6e117f08e932968aca9cf0ef93f4139031bd2bb745d\"\n    },\n    \"received/resident_training_v4.py\": {\n      \"bytes\": 13302,\n      \"sha256\": \"ea28b2fd74f7a59641a30b50732dcfbe610046dfc5b4c7234d6de2e7ad8409f8\"\n    },\n    \"received/resident_training_v8.py\": {\n      \"bytes\": 8456,\n      \"sha256\": \"ea634519076d8293cf51faac6fbaf3346bbae477d60be042229c533d29c8b21d\"\n    },\n    \"source_context/capture_core.py\": {\n      \"bytes\": 15594,\n      \"sha256\": \"97e957c842dc16be1bc3f41159b1ecd6b63f850ba6cbe1dac360703692828530\"\n    },\n    \"source_context/existing_paired_price_replay.py\": {\n      \"bytes\": 21353,\n      \"sha256\": \"b32b353d7732b1ebdb7f0bc654cafcd93085b62b8005eddd6e0c79614474c3c9\"\n    },\n    \"source_context/laya_common.py\": {\n      \"bytes\": 49542,\n      \"sha256\": \"09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f\"\n    }\n  },\n  \"freeze_Library_id\": \"libfile_fde3_f-0c960e361d208191be0f6d054ed6cb1c_8da960a3c0b48191a74898256d846263\",\n  \"full_input_values_and_model_parameters_excluded\": true,\n  \"no_quality_metrics_selected_or_computed\": true,\n  \"request\": {\n    \"bytes\": 4569,\n    \"sha256\": \"c2f02b093302ef510924505dc2e41d56f8a6358fe32f0113cb999b31cf656841\"\n  },\n  \"schema\": \"hepta.laya.prerequisite-public-bindings.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/laya_lineage_dependency/lineage_dependency_preflight.py",
+      "entry": {
+        "path": "laya_lineage_dependency/lineage_dependency_preflight.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5c59064a05348dfc8984539d2f8a07e5f843bdf6",
+        "size": 8828,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/5c59064a05348dfc8984539d2f8a07e5f843bdf6"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Audit historical metadata and cache prerequisites without model imports.\n\nKnown row IDs cannot prove exposure completeness; compatible weights do not\ncreate observed activations. This module never admits unseen quality evidence.\n\"\"\"\nimport hashlib,json,math,struct\ndef need(v,c):\n if not v:raise ValueError(c)\ndef canonical(o):return json.dumps(o,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef digest(o):return sha(canonical(o))\ndef unique_object(pairs):\n out={}\n for k,v in pairs:need(k not in out,'DUPLICATE_JSON_KEY');out[k]=v\n return out\ndef decode(b):\n def bad(x):raise ValueError('NONFINITE_JSON_'+x)\n return json.loads(b,object_pairs_hook=unique_object,parse_constant=bad)\ndef ids(v):\n need(type(v) is list and v and all(type(x) is str and len(x)==64 and all(c in '0123456789abcdef' for c in x) for x in v),'IDENTITY_FORMAT')\n need(len(v)==len(set(v)),'DUPLICATE_IDENTITY');return v\ndef audit_episode(job_raw,child_raw,parent_raw):\n job,child,parent=map(decode,(job_raw,child_raw,parent_raw))\n for o in (child,parent):need(o['candidate_id']==digest({k:v for k,v in o.items() if k!='candidate_id'}),'CANONICAL_CANDIDATE_ID')\n need(child['parent_id']==job['parent_id']==parent['candidate_id'],'PARENT_ROLE_BINDING')\n need(job['parent_manifest_sha256']==child['training_lineage']['parent_manifest_sha256']==sha(parent_raw),'PARENT_MANIFEST_BYTES')\n need(child['base_id']==parent['base_id'] and child['base_revision']==parent['base_revision'],'BASE_BINDING')\n need(child['objective']==job['objective'] and child['dataset_file_sha256']==job['dataset_sha256'],'JOB_INPUT_BINDING')\n reserved=ids(job['training_row_ids']);need(len(reserved)==32 and job['data_fingerprint']==digest(reserved),'FIXED_PRICE_IDS')\n got=child['row_accounting'];steps=child['steps'];order=[];applied=[];rolled=[]\n need(got['schema']=='heptatrader.laya-gradient-row-accounting.v2' and len(steps)==64,'FIXED_PRICE_RECEIPT')\n for i,s in enumerate(steps):\n  keys=ids(s['training_row_ids']);need(len(keys)==s['training_examples']==2 and type(s['applied']) is bool,'PRICE_BATCH')\n  need(s['epoch']==i//16+1 and s['batch_in_epoch']==i%16+1,'PRICE_SCHEDULE')\n  if i<16:order.extend(keys)\n  else:need(keys==steps[i%16]['training_row_ids'],'PRICE_REPEAT_ORDER')\n  (applied if s['applied'] else rolled).extend(keys)\n need(len(set(order))==32 and set(order)==set(reserved),'PRICE_ATTEMPT_SET')\n expected={'reserved_row_ids':reserved,'gradient_attempted_row_ids':order,'applied_row_ids':[k for k in reserved if k in set(applied)],'rolled_back_row_ids':[k for k in reserved if k in set(rolled)],'reserved_count':32,'gradient_attempted_count':32,'measurement_count':32,'applied_count':len(set(applied)),'rolled_back_count':len(set(rolled)),'epochs':4,'gradient_attempted_presentations':128,'applied_presentations':len(applied),'rolled_back_presentations':len(rolled),'attempted_steps':64,'applied_steps':sum(s['applied'] for s in steps),'rolled_back_steps':sum(not s['applied'] for s in steps),'unique_applied_and_rolled_back_sets_may_overlap':True,'repeated_presentations_are_new_independent_rows':False}\n for k,v in expected.items():need(got[k]==v,'PRICE_ACCOUNTING_'+k)\n need(set(ids(got['measurement_row_ids']))==set(reserved),'MEASUREMENT_IDS')\n ep=child['training_episode'];need(ep['episode_id']==digest({k:v for k,v in ep.items() if k!='episode_id'}),'EPISODE_ID')\n need(ep['batch_row_ids']==[s['training_row_ids'] for s in steps[:16]],'EPISODE_BATCHES')\n need(ep['training_row_ids_digest']==child['price_baselines']['training_row_ids_digest']==child['price_calibration']['training_row_ids_digest']==digest(sorted(reserved)),'CALIBRATION_SAME_ROWS')\n receipts=[child[k] for k in ('parent_price_forward_receipts','initial_child_price_forward_receipts','final_price_raw_forward_receipts')]\n for rows in receipts:need(len(rows)==32 and set(ids([r['training_row_id'] for r in rows]))==set(reserved),'PRICE_FORWARD_IDS')\n known=[]\n for p,z,c in zip(*receipts):\n  need(p['training_row_id']==z['training_row_id']==c['training_row_id'],'PRICE_RECEIPT_ORDER')\n  need(p['price_input_id']==z['price_input_id']==c['price_input_id'],'PRICE_INPUT_ID')\n  need(p['price_input_profile']==z['price_input_profile']==c['price_input_profile']=='LEGACY_RAW_CAUSAL_QUOTES_V1','PRICE_PROFILE')\n  need(p['raw_probs']==z['raw_probs'],'ZERO_STEP_PRICE_WORDS')\n  known.append({'namespace':'PRICE_TRAINING_ROW','row_id':c['training_row_id'],'price_input_id':c['price_input_id'],'anchor_ms':c['anchor_ms'],'outcome_available_at_ms':c['outcome_available_at_ms'],'provenance_sha256':sha(child_raw),'roles':['gradient_attempt','measurement','calibration']})\n phase=child['action_phase'];steps=phase['steps'];actids=ids(phase['unique_row_ids']);first=[]\n need(len(actids)==40 and len(steps)==80,'FIXED_ACT_IDS')\n for i,s in enumerate(steps):\n  keys=ids(s['closed_action_row_ids']);need(len(keys)==2 and type(s['applied']) is bool,'ACT_BATCH')\n  need(s['epoch']==i//20+1 and s['batch_in_epoch']==i%20+1,'ACT_SCHEDULE')\n  if i<20:first.extend(keys)\n  else:need(keys==steps[i%20]['closed_action_row_ids'],'ACT_REPEAT_ORDER')\n need(len(set(first))==40 and set(first)==set(actids),'ACT_ATTEMPT_SET')\n need(phase['gradient_presentations']==160 and phase['attempted_steps']==80 and phase['applied_steps']==sum(s['applied'] for s in steps) and phase['rolled_back_steps']==sum(not s['applied'] for s in steps),'ACT_COUNTS')\n need(phase['source_id']==child['closed_action_source_id']==job['closed_action_source_id']==child['action_training_profile']['closed_action_source_id'],'ACT_SOURCE_BINDING')\n need(child['closed_action_source_sha256']==job['closed_action_source_sha256'],'ACT_SOURCE_HASH')\n known.extend({'namespace':'CLOSED_ACT_ROW','row_id':k,'provenance_sha256':sha(child_raw),'roles':['ACT_gradient_attempt','ACT_temperature_population']} for k in actids)\n gaps=['BOUND_DATASET_ROWS_AND_SOURCE_EVENT_INTERVAL_IDENTITIES','CLOSED_ACT_SOURCE_ORIGINAL_ROW_INPUT_IDENTITIES','PARENT_AND_ANCESTOR_PRESENTATION_AND_MEASUREMENT_IDENTITIES','REJECTED_FITS_AND_PREVIOUS_SELECTION_EXPOSURE_CLOSURE','ACTUAL_ALL_FIT_AND_CALIBRATION_COMPLETION_RECEIPT','CURRENT_GENERATION_UNSEEN_PAIRED_FULL_PREDICTIONS']\n return {'schema':'hepta.laya.known-exposure-preflight.v1','current_episode_metadata_consistent':True,'PRICE_unique_ids':32,'PRICE_presentations':128,'ACT_unique_ids':40,'ACT_presentations':160,'different_namespaces_not_claimed_72_distinct_inputs':True,'known_rows':known,'candidate_id':child['candidate_id'],'parent_id':parent['candidate_id'],'unresolved_parent_ancestor_id':parent['parent_id'],'parent_recorded_optimizer_unique_rows':parent['measurement']['optimizer_rows_unique'],'parent_recorded_scored_rows':parent['measurement']['scored_rows'],'eligible_pool_reported_rows':child['eligible_pool_statistics']['rows'],'complete_exposure_ledger_proved':False,'heldout_pair_admission':False,'blocking_missing_evidence':gaps,'model_quality_proved':False}\n\nEXPECTED_TENSORS={'model.act_head.2.A':[1,64],'model.act_head.2.B':[2,1],\n 'model.scorer.1.A':[2,768],'model.scorer.1.B':[4,2],\n 'model.scorer.3.A':[1,768],'model.scorer.3.B':[1,1]}\nSTAGE_DEPENDENCIES={\n 'scorer.1_input':(),\n 'scorer.3_input':('model.scorer.1.A','model.scorer.1.B'),\n 'act_head.2_input':('model.scorer.1.A','model.scorer.1.B','model.scorer.3.A','model.scorer.3.B')}\n\ndef tensor_identities(raw):\n need(len(raw)>=8,'SAFETENSOR_PREFIX');n=struct.unpack('<Q',raw[:8])[0]\n need(0<n<=len(raw)-8,'HEADER_BOUND');h=decode(raw[8:8+n]);payload=raw[8+n:]\n need(set(h)==set(EXPECTED_TENSORS),'SIX_TENSOR_LAYOUT');cursor=0;out={}\n for name in sorted(h,key=lambda k:h[k]['data_offsets'][0]):\n  item=h[name];lo,hi=item['data_offsets']\n  need(item['dtype']=='F32' and item['shape']==EXPECTED_TENSORS[name],'ACTUAL_TENSOR_SHAPE')\n  need(type(lo) is int and type(hi) is int and lo==cursor and hi-lo==4*math.prod(item['shape']) and hi<=len(payload),'CONTIGUOUS_EXTENT')\n  raw_words=payload[lo:hi];need(all(math.isfinite(x[0]) for x in struct.iter_unpack('<f',raw_words)),'FINITE_ADAPTER_WORDS')\n  out[name]={'bytes':len(raw_words),'sha256':sha(raw_words),'dtype':'F32','shape':item['shape']};cursor=hi\n need(cursor==len(payload)==9516,'EXACT_PAYLOAD');return out\n\ndef cache_parameter_preflight(stage,before,after):\n need(stage in STAGE_DEPENDENCIES and set(before)==set(after)==set(EXPECTED_TENSORS),'FIXED_DEPENDENCY_GRAPH')\n changed=[k for k in STAGE_DEPENDENCIES[stage] if before[k]!=after[k]]\n return {'stage':stage,'changed_upstream_adapter_tensors':changed,\n  'adapter_prefix_compatible':not changed,'actual_cache_reuse_admitted':False,\n  'additional_required_evidence':['ACTUAL_CAPTURED_INPUT_BYTES','EXACT_FULL_TOKENIZED_INPUT_AND_MASK',\n   'FROZEN_BASE_AND_ORIGINAL_SOURCE','MATCHED_BACKEND_DTYPE_GRAD_AND_BATCH_MODE'],\n  'quality_proved':False}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/laya_lineage_dependency/qualify_preflight.py",
+      "entry": {
+        "path": "laya_lineage_dependency/qualify_preflight.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bbe2623329a7469de4a154e9ec631c36497adb71",
+        "size": 5561,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/bbe2623329a7469de4a154e9ec631c36497adb71"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Fixed metadata/actual-small-parameter controls; no model inference.\"\"\"\nfrom pathlib import Path\nimport argparse,copy,hashlib,json,sys,time,traceback\nimport lineage_dependency_preflight as core\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\ndef main():\n ap=argparse.ArgumentParser();ap.add_argument('--request',required=True);ap.add_argument('--output',required=True);a=ap.parse_args()\n start=time.process_time();wall=time.monotonic();rp=Path(a.request);r=core.decode(rp.read_bytes());root=rp.parent;out=Path(a.output);out.mkdir(exist_ok=False)\n def save(n,o):\n  raw=(json.dumps(o,sort_keys=True,indent=2)+'\\n').encode();(out/n).write_bytes(raw);return pin(raw)\n data={};rows=[];failure=None;episode=None;dependencies={}\n try:\n  for n,it in r['files'].items():\n   data[n]=(root/n).read_bytes();core.need(pin(data[n])==it,'FROZEN_FILE '+n)\n  job,child,parent=(data['received/'+n] for n in ('CURRENT_JOB.private.json','CURRENT_CANDIDATE.private.json','PARENT_MANIFEST.private.json'))\n  episode=core.audit_episode(job,child,parent);save('KNOWN_EXPOSURE.private.json',episode)\n  core.need(episode['current_episode_metadata_consistent'] is True and episode['complete_exposure_ledger_proved'] is False and episode['heldout_pair_admission'] is False,'AUTHENTIC_INCOMPLETE')\n  rows.append({'case':'actual_episode_consistent_but_incomplete','passed':True,'actual_input':True})\n  def modified_child(mutator):\n   c=core.decode(child);mutator(c);c['candidate_id']=core.digest({k:v for k,v in c.items() if k!='candidate_id'});return core.canonical(c)\n  changed_job=core.decode(job);changed_job['parent_id']='0'*64\n  negatives=[('wrong_parent',core.canonical(changed_job),child,'PARENT_ROLE_BINDING'),\n   ('missing_saved_price_receipt',job,modified_child(lambda c:c['final_price_raw_forward_receipts'].pop()),'PRICE_FORWARD_IDS'),\n   ('changed_epoch_order',job,modified_child(lambda c:c['steps'][16].update(training_row_ids=c['steps'][1]['training_row_ids'])),'PRICE_REPEAT_ORDER')]\n  for label,j,c,want in negatives:\n   try:core.audit_episode(j,c,parent)\n   except ValueError as exc:core.need(str(exc)==want,'EXPECTED_REJECTION '+label);rows.append({'case':label,'passed':True,'actual_input':False,'rejection':str(exc)})\n   else:raise ValueError('MUTATION_ACCEPTED '+label)\n  claimed=core.decode(job);claimed['claimed_complete_exposure_coverage']=True;claimed['claimed_holdout_passed']=True\n  ignored=core.audit_episode(core.canonical(claimed),child,parent);core.need(ignored['complete_exposure_ledger_proved'] is False and ignored['heldout_pair_admission'] is False,'SELF_ASSERTION_NOT_EVIDENCE')\n  rows.append({'case':'extra_self_assertion_does_not_complete_exposure','passed':True,'actual_input':False})\n  before=core.tensor_identities(data['parameter_inputs/CURRENT_CANDIDATE.safetensors']);after=core.tensor_identities(data['parameter_inputs/SCORER_PARENT_ACT_CURRENT.diagnostic.safetensors'])\n  act=[n for n in before if n.startswith('model.act_head.')];core.need(all(before[n]==after[n] for n in act),'ACT_TWO_TENSORS_IDENTICAL')\n  for stage in core.STAGE_DEPENDENCIES:dependencies[stage]=core.cache_parameter_preflight(stage,before,after)\n  core.need(dependencies['scorer.1_input']['adapter_prefix_compatible'] is True,'FROZEN_UPSTREAM_PARAM_CONTROL')\n  core.need(len(dependencies['scorer.3_input']['changed_upstream_adapter_tensors'])==2,'SCORER3_DEPENDENCY')\n  core.need(len(dependencies['act_head.2_input']['changed_upstream_adapter_tensors'])==4,'PRICE_ACT_DEPENDENCY')\n  core.need(all(d['actual_cache_reuse_admitted'] is False for d in dependencies.values()),'MISSING_ACTIVATION_NOT_ADMITTED')\n  rows.append({'case':'identical_ACT_tensors_do_not_permit_stale_ACT_hidden','passed':True,'actual_input':True,'changed_PRICE_upstream_tensors':4})\n  same=core.cache_parameter_preflight('act_head.2_input',before,before)\n  core.need(same['adapter_prefix_compatible'] is True and same['actual_cache_reuse_admitted'] is False,'SAME_WEIGHT_NO_CAPTURE')\n  rows.append({'case':'same_weights_do_not_manufacture_activation_artifact','passed':True,'actual_input':True})\n  core.need('torch' not in sys.modules and 'numpy' not in sys.modules,'NO_MODEL_RUNTIME_IMPORT')\n  for n,it in r['files'].items():core.need(pin((root/n).read_bytes())==it,'INPUT_UNCHANGED '+n)\n except BaseException as e:\n  failure={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()};save('FAILURE.private.json',failure)\n report={'schema':'hepta.laya.lineage-dependency-qualification.v1','completed':failure is None and len(rows)==7,'request':pin(rp.read_bytes()),'cases':rows,'parameter_dependency_results':dependencies,'PRICE_known_unique_ids':None if episode is None else episode['PRICE_unique_ids'],'PRICE_presentations':None if episode is None else episode['PRICE_presentations'],'ACT_known_unique_ids':None if episode is None else episode['ACT_unique_ids'],'ACT_presentations':None if episode is None else episode['ACT_presentations'],'complete_exposure_ledger_proved':False,'actual_hidden_capture_available':False,'unseen_paired_quality_evaluation_admitted':False,'new_model_calls':0,'new_GPU_calls':0,'new_native_calls':0,'new_dataset_or_world_samples':0,'checkpoint_writes':0,'CPU_seconds':time.process_time()-start,'wall_seconds':time.monotonic()-wall,'failure':failure}\n save('RESULT.public.json',report);print(json.dumps({'completed':report['completed'],'cases':len(rows),'CPU_seconds':report['CPU_seconds'],'result':pin((out/'RESULT.public.json').read_bytes())}))\n if failure is not None:raise SystemExit(1)\nif __name__=='__main__':main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/native_root_control/COMPLETION_GATE.public.json",
+      "entry": {
+        "path": "native_root_control/COMPLETION_GATE.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "caea53bce7b73718da73ff7483cdc22b2fd4b364",
+        "size": 660,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/caea53bce7b73718da73ff7483cdc22b2fd4b364"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"schema\": \"hepta.wsp.root-native-outer-completion-gate.v1\",\n  \"request_sha256\": \"6dc83e361cde79f4dfa73b840be5b7a69fcd8961936f3905d0dd558a06317760\",\n  \"require_child_exit_code\": 0,\n  \"require_forced_owned_group_kill\": false,\n  \"require_result_ok\": true,\n  \"require_actual_native_calls\": 127458,\n  \"require_raw_records\": 127458,\n  \"require_mismatches\": 0,\n  \"maximum_measured_child_CPU_seconds\": 120,\n  \"maximum_measured_child_wall_seconds\": 300,\n  \"over_budget_result\": \"Retain all evidence and do not mark full qualification passed.\",\n  \"scope\": \"Explicit post-execution check of the original fixed resource limits; no frozen source or workload change.\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/native_root_control/CONTRACT_V2.public.json",
+      "entry": {
+        "path": "native_root_control/CONTRACT_V2.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "12d4111f475f6bf50f18e0dd217740e9b80cbb4b",
+        "size": 1928,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/12d4111f475f6bf50f18e0dd217740e9b80cbb4b"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"ABI\": \"SysV AMD64 six u64 words to u64\",\n  \"action_codes\": [\n    0,\n    1,\n    2,\n    3,\n    4,\n    5\n  ],\n  \"arguments\": [\n    \"phase\",\n    \"parent_action\",\n    \"root_flag\",\n    \"read_price_0_F64_word\",\n    \"candidate_q4_F64_word\",\n    \"candidate_q5_F64_word\"\n  ],\n  \"blocks\": 7,\n  \"finite_negative_prices\": \"Same outside-interval result as the original finite-float predicate; original generator emits positive prices.\",\n  \"floating_arithmetic\": false,\n  \"memory_access\": false,\n  \"model_calls\": false,\n  \"non_action_codes\": {\n    \"10\": \"candidate required\",\n    \"11\": \"invalid phase\",\n    \"6\": \"nonfinite used price\",\n    \"7\": \"invalid parent action\",\n    \"8\": \"invalid root flag\",\n    \"9\": \"nonfinite used scores\"\n  },\n  \"operations\": 60,\n  \"phase\": {\n    \"0\": \"Request candidate only after parent decision\",\n    \"1\": \"Select candidate terminal side\"\n  },\n  \"price_bound_words\": [\n    \"3f9eb851eb851eb8\",\n    \"3fbeb851eb851eb8\"\n  ],\n  \"priority\": [\n    \"invalid phase\",\n    \"invalid parent\",\n    \"invalid root\",\n    \"non-root or parent nonterminal bypass\",\n    \"finite price check\",\n    \"outside frozen price interval check\",\n    \"phase0 request\",\n    \"finite score check\",\n    \"strict larger terminal score, tie parent\"\n  ],\n  \"quality_scope\": \"Functional control equivalence only; no population, model generation or production adoption authority.\",\n  \"root_flag_provenance\": \"Caller must bind the flag to the original initial state; scalar kernel cannot establish state provenance.\",\n  \"schema\": \"hepta.wsp.root-terminal-native-contract.v2\",\n  \"signed_zero_scores\": \"Both signs compare equal; preserve parent on a zero tie.\",\n  \"source_sha256\": \"2dcf15a9b4266bfac47bc577a0b3c7b45a883526210cc7175b07634401ec33a8\",\n  \"symbol\": \"wsp_root_terminal_control\",\n  \"unused_inputs\": \"For phase0 and all bypasses, candidate score words are arbitrary and never authorize candidate execution.\",\n  \"v1_semantics_preserved\": true\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/native_root_control/COSTS.public.json",
+      "entry": {
+        "path": "native_root_control/COSTS.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1dd60966a8b21a00800e778a1a8b3bf16e21e386",
+        "size": 1740,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1dd60966a8b21a00800e778a1a8b3bf16e21e386"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"excluded_unmeasured\": [\n    \"initial invalid Python path attempt: no executed target process, CPU not measured\",\n    \"Initial remote artifact timeout later recovered exact source-retention completion. Service CPU not measured; retention is not compilation or program execution.\",\n    \"First independent integration review rejected an overly strong cross-process address fingerprint requirement; no model/native rerun; review CPU not observed.\"\n  ],\n  \"included_failed_build\": true,\n  \"integration_independent_successful_review_CPU_seconds\": 0.853017456,\n  \"known_total_child_CPU_seconds\": 29.690064999999997,\n  \"native_independent_saved_record_review_CPU_seconds\": 2.423368616,\n  \"nested_inner_timings_not_added\": true,\n  \"new_integration_model_predictions\": 248,\n  \"old_32768_model_forward_replay_not_reexecuted_by_control_qualification\": true,\n  \"schema\": \"hepta.wsp.root-terminal-native-costs.v1\",\n  \"whole_child_costs\": {\n    \"build_process_v1\": {\n      \"CPU_seconds\": 19.808604999999996,\n      \"exit_code\": 1,\n      \"wall_seconds\": 19.849551479001093\n    },\n    \"build_process_v2\": {\n      \"CPU_seconds\": 3.14353,\n      \"exit_code\": 0,\n      \"wall_seconds\": 3.1578195310030424\n    },\n    \"ieee_process_v2\": {\n      \"CPU_seconds\": 1.5945179999999999,\n      \"exit_code\": 0,\n      \"wall_seconds\": 1.645993490001274\n    },\n    \"ieee_v2_process\": {\n      \"CPU_seconds\": 0.45023399999999997,\n      \"exit_code\": 0,\n      \"wall_seconds\": 0.46677287299826276\n    },\n    \"integration_process_v1\": {\n      \"CPU_seconds\": 1.043072,\n      \"exit_code\": 0,\n      \"wall_seconds\": 1.1064624079990608\n    },\n    \"qualification_process_v1\": {\n      \"CPU_seconds\": 3.650106,\n      \"exit_code\": 0,\n      \"wall_seconds\": 3.7075536400006968\n    }\n  }\n}\n"
+        },
+        "isError": false
+      }
+    }
+  }
+]

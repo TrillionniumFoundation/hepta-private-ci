@@ -1,0 +1,210 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/figures/Hepta_WSP_Root_Terminal_32768_20261227.csv",
+      "entry": {
+        "path": "root_terminal_32768/figures/Hepta_WSP_Root_Terminal_32768_20261227.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6bf80d08d7e7448b15a97435fd8cb8a47fb8517",
+        "size": 1123,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/d6bf80d08d7e7448b15a97435fd8cb8a47fb8517"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "candidate,law,worlds,changed_parameter_words,empirical_OOD_mean_delta_exact,empirical_OOD_mean_delta,conditional_model_quality_pass,registered_OOD_J_lower,positive,negative,zero\r\nb17,learned,32768,17,-1394743397007873919/147573952589676412928,-0.0094511488818484323,False,,43,765,31960\r\nb17,independent,32768,17,-1584948441839525101/147573952589676412928,-0.010740028399499552,False,,38,770,31960\r\nball_direct,learned,32768,49,223446066572202507/36893488147419103232,0.0060565177702730649,True,1/10000,547,48,32173\r\nball_direct,independent,32768,49,256342873340209793/36893488147419103232,0.0069481875044157988,True,1/10000,550,45,32173\r\nball_adam,learned,32768,49,63190819650156611/9223372036854775808,0.0068511623945839498,True,1/10000,650,40,32078\r\nball_adam,independent,32768,49,1163702911973282449/147573952589676412928,0.0078855576580571293,True,1/10000,653,37,32078\r\nfull_mlp_adam,learned,32768,4324,1428788988820996129/147573952589676412928,0.0096818507856443192,True,1/10000,924,30,31814\r\nfull_mlp_adam,independent,32768,4324,820810661344875829/73786976294838206464,0.011124058777867225,True,1/10000,932,22,31814\r\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/figures/plot_saved_summary.py",
+      "entry": {
+        "path": "root_terminal_32768/figures/plot_saved_summary.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4571de9a4553569f03613c25626d00ddb60fff54",
+        "size": 5148,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4571de9a4553569f03613c25626d00ddb60fff54"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "#!/usr/bin/env python3\n\"\"\"Render saved aggregate statistics; no models or new inference.\"\"\"\nimport argparse, csv, hashlib, json\nfrom fractions import Fraction\nfrom pathlib import Path\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom matplotlib.ticker import MultipleLocator, FormatStrFormatter\n\ndef main():\n    p=argparse.ArgumentParser()\n    p.add_argument('--statistics',type=Path,required=True)\n    p.add_argument('--out',type=Path,required=True)\n    a=p.parse_args(); data=a.statistics.read_bytes()\n    expected='b48097b623cdc5a3d7cb9615b15623e15817dd926cd83b153435d7f1e907bda4'\n    assert hashlib.sha256(data).hexdigest()==expected\n    s=json.loads(data); assert s['complete'] and s['count']==32768\n    quality={x['proposal']:x for x in s['quality']}\n    order=['b17','ball_direct','ball_adam','full_mlp_adam']\n    labels=['B17','BallDirect','BallAdam','FullMLP Adam']; words=[17,49,49,4324]\n    laws=['learned','independent']; a.out.mkdir(parents=True,exist_ok=True)\n    csv_path=a.out/'Hepta_WSP_Root_Terminal_32768_20261227.csv'\n    with csv_path.open('w',newline='',encoding='utf-8') as f:\n        w=csv.DictWriter(f,fieldnames=['candidate','law','worlds','changed_parameter_words','empirical_OOD_mean_delta_exact','empirical_OOD_mean_delta','conditional_model_quality_pass','registered_OOD_J_lower','positive','negative','zero'])\n        w.writeheader()\n        for name,n in zip(order,words):\n            q=quality[name]\n            for law in laws:\n                x=q['empirical_OOD_mean'][law]\n                w.writerow({'candidate':name,'law':law,'worlds':32768,'changed_parameter_words':n,'empirical_OOD_mean_delta_exact':x,'empirical_OOD_mean_delta':format(float(Fraction(x)),'.17g'),'conditional_model_quality_pass':q['conditional_model_quality_pass'],'registered_OOD_J_lower':q['OOD_improvement_lower']['J'] if q['OOD_improvement_lower'] else '',**q['sign_counts'][law]})\n    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'axes.spines.top':False,'axes.spines.right':False,'svg.hashsalt':'hepta-root-terminal-32768-v1'})\n    fig,ax=plt.subplots(figsize=(11.4,6.8)); fig.subplots_adjust(left=.19,right=.96,top=.78,bottom=.24)\n    for law,color,offset in zip(laws,['#236F96','#AD6C2C'],[-.17,.17]):\n        values=[float(Fraction(quality[n]['empirical_OOD_mean'][law])) for n in order]\n        bars=ax.barh([i+offset for i in range(4)],values,height=.28,color=color,label=law.capitalize()+' evaluation law')\n        for bar,v in zip(bars,values):\n            ax.text(v+(.00022 if v>=0 else -.00022),bar.get_y()+bar.get_height()/2,f'{v:+.5f}',ha='left' if v>=0 else 'right',va='center',fontsize=10)\n    ax.axvline(0,color='#484848',linewidth=1)\n    ax.set_yticks(range(4),[f'{label}\\n{n:,} edited words' for label,n in zip(labels,words)])\n    ax.invert_yaxis(); ax.set_xlim(-.0132,.0138)\n    ax.xaxis.set_major_locator(MultipleLocator(.004)); ax.xaxis.set_major_formatter(FormatStrFormatter('%+.3f'))\n    ax.grid(axis='x',alpha=.15); ax.set_axisbelow(True)\n    ax.set_xlabel('Empirical OOD mean-utility change (original utility units)',labelpad=12)\n    ax.legend(loc='lower left',frameon=False,fontsize=10)\n    fig.text(.055,.94,'Guarded terminal edits: 32,768 new OOD worlds',fontsize=19,weight='bold')\n    fig.text(.055,.888,'Frozen candidates; edits apply only at the initial state when the parent already submits.',fontsize=11.5,color='#444444')\n    fig.text(.055,.837,'Conditional quality gate: BallDirect, BallAdam and FullMLP pass; B17 fails.',fontsize=11.5,color='#174F49')\n    fig.text(.055,.135,'Each passing graph has registered OOD J improvement lower bound 0.0001 and equal-mixture bound 0.00005.',fontsize=10)\n    fig.text(.055,.101,'IID behavior is unchanged. Empirical risk and decision counts are unchanged, so these empirical mean changes equal J changes.',fontsize=9.5)\n    fig.text(.055,.067,'Population risk: non-increase under frozen model and sampling premises. No pairwise Direct-versus-Adam claim.',fontsize=9.5)\n    fig.text(.055,.033,'Source: frozen aggregate statistics and independently reviewed saved records; no new inference for this figure.',fontsize=9,color='#555555')\n    png=a.out/'Hepta_WSP_Root_Terminal_32768_20261227.png'; svg=a.out/'Hepta_WSP_Root_Terminal_32768_20261227.svg'\n    fig.savefig(png,dpi=190,facecolor='white',metadata={'Title':'Guarded terminal edits: 32768 OOD worlds','SourceSHA256':expected})\n    fig.savefig(svg,facecolor='white',metadata={'Title':'Guarded terminal edits: 32768 OOD worlds','Date':None,'Description':'Source statistics SHA256: '+expected})\n    plt.close(fig)\n    m={'schema':'hepta.wsp.aggregate-figure.v1','source_statistics':{'bytes':len(data),'sha256':expected},'new_worlds':0,'new_model_calls':0,'confidence_intervals_plotted':False,'empirical_J_equality_requires_saved_tail_identity':True,'files':{}}\n    for f in [Path(__file__),csv_path,png,svg]:\n        b=f.read_bytes(); m['files'][f.name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\n    (a.out/'FIGURE_MANIFEST.public.json').write_text(json.dumps(m,indent=2,sort_keys=True)+'\\n')\n    print(json.dumps(m))\n\nif __name__=='__main__': main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/independent_raw_review/PUBLIC_MANIFEST.json",
+      "entry": {
+        "path": "root_terminal_32768/independent_raw_review/PUBLIC_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71f279d8a3c473c9e71a3803d07d84d5fc14b7e5",
+        "size": 491,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/71f279d8a3c473c9e71a3803d07d84d5fc14b7e5"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"files\": {\n    \"README.zh.md\": {\n      \"bytes\": 2656,\n      \"sha256\": \"1feb8b6ed845e599d7314728c20a1b1233f7257f0e40106103d16e2cab813dfe\"\n    },\n    \"RESULT.public.json\": {\n      \"bytes\": 2860,\n      \"sha256\": \"c557347e4ff53a48f0c9ab6e4708ce8fbf1d1d096606d4a9d608b23393342d22\"\n    },\n    \"review_saved_raw.py\": {\n      \"bytes\": 12915,\n      \"sha256\": \"99c7f9aa5030975ebc9ad3e35a27cfa30bbf40e5a31377c4804911fa25f81849\"\n    }\n  },\n  \"schema\": \"hepta.wsp.independent-raw-review-public.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/independent_raw_review/README.zh.md",
+      "entry": {
+        "path": "root_terminal_32768/independent_raw_review/README.zh.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "642e2943ce9b0aab12f69aaf30f131709e55fe93",
+        "size": 2656,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/642e2943ce9b0aab12f69aaf30f131709e55fe93"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# 固定 32,768 世界：原始动作与收益差的独立复核\n\n本审查读取完整保存的 128 个观察 gzip、270 个封存成员及原冻结，不导入生产者模型、环境、采样器或统计模块。逐条复核 32,768 个有序世界、126,264 份完整预测的 6,313,200 个 F64 字，以及 46,748 个保存的 endpoint 概率字。\n\n检查包括首个公开价格的执行范围、原初始状态和合法动作、父 argmax、候选仅决定 4/5 侧别、平局保持父动作、未调用候选的明确缺省原因、各候选共同的 mass/bank 原字、三个仅改 Belief 候选的 continuation 原字。每个收益差均从保存的父/子动作和 endpoint 字重新用 Fraction 计算，原保存的分数串必须精确相等。两个共享尾部坐标、八项均值、八组正/负/零计数也全部重算一致。\n\n| 保存项目 | 数量 |\n|---|---:|\n| 父完整前向 | 32,768 |\n| B17、BallDirect、BallAdam、FullMLP 各自完整前向 | 每组 23,374 |\n| 两种 law 的 endpoint | 每种 23,374 |\n| B17 / Direct / Adam / FullMLP 改侧世界 | 808 / 595 / 690 / 954 |\n| 观察解压后的原始字节 | 171,071,053 |\n| 当前仍逐字匹配的源、模型与数值库文件 | 44 |\n\n全部观察与完成后的 manifest 相符，父与各候选执行前后指纹原文件相同。冻结时间早于新评估开始，完整 entropy 为事先规定的 524,288 字节，保存的日程签名及重复标志吻合。外层 worker 只有一次实际运行，exit 0，successful_complete_process=true，CPU 与墙钟在固定资源预算内。初次容量预检失败没有被混成另一次科学执行。\n\n这次独立审查内部 CPU 17.979543845 秒、墙钟 19.100256064 秒，不含解释器启动；没有新增模型、endpoint、生成器、熵、训练或原生调用。统计递推与十坐标错误账本由另一份独立审查重放，本文件没有重复执行该统计引擎。\n\n另精确核对每个候选的根错误质量满足 T_child=T_parent−G/2，八个经验均值均超过 1/10。这足以结合相同继续路径证明这里的经验 OOD 分布、以及与相同 IID 部分等权混合后的经验风险相同；不把经验风险相同升级为人口风险相同。人口层面只使用本轮已注册的风险不增结论与其模型、采样前提。\n\n保存字节可以核验观测之间的一致性，不能独立证明恶意宿主上的历史执行或外部随机源独立性。此次复核没有在另一个数值环境中重执行完整模型或所有 endpoint；它也没有证明所有可能世界上的实现总是有效、真实市场泛化或完整辅助计算已经纳入原 J。\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/independent_raw_review/RESULT.public.json",
+      "entry": {
+        "path": "root_terminal_32768/independent_raw_review/RESULT.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a57da025c0401ffea27c0b7c725efad8f4806d2d",
+        "size": 2860,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a57da025c0401ffea27c0b7c725efad8f4806d2d"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"F64_words_decoded\": 6313200,\n  \"all_eight_empirical_child_root_tail_means_above_one_tenth\": true,\n  \"all_eight_sign_counts_recomputed\": true,\n  \"all_ten_exact_empirical_means_recomputed\": true,\n  \"complete_observation_chunks\": 128,\n  \"complete_sealed_files\": 270,\n  \"current_bound_source_model_and_binary_files_checked\": 44,\n  \"duplicates_retained\": 0,\n  \"empirical_child_root_tail_means\": {\n    \"independent\": {\n      \"b17\": \"92676688750402485069/295147905179352825856\",\n      \"ball_adam\": \"89928037396589677519/295147905179352825856\",\n      \"ball_direct\": \"22516592203800530199/73786976294838206464\",\n      \"full_mlp_adam\": \"44725059492936604155/147573952589676412928\"\n    },\n    \"learned\": {\n      \"b17\": \"23359873657334262883/73786976294838206464\",\n      \"ball_adam\": \"91033698117926671837/295147905179352825856\",\n      \"ball_direct\": \"91150966966040367585/295147905179352825856\",\n      \"full_mlp_adam\": \"22653990560877045371/73786976294838206464\"\n    }\n  },\n  \"freeze_and_model_identities_unchanged\": true,\n  \"full_saved_prediction_records\": 126264,\n  \"input_manifest\": {\n    \"bytes\": 33385,\n    \"sha256\": \"421c9d2794f8766c8e4def80dc9f80cdb84ae84fb41d5d2302f93c2f95918227\"\n  },\n  \"internal_CPU_seconds\": 17.979543845000002,\n  \"internal_wall_seconds\": 19.10025606400086,\n  \"new_Actor_calls\": 0,\n  \"new_endpoint_calls\": 0,\n  \"new_entropy\": 0,\n  \"new_generator_calls\": 0,\n  \"new_native_calls\": 0,\n  \"new_training_steps\": 0,\n  \"outer_success_and_budgets_verified\": true,\n  \"prediction_counts\": {\n    \"b17\": 23374,\n    \"ball_adam\": 23374,\n    \"ball_direct\": 23374,\n    \"e6\": 32768,\n    \"full_mlp_adam\": 23374\n  },\n  \"producer_result\": {\n    \"bytes\": 3853,\n    \"sha256\": \"3532c281f0099f73b74b6b7150b4419efacc2131f333539a2bd9bca7eadc719e\"\n  },\n  \"producer_statistics\": {\n    \"bytes\": 12929,\n    \"sha256\": \"b48097b623cdc5a3d7cb9615b15623e15817dd926cd83b153435d7f1e907bda4\"\n  },\n  \"review_source\": {\n    \"bytes\": 12915,\n    \"sha256\": \"99c7f9aa5030975ebc9ad3e35a27cfa30bbf40e5a31377c4804911fa25f81849\"\n  },\n  \"saved_endpoint_records\": 46748,\n  \"schema\": \"hepta.wsp.root-scope-independent-raw-review.v1\",\n  \"scope\": [\n    \"Reconstructs decisions and exact observables from saved words, without reexecuting predictions or endpoints\",\n    \"Confirms declared full-run boundaries and current file identities, not hostile-host execution attestation\",\n    \"Empirical child-tail identity supports empirical risk equality only; population conclusion remains registered risk nonincrease\",\n    \"External sample independence, all-world implementation validity and real-market quality remain explicit premises\"\n  ],\n  \"side_changes\": {\n    \"b17\": 808,\n    \"ball_adam\": 690,\n    \"ball_direct\": 595,\n    \"full_mlp_adam\": 954\n  },\n  \"statistical_recurrence_replayed_here\": false,\n  \"status\": \"passed\",\n  \"uncompressed_observation_bytes\": 171071053,\n  \"world_records\": 32768\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/independent_raw_review/review_saved_raw.py",
+      "entry": {
+        "path": "root_terminal_32768/independent_raw_review/review_saved_raw.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48a309a864a1b9bba89306398032c13966343ab9",
+        "size": 12915,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/48a309a864a1b9bba89306398032c13966343ab9"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Independent read-only reconstruction of the fixed 32k recorded decisions.\n\nNo producer module, model, generator, endpoint evaluator or statistical updater\nis imported or executed. The statistics engine is reviewed separately.\n\"\"\"\nfrom pathlib import Path\nfrom collections import Counter\nfrom fractions import Fraction as F\nimport gzip,hashlib,json,math,struct,time\n\nB=Path('/tmp/hepta_root_scope_32768_v3/fresh_run_v1')\nV=Path('/workspace/scratch/29b55c5f9afd/math_recovered/root_scope_work/v3')\nO=Path('/workspace/scratch/29b55c5f9afd/wsp_recovered/root_scope_raw_review_v1')\nLABELS=('b17','ball_direct','ball_adam','full_mlp_adam')\nLAWS=('learned','independent')\nN=32768\n\ndef need(x,label):\n    if not x:raise ValueError(label)\n\ndef pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\ndef wire(x):return (json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False)+'\\n').encode()\ndef strict_obj(pairs):\n    d={}\n    for k,v in pairs:\n        need(k not in d,'DUPLICATE_JSON_KEY');d[k]=v\n    return d\ndef parse(raw):\n    return json.loads(raw,object_pairs_hook=strict_obj,parse_constant=lambda v:(_ for _ in ()).throw(ValueError('NONFINITE_JSON')))\ndef file_json(p):return parse(p.read_bytes())\ndef f64(raw,n):\n    need(type(raw) is str and len(raw)==16*n and raw==raw.lower(),'CANONICAL_F64_BYTES')\n    bs=bytes.fromhex(raw);need(len(bs)==8*n,'F64_BYTES')\n    v=struct.unpack('<'+'d'*n,bs);need(all(math.isfinite(x) for x in v),'FINITE_F64')\n    return v\n\ndef main():\n    start=time.process_time();wall=time.perf_counter()\n    need(not (O/'RESULT.public.json').exists(),'NEW_REVIEW_OUTPUT')\n    manifest=file_json(B/'OUTPUT_MANIFEST.private.json')\n    need(len(manifest['files'])==270,'COMPLETE_SEALED_MANIFEST')\n    for path,identity in manifest['files'].items():\n        rel=Path(path);need(not rel.is_absolute() and '..' not in rel.parts,'RELATIVE_SEALED_MEMBER')\n        need(pin((B/rel).read_bytes())==identity,'SEALED_MEMBER_IDENTITY:'+path)\n    frozen_raw=(B/'FROZEN_BINDING.private.json').read_bytes();frozen=parse(frozen_raw)\n    need(frozen_raw==(V/'FREEZE.private.json').read_bytes(),'EXACT_EXECUTION_FREEZE')\n    reqraw=(V/'FINAL_REQUEST.private.json').read_bytes();request=parse(reqraw)\n    need(pin(reqraw)==frozen['request_identity'] and request==frozen['request'],'EXACT_REQUEST')\n    identities={}\n    def check(path,identity):\n        p=Path(path);need(p.is_file() and not p.is_symlink(),'INPUT_REGULAR_FILE')\n        observed=pin(p.read_bytes());need(observed==identity,'FROZEN_INPUT:'+str(p));identities[str(p)]=observed\n    for name,identity in request['implementation'].items():check(V/name,identity)\n    root=Path(request['source_root'])\n    for name,identity in request['source_pins'].items():check(root/name,identity)\n    assets=file_json(root/'reference/original_ASSETS.json')\n    for name,identity in assets['learned_sources'].items():check(root/'reference/assets/learned'/name,identity)\n    check(root/'reference/assets/learned/generator.json',assets['generator'])\n    for name,identity in assets['evaluation_sources'].items():check(Path(request['evaluation_root'])/name,identity)\n    for name,row in request['models'].items():check(row['path'],row['identity'])\n    for path,identity in frozen['numeric_profile']['binary_identities'].items():check(path,identity)\n    result=file_json(B/'RESULT.public.json');statistics=file_json(B/'STATISTICS.public.json')\n    outer=file_json(B.parent/'fresh_process_v1/PROCESS_COST.public.json')\n    need(outer['successful_complete_process'] is True and outer['returncode']==0 and not outer['wall_timeout'],'COMPLETE_OUTER_PROCESS')\n    need(outer['worker_CPU_including_import_and_exit']<=1800 and outer['wall_seconds']<=3600,'OUTER_RESOURCE_BOUNDS')\n    need(outer['worker_result']==pin((B/'RESULT.public.json').read_bytes()),'OUTER_RESULT_IDENTITY')\n    need(result['completed'] is True and result['fixed_endpoint_only'] is True and result['pass_latching'] is False,'FIXED_COMPLETE_RESULT')\n    need(result['freeze']==pin(frozen_raw) and result['request']==pin(reqraw),'RESULT_FREEZE_REQUEST')\n    need(result['candidate_frozen_unix_ns']==frozen['candidate_frozen_unix_ns']<result['holdout_started_unix_ns'],'FREEZE_PRECEDES_EVALUATION')\n    need((B/'ACTOR_IDENTITIES_BEFORE.private.json').read_bytes()==(B/'ACTOR_IDENTITIES_AFTER.private.json').read_bytes(),'BEFORE_AFTER_ACTOR_BYTES')\n    need(pin((B/'ENTROPY.private.bin').read_bytes())==result['entropy_identity'] and result['entropy_identity']['bytes']==16*N,'RETAINED_ENTROPY_TAPE')\n    need(result['new_entropy_acquisitions']==1 and result['new_training']==0 and result['full_PMF_flows']==0,'DECLARED_EXECUTION_SCOPE')\n    coords={(x['law'],x['coordinate']):x for x in statistics['coordinates']}\n    quality={x['proposal']:x for x in statistics['quality']}\n    need(set(coords)=={(law,label) for law in LAWS for label in (*LABELS,'tail')},'TEN_COORDINATES')\n    sums={(law,label):F() for law in LAWS for label in (*LABELS,'tail')}\n    child_tail={(law,label):F() for law in LAWS for label in LABELS}\n    signs={(law,label):Counter(negative=0,positive=0,zero=0) for law in LAWS for label in LABELS}\n    calls=Counter();sides_changed=Counter();seen=set();duplicates=0;index=0;total_raw=0;words=0;endpoints=0\n    observations=sorted((B/'observations').glob('*.jsonl.gz'));need(len(observations)==128,'ALL_OBSERVATION_CHUNKS')\n    initial={'broken':False,'budget':3,'charges':0.,'elapsed':0.,'history':[],'last_reliability':.5,'last_symbol':0,'pending':None,'submitted':None,'terminal':False,'tick':0}\n    for chunk,path in enumerate(observations):\n        need(path.name==f'{chunk:04d}.jsonl.gz','CHUNK_ORDER')\n        raw=gzip.decompress(path.read_bytes());total_raw+=len(raw);lines=raw.splitlines();need(len(lines)==256,'FULL_CHUNK_EXTENT')\n        for line in lines:\n            row=parse(line);need(row['schema']=='hepta.root-scope.actual-world.v3' and row['index']==index and row['tape_block']==index,'COMPLETE_ORDERED_WORLD')\n            public=row['public'];decision=row['decision'];need(decision['state']==initial,'ORIGINAL_INITIAL_STATE')\n            need(public['id']==request['namespace']+'/ood/'+str(index),'WORLD_ID')\n            schedule=json.dumps({k:v for k,v in public.items() if k not in ('id','packets','packet_sha256')},sort_keys=True,separators=(',',':'))\n            signature=hashlib.sha256(schedule.encode()).hexdigest();need(signature==row['signature_sha256'],'SCHEDULE_SIGNATURE')\n            duplicate=signature in seen;need(row['duplicate_retained'] is duplicate,'RETAINED_DUPLICATE_IDENTITY');seen.add(signature);duplicates+=duplicate\n            need(type(public['read_price']) is list and len(public['read_price'])==6 and all(x in (.01,.18) for x in public['read_price']),'OOD_PRICE_SUPPORT')\n            scoped=public['read_price'][0]<.03 or public['read_price'][0]>.12\n            need(scoped and decision['scope'] is True,'PUBLIC_SCOPE_ONLY')\n            need(decision['legal']==[0,1,2,4,5],'ROOT_LEGAL_ACTIONS')\n            records=decision['complete_prediction_f64le_hex'];need('e6' in records,'PARENT_PREDICTION')\n            decoded={}\n            for label,record in records.items():\n                need(label in ('e6',)+LABELS and set(record)=={'q','belief','mass','bank','logit'},'FIFTY_WORD_FIELD_LAYOUT')\n                d={k:f64(record[k],n) for k,n in (('q',6),('belief',1),('mass',33),('bank',9),('logit',1))}\n                q=d['q'];p,=d['belief'];need(record['q'][:16]=='0000000000000000' and 0<=p<=1,'STOP_ZERO_BELIEF_RANGE')\n                need(q[4]==1-2*p and q[5]==2*p-1 and q[4]==-q[5],'TERMINAL_OUTPUT_RELATION')\n                if label!='e6':\n                    need(record['mass']==records['e6']['mass'] and record['bank']==records['e6']['bank'],'COMMON_PHYSICS_OUTPUT_WORDS')\n                    if label!='full_mlp_adam':need(record['q'][16:64]==records['e6']['q'][16:64],'UNCHANGED_CONTINUATION_WORDS')\n                decoded[label]=d;calls[label]+=1;words+=50\n            parent=min(decision['legal'],key=lambda a:(-decoded['e6']['q'][a],a));need(parent==decision['parent_action'],'ORIGINAL_PARENT_ARGMAX')\n            terminal=parent in (4,5)\n            need(set(records)==set(('e6',)+LABELS) if terminal else set(records)=={'e6'},'EXACT_CANDIDATE_CALL_SCOPE')\n            need(decision['candidate_omission_reason']==(None if terminal else 'scope_false_or_parent_non_SUBMIT'),'EXPLICIT_OMISSION_REASON')\n            chosen={}\n            for label in LABELS:\n                if terminal:\n                    q=decoded[label]['q'];a=4 if q[4]>q[5] else 5 if q[5]>q[4] else parent\n                else:a=parent\n                need(decision['sides'][label]==a,'SIDE_ONLY_SELECTOR');chosen[label]=a;sides_changed[label]+=a!=parent\n            for law in LAWS:\n                if terminal:\n                    probability,=f64(row['endpoint_f64le_hex'][law],1);need(0<=probability<=1,'EVALUATOR_PROBABILITY')\n                    probability=F(probability);tail=probability if parent==4 else 1-probability;endpoints+=1\n                else:\n                    need(row['endpoint_f64le_hex'][law] is None,'NO_ENDPOINT_ON_IDENTITY_PATH');probability=None;tail=F()\n                need(F(row['root_tail'][law])==tail,'ROOT_TAIL_RECONSTRUCTION');sums[law,'tail']+=tail\n                for label in LABELS:\n                    gain=F() if not terminal else (chosen[label]-parent)*(4*probability-2)\n                    need(-2<=gain<=2 and gain==F(row['gains'][law][label]),'EXACT_GAIN_RECONSTRUCTION')\n                    sums[law,label]+=gain;signs[law,label]['positive' if gain>0 else 'negative' if gain<0 else 'zero']+=1\n                    new_tail=tail-gain/2;need(0<=new_tail<=1,'CHILD_TAIL_IDENTITY');child_tail[law,label]+=new_tail\n            index+=1\n    need(index==N and total_raw==manifest['uncompressed_observation_bytes']==result['uncompressed_observation_bytes'],'ALL_FIXED_OBSERVATIONS_COMPLETE')\n    need(duplicates==result['counts']['duplicate_worlds_retained'],'DUPLICATE_COUNT')\n    need(endpoints==sum(result['evaluation_counts'][law+'_endpoint_returns'] for law in LAWS),'ENDPOINT_COUNT')\n    for label,count in calls.items():need(count==result['Actor_counts'][label+'_predict_returns'],'PREDICT_COUNT')\n    for key,total in sums.items():need(total/N==F(coords[key]['empirical_mean']),'EXACT_EMPIRICAL_MEAN')\n    for (law,label),count in signs.items():need(dict(count)==quality[label]['sign_counts'][law],'SIGN_COUNTS')\n    observations_public={'schema':'hepta.wsp.root-scope-independent-raw-review.v1','status':'passed',\n        'complete_sealed_files':270,'complete_observation_chunks':128,'world_records':N,\n        'full_saved_prediction_records':sum(calls.values()),'F64_words_decoded':words,\n        'saved_endpoint_records':endpoints,'prediction_counts':dict(calls),'side_changes':dict(sides_changed),\n        'uncompressed_observation_bytes':total_raw,'duplicates_retained':duplicates,\n        'all_ten_exact_empirical_means_recomputed':True,'all_eight_sign_counts_recomputed':True,\n        'all_eight_empirical_child_root_tail_means_above_one_tenth':all(x/N>F(1,10) for x in child_tail.values()),\n        'empirical_child_root_tail_means':{law:{label:str(child_tail[law,label]/N) for label in LABELS} for law in LAWS},\n        'current_bound_source_model_and_binary_files_checked':len(identities),\n        'freeze_and_model_identities_unchanged':True,'outer_success_and_budgets_verified':True,\n        'input_manifest':pin((B/'OUTPUT_MANIFEST.private.json').read_bytes()),\n        'producer_result':pin((B/'RESULT.public.json').read_bytes()),'producer_statistics':pin((B/'STATISTICS.public.json').read_bytes()),\n        'review_source':pin(Path(__file__).read_bytes()),'new_Actor_calls':0,'new_endpoint_calls':0,'new_generator_calls':0,'new_entropy':0,\n        'new_training_steps':0,'new_native_calls':0,'statistical_recurrence_replayed_here':False,\n        'scope':['Reconstructs decisions and exact observables from saved words, without reexecuting predictions or endpoints',\n                 'Confirms declared full-run boundaries and current file identities, not hostile-host execution attestation',\n                 'Empirical child-tail identity supports empirical risk equality only; population conclusion remains registered risk nonincrease',\n                 'External sample independence, all-world implementation validity and real-market quality remain explicit premises'],\n        'internal_CPU_seconds':time.process_time()-start,'internal_wall_seconds':time.perf_counter()-wall}\n    (O/'INPUT_IDENTITIES.private.json').write_text(json.dumps(identities,sort_keys=True,indent=2)+'\\n')\n    (O/'RESULT.public.json').write_text(json.dumps(observations_public,sort_keys=True,indent=2)+'\\n')\n    print(json.dumps({k:v for k,v in observations_public.items() if k not in ('empirical_child_root_tail_means','scope')},sort_keys=True))\n\nif __name__=='__main__':main()\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/independent_statistics_review/PROCESS_COST.public.json",
+      "entry": {
+        "path": "root_terminal_32768/independent_statistics_review/PROCESS_COST.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01000e25d59ec0006722205356737cbbbb86216c",
+        "size": 186,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/01000e25d59ec0006722205356737cbbbb86216c"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"returncode\": 0,\n  \"child_CPU_seconds\": 16.586316,\n  \"wall_seconds\": 20.796841171999404,\n  \"max_rss_KiB\": 83588,\n  \"new_model_calls\": 0,\n  \"new_worlds\": 0,\n  \"new_native_calls\": 0\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/independent_statistics_review/PUBLIC_MANIFEST.json",
+      "entry": {
+        "path": "root_terminal_32768/independent_statistics_review/PUBLIC_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab96a7ea027fd6651935edf7d09f24c8a7ad03a0",
+        "size": 656,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/ab96a7ea027fd6651935edf7d09f24c8a7ad03a0"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"files\": {\n    \"PROCESS_COST.public.json\": {\n      \"bytes\": 186,\n      \"sha256\": \"be58bdb86a366bcc326a651bd3f05218c9042e742283d861ddd1aa5cf68ec9fe\"\n    },\n    \"REVIEW.public.json\": {\n      \"bytes\": 7338,\n      \"sha256\": \"f30a5bb76aed2442aa8665444ff604b00d9d0619c1f9b56e214e048f0fcd1013\"\n    },\n    \"REVIEW_ZH.md\": {\n      \"bytes\": 5981,\n      \"sha256\": \"4ed165e060bb2d96c0b311969035bebd2d37c3062e122cf97e1c3e16a7f306f0\"\n    },\n    \"review_completed_statistics.py\": {\n      \"bytes\": 16364,\n      \"sha256\": \"8ebc794abecbc38a7c54bb98aa92f660226716a81c5b16ba968874210d7790bd\"\n    }\n  },\n  \"new_model_calls\": 0,\n  \"new_native_calls\": 0,\n  \"new_worlds\": 0\n}\n"
+        },
+        "isError": false
+      }
+    }
+  }
+]

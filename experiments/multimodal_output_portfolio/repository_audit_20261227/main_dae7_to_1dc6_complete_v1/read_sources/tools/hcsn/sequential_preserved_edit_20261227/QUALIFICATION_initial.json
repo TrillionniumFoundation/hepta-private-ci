@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.hcsn.sequential-preserved-edit.qualification.v1",
+  "recorded_at_utc": "2026-12-27T08:28:05.493003+00:00",
+  "base_commit": "c56c787266bb3f56fc28bab0330014bd4688e9c8",
+  "source_hashes": {
+    "sequential_preserved_edit_20261227/preserved.py": "2d3b1664083c28ae76e42c1acedbe544141524219002e4509628a170ade2db92",
+    "fixed_upper_moving_implicit_edit_20261222/edit.py": "1a1449cde3dc4128af93d7b4111f9f09f5bfccf37555154beb95195b8ae52d6f",
+    "fixed_upper_moving_implicit_edit_20261222/implicit.py": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+    "fixed_upper_moving_implicit_edit_20261222/bounds.py": "c33fa1a635c86fcf887e08416149b4540a4301f9b43f18b63f10496720ff3c52",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "sequential_preserved_edit_20261227/test_preserved.py": "5d811e6492cbd36d1732445147e3947d4118954a5eed4a10704c9f0e364e2b1c",
+    "sequential_preserved_edit_20261227/qualify.py": "8cf597dc1dfacfacfd1adc6ed5ce5abc593828ab8fc15dee34833fc0d4cdfd74"
+  },
+  "passed": true,
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "unittest_wall_seconds": 0.35113487900162,
+  "test_log": "test_approximate_nullspace_reports_and_rejects_leakage (test_preserved.PreservedEditTests.test_approximate_nullspace_reports_and_rejects_leakage) ... ok\ntest_conflicting_and_unreachable_targets_rejected (test_preserved.PreservedEditTests.test_conflicting_and_unreachable_targets_rejected) ... ok\ntest_evaluator_buffer_reuse_cannot_hide_retained_drift (test_preserved.PreservedEditTests.test_evaluator_buffer_reuse_cannot_hide_retained_drift) ... ok\ntest_real_replay_failure_is_atomic (test_preserved.PreservedEditTests.test_real_replay_failure_is_atomic) ... ok\ntest_rejected_task_invalid_evaluator_and_exception_do_not_commit (test_preserved.PreservedEditTests.test_rejected_task_invalid_evaluator_and_exception_do_not_commit) ... ok\ntest_rollout_recomputes_state_dependent_features (test_preserved.PreservedEditTests.test_rollout_recomputes_state_dependent_features) ... ok\ntest_sequential_history_and_full_rank_capacity (test_preserved.PreservedEditTests.test_sequential_history_and_full_rank_capacity) ... ok\ntest_stale_source_contract_and_anchor_rejected (test_preserved.PreservedEditTests.test_stale_source_contract_and_anchor_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.351s\n\nOK\n",
+  "observations": {
+    "approximate_nullspace": {
+      "retained_rank": 1,
+      "nullity": 3,
+      "relative_rank_threshold": 0.0001,
+      "approximate_rank_requested": true,
+      "singular_values": [
+        1.4142135623732717,
+        7.071067811282878e-07
+      ],
+      "irreducible_control_residual": 3.1031676915590914e-17,
+      "control_residual": 1.8027780962984634e-11,
+      "update_norm": 0.18027765389401837,
+      "retained_action_leakage": 1.2747555156484586e-07,
+      "ridge": 1e-10,
+      "trust_radius": 1.0,
+      "edit_forward_steps": 0,
+      "edit_vjps": 0
+    },
+    "replay_rejection": {
+      "retained_action_leakage": 0.0,
+      "anchor_pair_error": 5.693223670277803e-13,
+      "anchor_forward_steps": 1,
+      "loss_before": 0.0004883994173816179,
+      "loss_after": 4.878077770267786e-24,
+      "replay_steps": 32,
+      "retained_replay_drift": 0.06716558868852382
+    },
+    "stale_recurrent_feature_drift": 0.002901733919899896,
+    "sequential_edits": [
+      {
+        "retained_action_leakage": 0.0,
+        "anchor_pair_error": 5.693223670277803e-13,
+        "anchor_forward_steps": 1,
+        "loss_before": 0.0004883994173816179,
+        "loss_after": 4.878077770267786e-24,
+        "replay_steps": 32,
+        "retained_replay_drift": 0.0,
+        "version": 1
+      },
+      {
+        "retained_action_leakage": 0.0,
+        "anchor_pair_error": 5.689337889691615e-13,
+        "anchor_forward_steps": 1,
+        "loss_before": 0.00048785837298629363,
+        "loss_after": 4.868193927789549e-24,
+        "replay_steps": 48,
+        "retained_replay_drift": 0.0,
+        "version": 2
+      },
+      {
+        "retained_action_leakage": 0.0,
+        "anchor_pair_error": 5.68822766666699e-13,
+        "anchor_forward_steps": 1,
+        "loss_before": 0.0004900979969232718,
+        "loss_after": 4.88556681140111e-24,
+        "replay_steps": 64,
+        "retained_replay_drift": 0.0,
+        "version": 3
+      }
+    ]
+  },
+  "scope": {
+    "real_dataset_examples": 0,
+    "task": "deterministic moving-implicit synthetic fixtures",
+    "learned_internal_targets": false,
+    "production_store": false,
+    "timing": "test execution only; not a training-time comparison",
+    "evaluator_contract": "caller owns fixed replay panel and version stamps"
+  }
+}

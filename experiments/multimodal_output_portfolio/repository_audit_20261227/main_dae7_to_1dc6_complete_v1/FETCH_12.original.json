@@ -1,0 +1,210 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/PRIOR_TERMINAL_RISK_OFFSET_REVIEW.zh.md",
+      "entry": {
+        "path": "root_terminal_32768/PRIOR_TERMINAL_RISK_OFFSET_REVIEW.zh.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f444bad4ee69336629fd0565f90cf1cdc530b96",
+        "size": 4371,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/7f444bad4ee69336629fd0565f90cf1cdc530b96"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# 既有终端风险偏移公式的独立复核\n\n本页复核的 m±d、固定全局η与STOP分数几何已有同源研究，不计为本轮原创。仓库先前工作为：\n\n- `research/wsp_action_geometry_risk_20261221_0b80/Hepta_STOP_Belief_Risk_Geometry_20261221_0b80_ZH.md`。\n- `research/wsp_stop_terminal_risk_20261221_0b80` 的精确分数终端策略。\n- `research/wsp_exact_pooled_ndu_20261222_a467` 的全局η DP及纯J全STOP导致能力退化的既有结果。\n\n这些路径由根任务核查提供。本页没有重新执行旧DP，也没有把先前模型律实验算成新研究。下面原数学核查在本轮32k结果读取之前完成，现保留推导与边界；它不修改本轮保护图或检验。原核查文档SHA为 `4dfc7a5a27c050f32ed5124840e807bbde59eba7af2925c8638db076c4c9b038`。\n\n\n该推导成立。它指出原终端解码器的一项具体表达限制，不意味着任意权重编辑都不可能有效。本核查不读取正在运行的新32k结果，不修改其模型或协议。\n\n## 固定总体阈值下的精确相对分数\n\n设当前实际累计费用为c，正类概率p，风险权重λ≥0，上尾比例τ>0，K=λ/τ。固定一个供整个总体混合共同使用的CVaR阈值η。STOP收益为−c；SUBMIT两端收益为±1−c。当前决策调用费是各终端动作共有项，在与STOP作差时消去。\n\n令A=(c+1−η)₊、B=(c−1−η)₊、C=(c−η)₊。相对STOP的固定阈值效用分别为\n\n\\[\nV_4=1-2p-K\\{pA+(1-p)B-C\\},\\quad\nV_5=2p-1-K\\{pB+(1-p)A-C\\}.\n\\]\n\n定义\n\n\\[\nm=-\\frac K2(A+B-2C),\\qquad\nd=(2p-1)\\left[1+\\frac K2(A-B)\\right].\n\\]\n\n直接展开得到V4=m−d、V5=m+d。hinge函数的凸性给A+B≥2C，因此m≤0。共同负偏置m是两侧方向分数之外的自由度。\n\n若z=c−η≤−1，m=0且d=2p−1；这是新32k方案零费用、η=1的安全范围。若z≥1，m=0且d=(1+K)(2p−1)。只有−1<z<1时一般存在严格负共同偏置，允许STOP同时优于两个SUBMIT。\n\n在−1<z≤0，STOP不劣于两个SUBMIT的条件为\n\n\\[\n|2p-1|\\le\\frac{K(1+z)}{2+K(1+z)}.\n\\]\n\n在0≤z<1，该条件为\n\n\\[\n|2p-1|\\le\\frac{K(1-z)}{2+K(1+z)}.\n\\]\n\n等号保留；若继续动作也不优于STOP，原低索引argmax才实际选0。这些是固定η的分数比较，不可把任意η下的结果宣称为全局最优。\n\n## 原权重头的具体障碍\n\n原完整NumpyPolicy固定q0=+0、q4=1−2·belief、q5=2·belief−1。在两SUBMIT合法且保存的belief字不等于0.5时，至少一个终端分数严格大于0。因此仅改Continuation Q、同时冻结belief，无法使这些状态选择STOP；修改继续头只能选择继续或已有SUBMIT。\n\n这个结论有明确前提。改变belief到恰好0.5可能产生与STOP的平局；修改终端解码器也能引入共同偏置。因而不能扩写为“所有权重编辑不可能选择STOP”，更不能由当前有限记录声称所有未来状态都满足belief≠0.5。本核查没有重新计数根任务报告的5620条保存记录。\n\n最小结构补充可以是一个独立共同分数m，或由实际c和全局η解析计算它。不能把概率belief为了制造STOP而强行设成0.5，同时又称它仍是校准的概率表示。\n\n## 全局目标和实现范围\n\n对纯J目标，−λCVaR可写成对同一个η的最大化，因此可在固定η时做完整Bellman优化，再共同优化η。若每个状态或世界自行选η，通常不再对应总体混合CVaR。mean、risk、calls独立保护约束仍需处理；纯J最优不自动满足它们。\n\n继续Q也必须对应同一固定η效用，单独补终端偏置而保持不一致的继续值，不具备全局改进证明。若增加mean等约束的拉格朗日项，奖励系数和风险系数随共同乘子变化，不能沿用旧分数而省略这些系数。\n\nc在这里是原PMF所用的实际累计费用。原模型确实含F64 charges，但它未必逐字等于逐边F64差值的精确Fraction和。实现应使用已证明的费用包络或相应增广状态；不能重新声称编码器完全没有费用。p也需绑定明确模型律或有依据的不确定区间；本公式本身不解决真实law辨识与概率校准。\n\n独立有理检查覆盖9个z、9个p、3个K，共243组、729个等式/不等式核对，全部通过。0个新Actor、世界或entropy；只是数学实现检查，不是新的模型质量证据。\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/PRIVATE_EVIDENCE_INDEX.public.json",
+      "entry": {
+        "path": "root_terminal_32768/PRIVATE_EVIDENCE_INDEX.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1bd067a698caa49ba6863913c41a874aaa973d49",
+        "size": 1031,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1bd067a698caa49ba6863913c41a874aaa973d49"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"new_Actor_calls_or_worlds_in_public_packaging\": 0,\n  \"original_complete_study_zip\": {\n    \"bytes\": 15077450,\n    \"filename\": \"E6_Root_Terminal_32768_20261226.private.zip\",\n    \"library_saved\": true,\n    \"original_output_members_verified\": 270,\n    \"payload_members\": 292,\n    \"sha256\": \"0894a242b685a64ed88389115d0f2744bd356064ac65bf3db720d11bf5ff7dc0\"\n  },\n  \"private_raw_contents\": [\n    \"original checkpoint bytes\",\n    \"per-world public state and complete prediction words\",\n    \"per-world exact endpoint probabilities and paired differences\",\n    \"single entropy tape and seed mapping\",\n    \"all 128 checkpoints\",\n    \"original frozen environment identity bindings\"\n  ],\n  \"schema\": \"hepta.root-scope.private-evidence-index.public.v1\",\n  \"source_before_entropy_zip\": {\n    \"bytes\": 1460770,\n    \"filename\": \"E6_Root_Terminal_Frozen_32768_20261226.private.zip\",\n    \"library_saved_before_entropy\": true,\n    \"sha256\": \"dc8235b56fbab7fa2de602da59eb586af7616d0cf1bcb26acf03f68eb70e5ac7\"\n  },\n  \"unchanged_originals\": true\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/PROCESS_COST.public.json",
+      "entry": {
+        "path": "root_terminal_32768/PROCESS_COST.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "85fde6c42a829acbc1ee9047624c08d5146f15fc",
+        "size": 695,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/85fde6c42a829acbc1ee9047624c08d5146f15fc"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"attempt_count\": 1,\n  \"ended_unix_ns\": 1798356747871269318,\n  \"freeze\": {\n    \"bytes\": 12279,\n    \"sha256\": \"4e50119863f549dfc57d0c284d287c931622e3207239bf8c3e78452e4fc85442\"\n  },\n  \"hard_child_RLIMIT_CPU_seconds\": 1800,\n  \"internal_polling_is_not_a_hard_interrupt\": true,\n  \"max_rss_KiB\": 69396,\n  \"returncode\": 0,\n  \"schema\": \"hepta.root-scope.whole-process.v3\",\n  \"subprocess_wall_timeout_seconds\": 3600,\n  \"successful_complete_process\": true,\n  \"wall_seconds\": 295.30055715600247,\n  \"wall_timeout\": false,\n  \"worker_CPU_including_import_and_exit\": 221.042718,\n  \"worker_result\": {\n    \"bytes\": 3853,\n    \"sha256\": \"3532c281f0099f73b74b6b7150b4419efacc2131f333539a2bd9bca7eadc719e\"\n  }\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/PUBLIC_MANIFEST.json",
+      "entry": {
+        "path": "root_terminal_32768/PUBLIC_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ca06b59969da80bd84bdc1c4ca3ff65bcbd84542",
+        "size": 4569,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/ca06b59969da80bd84bdc1c4ca3ff65bcbd84542"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"files\": {\n    \"AUXILIARY_COST.public.json\": {\n      \"bytes\": 9368,\n      \"sha256\": \"05e6f7422ef2f89ef4f0a9dab506794fef6fc3c739c7efb96f2eaeb5354800c3\"\n    },\n    \"AUXILIARY_COST.zh.md\": {\n      \"bytes\": 8333,\n      \"sha256\": \"2bb365f126790505aa514d24f034f93061a369333e9dac09ef4935bea7ad3843\"\n    },\n    \"INTEGRATION_QUALIFICATION.public.json\": {\n      \"bytes\": 1301,\n      \"sha256\": \"72a71918acc102a4e1ce35214b0032a1bb88fb83e6856442608c03ae7503cfb3\"\n    },\n    \"OLD_ACTOR_MECHANICS.public.json\": {\n      \"bytes\": 4958,\n      \"sha256\": \"b0ed46caf69a6b669d7589653509acb0deffee5da5fe1dc3e617a87893cb3012\"\n    },\n    \"PREVIOUS_FUSED_REVIEW_EXCERPT.public.json\": {\n      \"bytes\": 1520,\n      \"sha256\": \"ae56ad17a1e110beb96d3538e33e99ad422f1b747559b3906bbcf854b805a1ac\"\n    },\n    \"PRE_FROZEN_BUDGET.public.json\": {\n      \"bytes\": 23755,\n      \"sha256\": \"4cf14e440190781dda29fa3dbea7bf548a5adcf471434dad89cb401bc54b43c0\"\n    },\n    \"PRE_WORKER_FAILURE.public.json\": {\n      \"bytes\": 543,\n      \"sha256\": \"b854f78a9d178977eec005922724685b32e7f0468256ae259e439c9188be803a\"\n    },\n    \"PRIOR_TERMINAL_RISK_OFFSET_REVIEW.zh.md\": {\n      \"bytes\": 4371,\n      \"sha256\": \"8b61392136382348a1d7821bedc5c074ac2e2b54ff2f8e42bc109a6a9b488932\"\n    },\n    \"PRIVATE_EVIDENCE_INDEX.public.json\": {\n      \"bytes\": 1031,\n      \"sha256\": \"2d4e5d49d670db8dfcfa4b1e6889bb5c2736fa2e49c10b93eddd7f1988f35cc4\"\n    },\n    \"PROCESS_COST.public.json\": {\n      \"bytes\": 695,\n      \"sha256\": \"3bb6f79166b041d40f0f2516530f9a68ebd27240266530cc6e988948c0080a88\"\n    },\n    \"PUBLIC_REQUEST_DISPLAY.json\": {\n      \"bytes\": 9720,\n      \"sha256\": \"afe07682dfd9592d88b07431698c9be20918a6a98a1dad74ab46a5739377e54b\"\n    },\n    \"PUBLIC_REVISION.public.json\": {\n      \"bytes\": 510,\n      \"sha256\": \"4743af2dc4c6320acd736afad2dcef2f5bc8b2ffd76fca23fa61fa9234a19603\"\n    },\n    \"README.zh.md\": {\n      \"bytes\": 2027,\n      \"sha256\": \"22fe3fa72dd4160c823316761ca4433ccdd07da0a038d7f51c0bb9e8b593f279\"\n    },\n    \"RESULT.public.json\": {\n      \"bytes\": 3853,\n      \"sha256\": \"3532c281f0099f73b74b6b7150b4419efacc2131f333539a2bd9bca7eadc719e\"\n    },\n    \"REVISION.public.json\": {\n      \"bytes\": 1049,\n      \"sha256\": \"a55290f5705f57c5682567a0ef719c9ff59196fc55c749d32872f84bddb2d633\"\n    },\n    \"ROOT_SCOPE_FIXED_DESIGN.zh.md\": {\n      \"bytes\": 7923,\n      \"sha256\": \"8c54aa786487b02085c39760f3335c30b2b447e24288f0ff6c675a87dd3d9ca7\"\n    },\n    \"ROOT_TERMINAL_RESULTS.zh.md\": {\n      \"bytes\": 12649,\n      \"sha256\": \"08b4fcfdd2d2a4c2c6d4aee9cfb4be4821903e0965f4ebb7517b1b437552a200\"\n    },\n    \"ROOT_TERMINAL_SUMMARY.public.json\": {\n      \"bytes\": 17683,\n      \"sha256\": \"b348848bdd7f7aad13dfba0a2a6141bb2b73bacccc458dca7341aec05a5704a4\"\n    },\n    \"STATISTICS.public.json\": {\n      \"bytes\": 12929,\n      \"sha256\": \"b48097b623cdc5a3d7cb9615b15623e15817dd926cd83b153435d7f1e907bda4\"\n    },\n    \"SYNTHETIC_QUALIFICATION.public.json\": {\n      \"bytes\": 2797,\n      \"sha256\": \"6d6213d47cee75456f9056172744c5ed5d9099c59383f5070d4e7127355c0fa8\"\n    },\n    \"audit_auxiliary_cost.py\": {\n      \"bytes\": 6443,\n      \"sha256\": \"62cc45994f2448f966a917a7beeaa129134a225a098bb450b4ac73185e22381f\"\n    },\n    \"qualify_root_scope_actor.py\": {\n      \"bytes\": 6268,\n      \"sha256\": \"a74edaa67a24d6955fe57003c4ff745ac8c03dbb81b769922d773ff599a4e266\"\n    },\n    \"qualify_root_scope_core.py\": {\n      \"bytes\": 7104,\n      \"sha256\": \"8259651a5b2d085039a6e015c0bd6217f78dc159c9ed79cf46fe649a0232ff8c\"\n    },\n    \"qualify_root_scope_integration.py\": {\n      \"bytes\": 4472,\n      \"sha256\": \"e5645be5dc1a5d518a0f2fcb17e76365326bb6d958f877ca0a1557ceedddefd1\"\n    },\n    \"root_scope_actor.py\": {\n      \"bytes\": 9515,\n      \"sha256\": \"aedc62539e49de8143ee7b62dda4b061de6a63c75d96761b4b65c25710684c78\"\n    },\n    \"root_scope_core.py\": {\n      \"bytes\": 7582,\n      \"sha256\": \"27adc371e5b2816b8fd8fba4e080e0a91d677f1d880f60f4ca6af665fcba8165\"\n    },\n    \"root_scope_run.py\": {\n      \"bytes\": 16748,\n      \"sha256\": \"7d2c2a53ceda0168aa3b3645e93e4c297d2a0e308ee46cd9a7c2ffef4b61c749\"\n    },\n    \"run_frozen_process.py\": {\n      \"bytes\": 3167,\n      \"sha256\": \"8e476d8f04667ebd325ad71f0cb0eb3dd217b8d3438e4d080cbaf76252fa9bb0\"\n    },\n    \"summarize_completed.py\": {\n      \"bytes\": 5115,\n      \"sha256\": \"49a8a2e506333dc6f4c5288f3289fbdf90055e89fabfa6f382111053b571ec0c\"\n    }\n  },\n  \"frozen_producer_files_unchanged\": true,\n  \"payload_files\": 29,\n  \"presentation_revision\": 1,\n  \"private_observation_and_parameter_words_included\": false,\n  \"public_request_is_derived_display_not_original_request\": true,\n  \"schema\": \"hepta.root-scope-public-files.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/PUBLIC_REQUEST_DISPLAY.json",
+      "entry": {
+        "path": "root_terminal_32768/PUBLIC_REQUEST_DISPLAY.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a5cf82a4c7fd9fed6bf1839872aae6454b7bb965",
+        "size": 9720,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a5cf82a4c7fd9fed6bf1839872aae6454b7bb965"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"CPU_limit\": 1800,\n  \"N\": 32768,\n  \"budget\": {\n    \"identity\": {\n      \"bytes\": 23755,\n      \"sha256\": \"4cf14e440190781dda29fa3dbea7bf548a5adcf471434dad89cb401bc54b43c0\"\n    },\n    \"public_display_file\": \"PRE_FROZEN_BUDGET.public.json\"\n  },\n  \"candidate_frozen_unix_ns\": 1798356256837602898,\n  \"cohorts\": [\n    \"ood\"\n  ],\n  \"compute_selection\": \"local single-thread CPU; remote MCP read timeout evidence retained; previously inspected Colab/Kaggle had no ready executor; no new cloud job claimed\",\n  \"coordinate_alpha\": \"1/10000\",\n  \"coordinates\": 10,\n  \"design\": {\n    \"identity\": {\n      \"bytes\": 7923,\n      \"sha256\": \"8c54aa786487b02085c39760f3335c30b2b447e24288f0ff6c675a87dd3d9ca7\"\n    },\n    \"public_display_file\": \"ROOT_SCOPE_FIXED_DESIGN.zh.md\"\n  },\n  \"execution_driver\": {\n    \"identity\": {\n      \"bytes\": 3167,\n      \"sha256\": \"8e476d8f04667ebd325ad71f0cb0eb3dd217b8d3438e4d080cbaf76252fa9bb0\"\n    },\n    \"public_display_file\": \"run_frozen_process.py\"\n  },\n  \"final_endpoint_only\": true,\n  \"frozen_binding_identity\": {\n    \"bytes\": 12279,\n    \"sha256\": \"4e50119863f549dfc57d0c284d287c931622e3207239bf8c3e78452e4fc85442\"\n  },\n  \"frozen_private_request_identity\": {\n    \"bytes\": 11586,\n    \"sha256\": \"23a79d1c7629646e3d8aeffbc3e0f6a3b0dd2d31fc171de0b30f56b447a17a50\"\n  },\n  \"implementation\": {\n    \"root_scope_actor.py\": {\n      \"bytes\": 9515,\n      \"sha256\": \"aedc62539e49de8143ee7b62dda4b061de6a63c75d96761b4b65c25710684c78\"\n    },\n    \"root_scope_core.py\": {\n      \"bytes\": 7582,\n      \"sha256\": \"27adc371e5b2816b8fd8fba4e080e0a91d677f1d880f60f4ca6af665fcba8165\"\n    },\n    \"root_scope_run.py\": {\n      \"bytes\": 16748,\n      \"sha256\": \"7d2c2a53ceda0168aa3b3645e93e4c297d2a0e308ee46cd9a7c2ffef4b61c749\"\n    }\n  },\n  \"information_rule\": \"only public and original initial state enter Policies.decide; Evaluation is separate; no law/posterior/cohort argument enters policy\",\n  \"labels\": [\n    \"b17\",\n    \"ball_direct\",\n    \"ball_adam\",\n    \"full_mlp_adam\"\n  ],\n  \"laws\": [\n    \"learned\",\n    \"independent\"\n  ],\n  \"mean_bets\": [\n    \"1/16\",\n    \"1/8\",\n    \"1/4\",\n    \"1/2\",\n    \"3/4\",\n    \"7/8\",\n    \"15/16\"\n  ],\n  \"mean_target\": \"1/10000\",\n  \"model_contracts\": {\n    \"b17\": {\n      \"changed_F64_words\": 17,\n      \"distance_scope\": \"from original E6\",\n      \"maximum_squared_distance\": \"1\",\n      \"retained_TRAIN_failure_control\": false,\n      \"support\": \"belief\"\n    },\n    \"ball_adam\": {\n      \"changed_F64_words\": 49,\n      \"distance_scope\": \"from original E6\",\n      \"maximum_squared_distance\": \"1\",\n      \"retained_TRAIN_failure_control\": true,\n      \"support\": \"belief\"\n    },\n    \"ball_direct\": {\n      \"changed_F64_words\": 49,\n      \"distance_scope\": \"from original E6\",\n      \"maximum_squared_distance\": \"1\",\n      \"retained_TRAIN_failure_control\": true,\n      \"support\": \"belief\"\n    },\n    \"e6\": {\n      \"changed_F64_words\": 0,\n      \"distance_scope\": \"from original E6\",\n      \"maximum_squared_distance\": \"0\",\n      \"retained_TRAIN_failure_control\": false,\n      \"support\": \"none\"\n    },\n    \"full_mlp_adam\": {\n      \"changed_F64_words\": 4324,\n      \"distance_scope\": \"from original E6\",\n      \"maximum_squared_distance\": \"1\",\n      \"retained_TRAIN_failure_control\": true,\n      \"support\": \"full_mlp\"\n    }\n  },\n  \"model_domain_premise\": \"complete original finite normalized model law and parent policy remain well-defined on declared support; no all-world implementation proof claimed\",\n  \"model_graph\": \"public first-price scope + original initial state + parent SUBMIT + candidate q4/q5 side\",\n  \"models\": {\n    \"b17\": {\n      \"canonical_sha256\": \"1ef8203fbad345b451456f75d5ba6f984df6901daf23a0972a3d2cd18e5b443f\",\n      \"identity\": {\n        \"bytes\": 162017,\n        \"sha256\": \"cbf8412a0633853f97f4b7aa284e2afca9f38c79e8f8d6d0a6bd0b4711e6af54\"\n      }\n    },\n    \"ball_adam\": {\n      \"canonical_sha256\": \"96a7062c972cd5770da3bf09b2ce271a6b63222a4f58faec7f233e1859a28d45\",\n      \"identity\": {\n        \"bytes\": 162016,\n        \"sha256\": \"58010714fd40da0b9d78a542a9889cac4ec3c31f95e4900262393cb433208690\"\n      }\n    },\n    \"ball_direct\": {\n      \"canonical_sha256\": \"efb30a55a2da49ba36444aa62f534b949de2a808805203b882bff6c1ba494127\",\n      \"identity\": {\n        \"bytes\": 162019,\n        \"sha256\": \"00706cd6043c6d7e9fe17fe376d57bd893bd1da06e8d95394e466005b7f8b220\"\n      }\n    },\n    \"e6\": {\n      \"canonical_sha256\": \"338ecb3f7d4c5f2b89dfe7680a48ca36bd63a601dffb845c9f9868cf940c746c\",\n      \"identity\": {\n        \"bytes\": 172222,\n        \"sha256\": \"da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d\"\n      }\n    },\n    \"full_mlp_adam\": {\n      \"canonical_sha256\": \"8aae6f26972a8c0d44f273a600100a1252a5e5d1aa39471443293657823ef846\",\n      \"identity\": {\n        \"bytes\": 162400,\n        \"sha256\": \"34399e4fdb596bb4f3ef0893588e9d19e145ab3a8c8211df561b91b13cd62042\"\n      }\n    }\n  },\n  \"not_a_replacement_for_frozen_private_request\": true,\n  \"numeric_profile\": {\n    \"binary_identities\": {\n      \"_multiarray_umath.cpython-312-x86_64-linux-gnu.so\": {\n        \"bytes\": 10808937,\n        \"sha256\": \"ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd\"\n      },\n      \"libc.so.6\": {\n        \"bytes\": 1995216,\n        \"sha256\": \"c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde\"\n      },\n      \"libm.so.6\": {\n        \"bytes\": 977112,\n        \"sha256\": \"6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3\"\n      },\n      \"libscipy_openblas64_-fdde5778.so\": {\n        \"bytes\": 25034001,\n        \"sha256\": \"ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12\"\n      },\n      \"python3.12\": {\n        \"bytes\": 13363368,\n        \"sha256\": \"ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796\"\n      }\n    },\n    \"floating_controls\": {\n      \"mxcsr_control_bits\": 8064,\n      \"x87_control_word\": 895\n    },\n    \"numpy\": \"2.3.5\",\n    \"python\": \"3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]\",\n    \"thread_environment\": {\n      \"BLIS_NUM_THREADS\": \"1\",\n      \"MKL_NUM_THREADS\": \"1\",\n      \"NUMEXPR_NUM_THREADS\": \"1\",\n      \"OMP_NUM_THREADS\": \"1\",\n      \"OPENBLAS_NUM_THREADS\": \"1\",\n      \"VECLIB_MAXIMUM_THREADS\": \"1\"\n    }\n  },\n  \"observation_byte_limit\": 536870912,\n  \"pass_latching\": false,\n  \"prior_development_informed_design\": true,\n  \"quality_rule\": \"all cohort mean/risk/N nondegradation and strict equal-mixture J improvement; distinct from old216\",\n  \"schema\": \"hepta.root-scope.public-request-display.v1\",\n  \"source_artifacts\": {\n    \"old_fixture_manifest\": {\n      \"bytes\": 122547,\n      \"sha256\": \"c36f4b6e63e3a89579f3f5c08b3c504c888382b17f9c7fada31261c6456437b3\"\n    },\n    \"previous_nine_request\": {\n      \"bytes\": 11749,\n      \"sha256\": \"adbac22352ddfa4bbfe87c58c98198f4dc6554795eef775480d880dae4f87d90\"\n    }\n  },\n  \"source_pins\": {\n    \"FENV_CONTRACT.private.json\": {\n      \"bytes\": 1674,\n      \"sha256\": \"814c118a843840201c3908f5dc6c996d718cc7bd5b7677b22194f17896667534\"\n    },\n    \"actor_check.py\": {\n      \"bytes\": 9490,\n      \"sha256\": \"30650275097d378f4cd424b209f04f393a43935725a70bc902a7fb5a6353d453\"\n    },\n    \"actor_loader.py\": {\n      \"bytes\": 5197,\n      \"sha256\": \"cf63b42e25752d5d23bd11b76bb8edae6704aa0999a99d161c05918c04bc35bc\"\n    },\n    \"domain.py\": {\n      \"bytes\": 4127,\n      \"sha256\": \"5925149bcb90e9e9f33ecc6efdd7012a358326536d3f6e191d9adc4b40ced42c\"\n    },\n    \"empirical.py\": {\n      \"bytes\": 8161,\n      \"sha256\": \"92961f7a0cc74a0ce6bc679b76cfbd0024ceaad974b65e0f916d77d92a0dca36\"\n    },\n    \"evidence_io.py\": {\n      \"bytes\": 8566,\n      \"sha256\": \"87a24295cdc3fc578fa52465478537ac6ff2bcfc8e6ba27cf17b1e5ee7dc012e\"\n    },\n    \"fp_environment.py\": {\n      \"bytes\": 6220,\n      \"sha256\": \"258a5ca731c0adcc036190da05c46432ee00950f22d7d68f3f97007baa922c6e\"\n    },\n    \"policy_flow.py\": {\n      \"bytes\": 8465,\n      \"sha256\": \"5a3dd88f85fdef864d1bb1d8372141367da5a891bbd698f82901beea81d70282\"\n    },\n    \"reference/capture_head.py\": {\n      \"bytes\": 7450,\n      \"sha256\": \"b9fab07acd524dfd6576195feb3a7a2b9230e5b5233145c1573e0ae2fb2735d1\"\n    },\n    \"reference/common.py\": {\n      \"bytes\": 4424,\n      \"sha256\": \"bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a\"\n    },\n    \"reference/graph.py\": {\n      \"bytes\": 2578,\n      \"sha256\": \"1c47ce09de5d42defbccdd59cf64e0d84d78b952bfaddef539a07ffb0134d12d\"\n    },\n    \"reference/joint_deploy.py\": {\n      \"bytes\": 4445,\n      \"sha256\": \"c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26\"\n    },\n    \"reference/joint_task.py\": {\n      \"bytes\": 12845,\n      \"sha256\": \"51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5\"\n    },\n    \"reference/legacy_task.py\": {\n      \"bytes\": 12163,\n      \"sha256\": \"d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06\"\n    },\n    \"reference/original_ASSETS.json\": {\n      \"bytes\": 2192,\n      \"sha256\": \"04a3948d2f0217d06af76fabcffedcd4c0bbbe72302fa32ae9509394a383077d\"\n    },\n    \"reference/original_loader.py\": {\n      \"bytes\": 8639,\n      \"sha256\": \"92924e1dcc0cf731cc3294c3bd3959e5651f565abad661155e9ad598d1669c03\"\n    },\n    \"reference/rn64_reference.py\": {\n      \"bytes\": 17687,\n      \"sha256\": \"34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be\"\n    },\n    \"selection_contract.py\": {\n      \"bytes\": 9224,\n      \"sha256\": \"f103849f71062d6b8c63a65e7f540605638e85822527ab49a840d1698dc4b7ba\"\n    }\n  },\n  \"tail_bets\": [\n    \"1/32\",\n    \"1/16\",\n    \"1/8\",\n    \"1/4\",\n    \"1/2\",\n    \"3/4\"\n  ],\n  \"tail_target\": \"1/10\",\n  \"total_error_upper\": \"1464519699129498113941959034892557095818576224356037104411344638268143593854625030853100781464069970764846720099/29803304766225544911944884677396143322162745842842973308976309843407249375369468794011260417816895853252300009000\",\n  \"unique_output_F64_words\": 50,\n  \"wall_limit\": 3600\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/PUBLIC_REVISION.public.json",
+      "entry": {
+        "path": "root_terminal_32768/PUBLIC_REVISION.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "105b21ee7094a014e84b3c2cad197bc3847f33b1",
+        "size": 510,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/105b21ee7094a014e84b3c2cad197bc3847f33b1"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\n  \"change\": \"Clarify zero IID incremental cost applies only to candidate predict; control cost is not proved zero. Add bounded extra-forward-count cost corollary with unchanged original J and alpha.\",\n  \"new_Actor_calls\": 0,\n  \"new_training\": 0,\n  \"new_worlds\": 0,\n  \"original_fixed_study_and_results_changed\": false,\n  \"previous_public_zip\": {\n    \"bytes\": 79735,\n    \"sha256\": \"e87a001743e41deb26107659d83d24fe158fbadd8c319885ecc4c8c7f5c35490\"\n  },\n  \"schema\": \"hepta.root-scope.public-clarification.v1\"\n}\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/README.zh.md",
+      "entry": {
+        "path": "root_terminal_32768/README.zh.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1a8e58e6aedacf579eb946135bfe85708c3547f4",
+        "size": 2027,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1a8e58e6aedacf579eb946135bfe85708c3547f4"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# E6 初始终端保护：冻结实现与32k结果\n\n主要阅读顺序：`ROOT_TERMINAL_RESULTS.zh.md`、`AUXILIARY_COST.zh.md`、`ROOT_SCOPE_FIXED_DESIGN.zh.md`。三个通过项是新保护图的条件模型结果，B17失败完整保留；公开包不替换此前216个质量门，也不包含生产准入。\n\n`root_scope_core.py`实现公开范围、精确根差分及固定向下舍入混合统计；`root_scope_actor.py`调用绑定的原完整Actor与独立评估接口；`root_scope_run.py`冻结、一次抽样和记录；`run_frozen_process.py`提供外层CPU/墙钟限制及完整进程收据。三份资格源与已完成的旧数据/合成资格报告保留原字节。原actor机械脚本曾仅累计word差异；最终runner的`verify_request`强制该批差异为零，integration又独立重读1600保存字，未把旧脚本静默换成新版。\n\n`PUBLIC_REQUEST_DISPLAY.json`是移除本地路径后的可读控制表，明确不是原冻结可执行请求。完整请求、五个checkpoint、原解析/评估源和端点表在采样前私有Library包；全部新观察在另一个完整输出包，两包身份见`PRIVATE_EVIDENCE_INDEX.public.json`。复算应先核原manifest，不用公开显示表重建出一个伪称原字节的请求。\n\n`summarize_completed.py`只从保存最终分数生成显示与经验CVaR恒等说明；`audit_auxiliary_cost.py`只读原收据及存储模型词检查可共享结构，均不执行新Actor或生成世界。`PREVIOUS_FUSED_REVIEW_EXCERPT.public.json`引用已完成旧三头资格，不把它当成本轮新融合实现。`PRIOR_TERMINAL_RISK_OFFSET_REVIEW.zh.md`是既有同源公式的复核，明确列出先前仓库研究，不声称本轮发现了旧公式。\n\n本目录只包含方法、aggregate结果、模型/源SHA及说明。没有原checkpoint数值、逐世界观察、端点概率或entropy。全部文件身份由`PUBLIC_MANIFEST.json`列明；后续独立root/统计审查与图表由根任务单独整合，避免重复复制原始数据。\n"
+        },
+        "isError": false
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "path": "research/wsp_continuation_20261226_29b5/root_terminal_32768/RESULT.public.json",
+      "entry": {
+        "path": "root_terminal_32768/RESULT.public.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b08174ef2122780e844bdfa4594acbabd1a1ed2",
+        "size": 3853,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/5b08174ef2122780e844bdfa4594acbabd1a1ed2"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\"Actor_counts\":{\"b17_predict_CPU_ns\":6278502312,\"b17_predict_attempts\":23374,\"b17_predict_returns\":23374,\"b17_predict_wall_ns\":8858595589,\"ball_adam_predict_CPU_ns\":5280269240,\"ball_adam_predict_attempts\":23374,\"ball_adam_predict_returns\":23374,\"ball_adam_predict_wall_ns\":7557237912,\"ball_direct_predict_CPU_ns\":5298385746,\"ball_direct_predict_attempts\":23374,\"ball_direct_predict_returns\":23374,\"ball_direct_predict_wall_ns\":7195864303,\"ctypes_imports_for_readonly_fenv\":1,\"e6_predict_CPU_ns\":10840763565,\"e6_predict_attempts\":32768,\"e6_predict_returns\":32768,\"e6_predict_wall_ns\":14775756757,\"fenv_observations\":252658,\"full_mlp_adam_predict_CPU_ns\":4964844603,\"full_mlp_adam_predict_attempts\":23374,\"full_mlp_adam_predict_returns\":23374,\"full_mlp_adam_predict_wall_ns\":6797982941,\"libm_readonly_fegetmode_attempts\":252658,\"libm_readonly_fegetmode_returns\":252658,\"libm_readonly_fegetround_attempts\":252658,\"libm_readonly_fegetround_returns\":252658,\"original_action_capsule_compile_attempts\":1,\"original_action_capsule_compile_returns\":1,\"original_definition_capsule_compile_attempts\":3,\"original_definition_capsule_compile_returns\":3,\"readonly_fenv_library_loads\":1},\"CPU_seconds\":220.92991383,\"all_bound_inputs_unchanged\":true,\"all_world_implementation_domain_proved\":false,\"candidate_frozen_unix_ns\":1798356256837602898,\"completed\":true,\"conditional_model_passes\":3,\"counts\":{\"checkpoint_IO_and_fingerprint_CPU_ns\":19996715043,\"checkpoint_IO_and_fingerprint_wall_ns\":26325041957,\"duplicate_worlds_retained\":0,\"entropy_attempts\":1,\"entropy_returns\":1,\"generation_CPU_ns\":18044465222,\"generation_wall_ns\":24818222414,\"generator_attempts\":32768,\"generator_returns\":32768,\"observation_serialization_CPU_ns\":4034467155,\"observation_serialization_wall_ns\":5482261545,\"rng_choices\":196608,\"root_submit_worlds\":23374,\"statistics_CPU_ns\":27862957585,\"statistics_wall_ns\":35877123191,\"worlds_complete\":32768},\"declared_model_and_sampling_premises_required\":true,\"entropy_identity\":{\"bytes\":524288,\"sha256\":\"fa5d4a280f55074efdb17e18cce38c210cdcf8a2c893b0f727085ef126873800\"},\"evaluation_counts\":{\"independent_endpoint_CPU_ns\":38380262194,\"independent_endpoint_attempts\":23374,\"independent_endpoint_returns\":23374,\"independent_endpoint_wall_ns\":50720374103,\"learned_endpoint_CPU_ns\":30818419814,\"learned_endpoint_attempts\":23374,\"learned_endpoint_returns\":23374,\"learned_endpoint_wall_ns\":40806461455},\"external_population_provenance_verified\":false,\"fixed_endpoint_only\":true,\"freeze\":{\"bytes\":12279,\"sha256\":\"4e50119863f549dfc57d0c284d287c931622e3207239bf8c3e78452e4fc85442\"},\"full_PMF_flows\":0,\"holdout_started_unix_ns\":1798356453792226961,\"models\":{\"b17\":{\"bytes\":162017,\"sha256\":\"cbf8412a0633853f97f4b7aa284e2afca9f38c79e8f8d6d0a6bd0b4711e6af54\"},\"ball_adam\":{\"bytes\":162016,\"sha256\":\"58010714fd40da0b9d78a542a9889cac4ec3c31f95e4900262393cb433208690\"},\"ball_direct\":{\"bytes\":162019,\"sha256\":\"00706cd6043c6d7e9fe17fe376d57bd893bd1da06e8d95394e466005b7f8b220\"},\"e6\":{\"bytes\":172222,\"sha256\":\"da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d\"},\"full_mlp_adam\":{\"bytes\":162400,\"sha256\":\"34399e4fdb596bb4f3ef0893588e9d19e145ab3a8c8211df561b91b13cd62042\"}},\"new_entropy_acquisitions\":1,\"new_training\":0,\"old_raw_world_reads_during_run\":0,\"original_evaluation_matmul_audit\":{\"count\":560976,\"max_abs_difference\":1.3877787807814457e-16,\"max_input_abs\":0.9848484848484849,\"max_output_abs\":0.9363636363636363,\"nonfinite_count\":0},\"outer_process_success_and_budget_receipt_required\":true,\"pass_latching\":false,\"process_CPU_observed_including_imports\":220.981838108,\"production_eligible\":false,\"request\":{\"bytes\":11586,\"sha256\":\"23a79d1c7629646e3d8aeffbc3e0f6a3b0dd2d31fc171de0b30f56b447a17a50\"},\"schema\":\"hepta.root-scope.fresh-result.v3\",\"source_and_checkpoint_writes\":0,\"uncompressed_observation_bytes\":171071053,\"wall_seconds\":295.1369486149997}\n"
+        },
+        "isError": false
+      }
+    }
+  }
+]

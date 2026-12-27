@@ -1,0 +1,897 @@
+{
+  "actual_compile_binding_present": false,
+  "archive": {
+    "all_SHA_CRC_EOF": true,
+    "bytes": 57800,
+    "members": 22,
+    "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/preparation/source_install_v1.original.zip",
+    "sha256": "4cbddb798df8390ef69c014a9ab3384ccdf23ba2ee2bfdcebcc59fbb4adb0fcb"
+  },
+  "archive_member_identities": [
+    {
+      "bytes": 320,
+      "name": "preparation/ENVIRONMENT_BEFORE.json",
+      "sha256": "584532bdeb62604dde57a346c795ca763b10cbb0d9b814a040d6395132ec4198"
+    },
+    {
+      "bytes": 1968,
+      "name": "preparation/INPUT_EXPECTED.json",
+      "sha256": "0ba279e01dc4b1d60624a91579419c90655fd0505b985e0bac66b23eff5a4beb"
+    },
+    {
+      "bytes": 9355,
+      "name": "preparation/INSTALLER.original.py",
+      "sha256": "6cdb176689b9892d9c99f63a891f5fbadcd841c93926a7a44a47cfcf07c056c2"
+    },
+    {
+      "bytes": 208,
+      "name": "preparation/PROCESS.json",
+      "sha256": "c1881433ca2c2ce26b92a83ff21ca5f17cb94e914ac290d6138a06c93a205ee3"
+    },
+    {
+      "bytes": 1250,
+      "name": "preparation/RESULT.json",
+      "sha256": "f34b605c4c09567fc741a78d8718c21ff1437845fb3a46adac3b5ac331b0439d"
+    },
+    {
+      "bytes": 3504,
+      "name": "preparation/SOURCE_AFTER.json",
+      "sha256": "2851d55983566a9f0c978d03dbfbd3691b8c3bacfb8a045238f246bdbd28ef0d"
+    },
+    {
+      "bytes": 967,
+      "name": "preparation/SOURCE_BEFORE.json",
+      "sha256": "1bd79f6b3c171ad510da9c9fb32678b8b35a2cac52461d342cccc86686aab4da"
+    },
+    {
+      "bytes": 76151,
+      "name": "preparation/STDIN.original.json",
+      "sha256": "3b7d22a2dfaa0be88bb9166ebfe1604861070fdb2f7fc96bfd5e442427c60533"
+    },
+    {
+      "bytes": 1383,
+      "name": "installed/metadata/COMPILE_BINDING.template.json",
+      "sha256": "608f96277e7427f7453ae9cf663cb70f862d0977d1f7f2b5aad6aa9833cf5dc6"
+    },
+    {
+      "bytes": 830,
+      "name": "installed/metadata/NORMAL_QUALIFICATION.template.json",
+      "sha256": "0eebcfa28db5537e0742b618ebf25562d0d43b49762ed8fcfe1531c304efd38f"
+    },
+    {
+      "bytes": 1578,
+      "name": "installed/metadata/PUBLICATION.template.json",
+      "sha256": "270d080fecbf72ef7771222c13e9f04ebefdc6cd281ca8053ed2890ec9666770"
+    },
+    {
+      "bytes": 437,
+      "name": "installed/metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "sha256": "3e5e50f3dcd6e5a2e74edc7e7e24ce749993cc3ac9d9bd4ea7535c7d85135880"
+    },
+    {
+      "bytes": 2815,
+      "name": "installed/source/NATIVE_BINDING.json",
+      "sha256": "da235f1576bdfc5ebd4e753faa25fb676f0647d5989274d148bd0bdbafa87a2e"
+    },
+    {
+      "bytes": 3932,
+      "name": "installed/source/PLAN.json",
+      "sha256": "02e92170bc87638c5589735b77332e7f39723285c8b3bc271be2bcf6bb828554"
+    },
+    {
+      "bytes": 5431,
+      "name": "installed/source/README_ZH.md",
+      "sha256": "ff44071c6b3983a27a98f37bc21ba8b4d90b4ab5a4f1e14b132fb4f5d2a9dc0c"
+    },
+    {
+      "bytes": 1255,
+      "name": "installed/source/SOURCE_MANIFEST.json",
+      "sha256": "8d9eb48577d7502a771f3c87a29c9af09e2bcf914990697e7f624fa806bbb3fe"
+    },
+    {
+      "bytes": 6036,
+      "name": "installed/source/qbuild.py",
+      "sha256": "a01dcaa651ee7d1036517de39a28b7b10c93cafd82ec3dc2506627afd0452363"
+    },
+    {
+      "bytes": 5650,
+      "name": "installed/source/qio.py",
+      "sha256": "f189772754870765249321f5a112d117a07d49de231e881875a5e19666868f2b"
+    },
+    {
+      "bytes": 6224,
+      "name": "installed/source/qtests.py",
+      "sha256": "382c24e7f6e952868ac05922043a214d70f8203559af90c4dbdbd693b3e8d381"
+    },
+    {
+      "bytes": 12886,
+      "name": "installed/source/qwire.py",
+      "sha256": "227c76ff1eae93ea4a172ee00d9b52deef5d82aa602e5d8a69f4655ba847d45d"
+    },
+    {
+      "bytes": 10980,
+      "name": "installed/source/run_qualification.py",
+      "sha256": "bff625b149340287c23bf4b8b5f1023438a78d18a72096fb71b73344721f4adb"
+    },
+    {
+      "bytes": 5984,
+      "name": "preparation/FILE_MANIFEST.json",
+      "sha256": "287201c4ef7ca2f99048978b81d8a21cc834ecf9ec20d9d97ab8e491f6c98ccf"
+    }
+  ],
+  "candidate_calls": 0,
+  "check_count": 156,
+  "checks": [
+    {
+      "check": "tool_no_error",
+      "passed": true
+    },
+    {
+      "check": "one_tool_text",
+      "passed": true
+    },
+    {
+      "check": "tool_no_error",
+      "passed": true
+    },
+    {
+      "check": "one_tool_text",
+      "passed": true
+    },
+    {
+      "check": "same_job",
+      "passed": true
+    },
+    {
+      "check": "one_launch",
+      "passed": true
+    },
+    {
+      "check": "request_start:args",
+      "passed": true
+    },
+    {
+      "check": "request_start:host",
+      "passed": true
+    },
+    {
+      "check": "request_start:executable",
+      "passed": true
+    },
+    {
+      "check": "request_start:cwd",
+      "passed": true
+    },
+    {
+      "check": "request_start:idempotency_key",
+      "passed": true
+    },
+    {
+      "check": "normal_exit",
+      "passed": true
+    },
+    {
+      "check": "output_complete",
+      "passed": true
+    },
+    {
+      "check": "output_durable",
+      "passed": true
+    },
+    {
+      "check": "terminal_publication_confirmed",
+      "passed": true
+    },
+    {
+      "check": "automatic_retry",
+      "passed": true
+    },
+    {
+      "check": "cancelled",
+      "passed": true
+    },
+    {
+      "check": "timed_out",
+      "passed": true
+    },
+    {
+      "check": "full_stream:stdout",
+      "passed": true
+    },
+    {
+      "check": "durable_stream:stdout",
+      "passed": true
+    },
+    {
+      "check": "full_stream:stderr",
+      "passed": true
+    },
+    {
+      "check": "durable_stream:stderr",
+      "passed": true
+    },
+    {
+      "check": "stream_lengths",
+      "passed": true
+    },
+    {
+      "check": "stdout_success_no_candidate",
+      "passed": true
+    },
+    {
+      "check": "archive_single_complete_read",
+      "passed": true
+    },
+    {
+      "check": "archive_version",
+      "passed": true
+    },
+    {
+      "check": "archive_whole_SHA",
+      "passed": true
+    },
+    {
+      "check": "receipt_complete",
+      "passed": true
+    },
+    {
+      "check": "receipt_success",
+      "passed": true
+    },
+    {
+      "check": "receipt_archive",
+      "passed": true
+    },
+    {
+      "check": "exact_archive22",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/ENVIRONMENT_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/ENVIRONMENT_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/ENVIRONMENT_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/INPUT_EXPECTED.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/INPUT_EXPECTED.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/INPUT_EXPECTED.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/INSTALLER.original.py",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/INSTALLER.original.py",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/INSTALLER.original.py",
+      "passed": true
+    },
+    {
+      "check": "exact_operator_input:preparation/INSTALLER.original.py",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/PROCESS.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/PROCESS.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/PROCESS.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/RESULT.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/RESULT.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/RESULT.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/SOURCE_AFTER.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/SOURCE_AFTER.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/SOURCE_AFTER.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/SOURCE_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/SOURCE_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/SOURCE_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/STDIN.original.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/STDIN.original.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/STDIN.original.json",
+      "passed": true
+    },
+    {
+      "check": "exact_operator_input:preparation/STDIN.original.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/metadata/COMPILE_BINDING.template.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/metadata/COMPILE_BINDING.template.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/metadata/COMPILE_BINDING.template.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:metadata/COMPILE_BINDING.template.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/metadata/NORMAL_QUALIFICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/metadata/NORMAL_QUALIFICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/metadata/NORMAL_QUALIFICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:metadata/NORMAL_QUALIFICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/metadata/PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/metadata/PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/metadata/PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:metadata/PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/NATIVE_BINDING.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/NATIVE_BINDING.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/NATIVE_BINDING.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/NATIVE_BINDING.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/qbuild.py",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/qbuild.py",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/qbuild.py",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/qbuild.py",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/qio.py",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/qio.py",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/qio.py",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/qio.py",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/qtests.py",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/qtests.py",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/qtests.py",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/qtests.py",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/qwire.py",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/qwire.py",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/qwire.py",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/qwire.py",
+      "passed": true
+    },
+    {
+      "check": "safe_member:installed/source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:installed/source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:installed/source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "check": "exact_frozen_original:source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "check": "safe_member:preparation/FILE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "bounded_member:preparation/FILE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "CRC_EOF_length:preparation/FILE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "installed_13",
+      "passed": true
+    },
+    {
+      "check": "MF_21",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/ENVIRONMENT_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/INPUT_EXPECTED.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/INSTALLER.original.py",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/PROCESS.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/RESULT.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/SOURCE_AFTER.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/SOURCE_BEFORE.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:preparation/STDIN.original.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/metadata/COMPILE_BINDING.template.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/metadata/NORMAL_QUALIFICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/metadata/PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/NATIVE_BINDING.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/qbuild.py",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/qio.py",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/qtests.py",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/qwire.py",
+      "passed": true
+    },
+    {
+      "check": "MF_identity:installed/source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "check": "source_before_all_absent",
+      "passed": true
+    },
+    {
+      "check": "source_after13",
+      "passed": true
+    },
+    {
+      "check": "source_after:metadata/COMPILE_BINDING.template.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:metadata/NORMAL_QUALIFICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:metadata/PUBLICATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/NATIVE_BINDING.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/qbuild.py",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/qio.py",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/qtests.py",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/qwire.py",
+      "passed": true
+    },
+    {
+      "check": "source_after:source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "check": "result_success",
+      "passed": true
+    },
+    {
+      "check": "AST5",
+      "passed": true
+    },
+    {
+      "check": "zero_candidate_work",
+      "passed": true
+    },
+    {
+      "check": "process_success",
+      "passed": true
+    },
+    {
+      "check": "binding_stays_empty",
+      "passed": true
+    },
+    {
+      "check": "authorization_stays_false",
+      "passed": true
+    }
+  ],
+  "independent_verification": "Read original static archive and controls; no candidate import or execution.",
+  "normal_complete_durable": true,
+  "normal_job_id": "1a2b6ffd4cf-d253-3cc2f",
+  "passed": true,
+  "process": {
+    "candidate_calls": 0,
+    "error": null,
+    "max_rss_kib": 23636,
+    "rustc_calls": 0,
+    "status": "PASSED",
+    "system_seconds": 0.009719,
+    "user_seconds": 0.032073,
+    "wall_seconds": 0.034464881056919694
+  },
+  "receipt_identity": {
+    "bytes": 754,
+    "sha256": "8cf0d360831a141a79ab6c992d30dc701affe926b13bb0469ec59b24245f1c8e"
+  },
+  "result": {
+    "AST_checks": [
+      {
+        "AST_passed": true,
+        "imported_or_executed": false,
+        "name": "source/qbuild.py"
+      },
+      {
+        "AST_passed": true,
+        "imported_or_executed": false,
+        "name": "source/qio.py"
+      },
+      {
+        "AST_passed": true,
+        "imported_or_executed": false,
+        "name": "source/qtests.py"
+      },
+      {
+        "AST_passed": true,
+        "imported_or_executed": false,
+        "name": "source/qwire.py"
+      },
+      {
+        "AST_passed": true,
+        "imported_or_executed": false,
+        "name": "source/run_qualification.py"
+      }
+    ],
+    "actual_compile_binding_present": false,
+    "candidate_imports": 0,
+    "created_members": 13,
+    "fixed_root": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1",
+    "normal_job_id": "1a2b6ffd4cf-d253-3cc2f",
+    "numeric_target_calls": 0,
+    "passed": true,
+    "rustc_calls": 0,
+    "schema": "repo-audit.native-qualification-source-install-result.v1",
+    "source_manifest_sha256": "8d9eb48577d7502a771f3c87a29c9af09e2bcf914990697e7f624fa806bbb3fe",
+    "source_members_including_manifest": 9,
+    "source_packet_sha256": "0cc3ddee1054b752310a32fc3b354d63725b77ff2f3c5f8763bf189297348f94",
+    "source_payloads": 8,
+    "templates": 4,
+    "test_worker_calls": 0
+  },
+  "rustc_calls": 0,
+  "schema": "repo-audit.native-qualification-source-preparation-readback.v1",
+  "source_after": [
+    {
+      "bytes": 1383,
+      "name": "metadata/COMPILE_BINDING.template.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/metadata/COMPILE_BINDING.template.json",
+      "sha256": "608f96277e7427f7453ae9cf663cb70f862d0977d1f7f2b5aad6aa9833cf5dc6"
+    },
+    {
+      "bytes": 830,
+      "name": "metadata/NORMAL_QUALIFICATION.template.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/metadata/NORMAL_QUALIFICATION.template.json",
+      "sha256": "0eebcfa28db5537e0742b618ebf25562d0d43b49762ed8fcfe1531c304efd38f"
+    },
+    {
+      "bytes": 1578,
+      "name": "metadata/PUBLICATION.template.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/metadata/PUBLICATION.template.json",
+      "sha256": "270d080fecbf72ef7771222c13e9f04ebefdc6cd281ca8053ed2890ec9666770"
+    },
+    {
+      "bytes": 437,
+      "name": "metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/metadata/QUALIFICATION_AUTHORIZATION.template.json",
+      "sha256": "3e5e50f3dcd6e5a2e74edc7e7e24ce749993cc3ac9d9bd4ea7535c7d85135880"
+    },
+    {
+      "bytes": 2815,
+      "name": "source/NATIVE_BINDING.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/NATIVE_BINDING.json",
+      "sha256": "da235f1576bdfc5ebd4e753faa25fb676f0647d5989274d148bd0bdbafa87a2e"
+    },
+    {
+      "bytes": 3932,
+      "name": "source/PLAN.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/PLAN.json",
+      "sha256": "02e92170bc87638c5589735b77332e7f39723285c8b3bc271be2bcf6bb828554"
+    },
+    {
+      "bytes": 5431,
+      "name": "source/README_ZH.md",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/README_ZH.md",
+      "sha256": "ff44071c6b3983a27a98f37bc21ba8b4d90b4ab5a4f1e14b132fb4f5d2a9dc0c"
+    },
+    {
+      "bytes": 1255,
+      "name": "source/SOURCE_MANIFEST.json",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/SOURCE_MANIFEST.json",
+      "sha256": "8d9eb48577d7502a771f3c87a29c9af09e2bcf914990697e7f624fa806bbb3fe"
+    },
+    {
+      "bytes": 6036,
+      "name": "source/qbuild.py",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/qbuild.py",
+      "sha256": "a01dcaa651ee7d1036517de39a28b7b10c93cafd82ec3dc2506627afd0452363"
+    },
+    {
+      "bytes": 5650,
+      "name": "source/qio.py",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/qio.py",
+      "sha256": "f189772754870765249321f5a112d117a07d49de231e881875a5e19666868f2b"
+    },
+    {
+      "bytes": 6224,
+      "name": "source/qtests.py",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/qtests.py",
+      "sha256": "382c24e7f6e952868ac05922043a214d70f8203559af90c4dbdbd693b3e8d381"
+    },
+    {
+      "bytes": 12886,
+      "name": "source/qwire.py",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/qwire.py",
+      "sha256": "227c76ff1eae93ea4a172ee00d9b52deef5d82aa602e5d8a69f4655ba847d45d"
+    },
+    {
+      "bytes": 10980,
+      "name": "source/run_qualification.py",
+      "path": "/home/qian-qi/work/ndu-multinoise-native-qualification-29c21622-20261226-v1/source/run_qualification.py",
+      "sha256": "bff625b149340287c23bf4b8b5f1023438a78d18a72096fb71b73344721f4adb"
+    }
+  ],
+  "source_manifest_sha256": "8d9eb48577d7502a771f3c87a29c9af09e2bcf914990697e7f624fa806bbb3fe",
+  "stderr_bytes": 0,
+  "stdout_bytes": 628
+}

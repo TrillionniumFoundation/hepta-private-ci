@@ -1,0 +1,154 @@
+{
+  "additional_seed_rejected_vjp_attempts": 3,
+  "coordinate_FD": {
+    "ATOL": "2^-27",
+    "RTOL": "2^-20",
+    "comparisons": 32,
+    "fresh_perturbed_forwards": 64,
+    "h_varied": false,
+    "resolvability": "abs(analytic)>100*(ATOL+RTOL*max(abs(analytic),abs(fd)))",
+    "risk_kinds": 2,
+    "slots_each": 8,
+    "steps": [
+      "2^-18",
+      "2^-19"
+    ],
+    "steps_each": 2
+  },
+  "event_retention": "Every forward/VJP and protocol request/complete return is emitted before assertions. Future normal job must retain complete stdout/stderr; println/flush is not durable storage.",
+  "future_test_command": [
+    "actual compiled multinoise_tests",
+    "--test-threads=1",
+    "--nocapture"
+  ],
+  "group_count": 16,
+  "groups": [
+    {
+      "case": "Q01",
+      "purpose": "2 standard SHA-256 known answers, identity implementation only",
+      "rust_test": "q01_standard_digest_identity",
+      "successful_forward_calls_if_all_pass": 0,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q02",
+      "purpose": "canonical roundtrip; duplicate/order/whitespace/integer/depth/array rejections",
+      "rust_test": "q02_canonical_json_and_bounds",
+      "successful_forward_calls_if_all_pass": 0,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q03",
+      "purpose": "known root 1 and all children/coefficient partials",
+      "rust_test": "q03_linear_closed_form_all_partials",
+      "successful_forward_calls_if_all_pass": 1,
+      "successful_vjp_calls_if_all_pass": 1
+    },
+    {
+      "case": "Q04",
+      "purpose": "component/radial z=0, signed-zero words; nonzero 2^-600 radius",
+      "rust_test": "q04_radial_zero_and_signed_zero",
+      "successful_forward_calls_if_all_pass": 3,
+      "successful_vjp_calls_if_all_pass": 3
+    },
+    {
+      "case": "Q05",
+      "purpose": "m=1 equivalent risks and seed 1.25 VJP",
+      "rust_test": "q05_one_noise_component_radial_agree",
+      "successful_forward_calls_if_all_pass": 2,
+      "successful_vjp_calls_if_all_pass": 2
+    },
+    {
+      "case": "Q06",
+      "purpose": "m=2 risks differ, radial 3/5\u20134/5 norm",
+      "rust_test": "q06_distinct_multinoise_risks",
+      "successful_forward_calls_if_all_pass": 2,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q07",
+      "purpose": "all 8 independent slots, two centered steps; implicit JVP-dot-VJP",
+      "rust_test": "q07_component_full_coordinate_vjp",
+      "successful_forward_calls_if_all_pass": 33,
+      "successful_vjp_calls_if_all_pass": 1
+    },
+    {
+      "case": "Q08",
+      "purpose": "all 8 independent slots, two centered steps; implicit JVP-dot-VJP",
+      "rust_test": "q08_radial_full_coordinate_vjp",
+      "successful_forward_calls_if_all_pass": 33,
+      "successful_vjp_calls_if_all_pass": 1
+    },
+    {
+      "case": "Q09",
+      "purpose": "8 exact CFL vectors incl equality/adjacent words/subnormal; one boundary primal",
+      "rust_test": "q09_exact_binary_cfl_boundary",
+      "successful_forward_calls_if_all_pass": 1,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q10",
+      "purpose": "6 input domain rejections and 4 wire-word rejections",
+      "rust_test": "q10_domains_reject_before_numerics",
+      "successful_forward_calls_if_all_pass": 0,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q11",
+      "purpose": "6 valid seeds and 3 rejected seeds",
+      "rust_test": "q11_seed_sign_zero_and_rejection",
+      "successful_forward_calls_if_all_pass": 1,
+      "successful_vjp_calls_if_all_pass": 6
+    },
+    {
+      "case": "Q12",
+      "purpose": "unique max and one-ULP near-tie distinction",
+      "rust_test": "q12_unique_action_max",
+      "successful_forward_calls_if_all_pass": 2,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q13",
+      "purpose": "equal primal values with unequal branch derivatives; signed-zero tie",
+      "rust_test": "q13_tie_branch_not_universal_direction",
+      "successful_forward_calls_if_all_pass": 2,
+      "successful_vjp_calls_if_all_pass": 0
+    },
+    {
+      "case": "Q14",
+      "purpose": "HELLO/STEP/VJP/QUIT complete original streams",
+      "rust_test": "q14_complete_in_memory_protocol",
+      "successful_forward_calls_if_all_pass": 1,
+      "successful_vjp_calls_if_all_pass": 1
+    },
+    {
+      "case": "Q15",
+      "purpose": "2 STEP/MAX_SELECT/MAX_VJP complete action gradient arrays",
+      "rust_test": "q15_protocol_max_complete_gradients",
+      "successful_forward_calls_if_all_pass": 2,
+      "successful_vjp_calls_if_all_pass": 1
+    },
+    {
+      "case": "Q16",
+      "purpose": "5 terminal handle/key/source failures, failed-session reuse and 3 EOF cases",
+      "rust_test": "q16_lifecycle_binding_and_eof_rejections",
+      "successful_forward_calls_if_all_pass": 5,
+      "successful_vjp_calls_if_all_pass": 1
+    }
+  ],
+  "other_checks": {
+    "CFL_boundary": "exact binary input equality; does not claim a floating transcendental attains an exactly zero child derivative",
+    "JVP_dot": "128eps*(1+abs(jvp))",
+    "linear_and_m1_tolerances": "8 or 64 machine eps as explicit source"
+  },
+  "schema": "ndu.multinoise.synthetic-matrix.v1",
+  "scope_limits": [
+    "No old scalar/native qualification rerun",
+    "No physical model, target, encoder, HIA or hard codec",
+    "Synthetic coordinate directions do not prove all input/domain IEEE errors",
+    "Future test execution requires a separate root-approved bounded normal contract; this package authorizes compilation only"
+  ],
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "successful_forward_calls_if_all_pass": 88,
+  "successful_vjp_calls_if_all_pass": 17
+}

@@ -1,0 +1,8 @@
+{
+  "affected_originals": [],
+  "candidate_source_modified": false,
+  "issue": "Installer metadata JSON files append literal bytes 5c 6e instead of LF. Original bytes are retained. Parsed projections remove only this exact known suffix after requiring canonical JSON prefix equality. Installed source/template bytes and normal stdout are unaffected. No installation rerun or source patch.",
+  "normal_still_exit0": true,
+  "originals_unchanged": true,
+  "schema": "repo-audit.static-installer-metadata-framing-note.v1"
+}

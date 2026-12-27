@@ -1,0 +1,367 @@
+{
+  "candidate_imports": 0,
+  "count": 5,
+  "files": [
+    {
+      "bytes": 5277,
+      "git_blob_sha1": "4383b9c618fd9ef9f4b1d4e49fa30980e7d8dd31",
+      "inspected_fields": {
+        "environment": {
+          "numpy": "2.3.5",
+          "python": "3.12.16",
+          "scipy": "1.17.0"
+        },
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "schema": "hepta.hcsn.sequential-preserved-edit.qualification.v1",
+        "scope": {
+          "evaluator_contract": "caller owns fixed replay panel and version stamps",
+          "learned_internal_targets": false,
+          "production_store": false,
+          "real_dataset_examples": 0,
+          "task": "deterministic moving-implicit synthetic fixtures",
+          "timing": "test execution only; not a training-time comparison"
+        },
+        "skipped": 0,
+        "tests": 9
+      },
+      "path": "tools/hcsn/sequential_preserved_edit_20261227/QUALIFICATION.json",
+      "read_scope": "JSON metadata/result summary only; no independent trajectory/archive audit",
+      "sha256": "b40e30eabdb428d53543bbf74ad7506036caa041facbda0a8cfd8ad9f2cf04ae",
+      "source_pins_in_full_read_scope": [
+        {
+          "current_sha256": "951c7dda539cec8b45d3341ae1a2d46b4e135061fed9647af061dbb6dcfb8a05",
+          "equal": true,
+          "member": "tools/hcsn/sequential_preserved_edit_20261227/test_preserved.py",
+          "saved_sha256": "951c7dda539cec8b45d3341ae1a2d46b4e135061fed9647af061dbb6dcfb8a05"
+        },
+        {
+          "current_sha256": "8cf597dc1dfacfacfd1adc6ed5ce5abc593828ab8fc15dee34833fc0d4cdfd74",
+          "equal": true,
+          "member": "tools/hcsn/sequential_preserved_edit_20261227/qualify.py",
+          "saved_sha256": "8cf597dc1dfacfacfd1adc6ed5ce5abc593828ab8fc15dee34833fc0d4cdfd74"
+        }
+      ]
+    },
+    {
+      "bytes": 104943,
+      "git_blob_sha1": "cb646089f86a7ea61797fece0dc9728f4ec6731e",
+      "inspected_fields": {
+        "actual": {
+          "cell_steps_per_trajectory": 128,
+          "initial_to_final_jacobian_norm_bound": 0.19944669252500202,
+          "long_horizon_fd_error": 3.0100036005342723e-10,
+          "maximum_actual_jacobian_norm_bound": 0.9966964731445687,
+          "maximum_pair_step_ratio": 0.9964321796191494,
+          "network_maximum_pair_step_ratio": 0.99299541725947,
+          "network_steps": 64,
+          "predicted_initial_to_final_bound": 0.774042818860511,
+          "reverse_chain_error": 9.71445146547012e-17
+        },
+        "environment": {
+          "numpy": "2.3.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "python": "3.12.16"
+        },
+        "passed": true,
+        "schema": "hepta.hcsn.moving-contraction.v1",
+        "scope": "conditional global incremental stability of a stable encoder subclass; no autonomous limit-cycle or task-quality claim",
+        "wall_seconds": 1.4515849189992878
+      },
+      "path": "tools/hcsn/moving_contraction_20261227/results/final_verified/QUALIFICATION.json",
+      "read_scope": "JSON metadata/result summary only; no independent trajectory/archive audit",
+      "sha256": "1e28e08dddb9a098a40c845dba3e9425fb3c395d961bef87a67bc671fb9104ea",
+      "source_pins_in_full_read_scope": [
+        {
+          "current_sha256": "e9082a4c488e2d4a5d2760b75bba084cd452932c58a3a38a318f4d4f685e1cf1",
+          "equal": true,
+          "member": "tools/hcsn/moving_contraction_20261227/qualify.py",
+          "saved_sha256": "e9082a4c488e2d4a5d2760b75bba084cd452932c58a3a38a318f4d4f685e1cf1"
+        },
+        {
+          "current_sha256": "0b7fb79af37a54b6b010643a42284be907423438872a217e5c6a157509498a9c",
+          "equal": true,
+          "member": "tools/hcsn/moving_contraction_20261227/THEORY.md",
+          "saved_sha256": "0b7fb79af37a54b6b010643a42284be907423438872a217e5c6a157509498a9c"
+        }
+      ]
+    },
+    {
+      "bytes": 3307,
+      "git_blob_sha1": "8cc8e5ef9968f988540ffa4b832a0f92d02b155c",
+      "inspected_fields": {
+        "admission": {
+          "accepted": true,
+          "metrics": {
+            "anchor_forward_steps": 2,
+            "anchor_pair_error": 4.436617739855819e-12,
+            "loss_after": 0.03591025465248206,
+            "loss_before": 0.04992640313388681,
+            "replay_steps": 28,
+            "retained_action_leakage": 0.0,
+            "retained_replay_drift": 0.0
+          },
+          "reason": "accepted"
+        },
+        "checks": {
+          "constant_head_rejected": true,
+          "full_rank_history_rejected_without_mutation": true,
+          "incompatible_external_target_rejected": true,
+          "independent_physical_realization": true,
+          "loss_identity": true,
+          "no_bp_calls": true,
+          "nonfinite_goal_rejected": true,
+          "positive_projection_decrease": true,
+          "projected_residual_explicit": true,
+          "real_task_decrease_and_atomic_accept": true,
+          "retained_full_trajectory_unchanged": true,
+          "trust_radius": true
+        },
+        "elapsed_seconds": 0.06234673099970678,
+        "environment": {
+          "numpy": "2.3.5",
+          "python": "3.12.16",
+          "scipy": "1.17.0"
+        },
+        "passed": true,
+        "schema": "hepta.hcsn.supervised-target-edit.qualification.v1",
+        "scope": {
+          "body_steps": 1,
+          "cell_count": 1,
+          "excludes": [
+            "deep temporal credit assignment",
+            "classification accuracy guarantee",
+            "multimodal pretraining",
+            "training time superiority"
+          ],
+          "fixed_head": true,
+          "real_dataset_examples": 0,
+          "result": "local supervised target discovery and accepted control edit",
+          "task": "two fixed synthetic regression targets"
+        },
+        "target": {
+          "ideal_loss_after": 0.03591025465137492,
+          "loss_before": 0.04992640313388681,
+          "max_pair_step": 0.01250000000000001,
+          "physical_pair_error": 2.7755575615628914e-17,
+          "rank": 2,
+          "reachability_attempts": 3,
+          "scale": 0.1519057810210291
+        },
+        "work": {
+          "anchor_steps": 2,
+          "cell_vjps": 0,
+          "coverage": "partial work ledger: actual cell steps and VJPs",
+          "gate_replay_steps": 28,
+          "setup_and_independent_realization_steps": 4,
+          "unmetered": [
+            "inverse geometry",
+            "SVD and least squares",
+            "failed target trials",
+            "source validation and I/O"
+          ]
+        }
+      },
+      "path": "tools/hcsn/supervised_target_edit_20261227/QUALIFICATION_current.json",
+      "read_scope": "JSON metadata/result summary only; no independent trajectory/archive audit",
+      "sha256": "d6e1997657308d089972e3ff22d80cde81e4fe8f4ec1127be070f10b4355c4a6",
+      "source_pins_in_full_read_scope": [
+        {
+          "current_sha256": "72ad2262afbcf0a0940c9e6a729f2827b66bad8d35ae946e9b82e6e7269c60a5",
+          "equal": true,
+          "member": "tools/hcsn/supervised_target_edit_20261227/qualify.py",
+          "saved_sha256": "72ad2262afbcf0a0940c9e6a729f2827b66bad8d35ae946e9b82e6e7269c60a5"
+        }
+      ]
+    },
+    {
+      "bytes": 20623,
+      "git_blob_sha1": "63fbb4d8aca026f16d6dbffac45febcff46ab1fe",
+      "inspected_fields": {
+        "checks": {
+          "actual_gate_rejects_stale_features_atomically": true,
+          "changed_feature_callable_rejected": true,
+          "full_trajectory_accepted": true,
+          "full_trajectory_causal_before": true,
+          "full_trajectory_free_realization": true,
+          "full_trajectory_loss_identity": true,
+          "full_trajectory_retained_zero": true,
+          "incompatible_rejection_is_atomic": true,
+          "joint_backtracking_accepted": true,
+          "joint_backtracking_causal_before": true,
+          "joint_backtracking_free_realization": true,
+          "joint_backtracking_loss_identity": true,
+          "joint_backtracking_retained_zero": true,
+          "joint_reachability_reduces_common_scale": true,
+          "no_cell_vjp_calls": true,
+          "physically_reachable_but_distinct_controls": true,
+          "planned_state_features_recomputed": true,
+          "shared_constant_features_rejected": true,
+          "shared_features_identical": true,
+          "stale_feature_free_loss_is_worse": true,
+          "stale_feature_teacher_forcing_looks_good": true,
+          "state_dependent_actual_accept": true,
+          "state_dependent_free_realization": true,
+          "terminal_only_accepted": true,
+          "terminal_only_actual_prefix_preserved": true,
+          "terminal_only_causal_before": true,
+          "terminal_only_free_realization": true,
+          "terminal_only_loss_identity": true,
+          "terminal_only_retained_zero": true,
+          "unmasked_pairs_unchanged_in_plan": true
+        },
+        "elapsed_seconds": 0.7216245349991368,
+        "environment": {
+          "numpy": "2.3.5",
+          "python": "3.12.16",
+          "scipy": "1.17.0"
+        },
+        "passed": true,
+        "schema": "hepta.hcsn.temporal-target-edit.qualification.v1",
+        "scope": {
+          "affine_control_parameters": 14,
+          "cell_count": 1,
+          "excludes": [
+            "unbounded horizon",
+            "deep network credit assignment",
+            "representation learning",
+            "multimodal pretraining",
+            "generalization guarantee",
+            "training time superiority"
+          ],
+          "feasible_features": "one-hot time inputs, optionally scaled by a smooth actual-state function",
+          "feasible_input_dimensions": 6,
+          "fixed_head": true,
+          "maximum_horizon": 6,
+          "preserved_bias_parameters": 2,
+          "real_dataset_examples": 0,
+          "result": "conditional finite-horizon causal target realization and actual free-rollout admission",
+          "target_origin": "fixed numeric outputs; no hidden teacher weights"
+        },
+        "work": {
+          "cell_step_calls": 272,
+          "cell_vjp_calls": 0,
+          "completed_cell_steps": 272,
+          "coverage": "partial ledger: actual cell calls and implicit root equation evaluations",
+          "implicit_root_equation_evaluations": 3211,
+          "unmetered": [
+            "inverse geometry",
+            "SVD and least squares",
+            "feature-map arithmetic",
+            "failed target trials",
+            "source validation and I/O"
+          ]
+        }
+      },
+      "path": "tools/hcsn/temporal_target_edit_20261227/QUALIFICATION_recovered.json",
+      "read_scope": "JSON metadata/result summary only; no independent trajectory/archive audit",
+      "sha256": "184f0e6fb0a7087e9244773c0a8d74f0aa6ebc5ab55cf2032ca5809523958ec0",
+      "source_pins_in_full_read_scope": [
+        {
+          "current_sha256": "c5fbc88a6acc9afd5d420ed26b516faba83f36c2132a1126e6ba97e3e9e1fc2c",
+          "equal": true,
+          "member": "tools/hcsn/temporal_target_edit_20261227/qualify.py",
+          "saved_sha256": "c5fbc88a6acc9afd5d420ed26b516faba83f36c2132a1126e6ba97e3e9e1fc2c"
+        },
+        {
+          "current_sha256": "5f8b44c49d849e4b72f3af337eaa024e246c7abb4bba417d35a8bae7a9039c11",
+          "equal": true,
+          "member": "tools/hcsn/temporal_target_edit_20261227/THEORY.md",
+          "saved_sha256": "5f8b44c49d849e4b72f3af337eaa024e246c7abb4bba417d35a8bae7a9039c11"
+        }
+      ]
+    },
+    {
+      "bytes": 15659,
+      "git_blob_sha1": "864ea97c2093df1837d36868c9e115209bdc76e2",
+      "inspected_fields": {
+        "actual": {
+          "amplification_peak_step": 52,
+          "macrosteps": 64,
+          "maximum_actual_jacobian_upper": 0.9971706670291739,
+          "maximum_weighted_step_ratio": 0.9963109701579718,
+          "original_first_step_growth": 1.9631991829430726,
+          "original_maximum_amplification": 18654.76909366126,
+          "product_norm_upper": 0.45142698806815396,
+          "reverse_chain_scaled_error": 2.1205201157623007e-15,
+          "terminal_dual_norm_ratio": 0.1355657093863184
+        },
+        "checks": {
+          "actual_jacobian_bounds": true,
+          "actual_original_norm_transient": true,
+          "actual_product_bound": true,
+          "all_weighted_steps_contract": true,
+          "exact_weight_inequalities": true,
+          "original_conversion_bound": true,
+          "reject_changed_clock": true,
+          "reject_continuous_but_coarse_rk4": true,
+          "reject_different_topology_class": true,
+          "reject_old_unscaled_budget": true,
+          "reject_stale_parameters": true,
+          "reject_unchanged_layer_weights": true,
+          "reject_unqualified_oscillatory_cell": true,
+          "reject_unrepresentable_layer_norm": true,
+          "reject_zero_layer_weight": true,
+          "reverse_chain_agrees": true,
+          "scaled_passes_unscaled_fails": true,
+          "single_layer_factor_is_cell_factor": true,
+          "terminal_dual_norm_bound": true,
+          "unrepresentable_norm_has_explicit_reason": true,
+          "vjp_finite_difference_initial": true,
+          "vjp_finite_difference_inputs": true,
+          "vjp_finite_difference_parameters": true,
+          "zero_coupling_has_unit_weights": true
+        },
+        "elapsed_seconds": 1.6303969999971741,
+        "environment": {
+          "numpy": "2.3.5",
+          "python": "3.12.16"
+        },
+        "passed": true,
+        "schema": "hepta.hcsn.scaled-cascade.qualification.v1",
+        "scope": {
+          "cells_per_layer": 1,
+          "comparison": "same-input initial-state sensitivity in the finite frozen feedforward clock",
+          "excludes": [
+            "feedback stability",
+            "uniform condition number",
+            "absence of vanishing gradients",
+            "training-time advantage",
+            "task-quality advantage",
+            "full floating execution proof"
+          ],
+          "layers": 4,
+          "real_dataset_examples": 0,
+          "trained_parameters": 0
+        }
+      },
+      "path": "tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json",
+      "read_scope": "JSON metadata/result summary only; no independent trajectory/archive audit",
+      "sha256": "e0320693385d02d956e9341118a8d6dcd07061a8c43dd8bad95549e024d5ad51",
+      "source_pins_in_full_read_scope": [
+        {
+          "current_sha256": "930713e6ac2b58aad4364e309fa0cd6ab2d42cf7860857a8fcb121d204b5d2e2",
+          "equal": true,
+          "member": "tools/hcsn/scaled_cascade_20261227/qualify.py",
+          "saved_sha256": "930713e6ac2b58aad4364e309fa0cd6ab2d42cf7860857a8fcb121d204b5d2e2"
+        },
+        {
+          "current_sha256": "5af7af232e5c149995297e78bb9a9e9ac755bc0efa5448cf0af24ed1da965b64",
+          "equal": true,
+          "member": "tools/hcsn/scaled_cascade_20261227/THEORY.md",
+          "saved_sha256": "5af7af232e5c149995297e78bb9a9e9ac755bc0efa5448cf0af24ed1da965b64"
+        },
+        {
+          "current_sha256": "77d19cb4ca3de2dc276d4281d598bed45b011055c277dc4d7aee9658a614baf9",
+          "equal": true,
+          "member": "tools/hcsn/scaled_cascade_20261227/README.md",
+          "saved_sha256": "77d19cb4ca3de2dc276d4281d598bed45b011055c277dc4d7aee9658a614baf9"
+        }
+      ]
+    }
+  ],
+  "qualification_replays": 0,
+  "schema": "ndu.hcsn-main-supplement.receipt-metadata.v1",
+  "scope": "Original metadata inspected; historical success remains attributed to its original receipt"
+}
