@@ -1759,6 +1759,10 @@ fn ready_paired_supervisor(
 fn stop_supersedes_inflight_paired_restart_after_matrix_exits() -> Result<(), SupervisorError> {
     let (fleet, control, mut supervisor, now) =
         ready_paired_supervisor("paired-stop-supersedes-restart")?;
+    // This fake-process scenario keeps the injected Instant fixed. Couple the
+    // durable wall clock to it so filesystem latency does not advance one clock.
+    let _clock = crate::control_intent::test_clock::ScopedClock::freeze(now)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let peer_before = supervisor.snapshot(&fleet.second).expect("peer snapshot");
 
     supervisor.restart(&fleet.first, now)?;
@@ -1781,6 +1785,61 @@ fn stop_supersedes_inflight_paired_restart_after_matrix_exits() -> Result<(), Su
     assert!(!stopped.active);
     assert!(!stopped.matrix.active);
     assert!(!stopped.restart_pending);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 1);
+    let peer_after = supervisor.snapshot(&fleet.second).expect("peer snapshot");
+    assert_eq!(peer_after.process_system_id, peer_before.process_system_id);
+    assert_eq!(peer_after.spawn_generation, peer_before.spawn_generation);
+    assert_eq!(
+        peer_after.matrix.process_system_id,
+        peer_before.matrix.process_system_id
+    );
+    assert_eq!(
+        peer_after.matrix.attached_agent_generation,
+        peer_before.matrix.attached_agent_generation
+    );
+    Ok(())
+}
+
+#[test]
+fn expired_stop_supersedes_paired_restart_and_kills_both_processes() -> Result<(), SupervisorError>
+{
+    let (fleet, control, mut supervisor, now) =
+        ready_paired_supervisor("paired-expired-stop-supersedes-restart")?;
+    let mut clock = crate::control_intent::test_clock::ScopedClock::freeze(now)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let peer_before = supervisor.snapshot(&fleet.second).expect("peer snapshot");
+
+    supervisor.restart(&fleet.first, now)?;
+    assert!(supervisor.snapshot(&fleet.first).unwrap().restart_pending);
+    assert_eq!(control.matrix_counts(&fleet.first), (0, 1, 0));
+    assert_eq!(control.counts(&fleet.first), (0, 0, 0));
+
+    // Publish through the real owner before advancing either clock. The next
+    // operator Stop retries this exact request and cannot extend its deadline.
+    let record = supervisor.record(&fleet.first)?;
+    let runtime = supervisor
+        .slots
+        .get(&fleet.first)
+        .and_then(|slot| slot.runtime.as_ref())
+        .expect("active main process");
+    crate::control_intent::prepare_stop(
+        record.layout.run_root(),
+        &fleet.first,
+        runtime.spawn_generation,
+        &runtime.identity,
+        record.lifecycle.generation,
+        supervisor.config.stop_grace,
+    )
+    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let expired = clock
+        .advance(supervisor.config.stop_grace)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+
+    supervisor.stop(&fleet.first, expired)?;
+    assert!(!supervisor.snapshot(&fleet.first).unwrap().restart_pending);
+    assert_eq!(control.matrix_counts(&fleet.first), (0, 1, 1));
+    assert_eq!(control.counts(&fleet.first), (0, 0, 1));
     assert_eq!(control.spawn_count(&fleet.first), 1);
     assert_eq!(control.matrix_spawn_count(&fleet.first), 1);
     let peer_after = supervisor.snapshot(&fleet.second).expect("peer snapshot");

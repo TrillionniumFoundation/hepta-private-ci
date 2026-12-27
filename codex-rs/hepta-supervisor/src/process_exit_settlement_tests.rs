@@ -8,6 +8,10 @@ fn observed_exit_resumes_after_lease_unlink_directory_sync_failure() -> Result<(
     let fleet = TestFleet::new()?;
     let control = FakeControl::default();
     let now = Instant::now();
+    // Durable I/O faults are exercised at one fixed logical instant.
+    // Keep the durable wall clock aligned with the Instant supplied below.
+    let _clock = crate::control_intent::test_clock::ScopedClock::freeze(now)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (mut supervisor, report) =
         Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
     assert_eq!(report, TickReport::default());
@@ -65,6 +69,10 @@ fn reopened_owner_preserves_observed_stop_exit_after_lease_unlink_failure()
     let fleet = TestFleet::new()?;
     let control = FakeControl::default();
     let now = Instant::now();
+    // Durable I/O faults are exercised at one fixed logical instant.
+    // Keep the durable wall clock aligned with the Instant supplied below.
+    let _clock = crate::control_intent::test_clock::ScopedClock::freeze(now)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (mut supervisor, report) =
         Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
     assert_eq!(report, TickReport::default());
@@ -117,6 +125,8 @@ struct ExitFixture {
     supervisor: Supervisor<FakeDriver>,
     now: Instant,
     before: codex_hepta_fleet::AgentRecord,
+    // Retain the test clock until all owner readbacks and reopen checks finish.
+    _clock: crate::control_intent::test_clock::ScopedClock,
 }
 
 impl ExitFixture {
@@ -124,6 +134,8 @@ impl ExitFixture {
         let fleet = TestFleet::new()?;
         let control = FakeControl::default();
         let now = Instant::now();
+        let clock = crate::control_intent::test_clock::ScopedClock::freeze(now)
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
         let (mut supervisor, report) =
             Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
         assert_eq!(report, TickReport::default());
@@ -140,6 +152,7 @@ impl ExitFixture {
             supervisor,
             now,
             before,
+            _clock: clock,
         })
     }
 

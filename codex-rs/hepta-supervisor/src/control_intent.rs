@@ -34,6 +34,10 @@ const MAX_CONTROL_INTENT_BYTES: usize = 8_192;
 mod bounded_io;
 
 #[cfg(test)]
+#[path = "control_intent_clock_tests.rs"]
+pub(crate) mod test_clock;
+
+#[cfg(test)]
 #[path = "control_completion_tests.rs"]
 mod completion_tests;
 #[cfg(test)]
@@ -422,6 +426,8 @@ fn restore_deadline(
     requested_unix_ms: u64,
     deadline_unix_ms: u64,
 ) -> Result<Instant, DurableControlIntentError> {
+    #[cfg(test)]
+    test_clock::check_monotonic(now)?;
     let current_unix_ms = unix_ms_now()?;
     if current_unix_ms < requested_unix_ms {
         return Err(DurableControlIntentError::Invalid(
@@ -474,6 +480,10 @@ fn write_control_intent(
 }
 
 fn unix_ms_now() -> Result<u64, DurableControlIntentError> {
+    #[cfg(test)]
+    if let Some(millis) = test_clock::unix_ms_now() {
+        return Ok(millis);
+    }
     let millis = SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
         .map_err(|_| DurableControlIntentError::Invalid("system clock before epoch".to_string()))?
