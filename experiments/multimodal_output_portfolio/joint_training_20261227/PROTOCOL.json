@@ -1,0 +1,176 @@
+{
+  "base_registered_protocol_commit": "277bc4187d18008498b11e3df8ff4458b1024699",
+  "checkpoint_sha256": {
+    "1103": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+    "2207": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+    "3301": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+  },
+  "client_date": "2026-12-27",
+  "controller_parameters": 4040,
+  "evaluation": {
+    "actual_rollout": "One target-blind stochastic rollout per row/model/seed, separate from exact-law results.",
+    "actual_rollout_seed_sequence": [
+      2026122705,
+      "dataset_code",
+      "checkpoint_seed",
+      "row_id"
+    ],
+    "all_rows": 10000,
+    "common_seed_interpretation": "Equal seeds do not imply identical tokens or paths under different laws/draw counts.",
+    "contrasts_per_checkpoint": 3,
+    "data_protocol": {
+      "content_identity": "Verify registered MD5, then record full compressed/decompressed SHA256 and byte counts before parsing. Parse IDX magic/shape/length exactly and reject trailing or missing bytes.",
+      "duplicate_checks": "Count exact duplicate original 28x28 byte rows and resized 8x8 float32 rows within MNIST. Compare resized clean pixel hashes with all old OptDigits clean rows after the candidate freeze. Report intersections; never infer writer independence from a zero exact-duplicate count. Do not remove rows based on this audit.",
+      "fallback_base_url": "https://ossci-datasets.s3.amazonaws.com/mnist/",
+      "files": {
+        "t10k-images-idx3-ubyte.gz": {
+          "expected_md5": "9fb629c4189551a2d022fa330f9573f3",
+          "idx_magic": 2051,
+          "shape": [
+            10000,
+            28,
+            28
+          ]
+        },
+        "t10k-labels-idx1-ubyte.gz": {
+          "expected_md5": "ec29112dd5afa0611ce80d1b7f02629c",
+          "idx_magic": 2049,
+          "shape": [
+            10000
+          ]
+        }
+      },
+      "license_observation": "CVDF's primary hosting README records permission from Yann LeCun to host images and annotations. The inspected primary pages do not provide an explicit dataset SPDX license; do not infer a dataset license from the repository code or a website footer. Attribute Yann LeCun, Corinna Cortes and Christopher J. C. Burges. Raw dataset redistribution is not part of this protocol.",
+      "metadata_sources": [
+        "https://github.com/cvdfoundation/mnist/blob/master/README.md",
+        "https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py"
+      ],
+      "name": "MNIST official t10k",
+      "preprocessing": {
+        "corruption_rng": "numpy.random.default_rng (PCG64)",
+        "corruption_seed_sequence": "[2026122701, official_test_row_id]",
+        "cropping_or_centering": "None beyond the source MNIST preparation.",
+        "mask_probability": 0.3,
+        "noise_sigma_choices": [
+          0.05,
+          0.2,
+          0.4
+        ],
+        "normalization": "Convert uint8 to binary64 and divide by 255.",
+        "operation_order": "Draw uniform integer sigma index; draw 64 Gaussian samples and add to float32 clean target in binary64; clip to [0,1]; draw 64 uniform visibility values >=0.3; mask; store float32 64 observed pixels followed by 64 visibility bits.",
+        "resize": "Exact area average 28 to 8 on both axes. A[i,j] = length([3.5*i,3.5*(i+1)] intersection [j,j+1])/3.5; clean8 = A @ clean28 @ A.T, then cast to float32 and flatten row-major.",
+        "shared_across_policies_and_checkpoints": true
+      },
+      "primary_base_url": "https://storage.googleapis.com/cvdf-datasets/mnist/",
+      "row_selection": "All official test rows in source order 0..9999, with no label-based filtering or sample-size adaptation."
+    },
+    "finite_benchmark": "Exact conditional-law root CE on all input rows, reported descriptively.",
+    "future_reuse": "Historical for all method revisions after this first read.",
+    "joint_family_alpha": 0.05,
+    "joint_family_comparison_count": 21,
+    "new_dataset_read_gate": "All R2 and joint-training source/protocol and candidates pushed with complete comparison family before MNIST download/parse.",
+    "population_inference": "Hoeffding family bounds only conditional on an IID input assumption, not established for handwriting rows; no unconditional 95% or writer-level guarantee.",
+    "preprocessing": "Exactly R2 fixed area-average/noise/mask; no tuning, cropping, filtering or adaptation.",
+    "primary_contrasts": [
+      "joint_moment - joint_expected_net",
+      "joint_moment - initial_soft",
+      "joint_moment - original_RN_dynamic_F32"
+    ],
+    "registered_joint_training_contrast_count": 9,
+    "strategies": [
+      "joint_moment",
+      "joint_expected_net",
+      "initial_soft",
+      "original_RN_dynamic_F32"
+    ]
+  },
+  "frozen_checkpoint_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "generator_parameters": 14180,
+  "model": {
+    "complete_terminal_leaves": 320,
+    "cost_scope": "Actual selected linear MACs including controller; activation/sampling/reduction/optimizer/I/O work and wall time separately reported.",
+    "costs": {
+      "I": 11020,
+      "IT": 14220,
+      "STOP": 5992,
+      "T": 9292,
+      "TI": 14220
+    },
+    "maximum_budget": 18000,
+    "policy": "Token-conditioned width100 root2 / after_t1 / after_i1; after_t bank is new token j"
+  },
+  "numeric_profile": {
+    "exactness": "Complete finite-law expectation in binary64; no real-arithmetic or bitwise single-vs-batched equality claim",
+    "forward_and_derivative": "binary64 real-array reverse rules; rounding is not differentiated",
+    "inference_policy": "Stochastic softmax/sigmoid at temperature .05, without hardening",
+    "observed_input": "Original float32 arrays unchanged",
+    "weights": "float64 initialized exactly from float32 checkpoint values and float64 controller values"
+  },
+  "objective": {
+    "aggregation": "Log follows averaging over input rows and their complete terminal law. Mean conditional CE is reported separately.",
+    "eta": 2.0,
+    "fee_per_linear_mac": 5e-06,
+    "global_ce": "-log(root_moment)/eta",
+    "net_output": "quality - fee_per_linear_mac * actual_selected_path_linear_macs",
+    "quality": "1[token == label] * (1 - sum_j (1+3*clean_j)*(image_j-clean_j)^2 / sum_j (1+3*clean_j))",
+    "root_moment": "E_input E_actual_terminal_law exp(-eta * net_output)"
+  },
+  "original_policy_sha256": "a1ccf6576e3d567011dc6e548fb4a6363bbba66de840072103fa2c5b12416b8b",
+  "original_training": {
+    "allocation_change": "Both arms use identical row order/model family; R2 original/matched RN are separate controls.",
+    "path": "old_bundle/data/train.npz",
+    "role": "All 1078 original training rows fit/select both joint arms; no validation/test/new-data values.",
+    "rows": 1078,
+    "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+  },
+  "readiness": {
+    "HIA_float64_training_backend": false,
+    "backpropagation_replaced": false,
+    "explanation": "Exact finite-branch expectation differentiation uses ordinary reverse derivatives. HIA needs a qualified floating-point/sampling ABI.",
+    "foundation_model_scale": false,
+    "global_optimum_claimed": false,
+    "natural_four_modality_decoder": false
+  },
+  "schema": "hepta.ndu.joint-generator-training.protocol.v1",
+  "scope": "Finite joint digit-token and 8x8 image generator, jointly trained with a stochastic controller.",
+  "training": {
+    "arms": {
+      "joint_expected_net": {
+        "epoch_selection": "minimum complete-training negative net",
+        "loss": "negative mean_input sum_path P_theta(path|input) (quality_theta-fee*actual_cost)"
+      },
+      "joint_moment": {
+        "epoch_selection": "minimum complete-training mean moment",
+        "loss": "mean_input sum_path P_theta(path|input) exp(-eta*(quality_theta-fee*actual_cost))"
+      }
+    },
+    "batch_rows": 32,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "controller_learning_rate": 0.0002,
+    "epochs": 8,
+    "epsilon": 1e-08,
+    "full_law_selection_batch_rows": 32,
+    "generator_learning_rate": 0.001,
+    "global_gradient_norm_clip": 5.0,
+    "hyperparameter_search": false,
+    "moment_eta": 2.0,
+    "nonfinite_handling": "Stop with explicit failed receipt; no silent restart or excluded failure.",
+    "optimizer": "Adam",
+    "same_epoch_order_for_both_arms": true,
+    "shuffle_seed_sequence": [
+      2026122704,
+      "checkpoint_seed"
+    ],
+    "state_updates": "All used generator/controller weights jointly, including probability-law and visible-state derivatives.",
+    "temperature": 0.05,
+    "training_candidates": "Initial soft model plus 8 epoch endpoints; ties within 1e-12 keep earlier; no batch or evaluation-dependent selection.",
+    "weight_decay": 0.0
+  },
+  "unused_actor_handling": "Preserved in original checkpoint; excluded because original selected inference never calls it.",
+  "unused_actor_parameters": 1555
+}
