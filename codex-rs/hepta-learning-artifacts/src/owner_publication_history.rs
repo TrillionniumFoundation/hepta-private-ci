@@ -265,3 +265,6 @@ std::thread_local! {
     static INTERRUPT_STAGE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
+#[cfg(test)]
+#[path = "owner_publication_history_tests.rs"]
+mod tests;
