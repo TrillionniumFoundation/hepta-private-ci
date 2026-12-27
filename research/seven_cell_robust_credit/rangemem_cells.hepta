@@ -1,0 +1,72 @@
+hia-asm.v1 hepta.hia.program.v8 rangemem
+exports(merge_pair,target_range)
+fn merge_pair(a:u64,b:u64,c:u64,d:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,c:u64,d:u64)
+  ceiling:u64 = const() {"value":2047}
+  one:bool = compare.le(a,b)
+  two:bool = compare.le(b,ceiling)
+  three:bool = compare.le(c,d)
+  four:bool = compare.le(d,ceiling)
+  left:bool = bool.and(one,two)
+  right:bool = bool.and(three,four)
+  valid:bool = bool.and(left,right)
+  branch valid merge(a,b,c,d) bad()
+block merge(i:u64,j:u64,k:u64,l:u64)
+  radix:u64 = const() {"value":2048}
+  before:bool = compare.le(i,k)
+  after:bool = compare.gt(j,l)
+  lo:u64 = select(before,i,k)
+  hi:u64 = select(after,j,l)
+  first:u64 = int.mul.checked(radix,lo)
+  answer:u64 = int.add.checked(first,hi)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn target_range(a:u64,b:u64,c:u64,d:u64,e:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,c:u64,d:u64,e:u64)
+  bottom:u64 = const() {"value":857}
+  top:u64 = const() {"value":1191}
+  emax:u64 = const() {"value":115}
+  v0:bool = compare.le(bottom,a)
+  v1:bool = compare.le(a,c)
+  v2:bool = compare.le(c,d)
+  v3:bool = compare.le(d,b)
+  v4:bool = compare.le(b,top)
+  v5:bool = compare.le(e,emax)
+  v6:bool = bool.and(v0,v1)
+  v7:bool = bool.and(v2,v3)
+  v8:bool = bool.and(v4,v5)
+  v9:bool = bool.and(v6,v7)
+  ok:bool = bool.and(v8,v9)
+  branch ok estimate(a,b,c,d,e) bad()
+block estimate(i:u64,j:u64,k:u64,l:u64,n:u64)
+  drift:u64 = const() {"value":16}
+  minimum:u64 = const() {"value":972}
+  maximum:u64 = const() {"value":1076}
+  highcut:u64 = int.sub.checked(j,drift)
+  lowcut:u64 = int.add.checked(i,drift)
+  r:bool = compare.gt(l,highcut)
+  s:bool = compare.le(k,lowcut)
+  strongest:u64 = select(r,l,highcut)
+  weakest:u64 = select(s,k,lowcut)
+  rawlo:u64 = int.sub.checked(strongest,n)
+  rawhi:u64 = int.add.checked(weakest,n)
+  lower:bool = compare.gt(rawlo,minimum)
+  higher:bool = compare.le(rawhi,maximum)
+  lo:u64 = select(lower,rawlo,minimum)
+  hi:u64 = select(higher,rawhi,maximum)
+  possible:bool = compare.le(lo,hi)
+  branch possible widen(lo,hi,n) bad()
+block widen(x:u64,y:u64,m:u64)
+  radix:u64 = const() {"value":2048}
+  low:u64 = int.sub.checked(x,m)
+  high:u64 = int.add.checked(y,m)
+  shifted:u64 = int.mul.checked(radix,low)
+  answer:u64 = int.add.checked(shifted,high)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
