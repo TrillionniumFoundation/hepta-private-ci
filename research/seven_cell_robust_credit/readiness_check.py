@@ -53,6 +53,6 @@ if __name__=="__main__":
     p.add_argument("--cli",type=Path)
     args=p.parse_args()
     receipt=read("readiness.json")
-    verify(Path.cwd(),args.commit,receipt)
+    verify(Path(__file__).resolve().parents[2],args.commit,receipt)
     execution(receipt,"ready19",args.logs,args.cli)
     print("verified",receipt["formatted"],receipt["junit"]["cases"])
