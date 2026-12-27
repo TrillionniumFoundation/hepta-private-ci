@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp-vjp-format-identity.v1",
+  "scientific_execution": false,
+  "pre_format": {
+    "manual.py": {
+      "sha256": "c45700e5455a286d759524567992b968dcc8426bb8cf7c43444b60f678d3686d",
+      "ast_sha256": "0e4d678aeeb0589d54909be102242926bf858174be35271b1bee9bdfd2e69b96",
+      "bytes": 7343,
+      "lines": 167
+    },
+    "torch_bridge.py": {
+      "sha256": "8072ea28b5a6be808b8ba06fda1a5710b853f77694c92fa365eb7d5700580b15",
+      "ast_sha256": "00221ec6417b6596664310f9e4368098d9ed5c351d5b3ac501ffa88b9eb56005",
+      "bytes": 3298,
+      "lines": 75
+    },
+    "qualify_vjp.py": {
+      "sha256": "18add75b0c3cbc65e9e73d71998cd96a335cb828fcbc19acbc1793f42ea458fd",
+      "ast_sha256": "f9ac6253ee982d67e078c4ab62c2d9594ba0a4c726e1e719c2ec8a8b34e38861",
+      "bytes": 19853,
+      "lines": 445
+    }
+  },
+  "post_format": {
+    "manual.py": {
+      "sha256": "a4e2a4bf9cbdc24f82b3d3673c047ffc0ad6459a93092a3c8b105c76f9528150",
+      "bytes": 7545,
+      "lines": 183,
+      "ast_sha256": "0e4d678aeeb0589d54909be102242926bf858174be35271b1bee9bdfd2e69b96"
+    },
+    "torch_bridge.py": {
+      "sha256": "67201b463b493fbda67093e0327239c94fa748e78b9a9d4e58dda312a9c3dba5",
+      "bytes": 3564,
+      "lines": 93,
+      "ast_sha256": "00221ec6417b6596664310f9e4368098d9ed5c351d5b3ac501ffa88b9eb56005"
+    },
+    "qualify_vjp.py": {
+      "sha256": "5697704387aadc3e8498bbf8aede6c953685dc232d5e3435411d261cc75088c8",
+      "bytes": 21126,
+      "lines": 568,
+      "ast_sha256": "f9ac6253ee982d67e078c4ab62c2d9594ba0a4c726e1e719c2ec8a8b34e38861"
+    },
+    "vjp_protocol_v1.json": {
+      "sha256": "8cea5181a499ec84b901a85ae6baf23f8d1431988a6c85db3e439e003fad0e47",
+      "bytes": 5705,
+      "lines": 170
+    }
+  },
+  "formatting_ast_unchanged": true,
+  "pre_package_import_layout": {
+    "manual.py": {
+      "sha256": "a4e2a4bf9cbdc24f82b3d3673c047ffc0ad6459a93092a3c8b105c76f9528150",
+      "bytes": 7545,
+      "lines": 183,
+      "ast_sha256": "0e4d678aeeb0589d54909be102242926bf858174be35271b1bee9bdfd2e69b96"
+    },
+    "torch_bridge.py": {
+      "sha256": "67201b463b493fbda67093e0327239c94fa748e78b9a9d4e58dda312a9c3dba5",
+      "bytes": 3564,
+      "lines": 93,
+      "ast_sha256": "00221ec6417b6596664310f9e4368098d9ed5c351d5b3ac501ffa88b9eb56005"
+    },
+    "qualify_vjp.py": {
+      "sha256": "7d4d15628e3ac75b69eebd40d66f79e5557c7f1ffa77421a4756c21b2229b6ae",
+      "bytes": 21125,
+      "lines": 567,
+      "ast_sha256": "f9ac6253ee982d67e078c4ab62c2d9594ba0a4c726e1e719c2ec8a8b34e38861"
+    },
+    "vjp_protocol_v1.json": {
+      "sha256": "8cea5181a499ec84b901a85ae6baf23f8d1431988a6c85db3e439e003fad0e47",
+      "bytes": 5705,
+      "lines": 170
+    }
+  },
+  "package_layout_note": "New __init__.py made Ruff request one empty import separator; the requested whitespace-only change preserves the Python AST.",
+  "lint": "Scoped Ruff check --no-cache passed again after the final import-spacing adjustment and after the performance window ended.",
+  "repo_formatter": "just fmt exited 0 after the final whitespace-only edit; no applicable changed files."
+}

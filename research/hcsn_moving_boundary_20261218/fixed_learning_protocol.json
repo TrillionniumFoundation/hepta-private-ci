@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.hcsn.fixed-diffusion-learning-replay.protocol.v1",
+  "baseline_source_commit": "f3bbaf91883be02325e7e2bb22c63b5dc2193f45",
+  "baseline_results_commit": "2ef7c1c4f3665026ac72dd252260b18191c0015b",
+  "baseline_summary": "results/learning_v1/summary.json",
+  "baseline_result_sha256": "4e493aac2d743a4a5e5113307db8366193ecb27bfe61bbe98af7bc64311422ca",
+  "data_sha256": {
+    "1801": "4a4a9fbe353dc9adde6c54c3237bceffbfb8a63b7fe03d4731bd055b41aa321f",
+    "1802": "a702021f2186c8b33ea9f5c02b8ad69d88cdea86d23761f3752b70e273595c83",
+    "1803": "8a2142c8f38b9df11e88924dfba390d3f851cb628aeeadd51dcb35f648fcabfd"
+  },
+  "equivalence_tolerances": {
+    "parameters": 2e-08,
+    "test_predictions": 2e-09,
+    "loss": 2e-10
+  },
+  "training": "Same retained observations, 160 Adam updates, learning rate 0.01, validation selection and independent 384-node evaluation. No data generation.",
+  "timing_interpretation": "Construction is inside fit. Dense baseline wall times were measured in the earlier environment and are historical, not paired measurements. The separate interleaved microbenchmark supplies a direct implementation comparison.",
+  "interpretation": "Retrospective optimization and arithmetic equivalence on the same data. This is neither fresh generalization evidence nor a Transformer benchmark. Train loss is pre-update and validation loss is post-update within each history row.",
+  "recovery_note": "Protocol and runner reconstructed before execution after an executor filesystem reset; no prior cached-learning run had started."
+}

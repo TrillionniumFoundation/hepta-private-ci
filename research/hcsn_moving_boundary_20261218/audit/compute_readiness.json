@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.hcsn.resource-observation.v1",
+  "observed_utc": "2026-12-18T06:44:46.467771+00:00",
+  "runtime_host": "rog",
+  "runtime_job_id": "1a287e54c9f-774e-4842",
+  "command": [
+    "hepta-compute",
+    "evaluate",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--json"
+  ],
+  "elapsed_provider_seconds": 4.032,
+  "summary_not_raw_receipt": true,
+  "account_names_omitted": true,
+  "provider_results": [
+    {
+      "provider": "kaggle",
+      "profiles": 3,
+      "ready": 0,
+      "authenticated": 0,
+      "blocker": "HTTP_ERROR"
+    },
+    {
+      "provider": "colab",
+      "profiles": 3,
+      "ready": 0,
+      "authenticated": 0,
+      "blocker": "AUTH_KEYRING_LOCKED"
+    }
+  ],
+  "interpretation": "Configured CPU readiness probes only; no provider allocation or training occurred. This does not establish global outage or exhausted quota. Local CPU numerical and learning work proceeds.",
+  "pocket4_existing_probe": {
+    "job_id": "1a287d12da5-774e-4787",
+    "torch": "2.13.0+cpu",
+    "cuda_available": false,
+    "device_count": 0,
+    "hip_build": null
+  },
+  "main_recheck_sha": "1c9bba2f4add855f5f47bde99d340bad3b7ab731"
+}

@@ -1,0 +1,6572 @@
+{
+  "schema": "hcsn.exact-space-continuum-time.result.v1",
+  "protocol_sha256": "3ce482251a7c0f3b67909b1771dbe820a97d6e6f5b76f13a0851ac0d1618df25",
+  "source_manifest_sha256": "d60370d7bfcd036d08c4a93c80f3ed8c6d77fc55d9765d945f554631c2fd0d3a",
+  "source_before": [
+    {
+      "path": "volterra.py",
+      "sha256": "ae8c23424287ed0634231bd0e78a456094de20e41b52d4a3eb9c8778511b8aee",
+      "expected_sha256": "ae8c23424287ed0634231bd0e78a456094de20e41b52d4a3eb9c8778511b8aee"
+    },
+    {
+      "path": "reference.py",
+      "sha256": "da47575168ea1ab3aa43228143d32012ba30a6aadb7e7a404302c039980699fa",
+      "expected_sha256": "da47575168ea1ab3aa43228143d32012ba30a6aadb7e7a404302c039980699fa"
+    },
+    {
+      "path": "bounds.py",
+      "sha256": "fa843082966a1cc034b15f2f67283ffad3aa852016dd6496be5a7445d2f06409",
+      "expected_sha256": "fa843082966a1cc034b15f2f67283ffad3aa852016dd6496be5a7445d2f06409"
+    },
+    {
+      "path": "qualify.py",
+      "sha256": "58d575ba6ec964c68ef759cc20290935690f13074a0d99913f9423a8f459d1ca",
+      "expected_sha256": "58d575ba6ec964c68ef759cc20290935690f13074a0d99913f9423a8f459d1ca"
+    },
+    {
+      "path": "protocol_v1.json",
+      "sha256": "3ce482251a7c0f3b67909b1771dbe820a97d6e6f5b76f13a0851ac0d1618df25",
+      "expected_sha256": "3ce482251a7c0f3b67909b1771dbe820a97d6e6f5b76f13a0851ac0d1618df25"
+    },
+    {
+      "path": "../affine_renewal/reference.py",
+      "sha256": "2737822df696c1ca0deb329892a478933daa7c2c970ea343f60534b2ad9ec809",
+      "expected_sha256": "2737822df696c1ca0deb329892a478933daa7c2c970ea343f60534b2ad9ec809"
+    },
+    {
+      "path": "../causal_network/CONTINUUM_TIME_ERROR_ZH.md",
+      "sha256": "5e4219568ed4e314b87f842eada06eec907b95fa3ff0a30eec831c5ae7d27a61",
+      "expected_sha256": "5e4219568ed4e314b87f842eada06eec907b95fa3ff0a30eec831c5ae7d27a61"
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "records": [
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n8",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 8,
+      "step": 0.125,
+      "delay": 2,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 29.217959892109207,
+        "resolvent_bound": 754612.1798569246,
+        "defect_bound": 85.57488978965928,
+        "defect_gradient_bound": [
+          2178.798783839318,
+          7150.055059115867,
+          575.4129753042433,
+          5759.990806195087
+        ],
+        "flux_error_bound": 64575854.12519087,
+        "count_error_bound": 64575859.34850616,
+        "flux_gradient_error_bound": [
+          1644148099.7426038,
+          2818424364778794.5,
+          182146796995797.3,
+          1616097212069174.2
+        ],
+        "count_gradient_error_bound": [
+          1644148427.0165832,
+          2818424364778805.0,
+          182146796995810.72,
+          1616097212069428.2
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.02835326264216398,
+          "real_arithmetic_majorant": 64575854.12519087,
+          "floating_comparison_guard": 3.47878219106411e-13,
+          "maximum_scaled_error": 4.3906910758309967e-10,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.01366979479869214,
+          "real_arithmetic_majorant": 64575859.34850616,
+          "floating_comparison_guard": 3.005957391123153e-13,
+          "maximum_scaled_error": 2.1168583641943224e-10,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.7200627108860034,
+            1.8795468296437206,
+            0.13556238101901208,
+            1.0929646531693775
+          ],
+          "real_arithmetic_majorant": [
+            1644148099.7426038,
+            2818424364778794.5,
+            182146796995797.3,
+            1616097212069174.2
+          ],
+          "floating_comparison_guard": [
+            3.1266798285330815e-12,
+            6.643407899240897e-13,
+            6.366568180186534e-13,
+            2.1565639098802953e-12
+          ],
+          "maximum_scaled_error": 4.3795489651980335e-10,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.23130553636859918,
+            0.9737614612256854,
+            0.04969543473817417,
+            0.6863750632405272
+          ],
+          "real_arithmetic_majorant": [
+            1644148427.0165832,
+            2818424364778805.0,
+            182146796995810.72,
+            1616097212069428.2
+          ],
+          "floating_comparison_guard": [
+            8.514047806403482e-13,
+            3.985740735945536e-13,
+            5.556382612276675e-13,
+            6.461764704602664e-13
+          ],
+          "maximum_scaled_error": 1.4068409674442743e-10,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.02436764733379515,
+          "real_arithmetic_majorant": 85.57488978965928,
+          "floating_comparison_guard": 3.4787821910641105e-13,
+          "maximum_scaled_error": 0.0002847523075249066,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.7200627108860034,
+            1.512798385657221,
+            0.0976227286525615,
+            0.8913237319874
+          ],
+          "real_arithmetic_majorant": [
+            2178.798783839318,
+            7150.055059115867,
+            575.4129753042433,
+            5759.990806195087
+          ],
+          "floating_comparison_guard": [
+            3.1266798285330823e-12,
+            8.424856108450641e-13,
+            6.519749605958864e-13,
+            2.156563909880296e-12
+          ],
+          "maximum_scaled_error": 0.00033048609914182215,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 7.28583859910259e-17,
+          "maximum_scaled_error": 3.642919299551295e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 3.5908775952719907e-16,
+          "maximum_scaled_error": 0.00017954387976359953,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.5885477666884009,
+          "majorant": 29.217959892109207,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.5154756333351926,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n16",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 16,
+      "step": 0.0625,
+      "delay": 4,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 8.054489973027302,
+        "resolvent_bound": 4805.203602263854,
+        "defect_bound": 21.39372244741482,
+        "defect_gradient_bound": [
+          544.6996959598295,
+          1787.5137647789668,
+          143.85324382606083,
+          1439.9977015487718
+        ],
+        "flux_error_bound": 102801.19217015077,
+        "count_error_bound": 102802.4979989729,
+        "flux_gradient_error_bound": [
+          2617392.9411781984,
+          28579331961.669308,
+          1847136681.179956,
+          16389499138.405487
+        ],
+        "count_gradient_error_bound": [
+          2617474.759673068,
+          28579331964.352676,
+          1847136684.5298223,
+          16389499201.87704
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.009708994566561602,
+          "real_arithmetic_majorant": 102801.19217015077,
+          "floating_comparison_guard": 3.646649014259571e-13,
+          "maximum_scaled_error": 9.44443771672591e-08,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.005773686740098816,
+          "real_arithmetic_majorant": 102802.4979989729,
+          "floating_comparison_guard": 3.021677999666115e-13,
+          "maximum_scaled_error": 5.616290316366145e-08,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.25608192062387314,
+            0.08796299943603836,
+            0.044970761350397126,
+            0.13482707031547658
+          ],
+          "real_arithmetic_majorant": [
+            2617392.9411781984,
+            28579331961.669308,
+            1847136681.179956,
+            16389499138.405487
+          ],
+          "floating_comparison_guard": [
+            3.1266798285330815e-12,
+            8.508430190408252e-13,
+            6.589005495009442e-13,
+            2.1565639098802953e-12
+          ],
+          "maximum_scaled_error": 9.783854636232033e-08,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.15183968346794038,
+            0.02360485680488833,
+            0.023256357245903247,
+            0.10763461760316662
+          ],
+          "real_arithmetic_majorant": [
+            2617474.759673068,
+            28579331964.352676,
+            1847136684.5298223,
+            16389499201.87704
+          ],
+          "floating_comparison_guard": [
+            8.934926753092902e-13,
+            5.119614963415011e-13,
+            5.639319197644624e-13,
+            7.363727240616288e-13
+          ],
+          "maximum_scaled_error": 5.800998955455284e-08,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.008429725157318213,
+          "real_arithmetic_majorant": 21.39372244741482,
+          "floating_comparison_guard": 3.6466490142595707e-13,
+          "maximum_scaled_error": 0.00039402797610551887,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.2560819206238729,
+            0.08796299943603858,
+            0.033113644608612436,
+            0.13482707031547725
+          ],
+          "real_arithmetic_majorant": [
+            544.6996959598295,
+            1787.5137647789668,
+            143.85324382606083,
+            1439.9977015487718
+          ],
+          "floating_comparison_guard": [
+            3.1266798285330823e-12,
+            8.424856108450641e-13,
+            6.556009711102817e-13,
+            2.156563909880296e-12
+          ],
+          "maximum_scaled_error": 0.00047013413542047755,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 8.847089727481716e-17,
+          "maximum_scaled_error": 4.423544863740858e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 5.759281940243e-16,
+          "maximum_scaled_error": 0.00028796409701215,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.6340690022187873,
+          "majorant": 8.054489973027302,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": 1.4780638054652968,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n32",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "step": 0.03125,
+      "delay": 8,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 2.7636224932568254,
+        "resolvent_bound": 90.84177618778372,
+        "defect_bound": 5.348430611853705,
+        "defect_gradient_bound": [
+          136.17492398995736,
+          446.8784411947417,
+          35.96331095651521,
+          359.99942538719296
+        ],
+        "flux_error_bound": 485.86093659790544,
+        "count_error_bound": 486.18739380344135,
+        "flux_gradient_error_bound": [
+          12370.371967484167,
+          2593350.513844947,
+          168244.24903404186,
+          1496463.2175024739
+        ],
+        "count_gradient_error_bound": [
+          12390.826591201572,
+          2593351.1846866775,
+          168245.0865006653,
+          1496479.08539073
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.0002498988736862051,
+          "real_arithmetic_majorant": 485.86093659790544,
+          "floating_comparison_guard": 3.646649014259571e-13,
+          "maximum_scaled_error": 5.143423866014962e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.0011531624497233299,
+          "real_arithmetic_majorant": 486.18739380344135,
+          "floating_comparison_guard": 3.015132052551407e-13,
+          "maximum_scaled_error": 2.3718476958074653e-06,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.008545427240344683,
+            0.06413626574054332,
+            0.0010109072543760256,
+            0.03222242193633429
+          ],
+          "real_arithmetic_majorant": [
+            12370.371967484167,
+            2593350.513844947,
+            168244.24903404186,
+            1496463.2175024739
+          ],
+          "floating_comparison_guard": [
+            3.3967866151674064e-12,
+            8.502251640550583e-13,
+            6.556830771604725e-13,
+            2.4044014836359362e-12
+          ],
+          "maximum_scaled_error": 6.90797921259486e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.01846298140698477,
+            0.035061747914228114,
+            0.002635328553887248,
+            0.013499777101708244
+          ],
+          "real_arithmetic_majorant": [
+            12390.826591201572,
+            2593351.1846866775,
+            168245.0865006653,
+            1496479.08539073
+          ],
+          "floating_comparison_guard": [
+            8.768371206459554e-13,
+            5.132639940618428e-13,
+            5.613140269518811e-13,
+            7.257430278596961e-13
+          ],
+          "maximum_scaled_error": 1.4900524408996966e-06,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.0002498988736862051,
+          "real_arithmetic_majorant": 5.348430611853705,
+          "floating_comparison_guard": 3.6466490142595707e-13,
+          "maximum_scaled_error": 4.6723775967540494e-05,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.008545427240345127,
+            0.05456233709741731,
+            0.0010109072543760785,
+            0.02400063039878364
+          ],
+          "real_arithmetic_majorant": [
+            136.17492398995736,
+            446.8784411947417,
+            35.96331095651521,
+            359.99942538719296
+          ],
+          "floating_comparison_guard": [
+            3.3967866151674064e-12,
+            8.430076884011652e-13,
+            6.556830771604725e-13,
+            2.4044014836359362e-12
+          ],
+          "maximum_scaled_error": 0.00012209659734656995,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.0060450696413046e-16,
+          "maximum_scaled_error": 0.00010030225348206523,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.0489360991816915e-15,
+          "maximum_scaled_error": 0.0005244680495908457,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.632281899735963,
+          "majorant": 2.7636224932568254,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": 0.016190224544061493,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n64",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 64,
+      "step": 0.015625,
+      "delay": 16,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.4409056233142064,
+        "resolvent_bound": 11.819379759138744,
+        "defect_bound": 1.3371076529634263,
+        "defect_gradient_bound": [
+          34.04373099748934,
+          111.71961029868542,
+          8.990827739128802,
+          89.99985634679824
+        ],
+        "flux_error_bound": 15.803783129225433,
+        "count_error_bound": 15.885397430609412,
+        "flux_gradient_error_bound": [
+          402.3757850772898,
+          12124.02752867622,
+          804.4699257200389,
+          7258.553915788469
+        ],
+        "count_gradient_error_bound": [
+          407.48944100664136,
+          12124.19523910884,
+          804.6792923758951,
+          7262.520887852502
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 9.48279409374031e-06,
+          "real_arithmetic_majorant": 15.803783129225433,
+          "floating_comparison_guard": 3.646649014259571e-13,
+          "maximum_scaled_error": 6.000331702985637e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.0002910794226261802,
+          "real_arithmetic_majorant": 15.885397430609412,
+          "floating_comparison_guard": 3.015109697536753e-13,
+          "maximum_scaled_error": 1.83237104326579e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.0001581442809475142,
+            0.0035618325846558108,
+            3.8545436451098425e-05,
+            0.001947969338852662
+          ],
+          "real_arithmetic_majorant": [
+            402.3757850772898,
+            12124.02752867622,
+            804.4699257200389,
+            7258.553915788469
+          ],
+          "floating_comparison_guard": [
+            3.3967866151674064e-12,
+            8.428737113866655e-13,
+            6.595367193768547e-13,
+            2.4044014836359362e-12
+          ],
+          "maximum_scaled_error": 3.930263371021095e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.007099479426057237,
+            0.0019784112234535467,
+            0.0006661329712946435,
+            0.005080301645167679
+          ],
+          "real_arithmetic_majorant": [
+            407.48944100664136,
+            12124.19523910884,
+            804.6792923758951,
+            7262.520887852502
+          ],
+          "floating_comparison_guard": [
+            8.776983591266186e-13,
+            5.090530155007744e-13,
+            5.61288261996396e-13,
+            7.240827384720479e-13
+          ],
+          "maximum_scaled_error": 1.7422486846576996e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 9.48279409374031e-06,
+          "real_arithmetic_majorant": 1.3371076529634263,
+          "floating_comparison_guard": 3.6466490142595707e-13,
+          "maximum_scaled_error": 7.092019907836924e-06,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.0001581442809475142,
+            0.00302112978705793,
+            3.854543645120164e-05,
+            0.0016210364915545394
+          ],
+          "real_arithmetic_majorant": [
+            34.04373099748934,
+            111.71961029868542,
+            8.990827739128802,
+            89.99985634679824
+          ],
+          "floating_comparison_guard": [
+            3.3967866151674064e-12,
+            8.432765196489396e-13,
+            6.595367193768548e-13,
+            2.4044014836359362e-12
+          ],
+          "maximum_scaled_error": 2.7042072371903507e-05,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.9991015170561875e-16,
+          "maximum_scaled_error": 9.995507585280937e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.2873198262041384e-15,
+          "maximum_scaled_error": 0.0006436599131020692,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.6347501217973027,
+          "majorant": 1.4409056233142064,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.015781530358253804,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n128",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "step": 0.0078125,
+      "delay": 32,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.1102264058285516,
+        "resolvent_bound": 6.230606460109756,
+        "defect_bound": 0.33427691324085657,
+        "defect_gradient_bound": [
+          8.510932749372335,
+          27.929902574671356,
+          2.2477069347822005,
+          22.49996408669956
+        ],
+        "flux_error_bound": 2.0827478951040295,
+        "count_error_bound": 2.1031514704500243,
+        "flux_gradient_error_bound": [
+          53.028272569798965,
+          924.5684674957648,
+          62.51036473699197,
+          570.5558235936905
+        ],
+        "count_gradient_error_bound": [
+          54.30668655213686,
+          924.6103951039198,
+          62.562706400956024,
+          571.5475666096988
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 5.6441804319185e-07,
+          "real_arithmetic_majorant": 2.0827478951040295,
+          "floating_comparison_guard": 3.648161216428459e-13,
+          "maximum_scaled_error": 2.7099681364150867e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 7.324771298529865e-05,
+          "real_arithmetic_majorant": 2.1031514704500243,
+          "floating_comparison_guard": 3.015113239142865e-13,
+          "maximum_scaled_error": 3.48275975432311e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            6.257531185438481e-06,
+            4.4980447244657995e-05,
+            2.6597855202759035e-06,
+            2.4851328592312427e-05
+          ],
+          "real_arithmetic_majorant": [
+            53.028272569798965,
+            924.5684674957648,
+            62.51036473699197,
+            570.5558235936905
+          ],
+          "floating_comparison_guard": [
+            3.4016000871739753e-12,
+            8.432892968913135e-13,
+            6.595367193768547e-13,
+            2.4044014836359362e-12
+          ],
+          "maximum_scaled_error": 1.1800367770233407e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.0017537825674181565,
+            0.00013025389179022184,
+            0.00016620776252799022,
+            0.0012546063603245602
+          ],
+          "real_arithmetic_majorant": [
+            54.30668655213686,
+            924.6103951039198,
+            62.562706400956024,
+            571.5475666096988
+          ],
+          "floating_comparison_guard": [
+            8.77700116762882e-13,
+            5.092750461977861e-13,
+            5.612881471657565e-13,
+            7.242058457446587e-13
+          ],
+          "maximum_scaled_error": 3.229404478092063e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 4.785271842111527e-07,
+          "real_arithmetic_majorant": 0.33427691324085657,
+          "floating_comparison_guard": 3.648161216428459e-13,
+          "maximum_scaled_error": 1.431529265874958e-06,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            6.25753118588257e-06,
+            3.6260755788664056e-05,
+            1.8795662417581127e-06,
+            2.1875123252135253e-05
+          ],
+          "real_arithmetic_majorant": [
+            8.510932749372335,
+            27.929902574671356,
+            2.2477069347822005,
+            22.49996408669956
+          ],
+          "floating_comparison_guard": [
+            3.4016000871739745e-12,
+            8.43294374978254e-13,
+            6.595367193768548e-13,
+            2.4044014836359362e-12
+          ],
+          "maximum_scaled_error": 1.298277202783606e-06,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 3.230794360273531e-16,
+          "maximum_scaled_error": 0.00016153971801367655,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.3230716046000847e-15,
+          "maximum_scaled_error": 0.0006615358023000424,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.6360175738011312,
+          "majorant": 1.1102264058285516,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.012086198332326603,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n256",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 256,
+      "step": 0.00390625,
+      "delay": 64,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.027556601457138,
+        "resolvent_bound": 5.2832648818174315,
+        "defect_bound": 0.08356922831021414,
+        "defect_gradient_bound": [
+          2.127733187343084,
+          6.982475643667839,
+          0.5619267336955501,
+          5.62499102167489
+        ],
+        "flux_error_bound": 0.4415183691319375,
+        "count_error_bound": 0.4466192629684361,
+        "flux_gradient_error_bound": [
+          11.241378026567185,
+          171.80604733613197,
+          11.688028976810656,
+          107.07957226854059
+        ],
+        "count_gradient_error_bound": [
+          11.560981522151659,
+          171.81652923817072,
+          11.70111439280167,
+          107.32750802254266
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 9.088860775108287e-10,
+          "real_arithmetic_majorant": 0.4415183691319375,
+          "floating_comparison_guard": 3.648257133732581e-13,
+          "maximum_scaled_error": 2.0585464638697247e-09,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 1.837923619040817e-05,
+          "real_arithmetic_majorant": 0.4466192629684361,
+          "floating_comparison_guard": 3.0151139554347397e-13,
+          "maximum_scaled_error": 4.1151911066797565e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            1.0216940182772305e-08,
+            1.203260859838906e-07,
+            4.293254196596763e-09,
+            6.635499971707759e-08
+          ],
+          "real_arithmetic_majorant": [
+            11.241378026567185,
+            171.80604733613197,
+            11.688028976810656,
+            107.07957226854059
+          ],
+          "floating_comparison_guard": [
+            3.4076969110053783e-12,
+            8.433210839849468e-13,
+            6.595367193768547e-13,
+            2.4044799306182138e-12
+          ],
+          "maximum_scaled_error": 9.08869015757954e-10,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.00044010031971872254,
+            3.2943233135296346e-05,
+            4.188657618064626e-05,
+            0.0003131666900469607
+          ],
+          "real_arithmetic_majorant": [
+            11.560981522151659,
+            171.81652923817072,
+            11.70111439280167,
+            107.32750802254266
+          ],
+          "floating_comparison_guard": [
+            8.777009574045771e-13,
+            5.092778780957219e-13,
+            5.61288057216296e-13,
+            7.24208057241995e-13
+          ],
+          "maximum_scaled_error": 3.806772970577159e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 7.672664725788536e-10,
+          "real_arithmetic_majorant": 0.08356922831021414,
+          "floating_comparison_guard": 3.648257133732581e-13,
+          "maximum_scaled_error": 9.18120806054788e-09,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            1.0216940182772305e-08,
+            9.856789118245501e-08,
+            3.0162683462009454e-09,
+            5.731279362208852e-08
+          ],
+          "real_arithmetic_majorant": [
+            2.127733187343084,
+            6.982475643667839,
+            0.5619267336955501,
+            5.62499102167489
+          ],
+          "floating_comparison_guard": [
+            3.407696911005378e-12,
+            8.433210975820524e-13,
+            6.595367193768548e-13,
+            2.4044799306182138e-12
+          ],
+          "maximum_scaled_error": 1.411646759868484e-08,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.8529154759052382e-16,
+          "maximum_scaled_error": 0.00014264577379526192,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 2.8283570948050115e-15,
+          "maximum_scaled_error": 0.0014141785474025058,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.6366495194076202,
+          "majorant": 1.027556601457138,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.007053378030832391,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n512",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 512,
+      "step": 0.001953125,
+      "delay": 128,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0068891503642845,
+        "resolvent_bound": 5.069367744631661,
+        "defect_bound": 0.020892307077553535,
+        "defect_gradient_bound": [
+          0.531933296835771,
+          1.7456189109169598,
+          0.14048168342388753,
+          1.4062477554187225
+        ],
+        "flux_error_bound": 0.10591078760988966,
+        "count_error_bound": 0.10718601106901432,
+        "flux_gradient_error_bound": [
+          2.696565497274836,
+          39.902328272574806,
+          2.7190292643337957,
+          24.934785741495983
+        ],
+        "count_gradient_error_bound": [
+          2.7764663711709545,
+          39.90494874808449,
+          2.7223006183315492,
+          24.9967696799965
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 9.57012247226885e-14,
+          "real_arithmetic_majorant": 0.10591078760988966,
+          "floating_comparison_guard": 3.648431427324321e-13,
+          "maximum_scaled_error": 9.036022380917739e-13,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 4.5937925807091815e-06,
+          "real_arithmetic_majorant": 0.10718601106901432,
+          "floating_comparison_guard": 3.015114047344138e-13,
+          "maximum_scaled_error": 4.285813544958245e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            1.0613732115416497e-12,
+            1.2102763236043756e-11,
+            4.516387264175137e-13,
+            6.674660824046441e-12
+          ],
+          "real_arithmetic_majorant": [
+            2.696565497274836,
+            39.902328272574806,
+            2.7190292643337957,
+            24.934785741495983
+          ],
+          "floating_comparison_guard": [
+            3.4076969110053783e-12,
+            8.433210975834204e-13,
+            6.595376420458266e-13,
+            2.4060550337790127e-12
+          ],
+          "maximum_scaled_error": 3.9360186600805286e-13,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.00011028010555182849,
+            8.236528197189119e-06,
+            1.0469292375534303e-05,
+            7.868606493494079e-05
+          ],
+          "real_arithmetic_majorant": [
+            2.7764663711709545,
+            39.90494874808449,
+            2.7223006183315492,
+            24.9967696799965
+          ],
+          "floating_comparison_guard": [
+            8.777011211469677e-13,
+            5.092779224767096e-13,
+            5.612879979035612e-13,
+            7.242082260260135e-13
+          ],
+          "maximum_scaled_error": 3.9719589870373186e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 8.08242361927114e-14,
+          "real_arithmetic_majorant": 0.020892307077553535,
+          "floating_comparison_guard": 3.648431427324321e-13,
+          "maximum_scaled_error": 3.86861230266602e-12,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            1.0615952561465747e-12,
+            9.908962539384447e-12,
+            3.174682738915635e-13,
+            5.7700511035818636e-12
+          ],
+          "real_arithmetic_majorant": [
+            0.531933296835771,
+            1.7456189109169598,
+            0.14048168342388753,
+            1.4062477554187225
+          ],
+          "floating_comparison_guard": [
+            3.407696911005378e-12,
+            8.433210975820524e-13,
+            6.595376420458266e-13,
+            2.406055033779013e-12
+          ],
+          "maximum_scaled_error": 5.676475247495205e-12,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.6376916108823687e-16,
+          "maximum_scaled_error": 0.00013188458054411845,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 4.397457021776684e-15,
+          "maximum_scaled_error": 0.002198728510888342,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.6369647224946495,
+          "majorant": 1.0068891503642845,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.007020647753961384,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d0_n1024",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 1024,
+      "step": 0.0009765625,
+      "delay": 256,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.9018108226093806,
+          112.42272861554066,
+          21671.39319713987
+        ],
+        "flux_derivative_bounds": [
+          2.2281111318452393,
+          43.612698512875426,
+          4011.5061416253075
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            57.83777578619987,
+            6504.36068422381,
+            1870852.9486240249
+          ],
+          [
+            3.737890145421387,
+            204.28543770365388,
+            38991.75850470663
+          ],
+          [
+            33.16441516485338,
+            3645.2615748152325,
+            1041035.2199223348
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            37.30037727138272,
+            1720.9731247217328,
+            251346.41623948846
+          ],
+          [
+            21.147135342059542,
+            219.91496323875398,
+            8243.303184131873
+          ],
+          [
+            12.616041080736007,
+            130.07789499787336,
+            10290.789868645414
+          ],
+          [
+            44.154918420182156,
+            1447.2593569965932,
+            194984.6108913571
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0017222875910712,
+        "resolvent_bound": 5.017252564208864,
+        "defect_bound": 0.005223076769388384,
+        "defect_gradient_bound": [
+          0.13298332420894274,
+          0.43640472772923994,
+          0.03512042085597188,
+          0.3515619388546806
+        ],
+        "flux_error_bound": 0.026205495314273616,
+        "count_error_bound": 0.02652430117905478,
+        "flux_gradient_error_bound": [
+          0.6672109243843366,
+          9.794039702937535,
+          0.6676642800053139,
+          6.124318699967934
+        ],
+        "count_gradient_error_bound": [
+          0.6871861428583662,
+          9.794694821814957,
+          0.6684821185047523,
+          6.1398146845930635
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 1.2212453270876722e-15,
+          "real_arithmetic_majorant": 0.026205495314273616,
+          "floating_comparison_guard": 3.648431427324321e-13,
+          "maximum_scaled_error": 4.660264240094257e-14,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 1.1489019665009148e-06,
+          "real_arithmetic_majorant": 0.02652430117905478,
+          "floating_comparison_guard": 3.015114070179536e-13,
+          "maximum_scaled_error": 4.331507015894912e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            2.3092638912203256e-14,
+            6.661338147750939e-15,
+            3.1086244689504383e-15,
+            1.5987211554602254e-14
+          ],
+          "real_arithmetic_majorant": [
+            0.6672109243843366,
+            9.794039702937535,
+            0.6676642800053139,
+            6.124318699967934
+          ],
+          "floating_comparison_guard": [
+            3.4076969110053783e-12,
+            8.433212934602269e-13,
+            6.5955260456049e-13,
+            2.4060550337790127e-12
+          ],
+          "maximum_scaled_error": 3.461070265507696e-14,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            2.7566885432567245e-05,
+            2.0591162800953633e-06,
+            2.617176114893399e-06,
+            1.9668421279712966e-05
+          ],
+          "real_arithmetic_majorant": [
+            0.6871861428583662,
+            9.794694821814957,
+            0.6684821185047523,
+            6.1398146845930635
+          ],
+          "floating_comparison_guard": [
+            8.777011619999859e-13,
+            5.09277931731517e-13,
+            5.612879830150814e-13,
+            7.242082671748167e-13
+          ],
+          "maximum_scaled_error": 4.011560145533051e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 1.2212453270876722e-15,
+          "real_arithmetic_majorant": 0.005223076769388384,
+          "floating_comparison_guard": 3.648431427324321e-13,
+          "maximum_scaled_error": 2.338172270719605e-13,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            2.3092638912203256e-14,
+            4.884981308350689e-15,
+            2.6645352591003757e-15,
+            1.5987211554602254e-14
+          ],
+          "real_arithmetic_majorant": [
+            0.13298332420894274,
+            0.43640472772923994,
+            0.03512042085597188,
+            0.3515619388546806
+          ],
+          "floating_comparison_guard": [
+            3.407696911005378e-12,
+            8.433212934602267e-13,
+            6.595526045604901e-13,
+            2.406055033779013e-12
+          ],
+          "maximum_scaled_error": 1.7365063664169251e-13,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.006918155374832e-16,
+          "maximum_scaled_error": 0.00010034590776874161,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 6.998924127328334e-15,
+          "maximum_scaled_error": 0.003499462063664167,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.6371221848350302,
+          "majorant": 1.0017222875910712,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.007020654040388763,
+      "predicted_terminal_count_leading_coefficient": -0.007020652957219081,
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n32_p0",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "initial_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.230001,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.229999,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 8.609077895016526e-10,
+        "maximum_scaled_error": 3.3197594478044456e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n32_p1",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "reset_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.170001,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.169999,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.503579565882319e-10,
+        "maximum_scaled_error": 0.00011771372180474408,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n32_p2",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "drift",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        -0.119999,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        -0.120001,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.0084778284967797e-10,
+        "maximum_scaled_error": 4.615250274873969e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n32_p3",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "sigma",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31000099999999997,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.309999,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 6.468336977150102e-10,
+        "maximum_scaled_error": 1.043052527127508e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n128_p0",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "initial_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.230001,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.229999,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 1.1651746234520033e-09,
+        "maximum_scaled_error": 6.203838191700314e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n128_p1",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "reset_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.170001,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.169999,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.454294545373159e-10,
+        "maximum_scaled_error": 0.0002905951718772888,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n128_p2",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "drift",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        -0.119999,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        -0.120001,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.48245868306185e-10,
+        "maximum_scaled_error": 9.809916323454289e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d0_n128_p3",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "sigma",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31000099999999997,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.309999,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 7.842295701721014e-10,
+        "maximum_scaled_error": 2.2628760021710288e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d0_t0",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.0,
+      "reference_decimal_strings": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "check": {
+        "maximum_absolute_error": 0.0,
+        "maximum_scaled_error": 0.0,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d0_t1",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.0078125,
+      "reference_decimal_strings": [
+        "0.0000000000002860129218788687996685174095550990340544753274458494236522767374296312",
+        "0.00000000000000006256208752839300814129820199092029939151197983331778513997646320514255",
+        "-0.00000000008601868064017465769569350982777611368772778803865786796943324411615189",
+        "0.0",
+        "-0.0000000000006817360553369239149882003918352584996808173351849725038698603973811723",
+        "0.00000000006355641361483787549632679077988233128562144673365987787701251829804283",
+        "-0.00000000000001935241441012925437735944462203988545963686729621725581464636233449546",
+        "0.0",
+        "-0.0000000000000001491382502299691276729549695103219868601251944544211310352405411051553",
+        "0.0000000000000143005120138778465717974338359632455561293938206760585396442613530469"
+      ],
+      "check": {
+        "maximum_absolute_error": 2.5849394142282115e-26,
+        "maximum_scaled_error": 1.2924696988996318e-14,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d0_t2",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.125,
+      "reference_decimal_strings": [
+        "0.9779402838994238202840407676087983321179617900974543114946668211748621",
+        "0.04745147294502181640009009151970156894059414713463626109600304661683643",
+        "-13.25128331121917670807680894911969336927382023340167161383605312095837",
+        "0.0",
+        "-2.187899698630344793835080791389490803407583249924527231826903568554022",
+        "8.984668379821836869905073537449433396278592695331816998796273249663379",
+        "-1.006662452307223458970877007771932958792003536468242524365947846071918",
+        "0.0",
+        "-0.1079392245349545827373036356357711496605600085010664174300289025546027",
+        "0.7050956680208608314141197047134668407807998427298354677509815335951434"
+      ],
+      "check": {
+        "maximum_absolute_error": 1.7763568394002505e-15,
+        "maximum_scaled_error": 2.3533795245027048e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d0_t3",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.25,
+      "reference_decimal_strings": [
+        "1.029984587830024022467752142362586680922276815914674921162043741939532",
+        "0.1814654258561116674717777824912300310462339628775346811187639703105705",
+        "-4.096079503699005977028285475811744140690541851398504767953299246503153",
+        "0.0",
+        "-2.143568340957386252650122186447714651465186870662186908145358425567554",
+        "2.209258338502855095972392373661574272035619529654242500144051154421079",
+        "-2.031822626098346369009702882698888988293312544412583079856794978751401",
+        "0.0",
+        "-0.3972757492699360651993065915059347463880192842580934916772642378307736",
+        "1.353697142226539877807649781534769635329326140483222642751188064954645"
+      ],
+      "check": {
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 2.0444803550456136e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d0_t4",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.5,
+      "reference_decimal_strings": [
+        "0.858170256578660200379405869534107777044317394413768117304161352039046",
+        "0.40005163966670406500231870478365465164451235676185308059562734585192",
+        "-2.573869273183998682449559321436831107305782893543070967518735320666714",
+        "-3.075770573318219724818368808978468664622747155689632209350923645039346",
+        "-2.014287213591014887413680153203416133124354560523332813110311397322965",
+        "2.81663375698546884571974179247202102751593612823348569467159699042937",
+        "-2.561666151540468041773061935896136805168602666285729385839061740978015",
+        "-0.2792611745313374110540356383689555960713701381925072565274606065376506",
+        "-0.8525208169559538656898857596061061536429281891336897356085725539935097",
+        "1.72372618222555026523951191512108928006833232390402873094264503795132"
+      ],
+      "check": {
+        "maximum_absolute_error": 4.440892098500626e-16,
+        "maximum_scaled_error": 1.3537600112117122e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d0_t5",
+      "parameters": [
+        0.23,
+        0.17,
+        -0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 1.0,
+      "reference_decimal_strings": [
+        "0.8235649328599053392386656417678300633517469609392790783154214502716838",
+        "0.8260611950410778208096725328631563886307855107488220018845742307285083",
+        "-1.075828539697352713044830792512260813414725453519212761441200948090488",
+        "-3.205290901432454978799045567543082135753059744022728455582233827351063",
+        "-2.367416200775905510628536764776659320869704781272611533035339583337975",
+        "1.63951636542193507473798014308170088484013291696408473881380147342681",
+        "-3.360170593216849083062225230084806452264546896314439175976458032823372",
+        "-1.739828044401877601979974043131518110955068102394123900029958081852292",
+        "-1.968570633597323976527686935180435892019255215764124832248176207142574",
+        "2.685101703085534431562373301621650761340333869721776977008720131811926"
+      ],
+      "check": {
+        "maximum_absolute_error": 1.3322676295501878e-15,
+        "maximum_scaled_error": 3.3652986047858003e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n8",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 8,
+      "step": 0.125,
+      "delay": 2,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 23.826825905231697,
+        "resolvent_bound": 336422.7641559108,
+        "defect_bound": 45.051560238274455,
+        "defect_gradient_bound": [
+          1196.011862119845,
+          3523.2174968984004,
+          231.12443610362823,
+          2819.4506540654597
+        ],
+        "flux_error_bound": 15156370.424896816,
+        "count_error_bound": 15156374.301768346,
+        "flux_gradient_error_bound": [
+          402365616.61761636,
+          228714942579763.25,
+          13873445214940.479,
+          125424621879521.23
+        ],
+        "count_gradient_error_bound": [
+          402365856.07924825,
+          228714942579769.2,
+          13873445214950.076,
+          125424621879702.16
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.015522819919001174,
+          "real_arithmetic_majorant": 15156370.424896816,
+          "floating_comparison_guard": 2.9273741254716777e-13,
+          "maximum_scaled_error": 1.0241779188441056e-09,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.010434474558096242,
+          "real_arithmetic_majorant": 15156374.301768346,
+          "floating_comparison_guard": 2.5055255573336385e-13,
+          "maximum_scaled_error": 6.884545307698567e-10,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.45971771025521724,
+            1.0687233117082604,
+            0.08298461053086914,
+            0.6624703838537598
+          ],
+          "real_arithmetic_majorant": [
+            402365616.61761636,
+            228714942579763.25,
+            13873445214940.479,
+            125424621879521.23
+          ],
+          "floating_comparison_guard": [
+            2.6060962121582244e-12,
+            5.169563876241105e-13,
+            5.691045908520362e-13,
+            1.962893792948777e-12
+          ],
+          "maximum_scaled_error": 1.1425372628002277e-09,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.1460935408679349,
+            0.5884130481259009,
+            0.028050207872163613,
+            0.4310701051000905
+          ],
+          "real_arithmetic_majorant": [
+            402365856.07924825,
+            228714942579769.2,
+            13873445214950.076,
+            125424621879702.16
+          ],
+          "floating_comparison_guard": [
+            7.923681390445307e-13,
+            3.258509098760697e-13,
+            5.013049683784231e-13,
+            7.335726169813821e-13
+          ],
+          "maximum_scaled_error": 3.630863271836887e-10,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.014926555268359176,
+          "real_arithmetic_majorant": 45.051560238274455,
+          "floating_comparison_guard": 2.927374125471678e-13,
+          "maximum_scaled_error": 0.00033132160549853557,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.45971771025521724,
+            0.9475943705882586,
+            0.06212926230326432,
+            0.5931841422647968
+          ],
+          "real_arithmetic_majorant": [
+            1196.011862119845,
+            3523.2174968984004,
+            231.12443610362823,
+            2819.4506540654597
+          ],
+          "floating_comparison_guard": [
+            2.6060962121582244e-12,
+            6.209665532768912e-13,
+            5.785388488028507e-13,
+            1.962893792948777e-12
+          ],
+          "maximum_scaled_error": 0.0003843755441023801,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 5.724587470723463e-17,
+          "maximum_scaled_error": 2.8622937353617317e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 3.7816971776294395e-16,
+          "maximum_scaled_error": 0.00018908485888147197,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.4862438091194841,
+          "majorant": 23.826825905231697,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.22283763067706275,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n16",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 16,
+      "step": 0.0625,
+      "delay": 4,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 6.706706476307924,
+        "resolvent_bound": 2377.546145614826,
+        "defect_bound": 11.262890059568614,
+        "defect_gradient_bound": [
+          299.0029655299613,
+          880.8043742246001,
+          57.78110902590706,
+          704.8626635163649
+        ],
+        "flux_error_bound": 26778.040849610894,
+        "count_error_bound": 26779.01006749329,
+        "flux_gradient_error_bound": [
+          710893.3482231621,
+          2857839365.175723,
+          173361774.28077742,
+          1567729669.516014
+        ],
+        "count_gradient_error_bound": [
+          710953.2136311325,
+          2857839366.66049,
+          173361776.68031362,
+          1567729714.7465115
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.005365800061672088,
+          "real_arithmetic_majorant": 26778.040849610894,
+          "floating_comparison_guard": 3.046752149622072e-13,
+          "maximum_scaled_error": 2.0038060632617404e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.004240789482220581,
+          "real_arithmetic_majorant": 26779.01006749329,
+          "floating_comparison_guard": 2.513448312419902e-13,
+          "maximum_scaled_error": 1.583624440011852e-07,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.16106134353052615,
+            0.05140722049663404,
+            0.028220449739884135,
+            0.09922442318016866
+          ],
+          "real_arithmetic_majorant": [
+            710893.3482231621,
+            2857839365.175723,
+            173361774.28077742,
+            1567729669.516014
+          ],
+          "floating_comparison_guard": [
+            2.6060962121582244e-12,
+            6.26719429470891e-13,
+            5.817471424928599e-13,
+            1.962893792948777e-12
+          ],
+          "maximum_scaled_error": 2.2656189417595466e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.11986565405474084,
+            0.018203864477674747,
+            0.015246406274029178,
+            0.08893258204061419
+          ],
+          "real_arithmetic_majorant": [
+            710953.2136311325,
+            2857839366.66049,
+            173361776.68031362,
+            1567729714.7465115
+          ],
+          "floating_comparison_guard": [
+            8.198758616499101e-13,
+            3.948152683784201e-13,
+            5.062272235247567e-13,
+            7.918007368027913e-13
+          ],
+          "maximum_scaled_error": 1.6859851218976465e-07,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.0052000784430777935,
+          "real_arithmetic_majorant": 11.262890059568614,
+          "floating_comparison_guard": 3.0467521496220713e-13,
+          "maximum_scaled_error": 0.0004617001866816432,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.16106134353052637,
+            0.04968553095129108,
+            0.021644447213643725,
+            0.09922442318016922
+          ],
+          "real_arithmetic_majorant": [
+            299.0029655299613,
+            880.8043742246001,
+            57.78110902590706,
+            704.8626635163649
+          ],
+          "floating_comparison_guard": [
+            2.6060962121582244e-12,
+            6.209665532768912e-13,
+            5.785388488028507e-13,
+            1.962893792948777e-12
+          ],
+          "maximum_scaled_error": 0.0005386613582412311,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.196959198423997e-16,
+          "maximum_scaled_error": 5.9847959921199845e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 6.730727086790012e-16,
+          "maximum_scaled_error": 0.0003365363543395006,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.523541274392014,
+          "majorant": 6.706706476307924,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": 0.892695320003952,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n32",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "step": 0.03125,
+      "delay": 8,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 2.4266766190769813,
+        "resolvent_bound": 58.28303824791039,
+        "defect_bound": 2.8157225148921534,
+        "defect_gradient_bound": [
+          74.75074138249032,
+          220.20109355615003,
+          14.445277256476764,
+          176.21566587909123
+        ],
+        "flux_error_bound": 164.1088630309618,
+        "count_error_bound": 164.35116750156138,
+        "flux_gradient_error_bound": [
+          4356.700319055341,
+          441862.2709457274,
+          26866.00292128626,
+          245543.9584972787
+        ],
+        "count_gradient_error_bound": [
+          4371.6666710479485,
+          441862.64213744557,
+          26866.602805333747,
+          245555.26612163478
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.00015271914112369167,
+          "real_arithmetic_majorant": 164.1088630309618,
+          "floating_comparison_guard": 3.046752149622072e-13,
+          "maximum_scaled_error": 9.305965461163328e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.0008709132750609493,
+          "real_arithmetic_majorant": 164.35116750156138,
+          "floating_comparison_guard": 2.509477961824549e-13,
+          "maximum_scaled_error": 5.299100020404017e-06,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.0051628109865125005,
+            0.03515184586535147,
+            0.0006356676009311446,
+            0.017742076929905704
+          ],
+          "real_arithmetic_majorant": [
+            4356.700319055341,
+            441862.2709457274,
+            26866.00292128626,
+            245543.9584972787
+          ],
+          "floating_comparison_guard": [
+            2.749979701172855e-12,
+            6.249628554734006e-13,
+            5.785680998038875e-13,
+            2.06964605899189e-12
+          ],
+          "maximum_scaled_error": 1.1850277982011726e-06,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.015065591005441609,
+            0.020661024409840634,
+            0.0020843918133612712,
+            0.01117769655242444
+          ],
+          "real_arithmetic_majorant": [
+            4371.6666710479485,
+            441862.64213744557,
+            26866.602805333747,
+            245555.26612163478
+          ],
+          "floating_comparison_guard": [
+            8.083796222650588e-13,
+            3.950946151208843e-13,
+            5.045082730169965e-13,
+            7.834244590211882e-13
+          ],
+          "maximum_scaled_error": 3.4461893229911274e-06,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.00015271914112369167,
+          "real_arithmetic_majorant": 2.8157225148921534,
+          "floating_comparison_guard": 3.0467521496220713e-13,
+          "maximum_scaled_error": 5.423799409066576e-05,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.005162810986512945,
+            0.03362867599731789,
+            0.000635667600931011,
+            0.01489439372189616
+          ],
+          "real_arithmetic_majorant": [
+            74.75074138249032,
+            220.20109355615003,
+            14.445277256476764,
+            176.21566587909123
+          ],
+          "floating_comparison_guard": [
+            2.749979701172854e-12,
+            6.209665532768912e-13,
+            5.785388488028507e-13,
+            2.0696460589918898e-12
+          ],
+          "maximum_scaled_error": 0.00015271802448493598,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.1592323509532904e-16,
+          "maximum_scaled_error": 5.796161754766452e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 6.160030168247954e-16,
+          "maximum_scaled_error": 0.0003080015084123977,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.5223093609064455,
+          "majorant": 2.4266766190769813,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.005392612336549973,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n64",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 64,
+      "step": 0.015625,
+      "delay": 16,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.3566691547692453,
+        "resolvent_bound": 10.081868088248111,
+        "defect_bound": 0.7039306287230384,
+        "defect_gradient_bound": [
+          18.68768534562258,
+          55.05027338903751,
+          3.611319314119191,
+          44.05391646977281
+        ],
+        "flux_error_bound": 7.09693574206323,
+        "count_error_bound": 7.157511859713122,
+        "flux_gradient_error_bound": [
+          188.40677852925415,
+          3764.4076602562072,
+          231.08519156324078,
+          2204.1382622751094
+        ],
+        "count_gradient_error_bound": [
+          192.14836652740587,
+          3764.500458185739,
+          231.23516257511227,
+          2206.9651683641264
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 5.788380682991701e-06,
+          "real_arithmetic_majorant": 7.09693574206323,
+          "floating_comparison_guard": 3.046752149622072e-13,
+          "maximum_scaled_error": 8.156168934550121e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.00021979270548281183,
+          "real_arithmetic_majorant": 7.157511859713122,
+          "floating_comparison_guard": 2.509479160969591e-13,
+          "maximum_scaled_error": 3.070797642962111e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.00010165183195587346,
+            0.001947014125645019,
+            2.409315580864657e-05,
+            0.00106653385010258
+          ],
+          "real_arithmetic_majorant": [
+            188.40677852925415,
+            3764.4076602562072,
+            231.08519156324078,
+            2204.1382622751094
+          ],
+          "floating_comparison_guard": [
+            2.749979701172855e-12,
+            6.207452033979473e-13,
+            5.785383914706125e-13,
+            2.06964605899189e-12
+          ],
+          "maximum_scaled_error": 5.395338360402377e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.005547304970846642,
+            0.001160121105915568,
+            0.0005260387332054802,
+            0.004115742397724935
+          ],
+          "real_arithmetic_majorant": [
+            192.14836652740587,
+            3764.500458185739,
+            231.23516257511227,
+            2206.9651683641264
+          ],
+          "floating_comparison_guard": [
+            8.089744891827413e-13,
+            3.9261383809173476e-13,
+            5.044941782836784e-13,
+            7.825053857828383e-13
+          ],
+          "maximum_scaled_error": 2.8869904392632003e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 5.788380682991701e-06,
+          "real_arithmetic_majorant": 0.7039306287230384,
+          "floating_comparison_guard": 3.0467521496220713e-13,
+          "maximum_scaled_error": 8.22294193035694e-06,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.00010165183195587346,
+            0.0018594152946913578,
+            2.4093155808822646e-05,
+            0.0010010091489388584
+          ],
+          "real_arithmetic_majorant": [
+            18.68768534562258,
+            55.05027338903751,
+            3.611319314119191,
+            44.05391646977281
+          ],
+          "floating_comparison_guard": [
+            2.749979701172854e-12,
+            6.209665532768912e-13,
+            5.785388488028507e-13,
+            2.0696460589918898e-12
+          ],
+          "maximum_scaled_error": 3.377667684864965e-05,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.278292360810539e-16,
+          "maximum_scaled_error": 6.391461804052694e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.231565153000545e-15,
+          "maximum_scaled_error": 0.0006157825765002725,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.5244246920766313,
+          "majorant": 1.3566691547692453,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.01725007401455514,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n128",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "step": 0.0078125,
+      "delay": 32,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0891672886923114,
+        "resolvent_bound": 5.974788914746606,
+        "defect_bound": 0.1759826571807596,
+        "defect_gradient_bound": [
+          4.671921336405645,
+          13.762568347259377,
+          0.9028298285297978,
+          11.013479117443202
+        ],
+        "flux_error_bound": 1.0514592293112546,
+        "count_error_bound": 1.0666032587237277,
+        "flux_gradient_error_bound": [
+          27.913743811324593,
+          364.0191737760195,
+          22.48713952709439,
+          220.33361489847735
+        ],
+        "count_gradient_error_bound": [
+          28.849140810862526,
+          364.04237325840234,
+          22.52463228006226,
+          221.04034142073158
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 3.0929721772654517e-07,
+          "real_arithmetic_majorant": 1.0514592293112546,
+          "floating_comparison_guard": 3.0467846454507365e-13,
+          "maximum_scaled_error": 2.9415997225974883e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 5.537327516377116e-05,
+          "real_arithmetic_majorant": 1.0666032587237277,
+          "floating_comparison_guard": 2.50948291928169e-13,
+          "maximum_scaled_error": 5.1915531582020935e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            4.087343637104723e-06,
+            2.5197711979174642e-05,
+            1.645770833835769e-06,
+            1.467232346197278e-05
+          ],
+          "real_arithmetic_majorant": [
+            27.913743811324593,
+            364.0191737760195,
+            22.48713952709439,
+            220.33361489847735
+          ],
+          "floating_comparison_guard": [
+            2.77241095150351e-12,
+            6.210115634620063e-13,
+            5.785386617003689e-13,
+            2.0862885995597957e-12
+          ],
+          "maximum_scaled_error": 1.4642764025963742e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.0013708027648426102,
+            8.602021949347463e-05,
+            0.00013252708936178394,
+            0.001017047212625164
+          ],
+          "real_arithmetic_majorant": [
+            28.849140810862526,
+            364.04237325840234,
+            22.52463228006226,
+            221.04034142073158
+          ],
+          "floating_comparison_guard": [
+            8.089762002556795e-13,
+            3.9274408258312614e-13,
+            5.044940303644087e-13,
+            7.825780796870716e-13
+          ],
+          "maximum_scaled_error": 4.751624229746299e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 2.94673070944107e-07,
+          "real_arithmetic_majorant": 0.1759826571807596,
+          "floating_comparison_guard": 3.046784645450736e-13,
+          "maximum_scaled_error": 1.6744438097722611e-06,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            4.087343637326768e-06,
+            2.270939301296515e-05,
+            1.2265268297950715e-06,
+            1.4374607379075144e-05
+          ],
+          "real_arithmetic_majorant": [
+            4.671921336405645,
+            13.762568347259377,
+            0.9028298285297978,
+            11.013479117443202
+          ],
+          "floating_comparison_guard": [
+            2.7724109515035086e-12,
+            6.210144246118529e-13,
+            5.785388488028507e-13,
+            2.086288599559795e-12
+          ],
+          "maximum_scaled_error": 1.6500839407265422e-06,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.759925303823517e-16,
+          "maximum_scaled_error": 0.00013799626519117586,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.3738192542942212e-15,
+          "maximum_scaled_error": 0.0006869096271471106,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.5255086291167885,
+          "majorant": 1.0891672886923114,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.014837310562143102,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n256",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 256,
+      "step": 0.00390625,
+      "delay": 64,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.022291822173078,
+        "resolvent_bound": 5.227943108879624,
+        "defect_bound": 0.0439956642951899,
+        "defect_gradient_bound": [
+          1.1679803341014112,
+          3.440642086814844,
+          0.22570745713244944,
+          2.7533697793608005
+        ],
+        "flux_error_bound": 0.23000682997261934,
+        "count_error_bound": 0.2337928373257376,
+        "flux_gradient_error_bound": [
+          6.106134738972394,
+          71.92404652159601,
+          4.451681338047973,
+          43.972577092370884
+        ],
+        "count_gradient_error_bound": [
+          6.339983988856877,
+          71.92984639219172,
+          4.461054526289941,
+          44.14925872293444
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 4.97482610661848e-10,
+          "real_arithmetic_majorant": 0.23000682997261934,
+          "floating_comparison_guard": 3.0474166602247596e-13,
+          "maximum_scaled_error": 2.1629036438631433e-09,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 1.3885961932938624e-05,
+          "real_arithmetic_majorant": 0.2337928373257376,
+          "floating_comparison_guard": 2.5094837428674633e-13,
+          "maximum_scaled_error": 5.9394300063935505e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            6.663157137154485e-09,
+            6.674277708285103e-08,
+            2.651271646669784e-09,
+            3.799250780645025e-08
+          ],
+          "real_arithmetic_majorant": [
+            6.106134738972394,
+            71.92404652159601,
+            4.451681338047973,
+            43.972577092370884
+          ],
+          "floating_comparison_guard": [
+            2.77241095150351e-12,
+            6.210144170331536e-13,
+            5.785388485014359e-13,
+            2.0862885995597957e-12
+          ],
+          "maximum_scaled_error": 1.0912234043287436e-09,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.0003459886740412657,
+            2.1749909813011115e-05,
+            3.3233831889446785e-05,
+            0.0002567012742886732
+          ],
+          "real_arithmetic_majorant": [
+            6.339983988856877,
+            71.92984639219172,
+            4.461054526289941,
+            44.14925872293444
+          ],
+          "floating_comparison_guard": [
+            8.089768710077017e-13,
+            3.927457154195974e-13,
+            5.044939620948217e-13,
+            7.8257947276825e-13
+          ],
+          "maximum_scaled_error": 5.457248388155703e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 4.722271462753724e-10,
+          "real_arithmetic_majorant": 0.0439956642951899,
+          "floating_comparison_guard": 3.0474166602247596e-13,
+          "maximum_scaled_error": 1.0733492807465819e-08,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            6.663157137154485e-09,
+            6.128660734461278e-08,
+            1.965564988548607e-09,
+            3.672863790882275e-08
+          ],
+          "real_arithmetic_majorant": [
+            1.1679803341014112,
+            3.440642086814844,
+            0.22570745713244944,
+            2.7533697793608005
+          ],
+          "floating_comparison_guard": [
+            2.7724109515035086e-12,
+            6.210144246118529e-13,
+            5.785388488028507e-13,
+            2.086288599559795e-12
+          ],
+          "maximum_scaled_error": 1.7812549459725253e-08,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.5228912026812767e-16,
+          "maximum_scaled_error": 0.00012614456013406385,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.8187383045560965e-15,
+          "maximum_scaled_error": 0.0009093691522780483,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.526049150146392,
+          "majorant": 1.022291822173078,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.011872754803334828,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n512",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 512,
+      "step": 0.001953125,
+      "delay": 128,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0055729555432695,
+        "resolvent_bound": 5.056041000151783,
+        "defect_bound": 0.010998916073797474,
+        "defect_gradient_bound": [
+          0.2919950835253528,
+          0.860160521703711,
+          0.05642686428311236,
+          0.6883424448402001
+        ],
+        "flux_error_bound": 0.0556109706263485,
+        "count_error_bound": 0.05655747246462807,
+        "flux_gradient_error_bound": [
+          1.4763391141469282,
+          16.96097210197656,
+          1.0503157939583587,
+          10.396526624483256
+        ],
+        "count_gradient_error_bound": [
+          1.534801426618049,
+          16.962422069625486,
+          1.0526590910188507,
+          10.440697032124145
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 5.2513549064769904e-14,
+          "real_arithmetic_majorant": 0.0556109706263485,
+          "floating_comparison_guard": 3.0474166602247596e-13,
+          "maximum_scaled_error": 9.443019690722893e-13,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 3.4711910703675436e-06,
+          "real_arithmetic_majorant": 0.05655747246462807,
+          "floating_comparison_guard": 2.5094838974204623e-13,
+          "maximum_scaled_error": 6.137457915084658e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            6.930012119710227e-13,
+            6.7195138342412974e-12,
+            2.793321129956894e-13,
+            3.82849307811739e-12
+          ],
+          "real_arithmetic_majorant": [
+            1.4763391141469282,
+            16.96097210197656,
+            1.0503157939583587,
+            10.396526624483256
+          ],
+          "floating_comparison_guard": [
+            2.77241095150351e-12,
+            6.210144246126159e-13,
+            5.785388488028825e-13,
+            2.0862885995597957e-12
+          ],
+          "maximum_scaled_error": 4.694051694011763e-13,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            8.645018243804564e-05,
+            5.440440399538671e-06,
+            8.307741375489577e-06,
+            6.414045793790707e-05
+          ],
+          "real_arithmetic_majorant": [
+            1.534801426618049,
+            16.962422069625486,
+            1.0526590910188507,
+            10.440697032124145
+          ],
+          "floating_comparison_guard": [
+            8.089770065966393e-13,
+            3.927457263912834e-13,
+            5.04493921418852e-13,
+            7.825795793832249e-13
+          ],
+          "maximum_scaled_error": 5.632662371737167e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 4.984901380566953e-14,
+          "real_arithmetic_majorant": 0.010998916073797474,
+          "floating_comparison_guard": 3.0474166602247596e-13,
+          "maximum_scaled_error": 4.532175122514374e-12,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            6.930012119710227e-13,
+            6.163736188113944e-12,
+            2.0722312754628547e-13,
+            3.704703210871685e-12
+          ],
+          "real_arithmetic_majorant": [
+            0.2919950835253528,
+            0.860160521703711,
+            0.05642686428311236,
+            0.6883424448402001
+          ],
+          "floating_comparison_guard": [
+            2.7724109515035086e-12,
+            6.210144246118529e-13,
+            5.785388488028507e-13,
+            2.086288599559795e-12
+          ],
+          "maximum_scaled_error": 7.165797583805689e-12,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 2.311444772578422e-16,
+          "maximum_scaled_error": 0.0001155722386289211,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 3.3775488353980884e-15,
+          "maximum_scaled_error": 0.0016887744176990443,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.5263187817468182,
+          "majorant": 1.0055729555432695,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.011853523959871382,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d1_n1024",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 1024,
+      "step": 0.0009765625,
+      "delay": 256,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.538068826381546,
+          90.8054243874577,
+          17531.002295217942
+        ],
+        "flux_derivative_bounds": [
+          1.3897438692881352,
+          31.146221670386105,
+          2977.4373347275096
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            44.855086934168234,
+            5148.803350441155,
+            1491864.7915123454
+          ],
+          [
+            2.7208293494782816,
+            160.63394532640802,
+            31012.17887811707
+          ],
+          [
+            24.597950899382585,
+            2823.537321209666,
+            818119.4017970926
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            23.581918050376284,
+            1223.834073386906,
+            183906.5332851536
+          ],
+          [
+            8.624501059780396,
+            110.26183277145726,
+            4561.203832325068
+          ],
+          [
+            5.112217866244522,
+            84.45099081750828,
+            7371.375175507037
+          ],
+          [
+            22.22582687661037,
+            968.4720917746329,
+            138948.08808735677
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0013932388858173,
+        "resolvent_bound": 5.013951813530053,
+        "defect_bound": 0.0027497290184493686,
+        "defect_gradient_bound": [
+          0.0729987708813382,
+          0.21504013042592776,
+          0.01410671607077809,
+          0.17208561121005003
+        ],
+        "flux_error_bound": 0.013787008798770423,
+        "count_error_bound": 0.014023634258340315,
+        "flux_gradient_error_bound": [
+          0.3660123196459505,
+          4.178916288425772,
+          0.258814247331026,
+          2.5632212985514515
+        ],
+        "count_gradient_error_bound": [
+          0.3806278977637307,
+          4.179278780338004,
+          0.259400071596149,
+          2.574263900461674
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 7.771561172376096e-16,
+          "real_arithmetic_majorant": 0.013787008798770423,
+          "floating_comparison_guard": 3.0474166602247596e-13,
+          "maximum_scaled_error": 5.636872570138211e-14,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 8.681501686555113e-07,
+          "real_arithmetic_majorant": 0.014023634258340315,
+          "floating_comparison_guard": 2.509483935975304e-13,
+          "maximum_scaled_error": 6.190621864825509e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            1.9539925233402755e-14,
+            4.440892098500626e-15,
+            2.220446049250313e-15,
+            1.4210854715202004e-14
+          ],
+          "real_arithmetic_majorant": [
+            0.3660123196459505,
+            4.178916288425772,
+            0.258814247331026,
+            2.5632212985514515
+          ],
+          "floating_comparison_guard": [
+            2.772456647148503e-12,
+            6.210153190641823e-13,
+            5.785388488028506e-13,
+            2.0863225027802746e-12
+          ],
+          "maximum_scaled_error": 5.338597687683306e-14,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            2.16397288999165e-05,
+            1.360088474396809e-06,
+            2.0777787595304548e-06,
+            1.6055282732185816e-05
+          ],
+          "real_arithmetic_majorant": [
+            0.3806278977637307,
+            4.179278780338004,
+            0.259400071596149,
+            2.574263900461674
+          ],
+          "floating_comparison_guard": [
+            8.089770404371945e-13,
+            3.9274572804151284e-13,
+            5.044939112113439e-13,
+            7.82579605395699e-13
+          ],
+          "maximum_scaled_error": 5.685271370545482e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 7.771561172376096e-16,
+          "real_arithmetic_majorant": 0.0027497290184493686,
+          "floating_comparison_guard": 3.0474166602247596e-13,
+          "maximum_scaled_error": 2.826300744317473e-13,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            1.9539925233402755e-14,
+            3.552713678800501e-15,
+            1.9984014443252818e-15,
+            1.4210854715202004e-14
+          ],
+          "real_arithmetic_majorant": [
+            0.0729987708813382,
+            0.21504013042592776,
+            0.01410671607077809,
+            0.17208561121005003
+          ],
+          "floating_comparison_guard": [
+            2.7724566471485026e-12,
+            6.210153190641822e-13,
+            5.785388488028507e-13,
+            2.0863225027802746e-12
+          ],
+          "maximum_scaled_error": 2.67674715570532e-13,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.2151338964998886e-16,
+          "maximum_scaled_error": 6.075669482499443e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 4.2420481628080316e-15,
+          "maximum_scaled_error": 0.002121024081404016,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.5264534834005794,
+          "majorant": 1.0013932388858173,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.01185353088658303,
+      "predicted_terminal_count_leading_coefficient": -0.01185353094815954,
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n32_p0",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "initial_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.230001,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.229999,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 6.770486393747888e-10,
+        "maximum_scaled_error": 3.366497656012648e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n32_p1",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "reset_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.170001,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.169999,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.0623547314357893e-10,
+        "maximum_scaled_error": 9.275952414580625e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n32_p2",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "drift",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        1e-06,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        -1e-06,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.4476287663333096e-10,
+        "maximum_scaled_error": 9.305775750279682e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n32_p3",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "sigma",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31000099999999997,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.309999,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 5.251736823197461e-10,
+        "maximum_scaled_error": 9.337385265851049e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n128_p0",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "initial_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.230001,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.229999,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 9.159109026768419e-10,
+        "maximum_scaled_error": 6.265140058461892e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n128_p1",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "reset_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.170001,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.169999,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 1.8882273522535797e-10,
+        "maximum_scaled_error": 0.000267047788773984,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n128_p2",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "drift",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        1e-06,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        -1e-06,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.4476287663333096e-10,
+        "maximum_scaled_error": 1.4521643157620755e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d1_n128_p3",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "sigma",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31000099999999997,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.309999,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 6.380904693514822e-10,
+        "maximum_scaled_error": 2.323072835008978e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d1_t0",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.0,
+      "reference_decimal_strings": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "check": {
+        "maximum_absolute_error": 0.0,
+        "maximum_scaled_error": 0.0,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d1_t1",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.0078125,
+      "reference_decimal_strings": [
+        "0.0000000000002147386025851217687646655458023875618158366993304583988490110108405358",
+        "0.00000000000000004697090720677483335826036155097449959415515677972041702621016334055859",
+        "-0.00000000006485099968854664088928254042267938861960920289430989756190057713640035",
+        "0.0",
+        "-0.000000000000513942545208928300406611796446979670617835833686491617850096521155893",
+        "0.00000000004811525783343783277214185703155968214712181138557163667253371113701496",
+        "-0.00000000000001458822028431533691818389878959389405427787214939108629549652455553064",
+        "0.0",
+        "-0.0000000000000001124173637623123027731100492999212692039043429628065467861389001183902",
+        "0.00000000000001082351827545976664832560498998550442337420419902925426635818660837062"
+      ],
+      "check": {
+        "maximum_absolute_error": 4.265150033476549e-25,
+        "maximum_scaled_error": 2.1325750029083122e-13,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d1_t2",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.125,
+      "reference_decimal_strings": [
+        "0.7407128407491687868416243732802372433374120396118437609963481372416981",
+        "0.03586007798872681119818772748615710417765678407915187647500765328322648",
+        "-10.96173235348383166887448416738750095535180940580159762010204005519589",
+        "0.0",
+        "-1.772777870679592412230212108677096009417994880634926886115787567353019",
+        "8.132898197746069069127425381244105305670558777596881888699208446578791",
+        "-0.8051226529882269072418031755073167799980374098194543672060651209070647",
+        "0.0",
+        "-0.0858253687555376384188460786685248662472199974428161381913221653959513",
+        "0.5973490651202974130218950483541667616620490266515626479345356249227378"
+      ],
+      "check": {
+        "maximum_absolute_error": 3.552713678800501e-15,
+        "maximum_scaled_error": 3.0261151782659094e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d1_t3",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.25,
+      "reference_decimal_strings": [
+        "0.7874727559226835751268622023952947912582717983389584741699022666887298",
+        "0.1378431552593397314399221323318548786662648290781455017476433147884854",
+        "-4.114966443879562314653590438906913448207225896703257098372061558955122",
+        "0.0",
+        "-1.884690258711937905746312744591631146244115322319192296818199135904487",
+        "3.053039619652578646020032214857310356531217296209879373346343897211468",
+        "-1.711897295484094654165830269729805568384617696286756044450367492331413",
+        "0.0",
+        "-0.3299055745020618112662347715634699434828427343132861414821179825623867",
+        "1.270117348262392872205348868487618227368970260361847420714402381231506"
+      ],
+      "check": {
+        "maximum_absolute_error": 1.1102230246251565e-16,
+        "maximum_scaled_error": 1.6331344760255203e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d1_t4",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.5,
+      "reference_decimal_strings": [
+        "0.6302073626705127773214546127636370475361702340221902707789187181143975",
+        "0.3039222568516849619708640768311238867282180052377013182216446177552101",
+        "-2.29776699024344281517835903487072853933373389631256539857920398171346",
+        "-2.08589361589224403213926899806139036949233143179765197588101211389922",
+        "-1.769085300216932086639123507439793707996919583749322797049520444277758",
+        "2.848672007927978670042591888824863806400177911330385221660909971595683",
+        "-2.283350418136543374169522479039554061406270987084906183460342963791666",
+        "-0.1842750289458031089561978861201511137168736007416237844122682642546331",
+        "-0.7448344344324742522291694062564667693981827913461937972074878995910238",
+        "1.795152745458682366558992515445821882596787730062863362917952638675646"
+      ],
+      "check": {
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 1.924324300189493e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d1_t5",
+      "parameters": [
+        0.23,
+        0.17,
+        0.0,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 1.0,
+      "reference_decimal_strings": [
+        "0.5566359868348779646415574448065013159903928444658855370033956713519016",
+        "0.6036827125809759605422667295070657440903155499259589235913085024209396",
+        "-1.073241361369062177216517140401652597767475655845948331265843004899847",
+        "-2.231039783151707530425135256695480185781198982624604330920817168709345",
+        "-2.044440765515502437894952147299706859759598006526902366701149998555591",
+        "2.019749278227982656087486360655154513650088507264340408720153803556668",
+        "-3.057918699868734286569437642143848616874844192674210236331022571666161",
+        "-1.227313981383462632197753804015282962656537655632799402395804979682588",
+        "-1.718787671111906532843459197942970555416079266656550901610066809095298",
+        "2.941821541306443824064532909493792758536094390171120776686666144003246"
+      ],
+      "check": {
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 2.187901799564933e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n8",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 8,
+      "step": 0.125,
+      "delay": 2,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 19.45620998652735,
+        "resolvent_bound": 151059.674927351,
+        "defect_bound": 24.830720434480252,
+        "defect_gradient_bound": [
+          670.0758335919278,
+          1840.9792308094827,
+          133.7529830446422,
+          1475.7391082408014
+        ],
+        "flux_error_bound": 3750920.5570445186,
+        "count_error_bound": 3750923.439564293,
+        "flux_gradient_error_bound": [
+          101221437.59907036,
+          19674668830590.836,
+          1385275619065.7896,
+          10360369709541.273
+        ],
+        "count_gradient_error_bound": [
+          101221612.68478286,
+          19674668830594.15,
+          1385275619072.7043,
+          10360369709670.322
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.008973689493371073,
+          "real_arithmetic_majorant": 3750920.5570445186,
+          "floating_comparison_guard": 2.455463408257111e-13,
+          "maximum_scaled_error": 2.3923965748935392e-09,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.0076966638952816885,
+          "real_arithmetic_majorant": 3750923.439564293,
+          "floating_comparison_guard": 2.0839340460710483e-13,
+          "maximum_scaled_error": 2.0519384144443463e-09,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.28758293670353585,
+            0.5716402372230125,
+            0.04702449301272282,
+            0.3860755873805446
+          ],
+          "real_arithmetic_majorant": [
+            101221437.59907036,
+            19674668830590.836,
+            1385275619065.7896,
+            10360369709541.273
+          ],
+          "floating_comparison_guard": [
+            2.1227935732802638e-12,
+            3.8263178686524276e-13,
+            4.704347129252031e-13,
+            1.7278679843467298e-12
+          ],
+          "maximum_scaled_error": 2.841126776351743e-09,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.09060779195420432,
+            0.33801881331356126,
+            0.020623334197333115,
+            0.258160454677022
+          ],
+          "real_arithmetic_majorant": [
+            101221612.68478286,
+            19674668830594.15,
+            1385275619072.7043,
+            10360369709670.322
+          ],
+          "floating_comparison_guard": [
+            6.967168158403432e-13,
+            2.583460214515801e-13,
+            4.2648958778110615e-13,
+            7.466716319427127e-13
+          ],
+          "maximum_scaled_error": 8.95142742255734e-10,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.008973689493371073,
+          "real_arithmetic_majorant": 24.830720434480252,
+          "floating_comparison_guard": 2.4554634082571116e-13,
+          "maximum_scaled_error": 0.00036139464890072245,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.28758293670353585,
+            0.5716402372230122,
+            0.038752145054620435,
+            0.3860755873805446
+          ],
+          "real_arithmetic_majorant": [
+            670.0758335919278,
+            1840.9792308094827,
+            133.7529830446422,
+            1475.7391082408014
+          ],
+          "floating_comparison_guard": [
+            2.122793573280264e-12,
+            4.356115530601611e-13,
+            4.704347129252032e-13,
+            1.7278679843467302e-12
+          ],
+          "maximum_scaled_error": 0.00042917968726308554,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 7.025630077706069e-17,
+          "maximum_scaled_error": 3.5128150388530344e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 2.8666305440516737e-16,
+          "maximum_scaled_error": 0.00014333152720258369,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.38494495033074155,
+          "majorant": 19.45620998652735,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.06419431263925901,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n16",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 16,
+      "step": 0.0625,
+      "delay": 4,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 5.614052496631838,
+        "resolvent_bound": 1208.4312087790188,
+        "defect_bound": 6.207680108620063,
+        "defect_gradient_bound": [
+          167.51895839798195,
+          460.2448077023707,
+          33.43824576116055,
+          368.93477706020036
+        ],
+        "flux_error_bound": 7501.554377373213,
+        "count_error_bound": 7502.275007316735,
+        "flux_gradient_error_bound": [
+          202435.1373902755,
+          315322362.4362011,
+          22202800.16287879,
+          166195509.50231093
+        ],
+        "count_gradient_error_bound": [
+          202478.90881840285,
+          315322363.26434207,
+          22202801.891576733,
+          166195541.76449186
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 0.003104351234241687,
+          "real_arithmetic_majorant": 7501.554377373213,
+          "floating_comparison_guard": 2.5499794223107935e-13,
+          "maximum_scaled_error": 4.1382773197049384e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.0031656507808035237,
+          "real_arithmetic_majorant": 7502.275007316735,
+          "floating_comparison_guard": 2.0873775033492125e-13,
+          "maximum_scaled_error": 4.219587762000411e-07,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.09935144762147852,
+            0.031287289463691303,
+            0.01627026581050517,
+            0.06965897877314209
+          ],
+          "real_arithmetic_majorant": [
+            202435.1373902755,
+            315322362.4362011,
+            22202800.16287879,
+            166195509.50231093
+          ],
+          "floating_comparison_guard": [
+            2.1227935732802638e-12,
+            4.502724731493372e-13,
+            4.849777210581351e-13,
+            1.7278679843467298e-12
+          ],
+          "maximum_scaled_error": 4.907816345634625e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.09339795841504137,
+            0.012342457081979008,
+            0.00945075967850828,
+            0.07233409638694578
+          ],
+          "real_arithmetic_majorant": [
+            202478.90881840285,
+            315322363.26434207,
+            22202801.891576733,
+            166195541.76449186
+          ],
+          "floating_comparison_guard": [
+            7.144424562100007e-13,
+            2.981774863429771e-13,
+            4.2919992149716853e-13,
+            7.827151363378296e-13
+          ],
+          "maximum_scaled_error": 4.612725293714771e-07,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 0.003104351234241687,
+          "real_arithmetic_majorant": 6.207680108620063,
+          "floating_comparison_guard": 2.549979422310793e-13,
+          "maximum_scaled_error": 0.0005000823463713631,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.09935144762147852,
+            0.027347377344998258,
+            0.013857954580151988,
+            0.06965897877314209
+          ],
+          "real_arithmetic_majorant": [
+            167.51895839798195,
+            460.2448077023707,
+            33.43824576116055,
+            368.93477706020036
+          ],
+          "floating_comparison_guard": [
+            2.122793573280264e-12,
+            4.4765997956213526e-13,
+            4.84977721058135e-13,
+            1.7278679843467302e-12
+          ],
+          "maximum_scaled_error": 0.0005930758439020602,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 4.683753385137379e-17,
+          "maximum_scaled_error": 2.3418766925686896e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 4.3021142204224816e-16,
+          "maximum_scaled_error": 0.00021510571102112408,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.4147185230839552,
+          "majorant": 5.614052496631838,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": 0.5186203951832908,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n32",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "step": 0.03125,
+      "delay": 8,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 2.1535131241579597,
+        "resolvent_bound": 39.28581270963593,
+        "defect_bound": 1.5519200271550158,
+        "defect_gradient_bound": [
+          41.87973959949549,
+          115.06120192559267,
+          8.359561440290138,
+          92.23369426505009
+        ],
+        "flux_error_bound": 60.96843952714505,
+        "count_error_bound": 61.14859701302563,
+        "flux_gradient_error_bound": [
+          1645.2796062341029,
+          87688.16633696595,
+          6184.185609301571,
+          47418.0508417904
+        ],
+        "count_gradient_error_bound": [
+          1656.2224632659445,
+          87688.37337220793,
+          6184.617783787782,
+          47426.116387023256
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 9.202837132693542e-05,
+          "real_arithmetic_majorant": 60.96843952714505,
+          "floating_comparison_guard": 2.5499794223107935e-13,
+          "maximum_scaled_error": 1.5094427877879526e-06,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.0006492784948775717,
+          "real_arithmetic_majorant": 61.14859701302563,
+          "floating_comparison_guard": 2.0850567896416884e-13,
+          "maximum_scaled_error": 1.061804402052369e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            0.003046179317175879,
+            0.02015226279504223,
+            0.00039382588666225793,
+            0.009092186035551286
+          ],
+          "real_arithmetic_majorant": [
+            1645.2796062341029,
+            87688.16633696595,
+            6184.185609301571,
+            47418.0508417904
+          ],
+          "floating_comparison_guard": [
+            2.1938159689662176e-12,
+            4.495457133441135e-13,
+            4.849777210581351e-13,
+            1.747129800067757e-12
+          ],
+          "maximum_scaled_error": 1.8514660399567618e-06,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.012016934786082428,
+            0.011614043277570762,
+            0.001624088985134567,
+            0.009544469932306787
+          ],
+          "real_arithmetic_majorant": [
+            1656.2224632659445,
+            87688.37337220793,
+            6184.617783787782,
+            47426.116387023256
+          ],
+          "floating_comparison_guard": [
+            7.066043163832667e-13,
+            2.9809467528100116e-13,
+            4.2813090521295097e-13,
+            7.764405169997946e-13
+          ],
+          "maximum_scaled_error": 7.255628427105103e-06,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 9.202837132693542e-05,
+          "real_arithmetic_majorant": 1.5519200271550158,
+          "floating_comparison_guard": 2.549979422310793e-13,
+          "maximum_scaled_error": 5.929968665693875e-05,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            0.003046179317176101,
+            0.02015226279504234,
+            0.00039382588666218854,
+            0.00899079646128298
+          ],
+          "real_arithmetic_majorant": [
+            41.87973959949549,
+            115.06120192559267,
+            8.359561440290138,
+            92.23369426505009
+          ],
+          "floating_comparison_guard": [
+            2.1938159689662168e-12,
+            4.4765997956213526e-13,
+            4.84977721058135e-13,
+            1.7471298000677564e-12
+          ],
+          "maximum_scaled_error": 0.0001751438578581358,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 7.808966147326846e-17,
+          "maximum_scaled_error": 3.904483073663423e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 7.108524347818891e-16,
+          "maximum_scaled_error": 0.00035542621739094454,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.4135496526618355,
+          "majorant": 2.1535131241579597,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.015831496954490376,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n64",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 64,
+      "step": 0.015625,
+      "delay": 16,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.28837828103949,
+        "resolvent_bound": 8.842229684462213,
+        "defect_bound": 0.38798000678875394,
+        "defect_gradient_bound": [
+          10.469934899873872,
+          28.765300481398167,
+          2.0898903600725345,
+          23.058423566262523
+        ],
+        "flux_error_bound": 3.4306083330053707,
+        "count_error_bound": 3.475647704475515,
+        "flux_gradient_error_bound": [
+          92.57756916605166,
+          1307.639028676972,
+          92.64042671997282,
+          758.5294605215859
+        ],
+        "count_gradient_error_bound": [
+          95.31328342401206,
+          1307.6907874874696,
+          92.74847034152543,
+          760.545846829801
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 3.4921569801449337e-06,
+          "real_arithmetic_majorant": 3.4306083330053707,
+          "floating_comparison_guard": 2.5499794223107935e-13,
+          "maximum_scaled_error": 1.0179410300345723e-06,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 0.00016388984002895911,
+          "real_arithmetic_majorant": 3.475647704475515,
+          "floating_comparison_guard": 2.0850695447382108e-13,
+          "maximum_scaled_error": 4.7153754915353456e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            6.455911519331892e-05,
+            0.0011148099052520344,
+            1.4876189009083163e-05,
+            0.0006019058448742953
+          ],
+          "real_arithmetic_majorant": [
+            92.57756916605166,
+            1307.639028676972,
+            92.64042671997282,
+            758.5294605215859
+          ],
+          "floating_comparison_guard": [
+            2.213796175935419e-12,
+            4.475560055093958e-13,
+            4.849777210581351e-13,
+            1.7813305291308604e-12
+          ],
+          "maximum_scaled_error": 8.525364269525999e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.004289913634055155,
+            0.0006548717934209414,
+            0.00040942769713807683,
+            0.0032946183933600798
+          ],
+          "real_arithmetic_majorant": [
+            95.31328342401206,
+            1307.6907874874696,
+            92.74847034152543,
+            760.545846829801
+          ],
+          "floating_comparison_guard": [
+            7.070153766343526e-13,
+            2.9669986112430505e-13,
+            4.281252364917073e-13,
+            7.759784047564467e-13
+          ],
+          "maximum_scaled_error": 4.500855998183329e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 3.4921569801449337e-06,
+          "real_arithmetic_majorant": 0.38798000678875394,
+          "floating_comparison_guard": 2.549979422310793e-13,
+          "maximum_scaled_error": 9.000868392798488e-06,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            6.455911519331892e-05,
+            0.0011148099052519234,
+            1.4876189009248612e-05,
+            0.0006019058448747949
+          ],
+          "real_arithmetic_majorant": [
+            10.469934899873872,
+            28.765300481398167,
+            2.0898903600725345,
+            23.058423566262523
+          ],
+          "floating_comparison_guard": [
+            2.2137961759354192e-12,
+            4.4765997956213526e-13,
+            4.84977721058135e-13,
+            1.7813305291308608e-12
+          ],
+          "maximum_scaled_error": 3.875537145780302e-05,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 7.445373945995487e-17,
+          "maximum_scaled_error": 3.7226869729977435e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 7.479876906659605e-16,
+          "maximum_scaled_error": 0.00037399384533298025,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.4151640154588496,
+          "majorant": 1.28837828103949,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.017370909462442796,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n128",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "step": 0.0078125,
+      "delay": 32,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0720945702598725,
+        "resolvent_bound": 5.774822591982001,
+        "defect_bound": 0.09699500169718848,
+        "defect_gradient_bound": [
+          2.617483724968468,
+          7.191325120349542,
+          0.5224725900181336,
+          5.764605891565631
+        ],
+        "flux_error_bound": 0.5601289271102565,
+        "count_error_bound": 0.5713887699777926,
+        "flux_gradient_error_bound": [
+          15.11550414909311,
+          153.84460112114715,
+          10.925249017798501,
+          92.43295700578365
+        ],
+        "count_gradient_error_bound": [
+          15.79943271358321,
+          153.85754082377156,
+          10.952259923186656,
+          92.93705358283742
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 1.762235931068723e-07,
+          "real_arithmetic_majorant": 0.5601289271102565,
+          "floating_comparison_guard": 2.5508308551235776e-13,
+          "maximum_scaled_error": 3.1461255539138395e-07,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 4.124151358876485e-05,
+          "real_arithmetic_majorant": 0.5713887699777926,
+          "floating_comparison_guard": 2.085073276926604e-13,
+          "maximum_scaled_error": 7.217767613870444e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            2.61587964689447e-06,
+            1.3792467479012416e-05,
+            9.39150716972037e-07,
+            9.18778102221296e-06
+          ],
+          "real_arithmetic_majorant": [
+            15.11550414909311,
+            153.84460112114715,
+            10.925249017798501,
+            92.43295700578365
+          ],
+          "floating_comparison_guard": [
+            2.2222148005649902e-12,
+            4.4767891213574674e-13,
+            4.852021564792998e-13,
+            1.7813305291308604e-12
+          ],
+          "maximum_scaled_error": 1.7305937143029603e-07,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.0010603459694827518,
+            5.4891688426279145e-05,
+            0.00010382805679226732,
+            0.0008145599371166129
+          ],
+          "real_arithmetic_majorant": [
+            15.79943271358321,
+            153.85754082377156,
+            10.952259923186656,
+            92.93705358283742
+          ],
+          "floating_comparison_guard": [
+            7.070170187842675e-13,
+            2.9677329268730807e-13,
+            4.2812546303585927e-13,
+            7.760199797418957e-13
+          ],
+          "maximum_scaled_error": 6.711291403336877e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 1.762235931068723e-07,
+          "real_arithmetic_majorant": 0.09699500169718848,
+          "floating_comparison_guard": 2.550830855123577e-13,
+          "maximum_scaled_error": 1.8168316925914019e-06,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            2.61587964689447e-06,
+            1.3792467479012416e-05,
+            7.764794766329519e-07,
+            9.18778102221296e-06
+          ],
+          "real_arithmetic_majorant": [
+            2.617483724968468,
+            7.191325120349542,
+            0.5224725900181336,
+            5.764605891565631
+          ],
+          "floating_comparison_guard": [
+            2.2222148005649894e-12,
+            4.47680241046021e-13,
+            4.852021564792999e-13,
+            1.7813305291308608e-12
+          ],
+          "maximum_scaled_error": 1.917931291964889e-06,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.1258256362113768e-16,
+          "maximum_scaled_error": 5.629128181056884e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.101963439802371e-15,
+          "maximum_scaled_error": 0.0005509817199011855,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.41599300382016097,
+          "majorant": 1.0720945702598725,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.015697134627771447,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n256",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 256,
+      "step": 0.00390625,
+      "delay": 64,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.018023642564968,
+        "resolvent_bound": 5.1835143231452525,
+        "defect_bound": 0.02424875042429712,
+        "defect_gradient_bound": [
+          0.654370931242117,
+          1.7978312800873855,
+          0.1306181475045334,
+          1.4411514728914077
+        ],
+        "flux_error_bound": 0.12569374514271864,
+        "count_error_bound": 0.12850870585960267,
+        "flux_gradient_error_bound": [
+          3.3919410947434105,
+          31.942222459759336,
+          2.2699350035349446,
+          19.383128480076845
+        ],
+        "count_gradient_error_bound": [
+          3.5629232358659353,
+          31.945457385415434,
+          2.276687729881983,
+          19.509152624340288
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 2.8255536799193237e-10,
+          "real_arithmetic_majorant": 0.12569374514271864,
+          "floating_comparison_guard": 2.5508848605612924e-13,
+          "maximum_scaled_error": 2.2479668154571426e-09,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 1.0348275573464523e-05,
+          "real_arithmetic_majorant": 0.12850870585960267,
+          "floating_comparison_guard": 2.0850741227835968e-13,
+          "maximum_scaled_error": 8.052587180166106e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            4.269403719447951e-09,
+            3.7003711650385185e-08,
+            1.5108132522811957e-09,
+            2.2924021791936866e-08
+          ],
+          "real_arithmetic_majorant": [
+            3.3919410947434105,
+            31.942222459759336,
+            2.2699350035349446,
+            19.383128480076845
+          ],
+          "floating_comparison_guard": [
+            2.2222148005649902e-12,
+            4.4774070326361583e-13,
+            4.852021564792998e-13,
+            1.7830740626181155e-12
+          ],
+          "maximum_scaled_error": 1.2586904077024133e-09,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            0.00026876842216745633,
+            1.3903288409385789e-05,
+            2.5950002120956467e-05,
+            0.00020744802189983508
+          ],
+          "real_arithmetic_majorant": [
+            3.5629232358659353,
+            31.945457385415434,
+            2.276687729881983,
+            19.509152624340288
+          ],
+          "floating_comparison_guard": [
+            7.070175727248229e-13,
+            2.9677428406108567e-13,
+            4.2812550105478896e-13,
+            7.760209491036425e-13
+          ],
+          "maximum_scaled_error": 7.543480574093293e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 2.8255536799193237e-10,
+          "real_arithmetic_majorant": 0.02424875042429712,
+          "floating_comparison_guard": 2.550884860561293e-13,
+          "maximum_scaled_error": 1.1652368185778389e-08,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            4.269403719447951e-09,
+            3.7003711650385185e-08,
+            1.2435981688874165e-09,
+            2.292402234704838e-08
+          ],
+          "real_arithmetic_majorant": [
+            0.654370931242117,
+            1.7978312800873855,
+            0.1306181475045334,
+            1.4411514728914077
+          ],
+          "floating_comparison_guard": [
+            2.2222148005649894e-12,
+            4.4774070680617443e-13,
+            4.852021564792999e-13,
+            1.7830740626181155e-12
+          ],
+          "maximum_scaled_error": 2.0582416192345574e-08,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.0991575925320904e-16,
+          "maximum_scaled_error": 5.495787962660452e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 1.6537891676222302e-15,
+          "maximum_scaled_error": 0.0008268945838111151,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.41640633351720563,
+          "majorant": 1.018023642564968,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.014028202658664668,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n512",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 512,
+      "step": 0.001953125,
+      "delay": 128,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.004505910641242,
+        "resolvent_bound": 5.0452625965544255,
+        "defect_bound": 0.00606218760607428,
+        "defect_gradient_bound": [
+          0.16359273281052925,
+          0.44945782002184637,
+          0.03265453687613335,
+          0.3602878682228519
+        ],
+        "flux_error_bound": 0.03058532838222238,
+        "count_error_bound": 0.03128906856144339,
+        "flux_gradient_error_bound": [
+          0.8253682959170852,
+          7.625744926387532,
+          0.5420103722375168,
+          4.639223291664252
+        ],
+        "count_gradient_error_bound": [
+          0.8681138311977163,
+          7.626553657801557,
+          0.5436985538242765,
+          4.670729327730113
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 2.980948821118545e-14,
+          "real_arithmetic_majorant": 0.03058532838222238,
+          "floating_comparison_guard": 2.550982995113748e-13,
+          "maximum_scaled_error": 9.746335837369491e-13,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 2.5864965801643096e-06,
+          "real_arithmetic_majorant": 0.03128906856144339,
+          "floating_comparison_guard": 2.0850743053433314e-13,
+          "maximum_scaled_error": 8.26645438507664e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            4.445332990599127e-13,
+            3.723688024592775e-12,
+            1.6009416015094757e-13,
+            2.3172574969976267e-12
+          ],
+          "real_arithmetic_majorant": [
+            0.8253682959170852,
+            7.625744926387532,
+            0.5420103722375168,
+            4.639223291664252
+          ],
+          "floating_comparison_guard": [
+            2.223161518966106e-12,
+            4.4774070680653107e-13,
+            4.852252999337242e-13,
+            1.7830740626181155e-12
+          ],
+          "maximum_scaled_error": 5.385878052957977e-13,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            6.715599023399133e-05,
+            3.4761286812901027e-06,
+            6.497689635676096e-06,
+            5.1834465271547586e-05
+          ],
+          "real_arithmetic_majorant": [
+            0.8681138311977163,
+            7.626553657801557,
+            0.5436985538242765,
+            4.670729327730113
+          ],
+          "floating_comparison_guard": [
+            7.070176901038328e-13,
+            2.9677430520531856e-13,
+            4.2812549617354523e-13,
+            7.760210458970058e-13
+          ],
+          "maximum_scaled_error": 7.735850739906204e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 2.980948821118545e-14,
+          "real_arithmetic_majorant": 0.00606218760607428,
+          "floating_comparison_guard": 2.550982995113748e-13,
+          "maximum_scaled_error": 4.917282365207918e-12,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            4.4431125445498765e-13,
+            3.723688024592775e-12,
+            1.3146428390342635e-13,
+            2.316924430090239e-12
+          ],
+          "real_arithmetic_majorant": [
+            0.16359273281052925,
+            0.44945782002184637,
+            0.03265453687613335,
+            0.3602878682228519
+          ],
+          "floating_comparison_guard": [
+            2.223161518966106e-12,
+            4.4774070680617443e-13,
+            4.852252999337242e-13,
+            1.7830740626181155e-12
+          ],
+          "maximum_scaled_error": 8.28484422499996e-12,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.2240163513190492e-16,
+          "maximum_scaled_error": 6.120081756595246e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 2.186339323423048e-15,
+          "maximum_scaled_error": 0.001093169661711524,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.4166124949259275,
+          "majorant": 1.004505910641242,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.01401740193250589,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "prefix": "grid_d2_n1024",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 1024,
+      "step": 0.0009765625,
+      "delay": 256,
+      "majorants": {
+        "kernel_derivative_bounds": [
+          1.2438964415193028,
+          73.53109489559571,
+          14174.369269653005
+        ],
+        "flux_derivative_bounds": [
+          0.9156882442907122,
+          22.690964354266505,
+          2213.7751865005353
+        ],
+        "kernel_mixed_derivative_bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            34.722811315011015,
+            4070.5990473822035,
+            1188249.1169586645
+          ],
+          [
+            2.444800605509394,
+            127.79705766429487,
+            24662.67742845033
+          ],
+          [
+            18.284348770503904,
+            2183.063607997775,
+            642073.7058526374
+          ]
+        ],
+        "flux_mixed_derivative_bounds": [
+          [
+            15.435857556105287,
+            874.2092812440178,
+            134465.82720726947
+          ],
+          [
+            3.7163310604677005,
+            56.88059845642675,
+            2544.0490535773147
+          ],
+          [
+            3.7955321323002598,
+            57.948208902120705,
+            5310.560086554228
+          ],
+          [
+            13.107442710396564,
+            658.276803985405,
+            99109.41982138946
+          ]
+        ],
+        "depth": 4,
+        "operator_row_norm_bound": 1.0011264776603106,
+        "resolvent_bound": 5.011277473271138,
+        "defect_bound": 0.00151554690151857,
+        "defect_gradient_bound": [
+          0.04089818320263231,
+          0.11236445500546159,
+          0.008163634219033338,
+          0.09007196705571298
+        ],
+        "flux_error_bound": 0.007594826047265881,
+        "count_error_bound": 0.007770761092071132,
+        "flux_gradient_error_bound": [
+          0.20495214418106733,
+          1.8846320455491432,
+          0.13395881112385186,
+          1.1472739236360547
+        ],
+        "count_gradient_error_bound": [
+          0.21563852800122513,
+          1.8848342284026494,
+          0.13438085652054177,
+          1.15515043265252
+        ]
+      },
+      "checks": {
+        "flux": {
+          "maximum_absolute_error": 7.771561172376096e-16,
+          "real_arithmetic_majorant": 0.007594826047265881,
+          "floating_comparison_guard": 2.550982995113748e-13,
+          "maximum_scaled_error": 1.0232704638327831e-13,
+          "passed": true
+        },
+        "count": {
+          "maximum_absolute_error": 6.468796653513915e-07,
+          "real_arithmetic_majorant": 0.007770761092071132,
+          "floating_comparison_guard": 2.085074350936418e-13,
+          "maximum_scaled_error": 8.324534208033696e-05,
+          "passed": true
+        },
+        "flux_gradient": {
+          "maximum_absolute_error": [
+            1.509903313490213e-14,
+            3.1086244689504383e-15,
+            1.9984014443252818e-15,
+            1.1546319456101628e-14
+          ],
+          "real_arithmetic_majorant": [
+            0.20495214418106733,
+            1.8846320455491432,
+            0.13395881112385186,
+            1.1472739236360547
+          ],
+          "floating_comparison_guard": [
+            2.223161518966106e-12,
+            4.4774070680617453e-13,
+            4.852252999337242e-13,
+            1.783187931292364e-12
+          ],
+          "maximum_scaled_error": 7.367101815435964e-14,
+          "passed": true
+        },
+        "count_gradient": {
+          "maximum_absolute_error": [
+            1.679171128261131e-05,
+            8.690191039412154e-07,
+            1.6243420048848989e-06,
+            1.2956896150620456e-05
+          ],
+          "real_arithmetic_majorant": [
+            0.21563852800122513,
+            1.8848342284026494,
+            0.13438085652054177,
+            1.15515043265252
+          ],
+          "floating_comparison_guard": [
+            7.070177194113783e-13,
+            2.9677430987200693e-13,
+            4.281254949298235e-13,
+            7.760210697190243e-13
+          ],
+          "maximum_scaled_error": 7.786971761586526e-05,
+          "passed": true
+        },
+        "defect": {
+          "maximum_absolute_error": 7.771561172376096e-16,
+          "real_arithmetic_majorant": 0.00151554690151857,
+          "floating_comparison_guard": 2.550982995113748e-13,
+          "maximum_scaled_error": 5.127892223778041e-13,
+          "passed": true
+        },
+        "defect_gradient": {
+          "maximum_absolute_error": [
+            1.509903313490213e-14,
+            2.220446049250313e-15,
+            1.9984014443252818e-15,
+            1.1546319456101628e-14
+          ],
+          "real_arithmetic_majorant": [
+            0.04089818320263231,
+            0.11236445500546159,
+            0.008163634219033338,
+            0.09007196705571298
+          ],
+          "floating_comparison_guard": [
+            2.223161518966106e-12,
+            4.4774070680617443e-13,
+            4.852252999337242e-13,
+            1.7831879312923647e-12
+          ],
+          "maximum_scaled_error": 3.691859136938278e-13,
+          "passed": true
+        },
+        "resolvent_identity": {
+          "maximum_absolute_error": 1.0386703153771425e-16,
+          "maximum_scaled_error": 5.193351576885713e-05,
+          "finite": true,
+          "passed": true
+        },
+        "tangent_resolvent_identity": {
+          "maximum_absolute_error": 3.2563447875882904e-15,
+          "maximum_scaled_error": 0.0016281723937941453,
+          "finite": true,
+          "passed": true
+        },
+        "operator_row_norm": {
+          "actual": 0.41671548458322905,
+          "majorant": 1.0011264776603106,
+          "passed": true
+        },
+        "nonnegative_flux_count": {
+          "passed": true
+        }
+      },
+      "terminal_count_error_over_h_squared": -0.014017407374922186,
+      "predicted_terminal_count_leading_coefficient": -0.014017407384379307,
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n32_p0",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "initial_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.230001,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.229999,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 6.908278393780165e-10,
+        "maximum_scaled_error": 3.593698458568374e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n32_p1",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "reset_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.170001,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.169999,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 1.1570566726959441e-10,
+        "maximum_scaled_error": 0.00023304086361622062,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n32_p2",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "drift",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        0.120001,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        0.119999,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.261046905260855e-10,
+        "maximum_scaled_error": 7.1046190898372555e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n32_p3",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 32,
+      "parameter": "sigma",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31000099999999997,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.309999,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 4.594111757683095e-10,
+        "maximum_scaled_error": 1.0789588777635155e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n128_p0",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "initial_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.230001,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.229999,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 8.193543621359822e-10,
+        "maximum_scaled_error": 6.364561305194655e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n128_p1",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "reset_margin",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.170001,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.169999,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 1.0380207804416841e-10,
+        "maximum_scaled_error": 0.00026242858015865705,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n128_p2",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "drift",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        0.120001,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        0.119999,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 2.374946905803199e-10,
+        "maximum_scaled_error": 1.0023790571305185e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "finite_difference",
+      "prefix": "fd_d2_n128_p3",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "steps": 128,
+      "parameter": "sigma",
+      "increment": 1e-06,
+      "plus_parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31000099999999997,
+        0.25,
+        1.0
+      ],
+      "minus_parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.309999,
+        0.25,
+        1.0
+      ],
+      "check": {
+        "maximum_absolute_error": 5.206297615245603e-10,
+        "maximum_scaled_error": 2.4439097558134356e-05,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d2_t0",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.0,
+      "reference_decimal_strings": [
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      "check": {
+        "maximum_absolute_error": 0.0,
+        "maximum_scaled_error": 0.0,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d2_t1",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.0078125,
+      "reference_decimal_strings": [
+        "0.0000000000001610371890600521335551294117229304361209588830001530368389735949881671",
+        "0.0000000000000000352250613402991929014035054093815541358797150756667191128005344068001",
+        "-0.00000000004883427440224455952330546598718393752394544467754044184108238061629784",
+        "0.0",
+        "-0.0000000000003869877819828906527486197659764659324017631171360525315267418649266214",
+        "0.0000000000363816827301748262442177636746894718567145082512481590834000836924177",
+        "-0.00000000000001098418646637237262097230548441014472833760880244363284338235488862084",
+        "0.0",
+        "-0.00000000000000008464006835276021795567591409736376704794095092404822645148312603854516",
+        "0.000000000000008182321598283796956531961685904090668304455653009654413001962240368695"
+      ],
+      "check": {
+        "maximum_absolute_error": 1.357093192469811e-25,
+        "maximum_scaled_error": 6.785465929212726e-14,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d2_t2",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.125,
+      "reference_decimal_strings": [
+        "0.5506211165328046543621978742899847375323276056120670973053151902800025",
+        "0.02671715588801861270305017888296019197791063637162975176564500754141089",
+        "-8.836144868759255590546990343843129559471732401511200296018126789640684",
+        "0.0",
+        "-1.403768715406213813188636879726412439929954804881015252307512863155292",
+        "7.099243760204434003963773897650810636195391482133702516190805964225131",
+        "-0.6335162799785556258237394043783827925786998653691762236030468849149975",
+        "0.0",
+        "-0.06711221051555530814206603657998176502080648047246667211000410683705999",
+        "0.4960071279255949614513748844232044313024490570693505559989698393531415"
+      ],
+      "check": {
+        "maximum_absolute_error": 3.552713678800501e-15,
+        "maximum_scaled_error": 3.599374914823635e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d2_t3",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.25,
+      "reference_decimal_strings": [
+        "0.5799242275828725255888767297147981554702598222961947031877870017993803",
+        "0.1021725938096944316315078133141727662310009418928227229774011021961481",
+        "-3.754565306388683326191209289735732172706244134152457458981051285849943",
+        "0.0",
+        "-1.568993747882901810237946830138207614972535846591217845814248116788882",
+        "3.392997645855952968820682877567416193090203334263720577960068580201294",
+        "-1.399166462234542988131312649487579261156021201549596682826404367502978",
+        "0.0",
+        "-0.2653847710209053302899172676575682720487726090524878179471615959118444",
+        "1.140820834956301749161481805155181550770952371180562014022364819507491"
+      ],
+      "check": {
+        "maximum_absolute_error": 4.440892098500626e-16,
+        "maximum_scaled_error": 7.031205957045312e-07,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d2_t4",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 0.5,
+      "reference_decimal_strings": [
+        "0.4367462876108449762995006950687062739621046398129985191092912496246675",
+        "0.2221283931742447424848136495701723533927028134714705040524533135659234",
+        "-1.94082900857767613666898298182919002612324380016621526444521650644336",
+        "-1.351965492156619955832362142727477711776156726027784870867903334447667",
+        "-1.445875097852911992422803591596615440295771523906644251616108718253199",
+        "2.741063927038194769629374895443239286557885102155702428812691663197687",
+        "-1.94267360669361769810095465474506230363539409925591530507254894199454",
+        "-0.1175607150544377689604719649525998603690194641152647788490884038018137",
+        "-0.6162881926530780830459773600324209362141499857371655725796094085381688",
+        "1.744370432958567365275295501340788693092506879741337558017269225712587"
+      ],
+      "check": {
+        "maximum_absolute_error": 4.440892098500626e-16,
+        "maximum_scaled_error": 1.525162462442672e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "kind": "arbitrary_precision",
+      "prefix": "mp_d2_t5",
+      "parameters": [
+        0.23,
+        0.17,
+        0.12,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "horizon": 1.0,
+      "reference_decimal_strings": [
+        "0.3397307873372373953417374335278027508958390401041283391189970697755575",
+        "0.4170254041368559092658921641557440069296673743467000809333551659888368",
+        "-0.9136185376342709531820453007535130847160140800092861819163357578847403",
+        "-1.405044395550260113140051962219407856747681915152868962864319677309334",
+        "-1.552971645262840745153432868240927593001126241316006448242525435132753",
+        "2.049504543003120812342735495955725861859151382590466118663599220787037",
+        "-2.609496857111211470562748075992828627268137336719407218934248001575018",
+        "-0.8052272249595020812407594845884126117334421770273701290221304915816046",
+        "-1.382915837467478823893535094946307617883840102353247724473126181616514",
+        "2.912976793144488668200724116029227297388637292201096715404773977329707"
+      ],
+      "check": {
+        "maximum_absolute_error": 1.7763568394002505e-15,
+        "maximum_scaled_error": 6.01018158139641e-06,
+        "finite": true,
+        "passed": true
+      },
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "passed": true,
+  "scope": "Constant coefficients, cold point initial state, exact spatial integration, fixed positive refractory time; flux, count and four physical tangents only",
+  "parameter_order": [
+    "initial_margin",
+    "reset_margin",
+    "drift",
+    "sigma",
+    "refractory",
+    "horizon"
+  ],
+  "tangent_order": [
+    "initial_margin",
+    "reset_margin",
+    "drift",
+    "sigma"
+  ],
+  "source_after": [
+    {
+      "path": "volterra.py",
+      "sha256": "ae8c23424287ed0634231bd0e78a456094de20e41b52d4a3eb9c8778511b8aee",
+      "expected_sha256": "ae8c23424287ed0634231bd0e78a456094de20e41b52d4a3eb9c8778511b8aee"
+    },
+    {
+      "path": "reference.py",
+      "sha256": "da47575168ea1ab3aa43228143d32012ba30a6aadb7e7a404302c039980699fa",
+      "expected_sha256": "da47575168ea1ab3aa43228143d32012ba30a6aadb7e7a404302c039980699fa"
+    },
+    {
+      "path": "bounds.py",
+      "sha256": "fa843082966a1cc034b15f2f67283ffad3aa852016dd6496be5a7445d2f06409",
+      "expected_sha256": "fa843082966a1cc034b15f2f67283ffad3aa852016dd6496be5a7445d2f06409"
+    },
+    {
+      "path": "qualify.py",
+      "sha256": "58d575ba6ec964c68ef759cc20290935690f13074a0d99913f9423a8f459d1ca",
+      "expected_sha256": "58d575ba6ec964c68ef759cc20290935690f13074a0d99913f9423a8f459d1ca"
+    },
+    {
+      "path": "protocol_v1.json",
+      "sha256": "3ce482251a7c0f3b67909b1771dbe820a97d6e6f5b76f13a0851ac0d1618df25",
+      "expected_sha256": "3ce482251a7c0f3b67909b1771dbe820a97d6e6f5b76f13a0851ac0d1618df25"
+    },
+    {
+      "path": "../affine_renewal/reference.py",
+      "sha256": "2737822df696c1ca0deb329892a478933daa7c2c970ea343f60534b2ad9ec809",
+      "expected_sha256": "2737822df696c1ca0deb329892a478933daa7c2c970ea343f60534b2ad9ec809"
+    },
+    {
+      "path": "../causal_network/CONTINUUM_TIME_ERROR_ZH.md",
+      "sha256": "5e4219568ed4e314b87f842eada06eec907b95fa3ff0a30eec831c5ae7d27a61",
+      "expected_sha256": "5e4219568ed4e314b87f842eada06eec907b95fa3ff0a30eec831c5ae7d27a61"
+    }
+  ],
+  "record_counts": {
+    "grid": 24,
+    "finite_difference": 24,
+    "arbitrary_precision": 18
+  },
+  "raw_arrays": {
+    "name": "arrays.npz",
+    "sha256": "711dca99835de4db6e7e57e1240e18843e8cdb5988540615ec1be42c8c1d0e98",
+    "bytes": 1816956,
+    "arrays": 564
+  },
+  "elapsed_seconds": 1.2071329159989546
+}

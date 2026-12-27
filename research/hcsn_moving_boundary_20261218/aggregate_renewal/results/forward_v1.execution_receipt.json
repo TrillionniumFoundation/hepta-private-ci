@@ -1,0 +1,20 @@
+{
+  "source_commit": "c1d20fefa03021106b3e5ecd90c9c148e00dd22e",
+  "started_utc": "2026-12-18T10:40:15.281164+00:00",
+  "driver_pid": 5,
+  "command": [
+    "/workspace/scratch/db834df99332/.venv-hcsn/bin/python",
+    "-B",
+    "/workspace/scratch/db834df99332/hepta-private-ci/research/hcsn_moving_boundary_20261218/aggregate_renewal/qualify.py",
+    "--source-commit",
+    "c1d20fefa03021106b3e5ecd90c9c148e00dd22e",
+    "--output-dir",
+    "/workspace/scratch/db834df99332/hepta-private-ci/research/hcsn_moving_boundary_20261218/aggregate_renewal/results/forward_v1"
+  ],
+  "scope": "One frozen forward parity/domain/budget qualification; no performance comparison or Monte Carlo.",
+  "child_pid": 6,
+  "finished_utc": "2026-12-18T10:40:16.798363+00:00",
+  "process_seconds": 1.5172520039996016,
+  "exit_code": 0,
+  "combined_stdout_stderr": "{\"stage\": \"case_one_interval_no_reset\", \"passed\": true}\n{\"stage\": \"case_flat_no_reset\", \"passed\": true}\n{\"stage\": \"case_hump_with_reset\", \"passed\": true}\n{\"stage\": \"case_alternating_delay_one\", \"passed\": true}\n{\"stage\": \"domain_nonuniform_times\", \"passed\": true}\n{\"stage\": \"domain_misaligned_delay\", \"passed\": true}\n{\"stage\": \"domain_nonpositive_reset\", \"passed\": true}\n{\"stage\": \"domain_nonfinite_boundary\", \"passed\": true}\n{\"stage\": \"domain_nonpositive_sigma\", \"passed\": true}\n{\"stage\": \"domain_wrong_boundary_shape\", \"passed\": true}\n{\"stage\": \"domain_unsupported_tiny_sigma\", \"passed\": true}\n{\"stage\": \"domain_unresolved_spatial_grid\", \"passed\": true}\n{\"stage\": \"domain_trainable_times_configuration\", \"passed\": true}\n{\"stage\": \"domain_trainable_refractory_configuration\", \"passed\": true}\n{\"stage\": \"budget\", \"passed\": true}\n{\"passed\": true, \"stages\": 15, \"source_unchanged\": true}\n"
+}

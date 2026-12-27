@@ -1,0 +1,36 @@
+{
+  "schema": "hcsn.affine-four-channel-identification.v1",
+  "status": "frozen",
+  "source_manifest": "FROZEN_SOURCES.json",
+  "horizon": 0.5,
+  "reset_margin": 0.17,
+  "mpmath_digits": 70,
+  "seed": 20261218,
+  "recovery_panel": {
+    "lower": [0.08, 0.45, 0.25, 0.3],
+    "upper": [0.35, 0.75, 0.35, 1.5],
+    "all_corners": true,
+    "random_count": 64,
+    "parameter_absolute_tolerance": 2e-9,
+    "determinant_relative_tolerance": 5e-10
+  },
+  "inverse_derivative_panel": {
+    "random_count": 16,
+    "lower": [0.1, 0.5, 0.26, 0.5],
+    "upper": [0.3, 0.7, 0.34, 1.2],
+    "observation_coordinate_step": 1e-7,
+    "absolute_tolerance": 1e-5,
+    "relative_tolerance": 5e-6
+  },
+  "noise_panel": {
+    "points": [[0.15, 0.6, 0.3, 0.7], [0.3, 0.5, 0.32, 1.0]],
+    "absolute_standard_deviations": [1e-8, 1e-6],
+    "draws_each": 100,
+    "policy": "retain all accepted recoveries and all rejected observations; descriptive sensitivity, no success threshold"
+  },
+  "known_tail_rejection": [1.0, 0.15, 0.35, 1.0],
+  "two_channel_scale_counterexample": {"point": [0.2, 0.6, 0.3, 0.8], "alpha": 1.1},
+  "claim": "unique and differentiable raw-channel inverse in the declared two-event chart; not label-only learning or LayerNorm inversion",
+  "runtime": "local CPU for tiny deterministic algebra/precision checks; no GPU allocation or long-running compute",
+  "execution": "one frozen run, persist each stage and all failed records; no automatic rerun or threshold adjustment"
+}

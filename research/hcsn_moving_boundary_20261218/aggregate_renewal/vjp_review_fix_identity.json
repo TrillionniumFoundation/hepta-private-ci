@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.hcsn.aggregate-vjp-review-fix.v1",
+  "scientific_execution": false,
+  "description": "Independent review: catch OSError in final source hash read; retain source_after_error and failed summary. No numerical function or protocol change.",
+  "prior_runner": {
+    "sha256": "f37a50f50f56acc7e92e5809c9163e5c55bf4e7d77eb8fcf64ea687a652152e7",
+    "bytes": 16247,
+    "lines": 437,
+    "ast_sha256": "3d0438974285849c42f096f2f754590934cd4ee49851c38501acc40e17e36ea7"
+  },
+  "pre_format": {
+    "sha256": "d4ff20e94aaa9c006e0652ecb34945091f211bddae4b57b4c6a8e8ee5506bf7f",
+    "ast_sha256": "9c7aaeecf72732aa29e1f353599afaa5a97d0b9cfe0d40de8648a19612e295b5",
+    "bytes": 16411,
+    "lines": 441
+  },
+  "post_format": {
+    "sha256": "0261773041d45a4d930458617c3461f6310f7be3428a68ecc2f00db8cd3dc51c",
+    "bytes": 16428,
+    "lines": 442,
+    "ast_sha256": "9c7aaeecf72732aa29e1f353599afaa5a97d0b9cfe0d40de8648a19612e295b5"
+  },
+  "formatting_ast_unchanged": true,
+  "lint": "scoped ruff check passed",
+  "repo_formatter": "just fmt exit 0; no applicable changed files"
+}

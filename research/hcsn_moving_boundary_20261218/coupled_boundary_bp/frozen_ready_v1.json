@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.coupled-boundary-bp.frozen-ready.v1",
+  "created_utc": "2026-12-18T12:13:42.750585+00:00",
+  "scientific_runs": 0,
+  "formal_run_requires_source_publication": true,
+  "frozen_source_count": 17,
+  "new_python_lines": 567,
+  "static_parse_compile_ruff_format_passed": true,
+  "format_preserved_python_AST": true,
+  "frozen_operator_dependencies_unchanged": true,
+  "independent_static_review": "Requested from learning_review; its separate report must be read before publication authorization.",
+  "files": {
+    "__init__.py": {
+      "sha256": "db951ce39ac1cd7879badb37304d380ff9242f77654fbd30dc23330359526ebd",
+      "bytes": 75,
+      "lines": 1
+    },
+    "model.py": {
+      "sha256": "c622a689f9a52df1e70c6b23d574d884fec9a18d48e33db12cd229d4f65ef166",
+      "bytes": 7920,
+      "lines": 189
+    },
+    "qualify.py": {
+      "sha256": "010753cd123e35d503d974e6e1e393e7f1636c17363cc756f8d14b067459ec3f",
+      "bytes": 14487,
+      "lines": 377
+    },
+    "protocol_v1.json": {
+      "sha256": "3d4b3d3cf898e98c7419641bf988f59713e26c1fe8043ca8dc1377a791f0d7c3",
+      "bytes": 4192,
+      "lines": 208
+    },
+    "THEORY_ZH.md": {
+      "sha256": "9fbd1569a251550f9f576878ae9969e0dfc5083abe6f9e9617a9e9e8163d5a3e",
+      "bytes": 3764,
+      "lines": 70
+    },
+    "frozen_sources.json": {
+      "sha256": "bc4edf6b09aa035759036a5c5320cc230f8cb253117e7c44faf2fc5e44681073",
+      "bytes": 6485,
+      "lines": 130
+    },
+    "static_before_format.json": {
+      "sha256": "7c0d33df7afca4252fb854ec0f018b0ba64767dfc74fb282f586d7e9897675bb",
+      "bytes": 695,
+      "lines": 20
+    },
+    "static_checks.json": {
+      "sha256": "0b1a92d68111f32abfdb27d0d33130269260d6a3214d999f3ecac651e475634c",
+      "bytes": 1166,
+      "lines": 29
+    }
+  },
+  "planned_command": "python -B coupled_boundary_bp/qualify.py --source-commit <published-complete-source-sha> --output-dir coupled_boundary_bp/results/run_v1",
+  "formal_attempts": 0,
+  "scope": "96 component finite differences, two detached-path controls, exactly 12 fixed SGD updates; no benchmark, online causal stochastic-network or generalization claim."
+}

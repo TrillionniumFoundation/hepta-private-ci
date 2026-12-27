@@ -1,0 +1,32 @@
+{
+  "schema": "hcsn-gpu-reporter-v2-independent-static-review",
+  "scope": "AST/JSON/source inspection only; no Torch execution, trajectory rerun or timing run.",
+  "job_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+  "job_bytes": 54272,
+  "payload_sha256": "a22db42a9039914fc5766328690c65aea52a92154521fbc84260b1bc37dc8474",
+  "reporter_sha256": "351e9f8f22c8d284a91e52a243eb42c8e1715bf93332d7f9281b7d53efc04e41",
+  "backend_sha256": "fde9becb7781b5d31c922f014c3f4a83128012e753a58dcc447a300e66b1a867",
+  "preparer_sha256": "5e4d6364fde80b7e1660d1faa43c2469cf1233525a34e844b6ed0b77305d503d",
+  "checks": {
+    "job_digest": true,
+    "job_size": true,
+    "payload_digest": true,
+    "embedded_payload": true,
+    "embedded_modules": true,
+    "backend_unchanged": true,
+    "oracles_identical": true,
+    "oracles_digest": true,
+    "only_declared_protocol_changes": true,
+    "config_unchanged": true,
+    "preparation_reports_no_scientific_runs": true,
+    "all_sources_match": true
+  },
+  "source_mismatches": [],
+  "reporter_findings": [
+    "Nonfinite or shape-mismatched comparisons keep raw arrays and use null maximum_error in JSON.",
+    "Each stage writes NPZ and JSON through separate atomic replacements; snapshots can differ by latest stage if interrupted between replacements.",
+    "Numerical backend, all oracles, thresholds, objectives and timing workload unchanged.",
+    "Paired timing excludes emit/persist calls, which occur after the measured loops."
+  ],
+  "passed": true
+}

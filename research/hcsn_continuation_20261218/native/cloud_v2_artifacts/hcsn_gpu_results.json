@@ -1,0 +1,875 @@
+{
+  "status": "complete",
+  "passed": true,
+  "protocol": {
+    "allocation_limit_seconds": 600,
+    "artifacts": [
+      "hcsn_gpu_results.json",
+      "hcsn_gpu_arrays.npz"
+    ],
+    "batch_input_rules": [
+      "base",
+      "0.7*base+0.13",
+      "reverse(base)-0.09"
+    ],
+    "batch_oracle_count": 3,
+    "case_steps": [
+      8,
+      16
+    ],
+    "cpu_oracle_parent": "04766eaf969d8bba11082810f551b999ba68b829",
+    "cpu_threads": 1,
+    "deadline_seconds": 480,
+    "gradient_atol": 2e-09,
+    "gradient_rtol": 2e-08,
+    "reporter_revision": "finite JSON summaries and atomic partial artifacts after each record",
+    "retention": "all raw oracle errors, gradients, timings and failures retained; no task-quality or model-superiority claim",
+    "schema": "hcsn-causal-network-torch-qualification-v2",
+    "scope": "FP64 batched finite transport, independent manual-adjoint parity and paired implementation cost",
+    "timing_batches": [
+      1,
+      8,
+      32
+    ],
+    "timing_order": "alternate CPU-first and CUDA-first within each paired repeat",
+    "timing_repeats": 7,
+    "timing_scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded",
+    "timing_warmups": 2,
+    "value_atol": 1e-10,
+    "value_rtol": 1e-09
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "device": "Tesla T4",
+    "device_bytes": 15637086208,
+    "cpu_threads": 1
+  },
+  "records": [
+    {
+      "name": "cpu_8_gradient",
+      "passed": true,
+      "maximum_error": 3.552713678800501e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        40
+      ],
+      "expected_shape": [
+        40
+      ]
+    },
+    {
+      "name": "cpu_8_intensity",
+      "passed": true,
+      "maximum_error": 8.881784197001252e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        8,
+        2
+      ],
+      "expected_shape": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cpu_8_boundary",
+      "passed": true,
+      "maximum_error": 0.0,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        8,
+        2
+      ],
+      "expected_shape": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cpu_8_terminal_density",
+      "passed": true,
+      "maximum_error": 3.3306690738754696e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        128
+      ],
+      "expected_shape": [
+        2,
+        128
+      ]
+    },
+    {
+      "name": "cpu_8_terminal_queue",
+      "passed": true,
+      "maximum_error": 8.881784197001252e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cpu_8_terminal_count",
+      "passed": true,
+      "maximum_error": 5.551115123125783e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cpu_8_terminal_boundary",
+      "passed": true,
+      "maximum_error": 0.0,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cpu_8_split_gradient",
+      "passed": true,
+      "maximum_error": 3.552713678800501e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        40
+      ],
+      "expected_shape": [
+        40
+      ]
+    },
+    {
+      "name": "cpu_8_batch_intensity",
+      "passed": true,
+      "maximum_error": 8.881784197001252e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        8,
+        2
+      ],
+      "expected_shape": [
+        3,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cpu_8_batch_parameter_gradient",
+      "passed": true,
+      "maximum_error": 8.881784197001252e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        24
+      ],
+      "expected_shape": [
+        24
+      ]
+    },
+    {
+      "name": "cpu_8_batch_input_gradient",
+      "passed": true,
+      "maximum_error": 1.3010426069826053e-17,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        8,
+        2
+      ],
+      "expected_shape": [
+        3,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cuda_8_gradient",
+      "passed": true,
+      "maximum_error": 3.1086244689504383e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        40
+      ],
+      "expected_shape": [
+        40
+      ]
+    },
+    {
+      "name": "cuda_8_intensity",
+      "passed": true,
+      "maximum_error": 9.992007221626409e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        8,
+        2
+      ],
+      "expected_shape": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cuda_8_boundary",
+      "passed": true,
+      "maximum_error": 0.0,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        8,
+        2
+      ],
+      "expected_shape": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cuda_8_terminal_density",
+      "passed": true,
+      "maximum_error": 3.552713678800501e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        128
+      ],
+      "expected_shape": [
+        2,
+        128
+      ]
+    },
+    {
+      "name": "cuda_8_terminal_queue",
+      "passed": true,
+      "maximum_error": 9.992007221626409e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cuda_8_terminal_count",
+      "passed": true,
+      "maximum_error": 5.551115123125783e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cuda_8_terminal_boundary",
+      "passed": true,
+      "maximum_error": 0.0,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cuda_8_split_gradient",
+      "passed": true,
+      "maximum_error": 3.1086244689504383e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        40
+      ],
+      "expected_shape": [
+        40
+      ]
+    },
+    {
+      "name": "cuda_8_batch_intensity",
+      "passed": true,
+      "maximum_error": 9.992007221626409e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        8,
+        2
+      ],
+      "expected_shape": [
+        3,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cuda_8_batch_parameter_gradient",
+      "passed": true,
+      "maximum_error": 9.769962616701378e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        24
+      ],
+      "expected_shape": [
+        24
+      ]
+    },
+    {
+      "name": "cuda_8_batch_input_gradient",
+      "passed": true,
+      "maximum_error": 1.3010426069826053e-17,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        8,
+        2
+      ],
+      "expected_shape": [
+        3,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "cpu_16_gradient",
+      "passed": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        56
+      ],
+      "expected_shape": [
+        56
+      ]
+    },
+    {
+      "name": "cpu_16_intensity",
+      "passed": true,
+      "maximum_error": 1.2212453270876722e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        16,
+        2
+      ],
+      "expected_shape": [
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cpu_16_boundary",
+      "passed": true,
+      "maximum_error": 6.938893903907228e-18,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        16,
+        2
+      ],
+      "expected_shape": [
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cpu_16_terminal_density",
+      "passed": true,
+      "maximum_error": 3.774758283725532e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        128
+      ],
+      "expected_shape": [
+        2,
+        128
+      ]
+    },
+    {
+      "name": "cpu_16_terminal_queue",
+      "passed": true,
+      "maximum_error": 1.2212453270876722e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        5
+      ],
+      "expected_shape": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "cpu_16_terminal_count",
+      "passed": true,
+      "maximum_error": 5.551115123125783e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cpu_16_terminal_boundary",
+      "passed": true,
+      "maximum_error": 6.938893903907228e-18,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cpu_16_split_gradient",
+      "passed": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        56
+      ],
+      "expected_shape": [
+        56
+      ]
+    },
+    {
+      "name": "cpu_16_batch_intensity",
+      "passed": true,
+      "maximum_error": 1.2212453270876722e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        16,
+        2
+      ],
+      "expected_shape": [
+        3,
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cpu_16_batch_parameter_gradient",
+      "passed": true,
+      "maximum_error": 1.0658141036401503e-14,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        24
+      ],
+      "expected_shape": [
+        24
+      ]
+    },
+    {
+      "name": "cpu_16_batch_input_gradient",
+      "passed": true,
+      "maximum_error": 1.431146867680866e-17,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        16,
+        2
+      ],
+      "expected_shape": [
+        3,
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cuda_16_gradient",
+      "passed": true,
+      "maximum_error": 4.440892098500626e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        56
+      ],
+      "expected_shape": [
+        56
+      ]
+    },
+    {
+      "name": "cuda_16_intensity",
+      "passed": true,
+      "maximum_error": 1.2212453270876722e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        16,
+        2
+      ],
+      "expected_shape": [
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cuda_16_boundary",
+      "passed": true,
+      "maximum_error": 6.938893903907228e-18,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        16,
+        2
+      ],
+      "expected_shape": [
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cuda_16_terminal_density",
+      "passed": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        128
+      ],
+      "expected_shape": [
+        2,
+        128
+      ]
+    },
+    {
+      "name": "cuda_16_terminal_queue",
+      "passed": true,
+      "maximum_error": 1.2212453270876722e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2,
+        5
+      ],
+      "expected_shape": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "cuda_16_terminal_count",
+      "passed": true,
+      "maximum_error": 6.661338147750939e-16,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cuda_16_terminal_boundary",
+      "passed": true,
+      "maximum_error": 6.938893903907228e-18,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        2
+      ],
+      "expected_shape": [
+        2
+      ]
+    },
+    {
+      "name": "cuda_16_split_gradient",
+      "passed": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        56
+      ],
+      "expected_shape": [
+        56
+      ]
+    },
+    {
+      "name": "cuda_16_batch_intensity",
+      "passed": true,
+      "maximum_error": 1.2212453270876722e-15,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        16,
+        2
+      ],
+      "expected_shape": [
+        3,
+        16,
+        2
+      ]
+    },
+    {
+      "name": "cuda_16_batch_parameter_gradient",
+      "passed": true,
+      "maximum_error": 1.0658141036401503e-14,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        24
+      ],
+      "expected_shape": [
+        24
+      ]
+    },
+    {
+      "name": "cuda_16_batch_input_gradient",
+      "passed": true,
+      "maximum_error": 1.5178830414797062e-17,
+      "finite": true,
+      "shape_match": true,
+      "shape": [
+        3,
+        16,
+        2
+      ],
+      "expected_shape": [
+        3,
+        16,
+        2
+      ]
+    },
+    {
+      "name": "timing_8_1",
+      "passed": true,
+      "seconds": {
+        "cpu": [
+          0.03479206899999099,
+          0.03557583400004205,
+          0.03506451600003402,
+          0.0367321810000476,
+          0.03596837400004915,
+          0.040776694999976826,
+          0.037679340000067896
+        ],
+        "cuda": [
+          0.06107748299996274,
+          0.06695998899999722,
+          0.06730073699998229,
+          0.062002590000020064,
+          0.05933855900002527,
+          0.06300065999994331,
+          0.0710358679999672
+        ]
+      },
+      "median_cpu_over_cuda": 0.570920590357014,
+      "cuda_peak_allocated_bytes": 82285568,
+      "scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded"
+    },
+    {
+      "name": "timing_8_8",
+      "passed": true,
+      "seconds": {
+        "cpu": [
+          0.09840755700008685,
+          0.10967355200000384,
+          0.10886627399997906,
+          0.11305394099997557,
+          0.11172381199992287,
+          0.11923351699999785,
+          0.15782414799991784
+        ],
+        "cuda": [
+          0.06334659599997394,
+          0.06122361500001716,
+          0.06896038399997906,
+          0.06052979499997946,
+          0.07009313000003203,
+          0.057393027999978585,
+          0.08636197900000298
+        ]
+      },
+      "median_cpu_over_cuda": 1.7636908540431886,
+      "cuda_peak_allocated_bytes": 154971136,
+      "scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded"
+    },
+    {
+      "name": "timing_8_32",
+      "passed": true,
+      "seconds": {
+        "cpu": [
+          0.6499443840000367,
+          0.604613750999988,
+          0.4977019110000356,
+          0.4958156659999986,
+          0.51348985300001,
+          0.48979731200006427,
+          0.5095650149999074
+        ],
+        "cuda": [
+          0.08368783999992502,
+          0.07280089100004261,
+          0.06403518299998723,
+          0.07426133400008439,
+          0.06718702599994231,
+          0.05768532000001869,
+          0.06316045200003373
+        ]
+      },
+      "median_cpu_over_cuda": 7.58427698526714,
+      "cuda_peak_allocated_bytes": 404192256,
+      "scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded"
+    },
+    {
+      "name": "timing_16_1",
+      "passed": true,
+      "seconds": {
+        "cpu": [
+          0.08150544199997967,
+          0.07336444000009124,
+          0.09330926400002681,
+          0.0745119099999556,
+          0.07759199099996295,
+          0.07561950599995271,
+          0.07440791700003047
+        ],
+        "cuda": [
+          0.12002861600001324,
+          0.1069911920000095,
+          0.10534861100006765,
+          0.10261370300008821,
+          0.11443274999999176,
+          0.10258663199999773,
+          0.1122750750000705
+        ]
+      },
+      "median_cpu_over_cuda": 0.7067825358927302,
+      "cuda_peak_allocated_bytes": 98329088,
+      "scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded"
+    },
+    {
+      "name": "timing_16_8",
+      "passed": true,
+      "seconds": {
+        "cpu": [
+          0.2996303140000691,
+          0.2972274549999838,
+          0.29360096300001715,
+          0.28759560200001033,
+          0.2408148979999396,
+          0.31714973099997223,
+          0.29020257700005914
+        ],
+        "cuda": [
+          0.13871213799995985,
+          0.11618379200001527,
+          0.12027148900006068,
+          0.12790353599996251,
+          0.11424618399996689,
+          0.1112432480000507,
+          0.11530548400003227
+        ]
+      },
+      "median_cpu_over_cuda": 2.527038909179161,
+      "cuda_peak_allocated_bytes": 245545472,
+      "scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded"
+    },
+    {
+      "name": "timing_16_32",
+      "passed": true,
+      "seconds": {
+        "cpu": [
+          1.5500295470000083,
+          1.1923715350000066,
+          1.2091158179999866,
+          1.2383861160000151,
+          1.1895312770000146,
+          1.1749189370000295,
+          0.9189438399999972
+        ],
+        "cuda": [
+          0.1251477689999092,
+          0.10814182599995092,
+          0.13099271199996565,
+          0.11065299300003062,
+          0.12433614300005047,
+          0.1344201780000276,
+          0.13194496699998126
+        ]
+      },
+      "median_cpu_over_cuda": 9.527709079663031,
+      "cuda_peak_allocated_bytes": 750287360,
+      "scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded"
+    }
+  ],
+  "failure": null,
+  "elapsed_seconds": 39.641081213999996,
+  "payload_sha256": "a22db42a9039914fc5766328690c65aea52a92154521fbc84260b1bc37dc8474",
+  "sources": {
+    "gpu_protocol_v1.json": "dd018be7aa7b9826f46736ece44f50344983755515887d45eb5e5b23ce268669",
+    "gpu_qualify.py": "351e9f8f22c8d284a91e52a243eb42c8e1715bf93332d7f9281b7d53efc04e41",
+    "hcsn_continuation_20261218/causal_network/__init__.py": "9e673dc5d30c426934b13ebd4290f49f0749e76c64ca8a00e52fc75b6f374363",
+    "hcsn_continuation_20261218/causal_network/adjoint.py": "8c25633bd5610ff5631e0ccc76b663cd1c62987a4bccf2a9a73e09beec114de6",
+    "hcsn_continuation_20261218/causal_network/model.py": "c99e9aeb56e9d7e7407eae9efb610f48123a78d100a4331e43f9aecc254283b4",
+    "hcsn_continuation_20261218/causal_network/protocol_v1.json": "5ba37206b641808f45a24eccebd9b21d7a486ccd6f9258e8136cf22f2ae64d10",
+    "hcsn_continuation_20261218/causal_network/qualify.py": "9393f79ded009938775cf994e56a380dce8efb0fd10318b6a7681c5fbca20738",
+    "hcsn_continuation_20261218/causal_network/qualify_common.py": "c521cbacf0e8005ce4aa4203659a96dd0c186e56aa4e820fdf1c174d4495d79f",
+    "hcsn_continuation_20261218/streaming_renewal/__init__.py": "3acf87cc2e60b5f48c647effcec46c35f2398370206fbbde31c48246df8916c9",
+    "hcsn_continuation_20261218/streaming_renewal/adjoint.py": "43a35278e858e08d7623defd8c2a5ef72737c351b9d1975d4c02c314ceb047ed",
+    "hcsn_continuation_20261218/streaming_renewal/state.py": "aa450d6f07bbd3a4c717ff7d542d1ff7314ec14093c3faedcbf029e5becfcf16",
+    "hcsn_continuation_20261218/streaming_renewal/transition.py": "1747a61c8b99192023216bbe8769191306063ad082ede410e2943ec7cbfedd5e",
+    "hcsn_moving_boundary_20261218/aggregate_renewal/forward.py": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+    "hcsn_moving_boundary_20261218/aggregate_renewal/manual.py": "d0590fa51f4969b7223acc92cf2e859a06f1ae5919171f2be90f41e6f1f8c81a",
+    "hcsn_moving_boundary_20261218/moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "hcsn_moving_boundary_20261218/renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "hcsn_moving_boundary_20261218/renewal_vjp/manual.py": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+    "prepare_gpu.py": "6b160b41076c43ec3eeb06312febfbd12e9c3afaf18523745bc5d386fa8686e5",
+    "prepare_gpu_report_v2.py": "5e4d6364fde80b7e1660d1faa43c2469cf1233525a34e844b6ed0b77305d503d",
+    "torch_transport.py": "fde9becb7781b5d31c922f014c3f4a83128012e753a58dcc447a300e66b1a867"
+  }
+}

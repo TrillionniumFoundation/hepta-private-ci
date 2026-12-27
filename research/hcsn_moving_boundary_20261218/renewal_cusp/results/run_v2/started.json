@@ -1,0 +1,97 @@
+{
+  "source_commit": "5aa2d88759b67f35de88d16a283068dace42d7a0",
+  "started_utc": "2026-12-18T09:50:23.728118+00:00",
+  "protocol": {
+    "schema": "hepta.hcsn.renewal-cusp.refinement.protocol.v2",
+    "scope": "Resolve only the three failed v1 time-refinement checks, with unchanged operator, physical parameters and acceptance thresholds. Exactly six new repeated-event grids; no replay of local/CDF/domain/MC checks.",
+    "prior": {
+      "source_commit": "b71f578c255c8958aac663ba527c6d284b080dea",
+      "summary_path": "results/run_v1/summary.json",
+      "summary_sha256": "0a2bc9fc561ec3037c847c1c1708e0de058ae6a423c8f86fe8cc7a36e7f530cd",
+      "operator_source_hashes": {
+        "cusp.py": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+        "test_cusp.py": "f0835e95e6b93260fa20504f1b951d04633e47809172882d9c89fd13256bf1e6",
+        "qualify.py": "4969842f22df1f53f8354dcde4d7f2d2d51d0f6902d3fc32f2da173d235d5431",
+        "protocol.json": "d6b85d220a090f373106c4244074bbcfb5970c6b659dcb898543a2474479c163",
+        "THEORY_ZH.md": "806058a2290d3f92c4518919a1a92479623b5c70d0f0981596ace8b33b78f96e",
+        "README.md": "9ffb4b6666fd9bc17ba7fb17962c712ba407dcac3e7fa08787cc734dec417bdf",
+        "../renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+        "../moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+      },
+      "anchors": {
+        "flat": {
+          "path": "results/run_v1/flat_grid_256_384.json",
+          "sha256": "027fe2a62a79135eef2c4272f687375ad1d7a9b263834e3911d272457b1154fb"
+        },
+        "hump": {
+          "path": "results/run_v1/hump_grid_256_384.json",
+          "sha256": "2f964b5c265b000f39f7bb456e396cf34d3ec82e3aa9b272ed2442ed9d335b9b"
+        },
+        "alternating": {
+          "path": "results/run_v1/alternating_grid_256_384.json",
+          "sha256": "a88f3788045a1ac6424fd75c315447803ec7e52ad98c1425e35e72203605377b"
+        }
+      },
+      "reused_successful_stages": [
+        "sqrt_error",
+        "local_asymptotics",
+        "domain"
+      ],
+      "reused_path_results": [
+        "no_reset",
+        "flat.independent_affine_count.reference"
+      ],
+      "required_v1_failed_check": "corrected_finest_time_count_change"
+    },
+    "new_grids": [
+      [
+        512,
+        384
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "time_anchor": [
+      256,
+      384
+    ],
+    "time_fine_grid": [
+      512,
+      384
+    ],
+    "space_comparison_grids": [
+      [
+        512,
+        384
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "acceptance": {
+      "time_count_change_absolute": 0.0002,
+      "space_count_change_absolute": 2e-07,
+      "space_intensity_change_absolute": 2e-06,
+      "flat_affine_count_absolute": 0.0002
+    },
+    "retention": "Publish this runner/protocol first, refuse an existing output directory, hash-check every reused source/anchor/summary, preserve all six grid outputs and failures. Do not replace v1 failure files.",
+    "interpretation": "Passing a later refinement gate does not relabel v1 or the 6/7 development test. Changes remain numerical indicators, not rigorous error bounds or a global second-order theorem. No corrected mass certificate, wrapper VJP, MC replay or speed claim."
+  },
+  "refinement_source_hashes_before": {
+    "qualify_refinement_v2.py": "983710c7b25c7db55ce2c5937bc7e3c5c67052dd6e8f3a7196ff39467abe45a2",
+    "refinement_protocol_v2.json": "cb2d205a089af7feede6f817255731240c58227ea50f9c323d9a33bd4e0741e2"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "scope": "Six new repeated-event grids only; earlier references are hash-checked reuse, not reruns. No speed comparison."
+}

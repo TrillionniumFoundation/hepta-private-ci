@@ -1,0 +1,169 @@
+{
+  "declared_published_source_commit": "b71f578c255c8958aac663ba527c6d284b080dea",
+  "started_utc": "2026-12-18T09:21:53.197127+00:00",
+  "protocol": {
+    "schema": "hepta.hcsn.renewal-cusp.protocol.v1",
+    "scope": "Deterministic continuous polygon, fixed positive reset gap and refractory time. Correct intensity/count quadrature using local leading sqrt terms. No new Monte Carlo, VJP, independent mass certificate or unconditional order theorem.",
+    "development_disclosure": "The unmodified test_cusp.py development attempt is 6/7. Its N=64 no-reset hump hypothesis that correction halves the error failed: baseline error +0.0003822971220229787, corrected -0.00032971180196827987. Four diagnostic grids and the failed receipt are preserved. Those diagnostics are not formal passes. Improvement ratios in this protocol are observations, not universal acceptance gates.",
+    "macro_times": [
+      0.0,
+      0.25,
+      0.6,
+      1.1,
+      1.6
+    ],
+    "cases": {
+      "flat": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hump": [
+        0.0,
+        0.045,
+        0.085,
+        0.02,
+        -0.025
+      ],
+      "alternating": [
+        0.0,
+        -0.03,
+        0.05,
+        -0.04,
+        0.035
+      ]
+    },
+    "initial_margin": 0.17,
+    "reset_margin": 0.13,
+    "drift": 0.03,
+    "sigma": 0.31,
+    "refractory": 0.2,
+    "cutoff": 4.0,
+    "mass_tolerance": 1e-08,
+    "grids": [
+      [
+        64,
+        256
+      ],
+      [
+        128,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        384
+      ]
+    ],
+    "time_comparison_grids": [
+      [
+        64,
+        256
+      ],
+      [
+        128,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "space_comparison_grids": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        384
+      ]
+    ],
+    "finest_time_count_change_absolute_tolerance": 0.0002,
+    "space_count_change_absolute_tolerance": 2e-07,
+    "space_intensity_change_absolute_tolerance": 2e-06,
+    "no_reset_grid": [
+      256,
+      384
+    ],
+    "macro_cdf_reference_nodes": 512,
+    "no_reset_cdf_absolute_tolerance": 0.0002,
+    "affine_count_absolute_tolerance": 0.0002,
+    "local_reference": {
+      "kind": "Independent adaptive spatial integral of an explicit pre-jump killed Gaussian density times post-jump affine first-hit flux; source does not call parent cohort/kernel implementations.",
+      "initial_margin": 0.17,
+      "sigma": 0.31,
+      "knot": 0.4,
+      "drift_pairs": [
+        [
+          -0.12,
+          0.16
+        ],
+        [
+          0.15,
+          -0.11
+        ],
+        [
+          0.05,
+          0.05
+        ]
+      ],
+      "right_time_offsets": [
+        0.001,
+        0.0001,
+        1e-05,
+        1e-06
+      ],
+      "last_coefficient_scaled_absolute_tolerance": 0.005,
+      "adaptive_error_estimate_tolerance": 1e-10,
+      "interpretation": "The adaptive error estimate is retained, not a rigorous interval bound. The zero-jump control has an O(h) ordinary time change."
+    },
+    "sqrt_error_identity": {
+      "dt": 0.025,
+      "steps": [
+        1,
+        2,
+        7,
+        32,
+        256,
+        1024
+      ],
+      "absolute_tolerance": 1e-11,
+      "reference": "Exact 2*(m*dt)^(3/2)/3 minus independently assembled trapezoid values."
+    },
+    "domain_checks": [
+      "negative_count_weights_without_reinjection",
+      "negative_weights_with_reinjection",
+      "positive_actual_weights_despite_sufficient_ratio_4_5"
+    ],
+    "retention": "Publish source/protocol first; refuse an existing output directory. Save each grid, baseline and corrected full intensity vectors, signed differences, all failures and source hashes. Do not retune a threshold or discard an adverse improvement ratio.",
+    "interpretation": "Fine-grid changes and no-reset macro-CDF references are finite numerical checks. The macro-CDF uses a separate time calculation but shares spatial killed-kernel code. Baseline and corrected curves share cohort tables. Ratios and any observed order are descriptive only. No corrected active/refractory conservation claim or speed comparison."
+  },
+  "source_hashes_before": {
+    "cusp.py": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+    "test_cusp.py": "f0835e95e6b93260fa20504f1b951d04633e47809172882d9c89fd13256bf1e6",
+    "qualify.py": "4969842f22df1f53f8354dcde4d7f2d2d51d0f6902d3fc32f2da173d235d5431",
+    "protocol.json": "d6b85d220a090f373106c4244074bbcfb5970c6b659dcb898543a2474479c163",
+    "THEORY_ZH.md": "806058a2290d3f92c4518919a1a92479623b5c70d0f0981596ace8b33b78f96e",
+    "README.md": "9ffb4b6666fd9bc17ba7fb17962c712ba407dcac3e7fa08787cc734dec417bdf",
+    "../renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "../moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "timing_scope": "Shared-host correctness work after imports; no speed comparison."
+}

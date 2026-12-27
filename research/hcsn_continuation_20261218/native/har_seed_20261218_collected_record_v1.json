@@ -1,0 +1,162 @@
+{
+  "schema": "hepta-compute-job-v1",
+  "request_id": "hcsn-har-seed-20261218-t4-v1",
+  "provider": "colab",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "state": "COLLECTED",
+  "created_at": "2026-12-19T02:53:03.894071+00:00",
+  "updated_at": "2026-12-19T02:59:12.274496+00:00",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": false,
+    "provider_terminal_state": "failed"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-19T02:57:07.368933+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-19T02:57:21.318622+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-19T02:59:03.870459+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-19T02:57:36.109896+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-19T02:57:35.029777+00:00",
+      "status": "confirmed"
+    }
+  },
+  "artifact_manifest": {
+    "har_seed_20261218_v1.tar.gz": {
+      "sha256": "89c003f8048e11a6c8ba317b668e73bb5490271af018f891080367ab2d0b957b",
+      "size": 1149
+    },
+    "har_wrapper_receipt.json": {
+      "sha256": "37aef0be86f2f5819ef0b0d6e39183f311f9c4b246a5b6af959df77bd2a19432",
+      "size": 5182
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "a0c2a16813d0e28c1567b191edc434dbc2eafd70c444ca0726b577cf837a5ed8",
+      "size": 130
+    }
+  },
+  "intent": {
+    "accelerator": "T4",
+    "artifacts": [
+      "har_seed_20261218_v1.tar.gz",
+      "har_wrapper_receipt.json"
+    ],
+    "requested_provider": "colab",
+    "source_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+    "timeout": 600
+  },
+  "receipts": {
+    "allocate": {
+      "phase": "runtime_ready",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": false,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 0,
+      "updated_at": "2026-12-19T02:57:21.238942+00:00"
+    },
+    "bind": {
+      "phase": "bound",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "updated_at": "2026-12-19T02:57:34.949779+00:00"
+    },
+    "observation": {
+      "state": "failed",
+      "cloud_execution_stopped": true,
+      "code_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+      "payload_sha256": "d90c1e4975823a656c5f1f12a4b52c2adea8a0fea193e13bebe257704c5d7171",
+      "submit_attempts": 1,
+      "error_code": null,
+      "updated_at": 1797649073.1294918
+    },
+    "release": {
+      "phase": "released",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "updated_at": "2026-12-19T02:59:12.194361+00:00"
+    },
+    "run": {
+      "state": "failed",
+      "cloud_execution_stopped": true,
+      "code_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+      "payload_sha256": "d90c1e4975823a656c5f1f12a4b52c2adea8a0fea193e13bebe257704c5d7171",
+      "submit_attempts": 1,
+      "error_code": null,
+      "updated_at": 1797649073.1294918
+    },
+    "submit_local": {
+      "state": "queued",
+      "cloud_execution_stopped": false,
+      "code_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+      "payload_sha256": "d90c1e4975823a656c5f1f12a4b52c2adea8a0fea193e13bebe257704c5d7171",
+      "submit_attempts": 0,
+      "error_code": null,
+      "updated_at": 1797649056.0593512
+    }
+  },
+  "outputs": {
+    "files": [
+      {
+        "name": "har_seed_20261218_v1.tar.gz",
+        "bytes": 1149,
+        "sha256": "89c003f8048e11a6c8ba317b668e73bb5490271af018f891080367ab2d0b957b"
+      },
+      {
+        "name": "har_wrapper_receipt.json",
+        "bytes": 5182,
+        "sha256": "37aef0be86f2f5819ef0b0d6e39183f311f9c4b246a5b6af959df77bd2a19432"
+      }
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "complete": true
+      },
+      "stdout": {
+        "bytes": 130,
+        "sha256": "a0c2a16813d0e28c1567b191edc434dbc2eafd70c444ca0726b577cf837a5ed8",
+        "complete": true
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "private_account_and_runtime_identifiers_omitted": true
+}
