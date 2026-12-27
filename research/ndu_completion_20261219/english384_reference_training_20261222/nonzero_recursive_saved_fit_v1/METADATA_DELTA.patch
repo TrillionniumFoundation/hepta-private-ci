@@ -1,0 +1,256 @@
+--- a/AUTH.template.json
++++ b/AUTH.template.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.english384.conditioned-critic-authority.v1",
++  "schema": "hepta.english384.recursive-critic-authority.v1",
+   "approved": false,
+-  "root": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1",
+-  "source": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1",
+-  "output": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1",
++  "root": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1",
++  "source": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1",
++  "output": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/run_v1",
+   "source_publication": null,
+   "source_freeze": null,
+   "expires_at_ms": null,
+@@ -62,15 +62,31 @@
+     "network_requests": 0,
+     "subprocesses": 0,
+     "compile": 0,
+-    "operator_cases": 12,
+-    "operator_checks": 60,
++    "operator_cases": 0,
++    "operator_checks": 0,
+     "matrix_multiply_calls": 400,
+     "dense_logical_terms": 409600000,
+     "exact_objective_calls": 800,
+     "exact_objective_integer_dot_terms": 143360000,
+-    "selected_original_members": 268,
+-    "selected_original_bytes": 3372731,
+-    "normal_output_files": 34
++    "selected_original_members": 270,
++    "selected_original_bytes": 3385870,
++    "normal_output_files": 40,
++    "recursive_teacher_calls": 1,
++    "recursive_teacher_phi_calls": 256,
++    "recursive_teacher_terminal_atoms": 320,
++    "recursive_teacher_refine_atoms": 256,
++    "recursive_teacher_target_slots": 896,
++    "fit_design_rows": 320,
++    "fit_design_columns": 800,
++    "post_export_readout_rows": 320,
++    "post_export_integer_head_calls": 2560,
++    "post_export_projection_multiplies": 3932160,
++    "post_export_control_multiplies": 40960,
++    "exact_actor_audits": 1,
++    "exact_policy_evaluations": 2,
++    "recursive_phi_calls_total_cap": 768,
++    "approved_runtime_extra_files_cap": 32,
++    "approved_runtime_extra_bytes_cap": 67108864
+   },
+   "scope": {
+     "reference_only": true,
+@@ -92,15 +108,25 @@
+     "test_read_for_science": false,
+     "only_existing_selected_cache": true,
+     "old_RESULT_wholehash_without_parsing": true,
+-    "ideal_PGD_convergence_not_assigned_to_actual_float_fit": true
++    "ideal_PGD_convergence_not_assigned_to_actual_float_fit": true,
++    "new_recursive_teacher": true,
++    "only_original_fit64_outcomes": true,
++    "offline_nominal_complete_catalogue": true,
++    "unchanged_true_P": true,
++    "old_operator_cases_replayed": false,
++    "old_nonzero_cases_replayed": false,
++    "actual_task_reader_calls": 0,
++    "actual_preference_step_calls": 0,
++    "original_cheap_baseline_comparison": null,
++    "arithmetic_quality_failure_is_preserved": true
+   },
+   "original_manifest": {
+     "bytes": 232415,
+     "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+   },
+   "saved_inputs": {
+-    "bytes": 93381,
+-    "sha256": "f3c1c613e1102e0a545a3b579391c5e173f713099ea75678a63aab93bdd24c5d"
++    "bytes": 94148,
++    "sha256": "84bcd8117ec3f64d7c6a8f2a658c47f8ee5926b16a9061156eaf93d20624e9cb"
+   },
+   "accepted_original": {
+     "H": {
+@@ -123,5 +149,91 @@
+     "negative_fit_preserved": true,
+     "calibration_quality_was_negative": true,
+     "Root_retention_confirmed": true
++  },
++  "fractions_extension": {
++    "schema": "hepta.english384.approved-fractions-extension.v1",
++    "accepted_by_Root": true,
++    "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
++    "H": {
++      "job_id": "1a2b4ac040b-d253-360c5",
++      "request_digest": "364c343789f3bc92713f55b579861c747433309bb3925f9e55b96587d20d5e03",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal": true,
++      "stdout_eof": true,
++      "stderr_eof": true
++    },
++    "inputs": {
++      "FRACTIONS_OBSERVATION.json": {
++        "bytes": 143816,
++        "sha256": "b7edec22c63761cdc3a192ded5b5ecc67100a17a6c85f418c77ed77633fc2d34"
++      },
++      "FRACTIONS_H_STATUS.json": {
++        "bytes": 737,
++        "sha256": "80e58592ec36eeb859030f6fd39a35e58b1816e825d9317f2f5b011f8a3c00a8"
++      },
++      "FRACTIONS_H_READ.json": {
++        "bytes": 449675,
++        "sha256": "9feb7639f877dcf5753bfcf975ff8a8ec9c7106fe462a7d30aa8c66aa13d073b"
++      }
++    },
++    "approved_files": {
++      "/usr/lib/python3.14/_collections_abc.py": {
++        "bytes": 32089,
++        "sha256": "50beebb1f309d83fd3af45f0e4c98c9dbfe0edd2f40edc8dc79e5cf0072cfbea"
++      },
++      "/usr/lib/python3.14/abc.py": {
++        "bytes": 6538,
++        "sha256": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287"
++      },
++      "/usr/lib/python3.14/codecs.py": {
++        "bytes": 36840,
++        "sha256": "718f39b3ea68fe934214d789c5bce3005fa828040b03a72d2f715fc5e2647b7e"
++      },
++      "/usr/lib/python3.14/fractions.py": {
++        "bytes": 41453,
++        "sha256": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6"
++      },
++      "/usr/lib/python3.14/genericpath.py": {
++        "bytes": 6247,
++        "sha256": "cdac5a68dd738051e0d66fc81d5947d6a1776248fc6fe862253477608d870ec4"
++      },
++      "/usr/lib/python3.14/importlib/_bootstrap_external.py": {
++        "bytes": 57685,
++        "sha256": "b9af1fb7b625030cf5ee06b39aeb7838c2a30c97ddee09410286b7afbd8b7098"
++      },
++      "/usr/lib/python3.14/os.py": {
++        "bytes": 41959,
++        "sha256": "1494f3b93c6714d7a511963586f2b392dc92f3181c0d1ead82c621a4b0aad969"
++      },
++      "/usr/lib/python3.14/posixpath.py": {
++        "bytes": 18813,
++        "sha256": "8a5bc2b6674e76efe0f507b873a41d746beba466a191153ed18a7580ef6e08e1"
++      },
++      "/usr/lib/python3.14/stat.py": {
++        "bytes": 6308,
++        "sha256": "07217986d9b2172b509dab3578d18ac05ba768b418e1f1e8c90e38a8f7c2b3c6"
++      },
++      "/usr/lib/python3.14/zipimport.py": {
++        "bytes": 33466,
++        "sha256": "4de64633a484e16c39fdb46a3f939ce7c577b14a6e9ee49b79871ec1880b4597"
++      }
++    }
++  },
++  "recursive_objective": {
++    "bytes": 1782,
++    "sha256": "c2b5028c6c0ee7b1c3dc5086d92a6c426937485a15fa01d40aeb9fdab13989d4"
++  },
++  "stable_parent": {
++    "source_publication": "67dd8dba974e64fd4f4364115ed6a4a186bdfa55",
++    "actual_publication": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
++    "H": {
++      "job_id": "1a2b491149e-d253-35b2f",
++      "request_digest": "1755a1e5943acd222067091d3b82c89fea3f83a65d1f411bfd2baeb9f58b9f37",
++      "exit_code": 0
++    },
++    "scope": "Root-accepted stable algorithm source/200 update demonstration; not new runtime or nonzero quality acceptance.",
++    "new_run_replays_parent": false
+   }
+ }
+--- a/SAVED_INPUTS.json
++++ b/SAVED_INPUTS.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.english384.conditioned-saved-inputs.v1",
++  "schema": "hepta.english384.recursive-saved-inputs.v1",
+   "original_output": "/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1",
+   "original_source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+   "original_manifest": {
+@@ -1105,6 +1105,14 @@
+     "ENCODE_0255_PACKET.json": {
+       "bytes": 11896,
+       "sha256": "c5fc04c8c503086ba901b717996071797b5fcab3f99376b5a5550f756fade3fb"
++    },
++    "FIT_TASK_SCORES.json": {
++      "bytes": 3027,
++      "sha256": "6234212b5686546b156b2f6cb6cbac49f4d9d4b40b3632427c44ed1fbd46b651"
++    },
++    "fit.outcomes.jsonl": {
++      "bytes": 10112,
++      "sha256": "212fc39fffc004c3b99c7a5ee80ea7baee4f7d4e275e285104c32390fd98898b"
+     }
+   },
+   "metadata_format": "nine original stamp integers as canonical decimal strings; compare str(actual_integer), no Number rounding",
+@@ -4056,6 +4064,28 @@
+       "11896",
+       "1798321236894016645",
+       "1798321236894016645"
++    ],
++    "FIT_TASK_SCORES.json": [
++      "29",
++      "2814081",
++      "33152",
++      "1000",
++      "1000",
++      "1",
++      "3027",
++      "1798321236976016763",
++      "1798321236976016763"
++    ],
++    "fit.outcomes.jsonl": [
++      "29",
++      "2813301",
++      "33152",
++      "1000",
++      "1000",
++      "1",
++      "10112",
++      "1798321236014118785",
++      "1798321236014118785"
+     ]
+   },
+   "evidence": {
+@@ -4095,12 +4125,15 @@
+     }
+   },
+   "scope": {
+-    "selected_names": 268,
+-    "selected_bytes": 3372731,
++    "selected_names": 270,
++    "selected_bytes": 3385870,
+     "fit_episodes": 64,
+     "fit_packets": 256,
+     "calibration_rows_parsed": 0,
+     "test_rows_parsed": 0,
+-    "old_RESULT_full_hash_only": true
++    "old_RESULT_full_hash_only": true,
++    "fit_labels_parsed": 64,
++    "fit_task_score_tables_reused": 1,
++    "no_saved_state_generation": true
+   }
+ }
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,10 +1,10 @@
+ {
+-  "schema": "hepta.english384.conditioned-source-freeze.v1",
+-  "source": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1",
++  "schema": "hepta.english384.recursive-source-freeze.v1",
++  "source": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1",
+   "files": {
+     "minilm_start.py": {
