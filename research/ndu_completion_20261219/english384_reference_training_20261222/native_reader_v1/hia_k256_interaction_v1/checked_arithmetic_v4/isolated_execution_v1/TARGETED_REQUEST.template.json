@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.hia.isolated-v4.execution-request.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "x230",
+    "executable": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/pycache",
+      "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/source_v1/run_isolated_hia.py",
+      "--mode",
+      "targeted",
+      "--source-freeze-sha",
+      "e167bb90f787efe88a9d762aab406f63c6357a704651191d7646e1735ef5d9ce"
+    ],
+    "cwd": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-hia-checked-arithmetic-282018-v4-targeted-v1"
+  },
+  "requires": [
+    "accepted source materialization",
+    "original runtime pins"
+  ],
+  "fixed_call": {
+    "name": "CHECKED_ARITHMETIC_V4_TARGETED_TESTS.main",
+    "count": 1,
+    "queries": 40,
+    "checks": 216,
+    "total_seconds": 90,
+    "per_query_timeout_ms": 2000
+  },
+  "source_freeze": {
+    "bytes": 9472,
+    "sha256": "e167bb90f787efe88a9d762aab406f63c6357a704651191d7646e1735ef5d9ce"
+  },
+  "actual": null,
+  "stdout_contract": "Two JSON lines on normal completion: original unchanged targeted summary, then bootstrap summary. Original H streams must be preserved in full."
+}
