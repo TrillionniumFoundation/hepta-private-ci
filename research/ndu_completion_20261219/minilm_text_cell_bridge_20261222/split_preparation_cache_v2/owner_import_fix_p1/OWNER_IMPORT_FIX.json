@@ -293,3 +293,85 @@
       "sha256": "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"
     },
     "helper": {
+      "blob": "3bd826793dac3344a432c0eeaebdd0453e919269",
+      "bytes": 9429,
+      "sha256": "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6",
+      "origin_suffix": "/COMMON_FIXED_BUNDLE.json!byte_inputs.py"
+    },
+    "Owner": {
+      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    },
+    "imports": [
+      "check_time",
+      "require",
+      "write_json",
+      "write_new"
+    ],
+    "fresh_module_names": [
+      "byte_inputs",
+      "split_original_Owner"
+    ],
+    "compile_exact_raw_before_exec": true,
+    "explicit_definition_compiles": 2,
+    "explicit_definition_execs": 2,
+    "full_container_final_pin_and_metadata": true,
+    "no_spec_loader_second_read": true,
+    "original_Owner_run_calls_max": 1,
+    "Owner_run_calls_added": 0
+  },
+  "budget_delta": {
+    "container_returned_bytes": 4576480,
+    "container_normal_requested_bytes": 4576482,
+    "container_normal_read_calls": 8,
+    "native_payload_bytes": 3174,
+    "serialized_bundle_bytes": 3350,
+    "materializer_selected_normal_read_bytes": 16398,
+    "preparation_native_count": 14,
+    "preparation_compile_only_count": 8,
+    "Git_aux_read_cap": 2147483648,
+    "science_caps_unchanged": true
+  },
+  "regression": {
+    "source": {
+      "path": "owner_import_regression.py",
+      "bytes": 12196,
+      "sha256": "67f9f47fd777381f5106b18fb8be5b6c1e600d66bfd038df25da5ebb5246a48c"
+    },
+    "input": {
+      "path": "OWNER_IMPORT_REGRESSION_INPUTS.json",
+      "bytes": 61554,
+      "sha256": "75b8232b36c6f123933e139367b0f99eefd0fa9d79fa80a1d8b003e3f91d39fa"
+    },
+    "request": {
+      "path": "OWNER_IMPORT_REGRESSION_REQUEST.json",
+      "bytes": 81582,
+      "sha256": "907b76784bf5b24b355bf32da3bad0976d4ff287ea1a3e1f0052d3aa95a16f37"
+    },
+    "calls": "Only original helper and Owner module definitions through the actual extracted production loader; no export/Owner.run/Git/science.",
+    "executed": false,
+    "H": null,
+    "result": null
+  },
+  "future": {
+    "source_publication": null,
+    "preparation_materialization": null,
+    "preparation_H": null,
+    "original13_H": null,
+    "scientific_success": null
+  },
+  "author_execution": {
+    "H": 0,
+    "host": 0,
+    "Python_parser": 0,
+    "module_exec": 0,
+    "Owner": 0,
+    "Git_subprocess": 0,
+    "compiler": 0,
+    "model": 0,
+    "science": 0,
+    "normal_ref_writes": 0
+  },
+  "verification": "Source text/lexical and exact serialization/unified-diff checks only. No dynamic regression or future source approval is inferred."
+}
