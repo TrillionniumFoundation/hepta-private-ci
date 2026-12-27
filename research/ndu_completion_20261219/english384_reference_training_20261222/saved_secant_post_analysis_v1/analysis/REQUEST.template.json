@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.english384.saved-secant-request-template.v1",
+  "stage": "saved_exact_post_analysis",
+  "typed_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-english384-saved-secant-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-english384-saved-secant-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "97043e8ab037867e178574165a9445b5821962de1b32c7501d9e499cc74ce488",
+      "--authority-sha",
+      "<Root-full-approved-AUTH-SHA256>"
+    ],
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-english384-saved-secant-282018167c22-v1"
+  },
+  "omitted_optional_fields": [
+    "cwd",
+    "env",
+    "stdin",
+    "nice"
+  ],
+  "meaning": "No shell, child process, network, import of numeric packages, model, fit or actor execution. Exact interpreter flags and source/authority pins only.",
+  "Root_before_dispatch": {
+    "publish_full_frozen_source": true,
+    "fill_only_four_authority_slots": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "authority_source_freeze": {
+      "bytes": 2275,
+      "sha256": "97043e8ab037867e178574165a9445b5821962de1b32c7501d9e499cc74ce488"
+    },
+    "authority_lifetime": "Initial admission requires now+600000ms < expiry <= now+86400000ms. Final authority gate rechecks full bytes/metadata; it does not claim a new 600-second lease. H is bounded to120s.",
+    "materialize_create_only": true,
+    "verify_original_inputs_and_fraction_sidecars_still_present": true,
+    "no_automatic_retry": true
+  },
+  "accepted_terminal": {
+    "H_exit_code": 0,
+    "H_full_durable_terminal": true,
+    "full_stdout_stderr": true,
+    "summary_schema": "hepta.english384.saved-secant-summary.v1",
+    "summary_passed": true,
+    "summary_analysis_attempts": 1,
+    "summary_analysis_returns": 1,
+    "complete_outputs": 5,
+    "complete_manifest": true,
+    "all_manifest_member_bytes": true,
+    "first_error": null,
+    "late_output_error": null,
+    "cleanup_errors": []
+  },
+  "actual": {
+    "authority_pin": null,
+    "dispatch": null,
+    "H": null,
+    "output_manifest": null,
+    "Root_review": null
+  }
+}
