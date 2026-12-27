@@ -1,0 +1,58 @@
+hia-asm.v1 hepta.hia.program.v8 dayblend
+exports(dayblend)
+fn dayblend(count:u64,gaps:u64,query:u64,cross:u64,prior:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,gaps:u64,query:u64,cross:u64,prior:u64)
+  first:u64 = const() {"value":1}
+  last:u64 = const() {"value":28}
+  maximum:u64 = const() {"value":4096000000}
+  nonempty:bool = compare.le(first,count)
+  short:bool = compare.le(count,last)
+  valid:bool = compare.le(prior,maximum)
+  range:bool = bool.and(nonempty,short)
+  ok:bool = bool.and(range,valid)
+  branch ok validate(count,gaps,query,cross,prior) reject()
+block validate(n:u64,d:u64,x:u64,t:u64,w:u64)
+  limit:u64 = const() {"value":1000000}
+  top:u64 = int.mul.checked(n,limit)
+  alltop:u64 = int.mul.checked(top,n)
+  a:bool = compare.le(d,top)
+  b:bool = compare.le(x,top)
+  c:bool = compare.le(d,t)
+  e:bool = compare.le(t,alltop)
+  f:bool = bool.and(a,b)
+  g:bool = bool.and(c,e)
+  allowed:bool = bool.and(f,g)
+  branch allowed score(n,d,x,t,w) reject()
+block score(m:u64,loss:u64,dist:u64,total:u64,baseline:u64)
+  one:u64 = const() {"value":1}
+  factor:u64 = const() {"value":4096}
+  upper:u64 = const() {"value":4096000000}
+  has:bool = compare.le(one,total)
+  den:u64 = select(has,total,one)
+  diag:u64 = int.mul.checked(loss,m)
+  base:u64 = int.mul.checked(diag,factor)
+  slope:u64 = int.div.checked(base,den)
+  small:bool = compare.le(slope,factor)
+  learned:u64 = select(small,slope,factor)
+  amount:u64 = int.mul.checked(dist,m)
+  adj:u64 = int.mul.checked(amount,learned)
+  sum:u64 = int.add.checked(base,adj)
+  sub:u64 = int.mul.checked(total,learned)
+  positive:bool = compare.le(sub,sum)
+  safe:u64 = select(positive,sum,sub)
+  diff:u64 = int.sub.checked(safe,sub)
+  square:u64 = int.mul.checked(m,m)
+  pred:u64 = int.div.checked(diff,square)
+  bound:bool = compare.le(pred,upper)
+  v:u64 = select(bound,pred,upper)
+  mass:u64 = const() {"value":16}
+  old:u64 = int.mul.checked(mass,baseline)
+  recent:u64 = int.mul.checked(v,m)
+  numerator:u64 = int.add.checked(old,recent)
+  denominator:u64 = int.add.checked(mass,m)
+  result:u64 = int.div.checked(numerator,denominator)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
