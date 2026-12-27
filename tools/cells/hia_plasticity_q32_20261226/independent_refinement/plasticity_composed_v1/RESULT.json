@@ -1,0 +1,344 @@
+{
+  "all_inputs_refinement_passed": true,
+  "binding": {
+    "entry_offset": 3695,
+    "export": "plasticity_delta",
+    "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "loader_layout_sha256": "5977ce4a571c3bf4cef2026242b740e15102b064623236907ac5f8f4e73961c2",
+    "object_bytes_supplied": false,
+    "profile": "hepta.q32.fixed-loader-layout.v1",
+    "text_file_offset": 4128,
+    "text_sha256": "c173a2167e72d9dcfc60db500bc4a632b12d94e65ef23e713cca04aa4fc2ea26",
+    "text_vaddr": 4128
+  },
+  "callee_lemma_sha256": "4d4e5c8c5934ed1391c722e8f0af33d92ee4ddfeb49bbefb9421bd74f57ad2b7",
+  "callee_source_bindings": {
+    "abstract_products_v3.py": "aab13fdcbd2bd1dfd96efe7d054bbd85ffc2f082515ad52084e9cd6685328830",
+    "binding.py": "d5f83e118be4f8b2c548afe7f8a32f60c8922b12a5c73f21f4acb0af5fd6aff8",
+    "core_model.py": "5a11f1d666fd9a552bea88fbab2970a858f60a8e37237eceba682c9cdceb73fc",
+    "model_x64.py": "6944922a449bb9bc2409638118896b7b1613c0c0b1f6e75dae0cd78f24345701",
+    "model_x64_composed.py": "5f7f599ab634a167b306b8059a3bee317fd9e4a000df50b2beb10a8583aa1d01",
+    "native/program.core.json": "735b77d8b9fb143c9866c34520674eedab8b6e2f6fd17bc23ad8c9f4f77d976b",
+    "prepare_fn0.py": "8376a13d8992e8c417493f721610d7e17f226ad11ec588aa4c705363fa09da4b",
+    "prepare_partition.py": "2adf85cfac77991a99f5419fc414907ebae6450c259afab979f7fb6f85a8fa80",
+    "program.so": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "qualify.py": "ad95961062a40fecfbaa6ed259a16ebde5bdb8c59e4d3a8ac806261881ecd2d9",
+    "solve_query.py": "55a7c9ac19bd4efc3e16263810fb1e89c04215a412ff8118178412c87ece391f"
+  },
+  "checker_soundness_formally_proved": false,
+  "composition_scope": "All 384 input bits plus arbitrary modeled initial state; parent/wrapper byte execution with three proved fn0 pointer-ABI summaries and conservative private-stack/register/flag havoc.",
+  "execution_authorized": false,
+  "external_contract": [
+    "Exactly the v2 public caller address constraints: initialized valid private 16 KiB stack, SysV ABI, fixed immutable mapped ELF and nonreturning abort.",
+    "External-memory frame observations stop at the abort handoff; effects inside libc abort are outside the machine model.",
+    "Every stronger internal pointer/stack precondition is proved at each original call site; none is imposed on the six numerical inputs.",
+    "Modeled instruction semantics, frame reasoning, retained solver receipts and Z3 are trusted implementations; no proof-kernel or execution authority is claimed.",
+    "Nonreturning abort does not expose private callee-stack contents to a subsequent caller step; normal return conservatively havocs every potentially changed private byte, caller-saved GPR and modeled flag."
+  ],
+  "extra_source_sha256": {
+    "certify_fn0.py": "7fd2c6fc02c223fd786ee23ecb60effefea256f8c601526bd391fc672b823110",
+    "model_x64_composed.py": "5f7f599ab634a167b306b8059a3bee317fd9e4a000df50b2beb10a8583aa1d01",
+    "prepare_fn0.py": "8376a13d8992e8c417493f721610d7e17f226ad11ec588aa4c705363fa09da4b"
+  },
+  "full_six_words_unrestricted": true,
+  "input_bits": 384,
+  "input_words": 6,
+  "model_counts": {
+    "composed_stack_bytes": 1104,
+    "instructions": 612,
+    "parent_stack_bytes": 368,
+    "parent_steps": 155,
+    "summarized_calls": 3,
+    "terminal_paths": 7
+  },
+  "numerical_violation_variables": [
+    "argument_0",
+    "argument_1",
+    "argument_2",
+    "argument_3",
+    "argument_4",
+    "argument_5",
+    "initial_rsp",
+    "loaded_text_base"
+  ],
+  "obligations": [
+    {
+      "expected": "sat",
+      "name": "unchanged_public_caller_contract_nonvacuous",
+      "passed": true,
+      "query_bytes": 675,
+      "query_sha256": "5a5cabe53e155a3f6ce14030af9d6ae6bab374bdb3d7bb35b8ee3eb765642b4e",
+      "result": "sat",
+      "seconds": 0.0023184130113804713,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "sat",
+      "name": "call_0_reachable",
+      "passed": true,
+      "query_bytes": 678,
+      "query_sha256": "feb200766cc94d0131004596cffc90d34337801e5e4a01ca0f19b3dd56fa210e",
+      "result": "sat",
+      "seconds": 0.0009710360027384013,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "call_0_all_internal_preconditions",
+      "passed": true,
+      "query_bytes": 1594,
+      "query_sha256": "549c942a00fd75b93cd8bca1f749aef2979fd4b1a70ddb3701291b13afedaecb",
+      "result": "unsat",
+      "seconds": 0.08227025599626359,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "sat",
+      "name": "call_1_reachable",
+      "passed": true,
+      "query_bytes": 2066,
+      "query_sha256": "1e302cfa10f949b3907bf95da8eb8f8af13e1b292754e3cd0a287b426577cd98",
+      "result": "sat",
+      "seconds": 0.010074137011542916,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "call_1_all_internal_preconditions",
+      "passed": true,
+      "query_bytes": 2982,
+      "query_sha256": "b4ee205b8102a96d5c6148920babd4c6008a1319699631393d4766e57cad73c1",
+      "result": "unsat",
+      "seconds": 0.00033867401361931115,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "sat",
+      "name": "call_2_reachable",
+      "passed": true,
+      "query_bytes": 2330,
+      "query_sha256": "d2fd709c173bdcb4812fa7eca204ac674358c9d700582bb31a09c64be87ed12e",
+      "result": "sat",
+      "seconds": 0.002314833996933885,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "call_2_all_internal_preconditions",
+      "passed": true,
+      "query_bytes": 3249,
+      "query_sha256": "de54d3a059165c9b0c262ad64cdf1b3619dd4acb98831aee4556f68dcba2b299",
+      "result": "unsat",
+      "seconds": 0.00033709399576764554,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "native_parent_and_summary_memory_faults",
+      "passed": true,
+      "query_bytes": 3268,
+      "query_sha256": "315e64be8db41c32d7716abc2548bd3d317758034234f27664abd9e6e985555b",
+      "result": "unsat",
+      "seconds": 0.06743536799331196,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "native_parent_sysv_alignment_and_preservation",
+      "passed": true,
+      "query_bytes": 4679,
+      "query_sha256": "82c759aec2ea6b42bb5b4d696e0afcedd96490ff1460545531ae1a641a354273",
+      "result": "unsat",
+      "seconds": 0.0001291840017074719,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "all_six_word_inputs_reach_terminal_outcome",
+      "passed": true,
+      "query_bytes": 3654,
+      "query_sha256": "b279d16a8761e04f5e6417a0cc6a69b6d7378d1e248d485b773d87f7b2b78c07",
+      "result": "unsat",
+      "seconds": 0.07092549699882511,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "external_memory_frame",
+      "passed": true,
+      "query_bytes": 3832,
+      "query_sha256": "a3f9a0ef6c4f48ac723785de79d718657f8e17ad422d7118fe3d3d898b031acc",
+      "result": "unsat",
+      "seconds": 0.0001073649909812957,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "parametric_all_function_return_or_abort_refinement",
+      "passed": true,
+      "query_bytes": 3935,
+      "query_sha256": "fd4622b1ed291a44122e013cb4aabf33cd6eaeee491e84900ee244eff762c6b1",
+      "result": "unsat",
+      "seconds": 0.13386895199073479,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "expected": "unsat",
+      "name": "core_definition_instantiation_bridge",
+      "passed": true,
+      "query_bytes": 14709,
+      "query_sha256": "7c6284168fb160bb2453dc561186d953a12522c0511416cc9c5d17048f0b1765",
+      "result": "unsat",
+      "seconds": 0.00017413200112059712,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 10000
+    }
+  ],
+  "schema": "hepta.plasticity-delta.compositional-final-elf-refinement.v1",
+  "seconds": 0.44402432400966063,
+  "solver_version": "4.15.4",
+  "source_sha256": "60304d2ace48c4a8eb72e12ebc3576998d5030382182f5ab25ed05df0054b669",
+  "summary_trace": [
+    {
+      "call_text_offset": 2990,
+      "callee_entry_rsp_offset": -368,
+      "callee_saved_gprs_preserved": [
+        3,
+        5,
+        12,
+        13,
+        14,
+        15
+      ],
+      "caller_saved_gprs_havoced": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "continuation_text_offset": 2995,
+      "flags_havoced": [
+        "zf",
+        "cf",
+        "sl"
+      ],
+      "input_expressions": [
+        "argument_0",
+        "argument_1"
+      ],
+      "input_rsp_offsets": [
+        48,
+        56
+      ],
+      "ordinal": 0,
+      "output_rsp_offset": 40,
+      "private_havoc_interval_relative_to_public_rsp": [
+        -1104,
+        -368
+      ]
+    },
+    {
+      "call_text_offset": 3051,
+      "callee_entry_rsp_offset": -368,
+      "callee_saved_gprs_preserved": [
+        3,
+        5,
+        12,
+        13,
+        14,
+        15
+      ],
+      "caller_saved_gprs_havoced": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "continuation_text_offset": 3056,
+      "flags_havoced": [
+        "zf",
+        "cf",
+        "sl"
+      ],
+      "input_expressions": [
+        "(proved_fn0_value argument_0 argument_1)",
+        "argument_2"
+      ],
+      "input_rsp_offsets": [
+        48,
+        56
+      ],
+      "ordinal": 1,
+      "output_rsp_offset": 40,
+      "private_havoc_interval_relative_to_public_rsp": [
+        -1104,
+        -368
+      ]
+    },
+    {
+      "call_text_offset": 3112,
+      "callee_entry_rsp_offset": -368,
+      "callee_saved_gprs_preserved": [
+        3,
+        5,
+        12,
+        13,
+        14,
+        15
+      ],
+      "caller_saved_gprs_havoced": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "continuation_text_offset": 3117,
+      "flags_havoced": [
+        "zf",
+        "cf",
+        "sl"
+      ],
+      "input_expressions": [
+        "(proved_fn0_value (proved_fn0_value argument_0 argument_1) argument_2)",
+        "argument_3"
+      ],
+      "input_rsp_offsets": [
+        48,
+        56
+      ],
+      "ordinal": 2,
+      "output_rsp_offset": 40,
+      "private_havoc_interval_relative_to_public_rsp": [
+        -1104,
+        -368
+      ]
+    }
+  ]
+}

@@ -1109,3 +1109,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Some(first.committed_registry_anchor)
     );
 }
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+#[path = "native_generator_owner_tests.rs"]
+mod native_generator_owner_tests;

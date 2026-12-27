@@ -21,6 +21,7 @@ pub use canonical::CanonicalIntelligenceError;
 pub use canonical::CanonicalIntelligenceRunRequestV1;
 pub use canonical::CanonicalIntelligenceSnapshotV1;
 pub use canonical::CanonicalNduPrefixV1;
+pub use canonical::CanonicalNeuralRequestV1;
 pub use canonical::CanonicalOwnerPortsV1;
 pub use canonical::CanonicalPortDecisionV1;
 pub use canonical::CanonicalPortFailureClassV1;

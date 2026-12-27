@@ -18,6 +18,10 @@ use crate::RuntimeComposition;
 use std::fs::OpenOptions;
 
 use super::*;
+
+#[cfg(target_os = "linux")]
+#[path = "intelligence_neuron_worker_tests.rs"]
+mod neuron_worker;
 use codex_hepta_context_compiler::ContextItem;
 use codex_hepta_context_compiler::ContextRole;
 use codex_hepta_intelligence::CanonicalBudgetV1;

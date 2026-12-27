@@ -475,6 +475,8 @@ pub enum CanonicalIntelligenceError {
     MissingOwner(String),
     InvalidBudget,
     ContinuationDeadline(CanonicalStageV1),
+    ContinuationBinding,
+    ContinuationAlreadyPrepared,
     FreshnessUnavailable(StableId),
     StaleOwner(StableId),
     KeyDrift(StableId),
@@ -664,6 +666,7 @@ pub fn validate_current_snapshot<O: CanonicalFreshnessOracleV1>(
 #[path = "canonical_continuation.rs"]
 mod continuation;
 pub use continuation::CanonicalNduPrefixV1;
+pub use continuation::CanonicalNeuralRequestV1;
 pub use continuation::prepare_intelligence_run;
 pub use continuation::suspend_after_ndu;
 

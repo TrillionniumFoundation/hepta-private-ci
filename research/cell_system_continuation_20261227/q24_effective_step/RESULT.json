@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.q24.effective-step.exact-checks.v1",
+  "passed": true,
+  "scope": "integer/rational checks of stated derivations; no Rust/HIA/native, training or adoption",
+  "vector_norm_bound_cases": [
+    {
+      "offset": 0,
+      "actual_squared_norm": 7077888,
+      "conservative_squared_norm": 9322496
+    },
+    {
+      "offset": 1,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9331761
+    },
+    {
+      "offset": 2,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9350852
+    },
+    {
+      "offset": 3,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9379769
+    },
+    {
+      "offset": 4,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9418512
+    },
+    {
+      "offset": 5,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9467081
+    },
+    {
+      "offset": 6,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9525476
+    },
+    {
+      "offset": 7,
+      "actual_squared_norm": 6815744,
+      "conservative_squared_norm": 9593697
+    },
+    {
+      "offset": 8,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 9675840
+    },
+    {
+      "offset": 9,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 9772417
+    },
+    {
+      "offset": 10,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 9878820
+    },
+    {
+      "offset": 11,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 9995049
+    },
+    {
+      "offset": 12,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 10121104
+    },
+    {
+      "offset": 13,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 10256985
+    },
+    {
+      "offset": 14,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 10402692
+    },
+    {
+      "offset": 15,
+      "actual_squared_norm": 7405568,
+      "conservative_squared_norm": 10558225
+    },
+    {
+      "offset": 16,
+      "actual_squared_norm": 8454144,
+      "conservative_squared_norm": 10731776
+    }
+  ],
+  "scalar_margin_transfer_cases": 162,
+  "trust_counterexample": {
+    "old_q24": 201,
+    "raw_delta_q32": 128,
+    "new_q24": 202,
+    "effective_delta_q32": 256,
+    "baseline_squared_q64": 2647719936,
+    "raw_global_2500ppm": true,
+    "effective_global_2500ppm": false,
+    "effective_layer_5000ppm": true
+  },
+  "quadratic_counterexample": {
+    "raw_gain": 7680,
+    "represented_gain": -17408
+  },
+  "maximum_actual_step_squared_q64": 155838093934698292051968,
+  "maximum_actual_parent_squared_q64": 38959523483674573012992,
+  "source_sha256": "619e600eb5092af2908f1ca2c97f56d0e30237f09c6826989f37d35eab7c248e",
+  "wall_seconds": 0.012591902996064164
+}

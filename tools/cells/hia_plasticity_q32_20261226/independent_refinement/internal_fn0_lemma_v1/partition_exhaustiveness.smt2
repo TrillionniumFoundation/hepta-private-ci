@@ -1,0 +1,17 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun fn0_arbitrary_word1 () (_ BitVec 64))
+(declare-fun fn0_arbitrary_word0 () (_ BitVec 64))
+(assert
+ (let (($x32 (and (distinct fn0_arbitrary_word1 (concat ((_ extract 63 63) fn0_arbitrary_word1) ((_ extract 62 0) fn0_arbitrary_word1))) true)))
+(let (($x29 (and (distinct fn0_arbitrary_word0 (concat ((_ extract 63 63) fn0_arbitrary_word0) ((_ extract 62 0) fn0_arbitrary_word0))) true)))
+(let ((?x10 ((_ extract 63 63) fn0_arbitrary_word1)))
+(let (($x14 (= ?x10 (_ bv1 1))))
+(let ((?x7 ((_ extract 63 63) fn0_arbitrary_word0)))
+(let (($x16 (= ?x7 (_ bv1 1))))
+(let (($x18 (and $x16 $x14)))
+(let (($x11 (= ?x10 (_ bv0 1))))
+(let (($x17 (and $x16 $x11)))
+(let (($x20 (not (or (and (= ?x7 (_ bv0 1)) $x11) (and (= ?x7 (_ bv0 1)) $x14) $x17 $x18))))
+(or $x20 (and (and (= ?x7 (_ bv0 1)) $x11) (and (= ?x7 (_ bv0 1)) $x14)) (and (and (= ?x7 (_ bv0 1)) $x11) $x17) (and (and (= ?x7 (_ bv0 1)) $x11) $x18) (and (and (= ?x7 (_ bv0 1)) $x14) $x17) (and (and (= ?x7 (_ bv0 1)) $x14) $x18) (and $x17 $x18) $x29 $x32))))))))))))
+(check-sat)

@@ -12,6 +12,9 @@ use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
 use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
 use pretty_assertions::assert_eq;
 
+#[path = "runtime_feature_request_tests.rs"]
+mod deferred_request;
+
 #[derive(Default)]
 struct FeatureControl {
     calls: usize,

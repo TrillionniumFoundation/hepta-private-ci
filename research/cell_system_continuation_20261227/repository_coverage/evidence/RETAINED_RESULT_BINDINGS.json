@@ -1,0 +1,414 @@
+{
+  "results": [
+    {
+      "actual": {
+        "accepted_updates": 8,
+        "final_theta": [
+          [
+            -0.5342713021694965,
+            -3.223854004547786
+          ],
+          [
+            0.06019262720640999,
+            0.11578503895731883
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "initial_theta": [
+          [
+            0.12,
+            -0.08
+          ],
+          [
+            -0.05,
+            0.06
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "loss_after": 0.6296927975435112,
+        "loss_before": 4.115007700996051,
+        "maximum_root_residual": 5.551115123125783e-17,
+        "minimum_root_slope": 0.9756295769110989,
+        "retained_state_drift": 0.0
+      },
+      "bindings": [
+        {
+          "actual_sha256": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+          "expected_sha256": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/tangent.py"
+        },
+        {
+          "actual_sha256": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+          "expected_sha256": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_moving_implicit_edit_20261222/implicit.py"
+        },
+        {
+          "actual_sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+          "expected_sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_moving_phase_20261222/moving.py"
+        },
+        {
+          "actual_sha256": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+          "expected_sha256": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_geometry_20261222/geometry.py"
+        },
+        {
+          "actual_sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+          "expected_sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py"
+        },
+        {
+          "actual_sha256": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+          "expected_sha256": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/qualify.py"
+        },
+        {
+          "actual_sha256": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+          "expected_sha256": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/PROTOCOL.json"
+        },
+        {
+          "actual_sha256": "5678b27169e5f0152e1b0c383e90d76bb537bd0b941c8d5b489919b42a237166",
+          "expected_sha256": "5678b27169e5f0152e1b0c383e90d76bb537bd0b941c8d5b489919b42a237166",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/THEORY.md"
+        },
+        {
+          "actual_sha256": "e8e634bb357192185d86de79fa3516096e1b6a13773e537831d5e54810a58d2c",
+          "expected_sha256": "e8e634bb357192185d86de79fa3516096e1b6a13773e537831d5e54810a58d2c",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/README.md"
+        }
+      ],
+      "checks": {
+        "actual_free_run_loss_decrease": true,
+        "all_accepted_updates_decrease": true,
+        "finite_difference_initial": true,
+        "finite_difference_weights": true,
+        "finite_reduced_conditions": true,
+        "fixed_dimension_long_horizon": true,
+        "fixed_intercept_controls": true,
+        "four_free_parameters": true,
+        "full_resolved_reduced_rank": true,
+        "independent_step_ledger_matches": true,
+        "invalid_requests_do_not_run_cells": true,
+        "multiple_accepted_shared_updates": true,
+        "no_descent_rejected": true,
+        "no_pullback_calls": true,
+        "no_unmetered_failed_step_roots": true,
+        "nontrivial_model_setup_counted": true,
+        "omitted_recovery_coupling_detected": true,
+        "reject_changed_task": true,
+        "reject_modified_trace_jacobian": true,
+        "reject_modified_trace_loss": true,
+        "reject_modified_trace_predictions": true,
+        "reject_nonfinite_goals": true,
+        "reject_nonfinite_unused_raw_coordinate": true,
+        "reject_nonfinite_unused_state_coordinate": true,
+        "reject_nonfinite_weights": true,
+        "reject_replaced_goals_stale_identity": true,
+        "reject_replaced_initial_stale_identity": true,
+        "reject_replaced_inputs_stale_identity": true,
+        "reject_replaced_retained_stale_identity": true,
+        "reject_stale_tangent": true,
+        "retained_action_update_zero": true,
+        "retained_free_trajectory_unchanged": true,
+        "training_columns_accounted": true,
+        "validation_replay_matches_final": true,
+        "wrong_tangent_rejected_by_free_replay": true
+      },
+      "optimization": {},
+      "passed_field": true,
+      "path": "tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json",
+      "scope": {
+        "adoption": "stateless returned suggestion; no shared-store or persistent atomic admission",
+        "algorithm": "analytic forward-mode sensitivities plus damped Gauss-Newton and true replay Armijo",
+        "content_binding": "Problem and Trace content digests catch stale or changed data; not authentication against forged Python objects",
+        "excludes": [
+          "gradient-free training",
+          "first forward-differentiation method",
+          "exact arbitrary trajectory realization",
+          "speed advantage",
+          "generalization advantage",
+          "deep or multimodal model result"
+        ],
+        "fixed_input_dimensions": 2,
+        "free_coordinates": 4,
+        "parameter_coordinates": 6,
+        "real_dataset_examples": 0,
+        "residual_coordinates": 128,
+        "retention": "fixed-input action nullspace; retained free trajectory measured separately, not replayed in every update",
+        "time_steps": 64
+      },
+      "timing": null,
+      "training_work": null,
+      "work_totals": {
+        "completed_steps": 1888,
+        "failed_steps": 0,
+        "least_squares_solves": 10,
+        "local_jacobians": 768,
+        "rollouts": 31,
+        "step_calls": 1888,
+        "successful_step_root_evaluations": 21982,
+        "svd_calls": 20,
+        "tangent_columns": 4480,
+        "tangent_steps": 768
+      }
+    },
+    {
+      "actual": null,
+      "bindings": [
+        {
+          "actual_sha256": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+          "expected_sha256": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/tangent.py"
+        },
+        {
+          "actual_sha256": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+          "expected_sha256": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_moving_implicit_edit_20261222/implicit.py"
+        },
+        {
+          "actual_sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+          "expected_sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_moving_phase_20261222/moving.py"
+        },
+        {
+          "actual_sha256": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+          "expected_sha256": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_geometry_20261222/geometry.py"
+        },
+        {
+          "actual_sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+          "expected_sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+          "matches": true,
+          "path": "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py"
+        },
+        {
+          "actual_sha256": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+          "expected_sha256": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/qualify.py"
+        },
+        {
+          "actual_sha256": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+          "expected_sha256": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/PROTOCOL.json"
+        },
+        {
+          "actual_sha256": "5678b27169e5f0152e1b0c383e90d76bb537bd0b941c8d5b489919b42a237166",
+          "expected_sha256": "5678b27169e5f0152e1b0c383e90d76bb537bd0b941c8d5b489919b42a237166",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/THEORY.md"
+        },
+        {
+          "actual_sha256": "e8e634bb357192185d86de79fa3516096e1b6a13773e537831d5e54810a58d2c",
+          "expected_sha256": "e8e634bb357192185d86de79fa3516096e1b6a13773e537831d5e54810a58d2c",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/README.md"
+        },
+        {
+          "actual_sha256": "de59eec7dc4efc8f6e5a57146a3bbda0c32fffb68742b73e288c2ca390332b03",
+          "expected_sha256": "de59eec7dc4efc8f6e5a57146a3bbda0c32fffb68742b73e288c2ca390332b03",
+          "matches": true,
+          "path": "tools/hcsn/forward_reverse_cost_20261227/compare.py"
+        },
+        {
+          "actual_sha256": "fe25d4f62add8928c2dc8c2c7fd8e862c95862a3d56c28a82c293892a4fb3764",
+          "expected_sha256": "fe25d4f62add8928c2dc8c2c7fd8e862c95862a3d56c28a82c293892a4fb3764",
+          "matches": true,
+          "path": "tools/hcsn/forward_reverse_cost_20261227/PROTOCOL.json"
+        },
+        {
+          "actual_sha256": "9f000362d826524d6e42a906be01f2778ee3e7f089e7eb7db1b2fc2e43f2784b",
+          "expected_sha256": "9f000362d826524d6e42a906be01f2778ee3e7f089e7eb7db1b2fc2e43f2784b",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json"
+        },
+        {
+          "actual_sha256": "25626200b691f8cce1f8aa4f4cb5e8385322ec85c1687abf923098f6a3c6bafa",
+          "expected_sha256": "25626200b691f8cce1f8aa4f4cb5e8385322ec85c1687abf923098f6a3c6bafa",
+          "matches": true,
+          "path": "tools/hcsn/forward_tangent_edit_20261227/results/final_verified/TRAJECTORIES.npz"
+        }
+      ],
+      "checks": {
+        "all_accepted_actual_losses_decrease": true,
+        "baseline_matches_frozen_parent": true,
+        "channel_calls_accounted": true,
+        "fixed_three_updates_executed": true,
+        "frozen_task_dimensions": true,
+        "imported_modules_match_frozen_sources": true,
+        "independent_ledger_matches_every_role": true,
+        "no_failed_steps_with_unknown_internal_roots": true,
+        "orthonormal_retained_nullspace": true,
+        "retained_intercepts_unchanged": true,
+        "retained_trajectories_unchanged": true,
+        "same_Armijo_decisions": true,
+        "same_SSE_gradients": true,
+        "same_all_candidate_losses": true,
+        "same_baseline_predictions": true,
+        "same_four_dimensional_retained_subspace": true,
+        "same_optimization_trajectory": true,
+        "separate_derivative_routes": true,
+        "setup_inversions_counted": true,
+        "sources_unchanged_after_run": true
+      },
+      "optimization": {
+        "forward": {
+          "elapsed_seconds": 1.3120193799986737,
+          "losses": [
+            4.115007700996051,
+            3.269209005274428,
+            2.7367987634071977,
+            2.3832416201397586
+          ],
+          "retained_drift": 0.0,
+          "trials": 23
+        },
+        "reverse": {
+          "elapsed_seconds": 1.4055629689974012,
+          "losses": [
+            4.115007700996051,
+            3.269209005274417,
+            2.73679876340719,
+            2.3832416201397515
+          ],
+          "retained_drift": 0.0,
+          "trials": 23
+        }
+      },
+      "passed_field": true,
+      "path": "tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json",
+      "scope": {
+        "common_full_step_tape": true,
+        "excludes": [
+          "intrinsic forward/reverse complexity bound",
+          "memory advantage",
+          "gradient-free training",
+          "large-model or multimodal speed advantage",
+          "statistical performance claim"
+        ],
+        "free_coordinates": 4,
+        "parameter_coordinates": 6,
+        "real_dataset_examples": 0,
+        "sample_pairs": 5,
+        "task_count": 1,
+        "time_steps": 64
+      },
+      "timing": {
+        "forward_over_reverse_median_derivative": 1.9822514564721394,
+        "forward_over_reverse_median_total": 1.1034896759168082,
+        "samples_per_route": 5,
+        "summaries": {
+          "forward": {
+            "derivative_seconds": {
+              "maximum": 0.009589882000000216,
+              "median": 0.008216464000724955,
+              "minimum": 0.007272165003087139
+            },
+            "forward_seconds": {
+              "maximum": 0.05041796899968176,
+              "median": 0.042970631999196485,
+              "minimum": 0.0409851520016673
+            },
+            "total_seconds": {
+              "maximum": 0.05964492199927918,
+              "median": 0.0502690649991564,
+              "minimum": 0.04870623699753196
+            }
+          },
+          "reverse": {
+            "derivative_seconds": {
+              "maximum": 0.0058133700003963895,
+              "median": 0.004145015998801682,
+              "minimum": 0.0031025630014482886
+            },
+            "forward_seconds": {
+              "maximum": 0.051097592997393804,
+              "median": 0.04123460800110479,
+              "minimum": 0.03896051400079159
+            },
+            "total_seconds": {
+              "maximum": 0.0548371330005466,
+              "median": 0.04555463100041379,
+              "minimum": 0.043167190000531264
+            }
+          }
+        }
+      },
+      "training_work": {
+        "forward": {
+          "candidate_replays": 23,
+          "completed_steps": 1760,
+          "failed_steps": 0,
+          "gradient_evaluations": 3,
+          "local_jacobians": 192,
+          "loss_evaluations": 29,
+          "projections": 3,
+          "retained_replays": 2,
+          "rollouts": 29,
+          "step_calls": 1760,
+          "successful_step_root_evaluations": 17911,
+          "svd_calls": 0,
+          "tangent_columns": 1152,
+          "tangent_steps": 192,
+          "vjp_calls": 0
+        },
+        "reverse": {
+          "candidate_replays": 23,
+          "completed_steps": 1760,
+          "failed_steps": 0,
+          "gradient_evaluations": 3,
+          "local_jacobians": 0,
+          "loss_evaluations": 29,
+          "projections": 3,
+          "retained_replays": 2,
+          "rollouts": 29,
+          "step_calls": 1760,
+          "successful_step_root_evaluations": 17857,
+          "svd_calls": 0,
+          "tangent_columns": 0,
+          "tangent_steps": 0,
+          "vjp_calls": 192
+        }
+      },
+      "work_totals": {
+        "candidate_replays": 46,
+        "completed_steps": 4288,
+        "failed_steps": 0,
+        "gradient_evaluations": 18,
+        "local_jacobians": 576,
+        "loss_evaluations": 70,
+        "projections": 6,
+        "retained_replays": 4,
+        "rollouts": 70,
+        "step_calls": 4288,
+        "successful_step_root_evaluations": 44708,
+        "svd_calls": 1,
+        "tangent_columns": 3456,
+        "tangent_steps": 576,
+        "vjp_calls": 576
+      }
+    }
+  ],
+  "scope": "read-only byte/source and recorded scalar checks; not a new trajectory, solver or scientific experiment"
+}

@@ -1,0 +1,83 @@
+{
+  "result": {
+    "base_sha": "2d35216390028404551d187fd53b89ab310ff681",
+    "red": {
+      "exit_code": 100,
+      "elapsed_seconds": 408.3282020810002,
+      "new_alias_test_count": 5,
+      "source_sha256": {
+        "codex-rs/hepta-agentd/src/cell_split_owner.rs": "d1b70532c6bd14ca50e3518583dd1c220fc60e80c80efeadff3b39a2360e848d",
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "5d35f196dc54d9e56154b0301554daaff2136b3c19015b02ebf4bda36171037e",
+        "codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs": "af8d052fe33800219843f092da18cc20355b9fe4912772164117c9296fa7c349"
+      },
+      "junit_sha256": "3089ef3a8283ab4e5ea88318b43946198976ee506f600c02378ba9169c1c633a"
+    },
+    "green": {
+      "exit_code": 0,
+      "elapsed_seconds": 424.23125540099863,
+      "source_sha256": {
+        "codex-rs/hepta-agentd/src/cell_split_owner_lock.rs": "31b8f2539bdccad54535835d7a761a5086dd68f2d86ceb3f705bffc0eba89121",
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "5d35f196dc54d9e56154b0301554daaff2136b3c19015b02ebf4bda36171037e",
+        "codex-rs/hepta-agentd/src/cell_split_owner.rs": "7d1608e9cec7066651357be57069da47b2617cdf169be062b613b62b77c61653",
+        "codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs": "04579134eaba8cf9d7638cd2e3b813935c70ccd3f0198e9921a2402ca1afbac1"
+      },
+      "free_after_bytes": 4965654528,
+      "junit_sha256": "0e1a74ef202a927f7353145f7d6a62f9474d8a6ad29d383fb3749e6d6288d0bc",
+      "testsuites": {
+        "name": "nextest-run",
+        "tests": "296",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "uuid": "851b2fac-33ca-4963-a203-e02a3a4f238a",
+        "timestamp": "2026-12-27T20:22:39.638+08:00",
+        "time": "52.080"
+      }
+    },
+    "maintenance": [
+      {
+        "stage": "fix",
+        "exit_code": 0,
+        "elapsed_seconds": 169.85346220000065,
+        "source_sha256_after": {
+          "codex-rs/hepta-agentd/src/cell_split_owner.rs": "7d1608e9cec7066651357be57069da47b2617cdf169be062b613b62b77c61653",
+          "codex-rs/hepta-agentd/src/cell_split_owner_lock.rs": "31b8f2539bdccad54535835d7a761a5086dd68f2d86ceb3f705bffc0eba89121",
+          "codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs": "04579134eaba8cf9d7638cd2e3b813935c70ccd3f0198e9921a2402ca1afbac1",
+          "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "5d35f196dc54d9e56154b0301554daaff2136b3c19015b02ebf4bda36171037e"
+        }
+      },
+      {
+        "stage": "fmt",
+        "exit_code": 0,
+        "elapsed_seconds": 0.1626135200058343,
+        "source_sha256_after": {
+          "codex-rs/hepta-agentd/src/cell_split_owner.rs": "7d1608e9cec7066651357be57069da47b2617cdf169be062b613b62b77c61653",
+          "codex-rs/hepta-agentd/src/cell_split_owner_lock.rs": "f912e6d5e5ca0c9c515213626c5baf5fa4b4e8774d2f1ed3a60aaf1f6a664257",
+          "codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs": "207ae55780f5e1af039329f1a48c0c9b6d2173e659bdf7553bac19da5536f416",
+          "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "5d35f196dc54d9e56154b0301554daaff2136b3c19015b02ebf4bda36171037e"
+        }
+      }
+    ],
+    "status": " M codex-rs/hepta-agentd/src/cell_split_owner.rs\n M codex-rs/hepta-agentd/src/cell_split_owner_tests.rs\n?? codex-rs/hepta-agentd/src/cell_split_owner_lock.rs\n?? codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs\n",
+    "source_sha256": {
+      "codex-rs/hepta-agentd/src/cell_split_owner.rs": "7d1608e9cec7066651357be57069da47b2617cdf169be062b613b62b77c61653",
+      "codex-rs/hepta-agentd/src/cell_split_owner_lock.rs": "f912e6d5e5ca0c9c515213626c5baf5fa4b4e8774d2f1ed3a60aaf1f6a664257",
+      "codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs": "207ae55780f5e1af039329f1a48c0c9b6d2173e659bdf7553bac19da5536f416",
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "5d35f196dc54d9e56154b0301554daaff2136b3c19015b02ebf4bda36171037e"
+    },
+    "git_blobs": {
+      "codex-rs/hepta-agentd/src/cell_split_owner.rs": "d67f7cf3d32bda3a8c1aeee4141dc0f1f83697b5",
+      "codex-rs/hepta-agentd/src/cell_split_owner_lock.rs": "e3782715ee0f3c34c53bb1d6a15b3d1480efc14f",
+      "codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs": "9061ca67ffeba448ba02c330b858a4155d0e5f66",
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "1fb681c1c244a226ee3c54795aeadb247bfadb30"
+    },
+    "source_refs": "",
+    "free_bytes": 4102189056,
+    "post_maintenance_tests_run": false,
+    "prior_finalize_history": "unknown; future original execution fenced; this is a separately guarded maintenance action",
+    "maintenance_operation": "cell-split-fence-3aaa-maintenance-after-retirement-v2"
+  },
+  "archive_size": 135356,
+  "archive_sha256": "bc9b05ee9693e91d76f03004d5fc73069d4cc6e1e0b35797d05ff41c81d3797e",
+  "archive_git_blob": "5c943a04616427a662f740be9b1af8513dcc3046"
+}

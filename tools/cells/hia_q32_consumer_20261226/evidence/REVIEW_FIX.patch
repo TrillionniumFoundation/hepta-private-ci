@@ -1,0 +1,96 @@
+--- first_attempt/consumer.py
++++ final/consumer.py
+@@ -88,8 +88,9 @@
+ 
+ 
+ def validate_config(config):
+-    fields(config, "schema enabled installation_root state_root journal_root installation slot generation artifact build_receipt abi max_calls max_wall_ms")
++    fields(config, "schema enabled consumer_sha256 installation_root state_root journal_root installation slot generation artifact build_receipt abi max_calls max_wall_ms")
+     require(config["schema"] == CONFIG and config["enabled"] is True, "private consumer is not enabled")
++    require(config["consumer_sha256"] == digest(Path(__file__).read_bytes()), "consumer source differs from configuration")
+     directory(config["installation_root"])
+     directory(config["state_root"], private=True)
+     directory(config["journal_root"], private=True)
+@@ -249,11 +250,15 @@
+         released = service.release_slot(lease)
+         require(released.get("released") is True and released.get("generation") == config["generation"],
+                 "release lacks a confirmed matching generation")
++        elapsed = time.monotonic_ns() - started
++        if elapsed >= config["max_wall_ms"] * 1_000_000:
++            outcome = "budget_exceeded"
+         result = {"schema": RESPONSE, "scope": "numeric_observation_only", "request_id": request["request_id"],
++            "request_sha256": digest(wire(request)), "profile_binding_verified": False,
+             "config_sha256": config_sha256, "profile_transport_sha256": request["profile_transport_sha256"],
+             "artifact": config["artifact"], "generation": config["generation"], "abi": ABI,
+             "lease": lease,
+-            "wall_ns": str(time.monotonic_ns() - started),
++            "wall_ns": str(elapsed), "wall_scope": "observe entry through confirmed release; excludes terminal journal commit and output",
+             "calls": rows, "outcome": outcome, "planned_calls_complete": len(rows) == len(request["calls"]),
+             "release": released}
+         journal.record(request["request_id"], "complete", result)
+--- first_attempt/consumer_tests.py
++++ final/consumer_tests.py
+@@ -17,6 +17,7 @@
+             (self.root / name).mkdir(mode=0o700)
+         artifact = {"id": "a-test", "sha256": c.IMAGE, "uri": "hia://artifacts/test"}
+         self.config = {"schema": c.CONFIG, "enabled": True,
++            "consumer_sha256": c.digest(Path(c.__file__).read_bytes()),
+             "installation_root": str(self.root / "source"), "state_root": str(self.root / "state"),
+             "journal_root": str(self.root / "journal"), "installation": {
+                 "worker_sha256": "1" * 64, "backend_sha256": "2" * 64, "catalog_sha256": "3" * 64},
+@@ -33,7 +34,8 @@
+ 
+     def test_config_rejects_disabled_or_caller_selected_execution(self):
+         for change in ({"enabled": False}, {"enabled": 1}, {"executable": "/bin/sh"},
+-                       {"abi": {}}, {"max_calls": True}, {"generation": "18446744073709551616"}):
++                       {"abi": {}}, {"consumer_sha256": "0" * 64}, {"max_calls": True},
++                       {"generation": "18446744073709551616"}):
+             with self.subTest(change=change), self.assertRaises(c.Rejected):
+                 c.validate_config(dict(self.config, **change))
+ 
+--- first_attempt/qualify_service.py
++++ final/qualify_service.py
+@@ -44,6 +44,8 @@
+     try:
+         actual = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+         c.require(actual == REVISION, "isolated source revision differs")
++        clean_before = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain=v1", "--untracked-files=all"], text=True)
++        c.require(clean_before == "", "isolated source checkout is not clean")
+         raw = args.core.read_bytes()
+         c.require(c.digest(raw) == CORE, "Core bytes differ")
+         sys.path.insert(0, str(root))
+@@ -85,6 +87,7 @@
+             evaluation_receipt=evaluated["evaluation_receipt"], verification_receipts=receipts))
+         report["activation"] = adopted
+         config = {"schema": c.CONFIG, "enabled": True, "installation_root": str(root),
++            "consumer_sha256": c.digest(Path(c.__file__).read_bytes()),
+             "state_root": str(out / "state"), "journal_root": str(out / "journal"), "installation": identities,
+             "slot": slot, "generation": adopted["current"]["generation"], "artifact": build["native_artifact"],
+             "build_receipt": build["build_receipt"], "abi": c.ABI, "max_calls": 8, "max_wall_ms": 20000}
+@@ -122,8 +125,25 @@
+             report["released_lease_rejected"] = error.code
+         else:
+             raise c.Rejected("released lease remained executable")
++        (out / "budget-journal").mkdir(mode=0o700)
++        budget_config = dict(config, max_wall_ms=1, journal_root=str(out / "budget-journal"))
++        budget_raw = c.wire(budget_config) + b"\n"
++        budget_path = out / "BUDGET_CONFIG.json"
++        budget_path.write_bytes(budget_raw)
++        budget_path.chmod(0o600)
++        budget_run = subprocess.run(command[:-4] + ["--admin-config", str(budget_path),
++            "--expected-config-sha256", c.digest(budget_raw)], input=request_raw,
++            capture_output=True, timeout=40)
++        c.require(budget_run.returncode == 0, "budget observation transport failed")
++        budget_result = c.decode(budget_run.stdout)
++        c.require(budget_result["outcome"] == "budget_exceeded" and budget_result["release"]["released"]
++                  and int(budget_result["wall_ns"]) >= 1_000_000, "elapsed budget was misreported")
++        report["budget_control"] = budget_result
+         c.require(installation_manifest() == identities, "source installation changed during qualification")
+-        report.update(passed=True, observation=observed, actual_returned=6, actual_trapped=2,
++        clean_after = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain=v1", "--untracked-files=all"], text=True)
++        c.require(clean_after == clean_before, "isolated source checkout changed")
++        report.update(passed=True, observation=observed, consumer_returned=6, consumer_trapped=2,
++                      source_status_before=clean_before, source_status_after=clean_after,
+                       same_program_activation=True, product_owner_adoption=False, learning=False)
+     except BaseException as error:
+         report.update(error_type=type(error).__name__, error=str(error))

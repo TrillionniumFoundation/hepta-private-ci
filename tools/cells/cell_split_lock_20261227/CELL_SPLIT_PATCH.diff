@@ -1,0 +1,321 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_split_owner.rs b/codex-rs/hepta-agentd/src/cell_split_owner.rs
+index 60e66fe5..d67f7cf3 100644
+--- a/codex-rs/hepta-agentd/src/cell_split_owner.rs
++++ b/codex-rs/hepta-agentd/src/cell_split_owner.rs
+@@ -7,12 +7,15 @@
+ //!
+ //! A private regular ledger file and an independently retained, authenticated
+ //! ledger anchor are mandatory host inputs. In particular, a digest read from
+-//! this journal is NOT an acceptable recovery anchor.
++//! this journal is NOT an acceptable recovery anchor. On Linux, the ledger must
++//! be singly linked, owned by this user, private (no group/other permissions),
++//! and opened read-write. Its lock uses an independently reopened descriptor.
++//! Other platforms retain the standard File locking contract: the host must
++//! provide independently opened handles, not cloned descriptors for owners.
+ 
+ use std::error::Error as StdError;
+ use std::fmt;
+ use std::fs::File;
+-use std::fs::TryLockError;
+ use std::io::Read;
+ use std::io::Seek;
+ use std::io::SeekFrom;
+@@ -23,6 +26,11 @@ use codex_hepta_types::Digest32;
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
++#[path = "cell_split_owner_lock.rs"]
++mod lock;
++
++use lock::LockedFile;
++
+ const MAGIC: &[u8; 8] = b"HCSPLT01";
+ const HEADER_SIZE: usize = 104;
+ const MAX_RECEIPT_BYTES: usize = 8 * 1024;
+@@ -351,25 +359,6 @@ struct LedgerFrame {
+     accepted: Option<CellSplitExternalReceiptV1>,
+ }
+ 
+-struct LockedFile(File);
+-impl LockedFile {
+-    fn acquire(file: File) -> Result<Self, CellSplitErrorV1> {
+-        if !file.metadata()?.is_file() {
+-            return Err(CellSplitErrorV1::NotRegular);
+-        }
+-        match file.try_lock() {
+-            Ok(()) => Ok(Self(file)),
+-            Err(TryLockError::WouldBlock) => Err(CellSplitErrorV1::Busy),
+-            Err(TryLockError::Error(error)) => Err(error.into()),
+-        }
+-    }
+-}
+-impl Drop for LockedFile {
+-    fn drop(&mut self) {
+-        let _ = self.0.unlock();
+-    }
+-}
+-
+ /// Single owner of one bounded split transaction, with an append-only,
+ /// hash-chained ledger. The host supplies the private file and external anchor.
+ /// New/anchored open are deliberately separate to prevent silent re-bootstrap.
+diff --git a/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs b/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs
+index 1739e580..1fb681c1 100644
+--- a/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs
++++ b/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs
+@@ -754,3 +754,7 @@ fn recovery_rejects_oversized_journal_without_mutating_it() {
+         MAX_LEDGER_SIZE as u64 + 1
+     );
+ }
++
++#[cfg(target_os = "linux")]
++#[path = "cell_split_owner_lock_tests.rs"]
++mod lock_tests;
+diff --git a/codex-rs/hepta-agentd/src/cell_split_owner_lock.rs b/codex-rs/hepta-agentd/src/cell_split_owner_lock.rs
+new file mode 100644
+index 0000000..e378271
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_split_owner_lock.rs
+@@ -0,0 +1,77 @@
++//! Linux descriptor isolation for the private Cell Split ledger.
++//!
++//! Linux flock locks belong to the open-file description. A try_clone alias
++//! can otherwise acquire the same lock and unlock a different live owner.
++//! Other platforms keep the existing File locking contract; this module does
++//! not claim portable alias isolation.
++
++use std::fs::File;
++use std::fs::TryLockError;
++
++use super::CellSplitErrorV1;
++
++pub(super) struct LockedFile(pub(super) File);
++
++impl LockedFile {
++    pub(super) fn acquire(file: File) -> Result<Self, CellSplitErrorV1> {
++        if !file.metadata()?.is_file() {
++            return Err(CellSplitErrorV1::NotRegular);
++        }
++        #[cfg(target_os = "linux")]
++        let file = reopen_private_ledger(file)?;
++        match file.try_lock() {
++            Ok(()) => Ok(Self(file)),
++            Err(TryLockError::WouldBlock) => Err(CellSplitErrorV1::Busy),
++            Err(TryLockError::Error(error)) => Err(error.into()),
++        }
++    }
++}
++
++impl Drop for LockedFile {
++    fn drop(&mut self) {
++        let _ = self.0.unlock();
++    }
++}
++
++#[cfg(target_os = "linux")]
++fn reopen_private_ledger(file: File) -> Result<File, CellSplitErrorV1> {
++    use std::fs::OpenOptions;
++    use std::io::ErrorKind;
++    use std::os::fd::AsRawFd;
++    use std::os::unix::fs::MetadataExt;
++
++    use rustix::fs::OFlags;
++    use rustix::fs::fcntl_getfl;
++
++    let original = file.metadata()?;
++    let caller_uid = std::fs::metadata("/proc/self")?.uid();
++    if original.nlink() != 1 || original.uid() != caller_uid || original.mode() & 0o077 != 0 {
++        return Err(CellSplitErrorV1::Io(ErrorKind::PermissionDenied));
++    }
++    let flags = fcntl_getfl(&file).map_err(std::io::Error::from)?;
++    if flags & OFlags::ACCMODE != OFlags::RDWR {
++        return Err(CellSplitErrorV1::Io(ErrorKind::PermissionDenied));
++    }
++
++    // Opening this live descriptor creates a new description rather than
++    // duplicating the caller's shared lock. Keep the original alive until
++    // identity and the private-file contract have both been checked.
++    let reopened = OpenOptions::new()
++        .read(true)
++        .write(true)
++        .open(format!("/proc/self/fd/{}", file.as_raw_fd()))?;
++    let actual = reopened.metadata()?;
++    if actual.dev() != original.dev()
++        || actual.ino() != original.ino()
++        || !actual.is_file()
++        || actual.nlink() != 1
++        || actual.uid() != caller_uid
++        || actual.mode() & 0o077 != 0
++    {
++        return Err(CellSplitErrorV1::Io(ErrorKind::PermissionDenied));
++    }
++    // Bootstrap and anchored recovery still own their separate size rules,
++    // including the 256 KiB journal bound; no fence-record limit applies here.
++    drop(file);
++    Ok(reopened)
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs b/codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs
+new file mode 100644
+index 0000000..9061ca6
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_split_owner_lock_tests.rs
+@@ -0,0 +1,160 @@
++use super::*;
++
++#[test]
++fn split_alias_bootstrap_rejects_a_second_owner() {
++    let file = NamedTempFile::new().expect("temp ledger");
++    let handle = reopen(&file);
++    let alias = handle.try_clone().expect("duplicate open-file description");
++    let owner = CellSplitExecutionOwnerV1::bootstrap(handle, plan()).expect("bootstrap");
++
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::bootstrap(alias, plan()),
++        Err(CellSplitErrorV1::Busy)
++    ));
++    drop(owner);
++}
++
++#[test]
++fn split_alias_public_recovery_rejects_a_second_owner() {
++    let file = NamedTempFile::new().expect("temp ledger");
++    let p = plan();
++    let handle = reopen(&file);
++    let alias = handle.try_clone().expect("duplicate open-file description");
++    let owner = CellSplitExecutionOwnerV1::bootstrap(handle, p.clone()).expect("bootstrap");
++    let mut observer = MockRecoveryObserver {
++        binding: Some(p.binding_digest()),
++        acknowledged: Some(owner.anchor()),
++    };
++
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::recover_from_observer(alias, p, &mut observer),
++        Err(CellSplitErrorV1::Busy)
++    ));
++    drop(owner);
++}
++
++#[test]
++fn split_alias_failed_bootstrap_does_not_unlock_the_live_owner() {
++    let file = NamedTempFile::new().expect("temp ledger");
++    let p = plan();
++    let handle = reopen(&file);
++    let alias = handle.try_clone().expect("duplicate open-file description");
++    let owner = CellSplitExecutionOwnerV1::bootstrap(handle, p.clone()).expect("bootstrap");
++
++    // In the old implementation this reaches AlreadyInitialized, whose
++    // LockedFile destructor unlocks the first owner's shared description.
++    drop(CellSplitExecutionOwnerV1::bootstrap(alias, p.clone()));
++    let mut observer = MockRecoveryObserver {
++        binding: Some(p.binding_digest()),
++        acknowledged: Some(owner.anchor()),
++    };
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::recover_from_observer(reopen(&file), p, &mut observer),
++        Err(CellSplitErrorV1::Busy)
++    ));
++    drop(owner);
++}
++
++#[test]
++fn split_alias_failed_recovery_does_not_unlock_the_live_owner() {
++    let file = NamedTempFile::new().expect("temp ledger");
++    let p = plan();
++    let handle = reopen(&file);
++    let alias = handle.try_clone().expect("duplicate open-file description");
++    let owner = CellSplitExecutionOwnerV1::bootstrap(handle, p.clone()).expect("bootstrap");
++    let mut other = p.clone();
++    other.child_artifact_digest = digest(b"mismatched artifact");
++    let mut invalid_observer = MockRecoveryObserver {
++        binding: Some(other.binding_digest()),
++        acknowledged: Some(owner.anchor()),
++    };
++
++    // A scope failure after acquiring the old shared lock must not release
++    // the first owner's exclusion. This is a qualification observer only.
++    drop(CellSplitExecutionOwnerV1::recover_from_observer(
++        alias,
++        other,
++        &mut invalid_observer,
++    ));
++    let mut observer = MockRecoveryObserver {
++        binding: Some(p.binding_digest()),
++        acknowledged: Some(owner.anchor()),
++    };
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::recover_from_observer(reopen(&file), p, &mut observer),
++        Err(CellSplitErrorV1::Busy)
++    ));
++    drop(owner);
++}
++
++#[test]
++fn split_alias_recovery_result_drop_does_not_unlock_the_live_owner() {
++    let file = NamedTempFile::new().expect("temp ledger");
++    let p = plan();
++    let handle = reopen(&file);
++    let alias = handle.try_clone().expect("duplicate open-file description");
++    let retained = handle.try_clone().expect("retain caller alias");
++    let owner = CellSplitExecutionOwnerV1::bootstrap(handle, p.clone()).expect("bootstrap");
++    let anchor = owner.anchor();
++    let mut observer = MockRecoveryObserver {
++        binding: Some(p.binding_digest()),
++        acknowledged: Some(anchor),
++    };
++
++    // Old recovery incorrectly returns a second owner; dropping that result
++    // unlocks the original. Correct recovery returns Busy and changes no lock.
++    drop(CellSplitExecutionOwnerV1::recover_from_observer(
++        alias,
++        p.clone(),
++        &mut observer,
++    ));
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::recover_from_observer(reopen(&file), p.clone(), &mut observer,),
++        Err(CellSplitErrorV1::Busy)
++    ));
++
++    // Only dropping the real owner permits recovery, even while a caller's
++    // original try_clone handle remains alive.
++    drop(owner);
++    let recovered = CellSplitExecutionOwnerV1::recover_from_observer(retained, p, &mut observer)
++        .expect("recover after the live owner has dropped");
++    assert_eq!(recovered.anchor(), anchor);
++}
++
++#[test]
++fn split_private_ledger_rejects_shared_permissions() {
++    use std::os::unix::fs::PermissionsExt;
++
++    let file = NamedTempFile::new().expect("temp ledger");
++    file.as_file()
++        .set_permissions(std::fs::Permissions::from_mode(0o640))
++        .expect("make group-readable fixture");
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), plan()),
++        Err(CellSplitErrorV1::Io(std::io::ErrorKind::PermissionDenied))
++    ));
++    assert_eq!(file.as_file().metadata().expect("metadata").len(), 0);
++}
++
++#[test]
++fn split_private_ledger_rejects_hard_link_aliases() {
++    let dir = tempfile::tempdir().expect("private directory");
++    let file = NamedTempFile::new_in(dir.path()).expect("temp ledger");
++    std::fs::hard_link(file.path(), dir.path().join("alias")).expect("create second hard link");
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::bootstrap(reopen(&file), plan()),
++        Err(CellSplitErrorV1::Io(std::io::ErrorKind::PermissionDenied))
++    ));
++    assert_eq!(file.as_file().metadata().expect("metadata").len(), 0);
++}
++
++#[test]
++fn split_private_ledger_does_not_upgrade_a_read_only_handle() {
++    let file = NamedTempFile::new().expect("temp ledger");
++    let read_only = File::open(file.path()).expect("open read-only fixture");
++    assert!(matches!(
++        CellSplitExecutionOwnerV1::bootstrap(read_only, plan()),
++        Err(CellSplitErrorV1::Io(std::io::ErrorKind::PermissionDenied))
++    ));
++    assert_eq!(file.as_file().metadata().expect("metadata").len(), 0);
++}

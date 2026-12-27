@@ -1,0 +1,100 @@
+{
+  "caller_frame_writes": [
+    [
+      40,
+      48
+    ]
+  ],
+  "caller_inputs_and_return_slot_preserved": true,
+  "certifier_source_sha256": "7fd2c6fc02c223fd786ee23ecb60effefea256f8c601526bd391fc672b823110",
+  "entry_text_offset": 0,
+  "execution_authorized": false,
+  "external_contract": [
+    "Mapped initialized private stack span [entry_RSP-4096,entry_RSP+64), disjoint from the fixed immutable image.",
+    "RDI=entry_RSP+48; RSI=entry_RSP+40; input words and output slot are distinct from the return slot and callee-private stack.",
+    "Same SysV alignment, valid continuation, nonreturning abort and trusted loader/model/Z3 boundary as the frozen public caller contract.",
+    "Private stack bytes, initial output, caller-saved registers and flags are arbitrary; no zero initialization is assumed."
+  ],
+  "external_memory_preserved": true,
+  "input_bits": 128,
+  "input_rsp_offsets": [
+    48,
+    56
+  ],
+  "lemma_established": true,
+  "output_rsp_offset": 40,
+  "partition_coverage": {
+    "query_sha256": "86ae05e6e7c79e52fd4fbb1000c9a3f6ebe408764a6ca94f301150d5e2323c92",
+    "result": "unsat",
+    "seconds": 0.008650866002426483
+  },
+  "partitions": [
+    {
+      "front_six_passed": true,
+      "maximum_private_stack_bytes": 736,
+      "method": "direct violation-only UNSAT",
+      "numerical_refinement_passed": true,
+      "prepared_sha256": "5e027e58f0bd25edacfbc1f0a49b4537310310246015f4fc40a6d9dbb7102742",
+      "proof_path": "internal_fn0_v1/00/refinement_direct_30s.json",
+      "proof_sha256": "cadd57051400d9e0c935348a131174d42a7c4b445b3a13dfa1fd925ef5355ddc",
+      "signs": "00"
+    },
+    {
+      "front_six_passed": true,
+      "maximum_private_stack_bytes": 736,
+      "method": "proved product abstraction UNSAT",
+      "numerical_refinement_passed": true,
+      "prepared_sha256": "21466a61b8bc4160d69c4597a9a482b9daa9e11c1bf3c0556a3d5c357d997404",
+      "proof_path": "internal_fn0_v1/01/product_proof/RESULT.json",
+      "proof_sha256": "2755f22d8dc868b1717e4645657b45fe6b4c86130e5b5f1535c8539796337fdc",
+      "signs": "01"
+    },
+    {
+      "front_six_passed": true,
+      "maximum_private_stack_bytes": 736,
+      "method": "proved product abstraction UNSAT",
+      "numerical_refinement_passed": true,
+      "prepared_sha256": "0f8a33c2bb35f2eb6e5aa63b881b52b09612d0444ed9e7b4e09e92d9570e1c8f",
+      "proof_path": "internal_fn0_v1/10/product_proof/RESULT.json",
+      "proof_sha256": "948526ba1b7d16abfe2614a7aded2a75eb9190a475b8021bb9729ec768f324cb",
+      "signs": "10"
+    },
+    {
+      "front_six_passed": true,
+      "maximum_private_stack_bytes": 736,
+      "method": "direct violation-only UNSAT",
+      "numerical_refinement_passed": true,
+      "prepared_sha256": "961f5a920fc3291f1a32a8ba128ea22c78a5dd6c66b5579cb92e6a577c5c70c1",
+      "proof_path": "internal_fn0_v1/11/refinement_direct_30s.json",
+      "proof_sha256": "0a4f0364afed783126f40268f383300d19d0158fa007f0d15f8ff305027dd337",
+      "signs": "11"
+    }
+  ],
+  "preserved_gprs": [
+    3,
+    5,
+    12,
+    13,
+    14,
+    15
+  ],
+  "private_contract_bytes": 4096,
+  "private_havoc_bytes": 736,
+  "public_wrapper_used_as_callee_lemma": false,
+  "rsp_on_return": "entry_rsp + 8",
+  "schema": "hepta.q32.internal-fn0-pointer-abi.lemma.v1",
+  "sources": {
+    "abstract_products_v3.py": "aab13fdcbd2bd1dfd96efe7d054bbd85ffc2f082515ad52084e9cd6685328830",
+    "binding.py": "d5f83e118be4f8b2c548afe7f8a32f60c8922b12a5c73f21f4acb0af5fd6aff8",
+    "core_model.py": "5a11f1d666fd9a552bea88fbab2970a858f60a8e37237eceba682c9cdceb73fc",
+    "model_x64.py": "6944922a449bb9bc2409638118896b7b1613c0c0b1f6e75dae0cd78f24345701",
+    "model_x64_composed.py": "5f7f599ab634a167b306b8059a3bee317fd9e4a000df50b2beb10a8583aa1d01",
+    "native/program.core.json": "735b77d8b9fb143c9866c34520674eedab8b6e2f6fd17bc23ad8c9f4f77d976b",
+    "prepare_fn0.py": "8376a13d8992e8c417493f721610d7e17f226ad11ec588aa4c705363fa09da4b",
+    "prepare_partition.py": "2adf85cfac77991a99f5419fc414907ebae6450c259afab979f7fb6f85a8fa80",
+    "program.so": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "qualify.py": "ad95961062a40fecfbaa6ed259a16ebde5bdb8c59e4d3a8ac806261881ecd2d9",
+    "solve_query.py": "55a7c9ac19bd4efc3e16263810fb1e89c04215a412ff8118178412c87ece391f"
+  },
+  "trusted_evidence_boundary": "Retained actual solver receipts and pinned source/query bytes; not a proof-kernel certificate validator or execution gate."
+}

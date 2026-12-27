@@ -1,8 +1,13 @@
 //! An in-process suspension after the actual Objective and NDU stages. The
 //! same mutable ports and freshness oracle remain borrowed until resume/drop.
 use super::*;
+use std::sync::Arc;
 use std::time::Duration;
 use std::time::Instant;
+
+#[path = "canonical_neural_publication.rs"]
+mod neural_publication;
+pub use neural_publication::CanonicalNeuralRequestV1;
 
 struct Prefix {
     request: CanonicalIntelligenceRunRequestV1,
@@ -48,6 +53,8 @@ pub struct CanonicalNduPrefixV1<'a, P, O> {
     ports: &'a mut P,
     oracle: &'a mut O,
     window: Window,
+    incarnation: Arc<()>,
+    neural_request_issued: bool,
 }
 impl<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1> CanonicalNduPrefixV1<'_, P, O> {
     pub fn neural_deadline(&self) -> Instant {
@@ -59,12 +66,32 @@ impl<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1> CanonicalNduPrefix
             .input(CanonicalStageV1::NeuralSignalCollected, Some(self.window))
     }
 
-    /// Revalidate all frozen owners after the pause before contacting the
-    /// neural port. Neither NDU nor Objective runs a second time.
-    pub fn resume(self) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
+    /// Revalidate every frozen owner immediately before deferred physical
+    /// work. Hosts call this again after acquisition/queueing, not just when
+    /// extracting the input. The original absolute cutoff is never renewed.
+    pub fn revalidate_neural_input(
+        &mut self,
+    ) -> Result<CanonicalPortInputV1, CanonicalIntelligenceError> {
         remaining(self.window.neural, CanonicalStageV1::NeuralSignalCollected)?;
         validate_current_snapshot(&self.prefix.request.snapshot, self.oracle)?;
-        finish(self.prefix, self.ports, self.oracle, Some(self.window))
+        // A blocking freshness read may itself exhaust the original window.
+        self.neural_input()
+    }
+
+    /// Revalidate all frozen owners after the pause before contacting the
+    /// neural port. Neither NDU nor Objective runs a second time.
+    pub fn resume(mut self) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
+        if self.neural_request_issued {
+            return Err(CanonicalIntelligenceError::ContinuationBinding);
+        }
+        self.revalidate_neural_input()?;
+        finish(
+            self.prefix,
+            self.ports,
+            self.oracle,
+            Some(self.window),
+            P::collect_neural_signal,
+        )
     }
 }
 
@@ -104,6 +131,8 @@ pub fn suspend_after_ndu<'a, P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOrac
         ports,
         oracle,
         window: Window { overall, neural },
+        incarnation: Arc::new(()),
+        neural_request_issued: false,
     })
 }
 
@@ -113,7 +142,13 @@ pub fn prepare_intelligence_run<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessO
     oracle: &mut O,
 ) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
     let p = prefix(request, ports, oracle, /*window*/ None)?;
-    finish(p, ports, oracle, /*window*/ None)
+    finish(
+        p,
+        ports,
+        oracle,
+        /*window*/ None,
+        P::collect_neural_signal,
+    )
 }
 fn prefix<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1>(
     request: CanonicalIntelligenceRunRequestV1,
@@ -153,19 +188,28 @@ fn prefix<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1>(
     Ok(p)
 }
 
-fn finish<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1>(
+fn finish<P, O, N>(
     mut p: Prefix,
     ports: &mut P,
     oracle: &mut O,
     window: Option<Window>,
-) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
+    neural: N,
+) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError>
+where
+    P: CanonicalOwnerPortsV1,
+    O: CanonicalFreshnessOracleV1,
+    N: FnOnce(
+        &mut P,
+        &CanonicalPortInputV1,
+    ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1>,
+{
     let snapshot_digest = p.request.snapshot.digest();
     p.stage(
         CanonicalStageV1::NeuralSignalCollected,
         ports,
         oracle,
         window,
-        P::collect_neural_signal,
+        neural,
     )?;
     p.stage(
         CanonicalStageV1::PromptPortfolioBuilt,

@@ -1,0 +1,295 @@
+{
+  "schema": "hepta.cell.q32.arithmetic-obligations.v1",
+  "source_pins": {
+    "kernel.hiaasm": "e18fc0e6fd7a068e556eed8a10db67a82705880eb37b2671d4d13ffc3f85fa27",
+    "native/program.core.json": "735b77d8b9fb143c9866c34520674eedab8b6e2f6fd17bc23ad8c9f4f77d976b"
+  },
+  "checker_sha256": "3373b8b25818e945c33a6a4bb31b285001e5ca0eb6f44533843a7aaf00528b27",
+  "solver": {
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "domain": "Every pair of signed i64 values; delta composes three calls in Core order",
+  "premises": [
+    "Documented HIA integer and trap semantics",
+    "Reviewed mapping from the pinned Core to the checked arithmetic lemmas",
+    "Ordered integer arithmetic and soundness of the SMT/polynomial implementation"
+  ],
+  "sampled_inputs": 0,
+  "native_machine_refinement_proved": false,
+  "candidate_generator_integration_proved": false,
+  "all_obligations_passed": true,
+  "obligations": [
+    {
+      "name": "signed_magnitude",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.009458407002966851,
+      "query_sha256": "ea917ea429e0c41522c272f06cdcb213ac6f25093cebdcbbd1b43e14c9105f01",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "limb_decomposition",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.0023071899995557033,
+      "query_sha256": "c948fb6709f52221fe4ac1306af453b1475913781d43c16336fa3e1bc713db80",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "nonnegative_product_bound_identity",
+      "kind": "integer_polynomial_normalization",
+      "passed": true,
+      "normalized": "0"
+    },
+    {
+      "name": "two_limb_product_expansion",
+      "kind": "integer_polynomial_normalization",
+      "passed": true,
+      "normalized": "0"
+    },
+    {
+      "name": "p00_u64",
+      "kind": "exact_nonnegative_interval",
+      "passed": true,
+      "operand_intervals": [
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "product_interval": [
+        0,
+        18446744065119617025
+      ],
+      "rule": "nonnegative_product_bound_identity and ordered integer multiplication"
+    },
+    {
+      "name": "p01_u64",
+      "kind": "exact_nonnegative_interval",
+      "passed": true,
+      "operand_intervals": [
+        [
+          0,
+          4294967295
+        ],
+        [
+          0,
+          2147483648
+        ]
+      ],
+      "product_interval": [
+        0,
+        9223372034707292160
+      ],
+      "rule": "nonnegative_product_bound_identity and ordered integer multiplication"
+    },
+    {
+      "name": "p10_u64",
+      "kind": "exact_nonnegative_interval",
+      "passed": true,
+      "operand_intervals": [
+        [
+          0,
+          2147483648
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "product_interval": [
+        0,
+        9223372034707292160
+      ],
+      "rule": "nonnegative_product_bound_identity and ordered integer multiplication"
+    },
+    {
+      "name": "p11_u64",
+      "kind": "exact_nonnegative_interval",
+      "passed": true,
+      "operand_intervals": [
+        [
+          0,
+          2147483648
+        ],
+        [
+          0,
+          2147483648
+        ]
+      ],
+      "product_interval": [
+        0,
+        4611686018427387904
+      ],
+      "rule": "nonnegative_product_bound_identity and ordered integer multiplication"
+    },
+    {
+      "name": "rust_signed_product_fits_i128",
+      "kind": "exact_nonnegative_interval",
+      "passed": true,
+      "absolute_operand_interval": [
+        0,
+        9223372036854775808
+      ],
+      "absolute_product_interval": [
+        0,
+        85070591730234615865843651857942052864
+      ],
+      "rule": "same nonnegative product bound, before signed division"
+    },
+    {
+      "name": "all_intermediate_additions_fit_u64",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.003843297999992501,
+      "query_sha256": "2b3189861f155d8dd573de6ed2f9855d8077c3d5856caf215e9e69d1437490c1",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "quotient_reconstruction",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.4239842239985592,
+      "query_sha256": "1022fb8913b8be197ef4d7fc74028174d5552fa7d9cd50196476d866f32f8a69",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "discarded_low_remainder",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.24073743799817748,
+      "query_sha256": "7355ce6e204d0682b8c115a8f03112810a45ac7bd70cbab62623205d5622e8e9",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "shift_and_divisor_defined",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.0023265480012923945,
+      "query_sha256": "53c3f760452fe1a373012ddac61ac4948c1c7a3e2254e0d478c2ee8abbd13cff",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "positive_guard_exact",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.0017152000000351109,
+      "query_sha256": "5c09ab810183ac00f3098178432ffcd49910410c9bf85d8b1077f7e4fb6443c5",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "positive_composition_fits_u64",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.009257702997274464,
+      "query_sha256": "02b9393cc0a3edc556cda6169ee5c486ae1d007d536e56070a7b3440394f6220",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "negative_guard_exact",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.006842404000053648,
+      "query_sha256": "88a1155388d2ad853df6447b06463d21f7b07f587d4659f4b5c688d60fd82782",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "negative_composition_fits_u64",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.005111901999043766,
+      "query_sha256": "846dd1aa9e4e927d987e14b18c03764aa3ce7b2f6bc063d9ee12b3211e668276",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "negative_restore_including_min_and_zero",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.008070790001511341,
+      "query_sha256": "e685668466f2c3ef83b317ecc808c49425f2962bf3ae3a42687ec4d34452e428",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "positive_checked_cast",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.004981359001249075,
+      "query_sha256": "7540232ed4fcf7c0a009ff724e44a75fe619ed20d67c83ef3e45b25af690b3e3",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "product_sign_0_0",
+      "kind": "integer_polynomial_normalization",
+      "passed": true,
+      "normalized": "0"
+    },
+    {
+      "name": "product_sign_0_1",
+      "kind": "integer_polynomial_normalization",
+      "passed": true,
+      "normalized": "0"
+    },
+    {
+      "name": "product_sign_1_0",
+      "kind": "integer_polynomial_normalization",
+      "passed": true,
+      "normalized": "0"
+    },
+    {
+      "name": "product_sign_1_1",
+      "kind": "integer_polynomial_normalization",
+      "passed": true,
+      "normalized": "0"
+    },
+    {
+      "name": "clamp_within_inclusive_bounds",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.018059073998301756,
+      "query_sha256": "72ff6fe2c75f65287370e5c387489e031f29550637dabaefc6725f22058482ac",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "clamp_preserves_in_range_delta",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.0033001890005834866,
+      "query_sha256": "ce1e6fa4887ae7698fec79a85db2050a7eb2ea44bfb3d074c4102456043ea7dd",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "clamp_nearest_interval_value",
+      "kind": "QF_LIA_unsatisfiable_negation",
+      "passed": true,
+      "result": "unsat",
+      "seconds": 0.009120743001403753,
+      "query_sha256": "cbe9400130c1540391582a7eaacf352a73302629a946d62dd88ac3ef1c3f491e",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "delta_call_and_bounds_order",
+      "kind": "pinned_Core_structural_check",
+      "passed": true,
+      "semantics_premise": "Core calls execute in order and a trap terminates the invocation"
+    }
+  ]
+}

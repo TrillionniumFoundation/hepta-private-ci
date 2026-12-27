@@ -1,0 +1,35 @@
+[
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "consumer_tests",
+      "-v"
+    ],
+    "cwd": "/home/qq/hepta-q32-consumer-3aaa-20261226",
+    "exit_code": 0,
+    "seconds": 0.038508861005539075,
+    "stdout": "",
+    "stderr": "test_config_rejects_disabled_or_caller_selected_execution (consumer_tests.BoundaryTests.test_config_rejects_disabled_or_caller_selected_execution) ... ok\ntest_exact_completed_response_replays_but_changed_request_conflicts (consumer_tests.BoundaryTests.test_exact_completed_response_replays_but_changed_request_conflicts) ... ok\ntest_file_digest_mode_and_symlink_are_checked (consumer_tests.BoundaryTests.test_file_digest_mode_and_symlink_are_checked) ... ok\ntest_image_signature_and_directory_changes_rejected (consumer_tests.BoundaryTests.test_image_signature_and_directory_changes_rejected) ... ok\ntest_lossy_or_ambiguous_integer_transport_rejected (consumer_tests.BoundaryTests.test_lossy_or_ambiguous_integer_transport_rejected) ... ok\ntest_unresolved_invocation_remains_fenced_after_reopen (consumer_tests.BoundaryTests.test_unresolved_invocation_remains_fenced_after_reopen) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nOK\n"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/qualify_service.py",
+      "--installation-root",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta",
+      "--core",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/program.core.json",
+      "--out",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/qualification-v1"
+    ],
+    "cwd": "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta",
+    "exit_code": 0,
+    "seconds": 2.7986947689933004,
+    "stdout": "{\"passed\": true, \"output\": \"/home/qq/hepta-q32-consumer-3aaa-20261226/qualification-v1\", \"error\": null}\n",
+    "stderr": ""
+  }
+]

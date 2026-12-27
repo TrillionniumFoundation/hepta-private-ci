@@ -7,12 +7,15 @@
 //!
 //! A private regular ledger file and an independently retained, authenticated
 //! ledger anchor are mandatory host inputs. In particular, a digest read from
-//! this journal is NOT an acceptable recovery anchor.
+//! this journal is NOT an acceptable recovery anchor. On Linux, the ledger must
+//! be singly linked, owned by this user, private (no group/other permissions),
+//! and opened read-write. Its lock uses an independently reopened descriptor.
+//! Other platforms retain the standard File locking contract: the host must
+//! provide independently opened handles, not cloned descriptors for owners.
 
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs::File;
-use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -22,6 +25,11 @@ use codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+
+#[path = "cell_split_owner_lock.rs"]
+mod lock;
+
+use lock::LockedFile;
 
 const MAGIC: &[u8; 8] = b"HCSPLT01";
 const HEADER_SIZE: usize = 104;
@@ -349,25 +357,6 @@ impl From<std::io::Error> for CellSplitErrorV1 {
 struct LedgerFrame {
     step: CellSplitStepV1,
     accepted: Option<CellSplitExternalReceiptV1>,
-}
-
-struct LockedFile(File);
-impl LockedFile {
-    fn acquire(file: File) -> Result<Self, CellSplitErrorV1> {
-        if !file.metadata()?.is_file() {
-            return Err(CellSplitErrorV1::NotRegular);
-        }
-        match file.try_lock() {
-            Ok(()) => Ok(Self(file)),
-            Err(TryLockError::WouldBlock) => Err(CellSplitErrorV1::Busy),
-            Err(TryLockError::Error(error)) => Err(error.into()),
-        }
-    }
-}
-impl Drop for LockedFile {
-    fn drop(&mut self) {
-        let _ = self.0.unlock();
-    }
 }
 
 /// Single owner of one bounded split transaction, with an append-only,

@@ -15,6 +15,8 @@ use codex_hepta_neuron::NeuronRuntime;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
+use codex_hepta_neuron::PreparedNeuronFeatureRequestV1;
+use codex_hepta_neuron::PublishedNeuronTickV1;
 
 pub struct AgentdNeuronOwner<W, P>
 where
@@ -48,6 +50,28 @@ where
     /// Inspect the runtime without providing another way to invoke a model.
     pub fn runtime(&self) -> &NeuronRuntime<W> {
         &self.runtime
+    }
+
+    /// Consume the same live runtime's prepared request through its owned
+    /// receipt port. This profile requires readback of already dispatched work.
+    pub fn tick_prepared_feature(
+        &mut self,
+        prepared: PreparedNeuronFeatureRequestV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
+        self.runtime.tick_prepared_feature(&mut model, prepared)
+    }
+
+    /// Preserve an opaque host continuation through the real owned adapter and
+    /// witnessed publication. No historical output can be relabelled here.
+    pub fn tick_prepared_feature_with_context<C>(
+        &mut self,
+        prepared: PreparedNeuronFeatureRequestV1,
+        context: C,
+    ) -> Result<PublishedNeuronTickV1<C>, NeuronRuntimeError> {
+        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
+        self.runtime
+            .tick_prepared_feature_with_context(&mut model, prepared, context)
     }
 
     /// Start a successor journal segment while preserving the owner boundary.

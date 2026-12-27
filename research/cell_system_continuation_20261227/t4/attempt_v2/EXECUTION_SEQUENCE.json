@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.cell.T4.cloud-attempt-sequence.v1",
+  "request_id": "cells-3aaa-t4-20261227-v2",
+  "plan_host_job": "1a2b6f2f7e2-d253-3ca73",
+  "first_execution": {
+    "host_job": "1a2b6f4dd24-d253-3cabc",
+    "response": {
+      "error": {
+        "code": "ACCOUNT_OR_REQUEST_BUSY",
+        "details": {}
+      },
+      "ok": false
+    }
+  },
+  "inspection_before_retry": {
+    "host_job": "1a2b6f8fa36-d253-3cb4c",
+    "response": {
+      "ok": true,
+      "result": {
+        "account": "sunfo",
+        "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+        "created_at": "2026-12-27T10:02:03.180548+00:00",
+        "digest": "84210a652d640f13cd45f4fd28f57671afe682c308ee643ffeac2352c8f90994",
+        "effects": {},
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+              "active_runtime_count": 0,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [],
+              "completed_at": "2026-12-27T10:02:03.174796+00:00",
+              "observed_at": "2026-12-27T10:01:46.978061+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": true,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            }
+          ],
+          "elapsed_seconds": 16.197,
+          "observed_at": "2026-12-27T10:02:03.175043+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        },
+        "events": [
+          {
+            "at": "2026-12-27T10:02:03.180558+00:00",
+            "event": "planned"
+          }
+        ],
+        "execution_configuration": {
+          "network": "provider_default",
+          "visibility": "authenticated_account_runtime"
+        },
+        "intent": {
+          "accelerator": "cpu",
+          "artifacts": [
+            "hepta_t4_artifacts.tar.gz"
+          ],
+          "colab_resource_contract": {
+            "limits": {
+              "max_artifact_bytes": 33554432,
+              "max_output_bytes": 8388608,
+              "max_wall_seconds": 600,
+              "max_work_file_bytes": 1073741824
+            },
+            "name": "public-ml-600s-work1g-art32m-v1",
+            "schema": "hepta-colab-resource-v2",
+            "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+          },
+          "colab_resource_profile": "public-ml-600s-work1g-art32m-v1",
+          "kaggle_internet": false,
+          "kaggle_private": true,
+          "requested_account": "sunfo",
+          "requested_provider": "colab",
+          "source_sha256": "800c5ef0f446a52ea8507bcef0d906df9c93dd4faa4d0a042109ed95e977ef6a",
+          "timeout": 300
+        },
+        "lease_until": 1798366623.1805568,
+        "provider": "colab",
+        "provider_request_id": "hc-41b368ef2f43e03803d76664f3ca980350d37086",
+        "provision_key": "hc-41b368ef2f43e03803d76664f3ca980350d37086",
+        "receipts": {},
+        "request_id": "cells-3aaa-t4-20261227-v2",
+        "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+        "schema": "hepta-compute-job-v1",
+        "source": "/home/qian-qi/.local/state/hepta-compute/jobs/41b368ef2f43e03803d76664f3ca980350d37086af12f04a23f98871cce463e7/source.py",
+        "state": "PLANNED",
+        "updated_at": "2026-12-27T10:02:03.180553+00:00"
+      }
+    }
+  },
+  "retry": {
+    "same_compute_request": true,
+    "host_job": "1a2b6f97f67-d253-3cb6e",
+    "terminal_record": "CLOUD_EXECUTION.json"
+  },
+  "local_fallback_source_commit": "ac7392bcb1ea30c990759778b4f0715e89fc894f",
+  "other_task_runtime_used": false,
+  "other_task_runtime_cancelled": false
+}

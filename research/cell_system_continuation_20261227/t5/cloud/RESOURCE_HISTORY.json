@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.cell.T5.resource-history.v1",
+  "source_freeze_commit": "781f9b6a390f4c5bef07219d1363055d9b66efc8",
+  "source_sha256": "7b04c4a82631f5ba90846e8f40110be4e74e65e6da37ac775fc4132257ad6a42",
+  "attempts": [
+    {
+      "action": "plan",
+      "request": "cells-3aaa-t5-20261227-v1",
+      "host": "rog",
+      "job": "1a2b70ca84d-d253-3cddd",
+      "result": "NO_READY_ACCOUNT",
+      "compute_submitted": false
+    },
+    {
+      "action": "evaluate",
+      "host": "rog",
+      "job": "1a2b70f0c0e-d253-3ce35"
+    },
+    {
+      "action": "plan",
+      "request": "cells-3aaa-t5-20261227-tomas-v1",
+      "host": "rog",
+      "job": "1a2b7100bf3-d253-3ce5b",
+      "result": "PLANNED"
+    },
+    {
+      "action": "execute",
+      "host": "rog",
+      "job": "1a2b711a840-d253-3ce94",
+      "provider_job": "5c04d3a0-63db-47fe-90d5-0b912a52c69b",
+      "result": "REMOTE_TERMINAL",
+      "compute_succeeded": true
+    },
+    {
+      "action": "inspect",
+      "host": "rog",
+      "job": "1a2b715aa40-d253-3cf04",
+      "result": "ACCOUNT_OR_REQUEST_BUSY"
+    },
+    {
+      "action": "collect",
+      "host": "rog",
+      "job": "1a2b71b5f77-d253-3cf99",
+      "result": "COLLECTED",
+      "owned_runtime_release": "confirmed"
+    }
+  ],
+  "execution_retried": false,
+  "unknown_overhead_costs_assigned_zero": false
+}

@@ -1,0 +1,114 @@
+{
+  "all_passed": true,
+  "cloud_python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "ignored_timing_field_names": [
+    "cpu_seconds_including_reference",
+    "total_child_cpu_seconds",
+    "total_child_wall_seconds",
+    "training_cpu_seconds_including_reference",
+    "training_wall_seconds_including_reference",
+    "wall_seconds_including_reference"
+  ],
+  "replay_execution": {
+    "child_cpu_seconds": 2.604338,
+    "child_started": true,
+    "exit_code": 0,
+    "finished_unix": 1798363637.5176845,
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "child_cpu_seconds": 220,
+      "child_wall_seconds": 240,
+      "file_bytes": 33554432
+    },
+    "payload_sha256": "9fcc884f3bce1163b1b95634830e7b0ea7f1fc9d2e4282106fb851c711ff6bdd",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "schema": "hepta.cell.T3.cloud-launch.v1",
+    "source_lock_sha256": "4f38520be14588d5d9ada7441e1e527d4485eb412a7efbb671a8f82503953481",
+    "started_unix": 1798363634.3561983,
+    "successful_child": true,
+    "timeout": false,
+    "wall_seconds": 3.1614861488342285
+  },
+  "replay_invocation": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/tmp/cell-credit-t3-3aaa/cloud_entry_t3.py"
+    ],
+    "finished_unix": 1798363638.48474,
+    "launcher_exit_code": 0,
+    "source_sha256": "c312a4186649f2f96eda51527c5d6666666b1e467a91875aebde86cee80f9c96",
+    "started_unix": 1798363634.2536101
+  },
+  "replay_python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "rows": [
+    {
+      "cloud_sha256": "3abf34eaadfe823e3469f36b8aa4367a2f46d5470ef228c0e64bd0f65d276800",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "PROTOCOL.json",
+      "replay_sha256": "3abf34eaadfe823e3469f36b8aa4367a2f46d5470ef228c0e64bd0f65d276800"
+    },
+    {
+      "cloud_sha256": "4f38520be14588d5d9ada7441e1e527d4485eb412a7efbb671a8f82503953481",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "SOURCE_LOCK.json",
+      "replay_sha256": "4f38520be14588d5d9ada7441e1e527d4485eb412a7efbb671a8f82503953481"
+    },
+    {
+      "cloud_sha256": "c883bfa7358f40d0e1ef53d59b5edcb374d4f55750f7614e65b42cd934e4b3d4",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "results/EXACT_CHECKS.json",
+      "replay_sha256": "c883bfa7358f40d0e1ef53d59b5edcb374d4f55750f7614e65b42cd934e4b3d4"
+    },
+    {
+      "cloud_sha256": "9469a0803be9261e63875b2bbc3b06168ed6c3450bcd1d7f8782a8a2854eb3dd",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "results/TRAINING_INPUTS.json",
+      "replay_sha256": "9469a0803be9261e63875b2bbc3b06168ed6c3450bcd1d7f8782a8a2854eb3dd"
+    },
+    {
+      "cloud_sha256": "85cc5de3a0b5e98df2a39ce852e6fa1c64ef1796dd3a6dcb362c908ece53a63f",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "results/ASSESSMENT_INPUTS.json",
+      "replay_sha256": "85cc5de3a0b5e98df2a39ce852e6fa1c64ef1796dd3a6dcb362c908ece53a63f"
+    },
+    {
+      "cloud_sha256": "45466c4ad66583821ec7f7d27794bdef3e08c43fea352b6e6dfc8c22368dca04",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "results/TRAINING_CURVES.jsonl",
+      "replay_sha256": "45466c4ad66583821ec7f7d27794bdef3e08c43fea352b6e6dfc8c22368dca04"
+    },
+    {
+      "cloud_sha256": "2f4079122f05131ab2734a4819671c54c244ab168e5dda8b0b60229ec4a94215",
+      "comparison": "exact_bytes",
+      "equal": true,
+      "path": "results/NATIVE_RECEIPT.json",
+      "replay_sha256": "2f4079122f05131ab2734a4819671c54c244ab168e5dda8b0b60229ec4a94215"
+    },
+    {
+      "comparison": "json_except_declared_timing_fields",
+      "equal": true,
+      "path": "results/FIT_RESULTS.json"
+    },
+    {
+      "comparison": "json_except_declared_timing_fields",
+      "equal": true,
+      "path": "results/RESULT.json"
+    },
+    {
+      "comparison": "actual_child_limits",
+      "equal": true,
+      "path": "results/CHILD_ENVIRONMENT.json"
+    }
+  ],
+  "schema": "hepta.cell.T3.replay-comparison.v1",
+  "scope": "Repeat of the same frozen synthetic development experiment, not independent confirmation.",
+  "source_sha256": "3e191ec04a64f59b157808729780cdae327a9039a954c3476070b6e68e678031"
+}

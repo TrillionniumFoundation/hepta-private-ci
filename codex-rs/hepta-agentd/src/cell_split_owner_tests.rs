@@ -754,3 +754,7 @@ fn recovery_rejects_oversized_journal_without_mutating_it() {
         MAX_LEDGER_SIZE as u64 + 1
     );
 }
+
+#[cfg(target_os = "linux")]
+#[path = "cell_split_owner_lock_tests.rs"]
+mod lock_tests;

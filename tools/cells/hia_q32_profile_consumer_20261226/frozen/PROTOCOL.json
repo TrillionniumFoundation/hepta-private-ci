@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.q32.profile-consumer-protocol.v1",
+  "profiles_sha256": "20523300999c1b454548d8d975fd689b68fa076445bb6ffc99bb4379965f6769",
+  "production_revision": "fb4f2d505a8c58edb96bdec8c684ca86bce675c2",
+  "case_count": 17,
+  "max_native_calls": 32,
+  "max_total_wall_ms": 60000,
+  "consumer_replay_case": "update_unsorted",
+  "synthetic_coverage_labels_are_authority": false,
+  "signatures_created": false,
+  "scope": "finite numeric qualification; no production admission, model change or performance claim",
+  "expected_categories": {
+    "update_unsorted": "UpdateCandidates",
+    "update_permuted": "UpdateCandidates",
+    "clamp_deduplicates": "UpdateCandidates",
+    "zero_eligible": "ZeroEligibleSignals",
+    "policy_disables_scales": "PolicyDisabledUpdates",
+    "trust_region_rejects": "NoAdmissibleUpdate",
+    "negative_subquantum_zero": "NoAdmissibleUpdate",
+    "native_overflow_before_zero_eta": "Arithmetic",
+    "host_trust_product_overflow": "Arithmetic",
+    "duplicate_scale": "DuplicateScale",
+    "nonempty_policy_artifact_substitution": "MutationPolicy(ArtifactMismatch)",
+    "empty_policy_artifact_substitution": "MutationPolicy(ArtifactMismatch)",
+    "empty_policy_window_id_substitution": "MutationPolicy(WindowMismatch)",
+    "empty_policy_window_digest_substitution": "MutationPolicy(WindowMismatch)",
+    "coherent_new_context": "UpdateCandidates",
+    "unexplained_coverage_gap": "MissingCoverageGap",
+    "protected_parameter_surface": "MutationPolicy(ProtectedSurface)"
+  },
+  "cost_policy": "record all setup/build/Rust/native/replay/verification costs; external discovery/model costs unknown; no net-benefit claim"
+}

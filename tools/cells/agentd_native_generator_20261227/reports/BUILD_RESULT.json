@@ -1,0 +1,119 @@
+{
+  "commands": [
+    {
+      "aggregate_child_maxrss_kib": 40760,
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fmt"
+      ],
+      "child_system_seconds": 0.09351799999999999,
+      "child_user_seconds": 0.117866,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "fmt-before-check",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "339686188"
+    },
+    {
+      "aggregate_child_maxrss_kib": 1101420,
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "child_system_seconds": 3.306371,
+      "child_user_seconds": 14.538006000000001,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "fix-typed-response",
+      "stderr_bytes": 47387,
+      "stderr_sha256": "a78c17e5cbfce02639086a4d39907f4e336140af4902f1cb5dab0f01c587c0e3",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "23120100517"
+    },
+    {
+      "aggregate_child_maxrss_kib": 1101420,
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fmt"
+      ],
+      "child_system_seconds": 0.08144799999999996,
+      "child_user_seconds": 0.10936899999999916,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "fmt-final",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "170842384"
+    },
+    {
+      "aggregate_child_maxrss_kib": 5268772,
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "child_system_seconds": 6.307862,
+      "child_user_seconds": 37.82141,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "tests",
+      "stderr_bytes": 86174,
+      "stderr_sha256": "1ace0ac0f81ce1edc0f8888c949e85cfdc41376dd9b547947576ed6e4e4cf572",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "44404433243"
+    },
+    {
+      "aggregate_child_maxrss_kib": 5268772,
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qq/hepta-native-generator-3aaa-20261227/qualify_transport_v3.py"
+      ],
+      "child_system_seconds": 0.5125480000000007,
+      "child_user_seconds": 14.718789000000008,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "actual-private-service",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 113,
+      "stdout_sha256": "f8d7392aa89a9421d447975ea913518b138294921c23ca0febb3909a2ddcc3c9",
+      "wall_ns": "16295100829"
+    }
+  ],
+  "elapsed_ns": "84359548450",
+  "failed_cases": [],
+  "passed": true,
+  "prior_suite": {
+    "cases": 279,
+    "failed": [
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "native_generator::transport::tests::observation_binding_rejects_wrong_values_order_generation_and_unknown_termination",
+        "time": "0.005",
+        "timestamp": "2026-12-27T18:57:18.639+08:00"
+      }
+    ]
+  },
+  "schema": "hepta.native-generator.build.v4",
+  "service_qualification_sha256": "61dc8639a8f6717b5d11f05038dfca3b0eb1e5accfc8867d03d127373ec3cb4c",
+  "test_cases": 279,
+  "tests_passed": true,
+  "unrelated_formatter_paths_restored": [
+    "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+  ]
+}

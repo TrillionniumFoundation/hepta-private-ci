@@ -36,6 +36,8 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod native_generator;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -245,6 +247,7 @@ pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;
+pub use objective_runtime::AgentdCanonicalObjectiveMaterialV1;
 pub use objective_runtime::AgentdObjectiveInputOwnerV1;
 pub use objective_runtime::AgentdObservedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;
@@ -312,3 +315,12 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub use native_generator::NativeGeneratorConfigV1;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub use native_generator::NativeGeneratorErrorV1;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub use native_generator::NativeGeneratorTimeUnitV1;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub use native_generator::PrivateNativeGeneratorV1;

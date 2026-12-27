@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "python3 -B - <<'PY'\nimport json,pathlib,subprocess,time\nroot=pathlib.Path('/home/qq/hepta-q32-profile-consumer-3aaa-20261226');root.mkdir(mode=0o700,exist_ok=False)\nrepo=root/'repo';rows=[]\ncommands=[['git','init',str(repo)],['git','-C',str(repo),'remote','add','origin','https://github.com/TrillionniumFoundation/hepta-private-ci.git'],['git','-C',str(repo),'fetch','--depth','1','--filter=blob:none','origin','fb4f2d505a8c58edb96bdec8c684ca86bce675c2'],['git','-C',str(repo),'sparse-checkout','set','codex-rs/hepta-types','codex-rs/hepta-plasticity','tools/cells/generator_v3_hia_qualification_20261226'],['git','-C',str(repo),'checkout','--detach','FETCH_HEAD']]\nfor command in commands:\n t=time.monotonic();p=subprocess.run(command,capture_output=True,text=True,timeout=90);row={'argv':command,'exit_code':p.returncode,'wall_seconds':time.monotonic()-t,'stdout':p.stdout,'stderr':p.stderr};rows.append(row);(root/'SOURCE_SETUP.json').write_text(json.dumps(rows,indent=2)+'\\n');print(json.dumps(row),flush=True)\n if p.returncode:raise SystemExit(p.returncode)\nprint(json.dumps({'root':str(root),'revision':subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()}))\nPY"
+    ],
+    "created_unix_ms": 1798363989945,
+    "cwd": "/home/qq",
+    "env_keys": [],
+    "executable": "/bin/sh",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a2b6d8c7b9-d253-3c76d",
+    "idempotency_key": "q32-whole-profile-source-3aaa-20261226-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2b6d8c7b9-d253-3c76d",
+    "request_digest": "65d82bada9b14a6959e600897a90da9f62e9325a668572e7725dfb3383d850a9",
+    "request_fingerprint": 7338663617676528233,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b6d8c7b9-d253-3c76d"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b6d8c7b9-d253-3c76d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

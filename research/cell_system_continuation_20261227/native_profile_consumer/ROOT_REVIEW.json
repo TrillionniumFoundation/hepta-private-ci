@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.cells.profile-consumer-review.v1",
+  "production_revision": "fb4f2d505a8c58edb96bdec8c684ca86bce675c2",
+  "source_subtree": "d7fe2e7088f5fd60bedab2bf379d0fe1a380a76c",
+  "root_reviewed_sources": [
+    "README.md",
+    "BASE_PINS.json",
+    "frozen/PROTOCOL.json",
+    "profile_consumer.py",
+    "submitted.rs"
+  ],
+  "verified_manifest_entries": 34,
+  "all_exact_bytes_sha256_and_git_blobs_match": true,
+  "actual_result_sha256": "f9d345e5f3ed72a319b51639fe416785e581410ec80c4bfd3180014bb81eaf05",
+  "whole_profile_results": 17,
+  "actual_rust_submitted_verified": 17,
+  "actual_new_native_calls": 19,
+  "historical_replayed_observations": 4,
+  "released_lease_checks": 9,
+  "all_released_lease_checks_passed": true,
+  "production_files_in_manifest": 64,
+  "compile_source_scope": "64 materialized production files checked after the agent's real build; root rechecked the delivered source manifest and exact evidence bytes, not a second compilation.",
+  "root_findings": [
+    "Valid native observations are consumed in exact planned order and the whole generated/coverage objects are compared with actual Rust.",
+    "Policy rejection cases use actual corrected Rust preflight before native work; older Python empty-signal handling is not an admission decision.",
+    "Returned objects are parsed into production Rust types and passed through existing verifiers; candidate/context/coverage tampering is rejected.",
+    "Fresh-run attribution requires the declared exclusive private namespace; native replay is separately counted.",
+    "Cooperative wall budget, overlapping cost ledgers and unknown external model/discovery costs are explicitly scoped."
+  ],
+  "production_admission_verified": false,
+  "signatures_created": false,
+  "default_backend_changed": false,
+  "independent_production_adoption": false
+}

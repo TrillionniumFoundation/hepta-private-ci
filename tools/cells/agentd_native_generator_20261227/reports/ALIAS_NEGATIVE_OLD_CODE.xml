@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="1" skipped="0" failures="1" errors="0" uuid="e5626dbc-4fe1-43d2-a151-c651499f0473" timestamp="2026-12-27T18:50:09.923+08:00" time="1.439">
+    <testsuite name="codex-hepta-agentd" tests="1" skipped="0" errors="0" failures="1">
+        <testcase name="native_generator::transport::storage::tests::duplicate_file_description_does_not_create_two_fence_owners" classname="codex-hepta-agentd" timestamp="2026-12-27T18:50:09.959+08:00" time="1.401">
+            <failure message="thread &apos;native_generator::transport::storage::tests::duplicate_file_description_does_not_create_two_fence_owners&apos; (2924786) panicked at hepta-agentd/src/native_generator_storage_tests.rs:84:5" type="test failure with exit code 101">thread &apos;native_generator::transport::storage::tests::duplicate_file_description_does_not_create_two_fence_owners&apos; (2924786) panicked at hepta-agentd/src/native_generator_storage_tests.rs:84:5:
+assertion failed: matches!(Fence::open(alias, scope), Err(E::Unresolved))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test native_generator::transport::storage::tests::duplicate_file_description_does_not_create_two_fence_owners ... FAILED
+
+failures:
+
+failures:
+    native_generator::transport::storage::tests::duplicate_file_description_does_not_create_two_fence_owners
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 279 filtered out; finished in 1.39s
+
+</system-out>
+            <system-err>
+thread &apos;native_generator::transport::storage::tests::duplicate_file_description_does_not_create_two_fence_owners&apos; (2924786) panicked at hepta-agentd/src/native_generator_storage_tests.rs:84:5:
+assertion failed: matches!(Fence::open(alias, scope), Err(E::Unresolved))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+    </testsuite>
+</testsuites>

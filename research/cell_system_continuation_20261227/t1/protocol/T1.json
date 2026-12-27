@@ -1,0 +1,62 @@
+{
+  "C_only_price_is_primary": true,
+  "C_per_source": 42,
+  "G0": "original A group-count table proposal and threshold parent",
+  "G1": "linear Q24 estimate of full-correct minus cheap-correct, trained on A only",
+  "S0": "select proposal only when total B acquisition net strictly exceeds parent",
+  "S1": "select maximum mean B paired net vs never minus sample standard deviation/sqrt(n); tie fewer B buys then never/parent/proposal order; heuristic not confidence bound",
+  "arms": [
+    "G0S0",
+    "G1S0",
+    "G0S1",
+    "G1S1",
+    "never",
+    "always",
+    "parent"
+  ],
+  "computation": "Python integer reference; native HIA and Agentd custody not claimed",
+  "compute_and_training_acquisition_costs": "separately measured and reported; no invented monetary or energy conversion",
+  "frozen_at_utc": "2026-12-27T08:19:01.115878+00:00",
+  "head": {
+    "coefficient_bound": "[-4*2^24,4*2^24]",
+    "dot_rounding": "sum products in unbounded integers then divide toward zero by 2^24",
+    "feature_order": [
+      "intercept",
+      "free columns /255",
+      "vote/7",
+      "nearest agrees",
+      "min(radius/(median+1),8)/8"
+    ],
+    "feature_rounding": "nearest with midpoint upward, clipped to [0,2^24]",
+    "gradient": "truncate toward zero: 2*sum(error*feature)/(n*2^24) + weight/8",
+    "initial_weights": "all zero",
+    "iterations": 64,
+    "lambda": "1/16, including intercept",
+    "purchase": "16*clip(prediction_q24,-2^24,2^24)>2^24, strict",
+    "scale": 16777216,
+    "step_q24": "floor(2^24/(4*dimension))",
+    "update": "coefficient projection after toward-zero scaled step"
+  },
+  "id": "hepta-seven-cell-retrospective-T1-v1",
+  "independent_sample_unit": "source; only two exposed sources, no confirmatory p-values",
+  "input_visibility": "separate fit/request/deliver/predict/score interfaces; shared controller and integrity hashing are not independent label custody",
+  "limits": "exact public-task reproduction and mechanism development, no RSI or adoption PASS",
+  "new_future_data": "none",
+  "price_per_paid_row": 1,
+  "protocol_change_after_C": "not permitted within this v1 run; preserve negative outputs",
+  "raw_data_ref": "d20fcb6402ae34e653d4513b00f39257bb37ed7f",
+  "reward_correct": 16,
+  "runtime_preference": "HeptaRuntime hosts discovered; root discovered Colab sunfo ready and Kaggle HTTP errors; this tiny CPU trial runs locally and can be independently repeated in Colab",
+  "source_ref": "bd497bb73495cca2bd716884d01e79e4ad24eb3f",
+  "sources": [
+    "wheat-seeds",
+    "sonar"
+  ],
+  "stage_timeout_seconds": 30,
+  "staged_inputs": {
+    "labels.json": "062f4b47501c8ce4482ca327acf64470af933d42d83f98fbb4ec5fd6a73531f8",
+    "store.json": "6d9af765e45e14bdcf6a7bfe9cecc1e1968f8cbf3879e98c5d7c8e45b0f254b6",
+    "visible.json": "694a9b1f8b66b72663835bc115e63ba08a485d9f3d7ce199d5f4d66de3a4e971"
+  },
+  "status": "frozen before first T1 fit; retrospective development, not fresh confirmation"
+}

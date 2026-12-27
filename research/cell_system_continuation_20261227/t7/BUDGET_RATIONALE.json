@@ -1,0 +1,101 @@
+{
+  "T7_native_calls_seen": 0,
+  "T7_scientific_runs_seen": 0,
+  "archiving_scope": "T5/T6 pre-archive wall costs do not separately measure archiving. T7 reserves55s outer margin and records archive CPU/wall plus launcher-through-archive CPU/wall in hepta_t7_archive_receipt.json and final stdout; collect this beside the tar.gz.",
+  "cpu_headroom_over_larger_proxy": 2.774920958110834,
+  "failure_policy": "No silent extension after seeing T7 results. Nonzero failure preserves stopped partial results; unresolved launch/reap leaves live originals and never claims a frozen snapshot. Outer forced kill still needs runtime process-tree cleanup.",
+  "fixed_limits": {
+    "address_space_bytes": 1073741824,
+    "child_cleanup_seconds": 5,
+    "child_cpu_seconds": 240,
+    "child_wall_seconds": 480,
+    "outer_execution_seconds": 540,
+    "runtime_profile_seconds": 600,
+    "single_file_bytes": 33554432
+  },
+  "outer_margin_after_child_and_cleanup_seconds": 55,
+  "planning_proxies_not_runtime_guarantees": {
+    "T5_child_linear_call_scale_cpu_seconds": 86.48894999999999,
+    "T5_cloud_pre_archive_linear_call_scale_wall_seconds": 278.4631881117821,
+    "T6_fit_linear_call_scale_plus_prior_child_nonfit_cpu_seconds": 50.74005045599999,
+    "T6_fit_linear_call_scale_plus_prior_cloud_nonfit_wall_seconds": 282.79115298494924
+  },
+  "prior_cost_sources": {
+    "T5": {
+      "entries": {
+        "CLOUD_EXECUTION.json": {
+          "bytes": 733,
+          "sha256": "8e226a47ed55439e911c2b365de88c2049c08e13d56187a39c199f8394303eab"
+        },
+        "results/NATIVE_RECEIPT.json": {
+          "bytes": 1707,
+          "sha256": "57fb6254e63c3b024d0ca2ea5675a09e51d308ef8ca3d091cf1de9fbe03dbb93"
+        },
+        "results/RESULT.json": {
+          "bytes": 40694,
+          "sha256": "be6774a210a3e0263633a402ba47b2a54c6e6085bbc8f529f7e6a49fa4875c7f"
+        }
+      },
+      "source_archive": {
+        "bytes": 2289259,
+        "sha256": "f8b085a707c4c9d790f168fd095fdda8ae9a37ba0ec7986a8cc8866a4039b8c3"
+      },
+      "timing_only": {
+        "child_cpu_seconds": 69.19116,
+        "exit_code": 0,
+        "launcher_pre_archive_wall_seconds": 222.77055048942566,
+        "native_calls": 18432,
+        "scientific_child_cpu_seconds": 69.07439616399999,
+        "scientific_child_wall_seconds": 222.59338491499994,
+        "timeout": false
+      }
+    },
+    "T6": {
+      "entries": {
+        "CLOUD_EXECUTION.json": {
+          "bytes": 742,
+          "sha256": "37958215466e3f43ffbb7960c3a90e76701a059ca6582a644c895c426a562606"
+        },
+        "results/FIT_COSTS.json": {
+          "bytes": 303,
+          "sha256": "8346683f0bb598be6c0dd077fe2b2dfe11a14fe3d31e0330736bb871e9671e2c"
+        },
+        "results/NATIVE_RECEIPT.json": {
+          "bytes": 723,
+          "sha256": "31a1f00a6ab2c0e5e8f9fed253033f1bc817117a6e577f1d370aa87752da5d2c"
+        },
+        "results/RESULT.json": {
+          "bytes": 14017,
+          "sha256": "fea025174b57d896aee1859fb8d21858ca58ea1fc0aa7cf95bb048070823ff69"
+        }
+      },
+      "source_archive": {
+        "bytes": 5072549,
+        "sha256": "030c04db6e9f9d8e1ae76a2009bb49c7211f8d2e6900065e2d8a46583d18d01c"
+      },
+      "timing_only": {
+        "child_cpu_seconds": 35.817752999999996,
+        "exit_code": 0,
+        "fitting": {
+          "actual_native_calls": 9216,
+          "cpu_seconds": 9.948198303999998,
+          "fits": 288,
+          "guard_cpu_seconds": 1.3047734349999516,
+          "guard_wall_seconds": 1.986268270000778,
+          "proposals": 4608,
+          "rejected_proposal_cpu_seconds": 1.4540049270000033,
+          "rejected_proposal_wall_seconds": 11.58889513300187,
+          "wall_seconds": 102.22525233100009
+        },
+        "launcher_pre_archive_wall_seconds": 129.4532744884491,
+        "native_calls": 9216,
+        "scientific_child_cpu_seconds": 35.686508193,
+        "scientific_child_wall_seconds": 129.28819006900005,
+        "timeout": false
+      }
+    }
+  },
+  "runtime_margin_after_outer_seconds": 60,
+  "schema": "hepta.cell.T7.prefreeze-cost-plan.v1",
+  "wall_headroom_over_larger_proxy": 1.6973656881887909
+}

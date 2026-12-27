@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cell.cloud-experiment-receipt.v1",
+  "experiment": "T1",
+  "frozen_source_commit": "4a8512221ebfef0e624756b10318c25c5491d466",
+  "source_sha256": "803f82904cf8140f5441920794746be19171385cd2cc31fc184323fb63479f76",
+  "provider": "colab",
+  "account": "sunfo",
+  "request_id": "cells-3aaa-t1-20261227-v1",
+  "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "provider_job_id": "47170534-d72f-41fc-82b0-dfbc4529092d",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "attempts": {
+    "runtime_allocations": 1,
+    "kernel_allocations": 1,
+    "job_submissions": 1,
+    "releases": 1
+  },
+  "release": {
+    "phase": "released",
+    "updated_at": "2026-12-27T08:32:13.411572+00:00",
+    "owned_runtime": true,
+    "owned_kernel": true
+  },
+  "artifact_manifest": {
+    "hepta_t1_artifacts.tar.gz": {
+      "sha256": "10122627cce07306aefdcbe1c99311933529d94f28ca9b04350cac89e9fbde1c",
+      "size": 75251
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "509e28d866f53756d37492c8d8dd983a12282a7dc4e81933376cb96b6052e3ed",
+      "size": 343
+    }
+  },
+  "new_confirmatory_evidence": false,
+  "native_hia_execution": false,
+  "new_agentd_executions": 0,
+  "scope": "Independent host replay of the frozen development experiment. Timings are not pooled across hosts; independent future evaluation and production adoption are not claimed."
+}

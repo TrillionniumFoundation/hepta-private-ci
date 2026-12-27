@@ -1,0 +1,367 @@
+{
+  "schema": "hepta.objective-canonical-handoff-validation.v1",
+  "baseline": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "scope": "Default-feature Agentd library on the frozen baseline plus previously delivered worker-head-bank sources and these seven handoff files; not a whole-PR or whole-workspace qualification.",
+  "tools": {
+    "rustc": {
+      "command": [
+        "/home/qq/.cargo/bin/rustup",
+        "run",
+        "1.96.0",
+        "rustc",
+        "-Vv"
+      ],
+      "output": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2"
+    },
+    "cargo": {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.96.0",
+        "--version"
+      ],
+      "output": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    },
+    "just": {
+      "command": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "--version"
+      ],
+      "output": "just 1.58.0"
+    },
+    "nextest": {
+      "command": [
+        "/home/qq/.cargo/bin/cargo-nextest",
+        "nextest",
+        "--version"
+      ],
+      "output": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu"
+    }
+  },
+  "test": {
+    "command": [
+      "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "--locked",
+      "--test-threads",
+      "2"
+    ],
+    "job_id": "1a2b6d32351-d253-3c6af",
+    "exit_code": 0,
+    "tests": 269,
+    "passed": 269,
+    "skipped": 0,
+    "nextest_seconds": 44.08,
+    "new_tests": [
+      "PASS [   0.959s] (  7/269) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_keeps_half_configuration_and_production_closed",
+      "PASS [   0.306s] (  8/269) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready"
+    ],
+    "source_sha256": {
+      "codex-rs/hepta-agentd/src/intelligence_ingress.rs": "eb499c35359e52bf54ca6641f0319c46c32c2c065a958cd03eef81460bb86293",
+      "codex-rs/hepta-agentd/src/lib.rs": "2e124a88f4471ab732849bc9595f285c7efdd61a89227b811d86c581674bd1b5",
+      "codex-rs/hepta-agentd/src/objective_canonical_input.rs": "0bafaab16344c78f966efc0c6c99a689db5bd7da77fb3dc2433499a18d264955",
+      "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs": "1ad810de66e4343d27a1863540cb2addbf09cd36bfda241681d4884d8e8334d9",
+      "codex-rs/hepta-agentd/src/objective_input_tests.rs": "3bfc54828d1cf7fbe6ad16dbf508679bdd1770e2ac7be64397ddc7abd997969d",
+      "codex-rs/hepta-agentd/src/objective_runtime.rs": "ad273c32a11c6afa591dcf2527b2d6fd41c0f17675b06c2dc500e8d697741146",
+      "codex-rs/hepta-agentd/src/state.rs": "8a3a49bf9d3f46d9ecec5c59572c35b6cca8d636bbd44ab32b15d2cb560c39c1"
+    }
+  },
+  "earlier_failure": {
+    "job_id": "1a2b6d1777c-d253-3c67b",
+    "exit_code": 101,
+    "tests_executed": false,
+    "cause": "Three preexisting tests called the old private validate(identity, record) signature.",
+    "resolution": "Keep that private API; compare exact objective inputs in the real state call before the original identity validator and all owner execution."
+  },
+  "required_checks": {
+    "results": [
+      {
+        "stage": "fix-agentd-lib",
+        "command": [
+          "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-agentd",
+          "--lib",
+          "--locked"
+        ],
+        "exit_code": 0,
+        "started_unix": 1798363732.4301457,
+        "finished_unix": 1798363765.6708417
+      },
+      {
+        "stage": "fmt-final",
+        "command": [
+          "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "started_unix": 1798363765.670918,
+        "finished_unix": 1798363766.0419238
+      },
+      {
+        "stage": "diff-check-final",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "started_unix": 1798363766.041982,
+        "finished_unix": 1798363766.0490224
+      }
+    ],
+    "tested_sources_unchanged": true,
+    "source_sha256": {
+      "codex-rs/hepta-agentd/src/intelligence_ingress.rs": "eb499c35359e52bf54ca6641f0319c46c32c2c065a958cd03eef81460bb86293",
+      "codex-rs/hepta-agentd/src/lib.rs": "2e124a88f4471ab732849bc9595f285c7efdd61a89227b811d86c581674bd1b5",
+      "codex-rs/hepta-agentd/src/objective_canonical_input.rs": "0bafaab16344c78f966efc0c6c99a689db5bd7da77fb3dc2433499a18d264955",
+      "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs": "1ad810de66e4343d27a1863540cb2addbf09cd36bfda241681d4884d8e8334d9",
+      "codex-rs/hepta-agentd/src/objective_input_tests.rs": "3bfc54828d1cf7fbe6ad16dbf508679bdd1770e2ac7be64397ddc7abd997969d",
+      "codex-rs/hepta-agentd/src/objective_runtime.rs": "ad273c32a11c6afa591dcf2527b2d6fd41c0f17675b06c2dc500e8d697741146",
+      "codex-rs/hepta-agentd/src/state.rs": "8a3a49bf9d3f46d9ecec5c59572c35b6cca8d636bbd44ab32b15d2cb560c39c1"
+    },
+    "protected_worker_sources_unchanged": true,
+    "exit_code": 0
+  },
+  "scope_restoration": {
+    "reason": "Scoped just fix applied two unrelated suggestions; restore that owned checkout file to its exact tested baseline without delivering unrelated edits.",
+    "restored_path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+    "clippy_changed_sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df",
+    "restored_baseline_sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576",
+    "status_before": " M codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs\n M codex-rs/hepta-agentd/src/intelligence_ingress.rs\n M codex-rs/hepta-agentd/src/lib.rs\n M codex-rs/hepta-agentd/src/objective_input_tests.rs\n M codex-rs/hepta-agentd/src/objective_runtime.rs\n M codex-rs/hepta-agentd/src/state.rs\n M codex-rs/hepta-infer-worker-host/BUILD.bazel\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/cell_sequence_head_bank_bridge_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_integration_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_v1.rs\n?? codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_v1_tests.rs\n",
+    "status_after": " M codex-rs/hepta-agentd/src/intelligence_ingress.rs\n M codex-rs/hepta-agentd/src/lib.rs\n M codex-rs/hepta-agentd/src/objective_input_tests.rs\n M codex-rs/hepta-agentd/src/objective_runtime.rs\n M codex-rs/hepta-agentd/src/state.rs\n M codex-rs/hepta-infer-worker-host/BUILD.bazel\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs\n M codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs\n M codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input.rs\n?? codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/cell_sequence_head_bank_bridge_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_integration_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_v1.rs\n?? codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_v1_tests.rs\n",
+    "tested_handoff_sources_unchanged": true,
+    "protected_worker_sources_unchanged": true,
+    "unexpected_changed_paths": []
+  },
+  "source_diff": {
+    "added": 468,
+    "removed": 4
+  },
+  "new_test_provider_successes": 0,
+  "new_production_owner_or_adoption_authority": false,
+  "guards_preserved": [
+    "Production host requirement",
+    "half-configured composition rejection",
+    "current AuthBus trust",
+    "durable generation and fence",
+    "authenticated startup retry",
+    "canonical owner currentness",
+    "request-specific independent evaluation evidence"
+  ],
+  "independent_review": {
+    "agent": "seven_cells_audit",
+    "scope": "Read-only production handoff construction, visibility and call-site guard order; no test run by reviewer.",
+    "result": "No new authorization bypass identified"
+  },
+  "git_staging": {
+    "kind": "subtree",
+    "path": "codex-rs/hepta-agentd/src",
+    "base_tree_sha": "363a92b0c8d105f512dfd13bb30b4108ed9d4a3e",
+    "tree_sha": "a5dc533313d349057084b3b0d3b22d038e9dccf1",
+    "observed_branch_head": "87091fdd85ed67a41c9b9e079a28f275e585623e",
+    "tree_element": {
+      "path": "codex-rs/hepta-agentd/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a5dc533313d349057084b3b0d3b22d038e9dccf1"
+    },
+    "ref_moved": false,
+    "commit_created": false,
+    "blobs": [
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "df37726a2fc286171df9a1805d0da04d3082ad24"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ddf6c9da8309ac12d4fcdccea6ad27d2d6521ccb"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/objective_canonical_input.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "29f78825a4e0ba33dbc9ecd9234b06b3dc755ad2"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8526ba912edbe9592aa3a72d59244dd288a86bcf"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9da822dc2b19126ebb454afc7c1abe77dd58779"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "da8bdc8f492e4a614fc5b421b8444e20a5440377"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/state.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af46a0f1482e49332460334872a467cd76f08074"
+      }
+    ],
+    "verification": {
+      "base_entries": 130,
+      "staged_entries": 132,
+      "unchanged_existing_entries": 125,
+      "changed_entries": 7,
+      "all_unmodified_base_entries_equal": true,
+      "tree_sha": "a5dc533313d349057084b3b0d3b22d038e9dccf1"
+    }
+  },
+  "artifact_files": [
+    {
+      "name": "FINAL_CHECKS.json",
+      "bytes": 1815,
+      "sha256": "ba15ebb6d42d5a723219dbf4375490e8496e912e6c8ad03f7d56f2f62eef3d59"
+    },
+    {
+      "name": "OUT_OF_SCOPE_CLIPPY.diff",
+      "bytes": 1029,
+      "sha256": "385e5f5b8a1ad5fbe77aba753e03b001965b85622277f8542ee3c4134362565f"
+    },
+    {
+      "name": "PATCH_MANIFEST.v1.json",
+      "bytes": 1788,
+      "sha256": "0adf8c5e787b0f594deae8dfbcff54f77ae5a2ac4f6a648cb3f0358692197fa9"
+    },
+    {
+      "name": "PATCH_MANIFEST.v2.json",
+      "bytes": 1788,
+      "sha256": "e0bec5ee4cd7d083511126139689b524fe45af46dd54ddf55f07a8b51be58608"
+    },
+    {
+      "name": "RUN_RESULT.v1.json",
+      "bytes": 5305,
+      "sha256": "548420780499405b8930cd4eee4fc5588286b27a34ce39533751c080a1ff3192"
+    },
+    {
+      "name": "RUN_RESULT.v2.json",
+      "bytes": 5302,
+      "sha256": "d6a656c18fd392ab9707dbbea5e45acbf1067b146a681d8e1bb64f3e90d9d269"
+    },
+    {
+      "name": "SOURCE_TREE_RECONCILIATION.json",
+      "bytes": 2883,
+      "sha256": "917e552cb495735fe213b95da8c034bc8f796a46887fc9de09a006a49cb51d62"
+    },
+    {
+      "name": "diff-check-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fix-agentd-lib.log",
+      "bytes": 48566,
+      "sha256": "b7bb4fd9ed56baeede299727c6b1aebbc24e5cb309db5da6d056bbd2ab5ab8e4"
+    },
+    {
+      "name": "fmt-after-scope-restoration.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fmt-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fmt-v1.invocation.json",
+      "bytes": 1443,
+      "sha256": "6af5f5263c5dff33f9bc45ecc737abf8665bc7124b99481c37aad1508256b47d"
+    },
+    {
+      "name": "fmt-v1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fmt-v1.result.json",
+      "bytes": 2388,
+      "sha256": "a2d2292001803e27ca1840016111f50cbdab57132791fccc3c7b3bcc2b0691a8"
+    },
+    {
+      "name": "fmt-v2.invocation.json",
+      "bytes": 1443,
+      "sha256": "5db3f9927f9d60ad6329d1d8a43c5b854c00391f984387e6c09decd04fe3daf4"
+    },
+    {
+      "name": "fmt-v2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fmt-v2.result.json",
+      "bytes": 2388,
+      "sha256": "417617808a5749544a76128caeaefba966184a35b9272c45f7663e0108f36438"
+    },
+    {
+      "name": "patch-v1.tar.gz",
+      "bytes": 23957,
+      "sha256": "bc067b64a44f77f206c9e0d14ff41157899d79599cbe54caf1e00961e2d63f7d"
+    },
+    {
+      "name": "patch-v2.tar.gz",
+      "bytes": 23955,
+      "sha256": "1703daccbbb6b5c1ae14f812e5888e5a449381d30b2b845315a562179ea636d2"
+    },
+    {
+      "name": "test-agentd-lib-v1.invocation.json",
+      "bytes": 1553,
+      "sha256": "b131303244ccf1d42fe88dae69328489984b2d3cda115a040e1c13f9881088be"
+    },
+    {
+      "name": "test-agentd-lib-v1.log",
+      "bytes": 47409,
+      "sha256": "6561eaf3a5a59de7ec1870814d9eb74eca1a3ddc676ee6b06641c69ea04c8eb3"
+    },
+    {
+      "name": "test-agentd-lib-v1.result.json",
+      "bytes": 2499,
+      "sha256": "4e27761457a3d5ea659bd859bbe35f780a43704233f186f9f32074413355cf24"
+    },
+    {
+      "name": "test-agentd-lib-v2.invocation.json",
+      "bytes": 1553,
+      "sha256": "6459570110b6bb6df1b3d63793eeb76714e866a73eb29a8c5353db077844d8de"
+    },
+    {
+      "name": "test-agentd-lib-v2.log",
+      "bytes": 84439,
+      "sha256": "90957f934de7a8f2b0bdb0d6435f2048cce466d4cf55d9b3c54ff07c0ec84132"
+    },
+    {
+      "name": "test-agentd-lib-v2.result.json",
+      "bytes": 2498,
+      "sha256": "e9ee82597c2802c8ee600f43daf50623493e11ca3f292dd2fadb76e21b7f18eb"
+    }
+  ],
+  "warnings": "Existing dependency/old module warnings remain in full logs. Scoped fix touched one unrelated file; exact tested baseline was restored, with before/after evidence. No warning is hidden and zero warnings are not claimed.",
+  "not_run": [
+    "workspace-wide tests",
+    "all-features matrix",
+    "Bazel",
+    "tests after fix/fmt"
+  ],
+  "remaining_gaps": [
+    "No production canonical provider is created",
+    "Canonical sparse_tick is not connected to AgentdNeuronOwner persistence",
+    "General NDU/prompt/context/intuition host assembly remains",
+    "Independent request-specific evaluator transport and current trust remain required"
+  ]
+}

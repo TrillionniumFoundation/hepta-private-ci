@@ -1,0 +1,268 @@
+{
+  "abstract_DAG_nodes": 103,
+  "abstract_result": "unsat",
+  "abstract_variables": [
+    "arbitrary_limb_product_0",
+    "arbitrary_limb_product_1",
+    "arbitrary_limb_product_2",
+    "arbitrary_limb_product_3"
+  ],
+  "checks": [
+    {
+      "name": "canonicalization",
+      "passed": true,
+      "query_sha256": "fd74427893d4feab07fc0058118bce74ee8c76a86669ed03afd77411b856d46e",
+      "result": "unsat",
+      "seconds": 0.0001693900121608749,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 5000
+    },
+    {
+      "name": "unrestricted_32x32_width_lift",
+      "passed": true,
+      "query_sha256": "8c147a4c673aca7d9f0039fa0940f169178103498ce1181fb19f066deb708d11",
+      "result": "unsat",
+      "seconds": 0.025387714995304123,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 10000
+    },
+    {
+      "name": "wide_identity_0",
+      "passed": true,
+      "query_sha256": "89f699fdb2692f8b0ffe29f6aefc0a3191bfa9afbf2c679af478b2717aafc725",
+      "result": "unsat",
+      "seconds": 3.1557996408082545e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "wide_identity_1",
+      "passed": true,
+      "query_sha256": "b1b91b80c245b67792a7857032798123b2a67875933e3fc15ef284ebfe9f8d0f",
+      "result": "unsat",
+      "seconds": 2.7079004212282598e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "wide_identity_2",
+      "passed": true,
+      "query_sha256": "277f4f794fb0a345be8d0f87c268e4b2f38b5d2f613f06a376b0e1dee5826fa9",
+      "result": "unsat",
+      "seconds": 2.650899114087224e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "wide_identity_3",
+      "passed": true,
+      "query_sha256": "7a3b08560ddb77932e4f4e490af88594dee9161bd1d5f5d132b0b39903e5506c",
+      "result": "unsat",
+      "seconds": 2.506899181753397e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "low_identity_8",
+      "passed": true,
+      "query_sha256": "d123c73c65507dcca6a80585d72aa6a88b3ddf61228ee4583276eecec8af76f6",
+      "result": "unsat",
+      "seconds": 2.877801307477057e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "low_identity_9",
+      "passed": true,
+      "query_sha256": "c81bf1b6df75ca867ab07dee0bfc125627c51a13b6e0f614278f99cad47c6cee",
+      "result": "unsat",
+      "seconds": 3.5528006264939904e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "low_identity_10",
+      "passed": true,
+      "query_sha256": "0da10ffc38c33a4a5376739652ad9845cdb9418e94e37b8697a5ddf3a04d082e",
+      "result": "unsat",
+      "seconds": 3.9328006096184254e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "low_identity_11",
+      "passed": true,
+      "query_sha256": "2c7d7e98d9d96ea317d9883cbe9bc982cb85d79d2a1c925b4bed12dbfd118910",
+      "result": "unsat",
+      "seconds": 2.791799488477409e-05,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 2000
+    },
+    {
+      "name": "rewrite_congruence",
+      "passed": true,
+      "query_sha256": "5f4386535dc480f95d9c4dbb9f6b52438206a571f2fe0e268dac52dcaafeac39",
+      "result": "unsat",
+      "seconds": 0.020876052003586665,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 10000
+    },
+    {
+      "name": "stronger_abstract_refinement",
+      "passed": true,
+      "query_sha256": "3179190eb76fc6cce5a089ca2f193478635ec4de2606c20ba730eb2a0cd86118",
+      "result": "unsat",
+      "seconds": 0.7159848360024625,
+      "strategy": "simplify(bv_sort_ac=True); smt",
+      "timeout_ms": 15000
+    }
+  ],
+  "counterexample_scope": "SAT concerns the stronger abstraction; it is not evidence of an actual ELF counterexample.",
+  "input_query_sha256": "3f0d9de7a6ff7811e89e24c7d5f4eccb35cf404e0df1443b7a64985fa0a1871e",
+  "logic": "Universal UNSAT with arbitrary full limb products implies the concrete formula by proved width instances, exact low projections, congruence, and canonicalization. No product relation or data input is assumed.",
+  "products": [
+    {
+      "exact_definition": "(bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0))\n       (concat #x00000000 (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))",
+      "limbs": [
+        "((_ extract 31 0) argument_low_0)",
+        "(bvmul #xffffffff ((_ extract 31 0) argument_low_1))"
+      ],
+      "symbol": "arbitrary_limb_product_0"
+    },
+    {
+      "exact_definition": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0)) a!1))",
+      "limbs": [
+        "((_ extract 31 0) argument_low_0)",
+        "((_ extract 63 32) (bvmul #xffffffffffffffff (concat #b1 argument_low_1)))"
+      ],
+      "symbol": "arbitrary_limb_product_1"
+    },
+    {
+      "exact_definition": "(bvmul (concat #b000000000000000000000000000000000\n               ((_ extract 62 32) argument_low_0))\n       (concat #x00000000 (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))",
+      "limbs": [
+        "(bvmul #xffffffff ((_ extract 31 0) argument_low_1))",
+        "(concat #b0 ((_ extract 62 32) argument_low_0))"
+      ],
+      "symbol": "arbitrary_limb_product_2"
+    },
+    {
+      "exact_definition": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #b000000000000000000000000000000000\n                 ((_ extract 62 32) argument_low_0))\n         a!1))",
+      "limbs": [
+        "((_ extract 63 32) (bvmul #xffffffffffffffff (concat #b1 argument_low_1)))",
+        "(concat #b0 ((_ extract 62 32) argument_low_0))"
+      ],
+      "symbol": "arbitrary_limb_product_3"
+    }
+  ],
+  "refinement_passed": true,
+  "remaining_multiplications": [
+    "(let ((a!1 ((_ extract 63 32)\n             (bvadd (concat #x00000000\n                            ((_ extract 31 0) arbitrary_limb_product_1))\n                    (concat #x00000000\n                            ((_ extract 31 0) arbitrary_limb_product_2))\n                    (concat #x00000000\n                            ((_ extract 63 32) arbitrary_limb_product_0))))))\n  (bvmul #xffffffffffffffff\n         (concat (bvadd ((_ extract 31 0) arbitrary_limb_product_3)\n                        ((_ extract 63 32) arbitrary_limb_product_1)\n                        ((_ extract 63 32) arbitrary_limb_product_2)\n                        a!1)\n                 (bvadd ((_ extract 31 0) arbitrary_limb_product_1)\n                        ((_ extract 31 0) arbitrary_limb_product_2)\n                        ((_ extract 63 32) arbitrary_limb_product_0)))))",
+    "(let ((a!1 ((_ extract 63 32)\n             (bvadd (concat #x00000000\n                            ((_ extract 31 0) arbitrary_limb_product_1))\n                    (concat #x00000000\n                            ((_ extract 31 0) arbitrary_limb_product_2))\n                    (concat #x00000000\n                            ((_ extract 63 32) arbitrary_limb_product_0))))))\n  (bvmul #xffffffff a!1))",
+    "(bvmul #xffffffff ((_ extract 63 32) arbitrary_limb_product_2))",
+    "(bvmul #xffffffff ((_ extract 63 32) arbitrary_limb_product_1))",
+    "(bvmul #xffffffff ((_ extract 63 32) arbitrary_limb_product_0))",
+    "(bvmul #xffffffff ((_ extract 31 0) arbitrary_limb_product_2))",
+    "(let ((a!1 ((_ extract 63 32)\n             (bvadd (concat #x00000000\n                            ((_ extract 31 0) arbitrary_limb_product_1))\n                    (concat #x00000000\n                            ((_ extract 31 0) arbitrary_limb_product_2))\n                    (concat #x00000000\n                            ((_ extract 63 32) arbitrary_limb_product_0))))))\n  (bvmul #xffffffffffffffff (concat #x00000000 a!1)))",
+    "(bvmul #xffffffffffffffff\n       (concat #x00000000 ((_ extract 63 32) arbitrary_limb_product_2)))",
+    "(bvmul #xffffffffffffffff\n       (concat #x00000000 ((_ extract 63 32) arbitrary_limb_product_1)))"
+  ],
+  "rewrite_certificates": [
+    {
+      "abstract": "arbitrary_limb_product_0",
+      "concrete_replacement": "(bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0))\n       (concat #x00000000 (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))",
+      "lemma": "wide_identity_0",
+      "method": "direct UNSAT",
+      "original": "(bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0))\n       (concat #x00000000 (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))"
+    },
+    {
+      "abstract": "arbitrary_limb_product_1",
+      "concrete_replacement": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0)) a!1))",
+      "lemma": "wide_identity_1",
+      "method": "direct UNSAT",
+      "original": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0)) a!1))"
+    },
+    {
+      "abstract": "arbitrary_limb_product_2",
+      "concrete_replacement": "(bvmul (concat #b000000000000000000000000000000000\n               ((_ extract 62 32) argument_low_0))\n       (concat #x00000000 (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))",
+      "lemma": "wide_identity_2",
+      "method": "direct UNSAT",
+      "original": "(bvmul (concat #b000000000000000000000000000000000\n               ((_ extract 62 32) argument_low_0))\n       (concat #x00000000 (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))"
+    },
+    {
+      "abstract": "arbitrary_limb_product_3",
+      "concrete_replacement": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #b000000000000000000000000000000000\n                 ((_ extract 62 32) argument_low_0))\n         a!1))",
+      "lemma": "wide_identity_3",
+      "method": "direct UNSAT",
+      "original": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #b000000000000000000000000000000000\n                 ((_ extract 62 32) argument_low_0))\n         a!1))"
+    },
+    {
+      "abstract": "((_ zero_extend 64) arbitrary_limb_product_3)",
+      "concrete_replacement": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  ((_ zero_extend 64)\n    (bvmul (concat #b000000000000000000000000000000000\n                   ((_ extract 62 32) argument_low_0))\n           a!1)))",
+      "generic_left32": "((_ extract 63 32) (bvmul #xffffffffffffffff (concat #b1 argument_low_1)))",
+      "generic_right32": "(concat #b0 ((_ extract 62 32) argument_low_0))",
+      "lemma": "unrestricted_32x32_width_lift",
+      "method": "exact substitution instance",
+      "original": "(let ((a!1 (concat #x000000000000000000000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n                 ((_ extract 62 32) argument_low_0))\n         a!1))"
+    },
+    {
+      "abstract": "((_ zero_extend 64) arbitrary_limb_product_2)",
+      "concrete_replacement": "(let ((a!1 (bvmul (concat #b000000000000000000000000000000000\n                          ((_ extract 62 32) argument_low_0))\n                  (concat #x00000000\n                          (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))))\n  ((_ zero_extend 64) a!1))",
+      "generic_left32": "(bvmul #xffffffff ((_ extract 31 0) argument_low_1))",
+      "generic_right32": "(concat #b0 ((_ extract 62 32) argument_low_0))",
+      "lemma": "unrestricted_32x32_width_lift",
+      "method": "exact substitution instance",
+      "original": "(bvmul (concat #b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n               ((_ extract 62 32) argument_low_0))\n       (concat #x000000000000000000000000\n               (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))"
+    },
+    {
+      "abstract": "((_ zero_extend 64) arbitrary_limb_product_1)",
+      "concrete_replacement": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  ((_ zero_extend 64)\n    (bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0)) a!1)))",
+      "generic_left32": "((_ extract 31 0) argument_low_0)",
+      "generic_right32": "((_ extract 63 32) (bvmul #xffffffffffffffff (concat #b1 argument_low_1)))",
+      "lemma": "unrestricted_32x32_width_lift",
+      "method": "exact substitution instance",
+      "original": "(let ((a!1 (concat #x000000000000000000000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  (bvmul (concat #x000000000000000000000000 ((_ extract 31 0) argument_low_0))\n         a!1))"
+    },
+    {
+      "abstract": "((_ zero_extend 64) arbitrary_limb_product_0)",
+      "concrete_replacement": "(let ((a!1 (bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0))\n                  (concat #x00000000\n                          (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))))\n  ((_ zero_extend 64) a!1))",
+      "generic_left32": "((_ extract 31 0) argument_low_0)",
+      "generic_right32": "(bvmul #xffffffff ((_ extract 31 0) argument_low_1))",
+      "lemma": "unrestricted_32x32_width_lift",
+      "method": "exact substitution instance",
+      "original": "(bvmul (concat #x000000000000000000000000 ((_ extract 31 0) argument_low_0))\n       (concat #x000000000000000000000000\n               (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))"
+    },
+    {
+      "abstract": "((_ extract 31 0) arbitrary_limb_product_1)",
+      "concrete_replacement": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  ((_ extract 31 0)\n    (bvmul (concat #x00000000 ((_ extract 31 0) argument_low_0)) a!1)))",
+      "lemma": "low_identity_8",
+      "method": "direct UNSAT",
+      "original": "(bvmul ((_ extract 31 0) argument_low_0)\n       ((_ extract 63 32)\n         (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))"
+    },
+    {
+      "abstract": "((_ extract 31 0) arbitrary_limb_product_2)",
+      "concrete_replacement": "(let ((a!1 (bvmul (concat #b000000000000000000000000000000000\n                          ((_ extract 62 32) argument_low_0))\n                  (concat #x00000000\n                          (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))))\n  ((_ extract 31 0) a!1))",
+      "lemma": "low_identity_9",
+      "method": "direct UNSAT",
+      "original": "(bvmul #xffffffff\n       ((_ extract 31 0) argument_low_1)\n       (concat #b0 ((_ extract 62 32) argument_low_0)))"
+    },
+    {
+      "abstract": "(bvneg ((_ extract 31 0) arbitrary_limb_product_2))",
+      "concrete_replacement": "(let ((a!1 (bvmul (concat #b000000000000000000000000000000000\n                          ((_ extract 62 32) argument_low_0))\n                  (concat #x00000000\n                          (bvmul #xffffffff ((_ extract 31 0) argument_low_1))))))\n  (bvneg ((_ extract 31 0) a!1)))",
+      "lemma": "low_identity_10",
+      "method": "direct UNSAT",
+      "original": "(bvmul ((_ extract 31 0) argument_low_1)\n       (concat #b0 ((_ extract 62 32) argument_low_0)))"
+    },
+    {
+      "abstract": "((_ extract 31 0) arbitrary_limb_product_3)",
+      "concrete_replacement": "(let ((a!1 (concat #x00000000\n                   ((_ extract 63 32)\n                     (bvmul #xffffffffffffffff (concat #b1 argument_low_1))))))\n  ((_ extract 31 0)\n    (bvmul (concat #b000000000000000000000000000000000\n                   ((_ extract 62 32) argument_low_0))\n           a!1)))",
+      "lemma": "low_identity_11",
+      "method": "direct UNSAT",
+      "original": "(bvmul ((_ extract 63 32)\n         (bvmul #xffffffffffffffff (concat #b1 argument_low_1)))\n       (concat #b0 ((_ extract 62 32) argument_low_0)))"
+    }
+  ],
+  "schema": "hepta.q32.limb-abstraction.v2",
+  "seconds": 0.787240172008751,
+  "signs": "01",
+  "solver_version": "4.15.4",
+  "source_sha256": "67b489196a8281e1115b24d7941b2507b4de3594184aaa54ab9928f7d3ae8f48"
+}

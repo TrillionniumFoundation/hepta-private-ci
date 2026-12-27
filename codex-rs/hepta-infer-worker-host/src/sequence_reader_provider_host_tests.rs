@@ -137,6 +137,52 @@ fn context(expiry: u64) -> SequenceReaderPlanContextV1 {
     }
 }
 
+fn bank_artifact_bytes(
+    identity: &FeatureSequenceIdentityV3,
+    width: usize,
+    index: usize,
+) -> Vec<u8> {
+    let mut document: serde_json::Value =
+        serde_json::from_slice(&artifact_bytes(identity, width)).expect("head document");
+    document["cell_id"] = serde_json::json!(format!("head-{index}"));
+    for projection in ["query_q24", "key_q24", "value_q24"] {
+        document[projection] = serde_json::json!(vec![0_i64; width]);
+    }
+    let mut local = vec![0; width];
+    local[0] = (index % 8 + 1) as i64 * Q / 8;
+    document["local_q24"] = serde_json::json!(local);
+    serde_json::to_vec(&document).expect("independent parameter head")
+}
+
+fn bank_provider(
+    sequence: Arc<ImmutableFeatureSequenceV3>,
+    order: &[usize],
+    cap: u64,
+) -> Result<SequenceReaderProviderV1, SequenceProviderErrorV1> {
+    let artifacts = order
+        .iter()
+        .map(|index| {
+            loaded(&bank_artifact_bytes(
+                sequence.identity(),
+                sequence.shape().1,
+                *index,
+            ))
+        })
+        .collect();
+    SequenceReaderProviderV1::bind_head_bank(
+        artifacts,
+        sequence,
+        runtime_profile(),
+        SequenceReaderHostConfigV1 {
+            model_id: id("reader-model"),
+            maximum_attention_pairs: cap,
+        },
+    )
+}
+
+#[path = "sequence_reader_head_bank_v1_tests.rs"]
+mod head_bank;
+
 #[test]
 fn actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim() {
     // An incorrect first selection must not poison the observed-image cache.

@@ -1,0 +1,50 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "/home/alex/.cargo/bin/cargo +1.96.0 fmt -p hepta-generator-v3-reference\n",
+      "elapsed_seconds": 0.16249495800002478
+    },
+    {
+      "argv": [
+        "/home/alex/.cargo/bin/cargo",
+        "+1.96.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "hepta-generator-v3-reference"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "    Blocking waiting for file lock on package cache\n   Compiling hepta-generator-v3-reference v0.0.0 (/tmp/hepta-generator-v3-20261226-idwft168/workspace/runner)\n    Finished `release` profile [optimized] target(s) in 36.76s\n",
+      "elapsed_seconds": 36.773169467000116
+    },
+    {
+      "argv": [
+        "/tmp/hepta-generator-v3-20261226-idwft168/workspace/target/release/hepta-generator-v3-reference",
+        "/tmp/hepta-generator-v3-20261226-idwft168/PROFILES.json",
+        "/tmp/hepta-generator-v3-20261226-idwft168/RUST_REFERENCE.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"completed_cases\":102,\"input_sha256\":\"eb8a6b1be39fff99b3f9c3c6950a05b11265efc1c6e5b6a290d441277c1840f5\",\"output_sha256\":\"ed51513b3b890720314e148d313d929ccda58dfca2577edb8fd1e97d820f6abe\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.17037848999825655
+    }
+  ],
+  "source_verified_after_run": true,
+  "executable_sha256": "4577b4cf788abf1d1c901b018f3b536df144b311ea9585bcc30895fe5e19e0b2",
+  "reference_sha256": "ed51513b3b890720314e148d313d929ccda58dfca2577edb8fd1e97d820f6abe",
+  "reference_bytes": 250162,
+  "profiles_sha256": "eb8a6b1be39fff99b3f9c3c6950a05b11265efc1c6e5b6a290d441277c1840f5",
+  "runner_source_sha256": {
+    "main.rs": "c5de55f621809c0eb1edc941a108ea202ddf6a445c730634a1d324dcd01e1aa7",
+    "dto.rs": "98f044a1fdd7ec17a76bc578377bb0abc31e07a32809d030d3c52d8460d11951"
+  }
+}

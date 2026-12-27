@@ -1,0 +1,42 @@
+{
+  "base": "bf0c17bac93e3cabe991dc5b399316f579554117",
+  "head": "4f4f2a6fc004c292759856d77c8b7f0c7601ef24",
+  "comparison": "two-endpoint diff, AM, no-renames, exactly the original checker semantics",
+  "changed_paths": 403,
+  "limit_bytes": 512000,
+  "oversized": [
+    {
+      "path": "research/cell_system_continuation_20261227/t3/cloud/hepta_t3_artifacts.tar.gz",
+      "size_bytes": 1625434,
+      "git_blob": "7b560e333a3137a2188ae9c57156545ff2667fd9",
+      "sha256": "15cc4f88227ecaab006ce8c186a1f9206712beced29f6e9c640df1b2dd66d1d8",
+      "allowlisted": false
+    }
+  ],
+  "violations": 1,
+  "original_checker_exit_code": 1,
+  "original_checker_elapsed_seconds": 0.7389920769928722,
+  "checker_source": {
+    "scripts/check_blob_size.py": {
+      "git_blob": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+      "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9",
+      "bytes": 5340
+    },
+    ".github/blob-size-allowlist.txt": {
+      "git_blob": "75d5c13bf093e3fb6ced33be35a39b97bda22995",
+      "sha256": "cb4bad001618bea6332e0c46328ba5aa65ddaf0d102f27862422c09c120ac338",
+      "bytes": 1371
+    },
+    ".github/workflows/blob-size-policy.yml": {
+      "git_blob": "7859e75ecb0b1de71d0131363a32f6ad6bb1512b",
+      "sha256": "7d84b87f17a42aefc3f71d94a9d56247bc2fc58a5e7a6ab8c2f90c2542cab009",
+      "bytes": 1682
+    }
+  },
+  "stdout_sha256": "5555ab1ab30e55f2e946a992dd0379f55a1eeb0349cc82a6a9d164164a828212",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "readonly": true,
+  "policy_changed": false,
+  "allowlist_changed": false,
+  "refs_moved": false
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.cells.independent-refinement-review.v1",
+  "date": "2026-12-27",
+  "fixed_image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+  "fixed_core_sha256": "735b77d8b9fb143c9866c34520674eedab8b6e2f6fd17bc23ad8c9f4f77d976b",
+  "source_review": {
+    "root": [
+      "compose_plasticity.py",
+      "prepare_fn0.py",
+      "certify_fn0.py",
+      "MODEL_COMPOSITION_HOOKS.patch",
+      "PLASTICITY_REFINEMENT_384.zh-CN.md"
+    ],
+    "seven_cells_audit": [
+      "compose_plasticity.py",
+      "model_x64_composed.py",
+      "prepare_fn0.py",
+      "certify_fn0.py",
+      "four-sign front obligations"
+    ],
+    "issues_found_in_review": [],
+    "solver_rerun_by_reviewers": false
+  },
+  "root_archive_recheck": [
+    {
+      "path": "internal_fn0_v1.tar.gz",
+      "bytes": 119520,
+      "sha256": "606977c6503fde8436e0f193bd098d9f125ec9e8cc91056b664db062381eaaab",
+      "git_blob": "1910c9d31c60c7ee95fa3e7331dc7b8120931f8d",
+      "manifest_rows": 112,
+      "all_bytes_and_hashes_match": true
+    },
+    {
+      "path": "plasticity_completion_v1.tar.gz",
+      "bytes": 32260,
+      "sha256": "813fb3b05c6f78c0a67292a3f9b21d66e954595cd41e54cf6bae5dc962ee3f56",
+      "git_blob": "bb03847db4c63bd821d410e55433f4f9976b28df",
+      "manifest_rows": 43,
+      "all_bytes_and_hashes_match": true
+    }
+  ],
+  "delta": {
+    "base_subtree": "57b7c9d061d743d3eca9a7846352662e079f9ade",
+    "new_subtree": "ae6f9e7ab0505e08c506f78b9604879a1475f4fc",
+    "new_top_level_entries": 18,
+    "historical_entries_changed": 0
+  },
+  "scope": {
+    "q32_mul_all_128_input_bits": true,
+    "plasticity_delta_all_384_input_bits": true,
+    "extra_numeric_restrictions": false,
+    "model_and_solver_trusted": true,
+    "proof_kernel_checked": false,
+    "general_elf_verifier": false,
+    "production_adoption_authority": false,
+    "rsi_proved": false
+  },
+  "review_focus": [
+    "real CALL pushes continuation before child precondition check",
+    "independent internal pointer ABI rather than public-wrapper substitution",
+    "entire 736-byte private frame havocked with overlapping word-cache invalidation",
+    "nine caller-saved GPR and three modeled flags havocked",
+    "three child contracts derived from existing public caller assumptions",
+    "arithmetic inputs unconstrained; proper immutable mapped ELF, initialized private stack, SysV and abort boundary remain explicit",
+    "negative controls operate symbolically on actual mutated bytes; mutated ELF not executed"
+  ]
+}

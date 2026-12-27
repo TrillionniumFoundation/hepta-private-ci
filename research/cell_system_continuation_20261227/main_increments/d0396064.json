@@ -1,0 +1,1577 @@
+{
+  "schema": "hepta.cell.main-increment.integration.v1",
+  "base": "0de78184cdf6892155b0ca6e9b15789409c3c99c",
+  "main": "d03960646fbb1b00f2a7a54b13c453dc74e1c603",
+  "ours": "d202e6602d5bc98db069c5e00c3f7824dc591ccc",
+  "main_commit_count": 7,
+  "changed_paths": 190,
+  "files": [
+    {
+      "filename": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-plasticity/src/generator_v3_context_tests.rs",
+      "status": "added",
+      "additions": 168,
+      "deletions": 0,
+      "changes": 168,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "status": "modified",
+      "additions": 64,
+      "deletions": 0,
+      "changes": 64,
+      "previous_filename": null
+    },
+    {
+      "filename": "qa/meta-network-scale/scale_matrix.py",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 3,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "qa/meta-network-scale/test_scale_matrix.py",
+      "status": "modified",
+      "additions": 142,
+      "deletions": 0,
+      "changes": 142,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/BLOCKERS.json",
+      "status": "added",
+      "additions": 162,
+      "deletions": 0,
+      "changes": 162,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/DELIVERY_MANIFEST.json",
+      "status": "added",
+      "additions": 931,
+      "deletions": 0,
+      "changes": 931,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/README.md",
+      "status": "added",
+      "additions": 240,
+      "deletions": 0,
+      "changes": 240,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/REPRODUCE.md",
+      "status": "added",
+      "additions": 149,
+      "deletions": 0,
+      "changes": 149,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/figures/SOURCE_VALUES.json",
+      "status": "added",
+      "additions": 274,
+      "deletions": 0,
+      "changes": 274,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/figures/T6_SOURCE_VALUES.json",
+      "status": "added",
+      "additions": 377,
+      "deletions": 0,
+      "changes": 377,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/figures/ndu_credit_comparison.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/figures/ndu_credit_comparison.svg",
+      "status": "added",
+      "additions": 2675,
+      "deletions": 0,
+      "changes": 2675,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/figures/t6_cycle_regressions.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/figures/t6_cycle_regressions.svg",
+      "status": "added",
+      "additions": 2440,
+      "deletions": 0,
+      "changes": 2440,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/inventory.py",
+      "status": "added",
+      "additions": 103,
+      "deletions": 0,
+      "changes": 103,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/inventory/RELEVANT_TEXT.jsonl.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/inventory/REMOTE_HEADS.tsv.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/inventory/SUMMARY.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/inventory/TRACKED_FILES.jsonl.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/plot_cycle_regressions.py",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/plot_results.py",
+      "status": "added",
+      "additions": 64,
+      "deletions": 0,
+      "changes": 64,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/review/ARCHITECTURE.md",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0,
+      "changes": 97,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/review/INTEGRATION.md",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "changes": 91,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/review/NEUROSCIENCE.md",
+      "status": "added",
+      "additions": 262,
+      "deletions": 0,
+      "changes": 262,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/review/SEVEN_CELLS.md",
+      "status": "added",
+      "additions": 104,
+      "deletions": 0,
+      "changes": 104,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/RESULT.json",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0,
+      "changes": 65,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/SOURCE_MANIFEST.json",
+      "status": "added",
+      "additions": 74,
+      "deletions": 0,
+      "changes": 74,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_limit.json",
+      "status": "added",
+      "additions": 454,
+      "deletions": 0,
+      "changes": 454,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_marginal.json",
+      "status": "added",
+      "additions": 505,
+      "deletions": 0,
+      "changes": 505,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_score_0.json",
+      "status": "added",
+      "additions": 603,
+      "deletions": 0,
+      "changes": 603,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_score_1.json",
+      "status": "added",
+      "additions": 558,
+      "deletions": 0,
+      "changes": 558,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_score_2.json",
+      "status": "added",
+      "additions": 573,
+      "deletions": 0,
+      "changes": 573,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_score_3.json",
+      "status": "added",
+      "additions": 574,
+      "deletions": 0,
+      "changes": 574,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_score_4.json",
+      "status": "added",
+      "additions": 517,
+      "deletions": 0,
+      "changes": 517,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/inputs/season_summary.json",
+      "status": "added",
+      "additions": 888,
+      "deletions": 0,
+      "changes": 888,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/season_review/verify_saved_season.py",
+      "status": "added",
+      "additions": 157,
+      "deletions": 0,
+      "changes": 157,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/SOURCE_MANIFEST.json",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/CLOUD_REPLICATION_REPORT.md",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0,
+      "changes": 50,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/EVIDENCE_MANIFEST.json",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/LOCAL_CLOUD_COMPARISON.json",
+      "status": "added",
+      "additions": 774,
+      "deletions": 0,
+      "changes": 774,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/OWNED_COLAB_RECEIPT.json",
+      "status": "added",
+      "additions": 246,
+      "deletions": 0,
+      "changes": 246,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/SOURCE_VERIFICATION.json",
+      "status": "added",
+      "additions": 93,
+      "deletions": 0,
+      "changes": 93,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/TRANSFER_VERIFICATION.json",
+      "status": "added",
+      "additions": 138,
+      "deletions": 0,
+      "changes": 138,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/compare_t4_outputs.py",
+      "status": "added",
+      "additions": 125,
+      "deletions": 0,
+      "changes": 125,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/hepta_t4_artifacts.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/stderr.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/colab/stdout.log",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/EXACT_CHECKS.json",
+      "status": "added",
+      "additions": 258,
+      "deletions": 0,
+      "changes": 258,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/EXECUTION_PLAN.json",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/FIT_RESULTS.json",
+      "status": "added",
+      "additions": 2498,
+      "deletions": 0,
+      "changes": 2498,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/INDEPENDENT_REVIEW.json",
+      "status": "added",
+      "additions": 1120,
+      "deletions": 0,
+      "changes": 1120,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/MANIFEST.json",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/NATIVE_RECEIPT.json",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/REMOTE_SOURCE_LOCK.json",
+      "status": "added",
+      "additions": 64,
+      "deletions": 0,
+      "changes": 64,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/RESULT.json",
+      "status": "added",
+      "additions": 659,
+      "deletions": 0,
+      "changes": 659,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/REVIEW.md",
+      "status": "added",
+      "additions": 154,
+      "deletions": 0,
+      "changes": 154,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/hepta_t4_artifacts.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/t4-CLOUD_EXECUTION.json",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/local/verify_results.py",
+      "status": "added",
+      "additions": 257,
+      "deletions": 0,
+      "changes": 257,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/JOURNAL_CHECK.json",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0,
+      "changes": 98,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/NDU_LEARNING_DERIVATION.md",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "changes": 91,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/PROTOCOL.json",
+      "status": "added",
+      "additions": 81,
+      "deletions": 0,
+      "changes": 81,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/README.md",
+      "status": "added",
+      "additions": 62,
+      "deletions": 0,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/SOURCE_LOCK.json",
+      "status": "added",
+      "additions": 64,
+      "deletions": 0,
+      "changes": 64,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/build_bundle.py",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "changes": 55,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/cloud_template.py.in",
+      "status": "added",
+      "additions": 121,
+      "deletions": 0,
+      "changes": 121,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/journal_checks.py",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0,
+      "changes": 85,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/native_journal.py",
+      "status": "added",
+      "additions": 74,
+      "deletions": 0,
+      "changes": 74,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/native_reference/prepare.py",
+      "status": "added",
+      "additions": 178,
+      "deletions": 0,
+      "changes": 178,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/native_reference/program.elf",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/native_reference/qualify_native.py",
+      "status": "added",
+      "additions": 210,
+      "deletions": 0,
+      "changes": 210,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/native_updates.py",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0,
+      "changes": 48,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/ndu_model.py",
+      "status": "added",
+      "additions": 137,
+      "deletions": 0,
+      "changes": 137,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t4/source/run_ndu.py",
+      "status": "added",
+      "additions": 158,
+      "deletions": 0,
+      "changes": 158,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/MATHEMATICAL_REVIEW.md",
+      "status": "added",
+      "additions": 335,
+      "deletions": 0,
+      "changes": 335,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/PROTOCOL.json",
+      "status": "added",
+      "additions": 84,
+      "deletions": 0,
+      "changes": 84,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/SOURCE_LOCK.json",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0,
+      "changes": 26,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/EXACT_CHECKS.json",
+      "status": "added",
+      "additions": 258,
+      "deletions": 0,
+      "changes": 258,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/EXECUTION.json",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/EXECUTION_PLAN.json",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/FIT_RESULTS.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/INDEPENDENT_REVIEW.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/NATIVE_RECEIPT.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/REMOTE_SOURCE_LOCK.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/RESULT.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/REVIEW.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/t5_raw_results.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/local/verify_results.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/run_bounded.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t5/run_normalized_ndu.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/METHOD.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/PREEXECUTION_REVIEW.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/PREFLIGHT_CHECKS.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/PROTOCOL.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/REGRESSION_INPUTS.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/REGRESSION_SOURCE_MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/RESULTS.zh-CN.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/SOURCE_LOCK.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/interval_model.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/EXECUTION.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/EXECUTION_PLAN.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/FIT_RESULTS.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/INTERVAL_CHECKS.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/NATIVE_RECEIPT.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/RESULT.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/RESULT.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.accounting.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.remote.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/local/t6_raw_results.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/run_bounded.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/run_monotone_ndu.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.json.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.plan.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.run.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.validation.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-static-math-checks.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-static-math-review.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.design_bounds.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.future_protocol.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.plan.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.refine.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/ROOT_SOURCE_REVIEW.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.negative-records.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.plan.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.result.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.run.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.validation-driver.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.validation.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/CLOUD_BUNDLE.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/METHOD.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/PROTOCOL.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/SOURCE_LOCK.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/build_cloud_bundle.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/cloud_entry_t7.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/cloud_template.py.in",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/interior_worlds.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/preexecution/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/preexecution/hepta-cell-222d-t7-preexecution-check-v2.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/preexecution/hepta-cell-222d-t7-preexecution-review.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/rules.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/run_bounded.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/t7/run_interior_ndu.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/FINAL_VALIDATION.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/ISOLATED_MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/NEXTEST_SCOPE.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/SOURCE_MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/format.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/green-isolated.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/green-isolated.junit.xml",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/green-isolated.stderr.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/red-isolated-scoped.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/red-isolated-scoped.junit.xml",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/red-isolated-scoped.stderr.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/red-normal-workspace.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_context/red-normal-workspace.stderr.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/ARTIFACT_MANIFEST.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/FETCHED_GIT_REVISIONS.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/FINAL_VALIDATION.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/GIT_FETCH.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/PREFLIGHT.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/WORKSPACE_RUN.json",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/git-fetch.stderr.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/git-fetch.stdout.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/run_workspace.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/workspace.junit.xml",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/workspace.stderr.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/generator_workspace/workspace.stdout.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/scale_metrics/README.md",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/scale_metrics/after.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "research/cell_system_review_20261227/validation/scale_metrics/before.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    }
+  ],
+  "decisions": [
+    {
+      "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "resolution": "identical bytes on both tips",
+      "blob": "dd301003fe18a0ccc7df2e946193eb47d5f50879"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/generator_v3_context_tests.rs",
+      "resolution": "identical added file on both tips",
+      "blob": "ebe1b15063a136338daa66e7ea5af2cfab1cbe69"
+    },
+    {
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "resolution": "ours equals merge base; import main appended 64-line checkpoint",
+      "blob": "61dbd2b954c9c61df1a6d178ff0aac02ad7db87c"
+    },
+    {
+      "path": "qa/meta-network-scale/scale_matrix.py",
+      "resolution": "main retains all ours validation changes and adds JSON parse failure handling",
+      "blob": "92fd68e96b6cef4cd2ec5ca2c11ccad24e876cd3"
+    },
+    {
+      "path": "qa/meta-network-scale/test_scale_matrix.py",
+      "resolution": "main retains all ours cases and adds four CLI/large-integer cases",
+      "blob": "2ba1722fe7d15d527ff5a14f0e2174554f5f1dce"
+    },
+    {
+      "path": "research/cell_system_review_20261227",
+      "resolution": "new nonoverlapping subtree",
+      "tree": "e48d3848c9c6f531dde77e28adf2f68cb4d56f7a"
+    }
+  ],
+  "validation": {
+    "command": "python -B -m unittest discover -s /tmp/cell-main-d039-3aaa/main -p test_scale_matrix.py -v",
+    "exit_code": 0,
+    "tests": 16,
+    "failures": 0,
+    "reported_seconds": 0.717,
+    "original_tool_result_in_conversation": true,
+    "rust_rerun": false
+  },
+  "scope": "Source diff/identity integration and 16 actual Python tests only; imported research claims are not independently reexecuted or all semantically reviewed here.",
+  "experiment_namespaces": {
+    "continuation_T7": "Fast/slow memory, five arms, source freeze c477a56cf471055db8c2141747a4d333246d0cb2",
+    "review_T7": "Interior-peak NDU step control, three arms, source freeze d03960646fbb1b00f2a7a54b13c453dc74e1c603",
+    "pooling": false
+  }
+}

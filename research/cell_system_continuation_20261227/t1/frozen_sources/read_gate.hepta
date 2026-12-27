@@ -1,0 +1,37 @@
+hia-asm.v1 hepta.hia.program.v8 read_gate
+exports(read_gate)
+fn read_gate(policy:u64,group:u64,width:u64,remaining:u64) -> (u64) effects(trap) entry(entry)
+block entry(policy:u64,group:u64,width:u64,remaining:u64)
+  word:u64 = const() {"value":4294967295}
+  low:u64 = const() {"value":4}
+  high:u64 = const() {"value":32}
+  nil:u64 = const() {"value":0}
+  max_width:u64 = const() {"value":64}
+  max_bytes:u64 = const() {"value":131072}
+  a:bool = compare.le(policy,word)
+  b:bool = compare.ge(group,low)
+  c:bool = compare.lt(group,high)
+  d:bool = compare.gt(width,nil)
+  e:bool = compare.le(width,max_width)
+  f:bool = compare.le(remaining,max_bytes)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  first:bool = bool.and(ab,cd)
+  valid:bool = bool.and(first,ef)
+  branch valid lookup(policy,group,width,remaining) reject()
+block lookup(bits:u64,index:u64,bytes:u64,budget:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  suffix:u64 = int.shr.checked(bits,index)
+  take:u64 = bit.and(suffix,one)
+  wants:bool = compare.eq(take,one)
+  request:u64 = select(wants,bytes,zero)
+  ok:bool = compare.le(request,budget)
+  branch ok grant(request) reject()
+block grant(amount:u64)
+  ret(amount)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

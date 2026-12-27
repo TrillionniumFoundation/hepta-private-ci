@@ -1,0 +1,43 @@
+{
+  "source_files_verified": 63,
+  "commands": [
+    {
+      "argv": [
+        "/home/alex/.cargo/bin/cargo",
+        "+1.96.0",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": "",
+      "elapsed_seconds": 0.32731505099945934
+    },
+    {
+      "argv": [
+        "/home/alex/.cargo/bin/rustc",
+        "+1.96.0",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": "",
+      "elapsed_seconds": 0.011095529996964615
+    },
+    {
+      "argv": [
+        "/home/alex/.cargo/bin/cargo",
+        "+1.96.0",
+        "build",
+        "--offline",
+        "--release",
+        "-p",
+        "hepta-generator-v3-reference"
+      ],
+      "exit_code": 101,
+      "stdout": "",
+      "stderr": "error: failed to download `serde_core v1.0.229`\n\nCaused by:\n  attempting to make an HTTP request, but --offline was specified\n",
+      "elapsed_seconds": 0.5373914849988068
+    }
+  ]
+}

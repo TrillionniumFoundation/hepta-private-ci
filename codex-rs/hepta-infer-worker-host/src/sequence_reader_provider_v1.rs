@@ -33,6 +33,10 @@ use crate::neuron_microbatch::NeuronSnapshotIdentityV1;
 use crate::sequence_reader_runtime_v1::sample_process_rss;
 use crate::sequence_reader_runtime_v1::unix_ms;
 
+#[path = "sequence_reader_head_bank_v1.rs"]
+mod head_bank;
+use head_bank::SequenceReaderHeadBankV1;
+
 /// Host configuration, deliberately not an inference-wire deserialization type.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SequenceReaderHostConfigV1 {
@@ -81,6 +85,7 @@ impl std::error::Error for SequenceProviderErrorV1 {}
 /// No latest-tag/path lookup, mutable weights, implicit retry or Encoder call.
 pub struct SequenceReaderProviderV1 {
     artifact: LoadedSequenceHeadV1,
+    head_bank: Option<SequenceReaderHeadBankV1>,
     sequence: Arc<ImmutableFeatureSequenceV3>,
     selected_runtime: SequenceReaderRuntimeV1,
     config: SequenceReaderHostConfigV1,
@@ -146,6 +151,7 @@ impl SequenceReaderProviderV1 {
         ]);
         Ok(Self {
             artifact,
+            head_bank: None,
             sequence,
             selected_runtime,
             config,
@@ -154,8 +160,60 @@ impl SequenceReaderProviderV1 {
         })
     }
 
+    /// Explicitly bind 2..=32 independently pinned heads in their output order.
+    /// The complete bank is one new model identity requiring its own admission
+    /// and FinalUse grant. A scalar model's grant cannot authorize this bank.
+    pub fn bind_head_bank(
+        artifacts: Vec<LoadedSequenceHeadV1>,
+        sequence: Arc<ImmutableFeatureSequenceV3>,
+        selected_runtime: SequenceReaderRuntimeV1,
+        config: SequenceReaderHostConfigV1,
+    ) -> Result<Self, SequenceProviderErrorV1> {
+        let bank =
+            SequenceReaderHeadBankV1::bind(&artifacts, &sequence, config.maximum_attention_pairs)?;
+        let first = artifacts
+            .into_iter()
+            .next()
+            .ok_or(SequenceProviderErrorV1::InvalidPlan)?;
+        let mut provider = Self::bind(first, sequence, selected_runtime, config)?;
+        let profile = Digest32::of_parts(&[
+            b"hepta.sequence-reader.ordered-head-bank-profile.v1\0",
+            include_bytes!("sequence_reader_head_bank_v1.rs"),
+        ]);
+        provider.runtime.runtime_digest = Digest32::of_parts(&[
+            b"hepta.sequence-reader.ordered-head-bank-runtime.v1\0",
+            provider.runtime.runtime_digest.as_array(),
+            profile.as_array(),
+        ]);
+        provider.runtime.weights_digest = bank.weights_digest;
+        provider.runtime.model_manifest_digest = Digest32::of_parts(&[
+            b"hepta.sequence-reader.ordered-head-bank-manifest.v1\0",
+            bank.artifact_digest.as_array(),
+            bank.weights_digest.as_array(),
+            provider.runtime.runtime_digest.as_array(),
+            provider.runtime.device_digest.as_array(),
+            provider.config.model_id.as_str().as_bytes(),
+            &provider.config.maximum_attention_pairs.to_be_bytes(),
+        ]);
+        provider.source_binding = Digest32::of_parts(&[
+            b"hepta.sequence-reader.ordered-head-bank-source-use.v1\0",
+            provider.source_binding.as_array(),
+            bank.artifact_digest.as_array(),
+            provider.runtime.model_manifest_digest.as_array(),
+        ]);
+        provider.head_bank = Some(bank);
+        Ok(provider)
+    }
+
+    /// Exact selected artifact, or the ordered artifact-set identity for a bank.
     pub fn artifact_digest(&self) -> Digest32 {
-        self.artifact.artifact_digest()
+        self.head_bank.as_ref().map_or_else(
+            || self.artifact.artifact_digest(),
+            |bank| bank.artifact_digest,
+        )
+    }
+    pub fn output_width(&self) -> usize {
+        self.head_bank.as_ref().map_or(1, |bank| bank.heads.len())
     }
     pub fn source_binding(&self) -> Digest32 {
         self.source_binding
@@ -173,11 +231,11 @@ impl SequenceReaderProviderV1 {
             generation: self.sequence.identity().base.generation,
             model_id: self.runtime.model_id.clone(),
             encoder_digest: self.sequence.identity().base.encoder_digest,
-            head_digest: self.artifact.head().digest(),
-            weights_digest: self.artifact.head().digest(),
+            head_digest: self.runtime.weights_digest,
+            weights_digest: self.runtime.weights_digest,
             input_digest: self.source_binding,
             feature_vector_q24: self.sequence.values_q24().to_vec(),
-            expected_output_width: 1,
+            expected_output_width: self.output_width(),
         }
     }
 
@@ -271,7 +329,10 @@ impl NeuronFeatureBackendV2 for SequenceReaderBackend<'_> {
                 maximum_attention_pairs: provider.config.maximum_attention_pairs,
             },
             &provider.sequence,
-            std::slice::from_ref(provider.artifact.head()),
+            provider.head_bank.as_ref().map_or_else(
+                || std::slice::from_ref(provider.artifact.head()),
+                |bank| bank.heads.as_slice(),
+            ),
         )
         .map_err(|_| NeuronMicrobatchErrorV1::BackendRejected)?;
         let rss = sample_process_rss().map_err(|_| NeuronMicrobatchErrorV1::BackendRejected)?;
@@ -279,14 +340,16 @@ impl NeuronFeatureBackendV2 for SequenceReaderBackend<'_> {
             runtime: provider.runtime.clone(),
             observation: NeuronFeatureObservationV1 {
                 encoder_digest: provider.sequence.identity().base.encoder_digest,
-                head_digest: observed.cells[0].head_digest,
-                drive_q24: vec![observed.cells[0].score_q24],
-                prediction_q24: vec![0],
+                head_digest: provider.runtime.weights_digest,
+                drive_q24: observed.cells.iter().map(|cell| cell.score_q24).collect(),
+                prediction_q24: vec![0; provider.output_width()],
                 observed_memory_bytes: rss,
-                // Known logical payload of the kernel's four per-row scratch Vecs;
-                // not allocator overhead, whole-process transient bytes or peak RSS.
+                // Known logical payload sum of the kernel's four per-row
+                // scratch Vecs across all heads, not allocator overhead, all
+                // temporary objects or peak RSS. Heads execute sequentially.
                 transient_allocation_bytes: (4
                     * provider.sequence.shape().0
+                    * provider.output_width()
                     * std::mem::size_of::<i64>())
                     as u64,
                 // This synchronous provider has no internal waiting queue.
