@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.english384.saved-secant-source-interface.v1",
+  "status": "source_only_not_executed",
+  "callable": "saved_secant_analysis.analyze_saved(records, state, tick)",
+  "inputs": [
+    {
+      "name": "RECURSIVE_FIT_PROBLEM.json",
+      "bytes": 2262322,
+      "sha256": "d22492089998922d03c0c198398e253a847e6b6787b129df46021b5f2a720379",
+      "blob_sha": "afebe235d75d0146cc8be4a08ccc0bbbf6a57e79",
+      "location": "read-only original run output",
+      "normal_ref": "f01c4eca79aa060a1f68802af3dba39c91cd8154"
+    },
+    {
+      "name": "RECURSIVE_TEACHER.json",
+      "bytes": 221069,
+      "sha256": "0b5a6c61aa6cb05a7cc310066333afff10a17ccc550c592483e990b2b2b260c2",
+      "blob_sha": "428a96b7832cf99fcf8284a42be0f2ece5df6832",
+      "location": "read-only original run output",
+      "normal_ref": "f01c4eca79aa060a1f68802af3dba39c91cd8154"
+    },
+    {
+      "name": "RECURSIVE_ACTOR_AUDIT.json",
+      "bytes": 92279,
+      "sha256": "a8f6f4379d8a6e56b972bac152ca68413110b9c098d3b1bd49f46e51e4cc9fd7",
+      "blob_sha": "7d5cf65d4835cb44a100ecc87f45ed3fac3190c9",
+      "location": "read-only original run output",
+      "normal_ref": "ff3d42fb122defcbcf8429055632a610512e971f"
+    },
+    {
+      "name": "QUANTIZED_FIT_SCORES.json",
+      "bytes": 112727,
+      "sha256": "4d52b6770fc3a4c095d386a0ca25cadf330277b678a5ef1e40d2f38ef2d4ae4d",
+      "blob_sha": "d63b88fc774d0c1421d3ddb1a5940bea777d24b9",
+      "location": "read-only original run output",
+      "normal_ref": "f01c4eca79aa060a1f68802af3dba39c91cd8154"
+    },
+    {
+      "name": "RECURSIVE_WORK.json",
+      "bytes": 18664,
+      "sha256": "a3a7b73b5cb0f4fefb4ac9cee722c75fce1007a55c5b2fdf3b62007ae2429803",
+      "blob_sha": "dcaf53145247c6173014c919f77404b753ec248e",
+      "location": "read-only original run output",
+      "normal_ref": "ff3d42fb122defcbcf8429055632a610512e971f"
+    },
+    {
+      "name": "RECURSIVE_TRAINED_BUNDLE.json",
+      "bytes": 6699,
+      "sha256": "8a66caaad87b9b1498f02de6d746c7d2c79618835146a0355b92a2f816af6565",
+      "blob_sha": "0f58b065bf7c2a47f7c590642dae8d5a890f4be0",
+      "location": "read-only original run output",
+      "normal_ref": "ff3d42fb122defcbcf8429055632a610512e971f"
+    },
+    {
+      "name": "SUMMARY.json",
+      "bytes": 1954,
+      "sha256": "a17b4b8b173555070a0ab163ee6c22c5b8f6c45a209b71a06c7a44e5648bc311",
+      "blob_sha": "6048590118bceef1449d8132f326717a7609de48",
+      "location": "source copy of exact original complete H stdout",
+      "normal_ref": "ff3d42fb122defcbcf8429055632a610512e971f"
+    }
+  ],
+  "total_input_bytes": 2715714,
+  "original_run": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/run_v1",
+  "original_H": {
+    "host": "rog",
+    "job_id": "1a2b4dae320-d253-36acf",
+    "request_digest": "e6cafaa90e561d0ea3317d7688188439290d86e133ff05c246a4b6a025143ab1"
+  },
+  "api": {
+    "records": "Exactly seven duplicate-key-free, finite JSON objects after all-byte pin admission.",
+    "state": "Fresh caller-owned dict; partial node prefix/counters/first_error retained.",
+    "tick": "Caller wall-limit callback. No preemptive guarantee; H supplies external termination.",
+    "return": "Same state. Core complete means all math checks returned; caller rejects serialization/output/readback/cleanup failures."
+  },
+  "counts": {
+    "saved_rows": 320,
+    "saved_features": 256000,
+    "saved_scores": 1280,
+    "saved_legal_targets": 896,
+    "saved_observed_groups": 240,
+    "root_atoms": 64,
+    "height": 2
+  },
+  "units": {
+    "Qstar": "unscaled utility",
+    "target": "exact Qstar/64 verified once",
+    "qhat": "actual saved Q32 / 4294967296",
+    "P": "same parent two Q32 words"
+  },
+  "scope": [
+    "saved one-step identities, not recursive teacher or policy re-evaluation",
+    "only original candidate and common-paid LR actions",
+    "all800-word plus legal-mask diagnostic buckets; never merge original states/LR/RL",
+    "local representability minmax is not a global policy-regret lower bound",
+    "no encoder/head/P/fit/CAL/TEST or new action table"
+  ],
+  "proof": {
+    "blob_sha": "989961cc4008c2804659d23031d2b8f64ed030c7",
+    "bytes": 15098,
+    "sha256": "c4ef05ae6ff5c615edd7b717e2d5d4a8cfd03a63a9fbaa1a61ba1e6d2739e41c"
+  },
+  "proof_interface": {
+    "blob_sha": "d6486e1456850e40298d1f31ca6f9fcbdeb50839",
+    "bytes": 6491,
+    "sha256": "0b022f657757a79e24ad04342a4f696df860a5a555d4bacf00b2a9b006d03de7"
+  },
+  "accounting": "Exact explicit wrapper operations/guards/parse/word/edge counts. Fraction internal gcd/integer instructions uninstrumented and null; pre-reduction field is a conservative operand-bit bound, not measured library internals.",
+  "actual": {
+    "invocations": 0,
+    "transport_equalities": null,
+    "positive_gain_lower": null,
+    "H": null
+  }
+}
