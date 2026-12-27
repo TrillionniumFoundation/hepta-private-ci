@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source_sha256": "0b422e7315bb9d92bbd65af4aabbe0032ede524ca643c916ee924f2f60ea3847",
+  "checks": {
+    "original_infer_equal_for_valid_candidate": true,
+    "late_invalid_candidate_never_ranked_even_with_complete_counts": true,
+    "partial_fold_candidate_not_ranked": true,
+    "cost_failure_does_not_delete_classifier_candidate": true,
+    "invalid_unique_and_physical_counts_exact": true,
+    "unexpected_error_propagates": true
+  },
+  "actual_train_dev_or_future_data_read": false,
+  "test_data_read": false,
+  "gpu_used": false,
+  "verdict": "No blocking correctness defect found; gate preserves frozen numerical functions and never selects from partial folds.",
+  "scope_limit": "Final full-training refit or frozen development decode failures still abort; there is no dev-based fallback or reselection."
+}

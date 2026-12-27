@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "passed": true,
+  "phase_sources": {
+    "common.py": "8d79405ccc2fe59aa0fdf388a26bd23d18e256a8a8e4179a09210491f2908073",
+    "collect.py": "6f3f9aecb9eb087379fcb10b45e5888a2008830b2dc39b0ee653e9e850f2a9d0",
+    "fit.py": "f2b6717931c0d4bc331dc238587f40de860ce645880c8426fb4f461481e93d59",
+    "runtime.py": "43e1863c5e293173bc1ca82753e480d769516240ebdc8a19271b3e38f0dd1f0a"
+  },
+  "checks": {
+    "streaming_centered_primal_ridge": {
+      "passed": true,
+      "max_moment_error": 9.094947017729282e-13,
+      "max_score_error": 7.283618153053339e-13
+    },
+    "whole_window_time_purge": {
+      "passed": true,
+      "folds": [
+        {
+          "fold": 1,
+          "fit_windows": 7,
+          "validation_windows": 10,
+          "purged_fit_windows": 3,
+          "fit_latest_observation": 48,
+          "validation_earliest_observation": 50,
+          "validation_latest_observation": 113
+        },
+        {
+          "fold": 2,
+          "fit_windows": 17,
+          "validation_windows": 10,
+          "purged_fit_windows": 3,
+          "fit_latest_observation": 98,
+          "validation_earliest_observation": 100,
+          "validation_latest_observation": 163
+        },
+        {
+          "fold": 3,
+          "fit_windows": 27,
+          "validation_windows": 10,
+          "purged_fit_windows": 3,
+          "fit_latest_observation": 148,
+          "validation_earliest_observation": 150,
+          "validation_latest_observation": 213
+        }
+      ]
+    },
+    "overlapping_window_physical_pair_exclusion": {
+      "passed": true,
+      "unique_exposed_pairs": 3
+    },
+    "bfloat16_features_lossless_storage": {
+      "passed": true
+    },
+    "only_permitted_npz_rows_materialized": {
+      "passed": true,
+      "unrequested_nan_rows_excluded": true
+    },
+    "real_data_full_pipeline": {
+      "passed": true,
+      "selected": "ridge:0.01",
+      "paired_identical_body_results_equal": true,
+      "train_windows": 36,
+      "training_transition_rows": 828,
+      "external_test_used": false
+    },
+    "causal_decoder_and_unclipped_persistence": {
+      "passed": true,
+      "changed_future_cannot_affect_prefix": true,
+      "outside_input_clip_zero_decoder_is_exact": true,
+      "caller_grad_state_preserved": true
+    },
+    "legacy_level_artifact_rejected": {
+      "passed": true
+    }
+  },
+  "qualification_only": true,
+  "full_size_quality_claim": false,
+  "base_checkpoint": {
+    "path": "/tmp/hcsn_stem49878/value_phase_qualification/base/last.pt",
+    "sha256": "5a7caab576416fcb144084ea0be930c3011c56586ae3d021e3881a223dfc0b1d",
+    "bytes": 33691
+  }
+}

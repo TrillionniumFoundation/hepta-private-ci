@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.hcsn.stem.parent-net-changes.v1",
+  "source_sha256": "22ea37560d1864cd72c0b86a35ba1e9c5ca65ed379e8b710594ab32bca3b24ea",
+  "results": [
+    {
+      "scale": "0.1B",
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/selected64_parent_net_changes_v1/0p1B_parent_net_changes.json",
+      "sha256": "185645d7c46b72ee46741894e1046c033c90f051809318e93ce8c4b31827a6cd",
+      "parent": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/bases/all.pt",
+        "sha256": "dd205c966124e7262e07ac11529d6969df2bf59f2a5c02edc64e6563b70507fa",
+        "bytes": 202477857
+      },
+      "reference": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/bases/initial_body.pt",
+        "sha256": "fa9736e89ec09ed2e09d183f5d1c16f6892b0bf319b56d7e161497e91666977e",
+        "bytes": 201732257
+      },
+      "reference_checkpoint_steps": 64,
+      "sections": {
+        "blocks": {
+          "tensors": 192,
+          "elements": 100761600,
+          "changed_numeric_elements": 42856433,
+          "changed_fraction": 0.42532505438579776
+        },
+        "input_projection": {
+          "tensors": 2,
+          "elements": 9216,
+          "changed_numeric_elements": 1894,
+          "changed_fraction": 0.2055121527777778
+        },
+        "combined": {
+          "tensors": 194,
+          "elements": 100770816,
+          "changed_numeric_elements": 42858327,
+          "changed_fraction": 0.42530495138592506
+        }
+      },
+      "elapsed_seconds": 1.9153309699977399
+    },
+    {
+      "scale": "0.5B",
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/selected64_parent_net_changes_v1/0p5B_parent_net_changes.json",
+      "sha256": "a451cbf5fb4e20c4ceda6a7ba64803d8b4ea0c1c02c0865612f97d63d0c8d023",
+      "parent": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/bases/all.pt",
+        "sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8",
+        "bytes": 1008803969
+      },
+      "reference": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/bases/initial_body.pt",
+        "sha256": "32f00daeccb484b398ff56996ec3120cd6e640dd6792e85e9e0c6c90020cc56c",
+        "bytes": 1007326415
+      },
+      "reference_checkpoint_steps": 0,
+      "sections": {
+        "blocks": {
+          "tensors": 240,
+          "elements": 503562240,
+          "changed_numeric_elements": 186189397,
+          "changed_fraction": 0.3697445563035068
+        },
+        "input_projection": {
+          "tensors": 2,
+          "elements": 18432,
+          "changed_numeric_elements": 4246,
+          "changed_fraction": 0.23036024305555555
+        },
+        "combined": {
+          "tensors": 242,
+          "elements": 503580672,
+          "changed_numeric_elements": 186193643,
+          "changed_fraction": 0.3697394545754131
+        }
+      },
+      "elapsed_seconds": 10.25837556800252
+    },
+    {
+      "scale": "1B",
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/selected64_parent_net_changes_v1/1B_parent_net_changes.json",
+      "sha256": "ad4dade20fdf6e68d9f54a70a607f9337ea49d6f9cdf4a9ca4080e43a87fe9a2",
+      "parent": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_1b_selected64_v1/bases/all.pt",
+        "sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01",
+        "bytes": 1995173121
+      },
+      "reference": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_1b_selected64_v1/bases/initial_body.pt",
+        "sha256": "b7f4f4bb769c6fd8b792d67c84d5db1950d1b96c47b2589ef8548389b1eb9bed",
+        "bytes": 1993324623
+      },
+      "reference_checkpoint_steps": 0,
+      "sections": {
+        "blocks": {
+          "tensors": 304,
+          "elements": 996536320,
+          "changed_numeric_elements": 184550422,
+          "changed_fraction": 0.18519186736716228
+        },
+        "input_projection": {
+          "tensors": 2,
+          "elements": 23040,
+          "changed_numeric_elements": 5215,
+          "changed_fraction": 0.2263454861111111
+        },
+        "combined": {
+          "tensors": 306,
+          "elements": 996559360,
+          "changed_numeric_elements": 184555637,
+          "changed_fraction": 0.18519281882014535
+        }
+      },
+      "elapsed_seconds": 17.19471113000327
+    }
+  ],
+  "no_dataset_or_labels_read": true,
+  "gpu_used": false
+}

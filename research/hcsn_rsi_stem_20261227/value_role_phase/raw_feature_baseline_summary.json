@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.value.raw-feature-baseline.v1",
+  "test_used": false,
+  "selection_scope": "training_only chronological blocks",
+  "features": {
+    "last_event_8": {
+      "selected": {
+        "family": "mean",
+        "alpha": null,
+        "oof_mse_usd2": 2985.864673150288
+      },
+      "external_development": {
+        "count": 9,
+        "mse_usd2": 245.7754201116666,
+        "rmse_usd": 15.677226161271852,
+        "mae_usd": 12.470695516428712,
+        "bias_usd": 0.2660329171857201,
+        "residual_centered_mse_usd2": 245.7046465986402
+      },
+      "training_records": 371,
+      "feature_width": 8,
+      "candidate_scores": [
+        {
+          "family": "mean",
+          "alpha": null,
+          "oof_mse_usd2": 2985.864673150288,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 10000.0,
+          "oof_mse_usd2": 2985.8774591698702,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 100.0,
+          "oof_mse_usd2": 2987.1309809367,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 1.0,
+          "oof_mse_usd2": 3047.8655747240114,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 0.01,
+          "oof_mse_usd2": 3132.993055631243,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 0.0001,
+          "oof_mse_usd2": 3160.2220934164234,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 1e-06,
+          "oof_mse_usd2": 3166.1632955076934,
+          "count": 278
+        }
+      ]
+    },
+    "window_flat_146": {
+      "selected": {
+        "family": "mean",
+        "alpha": null,
+        "oof_mse_usd2": 2985.864673150288
+      },
+      "external_development": {
+        "count": 9,
+        "mse_usd2": 245.7754201116666,
+        "rmse_usd": 15.677226161271852,
+        "mae_usd": 12.470695516428712,
+        "bias_usd": 0.2660329171857201,
+        "residual_centered_mse_usd2": 245.7046465986402
+      },
+      "training_records": 371,
+      "feature_width": 146,
+      "candidate_scores": [
+        {
+          "family": "mean",
+          "alpha": null,
+          "oof_mse_usd2": 2985.864673150288,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 10000.0,
+          "oof_mse_usd2": 2985.9947303388803,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 100.0,
+          "oof_mse_usd2": 2997.6448692039035,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 1.0,
+          "oof_mse_usd2": 3347.765924847358,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 0.01,
+          "oof_mse_usd2": 4711.5284740217885,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 0.0001,
+          "oof_mse_usd2": 30583.115537878486,
+          "count": 278
+        },
+        {
+          "family": "ridge",
+          "alpha": 1e-06,
+          "oof_mse_usd2": 1441795.9546647011,
+          "count": 278
+        }
+      ]
+    }
+  }
+}

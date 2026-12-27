@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-27",
+  "date_timezone": "America/New_York",
+  "scope": "Full-PDF review; no change to frozen HCSN model, runner, datasets or weights",
+  "methodology": {
+    "sources": "Official PMLR landing pages and linked mlresearch PDFs; fixed arXiv v1 PDF",
+    "browser_pdf_open_failed": true,
+    "fallback": "TLS-verified direct full PDF download, SHA256, pdftotext, method and experiment appendix inspection",
+    "authors_training_reproduced": false,
+    "frozen_algorithm_modified": false,
+    "future_hcsn_application_is_reviewer_analysis": true
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Depth-Progressive Monotonic Learning without Global Backpropagation",
+      "authors": [
+        "Chenhao Ye",
+        "Rongguang Ye",
+        "Yuchao Zhang",
+        "Ming Tang"
+      ],
+      "publication_status": "published_proceedings",
+      "venue": "ICML 2026 / PMLR 306:148583-148610",
+      "landing_url": "https://proceedings.mlr.press/v306/ye26q.html",
+      "pdf_pages": 28,
+      "reviewed_pdf_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "reviewed_topics": [
+        "Algorithm 1 teacher generation and shared feature gradients",
+        "Pointwise functional monotonicity conditions",
+        "Architectures and regression extension",
+        "Task results and parallel simulation scope"
+      ],
+      "gradient_classification": {
+        "global_inter_module_backprop": false,
+        "local_backprop": true,
+        "shared_feature_extractor_gradient": true,
+        "gradient_free": false
+      },
+      "actual_scale": {
+        "tasks": [
+          "image classification",
+          "graph node classification",
+          "image diffusion noise prediction"
+        ],
+        "architectures": [
+          "SimpleCNN",
+          "VGG-11",
+          "ResNet-18",
+          "ViT-Tiny",
+          "ViT-Small",
+          "DenseNet121",
+          "8-layer GCN"
+        ],
+        "billion_parameter_foundation_training_reported": false
+      },
+      "applicability": [
+        "Per-head local consistency target for separately versioned experiments",
+        "Per-depth diagnostics for masked numeric heads"
+      ],
+      "limitations": [
+        "Function-space minimization is not finite-parameter global convergence",
+        "Shared feature extractor receives summed local gradients",
+        "Depth consistency is not temporal retention",
+        "Throughput figure includes CPU threading simulation",
+        "Replacing local BP with ridge is a new method"
+      ],
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ye26q/ye26q.pdf",
+      "local_pdf_path": "/tmp/hcsn_stem49878/new_literature/dmol.pdf",
+      "local_text_path": "/tmp/hcsn_stem49878/new_literature/dmol.txt",
+      "downloaded_bytes": 3158653,
+      "sha256": "e89c6442d00e4c72361dc2afd79ed47a10aa2cbe41fb5a5465536311954a7e45",
+      "full_pdf_downloaded": true
+    },
+    {
+      "source_id": "S2",
+      "title": "Can Local Learning Match Self-Supervised Backpropagation?",
+      "authors": [
+        "Wu S. Zihan",
+        "Ariane Delrocq",
+        "Wulfram Gerstner",
+        "Guillaume Bellec"
+      ],
+      "publication_status": "published_proceedings",
+      "venue": "ICML 2026 / PMLR 306:168340-168361",
+      "landing_url": "https://proceedings.mlr.press/v306/zihan26a.html",
+      "pdf_pages": 22,
+      "reviewed_pdf_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        17,
+        18,
+        19,
+        20
+      ],
+      "reviewed_topics": [
+        "Theorems 3.1 and 3.3 assumptions",
+        "CLAPP++ spatial feedback and detached final-layer DFB",
+        "Table 2 ImageNet exception",
+        "Table 3 memory estimates",
+        "Algorithm 3 autograd implementation"
+      ],
+      "gradient_classification": {
+        "global_inter_layer_backprop": false,
+        "local_derivatives": true,
+        "autograd_used_in_main_implementation": true,
+        "gradient_free": false
+      },
+      "actual_scale": {
+        "tasks": [
+          "image self-supervised representation learning with frozen-feature linear evaluation"
+        ],
+        "architectures": [
+          "6-layer VGG for smaller images",
+          "8-layer doubled-width VGG for ImageNet"
+        ],
+        "billion_parameter_foundation_training_reported": false
+      },
+      "applicability": [
+        "Event-structure-preserving local representation objective",
+        "Learnable detached top-level feedback ablation"
+      ],
+      "limitations": [
+        "Exact equivalence requires linear square orthonormal layers and optimized feedback",
+        "ImageNet local results trail matched BP references",
+        "Training used Algorithm 3 rather than ideal streaming Algorithm 1/2",
+        "No lifelong correction or revocation experiment",
+        "Nonlinear HCSN normalization and renewal violate exact-theorem assumptions"
+      ],
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zihan26a/zihan26a.pdf",
+      "local_pdf_path": "/tmp/hcsn_stem49878/new_literature/local_ssl.pdf",
+      "local_text_path": "/tmp/hcsn_stem49878/new_literature/local_ssl.txt",
+      "downloaded_bytes": 916976,
+      "sha256": "971d81079f5c800f3041a37c8bde3b54826aeb2945f0bde753d233dc070d4154",
+      "full_pdf_downloaded": true
+    },
+    {
+      "source_id": "S3",
+      "title": "Preconditioned DeltaNet: Curvature-aware Sequence Modeling for Linear Recurrences",
+      "authors": [
+        "Neehal Tumma",
+        "Noel Loo",
+        "Daniela Rus"
+      ],
+      "publication_status": "published_proceedings",
+      "venue": "ICML 2026 / PMLR 306:122566-122605",
+      "landing_url": "https://proceedings.mlr.press/v306/tumma26a.html",
+      "pdf_pages": 40,
+      "reviewed_pdf_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        21,
+        22,
+        25,
+        26,
+        31
+      ],
+      "reviewed_topics": [
+        "Exact least-squares recurrence and ATK/ATQ",
+        "Bounded practical diagonal preconditioning",
+        "Language-modeling training and results",
+        "Forward/backward kernels",
+        "Stability assumptions and hyperparameters"
+      ],
+      "gradient_classification": {
+        "forward_fast_state_online_regression": true,
+        "outer_model_global_backprop": true,
+        "outer_optimizer": "AdamW",
+        "gradient_free": false
+      },
+      "actual_scale": {
+        "language_training_parameter_scales": [
+          "340M nominal",
+          "1B"
+        ],
+        "token_budgets": [
+          15000000000,
+          50000000000
+        ],
+        "dataset": "SlimPajama",
+        "devices": "8 H100",
+        "one_billion_variants": [
+          "GDN",
+          "PGDN",
+          "KDA",
+          "PKDA"
+        ],
+        "plain_one_billion_DeltaNet_or_PDN_trained": false,
+        "nominal_340m_kda_actual_parameters": 355000000,
+        "foundation_scale_language_pretraining_reported": true,
+        "no_global_bp_foundation_training_reported": false
+      },
+      "applicability": [
+        "Key geometry and numerical conditioning",
+        "Separate fast associative memory",
+        "Real 1B global-gradient recurrent-model comparison"
+      ],
+      "limitations": [
+        "Diagonal practical recurrence is not exact full-covariance RLS",
+        "HCSN ridge already solves the selected full Gram system",
+        "Fast recurrent state differs from slow foundation weights",
+        "Recurrence stability does not establish full RSI stability",
+        "A matrix-memory addition changes HCSN runtime and state contracts"
+      ],
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/tumma26a/tumma26a.pdf",
+      "local_pdf_path": "/tmp/hcsn_stem49878/new_literature/preconditioned_deltanet.pdf",
+      "local_text_path": "/tmp/hcsn_stem49878/new_literature/preconditioned_deltanet.txt",
+      "downloaded_bytes": 1349826,
+      "sha256": "44f6a9cb1d83ac715c2b3b69432c43087c8df99b6be153002f9225cdac6a6ff3",
+      "full_pdf_downloaded": true
+    },
+    {
+      "source_id": "S4",
+      "title": "Moonwalk: Inverse-Forward Differentiation",
+      "authors": [
+        "Dmitrii Krylov",
+        "Armin Karamzade",
+        "Roy Fox"
+      ],
+      "publication_status": "published_proceedings",
+      "venue": "AISTATS 2026 / PMLR 300:2314-2322",
+      "landing_url": "https://proceedings.mlr.press/v300/krylov26a.html",
+      "pdf_pages": 15,
+      "reviewed_pdf_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "reviewed_topics": [
+        "Algorithm 1 full-loss input cotangent",
+        "Mixed and pure-forward variants",
+        "Submersive Jacobian and fragmental checkpoint conditions",
+        "CNN memory and depth scope",
+        "Extra-memory complexity accounting"
+      ],
+      "gradient_classification": {
+        "exact_global_loss_gradient": true,
+        "mixed_mode_initial_global_reverse_pass": true,
+        "pure_forward_repeated_global_jvp": true,
+        "local_parameter_vjp": true,
+        "gradient_free": false
+      },
+      "actual_scale": {
+        "tasks": [
+          "CNN single-batch differentiation memory/speed",
+          "CNN classification demonstration"
+        ],
+        "devices": "1 RTX 3090 24 GB",
+        "batch_size": 128,
+        "total_parameter_count_reported": false,
+        "billion_parameter_foundation_training_reported": false
+      },
+      "applicability": [
+        "Independent exact-gradient memory-saving comparison after operator qualification"
+      ],
+      "limitations": [
+        "Requires full row-rank Jacobians and efficient right inverses",
+        "Current 8-to-D input expansion is not submersive",
+        "Frozen renewal-state invertibility is not full-layer invertibility",
+        "Input cotangent remains a global credit-assignment seed",
+        "No 1B or language-model experiment",
+        "Accuracy plot does not establish ImageNet 90-percent top-1"
+      ],
+      "additional_review_path": "/tmp/hcsn_stem49878/new_literature/MOONWALK_REVIEW_ZH.md",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/krylov26a/krylov26a.pdf",
+      "local_pdf_path": "/tmp/hcsn_stem49878/new_literature/moonwalk.pdf",
+      "local_text_path": "/tmp/hcsn_stem49878/new_literature/moonwalk.txt",
+      "downloaded_bytes": 961922,
+      "sha256": "d5035b311ebeeb06426fba9eff0fb416643d38cd41d03601bd350f5c03232fc3",
+      "full_pdf_downloaded": true
+    },
+    {
+      "source_id": "S5",
+      "title": "DeltaNet-PC: Test-Time Memory Without Backpropagation Through Time",
+      "authors": [
+        "Todd Morrill",
+        "Richard Zemel"
+      ],
+      "publication_status": "arxiv_preprint_v1_not_claimed_peer_reviewed",
+      "venue": "arXiv cs.LG",
+      "arxiv_id": "2610.15185v1",
+      "version_date": "2026-10-10",
+      "landing_url": "https://arxiv.org/abs/2610.15185",
+      "pdf_pages": 32,
+      "reviewed_pdf_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        18,
+        19,
+        20,
+        21,
+        27,
+        28,
+        29,
+        30,
+        32
+      ],
+      "reviewed_topics": [
+        "RLS writes and local predictive-coding energy",
+        "Algorithm 1 latent settling and slow parameter update",
+        "Memory-task scope and parameter accounting",
+        "Fixed-codebook and untrained-RLS controls",
+        "Costs, repeated observations and long-length memory measurements"
+      ],
+      "gradient_classification": {
+        "backpropagation_through_time": false,
+        "local_latent_gradients": true,
+        "local_parameter_gradients": true,
+        "rls_fast_memory_write": true,
+        "gradient_free": false
+      },
+      "actual_scale": {
+        "mqar_learned_parameters": 197376,
+        "mqar_hidden_width": 256,
+        "mqar_main_stream_length": 512,
+        "mqar_main_query_pairs": 64,
+        "token_embedding": "fixed Gaussian unit-normalized codebook",
+        "tasks": [
+          "synthetic sequential recall",
+          "synthetic overlapping episodes",
+          "MQAR",
+          "Omniglot-MNIST key-value retrieval"
+        ],
+        "billion_parameter_foundation_training_reported": false
+      },
+      "applicability": [
+        "Finite-capacity memory sidecar with explicit fast/slow split",
+        "Encoder-version-aware RLS with provenance-preserving replay"
+      ],
+      "limitations": [
+        "Local settling adds sequential gradient computations",
+        "Fixed-key RLS guarantee does not survive arbitrary encoder changes",
+        "Long-length memory benchmark does not prove recall of that many independent items",
+        "Slower per-stream GPU runtime and fewer streams to exact recall are separate claims",
+        "Small synthetic tasks and fixed codebook do not establish general RSI competence"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.15185v1",
+      "local_pdf_path": "/tmp/hcsn_stem49878/new_literature/deltanet_pc.pdf",
+      "local_text_path": "/tmp/hcsn_stem49878/new_literature/deltanet_pc.txt",
+      "downloaded_bytes": 846960,
+      "sha256": "76edc239811dcdb27f8b44efe8cd97490f10d3e63ea3651f3702bed4a6fe3fb1",
+      "full_pdf_downloaded": true
+    }
+  ]
+}

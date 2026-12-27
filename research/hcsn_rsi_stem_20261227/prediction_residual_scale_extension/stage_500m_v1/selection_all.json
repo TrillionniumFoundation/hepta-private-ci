@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "arm": "all",
+  "selected": "ridge:1",
+  "candidate_scores": {
+    "zero": {
+      "mse": 0.10868484056248123,
+      "per_coordinate_mse": [
+        0.1383871094600345,
+        0.13846267249639277,
+        0.1388074115575319,
+        0.01908216873596581
+      ],
+      "rows": 85238
+    },
+    "mean": {
+      "mse": 0.10868594280500478,
+      "per_coordinate_mse": [
+        0.13838788638125624,
+        0.1384645016232401,
+        0.13880870871283132,
+        0.01908267450269152
+      ],
+      "rows": 85238
+    },
+    "ridge:1e-06": {
+      "mse": 0.12842742865778398,
+      "per_coordinate_mse": [
+        0.14576314729464837,
+        0.14499957343883627,
+        0.14420813061207668,
+        0.07873886328557456
+      ],
+      "rows": 85238
+    },
+    "ridge:0.0001": {
+      "mse": 0.1175073615391935,
+      "per_coordinate_mse": [
+        0.14168777025844945,
+        0.14178576609622473,
+        0.14144206398640222,
+        0.04511384581569755
+      ],
+      "rows": 85238
+    },
+    "ridge:0.01": {
+      "mse": 0.10859498399456997,
+      "per_coordinate_mse": [
+        0.13858165209022744,
+        0.1388155032935227,
+        0.13911542429728554,
+        0.017867356297244136
+      ],
+      "rows": 85238
+    },
+    "ridge:1": {
+      "mse": 0.10826392806241014,
+      "per_coordinate_mse": [
+        0.13837259158117973,
+        0.13845543020136927,
+        0.1388419940688912,
+        0.017385696398200375
+      ],
+      "rows": 85238
+    },
+    "ridge:100": {
+      "mse": 0.10861006750879071,
+      "per_coordinate_mse": [
+        0.13837328561856474,
+        0.1384498974372352,
+        0.13880117160562858,
+        0.018815915373734338
+      ],
+      "rows": 85238
+    },
+    "ridge:10000": {
+      "mse": 0.10868017096506707,
+      "per_coordinate_mse": [
+        0.13838615161439233,
+        0.13846302918930165,
+        0.13880759842742232,
+        0.01906390462915202
+      ],
+      "rows": 85238
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fit_windows": 1317,
+      "validation_windows": 1317,
+      "purged_fit_windows": 1,
+      "fit_latest_observation": 1791567070402,
+      "validation_earliest_observation": 1791567081371,
+      "validation_latest_observation": 1791889965834,
+      "validation_transition_rows": 28816,
+      "excluded_parent_exposed_transitions": 1475,
+      "fit_transition_rows": 30291,
+      "scores": {
+        "zero": 0.02199745823766574,
+        "mean": 0.02199896073891402,
+        "ridge:1e-06": 0.07182870864642031,
+        "ridge:0.0001": 0.04531806450689203,
+        "ridge:0.01": 0.023748403903932798,
+        "ridge:1": 0.021713561298953885,
+        "ridge:100": 0.02195076425261478,
+        "ridge:10000": 0.021992949842589274
+      }
+    },
+    {
+      "fold": 2,
+      "fit_windows": 2634,
+      "validation_windows": 1317,
+      "purged_fit_windows": 1,
+      "fit_latest_observation": 1791889844469,
+      "validation_earliest_observation": 1791889857182,
+      "validation_latest_observation": 1792073152192,
+      "validation_transition_rows": 28069,
+      "excluded_parent_exposed_transitions": 2222,
+      "fit_transition_rows": 60582,
+      "scores": {
+        "zero": 0.14358388794761265,
+        "mean": 0.14358577429398517,
+        "ridge:1e-06": 0.14950993046284425,
+        "ridge:0.0001": 0.14569749007271193,
+        "ridge:0.01": 0.14246521124455272,
+        "ridge:1": 0.14303548690711462,
+        "ridge:100": 0.14347145292931607,
+        "ridge:10000": 0.1435786823651541
+      }
+    },
+    {
+      "fold": 3,
+      "fit_windows": 3951,
+      "validation_windows": 1317,
+      "purged_fit_windows": 1,
+      "fit_latest_observation": 1792073032119,
+      "validation_earliest_observation": 1792073042367,
+      "validation_latest_observation": 1793137211980,
+      "validation_transition_rows": 28353,
+      "excluded_parent_exposed_transitions": 1938,
+      "fit_transition_rows": 90873,
+      "scores": {
+        "zero": 0.16223833571356328,
+        "mean": 0.16223825491138794,
+        "ridge:1e-06": 0.16507906949583348,
+        "ridge:0.0001": 0.1629677384120277,
+        "ridge:0.01": 0.16129613178182475,
+        "ridge:1": 0.16180438175139347,
+        "ridge:100": 0.16217230978513678,
+        "ridge:10000": 0.16223403289771188
+      }
+    }
+  ],
+  "plan_sha256": "e329379ff75d9c91856eb16ca093bc252cc2d6e62a58e5bbe51e3db275feedf2",
+  "feature_index_sha256": "6977376877982fd0ae09430696873f0eaee147abd95020b69092c88a6bd30ad6",
+  "base_checkpoint": {
+    "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/bases/all.pt",
+    "sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8",
+    "bytes": 1008803969
+  },
+  "normalization_digest": "199fb037ead162537829fd8e2696c55b488453116c5fcb629029a030f59039d1",
+  "objective": "mean per-component squared normalized observed increment error",
+  "ridge_penalty": "mean squared target error plus alpha times squared standardized-feature weights; intercept unpenalized",
+  "ridge_alphas": [
+    1e-06,
+    0.0001,
+    0.01,
+    1.0,
+    100.0,
+    10000.0
+  ],
+  "fit_precision": "FP64 centered primal covariance, eigensolve; delivered head rounded FP32",
+  "cv_score_precision": "FP64 reconstruction using delivered FP32 coefficients; actual FP32 kernel checked separately",
+  "selection_scope": "conditional readout selection with fixed shared training normalization and fixed parent representations",
+  "parent_exposure_exclusion": "Union of both parents training/replay timestamp pairs; indirect shared representation exposure remains.",
+  "external_development_used_for_selection": false,
+  "external_test_used": false,
+  "phase_sources": {
+    "common.py": "8d79405ccc2fe59aa0fdf388a26bd23d18e256a8a8e4179a09210491f2908073",
+    "collect.py": "6f3f9aecb9eb087379fcb10b45e5888a2008830b2dc39b0ee653e9e850f2a9d0",
+    "fit.py": "f2b6717931c0d4bc331dc238587f40de860ce645880c8426fb4f461481e93d59",
+    "runtime.py": "43e1863c5e293173bc1ca82753e480d769516240ebdc8a19271b3e38f0dd1f0a"
+  },
+  "statistics": {
+    "groups": 9,
+    "transition_rows": 121187
+  },
+  "selection_seconds": 24.591233976003423
+}

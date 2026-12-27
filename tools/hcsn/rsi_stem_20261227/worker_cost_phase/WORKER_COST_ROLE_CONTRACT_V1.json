@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.hcsn.stem.worker-cost-role.v1",
+  "definition": {
+    "schema": "hepta.hcsn.stem.worker-cost-role.v1",
+    "input_fields": [
+      "exe_python",
+      "exe_shell",
+      "exe_build_tool",
+      "exe_repository_tool",
+      "exe_filesystem_inspection",
+      "exe_system_tool",
+      "exe_other_language_runtime",
+      "exe_hepta_binary",
+      "timeout_seconds",
+      "cpu_quota_percent",
+      "memory_max_bytes",
+      "nice",
+      "present_timeout_seconds",
+      "present_cpu_quota_percent",
+      "present_memory_max_bytes",
+      "present_nice"
+    ],
+    "input_width": 16,
+    "duration_target": "log1p(supervisor_elapsed_ms / 1000)",
+    "duration_decoder": "1000 * expm1(max(log_location, 0))",
+    "duration_scope": "back-transformed log location conditional on qualified uncensored completion; not arithmetic expected duration",
+    "failure_classes": [
+      "qualified_zero_exit",
+      "qualified_nonzero_exit"
+    ],
+    "failure_scope": "P(nonzero exit | qualified, noncensored, complete durable terminal receipt, observed features)",
+    "state_policy": "one cold event per physical execution; no historical queue/load/state imputation",
+    "latent_profile": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+    "input_profile": "fixed-unit-transform/train-present-resource-normalization/clamp8/f32/nearest-even-q24/body-dtype",
+    "new_frontend": "new seeded 16-to-D affine projection, fixed during this readout phase",
+    "body_updates": false,
+    "input_projection_updates": false,
+    "head_dtype": "float32",
+    "runtime_validation_tolerances": {
+      "gpu_cpu_log_location_max_abs": 0.0005,
+      "gpu_cpu_probability_max_abs": 5e-05,
+      "log_mse": 0.005,
+      "group_log_mse": 0.005,
+      "brier": 5e-05,
+      "group_brier": 5e-05,
+      "log_loss": 0.0005
+    },
+    "action_proposal": null,
+    "confidence_ppm": null,
+    "calibration_status": "unavailable",
+    "authority": "advisory_only"
+  },
+  "source_hashes": {
+    "common.py": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b",
+    "data.py": "6f5c32a76aca28e1986ef79fd9808a7487dd8a4acd5b82acf8dd2331ee2b15d5",
+    "fit.py": "18ea33b015c5155cde0376afa9376d90b867b3db85e152eecddeacc039ab4d67",
+    "phase.py": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4"
+  },
+  "dataset": {
+    "sha256": "cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+    "bytes": 6519687,
+    "train_executions": 39974,
+    "development_executions": 6682,
+    "worker_test_used": false
+  },
+  "availability": {
+    "inputs": "archived valid request metadata before Popen, presence does not imply user explicitly set it",
+    "labels": "after authoritative complete durable exit and witness; exact historical publication time unavailable",
+    "excluded_inputs": [
+      "start",
+      "end",
+      "exit",
+      "logs",
+      "PID",
+      "nonce",
+      "request_group",
+      "source_id",
+      "argv",
+      "env",
+      "stdin",
+      "cwd"
+    ],
+    "request_clock_is_feature": false,
+    "historical_queue_time_available": false
+  },
+  "training": {
+    "body_updates": false,
+    "frontend_seed": 4987801,
+    "frontend_updates": false,
+    "fitted_parameters": "new FP32 cost1 and exit2 readout weights/biases only",
+    "state": "T=1 cold reset",
+    "fold_cut_days_utc": [
+      4,
+      7,
+      10,
+      13,
+      16
+    ],
+    "fold_month": "2026-12",
+    "fold_counts": [
+      [
+        10718,
+        8277
+      ],
+      [
+        19002,
+        13945
+      ],
+      [
+        32947,
+        7023
+      ]
+    ],
+    "unique_encoder_inputs_across_fold_normalizations": 6612,
+    "selection": "training-fold group-macro MSE and Brier; no development selection",
+    "alphas": [
+      1e-06,
+      0.0001,
+      0.01,
+      1,
+      100,
+      10000
+    ],
+    "head_stored_parameter_counts": [
+      3075,
+      6147,
+      7683
+    ],
+    "head_independent_fit_coefficient_counts": [
+      2050,
+      4098,
+      5122
+    ],
+    "binary_logit_encoding": "[-f/2,+f/2] from one fitted log-odds"
+  },
+  "integration": {
+    "families": [
+      "PERC",
+      "MEM",
+      "PRED",
+      "CTRL",
+      "VERIFY",
+      "ACT",
+      "LEARN"
+    ],
+    "direct_supervised_role": "Predictor",
+    "advisory_consumers": [
+      "Router",
+      "Planner",
+      "Value"
+    ],
+    "shared_widths": [
+      1024,
+      2048,
+      2560
+    ],
+    "legacy_quote_heads": [
+      4,
+      4,
+      1
+    ],
+    "legacy_quote_artifact_changed": false,
+    "action_output": null,
+    "confidence_output": null,
+    "authority": "advisory_only",
+    "decision": "abstain",
+    "native_owner_receipt": null,
+    "not_CellExecutionCostV1": "predicted worker duration is separate from measured model execution cost",
+    "NDU_registration_required": true,
+    "production_integration_complete": false
+  },
+  "expected_worker_parameters": [
+    100782083,
+    503603203,
+    996587523
+  ],
+  "document_sha256": "01d5e75aae00b9a15a7418713580073a9c76d227b67a3a3f5e35fb9346a4a6c2"
+}

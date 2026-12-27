@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 0.07018556600087322,
+  "torch_version": "2.10.0+cpu",
+  "metrics": {
+    "actual_rust_roles": [
+      "Representation",
+      "MemoryRead",
+      "Predictor",
+      "Value",
+      "Decision",
+      "Evaluator",
+      "Planner",
+      "Router",
+      "ActionProposal",
+      "Plasticity",
+      "Communication"
+    ],
+    "rust_source_binding": {
+      "commit": "bf0c17bac93e3cabe991dc5b399316f579554117",
+      "blobs": {
+        "identity.rs": "5dd1c69efc956909c17662932ce08daf973c178c",
+        "cell_role.rs": "b199071fc551314263d1904c537c83bae3e5084b",
+        "shared_encoder.rs": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "cell_head.rs": "43e2259fd71a000c953cad69b85f024e506de1e3",
+        "cell_types.rs": "712fe850d16abeea3dc859827e0082bf3343c780",
+        "runtime_types.rs": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4"
+      }
+    },
+    "physical_memory_semigroup_max_abs": 8.881784197001252e-16,
+    "actual_model_bridge": {
+      "parameters": 2290,
+      "layers": 2,
+      "width": 16,
+      "calls_for_first_4096_cells": 1,
+      "streaming_full_q24_equal": true,
+      "model_is_trained": false
+    }
+  },
+  "qualifications": [
+    "Test digests are explicitly qualification-only identities, not production signatures.",
+    "This tests a Python research bridge, not Rust FFI/native owner acceptance.",
+    "Physical memory bank is an optional fixed front end; HCSN core weights/dynamics are unchanged.",
+    "No calibration, learned role capability, or foundation-scale quality is inferred."
+  ]
+}

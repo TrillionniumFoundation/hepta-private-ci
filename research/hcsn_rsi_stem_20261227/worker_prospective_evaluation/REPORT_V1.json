@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.worker.frozen-model-prospective-replay-evaluation.v1",
+  "evaluator_sha256": "3281a07d829f86252fd64af4ca2b186ffe80698662541f32540b1efcca0256de",
+  "protocol_sha256": "d644659cbff07546a43ee21eeebee605734f0810d0b58de89894be1551d1727f",
+  "dataset_sha256": "224a1edf83d5783e8c57f1b0dd0d9f8d36cd926cc41a0c494e703e53c502c79e",
+  "dataset_manifest_sha256": "ad4b60af5d04119f86ec5e21e1b4017ef4eb22c26934b68804aaf5816617d08c",
+  "dataset_verification_sha256": "a74bdc97a16c89a897d93d6e151e8d870bd2d3be5173719c2063a3e595d8373a",
+  "freeze_receipt_sha256": "4716e7381e9f044a3e04716581b189ee2ca3c2e06618c7db71341927621c27c5",
+  "models": {
+    "worker100M": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_transfer/worker_cost_model.pt",
+      "sha256": "99ad509432a551ecd55e5c8aa7f637a566666578f62b645e4af8f0dcb96f70de"
+    },
+    "metadata_head": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/head_patch.npz",
+      "sha256": "4d5c3ee98f2b5638e8cd051c72632bf8be525009c0c39498a5810e36e3e3a4d1"
+    },
+    "metadata_selection": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/selection.json",
+      "sha256": "81de305f04ebfb49aa5d129266535fef9cfb8c2e86285805dfb5ddee87e1353e"
+    },
+    "normalization_plan": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/plan.json",
+      "sha256": "f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393"
+    }
+  },
+  "phase_source_hashes": {
+    "common.py": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b",
+    "data.py": "6f5c32a76aca28e1986ef79fd9808a7487dd8a4acd5b82acf8dd2331ee2b15d5",
+    "fit.py": "18ea33b015c5155cde0376afa9376d90b867b3db85e152eecddeacc039ab4d67",
+    "phase.py": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4"
+  },
+  "normalization_digest": "9cfd4168778d0baef087f5c2853d0fc71dd140c163351d6da92bd6138d3ee5d5",
+  "source_capture_complete": true,
+  "rows_total": 214,
+  "primary_rows": 207,
+  "dispositions": {
+    "normal_zero_exit": 197,
+    "normal_nonzero_exit": 14,
+    "label_not_observed_by_horizon": 3
+  },
+  "cohorts": {
+    "primary_all_future": {
+      "worker100M": {
+        "status": "scored",
+        "rows": 207,
+        "request_groups": 207,
+        "qualified_nonzero_exits": 14,
+        "metrics": {
+          "log_MSE": 2.1950969896393446,
+          "log_MAE": 1.2450561594750462,
+          "Brier": 0.06296896935640466,
+          "binary_log_loss_nats": 0.24683083037369544,
+          "request_group_mean_log_MSE": 2.1950969896393446,
+          "request_group_mean_Brier": 0.06296896935640466,
+          "raw_backtransformed_log_location_MAE_ms": 20852.62794577466
+        }
+      },
+      "metadata": {
+        "status": "scored",
+        "rows": 207,
+        "request_groups": 207,
+        "qualified_nonzero_exits": 14,
+        "metrics": {
+          "log_MSE": 2.234800494554894,
+          "log_MAE": 1.269381554127948,
+          "Brier": 0.06302546660895014,
+          "binary_log_loss_nats": 0.24312633620469176,
+          "request_group_mean_log_MSE": 2.2348004945548943,
+          "request_group_mean_Brier": 0.06302546660895014,
+          "raw_backtransformed_log_location_MAE_ms": 22383.060151233254
+        }
+      },
+      "worker_minus_metadata": {
+        "log_MSE": -0.03970350491554919,
+        "log_MAE": -0.024325394652901844,
+        "Brier": -5.64972525454871e-05,
+        "binary_log_loss_nats": 0.003704494169003675,
+        "request_group_mean_log_MSE": -0.03970350491554964,
+        "request_group_mean_Brier": -5.64972525454871e-05,
+        "raw_backtransformed_log_location_MAE_ms": -1530.4322054585937
+      }
+    },
+    "secondary_new_group_relative_to_checked_history": {
+      "worker100M": {
+        "status": "scored",
+        "rows": 206,
+        "request_groups": 206,
+        "qualified_nonzero_exits": 14,
+        "metrics": {
+          "log_MSE": 2.1676503423824576,
+          "log_MAE": 1.2374999968634515,
+          "Brier": 0.06325056136832362,
+          "binary_log_loss_nats": 0.24767448500361805,
+          "request_group_mean_log_MSE": 2.167650342382457,
+          "request_group_mean_Brier": 0.0632505613683236,
+          "raw_backtransformed_log_location_MAE_ms": 20307.48231093631
+        }
+      },
+      "metadata": {
+        "status": "scored",
+        "rows": 206,
+        "request_groups": 206,
+        "qualified_nonzero_exits": 14,
+        "metrics": {
+          "log_MSE": 2.208826338585347,
+          "log_MAE": 1.2621738218676088,
+          "Brier": 0.06319842647333532,
+          "binary_log_loss_nats": 0.24342820001716864,
+          "request_group_mean_log_MSE": 2.208826338585347,
+          "request_group_mean_Brier": 0.06319842647333532,
+          "raw_backtransformed_log_location_MAE_ms": 21847.37402893464
+        }
+      },
+      "worker_minus_metadata": {
+        "log_MSE": -0.041175996202889475,
+        "log_MAE": -0.02467382500415738,
+        "Brier": 5.213489498830104e-05,
+        "binary_log_loss_nats": 0.004246284986449411,
+        "request_group_mean_log_MSE": -0.04117599620288992,
+        "request_group_mean_Brier": 5.213489498828716e-05,
+        "raw_backtransformed_log_location_MAE_ms": -1539.891717998329
+      }
+    }
+  },
+  "input_clipping": {
+    "components": 0,
+    "rows": 0
+  },
+  "unique_worker_forward_inputs": 72,
+  "unique_metadata_readout_inputs": 72,
+  "runtime_profile": {
+    "batch": 1,
+    "time": 1,
+    "state": "cold per request",
+    "scan": "parallel",
+    "body_dtype": "torch.bfloat16",
+    "head_dtype": "float32",
+    "latent": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+    "python_version": "3.14.4",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "device": "cuda",
+    "device_name": "AMD Radeon 890M Graphics",
+    "cpu_threads": 2,
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms": false,
+    "cuda_matmul_allow_tf32": false,
+    "cross_profile_bitwise_equivalence": false
+  },
+  "required_profile": {
+    "batch": 1,
+    "time": 1,
+    "state": "cold per request",
+    "scan": "parallel",
+    "body_dtype": "torch.bfloat16",
+    "head_dtype": "float32",
+    "latent": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+    "python_version": "3.14.4",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "device": "cuda",
+    "device_name": "AMD Radeon 890M Graphics",
+    "cpu_threads": 2,
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms": false,
+    "cuda_matmul_allow_tf32": false,
+    "cross_profile_bitwise_equivalence": false
+  },
+  "old_worker_test_arrays_or_labels_read": false,
+  "new_weights_fit": false,
+  "normalization_refit": false,
+  "threshold_or_checkpoint_selection": false,
+  "online_prediction": false,
+  "prelaunch_decision": false,
+  "evaluation_kind": "offline prospective observation replay",
+  "calibration_claim": false,
+  "semantic_task_success_or_utility_claim": false,
+  "source_population": "qualified uncensored complete durable process exit; pending and censored outcomes excluded",
+  "predictions_sha256": "79ff928ad01dbbe910bd9cb76196d26d539218ce53582d7986559525c9bf923a",
+  "elapsed_seconds": 5.897736618004274
+}

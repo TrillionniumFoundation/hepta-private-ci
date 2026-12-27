@@ -1,0 +1,361 @@
+{
+  "schema": "hepta.hcsn.stem.worker-cost-role.v1",
+  "sources": {
+    "common.py": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b",
+    "data.py": "6f5c32a76aca28e1986ef79fd9808a7487dd8a4acd5b82acf8dd2331ee2b15d5",
+    "fit.py": "18ea33b015c5155cde0376afa9376d90b867b3db85e152eecddeacc039ab4d67",
+    "phase.py": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4"
+  },
+  "definition": {
+    "schema": "hepta.hcsn.stem.worker-cost-role.v1",
+    "input_fields": [
+      "exe_python",
+      "exe_shell",
+      "exe_build_tool",
+      "exe_repository_tool",
+      "exe_filesystem_inspection",
+      "exe_system_tool",
+      "exe_other_language_runtime",
+      "exe_hepta_binary",
+      "timeout_seconds",
+      "cpu_quota_percent",
+      "memory_max_bytes",
+      "nice",
+      "present_timeout_seconds",
+      "present_cpu_quota_percent",
+      "present_memory_max_bytes",
+      "present_nice"
+    ],
+    "input_width": 16,
+    "duration_target": "log1p(supervisor_elapsed_ms / 1000)",
+    "duration_decoder": "1000 * expm1(max(log_location, 0))",
+    "duration_scope": "back-transformed log location conditional on qualified uncensored completion; not arithmetic expected duration",
+    "failure_classes": [
+      "qualified_zero_exit",
+      "qualified_nonzero_exit"
+    ],
+    "failure_scope": "P(nonzero exit | qualified, noncensored, complete durable terminal receipt, observed features)",
+    "state_policy": "one cold event per physical execution; no historical queue/load/state imputation",
+    "latent_profile": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+    "input_profile": "fixed-unit-transform/train-present-resource-normalization/clamp8/f32/nearest-even-q24/body-dtype",
+    "new_frontend": "new seeded 16-to-D affine projection, fixed during this readout phase",
+    "body_updates": false,
+    "input_projection_updates": false,
+    "head_dtype": "float32",
+    "runtime_validation_tolerances": {
+      "gpu_cpu_log_location_max_abs": 0.0005,
+      "gpu_cpu_probability_max_abs": 5e-05,
+      "log_mse": 0.005,
+      "group_log_mse": 0.005,
+      "brier": 5e-05,
+      "group_brier": 5e-05,
+      "log_loss": 0.0005
+    },
+    "action_proposal": null,
+    "confidence_ppm": null,
+    "calibration_status": "unavailable",
+    "authority": "advisory_only"
+  },
+  "dataset_sha256": "cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+  "dataset_path": "/home/alex/hcsn_stem49878/rsi_worker_cost/hepta_worker_cost_v1.npz",
+  "dataset_manifest_sha256": "b6e811d0eb8ee40c57c8415c4ee649c65207480ae5d9c7d449ccb1382b673004",
+  "worker_test_targets_materialized": false,
+  "global_test_metric_used": false,
+  "train_rows": 39974,
+  "development_rows": 6682,
+  "selection": "prepare whitelist-stages train/development rows; parameter fitting and selection use training-only rolling folds; development metrics evaluated only after selection patch is frozen",
+  "folds": [
+    {
+      "name": "fold1",
+      "normalization": {
+        "schema": "worker-causal-metadata-normalization.v1",
+        "resource_mean": [
+          4.106559243049027,
+          0.9985955056179775,
+          5.813182754192931,
+          0.04988165506133314
+        ],
+        "resource_std": [
+          0.8940640230644314,
+          0.7866857262528111,
+          1.035349401316197,
+          0.1917647092150047
+        ],
+        "resource_present_count": [
+          10652,
+          1068,
+          1117,
+          10718
+        ],
+        "boolean_columns_unchanged": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12,
+          13,
+          14,
+          15
+        ],
+        "input_clip_abs": 8.0
+      },
+      "normalization_digest": "1aa7385a9dc4021bc5a61f0614574cfef25c56dd560aa36d11bf693f0af557b6",
+      "fit": {
+        "rows": 10718,
+        "groups": 10651,
+        "clip": {
+          "components": 5,
+          "rows": 5
+        }
+      },
+      "validation": {
+        "rows": 8277,
+        "groups": 8245,
+        "clip": {
+          "components": 0,
+          "rows": 0
+        }
+      },
+      "fit_end_ms": 1796601600000,
+      "validation_end_ms": 1796860800000,
+      "source": "train only; whole request groups purged at each fixed boundary"
+    },
+    {
+      "name": "fold2",
+      "normalization": {
+        "schema": "worker-causal-metadata-normalization.v1",
+        "resource_mean": [
+          4.08859138316042,
+          0.8956796116504854,
+          5.857628626691151,
+          0.05931785573817714
+        ],
+        "resource_std": [
+          0.8837115757956288,
+          0.6431779972808903,
+          0.932419681518756,
+          0.1999695471868926
+        ],
+        "resource_present_count": [
+          18822,
+          2060,
+          2130,
+          19002
+        ],
+        "boolean_columns_unchanged": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12,
+          13,
+          14,
+          15
+        ],
+        "input_clip_abs": 8.0
+      },
+      "normalization_digest": "a21214a739f54d92b3afa258ca9af42cdf4f4676912b0692776c25fbecb0cf10",
+      "fit": {
+        "rows": 19002,
+        "groups": 18899,
+        "clip": {
+          "components": 6,
+          "rows": 6
+        }
+      },
+      "validation": {
+        "rows": 13945,
+        "groups": 13879,
+        "clip": {
+          "components": 0,
+          "rows": 0
+        }
+      },
+      "fit_end_ms": 1796860800000,
+      "validation_end_ms": 1797120000000,
+      "source": "train only; whole request groups purged at each fixed boundary"
+    },
+    {
+      "name": "fold3",
+      "normalization": {
+        "schema": "worker-causal-metadata-normalization.v1",
+        "resource_mean": [
+          4.140869826101293,
+          0.9242151417714118,
+          6.010530469872899,
+          0.0655230969036395
+        ],
+        "resource_std": [
+          0.93543192141286,
+          0.5783241970001881,
+          1.0461021208723535,
+          0.20327792186212712
+        ],
+        "resource_present_count": [
+          32690,
+          3421,
+          3756,
+          32947
+        ],
+        "boolean_columns_unchanged": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12,
+          13,
+          14,
+          15
+        ],
+        "input_clip_abs": 8.0
+      },
+      "normalization_digest": "c2d8c681c6122479f07ae90ac4846415346ee4ae5f71cff5448f414f895adb2b",
+      "fit": {
+        "rows": 32947,
+        "groups": 32778,
+        "clip": {
+          "components": 10,
+          "rows": 10
+        }
+      },
+      "validation": {
+        "rows": 7023,
+        "groups": 6976,
+        "clip": {
+          "components": 0,
+          "rows": 0
+        }
+      },
+      "fit_end_ms": 1797120000000,
+      "validation_end_ms": 1797379200000,
+      "source": "train only; whole request groups purged at each fixed boundary"
+    }
+  ],
+  "final": {
+    "name": "final",
+    "normalization": {
+      "schema": "worker-causal-metadata-normalization.v1",
+      "resource_mean": [
+        4.2328601833032655,
+        0.9270323696565357,
+        5.989227881162973,
+        0.06619565875713952
+      ],
+      "resource_std": [
+        0.9734769588136261,
+        0.5611153377236328,
+        1.024133239509181,
+        0.20083958002135852
+      ],
+      "resource_present_count": [
+        39664,
+        4047,
+        4368,
+        39974
+      ],
+      "boolean_columns_unchanged": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15
+      ],
+      "input_clip_abs": 8.0
+    },
+    "normalization_digest": "9cfd4168778d0baef087f5c2853d0fc71dd140c163351d6da92bd6138d3ee5d5",
+    "fit": {
+      "rows": 39974,
+      "groups": 39755,
+      "clip": {
+        "components": 10,
+        "rows": 10
+      }
+    },
+    "validation": {
+      "rows": 6682,
+      "groups": 6650,
+      "clip": {
+        "components": 6,
+        "rows": 6
+      }
+    }
+  },
+  "views": {
+    "fold1": {
+      "fit": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/fold1_fit.npz",
+        "sha256": "b19d92862f21421b1e17b20ee7a849a9049b6aee054120c05e8e5bc80c8ff597",
+        "rows": 10718
+      },
+      "validation": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/fold1_validation.npz",
+        "sha256": "0c5f144d0efbfa75451ffea26c6da2d9e593f62d10ade14796e4683aa3aef80f",
+        "rows": 8277
+      }
+    },
+    "fold2": {
+      "fit": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/fold2_fit.npz",
+        "sha256": "c0f3ad94c7e19fc7a7822bec5d23271cc4b6e4f08400b746b9f8db0a3c4b61a6",
+        "rows": 19002
+      },
+      "validation": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/fold2_validation.npz",
+        "sha256": "8957ece5cae41c690576205fcddf2ea3b9b0ba8d57d368e6fbf03bdbd7349daa",
+        "rows": 13945
+      }
+    },
+    "fold3": {
+      "fit": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/fold3_fit.npz",
+        "sha256": "f79fe78c618ca6a62455517fa1a8109fbcd323154e189b56961ff608b9c13131",
+        "rows": 32947
+      },
+      "validation": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/fold3_validation.npz",
+        "sha256": "e891510999b006d0e184e4e41707964383f574bc669261d6946df95fa780269a",
+        "rows": 7023
+      }
+    },
+    "final": {
+      "fit": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/final_fit.npz",
+        "sha256": "56d04847d55d89a602a847f90eba30ed457294863585d69267831814eb0d4c83",
+        "rows": 39974
+      },
+      "validation": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/views/final_validation.npz",
+        "sha256": "24a1ae8efb4192b36ea59e8c374dfea707d68000b68ef7d9cce3869d54bb9bf8",
+        "rows": 6682
+      }
+    }
+  },
+  "unique_encoder_inputs": {
+    "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/unique_encoder_inputs.npz",
+    "sha256": "f1c8c48715eddbe47e062c8ab3a91ef0c26fbeeb7f0bd7cb411e4cc2b1c5a624",
+    "rows": 6612
+  },
+  "original_labeled_presentations_across_views": 138568,
+  "duplicate_feature_evaluations_removed": 131956,
+  "sample_weights": "one per physical execution; duplicate input compression uses exact multiplicities, not dropped labels",
+  "temporal_scope": "retrospective conditional task; archived binary/label publication times not fully established; not prospective deployment validation"
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.hcsn.continuous-time-credit.source-review.v1",
+  "written_utc": "2026-12-27T14:37:26.501894+00:00",
+  "retrieval_date_America_New_York": "2026-12-27",
+  "title": "Prospective Coding Improves Learning in Deep Continuous-Time Recurrent Networks",
+  "authors": [
+    "Shivang Rawat",
+    "Mirko Morello",
+    "Flaviano Morone",
+    "David J. Heeger"
+  ],
+  "formal_status": {
+    "conference_year": 2026,
+    "official_program_status": "Listed in the official NeurIPS 2026 Sydney Spotlights programme and individual poster record 153925.",
+    "poster_session_display_America_New_York": "2026-12-09 18:00–21:00 EST",
+    "arxiv_v1_submitted_utc": "2026-09-03T17:30:11Z",
+    "arxiv_v1_submitted_America_New_York": "2026-09-03T13:30:11-04:00",
+    "arxiv_v2_revised_utc": "2026-11-07T04:03:35Z",
+    "arxiv_v2_revised_America_New_York": "2026-11-06T23:03:35-05:00",
+    "reviewed_fulltext_version": "arXiv:2609.04134v2",
+    "publisher_proceedings_release_date_independently_verified": false,
+    "conference_event_date_is_not_publication_date": true,
+    "not_merely_an_older_paper_relabelled_by_annual_index": true
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://neurips.cc/Downloads/2026",
+      "authority": "Official NeurIPS conference website",
+      "evidence_scope": "Annual programme index; exact title links to /virtual/2026/poster/153925.",
+      "retrieval": "Direct HTTPS 200 plus search-service page",
+      "bytes": 1387561,
+      "sha256": "3576d576327198a84340e82d5e5f6e9b5c387604b2fe707d7617a0152a935ba0",
+      "web_reference": "turn606822847view0"
+    },
+    {
+      "id": "S2",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/153925",
+      "requested_url": "https://neurips.cc/virtual/2026/poster/153925",
+      "authority": "Official NeurIPS conference website",
+      "evidence_scope": "Individual conference poster, title/authors/session and abstract.",
+      "retrieval": "Direct HTTPS 200 with canonical redirect; search-service open failed.",
+      "bytes": 91060,
+      "sha256": "df6447d75a099bc9da05c9f9c1adc5e3ca7ac72b903127c920fe5b32c79d15d9"
+    },
+    {
+      "id": "S3",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/events/spotlights-2026",
+      "authority": "Official NeurIPS conference website",
+      "evidence_scope": "Sydney Spotlights programme contains this exact title and poster link.",
+      "retrieval": "Direct HTTPS 200; search-service open failed.",
+      "bytes": 1476199,
+      "sha256": "94c85a0111f4ed315589a5f2b64bdb89348976ec930335bc8225cfb22c4590f5"
+    },
+    {
+      "id": "S4",
+      "url": "https://arxiv.org/abs/2609.04134",
+      "authority": "Official arXiv author-submission record",
+      "evidence_scope": "Bibliography, versioned submission/revision timestamps and v2 abstract.",
+      "retrieval": "Search-service author-link click",
+      "web_reference": "turn566182999view1",
+      "exact_http_bytes_not_captured": true
+    },
+    {
+      "id": "S5",
+      "url": "https://arxiv.org/pdf/2609.04134v2",
+      "authority": "Author full paper hosted by arXiv",
+      "evidence_scope": "Version-pinned full text, not abstract-only. PDF title/version/conference footer verified. Technical review concentrates on sections 2–4 and Appendices B.2/B.3, C, E and F.",
+      "retrieval": "Direct HTTPS 200 twice with matching hash; pypdf extraction in memory; search-service PDF and HTML also read.",
+      "bytes": 751246,
+      "sha256": "3f41cdd1304475f5336a2358b340492f94c0d341383411e9a061455c018c8eb6",
+      "pdf_pages": 26,
+      "extracted_characters": 92931,
+      "pdf_stored_in_git": false,
+      "full_paper_reproduced_in_delivery": false,
+      "web_reference": "turn566182999view2",
+      "physical_page_locators": {
+        "conference_and_arxiv_version": 1,
+        "prospective_ZOH_update": 7,
+        "appendix_B_discretization_start": 16,
+        "appendix_C_spatial_gradient_proof_start": 18,
+        "appendix_E_architecture_and_training_start": 21,
+        "appendix_F_selective_models_start": 25
+      }
+    },
+    {
+      "id": "S6",
+      "url": "https://arxiv.org/html/2609.04134v2",
+      "authority": "Official arXiv full-text HTML for the same author paper",
+      "evidence_scope": "Same v2 paper; accessible equations, tables and appendices. This is not an independent paper or independent replication.",
+      "retrieval": "Search-service link click from official arXiv record",
+      "web_reference": "turn509708092view1",
+      "exact_http_bytes_not_captured": true
+    }
+  ],
+  "claim_locators": {
+    "causal_input_correction": "v2 Eq. (16), Eq. (17), Appendix B.2 and B.3 Eq. (B.6)/(B.7)",
+    "gradient_and_weight_transport": "v2 section 3, Appendix C.1/C.2, section 6 scope, Appendix E.4",
+    "stability_and_small_step_scope": "v2 sections 2/3, Appendix B.1 and C, Appendix E.1 parameter constraints",
+    "actual_task_and_scale": "v2 Tables 1–5 and Appendix E.1/E.4/F.1",
+    "selective_model_proof_exclusion": "v2 Appendix F immediately before F.1; all selective runs use full BPTT and are outside Appendix C analysis",
+    "S5_control_confound": "v2 Appendix E.3: input-map scaling and pole clipping differ in addition to the second tap"
+  },
+  "reviewed_local_sources": [
+    {
+      "path": "tools/hcsn/rsi_stem_20261227/model.py",
+      "sha256": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+      "bytes": 12688,
+      "relevant_symbols": [
+        "affine_coefficients",
+        "renewal_scan",
+        "HCSNBlock.one_step_from_preact"
+      ]
+    },
+    {
+      "path": "tools/hcsn/rsi_stem_20261227/weight_edit_train.py",
+      "sha256": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+      "bytes": 38273,
+      "relevant_symbols": [
+        "WeightSpaceTrainer._body_proposals",
+        "EditConfig.finite_difference"
+      ],
+      "scope": "Conditional one-step preactivation sensitivity with previous_b/previous_ready fixed; no cross-block BP/BPTT."
+    }
+  ],
+  "boundaries": {
+    "only_primary_sources_used_for_conclusions": true,
+    "third_party_search_summaries_used_for_claims": false,
+    "old_version_abstract_metrics_mixed_into_v2": false,
+    "new_training_or_qualification_experiment": false,
+    "future_scores_read_or_used": false,
+    "frozen_model_or_runner_modified": false,
+    "published_main_report_modified": false,
+    "git_add_or_commit": false,
+    "forward_eligibility_formula_status": "Our conditional chain-rule comparison, not a theorem attributed to this paper and not implemented in this campaign."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model_parameters": 100780041,
+  "training_steps": 64,
+  "dtype": "float32 shadow",
+  "source_dtypes": [
+    "torch.bfloat16"
+  ],
+  "batches": 4,
+  "layers": [
+    0,
+    12,
+    23
+  ],
+  "proposals": 12,
+  "descent_proposals": 12,
+  "any_tested_alpha_improves": 12,
+  "alpha1_improves": 12,
+  "cosine_min_median_max": [
+    0.006769360105850954,
+    0.04264129965691034,
+    0.07362697436673703
+  ],
+  "per_head": {
+    "drive": {
+      "descent": 11,
+      "non_descent": 1,
+      "directional_derivative_min": -5.142120779413442e-05,
+      "max": 1.8878353063665795e-05
+    },
+    "prediction": {
+      "descent": 12,
+      "non_descent": 0,
+      "directional_derivative_min": -0.001321334484442273,
+      "max": -5.686156705301817e-05
+    },
+    "value": {
+      "descent": 11,
+      "non_descent": 1,
+      "directional_derivative_min": -0.34397490016753884,
+      "max": 4.4701215659257824e-05
+    }
+  },
+  "max_production_objective_abs_difference": 0.0,
+  "all_shadow_restored": true,
+  "finite_difference_FP64_max_abs_error": 4.960201086673388e-13,
+  "qualification_passed": true,
+  "qualification_parameters": 949,
+  "global_gradient_is_diagnostic_only": true,
+  "worker_test_read": false
+}

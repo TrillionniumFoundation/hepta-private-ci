@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.worker.prospective.source-and-aggregate-audit.v1",
+  "source_chain_independently_verified": true,
+  "prefix_before_freeze_unchanged": true,
+  "final_duration_complete": true,
+  "source_total_records": 1277,
+  "source_bytes": 1137359,
+  "source_event_counts": {
+    "coverage_start": 1,
+    "new_directory_observed": 309,
+    "start_observed": 272,
+    "terminal_file_first_seen": 269,
+    "terminal_observed": 269,
+    "heartbeat": 119,
+    "job_quarantined": 37,
+    "coverage_end": 1
+  },
+  "whole_capture_terminal_dispositions_including_excluded_prefix": {
+    "normal_zero_exit": 251,
+    "normal_nonzero_exit": 18
+  },
+  "capture_start_New_York": "2026-12-27T07:02:56.095554-05:00",
+  "capture_end_New_York": "2026-12-27T08:02:56.096580-05:00",
+  "frozen_replay_cutoff_New_York": "2026-12-27T07:17:56.400883-05:00",
+  "freeze_monotonic_ns": 36733712809418,
+  "exclusive_start_sequence_cutoff": 260,
+  "post_cutoff_start_rows": 214,
+  "physically_measured_normal_rows": 211,
+  "unknown_or_censored_rows": 3,
+  "primary": {
+    "rows": 207,
+    "unique_input_vectors": 72,
+    "input_repeated_presentations_above_one": 135,
+    "maximum_presentations_per_identical_input": 18,
+    "unique_request_groups": 207,
+    "maximum_presentations_per_request_group": 1,
+    "executable_class_counts": {
+      "python": 171,
+      "shell": 35,
+      "build_tool": 0,
+      "repository_tool": 0,
+      "filesystem_inspection": 1,
+      "system_tool": 0,
+      "other_language_runtime": 0,
+      "hepta_binary": 0
+    },
+    "duration_ms": {
+      "count": 207,
+      "quantiles": {
+        "minimum": 54.0,
+        "p25": 206.5,
+        "median": 1057.0,
+        "p75": 8986.5,
+        "p95": 140535.5,
+        "maximum": 491175.0
+      }
+    },
+    "nonzero_exits": 14,
+    "start_first_seen_after_producer_start_ms": {
+      "count": 207,
+      "quantiles": {
+        "minimum": 1.009521484375,
+        "p25": 1.5660400390625,
+        "median": 1.947998046875,
+        "p75": 2.39794921875,
+        "p95": 69.91977539062454,
+        "maximum": 2839.41064453125
+      }
+    },
+    "confirmed_label_after_producer_terminal_ms": {
+      "count": 207,
+      "quantiles": {
+        "minimum": 1.931396484375,
+        "p25": 2.4537353515625,
+        "median": 2.814208984375,
+        "p75": 3.4324951171875,
+        "p95": 12.382763671874997,
+        "maximum": 507.64697265625
+      }
+    }
+  },
+  "secondary_new_request_group": {
+    "rows": 206,
+    "unique_input_vectors": 72,
+    "input_repeated_presentations_above_one": 134,
+    "maximum_presentations_per_identical_input": 18,
+    "unique_request_groups": 206,
+    "maximum_presentations_per_request_group": 1,
+    "executable_class_counts": {
+      "python": 170,
+      "shell": 35,
+      "build_tool": 0,
+      "repository_tool": 0,
+      "filesystem_inspection": 1,
+      "system_tool": 0,
+      "other_language_runtime": 0,
+      "hepta_binary": 0
+    },
+    "duration_ms": {
+      "count": 206,
+      "quantiles": {
+        "minimum": 54.0,
+        "p25": 206.25,
+        "median": 1032.0,
+        "p75": 8905.75,
+        "p95": 139774.0,
+        "maximum": 491175.0
+      }
+    },
+    "nonzero_exits": 14,
+    "start_first_seen_after_producer_start_ms": {
+      "count": 206,
+      "quantiles": {
+        "minimum": 1.009521484375,
+        "p25": 1.56597900390625,
+        "median": 1.95068359375,
+        "p75": 2.3994140625,
+        "p95": 71.9366455078125,
+        "maximum": 2839.41064453125
+      }
+    },
+    "confirmed_label_after_producer_terminal_ms": {
+      "count": 206,
+      "quantiles": {
+        "minimum": 1.931396484375,
+        "p25": 2.45074462890625,
+        "median": 2.8057861328125,
+        "p75": 3.40350341796875,
+        "p95": 12.31756591796875,
+        "maximum": 507.64697265625
+      }
+    }
+  },
+  "outcome_dispositions_after_cutoff": {
+    "normal_zero_exit": 197,
+    "normal_nonzero_exit": 14,
+    "label_not_observed_by_horizon": 3
+  },
+  "post_cutoff_START_ineligibility_reason_counts_not_mutually_exclusive": {
+    "unsupported_executable_class": 4
+  },
+  "all_row_exclusion_flags_not_mutually_exclusive": {
+    "not_observer_candidate": 4,
+    "invalid_input": 4,
+    "historical_physical_execution_overlap": 0,
+    "unknown_or_censored_label": 3,
+    "measured_but_not_primary": 4
+  },
+  "old_worker_test_overlap": "unknown_not_inspected",
+  "all_old_worker_test_arrays_or_labels_read": false,
+  "models_run_by_this_audit": 0,
+  "cohort_changed": false,
+  "new_weights_fit": false,
+  "population": "Newly observed Pocket4 worker executions during this research window; may include research and coordinator operations. Command/task contents were not used to select or classify cases.",
+  "interpretation": "Conditional supervisor wall elapsed and qualified nonzero process exit only. Independent future physical executions do not imply independent requests, task families, or feature vectors. Offline first-seen observation replay, not online or prelaunch model prediction.",
+  "sources": {
+    "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/post_capture_audit_v1/aggregate_worker_prospective_replay_v1.py": {
+      "bytes": 7856,
+      "sha256": "c87b9e6b2a4cd3d7e00be6e06e7e48cac0acc314539c5894e64f1bee579e412f"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/protocol.json": {
+      "bytes": 6361,
+      "sha256": "d644659cbff07546a43ee21eeebee605734f0810d0b58de89894be1551d1727f"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/freeze_receipt.json": {
+      "bytes": 1262,
+      "sha256": "4716e7381e9f044a3e04716581b189ee2ca3c2e06618c7db71341927621c27c5"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/capture_20261227_60m/summary.json": {
+      "bytes": 1302,
+      "sha256": "d1b499dbf6e231dcf3f7c13d6ddaa1180230cb2feb2a8a5ce045c572f177850b"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/capture_20261227_60m/events.jsonl": {
+      "bytes": 1137359,
+      "sha256": "c4846f2fef39016203e59806ec5a34ae6ed9aae5cbf69ff4d1398dfe80f27390"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/worker_prospective_replay_v1.npz": {
+      "bytes": 62945,
+      "sha256": "224a1edf83d5783e8c57f1b0dd0d9f8d36cd926cc41a0c494e703e53c502c79e"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/worker_prospective_replay_v1.manifest.json": {
+      "bytes": 4761,
+      "sha256": "ad4b60af5d04119f86ec5e21e1b4017ef4eb22c26934b68804aaf5816617d08c"
+    },
+    "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/worker_prospective_replay_v1.verification.json": {
+      "bytes": 1345,
+      "sha256": "a74bdc97a16c89a897d93d6e151e8d870bd2d3be5173719c2063a3e595d8373a"
+    }
+  }
+}

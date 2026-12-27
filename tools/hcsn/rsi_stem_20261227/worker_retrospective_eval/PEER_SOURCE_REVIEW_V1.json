@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.worker.retrospective-evaluation.independent-source-review.v1",
+  "reviewer": "/root/stem_abi",
+  "created_utc": "2026-12-27T14:17:34.975092+00:00",
+  "review_scope": "Read-only evaluator/protocol/binding/baseline source review and independent rerun of existing synthetic qualification; no actual model, dataset, development, prospective or TEST result read",
+  "source_hashes": {
+    "evaluate.py": "8ec75d5c6244566b15980419b7fe82859ca1ea0d211be8c2e8befc60ade85342",
+    "retrospective_core.py": "5a8e307f6cd20114a39351feca4dc0473d42cf4d860cb09e8e1eb31be936ab76",
+    "make_bindings.py": "73102444a79c1df98f2e94c8a429a6a2e816bc8362819749efd39136ada2c9e4",
+    "materialize_predefined_baselines.py": "1fccc2fa7856bfd98f7f26ecdb984eb5a01522ab8a87cc0925e91070bb3a0e07",
+    "qualify.py": "5efc966cb5cac72d13f1c4522e848fd15a1779bce2a673fe8984221bcaf69e88",
+    "PROTOCOL_V1.json": "9c433a810e82eed253084c7a379d6e68a7b4cfeba5442bcbac9a1c5c890d7e0d"
+  },
+  "qualification": {
+    "path": "PEER_QUALIFICATION_CPU_V1.json",
+    "sha256": "b0abf846a8b7e3a74c4d9ba5de26b4633a5e890987832baf2c0f8081a03c6618",
+    "passed": true,
+    "existing_synthetic_checks_reexecuted": 56,
+    "new_tests_claimed": 0,
+    "runtime_python": "3.12.16",
+    "runtime_torch": "2.10.0+cpu",
+    "runtime_numpy": "2.3.5",
+    "GPU_used": false
+  },
+  "findings": {
+    "six_qualified_arms_required_before_freeze": "freeze checks all six artifact/selection/patch/materialization/feature/source identities and exact head tensors using CPU mmap",
+    "frozen_training_only_normalization": "PLAN_SHA and final norm/digest verified; evaluator never fits statistics",
+    "actual_extra_fitting_sources_bound": "Explicit helper source hashes in selection/lineage must resolve to checked source files; this includes worker solver and decoder extensions when referenced",
+    "baseline_parameters_have_independent_identity": "constant/exe require baseline_kind, selected TRAIN provenance and fresh parameter materialization binding; full original TRAIN metric dictionary validation is required",
+    "complete_original_cohort": "test indices must exactly equal original active split masks and fixed count; no outcome-dependent row deletion",
+    "labels_retained_in_original_units": "Only qualified normal terminal outcomes; duration checked against archived end-start and fixed UTC interval",
+    "cold_shared_input_cache": "Q24 cache for HCSN and unclipped normalized cache for metadata preserve physical inverse multiplicities; request IDs and outcomes never enter frontend",
+    "whole_arm_output_failure": "Named original decoder/range/nonfinite failures create unevaluable entire-arm status with zero scored physical rows; no partial metric or rescued-row score",
+    "runtime_profile_locked": "Original runtime and Python/Torch/profile required; artifact hashes rechecked before and after forwarding",
+    "comparison_scope": "All declared cohorts including empty ones and all preregistered model comparisons reported; no best subgroup selection"
+  },
+  "blocking_correctness_findings": [],
+  "limits": [
+    "This is synthetic/code qualification, not a claim that final six-arm artifact freeze or retrospective TEST scoring has completed.",
+    "Only three worker arms are currently qualified; remaining arms and actual predefined-baseline parameter receipts are still required.",
+    "Scientific interpretation remains conditional process exit/duration on one historical host; no task utility, calibration or causal routing claim.",
+    "Cache and result files remain local experiment artifacts with SHA consistency checks, not a signature or malicious-storage security guarantee."
+  ],
+  "actual_TEST_or_future_arrays_loaded": false,
+  "real_models_loaded": false,
+  "GPU_used": false,
+  "frozen_sources_modified": false
+}

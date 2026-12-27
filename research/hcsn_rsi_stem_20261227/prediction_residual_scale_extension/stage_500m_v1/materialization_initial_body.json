@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "artifact": {
+    "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/fit/initial_body/residual_model.pt",
+    "sha256": "7ba6ae872bcbf3bb69bf9b4481d6818aa8fb304cb8481dcdf19c9425bfa4f84a",
+    "bytes": 1007293199
+  },
+  "arm": "initial_body",
+  "selected": "ridge:1",
+  "changes": {
+    "heads.prediction.weight": {
+      "elements": 8192,
+      "changed_numeric_elements": 8192,
+      "before_dtype": "torch.bfloat16",
+      "after_dtype": "torch.float32",
+      "before_sha256": "a92ac38a88b49a20c124adeb19f71996ce373386ba196bfecddc0c8fb3077c00",
+      "after_sha256": "29d9481a54149666e3f4a95dfa158109241039e9790f25c2174aae555ec03255"
+    },
+    "heads.prediction.bias": {
+      "elements": 4,
+      "changed_numeric_elements": 4,
+      "before_dtype": "torch.bfloat16",
+      "after_dtype": "torch.float32",
+      "before_sha256": "ebd2d2e31b6860faacccea062e7b550438cb14392a3668e9d01807f1f9597683",
+      "after_sha256": "a07294435418669b695ef6aa527f59b74a8e7da036e1f6b406aeccd3d6a36207"
+    }
+  },
+  "non_prediction_tensors_bitwise_unchanged": 246,
+  "decoder": {
+    "mode": "known_current_plus_normalized_increment",
+    "current_fields": [
+      "relative_bid_bps",
+      "relative_ask_bps",
+      "relative_mid_bps",
+      "spread_bps"
+    ],
+    "current_source": "unclipped raw observed event, same window anchor as targets",
+    "increment_units": "parent training feature standard deviations",
+    "raw_units": "basis_points",
+    "raw_rule": "current_raw + feature_std[:4] * increment_normalized",
+    "normalized_rule": "(current_raw-feature_mean[:4])/feature_std[:4] + increment_normalized",
+    "zero_increment_is_exact_raw_persistence": true,
+    "level_head_compatible": false
+  },
+  "reloaded_runtime_hidden_max_abs_difference": 0.0,
+  "zero_decoder_exact_raw_persistence": true,
+  "verification_windows": 8,
+  "verify_device": "cuda",
+  "external_test_used": false,
+  "old_campaign_resume_rejected_by_schema": true
+}

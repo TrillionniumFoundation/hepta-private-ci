@@ -1,0 +1,1488 @@
+{
+  "schema": "hepta.hcsn.stem.worker-cost-role.v1",
+  "arm": "0p5b_transfer",
+  "selected": {
+    "cost": "ridge:0.01",
+    "failure": "ridge:100"
+  },
+  "selection_sha256": "a7608386e1ee41c727ab009bf4029b99f8605afb9bb98df33db4805069dae98e",
+  "patch_sha256": "20e498467c1fde6367728bd0bac4e4ed027711bff5f9b20c89f5ee60641efe89",
+  "metrics": {
+    "train": {
+      "rows": 39974,
+      "request_groups": 39755,
+      "nonzero_exits": 2301,
+      "log_mse": 1.107684346210897,
+      "log_mae": 0.8097535456625666,
+      "group_log_mse": 1.1049931990182047,
+      "raw_location_mae_ms": 15725.256918539553,
+      "raw_location_rmse_ms": 116624.43390262019,
+      "brier": 0.05359733805356028,
+      "group_brier": 0.05293060329997416,
+      "log_loss": 0.21485642490269458,
+      "group_log_loss": 0.2127506858247873,
+      "auc": 0.6614311472567644,
+      "average_precision": 0.1227114310118651,
+      "probability_calibration_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 39771,
+          "predicted": 0.057305180036291245,
+          "observed": 0.056121294410500115
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 203,
+          "predicted": 0.10795996625213236,
+          "observed": 0.3399014778325123
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "calibration_claim": false,
+      "negative_log_predictions_projected": 208,
+      "subgroups": {
+        "0": {
+          "rows": 28542,
+          "request_groups": 28390,
+          "nonzero_exits": 1554,
+          "log_mse": 1.1175958640086527,
+          "log_mae": 0.8133606325686071,
+          "group_log_mse": 1.1163276561317592,
+          "raw_location_mae_ms": 16909.2944559708,
+          "raw_location_rmse_ms": 116236.21510488277,
+          "brier": 0.050735879200488665,
+          "group_brier": 0.05011999033157876,
+          "log_loss": 0.20528028882680774,
+          "group_log_loss": 0.203318215184552,
+          "auc": 0.6838342304382767,
+          "average_precision": 0.13183300158153907,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 28369,
+              "predicted": 0.05739012845603004,
+              "observed": 0.052804117170150516
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 173,
+              "predicted": 0.10823077760037514,
+              "observed": 0.3236994219653179
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 192
+        },
+        "1": {
+          "rows": 11186,
+          "request_groups": 11121,
+          "nonzero_exits": 709,
+          "log_mse": 1.0997633630386048,
+          "log_mae": 0.8109562255265277,
+          "group_log_mse": 1.0932995396801684,
+          "raw_location_mae_ms": 13012.616632859987,
+          "raw_location_rmse_ms": 118869.89350398573,
+          "brier": 0.058975145104564926,
+          "group_brier": 0.05819985338142489,
+          "log_loss": 0.23297805281169015,
+          "group_log_loss": 0.2305699811247824,
+          "auc": 0.6252907672161991,
+          "average_precision": 0.1077068958888931,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 11156,
+              "predicted": 0.05720382838171115,
+              "observed": 0.06238795267120832
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 30,
+              "predicted": 0.10639828747726564,
+              "observed": 0.43333333333333335
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "2": {
+          "rows": 7,
+          "request_groups": 7,
+          "nonzero_exits": 0,
+          "log_mse": 0.4331102140853429,
+          "log_mae": 0.4590504697076919,
+          "group_log_mse": 0.4331102140853429,
+          "raw_location_mae_ms": 11742.081977948148,
+          "raw_location_rmse_ms": 29789.362900142616,
+          "brier": 0.004303570112629802,
+          "group_brier": 0.004303570112629802,
+          "log_loss": 0.06645109771428459,
+          "group_log_loss": 0.06645109771428459,
+          "auc": null,
+          "average_precision": null,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 7,
+              "predicted": 0.06419232753795331,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "3": {
+          "rows": 45,
+          "request_groups": 43,
+          "nonzero_exits": 3,
+          "log_mse": 0.5304161433495492,
+          "log_mae": 0.5462870901864909,
+          "group_log_mse": 0.5476067233967509,
+          "raw_location_mae_ms": 3458.4438570912034,
+          "raw_location_rmse_ms": 8735.426457744727,
+          "brier": 0.06263932950010452,
+          "group_brier": 0.05179662736332075,
+          "log_loss": 0.24859006691218827,
+          "group_log_loss": 0.21509191124025143,
+          "auc": 0.4087301587301587,
+          "average_precision": 0.06481857110660356,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 45,
+              "predicted": 0.058884822904345095,
+              "observed": 0.06666666666666667
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "4": {
+          "rows": 118,
+          "request_groups": 118,
+          "nonzero_exits": 30,
+          "log_mse": 0.16469303079141606,
+          "log_mae": 0.18429495923417474,
+          "group_log_mse": 0.16469303079141603,
+          "raw_location_mae_ms": 423.65414909525725,
+          "raw_location_rmse_ms": 1564.7259784425848,
+          "brier": 0.230661761490228,
+          "group_brier": 0.230661761490228,
+          "log_loss": 0.7939596669773945,
+          "group_log_loss": 0.7939596669773943,
+          "auc": 0.6723484848484849,
+          "average_precision": 0.3777242561011969,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 118,
+              "predicted": 0.049467390500186684,
+              "observed": 0.2542372881355932
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 1
+        },
+        "5": {
+          "rows": 31,
+          "request_groups": 31,
+          "nonzero_exits": 1,
+          "log_mse": 0.029875222458305466,
+          "log_mae": 0.09763012506663808,
+          "group_log_mse": 0.02987522245830547,
+          "raw_location_mae_ms": 119.80527702764088,
+          "raw_location_rmse_ms": 229.92510799608408,
+          "brier": 0.03152162769312143,
+          "group_brier": 0.031521627693121425,
+          "log_loss": 0.1459988175292837,
+          "group_log_loss": 0.14599881752928368,
+          "auc": 0.6333333333333333,
+          "average_precision": 0.0625,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 31,
+              "predicted": 0.049466943606802406,
+              "observed": 0.03225806451612903
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 15
+        },
+        "6": {
+          "rows": 44,
+          "request_groups": 44,
+          "nonzero_exits": 3,
+          "log_mse": 0.6791676455676787,
+          "log_mae": 0.6635323104943163,
+          "group_log_mse": 0.6791676455676787,
+          "raw_location_mae_ms": 2813.296461742474,
+          "raw_location_rmse_ms": 5030.050044372054,
+          "brier": 0.06379484230936845,
+          "group_brier": 0.06379484230936844,
+          "log_loss": 0.2512913100639816,
+          "group_log_loss": 0.2512913100639816,
+          "auc": 0.5650406504065041,
+          "average_precision": 0.08795986622073579,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 44,
+              "predicted": 0.05158420660815489,
+              "observed": 0.06818181818181818
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "7": {
+          "rows": 1,
+          "request_groups": 1,
+          "nonzero_exits": 1,
+          "log_mse": 1.0561420656983531,
+          "log_mae": 1.0276877277161351,
+          "group_log_mse": 1.0561420656983531,
+          "raw_location_mae_ms": 1893.2992970868472,
+          "raw_location_rmse_ms": 1893.2992970868472,
+          "brier": 0.8494278787689798,
+          "group_brier": 0.8494278787689798,
+          "log_loss": 2.546494229396822,
+          "group_log_loss": 2.546494229396822,
+          "auc": null,
+          "average_precision": 1.0,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 1,
+              "predicted": 0.07835588280021026,
+              "observed": 1.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        }
+      }
+    },
+    "development": {
+      "rows": 6682,
+      "request_groups": 6650,
+      "nonzero_exits": 512,
+      "log_mse": 1.4747935832096242,
+      "log_mae": 0.9315640425014834,
+      "group_log_mse": 1.4726754722318172,
+      "raw_location_mae_ms": 63359.418321972014,
+      "raw_location_rmse_ms": 1058871.7481808031,
+      "brier": 0.068300840416413,
+      "group_brier": 0.06778401505753875,
+      "log_loss": 0.2539349607951689,
+      "group_log_loss": 0.2523770605319502,
+      "auc": 0.7492003899918963,
+      "average_precision": 0.2928569968976267,
+      "probability_calibration_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 6381,
+          "predicted": 0.06026575448485907,
+          "observed": 0.06002194013477511
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 301,
+          "predicted": 0.11475108681520467,
+          "observed": 0.42857142857142855
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "calibration_claim": false,
+      "negative_log_predictions_projected": 50,
+      "subgroups": {
+        "0": {
+          "rows": 5462,
+          "request_groups": 5439,
+          "nonzero_exits": 450,
+          "log_mse": 1.5263636658354496,
+          "log_mae": 0.9431972974120311,
+          "group_log_mse": 1.522392196613045,
+          "raw_location_mae_ms": 74476.54948034357,
+          "raw_location_rmse_ms": 1170860.1163059326,
+          "brier": 0.07289327957047324,
+          "group_brier": 0.07233271031225177,
+          "log_loss": 0.26661505866196095,
+          "group_log_loss": 0.264927832592016,
+          "auc": 0.7632559634654607,
+          "average_precision": 0.312606238500536,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 5166,
+              "predicted": 0.06052477109337702,
+              "observed": 0.0627177700348432
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 296,
+              "predicted": 0.11495974772980026,
+              "observed": 0.42567567567567566
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 48
+        },
+        "1": {
+          "rows": 1164,
+          "request_groups": 1159,
+          "nonzero_exits": 57,
+          "log_mse": 1.2160109008404731,
+          "log_mae": 0.8727934833062342,
+          "group_log_mse": 1.2198346084695164,
+          "raw_location_mae_ms": 13494.734218050313,
+          "raw_location_rmse_ms": 57225.98754035149,
+          "brier": 0.04610921066816848,
+          "group_brier": 0.045913752499646396,
+          "log_loss": 0.19208582264315888,
+          "group_log_loss": 0.19146930326312728,
+          "auc": 0.6333935561577838,
+          "average_precision": 0.1486253004885406,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 1159,
+              "predicted": 0.05906722862085951,
+              "observed": 0.04659188955996549
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 5,
+              "predicted": 0.10239836067114476,
+              "observed": 0.6
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "2": {
+          "rows": 1,
+          "request_groups": 1,
+          "nonzero_exits": 0,
+          "log_mse": 4.930502155022061,
+          "log_mae": 2.2204734078619497,
+          "group_log_mse": 4.930502155022061,
+          "raw_location_mae_ms": 402257.98715111543,
+          "raw_location_rmse_ms": 402257.98715111543,
+          "brier": 0.008327155999212642,
+          "group_brier": 0.008327155999212642,
+          "log_loss": 0.09568882867454684,
+          "group_log_loss": 0.09568882867454684,
+          "auc": null,
+          "average_precision": null,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 1,
+              "predicted": 0.09125325199253254,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "3": {
+          "rows": 40,
+          "request_groups": 37,
+          "nonzero_exits": 2,
+          "log_mse": 2.2178159603786924,
+          "log_mae": 1.2334963813277287,
+          "group_log_mse": 2.318646177620792,
+          "raw_location_mae_ms": 9248.089364961857,
+          "raw_location_rmse_ms": 16322.519446863625,
+          "brier": 0.047320436892918,
+          "group_brier": 0.03932140270143069,
+          "log_loss": 0.19673570799481807,
+          "group_log_loss": 0.17333717332547827,
+          "auc": 0.6381578947368421,
+          "average_precision": 0.09903381642512077,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 40,
+              "predicted": 0.06483487015598347,
+              "observed": 0.05
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 0
+        },
+        "4": {
+          "rows": 12,
+          "request_groups": 11,
+          "nonzero_exits": 3,
+          "log_mse": 0.7071428779639249,
+          "log_mae": 0.44439198352693227,
+          "group_log_mse": 0.7713794991486768,
+          "raw_location_mae_ms": 8043.395324785083,
+          "raw_location_rmse_ms": 25270.93666813188,
+          "brier": 0.22210486602392285,
+          "group_brier": 0.24211201222339823,
+          "log_loss": 0.7380423761585221,
+          "group_log_loss": 0.8009499948300526,
+          "auc": 0.9074074074074074,
+          "average_precision": 0.8333333333333333,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 12,
+              "predicted": 0.050974506891348796,
+              "observed": 0.25
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 1
+        },
+        "5": {
+          "rows": 3,
+          "request_groups": 3,
+          "nonzero_exits": 0,
+          "log_mse": 0.002278843145330056,
+          "log_mae": 0.0475488328829394,
+          "group_log_mse": 0.002278843145330056,
+          "raw_location_mae_ms": 49.010107619993214,
+          "raw_location_rmse_ms": 49.19278457543696,
+          "brier": 0.0018661355985593031,
+          "group_brier": 0.0018661355985593031,
+          "log_loss": 0.04414480089388267,
+          "group_log_loss": 0.04414480089388267,
+          "auc": null,
+          "average_precision": null,
+          "probability_calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "n": 3,
+              "predicted": 0.04318392899858059,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "calibration_claim": false,
+          "negative_log_predictions_projected": 1
+        }
+      }
+    }
+  },
+  "fitting_extension": {
+    "schema": "hepta.hcsn.worker-cost-candidate-admissibility.v1",
+    "source_sha256": "0b422e7315bb9d92bbd65af4aabbe0032ede524ca643c916ee924f2f60ea3847",
+    "excluded": {
+      "cost": {
+        "ridge:1e-06": [
+          {
+            "fold": "fold3",
+            "partition": "training_internal_validation",
+            "reason": "duration exceeds declared int64-ms scope",
+            "excluded_from_all_folds": true,
+            "unique_validation_inputs": 593,
+            "invalid_unique_inputs": 1,
+            "invalid_physical_presentations": 1,
+            "declared_max_log_location": 36.760517096294414,
+            "observed_max_finite_log_output": 53.926116943359375
+          }
+        ]
+      },
+      "failure": {}
+    },
+    "required_validation_group_presentations": 29100,
+    "policy": "All candidates attempted on every training validation fold; any existing decoder range/nonfinite violation rejects the whole candidate; never rank partial folds; thresholds unchanged"
+  },
+  "actual_labeled_training_executions": 39974,
+  "independent_user_task_count": null,
+  "elapsed_seconds": 11.125202618000912,
+  "frontend_trained": false,
+  "body_trained": false,
+  "worker_test_used": false,
+  "domain_role_differentiation": true,
+  "general_foundation_quality_established": false
+}

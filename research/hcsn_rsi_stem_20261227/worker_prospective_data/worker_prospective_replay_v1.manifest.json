@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.worker.prospective-replay-export.v1",
+  "protocol_sha256": "d644659cbff07546a43ee21eeebee605734f0810d0b58de89894be1551d1727f",
+  "freeze_receipt_sha256": "4716e7381e9f044a3e04716581b189ee2ca3c2e06618c7db71341927621c27c5",
+  "source_capture_summary_sha256": "d1b499dbf6e231dcf3f7c13d6ddaa1180230cb2feb2a8a5ce045c572f177850b",
+  "source_events_sha256": "c4846f2fef39016203e59806ec5a34ae6ed9aae5cbf69ff4d1398dfe80f27390",
+  "collector_sha256": "c576d99b54b548e7ff96764bf1441c86c2d296a1fcbdc65c95a1c1f456b5f661",
+  "exporter_sha256": "c831263692b8751cc2828f869db8a7bcbbe805bdd8589090455a0ee981e4c036",
+  "capture_gap_free_duration_complete": true,
+  "freeze_monotonic_ns": 36733712809418,
+  "observer_sequence_exclusive_cutoff": 260,
+  "rows": 214,
+  "primary_labeled_executions": 207,
+  "primary_nonzero_exits": 14,
+  "new_group_labeled_executions": 206,
+  "new_group_nonzero_exits": 14,
+  "primary_unique_request_groups": 207,
+  "primary_repeated_presentations_above_one_per_group": 0,
+  "dispositions": {
+    "normal_zero_exit": 197,
+    "normal_nonzero_exit": 14,
+    "label_not_observed_by_horizon": 3
+  },
+  "input_valid_rows": 210,
+  "historical_overlap_counts": {
+    "historical_train_group_overlap": 0,
+    "historical_development_group_overlap": 0,
+    "prefreeze_observer_group_overlap": 1,
+    "historical_train_or_development_execution_overlap": 0
+  },
+  "historical_metadata_read_audit": [
+    {
+      "array": "train_indices",
+      "rows": 39974
+    },
+    {
+      "array": "request_group_id",
+      "selected_partition": "train",
+      "rows": 39974
+    },
+    {
+      "array": "source_id",
+      "selected_partition": "train",
+      "rows": 39974
+    },
+    {
+      "array": "development_indices",
+      "rows": 6682
+    },
+    {
+      "array": "request_group_id",
+      "selected_partition": "development",
+      "rows": 6682
+    },
+    {
+      "array": "source_id",
+      "selected_partition": "development",
+      "rows": 6682
+    }
+  ],
+  "old_worker_test_arrays_or_labels_accessed": false,
+  "old_test_overlap": "unknown_not_inspected",
+  "audit": {
+    "all_source_start_records": 272,
+    "excluded_before_either_cutoff": 58,
+    "prefreeze_observer_request_groups": 58,
+    "invalid_input_reasons": {
+      "unsupported_executable_class": 4
+    }
+  },
+  "source_event_counts": {
+    "coverage_start": 1,
+    "new_directory_observed": 309,
+    "start_observed": 272,
+    "terminal_file_first_seen": 269,
+    "terminal_observed": 269,
+    "heartbeat": 119,
+    "job_quarantined": 37,
+    "coverage_end": 1
+  },
+  "units": {
+    "features_raw": [
+      "exe_python",
+      "exe_shell",
+      "exe_build_tool",
+      "exe_repository_tool",
+      "exe_filesystem_inspection",
+      "exe_system_tool",
+      "exe_other_language_runtime",
+      "exe_hepta_binary",
+      "timeout_seconds",
+      "cpu_quota_percent",
+      "memory_max_bytes",
+      "nice",
+      "present_timeout_seconds",
+      "present_cpu_quota_percent",
+      "present_memory_max_bytes",
+      "present_nice"
+    ],
+    "duration_ms": "supervisor wall elapsed milliseconds",
+    "log_duration": "log1p(duration_ms/1000)",
+    "exit_nonzero": "conditional qualified uncensored nonzero process exit"
+  },
+  "source_id_mapping": "sha256(pocket4:job_id), consistent with old v1; separate execution_id binds host/job/nonce",
+  "target_availability": "confirmed terminal observer sequence/time; no outcome in START input",
+  "weights_or_normalizers_fit": false,
+  "model_predictions_made": 0,
+  "evaluation_kind": "offline prospective observation replay, not online or prelaunch decision",
+  "models_frozen_before_cutoff": {
+    "worker100M": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_transfer/worker_cost_model.pt",
+      "sha256": "99ad509432a551ecd55e5c8aa7f637a566666578f62b645e4af8f0dcb96f70de"
+    },
+    "metadata_head": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/head_patch.npz",
+      "sha256": "4d5c3ee98f2b5638e8cd051c72632bf8be525009c0c39498a5810e36e3e3a4d1"
+    },
+    "metadata_selection": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/selection.json",
+      "sha256": "81de305f04ebfb49aa5d129266535fef9cfb8c2e86285805dfb5ddee87e1353e"
+    },
+    "normalization_plan": {
+      "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/plan.json",
+      "sha256": "f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393"
+    }
+  },
+  "empty_cohort_policy": "unavailable, never relax cutoff/mask/group rules",
+  "dataset_path": "/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/worker_prospective_replay_v1.npz",
+  "dataset_bytes": 62945,
+  "dataset_sha256": "224a1edf83d5783e8c57f1b0dd0d9f8d36cd926cc41a0c494e703e53c502c79e"
+}

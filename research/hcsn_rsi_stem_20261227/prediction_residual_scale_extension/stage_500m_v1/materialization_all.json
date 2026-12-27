@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "artifact": {
+    "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/fit/all/residual_model.pt",
+    "sha256": "69772f19fda439405b62145f34fc22d96f6881ab493f4e10919ba882875ce49a",
+    "bytes": 1007293199
+  },
+  "arm": "all",
+  "selected": "ridge:1",
+  "changes": {
+    "heads.prediction.weight": {
+      "elements": 8192,
+      "changed_numeric_elements": 8192,
+      "before_dtype": "torch.bfloat16",
+      "after_dtype": "torch.float32",
+      "before_sha256": "319fd662a284e4da9cc8059c59e53bffac718870942c887e60bc010813c4f260",
+      "after_sha256": "6bde6cd77e4ce2c6fe4df3ccbe449da4936ea4bad2ec923208ef7b93b369df09"
+    },
+    "heads.prediction.bias": {
+      "elements": 4,
+      "changed_numeric_elements": 4,
+      "before_dtype": "torch.bfloat16",
+      "after_dtype": "torch.float32",
+      "before_sha256": "a1045baa9310da923ab22a72b4f49c9f0e162073dc948280d781d953fbb8e7df",
+      "after_sha256": "b1733e464c789ada24ea04da100e086a79c8c184dca390985ad4cd55e17483c3"
+    }
+  },
+  "non_prediction_tensors_bitwise_unchanged": 246,
+  "decoder": {
+    "mode": "known_current_plus_normalized_increment",
+    "current_fields": [
+      "relative_bid_bps",
+      "relative_ask_bps",
+      "relative_mid_bps",
+      "spread_bps"
+    ],
+    "current_source": "unclipped raw observed event, same window anchor as targets",
+    "increment_units": "parent training feature standard deviations",
+    "raw_units": "basis_points",
+    "raw_rule": "current_raw + feature_std[:4] * increment_normalized",
+    "normalized_rule": "(current_raw-feature_mean[:4])/feature_std[:4] + increment_normalized",
+    "zero_increment_is_exact_raw_persistence": true,
+    "level_head_compatible": false
+  },
+  "reloaded_runtime_hidden_max_abs_difference": 0.0,
+  "zero_decoder_exact_raw_persistence": true,
+  "verification_windows": 8,
+  "verify_device": "cuda",
+  "external_test_used": false,
+  "old_campaign_resume_rejected_by_schema": true
+}

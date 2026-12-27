@@ -1,0 +1,630 @@
+{
+  "schema": "hepta.hcsn.main-report-index.review-resolution.v2",
+  "reviewed_utc": "2026-12-27T14:23:38.424677+00:00",
+  "reviewed_America_New_York": "2026-12-27T09:23:38.424955-05:00",
+  "status": "all_six_original_documentation_and_evidence_findings_resolved",
+  "reviewed_files": {
+    "report": {
+      "path": "research/hcsn_rsi_stem_20261227/HCSN_Stem_Architecture_Audit_20261227_ZH.md",
+      "sha256": "f6d9eaf5d8d7fbcbb355d270fc2643724c5a0fdff3873996a57fd01d80aeb2a8",
+      "bytes": 36319
+    },
+    "index": {
+      "path": "research/hcsn_rsi_stem_20261227/MODEL_ARTIFACT_INDEX.json",
+      "sha256": "9ce3bdf3416a72e85c0f9d95ec15366d1a8eb58445bfa86315d4a9d1bf02f6bb",
+      "bytes": 19306
+    },
+    "readme": {
+      "path": "tools/hcsn/rsi_stem_20261227/README.md",
+      "sha256": "bf62d4b398c3d092c499a791ab8ffdd14928ba319e3a3960e3b3ed7fa93055aa",
+      "bytes": 5656
+    },
+    "theory": {
+      "path": "research/hcsn_rsi_stem_20261227/OPERATOR_AND_EDITING_THEORY_ZH.md",
+      "sha256": "b6cc80a5fd8a007a7985bd210c944d028e3493d817e8c1821c7e8eff0e467c80",
+      "bytes": 11192
+    }
+  },
+  "preserved_original_reviews": [
+    {
+      "path": "research/hcsn_rsi_stem_20261227/main_report_review/MAIN_REPORT_INDEX_REVIEW_V1.json",
+      "sha256": "694c1bc10cc4dfbe2dff73617578a3046aa64acd4052886ab8449ae7db9bbdb5",
+      "bytes": 12978
+    },
+    {
+      "path": "research/hcsn_rsi_stem_20261227/main_report_review/MAIN_REPORT_INDEX_REVIEW_ZH.md",
+      "sha256": "3dbf8090dd0d92048ce8e5fd80789e119437b9ace02a2a924ab6b23d372a6daf",
+      "bytes": 5770
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "status": "resolved",
+      "conclusion": "500M paired fit/selection/materialization/full-135-window runtime receipts now exist and match the fixed delivery manifest; both artifacts are indexed. 1B all is separately limited to actual materialization plus eight-window reload, with paired completion pending.",
+      "evidence": [
+        {
+          "path": "research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/DELIVERY_MANIFEST.json",
+          "sha256": "fbc65f31b3d73ff52d7dfc953000a0c745847f773300945a72143c43a144087b",
+          "bytes": 10438
+        },
+        {
+          "path": "research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/stage_500m_v1/runtime_verification.json",
+          "sha256": "fe24e92c331315438b0d0094c3ea64ea20278111cdf5985527cb802cef0f6acb",
+          "bytes": 4488
+        },
+        {
+          "path": "research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/stage_1b_all_v1/materialization_all_stdout.json",
+          "sha256": "b6b9fca1c153436146c8494bbf9b46d7ed2d123831a608cbebd482c380921c1e",
+          "bytes": 1805
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "status": "resolved",
+      "conclusion": "100M residual/audit explicitly binds last64 dd205c...; best.pt 8c99... has separate file identity and no new tensor-equivalence assertion. 500M/1B retain their actual best64 bindings.",
+      "evidence": [
+        {
+          "path": "research/hcsn_rsi_stem_20261227/prediction_residual_phase/plan.json",
+          "sha256": "6d684ffb068425b89645cc56ae97d17fc30c63679c2ababa2d66d305c269e6eb",
+          "bytes": 6241
+        },
+        {
+          "path": "research/hcsn_rsi_stem_20261227/parent_parameter_audit/0p1B_parent_net_changes.json",
+          "sha256": "185645d7c46b72ee46741894e1046c033c90f051809318e93ce8c4b31827a6cd",
+          "bytes": 91021
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "status": "resolved",
+      "conclusion": "Report separates 41 default repository trees from main-repository 5915 heads and 247 HCSN branches, retaining the distinction from all-history line-by-line review.",
+      "evidence": [
+        {
+          "path": "research/hcsn_rsi_stem_20261227/audit/REPOSITORY_COVERAGE_ZH.md",
+          "sha256": "f6da24c2840f71a913704edcd8ccb824258aac41636b04e0c15a3427d9ab7279",
+          "bytes": 7589
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "status": "resolved",
+      "conclusion": "Fixed-feature distributed statistics are scoped to the declared square-loss affine/ridge objective, augmented bias/global regularization/masks; logistic IRLS requires parameter-consistent iterative statistics. The exact-arithmetic and same-layer coefficient conditions are explicit in the report/theory.",
+      "evidence": [
+        {
+          "path": "research/hcsn_rsi_stem_20261227/OPERATOR_AND_EDITING_THEORY_ZH.md",
+          "sha256": "b6cc80a5fd8a007a7985bd210c944d028e3493d817e8c1821c7e8eff0e467c80",
+          "bytes": 11192
+        },
+        {
+          "path": "research/hcsn_rsi_stem_20261227/operator_theory_review/RESOLUTION_V1.json",
+          "sha256": "9c3df07699e7cfefddd6ede0180f82f46d399bc33f3dbb4a5e3d508bd911242a",
+          "bytes": 2960
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "status": "resolved",
+      "conclusion": "Snapshot distinguishes actual feature collection, TRAIN PCG failure, revised fit not launched, unknown remote jobs, and unconfirmed baseline execution. The 09:18:09 transport receipt does not infer job outcome. Pretest source/qualification is ready while actual old worker TEST remains declared unopened.",
+      "evidence": [
+        {
+          "path": "research/hcsn_rsi_stem_20261227/remote_execution_pending/TRANSPORT_AND_JOB_SNAPSHOT_V1.json",
+          "sha256": "d2659ead16c0d76f34656583df440c2a1f80e830c06f8a8fa79137e38350902c",
+          "bytes": 1735
+        },
+        {
+          "path": "research/hcsn_rsi_stem_20261227/remote_execution_pending/FIXED_BASELINE_EXECUTION_PENDING_V1.json",
+          "sha256": "f99a7ab54a3d81b12ca545233e869b1c2286e1a33c521c269ac11d17cc196bc3",
+          "bytes": 1760
+        },
+        {
+          "path": "tools/hcsn/rsi_stem_20261227/worker_cost_phase/PENDING_REMOTE_WORK_V1.json",
+          "sha256": "089c7a15afb964d6803a4a2dbbca6ec25d67a86e49bf0be122af486c8817f45d",
+          "bytes": 1705
+        },
+        {
+          "path": "research/hcsn_rsi_stem_20261227/worker_retrospective_evaluation/ROOT_PRETEST_REVIEW_ZH.md",
+          "sha256": "48dc8d73e07c764ab357a54df116d5931309f4f5820f85b556a0e6182c501f85",
+          "bytes": 3249
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "status": "resolved",
+      "conclusion": "All 18 entries have exact origin receipt SHA/byte size and exact artifact SHA/path/byte size present together in that receipt. All explicit numerical/parent qualification SHA references match; index carries generation time and exact parent-audit files.",
+      "evidence": [
+        {
+          "path": "research/hcsn_rsi_stem_20261227/MODEL_ARTIFACT_INDEX.json",
+          "sha256": "9ce3bdf3416a72e85c0f9d95ec15366d1a8eb58445bfa86315d4a9d1bf02f6bb",
+          "bytes": 19306
+        }
+      ]
+    }
+  ],
+  "artifact_container_count": 18,
+  "distinct_container_sha256_count": 18,
+  "distinct_container_path_count": 18,
+  "container_kind_counts": {
+    "campaign_full_model": 8,
+    "prediction_residual_full_model": 5,
+    "worker_role_full_model": 3,
+    "shared_stem_bundle": 2
+  },
+  "count_scope": "18 file containers, including best/last for the same campaign and later role variants; not 18 independent architectures or 18 proved foundation capabilities.",
+  "artifact_origin_checks": [
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p1b_all_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "best_development",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/best.pt",
+        "bytes": 202437985,
+        "sha256": "8c99dbeab0fc35124d0d1f592c484f526757f190a68385c42d28245ad0e11c81"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[0].best_checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p1b_all_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "last_attempt",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/last.pt",
+        "bytes": 202477857,
+        "sha256": "dd205c966124e7262e07ac11529d6969df2bf59f2a5c02edc64e6563b70507fa"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[0].checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p5b_all_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "best_development",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/best.pt",
+        "bytes": 1008803969,
+        "sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[1].best_checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p5b_all_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "last_attempt",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/last.pt",
+        "bytes": 1009452417,
+        "sha256": "f2fa0439a11bd3ece55bc21898f10181f7171159dffd2850d4b4f0b360a6c3ef"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[1].checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "1b_all_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "best_development",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/best.pt",
+        "bytes": 1995173121,
+        "sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[2].best_checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "1b_all_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "last_attempt",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/last.pt",
+        "bytes": 1996646273,
+        "sha256": "03244d2f46e801ec92fe8461d9d8f8985610d8ded3b2e77324dd11b357be409d"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[2].checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p1b_head_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "best_development",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_head_seed49878_v1/best.pt",
+        "bytes": 201692833,
+        "sha256": "8e3f87f22df207be7981a134e0ce704830e2c041326600ebd8c245a4effa1217"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[3].best_checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p1b_head_seed49878_v1",
+      "scale": null,
+      "checkpoint_kind": "last_attempt",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_head_seed49878_v1/last.pt",
+        "bytes": 201732257,
+        "sha256": "fa9736e89ec09ed2e09d183f5d1c16f6892b0bf319b56d7e161497e91666977e"
+      },
+      "origin_receipt": "RUN_INDEX_stage64_128_192.json",
+      "origin_receipt_sha256": "397021c4e4ad3420bdc5a31cd16f771c268d64facdfb0fd4d8a7cc8d4f700c38",
+      "origin_receipt_bytes": 87749,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.rows[3].checkpoint.sha256"
+      ]
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "all",
+      "scale": "0.1B",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/fit/all/residual_model.pt",
+        "bytes": 201632559,
+        "sha256": "819985321afa78e4337a1bc108dd28b2af55c470e39d7e948b0de18873dfe0f2"
+      },
+      "origin_receipt": "prediction_residual_phase/materialization_all.json",
+      "origin_receipt_sha256": "1f6985d13d3d62de569be758c97a5297106a2fa7564b620e570377a961624b4f",
+      "origin_receipt_bytes": 2013,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "initial_body",
+      "scale": "0.1B",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/fit/initial_body/residual_model.pt",
+        "bytes": 201632559,
+        "sha256": "fa0ec66df78e0cbbae96d82650055ea21c6fad27aef4051013005fb20a2737d1"
+      },
+      "origin_receipt": "prediction_residual_phase/materialization_initial_body.json",
+      "origin_receipt_sha256": "4f149883b3dee4f8def8f57b65db911efa4dcb615660789009ed1b84a57f8341",
+      "origin_receipt_bytes": 2031,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "worker_role_full_model",
+      "variant": "0p1b_initial",
+      "scale": null,
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_initial/worker_cost_model.pt",
+        "bytes": 201635891,
+        "sha256": "fa58114a5a2a005f6232e41f9fda326d3582ac9f022a8603d826e692782f7917"
+      },
+      "origin_receipt": "../../tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p1b_initial_materialization.json",
+      "origin_receipt_sha256": "1bd732c336945e75c32bf3d3176b6349d27dfe55d701e09307502768e4a8ee7e",
+      "origin_receipt_bytes": 4543,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "worker_role_full_model",
+      "variant": "0p1b_transfer",
+      "scale": null,
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_transfer/worker_cost_model.pt",
+        "bytes": 201635891,
+        "sha256": "99ad509432a551ecd55e5c8aa7f637a566666578f62b645e4af8f0dcb96f70de"
+      },
+      "origin_receipt": "../../tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p1b_transfer_materialization.json",
+      "origin_receipt_sha256": "c6675c7c76bafce66824fc1c8042586e9e3033430c347d13991c0163f88a60be",
+      "origin_receipt_bytes": 4544,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "worker_role_full_model",
+      "variant": "0p5b_transfer",
+      "scale": null,
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p5b_transfer/worker_cost_model.pt",
+        "bytes": 1007298579,
+        "sha256": "523087c9d714daf7ab5e1afade84f90c79be8e547942f974bc491fe6dcd51c8a"
+      },
+      "origin_receipt": "../../tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p5b_transfer_materialization.json",
+      "origin_receipt_sha256": "ef6c053bde34c28acd7b9ce0716477bbb8ecd974f7dd55b06f1444b5f6c3b62b",
+      "origin_receipt_bytes": 4544,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "shared_stem_bundle",
+      "variant": null,
+      "scale": "0p1b",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/shared_stem_bundle_v1/0p1b/shared_stem.pt",
+        "bytes": 201722211,
+        "sha256": "580338a048a2e907a9eae391e3b3a9fafb6721f9bcd396d0fc6c255f02d183b6"
+      },
+      "origin_receipt": "shared_stem_bundle/0p1b_materialization.json",
+      "origin_receipt_sha256": "826a5e23cba6563e1908c64218ccc467bc528abea4b2679fe23121e25b131a07",
+      "origin_receipt_bytes": 2792,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "shared_stem_bundle",
+      "variant": null,
+      "scale": "0p5b",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/shared_stem_bundle_v1/0p5b/shared_stem.pt",
+        "bytes": 1007436995,
+        "sha256": "0beda17be5c5de0999563f3cb8889a0c744c48bfa21b0613904c41ae7201ea6c"
+      },
+      "origin_receipt": "shared_stem_bundle/0p5b_materialization.json",
+      "origin_receipt_sha256": "142753f37d5281800066c57b122ddabe35fd2739a90d8bc4363393b60e776b9a",
+      "origin_receipt_bytes": 2800,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "all",
+      "scale": "0.5B",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/fit/all/residual_model.pt",
+        "bytes": 1007293199,
+        "sha256": "69772f19fda439405b62145f34fc22d96f6881ab493f4e10919ba882875ce49a"
+      },
+      "origin_receipt": "prediction_residual_scale_extension/stage_500m_v1/materialization_all.json",
+      "origin_receipt_sha256": "f9e3e53546333c90da191cbaeb6377e8943745f20fe4c6c4a0524747824092cb",
+      "origin_receipt_bytes": 2015,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "initial_body",
+      "scale": "0.5B",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/fit/initial_body/residual_model.pt",
+        "bytes": 1007293199,
+        "sha256": "7ba6ae872bcbf3bb69bf9b4481d6818aa8fb304cb8481dcdf19c9425bfa4f84a"
+      },
+      "origin_receipt": "prediction_residual_scale_extension/stage_500m_v1/materialization_initial_body.json",
+      "origin_receipt_sha256": "24193c044f5374776543d43bd04b7ec9c5d62602989ca864ee63fe163ca3858b",
+      "origin_receipt_bytes": 2033,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "all",
+      "scale": "1B",
+      "checkpoint_kind": null,
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_1b_selected64_v1/fit/all/residual_model.pt",
+        "bytes": 1993282959,
+        "sha256": "399611be4667a10435f411612af62cd8550ceb2138ab8a78984c71c00fee0fb0"
+      },
+      "origin_receipt": "prediction_residual_scale_extension/stage_1b_all_v1/materialization_all_stdout.json",
+      "origin_receipt_sha256": "b6b9fca1c153436146c8494bbf9b46d7ed2d123831a608cbebd482c380921c1e",
+      "origin_receipt_bytes": 1805,
+      "receipt_sha_matches_index": true,
+      "receipt_bytes_match_index": true,
+      "exact_artifact_record_json_paths": [
+        "$.artifact.sha256"
+      ]
+    }
+  ],
+  "supplemental_hash_checks": [
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p1b_all_seed49878_v1",
+      "field": "selected_parent_net_difference_receipt",
+      "path": "parent_parameter_audit/0p1B_parent_net_changes.json",
+      "sha256": "185645d7c46b72ee46741894e1046c033c90f051809318e93ce8c4b31827a6cd",
+      "bytes": 91021,
+      "matches_index": true
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "0p5b_all_seed49878_v1",
+      "field": "selected_parent_net_difference_receipt",
+      "path": "parent_parameter_audit/0p5B_parent_net_changes.json",
+      "sha256": "a451cbf5fb4e20c4ceda6a7ba64803d8b4ea0c1c02c0865612f97d63d0c8d023",
+      "bytes": 113374,
+      "matches_index": true
+    },
+    {
+      "kind": "campaign_full_model",
+      "variant": "1b_all_seed49878_v1",
+      "field": "selected_parent_net_difference_receipt",
+      "path": "parent_parameter_audit/1B_parent_net_changes.json",
+      "sha256": "ad4dade20fdf6e68d9f54a70a607f9337ea49d6f9cdf4a9ca4080e43a87fe9a2",
+      "bytes": 142526,
+      "matches_index": true
+    },
+    {
+      "kind": "shared_stem_bundle",
+      "variant": "0p1b",
+      "field": "numerical_qualification",
+      "path": "shared_stem_bundle/0p1b_gpu_qualification.json",
+      "sha256": "2177daf022825fc7b1f2c51c853e91a8b1d63ff78ae0b5137219d2ed2f50e56a",
+      "bytes": 1675,
+      "matches_index": true
+    },
+    {
+      "kind": "shared_stem_bundle",
+      "variant": "0p5b",
+      "field": "numerical_qualification",
+      "path": "shared_stem_bundle/0p5b_gpu_qualification.json",
+      "sha256": "5581919bd0e29d13a6f9aed224068d822086f22c4c13826c90a81e0a96680a06",
+      "bytes": 1676,
+      "matches_index": true
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "all",
+      "field": "numerical_qualification",
+      "path": "prediction_residual_scale_extension/stage_500m_v1/runtime_verification.json",
+      "sha256": "fe24e92c331315438b0d0094c3ea64ea20278111cdf5985527cb802cef0f6acb",
+      "bytes": 4488,
+      "matches_index": true
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "initial_body",
+      "field": "numerical_qualification",
+      "path": "prediction_residual_scale_extension/stage_500m_v1/runtime_verification.json",
+      "sha256": "fe24e92c331315438b0d0094c3ea64ea20278111cdf5985527cb802cef0f6acb",
+      "bytes": 4488,
+      "matches_index": true
+    },
+    {
+      "kind": "prediction_residual_full_model",
+      "variant": "all",
+      "field": "numerical_qualification",
+      "path": "prediction_residual_scale_extension/stage_1b_all_v1/materialization_all_stdout.json",
+      "sha256": "b6b9fca1c153436146c8494bbf9b46d7ed2d123831a608cbebd482c380921c1e",
+      "bytes": 1805,
+      "matches_index": true
+    }
+  ],
+  "scale_evidence_manifest": {
+    "file": {
+      "path": "research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/DELIVERY_MANIFEST.json",
+      "sha256": "fbc65f31b3d73ff52d7dfc953000a0c745847f773300945a72143c43a144087b",
+      "bytes": 10438
+    },
+    "file_count": 44,
+    "all_local_hash_and_byte_checks_passed": true,
+    "all_files_equal_fixed_git_commit_blobs": true,
+    "fixed_git_commit": "d13bc7b378d4f770ebf219d2b02c0e165862b926",
+    "fixed_git_commit_is_local_HEAD_ancestor": true,
+    "remote_current_head_queried": false,
+    "publication_scope": "Published-stage identity reported by root; independently verified exact local Git commit objects. Cached remote-tracking ref was older and is not used as proof of current remote head."
+  },
+  "relative_link_checks": [
+    {
+      "kind": "report",
+      "markdown_links": 75,
+      "relative_links": 74,
+      "external_links_not_requeried": 1,
+      "missing": [],
+      "outside_delivery": []
+    },
+    {
+      "kind": "readme",
+      "markdown_links": 7,
+      "relative_links": 7,
+      "external_links_not_requeried": 0,
+      "missing": [],
+      "outside_delivery": []
+    },
+    {
+      "kind": "theory",
+      "markdown_links": 1,
+      "relative_links": 1,
+      "external_links_not_requeried": 0,
+      "missing": [],
+      "outside_delivery": []
+    }
+  ],
+  "substantive_errors_remaining": [],
+  "scope": {
+    "parent_report_readme_index_modified": false,
+    "only_written_directory": "research/hcsn_rsi_stem_20261227/main_report_review",
+    "model_or_fixture_rerun": false,
+    "private_row_arrays_read": false,
+    "GB_checkpoints_reloaded_or_rehashed": false,
+    "old_worker_TEST_opened_by_this_review": false,
+    "remote_calls": false,
+    "future_metrics_relayed_to_training_agents": false,
+    "git_add_or_commit": false
+  },
+  "remaining_research_blockers": "Unfinished 1B/worker controls, full TEST, broader roles and quality remain as declared in the report. Closure here covers the six report/evidence findings only."
+}

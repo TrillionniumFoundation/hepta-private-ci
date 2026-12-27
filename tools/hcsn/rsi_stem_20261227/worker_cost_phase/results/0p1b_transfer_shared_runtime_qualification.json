@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.hcsn.worker-cost-shared-runtime-qualification.v1",
+  "qualified": true,
+  "arm": "0p1b_transfer",
+  "artifact": {
+    "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_transfer/worker_cost_model.pt",
+    "sha256": "99ad509432a551ecd55e5c8aa7f637a566666578f62b645e4af8f0dcb96f70de",
+    "bytes": 201635891
+  },
+  "source_sha256": "57533420fba86ed549fa4223e23eb0cae24866b1f63d6a046bd7cbe2ce0d0b66",
+  "actual_parameters": 100782083,
+  "new_shared_body_forwards": 2,
+  "rows": [
+    {
+      "training_row": 0,
+      "full_hidden_width": 1024,
+      "hidden_exact": true,
+      "typed_outputs_exact": true,
+      "shared_consumers": 2,
+      "measured_model_latency_micros": 37013
+    },
+    {
+      "training_row": 1,
+      "full_hidden_width": 1024,
+      "hidden_exact": true,
+      "typed_outputs_exact": true,
+      "shared_consumers": 2,
+      "measured_model_latency_micros": 39936
+    }
+  ],
+  "profile": {
+    "batch": 1,
+    "time": 1,
+    "state": "cold per request",
+    "scan": "parallel",
+    "body_dtype": "torch.bfloat16",
+    "head_dtype": "float32",
+    "latent": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+    "python_version": "3.14.4",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "device": "cuda",
+    "device_name": "AMD Radeon 890M Graphics",
+    "cpu_threads": 2,
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms": false,
+    "cuda_matmul_allow_tf32": false,
+    "cross_profile_bitwise_equivalence": false
+  },
+  "advisory_abstain": true,
+  "raw_inputs_from": "first two prepared TRAIN executions",
+  "qualification_scope_and_ndu_are_fixture_identifiers": true,
+  "native_owner_receipt_created": false,
+  "real_role_policy_training_claim": false,
+  "development_or_test_targets_used": false
+}

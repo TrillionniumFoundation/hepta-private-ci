@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.hcsn.remote-execution-snapshot.v1",
+  "observation_utc": "2026-12-27T14:18:09Z",
+  "observation_America_New_York": "2026-12-27T09:18:09-05:00",
+  "source": "Actual h.host_health(pocket4) after user reported tunnel restored",
+  "tool_return": {
+    "isError": true,
+    "error_code": "NOT_FOUND",
+    "http_code": 404,
+    "transport_error": "tunnel_client_not_seen",
+    "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected."
+  },
+  "remote_model_state_inferred_from_transport_failure": false,
+  "new_model_jobs_submitted_after_transport_failure": false,
+  "residual_initial_1b": {
+    "confirmed_success_job": "1a2b7bb61c2-d253-3e0ce",
+    "confirmed_training_windows": 1728,
+    "total_training_windows": 5269,
+    "second_segment_job": "1a2b7bfc71f-d253-3e16b",
+    "second_segment_idempotency_key": "hcsn49878-residual-1b-initial-collect-segment2-v1",
+    "second_segment_start_acknowledged": true,
+    "second_segment_terminal_state": "unknown",
+    "snapshot_job": "1a2b7c1f780-d253-3e1af",
+    "snapshot_terminal_state": "unknown",
+    "fit_or_artifact_completion_confirmed": false
+  },
+  "worker_pending_source": "../../../tools/hcsn/rsi_stem_20261227/worker_cost_phase/PENDING_REMOTE_WORK_V1.json",
+  "baseline_pending_source": "FIXED_BASELINE_EXECUTION_PENDING_V1.json",
+  "root_backup_v3": {
+    "idempotency_key": "hcsn-stem49878-root-recovery-v3",
+    "job_id": null,
+    "state": "start and durable backup completion unknown"
+  },
+  "resume_rule": "Reconcile original job identities and original idempotency keys, source hashes and committed chunks before launching remaining computation. A lost reply is not proof of failure or cancellation."
+}

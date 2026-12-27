@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.hcsn.frozen-v1-retrospective-evaluation.v1",
+  "selection": "Each arm selected independently by the saved minimum development weighted objective; ties retain the earlier checkpoint. All selected steps are 64. No test metric was read for this selection.",
+  "training_stage_closed": true,
+  "further_v1_updates_planned": false,
+  "dataset_sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293",
+  "dataset_path": "/home/alex/hcsn_stem49878/data/stem_observed_combined_v3.npz",
+  "partition": "test",
+  "eval_batch_size": 8,
+  "cpu_threads": 4,
+  "device": "cuda",
+  "runs": [
+    {
+      "run": "0p1b_all_seed49878_v1",
+      "scale": "0.1B",
+      "target_scale": true,
+      "actual_parameters": 100780041,
+      "step": 64,
+      "checkpoint_path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/best.pt",
+      "checkpoint_sha256": "8c99dbeab0fc35124d0d1f592c484f526757f190a68385c42d28245ad0e11c81",
+      "checkpoint_bytes": 202437985,
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      }
+    },
+    {
+      "run": "0p5b_all_seed49878_v1",
+      "scale": "0.5B",
+      "target_scale": true,
+      "actual_parameters": 503599113,
+      "step": 64,
+      "checkpoint_path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/best.pt",
+      "checkpoint_sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8",
+      "checkpoint_bytes": 1008803969,
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      }
+    },
+    {
+      "run": "1b_all_seed49878_v1",
+      "scale": "1B",
+      "target_scale": true,
+      "actual_parameters": 996582409,
+      "step": 64,
+      "checkpoint_path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/best.pt",
+      "checkpoint_sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01",
+      "checkpoint_bytes": 1995173121,
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      }
+    },
+    {
+      "run": "0p1b_head_seed49878_v1",
+      "scale": "0.1B",
+      "target_scale": true,
+      "actual_parameters": 100780041,
+      "step": 64,
+      "checkpoint_path": "/home/alex/hcsn_stem49878/runs/0p1b_head_seed49878_v1/best.pt",
+      "checkpoint_sha256": "8e3f87f22df207be7981a134e0ce704830e2c041326600ebd8c245a4effa1217",
+      "checkpoint_bytes": 201692833,
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      }
+    }
+  ],
+  "baselines": [
+    "same-seed no-change initialization",
+    "training-only mean",
+    "current-observation persistence"
+  ],
+  "metrics": [
+    "per-head normalized MSE/MAE/bias",
+    "per-head raw-unit MSE/MAE/bias",
+    "number of labeled components and rows",
+    "Q24 output range violations",
+    "complete data partition, no truncation"
+  ],
+  "scientific_limits": [
+    "historical retrospective data; prior exposure exists",
+    "9 terminal value examples in test",
+    "single seed",
+    "not general RSI or foundation quality",
+    "separate residual-head study remains blind to this test partition",
+    "no deploy/trade/native admission"
+  ]
+}

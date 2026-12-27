@@ -1,0 +1,51 @@
+{
+  "scope": "small numerical counterexamples, not foundation or RSI capability evidence",
+  "trainer_sha256": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+  "torch_version": "2.10.0+cpu",
+  "checks": {
+    "bias_only_coverage_torch.float32": {
+      "accepted": true,
+      "attempted_columns": 8,
+      "actual_weight_columns": 0,
+      "actual_weight_elements": 0,
+      "actual_bias_elements": 1,
+      "caller_grad_state_preserved": true
+    },
+    "bias_only_coverage_torch.bfloat16": {
+      "accepted": true,
+      "attempted_columns": 8,
+      "actual_weight_columns": 0,
+      "actual_weight_elements": 0,
+      "actual_bias_elements": 1,
+      "caller_grad_state_preserved": true
+    },
+    "sparse_key_actual_coverage": {
+      "attempted_columns": 8,
+      "actual_weight_columns": [
+        0
+      ]
+    },
+    "rejection_and_rotation": {
+      "bitwise_rollback": true,
+      "next_column_start": 2,
+      "snapshot_not_aliased": true
+    },
+    "target_masks": {
+      "inactive_nan_safe": true,
+      "active_nan_rejected": true,
+      "fractional_ce_rejected": true
+    },
+    "weighted_multihead_derivative": {
+      "analytic": 0.13557509581247965,
+      "finite_difference": 0.1354813575744629,
+      "absolute_error": 9.373823801675507e-05,
+      "union_observed_rows": 6
+    },
+    "resume": {
+      "next_update_bitwise_equal": true,
+      "coverage_equal": true,
+      "parameter_gradients_absent": true
+    }
+  },
+  "all_passed": true
+}

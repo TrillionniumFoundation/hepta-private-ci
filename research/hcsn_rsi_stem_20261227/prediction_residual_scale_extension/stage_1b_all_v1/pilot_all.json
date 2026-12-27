@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.hcsn.residual-scale-pilot.v1",
+  "arm": "all",
+  "parent_checkpoint": {
+    "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_1b_selected64_v1/bases/all.pt",
+    "sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01",
+    "bytes": 1995173121
+  },
+  "plan_sha256": "99959b02499314b65ec7da25d23af002485a843dc771f1ea69b999b9a49259c2",
+  "wrapper_source_sha256": "a2202c46ca8f677e966d46ef0e28bd202de53cd9c1e15aea220aa02bfc0f8f81",
+  "new_training_windows": 64,
+  "new_training_transitions": 1472,
+  "new_chunk_receipts": [
+    {
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_1b_selected64_v1/features/all/train/chunk_00000000.npz",
+      "sha256": "f1443b5c2bf6d41f927418ff4a46f4fac623d9cdd56f27db5c72d49668212591",
+      "bytes": 5973515,
+      "start": 0,
+      "stop": 64,
+      "partition": "train",
+      "arm": "all",
+      "parent_checkpoint_sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01",
+      "batch_size": 8,
+      "chunk_windows": 64,
+      "seconds": 10.574765303994354,
+      "hidden_storage": "hidden_bfloat16_bits",
+      "scan_mode": "parallel",
+      "device": "cuda",
+      "device_name": "AMD Radeon 890M Graphics",
+      "torch_version": "2.13.0+rocm7.14.0",
+      "cpu_threads": 2
+    }
+  ],
+  "feature_and_storage_seconds": 10.574765303994354,
+  "initialization_and_collection_wall_seconds": 16.19186372999684,
+  "peak_torch_gpu_allocated_bytes": 2378737664,
+  "peak_torch_gpu_reserved_bytes": 2654994432,
+  "linux_peak_process_rss_bytes": 2796990464,
+  "gpu_free_before_bytes": 16081076224,
+  "gpu_total_bytes": 16085307392,
+  "extrapolated_single_arm_feature_seconds": 892.9067453560233,
+  "extrapolation_is_not_completion_measurement": true,
+  "external_development_targets_used": false,
+  "external_test_used": false
+}

@@ -1,0 +1,45 @@
+{
+  "notes": [
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "output": "tools/hcsn/rsi_stem_20261227/runtime_contract.py:515: new blank line at EOF.\n",
+      "disposition": "retain exactly tested source bytes; only a terminal empty line, no trailing spaces or semantic change"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "output": "tools/hcsn/rsi_stem_20261227/qualify_runtime_contract.py:397: new blank line at EOF.\n",
+      "disposition": "retain exactly tested source bytes; only a terminal empty line, no trailing spaces or semantic change"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "output": "research/hcsn_rsi_stem_20261227/scale_probe_pocket_v2.json:128: new blank line at EOF.\n",
+      "disposition": "retain original qualification report bytes; only a terminal empty line; parsed JSON and numeric outcomes unchanged"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "path": "research/hcsn_rsi_stem_20261227/prediction_residual_phase/candidate_rankings.csv",
+      "lines": 25,
+      "reason": "CSV writer emits CRLF; all reported whitespace was the CR at line end",
+      "disposition": "preserved original artifact bytes and source manifest; repeated check with explicit core.whitespace=trailing-space,space-before-tab,cr-at-eol succeeded"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "path": "research/hcsn_rsi_stem_20261227/audit/main_74e9f8c_followup/docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "line_numbers": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "The fixed upstream Markdown source has two-space hard line breaks on four metadata lines.",
+      "disposition": "Preserved exact source bytes, Git blob and SHA256; scoped check of all other newly staged files passed."
+    }
+  ],
+  "repository_just_fmt": "completed successfully in isolated ROG checkout; registry selects no formatter for this tools/hcsn Python path",
+  "latest_repository_format_receipt": "FORMAT_GATE_r3.json"
+}

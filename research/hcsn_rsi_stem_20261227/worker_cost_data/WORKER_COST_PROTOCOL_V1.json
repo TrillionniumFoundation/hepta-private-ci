@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "declared_before_full_census": true,
+  "declared_date": "2026-12-27",
+  "source_host": "pocket4",
+  "source_root": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs",
+  "purpose": "Retrospective observed Hepta supervisor execution cost and terminal-exit metadata; not task utility",
+  "source_content_policy": {
+    "never_open": ["stdin.bin", "stdout.log", "stderr.log"],
+    "never_decode_export_or_use_as_features": ["args values", "env values", "cwd values", "command bodies", "task text"],
+    "request_handling": "Byte-level top-key projection; disallowed JSON values structurally skipped, optional opaque digest only; no general json.loads(request_file)",
+    "whitelist_features": ["host category", "known executable category", "requested timeout_seconds", "requested cpu_quota_percent", "requested memory_max_bytes", "requested nice"],
+    "other_allowed_metadata": ["source identifiers and digests", "created/start/end timestamps", "terminal exit code", "timeout/cancel flags", "receipt completeness/authority flags", "source metadata file SHA256"]
+  },
+  "split_intervals_utc": {
+    "train": ["2026-12-04T00:00:00Z", "2026-12-16T00:00:00Z"],
+    "development": ["2026-12-16T00:00:00Z", "2026-12-21T00:00:00Z"],
+    "retrospective_test": ["2026-12-21T00:00:00Z", "2026-12-27T00:00:00Z"]
+  },
+  "interval_policy": "Start must fall in its partition and terminal evidence must precede partition end; purge request/workload groups spanning boundaries",
+  "group_identity_requirement": "Confirm producer semantics of request digest/fingerprint; do not call an arbitrary content hash a task episode",
+  "admission": [
+    "Known and reviewed producer hash/version",
+    "Private regular nonsymlink metadata files, bounded sizes",
+    "Request/start/exit/witness job and nonce agreement",
+    "exit.witness verifies exact exit.json SHA256 and publication protocol",
+    "Known executable class and causal resource inputs only",
+    "Finite nonnegative wallclock interval; no future outcome in input"
+  ],
+  "targets": {
+    "observed_supervised_wall_elapsed_ms": "Exit-record wallclock minus supervisor-start wallclock, including launch and output-drain work; not CPU/GPU compute time",
+    "process_nonzero_exit": "Actual authoritative terminal process-exit disposition only, not task success or utility",
+    "timeout_or_cancel": "Censored category; never a normal completion-time target or zero reward",
+    "supervisor_outcome_unknown": "Missing/uncertain outcome; exclude from precise duration and child-failure labels"
+  },
+  "missing_terminal": "Not zero; no known censor time unless explicit trusted evidence supplies it",
+  "current_day_exclusion": "All events starting on or after 2026-12-27 UTC are outside the declared dataset; current audit jobs excluded",
+  "label_scope": "Costs and observed exits only",
+  "old_actions_capacity_dataset_changes": false,
+  "gpu_training": false
+}

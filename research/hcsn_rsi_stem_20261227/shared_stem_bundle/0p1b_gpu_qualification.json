@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.shared-stem-bundle-qualification.v1",
+  "artifact": {
+    "path": "/home/alex/hcsn_stem49878/shared_stem_bundle_v1/0p1b/shared_stem.pt",
+    "sha256": "580338a048a2e907a9eae391e3b3a9fafb6721f9bcd396d0fc6c255f02d183b6",
+    "bytes": 201722211
+  },
+  "source_sha256": "1e4b968d42904803218e7c6d359a7bd36ec7046b81f018d4564af0876b7b9f3b",
+  "qualifier_sha256": "fc64c7f3c03bc976f4e18b422c4122d2d2a747bb641c3708c7446dbbad57420e",
+  "synthetic_artifact": false,
+  "inputs": "deterministic numerical fixtures; no quality labels",
+  "temporary_synthetic_artifacts_removed_at_exit": false,
+  "results": {
+    "market_max_abs_differences": {
+      "prediction_raw": 0.0,
+      "prediction_normalized": 0.0,
+      "prediction_increment_normalized": 0.0,
+      "hidden": 0.0,
+      "drive_normalized": 0.0,
+      "value_normalized": 0.0
+    },
+    "worker_max_abs_differences": {
+      "hidden": 0.0,
+      "cost_log": 0.0,
+      "exit_logits": 0.0,
+      "decoded/log_location": 0.0,
+      "decoded/back_transformed_log_location_ms": 0.0,
+      "decoded/nonzero_exit_probability": 0.0
+    },
+    "shared_core_parameter_objects": 192,
+    "shared_core_storage": true,
+    "market_windows": 8,
+    "market_steps_per_window": 24,
+    "worker_cold_events": 8,
+    "first_core_block_forward_calls": 9,
+    "expected_forward_calls": 9,
+    "cross_domain_call_state_isolation": true,
+    "unique_parameters": 100800524,
+    "device": "cuda",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "all_numerical_differences_zero": true
+  },
+  "rejection_checks": [],
+  "qualified": true,
+  "training_updates": 0,
+  "quality_evaluation": false,
+  "native_owner_receipt": null
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.worker.causal-cost-event.v2.proposal",
+  "status": "design_only_not_exported_not_trained",
+  "frozen_T1_modified": false,
+  "source_dataset_sha256": "cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+  "source_census_sha256": "f507dd534151904c9b5040fb19fe82cf1ce61294e31e85c18a53cb9ec5358248",
+  "producer_runner_sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1",
+  "availability_qualified": false,
+  "availability_gap": "Producer start/terminal timestamps precede durable publication. No historical observer arrival sequence or monotonic clock segment is retained. Fixed guessed publication lag is not proof.",
+  "record_schema": {
+    "host_category": "uint16",
+    "execution_id": "S64 provenance only",
+    "request_group_id": "S64 provenance/purge only",
+    "producer_recorded_unix_ms": "nullable int64, not observation time",
+    "observer_clock_segment_id": "nullable opaque ID",
+    "observer_sequence": "nullable uint64",
+    "observer_monotonic_ns": "nullable uint64 first observation",
+    "availability_upper_bound_unix_ms": "nullable int64 with independently justified clock bound",
+    "availability_grade": "receipt_sequence | certified_upper_bound | retrospective_timestamp_only",
+    "numeric_values": "float32[24]",
+    "numeric_valid_mask": "bool[24]",
+    "receipt_identity_valid": "bool; host/job/nonce/witness/source hashes",
+    "source_hashes": "allowlisted metadata hashes, audit only",
+    "event_type_flags": "bool[9]; START/QUERY/RESET exclusive, co-observed timeout/cancel/unknown flags preserved"
+  },
+  "event_kind_codes": [
+    "START_OBSERVED",
+    "NORMAL_TERMINAL_OBSERVED",
+    "TIMEOUT_TERMINAL_OBSERVED",
+    "CANCEL_TERMINAL_OBSERVED",
+    "SIGNAL_TERMINAL_OBSERVED",
+    "LAUNCH_FAILURE_OBSERVED",
+    "TERMINAL_OUTCOME_UNKNOWN_OBSERVED",
+    "COVERAGE_RESET",
+    "QUERY_TRANSIENT"
+  ],
+  "numeric_columns": [
+    "request_feature_0",
+    "request_feature_1",
+    "request_feature_2",
+    "request_feature_3",
+    "request_feature_4",
+    "request_feature_5",
+    "request_feature_6",
+    "request_feature_7",
+    "request_feature_8",
+    "request_feature_9",
+    "request_feature_10",
+    "request_feature_11",
+    "request_feature_12",
+    "request_feature_13",
+    "request_feature_14",
+    "request_feature_15",
+    "log1p_seconds_since_previous_released_event",
+    "normal_elapsed_log1p_seconds",
+    "normal_observed_exit_nonzero",
+    "censored_terminal_endpoint_log1p_seconds",
+    "log1p_observed_started_without_terminal_receipt_count_before_event",
+    "log1p_same_class_started_without_terminal_receipt_count_before_event",
+    "log1p_seconds_since_previous_normal_completion_observation",
+    "log1p_seconds_since_coverage_epoch_start"
+  ],
+  "tensor_layout": "values[T,24] + explicit masks[T,24] + type_flags[T,9] = proposed 57-wide frontend; separate from T1 and quote heads",
+  "query": {
+    "point": "before committing target START; current request configuration is known",
+    "own_outcome_columns_17_18_19": "zero placeholder, false validity mask",
+    "own_START_or_terminal_in_prefix": false,
+    "open_count_includes_target": false,
+    "state": "temporary copy for query; discard after prediction, commit actual START only once",
+    "receipt": "bind prediction to model hash and prefix hash before later consuming its label"
+  },
+  "order": {
+    "primary": "same observer segment and event_sequence < query_sequence",
+    "fallback": "certified event availability upper bound < certified query lower bound",
+    "ties": "All ambiguous same-time queries see pre-bucket state; then apply events with a declared deterministic tie order, never claim this is physical chronology.",
+    "clock_gap": "Reject cross-segment context or reset with coverage flag; never silently clamp negative dt.",
+    "timestamp_only": "Exploratory retrospective ordering only; does not pass strict observability gate."
+  },
+  "context": {
+    "admission": "Use START-time available cohort rules; never drop historical START because of future timeout, outcome, missing terminal or target purge.",
+    "open_count": "Observed START minus already observed matching terminal receipt; not complete host concurrency, queue length, utilization or task success.",
+    "missing_terminal": "Keep receipt-awaiting state; do not infer completion from configured timeout.",
+    "unknown_terminal": "Close receipt-awaiting state only; process/task outcome remains unknown in a separate kind.",
+    "coverage": "Unknown jobs before coverage and omitted jobs are not imputed; include coverage age/reset.",
+    "censored_endpoint": "If known, elapsed to observed termination is a separate channel, never normal completion time or an inferred survival bound.",
+    "window": "Predeclare length/burn-in/reset; apply identical historical information to temporal baselines.",
+    "orphan_terminal": "A terminal with no previously observed START must not decrement the open counter or manufacture a missing START.",
+    "cooccurring_censor_flags": "Keep each observed timeout/cancel/signal/unknown flag; do not collapse simultaneous flags into a false ordinary exit."
+  },
+  "targets": {
+    "duration": "v1 qualified uncensored supervisor elapsed, log1p(ms/1000)",
+    "exit": "v1 nonzero exit conditional on qualified uncensored durable termination",
+    "censoring": "timeout/cancel/signal separately typed and masked; no zero fill or ordinary failure label",
+    "fit_label_release": "Only after actual qualified availability and within fit subset."
+  },
+  "split_intervals_utc": {
+    "train": [
+      "2026-12-04T00:00:00Z",
+      "2026-12-16T00:00:00Z"
+    ],
+    "development": [
+      "2026-12-16T00:00:00Z",
+      "2026-12-21T00:00:00Z"
+    ],
+    "retrospective_test": [
+      "2026-12-21T00:00:00Z",
+      "2026-12-27T00:00:00Z"
+    ]
+  },
+  "split_policy": {
+    "targets": "Keep v1 request-group purge; tighten if label availability crosses fit cutoff.",
+    "contexts": "Target purge does not retroactively remove observable START. Only supervised target groups are claimed disjoint; allowed historical contexts may repeat groups.",
+    "default": "Reset state at split boundary, declare burn-in; same-split predict-then-observe is explicitly prequential.",
+    "optional_carry": "Separate predeclared earlier-partition-state protocol, never mixed with reset result.",
+    "dev_test_weight_or_normalizer_updates": false,
+    "prequential": "Past observed completion may enter later input after qualified availability; freeze weights, fit normalizers and calibration.",
+    "training_folds": "Each earlier fit subset supplies its own label aggregates and normalization; never preaggregate all TRAIN labels for earlier folds.",
+    "future_window_leakage": "No complete-episode encoding, future-padding or future labels in earlier prefixes."
+  },
+  "required_gates": [
+    "prior-observability evidence",
+    "own-job and future-event exclusion",
+    "same-time and clock-gap policy",
+    "no future-dependent context selection",
+    "censor masks",
+    "observed-open replay identity",
+    "fixed target time/group purge",
+    "fold-specific fit statistics",
+    "immutable evaluation weights",
+    "prediction-before-label receipt"
+  ],
+  "next_action": "Design only. Decide whether existing authorized observer receipts can qualify timing; otherwise version a prospective receipt stream. Do not overwrite T1 or consume worker final test labels."
+}

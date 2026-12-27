@@ -1,0 +1,2049 @@
+{
+  "audit_date": "2026-12-27",
+  "hosts": [
+    "pocket4",
+    "desktop",
+    "main"
+  ],
+  "scope": "Hepta app metadata and read-only SQLite schemas/counts; no request or response text",
+  "pocket4": {
+    "runtime_job_dir_count": 81800,
+    "job_filename_samples": [
+      {
+        "job_id": "1a23e67876b-e37d-6d1e",
+        "files": [
+          "child.json",
+          "exit.witness.json",
+          "started.json",
+          "launch.lock",
+          "request.json",
+          "exit.json",
+          "runner.py",
+          "owner-intent.json",
+          "stderr.log",
+          "launch.json",
+          "stdout.log",
+          "owner.lock"
+        ]
+      },
+      {
+        "job_id": "1a23e68b955-e37d-6d21",
+        "files": [
+          "child.json",
+          "exit.witness.json",
+          "started.json",
+          "launch.lock",
+          "request.json",
+          "exit.json",
+          "stdin.bin",
+          "runner.py",
+          "owner-intent.json",
+          "stderr.log",
+          "launch.json",
+          "stdout.log",
+          "owner.lock"
+        ]
+      },
+      {
+        "job_id": "1a2b7246079-d253-3d0c8",
+        "files": [
+          "child.json",
+          "exit.witness.json",
+          "started.json",
+          "launch.lock",
+          "request.json",
+          "exit.json",
+          "runner.py",
+          "owner-intent.json",
+          "stderr.log",
+          "launch.json",
+          "stdout.log",
+          "owner.lock"
+        ]
+      },
+      {
+        "job_id": "1a2b72476bd-d253-3d0c9",
+        "files": [
+          "child.json",
+          "started.json",
+          "launch.lock",
+          "request.json",
+          "stdin.bin",
+          "runner.py",
+          "owner-intent.json",
+          "stderr.log",
+          "launch.json",
+          "stdout.log",
+          "owner.lock"
+        ]
+      }
+    ],
+    "job_schema_samples": [
+      {
+        "filename": "child.json",
+        "keys": [
+          "identity",
+          "pid"
+        ],
+        "types": {
+          "identity": "dict",
+          "pid": "int"
+        }
+      },
+      {
+        "filename": "exit.witness.json",
+        "keys": [
+          "exit_sha256",
+          "job_id",
+          "launch_nonce",
+          "terminal_publication_protocol"
+        ],
+        "types": {
+          "exit_sha256": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "terminal_publication_protocol": "int"
+        }
+      },
+      {
+        "filename": "started.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "exit.json",
+        "keys": [
+          "at_unix_ms",
+          "cancelled",
+          "exit_code",
+          "job_id",
+          "launch_nonce",
+          "log_bytes",
+          "log_errors",
+          "log_synced",
+          "log_truncated",
+          "output_complete",
+          "output_durable",
+          "terminal_publication_protocol",
+          "timed_out"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "cancelled": "bool",
+          "exit_code": "int",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "log_bytes": "dict",
+          "log_errors": "dict",
+          "log_synced": "dict",
+          "log_truncated": "dict",
+          "output_complete": "bool",
+          "output_durable": "bool",
+          "terminal_publication_protocol": "int",
+          "timed_out": "bool"
+        }
+      },
+      {
+        "filename": "owner-intent.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "launch.json",
+        "keys": [
+          "backend",
+          "launcher_pid",
+          "unit"
+        ],
+        "types": {
+          "backend": "str",
+          "launcher_pid": "NoneType",
+          "unit": "str"
+        }
+      },
+      {
+        "filename": "child.json",
+        "keys": [
+          "identity",
+          "pid"
+        ],
+        "types": {
+          "identity": "dict",
+          "pid": "int"
+        }
+      },
+      {
+        "filename": "exit.witness.json",
+        "keys": [
+          "exit_sha256",
+          "job_id",
+          "launch_nonce",
+          "terminal_publication_protocol"
+        ],
+        "types": {
+          "exit_sha256": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "terminal_publication_protocol": "int"
+        }
+      },
+      {
+        "filename": "started.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "exit.json",
+        "keys": [
+          "at_unix_ms",
+          "cancelled",
+          "exit_code",
+          "job_id",
+          "launch_nonce",
+          "log_bytes",
+          "log_errors",
+          "log_synced",
+          "log_truncated",
+          "output_complete",
+          "output_durable",
+          "terminal_publication_protocol",
+          "timed_out"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "cancelled": "bool",
+          "exit_code": "int",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "log_bytes": "dict",
+          "log_errors": "dict",
+          "log_synced": "dict",
+          "log_truncated": "dict",
+          "output_complete": "bool",
+          "output_durable": "bool",
+          "terminal_publication_protocol": "int",
+          "timed_out": "bool"
+        }
+      },
+      {
+        "filename": "owner-intent.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "launch.json",
+        "keys": [
+          "backend",
+          "launcher_pid",
+          "unit"
+        ],
+        "types": {
+          "backend": "str",
+          "launcher_pid": "NoneType",
+          "unit": "str"
+        }
+      },
+      {
+        "filename": "child.json",
+        "keys": [
+          "identity",
+          "pid"
+        ],
+        "types": {
+          "identity": "dict",
+          "pid": "int"
+        }
+      },
+      {
+        "filename": "exit.witness.json",
+        "keys": [
+          "exit_sha256",
+          "job_id",
+          "launch_nonce",
+          "terminal_publication_protocol"
+        ],
+        "types": {
+          "exit_sha256": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "terminal_publication_protocol": "int"
+        }
+      },
+      {
+        "filename": "started.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "exit.json",
+        "keys": [
+          "at_unix_ms",
+          "cancelled",
+          "exit_code",
+          "job_id",
+          "launch_nonce",
+          "log_bytes",
+          "log_errors",
+          "log_synced",
+          "log_truncated",
+          "output_complete",
+          "output_durable",
+          "terminal_publication_protocol",
+          "timed_out"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "cancelled": "bool",
+          "exit_code": "int",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "log_bytes": "dict",
+          "log_errors": "dict",
+          "log_synced": "dict",
+          "log_truncated": "dict",
+          "output_complete": "bool",
+          "output_durable": "bool",
+          "terminal_publication_protocol": "int",
+          "timed_out": "bool"
+        }
+      },
+      {
+        "filename": "owner-intent.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "launch.json",
+        "keys": [
+          "backend",
+          "launcher_pid",
+          "unit"
+        ],
+        "types": {
+          "backend": "str",
+          "launcher_pid": "NoneType",
+          "unit": "str"
+        }
+      },
+      {
+        "filename": "child.json",
+        "keys": [
+          "identity",
+          "pid"
+        ],
+        "types": {
+          "identity": "dict",
+          "pid": "int"
+        }
+      },
+      {
+        "filename": "started.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "owner-intent.json",
+        "keys": [
+          "at_unix_ms",
+          "invocation_id",
+          "job_id",
+          "launch_nonce",
+          "supervisor_identity",
+          "supervisor_pid",
+          "supervisor_uid"
+        ],
+        "types": {
+          "at_unix_ms": "int",
+          "invocation_id": "str",
+          "job_id": "str",
+          "launch_nonce": "str",
+          "supervisor_identity": "dict",
+          "supervisor_pid": "int",
+          "supervisor_uid": "int"
+        }
+      },
+      {
+        "filename": "launch.json",
+        "keys": [
+          "backend",
+          "launcher_pid",
+          "unit"
+        ],
+        "types": {
+          "backend": "str",
+          "launcher_pid": "NoneType",
+          "unit": "str"
+        }
+      }
+    ],
+    "router_db": {
+      "jobs": {
+        "rows": 0,
+        "columns": [
+          [
+            0,
+            "request_id",
+            "TEXT"
+          ],
+          [
+            1,
+            "digest",
+            "TEXT"
+          ],
+          [
+            2,
+            "provider",
+            "TEXT"
+          ],
+          [
+            3,
+            "account",
+            "TEXT"
+          ],
+          [
+            4,
+            "state",
+            "TEXT"
+          ],
+          [
+            5,
+            "lease_until",
+            "REAL"
+          ],
+          [
+            6,
+            "data",
+            "TEXT"
+          ]
+        ]
+      }
+    },
+    "github_jobs": [
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-crosspool/api-jobs-39097682108.json",
+        "bytes": 21687,
+        "type": "dict",
+        "top_keys": [
+          "total_count",
+          "jobs"
+        ],
+        "rows": 11,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "int",
+          "runner_name": "str",
+          "runner_group_id": "int",
+          "runner_group_name": "str"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-crosspool/api-jobs-39097684819.json",
+        "bytes": 21639,
+        "type": "dict",
+        "top_keys": [
+          "total_count",
+          "jobs"
+        ],
+        "rows": 11,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "int",
+          "runner_name": "str",
+          "runner_group_id": "int",
+          "runner_group_name": "str"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-first-page.json",
+        "bytes": 59404,
+        "type": "dict",
+        "top_keys": [
+          "total_count",
+          "jobs"
+        ],
+        "rows": 33,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "int",
+          "runner_name": "str",
+          "runner_group_id": "int",
+          "runner_group_name": "str"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-followup.json",
+        "bytes": 67769,
+        "type": "dict",
+        "top_keys": [
+          "total_count",
+          "jobs"
+        ],
+        "rows": 33,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "int",
+          "runner_name": "str",
+          "runner_group_id": "int",
+          "runner_group_name": "str"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-run-39135802830-followup.json",
+        "bytes": 31087,
+        "type": "dict",
+        "top_keys": [
+          "total_count",
+          "jobs"
+        ],
+        "rows": 29,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "int",
+          "runner_name": "str",
+          "runner_group_id": "int",
+          "runner_group_name": "str"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-run-39135901235-followup.json",
+        "bytes": 70159,
+        "type": "dict",
+        "top_keys": [
+          "total_count",
+          "jobs"
+        ],
+        "rows": 33,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "int",
+          "runner_name": "str",
+          "runner_group_id": "int",
+          "runner_group_name": "str"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/full-500-20261017/A250.json",
+        "bytes": 299859,
+        "type": "dict",
+        "top_keys": [
+          "run_id",
+          "head_sha",
+          "observed_at",
+          "run_status",
+          "run_conclusion",
+          "job_count",
+          "test_shards",
+          "statuses",
+          "assigned_runner_jobs",
+          "jobs"
+        ],
+        "rows": 253,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "NoneType",
+          "runner_name": "NoneType",
+          "runner_group_id": "NoneType",
+          "runner_group_name": "NoneType"
+        }
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/full-500-20261017/B250.json",
+        "bytes": 299859,
+        "type": "dict",
+        "top_keys": [
+          "run_id",
+          "head_sha",
+          "observed_at",
+          "run_status",
+          "run_conclusion",
+          "job_count",
+          "test_shards",
+          "statuses",
+          "assigned_runner_jobs",
+          "jobs"
+        ],
+        "rows": 253,
+        "job_keys": [
+          "check_run_url",
+          "completed_at",
+          "conclusion",
+          "created_at",
+          "head_branch",
+          "head_sha",
+          "html_url",
+          "id",
+          "labels",
+          "name",
+          "node_id",
+          "run_attempt",
+          "run_id",
+          "run_url",
+          "runner_group_id",
+          "runner_group_name",
+          "runner_id",
+          "runner_name",
+          "started_at",
+          "status",
+          "steps",
+          "url",
+          "workflow_name"
+        ],
+        "job_types": {
+          "id": "int",
+          "run_id": "int",
+          "workflow_name": "str",
+          "head_branch": "str",
+          "run_url": "str",
+          "run_attempt": "int",
+          "node_id": "str",
+          "head_sha": "str",
+          "url": "str",
+          "html_url": "str",
+          "status": "str",
+          "conclusion": "str",
+          "created_at": "str",
+          "started_at": "str",
+          "completed_at": "str",
+          "name": "str",
+          "steps": "list",
+          "check_run_url": "str",
+          "labels": "list",
+          "runner_id": "NoneType",
+          "runner_name": "NoneType",
+          "runner_group_id": "NoneType",
+          "runner_group_name": "NoneType"
+        }
+      }
+    ]
+  },
+  "other_pocket4_metadata": {
+    "files": [
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-crosspool/api-jobs-39097682108.json",
+        "sha256": "c109e56f4a853cfd8d63bb061f2adeb55aff0556d00e996609722548e95612a5",
+        "rows": 11,
+        "total_count": 11,
+        "run_ids": [
+          39097682108
+        ],
+        "statuses": {
+          "completed": 11
+        },
+        "conclusions": {
+          "success": 8,
+          "skipped": 3
+        },
+        "non_null_times": {
+          "created_at": 11,
+          "started_at": 11,
+          "completed_at": 11
+        },
+        "labels": {
+          "['windows-latest']": 8,
+          "['ubuntu-24.04']": 3
+        },
+        "observed_at": null
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-crosspool/api-jobs-39097684819.json",
+        "sha256": "f10cf0d3a1db66c5c6f9c4d0162f9f860c5a9db18679fceb23ab9079e8b5bfff",
+        "rows": 11,
+        "total_count": 11,
+        "run_ids": [
+          39097684819
+        ],
+        "statuses": {
+          "completed": 11
+        },
+        "conclusions": {
+          "success": 8,
+          "skipped": 3
+        },
+        "non_null_times": {
+          "created_at": 11,
+          "started_at": 11,
+          "completed_at": 11
+        },
+        "labels": {
+          "['macos-15']": 8,
+          "['ubuntu-24.04']": 3
+        },
+        "observed_at": null
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-first-page.json",
+        "sha256": "29fcdb5f7d8e305e6d258b86320be3790859cf5b45b89728638384859281cad0",
+        "rows": 33,
+        "total_count": 33,
+        "run_ids": [
+          39135901235
+        ],
+        "statuses": {
+          "completed": 24,
+          "queued": 9
+        },
+        "conclusions": {
+          "success": 23,
+          "None": 9,
+          "skipped": 1
+        },
+        "non_null_times": {
+          "created_at": 33,
+          "started_at": 33,
+          "completed_at": 24
+        },
+        "labels": {
+          "['ubuntu-slim']": 33
+        },
+        "observed_at": null
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-followup.json",
+        "sha256": "4784c96d70d0c8c962e6f92fa03b4c2d262687f76f9f727fe36310f73428b2ff",
+        "rows": 33,
+        "total_count": 33,
+        "run_ids": [
+          39135901235
+        ],
+        "statuses": {
+          "completed": 31,
+          "queued": 2
+        },
+        "conclusions": {
+          "success": 30,
+          "None": 2,
+          "skipped": 1
+        },
+        "non_null_times": {
+          "created_at": 33,
+          "started_at": 33,
+          "completed_at": 31
+        },
+        "labels": {
+          "['ubuntu-slim']": 33
+        },
+        "observed_at": null
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-run-39135802830-followup.json",
+        "sha256": "5d2fe1b462da32ece8803b3103777b3bd49ad689b424c0db19a32dc4b2981811",
+        "rows": 29,
+        "total_count": 29,
+        "run_ids": [
+          39135802830
+        ],
+        "statuses": {
+          "completed": 5,
+          "queued": 23,
+          "in_progress": 1
+        },
+        "conclusions": {
+          "success": 1,
+          "None": 24,
+          "skipped": 4
+        },
+        "non_null_times": {
+          "created_at": 29,
+          "started_at": 29,
+          "completed_at": 5
+        },
+        "labels": {
+          "['ubuntu-slim']": 1,
+          "['ubuntu-24.04']": 12,
+          "['ubuntu-latest']": 2,
+          "['macos-15']": 4,
+          "['windows-latest']": 8,
+          "['macos-15-intel']": 1,
+          "[]": 1
+        },
+        "observed_at": null
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/runner500-20261018-run39135901235/jobs-run-39135901235-followup.json",
+        "sha256": "99f11dcd31d2662f0554851b96084f4d616a1a4ef46f9c39e478a9e6be220784",
+        "rows": 33,
+        "total_count": 33,
+        "run_ids": [
+          39135901235
+        ],
+        "statuses": {
+          "completed": 33
+        },
+        "conclusions": {
+          "success": 32,
+          "skipped": 1
+        },
+        "non_null_times": {
+          "created_at": 33,
+          "started_at": 33,
+          "completed_at": 33
+        },
+        "labels": {
+          "['ubuntu-slim']": 33
+        },
+        "observed_at": null
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/full-500-20261017/A250.json",
+        "sha256": "8c2bdac72e88a35ca0668bd26cead669881a0c78311f7a33fa1e87dd0669643e",
+        "rows": 253,
+        "total_count": 253,
+        "run_ids": [
+          39004837428
+        ],
+        "statuses": {
+          "completed": 3,
+          "queued": 250
+        },
+        "conclusions": {
+          "skipped": 3,
+          "None": 250
+        },
+        "non_null_times": {
+          "created_at": 253,
+          "started_at": 253,
+          "completed_at": 3
+        },
+        "labels": {
+          "['ubuntu-24.04']": 3,
+          "['ubuntu-24.04-arm']": 250
+        },
+        "observed_at": "2026-10-17T05:07:23.202377+00:00"
+      },
+      {
+        "path": "/home/alex/.local/state/hepta-actions-capacity/full-500-20261017/B250.json",
+        "sha256": "2c61590a509c3c67e3cb98e1f21d9482cbdd57a7d741ffb560b57d0ead7be1a9",
+        "rows": 253,
+        "total_count": 253,
+        "run_ids": [
+          39004840761
+        ],
+        "statuses": {
+          "completed": 3,
+          "queued": 250
+        },
+        "conclusions": {
+          "skipped": 3,
+          "None": 250
+        },
+        "non_null_times": {
+          "created_at": 253,
+          "started_at": 253,
+          "completed_at": 3
+        },
+        "labels": {
+          "['ubuntu-24.04']": 3,
+          "['ubuntu-24.04-arm']": 250
+        },
+        "observed_at": "2026-10-17T05:07:31.189411+00:00"
+      }
+    ],
+    "db_schema": {
+      "requests": {
+        "rows": 57,
+        "columns": [
+          [
+            0,
+            "id",
+            "TEXT"
+          ],
+          [
+            1,
+            "digest",
+            "TEXT"
+          ],
+          [
+            2,
+            "kind",
+            "TEXT"
+          ],
+          [
+            3,
+            "status",
+            "TEXT"
+          ],
+          [
+            4,
+            "result",
+            "TEXT"
+          ],
+          [
+            5,
+            "created",
+            "REAL"
+          ]
+        ]
+      },
+      "notes": {
+        "rows": 1,
+        "columns": [
+          [
+            0,
+            "id",
+            "TEXT"
+          ],
+          [
+            1,
+            "text",
+            "TEXT"
+          ],
+          [
+            2,
+            "created",
+            "REAL"
+          ]
+        ]
+      }
+    },
+    "transport_metadata": [
+      {
+        "name": "1793657755493599668-tcp-15037.intent.json",
+        "type": "file",
+        "bytes": 170
+      },
+      {
+        "name": "1793657755493599668-tcp-15037.result.json",
+        "type": "file",
+        "bytes": 48
+      },
+      {
+        "name": "1793657755644098814-tcp-18080.intent.json",
+        "type": "file",
+        "bytes": 171
+      },
+      {
+        "name": "1793657755644098814-tcp-18080.result.json",
+        "type": "file",
+        "bytes": 49
+      },
+      {
+        "name": "current.json",
+        "type": "file",
+        "bytes": 249
+      },
+      {
+        "name": "watch.lock",
+        "type": "file",
+        "bytes": 0
+      }
+    ]
+  },
+  "desktop_schema": [
+    {
+      "path": "/home/qian-qi/.local/state/hepta-agent-os/audit.sqlite",
+      "exists": true,
+      "tables": {
+        "audit_events": {
+          "rows": 391,
+          "columns": [
+            [
+              0,
+              "id",
+              "TEXT"
+            ],
+            [
+              1,
+              "kind",
+              "TEXT"
+            ],
+            [
+              2,
+              "task_id",
+              "TEXT"
+            ],
+            [
+              3,
+              "tool_call_id",
+              "TEXT"
+            ],
+            [
+              4,
+              "summary",
+              "TEXT"
+            ],
+            [
+              5,
+              "payload_json",
+              "TEXT"
+            ],
+            [
+              6,
+              "created_at_unix_ms",
+              "INTEGER"
+            ]
+          ]
+        },
+        "tasks": {
+          "rows": 46,
+          "columns": [
+            [
+              0,
+              "id",
+              "TEXT"
+            ],
+            [
+              1,
+              "title",
+              "TEXT"
+            ],
+            [
+              2,
+              "description",
+              "TEXT"
+            ],
+            [
+              3,
+              "status_json",
+              "TEXT"
+            ],
+            [
+              4,
+              "created_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              5,
+              "updated_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              6,
+              "metadata_json",
+              "TEXT"
+            ]
+          ]
+        },
+        "approvals": {
+          "rows": 38,
+          "columns": [
+            [
+              0,
+              "id",
+              "TEXT"
+            ],
+            [
+              1,
+              "task_id",
+              "TEXT"
+            ],
+            [
+              2,
+              "tool_call_id",
+              "TEXT"
+            ],
+            [
+              3,
+              "tool_name",
+              "TEXT"
+            ],
+            [
+              4,
+              "reason",
+              "TEXT"
+            ],
+            [
+              5,
+              "status_json",
+              "TEXT"
+            ],
+            [
+              6,
+              "created_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              7,
+              "decided_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              8,
+              "decision_reason",
+              "TEXT"
+            ]
+          ]
+        },
+        "tool_runs": {
+          "rows": 54,
+          "columns": [
+            [
+              0,
+              "tool_call_id",
+              "TEXT"
+            ],
+            [
+              1,
+              "task_id",
+              "TEXT"
+            ],
+            [
+              2,
+              "tool_name",
+              "TEXT"
+            ],
+            [
+              3,
+              "arguments_json",
+              "TEXT"
+            ],
+            [
+              4,
+              "status_json",
+              "TEXT"
+            ],
+            [
+              5,
+              "requested_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              6,
+              "started_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              7,
+              "finished_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              8,
+              "output_json",
+              "TEXT"
+            ],
+            [
+              9,
+              "error",
+              "TEXT"
+            ],
+            [
+              10,
+              "approval_id",
+              "TEXT"
+            ],
+            [
+              11,
+              "policy_decision_json",
+              "TEXT"
+            ]
+          ]
+        },
+        "approval_grants": {
+          "rows": 0,
+          "columns": [
+            [
+              0,
+              "id",
+              "TEXT"
+            ],
+            [
+              1,
+              "tool_name",
+              "TEXT"
+            ],
+            [
+              2,
+              "tool_call_id",
+              "TEXT"
+            ],
+            [
+              3,
+              "task_id",
+              "TEXT"
+            ],
+            [
+              4,
+              "lifetime_json",
+              "TEXT"
+            ],
+            [
+              5,
+              "created_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              6,
+              "expires_at_unix_ms",
+              "INTEGER"
+            ],
+            [
+              7,
+              "boot_id",
+              "TEXT"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-delivery/delivery.sqlite3",
+      "exists": true,
+      "tables": {
+        "policy": {
+          "rows": 1,
+          "columns": [
+            [
+              0,
+              "schema",
+              "TEXT"
+            ],
+            [
+              1,
+              "owner",
+              "TEXT"
+            ],
+            [
+              2,
+              "contract",
+              "TEXT"
+            ],
+            [
+              3,
+              "lock_device",
+              "INTEGER"
+            ],
+            [
+              4,
+              "lock_inode",
+              "INTEGER"
+            ],
+            [
+              5,
+              "db_device",
+              "INTEGER"
+            ],
+            [
+              6,
+              "db_inode",
+              "INTEGER"
+            ]
+          ]
+        },
+        "deliveries": {
+          "rows": 4096,
+          "columns": [
+            [
+              0,
+              "delivery_id",
+              "TEXT"
+            ],
+            [
+              1,
+              "rpc_digest",
+              "TEXT"
+            ],
+            [
+              2,
+              "session_digest",
+              "TEXT"
+            ],
+            [
+              3,
+              "tool",
+              "TEXT"
+            ],
+            [
+              4,
+              "accepted",
+              "REAL"
+            ],
+            [
+              5,
+              "completed",
+              "REAL"
+            ],
+            [
+              6,
+              "state",
+              "TEXT"
+            ],
+            [
+              7,
+              "response_sha256",
+              "TEXT"
+            ],
+            [
+              8,
+              "response_bytes",
+              "INTEGER"
+            ],
+            [
+              9,
+              "refs",
+              "TEXT"
+            ],
+            [
+              10,
+              "local_write",
+              "TEXT"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-compute/router.sqlite3",
+      "exists": true,
+      "tables": {
+        "jobs": {
+          "rows": 0,
+          "columns": [
+            [
+              0,
+              "request_id",
+              "TEXT"
+            ],
+            [
+              1,
+              "digest",
+              "TEXT"
+            ],
+            [
+              2,
+              "provider",
+              "TEXT"
+            ],
+            [
+              3,
+              "account",
+              "TEXT"
+            ],
+            [
+              4,
+              "state",
+              "TEXT"
+            ],
+            [
+              5,
+              "lease_until",
+              "REAL"
+            ],
+            [
+              6,
+              "data",
+              "TEXT"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "voice_aggregate": {
+    "source": "/home/alex/.local/state/hepta-voice-pocket-migration/original-qianqi-ledger.sqlite3",
+    "aggregate": [
+      {
+        "kind": "local_note",
+        "status": "done",
+        "count": 1,
+        "time_min": 1791447243.098939,
+        "time_max": 1791447243.098939
+      },
+      {
+        "kind": "speech",
+        "status": "done",
+        "count": 42,
+        "time_min": 1791447243.1134937,
+        "time_max": 1791480940.7555168
+      },
+      {
+        "kind": "speech",
+        "status": "failed",
+        "count": 3,
+        "time_min": 1791451336.7990599,
+        "time_max": 1791451434.2425568
+      },
+      {
+        "kind": "speech",
+        "status": "interrupted",
+        "count": 7,
+        "time_min": 1791447261.8990889,
+        "time_max": 1791480835.747475
+      },
+      {
+        "kind": "speech",
+        "status": "unknown",
+        "count": 4,
+        "time_min": 1791447479.0278423,
+        "time_max": 1791481015.1242301
+      }
+    ],
+    "result_json_keys": {
+      "note_id:str": 1,
+      "status:str": 1,
+      "external_action:bool": 1,
+      "audio_generated:bool": 42,
+      "non_json_or_missing": 14,
+      "delivery:str": 33,
+      "framework:str": 11
+    }
+  },
+  "desktop_aggregate": {
+    "agent_os": {
+      "audit_events": {
+        "rows": 391,
+        "time_range": [
+          1778503942312,
+          1778566645992
+        ]
+      },
+      "tasks": {
+        "rows": 46,
+        "time_range": [
+          1778503942315,
+          1778566645917
+        ]
+      },
+      "approvals": {
+        "rows": 38,
+        "time_range": [
+          1778503942321,
+          1778566495322
+        ]
+      },
+      "tool_runs": {
+        "rows": 54,
+        "time_range": [
+          1778510131638,
+          1778566645971
+        ]
+      },
+      "audit_event_kinds": [
+        [
+          "\"approval_decided\"",
+          37
+        ],
+        [
+          "\"approval_grant_revoked\"",
+          1
+        ],
+        [
+          "\"approval_requested\"",
+          38
+        ],
+        [
+          "\"dbus_ping\"",
+          1
+        ],
+        [
+          "\"policy_evaluated\"",
+          78
+        ],
+        [
+          "\"task_created\"",
+          46
+        ],
+        [
+          "\"tool_finished\"",
+          52
+        ],
+        [
+          "\"tool_requested\"",
+          54
+        ],
+        [
+          "\"tool_started\"",
+          52
+        ],
+        [
+          "\"tool_validated\"",
+          32
+        ]
+      ],
+      "tool_names": [
+        [
+          "demo.approval_echo",
+          26
+        ],
+        [
+          "system.status",
+          28
+        ]
+      ],
+      "task_statuses": {
+        "running": 33,
+        "failed": 2,
+        "completed": 8,
+        "created": 2,
+        "waiting_for_approval": 1
+      },
+      "tool_statuses": {
+        "succeeded": 52,
+        "waiting_for_approval": 2
+      },
+      "approval_statuses": {
+        "approved": 35,
+        "denied": 2,
+        "pending": 1
+      },
+      "tool_time_presence": {
+        "requested_at_unix_ms": 54,
+        "started_at_unix_ms": 52,
+        "finished_at_unix_ms": 52
+      },
+      "tool_distinct_tasks": 52,
+      "orphan_tool_tasks": 21,
+      "metadata_key_counts": {
+        "last_approval": 37,
+        "source": 42,
+        "smoke": 2
+      }
+    },
+    "delivery": {
+      "rows": 4096,
+      "states": [
+        [
+          "outcome_unknown",
+          6
+        ],
+        [
+          "result_observed",
+          4090
+        ]
+      ],
+      "tools": [
+        [
+          "binary_read",
+          453
+        ],
+        [
+          "binary_upload",
+          3
+        ],
+        [
+          "binary_write",
+          125
+        ],
+        [
+          "computer_capabilities",
+          1
+        ],
+        [
+          "dc_get_tool_result",
+          34
+        ],
+        [
+          "dc_list_devices",
+          1
+        ],
+        [
+          "dc_list_directory",
+          1
+        ],
+        [
+          "dc_ping",
+          1
+        ],
+        [
+          "dc_read_file",
+          17
+        ],
+        [
+          "dc_read_process_output",
+          14
+        ],
+        [
+          "dc_start_process",
+          73
+        ],
+        [
+          "effective_config",
+          2
+        ],
+        [
+          "file_info",
+          45
+        ],
+        [
+          "hardware_snapshot",
+          9
+        ],
+        [
+          "host_health",
+          18
+        ],
+        [
+          "host_list",
+          18
+        ],
+        [
+          "image_read",
+          5
+        ],
+        [
+          "network_inspect",
+          1
+        ],
+        [
+          "process_cancel",
+          5
+        ],
+        [
+          "process_list",
+          5
+        ],
+        [
+          "process_list_page",
+          9
+        ],
+        [
+          "process_read",
+          1054
+        ],
+        [
+          "process_start",
+          652
+        ],
+        [
+          "process_status",
+          443
+        ],
+        [
+          "process_wait",
+          18
+        ],
+        [
+          "read_multiple_files",
+          630
+        ],
+        [
+          "shell_start",
+          366
+        ],
+        [
+          "text_editor",
+          4
+        ],
+        [
+          "view",
+          89
+        ]
+      ],
+      "time_range": [
+        1792751172.127486,
+        1793765355.589227,
+        1793754346.3280244,
+        1793765356.29421
+      ],
+      "dedup": {
+        "rpc_digest": 4085,
+        "session_digest": 0,
+        "response_sha256": 4093
+      }
+    }
+  },
+  "producer_semantics_verified": false,
+  "known_rpc_digest_counts_are_not_independent_task_counts": true
+}

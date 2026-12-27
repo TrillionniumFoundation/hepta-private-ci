@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "baseline": "causal_current_input8_residual",
+  "selected": "ridge:0.0001",
+  "parameters": 36,
+  "selection_sha256": "23e655c210abab028ac4f5458a3f86c1e3308f9706c6dbfa36f7ce3550d089b8",
+  "source_sha256": "6d0cb092f29492b8b98257a3c0cbb89f1b15c5b4ea700a93701b9f5cf70ad36e",
+  "metrics": {
+    "train": {
+      "transition_rows": 121187,
+      "components": 484748,
+      "mse": 0.09809964541080879,
+      "per_coordinate_mse": [
+        0.1158631355740577,
+        0.11579663534624934,
+        0.11536066326232618,
+        0.04537814746060194
+      ],
+      "mae": 0.11728524550267443,
+      "bias": -1.1891942308527153e-11,
+      "raw_mse": 0.3037223030005609,
+      "raw_per_coordinate_mse": [
+        0.40124634418587507,
+        0.4003048492438565,
+        0.39658853111654535,
+        0.016749487455966695
+      ],
+      "raw_units": "basis_points"
+    },
+    "development": {
+      "transition_rows": 3105,
+      "components": 12420,
+      "mse": 0.014309711721608158,
+      "per_coordinate_mse": [
+        0.0128918843869707,
+        0.012345342464634737,
+        0.012167990171280955,
+        0.019833629863546243
+      ],
+      "mae": 0.07004817173535312,
+      "bias": 0.0010810567991770264,
+      "raw_mse": 0.03411885947829529,
+      "raw_per_coordinate_mse": [
+        0.04464596486457573,
+        0.04267740974849885,
+        0.041831289905948546,
+        0.007320773394158026
+      ],
+      "raw_units": "basis_points"
+    }
+  },
+  "external_development_used_for_selection": false,
+  "external_test_used": false,
+  "seconds": 0.2832868249970488
+}

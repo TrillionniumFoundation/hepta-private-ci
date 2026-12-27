@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.hcsn.stem.worker-cost-role.v1",
+  "artifact": {
+    "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_initial/worker_cost_model.pt",
+    "sha256": "fa58114a5a2a005f6232e41f9fda326d3582ac9f022a8603d826e692782f7917",
+    "bytes": 201635891
+  },
+  "actual_parameters": 100782083,
+  "hidden_width": 1024,
+  "net_changed_elements": 3075,
+  "body_changed_elements": 0,
+  "frontend_changed_elements": 0,
+  "randomly_initialized_frontend_elements": 17408,
+  "head_changes": {
+    "heads.cost_log.weight": {
+      "changed_elements": 1024,
+      "elements": 1024,
+      "after_sha256": "e94d737bac9315339c7f9d44d410c19fdc5777ee03b7309e23928e3e6d51190d",
+      "before_sha256": "cb5658b3ab3e61659e16388d7b31747cfbf8a0715150dd8a3d26104aa25d8099"
+    },
+    "heads.cost_log.bias": {
+      "changed_elements": 1,
+      "elements": 1,
+      "after_sha256": "68853907d5f4c713555a18a5b9e56272e3492e427e50e449e3a826eb7cb59629",
+      "before_sha256": "8e89d17835342bc2ec183c8d04f22f1b5ecdd1e92220c4d15ff2eada9b0dcf87"
+    },
+    "heads.exit_class.weight": {
+      "changed_elements": 2048,
+      "elements": 2048,
+      "after_sha256": "6d7dfddb463bf16a866eb7af2d9bb4facaa6188c9d5c77d4c4b31e42b34ea204",
+      "before_sha256": "2d5ce08c7f6b82156fe50aa7dc3ac988f4f778886aea082e37dcb9cdbbd17db2"
+    },
+    "heads.exit_class.bias": {
+      "changed_elements": 2,
+      "elements": 2,
+      "after_sha256": "cc7bea58546b2df4b01c3dbfc84b67a6656dea140cbdc54288a84cc3db40e557",
+      "before_sha256": "3b4e23f6c2cc37690ce517adb06b47ff72d4cd73b6151211f29e4a31a604377b"
+    }
+  },
+  "non_head_tensors_bitwise_unchanged": true,
+  "unique_development_inputs": 731,
+  "development_rows": 6682,
+  "hidden_max_abs_difference": 0.0,
+  "gpu_cpu_probability_max_abs": 7.554226108541506e-08,
+  "gpu_cpu_log_location_max_abs": 1.239776611328125e-05,
+  "metric_differences": {
+    "log_mse": 9.940412404318977e-08,
+    "group_log_mse": 1.1372550212662702e-07,
+    "brier": 2.100854074038594e-10,
+    "group_brier": 1.984714753655581e-10,
+    "log_loss": 1.2994565423696258e-09
+  },
+  "runtime_development_metrics": {
+    "rows": 6682,
+    "request_groups": 6650,
+    "nonzero_exits": 512,
+    "log_mse": 1.472042047381163,
+    "log_mae": 0.933020045684799,
+    "group_log_mse": 1.4689570837652013,
+    "raw_location_mae_ms": 61963.185215732985,
+    "raw_location_rmse_ms": 1027061.1574529238,
+    "brier": 0.06952740304594819,
+    "group_brier": 0.06900038038184997,
+    "log_loss": 0.26116013295582213,
+    "group_log_loss": 0.25954614062679443,
+    "auc": 0.7499692944692058,
+    "average_precision": 0.2937375952078324,
+    "probability_calibration_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "n": 6676,
+        "predicted": 0.06039773556721662,
+        "observed": 0.07594367884961055
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "n": 6,
+        "predicted": 0.10032678859521556,
+        "observed": 0.8333333333333334
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      }
+    ],
+    "calibration_claim": false,
+    "negative_log_predictions_projected": 61
+  },
+  "worker_test_used": false,
+  "core_retrained_in_this_phase": false,
+  "frontend_fitted": false,
+  "general_foundation_quality_established": false,
+  "numerical_tolerances": {
+    "gpu_cpu_log_location_max_abs": 0.0005,
+    "gpu_cpu_probability_max_abs": 5e-05,
+    "log_mse": 0.005,
+    "group_log_mse": 0.005,
+    "brier": 5e-05,
+    "group_brier": 5e-05,
+    "log_loss": 0.0005
+  },
+  "qualified": true,
+  "numerical_gate_failures": []
+}

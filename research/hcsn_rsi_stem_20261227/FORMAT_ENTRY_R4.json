@@ -1,0 +1,396 @@
+{
+  "schema": "hepta.hcsn.final-format-entry.v4",
+  "started_utc": "2026-12-27T14:07:19.056142+00:00",
+  "completed_utc": "2026-12-27T14:07:19.818940+00:00",
+  "environment": "local executor; original repository formatter files restored by exact Git blob",
+  "command": [
+    "/workspace/scratch/49878d3f9741/hcsn_stem49878/format_runtime/just",
+    "fmt",
+    "--base",
+    "9f1ae4287ce04762858634d5551618aa94c6cfb4"
+  ],
+  "cwd": "/workspace/scratch/49878d3f9741/hcsn_stem49878/delivery/codex-rs",
+  "base": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "local_head_at_execution": "8091919fd0ad47924d1edd655e9d218a7a3588b6",
+  "just_version": "just 1.60.0",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "==> Rust formatter failed\n$ rustfmt --edition 2021 --config imports_granularity=Item,skip_children=true -- /workspace/scratch/49878d3f9741/hcsn_stem49878/delivery/research/hcsn_rsi_stem_20261227/worker_cost_data/reference_source/jobs.rs\n[Errno 2] No such file or directory: 'rustfmt'\nFormatting failed: Rust\nerror: recipe `fmt` failed on line 51 with exit code 1\n",
+  "python_source_files": 90,
+  "source_bytes_unchanged": true,
+  "sources": {
+    "research/hcsn_rsi_stem_20261227/worker_cost_data/reference_source/runner_65564ce7.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/aggregate_worker_prospective_replay_v1.py": {
+      "bytes": 7856,
+      "sha256": "c87b9e6b2a4cd3d7e00be6e06e7e48cac0acc314539c5894e64f1bee579e412f"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/export_worker_prospective_replay_v1.py": {
+      "bytes": 16763,
+      "sha256": "c831263692b8751cc2828f869db8a7bcbbe805bdd8589090455a0ee981e4c036"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/freeze_worker_prospective_replay_v1.py": {
+      "bytes": 3663,
+      "sha256": "4423a907f81a6cdb5cef571eb9e078f84b66336a2f8ab82e61ee10b260bfb1f2"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/qualify_worker_observer_v1.py": {
+      "bytes": 7532,
+      "sha256": "e3f57a5316564cda7c193116151438ee6c24849d34d78a9e33dbf38735140584"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/qualify_worker_prospective_replay_v1.py": {
+      "bytes": 8274,
+      "sha256": "21d93c6acaf9f0345fac6e7281547eeca9491d4c50281f0ab15f7114be1d9fdb"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/verify_worker_prospective_replay_v1.py": {
+      "bytes": 9037,
+      "sha256": "33cf7d622c530ba718855eea221dae65e6cf0706bcc32e0c998680750e6f8b04"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/worker_metadata_projection.py": {
+      "bytes": 4619,
+      "sha256": "251b625a10bcc64c7152c04037f0e3baf28dd7f0abf5f72898f0ec5c61871d5f"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_data/source/worker_observer_v1.py": {
+      "bytes": 18812,
+      "sha256": "c576d99b54b548e7ff96764bf1441c86c2d296a1fcbdc65c95a1c1f456b5f661"
+    },
+    "research/hcsn_rsi_stem_20261227/worker_prospective_evaluation/aggregate_review.py": {
+      "bytes": 4180,
+      "sha256": "c294f6d10635d357266e14641e836fd2b1536e576baa851bc5b1033b89ccee1e"
+    },
+    "tools/hcsn/rsi_stem_20261227/campaign_data.py": {
+      "bytes": 9456,
+      "sha256": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23"
+    },
+    "tools/hcsn/rsi_stem_20261227/checkpoint_runtime.py": {
+      "bytes": 18325,
+      "sha256": "2dd8681e7d95e19ed3b10b85602b761a5dae229953c8941c9d743183905c387f"
+    },
+    "tools/hcsn/rsi_stem_20261227/collect_campaign_index.py": {
+      "bytes": 3919,
+      "sha256": "4bedffded4dd81457646125c460bca9fd0acc9fc8247233262344afcc95264ea"
+    },
+    "tools/hcsn/rsi_stem_20261227/compare_weight_edit.py": {
+      "bytes": 7403,
+      "sha256": "0539430c3eab3fa2da8a744faf4186e52e61290e98387466f99c7d9186f2b99c"
+    },
+    "tools/hcsn/rsi_stem_20261227/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    "tools/hcsn/rsi_stem_20261227/credit_assignment_review.py": {
+      "bytes": 14545,
+      "sha256": "0046d9b56f54bcecab880026911fbd34aba2a89361eb68b33d805342faba8d33"
+    },
+    "tools/hcsn/rsi_stem_20261227/data_export/combine_observed_v3.py": {
+      "bytes": 7550,
+      "sha256": "d9c083596b90992322696293806d4217a6d764a09b890528fcb59c700e49046c"
+    },
+    "tools/hcsn/rsi_stem_20261227/data_export/export_actions_metadata.py": {
+      "bytes": 8023,
+      "sha256": "e4244179c9d8d5ee1c06b366ecd545364c481d66a2ff479041d7ce316327f1eb"
+    },
+    "tools/hcsn/rsi_stem_20261227/data_export/export_attribution_observations.py": {
+      "bytes": 8253,
+      "sha256": "6864973db9323f463cb8913a906333d31232ca771550a4e55ac961f949a90e2b"
+    },
+    "tools/hcsn/rsi_stem_20261227/data_export/export_current100k.py": {
+      "bytes": 8144,
+      "sha256": "526c93829ff95e56ce1291d8b47c76a210d9bfb1d3d7eb3c35d06af0989e0d99"
+    },
+    "tools/hcsn/rsi_stem_20261227/data_export/export_terminal_combined_v2.py": {
+      "bytes": 9523,
+      "sha256": "911a32d1633e41d2b15571205b42cd876c3af06886b714740740dfbdd4bc45c6"
+    },
+    "tools/hcsn/rsi_stem_20261227/evaluate_frozen_campaign.py": {
+      "bytes": 5951,
+      "sha256": "e4a5bf624d51e8e541e2f74c411816feb9ec161679e145bd0d49d120fd8ff599"
+    },
+    "tools/hcsn/rsi_stem_20261227/guarded_edit.py": {
+      "bytes": 18764,
+      "sha256": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e"
+    },
+    "tools/hcsn/rsi_stem_20261227/lag_history_phase/lag_history_baseline.py": {
+      "bytes": 7597,
+      "sha256": "0a40cfb795289a754a248f0a787624ee0d47365e48c40f2cbf6b646f0ab80fb5"
+    },
+    "tools/hcsn/rsi_stem_20261227/model.py": {
+      "bytes": 12688,
+      "sha256": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a"
+    },
+    "tools/hcsn/rsi_stem_20261227/parent_parameter_audit/count_parent_net_changes.py": {
+      "bytes": 6916,
+      "sha256": "22ea37560d1864cd72c0b86a35ba1e9c5ca65ed379e8b710594ab32bca3b24ea"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/build_report.py": {
+      "bytes": 5145,
+      "sha256": "79ffd5b8d073699b143b634dd7463e869b7a1ff17f406d73953515366216a552"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/collect.py": {
+      "bytes": 16700,
+      "sha256": "6f3f9aecb9eb087379fcb10b45e5888a2008830b2dc39b0ee653e9e850f2a9d0"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/common.py": {
+      "bytes": 7056,
+      "sha256": "8d79405ccc2fe59aa0fdf388a26bd23d18e256a8a8e4179a09210491f2908073"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/finish.py": {
+      "bytes": 4906,
+      "sha256": "79dfb8b6db52708c522bbbd4f353bfe7b4e7581c6cdb40433d27b6fc31b250f2"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/fit.py": {
+      "bytes": 9867,
+      "sha256": "f2b6717931c0d4bc331dc238587f40de860ce645880c8426fb4f461481e93d59"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/independent_review.py": {
+      "bytes": 6141,
+      "sha256": "c5f8e58a1c32e3fb1f6ed18d74b5b0cc09630fd57b96f6d116b26ccde43d8625"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/qualify.py": {
+      "bytes": 6997,
+      "sha256": "7cd689f6269fc9c19cf425690737641b3745ae989b0a358c1a2e013671a573e0"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/raw_baseline.py": {
+      "bytes": 3552,
+      "sha256": "6d0cb092f29492b8b98257a3c0cbb89f1b15c5b4ea700a93701b9f5cf70ad36e"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/runtime.py": {
+      "bytes": 10033,
+      "sha256": "43e1863c5e293173bc1ca82753e480d769516240ebdc8a19271b3e38f0dd1f0a"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_scale_extension/aggregate_scale_v2.py": {
+      "bytes": 24059,
+      "sha256": "3a56ad7e5e647b6af7da1838054d5e7a7ad0d8f0e07388d27d5e1ae1e22a162a"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_scale_extension/count_parent_net_changes.py": {
+      "bytes": 6916,
+      "sha256": "22ea37560d1864cd72c0b86a35ba1e9c5ca65ed379e8b710594ab32bca3b24ea"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_scale_extension/initial_reference.py": {
+      "bytes": 5719,
+      "sha256": "3cc08a794eab2eea3a126c76d3ae5a4f0653084a5393ff2382fb4eb9c5fb089c"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_scale_extension/pilot_resource.py": {
+      "bytes": 2845,
+      "sha256": "a2202c46ca8f677e966d46ef0e28bd202de53cd9c1e15aea220aa02bfc0f8f81"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_scale_extension/recover_stage_delivery.py": {
+      "bytes": 18046,
+      "sha256": "128a04fcb0d7a2958b326943be5c9755d592263c5b795d76756ef6a02918fbe2"
+    },
+    "tools/hcsn/rsi_stem_20261227/prediction_residual_scale_extension/stage_scale_receipts.py": {
+      "bytes": 5370,
+      "sha256": "3e6d1c7b2812e848a65e7fbbb0413241eccc2eecf36f88e390ea90fc9d2586bc"
+    },
+    "tools/hcsn/rsi_stem_20261227/qualify_campaign_runner.py": {
+      "bytes": 3411,
+      "sha256": "a111c7706f75aff26a44cd21ea655435c536e692317aba9333296bacdd622ba1"
+    },
+    "tools/hcsn/rsi_stem_20261227/qualify_checkpoint_runtime.py": {
+      "bytes": 7977,
+      "sha256": "b4d034c822feb7ad91f49221f486ad65309601899d096f08e409ebcd8f0c5db5"
+    },
+    "tools/hcsn/rsi_stem_20261227/qualify_model.py": {
+      "bytes": 9629,
+      "sha256": "79bc18a5012bc0168c9d29756e90d67eb926e9816656e2a8285663b1ece528f7"
+    },
+    "tools/hcsn/rsi_stem_20261227/qualify_runtime_contract.py": {
+      "bytes": 21841,
+      "sha256": "43de0df8593ff67e29ea192e3f8270970f1165b6e721128f9b862c70542b5437"
+    },
+    "tools/hcsn/rsi_stem_20261227/qualify_shared_latent_runtime.py": {
+      "bytes": 13001,
+      "sha256": "cd5b2ed1732f8eb060c4af3de4e63851111d8b9df6cd23c807f68969a0de73ca"
+    },
+    "tools/hcsn/rsi_stem_20261227/qualify_weight_edit.py": {
+      "bytes": 5587,
+      "sha256": "2b07c78730931cf8c51591fb11236566a89019262e56c2648343c9c935b8c80d"
+    },
+    "tools/hcsn/rsi_stem_20261227/reference_source/cell.py": {
+      "bytes": 3013,
+      "sha256": "a5093a2aea5711c20da358c20c1b7d849f64f7db682ac26d66c3920bba44e8b2"
+    },
+    "tools/hcsn/rsi_stem_20261227/reference_source/continuous.py": {
+      "bytes": 4558,
+      "sha256": "c4d8e82adc4c983d3bab4d41e62e45ce026b1f94db773f7756ef8dae3cb677fd"
+    },
+    "tools/hcsn/rsi_stem_20261227/review_guarded_edit.py": {
+      "bytes": 9526,
+      "sha256": "9601205b19bc966635d061f7a05616913ad3aa562c8430e7083368322d5774fe"
+    },
+    "tools/hcsn/rsi_stem_20261227/review_weight_edit.py": {
+      "bytes": 8547,
+      "sha256": "4ae40e6e257e5ea93621166808bb537c7c4e69e5dfd80a8580809a60a8d89d99"
+    },
+    "tools/hcsn/rsi_stem_20261227/runtime_contract.py": {
+      "bytes": 23923,
+      "sha256": "32403bd49042a41ec8b14a1ca5fa81c00ec71dd45fa19daece1d41ffd19abd53"
+    },
+    "tools/hcsn/rsi_stem_20261227/scale_probe.py": {
+      "bytes": 3933,
+      "sha256": "583b9e5e8d473d485f3b8bc2212409f5fdb04c2bd2fc2a1d37cfdc30c3904319"
+    },
+    "tools/hcsn/rsi_stem_20261227/shared_latent_runtime.py": {
+      "bytes": 10856,
+      "sha256": "97365042069280b4c5c1d881bfe117c9b170fbe73ac265621a0c35da37085fd3"
+    },
+    "tools/hcsn/rsi_stem_20261227/stem_bundle/bundle.py": {
+      "bytes": 16169,
+      "sha256": "1e4b968d42904803218e7c6d359a7bd36ec7046b81f018d4564af0876b7b9f3b"
+    },
+    "tools/hcsn/rsi_stem_20261227/stem_bundle/qualify_bundle.py": {
+      "bytes": 10863,
+      "sha256": "fc64c7f3c03bc976f4e18b422c4122d2d2a747bb641c3708c7446dbbad57420e"
+    },
+    "tools/hcsn/rsi_stem_20261227/train_stem_campaign.py": {
+      "bytes": 23450,
+      "sha256": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+    },
+    "tools/hcsn/rsi_stem_20261227/value_role_phase/value_role_phase.py": {
+      "bytes": 19639,
+      "sha256": "e623d344f6c727c4599b46dfa21a23946869f33521fe563097e972885e843b15"
+    },
+    "tools/hcsn/rsi_stem_20261227/value_role_phase/value_role_ridge.py": {
+      "bytes": 8465,
+      "sha256": "5748051d9351a54651a7b4ccba2a7b11f361900f8083779bf0c42860c474e277"
+    },
+    "tools/hcsn/rsi_stem_20261227/weight_edit_train.py": {
+      "bytes": 38273,
+      "sha256": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_causal_observer/qualify_worker_observer_v1.py": {
+      "bytes": 7532,
+      "sha256": "e3f57a5316564cda7c193116151438ee6c24849d34d78a9e33dbf38735140584"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_causal_observer/worker_metadata_projection.py": {
+      "bytes": 4619,
+      "sha256": "251b625a10bcc64c7152c04037f0e3baf28dd7f0abf5f72898f0ec5c61871d5f"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_causal_observer/worker_observer_v1.py": {
+      "bytes": 18812,
+      "sha256": "c576d99b54b548e7ff96764bf1441c86c2d296a1fcbdc65c95a1c1f456b5f661"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_data/build_worker_cost_dataset.py": {
+      "bytes": 12502,
+      "sha256": "12e288bc45f88f7e5c7c5fcc550030cb4cd7e5f372fc9d5805b82f0dfec29a2f"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_data/scan_worker_cost_metadata.py": {
+      "bytes": 7674,
+      "sha256": "0f314cdb512016bbc1e1143aec2987d244ce92b976b3c13ddb0f1b84078ee992"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_data/verify_worker_cost_dataset.py": {
+      "bytes": 2826,
+      "sha256": "a73febcb805c593de739d88d2f0b04b391b5ba40bf87d48bc58590ae2340dd07"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_data/worker_metadata_projection.py": {
+      "bytes": 4619,
+      "sha256": "251b625a10bcc64c7152c04037f0e3baf28dd7f0abf5f72898f0ec5c61871d5f"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_data/worker_train_input_information.py": {
+      "bytes": 10964,
+      "sha256": "4cdd9a402327dee953dc3e1c22ba9175269e63136478493ce72cf2f44e78b8a5"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/audit_execution_context.py": {
+      "bytes": 2714,
+      "sha256": "750e696fd37a5e68c687bfe4d705f48796da2d87c352da41e8f0f468cb291816"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/common.py": {
+      "bytes": 8049,
+      "sha256": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/data.py": {
+      "bytes": 8170,
+      "sha256": "6f5c32a76aca28e1986ef79fd9808a7487dd8a4acd5b82acf8dd2331ee2b15d5"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/fit.py": {
+      "bytes": 11350,
+      "sha256": "18ea33b015c5155cde0376afa9376d90b867b3db85e152eecddeacc039ab4d67"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/fit_admissible.py": {
+      "bytes": 7344,
+      "sha256": "0b422e7315bb9d92bbd65af4aabbe0032ede524ca643c916ee924f2f60ea3847"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/fit_solver_admissible.py": {
+      "bytes": 8466,
+      "sha256": "063f948cc872f0af5a06f422974ff7408a7c6764fff2dea16de72f2e5dcd8361"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/phase.py": {
+      "bytes": 19036,
+      "sha256": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/qualify_numeric_runtime.py": {
+      "bytes": 5135,
+      "sha256": "31c5c71f3648f640e9508615dca6950c21b3c74d5d03b20fbd296612b81c54a1"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/qualify_solver_extension.py": {
+      "bytes": 5791,
+      "sha256": "63aa2271a8cc26430ce3296161d2d67efe3bc537e2e76643c621424aecdd62f6"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/qualify_worker_shared_runtime.py": {
+      "bytes": 3503,
+      "sha256": "57533420fba86ed549fa4223e23eb0cae24866b1f63d6a046bd7cbe2ce0d0b66"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/report_baselines.py": {
+      "bytes": 1944,
+      "sha256": "2ca0ccb75e803a1e66ceb9af7c76adc0ffa43857ad2688a7c3c0897cc018697b"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/run_segment.py": {
+      "bytes": 1574,
+      "sha256": "ecef0ff0cfdb6409f120c55012535f41639f6d40a4526bb1d1642ec9264ce00c"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/run_segment_admissible.py": {
+      "bytes": 1585,
+      "sha256": "8120de109786bf8b52f6b29c3e5144ff19a304913942bd17f686a6c488a154b3"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/run_segment_solver_admissible.py": {
+      "bytes": 1592,
+      "sha256": "27973e83e788fe3ac1e6d143df7f2fd0f8c0b62888978bc1504b2bed16246e8c"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_cost_phase/solver_candidates.py": {
+      "bytes": 4835,
+      "sha256": "e80e248498e0078e1a6c0ff344ce80e4a3c5d6f14576fb870dbf8de1b5980c97"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_prospective_eval/evaluate.py": {
+      "bytes": 14009,
+      "sha256": "3281a07d829f86252fd64af4ca2b186ffe80698662541f32540b1efcca0256de"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_prospective_eval/qualify_masks.py": {
+      "bytes": 4738,
+      "sha256": "f92739e2dffffba58d478d62712aba9bd5bb3db7203e047aabcb8eef90535c2d"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_retrospective_eval/evaluate.py": {
+      "bytes": 40692,
+      "sha256": "8ec75d5c6244566b15980419b7fe82859ca1ea0d211be8c2e8befc60ade85342"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_retrospective_eval/make_bindings.py": {
+      "bytes": 4890,
+      "sha256": "73102444a79c1df98f2e94c8a429a6a2e816bc8362819749efd39136ada2c9e4"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_retrospective_eval/materialize_predefined_baselines.py": {
+      "bytes": 6778,
+      "sha256": "1fccc2fa7856bfd98f7f26ecdb984eb5a01522ab8a87cc0925e91070bb3a0e07"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_retrospective_eval/qualify.py": {
+      "bytes": 13285,
+      "sha256": "5efc966cb5cac72d13f1c4522e848fd15a1779bce2a673fe8984221bcaf69e88"
+    },
+    "tools/hcsn/rsi_stem_20261227/worker_retrospective_eval/retrospective_core.py": {
+      "bytes": 19604,
+      "sha256": "5a8e307f6cd20114a39351feca4dc0473d42cf4d860cb09e8e1eb31be936ab76"
+    }
+  },
+  "formatter_source_sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+  "just_shell_sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+  "just_runtime": {
+    "source": "official casey/just GitHub release",
+    "version": "1.60.0",
+    "asset_url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz",
+    "archive_sha256": "c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131",
+    "github_api_digest_verified": true,
+    "binary_sha256": "ac08ccfbe85ec5098c9b0c2e303755993ceae1e869430728a4ac78c1170f32da",
+    "binary_path": "/workspace/scratch/49878d3f9741/hcsn_stem49878/format_runtime/just",
+    "bytes": 7045248
+  },
+  "scope": "Actual standard just fmt with explicit base includes committed and local changes. Registry selects no formatter for these research/tools Python paths; this is not a claim of Python style enforcement or Rust tests."
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.worker.frozen-retrospective-test.v1",
+  "stage": "protocol_and_implementation_before_test_array_read",
+  "evaluation_kind": "one frozen retrospective historical TEST evaluation",
+  "required_arms": [
+    "0p1b_transfer",
+    "0p1b_initial",
+    "0p5b_transfer",
+    "0p5b_initial",
+    "1b_transfer",
+    "1b_initial"
+  ],
+  "baselines": [
+    "metadata",
+    "constant",
+    "exe_shrink20"
+  ],
+  "optional_baselines": "constant/exe_shrink20 require independently frozen TRAIN parameter materialization before final freeze; otherwise unavailable",
+  "baseline_selection_reference": "fixed baseline NPZ selection_sha256 identifies original metadata TRAIN provenance only; baseline_kind fixes constant/exe_shrink20 formula and does not claim selection as a winner",
+  "dataset_sha256": "cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+  "normalization_plan_sha256": "f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393",
+  "expected_counts": {
+    "rows": 73631,
+    "train": 39974,
+    "development": 6682,
+    "retrospective_test": 26712
+  },
+  "input_fields": [
+    "exe_python",
+    "exe_shell",
+    "exe_build_tool",
+    "exe_repository_tool",
+    "exe_filesystem_inspection",
+    "exe_system_tool",
+    "exe_other_language_runtime",
+    "exe_hepta_binary",
+    "timeout_seconds",
+    "cpu_quota_percent",
+    "memory_max_bytes",
+    "nice",
+    "present_timeout_seconds",
+    "present_cpu_quota_percent",
+    "present_memory_max_bytes",
+    "present_nice"
+  ],
+  "input_width": 16,
+  "test_interval_utc": [
+    "2026-12-21T00:00:00+00:00",
+    "2026-12-27T00:00:00+00:00"
+  ],
+  "primary": "all 26712 archived retrospective_test_indices, identical to split_id=2 and both usable masks; no outcome-dependent row deletion",
+  "labels": {
+    "duration": "log1p((end_unix_ms-start_unix_ms)/1000); supervisor wall elapsed",
+    "exit": "qualified normal uncensored durable process exit != 0",
+    "pending_timeout_cancel_signal": "excluded by original frozen masks; never zero duration or success"
+  },
+  "decoder": "unchanged frozen common.decode: max(cost_log,0), 1000*expm1; reject above log1p((2**63-1)/1000); sigmoid(logit1-logit0)",
+  "metrics": [
+    "log_MSE",
+    "log_MAE",
+    "Brier",
+    "binary_log_loss_nats",
+    "request_group_mean_log_MSE",
+    "request_group_mean_Brier",
+    "raw_backtransformed_log_location_MAE_ms"
+  ],
+  "logarithm": "natural",
+  "log_loss_epsilon": 1e-15,
+  "physical_weight": "one per qualified physical execution, including repeated inputs",
+  "request_group_weight": "arithmetic mean of within-group mean error; each observed request group has equal weight",
+  "novelty_reference": "qualified TRAIN and qualified TRAIN+development inputs only; no labels from these references are loaded by evaluator",
+  "cohorts": [
+    "primary_all_test",
+    "raw_seen_train",
+    "raw_new_train",
+    "raw_seen_train_development",
+    "raw_new_train_development",
+    "q24_seen_train",
+    "q24_new_train",
+    "q24_seen_train_development",
+    "q24_new_train_development",
+    "exe_python",
+    "exe_shell",
+    "exe_build_tool",
+    "exe_repository_tool",
+    "exe_filesystem_inspection",
+    "exe_system_tool",
+    "exe_other_language_runtime",
+    "exe_hepta_binary"
+  ],
+  "subgroup_policy": "all listed cohorts reported, including empty unavailable cohorts; no selecting the best subgroup",
+  "comparisons": [
+    "each available arm/baseline minus metadata",
+    "transfer minus matched initial at each of three scales",
+    "0p5b_transfer minus 0p1b_transfer",
+    "1b_transfer minus 0p1b_transfer"
+  ],
+  "source_blinding_scope": "TEST row arrays are not read during protocol/source preparation. Published source manifest aggregates were already available and are not claimed blinded.",
+  "final_freeze": "all six qualified materializations, artifact/selection/head/feature receipts, four runtime sources, actual training helper sources, model sources, normalization and available baselines must bind before TEST opens",
+  "authorization": "root reviews and publishes final freeze before explicit --acknowledge-test-read prepare; this program creates no schedule and makes no GPU call at freeze",
+  "source_profile": "exact frozen WorkerCostRuntime; batch=1,time=1,cold per request; full width latent and original decoder",
+  "worker_cache": "only identical normalized/clipped/f32/Q24 int32 inputs under the same arm, weights, normalization, source and numerical profile; preserve inverse multiplicities",
+  "metadata_cache": "exact unclipped normalized inputs; frozen FP32 patch through original fit.infer, CPU threads=2",
+  "bounded_execution": {
+    "one_arm_per_process": true,
+    "unique_inputs_per_chunk": 16,
+    "max_requested_time_budget_seconds": 240,
+    "no_automatic_restart": true
+  },
+  "failure_policy": "nonfinite/out-of-declared-range prediction makes the entire arm unevaluable with no partial metric or row removal; infrastructure interruption remains incomplete and resumable with exact bindings",
+  "no_refit": true,
+  "no_normalization_update": true,
+  "no_threshold_update": true,
+  "no_test_checkpoint_selection": true,
+  "prior_development_exposure": "development metrics were available during research; final choices were recorded from declared TRAIN-only procedures and are frozen for this test",
+  "limitations": [
+    "one host and historical mixtures of workloads",
+    "publication/availability time of historical metadata is not fully established",
+    "not prospective, online, prelaunch, counterfactual routing, CPU/GPU cost, task success or task utility",
+    "request group separation does not prove separation of unknown user-task episodes",
+    "inputs may repeat across request groups; novelty diagnostics do not add independent samples",
+    "no calibration, general foundation-model capability or full RSI credit-assignment claim"
+  ]
+}

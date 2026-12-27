@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.hcsn.stem.value-role-calibration.v1",
+  "status": "fit_complete",
+  "selection": {
+    "family": "mean",
+    "alpha": null,
+    "oof_mse_usd2": 3124.1316696617478
+  },
+  "selection_sha256": "7a76c0086f6a353fc50cdbaae97fed3fd962b4443e83d3bac40d34fe7f712e85",
+  "external_development": {
+    "partition": "retrospective_development",
+    "used_for_selection": false,
+    "selected_fp64_head": {
+      "count": 9,
+      "mse_usd2": 245.7754201116666,
+      "rmse_usd": 15.677226161271852,
+      "mae_usd": 12.470695516428712,
+      "bias_usd": 0.2660329171857201,
+      "residual_centered_mse_usd2": 245.7046465986402
+    },
+    "parent_materialized_head": {
+      "count": 9,
+      "mse_usd2": 439.8710513039441,
+      "rmse_usd": 20.973103044231298,
+      "mae_usd": 18.57069606507085,
+      "bias_usd": -13.619998954982178,
+      "residual_centered_mse_usd2": 254.36667977022853
+    },
+    "parent_fp64_linear_reconstruction": {
+      "count": 9,
+      "mse_usd2": 439.40692234101607,
+      "rmse_usd": 20.96203526237412,
+      "mae_usd": 18.55229344525325,
+      "bias_usd": -13.602508572603169,
+      "residual_centered_mse_usd2": 254.37868287327333
+    },
+    "training_mean": {
+      "count": 9,
+      "mse_usd2": 245.7754201116666,
+      "rmse_usd": 15.677226161271852,
+      "mae_usd": 12.470695516428712,
+      "bias_usd": 0.2660329171857201,
+      "residual_centered_mse_usd2": 245.7046465986402
+    }
+  },
+  "training_metrics": {
+    "count": 371,
+    "mse_usd2": 2570.256805731736,
+    "rmse_usd": 50.69770020160418,
+    "mae_usd": 26.74775295079466,
+    "bias_usd": -1.876905339743661e-15,
+    "residual_centered_mse_usd2": 2570.256805731736
+  },
+  "patch": {
+    "path": "/home/alex/hcsn_stem49878/value_phase_results/0p1b_step16/fit/value_head_patch.npz",
+    "sha256": "2f772013673878c889a15fac5fef0fc39c2226273c4cfba5967f5cc606e42dc5",
+    "bytes": 3841
+  },
+  "model_weights_changed": false,
+  "materialization_required": true,
+  "claim": "A conditional Value-role calibration candidate, not a new foundation capability result."
+}

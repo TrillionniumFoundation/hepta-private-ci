@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "phase_sources": {
+    "common.py": "8d79405ccc2fe59aa0fdf388a26bd23d18e256a8a8e4179a09210491f2908073",
+    "collect.py": "6f3f9aecb9eb087379fcb10b45e5888a2008830b2dc39b0ee653e9e850f2a9d0",
+    "fit.py": "f2b6717931c0d4bc331dc238587f40de860ce645880c8426fb4f461481e93d59",
+    "runtime.py": "43e1863c5e293173bc1ca82753e480d769516240ebdc8a19271b3e38f0dd1f0a"
+  },
+  "bases": {
+    "all": {
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/bases/all.pt",
+      "sha256": "dd205c966124e7262e07ac11529d6969df2bf59f2a5c02edc64e6563b70507fa",
+      "bytes": 202477857
+    },
+    "initial_body": {
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/bases/initial_body.pt",
+      "sha256": "fa9736e89ec09ed2e09d183f5d1c16f6892b0bf319b56d7e161497e91666977e",
+      "bytes": 201732257
+    }
+  },
+  "frozen_source": "/home/alex/hcsn_stem49878/campaign_source_v1",
+  "frozen_source_hashes": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+    "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+    "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+    "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+    "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+  },
+  "dataset_sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293",
+  "normalization": {
+    "schema": "hepta.hcsn.stem.observed-campaign.v1",
+    "dataset_sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293",
+    "fitted_partition": "train",
+    "train_indices_sha256": "7bddda4ef62c425e055d9d1259386ec0ea8a71642347ce8a9853acf596ae335b",
+    "feature_mean": [
+      -0.002371532269005547,
+      0.0018276816318010163,
+      -0.0002726244660292002,
+      0.2222327031998221,
+      2.327720898725274,
+      261.36364194622485,
+      0.0,
+      0.0
+    ],
+    "feature_std": [
+      1.8609422905807171,
+      1.8592913778477727,
+      1.8541343645715591,
+      0.6075435015924376,
+      0.5533280093373034,
+      7269.660187822248,
+      1.0,
+      1.0
+    ],
+    "unchanged_indicator_columns": [
+      6,
+      7
+    ],
+    "standard_deviation_floor": 1e-06,
+    "value_mean_usd": -7.928616858637237,
+    "value_std_usd": 50.69770020160418,
+    "training_value_components": 371,
+    "input_clip_abs": 8.0,
+    "target_clipping": false,
+    "drive_semantics": "current observed normalized four-feature reconstruction",
+    "prediction_semantics": "next actually observed normalized four-feature prediction",
+    "value_semantics": "observed selected-behavior terminal USD; no counterfactual/policy gradient"
+  },
+  "normalization_digest": "199fb037ead162537829fd8e2696c55b488453116c5fcb629029a030f59039d1",
+  "config": {
+    "width": 1024,
+    "layers": 24,
+    "input_dim": 8,
+    "heads": {
+      "drive": {
+        "dim": 4,
+        "kind": "mse"
+      },
+      "prediction": {
+        "dim": 4,
+        "kind": "mse"
+      },
+      "value": {
+        "dim": 1,
+        "kind": "mse"
+      }
+    },
+    "vocab_size": 8192,
+    "dt_min": 0.05,
+    "dt_max": 1.0,
+    "rms_eps": 1e-06,
+    "initial_boundary": 0.5,
+    "initial_ready": 0.5,
+    "scan_mode": "parallel",
+    "residual_scale": null,
+    "bias": true
+  },
+  "body_dtype": "bfloat16",
+  "initial_model_tensor_sha256": "55b1eb9b0a649cfafd94723377ed0e7f6be8624b672767f7e71819962727dbf9",
+  "reference_body_initial_tensors_verified": 194,
+  "partitions": {
+    "train": {
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/data_train.npz",
+      "sha256": "d4dd09b2e79c8b08f97bdd7d9e84afe2d421abda1f816706672f17051aa36c29",
+      "windows": 5269,
+      "transition_presentations": 121187,
+      "unique_timestamp_pairs": 56417
+    },
+    "development": {
+      "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/data_development.npz",
+      "sha256": "4acf97aee6a30b96c2e63ecb12fa636b56a56cc15c4cb9efd57fa50e103e95df",
+      "windows": 135,
+      "transition_presentations": 3105,
+      "unique_timestamp_pairs": 1629
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fit_windows": 1317,
+      "validation_windows": 1317,
+      "purged_fit_windows": 1,
+      "fit_latest_observation": 1791567070402,
+      "validation_earliest_observation": 1791567081371,
+      "validation_latest_observation": 1791889965834,
+      "validation_transition_rows": 28816,
+      "excluded_parent_exposed_transitions": 1475
+    },
+    {
+      "fold": 2,
+      "fit_windows": 2634,
+      "validation_windows": 1317,
+      "purged_fit_windows": 1,
+      "fit_latest_observation": 1791889844469,
+      "validation_earliest_observation": 1791889857182,
+      "validation_latest_observation": 1792073152192,
+      "validation_transition_rows": 28069,
+      "excluded_parent_exposed_transitions": 2222
+    },
+    {
+      "fold": 3,
+      "fit_windows": 3951,
+      "validation_windows": 1317,
+      "purged_fit_windows": 1,
+      "fit_latest_observation": 1792073032119,
+      "validation_earliest_observation": 1792073042367,
+      "validation_latest_observation": 1793137211980,
+      "validation_transition_rows": 28353,
+      "excluded_parent_exposed_transitions": 1938
+    }
+  ],
+  "parent_steps": {
+    "all": 64,
+    "initial_body": 64
+  },
+  "parent_exposed_windows": 131,
+  "parent_exposed_unique_pairs": 2989,
+  "validation_exclusion": "Union of both parents training/replay timestamp pairs; indirect shared representation exposure remains.",
+  "instrument_scope": "EURUSD",
+  "external_test_included": false,
+  "retrospective_only": true,
+  "target": "(next_observed_raw[:4] - current_raw[:4]) / parent_train_std[:4]",
+  "decoder": "current_raw[:4] + parent_train_std[:4] * prediction_increment_normalized",
+  "readout_dtype": "float32",
+  "raw_current_bypass_unclipped": true,
+  "selection_scope": "conditional readout selection with fixed shared training normalization and fixed parent representations"
+}

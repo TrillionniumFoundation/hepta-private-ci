@@ -1,0 +1,34 @@
+{
+  "event": "original_pcg_failure_diagnosed",
+  "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/numerical_probe_v1/1b_fold1_solver_diagnostic.json",
+  "sha256": "26fd297484ce2e3cc41dc677d03a744c60bc2f2826fe2acbb13818ee3817d4b0",
+  "failures": [
+    {
+      "alpha": 0.000001,
+      "fold": "fold1",
+      "partition": "training_internal_fit",
+      "reason": "IRLS conjugate-gradient solve did not converge",
+      "diagnostic": {
+        "original_solver_frame_available": true,
+        "alpha": 0.000001,
+        "irls_iteration": 15,
+        "cg_iterations": 500,
+        "cg_limit": 500,
+        "dimension": 544,
+        "recursive_residual_norm": 1.0994623872676536e-9,
+        "true_linear_residual_norm": 1.0994623895643876e-9,
+        "tolerance": 1e-12,
+        "acceptance_limit": 1e-9,
+        "gradient_norm": 2.004048907106649e-7,
+        "curvature_min": 9.33009889904833e-17,
+        "last_direction_curvature": 2.6615803300755477e-18,
+        "diagnostic_step_used_for_training": false,
+        "hessian_eigenvalue_min": 9.999573495329332e-7,
+        "hessian_eigenvalue_max": 77.98354048794782,
+        "hessian_condition_2": 77986866.66423613,
+        "direct_solve_residual_norm": 2.2707114947704708e-18,
+        "direct_solve_is_diagnostic_only": true
+      }
+    }
+  ]
+}
