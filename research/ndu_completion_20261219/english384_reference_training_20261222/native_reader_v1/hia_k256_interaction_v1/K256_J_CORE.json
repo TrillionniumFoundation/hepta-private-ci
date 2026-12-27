@@ -1,0 +1,400 @@
+{
+  "schema": "hepta.hia.program.v1",
+  "module": "ndu_k256_interaction",
+  "exports": [
+    "k256_j"
+  ],
+  "functions": [
+    {
+      "name": "k256_j",
+      "params": [
+        {
+          "name": "left",
+          "type": "u64"
+        },
+        {
+          "name": "right",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "left",
+              "type": "u64"
+            },
+            {
+              "name": "right",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "cap",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 268435456
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "left",
+                "cap"
+              ],
+              "out": [
+                {
+                  "name": "left_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "right",
+                "cap"
+              ],
+              "out": [
+                {
+                  "name": "right_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "left_ok",
+                "right_ok"
+              ],
+              "out": [
+                {
+                  "name": "valid",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "valid",
+            "then": {
+              "target": "compute",
+              "args": [
+                "left",
+                "right"
+              ]
+            },
+            "else": {
+              "target": "reject",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "compute",
+          "params": [
+            {
+              "name": "x",
+              "type": "u64"
+            },
+            {
+              "name": "y",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "one",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "cut",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 134209536
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "seven",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 7
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "shift",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 17
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "mask",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 131071
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "half",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 65536
+              }
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "x",
+                "cut"
+              ],
+              "out": [
+                {
+                  "name": "left_negative",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "y",
+                "cut"
+              ],
+              "out": [
+                {
+                  "name": "right_negative",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "x",
+                "cut"
+              ],
+              "out": [
+                {
+                  "name": "left_pos",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "cut",
+                "x"
+              ],
+              "out": [
+                {
+                  "name": "left_neg",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "y",
+                "cut"
+              ],
+              "out": [
+                {
+                  "name": "right_pos",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "cut",
+                "y"
+              ],
+              "out": [
+                {
+                  "name": "right_neg",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "left_negative",
+                "left_neg",
+                "left_pos"
+              ],
+              "out": [
+                {
+                  "name": "left_abs",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "right_negative",
+                "right_neg",
+                "right_pos"
+              ],
+              "out": [
+                {
+                  "name": "right_abs",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "left_abs",
+                "right_abs"
+              ],
+              "out": [
+                {
+                  "name": "product",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "product",
+                "seven"
+              ],
+              "out": [
+                {
+                  "name": "numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.shr.checked",
+              "args": [
+                "numerator",
+                "shift"
+              ],
+              "out": [
+                {
+                  "name": "quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "numerator",
+                "mask"
+              ],
+              "out": [
+                {
+                  "name": "remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "remainder",
+                "half"
+              ],
+              "out": [
+                {
+                  "name": "above_half",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
