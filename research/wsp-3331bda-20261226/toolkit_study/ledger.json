@@ -1,0 +1,210 @@
+{
+  "commit": "ca2afba7a241038b22952af3921e6131fb4e285f",
+  "complete_gpt_pass_tasks": [
+    "TR01-BKD-001",
+    "TR02-CTRL-003",
+    "TR05-DEAD-002",
+    "TR05-OUTLIER-001",
+    "TR05-OUTLIER-002"
+  ],
+  "disagreements": [],
+  "gpt_pass": {
+    "average": {
+      "macro": {
+        "cli": 0.53124,
+        "hints": 0.53564,
+        "mcp": 0.48203999999999997,
+        "raw": 0.4756,
+        "sdk": 0.54411
+      },
+      "versus": {
+        "hints": {
+          "cli": {
+            "avg": -0.0043999999999999985,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          },
+          "mcp": {
+            "avg": -0.05360000000000001,
+            "down": 3,
+            "equal": 2,
+            "up": 0
+          },
+          "sdk": {
+            "avg": 0.008470000000000005,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          }
+        },
+        "raw": {
+          "cli": {
+            "avg": 0.05564000000000001,
+            "down": 0,
+            "equal": 2,
+            "up": 3
+          },
+          "mcp": {
+            "avg": 0.006439999999999997,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          },
+          "sdk": {
+            "avg": 0.06851000000000002,
+            "down": 0,
+            "equal": 2,
+            "up": 3
+          }
+        }
+      }
+    },
+    "first": {
+      "macro": {
+        "cli": 0.53124,
+        "hints": 0.53564,
+        "mcp": 0.48203999999999997,
+        "raw": 0.4756,
+        "sdk": 0.53884
+      },
+      "versus": {
+        "hints": {
+          "cli": {
+            "avg": -0.0043999999999999985,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          },
+          "mcp": {
+            "avg": -0.05360000000000001,
+            "down": 3,
+            "equal": 2,
+            "up": 0
+          },
+          "sdk": {
+            "avg": 0.0032000000000000028,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          }
+        },
+        "raw": {
+          "cli": {
+            "avg": 0.05564000000000001,
+            "down": 0,
+            "equal": 2,
+            "up": 3
+          },
+          "mcp": {
+            "avg": 0.006439999999999997,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          },
+          "sdk": {
+            "avg": 0.06324000000000002,
+            "down": 0,
+            "equal": 2,
+            "up": 3
+          }
+        }
+      }
+    },
+    "last": {
+      "macro": {
+        "cli": 0.53124,
+        "hints": 0.53564,
+        "mcp": 0.48203999999999997,
+        "raw": 0.4756,
+        "sdk": 0.54938
+      },
+      "versus": {
+        "hints": {
+          "cli": {
+            "avg": -0.0043999999999999985,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          },
+          "mcp": {
+            "avg": -0.05360000000000001,
+            "down": 3,
+            "equal": 2,
+            "up": 0
+          },
+          "sdk": {
+            "avg": 0.013740000000000002,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          }
+        },
+        "raw": {
+          "cli": {
+            "avg": 0.05564000000000001,
+            "down": 0,
+            "equal": 2,
+            "up": 3
+          },
+          "mcp": {
+            "avg": 0.006439999999999997,
+            "down": 1,
+            "equal": 2,
+            "up": 2
+          },
+          "sdk": {
+            "avg": 0.07378000000000001,
+            "down": 0,
+            "equal": 2,
+            "up": 3
+          }
+        }
+      }
+    }
+  },
+  "ledger": 234,
+  "master": 194,
+  "models": {
+    "Haiku 5.5": {
+      "PASS": 69,
+      "QUAR": 5,
+      "TIMEOUT": 5,
+      "matched": 74
+    },
+    "Sonnet 5.5": {
+      "PASS": 104,
+      "QUAR": 2,
+      "TIMEOUT": 5,
+      "matched": 106
+    },
+    "gpt-6-astra": {
+      "PASS": 29,
+      "QUAR": 13,
+      "TIMEOUT": 2,
+      "matched": 14,
+      "not_in_master": 28
+    }
+  },
+  "repeated_pass": {
+    "TR05-DEAD-001_cli": 2,
+    "TR05-OUTLIER-001_sdk": 2
+  },
+  "script": "61c2a5640bce275ec41144f15ec0dc2b5a7a0805194cab5b70f655209594c260",
+  "sources": {
+    "paper/appendix_ledger_table.tex": "504e475b1450f6a5a28b2d8ac6ac99ebb23cd4e8b97f2c4c35cfc2638ce19a27",
+    "results/paper2_master_summary.json": "8b6cfd8f84517aec906c3562dc24332ae2b7983e7f38ce2ae59681a348ff29fe"
+  },
+  "tasks": 20,
+  "unmatched_by_task": {
+    "TR01-BKD-001": 4,
+    "TR02-CTRL-003": 5,
+    "TR02-LOOP-001": 2,
+    "TR02-LOOP-003": 5,
+    "TR03-PAIR-002": 2,
+    "TR04-GRAFT-001": 2,
+    "TR05-DEAD-002": 3,
+    "TR05-OUTLIER-002": 3,
+    "TR05-SPARSE-001": 2
+  }
+}
