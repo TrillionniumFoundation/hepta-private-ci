@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.hia.isolated-v4.budget.v1",
+  "materialization": {
+    "H_seconds": 60,
+    "memory_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "stdin_cap": 1048576,
+    "source_files": 57,
+    "compile_only": 56,
+    "original_files": [
+      0,
+      3
+    ],
+    "original_bytes_when_present": 28458,
+    "receipt_cap": 131072,
+    "complete_payload_readback_passes": 2,
+    "new_directories": 4,
+    "run_directories_created": 0,
+    "normal_source_and_original_write_bytes": 780480,
+    "cleanup": 0,
+    "retries": 0,
+    "conservative_compact_stdin_bound": 934145
+  },
+  "targeted": {
+    "H_seconds": 120,
+    "memory_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "original_test_seconds": 90,
+    "original_solver_queries": 40,
+    "per_query_timeout_ms": 2000,
+    "expected_normal_checks": 216,
+    "query_bytes_each": 524288,
+    "query_bytes_total": 2097152,
+    "original_result_cap": 3145728,
+    "normal_outputs": 3
+  },
+  "artifact": {
+    "H_seconds": 120,
+    "memory_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "original_shared_API_timeout_ms": 60000,
+    "queries": 5,
+    "query_bytes_each": 16777216,
+    "query_bytes_total_upper": 83886080,
+    "original_result_cap": 4194304,
+    "bootstrap_result_cap": 4194304,
+    "normal_outputs": 13
+  },
+  "general": {
+    "source_bounded_by_exact_pins": true,
+    "runtime_interpreter_bytes": 8020928,
+    "runtime_library_bytes": 22597712,
+    "individual_original_source_identity_library_cap": 134217728,
+    "output_files_before_manifest_cap": 12,
+    "output_bytes_before_manifest_cap": 96468992,
+    "manifest_cap": 4194304,
+    "processes_created_by_bootstrap": 0,
+    "target_ELF_loads_or_executions": 0,
+    "solver_unknown_pass": false,
+    "new_candidate_emissions": 0
+  },
+  "measurement_scope": "Declared bounds follow fixed source sizes and the original test/API limits. No global physical-I/O measurement is claimed. Native Z3 execution is real. Only Root's H enforces the outer wall/memory/CPU limits; timeout/OOM preserves failure and is never rewritten as a completed proof."
+}
