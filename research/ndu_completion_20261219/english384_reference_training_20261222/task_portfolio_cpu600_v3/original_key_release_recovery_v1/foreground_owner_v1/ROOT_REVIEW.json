@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.colab.release-observer-owner.root-review.v1",
+  "status": "FULL_SOURCE_AND_FIXED_REQUEST_REVIEWED_NOT_DISPATCHED",
+  "bundle": {
+    "blob": "084e41d706521182bba373a84573597700780f1a",
+    "bytes": 65650,
+    "sha256": "3aa5dbb49cc881b93410f4cb47009afc8a4677f6fd65abae727cc3a486d2f9ad"
+  },
+  "source": {
+    "bytes": 11301,
+    "sha256": "fc66db545a1b5f85717eea4f95a822dc5885d2662549fc6c4c35b0c4bd398cec"
+  },
+  "joins": {
+    "all_bundle_members_valid": true,
+    "source_is_exact_request_args": true,
+    "observer_is_exact_stdin": true,
+    "observer_bundle_is_exact_v3": true,
+    "fixed_host": true,
+    "fixed_sdk": true,
+    "fixed_cwd": true,
+    "no_added_environment": true,
+    "fixed_request_id": true,
+    "actual_requested_resources": true,
+    "no_new_future_import": true,
+    "one_Popen": true,
+    "no_detached_process": true,
+    "same_capture_class_pin": true
+  },
+  "review": [
+    "Full new owner source, contract, static links and request fields read",
+    "Single foreground SDK child; normal original manager retains release authority and gates",
+    "150-second child wait, at most 5-second reap, shared 5-second capture drain",
+    "240-second requested H limit includes owner startup and finalization; no internal H timer fabricated",
+    "Captured metadata and finished bit use a common lock; incomplete capture stays incomplete",
+    "A complete capture or H zero alone is not release success",
+    "Unknown outcome preserves original task, key and H idempotency identity; no automatic release retry",
+    "Successful original released receipt still requires normal Router collect reconciliation"
+  ],
+  "executed_H": null,
+  "Python_validation_runs": 0,
+  "release_continuation_calls": 0,
+  "actual_connection_recheck": "H host_list returns tunnel_client_not_seen; CaaS environment unavailable",
+  "actual_release_receipt": null
+}
