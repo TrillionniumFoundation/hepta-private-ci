@@ -46,7 +46,7 @@ impl SharedTerminalRuntimeOwnerV1 {
             Self::require_admission(state, cancellation)?;
             let run = state.native_terminal_capture_run(&observation)?;
             let (event, ledger_binding_digest) =
-                require_original_decision(writer, &observation, &decision)?;
+                require_original_decision(writer, &observation.run_id, &decision)?;
             let binding = bind_current_source(&source, observation, &decision, event, run)?;
             Ok(PreparedNativeTerminalCaptureV1 {
                 owner: Arc::clone(&self.identity),
@@ -82,7 +82,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                     let run = state.native_terminal_capture_run(&prepared.binding.observation)?;
                     let (event, ledger_binding_digest) = require_original_decision(
                         writer,
-                        &prepared.binding.observation,
+                        &prepared.binding.observation.run_id,
                         &prepared.decision,
                     )?;
                     if ledger_binding_digest != prepared.ledger_binding_digest {
@@ -163,12 +163,39 @@ impl SharedTerminalRuntimeOwnerV1 {
     }
 }
 
+impl crate::IntuitionPolicyLearningSink {
+    /// Recover the exact signed Decision for terminal reporting after ObjectiveStart.
+    /// The host keeps the prepared request and its signed material while the
+    /// service commits. A prepared or partially acknowledged decision alone
+    /// cannot pass this read. The actor rechecks the run and source at use.
+    pub fn witnessed_native_decision_v1(
+        &self,
+        run_id: &codex_hepta_types::StableId,
+        predecessor: Digest32,
+        prepared: &crate::PreparedAgentdIntuitionDecisionV3,
+        evidence: &codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+    ) -> Result<NativeTerminalDecisionV1, Error> {
+        let original = NativeTerminalDecisionV1 {
+            predecessor,
+            decision: prepared
+                .production_decision()
+                .ok_or(Error::Binding(
+                    "native capture requires a selected decision",
+                ))?
+                .clone(),
+            evidence: evidence.clone(),
+        };
+        self.with_writer(|writer| require_original_decision(writer, run_id, &original))??;
+        Ok(original)
+    }
+}
+
 fn require_original_decision(
     writer: &LedgerWriter,
-    observation: &NativeTerminalObservationV1,
+    episode: &codex_hepta_types::StableId,
     original: &NativeTerminalDecisionV1,
 ) -> Result<(Digest32, Digest32), Error> {
-    if original.decision.episode_id != observation.run_id {
+    if &original.decision.episode_id != episode {
         return Err(Error::Binding("native run original Decision episode"));
     }
     let historical = writer

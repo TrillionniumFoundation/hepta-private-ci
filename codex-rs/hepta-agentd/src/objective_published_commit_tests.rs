@@ -6,9 +6,14 @@ use crate::intelligence_run_binding::InvocationSource;
 use codex_hepta_objective::ObjectiveSourceAuthenticationV1;
 use codex_hepta_objective::admit_and_compile_objective_v1;
 
+#[path = "objective_published_terminal_tests.rs"]
+mod terminal;
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Case {
     Good,
+    Valued,
+    Censored,
     Substituted,
     Unverified,
 }
@@ -82,7 +87,7 @@ async fn exercise(case: Case) {
             activation,
             Arc::clone(&observations),
             Box::new(move |request, snapshot, features| {
-                let (mut policy, writer) = policy::sign_checkpoint_policy(
+                let (mut policy, writer, retained) = policy::sign_for_terminal(
                     &state,
                     &durable,
                     request,
@@ -90,7 +95,17 @@ async fn exercise(case: Case) {
                     &state.identity().home_root.join("committed-decision"),
                     features,
                 );
-                assert!(sink.lock().unwrap().replace(writer).is_none());
+                assert!(
+                    writer
+                        .witnessed_native_decision_v1(
+                            &durable.snapshot.run_id,
+                            retained.predecessor,
+                            &retained.prepared,
+                            &retained.evidence
+                        )
+                        .is_err()
+                );
+                assert!(sink.lock().unwrap().replace((writer, retained)).is_none());
                 if case == Case::Unverified {
                     policy.decision_evidence.as_mut().unwrap().signature[0] ^= 1;
                 }
@@ -110,6 +125,8 @@ async fn exercise(case: Case) {
     assert_eq!(*seen.lock().unwrap(), vec![published.record_digest()]);
     let status = client.run_status(run.clone()).await.unwrap();
     let sink = ledger.lock().unwrap().take();
+    let mut witnessed = None;
+    let location = home.join("committed-decision/ledger");
     if case == Case::Substituted {
         let failure = result.unwrap_err();
         assert!(
@@ -123,7 +140,7 @@ async fn exercise(case: Case) {
         assert!(status.is_none());
         assert_eq!(state.active_run_count().unwrap(), 0);
     } else {
-        let sink = sink.expect("signed checkpoint reached");
+        let (sink, retained) = sink.expect("signed checkpoint reached");
         let snapshot = sink
             .with_writer(|writer| writer.snapshot())
             .unwrap()
@@ -140,7 +157,7 @@ async fn exercise(case: Case) {
                 .len()
                 > 0
         );
-        if case == Case::Good {
+        if matches!(case, Case::Good | Case::Valued | Case::Censored) {
             let ObjectiveStartOutcome::Admitted { receipt } = result.expect("admission") else {
                 panic!("expected a durable canonical admission");
             };
@@ -149,6 +166,20 @@ async fn exercise(case: Case) {
             assert_eq!(state.active_run_count().unwrap(), 1);
             assert_eq!(snapshot.records().len(), 1);
             assert!(!snapshot.records()[0].event_digest.is_zero());
+            if case != Case::Good {
+                witnessed = Some(
+                    terminal::finish(
+                        state,
+                        &sink,
+                        retained,
+                        status.unwrap(),
+                        snapshot.records()[0].event_digest,
+                        case == Case::Censored,
+                    )
+                    .await,
+                );
+                assert_eq!(state.active_run_count().unwrap(), 0);
+            }
         } else {
             let failure = result.unwrap_err();
             assert!(status.is_none(), "{failure}");
@@ -158,6 +189,25 @@ async fn exercise(case: Case) {
     }
     cancellation.cancel();
     server.await.unwrap().unwrap();
+    if let Some((head, training)) = witnessed {
+        drop(client);
+        drop(owner);
+        drop(fixture.state);
+        let name = if case == Case::Censored {
+            "published_terminal_missing_label_survives_restart"
+        } else {
+            "published_terminal_value_survives_restart"
+        };
+        let path = module_path!().split_once("::").unwrap().1;
+        terminal::check_child(
+            &location,
+            head,
+            &training,
+            &run,
+            case == Case::Censored,
+            &format!("{path}::{name}"),
+        );
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -173,4 +223,18 @@ async fn published_cell_refuses_substituted_inputs_before_scoring() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn published_cell_without_authenticated_decision_cannot_admit() {
     exercise(Case::Unverified).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_value_survives_restart() {
+    if !terminal::inspect_child() {
+        exercise(Case::Valued).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_missing_label_survives_restart() {
+    if !terminal::inspect_child() {
+        exercise(Case::Censored).await;
+    }
 }

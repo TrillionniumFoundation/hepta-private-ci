@@ -73,6 +73,54 @@ pub(super) fn sign_checkpoint_policy(
     directory: &Path,
     feature_snapshot_digest: Digest32,
 ) -> (AgentdIntuitionProductInvocationV1, Arc<IntuitionPolicyLearningSink>) {
+    let (policy, sink, _) = sign_for_terminal(
+        state, record, request, snapshot, directory, feature_snapshot_digest,
+    );
+    (policy, sink)
+}
+
+pub(super) struct TerminalRecord {
+    pub(super) prepared: crate::PreparedAgentdIntuitionDecisionV3,
+    pub(super) evidence: SignedLearningEvidenceV1,
+    pub(super) predecessor: Digest32,
+    pub(super) observer: AuthenticatedPrincipalV1,
+    generator_key: SigningKey,
+    evaluator_key: SigningKey,
+    evaluator: SignedLearningEvidenceV1,
+    observer_key: SigningKey,
+    template: SignedLearningEvidenceV1,
+}
+
+impl TerminalRecord {
+    pub(super) fn observe(&self, name: &str, payload: &[u8]) -> SignedLearningEvidenceV1 {
+        self.sign_as(LearningEvidenceRoleV1::Observer, name, payload)
+    }
+
+    pub(super) fn sign_as(&self, role: LearningEvidenceRoleV1, name: &str, payload: &[u8]) -> SignedLearningEvidenceV1 {
+        let (key, mut signed) = match role {
+            LearningEvidenceRoleV1::Generator => (&self.generator_key, self.evidence.clone()),
+            LearningEvidenceRoleV1::Evaluator => (&self.evaluator_key, self.evaluator.clone()),
+            LearningEvidenceRoleV1::Observer => (&self.observer_key, self.template.clone()),
+            _ => panic!("unused test role"),
+        };
+        assert_eq!(signed.role, role);
+        signed.evidence_id = id(name);
+        signed.payload_digest = Digest32::of_bytes(payload);
+        signed.issued_at = crate::authbus_ingress::now_ms().unwrap();
+        assert!(signed.issued_at < signed.expires_at);
+        signed.signature = key.sign(&signed.signing_bytes()).to_bytes();
+        signed
+    }
+}
+
+pub(super) fn sign_for_terminal(
+    state: &AgentdState,
+    record: &RunStartRecordV1,
+    request: &CalibratedDecisionRequestV1,
+    snapshot: Digest32,
+    directory: &Path,
+    feature_snapshot_digest: Digest32,
+) -> (AgentdIntuitionProductInvocationV1, Arc<IntuitionPolicyLearningSink>, TerminalRecord) {
     let now = crate::authbus_ingress::now_ms().expect("real owner clock");
     let expires_at = now.checked_add(60_000).unwrap().min(record.authentication.expires_at_ms);
     assert!(now < expires_at);
@@ -244,5 +292,16 @@ pub(super) fn sign_checkpoint_policy(
     product.decision_evidence = Some(sign(0, LearningEvidenceRoleV1::Generator, "evidence:decision:lock", &payload));
     // No commit occurs in this setup. The state production path performs it.
     assert!(learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap().records().is_empty());
-    (product, learning)
+    let retained = TerminalRecord {
+        prepared,
+        evidence: product.decision_evidence.clone().unwrap(),
+        predecessor: product.expected_ledger_head,
+        observer: principals[2].clone(),
+        generator_key: keys[0].clone(),
+        evaluator_key: keys[1].clone(),
+        evaluator: product.profile_qualification_evidence.clone(),
+        observer_key: keys[2].clone(),
+        template: product.runtime_evidence.clone(),
+    };
+    (product, learning, retained)
 }

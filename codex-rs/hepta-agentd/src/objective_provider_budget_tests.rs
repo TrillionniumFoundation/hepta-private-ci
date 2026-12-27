@@ -54,8 +54,29 @@ impl AgentdIntelligenceInvocationProviderV1 for BlockedProvider {
     }
 }
 
+#[derive(Clone, Copy)]
+enum DeadlineOrder {
+    AuthenticationFirst,
+    ClientFirst,
+    EqualIntervals,
+}
+
 #[tokio::test(flavor = "current_thread")]
 async fn signed_objective_provider_timeout_retains_publication_without_admitting_late_work() {
+    blocked_provider(DeadlineOrder::AuthenticationFirst).await;
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn signed_objective_client_timeout_preserves_publication_and_refuses_late_work() {
+    blocked_provider(DeadlineOrder::ClientFirst).await;
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn signed_objective_equal_timeouts_preserve_publication_and_refuse_late_work() {
+    blocked_provider(DeadlineOrder::EqualIntervals).await;
+}
+
+async fn blocked_provider(order: DeadlineOrder) {
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
     let owner = input_owner(&fixture);
     attach_runner(&fixture);
@@ -73,12 +94,22 @@ async fn signed_objective_provider_timeout_retains_publication_without_admitting
         fixture
             .state
             .intelligence_invocation
-            .set(crate::intelligence_run_binding::InvocationSource::Provider(provider.clone()))
+            .set(crate::intelligence_run_binding::InvocationSource::Provider(
+                provider.clone()
+            ))
             .is_ok()
     );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     let mut submission = request(&fixture, /*sequence*/ 1, &["read"]);
-    submission.expires_at_ms = now_ms().unwrap() + 2_000;
+    // The signed expiry starts before the client starts its 2s read.
+    // With two equal intervals, a response must still cross the socket.
+    // Check both orderings separately and preserve the equal-interval case.
+    let interval = match order {
+        DeadlineOrder::AuthenticationFirst => 1_000,
+        DeadlineOrder::ClientFirst => 3_000,
+        DeadlineOrder::EqualIntervals => 2_000,
+    };
+    submission.expires_at_ms = now_ms().unwrap() + interval;
     sign_request(&fixture, &mut submission);
     let host_thread = std::thread::current().id();
     {
@@ -95,7 +126,16 @@ async fn signed_objective_provider_timeout_retains_publication_without_admitting
             .expect("signed expiry remains effective on a current-thread host")
             .expect_err("blocked provider cannot admit")
             .to_string();
-        assert!(error.contains("TimedOut"), "{error}");
+        let server_expired = error.contains("TimedOut");
+        let read_expired = error == "agentd protocol error: agentd control read timed out";
+        match order {
+            DeadlineOrder::AuthenticationFirst => assert!(server_expired, "{error}"),
+            DeadlineOrder::ClientFirst => assert!(read_expired, "{error}"),
+            DeadlineOrder::EqualIntervals => assert!(server_expired || read_expired, "{error}"),
+        }
+        if server_expired {
+            assert!(now_ms().unwrap() >= submission.expires_at_ms);
+        }
     }
     assert_eq!(provider.calls.load(Ordering::SeqCst), 1);
     let observed = owner.get(&id(&submission.body.run_id)).unwrap().unwrap();

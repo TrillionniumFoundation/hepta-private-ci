@@ -70,7 +70,7 @@ pub(super) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDec
     owners::decision(name).expect("fixture Decision")
 }
 
-pub(super) fn artifact_owner(
+pub(crate) fn artifact_owner(
     path: &Path,
     now: u64,
 ) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService {
