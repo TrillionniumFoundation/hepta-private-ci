@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.safe-core.checked-arithmetic-v4.targeted-test-contract.v1",
+  "input": {
+    "source_commit": "686741cac0978026f730580859f4ef3449ef4d5d",
+    "source_bundle": {
+      "blob": "261961995783cf375906f8231e9253d5cc3eeb92",
+      "bytes": 93663,
+      "sha256": "ba9f1b762cbb576137391766847badaaf8cce0d810937842247dbf6ca1f85da5",
+      "ok": true
+    }
+  },
+  "subject_modules": [
+    {
+      "name": "hepta/hia_safe_core.py",
+      "bytes": 59132,
+      "sha256": "8b8c62ea04e223233328dd1a6ec6b94664b45019916a55e40cbc44047231ead4"
+    },
+    {
+      "name": "hepta/hia_safe_core_x64.py",
+      "bytes": 29498,
+      "sha256": "93a2ca200fbc90c2f4691d052daac155b09a34d538bc882bb0baedca6c4cd64c"
+    }
+  ],
+  "author_execution": {
+    "python_parsed": false,
+    "python_executed": false,
+    "z3_executed": false,
+    "native_executed": false,
+    "compiler_invoked": false,
+    "H_calls": 0,
+    "shared_deployment_changed": false
+  },
+  "test_budget": {
+    "max_seconds": 90,
+    "planned_solver_queries": 40,
+    "per_query_timeout_ms": 2000,
+    "planned_normal_check_count": 216,
+    "max_query_bytes": 524288,
+    "max_all_query_bytes": 2097152,
+    "max_result_bytes": 3145728
+  },
+  "semantics_refs": [
+    "https://intel.github.io/SDM/instruction/MUL.html",
+    "https://intel.github.io/SDM/instruction/SAL-SAR-SHL-SHR.html"
+  ],
+  "required_claims_preserved": [
+    "core_admission",
+    "encoding_check",
+    "lowering_refinement"
+  ],
+  "separate_final_artifact_validation": true,
+  "no_solver_unknown_pass": true,
+  "no_retry_or_solver_fallback": true,
+  "source_integrity_before_after": true,
+  "note": "The synthetic bindings test the independent internal models; they do not substitute for original canonical Core, relocation, object/final-ELF and all-input verification."
+}

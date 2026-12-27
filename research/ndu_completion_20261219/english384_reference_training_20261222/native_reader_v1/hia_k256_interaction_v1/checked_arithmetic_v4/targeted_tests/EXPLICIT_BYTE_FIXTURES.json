@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.safe-core.checked-arithmetic-v4.targeted-byte-fixtures.v1",
+  "source_only": true,
+  "native_executed": false,
+  "fixtures": [
+    {
+      "operation": "mul",
+      "mode": "guarded",
+      "hex": "4889f848f7e60f8201000000c34883ec08e800000000",
+      "bytes": 22,
+      "entry": 0,
+      "abort_pc": 13,
+      "calls": {
+        "17": "abort"
+      },
+      "branch_targets": [
+        {
+          "pc": 6,
+          "target": 13
+        }
+      ]
+    },
+    {
+      "operation": "mul",
+      "mode": "missing_guard",
+      "hex": "4889f848f7e6c3",
+      "bytes": 7,
+      "entry": 0,
+      "abort_pc": null,
+      "calls": {},
+      "branch_targets": []
+    },
+    {
+      "operation": "shr",
+      "mode": "guarded",
+      "hex": "4889f84889f14883f9400f830400000048d3e8c34883ec08e800000000",
+      "bytes": 29,
+      "entry": 0,
+      "abort_pc": 20,
+      "calls": {
+        "24": "abort"
+      },
+      "branch_targets": [
+        {
+          "pc": 10,
+          "target": 20
+        }
+      ]
+    },
+    {
+      "operation": "shr",
+      "mode": "missing_guard",
+      "hex": "4889f84889f148d3e8c3",
+      "bytes": 10,
+      "entry": 0,
+      "abort_pc": null,
+      "calls": {},
+      "branch_targets": []
+    },
+    {
+      "operation": "mul",
+      "mode": "wrong_zf_guard",
+      "hex": "4889f848f7e60f8401000000c34883ec08e800000000",
+      "bytes": 22,
+      "entry": 0,
+      "abort_pc": 13,
+      "calls": {
+        "17": "abort"
+      },
+      "branch_targets": [
+        {
+          "pc": 6,
+          "target": 13
+        }
+      ]
+    }
+  ]
+}
