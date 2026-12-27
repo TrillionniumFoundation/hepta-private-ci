@@ -160,3 +160,22 @@ q^+=\arg\min_q\left\{\langle r,q\rangle+\tau^{-1}{\rm KL}(q\|q^0)\right\}
 投影回共享神经网络参数后，逐终端单调性可能丢失。本轮使用逐终端 total variation 和单边损失包络，逐层传播到根值，严格结果见实验章节。新增根级可加成本必须小于已证明的净增益余量；一般递归成本需要经过相应敏感度传播再比较。
 
 训练目标可组合语义／重建监督、递归效用和物理一致性。encoder 不会因获得初值角色而自动理解原始模态。仅给出输入和最终输出通常无法唯一识别中间动力学或权重，需要数据、先验和更多过程约束。
+
+## 7. CE 与 KL 同时进入目标时的全局有限菜单解
+
+第 6 节优化的是线性风险矩加 KL 的近端子问题。若真正要优化
+
+\[M(Q)=\max_{p\in\Delta}
+\left[-\eta^{-1}\log\sum_i p_i e^{-\eta Q_i}-\tau\,\mathrm{KL}(p\|p_0)\right],\]
+
+其中 \(p_0>0,\eta,\tau>0\) 固定，则目标对 p 一般非凹，不能直接使用 softmax(Q) 或一个局部驻点充当全局解。令 q=min Q、a_i=exp[−eta(Q_i−q)]、m=min a。恒等式 \( -\log s=\sup_{t>0}(1+\log t-ts)\) 与熵变分给出
+
+\[M(Q)=\max_{t\in[1,1/m]}\left[q+\frac{1+\log t}{\eta}+\tau\log\sum_i p_{0i}\exp\!\left(-\frac{t a_i}{\eta\tau}\right)\right].\]
+
+这里交换的是两个 supremum，不需要不存在的凹性或 minimax 假设。固定 t 的唯一内层分布为 \(p_i(t)\propto p_{0i}\exp[-t a_i/(\eta\tau)]\)；完整一维区间仍须全局覆盖。其二阶导数是 \( -1/(\eta t^2)+\mathrm{Var}_{p(t)}(a)/(\eta^2\tau)\)，可用于严格叶区间上界。明确返回的有理分布必须重新代回原目标，以“全域上界−该分布目标下界”界定实际近最优差。
+
+对于固定 prior、温度和菜单，M 对 Q 单调、现金平移等变且 sup 范数 1-Lipschitz，因为每个固定 p 的 CE 有这三种性质，取 supremum 后仍保留。因此局部近似与后继误差可沿有共同域界的递归算子传播；实际部署由估计 Q 选出的策略仍承受第 5 节的 2epsilon 机会损失，不能把值估计的 epsilon 界直接当作策略损失。
+
+并发研究已经在同一分支冻结此有限菜单 solver 的源码与独立证明，支持域为 1–5 动作、明确有理参数范围及全正 prior。本次补审读取了其两份完整推导；冻结源码不等于实际数值资格已成功，也不等于连续动作控制或本轮 MM4 硬输出已获全局最优。若行动分布会反过来改变条件值 Q、动力学或费用，必须求解这个耦合问题。
+
+来源：[有限菜单全局推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2cc1c113f050255121165c3106043125f2dbf79/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/source_release_v1/THEORY_ZH.md)、[独立数学复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2cc1c113f050255121165c3106043125f2dbf79/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/source_release_v1/root_review/THEOREMS_ZH.md)。

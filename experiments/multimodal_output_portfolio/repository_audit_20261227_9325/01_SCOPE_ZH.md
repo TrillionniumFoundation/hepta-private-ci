@@ -1,7 +1,8 @@
 # Hepta 全模态输出组合与 NDU：审计范围及结论
 
 日期：2026-12-27。仓库：TrillionniumFoundation/hepta-private-ci。
-审计 main：c185339f0bdc1cfcd72ea3b63c2d217d32781984。
+初始完整审计 main：c185339f0bdc1cfcd72ea3b63c2d217d32781984。
+增量补审 main：0b508458f7fa0d5b6ac3345eae5100e21929410f。
 研究交付分支：research/ndu-output-control-20261225-29c216。
 
 ## 1. 结论
@@ -20,7 +21,7 @@
 
 一句话、一段声音和一张图片不能通过数值加权直接成为一个输出。Merton 问题可迁移的是动态控制、风险、机会成本和资源预算的结构；金融闭式权重公式只在专门假设下成立。
 
-仓库已有 NDU、Hepta Neuron、有限事件律、四模态原型和 HCSN 数值算子，可以支撑这项研究。本轮已补齐若干核心梯度与控制环节。原有真实四模态开发结果仍落后于匹配静态基线；HCSN 紧凑基座接收四个已编码数值，语义 encoder 和通用模态知识需要独立学习。优先工作应是改善真实生成质量并接通完整梯度。
+仓库已有 NDU、Hepta Neuron、有限事件律、四模态原型和 HCSN 数值算子，可以支撑这项研究。本轮已补齐若干核心梯度与控制环节。本轮真实四模态固定联合更新已改善硬输出，但仍落后于匹配静态基线。主分支新增的两状态事件骨干与三状态数值场有不同职责；语义 encoder、模态生成器和 NDU 反馈仍须以真实任务接通。优先工作应是改善真实生成质量、建立独立对照并接通完整梯度。
 
 ## 2. 全仓结构覆盖
 
@@ -47,6 +48,10 @@ main 的完整路径、模式和 blob 清单包含 21,858 个文件。由所有�
 
 研究基线 b4fb7e2 与早期 main beab161 相差 22,249 个路径：修改 25、新增 21,267、删除 550、纯重命名 407，包含大量其他研究。本次按新增目录逐项推送，并保留研究分支中的并发提交；使用 expected_sha 比较并交换，没有强推，也没有把整个巨大差异直接合入 main。
 
+### 增量补审至 0b508458
+
+主分支随后增加 28 个提交，修改 4 个文件、增加 172 个文件、删除 0 个。全部 176 个变更路径集中在 research/hcsn_foundation_20261227 和 tools/hcsn。沿原已验证清单更新这两个身份固定的子树，再由所有叶子重建，得到根树 **19cae9330095927a5b87c899fd771af12f7fd6ff**，与最新固定提交一致。新总数 **22,030 个文件**：research 8,495、tools 1,344、.py 2,750，其余上述计数不变。完整增量清单、API 原件、更新源码和摘要同时保留；初始统计不被改写成后来的结果。
+
 ## 3. 开发状态
 
 | 模块 | 已核实的内容 | 在本构想中的位置 |
@@ -55,9 +60,9 @@ main 的完整路径、模式和 blob 清单包含 21,858 个文件。由所有�
 | 有限事件律 | 原生算子、成本记录、严格有界实例 | 可复核的最小控制实现 |
 | 四模态原型 | 真实输出、开发样本和原始评价 | 测量质量与成本 |
 | 完整反向 | 本轮标量图及实际 MM4 四组方向验证 | 接入生成、物理、critic 和输入嵌入 |
-| HCSN | 三状态隐式动力学、规则场、权重编辑、紧凑 checkpoint | 连续状态与控制算子 |
-| HIA | 原生 Q24 插值及运行证据 | 逐步承接稳定数值内核 |
-| 原始语义基座 | HCSN typed numeric stem 尚无原始多模态 encoder | 基础模型能力的实质缺口 |
+| HCSN | 三状态控制组件；新增两状态 dense renewal 事件骨干及三档赋权功能测试 | 控制子算子和共享状态骨干分别接入 |
+| HIA | 原生 Q24 插值；新增完整单 cell phase 的 1,792 步有限轨迹验证 | 逐步承接稳定数值内核 |
+| 原始语义基座 | 新事件 stem 输入仍为 32 维数值；本轮另行完成真实多模态 CPU28 编码 | 端到端语义训练与角色质量仍是实质缺口 |
 
 NDU 规范以 system/domain/agent/episode 为效用主体，cell 是主体内优化单元；局部 cell 不能私自创造与全局目标冲突的奖励。System 1 提供快速神经元／直觉状态，System 2 处理递归估值、信用分配和控制优化，无需每次 cell 激活都求解完整 FBSDE。
 来源：[NDU_FBSDE_SPEC.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c185339f0bdc1cfcd72ea3b63c2d217d32781984/docs/learning/NDU_FBSDE_SPEC.md)。
@@ -76,6 +81,8 @@ NDU 规范以 system/domain/agent/episode 为效用主体，cell 是主体内优
 静态 mask 9 对文字和视频做 refinement，仍发出四种模态，不能解释为只输出两种模态。
 
 既有固定质量表的免费路由 oracle 为 0.816808971217778338；扣除 critic 费 0.0005 后为 0.816308971217778338，低于静态 0.816415145953831630。该表下可承受的最高 critic 费只有 0.000393825263946707716。由此可知：固定输出质量表上的路由改善不足以覆盖该费用，必须改善输出、获取更有用的信息或降低部署成本。
+
+费用 0.0005 等记录的 `hardware_time_calibrated=false`；这是固定实验效用单位，不是已经校准的硬件延迟、能耗或货币成本。真实 CPU／墙钟另列。
 
 原始结果：[B2 RESULT.original.json](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b4fb7e2f41dad512a4c87a6e1333cd2a8f449cbc/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_actual_v2r2/RESULT.original.json)。上述 oracle 是既有证据，未计入本轮新实验。
 
