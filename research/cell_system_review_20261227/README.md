@@ -307,3 +307,8 @@ T8 在原回溯中加入经过严格曲率界验证的在线停止：仅当 `(1-
 [完整T8结果与证明入口](t8/RESULTS.zh-CN.md)、[独立详报](t8/local/independent/REVIEW.md)、[原始归档和清单](t8/local/MANIFEST.json)、[无重复计费的成本边界](t8/local/FINALIZATION.json)。原科学attempt仅一次，独立复核没有新增fit/native；归档和发布尾部未测窗口单列。
 
 ![T8 measured native and complete-fit costs](t8/figures/t8_online_guard_cost.png)
+
+
+## T8 精确跨主机复现预注册
+
+同一冻结 T8 云脚本的 Colab CPU 复现协议已保存于 `validation/T8_colab_replication/preexecution/`。本次保持所有种子、72 次拟合、数值源码和原生代码字节不变，另行登记唯一资源请求。该检查点只有源码与协议冻结，尚未分配或运行。主实验结果及固定门更便宜的对照保留；跨主机执行成功与成本仍待实际证据。
