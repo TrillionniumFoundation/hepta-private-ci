@@ -568,3 +568,68 @@ fn assignment_replays_score_and_ood_admission_with_full_enumeration() {
         }
     }
 }
+
+#[test]
+fn assignment_conversions_preserve_native_and_domain_errors() {
+    assert_eq!(
+        AssignmentErrorV1::from(RecallErrorV1::NativeBoundary),
+        AssignmentErrorV1::NativeBoundary
+    );
+    assert_eq!(
+        AssignmentErrorV1::from(RecallErrorV1::Arithmetic),
+        AssignmentErrorV1::InvalidRecall(RecallErrorV1::Arithmetic.to_string())
+    );
+    assert_eq!(
+        AssignmentErrorV1::from(GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary)),
+        AssignmentErrorV1::NativeBoundary
+    );
+    let error = GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic);
+    assert_eq!(
+        AssignmentErrorV1::from(error.clone()),
+        AssignmentErrorV1::InvalidGenerator(error.to_string())
+    );
+}
+
+#[test]
+fn assignment_recall_boundary_refuses_without_publishing_partial_observation() {
+    let (cue, policy, input, recall) = recalled(RetrievalSourceCompletenessV1::Exhausted);
+    let original = (cue.clone(), policy.clone(), input.clone(), recall.clone());
+    observe_retrieval_assignment(&cue, &policy, &input, &recall)
+        .expect("the actual recalled fixture admits an assignment");
+
+    for (error, expected) in [
+        (
+            GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary),
+            AssignmentErrorV1::NativeBoundary,
+        ),
+        (
+            GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic),
+            AssignmentErrorV1::InvalidGenerator(
+                GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic).to_string(),
+            ),
+        ),
+        (
+            GeneratorErrorV1::DigestMismatch("injected recall"),
+            AssignmentErrorV1::InvalidGenerator(
+                GeneratorErrorV1::DigestMismatch("injected recall").to_string(),
+            ),
+        ),
+    ] {
+        let calls = std::cell::Cell::new(/*value*/ 0);
+        let actual =
+            observe_retrieval_assignment_with(&cue, &policy, &input, &recall, |candidate| {
+                calls.set(calls.get() + 1);
+                assert_eq!(candidate, &original.3);
+                candidate
+                    .validate()
+                    .expect("valid recall before boundary failure");
+                Err(error)
+            });
+        assert_eq!(calls.get(), 1);
+        assert_eq!(actual, Err(expected));
+        assert_eq!(
+            (&cue, &policy, &input, &recall),
+            (&original.0, &original.1, &original.2, &original.3)
+        );
+    }
+}
