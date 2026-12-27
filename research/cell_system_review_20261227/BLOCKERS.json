@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.cell-system.audit-blockers.v1",
+  "date": "2026-12-27",
+  "timezone": "America/New_York",
+  "baseline": "0de78184cdf6892155b0ca6e9b15789409c3c99c",
+  "production_fix_commit": "5856de889c00228937033eb31539485e67934990",
+  "T5_preexecution_commit": "90a03492417982213b6230476bd33c8f20499831",
+  "all_original_goal_blockers_closed": false,
+  "production_RSI_established": false,
+  "all_remote_branches_semantically_audited": false,
+  "scheduled_continuation_created": false,
+  "blockers": [
+    {
+      "id": "whole_main_census",
+      "status": "completed",
+      "result_or_exit": "21,357 tracked entries;20,864 text scans;5,915 remote heads.",
+      "scope": "Complete metadata/text census, targeted semantic review; not every branch executed.",
+      "evidence": "inventory/SUMMARY.json"
+    },
+    {
+      "id": "empty_signal_policy_binding",
+      "status": "closed",
+      "result_or_exit": "Six production guard lines; original three regressions fail; fixed86 pass.",
+      "scope": "Exact-source isolated target crate; whole workspace dependency gate separate.",
+      "evidence": "validation/generator_context/FINAL_VALIDATION.json"
+    },
+    {
+      "id": "scale_metric_shape",
+      "status": "closed",
+      "result_or_exit": "Sixteen tests pass; numeric/finite/type/resource checks.",
+      "scope": "Shape validation does not authenticate external measurements.",
+      "evidence": "validation/scale_metrics/README.md"
+    },
+    {
+      "id": "saved_season_independent_review",
+      "status": "closed_for_frozen_inputs",
+      "result_or_exit": "24 comparisons and 8/240/7776/59049 paths recomputed; no jointly passing path.",
+      "scope": "No new task samples or runtime rerun.",
+      "evidence": "season_review/RESULT.json"
+    },
+    {
+      "id": "T4_finite_model_execution",
+      "status": "completed",
+      "result_or_exit": "9216 actual native updates; complete journals; independent curve/source/arithmetic review.",
+      "scope": "Known two-state model; forward/gradient Python; no Agentd adoption.",
+      "evidence": "t4/local/INDEPENDENT_REVIEW.json"
+    },
+    {
+      "id": "T4_cloud_replay",
+      "status": "completed",
+      "result_or_exit": "Owned Colab CPU child exit0;9216calls;13 independent comparison checks pass;all scientific values match local;COLLECTED and released.",
+      "scope": "Exact execution replication;no additional task family,production adoption or full-native gradient.",
+      "evidence": "t4/colab/LOCAL_CLOUD_COMPARISON.json"
+    },
+    {
+      "id": "T5_scale_diagnostic",
+      "status": "completed",
+      "result_or_exit": "New prepublished protocol;9216calls;18 source files unchanged;independent full curve/journal/arithmetic review passed;all outcomes retained.",
+      "scope": "Matches preprojection Linfinity radius;boundary saturation and broadcast two-cycles observed;no T4 causal effect-size or RSI inference.",
+      "evidence": "t5/local/INDEPENDENT_REVIEW.json"
+    },
+    {
+      "id": "finite_NDU_math",
+      "status": "closed_under_declared_assumptions",
+      "result_or_exit": "Invariant value interval, exact credit, Q32 one-step bound and conditional projected ascent.",
+      "scope": "Finite known model and stated quantization parameters; no global learning convergence.",
+      "evidence": "t5/MATHEMATICAL_REVIEW.md"
+    },
+    {
+      "id": "real_canonical_provider",
+      "status": "open",
+      "result_or_exit": "Implement authenticated host-owned invocation provider for actual objective/model/source owners.",
+      "scope": "Preserve canonical composition and original admission.",
+      "evidence": "review/ARCHITECTURE.md"
+    },
+    {
+      "id": "ordinary_request_learning",
+      "status": "open",
+      "result_or_exit": "Connect real outcomes to learning producer, evaluation, adoption/rejection and cold next-use.",
+      "scope": "Current submit entry calls are tests.",
+      "evidence": "review/ARCHITECTURE.md"
+    },
+    {
+      "id": "seven_family_kernel_binding",
+      "status": "open",
+      "result_or_exit": "Versioned seven-family/eleven-role/kernel/state/effect binding in real execution.",
+      "scope": "Role description does not change V1 live execution automatically.",
+      "evidence": "review/SEVEN_CELLS.md"
+    },
+    {
+      "id": "full_HIA_training",
+      "status": "open",
+      "result_or_exit": "Batch numerical ABI, real worker integration, complete floating/special-function kernels and derivatives.",
+      "scope": "Native scalar delta is demonstrated; full forward/credit/training is not.",
+      "evidence": "review/ARCHITECTURE.md"
+    },
+    {
+      "id": "independent_task_quality",
+      "status": "open",
+      "result_or_exit": "New independently held future tasks, strong baselines, matched total costs and retention.",
+      "scope": "Known-model studies and historical controlled tasks do not close this.",
+      "evidence": "review/NEUROSCIENCE.md"
+    },
+    {
+      "id": "useful_neural_circuit",
+      "status": "open",
+      "result_or_exit": "Same-budget topology and causal intervention tests showing task/transfer gain.",
+      "scope": "Graph shape or communication volume alone is insufficient.",
+      "evidence": "review/NEUROSCIENCE.md"
+    },
+    {
+      "id": "optimal_stem_and_population",
+      "status": "open",
+      "result_or_exit": "Compare heterogeneous kernels and role split/merge with fixed resources and old-task preservation.",
+      "scope": "Seven is a functional taxonomy, not a biological optimum.",
+      "evidence": "review/NEUROSCIENCE.md"
+    },
+    {
+      "id": "genuine_recursive_improvement",
+      "status": "open",
+      "result_or_exit": "Parent/improver 2x2 swaps and future-generation tasks under complete fixed costs.",
+      "scope": "State/weight adaptation and fixed selector changes do not establish improver evolution.",
+      "evidence": "review/SEVEN_CELLS.md"
+    },
+    {
+      "id": "standard_workspace_target_crate_gate",
+      "status": "closed",
+      "result_or_exit": "Unmodified standard main workspace just test -p codex-hepta-plasticity --locked --retries 0:86pass0fail0skip;five pinned Git dependencies resolved;289 files unchanged.",
+      "scope": "Standard workspace resolution plus target crate;not all repository test suites.",
+      "evidence": "validation/generator_workspace/FINAL_VALIDATION.json"
+    }
+  ]
+}

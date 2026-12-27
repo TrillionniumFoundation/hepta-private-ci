@@ -1,0 +1,182 @@
+# Hepta cell system：全仓审计与实际推进
+
+2026-12-27，America/New_York。审计主线 `0de78184cdf6892155b0ca6e9b15789409c3c99c`；生产修复进入 main 的提交 `5856de889c00228937033eb31539485e67934990`；T5 在新数据生成前发布协议/源码的提交 `90a03492417982213b6230476bd33c8f20499831`。
+
+## 判断与交付
+
+**cell-based 可学习 agent system 是可行的研究方向，Hepta 已有重要运行基础。当前应以真实任务闭环检验分化、电路和递归改进；现有证据尚不支持已实现真正 RSI 或全面超越现有 agent。**
+
+保留统一、backend-neutral 的 DecisionCell 生命周期，以七个功能族为初始接口，允许多种数值内核、私有状态与学习规则。HCSN 应优先作为时间内核候选，与仿射头、GRU/SSM、线性/混合注意力在相同任务和总预算下比较。当前没有足够证据把 HCSN 指定为所有模态、所有角色的唯一最佳干细胞。
+
+框架的共享 encoder、prepare→infer→decide→commit、worker、预算、WAL、恢复、候选及迁移机制应保留。重构集中在角色/kernel/状态绑定、电路、学习控制面和真实 owner 的组合。完整分工报告均包含固定源码链接与具体开发出口：
+
+- [ARCHITECTURE.md](review/ARCHITECTURE.md)：主线接线、实际运行、HIA、五层架构与缺口。
+- [SEVEN_CELLS.md](review/SEVEN_CELLS.md)：七族、十一角色、每类现状与 HIA 开发计划、最新联合研究。
+- [NEUROSCIENCE.md](review/NEUROSCIENCE.md)：19 项原始研究、逐类技术方案、可塑性与条件性提升判据。
+- [INTEGRATION.md](review/INTEGRATION.md)：本轮生产修复、兼容性和验证范围。
+- [BLOCKERS.json](BLOCKERS.json)：本轮完成项及系统目标的未闭合出口。
+
+## 审计覆盖和版本
+
+固定主线完整枚举 Git tree、读取 blob，记录路径、身份、大小和摘要；检索 UTF-8、无 NUL、大小不超过 4 MiB 的文本。覆盖与语义精读分开计量。
+
+| 项目 | 数量 |
+|---|---:|
+| tracked entries | 21,357 |
+| blob 总字节 | 350,204,981 |
+| 扫描文本文件 | 20,864 |
+| 扫描文本字节 | 230,500,869 |
+| 二进制或超出文本阈值条目 | 493 |
+| 相关文本命中 | 2,293 |
+| 远端分支头快照 | 5,915 |
+
+主要目录 codex-rs 10,423、research 7,895、tools 1,272、qualification 683。Rust 6,970、Python 2,625、Markdown 1,840、JSON 5,425、`.hia` 30、`.hiaasm` 1。这些计数不能转换成能力完成度或 HIA 迁移百分比。
+
+清单见 [SUMMARY.json](inventory/SUMMARY.json)、[inventory.py](inventory.py)、[完整路径](inventory/TRACKED_FILES.jsonl.gz)、[相关文本](inventory/RELEVANT_TEXT.jsonl.gz)、[远端 heads](inventory/REMOTE_HEADS.tsv.gz)。全部 branch 历史没有逐行审阅或执行。重点精读 cell/agentd/runtime/plasticity/worker 链路及如下研究截面：
+
+| 领域 | 冻结 SHA |
+|---|---|
+| main | `0de78184cdf6892155b0ca6e9b15789409c3c99c` |
+| seven-cell robust credit | `7488adebb05bac1311e23cb5fd7c03a99655972e` |
+| cell-system continuation | `42a5717d4c79f04160998724c8efb3b3eb366475` |
+| cell-circuit utility | `fbf3d23e3d16394ffd75e7f087d4aaff8a7daeab` |
+| cell-routing transfer | `e828ef331cb7d99a1d19146be0e1f9329294f345` |
+| HIA native | `b093ccf241609d5dae11ee33e89462c1836b4de0` |
+
+相关研究没有自动算作 main 已安装能力。main 最新 HCSN audit 的轨迹编辑、共享控制、两通道下降与云验证也已核对；一般深层信用、完整数值后端、多模态质量和总成本优势仍未成立。
+
+## 两个真实接线缺口
+
+1. 主线安装 product runner，但 codex-rs 未发现 `AgentdIntelligenceInvocationProviderV1` 实现或其配置方法的生产调用。canonical 需要 runner/provider 同时存在，半组合返回 `canonical_composition_required`。
+2. `submit_parameter_plasticity_v1` 除定义外仅有生命周期测试调用。owner/façade 已有，真实 outcome→credit→candidate→evaluation→selected bundle→next-use 尚未进入普通请求。
+
+应从真实 source/model/memory/NDU/learning owners 取得材料。测试 provider、自填摘要或删除拒绝条件不能代替接线。七族不是七套 LLM，十一角色不是十一种已训练能力；Communication 是横切契约。先闭合 MEM/PRED 垂直任务，再逐步开放更多角色可塑性。
+
+## 本轮生产修复
+
+空 signals 原来绕过 policy/profile 的 artifact/window 一致性检查，可能生成错误上下文的 NoChange/coverage。本轮增加六行生产 guard，保留数据格式和数值算法。原逻辑加新测试复现三项失败；修复后目标 crate **86/86 通过、0 skip**。两个 crate 共 80 个文件逐字节匹配，10 个真实依赖对齐 Cargo.lock。完整 workspace 首次在测试前被未缓存 crossterm Git patch 阻塞；86 项是明确隔离范围的真实 just→nextest。just fmt 与 diff check 通过。[验证记录](validation/generator_context/FINAL_VALIDATION.json)。
+
+规模结果 validator 原接受 bool size、NaN/Infinity、字符串指标和负资源。修复后要求对象根、整数 size、有限数值、非负资源、整数 RSS/count，同时保留有符号 utility、小数时间/吞吐和任意大整数。**16 项测试通过**；原版 75 个失败子例、5 个错误保留。[验证记录](validation/scale_metrics/README.md)。
+
+经 GitHub connector 带 expected SHA 非强制更新 main；命令行 Git push 缺少凭据的失败未被当成成功。
+
+## 最新七细胞结果的独立复核
+
+96 槽计费研究完成 96 槽、94 在 4 秒内，原时限门失败。最新八槽进程追踪的 8 主进程、16 冷恢复均启动学习测试二进制，配置中的 Codex CLI 启动数为 0。两机/恢复是真实进展，产品默认接入仍开放。
+
+五期 38 站期中，HIA 条件切换对 M8 节约 106 点，严格降损 18/38，原门至少 19；五次上层选择器均为 guard，尚未生成新的改进器。
+
+本轮独立程序从 8 个冻结整数输入复算 24 个比较，枚举 8、240、7,776、59,049 条路径，联合通过数全部为 0；四组有理数随机化和逐期界通过核对。[RESULT.json](season_review/RESULT.json)、[独立程序](season_review/verify_saved_season.py)。新增任务样本为 0。
+
+若有限路径集合没有任何满足联合事件 A 的路径，则其上任意随机化也有 Pr(A)=0。期望指标达标不能推出单次交付联合通过。需改变事前信息、候选表达或动作粒度，并在新的未来窗口冻结检验。
+
+## T4：原协议 NDU 实验完成
+
+源 `42a5717d` 的冻结 T4v2 原样执行：24 任务族、每族 12 训练世界、4 规则、48 更新、2 参数。96 个 fit 完成保存后，才生成每族 32 个评估世界。已知有限模型的二状态/二动作递归效用为
+
+\[
+V_t(s)=c_t(s)+\beta z_t(s)+\gamma z_t(s)^2,\qquad
+z_t(s)=\mathbb E_{\pi,P}V_{t+1}(s').
+\]
+
+其中 beta=0.6、gamma=±0.15，奖励和终值绝对值不超过 0.2。原协议的 |V|≤1 成立；本轮独立推导加强为 |V|≤2/3、局部延续导数 k=beta+2 gamma z∈[2/5,4/5]，固定策略 Bellman 映射在该区间是至多 4/5 的 sup 范数压缩。这是 value recursion 的性质，不是参数学习全局收敛或 RSI 稳定性。
+
+前向信用权重按 alpha_next(s')=sum(alpha(s) k(s) pi(a|s) P(s'|s,a)) 传播，结合直接策略导数得到精确梯度。独立实现未导入实验代码，复核全部 55,296 个训练 world 计算、18 个有理数恒等式、所有曲线和评估分数。
+
+本轮 local child exit=0，CPU 26.238 秒、wall 71.036 秒；9,216 次真实 HIA Q32 更新、0 oracle 不符，18,432 行 intent/return 全部配对、0 悬空。源码锁 14 文件和 ELF 全部一致。forward、gradient、评价仍是 Python binary64；新增 Agentd adoption=0。
+
+| 方法 | 平均评估 NDU | 平均增益 | 改善/恶化族数 |
+|---|---:|---:|---:|
+| recursive | -0.004018001 | 0.020813766 | 24/0 |
+| fixed_discount | -0.004646732 | 0.020185035 | 24/0 |
+| unit | 0.047429790 | 0.072261556 | 24/0 |
+| shared_broadcast | -0.013786017 | 0.011045750 | 23/1 |
+
+精确递归对 fixed_discount 13 胜 11 负，对 shared_broadcast 24 胜，对 unit 24 负。单位传播初始化梯度范数是 exact 的 3.384–4.721 倍、中位 3.959，方向余弦均值 0.9976；48 步路径长度均值分别为 unit 0.821245、exact 0.225336。相同 LR 并未匹配实际更新幅度。
+
+广播是 exact 梯度的正交投影 h=(g0+g1)(1,1)/2，g·h=(g0+g1)^2/2≥0。它从零初值沿相同 box 和相同 delta 始终保持 theta0=theta1，因此是参数绑定、容量受限的控制；24 胜不能解释成纯信用机制胜利。它先算 exact 梯度再平均，也不是只获得一个全局奖励的低成本方法。
+
+完整原始归档、结果、独立程序与复核见 [t4/local](t4/local)。历史 v1 云运行的外层超时、未取回工件、native 调用数未知仍保留；本次本地完成与之后的同源云复算单独记账。
+
+## T5：固定提议幅度后的新任务检验
+
+T5 先于执行发布源码/协议，使用新的 24 族、相同训练规模、32 个后生成评估世界。先对训练世界求平均梯度，再按其 maxabs 归一化；非零方向投影前 L∞ native 提议半径精确为 1/32，所有臂同样记录实际更新后训练目标。
+
+源文件结束后再次核对，变化数 0。local child exit=0，CPU 32.119 秒、wall 64.755 秒；9,216 次 native 更新、0 不一致，所有 intent 均完成。精确/固定/单位三臂的所有族相对初值改善；广播 23 改善、1 恶化。
+
+| 方法 | 平均评估 NDU | 平均增益 | 实际训练下降步数 |
+|---|---:|---:|---:|
+| recursive | 0.051663440 | 0.084394091 | 0 |
+| fixed_discount | 0.051662534 | 0.084393186 | 0 |
+| unit | 0.051977631 | 0.084708282 | 0 |
+| shared_broadcast | 0.027813718 | 0.060544369 | 55 |
+
+| 对照 | exact 胜/负/平 | exact−对照平均差 |
+|---|---:|---:|
+| fixed_discount | 5/10/9 | 0.000000906 |
+| shared_broadcast | 12/8/4 | 0.023849722 |
+| unit | 6/9/9 | -0.000314191 |
+
+T5 的三个 untied 臂接近，支持步长尺度必须控制的解释。T5 同时换了 seeds、归一化和学习率，不能将跨 T4/T5 的差值当成单因素因果估计。匹配的是投影前 L∞ 半径，不是 L2、投影后位移或完整 FLOPs。所有臂一阶内积未为负，但广播有 55 次实际训练下降，显示固定有限步仍会过冲。全部负结果保留。
+
+### 一步 Q32 与投影界
+
+S=2^32、eta=1/32。当前 image 和 wrapper 对实际浮点归一化方向 d 实现
+
+\[
+\widehat\delta_i=S^{-1}\operatorname{trunc}\big(\operatorname{RN}(S d_i)/32\big),\qquad
+|\widehat\delta_i-d_i/32|\le63/(64S)<1/S.
+\]
+
+非零 maxabs 归一化有一个坐标为 ±1，其 native 更新精确为 ±1/32；小坐标量化为零不破坏此误差界。同一 Q32 box 投影不放大误差。这不是 48 步终点误差界，也不是任意 Q32 乘法链通用结论。
+
+设真实梯度 g，alpha=eta/||g||∞，实际误差 ||e||2≤r，s=projection(theta+alpha g+e)−theta。若目标梯度 L-Lipschitz，则
+
+\[
+J(\theta+s)-J(\theta)\ge(1/\alpha-L/2)\|s\|_2^2-(r/\alpha)\|s\|_2.
+\]
+
+alpha L<2 且 ||s||2>r/(1−alpha L/2) 时可推出正改进。这是条件性一步结论；两套浮点梯度一致并不能单独给出共同舍入误差的严格上界。完整推导与审查见 [t5/MATHEMATICAL_REVIEW.md](t5/MATHEMATICAL_REVIEW.md)，协议/源码与实际结果见 [t5](t5)。
+
+## 接下来以哪些出口推进
+
+1. 七族→十一角色→kernel/weights/state ABI→owner/effect 统一绑定，保留旧 V1 持久语义。
+2. 一条真实 MEM/PRED 普通请求：真实 encoder/来源/outcome→信用→候选→独立评价→实际采用/拒绝→cold-next-use；保留 never、exact-memory、冻结 parent。
+3. 精确 HIA 更新核接 batch ABI 和原 worker/owner，计入编码、学习、评价、IPC、恢复完整成本；随后扩展完整 HCSN 数值后端。
+4. 同节点及通信预算比较固定/学习路由、随机重连、关键边删除，以干预后的任务收益识别有用 circuit。
+5. 分布持续变化时同时测新任务可学性、旧任务保留、参数干扰和回退，再扩大可塑角色范围。
+6. 固定父代 P 与改进器 I 做 2×2 交换，对照不更新、reset、固定更新、同预算展开搜索；跨后继代及新任务族，检验 I 是否提高未来改进效率。
+
+净收益扣除预先定义的计算、读取、通信、失败和恢复成本。研究附录给出新鲜独立有界配对样本的 Hoeffding 下置信界及跨代误接受预算；它约束指定分布上的有限候选选择，不能推出所有任务、无限代数或无上限提升。
+
+本轮推进是实际代码、推导、实验与提交。没有创建按小时续研任务，也没有把长任务运行时间当作研究完成或把未通过的门改成通过。
+
+## 图与复现
+
+![All retained family outcomes](figures/ndu_credit_comparison.png)
+
+[SVG](figures/ndu_credit_comparison.svg)、[源值](figures/SOURCE_VALUES.json)、[绘图程序](plot_results.py)。左右面板使用不同任务族，不能把面板均值差当作单因素干预效果。
+
+T4 原始 tar.gz 含完整 sources/inputs/curves/native journal；T5 原始 tar.gz 含本轮全部输入/曲线/日志，源码在 t5 与 t4/source，受 SOURCE_LOCK 绑定。T5 可用 `python3 -B t5/run_bounded.py /tmp/new-owned-T5-attempt` 运行一次新尝试；输出目录必须不存在。复现属于新执行，原始记录须保留。
+
+## HeptaRuntime / Colab 实际复算
+
+同源 T4v2 已通过 HeptaRuntime 在新分配、仅属于本任务的 Colab CPU runtime 执行一次，exit 0；96 fits、9,216 次 native 更新、18,432 个 intent/return；CPU 29.098 秒、wall 96.923 秒。原工件取回后，13 项独立比较全部通过：训练/评估输入、曲线、96 fits 和全部科学结果精确匹配本地执行，无浮点容差。只排除了实际耗时与已经分别核验的 journal 时间戳/字节摘要。
+
+最终状态 COLLECTED、runtime/kernel 已释放，缺失工件 0；allocation/kernel/run/release 均各一次。先前账户 busy 的 plan 拒绝保留，未重复未知执行。Kaggle 本轮 readiness 仍为 HTTP_ERROR。此复算增加执行证据，不增加独立任务族。
+
+[云报告](t4/colab/CLOUD_REPLICATION_REPORT.md)、[完整比较](t4/colab/LOCAL_CLOUD_COMPARISON.json)、[公开生命周期](t4/colab/OWNED_COLAB_RECEIPT.json)、[原始工件](t4/colab/hepta_t4_artifacts.tar.gz)。仅发布审阅后的公开投影，原账户/session/path 记录单独保留。
+
+## T5 独立复核补充
+
+[独立复核](t5/local/REVIEW.md)从 GitHub 冻结 commit 核对18个文件，并独立重算96 fits、4608曲线、9216调用、18432日志事件。原始梯度最大误差1.11e-16，归一化方向4.44e-16，训练/评估值2.78e-17；无悬空intent或oracle不符。
+
+所有4608个提议均精确满足 native L∞=1/32，但投影实际改变 recursive/fixed/unit/broadcast 的600/601/610/840个坐标。与fixed、unit的9个平局全部来自同一个Q32边界角点，因此不能解释为规则数学等价。
+
+广播55次训练下降全部来自275001、275005、275024三个族，轨迹形成严格的两个Q32状态交替，最后五步仍重复；共同参数分别在−0.15625与−0.1875、+0.15625与+0.1875、+0.84375与+0.8125之间往返。追加相同迭代不会消除该确定性二周期。后续方法研究需预声明、只依据训练目标的缩步/回溯并计入额外评价成本；旧结果和不利终点完整保留。
+
+## 标准工作区测试入口已补齐
+
+在 main@90a0349 的完整工作区，原生 `just test -p codex-hepta-plasticity --locked --retries 0` 新鲜执行 exit0，**86/86通过，0失败、0跳过**，耗时111.18秒（含依赖获取与编译）。Cargo正常取得5个锁定Git依赖，包括原阻塞的crossterm；289个清单、配置和相关源码文件前后完全一致。没有改清单、锁文件或网络安全控制。
+
+先前 isolated86通过、最初缺依赖失败和一次Git CLI证书诊断失败均保留；它们没有被当作本轮标准入口的成功证据。现在该目标crate的标准workspace门已闭合，仍不代表全仓所有测试套件通过。[最终记录](validation/generator_workspace/FINAL_VALIDATION.json)、[运行记录](validation/generator_workspace/WORKSPACE_RUN.json)、[JUnit](validation/generator_workspace/workspace.junit.xml)。
