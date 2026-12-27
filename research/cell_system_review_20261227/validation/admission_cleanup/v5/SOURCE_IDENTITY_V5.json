@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.cell.admission-cleanup.v5-candidate.v1",
+  "source": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+  "complete_workspace": false,
+  "synthetic_local_base": "8427ba88565eae2e3f49c8627897ee9d9caa8e9f",
+  "synthetic_local_commit": "2299b6cbecfb5a3b78511c01e60124926b85c6db",
+  "required_chain": [
+    "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+    "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+    "e324ecbbbcdaa1f858e8b51f4fbd0e60a731394cef589da0d01b4f2afb71c7e0"
+  ],
+  "files": {
+    "codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs": {
+      "bytes": 9734,
+      "sha256": "919588f810e07f834a398da7d45283b62f11ba7c76b65f1cd39b2d74230bcb98"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product.rs": {
+      "bytes": 29760,
+      "sha256": "997ca2423bfd7d69e6e1e03a842b52f5a5b270ce279ecfa4588173a44008d1f3"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product_runner.rs": {
+      "bytes": 20628,
+      "sha256": "d9b93a68dc7d43eb9ef6c190ed3becfba796d0a1437859bd9288a5c1d80e06a2"
+    },
+    "codex-rs/hepta-agentd/src/lane_b_admission_cleanup.rs": {
+      "bytes": 2603,
+      "sha256": "2ea238f0e2d535303d0896b76d4a0e4d6108a7feb84bd98c2704ddfd51a9dca0"
+    },
+    "codex-rs/hepta-agentd/src/lane_b_admission_cleanup_tests.rs": {
+      "bytes": 10902,
+      "sha256": "b77076cae0cdaa19a05553504984fb40a5d1d4556449ee41f44f6ef983c722c2"
+    },
+    "codex-rs/hepta-agentd/src/lane_b_runtime.rs": {
+      "bytes": 26148,
+      "sha256": "673f332a3a4f3b084c11e5e248a9849fca1113819cdfbdb0db6ceea953a779dc"
+    },
+    "codex-rs/hepta-agentd/src/state_canonical_admission.rs": {
+      "bytes": 6931,
+      "sha256": "741dd2542fbef5d5630a7c1c85dc7601658331bed96f600becc380c976f09b3b"
+    }
+  },
+  "patch": {
+    "path": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup-validation/admission-cleanup-v5-from-v4-lock.patch",
+    "bytes": 26856,
+    "sha256": "f2361dc43d55860468092afbfe2bd09052292850a72630fb8832382182c17681"
+  },
+  "source_archive": {
+    "path": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup-validation/admission-cleanup-v5-source.tar.gz",
+    "bytes": 20132,
+    "sha256": "229636c7e31204765aa07ef7d52559559fcb244a23a2150a5e0612e7d9da77b8"
+  },
+  "readiness_patch": {
+    "path": "/workspace/scratch/222d543d0b06/ordinary-learning-admission-222d/plasticity-runtime-admission-from-3bb.patch",
+    "bytes": 11239,
+    "sha256": "876d4ccf19d7d18a42bb5dd7b457096c364c1d90ab91418e40e74216ad38eba2"
+  },
+  "source_tree": "044057c7a676a8e51a6e685a1a53c9055edf7310",
+  "with_readiness_source_tree": "8fb414083eaec89a5d4c5892c141ae06f709a20a",
+  "static_checks": {
+    "path": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup-validation/STATIC_CHECKS_V5.json",
+    "bytes": 7455,
+    "sha256": "f790939fd4c4e551179949eccaf2b9df518c4e170927fc825bdc6919d49b3f95"
+  },
+  "required_new_tests": [
+    "lane_b_runtime::admission_cleanup::tests::injected_budget_and_clock_errors_close_new_run_without_changing_the_error",
+    "lane_b_runtime::admission_cleanup::tests::real_mixed_attachment_failure_closes_new_run_and_keeps_the_tombstone",
+    "lane_b_runtime::admission_cleanup::tests::real_wall_clock_expiry_after_start_closes_new_run_before_returning_failure",
+    "lane_b_runtime::admission_cleanup::tests::failed_idempotent_attempt_preserves_every_existing_run_phase_and_revision",
+    "lane_b_runtime::admission_cleanup::tests::cleanup_conflict_preserves_original_error_and_the_changed_record",
+    "lane_b_runtime::admission_cleanup::tests::cleanup_missing_run_preserves_original_error_and_does_not_create_a_record",
+    "lane_b_runtime::admission_cleanup::tests::successful_new_and_idempotent_attachment_keep_original_receipts",
+    "intelligence_product::invocation_budget::tests::real_budget_expiry_after_start_closes_an_independently_live_coordinator_run"
+  ],
+  "validation": {
+    "source_review": "author review complete; independent review pending",
+    "git_diff_check_exit": 0,
+    "two_order_index_apply_and_reverse_checks_passed": true,
+    "rust_compile_executed": false,
+    "rust_tests_executed": false,
+    "rust_fmt_executed": false,
+    "clippy_executed": false,
+    "mutation_executed": false
+  }
+}

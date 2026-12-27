@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.provider-budget.candidate.v3",
+  "remote_host": "rog",
+  "workspace": "/home/qian-qi/hepta-cell-audit-222d-20261227/provider-budget-v3",
+  "synthetic_local_baseline": "8a95327f596fba1186aef89980188a0a3dd1b85a",
+  "remote_main_source_base": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "required_predecessor_patch_sha256": "c8f88207ae0a9022fb78fe4febde1a7de2e2d4fa5d083ef1136fab4b768a3752",
+  "predecessor_identity_sha256": "3b4fe123f6486060b89de6a269016629956301287bbfed34daaa2d276e4010bf",
+  "patch_file": "/home/qian-qi/hepta-cell-audit-222d-20261227/provider-budget-v3-validation/provider-budget-v3.patch",
+  "patch_sha256": "bf964a4cc337dc61d50f8adaf1ca2e4993473e174489ea29562614045c3b8a27",
+  "patch_bytes": 45881,
+  "files": {
+    "codex-rs/hepta-agentd/src/intelligence_ingress.rs": {
+      "bytes": 6484,
+      "sha256": "ae5cf02533448cc5e3e4f49094bdf2f91acdd4f7595b5ed5a6caa9cb73bdbf5b"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs": {
+      "bytes": 6805,
+      "sha256": "c4bd7be861b7f8a2296266e4beb275180f4c46d80aa104899a320cb30f1862fa"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs": {
+      "bytes": 9390,
+      "sha256": "3665c1232792b90b6059d849972b42cc384130d3c970e7913d5c17b6ce7ca179"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product.rs": {
+      "bytes": 29048,
+      "sha256": "0ef735762dba11d11f5f4d437e339da53e79f9f349212491320156cdd26359fa"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product_runner.rs": {
+      "bytes": 20879,
+      "sha256": "aa540db983ee817cd402d1f3e65d3020f0ae346ae176cab935b867c1627f582c"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product_tests.rs": {
+      "bytes": 45328,
+      "sha256": "0ed6fc2e2a49ebbc9cb44486e94130d3502527ba950d7ab4546f976253b579fa"
+    },
+    "codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs": {
+      "bytes": 7760,
+      "sha256": "f95600df2e2547891642dd166c5ad0da67d9cd3ec2ac9d315479513b1c18c697"
+    },
+    "codex-rs/hepta-agentd/src/objective_canonical_input.rs": {
+      "bytes": 9191,
+      "sha256": "0a683ac7bb4f98113aa89716ea72fa9e375975eed2169c3d87aab13228cf51b8"
+    },
+    "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs": {
+      "bytes": 14240,
+      "sha256": "fbbc4ffc60aa2e787d927fa14790661ebbdbe1d7abb845cbc37f90bb44121bfb"
+    },
+    "codex-rs/hepta-agentd/src/objective_deadline.rs": {
+      "bytes": 1630,
+      "sha256": "4fb9ebcf2a49f8c7ae1def65536597b48e117ca682403353ac4402ed7454edf6"
+    },
+    "codex-rs/hepta-agentd/src/objective_provider_budget_tests.rs": {
+      "bytes": 4800,
+      "sha256": "0d2ba35dd858631a2085675ee4889f2149bb34401e222d4ba59c60801beea883"
+    },
+    "codex-rs/hepta-agentd/src/state.rs": {
+      "bytes": 41050,
+      "sha256": "c16356ac088775edf93def648dd11c0de4642f5541d9bca85e97a08a9471eb40"
+    }
+  },
+  "insertions": 776,
+  "deletions": 57,
+  "required_new_tests": [
+    "published_budget_caps_both_signed_limits_and_never_restarts_elapsed_time",
+    "inherited_budget_reaches_real_owner_checks_without_a_second_permit",
+    "timed_out_and_dropped_invocation_workers_hold_all_slots_until_actual_completion",
+    "expired_completed_work_and_panicking_work_cannot_return_prepared_success",
+    "pending_owner_wait_rechecks_deadline_when_completion_and_timer_are_both_ready",
+    "signed_objective_provider_timeout_retains_publication_without_admitting_late_work"
+  ],
+  "required_enhanced_tests": [
+    "canonical_runner_uses_the_durable_running_generation_and_fence",
+    "intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt"
+  ],
+  "validation": {
+    "just_fmt": {
+      "returncode": 0,
+      "wall_seconds": 0.21897867391817272,
+      "child_cpu_seconds": 0.181378
+    },
+    "diff_check_exit": 0,
+    "cached_apply_check_exit": 0,
+    "reverse_apply_check_exit": 0,
+    "rust_compile_started": false,
+    "rust_tests_executed": false,
+    "clippy_executed": false,
+    "mutation_run_executed": false,
+    "source_review": "pending new independent review"
+  },
+  "recovery": {
+    "original_v2_patch_recovered": false,
+    "historical_v2_patch_sha256": "871cb33452a529c9c2a0631b9d5ec5d253e5b04814732bc7b6222e9e6c46b9ef",
+    "historical_v2_source_review_completed": true,
+    "historical_v2_rust_tests_executed": false,
+    "intentional_v3_changes": "Use corrected two-import-only predecessor c8f; omit unavailable pretty_assertions imports from the two reconstructed new test files. All original assertions and F1 controlled race are retained."
+  },
+  "limits": [
+    "provider total_micros is unknown before its return; only signed absolute bounds and the four-slot pool apply before then",
+    "timeout does not stop a running blocking worker; its owned permit remains until real completion",
+    "the target account source and tests are reconstructed v3, not the missing v2 raw patch",
+    "no production provider, model/quality evidence, authority, Ready default, dependency or Rust gate is added"
+  ]
+}

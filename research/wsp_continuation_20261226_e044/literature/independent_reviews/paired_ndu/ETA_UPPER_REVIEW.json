@@ -1,0 +1,78 @@
+{
+  "schema": "hepta-adaptive-eta-upper-envelope-independent-static-review-v1",
+  "status": "PASS_WITH_SCOPE",
+  "local_file_written": true,
+  "local_write_blocker": null,
+  "reviewed_sources": [
+    "ADAPTIVE_ETA_GLOBAL_BOUND.zh.md",
+    "eta_upper_envelope.py",
+    "qualify_eta_upper_envelope.py",
+    "ETA_UPPER_ENVELOPE_PROTOCOL.json",
+    "ETA_UPPER_ENVELOPE_QUALIFICATION.json",
+    "paired_ndu_bounds.py"
+  ],
+  "declared_source_sha256": {
+    "eta_upper_envelope.py": "9714664ebd2a60875281c948c01b7695a5448d6d6e6c818ed33c7cb5092cd198",
+    "paired_ndu_bounds.py": "82003bf018ff7f642ade536f0bf6cc1991bf528842dfcb244b96f3a1aa85bae4",
+    "qualify_eta_upper_envelope.py": "0a687edf3d5152e1f24d73539b06ca93a48d892e367ffb0e72890e48987bdae6"
+  },
+  "identity_scope": "Fresh read-only filesystem SHA256 check of four original programs completed after host recovery; all match existing pins. No scientific program executed.",
+  "findings": {
+    "uniform_slopes_pass_to_supremum_without_concavity": true,
+    "coarse_grid_plus_sharp_error_upper_bound": true,
+    "prefix_suffix_all_point_tightening_correct": true,
+    "adjacent_intersection_internal": true,
+    "cell_peak_equals_all_cone_envelope_maximum": true,
+    "additional_valid_point_cannot_raise_envelope": true,
+    "same_family_law_units_required": true,
+    "global_J_requires_full_loss_range_coverage": true,
+    "continuous_bounded_loss_allowed_with_valid_endpoint_bounds": true
+  },
+  "saved_qualification_counts": {
+    "policies": 70,
+    "envelopes": 192,
+    "point_inequalities": 15552,
+    "refinements": 192
+  },
+  "execution": {
+    "qualification_reruns": 0,
+    "new_worlds_or_policy_PMFs": 0,
+    "checkpoint_reads": 0,
+    "Actor_calls": 0,
+    "fits": 0,
+    "LP_solver_calls": 0,
+    "native_calls": 0,
+    "network_calls": 0
+  },
+  "frozen_v6_modified": false,
+  "identity_recovery": {
+    "source": "Fresh read-only filesystem read after new environment context",
+    "exit_code": 0,
+    "models_read": 0,
+    "code_executed": 0,
+    "source_read_only": true,
+    "files": [
+      {
+        "name": "paired_ndu_bounds.py",
+        "bytes": 6848,
+        "sha256": "82003bf018ff7f642ade536f0bf6cc1991bf528842dfcb244b96f3a1aa85bae4"
+      },
+      {
+        "name": "qualify_paired_ndu_bounds.py",
+        "bytes": 6453,
+        "sha256": "3aa49610b400a5b43551f3b845e5ddf0ed57952a5e0af4eb2146ac0a7dae31e2"
+      },
+      {
+        "name": "eta_upper_envelope.py",
+        "bytes": 2272,
+        "sha256": "9714664ebd2a60875281c948c01b7695a5448d6d6e6c818ed33c7cb5092cd198"
+      },
+      {
+        "name": "qualify_eta_upper_envelope.py",
+        "bytes": 3250,
+        "sha256": "0a687edf3d5152e1f24d73539b06ca93a48d892e367ffb0e72890e48987bdae6"
+      }
+    ]
+  },
+  "initial_offline_delivery_preserved_in_v8": true
+}

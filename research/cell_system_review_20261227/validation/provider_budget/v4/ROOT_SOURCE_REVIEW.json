@@ -1,0 +1,31 @@
+{
+  "blocking_issue_found_in_inspected_diff": false,
+  "identity_sha256": "f22f5079fa2901fb78b6e9587cf1175d3f0ce4b1a9f048dde50332e33ef2c31d",
+  "limitations": [
+    "Provider time before total T is known is bounded by signed objective/authentication deadlines.",
+    "Running spawn_blocking work is not forcibly killed by timeout.",
+    "runs.lock still waits synchronously; late admission rejection does not imply hard real-time response.",
+    "Preserving a committed policy receipt is not atomic rollback, and start_run may precede a later attach_context failure.",
+    "Historical v3 identity recovered exactly; full v3 patch/source not recovered."
+  ],
+  "patch_sha256": "7f05b5fa6a9837eff34b074c3b45e82033fc7b633e908c788ae1df5cdd1b5a45",
+  "required_next_gates": [
+    "3bb predecessor standard Rust gate",
+    "v4 standard Rust gate with all six new and two enhanced tests",
+    "Separate real Ready + blocked runs mutex + committed original receipt regression"
+  ],
+  "reviewed_at_UTC": "2026-12-27T14:26:38.381669+00:00",
+  "reviewed_invariants": [
+    "Original monotonic and wall-clock bounds persist from before provider dispatch.",
+    "Provider-reported total T tightens the original start after it becomes known.",
+    "The same non-clone semaphore permit moves through provider, owner composition and final freshness work.",
+    "A running blocking closure retains its permit after timeout/drop until it actually ends.",
+    "Both pre-await and post-await deadline checks reject stale completed work.",
+    "Actual prepared monotonic deadline is checked after runs lock acquisition and before attach_context.",
+    "Downstream error conversion remains inside the original committed-policy receipt path."
+  ],
+  "rust_compile_executed_by_root": false,
+  "rust_tests_passed": false,
+  "schema": "hepta.provider-budget.root-source-review.v1",
+  "scope": "Root read the complete changed-file diff plus actual state admission context; the runner diff was separately read after output truncation. Source inspection only."
+}

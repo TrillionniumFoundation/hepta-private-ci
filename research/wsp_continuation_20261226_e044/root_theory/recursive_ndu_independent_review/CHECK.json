@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.recursive-ndu-independent-review.v1",
+  "observed_at_utc": "2026-12-26T13:35:11.543293+00:00",
+  "files": {
+    "RECURSIVE_NDU_SAFE_EDITING.zh.md": {
+      "bytes": 10416,
+      "sha256": "1424c7c0e25d6212ac0418ec40836541ecb7d07bc985ebd6a34d3eb5d249a4ab"
+    },
+    "RECURSIVE_NDU_PROTOCOL.json": {
+      "bytes": 1513,
+      "sha256": "78a02fde6a8c28229bd06e44afcf0405bba196f47f11c964a347c53dfd401b1e"
+    },
+    "RECURSIVE_NDU_QUALIFICATION.json": {
+      "bytes": 5539,
+      "sha256": "6cb69c2f62cda4ea644c0fa267e44fd35d76077cd18557f03810ea167e3d686c"
+    },
+    "qualify_recursive_ndu_safe.py": {
+      "bytes": 8233,
+      "sha256": "7233dac2fe4906c30c9bead8d60845a1911d4da3e2f7cadc2704d824ef8d936e"
+    }
+  },
+  "upstream_sources": [
+    {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "observed_git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/RECURSIVE_UTILITY.md",
+      "git_blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c",
+      "bytes": 2544,
+      "sha256": "597430b09d42df8f7b9d1fff3c1aecb146acebc75107f833adccf36673dcdc7b",
+      "observed_git_blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c",
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "observed_git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d"
+    }
+  ],
+  "projection_wording_corrected": true,
+  "Q32_grid_nonexpansion_proof_added": true,
+  "stored_count_checks_passed": true,
+  "original_qualification_rerun": false,
+  "new_policy_pair_enumerations": 0,
+  "new_model_Rust_native_calls": 0,
+  "blocking_findings": [],
+  "scope": "conditional theorem, pinned caller and saved evidence; no stochastic FBSDE or policy efficacy claim"
+}

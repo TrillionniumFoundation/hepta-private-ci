@@ -1,0 +1,256 @@
+{
+  "Rust_executions": 0,
+  "cpu_seconds": 0.07794105299999998,
+  "finite_euler": {
+    "covariance_profile": "diagonal(1/2,2); full rank and not dt*I",
+    "nonmonotone_counterexample": {
+      "baseline_children": [
+        "0",
+        "0"
+      ],
+      "baseline_root": "0",
+      "candidate_children": [
+        "1",
+        "0"
+      ],
+      "candidate_root": "-1/2",
+      "clipping_does_not_restore_order": true,
+      "covariance": "1",
+      "driver_values": [
+        "1",
+        "-1"
+      ],
+      "dt": "1",
+      "effective_weights": [
+        "-1/2",
+        "3/2"
+      ],
+      "generator": "f(y,z)=-2z",
+      "local_baseline_advantages": [
+        "0",
+        "1",
+        "0"
+      ],
+      "probabilities": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "shorter_step_example": {
+      "candidate_root": "1/4",
+      "covariance": "1/16",
+      "driver_values": [
+        "1/4",
+        "-1/4"
+      ],
+      "dt": "1/16",
+      "effective_weights": [
+        "1/4",
+        "3/4"
+      ],
+      "same_time_horizon_convergence_claim": false
+    },
+    "two_driver_nonstandard_scale_cases": [
+      {
+        "ay": "-1/2",
+        "bz": [
+          "0",
+          "0"
+        ],
+        "coefficients": [
+          "7/32",
+          "7/32",
+          "7/32",
+          "7/32"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "-1/2",
+        "bz": [
+          "1",
+          "-1"
+        ],
+        "coefficients": [
+          "11/32",
+          "3/32",
+          "5/32",
+          "9/32"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "-1/2",
+        "bz": [
+          "-1",
+          "1"
+        ],
+        "coefficients": [
+          "3/32",
+          "11/32",
+          "9/32",
+          "5/32"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "0",
+        "bz": [
+          "0",
+          "0"
+        ],
+        "coefficients": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "0",
+        "bz": [
+          "1",
+          "-1"
+        ],
+        "coefficients": [
+          "3/8",
+          "1/8",
+          "3/16",
+          "5/16"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "0",
+        "bz": [
+          "-1",
+          "1"
+        ],
+        "coefficients": [
+          "1/8",
+          "3/8",
+          "5/16",
+          "3/16"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "1/2",
+        "bz": [
+          "0",
+          "0"
+        ],
+        "coefficients": [
+          "9/32",
+          "9/32",
+          "9/32",
+          "9/32"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "1/2",
+        "bz": [
+          "1",
+          "-1"
+        ],
+        "coefficients": [
+          "13/32",
+          "5/32",
+          "7/32",
+          "11/32"
+        ],
+        "ordered_binary_value_pairs": 81
+      },
+      {
+        "ay": "1/2",
+        "bz": [
+          "-1",
+          "1"
+        ],
+        "coefficients": [
+          "5/32",
+          "13/32",
+          "11/32",
+          "7/32"
+        ],
+        "ordered_binary_value_pairs": 81
+      }
+    ]
+  },
+  "finite_policy_comparisons": [
+    {
+      "all_policy_pairs": 64,
+      "profile": "linear_discounted",
+      "safe_pairs": 27,
+      "strict_root_improvements": 14
+    },
+    {
+      "all_policy_pairs": 64,
+      "profile": "worst_of_two_positive_kernels",
+      "safe_pairs": 27,
+      "strict_root_improvements": 14
+    },
+    {
+      "all_policy_pairs": 64,
+      "profile": "clipped_positive_kernel",
+      "safe_pairs": 27,
+      "strict_root_improvements": 14
+    }
+  ],
+  "limits": {
+    "address_space_bytes": 268435456,
+    "cpu_affinity_count": 1,
+    "cpu_seconds": [
+      8,
+      9
+    ],
+    "file_bytes": 1048576,
+    "outer_wall_seconds": 20,
+    "wall_alarm_seconds": 15
+  },
+  "max_rss_kib": 11264,
+  "native_calls": 0,
+  "new_model_calls": 0,
+  "new_worlds": 0,
+  "optimizer_calls": 0,
+  "production_state_modified": false,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "q32_reference": {
+    "Rust_executions": 0,
+    "golden_values_raw": [
+      5755256177,
+      4509715661,
+      4294967296
+    ],
+    "monotone_multiplier_pairs": 2268,
+    "projected_monotone_pairs": 6804,
+    "quantum_free_discount_Lipschitz_counterexample": true,
+    "scope": "exact reference arithmetic and documented golden only",
+    "signed_half_ties_checked": 8,
+    "strictness_can_be_lost": true
+  },
+  "result": "PASS",
+  "schema": "hepta.recursive-ndu-safe-editing-qualification.v1",
+  "scope": "artificial exact arithmetic; conditional proofs in accompanying document",
+  "source_bindings": [
+    {
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md"
+    },
+    {
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c",
+      "git_blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+      "path": "codex-rs/hepta-ndu/RECURSIVE_UTILITY.md"
+    },
+    {
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "path": "codex-rs/hepta-ndu/src/recursive.rs"
+    }
+  ],
+  "source_sha256": "7233dac2fe4906c30c9bead8d60845a1911d4da3e2f7cadc2704d824ef8d936e",
+  "wall_seconds": 0.07993838599941228
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.wsp.clock-gated-five-arm-design.v1",
+  "date_america_new_york": "2026-12-26",
+  "namespace": "hepta-wsp-29b5/e6-clock-gate-five-arm-holdout-v1",
+  "hypothesis": "Explicit TRAIN-selected tick-4 routing prevents off-clock activation of a fixed readout edit; heldout efficacy remains to be measured",
+  "modification_kind": "computational-graph augmentation, not a pure edit of the original 147 parameters",
+  "target_tick": 4,
+  "underlying_weight_updates": 0,
+  "gate_rule": "native HIA u64 selector chooses original E6 outside tick4 and the frozen corresponding candidate at tick4; invalid tick or target selects original",
+  "routing_equivalence_assumptions": [
+    "original Actor is deterministic for the bound inputs and FP environment",
+    "Actor has no parameter-mutating side effect",
+    "native selector is independent of output words"
+  ],
+  "policies": [
+    "e6",
+    "direct",
+    "adam",
+    "gated_direct",
+    "gated_adam"
+  ],
+  "comparisons": [
+    [
+      "gated_direct",
+      "e6"
+    ],
+    [
+      "gated_adam",
+      "e6"
+    ],
+    [
+      "gated_direct",
+      "gated_adam"
+    ],
+    [
+      "gated_direct",
+      "direct"
+    ],
+    [
+      "gated_adam",
+      "adam"
+    ]
+  ],
+  "pairs": 512,
+  "worlds": 1024,
+  "laws": [
+    "learned",
+    "independent"
+  ],
+  "cohorts": [
+    "iid",
+    "ood",
+    "pooled"
+  ],
+  "family_size": 15150,
+  "familywise_alpha": "1/40",
+  "log_upper": "15",
+  "fixed_candidate_eta": "1",
+  "tail_mass": "1/20",
+  "grid_penalty": "1/274877906944",
+  "statistics_source_sha256": "264a81805cb0326a130c6b7747eed3f1dbbd439bd58330e3b84dc25276f055cd",
+  "cross_study_error_budget": {
+    "first_study_original_report_alpha": "1/20",
+    "first_unchanged_numeric_bounds_valid_at_alpha": "1/40",
+    "first_family": 9090,
+    "first_log_upper": 14,
+    "first_exp_24term_lower_display": 1196567.3397955687,
+    "first_required": 727200,
+    "second_alpha": "1/40",
+    "second_required": 1212000,
+    "second_exp_24term_lower_display": 3232519.511804579,
+    "combined_upper": "1/20",
+    "scope": "only the two prospective holdout studies of this continuation, conditional on original bounded-source and sampling assumptions"
+  },
+  "sampling": {
+    "entropy_bytes": 16384,
+    "seed_blocks": 1024,
+    "choices": 6144,
+    "duplicates_retained": true,
+    "redraws": 0,
+    "one_saved_tape": true
+  },
+  "freeze_before_entropy": [
+    "three full checkpoints",
+    "two conditional-graph manifests",
+    "HIA Core/object/ELF and symbol identities",
+    "this design and complete evaluator/statistics sources",
+    "original source domain and law assets"
+  ],
+  "chronology": {
+    "record_candidate_frozen_unix_ns_at_actual_freeze": true,
+    "record_holdout_started_unix_ns_before_actual_entropy": true,
+    "require_strict_order": true,
+    "do_not_backfill_from_mtime": true
+  },
+  "required_evidence": [
+    "all payoff and joint PMFs",
+    "all state/action records",
+    "native route counts and native object identity",
+    "non4 parent output word equality audit",
+    "unchanged underlying weights",
+    "all 30 report groups and failure records",
+    "complete terminal receipt and actual resource costs"
+  ],
+  "acceptance": "mean/risk-improvement/calls-improvement lower bounds >=0 and J lower bound >0 in every cohort/law; no TEST selection or retuning",
+  "interpretation": {
+    "current_model_profit_claim": false,
+    "production_adoption": false,
+    "architecture_extension_explicit": true,
+    "finite_sample_failure_is_not_proof_of_population_degradation": true
+  },
+  "qualification": {
+    "checks": 370,
+    "real_worlds": 0,
+    "job_id": "1a2b5505ba7-d253-382ee"
+  }
+}
