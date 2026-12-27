@@ -116,3 +116,113 @@ def compiler(io, expected, plan, record):
     for item in plan["manifests"] + plan["fixed"]:
         row, _ = io.read(item["path"], 512 << 20)
         need(row["pin"] == item["pin"], "actual_fixed_tool_or_manifest_pin")
+        record["fixed"][item["path"]] = row
+    for path, wanted in expected["objects"].items():
+        row, _ = io.read(path, 1 << 30, allow_multiple_links=True)
+        need(row == wanted, "fresh_observed_compiler_object")
+        record["objects"][path] = row
+    for path, wanted in expected["rows"].items():
+        p = Path(path)
+        observed = {"resolved": str(p.resolve(strict=True)),
+                    "link_target": os.readlink(p) if p.is_symlink() else None,
+                    "metadata": stamp(io.meta(p))}
+        need(observed == wanted and observed["resolved"] in expected["objects"],
+             "fresh_observed_compiler_alias")
+        record["rows"][path] = observed
+    need(sum(x["pin"]["bytes"] for x in record["objects"].values()) == expected["bytes"],
+         "same_compiler_profile_total")
+
+
+def export(io, materials, cfg, record):
+    need(cfg["host"] == "desktop" and sys.executable == "/usr/bin/python3.12",
+         "desktop_local_object_stage")
+    selected = cfg["git"]
+    need(type(selected) is dict and set(selected) == {
+        "directory", "observation_H", "compiler_profile_pin", "owner_runtime_pin", "tool_plan_pin"},
+        "one_explicit_existing_Git_and_profiles")
+    complete_H(selected["observation_H"])
+    gitdir = Path(selected["directory"])
+    need(gitdir.is_absolute() and gitdir.resolve(strict=True) == gitdir
+         and gitdir.is_dir() and ".." not in gitdir.parts
+         and not gitdir.is_relative_to(ROOT), "Root_selected_existing_local_git_directory")
+    prof_path = ROOT / "prepare_inputs_v1/COMPILER_PROFILE.desktop.actual.json"
+    rt_path = ROOT / "prepare_inputs_v1/OWNER_RUNTIME.desktop.json"
+    plan_path = ROOT / "prepare_inputs_v1/TOOL_PLAN.desktop.json"
+    prof, prof_row, _ = io.json(prof_path, selected["compiler_profile_pin"], 1 << 20)
+    rt, rt_row, _ = io.json(rt_path, selected["owner_runtime_pin"], 65536)
+    plan, plan_row, _ = io.json(plan_path, selected["tool_plan_pin"], 65536)
+    for label, path, row in (("Git_compiler_profile", prof_path, prof_row),
+                             ("Git_owner_runtime", rt_path, rt_row),
+                             ("Git_tool_plan", plan_path, plan_row)):
+        materials.inputs[label] = {"path": str(path), **row}
+    record["runtime_before"], record["runtime_after"] = {}, {}
+    record["compiler_before"] = {"rows": {}, "objects": {}, "fixed": {}}
+    record["compiler_after"] = {"rows": {}, "objects": {}, "fixed": {}}
+    runtime(io, rt, record["runtime_before"])
+    compiler(io, prof, plan, record["compiler_before"])
+    need("/usr/bin/git" in record["compiler_before"]["fixed"],
+         "actual_fixed_git_binary")
+    bundle_path = SOURCE / "COMMON_FIXED_BUNDLE.json"
+    bundle, bundle_row, _ = io.json(bundle_path, COMMON_FIXED_BUNDLE_PIN, 4 << 20)
+    materials.inputs["Git_owner_helper_bundle"] = {"path": str(bundle_path), **bundle_row}
+    need(bundle["schema"] == "hepta.minilm.split-common-fixed-bundle.v1"
+         and bundle["count"] == 21 and bundle["bytes"] == 2129306,
+         "fixed_original_Owner_helper_container")
+    member = bundle["files"]["byte_inputs.py"]
+    need(member["encoding"] == "utf-8" and type(member["content"]) is str
+         and member["pin"] == OWNER_HELPER_PIN, "exact_original_Owner_helper_member")
+    helper_raw = member["content"].encode("utf-8", "strict")
+    need(pin(helper_raw) == OWNER_HELPER_PIN, "whole_original_Owner_helper_content")
+    owner_row, owner_raw = io.read(SOURCE / "owned_command.py", OWNER_PIN["bytes"], keep=True)
+    need(owner_row["pin"] == OWNER_PIN, "unchanged_original_Owner7")
+    record["owner_import"] = {"helper_container": {"path": str(bundle_path), **bundle_row}}
+    owner = _owner_from_verified_bytes(
+        helper_raw, owner_raw, str(bundle_path) + "!byte_inputs.py",
+        str(SOURCE / "owned_command.py"), record["owner_import"])
+    output = ROOT / "git_export_v1"
+    io.new_dir(output)
+    io.new_dir(output / "commands")
+    original = [s for s in materials.files if s["path"].startswith("checkout_v1/")]
+    need(len(original) == 10505, "all_fixed_source_blob_requests")
+    data = "".join(s["git_blob"] + "\n" for s in original).encode("ascii")
+    need(len(data) == 430705, "fixed_cat_file_stdin_bytes")
+    command = ["/usr/bin/git", "--no-pager", "--no-replace-objects", "--no-lazy-fetch",
+               "--git-dir=" + str(gitdir),
+               "-c", "credential.helper=", "-c", "core.fsmonitor=false",
+               "cat-file", "--batch"]
+    env = {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
+           "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0",
+           "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_SYSTEM": "/dev/null",
+           "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_TERMINAL_PROMPT": "0",
+           "GIT_NO_REPLACE_OBJECTS": "1", "GIT_ATTR_NOSYSTEM": "1",
+           "GIT_TRACE": "0", "GIT_TRACE_PACKET": "0", "GIT_CURL_VERBOSE": "0"}
+    disk = Disk(io)
+    disk.check_free(force=True)
+    io.external_write_upper = (128 << 20) + (8 << 20) + len(data) + (2 << 20)
+    need(io.write_bytes + io.external_write_upper <= io.write_cap, "one_Owner_total_write_reservation")
+    record["Owner_calls"] = 1
+    answer = owner.run(command, str(ROOT), env, output / "commands", "cat_file", io.work,
+                       128 << 20, stdin=data, disk_root=ROOT, disk_limit=12 << 30,
+                       stderr_limit=8 << 20, disk_measure=disk)
+    receipt, row, raw = io.json(output / "commands/cat_file.receipt.json", cap=1 << 20)
+    need(receipt == answer["receipt"] and receipt["passed"] is True
+         and receipt["first_error"] is None and receipt["cleanup_error"] is None
+         and receipt["wait_returned"] and receipt["waitpid_ECHILD"]
+         and receipt["process_group_absent"] and all(receipt["eof"].values()),
+         "original_Git_Owner_complete")
+    stdout, _ = io.read(output / "commands/cat_file.stdout.bin", 128 << 20)
+    need(stdout["pin"] == {"bytes": receipt["observed_bytes"]["stdout"],
+                          "sha256": receipt["observed_sha256"]["stdout"]},
+         "whole_original_Git_stdout")
+    record.update(schema="hepta.minilm.split-git-export.v1", stdout=stdout,
+                  Owner_complete=True, git_blob_requests=10505, material_pin=MATERIAL_PIN,
+                  original_receipt=row, no_network=True, no_checkout_mutation=True)
+    runtime(io, rt, record["runtime_after"])
+    compiler(io, prof, plan, record["compiler_after"])
+    need(record["runtime_before"] == record["runtime_after"]
+         and record["compiler_before"] == record["compiler_after"], "actual_Git_inputs_unchanged")
+    need(io.read(SOURCE / "owned_command.py", OWNER_PIN["bytes"])[0] == owner_row,
+         "same_original_Owner_source_after")
+    # Owner writes are separately budgeted at their retained caps; they are not IO.put calls.
+    record["Owner_write_upper_bytes"] = (128 << 20) + (8 << 20) + len(data) + (2 << 20)
+    record["Owner_observed_retained_bytes"] = sum(receipt["retained_log_bytes"].values()) + len(data)
