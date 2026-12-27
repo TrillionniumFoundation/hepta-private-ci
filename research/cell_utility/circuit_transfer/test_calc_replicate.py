@@ -1,0 +1,48 @@
+from pathlib import Path
+import json
+import os
+import unittest
+import calc_replicate as r
+
+
+class Port(unittest.TestCase):
+    def test_split(self):
+        self.assertEqual(r.split("  A 3.0. How much? "),("A 3.0.","How much?"))
+        self.assertEqual(r.split("12.4 plus 3?"),("12.4 plus 3?",""))
+        self.assertEqual(r.split("A! B. C?"),("A! B.","C?"))
+
+    def test_filter(self):
+        rows = [dict(iIndex=i,sQuestion=text) for i,text in enumerate(("Known"," X","x","y"))]
+        rows[-1]["iIndex"] = 1232857298
+        keep,excluded = r.selected(rows,{"known"})
+        self.assertEqual(keep,[(1," X")])
+        self.assertEqual(excluded,{"example":1,"duplicate":1,"previous":1})
+        self.assertEqual(r.answers(dict(lSolutions=["1.25","5/4","bad","1/0",None])),{r.F(5,4)})
+
+    def test_payments(self):
+        def scenario(net):
+            return {"source":dict(masks={"11":dict(net=net,hits=5)},policies={"base":1},frozen={"hits":3})}
+        data = r.evaluate(scenario([0,0,0,1]),(11,),1000)
+        self.assertFalse(data["passes"])
+        self.assertTrue(data["new_agreement_possible"])
+        self.assertEqual(sum(data["after"]),1)
+        self.assertTrue(r.evaluate(scenario([-433000,200000,663000,-429999]),(11,),1000)["passes"])
+
+    def test_online(self):
+        x = r.np.zeros((17,257))
+        x[:,-1] = 1
+        passed = set()
+        def record(b,items):
+            self.assertTrue(all(i*8//17==b and len(z)==8 for i,w,z in items))
+            passed.update(i for i,w,z in items)
+        def label(j):
+            self.assertIn(j,passed)
+            return [1,0,0,0]
+        z = r.simulate(list(range(17)),x,label,r.np.zeros((257,4)),record)
+        self.assertEqual(z["masks"]["11"]["hits"],17)
+        self.assertEqual(z["masks"]["11"]["extra"][2],0)
+        self.assertEqual(sum(z["masks"]["15"]["extra"]),45)
+
+
+if __name__=="__main__":
+    unittest.main()
