@@ -1,0 +1,14 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_q24_field_lerp
+fn q24_lerp(a:u64,b:u64,t:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,t:u64)
+  scale:u64 = const() {"value":16777216}
+  shift:u64 = const() {"value":24}
+  guard_a:u64 = int.sub.checked(scale,a)
+  guard_b:u64 = int.sub.checked(scale,b)
+  one_minus_t:u64 = int.sub.checked(scale,t)
+  left:u64 = int.mul.checked(a,one_minus_t)
+  right:u64 = int.mul.checked(b,t)
+  sum:u64 = int.add.checked(left,right)
+  answer:u64 = int.shr.checked(sum,shift)
+  ret(answer)
+end

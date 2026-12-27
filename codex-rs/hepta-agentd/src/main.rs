@@ -1,3 +1,4 @@
+use std::path::Path;
 use std::path::PathBuf;
 
 use codex_hepta_agentd::AgentdConfig;
@@ -5,13 +6,98 @@ use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::IntelligenceAuthorityRollbackGuardV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_cognitive_process_bootstrap_v1;
+use codex_hepta_agentd::load_intuition_policy_process_bootstrap_v1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use std::ffi::OsString;
 use std::sync::Arc;
 
+const USAGE: &str = "\
+Usage:
+  codex-hepta-agentd [OPTIONS]
+  codex-hepta-agentd --help
+  codex-hepta-agentd --prepare-evidence-recovery-image initialize|migrate
+      --fleet-root PATH --agent-id ID --generation N
+
+Help:
+  -h, --help                                     Show help without opening daemon owners
+  Use either help flag by itself with the daemon executable.
+
+Daemon options (each takes one value; duplicate options are rejected):
+  --app-server-profile original-notes-seed         Select the original Notes seed profile (Linux)
+  --borrowed-provider-auth-store SOURCE_HOME      Borrow provider authentication from this home
+  --authbus-trust-file PATH                       AuthBus trust configuration
+  --authbus-checkpoint-file PATH                  External AuthBus replay checkpoint
+  --objective-profile-file PATH                  Objective admission profile
+  --checkpointed-objective-profile-file PATH      Checkpointed objective profile (Unix)
+  --checkpointed-objective-checkpoint-file PATH   Existing checkpoint for that objective owner
+  --automation-effect-host-file PATH             Automation effect host configuration
+  --evidence-trust-file PATH                      Kernel evidence trust configuration
+  --evidence-recovery-frontier-file PATH          Retained evidence recovery frontier
+  --evidence-recovery-frontier-trust-file PATH    Trust for the evidence recovery frontier
+  --intelligence-authority-file PATH              Current intelligence authority records
+  --intelligence-authority-signer ID              Expected intelligence authority signer
+  --intelligence-authority-verifying-key HEX      Verification key (exactly 64 hex characters)
+  --intelligence-authority-key-epoch N            Positive signing-key epoch
+  --intelligence-authority-rollback-file PATH     Host-owned rollback checkpoint
+  --intelligence-authority-initial-epoch N        Positive initial rollback epoch
+  --intelligence-authority-initial-manifest-digest HEX
+                                                  Nonzero initial manifest digest
+  --plasticity-bootstrap-descriptor PATH          Existing plasticity owner descriptor
+  --plasticity-bootstrap-descriptor-digest HEX    Expected plasticity descriptor digest
+  --cognitive-bootstrap-descriptor PATH           Existing cognitive owner descriptor
+  --cognitive-bootstrap-descriptor-digest HEX     Expected cognitive descriptor digest
+  --intuition-policy-bootstrap-descriptor PATH    Existing intuition policy owner descriptor
+  --intuition-policy-bootstrap-descriptor-digest HEX
+                                                  Expected intuition policy descriptor digest
+
+Supply both members of each pair, or neither:
+  --authbus-trust-file + --authbus-checkpoint-file
+  --checkpointed-objective-profile-file + --checkpointed-objective-checkpoint-file
+  --evidence-recovery-frontier-file + --evidence-recovery-frontier-trust-file
+  --plasticity-bootstrap-descriptor + --plasticity-bootstrap-descriptor-digest
+  --cognitive-bootstrap-descriptor + --cognitive-bootstrap-descriptor-digest
+  --intuition-policy-bootstrap-descriptor + --intuition-policy-bootstrap-descriptor-digest
+
+Supply all seven --intelligence-authority-* options together, or none.
+Both authority epochs must be nonzero unsigned 64-bit integers. The initial
+manifest digest must be nonzero. Checkpointed objective owners require Unix;
+the original-notes-seed App Server profile requires Linux.
+
+Daemon mode loads its registered identity and workspace from the process
+environment before opening owners.
+
+Evidence image preparation is a separate command. Use exactly the mode and
+three flags shown above, in that order, without daemon options. The mode must
+be initialize or migrate; generation is parsed as an unsigned 64-bit integer.
+";
+
 fn main() -> anyhow::Result<()> {
+    // Only the daemon's bare help is environment-independent. Helper aliases
+    // and reserved argv1 dispatches must retain their existing arg0 path.
+    let mut help_args = std::env::args_os();
+    let argv0 = help_args.next().unwrap_or_default();
+    let daemon_name = Path::new(&argv0).file_name().is_some_and(|name| {
+        matches!(
+            name.to_str(),
+            Some(
+                "codex-hepta-agentd"
+                    | "codex-hepta-agentd.exe"
+                    | "hepta-agentd"
+                    | "hepta-agentd.exe"
+            )
+        )
+    });
+    if daemon_name
+        && help_args
+            .next()
+            .is_some_and(|arg| arg == "--help" || arg == "-h")
+        && help_args.next().is_none()
+    {
+        print!("{USAGE}");
+        return Ok(());
+    }
     codex_arg0::arg0_dispatch_or_else_with_preflight(|| {
         // Dispatch helpers before reading daemon configuration or setting its home.
         let arguments = std::env::args_os().skip(1).collect::<Vec<_>>();
@@ -44,6 +130,8 @@ fn main() -> anyhow::Result<()> {
             let mut cognitive_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
+            let mut intuition_bootstrap_descriptor: Option<PathBuf> = None;
+            let mut intuition_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut objective_profile = None;
             let mut checkpointed_objective_profile = None;
             let mut checkpointed_objective_checkpoint = None;
@@ -113,6 +201,21 @@ fn main() -> anyhow::Result<()> {
                         Some(value.parse::<Digest32>().map_err(|error| {
                             anyhow::anyhow!("invalid plasticity descriptor digest: {error}")
                         })?);
+                } else if flag == "--intuition-policy-bootstrap-descriptor" {
+                    anyhow::ensure!(
+                        intuition_bootstrap_descriptor.is_none(),
+                        "duplicate --intuition-policy-bootstrap-descriptor"
+                    );
+                    intuition_bootstrap_descriptor = Some(path.into());
+                } else if flag == "--intuition-policy-bootstrap-descriptor-digest" {
+                    anyhow::ensure!(
+                        intuition_bootstrap_descriptor_digest.is_none(),
+                        "duplicate --intuition-policy-bootstrap-descriptor-digest"
+                    );
+                    let value = path.into_string().map_err(|_| {
+                        anyhow::anyhow!("intuition policy descriptor digest must be UTF-8")
+                    })?;
+                    intuition_bootstrap_descriptor_digest = Some(value.parse::<Digest32>()?);
                 } else if flag == "--intelligence-authority-file" {
                     anyhow::ensure!(
                         intelligence_authority_file.is_none(),
@@ -372,6 +475,24 @@ fn main() -> anyhow::Result<()> {
                 (None, None) => {}
                 _ => anyhow::bail!(
                     "--cognitive-bootstrap-descriptor and its digest must be supplied together"
+                ),
+            }
+
+            match (
+                intuition_bootstrap_descriptor,
+                intuition_bootstrap_descriptor_digest,
+            ) {
+                (Some(path), Some(expected_digest)) => {
+                    let bootstrap = load_intuition_policy_process_bootstrap_v1(
+                        &path,
+                        expected_digest,
+                        config.identity(),
+                    )?;
+                    config = config.with_intuition_policy_host(bootstrap.into_host())?;
+                }
+                (None, None) => {}
+                _ => anyhow::bail!(
+                    "--intuition-policy-bootstrap-descriptor and its digest must be supplied together"
                 ),
             }
 

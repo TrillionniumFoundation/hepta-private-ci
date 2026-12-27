@@ -374,5 +374,27 @@ class ScopeTests(unittest.TestCase):
             self.assertTrue(select(paths)["inference"])
 
 
+class CliCrateRootRegressionTests(unittest.TestCase):
+    def test_both_cli_binaries_have_explicit_query_depth_roots(self):
+        import tomllib
+
+        repository_root = Path(__file__).resolve().parents[2]
+        cli_root = repository_root / "codex-rs" / "cli"
+        manifest = tomllib.loads((cli_root / "Cargo.toml").read_text())
+        binaries = {entry["name"]: entry["path"] for entry in manifest["bin"]}
+        # Both public commands own their recursion limit. The implementation
+        # is shared directly, without nesting another binary's crate root.
+        self.assertEqual(binaries["codex"], "src/main.rs")
+        self.assertEqual(binaries["hepta"], "src/hepta.rs")
+        self.assertNotEqual(binaries["codex"], binaries["hepta"])
+        self.assertNotIn("src/main_impl.rs", binaries.values())
+        for name in ("codex", "hepta"):
+            with self.subTest(binary=name):
+                source = (cli_root / binaries[name]).read_text()
+                self.assertTrue(source.startswith('#![recursion_limit = "256"]'))
+                self.assertIn('include!("main_impl.rs");', source)
+                self.assertNotIn('include!("main.rs");', source)
+
+
 if __name__ == "__main__":
     unittest.main()
