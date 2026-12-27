@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.hcsn.prediction-residual-independent-review.v1",
+  "passed": true,
+  "phase_source_hashes": {
+    "common.py": "8d79405ccc2fe59aa0fdf388a26bd23d18e256a8a8e4179a09210491f2908073",
+    "collect.py": "6f3f9aecb9eb087379fcb10b45e5888a2008830b2dc39b0ee653e9e850f2a9d0",
+    "fit.py": "f2b6717931c0d4bc331dc238587f40de860ce645880c8426fb4f461481e93d59",
+    "runtime.py": "43e1863c5e293173bc1ca82753e480d769516240ebdc8a19271b3e38f0dd1f0a"
+  },
+  "artifact_sha256": "950e1ccf291ad0a104bb0b1e8b4689e0fb3719071105cc770a8a3be5c0c41326",
+  "actual_training_windows_used": 3,
+  "external_test_used": false,
+  "training_updates": 0,
+  "qualification_model_only": true,
+  "target_scale_quality_claim": false,
+  "checks": {
+    "raw_decoder_equals_direct_formula": true,
+    "normalized_decoder_equals_direct_formula": true,
+    "zero_delta_unclipped_exact_persistence": true,
+    "nonzero_delta_unclipped_affine_rule": true,
+    "future_perturbation_prefix_unchanged": true,
+    "old_v1_runtime_rejects_new_schema": true,
+    "old_v1_rejection_exception_type": "KeyError",
+    "per_fold_group_statistics_match_direct_rows": true,
+    "fold_purge_strict": true,
+    "overlap_parent_pair_exclusion": true
+  },
+  "max_group_statistics_abs_error": 2.9558577807620168e-12,
+  "max_moment_score_vs_direct_sse_abs_error": 2.4158453015843406e-12,
+  "limitations": [
+    "Tiny CPU actual-data pipeline, no target-scale performance claim",
+    "Parent body and normalization are fixed across folds; validation is conditional retrospective selection",
+    "Different device/batch/chunk FP32 kernels need numerical measurement; no bitwise equivalence claimed"
+  ]
+}

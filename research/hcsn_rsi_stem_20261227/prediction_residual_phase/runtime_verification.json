@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "device": "cuda",
+  "torch_version": "2.13.0+rocm7.14.0",
+  "source_sha256": "79dfb8b6db52708c522bbbd4f353bfe7b4e7581c6cdb40433d27b6fc31b250f2",
+  "plan_sha256": "6d684ffb068425b89645cc56ae97d17fc30c63679c2ababa2d66d305c269e6eb",
+  "external_development_used_for_selection": false,
+  "external_test_used": false,
+  "arms": {
+    "all": {
+      "selected": "ridge:0.01",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/fit/all/residual_model.pt",
+        "sha256": "819985321afa78e4337a1bc108dd28b2af55c470e39d7e948b0de18873dfe0f2",
+        "bytes": 201632559
+      },
+      "actual_runtime_metrics": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.013685464578729415,
+        "per_coordinate_mse": [
+          0.012958758277043092,
+          0.012371306995854784,
+          0.01228745538896147,
+          0.01712433765305831
+        ],
+        "mae": 0.07343962444589024,
+        "bias": -0.0001873785287560514,
+        "raw_mse": 0.034051865639518106,
+        "raw_per_coordinate_mse": [
+          0.04487755624849685,
+          0.042767168209309474,
+          0.04224198913270054,
+          0.006320748967565579
+        ],
+        "raw_units": "basis_points"
+      },
+      "recomputed_cpu_readout_metrics": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.01368546475629841,
+        "per_coordinate_mse": [
+          0.012958758940509458,
+          0.01237130702165571,
+          0.012287455502673688,
+          0.017124337560354787
+        ],
+        "mae": 0.07343962552195167,
+        "bias": -0.00018737903726932898,
+        "raw_mse": 0.0340518663254059,
+        "raw_per_coordinate_mse": [
+          0.04487755854615133,
+          0.042767168298502356,
+          0.04224198952362202,
+          0.0063207489333478644
+        ],
+        "raw_units": "basis_points"
+      },
+      "cpu_vs_logged_mse_absolute_difference": 0.0,
+      "runtime_vs_cpu_mse_absolute_difference": 1.7756899596543807e-10,
+      "max_increment_runtime_vs_cpu_abs": 5.587935447692871e-07,
+      "hidden_vs_collection_max_abs": 0.0,
+      "decoder_formula_max_abs": 0.0,
+      "verification_forward_seconds": 3.2858003199944505,
+      "windows": 135,
+      "transition_rows": 3105,
+      "batch_size": 8
+    },
+    "initial_body": {
+      "selected": "ridge:0.01",
+      "artifact": {
+        "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p1b_step64_v1/fit/initial_body/residual_model.pt",
+        "sha256": "fa0ec66df78e0cbbae96d82650055ea21c6fad27aef4051013005fb20a2737d1",
+        "bytes": 201632559
+      },
+      "actual_runtime_metrics": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.013694584570750633,
+        "per_coordinate_mse": [
+          0.012962603399825212,
+          0.012376838769718268,
+          0.01229155586920129,
+          0.017147340244257764
+        ],
+        "mae": 0.07346057291158058,
+        "bias": -0.00018998882755799092,
+        "raw_mse": 0.03406562223184232,
+        "raw_per_coordinate_mse": [
+          0.04489087231707748,
+          0.04278629135477783,
+          0.04225608582206756,
+          0.00632923943344642
+        ],
+        "raw_units": "basis_points"
+      },
+      "recomputed_cpu_readout_metrics": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.013694584151680986,
+        "per_coordinate_mse": [
+          0.012962603185257703,
+          0.012376838453904696,
+          0.01229155570016231,
+          0.017147339267399236
+        ],
+        "mae": 0.0734605729339779,
+        "bias": -0.00018998650575187637,
+        "raw_mse": 0.03406562153771273,
+        "raw_per_coordinate_mse": [
+          0.0448908715740074,
+          0.04278629026302155,
+          0.042256085240942945,
+          0.006329239072879041
+        ],
+        "raw_units": "basis_points"
+      },
+      "cpu_vs_logged_mse_absolute_difference": 0.0,
+      "runtime_vs_cpu_mse_absolute_difference": 4.1906964703963823e-10,
+      "max_increment_runtime_vs_cpu_abs": 5.327165126800537e-07,
+      "hidden_vs_collection_max_abs": 0.0,
+      "decoder_formula_max_abs": 0.0,
+      "verification_forward_seconds": 2.5819985039997846,
+      "windows": 135,
+      "transition_rows": 3105,
+      "batch_size": 8
+    }
+  },
+  "total_materialization_and_verification_seconds": 10.30225206999603
+}

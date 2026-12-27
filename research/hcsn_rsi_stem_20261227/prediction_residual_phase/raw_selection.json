@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "baseline": "causal_current_input8_residual",
+  "selected": "ridge:0.0001",
+  "candidate_scores": {
+    "zero": {
+      "mse": 0.10868484056248384,
+      "rows": 85238
+    },
+    "mean": {
+      "mse": 0.1086859428050074,
+      "rows": 85238
+    },
+    "ridge:1e-06": {
+      "mse": 0.10859382463262125,
+      "rows": 85238
+    },
+    "ridge:0.0001": {
+      "mse": 0.10857480933321617,
+      "rows": 85238
+    },
+    "ridge:0.01": {
+      "mse": 0.10858709939168083,
+      "rows": 85238
+    },
+    "ridge:1": {
+      "mse": 0.10865318000951645,
+      "rows": 85238
+    },
+    "ridge:100": {
+      "mse": 0.10868459510277412,
+      "rows": 85238
+    },
+    "ridge:10000": {
+      "mse": 0.10868592891310823,
+      "rows": 85238
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fit_rows": 30291,
+      "validation_rows": 28816,
+      "scores": {
+        "zero": 0.02199745823766438,
+        "mean": 0.021998960738912658,
+        "ridge:1e-06": 0.02209502908385104,
+        "ridge:0.0001": 0.02204111923414453,
+        "ridge:0.01": 0.02203688882596707,
+        "ridge:1": 0.02199658687129057,
+        "ridge:100": 0.021997822037014517,
+        "ridge:10000": 0.02199894891160732
+      }
+    },
+    {
+      "fold": 2,
+      "fit_rows": 60582,
+      "validation_rows": 28069,
+      "scores": {
+        "zero": 0.14358388794761,
+        "mean": 0.14358577429398256,
+        "ridge:1e-06": 0.14334816315152688,
+        "ridge:0.0001": 0.14334616726663968,
+        "ridge:0.01": 0.1433679667507992,
+        "ridge:1": 0.1435205764538528,
+        "ridge:100": 0.14358389245811728,
+        "ridge:10000": 0.1435857549993623
+      }
+    },
+    {
+      "fold": 3,
+      "fit_rows": 90873,
+      "validation_rows": 28353,
+      "scores": {
+        "zero": 0.16223833571357515,
+        "mean": 0.16223825491139976,
+        "ridge:1e-06": 0.16209891279423383,
+        "ridge:0.0001": 0.1620985129293642,
+        "ridge:0.01": 0.16211817905727233,
+        "ridge:1": 0.16220671709818574,
+        "ridge:100": 0.16223722357933043,
+        "ridge:10000": 0.16223824426979658
+      }
+    }
+  ],
+  "ridge_alphas": [
+    1e-06,
+    0.0001,
+    0.01,
+    1.0,
+    100.0,
+    10000.0
+  ],
+  "train_rows": 121187,
+  "parent_plan_sha256": "6d684ffb068425b89645cc56ae97d17fc30c63679c2ababa2d66d305c269e6eb",
+  "baseline_source_sha256": "6d0cb092f29492b8b98257a3c0cbb89f1b15c5b4ea700a93701b9f5cf70ad36e",
+  "feature_definition": "same eight current observed inputs, parent train normalization and clipping; no HCSN hidden state",
+  "decoder": "unclipped current_raw[:4] + parent_train_std[:4] * residual",
+  "external_development_used_for_selection": false,
+  "external_test_used": false
+}
