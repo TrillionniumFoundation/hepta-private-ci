@@ -1,0 +1,33 @@
+{
+  "name": "finite-law-fair-allocation-holdout-v1",
+  "prepared_date": "2026-12-26",
+  "prepared_before_holdout_execution": true,
+  "source_sha256": {
+    "theory_anytime_entropic.py": "4a0735ba00307bbad40cc936fb49a25f6d2209eb52506a29651d524c8a7c0639",
+    "theory_anytime_experiment.py": "39ee6aefd0ef257bb5640db63b55b1bead636e14276a08b64a335f7d1ce66cd3",
+    "theory_holdout.py": "84610b88e8485802cac7534601af8d6bd79bf814796834ebe506b1b9d313ec92"
+  },
+  "development_evidence": "Initial 64 seeds 0..63 exposed widest-interval starvation. No new seed used to tune this one candidate.",
+  "seed_start": 100000,
+  "seed_count": 128,
+  "budget_per_decision": 2048,
+  "schedules": [
+    "uniform",
+    "adaptive_widest",
+    "fair_two_then_widest"
+  ],
+  "candidate_rule": "One initial draw per sampled action, then repeat [least total observations, least total observations, widest active interval]. Least-observed step includes every frozen sampled legal action; ties use text/audio/image/video order.",
+  "rationale": "Reserve two thirds of subsequent observations for a deterministic no-starvation floor while retaining one third for interval-driven allocation; one candidate, no grid search.",
+  "alpha": 0.05,
+  "ledger": "Same j=1,2,3 case scopes within each replication and algorithm; no alpha reset per action or sample time.",
+  "paired_streams": "random.Random(1000003 * seed + 101 * decision_index + action_index), matched per action across all schedules",
+  "primary_criteria": [
+    "All resolved decisions correct under the exact finite-law oracle",
+    "Fair schedule resolves every separated-case replicate",
+    "Fair separated-case mean samples strictly below uniform",
+    "Fair rare-tail mean regret at most uniform mean regret plus 0.01",
+    "Fair rare-tail mean regret strictly below widest schedule"
+  ],
+  "descriptive_uncertainty": "Paired seed bootstrap percentile 95%, 2000 resamples, random seed 20261226; no population claim.",
+  "required_reporting": "Keep all seed-level records, failures, unresolved decisions, negative comparisons and original 64-seed artifacts. No retuning after this holdout."
+}
