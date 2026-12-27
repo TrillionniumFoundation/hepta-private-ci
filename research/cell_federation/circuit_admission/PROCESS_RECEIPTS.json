@@ -1,0 +1,205 @@
+{
+  "schema": "f83-affine-admission-process-receipts-v1",
+  "run_id": "f83-affine-admission-mac-20261227T192629613563Z-e2bbbec7",
+  "scope": "Fresh finite affine-admission qualification; no prior trajectories replayed.",
+  "directory_setup": {
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "mkdir /Users/qianqi/hepta-f83-cell-research-20261227/recovery-tracking-admission"
+        ],
+        "created_unix_ms": 1798399345456,
+        "cwd": "/Users/qianqi/hepta-f83-cell-research-20261227",
+        "env_keys": [],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "mac",
+        "id": "1a2b8f44330-49c7-c5d",
+        "idempotency_key": "f83-tracking-admission-create-20261227-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8f44330-49c7-c5d",
+        "request_digest": "babfd026a022cf54c4d45908aac8d205d34104259f974900c537838db50fb529",
+        "request_fingerprint": 13456703075920302000,
+        "ssh_target": "hepta-mac-local",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2b8f44330-49c7-c5d"
+      },
+      "launch": {
+        "backend": "detached",
+        "launcher_pid": 36603,
+        "ok": true,
+        "systemd_error": "systemd user units unavailable on this platform",
+        "unit": "hepta-runtime-job-1a2b8f44330-49c7-c5d"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1798399354452,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8f44330-49c7-c5d",
+      "launch_nonce": "aee614e6fcff4799bd87582c4cb5c392",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "writes": [
+    {
+      "path": "affine_admission.py",
+      "receipt": {
+        "mode": 384,
+        "sha256": "6c6db5e367939692becc91626d12e9a89f4d4895137f6e1832575449c0029d98",
+        "size": 13297,
+        "version": "16777232:876944186:13297:1798399432783550174:1798399432783883124",
+        "written": 13297
+      }
+    },
+    {
+      "path": "qualify.py",
+      "receipt": {
+        "mode": 384,
+        "sha256": "cfe1929606a8d34c7eddfda29d23faffe0ab4fa288dda32d86d5884b93212361",
+        "size": 24009,
+        "version": "16777232:876953594:24009:1798399568193733045:1798399568200808209",
+        "written": 24009
+      }
+    },
+    {
+      "path": "README.md",
+      "receipt": {
+        "mode": 384,
+        "sha256": "8974881ca3393728186fdb69f2ab4db9ec7f0279e78e7a87e75085376259db42",
+        "size": 15212,
+        "version": "16777232:876958243:15212:1798399761821558113:1798399761821875698",
+        "written": 15212
+      }
+    }
+  ],
+  "qualification": {
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 -B qualify.py --output results_mac_v1"
+        ],
+        "created_unix_ms": 1798399586943,
+        "cwd": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-tracking-admission",
+        "env_keys": [],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "mac",
+        "id": "1a2b8f7f27f-49c7-c9c",
+        "idempotency_key": "f83-affine-admission-qualification-20261227-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8f7f27f-49c7-c9c",
+        "request_digest": "af9e131abb3d798179f9b7688fec64e2d3ebc477e77e80d1375f045337c3821e",
+        "request_fingerprint": 12654573008489118000,
+        "ssh_target": "hepta-mac-local",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2b8f7f27f-49c7-c9c"
+      },
+      "launch": {
+        "backend": "detached",
+        "launcher_pid": 41591,
+        "ok": true,
+        "systemd_error": "systemd user units unavailable on this platform",
+        "unit": "hepta-runtime-job-1a2b8f7f27f-49c7-c9c"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1798399589758,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8f7f27f-49c7-c9c",
+      "launch_nonce": "ace27744996cab963cbe2a9675984e9f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 155,
+          "stored": 155
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": {
+      "audit_recorded": true,
+      "job_id": "1a2b8f7f27f-49c7-c9c",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b2272756e5f6964223a20226638332d616666696e652d61646d697373696f6e2d6d61632d3230323631323237543139323632393631333536335a2d6532626262656337222c20226361736573223a2032322c2022706173736564223a2032322c20226661696c6564223a20302c20226f7574707574223a2022726573756c74735f6d61635f7631222c2022657869745f636f6465223a20307d0a",
+        "eof": true,
+        "next_offset": 155,
+        "offset": 0,
+        "size": 155,
+        "text": "{\"run_id\": \"f83-affine-admission-mac-20261227T192629613563Z-e2bbbec7\", \"cases\": 22, \"passed\": 22, \"failed\": 0, \"output\": \"results_mac_v1\", \"exit_code\": 0}\n"
+      }
+    }
+  },
+  "command_note": "RUN.json command_argv reconstructs executable + script argv and omits Python -B; qualification.launch.job.args contains the exact shell command.",
+  "independent_author_review": false
+}

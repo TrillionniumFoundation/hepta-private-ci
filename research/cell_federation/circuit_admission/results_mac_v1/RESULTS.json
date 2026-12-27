@@ -1,0 +1,2832 @@
+{
+  "all_results_retained": true,
+  "case_count": 22,
+  "failed": 0,
+  "interpretation": "Expected input/policy rejections count as passing tests; not every submitted edit is admitted.",
+  "passed": 22,
+  "records": [
+    {
+      "case": "exact_budget_equality",
+      "elapsed_ns": 298542,
+      "result": {
+        "accepted": true,
+        "alpha": "1/2",
+        "budget_denominator": "1/1",
+        "budget_numerator": "1/4",
+        "candidate_identity": "d1776fe1dc56e885e13c1cc5596e84a21676b78bdb19eff44afe669385ea2a6b",
+        "computed_budget_floor": "1/1",
+        "computed_pair_floor": "1/1",
+        "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+        "gain_violations": [],
+        "invariance_rows": [
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "source",
+            "maximum_output_magnitude": "1/2",
+            "ordinary_margin": "3/2",
+            "physical_error_margin": "3/2"
+          },
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "candidate",
+            "maximum_output_magnitude": "3/4",
+            "ordinary_margin": "5/4",
+            "physical_error_margin": "5/4"
+          }
+        ],
+        "nu_max": "1/4",
+        "nu_pair": "1/4",
+        "production_adoption": false,
+        "rejection_codes": [],
+        "runtime_conditions": [
+          "Every actual adjacent map uses this identical full contract.",
+          "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+          "There is at most one admitted aggregate map change per state transition.",
+          "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+          "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+          "All executed old map versions also passed this contract's physical-epsilon box check.",
+          "Initial state and any retained read history lie in the common box.",
+          "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+          "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+          "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+          "Every future edit must preserve these conditions; this pair check does not certify future execution."
+        ],
+        "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+        "verified_inputs": [
+          {
+            "D": 0,
+            "H": 1,
+            "P": 0,
+            "coordinates": [
+              "x"
+            ],
+            "epsilon": "0/1",
+            "error_budget": "1/1",
+            "gain_upper": [
+              [
+                "1/2"
+              ]
+            ],
+            "name": "scalar-v1",
+            "radius": "2/1",
+            "weights": [
+              "1/1"
+            ]
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 0,
+            "matrix": [
+              [
+                "1/4"
+              ]
+            ],
+            "parent_identity": null
+          },
+          {
+            "bias": [
+              "1/4"
+            ],
+            "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 1,
+            "matrix": [
+              [
+                "1/4"
+              ]
+            ],
+            "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+          }
+        ]
+      },
+      "started_utc": "2026-12-27T19:26:29.613814+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "just_over_budget",
+      "elapsed_ns": 214666,
+      "result": {
+        "accepted": false,
+        "alpha": "1/2",
+        "budget_denominator": "1/1",
+        "budget_numerator": "1/4",
+        "candidate_identity": "56ef47f9711263e2957b2c5d9f369cb44ba5e29b5475fa6d1104a8ae7c40136e",
+        "computed_budget_floor": "1/1",
+        "computed_pair_floor": "257/256",
+        "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+        "gain_violations": [],
+        "invariance_rows": [
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "source",
+            "maximum_output_magnitude": "1/2",
+            "ordinary_margin": "3/2",
+            "physical_error_margin": "3/2"
+          },
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "candidate",
+            "maximum_output_magnitude": "769/1024",
+            "ordinary_margin": "1279/1024",
+            "physical_error_margin": "1279/1024"
+          }
+        ],
+        "nu_max": "1/4",
+        "nu_pair": "257/1024",
+        "production_adoption": false,
+        "rejection_codes": [
+          "drift_budget_exceeded"
+        ],
+        "runtime_conditions": [
+          "Every actual adjacent map uses this identical full contract.",
+          "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+          "There is at most one admitted aggregate map change per state transition.",
+          "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+          "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+          "All executed old map versions also passed this contract's physical-epsilon box check.",
+          "Initial state and any retained read history lie in the common box.",
+          "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+          "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+          "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+          "Every future edit must preserve these conditions; this pair check does not certify future execution."
+        ],
+        "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+        "verified_inputs": [
+          {
+            "D": 0,
+            "H": 1,
+            "P": 0,
+            "coordinates": [
+              "x"
+            ],
+            "epsilon": "0/1",
+            "error_budget": "1/1",
+            "gain_upper": [
+              [
+                "1/2"
+              ]
+            ],
+            "name": "scalar-v1",
+            "radius": "2/1",
+            "weights": [
+              "1/1"
+            ]
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 0,
+            "matrix": [
+              [
+                "1/4"
+              ]
+            ],
+            "parent_identity": null
+          },
+          {
+            "bias": [
+              "257/1024"
+            ],
+            "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 1,
+            "matrix": [
+              [
+                "1/4"
+              ]
+            ],
+            "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+          }
+        ]
+      },
+      "started_utc": "2026-12-27T19:26:29.614113+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "map_staleness_changes_budget",
+      "elapsed_ns": 389000,
+      "result": {
+        "P0": {
+          "accepted": true,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "d1776fe1dc56e885e13c1cc5596e84a21676b78bdb19eff44afe669385ea2a6b",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "1/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+            }
+          ]
+        },
+        "P2": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "2/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "7d578c081ea4ead90d9d493b6ab54c4ceba3052711bea0785b860c07e6332eb9",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "2/1",
+          "contract_identity": "ff054f301677d6e09878c09b0e150ebfce2c617a1e91f00af53e9a85a525c05d",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "1/8",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [
+            "drift_budget_exceeded"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "2abdc111c14830008a5f08522869c7e951e154147fa0856e17d3dc9e83b48235",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 2,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "ff054f301677d6e09878c09b0e150ebfce2c617a1e91f00af53e9a85a525c05d",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "ff054f301677d6e09878c09b0e150ebfce2c617a1e91f00af53e9a85a525c05d",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "2abdc111c14830008a5f08522869c7e951e154147fa0856e17d3dc9e83b48235"
+            }
+          ]
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.614327+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "negative_budget_rejects_noop",
+      "elapsed_ns": 192541,
+      "result": {
+        "accepted": false,
+        "alpha": "1/2",
+        "budget_denominator": "1/1",
+        "budget_numerator": "-1/16",
+        "candidate_identity": "2ad74af4f93ddcec4f595bbedb3d7ebd99227d78a7d547c30b16e785176b2370",
+        "computed_budget_floor": null,
+        "computed_pair_floor": "1/2",
+        "contract_identity": "7c4b7aaaf4f197bd8874d4cb6bc557d498d82280818539520a6d588fa2c53f97",
+        "gain_violations": [],
+        "invariance_rows": [
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "source",
+            "maximum_output_magnitude": "1/2",
+            "ordinary_margin": "3/2",
+            "physical_error_margin": "5/4"
+          },
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "candidate",
+            "maximum_output_magnitude": "1/2",
+            "ordinary_margin": "3/2",
+            "physical_error_margin": "5/4"
+          }
+        ],
+        "nu_max": null,
+        "nu_pair": "0/1",
+        "production_adoption": false,
+        "rejection_codes": [
+          "infeasible_error_budget"
+        ],
+        "runtime_conditions": [
+          "Every actual adjacent map uses this identical full contract.",
+          "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+          "There is at most one admitted aggregate map change per state transition.",
+          "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+          "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+          "All executed old map versions also passed this contract's physical-epsilon box check.",
+          "Initial state and any retained read history lie in the common box.",
+          "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+          "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+          "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+          "Every future edit must preserve these conditions; this pair check does not certify future execution."
+        ],
+        "source_identity": "49c5ca52454dd63bfbbbf3a0134b0a1ef4150211168ce1a1c8c3b24d05167921",
+        "verified_inputs": [
+          {
+            "D": 0,
+            "H": 1,
+            "P": 0,
+            "coordinates": [
+              "x"
+            ],
+            "epsilon": "1/4",
+            "error_budget": "1/4",
+            "gain_upper": [
+              [
+                "1/2"
+              ]
+            ],
+            "name": "scalar-v1",
+            "radius": "2/1",
+            "weights": [
+              "1/1"
+            ]
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "7c4b7aaaf4f197bd8874d4cb6bc557d498d82280818539520a6d588fa2c53f97",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 0,
+            "matrix": [
+              [
+                "1/4"
+              ]
+            ],
+            "parent_identity": null
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "7c4b7aaaf4f197bd8874d4cb6bc557d498d82280818539520a6d588fa2c53f97",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 1,
+            "matrix": [
+              [
+                "1/4"
+              ]
+            ],
+            "parent_identity": "49c5ca52454dd63bfbbbf3a0134b0a1ef4150211168ce1a1c8c3b24d05167921"
+          }
+        ]
+      },
+      "started_utc": "2026-12-27T19:26:29.614717+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "zero_budget_boundary",
+      "elapsed_ns": 377792,
+      "result": {
+        "noop": {
+          "accepted": true,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "0/1",
+          "candidate_identity": "bac644d8e052d397b41d5b891b9530153ab6641be87c017190c76d7335cfab27",
+          "computed_budget_floor": "1/2",
+          "computed_pair_floor": "1/2",
+          "contract_identity": "eb9be932e6e58502cd96237a8103c39af78a5dbd145562568b45c3e1a215948c",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "5/4"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "0/1",
+          "nu_pair": "0/1",
+          "production_adoption": false,
+          "rejection_codes": [],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "8e3da19961e29e1f3ddb31e0b8c895767bdd090eff99a703e0d1dfcf2e073f17",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "1/4",
+              "error_budget": "1/2",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "eb9be932e6e58502cd96237a8103c39af78a5dbd145562568b45c3e1a215948c",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "eb9be932e6e58502cd96237a8103c39af78a5dbd145562568b45c3e1a215948c",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "8e3da19961e29e1f3ddb31e0b8c895767bdd090eff99a703e0d1dfcf2e073f17"
+            }
+          ]
+        },
+        "positive": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "0/1",
+          "candidate_identity": "3706419985cb158aeee92ba886dc1e442c02ee6f5d291d22f0c50c1d6cc8e9f5",
+          "computed_budget_floor": "1/2",
+          "computed_pair_floor": "129/256",
+          "contract_identity": "eb9be932e6e58502cd96237a8103c39af78a5dbd145562568b45c3e1a215948c",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "5/4"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "513/1024",
+              "ordinary_margin": "1535/1024",
+              "physical_error_margin": "1279/1024"
+            }
+          ],
+          "nu_max": "0/1",
+          "nu_pair": "1/1024",
+          "production_adoption": false,
+          "rejection_codes": [
+            "drift_budget_exceeded"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "8e3da19961e29e1f3ddb31e0b8c895767bdd090eff99a703e0d1dfcf2e073f17",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "1/4",
+              "error_budget": "1/2",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "eb9be932e6e58502cd96237a8103c39af78a5dbd145562568b45c3e1a215948c",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/1024"
+              ],
+              "contract_identity": "eb9be932e6e58502cd96237a8103c39af78a5dbd145562568b45c3e1a215948c",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "8e3da19961e29e1f3ddb31e0b8c895767bdd090eff99a703e0d1dfcf2e073f17"
+            }
+          ]
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.614909+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "zero_gain_delay_independence",
+      "elapsed_ns": 387000,
+      "result": {
+        "D7_and_D0": [
+          {
+            "accepted": true,
+            "alpha": "0/1",
+            "budget_denominator": "3/1",
+            "budget_numerator": "7/16",
+            "candidate_identity": "a495a706977bd5a386b83d8af345b189e66b1e5ff441e3e813ed24bf279a5a4d",
+            "computed_budget_floor": "1/2",
+            "computed_pair_floor": "1/2",
+            "contract_identity": "b83b92d11b53d83953de2868bc5c598e9550105a1480b13c3d0f718367270a9b",
+            "gain_violations": [],
+            "invariance_rows": [
+              {
+                "box_limit": "2/1",
+                "coordinate": "x",
+                "map_label": "source",
+                "maximum_output_magnitude": "0/1",
+                "ordinary_margin": "2/1",
+                "physical_error_margin": "31/16"
+              },
+              {
+                "box_limit": "2/1",
+                "coordinate": "x",
+                "map_label": "candidate",
+                "maximum_output_magnitude": "7/48",
+                "ordinary_margin": "89/48",
+                "physical_error_margin": "43/24"
+              }
+            ],
+            "nu_max": "7/48",
+            "nu_pair": "7/48",
+            "production_adoption": false,
+            "rejection_codes": [],
+            "runtime_conditions": [
+              "Every actual adjacent map uses this identical full contract.",
+              "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+              "There is at most one admitted aggregate map change per state transition.",
+              "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+              "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+              "All executed old map versions also passed this contract's physical-epsilon box check.",
+              "Initial state and any retained read history lie in the common box.",
+              "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+              "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+              "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+              "Every future edit must preserve these conditions; this pair check does not certify future execution."
+            ],
+            "source_identity": "0867fdd3012adaa2a06b236446e2afe64c0ae7d22181812db93ec72cd1ba9738",
+            "verified_inputs": [
+              {
+                "D": 7,
+                "H": 2,
+                "P": 1,
+                "coordinates": [
+                  "x"
+                ],
+                "epsilon": "1/16",
+                "error_budget": "1/2",
+                "gain_upper": [
+                  [
+                    "0/1"
+                  ]
+                ],
+                "name": "scalar-v1",
+                "radius": "2/1",
+                "weights": [
+                  "1/1"
+                ]
+              },
+              {
+                "bias": [
+                  "0/1"
+                ],
+                "contract_identity": "b83b92d11b53d83953de2868bc5c598e9550105a1480b13c3d0f718367270a9b",
+                "coordinates": [
+                  "x"
+                ],
+                "generation": 0,
+                "matrix": [
+                  [
+                    "0/1"
+                  ]
+                ],
+                "parent_identity": null
+              },
+              {
+                "bias": [
+                  "7/48"
+                ],
+                "contract_identity": "b83b92d11b53d83953de2868bc5c598e9550105a1480b13c3d0f718367270a9b",
+                "coordinates": [
+                  "x"
+                ],
+                "generation": 1,
+                "matrix": [
+                  [
+                    "0/1"
+                  ]
+                ],
+                "parent_identity": "0867fdd3012adaa2a06b236446e2afe64c0ae7d22181812db93ec72cd1ba9738"
+              }
+            ]
+          },
+          {
+            "accepted": true,
+            "alpha": "0/1",
+            "budget_denominator": "3/1",
+            "budget_numerator": "7/16",
+            "candidate_identity": "30954ed80ae8e1479f37990b3530ba5ac83faf398f7d8c360a656d6077f88972",
+            "computed_budget_floor": "1/2",
+            "computed_pair_floor": "1/2",
+            "contract_identity": "0fa2700bf1f62060dfee58e4f6ef875f9c247df928650d352f9f2dbc1571a3e6",
+            "gain_violations": [],
+            "invariance_rows": [
+              {
+                "box_limit": "2/1",
+                "coordinate": "x",
+                "map_label": "source",
+                "maximum_output_magnitude": "0/1",
+                "ordinary_margin": "2/1",
+                "physical_error_margin": "31/16"
+              },
+              {
+                "box_limit": "2/1",
+                "coordinate": "x",
+                "map_label": "candidate",
+                "maximum_output_magnitude": "7/48",
+                "ordinary_margin": "89/48",
+                "physical_error_margin": "43/24"
+              }
+            ],
+            "nu_max": "7/48",
+            "nu_pair": "7/48",
+            "production_adoption": false,
+            "rejection_codes": [],
+            "runtime_conditions": [
+              "Every actual adjacent map uses this identical full contract.",
+              "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+              "There is at most one admitted aggregate map change per state transition.",
+              "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+              "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+              "All executed old map versions also passed this contract's physical-epsilon box check.",
+              "Initial state and any retained read history lie in the common box.",
+              "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+              "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+              "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+              "Every future edit must preserve these conditions; this pair check does not certify future execution."
+            ],
+            "source_identity": "daa4e157ae61bca45857fe9380f97a557ee1a032cd3a65ce68c5b6c13ce13310",
+            "verified_inputs": [
+              {
+                "D": 0,
+                "H": 2,
+                "P": 1,
+                "coordinates": [
+                  "x"
+                ],
+                "epsilon": "1/16",
+                "error_budget": "1/2",
+                "gain_upper": [
+                  [
+                    "0/1"
+                  ]
+                ],
+                "name": "scalar-v1",
+                "radius": "2/1",
+                "weights": [
+                  "1/1"
+                ]
+              },
+              {
+                "bias": [
+                  "0/1"
+                ],
+                "contract_identity": "0fa2700bf1f62060dfee58e4f6ef875f9c247df928650d352f9f2dbc1571a3e6",
+                "coordinates": [
+                  "x"
+                ],
+                "generation": 0,
+                "matrix": [
+                  [
+                    "0/1"
+                  ]
+                ],
+                "parent_identity": null
+              },
+              {
+                "bias": [
+                  "7/48"
+                ],
+                "contract_identity": "0fa2700bf1f62060dfee58e4f6ef875f9c247df928650d352f9f2dbc1571a3e6",
+                "coordinates": [
+                  "x"
+                ],
+                "generation": 1,
+                "matrix": [
+                  [
+                    "0/1"
+                  ]
+                ],
+                "parent_identity": "daa4e157ae61bca45857fe9380f97a557ee1a032cd3a65ce68c5b6c13ce13310"
+              }
+            ]
+          }
+        ]
+      },
+      "started_utc": "2026-12-27T19:26:29.615287+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "gain_violations_are_checked_on_both_maps",
+      "elapsed_ns": 371167,
+      "result": {
+        "candidate_bad": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "2/1",
+          "candidate_identity": "fc6152bc7aa8a84b16d81d45a8342de8be52bedfb9be574ba37d7a4978d15903",
+          "computed_budget_floor": "8/1",
+          "computed_pair_floor": "4/1",
+          "contract_identity": "6bfa8464b71d1f1ae260b7bb29d6c2b72bbe7407134d32ce7fde27e2d547fbff",
+          "gain_violations": [
+            [
+              "candidate",
+              "x",
+              "x",
+              "3/4",
+              "1/2"
+            ]
+          ],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/2",
+              "ordinary_margin": "1/2",
+              "physical_error_margin": "1/2"
+            }
+          ],
+          "nu_max": "2/1",
+          "nu_pair": "1/1",
+          "production_adoption": false,
+          "rejection_codes": [
+            "candidate_gain_exceeds_common_upper"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "fb378ca7f286e3be13c2b30f13e57f2c76a50fa814dd72032bcc2e1acf558792",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "8/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "6bfa8464b71d1f1ae260b7bb29d6c2b72bbe7407134d32ce7fde27e2d547fbff",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "6bfa8464b71d1f1ae260b7bb29d6c2b72bbe7407134d32ce7fde27e2d547fbff",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "3/4"
+                ]
+              ],
+              "parent_identity": "fb378ca7f286e3be13c2b30f13e57f2c76a50fa814dd72032bcc2e1acf558792"
+            }
+          ]
+        },
+        "source_bad": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "2/1",
+          "candidate_identity": "548e16401dac6b9a2d0204458f067c32f169b9f59222219234f19bda9d9bf621",
+          "computed_budget_floor": "8/1",
+          "computed_pair_floor": "4/1",
+          "contract_identity": "6bfa8464b71d1f1ae260b7bb29d6c2b72bbe7407134d32ce7fde27e2d547fbff",
+          "gain_violations": [
+            [
+              "source",
+              "x",
+              "x",
+              "3/4",
+              "1/2"
+            ]
+          ],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "3/2",
+              "ordinary_margin": "1/2",
+              "physical_error_margin": "1/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            }
+          ],
+          "nu_max": "2/1",
+          "nu_pair": "1/1",
+          "production_adoption": false,
+          "rejection_codes": [
+            "source_gain_exceeds_common_upper"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "27608980435c1225cf22c76ab98b383769698051fa0653e3f27600986b471a3d",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "8/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "6bfa8464b71d1f1ae260b7bb29d6c2b72bbe7407134d32ce7fde27e2d547fbff",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "3/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "6bfa8464b71d1f1ae260b7bb29d6c2b72bbe7407134d32ce7fde27e2d547fbff",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "27608980435c1225cf22c76ab98b383769698051fa0653e3f27600986b471a3d"
+            }
+          ]
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.615674+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "noncontractive_declared_upper",
+      "elapsed_ns": 166750,
+      "result": {
+        "accepted": false,
+        "alpha": "1/1",
+        "budget_denominator": null,
+        "budget_numerator": null,
+        "candidate_identity": "f6691b88cca7740530d28b2bba691fc8d0969a049c1c4e699c257316652cd6e2",
+        "computed_budget_floor": null,
+        "computed_pair_floor": null,
+        "contract_identity": "c40a53ef8611549e887fa58f32a4bcc67d1eae754a83080a557b29103ec37289",
+        "gain_violations": [],
+        "invariance_rows": [
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "source",
+            "maximum_output_magnitude": "0/1",
+            "ordinary_margin": "2/1",
+            "physical_error_margin": "2/1"
+          },
+          {
+            "box_limit": "2/1",
+            "coordinate": "x",
+            "map_label": "candidate",
+            "maximum_output_magnitude": "0/1",
+            "ordinary_margin": "2/1",
+            "physical_error_margin": "2/1"
+          }
+        ],
+        "nu_max": null,
+        "nu_pair": "0/1",
+        "production_adoption": false,
+        "rejection_codes": [
+          "common_upper_not_contractive"
+        ],
+        "runtime_conditions": [
+          "Every actual adjacent map uses this identical full contract.",
+          "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+          "There is at most one admitted aggregate map change per state transition.",
+          "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+          "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+          "All executed old map versions also passed this contract's physical-epsilon box check.",
+          "Initial state and any retained read history lie in the common box.",
+          "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+          "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+          "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+          "Every future edit must preserve these conditions; this pair check does not certify future execution."
+        ],
+        "source_identity": "922efad05ce88744e6011d1789891541da6d2dd4715dcd35b1ef7b2a0b0e792e",
+        "verified_inputs": [
+          {
+            "D": 0,
+            "H": 1,
+            "P": 0,
+            "coordinates": [
+              "x"
+            ],
+            "epsilon": "0/1",
+            "error_budget": "1/1",
+            "gain_upper": [
+              [
+                "1/1"
+              ]
+            ],
+            "name": "scalar-v1",
+            "radius": "2/1",
+            "weights": [
+              "1/1"
+            ]
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "c40a53ef8611549e887fa58f32a4bcc67d1eae754a83080a557b29103ec37289",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 0,
+            "matrix": [
+              [
+                "0/1"
+              ]
+            ],
+            "parent_identity": null
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "c40a53ef8611549e887fa58f32a4bcc67d1eae754a83080a557b29103ec37289",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 1,
+            "matrix": [
+              [
+                "0/1"
+              ]
+            ],
+            "parent_identity": "922efad05ce88744e6011d1789891541da6d2dd4715dcd35b1ef7b2a0b0e792e"
+          }
+        ]
+      },
+      "started_utc": "2026-12-27T19:26:29.616046+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "ordinary_invariance_on_both_maps",
+      "elapsed_ns": 352875,
+      "result": {
+        "candidate_bad": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "4/1",
+          "candidate_identity": "54a389427f9138b3cb8ab23eee0587bb7d6f85f034b9255a3fb7dfc4280b482a",
+          "computed_budget_floor": "16/1",
+          "computed_pair_floor": "8/1",
+          "contract_identity": "63f6fb24a7dd61beaf787aba3019337a20e00293a3a3d2d6f6da76c844469d7f",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/1",
+              "ordinary_margin": "1/1",
+              "physical_error_margin": "1/1"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/1",
+              "ordinary_margin": "-1/1",
+              "physical_error_margin": "-1/1"
+            }
+          ],
+          "nu_max": "4/1",
+          "nu_pair": "2/1",
+          "production_adoption": false,
+          "rejection_codes": [
+            "candidate_not_box_invariant",
+            "candidate_physical_error_not_box_invariant"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "9692ed13eaac3138299e99e5c196691dd3b7912ccdc44ba267306fa4c2a65a74",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "16/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "63f6fb24a7dd61beaf787aba3019337a20e00293a3a3d2d6f6da76c844469d7f",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/2"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "2/1"
+              ],
+              "contract_identity": "63f6fb24a7dd61beaf787aba3019337a20e00293a3a3d2d6f6da76c844469d7f",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/2"
+                ]
+              ],
+              "parent_identity": "9692ed13eaac3138299e99e5c196691dd3b7912ccdc44ba267306fa4c2a65a74"
+            }
+          ]
+        },
+        "source_bad": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "4/1",
+          "candidate_identity": "22805535f22a1388e801371fee56121125bfd97c48cc9364dec5d19bdce0eb7c",
+          "computed_budget_floor": "16/1",
+          "computed_pair_floor": "8/1",
+          "contract_identity": "63f6fb24a7dd61beaf787aba3019337a20e00293a3a3d2d6f6da76c844469d7f",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "3/1",
+              "ordinary_margin": "-1/1",
+              "physical_error_margin": "-1/1"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "1/1",
+              "ordinary_margin": "1/1",
+              "physical_error_margin": "1/1"
+            }
+          ],
+          "nu_max": "4/1",
+          "nu_pair": "2/1",
+          "production_adoption": false,
+          "rejection_codes": [
+            "source_not_box_invariant",
+            "source_physical_error_not_box_invariant"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "e16f378265dc28b1e8e1e651726eeecb6c99e163c5459f2821590cc6259be965",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "16/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "2/1"
+              ],
+              "contract_identity": "63f6fb24a7dd61beaf787aba3019337a20e00293a3a3d2d6f6da76c844469d7f",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/2"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "63f6fb24a7dd61beaf787aba3019337a20e00293a3a3d2d6f6da76c844469d7f",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/2"
+                ]
+              ],
+              "parent_identity": "e16f378265dc28b1e8e1e651726eeecb6c99e163c5459f2821590cc6259be965"
+            }
+          ]
+        },
+        "witness": {
+          "box_limit": "2/1",
+          "input": "2/1",
+          "map_output": "3/1"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.616213+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "physical_error_invariance_is_separate",
+      "elapsed_ns": 183125,
+      "result": {
+        "verdict": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/5",
+          "candidate_identity": "e5421c9e37195ca0530e9377273e96269a5d0fdcd9d103d431835d0f1179ba56",
+          "computed_budget_floor": "2/1",
+          "computed_pair_floor": "8/5",
+          "contract_identity": "aa784a0da4b73b13f91bf2b4eb0a0d1907c3a391487bc515f57511725e98c8dd",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "1/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "1/2",
+              "physical_error_margin": "-1/10"
+            },
+            {
+              "box_limit": "1/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/5",
+              "ordinary_margin": "2/5",
+              "physical_error_margin": "-1/5"
+            }
+          ],
+          "nu_max": "1/5",
+          "nu_pair": "1/10",
+          "production_adoption": false,
+          "rejection_codes": [
+            "source_physical_error_not_box_invariant",
+            "candidate_physical_error_not_box_invariant"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "c5514d6d4aea870927c307f8c7a2ebcbec914caf437cf29280c4a732683ea42e",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "3/5",
+              "error_budget": "2/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "1/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "aa784a0da4b73b13f91bf2b4eb0a0d1907c3a391487bc515f57511725e98c8dd",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/2"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/10"
+              ],
+              "contract_identity": "aa784a0da4b73b13f91bf2b4eb0a0d1907c3a391487bc515f57511725e98c8dd",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/2"
+                ]
+              ],
+              "parent_identity": "c5514d6d4aea870927c307f8c7a2ebcbec914caf437cf29280c4a732683ea42e"
+            }
+          ]
+        },
+        "witness": {
+          "actual_next_state": "6/5",
+          "allowed_physical_error": "3/5",
+          "box_limit": "1/1",
+          "candidate_output": "3/5",
+          "input": "1/1"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.616566+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "physical_error_boundary_equality",
+      "elapsed_ns": 180250,
+      "result": {
+        "accepted": true,
+        "alpha": "1/2",
+        "budget_denominator": "1/1",
+        "budget_numerator": "1/4",
+        "candidate_identity": "19d349d14cbdfa646c91febda1a343dd601ba4139c7b50bcd0e3e3ef8ea6771a",
+        "computed_budget_floor": "3/2",
+        "computed_pair_floor": "3/2",
+        "contract_identity": "dd95b70a98d3fa4381ce6d5a4727a1ddb4909f859b7b23d9a7f759a3c79e7c4e",
+        "gain_violations": [],
+        "invariance_rows": [
+          {
+            "box_limit": "1/1",
+            "coordinate": "x",
+            "map_label": "source",
+            "maximum_output_magnitude": "1/2",
+            "ordinary_margin": "1/2",
+            "physical_error_margin": "1/4"
+          },
+          {
+            "box_limit": "1/1",
+            "coordinate": "x",
+            "map_label": "candidate",
+            "maximum_output_magnitude": "3/4",
+            "ordinary_margin": "1/4",
+            "physical_error_margin": "0/1"
+          }
+        ],
+        "nu_max": "1/4",
+        "nu_pair": "1/4",
+        "production_adoption": false,
+        "rejection_codes": [],
+        "runtime_conditions": [
+          "Every actual adjacent map uses this identical full contract.",
+          "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+          "There is at most one admitted aggregate map change per state transition.",
+          "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+          "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+          "All executed old map versions also passed this contract's physical-epsilon box check.",
+          "Initial state and any retained read history lie in the common box.",
+          "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+          "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+          "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+          "Every future edit must preserve these conditions; this pair check does not certify future execution."
+        ],
+        "source_identity": "6e13a18b8dd6616e741a459d1c54f89dab894cfb8964bdcd677ab912dd07a785",
+        "verified_inputs": [
+          {
+            "D": 0,
+            "H": 1,
+            "P": 0,
+            "coordinates": [
+              "x"
+            ],
+            "epsilon": "1/4",
+            "error_budget": "3/2",
+            "gain_upper": [
+              [
+                "1/2"
+              ]
+            ],
+            "name": "scalar-v1",
+            "radius": "1/1",
+            "weights": [
+              "1/1"
+            ]
+          },
+          {
+            "bias": [
+              "0/1"
+            ],
+            "contract_identity": "dd95b70a98d3fa4381ce6d5a4727a1ddb4909f859b7b23d9a7f759a3c79e7c4e",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 0,
+            "matrix": [
+              [
+                "1/2"
+              ]
+            ],
+            "parent_identity": null
+          },
+          {
+            "bias": [
+              "1/4"
+            ],
+            "contract_identity": "dd95b70a98d3fa4381ce6d5a4727a1ddb4909f859b7b23d9a7f759a3c79e7c4e",
+            "coordinates": [
+              "x"
+            ],
+            "generation": 1,
+            "matrix": [
+              [
+                "1/2"
+              ]
+            ],
+            "parent_identity": "6e13a18b8dd6616e741a459d1c54f89dab894cfb8964bdcd677ab912dd07a785"
+          }
+        ]
+      },
+      "started_utc": "2026-12-27T19:26:29.616749+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "weighted_supremum_by_all_corners",
+      "elapsed_ns": 385125,
+      "result": {
+        "corners": [
+          {
+            "difference": [
+              "-3/8",
+              "-1/8"
+            ],
+            "weighted_norm": "3/8",
+            "x": [
+              "-2/1",
+              "-4/1"
+            ]
+          },
+          {
+            "difference": [
+              "1/8",
+              "7/8"
+            ],
+            "weighted_norm": "7/16",
+            "x": [
+              "-2/1",
+              "4/1"
+            ]
+          },
+          {
+            "difference": [
+              "1/8",
+              "-9/8"
+            ],
+            "weighted_norm": "9/16",
+            "x": [
+              "2/1",
+              "-4/1"
+            ]
+          },
+          {
+            "difference": [
+              "5/8",
+              "-1/8"
+            ],
+            "weighted_norm": "5/8",
+            "x": [
+              "2/1",
+              "4/1"
+            ]
+          }
+        ],
+        "verdict": {
+          "accepted": true,
+          "alpha": "1/2",
+          "budget_denominator": "3/1",
+          "budget_numerator": "127/64",
+          "candidate_identity": "e492ad2904da9e186ff9b9a3fd398dc79e5c61d3f8da61d1b1e30dc3570a333f",
+          "computed_budget_floor": "8/1",
+          "computed_pair_floor": "121/16",
+          "contract_identity": "ec7191ddb8e362c067f42d097532791adedb087401b137efb3d8c1e30d8e3514",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "a",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "47/32"
+            },
+            {
+              "box_limit": "4/1",
+              "coordinate": "b",
+              "map_label": "source",
+              "maximum_output_magnitude": "13/16",
+              "ordinary_margin": "51/16",
+              "physical_error_margin": "25/8"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "a",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "5/8",
+              "ordinary_margin": "11/8",
+              "physical_error_margin": "43/32"
+            },
+            {
+              "box_limit": "4/1",
+              "coordinate": "b",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "21/16",
+              "ordinary_margin": "43/16",
+              "physical_error_margin": "21/8"
+            }
+          ],
+          "nu_max": "127/192",
+          "nu_pair": "5/8",
+          "production_adoption": false,
+          "rejection_codes": [],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "afd74aef828b2c5e97192cacbd332ad357b80c5ff3c7df7df0dda42971a934ae",
+          "verified_inputs": [
+            {
+              "D": 1,
+              "H": 2,
+              "P": 1,
+              "coordinates": [
+                "a",
+                "b"
+              ],
+              "epsilon": "1/32",
+              "error_budget": "8/1",
+              "gain_upper": [
+                [
+                  "1/4",
+                  "1/8"
+                ],
+                [
+                  "1/4",
+                  "1/4"
+                ]
+              ],
+              "name": "weighted-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1",
+                "2/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1",
+                "1/16"
+              ],
+              "contract_identity": "ec7191ddb8e362c067f42d097532791adedb087401b137efb3d8c1e30d8e3514",
+              "coordinates": [
+                "a",
+                "b"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/8",
+                  "-1/16"
+                ],
+                [
+                  "1/8",
+                  "1/8"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/8",
+                "-1/16"
+              ],
+              "contract_identity": "ec7191ddb8e362c067f42d097532791adedb087401b137efb3d8c1e30d8e3514",
+              "coordinates": [
+                "a",
+                "b"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4",
+                  "0/1"
+                ],
+                [
+                  "-1/8",
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "afd74aef828b2c5e97192cacbd332ad357b80c5ff3c7df7df0dda42971a934ae"
+            }
+          ]
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.616929+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "micro_edits_require_aggregate_clock_check",
+      "elapsed_ns": 483875,
+      "result": {
+        "aggregate_same_clock_step": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "ebdf4e04b8d7a70ef52dd425685ecbcdf9bdccf4a3d7943525aed54f6d97f11b",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "2/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "1/1",
+              "ordinary_margin": "1/1",
+              "physical_error_margin": "1/1"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/2",
+          "production_adoption": false,
+          "rejection_codes": [
+            "drift_budget_exceeded"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/2"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+            }
+          ]
+        },
+        "first": {
+          "accepted": true,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "d1776fe1dc56e885e13c1cc5596e84a21676b78bdb19eff44afe669385ea2a6b",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "1/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+            }
+          ]
+        },
+        "second": {
+          "accepted": true,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "d51fad336dc1f46fe87398aefd65f6fa90f31bcec64e41eef69c18e1010fc77d",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "1/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "1/1",
+              "ordinary_margin": "1/1",
+              "physical_error_margin": "1/1"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "d1776fe1dc56e885e13c1cc5596e84a21676b78bdb19eff44afe669385ea2a6b",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+            },
+            {
+              "bias": [
+                "1/2"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 2,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "d1776fe1dc56e885e13c1cc5596e84a21676b78bdb19eff44afe669385ea2a6b"
+            }
+          ]
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.617315+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "coordinate_checks",
+      "elapsed_ns": 225375,
+      "result": {
+        "duplicate": {
+          "detail": "duplicate_coordinate: coordinates",
+          "exception": "AdmissionInputError",
+          "expected_code": "duplicate_coordinate",
+          "observed_code": "duplicate_coordinate"
+        },
+        "reordered": {
+          "detail": "coordinate_mismatch: unknown, missing or reordered coordinates",
+          "exception": "AdmissionInputError",
+          "expected_code": "coordinate_mismatch",
+          "observed_code": "coordinate_mismatch"
+        },
+        "unknown": {
+          "detail": "coordinate_mismatch: unknown, missing or reordered coordinates",
+          "exception": "AdmissionInputError",
+          "expected_code": "coordinate_mismatch",
+          "observed_code": "coordinate_mismatch"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.617799+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "exact_numeric_types",
+      "elapsed_ns": 194791,
+      "result": {
+        "bool": {
+          "detail": "exact_numeric_type_required: epsilon",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        },
+        "decimal": {
+          "detail": "exact_numeric_type_required: epsilon",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        },
+        "float": {
+          "detail": "exact_numeric_type_required: epsilon",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        },
+        "mixed_matrix_bool": {
+          "detail": "exact_numeric_type_required: matrix[0][1]",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        },
+        "mixed_weight_bool": {
+          "detail": "exact_numeric_type_required: weights[1]",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        },
+        "string": {
+          "detail": "exact_numeric_type_required: epsilon",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.618024+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "integer_and_range_checks",
+      "elapsed_ns": 91916,
+      "result": {
+        "bool_H": {
+          "detail": "integer_type_required: H",
+          "exception": "AdmissionInputError",
+          "expected_code": "integer_type_required",
+          "observed_code": "integer_type_required"
+        },
+        "bool_generation": {
+          "detail": "integer_type_required: generation",
+          "exception": "AdmissionInputError",
+          "expected_code": "integer_type_required",
+          "observed_code": "integer_type_required"
+        },
+        "large_P": {
+          "detail": "integer_range: P",
+          "exception": "AdmissionInputError",
+          "expected_code": "integer_range",
+          "observed_code": "integer_range"
+        },
+        "negative_A": {
+          "detail": "negative_gain_upper: gain_upper",
+          "exception": "AdmissionInputError",
+          "expected_code": "negative_gain_upper",
+          "observed_code": "negative_gain_upper"
+        },
+        "negative_D": {
+          "detail": "integer_range: D",
+          "exception": "AdmissionInputError",
+          "expected_code": "integer_range",
+          "observed_code": "integer_range"
+        },
+        "negative_epsilon": {
+          "detail": "negative_error_parameter: epsilon or error_budget",
+          "exception": "AdmissionInputError",
+          "expected_code": "negative_error_parameter",
+          "observed_code": "negative_error_parameter"
+        },
+        "zero_H": {
+          "detail": "integer_range: H",
+          "exception": "AdmissionInputError",
+          "expected_code": "integer_range",
+          "observed_code": "integer_range"
+        },
+        "zero_radius": {
+          "detail": "nonpositive_radius: radius",
+          "exception": "AdmissionInputError",
+          "expected_code": "nonpositive_radius",
+          "observed_code": "nonpositive_radius"
+        },
+        "zero_weight": {
+          "detail": "nonpositive_weight: weights",
+          "exception": "AdmissionInputError",
+          "expected_code": "nonpositive_weight",
+          "observed_code": "nonpositive_weight"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.618219+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "generator_rejected_before_consumption",
+      "elapsed_ns": 29834,
+      "result": {
+        "consumed": {
+          "coordinates": 0,
+          "matrix": 0
+        },
+        "coordinates": {
+          "detail": "concrete_sequence_required: coordinates",
+          "exception": "AdmissionInputError",
+          "expected_code": "concrete_sequence_required",
+          "observed_code": "concrete_sequence_required"
+        },
+        "matrix": {
+          "detail": "concrete_sequence_required: matrix",
+          "exception": "AdmissionInputError",
+          "expected_code": "concrete_sequence_required",
+          "observed_code": "concrete_sequence_required"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.618311+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "shape_and_dimension_limits",
+      "elapsed_ns": 60174959,
+      "result": {
+        "long_bias": {
+          "detail": "shape_mismatch: bias",
+          "exception": "AdmissionInputError",
+          "expected_code": "shape_mismatch",
+          "observed_code": "shape_mismatch"
+        },
+        "maximum_dimension": {
+          "accepted": true,
+          "alpha": "0/1",
+          "candidate_identity": "d218bfc0548e287e8f5f0f8b8aa252026648a97ecf26d0524810c4951c04918c",
+          "construction": "all weights=1; all matrix,bias entries=0",
+          "contract_identity": "338dd010ea19395f89ae752cae89c38527078517d8f5594f30cc64839102ee00",
+          "n": 64,
+          "nu_pair": "0/1",
+          "source_identity": "d65d4d66791f2bcce07537bffb51c8f9cc6fdbf9b78c1faf6fbddc71ee48bfe5"
+        },
+        "short_matrix_row": {
+          "detail": "shape_mismatch: matrix[0]",
+          "exception": "AdmissionInputError",
+          "expected_code": "shape_mismatch",
+          "observed_code": "shape_mismatch"
+        },
+        "too_many": {
+          "detail": "dimension_range: coordinates",
+          "exception": "AdmissionInputError",
+          "expected_code": "dimension_range",
+          "observed_code": "dimension_range"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.618341+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "rational_bit_limits",
+      "elapsed_ns": 364833,
+      "result": {
+        "accepted_256_bits": [
+          {
+            "accepted": true,
+            "identity": "71426f5c79b46857d7dd249c074f83f9c100a0c82f85b0f44e5b5c8d9df5e82f",
+            "radius": "57896044618658097711785492504343953926634992332820282019728792003956564819968/1"
+          },
+          {
+            "accepted": true,
+            "identity": "0af4a06d39801a271aa888d7bc4601aab323418947a1692f139c3069b35e320a",
+            "radius": "1/57896044618658097711785492504343953926634992332820282019728792003956564819968"
+          }
+        ],
+        "denominator_257_bits": {
+          "detail": "input_bits_exceeded: radius",
+          "exception": "AdmissionInputError",
+          "expected_code": "input_bits_exceeded",
+          "observed_code": "input_bits_exceeded"
+        },
+        "numerator_257_bits": {
+          "detail": "input_bits_exceeded: radius",
+          "exception": "AdmissionInputError",
+          "expected_code": "input_bits_exceeded",
+          "observed_code": "input_bits_exceeded"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.678518+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "full_contract_binding",
+      "elapsed_ns": 115000,
+      "result": {
+        "detail": "contract_identity_mismatch: map is bound to a different contract",
+        "exception": "AdmissionInputError",
+        "expected_code": "contract_identity_mismatch",
+        "observed_code": "contract_identity_mismatch"
+      },
+      "started_utc": "2026-12-27T19:26:29.678882+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "parent_and_generation_checks",
+      "elapsed_ns": 347792,
+      "result": {
+        "skipped_generation": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "3d29fd7f36358582ce0b96c7c11b786601bd16f0afa175af01d40049e8558522",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "1/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [
+            "generation_not_successor"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 2,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+            }
+          ]
+        },
+        "wrong_parent": {
+          "accepted": false,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "1328e3726d49b4a281ddb0fbe49238786f671aab316090c2f6e91a82e2f7294a",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "1/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [
+            "parent_identity_mismatch"
+          ],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.678997+00:00",
+      "status": "passed"
+    },
+    {
+      "case": "immutable_snapshots_and_boundary_revalidation",
+      "elapsed_ns": 265833,
+      "result": {
+        "before_tampering_verdict": {
+          "accepted": true,
+          "alpha": "1/2",
+          "budget_denominator": "1/1",
+          "budget_numerator": "1/4",
+          "candidate_identity": "d1776fe1dc56e885e13c1cc5596e84a21676b78bdb19eff44afe669385ea2a6b",
+          "computed_budget_floor": "1/1",
+          "computed_pair_floor": "1/1",
+          "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+          "gain_violations": [],
+          "invariance_rows": [
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "source",
+              "maximum_output_magnitude": "1/2",
+              "ordinary_margin": "3/2",
+              "physical_error_margin": "3/2"
+            },
+            {
+              "box_limit": "2/1",
+              "coordinate": "x",
+              "map_label": "candidate",
+              "maximum_output_magnitude": "3/4",
+              "ordinary_margin": "5/4",
+              "physical_error_margin": "5/4"
+            }
+          ],
+          "nu_max": "1/4",
+          "nu_pair": "1/4",
+          "production_adoption": false,
+          "rejection_codes": [],
+          "runtime_conditions": [
+            "Every actual adjacent map uses this identical full contract.",
+            "Each candidate is adopted from the actual current source identity; runtime CAS is external.",
+            "There is at most one admitted aggregate map change per state transition.",
+            "The actual H fairness and D read-age limits use the theorem's state-transition clock.",
+            "The actual map-age P is measured on that same map sequence; version labels alone do not prove it.",
+            "All executed old map versions also passed this contract's physical-epsilon box check.",
+            "Initial state and any retained read history lie in the common box.",
+            "Each physical coordinate-update error is uniformly bounded by epsilon times its weight.",
+            "All input, parameter and topology effects are included in the fixed-space admitted affine map.",
+            "Coordinate-name equality is contract consistency, not proof of semantic alignment.",
+            "Every future edit must preserve these conditions; this pair check does not certify future execution."
+          ],
+          "source_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950",
+          "verified_inputs": [
+            {
+              "D": 0,
+              "H": 1,
+              "P": 0,
+              "coordinates": [
+                "x"
+              ],
+              "epsilon": "0/1",
+              "error_budget": "1/1",
+              "gain_upper": [
+                [
+                  "1/2"
+                ]
+              ],
+              "name": "scalar-v1",
+              "radius": "2/1",
+              "weights": [
+                "1/1"
+              ]
+            },
+            {
+              "bias": [
+                "0/1"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 0,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": null
+            },
+            {
+              "bias": [
+                "1/4"
+              ],
+              "contract_identity": "9e77ed6ea9f1386f942417dc5b6749dbc275c75b482458284c7c60fad5860f1b",
+              "coordinates": [
+                "x"
+              ],
+              "generation": 1,
+              "matrix": [
+                [
+                  "1/4"
+                ]
+              ],
+              "parent_identity": "69d04cfb8bb3be93b852beeddfef082fd246d6fe1cccd1815d392f1bec1c8950"
+            }
+          ]
+        },
+        "frozen": [
+          "AffineContract",
+          "AffineMap",
+          "AdmissionVerdict"
+        ],
+        "reflection_tampering_rejected": {
+          "detail": "exact_numeric_type_required: bias[0]",
+          "exception": "AdmissionInputError",
+          "expected_code": "exact_numeric_type_required",
+          "observed_code": "exact_numeric_type_required"
+        }
+      },
+      "started_utc": "2026-12-27T19:26:29.679345+00:00",
+      "status": "passed"
+    }
+  ],
+  "run_id": "f83-affine-admission-mac-20261227T192629613563Z-e2bbbec7"
+}
