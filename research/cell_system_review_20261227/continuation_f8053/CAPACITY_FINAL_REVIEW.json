@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.credit-capacity-final-independent-review.v1",
+  "status": "publishable_scoped_production_fix",
+  "fixed_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "result_sha256": "4f7864c3ae1d05a006f7824e8a1198ba70da6eabb9f12cbe35a7228a1ff071bb",
+  "patch_sha256": "f53969a4ee9d2ea4e63f697f929b49fcecfdfe36236a1b52dcfa5f65da200a49",
+  "junit_sha256": "ec673cb243a7763f25a50e05165ee0d0438bfffe73372c3f2c3acd9d3b8743f1",
+  "junit_independently_parsed": true,
+  "passed_testcases": 327,
+  "failures": 0,
+  "errors": 0,
+  "preexisting_ignored_reported_by_nextest": 6,
+  "new_selected_test": [
+    {
+      "name": "shared_terminal_runtime::protocol::credit_queue_tests::credit_queue_compacts_reserved_capacity_without_changing_signed_payloads",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:01:25.305-05:00",
+      "time": "0.009"
+    }
+  ],
+  "source_review": "Full 77-line diff read; production only if-let wrapping, test wrapping and equivalent match arm braces removal. Deep clone/into_boxed_slice preserved; no clone_from.",
+  "final_relative_patch_strict_apply_exit": 0,
+  "applied_postimages_match": true,
+  "publishable_files": {
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_queue_tests.rs": "8b95bc9b1bb8cd3b3f7c1a401e785e2b0a45d8d72c607b51d173cedd4eeffb56",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "6a787dfb98e5e4b3405bf6b9abdfbaf74dba28cfc09c39fa40bc09efbb7cafc0"
+  },
+  "final_fix_fmt_diff_check_exit": [
+    0,
+    0,
+    0
+  ],
+  "Cargo.lock_unchanged": true,
+  "prior_source_drift": [],
+  "semantic_review": "P2_CAPACITY_STATIC_REVIEW_ZH.md",
+  "static_source_identity": "P2_CAPACITY_STATIC_REVIEW.json",
+  "independent_peer": "/root/research_cell_architecture confirms no static blocker at frozen tested source; no Rust run by peer",
+  "scope_limit": "Only admitted Credit/HistoricalCredit retained payload capacity; preserves full semantic identity/signature bytes; not whole process RSS or other variants",
+  "failed_prior_gate": "v1 test-only Debug requirement failed compilation before tests; v2 assertion-only correction retained public API"
+}

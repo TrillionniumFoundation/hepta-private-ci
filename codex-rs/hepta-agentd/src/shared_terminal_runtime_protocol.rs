@@ -229,7 +229,7 @@ pub struct SharedTerminalRuntimeHandleV1 {
 impl SharedTerminalRuntimeHandleV1 {
     pub async fn call(
         &self,
-        request: SharedTerminalRuntimeRequestV1,
+        mut request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         if let SharedTerminalRuntimeRequestV1::Credit {
             ledger_binding_digest,
@@ -247,6 +247,21 @@ impl SharedTerminalRuntimeHandleV1 {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "credit owner or allocation bounds",
             ));
+        }
+        if let SharedTerminalRuntimeRequestV1::Credit {
+            batch, evidence, ..
+        }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit {
+            batch, evidence, ..
+        } = &mut request
+        {
+            // Length bounds do not bound retained Vec/String capacity. Copy
+            // only validated live entries, including every nested StableId,
+            // before the queue takes ownership. Signed bytes remain identical.
+            let mut compact = batch.as_ref().clone();
+            compact.allocations = compact.allocations.into_boxed_slice().into_vec();
+            **batch = compact;
+            **evidence = evidence.as_ref().clone();
         }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
@@ -292,3 +307,7 @@ impl SharedTerminalRuntimeHandleV1 {
             .map_err(|_| SharedTerminalRuntimeErrorV1::Closed)?
     }
 }
+
+#[cfg(test)]
+#[path = "shared_terminal_credit_queue_tests.rs"]
+mod credit_queue_tests;
