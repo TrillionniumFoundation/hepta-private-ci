@@ -1,0 +1,36 @@
+--- frozen_r1/runner/a72g_readback.py
++++ PROPOSAL_NOT_YET_EXECUTABLE/runner/a72g_readback.py
+@@ -51,7 +51,7 @@
+     summaries, selected, bank_rows, actual_returns = {}, {}, [], Counter()
+     for name, cap in read_captures(Path(records), names):
+         m = cap["manifest"]
+-        summaries[name] = {"manifest_sha256": m["manifest_sha256"],
++        summaries[name] = {"manifest_sha256": m["frame"]["manifest_sha256"],
+             "frame_sequence": m["frame_sequence"], "capture_sequence": m["capture_sequence"]}
+         called = m["computation_returned"]
+         if called is not None and called.get("role") == "actual_return_before_any_assert":
+--- frozen_r1/runner/a72_prior_generation.py
++++ PROPOSAL_NOT_YET_EXECUTABLE/runner/a72_prior_generation.py
+@@ -177,9 +177,9 @@
+     roles = ("tree", "emissions", "scores", "generation_seal", "target_release")
+     for role, name in zip(roles, names):
+         m = caps[name]["manifest"]
+-        if readback["capture_identities"][name]["manifest_sha256"] != m["manifest_sha256"]:
++        if readback["capture_identities"][name]["manifest_sha256"] != m["frame"]["manifest_sha256"]:
+             raise ValueError("Actual complete readback capture identity differs")
+-        capture_rows[role] = {"name": name, "manifest_sha256": m["manifest_sha256"]}
++        capture_rows[role] = {"name": name, "manifest_sha256": m["frame"]["manifest_sha256"]}
+     for role, operation in (("tree", "tree_forward"), ("emissions", "emit_all"),
+                             ("scores", "score_tree"), ("target_release", "target_release")):
+         called = caps[capture_rows[role]["name"]]["manifest"]["computation_returned"]
+--- frozen_r1/runner/a72_consumer.py
++++ PROPOSAL_NOT_YET_EXECUTABLE/runner/a72_consumer.py
+@@ -114,7 +114,7 @@
+     counts, finals, manifests = {}, {}, {}
+     for name, cap in read_captures(records, tuple(recorder.names)):
+         value = decode_capture(cap)
+-        manifests[name] = {"manifest_sha256": cap["manifest"]["manifest_sha256"],
++        manifests[name] = {"manifest_sha256": cap["manifest"]["frame"]["manifest_sha256"],
+                            "frame_sequence": cap["manifest"]["frame_sequence"]}
+         if "id" in value:
+             key = value["operation"], value["phase"]
