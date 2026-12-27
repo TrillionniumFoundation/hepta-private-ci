@@ -199,3 +199,53 @@ async fn root_text_sign_then_lookup_keeps_original_generation_and_signature_iden
     server.await??;
     Ok(())
 }
+
+#[tokio::test]
+async fn original_text_reply_metadata_is_checked_before_returning_input() -> anyhow::Result<()> {
+    for case in 0..4 {
+        let directory = tempfile::tempdir()?;
+        let socket_path = directory.path().join("original-text-metadata.sock");
+        let listener = tokio::net::UnixListener::bind(&socket_path)?;
+        let route = owner()?.route;
+        let value = entry("text:human-scope", /*number*/ 1);
+        let mut original: crate::AuthBusTextIngress =
+            serde_json::from_value(value["envelope"].clone())?;
+        match case {
+            0 => original.key_epoch = 0,
+            1 => original.sequence = 0,
+            2 => {
+                original.signature_hex.truncate(/*new_len*/ 127);
+            }
+            3 => original.signature_hex.replace_range(..1, "A"),
+            _ => unreachable!("four original reply metadata conditions"),
+        }
+        let server = tokio::spawn(async move {
+            response(
+                &listener,
+                serde_json::json!({
+                    "schema_version": 1,
+                    "request_id": "text:human-scope:1",
+                    "envelope": original,
+                }),
+            )
+            .await
+        });
+        let endpoint = TextSignerEndpoint {
+            socket_path,
+            // SAFETY: geteuid reads the real protocol fixture process identity.
+            owner_uid: unsafe { libc::geteuid() },
+            owner_pid: std::process::id(),
+        };
+        let result = signed_input(
+            &endpoint,
+            &route,
+            "text:human-scope:1",
+            "retained original input",
+            /*lookup*/ false,
+        )
+        .await;
+        server.await??;
+        assert!(matches!(result, Err(TextSessionError::Identity)));
+    }
+    Ok(())
+}

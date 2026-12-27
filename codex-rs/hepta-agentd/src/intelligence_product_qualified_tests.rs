@@ -99,6 +99,7 @@ async fn product_qualification_reaches_normal_agentd_preparation_and_admission()
         .expect("actual product qualification");
     assert_ne!(qualification.candidate_id, binding.selected_candidate_id);
     assert_eq!(sink.persisted, vec![qualification.publication_digest]);
+    let legacy_use_attestation = identity_fixture.use_attestation.clone();
     let mut product = AgentdSignedProductEvaluationV2 {
         temporal,
         qualification,
@@ -115,6 +116,7 @@ async fn product_qualification_reaches_normal_agentd_preparation_and_admission()
     product.use_attestation.signature = evaluator_key
         .sign(&product.use_attestation.signing_bytes())
         .to_bytes();
+    let valid_product = product.clone();
     let expected_qualification = product.qualification.clone();
     value.inputs.signed_evaluation = Some(product.into());
     let directory = authority_test_directory().expect("directory");
@@ -128,6 +130,69 @@ async fn product_qualification_reaches_normal_agentd_preparation_and_admission()
         .expect("normal runner")
         .with_evaluation_trust(trust)
         .expect("host-root activated trust");
+    #[derive(Clone, Copy, Debug)]
+    enum Substitution {
+        Artifact,
+        Generation,
+        LegacyUseDomain,
+        QualificationReceipt,
+        ExecutionReceipt,
+    }
+    for substitution in [
+        Substitution::Artifact,
+        Substitution::Generation,
+        Substitution::LegacyUseDomain,
+        Substitution::QualificationReceipt,
+        Substitution::ExecutionReceipt,
+    ] {
+        let mut substituted = valid_product.clone();
+        match substitution {
+            Substitution::Artifact => substituted.candidate_bytes = b"other-policy".to_vec(),
+            Substitution::Generation => substituted.generation += 1,
+            Substitution::LegacyUseDomain => {
+                substituted.use_attestation = legacy_use_attestation.clone();
+            }
+            Substitution::QualificationReceipt => {
+                substituted.qualification.publication_digest = digest("foreign-publication");
+            }
+            Substitution::ExecutionReceipt => {
+                substituted.temporal.execution_digest = digest("foreign-execution");
+            }
+        }
+        if matches!(
+            substitution,
+            Substitution::Artifact | Substitution::Generation
+        ) {
+            // A valid fresh V2 signature cannot substitute the host's actual policy.
+            let payload =
+                intelligence_product_evaluation_binding_payload_v2(&binding, &substituted)
+                    .expect("valid substituted use payload");
+            substituted.use_attestation.payload_digest = Digest32::of_bytes(&payload);
+            substituted.use_attestation.signature = evaluator_key
+                .sign(&substituted.use_attestation.signing_bytes())
+                .to_bytes();
+        }
+        let (mut rejected, _) = signed::signed_fixture();
+        rejected.inputs.signed_evaluation = Some(substituted.into());
+        assert!(
+            matches!(
+                runner
+                    .prepare(
+                        &product_test_coordinator(),
+                        rejected.request,
+                        rejected.inputs
+                    )
+                    .await,
+                Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::PortFailure {
+                        stage: CanonicalStageV1::EvaluationAdmitted,
+                        ..
+                    }
+                ))
+            ),
+            "product substitution must fail at evaluation admission: {substitution:?}"
+        );
+    }
     let mut coordinator = product_test_coordinator();
     let outcome = runner
         .prepare_and_admit(&mut coordinator, value.request, value.inputs)

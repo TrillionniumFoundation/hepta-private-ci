@@ -304,6 +304,9 @@ use runner::AgentdPreparationModeV1;
 mod learning_io;
 #[path = "intelligence_product_worker.rs"]
 mod worker;
+#[cfg(feature = "qualification-legacy-learning-write")]
+#[path = "intelligence_qualification_legacy.rs"]
+mod qualification_legacy;
 pub use learning_io::AgentdIntelligenceIoErrorV1;
 pub use learning_io::AgentdIntelligenceIoObservationV1;
 

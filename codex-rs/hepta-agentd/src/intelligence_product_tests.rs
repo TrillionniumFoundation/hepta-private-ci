@@ -22,8 +22,6 @@ use crate::intelligence_authority_test_support::authority_test_directory;
 use crate::intelligence_authority_test_support::fixture_runner;
 use codex_hepta_context_compiler::ContextItem;
 use codex_hepta_context_compiler::ContextRole;
-#[cfg(feature = "qualification-legacy-learning-write")]
-use codex_hepta_intelligence::AdvisoryDecisionV1;
 use codex_hepta_intelligence::CanonicalBudgetV1;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::CanonicalIntelligenceSnapshotV1;
@@ -42,13 +40,7 @@ use codex_hepta_intuition::canonical_candidate_set_digest_v1;
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_learning_ledger::AppendDisposition;
 #[cfg(feature = "qualification-legacy-learning-write")]
-use codex_hepta_learning_ledger::AppendReceipt;
-#[cfg(feature = "qualification-legacy-learning-write")]
-use codex_hepta_learning_ledger::CandidateSetCompleteness;
-#[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_learning_ledger::DurableLedger;
-#[cfg(feature = "qualification-legacy-learning-write")]
-use codex_hepta_learning_ledger::EpisodeDecision;
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_learning_ledger::LedgerAnchor;
 #[cfg(feature = "qualification-legacy-learning-write")]
@@ -57,8 +49,6 @@ use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::LedgerRecovery;
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_learning_ledger::OutcomeFinality;
-#[cfg(feature = "qualification-legacy-learning-write")]
-use codex_hepta_learning_ledger::OutcomeObservation;
 use codex_hepta_ndu::AggregationOperator;
 use codex_hepta_ndu::AxisAggregationRule;
 use codex_hepta_ndu::AxisDirection;
@@ -1105,6 +1095,10 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         workers.push(worker);
     }
     assert_eq!(runner.worker_slots.available_permits(), 0);
+    let fixture = fixture();
+    let result = runner
+        .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
+        .await;
     let saturated = matches!(
         runner.spawn_owner_work(|| ()),
         Err(AgentdIntelligenceProductError::Busy)
@@ -1112,6 +1106,7 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
     for release in releases {
         release.send(()).expect("release real worker");
     }
+    assert!(matches!(result, Err(AgentdIntelligenceProductError::Busy)));
     assert!(
         saturated,
         "a fifth owner worker must fail closed while aborted work still runs"
@@ -1543,138 +1538,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence_with_pro
 
 #[path = "intelligence_retained_io_tests.rs"]
 mod retained_io;
-
-// The qualification append adapter stays in this existing cfg(test) module.
-// Production writes continue through the existing typed learning owner.
-impl AgentdIntelligenceProductRunnerV1 {
-    #[cfg(feature = "qualification-legacy-learning-write")]
-    pub fn append_decision(
-        &self,
-        journal: &mut DurableLedger,
-        expected_predecessor: Digest32,
-        prepared: &PreparedAgentdIntelligenceRunV1,
-        episode_id: StableId,
-        policy_id: StableId,
-    ) -> Result<AppendReceipt, AgentdIntelligenceLedgerError> {
-        let AdvisoryDecisionV1::Selected {
-            candidate_id,
-            propensity,
-        } = &prepared.envelope.decision.decision
-        else {
-            return Err(AgentdIntelligenceLedgerError::NotSelected);
-        };
-        prepared
-            .validate_integrity()
-            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
-        let event = LedgerEvent::Decision(EpisodeDecision {
-            record_id: prepared.envelope.run_id.clone(),
-            episode_id,
-            objective_digest: prepared.envelope.objective_digest,
-            policy_id,
-            candidate_ids: prepared.candidate_ids.clone(),
-            selected_candidate_id: candidate_id.clone(),
-            selected_propensity: *propensity,
-            completeness: CandidateSetCompleteness::Complete,
-            support_digest: prepared.dispatch_proposal_digest,
-        });
-        self.append_event(
-            journal,
-            expected_predecessor,
-            prepared.snapshot.clone(),
-            event,
-        )
-    }
-
-    #[cfg(feature = "qualification-legacy-learning-write")]
-    #[allow(clippy::too_many_arguments)]
-    pub fn append_outcome(
-        &self,
-        journal: &mut DurableLedger,
-        expected_predecessor: Digest32,
-        prepared: &PreparedAgentdIntelligenceRunV1,
-        outcome_record_id: StableId,
-        outcome_id: StableId,
-        episode_id: StableId,
-        observer_id: StableId,
-        value: FixedQ32,
-        finality: OutcomeFinality,
-        support_digest: Digest32,
-    ) -> Result<AppendReceipt, AgentdIntelligenceLedgerError> {
-        if support_digest.is_zero() {
-            return Err(AgentdIntelligenceLedgerError::InvalidOutcome);
-        }
-        prepared
-            .validate_integrity()
-            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
-        let event = LedgerEvent::Outcome(OutcomeObservation {
-            record_id: outcome_record_id,
-            outcome_id,
-            episode_id,
-            observer_id,
-            value,
-            finality,
-            support_digest,
-        });
-        self.append_event(
-            journal,
-            expected_predecessor,
-            prepared.snapshot.clone(),
-            event,
-        )
-    }
-
-    #[cfg(feature = "qualification-legacy-learning-write")]
-    fn append_event(
-        &self,
-        journal: &mut DurableLedger,
-        expected_predecessor: Digest32,
-        snapshot: CanonicalIntelligenceSnapshotV1,
-        event: LedgerEvent,
-    ) -> Result<AppendReceipt, AgentdIntelligenceLedgerError> {
-        let mut oracle = FileBackedFreshnessOracleV1::new(
-            self.authority_file.clone(),
-            self.authority_verifier.clone(),
-            std::sync::Arc::clone(&self.authority_rollback),
-        )
-        .with_telemetry(std::sync::Arc::clone(&self.telemetry));
-        validate_current_snapshot(&snapshot, &mut oracle)
-            .inspect_err(|error| self.telemetry.record_canonical_error(error))
-            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
-        match journal.append_qualification(expected_predecessor, event.clone()) {
-            Ok(receipt) => Ok(receipt),
-            Err(DurableLedgerError::Indeterminate | DurableLedgerError::Io(_)) => {
-                Err(AgentdIntelligenceLedgerError::Indeterminate(Box::new(
-                    PendingIntelligenceLedgerAppendV1 {
-                        expected_predecessor,
-                        snapshot,
-                        event,
-                    },
-                )))
-            }
-            Err(error) => Err(AgentdIntelligenceLedgerError::Ledger(error)),
-        }
-    }
-
-    #[cfg(feature = "qualification-legacy-learning-write")]
-    pub fn reconcile_ledger_append(
-        &self,
-        journal: &mut DurableLedger,
-        pending: PendingIntelligenceLedgerAppendV1,
-    ) -> Result<AppendReceipt, AgentdIntelligenceLedgerError> {
-        let mut oracle = FileBackedFreshnessOracleV1::new(
-            self.authority_file.clone(),
-            self.authority_verifier.clone(),
-            std::sync::Arc::clone(&self.authority_rollback),
-        )
-        .with_telemetry(std::sync::Arc::clone(&self.telemetry));
-        validate_current_snapshot(&pending.snapshot, &mut oracle)
-            .inspect_err(|error| self.telemetry.record_canonical_error(error))
-            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
-        journal
-            .append_qualification(pending.expected_predecessor, pending.event)
-            .map_err(AgentdIntelligenceLedgerError::Ledger)
-    }
-}
 
 #[path = "objective_publication_validation_tests.rs"]
 mod objective_publication_validation;

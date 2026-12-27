@@ -88,10 +88,21 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
-    let (writer, signing) = owners::learning(
+    // Windows cannot recover a read-only witness: its mandatory sync needs a
+    // writable handle. Bootstrap the real owner normally, then reuse the
+    // qualification-only write failure at its witness advance boundary. Unix
+    // keeps the original read-only handle control. All terminal receipt and
+    // poisoned-witness assertions run against the same actual durable writer.
+    let fail_witness_write = cfg!(windows) && matches!(&mode, WitnessMode::ReadOnly);
+    let bootstrap_mode = if fail_witness_write {
+        WitnessMode::Writable
+    } else {
+        mode
+    };
+    let (mut writer, signing) = owners::learning(
         path,
         |writable, binding| {
-            let witness = match mode {
+            let witness = match bootstrap_mode {
                 WitnessMode::Writable => writable,
                 WitnessMode::ReadOnly => {
                     drop(writable);
@@ -103,6 +114,9 @@ pub(super) fn learning(
         now,
     )
     .expect("fixture learning owner");
+    if fail_witness_write {
+        writer.qualification_fail_next_witness_write();
+    }
     (
         Arc::new(IntuitionPolicyLearningSink::new(writer)),
         Signing(signing),

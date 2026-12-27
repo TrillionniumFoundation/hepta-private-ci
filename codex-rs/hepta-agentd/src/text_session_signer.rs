@@ -258,6 +258,13 @@ fn validate_input(
         || envelope.body.text != text
         || envelope.body.spawn_generation == 0
         || envelope.body.spawn_generation > config.spawn_generation
+        || envelope.key_epoch == 0
+        || envelope.sequence == 0
+        || envelope.signature_hex.len() != 128
+        || !envelope
+            .signature_hex
+            .bytes()
+            .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
     {
         return Err(TextSessionError::Identity);
     }

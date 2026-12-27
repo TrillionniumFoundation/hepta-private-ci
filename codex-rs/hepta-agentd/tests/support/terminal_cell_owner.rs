@@ -227,7 +227,9 @@ impl Fixture {
         #[cfg(windows)]
         {
             // Clone the validated writable handle; LedgerWriter still performs the real flush.
-            self.directory_handle.try_clone().unwrap()
+            let directory = self.directory_handle.try_clone().unwrap();
+            assert!(directory.metadata().unwrap().is_dir());
+            directory
         }
         #[cfg(not(windows))]
         File::open(&self.root).unwrap()
