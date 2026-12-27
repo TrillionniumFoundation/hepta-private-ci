@@ -268,6 +268,51 @@ def validate_result(result: Any) -> list[str]:
                     f"metrics_receipt reuses the {claim} evidence claim receipt"
                 )
                 break
+    # The measurement bytes, a metrics receipt and independently retained
+    # evidence claims are distinct proof roles. Do not let one raw digest
+    # masquerade as multiple roles even within a single experiment result.
+    measurement_digest = (
+        provenance.get("measurement_digest")
+        if isinstance(provenance, dict)
+        else None
+    )
+    if isinstance(measurement_digest, str) and _HEX64.fullmatch(measurement_digest):
+        if metrics_receipt == measurement_digest:
+            errors.append("metrics_receipt cannot reuse provenance measurement digest")
+        if isinstance(evidence_receipts, dict):
+            for claim in REQUIRED_EVIDENCE:
+                if evidence_receipts.get(claim) == measurement_digest:
+                    errors.append(
+                        f"evidence_receipts.{claim} cannot reuse provenance measurement digest"
+                    )
+    # Identity hashes for a host and a runtime must not be relabelled as
+    # measurements or retained evidence. This checks shape only, not custody.
+    if isinstance(provenance, dict):
+        host_digest = provenance.get("target_host_digest")
+        runtime_digest = provenance.get("runtime_digest")
+        if (
+            isinstance(host_digest, str)
+            and _HEX64.fullmatch(host_digest)
+            and host_digest == runtime_digest
+        ):
+            errors.append("provenance.runtime_digest cannot reuse target_host_digest")
+        for field in ("target_host_digest", "runtime_digest"):
+            identity_digest = provenance.get(field)
+            if not isinstance(identity_digest, str) or not _HEX64.fullmatch(
+                identity_digest
+            ):
+                continue
+            if identity_digest == provenance.get("measurement_digest"):
+                errors.append(f"provenance.{field} cannot reuse measurement digest")
+            if identity_digest == metrics_receipt:
+                errors.append(f"metrics_receipt cannot reuse provenance {field}")
+            if isinstance(evidence_receipts, dict):
+                for claim in REQUIRED_EVIDENCE:
+                    if identity_digest == evidence_receipts.get(claim):
+                        errors.append(
+                            f"evidence_receipts.{claim} cannot reuse provenance {field}"
+                        )
+
     lifecycle = result.get("topology_lifecycle")
     if lifecycle != list(LIFECYCLE):
         errors.append("topology_lifecycle must contain the complete ordered lifecycle")
@@ -301,6 +346,25 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
     if len(results) > required_count:
         return errors
 
+    # Precollect identity roles so a receipt cannot be relabelled into a
+    # *later* row's runtime, or vice versa. Reuse of one host/runtime under
+    # its own role is expected and is not an evidence replay.
+    identity_roles: dict[str, str] = {}
+    for index, row in enumerate(results):
+        provenance = row.get("provenance") if isinstance(row, dict) else None
+        if not isinstance(provenance, dict):
+            continue
+        for field in ("target_host_digest", "runtime_digest"):
+            digest = provenance.get(field)
+            if not isinstance(digest, str) or not _HEX64.fullmatch(digest):
+                continue
+            previous_role = identity_roles.setdefault(digest, field)
+            if previous_role != field:
+                errors.append(
+                    f"results[{index}].provenance.{field} "
+                    f"reused as a {previous_role} identity digest"
+                )
+
     expected = {(size, arm) for size in SIZES for arm in ARMS}
     seen: set[tuple[int, str]] = set()
     source_host: tuple[str, str, str] | None = None
@@ -329,6 +393,16 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
             for evidence_key in REQUIRED_EVIDENCE:
                 receipt = receipts.get(evidence_key)
                 if isinstance(receipt, str) and _HEX64.fullmatch(receipt):
+                    if receipt in identity_roles:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{evidence_key} "
+                            f"reused as a {identity_roles[receipt]} identity digest"
+                        )
+                    if receipt in measurement_digests_seen:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{evidence_key} "
+                            "reused as a provenance measurement digest"
+                        )
                     if receipt in evidence_receipts_seen[evidence_key]:
                         errors.append(
                             f"results[{index}].evidence_receipts.{evidence_key} "
@@ -350,6 +424,16 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
                         )
         metrics_receipt = row.get("metrics_receipt")
         if isinstance(metrics_receipt, str) and _HEX64.fullmatch(metrics_receipt):
+            if metrics_receipt in identity_roles:
+                errors.append(
+                    f"results[{index}].metrics_receipt "
+                    f"reused as a {identity_roles[metrics_receipt]} identity digest"
+                )
+            if metrics_receipt in measurement_digests_seen:
+                errors.append(
+                    f"results[{index}].metrics_receipt "
+                    "reused as a provenance measurement digest"
+                )
             if metrics_receipt in metrics_receipts_seen:
                 errors.append(
                     f"results[{index}].metrics_receipt reused across matrix pairs"
@@ -368,6 +452,22 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
                 isinstance(measurement_digest, str)
                 and _HEX64.fullmatch(measurement_digest)
             ):
+                if measurement_digest in identity_roles:
+                    role = identity_roles[measurement_digest]
+                    errors.append(
+                        f"results[{index}].provenance.measurement_digest "
+                        f"reused as a {role} identity digest"
+                    )
+                if measurement_digest in metrics_receipts_seen:
+                    errors.append(
+                        f"results[{index}].provenance.measurement_digest "
+                        "reused as a metrics receipt"
+                    )
+                if measurement_digest in receipt_owners:
+                    errors.append(
+                        f"results[{index}].provenance.measurement_digest "
+                        "reused as an evidence claim receipt"
+                    )
                 if measurement_digest in measurement_digests_seen:
                     errors.append(
                         f"results[{index}].provenance.measurement_digest "

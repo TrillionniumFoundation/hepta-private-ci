@@ -125,6 +125,9 @@ fn workspace_capability_token_has_no_broad_restricting_identity() -> Result<()> 
 #[path = "token_acl_repair_tests.rs"]
 mod token_acl_repair_tests;
 
+#[path = "token_mode_probe_tests.rs"]
+mod token_mode_probe;
+
 use crate::acl::ensure_allow_mask_aces;
 use crate::acl::ensure_allow_mask_aces_with_inheritance;
 use crate::acl::ensure_allow_write_aces;
@@ -740,6 +743,10 @@ fn workspace_capabilities_deny_writes_and_deletes_under_broad_identity_aces() ->
         .map(|result| result.err().map(|error| error.kind()));
         (outside_read, refused)
     };
+    // Compare two private, explicitly constructed controls on their own
+    // fixtures after the original operations have reverted impersonation.
+    // Keep the current full-restriction/read-SID token and all assertions intact.
+    token_mode_probe::trace_full_restriction_comparison(&base, [&cap_a, &cap_b], &other_cap);
     assert_eq!(
         refused,
         [Some(std::io::ErrorKind::PermissionDenied); 4],
