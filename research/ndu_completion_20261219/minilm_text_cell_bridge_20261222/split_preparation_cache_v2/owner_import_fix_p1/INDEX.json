@@ -16,3 +16,415 @@
   },
   "payload_count": 41,
   "payload_bytes": 13187658,
+  "native_count": 14,
+  "native_bytes": 5001681,
+  "new_payloads": 19,
+  "reused_payloads": 22,
+  "finding": {
+    "id": "PREP-P1-OWNER-IMPORT",
+    "old_effect": "Before qualification installation, original Owner imports byte_inputs but the 14-file preparation source contains no standalone module; isolated import would fail.",
+    "discovered_by": "Independent peer as relayed by Root",
+    "old_source_preserved": true,
+    "actual_old_failure_run": false
+  },
+  "fix": {
+    "blob": "b1cde4b3e865c58c54c1033450b7dd6228f77d2c",
+    "bytes": 12054,
+    "sha256": "ce93d592dda055eb2782368709d6aaef76a1449835f3d22a96ae0597cca006b7",
+    "path": "OWNER_IMPORT_FIX.json"
+  },
+  "source_delta": {
+    "patch": {
+      "blob": "4a091b3236e99f57b60d3ab949171cb76eab730a",
+      "bytes": 5748,
+      "sha256": "bb3be93b12e061862065959ed431bf4a321ed96aedbf2dc63a947e3fae1838c0",
+      "path": "OWNER_IMPORT_FIX.patch"
+    },
+    "files": 2,
+    "hunks": 4,
+    "added": 64,
+    "removed": 7,
+    "forward_reverse_exact": true,
+    "metadata_patch": {
+      "blob": "f4179ef06f8117888cf13c52566c19604eb869ae",
+      "bytes": 132724,
+      "sha256": "6e5ffbaff66b0c537cbc19f304388e862209b8c7fcfeb0e00aaffa21f5d93c5a",
+      "path": "OWNER_IMPORT_METADATA.patch"
+    },
+    "metadata_files": 9,
+    "metadata_hunks": 61,
+    "metadata_added": 783,
+    "metadata_removed": 100,
+    "metadata_forward_reverse_exact": true,
+    "large_derived": "OWNER_IMPORT_FIX.json records exact reversible SOURCE_BUNDLE and SOURCE_CREATE construction; no hidden broad rewrite."
+  },
+  "source_bundle": {
+    "blob": "ac989a12979be9d2576139a00afef4a33357b9f3",
+    "bytes": 5529375,
+    "sha256": "9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74",
+    "path": "SOURCE_BUNDLE.json"
+  },
+  "source_freeze": {
+    "blob": "0d38aed872eee128a4bd4833d4193ae8528eab5b",
+    "bytes": 2000,
+    "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+    "path": "source/SOURCE_FREEZE.json"
+  },
+  "core_files": [
+    {
+      "name": "split_git_export.py",
+      "blob": "3096ef06f7f3be7d71a764ab1992d0a99bc6b689",
+      "bytes": 12547,
+      "sha256": "aa889c88527f9284228f4a5a1333e7cbbf922456ffc8fc7466e90285dc545a59",
+      "path": "source/split_git_export.py"
+    },
+    {
+      "name": "materialize_split_prepare.py",
+      "blob": "85daae890a6e35cbe41670c0b9568bf96ea6db60",
+      "bytes": 19627,
+      "sha256": "50a6105a8526a0e277bc29aa5a3c2ffb1797689c792c00a76d3b4a6d5f8e88a8",
+      "path": "materialize_split_prepare.py"
+    },
+    {
+      "name": "owned_command.py",
+      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+      "path": "source/owned_command.py"
+    },
+    {
+      "name": "split_prepare_io.py",
+      "blob": "58e3bb1c8018a44a1030b03b134e485d0dc41958",
+      "bytes": 16424,
+      "sha256": "181da1eb58d5e27582825b6778f6a401a1a47457345ea4c7c6d1ee7c9f6023c9",
+      "path": "source/split_prepare_io.py"
+    },
+    {
+      "name": "split_materials.py",
+      "blob": "7ae36abd25a78ddf9519816c7726dac10176ee70",
+      "bytes": 14099,
+      "sha256": "070e9a719e3b083fa89ed482b65e0aeacc333270347cfe053cc61df8c29b54f7",
+      "path": "source/split_materials.py"
+    },
+    {
+      "name": "run_split_prepare.py",
+      "blob": "cb0fa56f23044257630955434e0181f920ebe5fe",
+      "bytes": 17540,
+      "sha256": "dd4c53a2365a162ccff62daa3fccbec005242f8461e0179aafcd350ee8206eaf",
+      "path": "source/run_split_prepare.py"
+    }
+  ],
+  "source_create": {
+    "blob": "8b93e22304c986f5641a9140ba58773a5ce87a8e",
+    "bytes": 118624,
+    "sha256": "7b60a24467a436fce627a2e166716fa18d78a2193e2e8ee3c488e1461759533c",
+    "path": "SOURCE_CREATE.patch",
+    "files": 8,
+    "hunks": 8,
+    "added": 2410,
+    "removed": 0
+  },
+  "owner_import": {
+    "Owner_blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "Owner_bytes_unchanged": true,
+    "helper_blob": "3bd826793dac3344a432c0eeaebdd0453e919269",
+    "helper_pin": {
+      "bytes": 9429,
+      "sha256": "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6"
+    },
+    "helper_container": {
+      "blob": "b9b97ba4b2ee3df30a7ff8b1a16ca80a63e02c7b",
+      "bytes": 2288240,
+      "sha256": "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd",
+      "path": "source/COMMON_FIXED_BUNDLE.json"
+    },
+    "origin": "COMMON_FIXED_BUNDLE.json!byte_inputs.py",
+    "fresh_names_required": [
+      "byte_inputs",
+      "split_original_Owner"
+    ],
+    "four_imports": [
+      "check_time",
+      "require",
+      "write_json",
+      "write_new"
+    ],
+    "module_definition_compiles": 2,
+    "module_definition_execs": 2,
+    "Owner_run_calls_added": 0,
+    "explicit_final_container_read": true,
+    "spec_loader_second_source_read_removed": true
+  },
+  "regression": {
+    "source": {
+      "blob": "cf1734ef1b1755de8bd15136f8c765d6a9ec620c",
+      "bytes": 12196,
+      "sha256": "67f9f47fd777381f5106b18fb8be5b6c1e600d66bfd038df25da5ebb5246a48c",
+      "path": "regression/owner_import_regression.py"
+    },
+    "input": {
+      "blob": "5e311e04b1560fe68473d8620fea376facd8c3ce",
+      "bytes": 61554,
+      "sha256": "75b8232b36c6f123933e139367b0f99eefd0fa9d79fa80a1d8b003e3f91d39fa",
+      "path": "regression/OWNER_IMPORT_REGRESSION_INPUTS.json"
+    },
+    "request": {
+      "blob": "723829c094bcb659d5b1c819641c70047781b27b",
+      "bytes": 81582,
+      "sha256": "907b76784bf5b24b355bf32da3bad0976d4ff287ea1a3e1f0052d3aa95a16f37",
+      "path": "regression/OWNER_IMPORT_REGRESSION_REQUEST.json"
+    },
+    "scope": "One future isolated desktop Python3.12 module-definition load using exact production loader AST. Four actual import bindings; zero Owner.run, helper calls, Git, filesystem writes or scientific operations. It does not qualify process ownership, Git or filesystem bundle access.",
+    "H_seconds": 60,
+    "memory_bytes": 536870912,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "executed": false,
+    "actual_H": null,
+    "actual_result": null
+  },
+  "budget": {
+    "blob": "5308aa5583b3027b63cd22ddbe6b95cbdebcc36f",
+    "bytes": 10801,
+    "sha256": "73514594c29c728b340d7eb0536400370810006b517e4d13a9e10564081256fa",
+    "path": "BUDGET.json",
+    "additional_Git_container_returned_bytes": 4576480,
+    "additional_normal_Git_requested_bytes_with_EOF": 4576482,
+    "additional_normal_read_calls": 8,
+    "Git_auxiliary_read_cap_unchanged": 2147483648,
+    "materialization_source_count": 14,
+    "materialization_compile_only": 8,
+    "materialization_write_upper": 6115793,
+    "materialization_read_returned_upper": 27705599,
+    "materialization_caps_unchanged": true,
+    "scientific_caps_unchanged": true
+  },
+  "selected_root": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+  "root_requires_absent_before_materialization": true,
+  "previous_parked_root": "/dev/shm/ndu-mm384-split-282018-v1",
+  "original_qualification_index": "f1e3580856d5645fa0786a67840d723d06bbb0cb",
+  "original_qualification_manifest": "3a831660da079a4a677c56a62da3b367afabc99d",
+  "fixed_materials": {
+    "workspace_files": 10505,
+    "workspace_bytes": 110829486,
+    "cache_files": 2268,
+    "cache_bytes": 343508292,
+    "null_cache_lengths_resolved_from_original_actual": 985,
+    "exact_source_alias_pairs": 10,
+    "destination_initial_cache_additional_aliases": 0
+  },
+  "common_source": {
+    "fixed_files": 21,
+    "fixed_bytes": 2129306,
+    "actual_descriptor_files_to_fill": 3,
+    "final_freeze_extra": 1,
+    "total_source_upper": 2391450,
+    "qualification_Python_compile_only_before_copy": 18
+  },
+  "original_science_gates": {
+    "Owner_blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "free_floor": 12884901888,
+    "local_root_cap": 12884901888,
+    "aggregate_two_roots_cap": 21474836480,
+    "memory_each_H": 8589934592,
+    "no_new_fit_or_model_calls": true
+  },
+  "unchanged_qualification_migration": {
+    "blob": "40c7e331b6b9998b4dce4a0e16c67669d79e598e",
+    "bytes": 38481,
+    "sha256": "c5b208fc43a08b60312310693ecb89f078b25a3ea5c046f481535d8fb54c513a",
+    "path": "QUALIFICATION_MIGRATION.json"
+  },
+  "unchanged_qualification_relocation": {
+    "blob": "60c66c45522f9808c4a1c05fe8fb381b442eb026",
+    "bytes": 54732,
+    "sha256": "2f73135b17b3ff263c3ef5529af10a2991479dcd1944ec8ecec293fccf25f24d",
+    "path": "QUALIFICATION_RELOCATION.patch.json"
+  },
+  "pipeline": [
+    {
+      "stage": "prepare materialization",
+      "hosts": [
+        "desktop",
+        "rog"
+      ],
+      "new_files_each": 14,
+      "compile_only_each": 8,
+      "Owner_calls": 0
+    },
+    {
+      "stage": "optional local Git cat-file",
+      "host": "desktop",
+      "Owner_calls": 1,
+      "exact_SHA_requests": 10505,
+      "network_fetch": 0,
+      "condition": "Only a Root-supplied existing canonical Git directory and accepted actual desktop epoch."
+    },
+    {
+      "stage": "fixed local locate",
+      "hosts": [
+        "desktop",
+        "rog"
+      ],
+      "Owner_calls": 0
+    },
+    {
+      "stage": "missing-only materials pack and install",
+      "hosts": [
+        "rog",
+        "desktop"
+      ],
+      "raw_all_missing_upper": 454337778,
+      "cache_only_desktop": true
+    },
+    {
+      "stage": "optional missing workspace return",
+      "hosts": [
+        "desktop",
+        "rog"
+      ],
+      "raw_upper": 110829486,
+      "condition": "ROG missing source subset, after Root accepted complete desktop installation."
+    },
+    {
+      "stage": "original build and pure qualification",
+      "host": "desktop",
+      "Owner_commands": 11,
+      "pure_Rust": 8,
+      "executed": false
+    },
+    {
+      "stage": "whole build manifest/evidence plus retained ELF pack and receive",
+      "hosts": [
+        "desktop",
+        "rog"
+      ],
+      "raw_upper": 1091567616,
+      "files_upper": 258,
+      "Owner_calls": 0
+    },
+    {
+      "stage": "original numeric and Cell integration",
+      "host": "rog",
+      "Owner_commands": 2,
+      "ORT_forward": 4,
+      "ignored_Cell": 1,
+      "executed": false
+    }
+  ],
+  "reading_order": [
+    "OWNER_IMPORT_FIX.json",
+    "OWNER_IMPORT_FIX.patch",
+    "source/split_git_export.py",
+    "regression/owner_import_regression.py",
+    "regression/OWNER_IMPORT_REGRESSION_INPUTS.json",
+    "regression/OWNER_IMPORT_REGRESSION_REQUEST.json",
+    "PLAN_ZH.md",
+    "BUDGET.json",
+    "materialize_split_prepare.py",
+    "source/SOURCE_FREEZE.json",
+    "CONFIGS.template.json",
+    "REQUESTS.template.json",
+    "MATERIALIZE_CONFIG.template.json",
+    "MATERIALIZE_REQUESTS.template.json",
+    "OWNER_IMPORT_METADATA.patch",
+    "SOURCE_LINEAGE.json",
+    "STATIC_CHECKS.json"
+  ],
+  "metadata_templates": [
+    {
+      "name": "CONFIGS.template.json",
+      "blob": "e630f8c0103e0e4aa9848c967c32e925909cc995",
+      "bytes": 10538,
+      "sha256": "ea0084898ce64b80354c20f1eac7a644348892d4e637b52573e32f566fc56411",
+      "path": "CONFIGS.template.json"
+    },
+    {
+      "name": "REQUESTS.template.json",
+      "blob": "62314b272699469a1ef4f59d5e20ada93b156ae7",
+      "bytes": 13066,
+      "sha256": "9e35538364951dc29307bf8683fe547e219e3efac57027490a72aa21ce15de47",
+      "path": "REQUESTS.template.json"
+    },
+    {
+      "name": "MATERIALIZE_CONFIG.template.json",
+      "blob": "98b20b3439b6e2581d1cc5234f3d9c7f41d1ea56",
+      "bytes": 1635,
+      "sha256": "9b48c832b7a4148cc846094099f02d4f1dc6e3339b97bd3d28d36d41ed99b269",
+      "path": "MATERIALIZE_CONFIG.template.json"
+    },
+    {
+      "name": "MATERIALIZE_REQUESTS.template.json",
+      "blob": "580431a646b4c06a9ac93afd6d290d4caf0994de",
+      "bytes": 44261,
+      "sha256": "33c68696ed8a8a0e50696bc9261f6f8844d98cebc132680130ee1f9901f9a72f",
+      "path": "MATERIALIZE_REQUESTS.template.json"
+    },
+    {
+      "name": "COMMON_INSTALL.template.json",
+      "blob": "d298c98b61d368a729ce4198bcfd3ba029994483",
+      "bytes": 827,
+      "sha256": "6dafba1c029c5e7d4ab11ce5d83002aa8a889994d37a707cc59ff6e43ebd4f6a",
+      "path": "COMMON_INSTALL.template.json"
+    },
+    {
+      "name": "ACTUAL_BINDINGS.template.json",
+      "blob": "f8130492ff1f0a538ca3ab4ec13ee0fb624845e6",
+      "bytes": 3902,
+      "sha256": "adfa21f7d2f6926219e0bdc71d5a583c64ac20c89c116e6dbdaa5b75262734e4",
+      "path": "ACTUAL_BINDINGS.template.json"
+    }
+  ],
+  "static_checks": {
+    "report": {
+      "blob": "1e5de86ccb6032cd21c4b84ff49c9011b90e8d59",
+      "bytes": 33388,
+      "sha256": "cfa280840b3bbabb8356fca2ecfc4e9c87f6af92c16a589beb096dcf20a9e2ad",
+      "path": "STATIC_CHECKS.json"
+    },
+    "author_binding_checks": 128,
+    "source_diff_forward_reverse": true,
+    "bundle_forward_reverse": true,
+    "source_create_parent_child_exact": true,
+    "Python_parser_executed": false,
+    "not_independent_peer": true
+  },
+  "future_actuals": {
+    "source_publication": null,
+    "preparation_materialization": null,
+    "preparation_H": null,
+    "regression_H": null,
+    "build_H": null,
+    "receiver_H": null,
+    "integration_H": null,
+    "scientific_success": null,
+    "physical_IO": null,
+    "peak_RSS": null
+  },
+  "publication_verification": {
+    "new_payload_creates": 19,
+    "new_payload_whole_readbacks": 19,
+    "new_payload_bytes_verified": 6134137,
+    "reused_payloads": 22,
+    "reused_verification": "Whole original content recovered from immutable parent bundle or fetched metadata in the preceding exclusive 18-request read window; exact unchanged source strings and manifest pins reused. No claim that each reused standalone blob was re-fetched in this write window.",
+    "manifest_created_and_whole_readback": true,
+    "minimum_Git_request_start_gap_ms": 1125,
+    "requests_before_index": 40,
+    "expected_total_creates_including_index": 21,
+    "expected_total_requests_including_index_full_readback": 42,
+    "index_own_readback": "Performed after creation and reported separately; no self-referential hash.",
+    "normal_refs_written": 0
+  },
+  "author_execution": {
+    "H": 0,
+    "host": 0,
+    "Python_parser": 0,
+    "module_exec": 0,
+    "Owner_run": 0,
+    "Git_subprocess": 0,
+    "Cargo": 0,
+    "model": 0,
+    "fit": 0,
+    "original13": 0
+  }
+}
