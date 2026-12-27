@@ -1,0 +1,325 @@
+{
+  "schema": "hepta.head-ridge.batch-native-validation.v1",
+  "base_commit": "0629f1bed38265c4c9adeb2f5a62d3af7efe4b1e",
+  "host_alias": "ai395",
+  "platform": {
+    "machine": "x86_64",
+    "system": "Linux",
+    "libc": [
+      "glibc",
+      "2.43"
+    ]
+  },
+  "versions": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "rustfmt": "rustfmt 1.10.0-stable (b940084d7e 2026-09-28)",
+    "nextest": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu",
+    "just": "just 1.60.0",
+    "dotslash": "DotSlash 0.5.7",
+    "buildifier": "buildifier version: 8.5.1-3-g0951e28 \nbuildifier scm revision: 0951e28ad5a191e4d421d3899f3259e3e0f1aa54"
+  },
+  "build_environment": {
+    "RUSTUP_TOOLCHAIN": "1.99.0",
+    "TMPDIR": "/QUALIFICATION_WORKSPACE/tmp",
+    "CARGO_TARGET_DIR": "/QUALIFICATION_WORKSPACE/target",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0"
+  },
+  "final_source_files": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/support/head_ridge.rs",
+      "sha256": "4be53389b0a11d45979bd61e8a0e2292d8f6213b48b7351ed1e28b4d47c7c57d",
+      "bytes": 10493
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_fit.rs",
+      "sha256": "17a8897294b4ed10a20474a617e403604d2c09fa42d325d6e70135a2e14687df",
+      "bytes": 312
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_batch.rs",
+      "sha256": "44a349c0fc227eced71f03f938a3baf689538f9c87a04d143ac21bb95785e9e3",
+      "bytes": 307
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs",
+      "sha256": "8973c3fd9d79ca880da98eb8a98c0bc2e35f40714ba7b1648bfa82cd88101bfc",
+      "bytes": 5911
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "sha256": "25ab591f6677a4b3e4291e4d0aa471ab3801ffd1dc2b97989e1b77c033c39a7c",
+      "bytes": 704
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "sha256": "1ba585a5cbecacaa66fcd288ce8c6e8e59f3f9141c945465ff037da3b1a57f34",
+      "bytes": 10156
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge_tests.rs",
+      "sha256": "4fadd634bbee0560ee34f50c0d242ae6280a171abcae02cb044512fc388a7b59",
+      "bytes": 11219
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "b12a29fee3c4d6ddbff4808a948d13602b23a8b3ed572e2b14b9db09918d0b52",
+      "bytes": 17343
+    }
+  ],
+  "tested_source_files": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/support/head_ridge.rs",
+      "sha256": "4be53389b0a11d45979bd61e8a0e2292d8f6213b48b7351ed1e28b4d47c7c57d",
+      "bytes": 10493
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_fit.rs",
+      "sha256": "17a8897294b4ed10a20474a617e403604d2c09fa42d325d6e70135a2e14687df",
+      "bytes": 312
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_batch.rs",
+      "sha256": "44a349c0fc227eced71f03f938a3baf689538f9c87a04d143ac21bb95785e9e3",
+      "bytes": 307
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs",
+      "sha256": "81c4483c73b86db47b559cc489f9de2052d144c9cb11fa074991883bcbccc2d9",
+      "bytes": 5840
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "sha256": "25ab591f6677a4b3e4291e4d0aa471ab3801ffd1dc2b97989e1b77c033c39a7c",
+      "bytes": 704
+    }
+  ],
+  "post_test_lint_cleanup": [
+    {
+      "path": "codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs",
+      "tested_sha256": "81c4483c73b86db47b559cc489f9de2052d144c9cb11fa074991883bcbccc2d9",
+      "final_sha256": "8973c3fd9d79ca880da98eb8a98c0bc2e35f40714ba7b1648bfa82cd88101bfc",
+      "diff": "post_test_lint_cleanup.diff.txt.gz",
+      "reason": "Replace a test-helper expect with error propagation; successful assertion values unchanged; final tests compile through scoped Clippy."
+    }
+  ],
+  "production_sources_unchanged_after_tests": true,
+  "tests_repeated_after_fix_or_final_fmt": false,
+  "binaries": [
+    {
+      "name": "head_ridge_batch",
+      "size": 2742152,
+      "sha256": "5c235a2a70f5732450e8bf51d4afb23301cfa20e4c50466c4e51bbddf63b32b0"
+    },
+    {
+      "name": "head_ridge_fit",
+      "size": 2752696,
+      "sha256": "5e00f120ee2be4002ef9578bdab22ffa4f855cd04949db242889648a34e95893"
+    }
+  ],
+  "baseline_single_binary": {
+    "size": 2697704,
+    "sha256": "9848d0faaa660adf49aefbe072d62326e0f15087ba5f14bb875f268436be3890"
+  },
+  "baseline_single_example": {
+    "path": "baseline_head_ridge_fit.rs.txt",
+    "sha256": "2f76b08b3624100b68b499be36a67fdfc246b8984982443c5bc8f89069294a54"
+  },
+  "test_summary": {
+    "run": 333,
+    "passed": 333,
+    "skipped": 0,
+    "binaries": 8,
+    "new_batch_cases": [
+      "incompatible_contracts_and_duplicate_cells_are_rejected",
+      "shared_batch_matches_single_heads_and_counts_real_encoder_calls",
+      "query_and_capacity_boundaries_fail_closed",
+      "strict_input_rejects_unknown_fields_and_oversized_documents"
+    ]
+  },
+  "final_checks": {
+    "git_diff_check_exit_code": 0,
+    "unchanged_dependencies_and_restored_baseline_exit_code": 0,
+    "scoped_clippy_exit_code": 0,
+    "strict_all_warnings_gate_claimed": false,
+    "complete_workspace_tested": false,
+    "bazel_test_executed": false,
+    "bazel_shared_source_declared_as_compile_data": true
+  },
+  "receipts": [
+    {
+      "name": "format_initial",
+      "command": "just fmt",
+      "job_id": "1a2b6dd1388-d253-3c800",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:37:53.127000+00:00",
+      "logs": []
+    },
+    {
+      "name": "build_release",
+      "command": "cargo +1.99.0 build --locked --release -p codex-hepta-neuron --example head_ridge_batch --example head_ridge_fit",
+      "job_id": "1a2b6dd5d6f-d253-3c80b",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:38:20.819000+00:00",
+      "logs": [
+        {
+          "path": "logs/build_release.stderr.log.txt",
+          "stream": "stderr",
+          "raw_sha256": "09cbeabbdeb440b24a98f3374848ee535f928f27cff43e5584d220780152b04b",
+          "published_sha256": "ef168d3b9222d5e42e6bb6fec8d86d234121fcff05e1f3f27f28263d960d6770",
+          "raw_bytes": 1510
+        }
+      ]
+    },
+    {
+      "name": "tests",
+      "command": "just test --release -p codex-hepta-neuron --locked",
+      "job_id": "1a2b6de2340-d253-3c825",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:39:27.063000+00:00",
+      "logs": [
+        {
+          "path": "logs/tests.stderr.log.txt",
+          "stream": "stderr",
+          "raw_sha256": "56ab2d86144369969b90e32f3668f8bb65b0ae5d408998a4ca7d993b0d0e4f25",
+          "published_sha256": "ebf9175cc19724be9eef1cd45912279ba33ff744d80edc2fc11ad07d1da48df8",
+          "raw_bytes": 47880
+        }
+      ]
+    },
+    {
+      "name": "clippy_fix",
+      "command": "just fix --release -p codex-hepta-neuron --locked",
+      "job_id": "1a2b6df6590-d253-3c853",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:40:34.045000+00:00",
+      "logs": [
+        {
+          "path": "logs/clippy_fix.stderr.log.txt",
+          "stream": "stderr",
+          "raw_sha256": "d5c81b6d25398fe2bf7d571bcd9a7536907de2b3f846cdebb7de5f19212bc687",
+          "published_sha256": "ca6ea17fa11926d74e96bee71012ca181e57ed81e6e0304fc1244e81cfef282b",
+          "raw_bytes": 2179
+        }
+      ]
+    },
+    {
+      "name": "lint_cleanup",
+      "command": "Verified restoration of four automatic baseline edits; remove new test-helper expect lint",
+      "job_id": "1a2b6e0cfe7-d253-3c873",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:41:57.397000+00:00",
+      "logs": [
+        {
+          "path": "logs/lint_cleanup.stdout.log.txt",
+          "stream": "stdout",
+          "raw_sha256": "5c012621413d746a6ce20e33ba528144592b1a316272e80ea103bc8e1dd4f5c9",
+          "published_sha256": "5c012621413d746a6ce20e33ba528144592b1a316272e80ea103bc8e1dd4f5c9",
+          "raw_bytes": 326
+        }
+      ]
+    },
+    {
+      "name": "format_final",
+      "command": "just fmt",
+      "job_id": "1a2b6e182e8-d253-3c88d",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:42:44.037000+00:00",
+      "logs": []
+    },
+    {
+      "name": "clippy_final",
+      "command": "just clippy --release -p codex-hepta-neuron --locked",
+      "job_id": "1a2b6e1df72-d253-3c8a1",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:43:12.174000+00:00",
+      "logs": [
+        {
+          "path": "logs/clippy_final.stderr.log.txt",
+          "stream": "stderr",
+          "raw_sha256": "0c1e1a6de5c7ffe5bd0742ded829649e4080f1c157ba7c245fcda2023b4c4b33",
+          "published_sha256": "36630f7d20b9cc5fc0fee5656913553d4b17d7c007d40f15259d2aa90c32bbc0",
+          "raw_bytes": 3465
+        }
+      ]
+    },
+    {
+      "name": "identity",
+      "command": "Verify final source hashes, binary digest, dependency/baseline identity and git diff --check",
+      "job_id": "1a2b6e30560-d253-3c8d6",
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:44:22.213000+00:00",
+      "logs": [
+        {
+          "path": "logs/identity.stdout.log.txt",
+          "stream": "stdout",
+          "raw_sha256": "d19fdf44f3c7ba052203d0348cf54d4efc3b36eb6845707321a676d37b804eee",
+          "published_sha256": "d19fdf44f3c7ba052203d0348cf54d4efc3b36eb6845707321a676d37b804eee",
+          "raw_bytes": 1892
+        }
+      ]
+    }
+  ],
+  "cost_comparison": "../results/batch_comparison.json",
+  "scope": "Qualification adapter for shared supplied queries. Same per-head solver, priors and production capacities.",
+  "log_redaction": "Only absolute qualification workspace paths replaced. Original and published hashes retained.",
+  "evidence_packaging_note": "The post-test lint diff is losslessly gzip-compressed to retain its exact patch context whitespace."
+}

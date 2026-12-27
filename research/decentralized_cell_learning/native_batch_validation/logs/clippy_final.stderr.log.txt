@@ -1,0 +1,57 @@
+cargo clippy --tests {args}
+warning: patch `imbl v6.1.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking codex-hepta-types v0.0.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/hepta-types)
+    Checking codex-hepta-infer-core v0.0.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/hepta-infer-core)
+warning: struct `SequenceFeatureCacheV3` has a public `len` method, but no `is_empty` method
+   --> hepta-infer-core/src/sequence_feature_v3.rs:385:5
+    |
+385 |     pub fn len(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_without_is_empty
+    = note: `#[warn(clippy::len_without_is_empty)]` on by default
+
+warning: `codex-hepta-infer-core` (lib) generated 1 warning
+    Checking codex-hepta-neuron v0.0.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/hepta-neuron)
+warning: using `chunks_exact` with a constant chunk size
+   --> hepta-neuron/src/hcsn_pen_phase.rs:153:29
+    |
+153 |         for point in points.chunks_exact(2) {
+    |                             ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+    = note: `#[warn(clippy::chunks_exact_to_as_chunks)]` on by default
+
+warning: using `chunks_exact` with a constant chunk size
+   --> hepta-neuron/src/memory_model.rs:109:14
+    |
+109 |             .chunks_exact(2)
+    |              ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+warning: using `chunks_exact` with a constant chunk size
+   --> hepta-neuron/src/task_head_native.rs:128:14
+    |
+128 |             .chunks_exact(4)
+    |              ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<4>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+warning: `codex-hepta-neuron` (lib) generated 3 warnings (run `cargo clippy --fix --lib -p codex-hepta-neuron -- ` to apply 3 suggestions)
+warning: using `chunks_exact` with a constant chunk size
+  --> hepta-neuron/tests/hcsn_pen_phase.rs:23:27
+   |
+23 |     for row in ROWS[12..].chunks_exact(61) {
+   |                           ^^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<61>().0`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+   = note: `#[warn(clippy::chunks_exact_to_as_chunks)]` on by default
+
+warning: `codex-hepta-neuron` (test "hcsn_pen_phase") generated 1 warning (run `cargo clippy --fix --test "hcsn_pen_phase" -p codex-hepta-neuron -- ` to apply 1 suggestion)
+warning: `codex-hepta-neuron` (lib test) generated 3 warnings (3 duplicates)
+    Finished `release` profile [optimized] target(s) in 5.07s

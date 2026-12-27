@@ -1,0 +1,42 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.0
+    Checking serde_core v1.0.229
+    Checking cfg-if v1.0.4
+    Checking cpufeatures v0.2.17
+    Checking zmij v1.0.19
+    Checking memchr v2.8.1
+    Checking itoa v1.0.17
+    Checking yansi v1.0.1
+    Checking diff v0.1.13
+    Checking pretty_assertions v1.4.1
+    Checking generic-array v0.14.7
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking codex-hepta-types v0.0.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/hepta-types)
+    Checking serde v1.0.229
+    Checking serde_json v1.0.157
+    Checking codex-hepta-infer-core v0.0.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/hepta-infer-core)
+    Checking codex-hepta-neuron v0.0.0 (/QUALIFICATION_WORKSPACE/source/codex-rs/hepta-neuron)
+       Fixed hepta-neuron/src/memory_model.rs (1 fix)
+       Fixed hepta-neuron/src/hcsn_pen_phase.rs (1 fix)
+       Fixed hepta-neuron/src/task_head_native.rs (1 fix)
+warning: used `expect()` on an `Option` value
+  --> hepta-neuron/tests/head_ridge_batch_tests.rs:33:18
+   |
+33 |     let object = value.as_object_mut().expect("head response object");
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+   = note: requested on the command line with `-D clippy::expect-used`
+
+warning: `codex-hepta-neuron` (test "head_ridge_batch_tests") generated 1 warning
+       Fixed hepta-neuron/tests/hcsn_pen_phase.rs (1 fix)
+    Finished `release` profile [optimized] target(s) in 8.73s

@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.head-ridge.native-validation.v1",
+  "host_alias": "ai395",
+  "base_commit": "0629f1bed38265c4c9adeb2f5a62d3af7efe4b1e",
+  "platform": {
+    "machine": "x86_64",
+    "system": "Linux",
+    "libc": [
+      "glibc",
+      "2.43"
+    ]
+  },
+  "versions": {
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "rustfmt": "rustfmt 1.10.0-stable (b940084d7e 2026-09-28)",
+    "nextest": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu",
+    "just": "just 1.60.0"
+  },
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "sha256": "1ba585a5cbecacaa66fcd288ce8c6e8e59f3f9141c945465ff037da3b1a57f34",
+      "bytes": 10156
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge_tests.rs",
+      "sha256": "4fadd634bbee0560ee34f50c0d242ae6280a171abcae02cb044512fc388a7b59",
+      "bytes": 11219
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "b12a29fee3c4d6ddbff4808a948d13602b23a8b3ed572e2b14b9db09918d0b52",
+      "bytes": 17343
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_fit.rs",
+      "sha256": "2f76b08b3624100b68b499be36a67fdfc246b8984982443c5bc8f89069294a54",
+      "bytes": 6694
+    },
+    {
+      "path": "codex-rs/hepta-neuron/HEAD_RIDGE.md",
+      "sha256": "df319eac3575456d1039d5f62d2fa7011824ab4ab9c3f9fe90c9f8787455e102",
+      "bytes": 5671
+    },
+    {
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "sha256": "04f659ce215871d5d8ae15ca134926b99b937bab8ade965dc92552b0c94bc80b",
+      "bytes": 44798
+    }
+  ],
+  "binary": {
+    "size": 2697704,
+    "sha256": "9848d0faaa660adf49aefbe072d62326e0f15087ba5f14bb875f268436be3890"
+  },
+  "build_environment": {
+    "RUSTUP_TOOLCHAIN": "1.99.0",
+    "TMPDIR": "/QUALIFICATION_WORKSPACE/tmp",
+    "CARGO_TARGET_DIR": "/QUALIFICATION_WORKSPACE/target",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0"
+  },
+  "test_summary": {
+    "package": "codex-hepta-neuron",
+    "binaries": 7,
+    "run": 329,
+    "passed": 329,
+    "skipped": 0,
+    "new_ridge_cases": [
+      "compiled_candidate_executes_native_head_and_keeps_untrained_channels",
+      "correlated_multiaction_system_recovers_the_realizable_prior",
+      "distributed_moments_equal_centralized_solution_with_one_global_prior",
+      "nonzero_prior_and_bias_use_sum_loss_rather_than_mean_loss",
+      "objective_prior_and_template_bindings_cannot_be_substituted",
+      "prior_validation_and_action_order_canonicalization_are_explicit",
+      "unresolved_systems_and_out_of_range_optima_are_rejected_without_clipping"
+    ]
+  },
+  "checks": {
+    "git_diff_check_exit_code": 0,
+    "dependency_manifest_diff_exit_code": 0,
+    "source_hashes_match_final_local_and_remote": true,
+    "source_bytes_unchanged_by_clippy_and_final_fmt": true,
+    "tests_reexecuted_after_fix_or_final_fmt": false,
+    "complete_workspace_tested": false,
+    "strict_all_warnings_gate_claimed": false
+  },
+  "clippy_baseline_changes_restored": [
+    "codex-rs/hepta-neuron/src/memory_model.rs",
+    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+    "codex-rs/hepta-neuron/src/task_head_native.rs",
+    "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs"
+  ],
+  "formatter_scope": {
+    "changed_rust_files": [
+      "codex-rs/hepta-neuron/examples/head_ridge_fit.rs",
+      "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "codex-rs/hepta-neuron/src/head_ridge_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "research_python_selected_by_repo_formatter": false
+  },
+  "receipts": [
+    {
+      "name": "format_initial",
+      "command": "just fmt",
+      "job_id": "1a2b6cd32c5-d253-3c5eb",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:20:31.844000+00:00",
+      "logs": []
+    },
+    {
+      "name": "build_offline_cache_miss",
+      "command": "cargo +1.99.0 build --locked --offline --release -p codex-hepta-neuron --example head_ridge_fit",
+      "job_id": "1a2b6cd987e-d253-3c600",
+      "state": "failed",
+      "exit_code": 101,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:20:58.051000+00:00",
+      "logs": [
+        {
+          "stream": "stderr",
+          "path": "logs/build_offline_cache_miss.stderr.log.txt",
+          "raw_sha256": "d72dca7632efab4831a6c99735bf61a37cf157b2d29f5211d5de58cb241061e0",
+          "raw_bytes": 575,
+          "published_sha256": "e7a2f9f52f592abeffe6c1e33a014fe0a7d448175ac53390a7a771a66005d495",
+          "published_bytes": 574
+        }
+      ]
+    },
+    {
+      "name": "build_release",
+      "command": "cargo +1.99.0 build --locked --release -p codex-hepta-neuron --example head_ridge_fit",
+      "job_id": "1a2b6ce0086-d253-3c60d",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:21:36.968000+00:00",
+      "logs": [
+        {
+          "stream": "stderr",
+          "path": "logs/build_release.stderr.log.txt",
+          "raw_sha256": "697a0ed7a24a0cf24ef3a81bd70ebcf6ca40338c250f49bb570b0fa4b7171f45",
+          "raw_bytes": 1625,
+          "published_sha256": "a376577a7d668d2f1741f1e107ba5b25dd93bd606cc1c8f4876f22fbb97ea5b8",
+          "published_bytes": 1621
+        }
+      ]
+    },
+    {
+      "name": "tests",
+      "command": "just test --release -p codex-hepta-neuron --locked",
+      "job_id": "1a2b6cfad40-d253-3c63b",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:23:38.100000+00:00",
+      "logs": [
+        {
+          "stream": "stderr",
+          "path": "logs/tests.stderr.log.txt",
+          "raw_sha256": "bc15b6f52677ef5a286689788f2640c103caff9cbc6a33627367b93fc65f6af8",
+          "raw_bytes": 47346,
+          "published_sha256": "9e9a55cfa4629d76ae296934d79d0b6a3116e80f73150a7e1362d61364274469",
+          "published_bytes": 47344
+        }
+      ]
+    },
+    {
+      "name": "clippy_fix",
+      "command": "just fix --release -p codex-hepta-neuron --locked",
+      "job_id": "1a2b6d18a56-d253-3c67c",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:25:25.837000+00:00",
+      "logs": [
+        {
+          "stream": "stderr",
+          "path": "logs/clippy_fix.stderr.log.txt",
+          "raw_sha256": "ae6d8909329c2659d24a3e58dcac7c429d5bf531ab3b2ebb207a5e965e9d1528",
+          "raw_bytes": 1595,
+          "published_sha256": "280b9a230f24c5c5e3729f480e423244a68f34f03736617e1f7c8c799987cae6",
+          "published_bytes": 1591
+        }
+      ]
+    },
+    {
+      "name": "restore_unrelated_fix",
+      "command": "Restore four baseline files only after asserting exact reviewed automatic Clippy replacements",
+      "job_id": "1a2b6d2cad0-d253-3c6a6",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:26:38.367000+00:00",
+      "logs": [
+        {
+          "stream": "stdout",
+          "path": "logs/restore_unrelated_fix.stdout.log.txt",
+          "raw_sha256": "73f6752031ef895b83a01159b19e2723a88713df52dd32f83c9cd920efda9322",
+          "raw_bytes": 972,
+          "published_sha256": "73f6752031ef895b83a01159b19e2723a88713df52dd32f83c9cd920efda9322",
+          "published_bytes": 972
+        }
+      ]
+    },
+    {
+      "name": "format_final",
+      "command": "just fmt",
+      "job_id": "1a2b6d32b48-d253-3c6b4",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "logs_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "completed_at_utc": "2026-12-27T09:27:03.307000+00:00",
+      "logs": []
+    }
+  ],
+  "log_redaction": {
+    "operation": "literal absolute qualification workspace replacement",
+    "replacement": "/QUALIFICATION_WORKSPACE",
+    "raw_hashes_retained": true
+  },
+  "limits": [
+    "Package tests and a release example build; no complete workspace test or deployment claim.",
+    "Exact Q48 aggregation does not imply an exact binary64 solve, forward-error certificate, or generalization guarantee.",
+    "The candidate replaces action rows only. Value, uncertainty, threshold and generation remain template-bound.",
+    "No secure aggregation, privacy, adversarial provenance, global network convergence, reward validity, or foundation-model performance claim follows from this numerical qualification."
+  ]
+}
