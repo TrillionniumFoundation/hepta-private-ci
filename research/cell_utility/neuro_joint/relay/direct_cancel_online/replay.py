@@ -9,7 +9,7 @@ from ..direct_cancel_read.task import account_split,acquire,reason,order,decide,
 from ..direct_cancel_read.replay import sample,inspect
 from ..direct_cancel_cells.model import classify,loss
 from ..direct_cancel_value.replay import partition,q
-from ..direct_cancel_graph.edges import CELLS,owner,summarize,predict
+from ..direct_cancel_graph.edges import CELLS,owner,summarize as count_table,predict
 from ..direct_cancel_graph.replay import PANELS,allowed,compare
 from ..direct_cancel_reduce.tree import reduce_tables
 from .blend import CENTERS,METHODS,State,combine,objective,optimum,identity,geometry
@@ -36,7 +36,7 @@ def fit(fx,reverse,baseline):
     check(len(records)==baseline["details"] and reads==baseline["status"],"training")
     tables,counts,numbers = {},Counter(),{}
     for name,cells in allcells.items():
-        own = list(map(summarize,cells))
+        own = list(map(count_table,cells))
         check(encoded(own)==encoded(baseline["panels"][name]["trained"]),"reconstructed")
         totals,traffic = reduce_tables(own,0,2)
         tables[name] = list(zip(own,totals,strict=True))
