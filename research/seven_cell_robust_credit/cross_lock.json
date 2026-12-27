@@ -1,0 +1,33 @@
+{
+  "protocol": "3dad9c1cb1c56ec3628e584c59db72708aed2654",
+  "files": {
+    "cross_plan.py": "86f4f72e608e361a7e6ab87380aa514902c2bbcc83d8c84cf05527b84a668bbb",
+    "cross_test.py": "bd4739a8c5cf7de5f5fd5b3a5dc1f9b48966218be6404fe279840b628bc485bc",
+    "cross_worker.py": "01f4474f08e9380491e0d40677625afe679fa6259f2dc735793b3fca81864635",
+    "cross_measure.py": "5684e70df8a7feb69c9b7cd7cc5bc40ce5fceb5bf41dd18852b443d4b6ec3cb5",
+    "cross_inputs.py": "e439b29fd0027d6197eb9af1f15a505dc7e94df50c6f242f9093ceb4d72ff3dc",
+    "cross_freeze.json": "96f41594797718518cb795770d7aafddf3baa3f4048429cd3c81841acf5771bb",
+    "cross_dependencies.json": "31c083e0f05630996289abf59f8d24e9bdaeb2734b81ff255ee0c071c3439b89"
+  },
+  "primary": "split",
+  "fixed_iterations": 12,
+  "rollout_blocks": 64,
+  "tested_smoke_seed": 84269999,
+  "prior_frozen_policy_episodes": 0,
+  "smoke_agree": true,
+  "smoke": [
+    "split 64 6.661338147750939e-16 f97074c119fe9cda67b2c8c72e9b0124d40427063c08bbf4fdca8932a1b11b23",
+    "budget_constant_horizon 64 5.551115123125783e-16 743d4596ff891db4e37fb80bc5fff9d0fdd0b263e3ce24b2f8899606eefba101",
+    "hold 64 1.1102230246251565e-15 f3ce2760278dfa6a50cc943dd8410ce61221882e59be94f782aded84b2bd61fd",
+    "mean 64 6.661338147750939e-16 cbd79e80116fe5ad9ebfc12c17721992f55085e274bbaa18852b1f9c77c55222",
+    "paced_pd 64 8.881784197001252e-16 e975cb991f47823c1b478a7dd00207c8856a9d35e8a2631a11c11eb4dc59c313",
+    "parent_compact 64 1.5543122344752192e-15 0026f99affed24badd1d49d625c4523664482bbec9872da3e08211b85741a3f0",
+    "observed_pd 64 2.220446049250313e-15 75c0076f024d1651aef1fa1a8d179fcdfe5677677a9cd73e4c391842e23f1eea",
+    "zero 64 1.6653345369377348e-16 c4aa4c6ab1b2956b5f515962975fb7d9e798da88dc0770fea75cca6499b631ca"
+  ],
+  "vertex_tests": {
+    "max_error": 5.551115123125783e-17,
+    "oracle": 2816,
+    "single_row": 216
+  }
+}
