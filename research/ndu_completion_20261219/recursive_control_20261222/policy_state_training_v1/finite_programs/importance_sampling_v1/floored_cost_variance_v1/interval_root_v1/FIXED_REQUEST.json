@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.floored-cv-root-fixed-review-request.v1",
+  "status": "source_only_pending_Root_review",
+  "execution_identity": "floor-cv-interval-root-v1",
+  "source_files": [
+    {
+      "filename": "FLOORED_CV_ARITHMETIC.js",
+      "bytes": 6638,
+      "sha256": "2ccbaa7463d9456f44651b49f1bcfe8de0e948dc236d81e231c9b67928f53529",
+      "lines": 192
+    },
+    {
+      "filename": "FLOORED_CV_ROOT_SOLVER.js",
+      "bytes": 20741,
+      "sha256": "b6e60515b9355223bff4c39ff21d852d12c21d4c21e1b2f10d5e615f9b45e7ea",
+      "lines": 482
+    },
+    {
+      "filename": "FLOORED_CV_ROOT_CHECKS.js",
+      "bytes": 11708,
+      "sha256": "b51cdbc7f3bed6ee1778115c2de8594706f2a903399f5ae0fc29e9cea81284c5",
+      "lines": 263
+    }
+  ],
+  "source_order": [
+    "FLOORED_CV_ARITHMETIC.js",
+    "FLOORED_CV_ROOT_SOLVER.js",
+    "FLOORED_CV_ROOT_CHECKS.js"
+  ],
+  "invocation": "runFlooredCvRootChecks(solveFlooredCv)",
+  "invocation_count": 1,
+  "planned_solve_calls": 8,
+  "planned_assertions_on_success": 254,
+  "backend": "bounded pure JavaScript in the current functions.exec V8 runtime",
+  "H_calls": 0,
+  "worker_processes": 0,
+  "threads": 0,
+  "network_calls_from_entry": 0,
+  "wall_time_hard_limit": null,
+  "wall_time_measured_only": true,
+  "automatic_retries": 0,
+  "parameter_searches": 0,
+  "aggregate_caps": {
+    "solver_counted_operations": 4800000,
+    "solver_gcd_steps": 32000000,
+    "solver_isqrt_calls": 480000,
+    "solver_isqrt_steps": 32000000,
+    "verifier_rational_constructions": 50000,
+    "verifier_comparisons": 50000,
+    "verifier_gcd_steps": 2000000,
+    "result_canonical_json_bytes": 26214400
+  },
+  "numerical_tolerances": {
+    "objective_gap": "1/1048576",
+    "beta_domain_width": "1/17179869184",
+    "outward_grid_bits": 40
+  },
+  "full_result_must_be_retained": true,
+  "no_rerun_of_prior_238_47_52_or_LP_entries": true,
+  "actual_start": null,
+  "actual_end": null,
+  "actual_result": null
+}
