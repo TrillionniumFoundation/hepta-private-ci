@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.root.minilm-original-integration-acceptance.v1",
+  "accepted": true,
+  "source_preparation_commit": "d944ac31510f308996b7ee2914770d49fc1f3127",
+  "originals_commit": "0423a68be95b5aa6f53490fbfe05139973565c88",
+  "root_actions": {
+    "original_large_result_reassembled_from_four_exact_parts": true,
+    "whole_result_length_and_sha256_verified": true,
+    "whole_original_result_and_evidence_git_blob_ids_independently_recomputed": true,
+    "all_34_embedded_payload_length_and_sha256_verified": true,
+    "retained_byte_verifier_source_read": true,
+    "retained_byte_verifier_executed": true,
+    "new_model_execution": 0,
+    "new_compile": 0,
+    "new_transfer": 0
+  },
+  "blob_checks": [
+    {
+      "name": "main",
+      "git_blob_sha": "72e995bcdd028e4f930b2f236179246f70ac0807",
+      "bytes": 6653016
+    },
+    {
+      "name": "evidence",
+      "git_blob_sha": "70fa88345e7f2135f9793cd6d7e95a713fb120b4",
+      "bytes": 743443
+    }
+  ],
+  "result": {
+    "schema": "hepta.minilm.original-integration-independent-review.v1",
+    "complete": true,
+    "assertions": 12289,
+    "groups": [
+      {
+        "name": "whole original bytes and final immutable versions",
+        "items": 19,
+        "passed": true,
+        "bytes": 7205626
+      },
+      {
+        "name": "original H, exact authority, accepted build and transferred ELF",
+        "items": 1,
+        "passed": true,
+        "fresh_auth_sha256": "e5da9311b8e6ab68d06f38661ab141a4946df1080c86c180d87cbee30e172f09"
+      },
+      {
+        "name": "source all recorded members before/after",
+        "items": 26,
+        "passed": true
+      },
+      {
+        "name": "tree all recorded members before/after",
+        "items": 10505,
+        "passed": true
+      },
+      {
+        "name": "owner_runtime all recorded members before/after",
+        "items": 15,
+        "passed": true
+      },
+      {
+        "name": "compiler, observer and host epoch",
+        "items": 123,
+        "passed": true,
+        "cargo_cache_members_this_stage": 0
+      },
+      {
+        "name": "two original Owners and full streams",
+        "items": 2,
+        "passed": true
+      },
+      {
+        "name": "four ORT forwards, saved-word quantization, and two original Cell records",
+        "items": 2,
+        "passed": true,
+        "saved_words_independently_checked": 768
+      }
+    ],
+    "failures": [],
+    "first_error": null,
+    "original_files": 19,
+    "original_bytes": 7205626,
+    "scope": {
+      "actual_forward_attempts": 4,
+      "actual_forward_returns": 4,
+      "legacy": 2,
+      "observed": 2,
+      "original_ignored_Rust_tests": 1,
+      "cell_records": 2,
+      "trained_head": false,
+      "semantic_decoder": false,
+      "new_compile": 0,
+      "new_transfer": 0
+    },
+    "facts": {
+      "elapsed_before_final_outputs": 15.345065338071436,
+      "source_members": 26,
+      "workspace_members": 10505,
+      "compiler_declared": 97,
+      "owner_roles": 15,
+      "observer_members": 11,
+      "numeric_loaded_files": 212,
+      "numeric_modules": 227,
+      "maps_raw_equal": false,
+      "numeric_runtime_bytes": 213706466,
+      "outer_io": {
+        "read_bytes": 2699892208,
+        "read_calls": 45011,
+        "write_bytes": 10846,
+        "write_calls": 6
+      },
+      "numeric_io": {
+        "read_bytes": 51628474,
+        "read_calls": 202,
+        "write_bytes": 26938,
+        "write_calls": 4
+      }
+    }
+  },
+  "limits": {
+    "trained_head": false,
+    "semantic_decoder": false,
+    "full_multimodal_generation": false,
+    "NDU_training_gain_demonstrated": false,
+    "F32_converter_used_in_this_original_execution": false,
+    "cargo_cache_rescanned_this_stage": false
+  },
+  "next_integration": "Use the reviewed raw F32-to-Q24 input conversion and a learned legal-layout projector; retain the 262144-weight cap; qualify shared encoder, joint state, continuation menu, and real semantic decoders separately."
+}
