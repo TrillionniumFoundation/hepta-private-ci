@@ -82,9 +82,21 @@
 
 ### 4.3 队列内存与 next-use 的独立后续切片
 
-已发现并准备修复条目数界限以外的真实内存缺口：调用者可以交入长度很短但保留极大容量的 allocations Vec 或 StableId String。独立 `credit-prequeue-capacity-v1.patch` 在原界限检查后、入队前深复制合法 payload，收紧 allocations 容量并释放原 String 容量，保持所有签名字段字节等价。新增回归直接经过真实 mpsc 队列，覆盖两种请求、Vec 容量 8192 及七个各保留 1 MiB 的短身份，检查整个 payload、签名字节和保留分配。该追加片的标准门尚在执行队列中，不能计入上述已通过 12 文件结论。
+已修复条目数界限以外的真实队列保留容量缺口：调用者可以交入长度很短但保留极大容量的 allocations Vec 或 StableId String。独立 `credit-prequeue-capacity-v1.patch` 在原界限检查后、入队前深复制合法 payload，收紧 allocations 容量并释放原 String 容量，保持所有签名字段字节等价。新增回归直接经过真实 mpsc 队列，覆盖两种请求、Vec 容量 8192 及七个各保留 1 MiB 的短身份，检查整个 payload、签名字节和保留分配。该独立追加片现已完成标准门：327 pass / 6 既有 ignored，fix/fmt/diff-check 均为 0；两份最终源、原 JUnit 和相对 prior patch 已独立核对，门后仍为深 clone，没有变为复用旧容量的 clone_from。第一次测试编译的 Debug 约束错误及单行断言修正保留。最终补丁是 runtime_access_inventory/capacity-relative-to-prior-final.patch，证据为 CAPACITY_FINAL_REVIEW.json。实际 StableId 上限 128 bytes，最多 N+6 个 ID；该资源界不等于整个进程 RSS 界。此门是上述 Credit 12 文件之后单独执行的增量，身份与边界详见 P2_CAPACITY_STATIC_REVIEW_ZH.md。
 
-N1 的实际默认 CLI 缺少 Cell/feature owner composition，具体缺失 constructor 输入已记于 `N1_ORDINARY_ENTRY_GAP_ZH.md`。本次没有填造真实输入，而是为已有可执行 bridge 加了两个集成回归：同一 run 的三次真实数值请求、原文件冷重开和精确无写回读，以及旧 preparation 的竞争拒绝。第一次完整 worker-host 门编译成功，187 项通过，新增两项因 fixture 只提供三次而实际调用链取五次时钟样本失败。现按 admission、dispatch、readback、decision、commit 五个真实阶段明确提供时间并断言精确消费次数，`same-run-next-use-v3.patch` 的两个新增回归随后实际通过；完整门 188 pass / 1 个既有 CLI 构建产物缺失失败，正在同 source/lock 补齐后完整重跑；没有修改生产逻辑。默认 CLI、canonical scoring 和跨 run MEM 不因此宣称闭合。
+N1 的实际默认 CLI 缺少 Cell/feature owner composition，具体缺失 constructor 输入已记于 `N1_ORDINARY_ENTRY_GAP_ZH.md`。本次没有填造真实输入，而是为已有可执行 bridge 加了两个集成回归：同一 run 的三次真实数值请求、原文件冷重开和精确无写回读，以及旧 preparation 的竞争拒绝。第一次完整 worker-host 门编译成功，187 项通过，新增两项因 fixture 只提供三次而实际调用链取五次时钟样本失败。现按 admission、dispatch、readback、decision、commit 五个真实阶段明确提供时间并断言精确消费次数，`same-run-next-use-v3.patch` 的两个新增回归随后实际通过；初次完整门 188 pass / 1 个既有 CLI 构建产物缺失失败；随后同 source/lock 补齐 CLI，v4 全门 189/189 pass、0 skip，fix/fmt/diff-check 全部为 0。两份最终源与 JUnit 已独立核对，最终补丁为 runtime_access_inventory/n1-final.patch，详见 N1_FINAL_REVIEW.json；没有修改生产逻辑。默认 CLI、canonical scoring 和跨 run MEM 不因此宣称闭合。
+
+### 4.4 继承准入修复的实际重跑
+
+此前 222d 的四文件 readiness 候选已在本轮从精确主线前像按原 hunk 应用，并完成完整 Agentd 标准门：328 pass / 6 既有 ignored，fix/fmt/diff-check 均为 0。生产 `plasticity_admission_ready` 复用完整 automation predicate，包含当前 Running generation、AppServer、critical stores、revocation、required ports、global admission 和未 fenced。新增回归针对四个可关闭前置条件分别发出真实参数与拓扑请求，核对五份原始 owner 文件在拒绝和停机后均未改变。关闭条件的 helper 只注册在 cfg(test) 模块，没有生产开启旁路。
+
+四份最终源、原始 328-case JUnit 及相对 prior 补丁均已独立核对；state 和 lifetime 在门后逐字节未变，另外两个测试文件仅格式化。继承源与本轮重跑的归属见 READINESS_FINAL_REVIEW.json，最终补丁为 runtime_access_inventory/readiness-relative-to-prior-final.patch。该修复不单独证明共享 live ledger/trust 或整个事务的当前时间有效性。
+
+### 4.5 最终源码身份与工作树观测
+
+五个独立代码片合并后共 21 个源码路径；protocol 和 lifetime 的重叠按最终版本覆盖，清单为 PUBLISHABLE_SOURCE_UNION.json。本分工重算了全部 21 份候选源的 SHA-256，并与远端收尾报告逐项比对。固定的 10,802 个 Rust 构建输入中，10,790 个保持原字节，12 个是已声明修改；另有 9 个已声明新增源。没有缺失源或未声明的源码身份差异。这是源码身份核验，不等于对 10,802 个文件逐一完成语义审计，也不等于全工作区集成门。
+
+严格工作树检查仍记录为 failed：源码根保留了一份未跟踪的 `.cleanup-source-retained-index-20261227.json` 回执。该失败与源码身份结果分开保留，没有为了让检查变绿而扩大允许表、删除回执或重跑可选测试。详见 FINAL_SOURCE_OBSERVATION.json 和 runtime_access_inventory/FINAL_BUILD_INPUT_IDENTITY_FIRST_CHECK.json。早先源文件缺失事件的原因仍未知。
 
 ## 5. 这个切片完成后仍有哪些真实阻塞
 
@@ -92,7 +104,7 @@ N1 的实际默认 CLI 缺少 Cell/feature owner composition，具体缺失 cons
 2. plasticity bootstrap 仍可能持有独立 ledger，而 SharedTerminal 使用产品 intuition 的 writer；下一切片应从同 owner 锁下取当前 frontier 和 trust，禁止把裸 digest 或 startup clone 视为当前权威事实。
 3. 参数 delta 到实际 Parameters/Model/Policy payload 的类型、support digest 和 lineage 尚不能互相替代。不能通过改 kind 标签接通采用。
 4. 真实 Cell 输出进入持久状态和真实评分、异构 kernel/state ABI、完整 HIA forward/credit/training 仍需各自接入。
-5. Plasticity 原队列保留 caller now 的缺口已经另行实现 `plasticity-host-clock-v2.patch`：真实宿主在 dequeue + 完整 readiness 后取当前毫秒，保留请求全部原始时间和签名字节，时钟失败返回既有 Unavailable。五项真实 owner 回归和独立审查已备，标准门待执行；采样后的 owner 锁及完整事务当前性仍开放。
+5. Plasticity 原队列保留 caller now 的缺口已经另行实现 `plasticity-host-clock-v2.patch`：真实宿主在 dequeue + 完整 readiness 后取当前毫秒，保留请求全部原始时间和签名字节，时钟失败返回既有 Unavailable。五项新增真实 owner 回归全部在最终 333-case 标准门实际执行通过，另有 6 项原有 ignored，fix/fmt/diff-check 为 0，三份门后源与原 JUnit 已独立核对；最终补丁为 runtime_access_inventory/clock-relative-to-prior-final.patch，见 CLOCK_FINAL_REVIEW.json。采样后的 owner 锁及完整事务当前性仍开放。
 6. 同预算强基线、独立未来任务、多代保持和改进器交叉交换实验仍缺。T8 减少有限模型回溯开销没有证明通用任务收益、全系统 RSI 或全面超越现存 agent。
 
 最近主线记录的 T8 是一次冻结 72-fit、2,680 次真实 native 调用；原回溯与 guard 的 24 组终点/接受路径相同，guard 降低该有限目录内的调用与 fit 成本，固定门仍更便宜。这些具体结果是读取已有报告，本分工没有重新训练或重新执行该实验。根任务可以据此设计下一项真实任务验证，但不应重复同目录实验来增加所谓能力证据。

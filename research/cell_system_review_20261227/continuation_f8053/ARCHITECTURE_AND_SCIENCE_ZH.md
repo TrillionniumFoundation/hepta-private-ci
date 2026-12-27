@@ -1,6 +1,6 @@
 # Hepta 的细胞架构、学习证据与下一阶段研究路线
 
-研究截止：2026-12-27，America/New_York。本文综合固定源码审计、最新一手研究与本轮已经完成的原生数值实验；全树元数据固定于 main `16ec62b…`，HCSN 增量核对至 `19483cd…`，并独立读取未合并研究分支 `143a05e…` 的模型、配置与原始评价。Rust 集成门的最终执行数字、交付分支和最终 Git 提交由执行封面给出；本文不预填这些结果。
+研究截止：2026-12-27，America/New_York。本文综合固定源码审计、最新一手研究与本轮已经完成的原生数值实验；全树元数据固定于 main `16ec62b…`，HCSN 定向增量核对至 `20be0058…`，并独立读取未合并研究分支 `143a05e…` 的模型、配置与原始评价。Rust 集成门的最终执行数字、交付分支和最终 Git 提交由执行封面给出；本文不预填这些结果。
 
 ## 一、先回答三个根本问题
 
@@ -16,7 +16,7 @@
 
 ## 二、从仓库进度看，当前最缺的是什么
 
-最新固定 main `16ec62b…` 的完整元数据核验记录为 **21,938 个文件、3,044 个目录、370,370,310 字节**，重建的 **3,045 个 tree objects 全部匹配**。相对 52232 基线新增 121 个文件、修改 1 个文件，无删除、无 codex-rs 变化。因此下面产品调用链的固定源码结论仍适用，但 HCSN 研究增量必须更新。这个全树清点证明路径和对象覆盖，不等于逐行完成每个文件、每个历史分支的语义审读；较早观察的 5,923 个 heads 也不能这样解释。[E7]
+完整全树元数据核验固定于 main `16ec62b…`，记录为 **21,938 个文件、3,044 个目录、370,370,310 字节**，重建的 **3,045 个 tree objects 全部匹配**。相对 52232 基线新增 121 个文件、修改 1 个文件，无删除、无 codex-rs 变化。因此下面产品调用链的固定源码结论仍适用，但 HCSN 研究增量必须更新。这个全树清点证明路径和对象覆盖，不等于逐行完成每个文件、每个历史分支的语义审读；较早观察的 5,923 个 heads 也不能这样解释。[E7]
 
 固定 `52232ed…` 源码中的 `CellRoleV1` 有 11 个职责标签，七谱系映射到这些标签，Communication 为横切职责。但实际 `CellDefinitionV1`、请求与快照仍直接携带 Sparse 配置或 checkpoint，`decide_cell` 仍走 `sparse_tick`。因此“七种职责存在”与“七类异构计算单元已共同运行”属于不同完成度。[S1、S2]
 
@@ -26,9 +26,11 @@
 
 同样，同 run 的 next-use 验证切片针对已有 bridge，检查前态消费、冷重开、原历史回读和 stale preparation 拒绝。它没有替默认 CLI 选择真实 feature source、CellPopulation owner、原 witness、Assigned feature request 和最终使用授权。把测试 fixture 中的 signer 或特征直接移入生产入口，会改变原有权限边界，不能用来填补接线缺口。[E6，S4、S5]
 
+本轮另外完成 plasticity 的两个准入切片。继承的 readiness 候选已接入完整 automation predicate，并通过 328 项 agentd 测试；新宿主时钟切片在每次 dequeue 和完整 readiness 后采样真实 Unix 毫秒，原请求的事件时间和签名窗口不变，最终 333 项通过，其中 5 项新时钟回归实际执行。两者各保留 6 项既有 ignored。公共错误枚举和原调用签名保留，测试时钟仅在 cfg(test) 存在；锁等待、共享当前 ledger/trust 和整个提交事务的当前性仍须另行处理。[E10–E11]
+
 因此可以把当前进度分成四层：数值内核已出现可严格核对的新闭环；持久 owner 与信用通路已有可复用基础及具体候选；普通产品调用链仍需真正连接；跨任务学习和递归改进的科学效果尚待证明。这样分层，才能让每个实现产生明确进展，而不是把不同层的成功互相替代。
 
-后续又固定审阅 `19483cdcabd83d29644c86a4ff642085303072c8`：相对上述全树快照新增 8 次提交，涉及 46 条路径，均在 HCSN 研究与工具范围内，没有 Rust 生产源码变化。第 5.4 节及 `HCSN_DIRECT_STEM_SOURCE_MANIFEST.json` 独立覆盖这次增量；21,938 文件的全树数字仍只指 `16ec62b…`，不将增量审阅冒充另一次全树清点。[S15–S16]
+后续定向增量审阅推进至 `20be00585afe3f97c1dcabce32d63e714f314b15`：从上述全树快照到 `19483cdcabd83d29644c86a4ff642085303072c8` 为 8 次提交、46 条路径；再到 `20be0058…` 为 5 次提交、14 条路径，均在 HCSN 研究与工具范围内，没有 Rust 生产源码变化。第 5.4 节、`HCSN_DIRECT_STEM_SOURCE_MANIFEST.json` 与 `hcsn_qualification_v2/HCSN_20BE_REVIEW_SOURCE_INDEX.json` 分别覆盖这些增量；21,938 文件的全树数字仍只指 `16ec62b…`，不将定向增量审阅冒充另一次全树清点。[E7，S15–S18]
 
 ## 三、怎样选择 stem、内核和分化数量
 
@@ -85,7 +87,7 @@ NDU 也应继续使用现有 System、Domain、Agent、Episode 四种 subject。
 
 这套输入条件化 renewal 在每个区间冻结速率，并移除了同层旧 boundary 对当前速率的反馈，才获得可结合的仿射扫描。它不是移动边界三状态隐式模型的无损改写；同输入下的局部状态收缩也不等于整个深层残差网络或 RSI 闭环全局稳定。源码的顺序 scan 为 O(T) 工作，便携 parallel scan 为 O(T log T) 工作、O(log T) 深度，不能称为已完成融合线性工作 GPU kernel。[S9]
 
-已有领域模型的真实参数数为 100,780,041、503,599,113、996,582,409，和下面规则场的三档数目不同。历史分支存在数据驱动的局部编辑、完整模型及共享接口，不能把它们描述成“仅规则网格”或“尚无三档 stem”。本轮可以按任务采用数据训练、局部导数、ridge、直接赋权或组合方法，再以效果和完整成本选择；另一个研究任务的纯解析构造限制不适用于本轮。[S9、S10]
+已有领域模型的真实参数数为 100,780,041、503,599,113、996,582,409，和下面规则场的三档数目不同。历史分支存在数据驱动的局部编辑、完整模型及共享接口，不能把它们描述成“仅规则网格”或“尚无三档 stem”。本轮可以按任务采用数据训练、局部导数、ridge、直接赋权或组合方法，再以效果和完整成本选择。[S9、S10]
 
 原始冻结评价保留了负结果。在 1,261 个 test 窗口、116,012 个带标签预测分量上，100M/500M/1B all 的标准化 prediction MSE 分别为 **0.812991、0.668075、0.721504**；100M head-only 为 **0.738597**；当前观测 persistence 为 **0.134105**。三档均未胜出，扩大参数没有呈现单调改善。value 只有 9 个终值，不能凭它宣称稳定效用收益；部分模型与 persistence 各有 Q24 范围问题，预测质量与生产可准入性还要分开检查。[S9]
 
@@ -117,9 +119,15 @@ HIA 也已超出 Q24 插值小核：已有 **bounded moving-implicit phase step*
 
 构造器逐片写入完整张量；消费者核对源、清单、全部载荷字节、类型、形状及计数，在 CPU 上完整覆盖空存储后才返回模型。它没有重新推导每个权值公式，元数据也不能单独证明历史执行过程。三个小规模构造测试通过，其中 37,212 参数实物检查点完成往返与分块一致性，Float32 输入投影和读出的逆关系最大误差约 **3.11×10⁻⁸**；这与后续全尺寸执行是不同层次的证据。[S15]
 
-进一步逐项读取三份实际 GPU 结果，而非只看进程汇总：三档均在 **AMD Radeon 890M** 上完成只读验证，冻结输入形状为 **[4,6,32]**；全部 **104、128、160** 个线性站点被调用。顺序、并行和逐步执行、因果前缀保持、有限历史影响、冷加载、受保护的局部 ACT 读出编辑及回滚均通过相应检查。CPU/GPU 输出最大绝对差约 **2.38×10⁻⁶**。外部资格子进程墙钟分别为 **10.67、26.11、52.58 秒**，包含加载、校验、编辑、传输及多次前向，不能当作单次推理速度。[S16]
+进一步逐项读取三份实际 GPU 结果：历史执行绑定冻结 v1 `9f30703313a5e8f9f50860792524c18e8f3fc642`，三档各有 **18/18 项配置内功能检查通过**。运行设备为 **AMD Radeon 890M**，冻结输入形状为 **[4,6,32]**；全部 **104、128、160** 个线性站点被调用。顺序、并行和逐步执行、因果前缀保持、有限历史影响及受保护的局部 ACT 读出编辑有相应检查；冷加载和回滚检验的是默认初态下的新 consumer 重放，不是进行中的 recurrent-state 会话恢复，也没有验证生产 owner fence 或 route cutover。单列 CPU/GPU 诊断也各自实际通过，最大绝对差依次为 **7.45×10⁻⁷、1.01×10⁻⁶、2.38×10⁻⁶**；该诊断没有参与 v1 顶层 `passed`，不能只凭总通过标记推出跨设备一致。外部资格子进程墙钟分别为 **10.67、26.11、52.58 秒**，包含加载、校验、编辑、传输及多次前向，不能当作单次推理速度。[S16–S17]
 
 这关闭了“三档真实参数能否完整构造、装载并进入数值计算”的缺口。对限定输入和初态，由实际 Float32 系数行范数独立算出的实数域隐藏态上界约 **6.191、6.534、6.774**，均低于 8；它不自动涵盖任意长浮点累积误差。数值探针不是语义预测器，有限锚点编辑与非零历史影响也不等于新知识泛化或长期有效记忆。新结果明确没有任务质量、校准、NDU 效用或生产准入主张，因此不能沿用旧训练分支的质量分数；完整事件骨干的 HIA 执行、七族真实任务收益、学习保持与 RSI 交叉评估仍须分别完成。[S15–S16]
+
+固定 `20be00585afe3f97c1dcabce32d63e714f314b15` 新增失败记录 V2：普通异常时保存已经积累的数组，用严格 JSON 标签表示 NaN/Inf，并将跨设备比较明确标为独立诊断。v1 的异常路径原先可能丢失尚未落盘的 raw，但三档成功运行已有原件，不因此失效；微型测试 fixture 曾创建临时随机 Linear 再清零，也不改变实际大模型采用解析 CPU 赋权的事实。V2 新源码不替换旧三档执行的 v1 身份。[S17–S18]
+
+本轮从 Pocket4 正确的 `qualification_v2/` 路径只读取回历史 V2 原件：**37,212 参数 smoke 的 CPU 正常报告通过 18 项功能检查，并保存 138 个数组；一次已记录的 CPU 前向后注入 RuntimeError 的失败报告保存 10 个数组、traceback 与显式 NaN 标签**。两个 NPZ 的实际字节、内部成员和冻结输入摘要均匹配；失败的 10 项与正常运行对应 CPU 数组逐字节一致。13 份实得源码/协议对应固定 `20be0058…`，两份报告各 11 项 source pins 全部相符。说明稿中的 `reporting_v2/` 路径有误，旧 Git 树及 25 成员压缩包未包含这些 V2 回执；本次按新取回身份归档，不计为新模型执行或三档 GPU 的 V2 重跑。原监督进程日志未取得，证据限于原报告、实得源码及原始数组的一致性。[E12，S18]
+
+历史 12 项故障单元测试的原始日志仍未取到。为独立核对记录器，本轮另在隔离临时目录对固定 `20be0058…` 的同字节 `failure_recording.py` 和 `test_failure_recording.py` **新执行 12 项 CPU/NumPy helper 测试，12/12 通过，无失败、错误或跳过**；实际测试墙钟约 0.044618 秒、进程 CPU 约 0.043985 秒。新 RESULT 和完整日志单独归档，没有启动 HCSN 模型或 GPU，也不回填历史测试日志。覆盖异常后留存、NPZ 失败时逐数组回退、严格非有限标签、首次中断记录、既有原件不可变及数值失败不被改写等行为；保存保证仍依赖存储可写和解释器能完成收尾，不涵盖 SIGKILL、主机丢失或再次中断。以上改进增加了失败记录的可核查性，没有增加语义、任务质量、NDU 或 RSI 证据。[E13，S18]
 
 ## 六、本轮全 HIA 数值路径究竟证明了什么
 
@@ -175,7 +183,7 @@ E_t=A E_{t-1}+\operatorname{diag}(u_t),\quad h_t=(1,-1)E_t,
 
 数据在执行前冻结：12 条训练、12 条留出轨迹，每条 8 步，教师参数 \((3/8,-1/4)\)，标签来自精确递推后一次量化。每臂从零权重开始、学习率 1/4、64 次完整 96 行批更新。留出仅在训练前后以冻结模式评价，不参与选步数、超参数或数据。五个对照为冻结、完整向量、对角迹近似、原始误差广播，以及把真实梯度投影到共同方向的强对照。[E1、E2]
 
-每臂 67 次调用＝初始留出＋64 次训练＋最终留出＋最终训练诊断；7 次轮换顺序重复，合计 **7×5×67＝2,345 次 Colab CPU 原生调用**。七次使用相同数据和确定性学习过程，是计时重复，不能当作七套独立任务或七次统计发现。单臂每次训练处理 6,144 行，但独立轨迹仍只有上述 24 条。[E1]
+每臂 67 次调用＝初始留出＋64 次训练＋最终留出＋最终训练诊断；7 次轮换顺序重复，合计 **7×5×67＝2,345 次 Colab CPU 原生调用**。七次使用相同数据和确定性学习过程，是计时重复，不能当作七套独立任务或七次统计发现。单臂每轮 64 次训练调用共处理 6,144 行；数据仍为 12 条预设训练轨迹和 12 条冻结留出轨迹，重复调用不增加不同轨迹数。[E1]
 
 | 对照 | 最终 Q16 权重整数 | 原生留出损失整数 | 返回参数处的精确实数参考留出损失 | 64 次训练 ABI 墙钟中位数 |
 |---|---:|---:|---:|---:|
@@ -207,7 +215,7 @@ E_t=A E_{t-1}+\operatorname{diag}(u_t),\quad h_t=(1,-1)E_t,
 
 运行内状态与跨运行 MEM 必须分开。同一已准入 run 的 A/B/C 操作可以继承 checkpoint；新 RunStart 需要明确选择可继承的记忆、原版本与迁移规则，不能复用固定 run_id 混过 scope 校验。episode reset 只处理快速状态与迹，冷重开读取原持久版本，factory reset 才可能清除学习参数；三者应有不同操作和回执。
 
-资源接口也要补充实际持有量。当前 Credit 队列数量与 allocation 长度有界，却没有消除传入 Vec/String 的过大保留容量；需要字节预算或深度规范化后，才能主张严格的消息驻留内存界。同步锁与磁盘等待另有时间边界，队列限长不等于确定尾延迟。它们应作为资源契约来验收，而不是由“bounded”名称推定已经解决。[E5]
+资源接口还需要核对实际持有量。本轮发现 Credit 队列数量与 allocation 长度有界，但传入 Vec/String 可保留远大于有效内容的容量；现已在入队前深复制有效数据并收紧 allocations 容量，保持完整身份与签名字节。327 项 agentd 测试通过，6 项既有 ignored 保留；独立源码审阅确认 clone 未被改成可能复用旧容量的 clone_from。这个结论限于 Credit/HistoricalCredit 的入队载荷，不涵盖未 poll future、调用方副本、其他消息或整个进程 RSS。锁与磁盘等待的时间界仍需单独验收。[E9]
 
 ## 八、七类分化细胞的下一步 HIA 任务与验收
 
@@ -298,10 +306,18 @@ J_\tau(L_j(P_i;B))-J_\tau(P_i)\right].
 - **E3**：同目录 `QUALIFICATION_LOCAL.json` 与 `COLAB_EXECUTION.json`。294-call 有限资格及独立云执行/收集/释放回执。原生工件 SHA-256：`c69dc72430e2b78d3b2eb008f02d49b7e52ba60dd8c51d9fa5d4030fa3ec1fdf`。
 - **E4**：`tools/cells/native_temporal_credit/CELL_V9_MATH_AND_PROTOCOL.md`、独立 `proof_checks.py` 与研究目录的 `cell_v9_fraction_checks.json`。协议、稳定性、量化与冻结二次目标证明。fixture SHA-256：`2cb6afb2f2fad5f3ad120f57f922a96d409412f8ab597959665c2f6038691534`。
 - **E5**：本目录 `CREDIT_INDEPENDENT_REVIEW_ZH.md` 及 `CREDIT_REVIEW_SOURCE_MANIFEST.json`。12 个 Rust 候选文件的独立只读审查；原始工作文件位于 `cell_v9_independent/`。
-- **E6**：本交付 `CANONICAL_NEURAL_NEXT_USE_DESIGN_ZH.md`、`N1_ORDINARY_ENTRY_GAP_ZH.md` 与各自源码索引；原始工作文件位于 `audit_cell_runtime/`。这些材料明确区分已有 bridge 验证、默认 CLI 组合与 canonical 实际采用。
+- **E6**：本交付 `N1_STANDARD_VALIDATION.json`、`N1_TEST_RESULTS.xml`、`N1_FINAL_REVIEW.json`、`N1_FAILURE_HISTORY.json`、`CANONICAL_NEURAL_NEXT_USE_DESIGN_ZH.md`、`N1_ORDINARY_ENTRY_GAP_ZH.md` 与各自源码索引。完整 189 项通过，两个新真实 bridge 回归执行；默认 CLI 组合、canonical 实际采用及跨 run MEM 仍有不同出口。
 - **E7**：本目录 `inventory/INVENTORY_16ec62.json`、`inventory/SOURCE_TREE_16ec62.json.gz` 与 `inventory/MAIN_DELTA_16ec62.json`。全树元数据、tree-object 重建和固定提交差异核验；这是对象/路径覆盖证据，不是全部文件语义审读的自报证明。
 
 - **E8**：本目录 `HCSN_CURRENT_ARTIFACT_IDENTITY.json` 与 `artifact_identity/`。固定索引 18 个现存容器的逐文件新读核验，包含执行脚本、冻结输入、完整每文件结果与真实进程终态。
+
+- **E9**：本交付 `CAPACITY_STANDARD_VALIDATION.json`、`CAPACITY_TEST_RESULTS.xml`、`CAPACITY_FINAL_REVIEW.json` 及 `P2_CAPACITY_STATIC_REVIEW_ZH.md`。真实有界队列回归、完整 327-pass 标准门、最终源和 Rust 1.96 克隆语义独立审查；首门 test-only 编译失败单列保留。
+
+- **E10**：本目录 `READINESS_STANDARD_VALIDATION.json`、`READINESS_TEST_RESULTS.xml`、`READINESS_FINAL_REVIEW.json`。四文件改动来自前一轮候选，本轮严格按当前前像应用、重跑标准门并完成独立核对。
+- **E11**：本目录 `CLOCK_STANDARD_VALIDATION.json`、`CLOCK_TEST_RESULTS.xml`、`CLOCK_FINAL_REVIEW.json` 与 `REVIEW_PLASTICITY_CLOCK_INDEPENDENT_ZH.md`。最终 333-pass 门及五项新回归；旧 caller now 不再控制准入，公共 API 保持源兼容。
+
+- **E12**：本目录 `hcsn_qualification_v2/` 下的 `HCSN_V2_RETRIEVED_ORIGINALS.zip`、`REVIEW_HCSN_20BE_ERRATA_AND_V2_ZH.md` 与 `HCSN_20BE_REVIEW_SOURCE_INDEX.json`。ZIP 内含三份历史 JSON、两个原始 NPZ、13 份实得源码/协议、遗留 v1 清单及新的 `RETRIEVAL_MANIFEST.json`、`VERIFICATION.json`；185,125 字节，SHA-256 `895328cc732f8254f32b33de94cb30f13453a07bcb2168b0d3fca4f94f364b86`。只读取回完成于 2026-12-27 13:17:27 America/New_York，原件路径为 `/home/alex/hcsn_direct_c7da57679085/qualification_v2/`。该独立补审与取回记录形成于 E13 新测试之前，未取得历史单元测试或原监督进程日志。
+- **E13**：本目录 `hcsn_qualification_v2/fresh_recording_tests/` 下的 `RESULT.json`、`tests.log`，以及 `hcsn_qualification_v2/recheck_failure_recording_tests.py`。本轮新增 12 项 CPU/NumPy helper 测试全部通过；源码身份固定于 `20be00585afe3f97c1dcabce32d63e714f314b15`，日志 SHA-256 `cccd885ceb644e43a8d5db44277c5a97e06356c23b4ab574c4d46e4bbf1e39f4`。这是本轮新执行，不是找回历史日志，也不是模型或 GPU 重跑。
 
 ### 固定 GitHub 源码与架构材料
 
@@ -323,6 +339,9 @@ J_\tau(L_j(P_i;B))-J_\tau(P_i)\right].
 
 - **S15**：[直接赋权事件骨干的设计、构造及证据边界，固定 19483cd](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md)；[构造资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json)；[解析赋值构造器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/tools/hcsn/direct_stem_20261227/program.py)；[严格装载消费者](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/tools/hcsn/direct_stem_20261227/consumer.py)。
 - **S16**：[全尺寸外部资格进程成本，固定 19483cd](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json)；[0.1B 实际 GPU 资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json)；[0.5B 实际 GPU 资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json)；[1B 实际 GPU 资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json)。三档为同一冻结有限输入合同的数值资格，并非独立任务效果样本。
+
+- **S17**：[冻结 v1 勘误，固定 20be0058](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/20be00585afe3f97c1dcabce32d63e714f314b15/research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md)；[独立功能回执审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/20be00585afe3f97c1dcabce32d63e714f314b15/research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md)。原三档执行源码仍为 [v1 @9f307033](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9f30703313a5e8f9f50860792524c18e8f3fc642/tools/hcsn/direct_stem_20261227/qualify.py)。
+- **S18**：[V2 实现与说明，固定 20be0058](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/20be00585afe3f97c1dcabce32d63e714f314b15/research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_V2.md)；[实际 V2 qualifier](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/20be00585afe3f97c1dcabce32d63e714f314b15/tools/hcsn/direct_stem_20261227/qualify.py)；[失败记录器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/20be00585afe3f97c1dcabce32d63e714f314b15/tools/hcsn/direct_stem_20261227/failure_recording.py)；[12 项故障测试源码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/20be00585afe3f97c1dcabce32d63e714f314b15/tools/hcsn/direct_stem_20261227/test_failure_recording.py)。历史模型运行原件见 E12；本轮 helper 测试见 E13，不只凭说明稿认定通过。
 
 ### 一手研究来源
 

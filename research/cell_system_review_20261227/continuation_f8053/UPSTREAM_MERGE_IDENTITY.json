@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.cell-audit-upstream-merge.v1",
+  "merge_base": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
+  "delivery_parent": "5b364323eb00b7f091d41dca3082e127d04ac668",
+  "upstream_parent": "20be00585afe3f97c1dcabce32d63e714f314b15",
+  "delivery_changed_files": 100,
+  "upstream_changed_files": 140,
+  "intersection": [],
+  "method": "Start from complete upstream tree, then replace the three delivery subtrees that have no upstream changes since the common base. Preserve original modes and all other upstream paths.",
+  "overlay_subtrees": [
+    {
+      "path": "codex-rs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cf1717750ae929b87f9fdfa2b138ba9f95698410"
+    },
+    {
+      "path": "tools/cells",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "01e91154f4c3a0a68fa1b46eabd2cf93a89ae046"
+    },
+    {
+      "path": "research/cell_system_review_20261227",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b899e114868683a22005996e251df2c326b6229c"
+    }
+  ],
+  "result_tree": "f26a7e53a5091da317cd252ddbfbcad32994f73f",
+  "published_rust_blobs_verified": {
+    "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs": "f995393738e0425fe4b97d1d84a9f39c74dfe89c",
+    "codex-rs/hepta-agentd/src/plasticity_runtime.rs": "3488809659d3af5046bb7f0514e590c475efe0f8",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": "99f8dad236ee97099726c746b293fcc9e2e2b094",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs": "a54f5c8ff3424db15f834a14c4643d0e79828466",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "becd9d6455d7f856110b4f9d419152ebf4420db2",
+    "codex-rs/hepta-agentd/src/shared_terminal_credit.rs": "def83c359515a5018ec95e0925746d49d5f92441",
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_queue_tests.rs": "0e80aeb57dfee974484e722c499825dcbdd49dbf",
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_runtime_tests.rs": "b1e83f347900a55387ab940d0fab044f01e7d052",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": "fbd906bccdf8a35ac87eb63a6e9d451ca83909df",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "e52d946bb7c9240263c3a7c48ce2a1194751cbe3",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs": "bba98f7d8761e030190545d70a2de0860466a794",
+    "codex-rs/hepta-agentd/src/state.rs": "8b9bf1619965a6df0615e0124f575bf2832e21b7",
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": "30e075552a5ddff9c4bab7ff0c3de939e4f9495b",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "abb732a200d80c794213e121a5ca4d8da96b300c",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs": "41e8d5149a6ec5866d0227d1bac837e67d6de0b2",
+    "codex-rs/hepta-learning-ledger/src/causal_v2.rs": "46a0a066ddbabd7580ed85aa6cc243c97cfcd145",
+    "codex-rs/hepta-learning-ledger/src/credit_canonical.rs": "1716c5cd5093bf27fe3f6900e5265462aa254308",
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs": "7300247bef92d272f00538ea3305e7c509b25492",
+    "codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs": "61bfe3f4f333c30a035712d9647f834dcf9c1189",
+    "codex-rs/hepta-learning-ledger/src/production.rs": "af2146c7cbda6c5b6d4e2d8e76abc97d421dd8c8",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs": "adbf97369d2fa1e0e30e681e9a6802ec43f40312"
+  },
+  "rust_input_changes_from_upstream": [],
+  "merge_commit": "89ed76c42912d018b453f603f24423b03129890b"
+}
+

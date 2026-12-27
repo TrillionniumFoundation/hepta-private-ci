@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.standard-gate-public-ignore-scope.v1",
+  "base_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "basis": "Existing Rust ignore/cfg_attr declarations and preserved nextest summary lines.",
+  "counts": {
+    "ledger": 1,
+    "infer_worker_host": 0,
+    "agentd": 6,
+    "total_pre_existing_ignored": 7
+  },
+  "agentd": [
+    {
+      "test": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "condition": "not(feature = qualification-cognitive-write)",
+      "reason": "Requires the separate qualification-cognitive-write profile; default/local cognitive writes remain disabled."
+    },
+    {
+      "test": "two_real_agentd_app_servers_never_cross_recall",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "condition": "not(feature = qualification-cognitive-write)",
+      "reason": "Requires the separate qualification-cognitive-write profile; default/local cognitive writes remain disabled."
+    },
+    {
+      "test": "real_agentd_loopback_provider_read_only_smoke",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "condition": "ignore",
+      "reason": "Requires an explicitly configured loopback provider URL and model."
+    },
+    {
+      "test": "real_agentd_external_gpt53_spark_read_only_smoke",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "condition": "ignore",
+      "reason": "Requires explicitly supplied external-provider authentication."
+    },
+    {
+      "test": "optional_module_process_entrypoint",
+      "path": "codex-rs/hepta-agentd/tests/optional_module_restart.rs",
+      "condition": "ignore",
+      "reason": "This is a subprocess entrypoint invoked by its parent regression with exact arguments; nextest does not schedule it independently."
+    },
+    {
+      "test": "durable_owner_history_and_concurrent_training_profile",
+      "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+      "condition": "ignore",
+      "reason": "Requires explicit execution of the local-host history/concurrent-training measurement profile; it is not an SLO gate."
+    }
+  ],
+  "ledger": [
+    {
+      "test": "signed_product_history_curve_append_lookup_reopen_and_exact_retry",
+      "path": "codex-rs/hepta-learning-ledger/src/production_growth_tests.rs",
+      "condition": "ignore",
+      "reason": "Requires explicit execution of the target-host signed writer growth measurement."
+    }
+  ],
+  "classification": "All seven are pre-existing ignored cases. None was newly ignored to obtain these final gate results.",
+  "counting_note": "The subprocess entrypoint is invoked within its parent regression, but remains one ignored independently scheduled case in the nextest summary. It is not added as a separate passing test.",
+  "selection_policy": "Ignore annotations, feature gates and test-selection filters were not changed by this continuation."
+}
