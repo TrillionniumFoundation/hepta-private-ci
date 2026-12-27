@@ -26,6 +26,7 @@ fn record(
     receipt_matches: bool,
 ) -> RunRecord {
     RunRecord {
+        approved_memory_input: None,
         snapshot: RunSnapshot {
             run_id: "run:context".to_string(),
             request_digest: "1".repeat(64),
@@ -96,6 +97,7 @@ fn coordinator(record: RunRecord) -> AgentRunCoordinator {
         runs: BTreeMap::from([(record.snapshot.run_id.clone(), record)]),
         accepting_runs: true,
         max_active_runs: 1,
+        next_memory_input_incarnation: 1,
     }
 }
 
