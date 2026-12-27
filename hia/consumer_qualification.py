@@ -639,6 +639,45 @@ def p3_raw_result(path, kind, repo, native, rustc, lock, record):
 
 
 
+def _admit_learned_order_sources(repo, directory, value, record):
+    """Bind the current caller inventory without changing the original comparator."""
+    sources = value["source_and_library"]
+    contract_path = repo / "hia/cognitive_learned_order.buffer_contract.json"
+    contract = json.loads(contract_path.read_bytes())
+    rows = contract.get("qualification_sources")
+    script = repo / "hia/tests/test_cognitive_learned_order_abi.py"
+    tree = ast.parse(script.read_bytes())
+    declared = [ast.literal_eval(node.value) for node in tree.body
+                if isinstance(node, ast.Assign) and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == "QUALIFICATION_PATHS"]
+    C.require(len(declared) == 1 and isinstance(rows, list) and rows
+              and value.get("current_qualification_sources") == rows
+              and [row.get("path") for row in rows] == list(declared[0]),
+              "learned-order current caller inventory differs")
+    expected = {str(repo / "hia/cognitive_learned_order.hepta"),
+                str(directory / "libcodex_hia_cognitive_learned_order.so"),
+                str(script), str(repo / "hia/tests/cognitive_learned_order_original.py"),
+                str(contract_path)}
+    seen = set()
+    for row in rows:
+        C.require(isinstance(row, dict) and set(row) == {"path", "bytes", "sha256"},
+                  "learned-order caller binding fields differ")
+        relative = Path(row["path"])
+        C.require(not relative.is_absolute() and ".." not in relative.parts
+                  and relative.as_posix() == row["path"] and row["path"] not in seen,
+                  "learned-order caller path is unsafe or repeated")
+        seen.add(row["path"])
+        path = repo / relative
+        C.require(type(row["bytes"]) is int and path.stat().st_size == row["bytes"]
+                  and sources.get(str(path)) == row["sha256"],
+                  "learned-order caller source binding differs")
+        expected.add(str(path))
+    C.require(set(sources) == expected, "learned-order source and library inventory differs")
+    for name, digest in sources.items():
+        record(Path(name), digest)
+
+
 def admit_learned_order_result(path, native, record, repo, rustc, lock):
     """Bind the original fresh comparator differential to the current full bundle."""
     value = json.loads(path.read_bytes())
@@ -694,14 +733,7 @@ def admit_learned_order_result(path, native, record, repo, rustc, lock):
         C.require(source.is_relative_to(repo) or source.is_relative_to(directory),
                 'learned-order current input leaves the frozen source/native scope')
         record(source, digest)
-    sources = value['source_and_library']
-    C.require(set(sources) == {str(repo / 'hia/cognitive_learned_order.hepta'),
-                            str(directory / 'libcodex_hia_cognitive_learned_order.so'),
-                            str(repo / 'hia/tests/test_cognitive_learned_order_abi.py'),
-                            str(repo / 'hia/tests/cognitive_learned_order_original.py')},
-            'learned-order original source and library inventory differs')
-    for name, digest in sources.items():
-        record(Path(name), digest)
+    _admit_learned_order_sources(repo, directory, value, record)
     C.require(work.is_dir() and not work.is_symlink(), 'fresh learned-order oracle output missing')
     for item in sorted(work.rglob('*')):
         C.require(not item.is_symlink(), 'learned-order oracle evidence symlink')

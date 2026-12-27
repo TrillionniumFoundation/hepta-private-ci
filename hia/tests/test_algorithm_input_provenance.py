@@ -266,5 +266,100 @@ class AlgorithmInputProvenanceTests(unittest.TestCase):
 
 
 
+class LearnedOrderSourceInventoryTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="hia-learned-inputs-")
+        self.addCleanup(temporary.cleanup)
+        self.repo = Path(temporary.name) / "repo"
+        self.directory = Path(temporary.name) / "native"
+        self.relative = ("callers/rank.rs", "callers/context.rs")
+        self.script = self.repo / "hia/tests/test_cognitive_learned_order_abi.py"
+        self.contract = self.repo / "hia/cognitive_learned_order.buffer_contract.json"
+        files = {
+            self.repo / "hia/cognitive_learned_order.hepta": b"selector fixture\n",
+            self.script: ("QUALIFICATION_PATHS = " + repr(self.relative) + "\n").encode(),
+            self.repo / "hia/tests/cognitive_learned_order_original.py": b"# oracle fixture\n",
+            self.directory / "libcodex_hia_cognitive_learned_order.so": b"identity only\n",
+        }
+        files.update({self.repo / name: name.encode() for name in self.relative})
+        for path, raw in files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        self.rows = [{"path": name, "bytes": len(files[self.repo / name]),
+                      "sha256": hashlib.sha256(files[self.repo / name]).hexdigest()}
+                     for name in self.relative]
+        self.contract.write_text(json.dumps({"qualification_sources": self.rows}) + "\n")
+        self.value = {
+            "current_qualification_sources": copy.deepcopy(self.rows),
+            "source_and_library": {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                                   for path in (*files, self.contract)},
+        }
+
+    def admit(self):
+        recorded = {}
+        def record(path, expected):
+            actual = qualification.C.identity(path)
+            qualification.C.require(actual["sha256"] == expected, "input bytes differ")
+            recorded[str(path)] = expected
+        qualification._admit_learned_order_sources(
+            self.repo, self.directory, self.value, record)
+        return recorded
+
+    def rewrite_inventory(self, rows, declared=None):
+        self.contract.write_text(json.dumps({"qualification_sources": rows}) + "\n")
+        self.value["current_qualification_sources"] = copy.deepcopy(rows)
+        if declared is not None:
+            self.script.write_text("QUALIFICATION_PATHS = " + repr(declared) + "\n")
+        for path in (self.script, self.contract):
+            self.value["source_and_library"][str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def test_current_inventory_preserves_each_original_and_current_input(self):
+        self.assertEqual(self.admit(), self.value["source_and_library"])
+        self.assertEqual(len(self.admit()), 7)
+
+    def test_historical_four_inputs_do_not_cover_current_callers(self):
+        self.value["source_and_library"] = {
+            name: digest for name, digest in self.value["source_and_library"].items()
+            if name != str(self.contract) and "/callers/" not in name}
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_coherently_rehashed_contract_cannot_omit_declared_caller(self):
+        self.rewrite_inventory(self.rows[:-1])
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_changed_caller_bytes_are_rejected(self):
+        path = self.repo / self.relative[0]
+        path.write_bytes(b"x" * path.stat().st_size)
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_unexpected_input_is_rejected(self):
+        path = self.repo / "unexpected.rs"
+        path.write_bytes(b"unbound")
+        self.value["source_and_library"][str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_coherent_path_escape_is_rejected(self):
+        rows = copy.deepcopy(self.rows)
+        rows[0]["path"] = "../outside.rs"
+        self.rewrite_inventory(rows, tuple(row["path"] for row in rows))
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_repeated_current_path_is_rejected(self):
+        rows = [self.rows[0], self.rows[0]]
+        self.rewrite_inventory(rows, tuple(row["path"] for row in rows))
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_missing_current_source_observation_is_rejected(self):
+        del self.value["current_qualification_sources"]
+        with self.assertRaises(ValueError):
+            self.admit()
+
+
 if __name__ == "__main__":
     unittest.main()
