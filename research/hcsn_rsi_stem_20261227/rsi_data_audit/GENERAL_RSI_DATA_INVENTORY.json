@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-27",
+  "family_axis": [
+    "PERC",
+    "MEM",
+    "PRED",
+    "CTRL",
+    "VERIFY",
+    "ACT",
+    "LEARN"
+  ],
+  "role_axis_count": 11,
+  "communication_is_cross_cutting": true,
+  "scope": "Existing approved Hepta repository bytes and three hosts; metadata-only private-state queries; no new large data or GPU job",
+  "verified_natural_nontrading_observation_independent_outcome_pairs": 0,
+  "sources": [
+    {
+      "id": "actions_capacity",
+      "host": "pocket4",
+      "source_kind": "observed_execution_of_controlled_capacity_workload",
+      "raw_rows": 656,
+      "unique_job_rows": 590,
+      "run_groups": 6,
+      "valid_cost_labels": 49,
+      "usable_cost_labels_after_purge": 48,
+      "split_active_labels": {
+        "train": 16,
+        "development": 0,
+        "retrospective_test": 32
+      },
+      "status": "exported_retrospective_cost_metadata_not_foundation_dataset",
+      "manifest": "rsi_data_audit/hepta_actions_capacity_metadata_v1.manifest.json",
+      "private_payload_exported": false
+    },
+    {
+      "id": "agent_os",
+      "host": "desktop",
+      "source_kind": "stored_demo_status_lifecycle_events",
+      "counts": {
+        "audit_events": 391,
+        "tasks": 46,
+        "approvals": 38,
+        "tool_runs": 54
+      },
+      "tool_names": {
+        "demo.approval_echo": 26,
+        "system.status": 28
+      },
+      "orphan_tool_run_task_joins": 21,
+      "source_time_utc": [
+        "2026-05-11",
+        "2026-05-12"
+      ],
+      "status": "metadata_only_not_semantic_training_ready"
+    },
+    {
+      "id": "runtime_delivery",
+      "host": "desktop",
+      "source_kind": "retained_transport_records_underlying_workload_domain_unknown",
+      "rows": 4096,
+      "tool_categories": 29,
+      "states": {
+        "result_observed": 4090,
+        "outcome_unknown": 6
+      },
+      "distinct_rpc_digests": 4085,
+      "distinct_nonnull_session_digests": 0,
+      "producer_semantics_verified": false,
+      "retention_cap_verified": false,
+      "rpc_duplicates_are_not_yet_deduplicated": true,
+      "status": "metadata_only_do_not_map_to_task_success"
+    },
+    {
+      "id": "voice_service",
+      "host": "pocket4",
+      "source_kind": "stored_voice_migration_requests",
+      "counts": {
+        "requests": 57,
+        "notes": 1
+      },
+      "states": {
+        "speech_done": 42,
+        "speech_failed": 3,
+        "speech_interrupted": 7,
+        "speech_unknown": 4,
+        "local_note_done": 1
+      },
+      "contents_read_or_exported": false,
+      "status": "aggregate_only"
+    },
+    {
+      "id": "runtime_jobs",
+      "host": "pocket4",
+      "source_kind": "mixed_workload_job_directory_census",
+      "directory_count_at_probe": 81800,
+      "full_job_records_read": 0,
+      "schema_sample_job_count": 4,
+      "current_audit_job_in_census": true,
+      "status": "not_a_training_sample_count"
+    },
+    {
+      "id": "router_stores",
+      "hosts": [
+        "pocket4",
+        "desktop"
+      ],
+      "observed_jobs_rows": [
+        0,
+        0
+      ],
+      "status": "schema_present_no_rows"
+    },
+    {
+      "id": "main_application_state",
+      "host": "main",
+      "status": "directory_metadata_only_no_semantic_db_or_request_archive_read"
+    },
+    {
+      "id": "repo_memory_v6",
+      "source_kind": "assistant_synthetic_typed_memory_real_execution_report",
+      "reported_record_presentations": 25920,
+      "reported_unique_templates": 288,
+      "reported_language_families": 36,
+      "raw_archive_materialized": false,
+      "status": "synthetic_qualification_only_reported_counts_not_recounted"
+    },
+    {
+      "id": "latest_cell_t4_t5_t6",
+      "source_kind": "synthetic_or_known_model_mechanism_studies",
+      "status": "not_real_task_trajectories"
+    }
+  ],
+  "blocked": [
+    "independent_semantic_outcome_bytes",
+    "stable_owner_and_episode_joins",
+    "delivery_producer_state_and_dedup_semantics",
+    "sufficient_temporally_disjoint_development_labels",
+    "Replay_owner_receipt_binding"
+  ],
+  "new_gpu_training_started": false,
+  "frozen_model_runner_data_changed": false,
+  "automations_created": false
+}

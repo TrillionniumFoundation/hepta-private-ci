@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "schema_version": 1,
+  "source_root": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs",
+  "source_host": "pocket4",
+  "directory_count_at_enumeration": 81970,
+  "candidate_creation_id_interval_ms": [
+    1796342400000,
+    1798329600000
+  ],
+  "candidate_count": 77435,
+  "disposition_counts": {
+    "observed_zero_exit": 71047,
+    "observed_nonzero_exit": 5508,
+    "timeout_censored": 140,
+    "cancelled_censored": 87,
+    "signal_termination_censored": 2,
+    "launch_failure": 20,
+    "missing_start_metadata": 626,
+    "missing_terminal_or_witness": 3,
+    "supervisor_outcome_unknown": 2
+  },
+  "runner_sha256_counts": {
+    "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1": 76809,
+    "missing": 626
+  },
+  "executable_class_counts": {
+    "python": 55226,
+    "shell": 17914,
+    "filesystem_inspection": 226,
+    "other_excluded": 3178,
+    "repository_tool": 154,
+    "system_tool": 50,
+    "other_language_runtime": 44,
+    "unavailable": 626,
+    "build_tool": 16,
+    "hepta_binary": 1
+  },
+  "nonnull_requested_resource_counts": {
+    "timeout_seconds": 75989,
+    "nice": 76809,
+    "cpu_quota_percent": 11333,
+    "memory_max_bytes": 11881
+  },
+  "output_path": "/home/alex/hcsn_stem49878/rsi_worker_cost/worker_cost_census_v1.jsonl.gz",
+  "output_bytes": 41003813,
+  "output_sha256": "f507dd534151904c9b5040fb19fe82cf1ce61294e31e85c18a53cb9ec5358248",
+  "uncompressed_rows_sha256": "187e4612abd6dbff9c9c13deac0d932c20eb6e366896f5ab8256b969a47313de",
+  "scanner_sha256": "0f314cdb512016bbc1e1143aec2987d244ce92b976b3c13ddb0f1b84078ee992",
+  "projector_sha256": "251b625a10bcc64c7152c04037f0e3baf28dd7f0abf5f72898f0ec5c61871d5f",
+  "source_sha256_scope": "Every opened allowlisted metadata/producer file per row; stdin/stdout/stderr files never opened",
+  "runtime_seconds": 455.4221622943878,
+  "split_and_group_purge_completed": false,
+  "content_policy": "Excluded request values structurally skipped; opaque digests only; no argv/env/stdin/error/log text decoded or exported",
+  "inference_scope": "Hepta-supervised mixed underlying workloads; observed execution cost, not task semantics or utility"
+}

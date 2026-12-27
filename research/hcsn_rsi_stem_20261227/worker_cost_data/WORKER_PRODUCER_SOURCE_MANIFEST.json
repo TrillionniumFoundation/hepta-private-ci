@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.hcsn.worker-producer-source-review.v1",
+  "sources": [
+    {
+      "path": "/tmp/hcsn_stem49878/rsi_data_audit/worker_producer_source/jobs.rs",
+      "bytes": 211339,
+      "sha256": "88efa86c5edb7a96f3c57fb40944a0ac43157a71a4bd624a711fc53669d1fdf0",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "ba4ff924efcf02d166394bf6da010631de2f4eac",
+      "git_path": "src/mcp/runtime/jobs.rs",
+      "git_blob": "ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa",
+      "git_blob_verified": true,
+      "retrieval": "authorized GitHub connector contents at fixed ref",
+      "contains_job_payload": false
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/rsi_data_audit/worker_sources/runner_65564ce7.py",
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1",
+      "source": "authorized host stored supervisor template supplied by data audit",
+      "contains_job_payload": false,
+      "executed": false
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/rsi_data_audit/worker_producer_source/runner_static_comparison.json",
+      "bytes": 1973,
+      "sha256": "f080bc716359dd76f3d6212209476b843e524bc63ea9eca1da84dab8180b61c2"
+    }
+  ],
+  "report": {
+    "path": "/tmp/hcsn_stem49878/rsi_data_audit/WORKER_PRODUCER_REVIEW_ZH.md",
+    "bytes": 10480,
+    "sha256": "26b98f7c5354f9dd948a17bd5ed9f7e945758317d586676079637174c43797a0"
+  },
+  "request_digest": {
+    "source_scope": "fixed Git commit; historical producer binary not independently established",
+    "algorithm": "SHA256 of serde_json RequestBinding bytes",
+    "field_order": [
+      "args",
+      "cpu_quota_percent",
+      "cwd",
+      "env",
+      "executable",
+      "host",
+      "memory_max_bytes",
+      "nice",
+      "stdin",
+      "timeout_seconds"
+    ],
+    "stdin_binding": "entire optional original string",
+    "not_included": [
+      "idempotency_key",
+      "job_id",
+      "created_unix_ms",
+      "launch_nonce",
+      "unit",
+      "default_cwd",
+      "inherited_environment",
+      "executable_file_bytes",
+      "referenced_input_file_bytes",
+      "host_configuration"
+    ],
+    "remote_request_fingerprint": "full digest when present, legacy 16-hex fallback",
+    "rust_job_record_fingerprint": "first 16 digest hex parsed to u64",
+    "real_request_digests_recomputed": false
+  },
+  "physical_identity_group": [
+    "host",
+    "job_id",
+    "launch_nonce"
+  ],
+  "same_request_group": [
+    "request_digest"
+  ],
+  "candidate_feature_columns": {
+    "cpu_quota_percent": "requested percent, optional",
+    "memory_max_bytes": "requested bytes, optional",
+    "nice": "requested nonnegative adjustment, optional",
+    "timeout_seconds": "requested seconds, optional"
+  },
+  "candidate_labels": {
+    "process_terminal_class": "observed process status, not task utility",
+    "supervisor_elapsed_ms": "wall-clock exit minus pre-Popen owner timestamp; setup/drain included",
+    "output_complete": "capture EOF/no error/no truncation",
+    "output_durable": "complete capture plus fsync"
+  },
+  "censoring": [
+    "timed_out",
+    "cancelled",
+    "effect_outcome_unknown",
+    "status_authoritative_false",
+    "invalid_or_missing_timestamps",
+    "unconfirmed_publication"
+  ],
+  "unavailable_labels": [
+    "task_success",
+    "general_utility",
+    "counterfactual_reward",
+    "CPU_time",
+    "GPU_time",
+    "peak_RSS",
+    "GPU_memory",
+    "energy"
+  ],
+  "full_actual_and_fixed_runner_byte_identical": false,
+  "identical_selected_AST_functions": [
+    "publish_terminal",
+    "reap_original_child",
+    "process_identity",
+    "stage_owner",
+    "stop_handler"
+  ],
+  "limits": [
+    "No private args/env/cwd/stdin/stdout/stderr contents inspected",
+    "No all-job census claimed here",
+    "No historical binary attestation inferred from present source",
+    "One fixed source blob downloaded; no repository archive",
+    "No model or frozen training source modified",
+    "No GPU tasks launched for producer audit"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "completed": true,
+  "schema_version": 1,
+  "dataset_kind": "retrospective_hepta_supervised_execution_cost",
+  "source_host": "pocket4",
+  "source_census_sha256": "f507dd534151904c9b5040fb19fe82cf1ce61294e31e85c18a53cb9ec5358248",
+  "source_row_bytes_sha256": "187e4612abd6dbff9c9c13deac0d932c20eb6e366896f5ab8256b969a47313de",
+  "physical_execution_identity": "host+job_id+launch_nonce digest; repeated physical observations removed only",
+  "request_group_identity": "archived full request_digest, grouped with host; exact request-content repeats retained within a split",
+  "request_digest_contract_source": "TrillionniumFoundation/hepta-runtime@ba4ff924efcf02d166394bf6da010631de2f4eac/src/mcp/runtime/jobs.rs",
+  "request_digest_contract_blob": "ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa",
+  "request_digest_recomputed_from_private_content": false,
+  "historical_upstream_binary_identity_verified": false,
+  "candidate_filter_note": "Directory ID contains controller creation time; actual split and duration use worker start/exit wall-clock. No controller-to-worker queue-time target is inferred.",
+  "runner_sha256_reviewed": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1",
+  "rows": 73631,
+  "unique_physical_executions": 73631,
+  "source_candidate_count": 77435,
+  "request_group_count_in_census": 76120,
+  "repeated_request_groups": 413,
+  "repeated_request_executions_above_one_per_group": 689,
+  "request_groups_purged": 29,
+  "request_groups_with_inconsistent_nonstdin_fields": 0,
+  "excluded_rows": {
+    "executable_class_not_allowlisted": 3178,
+    "missing_group_or_outside_interval": 626
+  },
+  "census_diagnostics": {
+    "missing_request_digest_or_start": 626
+  },
+  "included_dispositions": {
+    "observed_zero_exit": 68256,
+    "observed_nonzero_exit": 5145,
+    "timeout_censored": 131,
+    "cancelled_censored": 78,
+    "signal_termination_censored": 2,
+    "launch_failure": 14,
+    "missing_terminal_or_witness": 3,
+    "supervisor_outcome_unknown": 2
+  },
+  "split_intervals_utc": {
+    "train": [
+      "2026-12-04T00:00:00+00:00",
+      "2026-12-16T00:00:00+00:00"
+    ],
+    "development": [
+      "2026-12-16T00:00:00+00:00",
+      "2026-12-21T00:00:00+00:00"
+    ],
+    "retrospective_test": [
+      "2026-12-21T00:00:00+00:00",
+      "2026-12-27T00:00:00+00:00"
+    ]
+  },
+  "split_codes": {
+    "train": 0,
+    "development": 1,
+    "retrospective_test": 2,
+    "purged": 3
+  },
+  "split_statistics": {
+    "train": {
+      "all_rows": 40076,
+      "active_duration_labels": 39974,
+      "observed_nonzero_exits": 2301,
+      "observed_zero_exits": 37673,
+      "duration_ms_quantiles": {
+        "0": 4,
+        "1": 7885506,
+        "0.25": 105,
+        "0.5": 605,
+        "0.75": 9026.25,
+        "0.95": 61351.399999999994,
+        "0.99": 224007.429999999
+      },
+      "first_start_unix_ms": 1796343302999,
+      "last_terminal_unix_ms": 1797378954396,
+      "unique_request_groups_with_labels": 39755,
+      "executable_class_counts": {
+        "python": 28542,
+        "shell": 11186,
+        "filesystem_inspection": 118,
+        "repository_tool": 45,
+        "system_tool": 31,
+        "other_language_runtime": 44,
+        "build_tool": 7,
+        "hepta_binary": 1
+      }
+    },
+    "development": {
+      "all_rows": 6709,
+      "active_duration_labels": 6682,
+      "observed_nonzero_exits": 512,
+      "observed_zero_exits": 6170,
+      "duration_ms_quantiles": {
+        "0": 4,
+        "1": 68690057,
+        "0.25": 106,
+        "0.5": 1308.5,
+        "0.75": 10909.75,
+        "0.95": 75081.94999999997,
+        "0.99": 794730.3199999961
+      },
+      "first_start_unix_ms": 1797380123444,
+      "last_terminal_unix_ms": 1797811194815,
+      "unique_request_groups_with_labels": 6650,
+      "executable_class_counts": {
+        "python": 5462,
+        "shell": 1164,
+        "filesystem_inspection": 12,
+        "system_tool": 3,
+        "repository_tool": 40,
+        "build_tool": 1
+      }
+    },
+    "retrospective_test": {
+      "all_rows": 26809,
+      "active_duration_labels": 26712,
+      "observed_nonzero_exits": 2312,
+      "observed_zero_exits": 24400,
+      "duration_ms_quantiles": {
+        "0": 4,
+        "1": 9346428,
+        "0.25": 155,
+        "0.5": 1008,
+        "0.75": 7222.5,
+        "0.95": 66742.39999999985,
+        "0.99": 552535.4099999984
+      },
+      "first_start_unix_ms": 1797811416141,
+      "last_terminal_unix_ms": 1798329597288,
+      "unique_request_groups_with_labels": 26468,
+      "executable_class_counts": {
+        "python": 21089,
+        "shell": 5445,
+        "system_tool": 16,
+        "filesystem_inspection": 92,
+        "repository_tool": 62,
+        "build_tool": 8
+      }
+    }
+  },
+  "purged_rows": 37,
+  "measurement_qualified_rows": 73401,
+  "usable_labels_after_group_and_time_purge": 73368,
+  "cross_split_request_group_intersections": [
+    0,
+    0,
+    0
+  ],
+  "cross_split_physical_execution_intersections": [
+    0,
+    0,
+    0
+  ],
+  "feature_raw_columns": [
+    "exe_python",
+    "exe_shell",
+    "exe_build_tool",
+    "exe_repository_tool",
+    "exe_filesystem_inspection",
+    "exe_system_tool",
+    "exe_other_language_runtime",
+    "exe_hepta_binary",
+    "timeout_seconds",
+    "cpu_quota_percent",
+    "memory_max_bytes",
+    "nice",
+    "present_timeout_seconds",
+    "present_cpu_quota_percent",
+    "present_memory_max_bytes",
+    "present_nice"
+  ],
+  "feature_raw_units": [
+    "boolean",
+    "boolean",
+    "boolean",
+    "boolean",
+    "boolean",
+    "boolean",
+    "boolean",
+    "boolean",
+    "seconds",
+    "percent",
+    "bytes",
+    "nice_adjustment",
+    "boolean",
+    "boolean",
+    "boolean",
+    "boolean"
+  ],
+  "feature_fixed_transform": "onehots unchanged; timeout log1p(seconds); CPU quota /100; memory log1p(MiB); nice /19; presence bits unchanged",
+  "feature_statistics_fit": false,
+  "normalization_requirement": "Any later fitted normalization must use train_indices only",
+  "missing_resource_encoding": "zero placeholder with feature_mask false and separate presence bit; not an observed zero resource request",
+  "targets": {
+    "duration_ms": "supervisor exit receipt wall-clock minus durable start wall-clock; includes setup/output-drain/fsync",
+    "exit_nonzero": "authoritative observed process exit code !=0 on non-censored fully durable receipts"
+  },
+  "censored_or_unknown_targets": "duration NaN, exit_nonzero -1, masks false; no zero reward substitution",
+  "purged_targets": "actual measurements retained for audit, training/evaluation masks false; no split indices include them",
+  "family_alignment": [
+    "PRED",
+    "CTRL"
+  ],
+  "role_alignment": [
+    "Predictor",
+    "Router"
+  ],
+  "task_utility_labels": 0,
+  "counterfactual_routing_labels": 0,
+  "production_replay_receipt_verified": false,
+  "limitations": [
+    "Mixed underlying workloads; only Hepta supervisor cost metadata is modeled",
+    "Exact child runtime, CPU/GPU usage, peak memory and task utility are not observed",
+    "Wall-clock elapsed can be affected by unobserved clock adjustments",
+    "Group separation covers known request content, not unknown multi-request user-task episodes",
+    "Archived request digests are used under the reviewed contract; private request/stdin contents were not reread to recompute them",
+    "Retrospective historical source, not a prospective experiment",
+    "One host only; requested resource caps are not independently measured utilization"
+  ],
+  "dataset_path": "/home/alex/hcsn_stem49878/rsi_worker_cost/hepta_worker_cost_v1.npz",
+  "dataset_bytes": 6519687,
+  "dataset_sha256": "cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+  "builder_sha256": "12e288bc45f88f7e5c7c5fcc550030cb4cd7e5f372fc9d5805b82f0dfec29a2f"
+}
