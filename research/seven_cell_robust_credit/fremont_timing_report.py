@@ -23,7 +23,7 @@ def export(dest,years):
         yield item
 
 
-def report(batch,folder):
+def report(batch,folder,*,build=None):
     old = {x["year"]:x for x in recorded("fremont_relay.json") if x["status"]=="complete"}
     cases = recorded("fremont_offline.json")["cases"]
     counts,clock,measured = [],[],[]
@@ -43,10 +43,15 @@ def report(batch,folder):
         unique.update(stamps)
         check(canonical(a["channel"]))
         item = dict(year=y,status="complete",frames=32,channel=a["channel"],stamps=stamps)
-        cost,times = completed(item,a,b)
+        check(row.get("build")==build)
+        cost,times = completed(item,a,b,build=build)
         for k,now in (("ac",a),("b",b)):
             before = recorded("fremont_"+k+"_"+old[y]["file"]+".json")[str(y)]
-            keys = ["mode","role","cases","counts"]+(["binary","protocol"] if k=="ac" else [])
+            keys = ["mode","role","cases","counts"]+(["protocol"] if k=="ac" else [])
+            if k=="ac":
+                check(before["binary"]==recorded("settle_observed_build.json")["sha"])
+                if build is None:
+                    check(before["binary"]==now["binary"])
             check(all(wire(before[key])==wire(now[key]) for key in keys))
         if folder is not None:
             reconstruct(folder,item,a,b)

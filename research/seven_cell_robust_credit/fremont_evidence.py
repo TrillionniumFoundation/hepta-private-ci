@@ -9,7 +9,7 @@ import sys
 from deferred_check import HERE,wire
 from fremont_reference import YEARS,amount,recorded,source
 from scale_audit import check
-from settle_observed_check import canonical
+from settle_observed_check import build_pin,canonical
 from settle_split_check import digest,phase_audit
 
 WORDS = ("abstain","read")
@@ -107,14 +107,18 @@ def actor(ids,table,blocks,obs,cases):
     check(tape.hexdigest()==obs["transcript"] and control.hexdigest()==obs["fences"] and len(markers)==80)
     return tables
 
-def provenance(role,mode,timed):
+def provenance(role,mode,timed,*,build=None):
     names = ("fremont_live.py",)
     if timed:
         names += ("fremont_timing.py","settle_timing.py")
+    if build is not None:
+        check(timed and build in ("reference","selector"))
+        names += ("selector_fremont.py","fremont_evidence.py","settle_observed_check.py")
+        return wire([role,mode,build,build_pin(build),*(digest((HERE/f).read_bytes()) for f in names)])
     return wire([role,mode,*(digest((HERE/f).read_bytes()) for f in names)])
 
 
-def verify(folder,year,root,role,*,timed=False):
+def verify(folder,year,root,role,*,timed=False,build=None):
     mode = f"fremont{year}"
     ids,table,_ = source(folder,year,role)
     raw = (root/"observed").read_bytes()
@@ -123,7 +127,7 @@ def verify(folder,year,root,role,*,timed=False):
     check(wire(obs)==raw and info["mode"]==obs["mode"]==mode and not (root/"failure").exists())
     check(info["ids"]==ids and obs["role"]==role and set(info["pins"])==set(role))
     check(all((root/k).exists()==(k in role) for k in "ABC"))
-    check((root/"started").read_bytes()==provenance(role,mode,timed))
+    check((root/"started").read_bytes()==provenance(role,mode,timed,build=build))
     public = (root/"public").read_bytes()
     check(digest(public)==recorded("fremont_b.json")["entries"][mode]["public"])
     check(mode==json.loads(public)[0])
@@ -134,7 +138,7 @@ def verify(folder,year,root,role,*,timed=False):
     else:
         ids = [q[:3]+p+q[8:] for q,p in zip(ids,json.loads(public)[1],strict=True)]
         check(recorded("fremont_join.json")[mode]==obs["assignment"]==digest(wire(ids)))
-        check(obs["binary"]==recorded("settle_observed_build.json")["sha"])
+        check(obs["binary"]==build_pin(build))
         blocks = [log["steps"][6:16] for log in obs["logs"]]
         times = {"exchange_ns":16,"elapsed_ns":8,"roundtrip_ns":80}
     channel,cases = frames(mode,ids,blocks,obs["stamps"])

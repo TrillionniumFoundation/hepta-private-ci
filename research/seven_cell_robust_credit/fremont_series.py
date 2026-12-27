@@ -8,7 +8,7 @@ from deferred_check import wire
 from fremont_evidence import WORDS,frames,prefix
 from fremont_reference import YEARS,amount,decision,recorded,source
 from scale_audit import check
-from settle_observed_check import canonical
+from settle_observed_check import build_pin,canonical
 from settle_split_check import digest
 
 
@@ -61,10 +61,10 @@ def count(header):
             check(n%6==0 and h==r==n//2)
 
 
-def completed(item,a,b):
+def completed(item,a,b,*,build=None):
     year = item["year"]
     check(a["role"]=="AC" and b["role"]=="B" and a["mode"]==b["mode"]==f"fremont{year}")
-    check(a["binary"]==recorded("settle_observed_build.json")["sha"])
+    check(build in (None,"reference","selector") and a["binary"]==build_pin(build))
     check(all(canonical(t) for t in (a["control"],a["protocol"],a["source"],b["source"])))
     check(a["channel"]==b["channel"]==item["channel"] and a["stamps"]==b["stamps"]==item["stamps"])
     cases = a["cases"]
