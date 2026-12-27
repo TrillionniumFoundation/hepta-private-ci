@@ -266,3 +266,139 @@ def admit(config):
          "bounded_future_AUTH_expiry")
     allowed = dict(template)
     allowed.update(approved=True, source_publication=commit,
+                   source_freeze=FREEZE_PIN, expires_at_ms=expires)
+    need(authority == allowed and authority["root"] == str(ROOT)
+         and authority["source"] == str(SOURCE) and authority["output"] == str(ROOT/"run_v1"),
+         "only_four_Root_AUTH_slots")
+    auth_raw = canonical(authority)
+    need(len(auth_raw) <= 16384, "authority_byte_cap")
+    REPORT.update(bundle_pin=BUNDLE_PIN, freeze_pin=FREEZE_PIN, authority_pin=pin(auth_raw),
+                  source_publication=commit, native_files=NATIVE_COUNT, native_bytes=NATIVE_BYTES)
+    # Compile ALL candidates before any new directory or payload creation.
+    for name, body in payload.items():
+        if name.endswith(".py"):
+            clock(WORK)
+            code = compile(body, str(SOURCE/name), "exec", dont_inherit=True, optimize=0)
+            del code
+            REPORT["compile_only"].append(name)
+    need(len(REPORT["compile_only"]) == PYTHON_COUNT, "all23_compile_only_no_exec")
+    return payload, pins, authority, auth_raw
+
+def main():
+    root_fd = source_fd = transport_fd = None
+    made, expected, sidecar_pins, sidecar_raws = False, None, {}, {}
+    primary = None
+    try:
+        need(__debug__ and sys.flags.optimize == 0 and sys.flags.isolated == 1
+             and sys.flags.no_site == 1 and sys.flags.dont_write_bytecode == 1,
+             "isolated_unoptimized_no_bytecode")
+        need(sys.executable == "/usr/bin/python3.14", "materializer_observed_interpreter")
+        config = read_stdin()
+        payload, source_pins, authority, auth_raw = admit(config)
+        need(ROOT.parent.resolve(strict=True) == ROOT.parent
+             and not any(p.is_symlink() for p in (ROOT.parent, *ROOT.parent.parents))
+             and not os.path.lexists(ROOT), "new_canonical_root_only")
+        sidecar_pins = authority["fractions_extension"]["inputs"]
+        need(set(sidecar_pins) == {"FRACTIONS_OBSERVATION.json", "FRACTIONS_H_STATUS.json",
+                                  "FRACTIONS_H_READ.json"}, "three_exact_accepted_sidecars")
+        for name, binding in sidecar_pins.items():
+            sidecar_raws[name], REPORT["old_sidecars_before"][name] = read_regular(OLD/name, binding, WORK)
+        need(sum(len(x) for x in sidecar_raws.values()) == 594228, "full_original_sidecar_bytes")
+        space = os.statvfs(ROOT.parent)
+        REPORT["initial_free_bytes"] = space.f_bavail * space.f_frsize
+        need(REPORT["initial_free_bytes"] >= (2 << 30) + (256 << 20) + WRITE_CAP,
+             "science_floor_plus_science_headroom_plus_materialization_headroom")
+        os.umask(0o077)
+        os.mkdir(ROOT, 0o700)
+        made = True
+        root_fd = opened(ROOT, os.O_RDONLY | os.O_DIRECTORY)
+        need(stat.S_IMODE(os.fstat(root_fd).st_mode) == 0o700, "created_root700")
+        os.mkdir("source_v1", 0o700, dir_fd=root_fd)
+        os.mkdir("transport_v1", 0o700, dir_fd=root_fd)
+        source_fd = opened("source_v1", os.O_RDONLY | os.O_DIRECTORY, dir_fd=root_fd)
+        transport_fd = opened("transport_v1", os.O_RDONLY | os.O_DIRECTORY, dir_fd=root_fd)
+        for name in sorted(payload):
+            write_new(source_fd, SOURCE, name, payload[name], WORK)
+        write_new(transport_fd, TRANSPORT, AUTH_NAME, auth_raw, WORK)
+        for name in sorted(sidecar_raws):
+            write_new(transport_fd, TRANSPORT, name, sidecar_raws[name], WORK)
+        fsynced(source_fd)
+        fsynced(transport_fd)
+        fsynced(root_fd)
+        expected = {"source_v1": source_pins,
+                    "transport_v1": {AUTH_NAME: pin(auth_raw), **sidecar_pins}}
+        REPORT["scan1"] = scan(expected, WORK)
+        REPORT["scan2"] = scan(expected, WORK)
+        need(REPORT["scan1"] == REPORT["scan2"] and len(CREATED) == NATIVE_COUNT + 4
+             and all(x["complete"] for x in CREATED.values()), "two_full_40_file_readbacks")
+    except BaseException as exc:
+        primary = exc
+        note(exc)
+    finally:
+        for fd in (source_fd, transport_fd, root_fd):
+            primary = closed(fd, primary)
+        if primary is not None and REPORT["first_error"] is None:
+            note(primary)
+        for name, first in REPORT["old_sidecars_before"].items():
+            try:
+                _, last = read_regular(OLD/name, sidecar_pins[name], FINAL)
+                REPORT["old_sidecars_after"][name] = last
+                need(last == first, "old_sidecar_full_identity_unchanged")
+            except BaseException as exc:
+                note(exc, True)
+    success = (REPORT["first_error"] is None and not CLEANUP and expected is not None
+               and REPORT["scan1"] == REPORT["scan2"] and len(REPORT["scan2"]) == NATIVE_COUNT + 4
+               and REPORT["old_sidecars_before"] == REPORT["old_sidecars_after"]
+               and len(REPORT["old_sidecars_before"]) == 3 and IO["opens"] == IO["closes"])
+    receipt_pin = None
+    if made and TRANSPORT.is_dir() and not TRANSPORT.is_symlink():
+        fd, terminal_primary = None, None
+        try:
+            REPORT["passed"] = success
+            REPORT["created_prefix"] = dict(CREATED)
+            REPORT["io_before_receipt"] = dict(IO)
+            REPORT["elapsed_before_receipt"] = time.monotonic() - START
+            body = canonical(REPORT)
+            need(len(body) <= RECEIPT_CAP, "receipt_size")
+            fd = opened(TRANSPORT, os.O_RDONLY | os.O_DIRECTORY)
+            write_new(fd, TRANSPORT, RECEIPT, body, FINAL)
+            fsynced(fd)
+            receipt_pin = pin(body)
+            _, first = read_regular(TRANSPORT/RECEIPT, receipt_pin, FINAL, True)
+            _, last = read_regular(TRANSPORT/RECEIPT, receipt_pin, FINAL, True)
+            need(first == last, "receipt_two_full_reads")
+            if success:
+                directory_set(ROOT, ("source_v1", "transport_v1"))
+                directory_set(SOURCE, expected["source_v1"])
+                directory_set(TRANSPORT, set(expected["transport_v1"]) | {RECEIPT})
+                need(not os.path.lexists(ROOT/"run_v1"), "final_run_absence")
+                free = os.statvfs(ROOT)
+                need(free.f_bavail * free.f_frsize >= (2 << 30) + (256 << 20),
+                     "final_science_headroom_observation_not_reservation")
+        except BaseException as exc:
+            terminal_primary = exc
+            note(exc, True)
+            success = False
+        terminal_primary = closed(fd, terminal_primary)
+        if terminal_primary is not None:
+            note(terminal_primary, True)
+            success = False
+    else:
+        success = False
+    try:
+        clock(FINAL)
+        need(not CLEANUP and IO["opens"] == IO["closes"], "all_final_fds_closed")
+    except BaseException as exc:
+        note(exc, True)
+        success = False
+    print(json.dumps({"schema": "hepta.english384.common-clock-materialization-summary.v1",
+        "passed": success, "first_error": REPORT["first_error"], "late_error": REPORT["late_error"],
+        "receipt": receipt_pin, "native_files": NATIVE_COUNT, "compile_only": len(REPORT["compile_only"]),
+        "complete_created": sum(x["complete"] for x in CREATED.values()), "run_created": False,
+        "io": IO, "cleanup": CLEANUP, "elapsed_seconds": time.monotonic()-START,
+        "candidate_execute": 0, "forward": 0, "fit": 0}, sort_keys=True,
+        separators=(",", ":"), allow_nan=False), flush=True)
+    return 0 if success else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

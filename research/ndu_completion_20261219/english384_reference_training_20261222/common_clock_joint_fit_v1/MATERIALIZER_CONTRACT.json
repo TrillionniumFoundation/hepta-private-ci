@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.english384.common-clock-materialization-contract.v1",
+  "kind": "one fixed create-only source writer; not a generic executor",
+  "root": "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1",
+  "source": "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/source_v1",
+  "transport": "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/transport_v1",
+  "run_must_remain_absent": "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/run_v1",
+  "source_files": 36,
+  "source_bytes": 692230,
+  "compile_only_Python": 23,
+  "source_bundle": {
+    "bytes": 746963,
+    "sha256": "5a5a4e8683a269e044a478f1dd7f6455161b07b9dd4f18216384e39632b0bc67"
+  },
+  "source_freeze": {
+    "bytes": 5185,
+    "sha256": "abe56598c20e2741ed9a6c50d8f8bdd35179075fcec36e9a3176709517ade6bb"
+  },
+  "authority": {
+    "name": "AUTH.common_clock.json",
+    "template": {
+      "bytes": 9582,
+      "sha256": "8c87e02fd41c63fd988f1c616d444b0923af37f05d42329771fbaa44196adead"
+    },
+    "mutable_fields": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "all_other_fields_structurally_exact": true,
+    "serialization": "sorted ensure_ascii compact JSON + LF; Root-approved object may differ in whitespace, exact written hash returned"
+  },
+  "sidecars": {
+    "mechanism": "full SHA+9metadata read of three fixed accepted parent transport files, create-only copy, full after re-read; no reserialization or new observation",
+    "from": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/transport_v1",
+    "files": {
