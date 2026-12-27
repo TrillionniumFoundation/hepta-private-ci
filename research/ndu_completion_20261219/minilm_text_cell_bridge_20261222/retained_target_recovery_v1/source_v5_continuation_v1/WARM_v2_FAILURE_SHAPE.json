@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.minilm.warm-v2-rejected-shape.v1",
+  "observed_H": {
+    "host": "desktop",
+    "job_id": "1a2b76a0c02-d253-3d853",
+    "request_digest": "a2e06a5c01ad8a13bda357d9f8f89bc624528ac87086a9fdb34cfee3497aab06"
+  },
+  "original_target_scan_started": false,
+  "original_Cargo_started": false,
+  "expected_stale_shape": {
+    "result_first_error": "actual_expected_exit",
+    "command_receipt_pin": "equals persisted independent receipt"
+  },
+  "actual_accepted_build_v3_shape": {
+    "result_first_error": {
+      "message": "owned_command_failed:cargo_worker_host_lib",
+      "type": "RuntimeError"
+    },
+    "command": {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--no-run",
+        "--profile",
+        "ci-test",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-j1",
+        "--message-format=json"
+      ],
+      "complete": false,
+      "expected_exit": 0,
+      "name": "cargo_worker_host_lib",
+      "owner_exception": {
+        "message": "owned_command_failed:cargo_worker_host_lib",
+        "type": "RuntimeError"
+      },
+      "receipt": null,
+      "receipt_pin": null,
+      "stderr_pin": null,
+      "stdout_pin": null,
+      "validation_error": {
+        "message": "absolute_deadline",
+        "type": "RuntimeError"
+      }
+    },
+    "persisted_receipt": {
+      "bytes": 4885,
+      "sha256": "ac25efe841ca90664826c8c2cdd34826c107e5552342c5bc6d73d4dd1a13e2bd"
+    }
+  },
+  "required_repair": "Recognize the exact accepted build_v3 wrapper failure with null command receipt fields and join its separately persisted, fully pinned Owner receipt; preserve argv/stdin/stream/wait/ECHILD/group checks",
+  "source_v5_materializations_remain_originals": true,
+  "source_v6_pending": true
+}
