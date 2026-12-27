@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "old_fixed_prior_unchanged": true,
+    "shared_storage_modules": {
+      "n4_fraction.py": true,
+      "n4_meter.py": true,
+      "n4_retention.py": true,
+      "n4_return_pack.py": true,
+      "n4_return_reader.py": true
+    },
+    "source_member_set": true,
+    "vendor_encoder_members": {
+      "vendor_encoder_v3/INPUT_BINDING_TEMPLATE.json": true,
+      "vendor_encoder_v3/KNOWN_FIRST_OBSERVED_MANIFEST.original.json": true,
+      "vendor_encoder_v3/MODEL_API.original.json": true,
+      "vendor_encoder_v3/PLAN_FIXED.json": true,
+      "vendor_encoder_v3/PROTOCOL.json": true,
+      "vendor_encoder_v3/ROOT_PUBLICATION_TEMPLATE.json": true,
+      "vendor_encoder_v3/RUNTIME_LOCK.original.json": true,
+      "vendor_encoder_v3/SELECTED_METADATA.original.json": true,
+      "vendor_encoder_v3/SOURCE_MANIFEST.json": true,
+      "vendor_encoder_v3/STAGE_ISOLATION_ZH.md": true,
+      "vendor_encoder_v3/UPSTREAM_ENVIRONMENT.json": true,
+      "vendor_encoder_v3/UPSTREAM_PRODUCERS.json": true,
+      "vendor_encoder_v3/fresh_encode.py": true,
+      "vendor_encoder_v3/fresh_encode_calls.py": true,
+      "vendor_encoder_v3/fresh_io.py": true,
+      "vendor_encoder_v3/fresh_model_admission.py": true,
+      "vendor_encoder_v3/fresh_observed.py": true,
+      "vendor_encoder_v3/fresh_tensor_words.py": true,
+      "vendor_encoder_v3/n4_fraction.py": true,
+      "vendor_encoder_v3/n4_retention.py": true,
+      "vendor_encoder_v3/n4_return_pack.py": true,
+      "vendor_encoder_v3/n4_return_reader.py": true,
+      "vendor_encoder_v3/neural_media_codecs.py": true,
+      "vendor_encoder_v3/prior_encode_epic64.py": true,
+      "vendor_encoder_v3/range_encode_common.py": true,
+      "vendor_encoder_v3/range_encoder_assets.py": true,
+      "vendor_encoder_v3/range_encoder_producer_cases.py": true,
+      "vendor_encoder_v3/range_encoder_success.py": true,
+      "vendor_encoder_v3/range_public_cohort.py": true,
+      "vendor_encoder_v3/run_range_encoder.py": true
+    }
+  },
+  "consumer_sources": {
+    "ENCODER_RECOVERY_CONTRACT.json": {
+      "bytes": 8647,
+      "sha256": "8b939e5e2075045b6cffbd13c93d8d0bcaee73ffadf78ea00caa9ee0ebebebba"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 8187,
+      "sha256": "b85b417b91cc11a8bf75e0357229fc1d86feb4bb88bee0f94d866872bb908d20"
+    },
+    "range_recovered_encoder.py": {
+      "bytes": 23040,
+      "sha256": "9d94cba8b39991d605da12d19cbc46fb86d012839e4b1a6fa60ade1db3b0720c"
+    },
+    "range_recovered_prior.py": {
+      "bytes": 6959,
+      "sha256": "1de4944a6f8d5e4dd99f907d589d3b3fb4fbfd99d1e5ff97254b3f181761d9a9"
+    },
+    "range_recovered_returns.py": {
+      "bytes": 13326,
+      "sha256": "c836817afba3d3382040df88221580be0abdb17c3e283108149fbb8c020199bb"
+    },
+    "range_recovered_words.py": {
+      "bytes": 2005,
+      "sha256": "3a5ce93f122c2c62dfa2464ddb850b12b1a97cf52981f56bae41243842fdddd4"
+    },
+    "range_stage_inputs.py": {
+      "bytes": 4807,
+      "sha256": "fe7fb7456afe0f463d51bad026f9a07dd682f1e268c733266cacd04f06e63f24"
+    }
+  },
+  "generation_published_commit": "8fc6244e763113d21e8841114b7e8a694e8d6f90",
+  "generation_source_manifest_sha256": "b85b417b91cc11a8bf75e0357229fc1d86feb4bb88bee0f94d866872bb908d20",
+  "generation_subtree": "3beb735598892431aa94a64c1d86d8bc93e39985",
+  "recovery_source_manifest_sha256": "b4891e5ab4fb5e17437c80b4da0097908f69a894b4511614999b72b08fcbd3f1",
+  "schema": "encoder-recovery.generation-consumer-identity-review.v1",
+  "science_run": false,
+  "scope": "Identity/interface comparison only. A real recovery success and its new source commit, complete 52-file map, normal controls and archives must still be supplied to the existing explicit consumer."
+}
