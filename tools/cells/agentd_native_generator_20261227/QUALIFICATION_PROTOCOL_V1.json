@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.native-generator.service-qualification.protocol.v1",
+  "repository_revision": "42a5717d4c79f04160998724c8efb3b3eb366475",
+  "scope": "Fixed private consumer, real Rust transport and exact production V3 profile validation; the qualification profile has no production owner admission, signatures or adoption authority",
+  "consumer_sha256": "0d482f405465bc42b7091f5b0f3b7ece8819dd43d86c3ddc4518162817d8c10b",
+  "operator_config_sha256": "98cb9e59bddb335b375b5ee22d5ecb8a12ad8e617f142835fd78cb9a051cc351",
+  "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+  "request_id": "native-generator/54d8963306a6ad8050a020061d0ca7967b11aa66dd7d7e5f06cc18e9e126c0fb",
+  "request_sha256": "68587b7b2ab69a7ee58c90892370c98b102484683111bf9dd6cd212882e38786",
+  "new_native_calls": 4,
+  "expected_values": ["524288", "524288", "1048576", "1048576"],
+  "historical_observations": 4,
+  "consumer_entry_through_release_budget_ms": 20000,
+  "rust_queue_and_process_observation_budget_ms": 45000,
+  "budget_scope": "These are successful-admission and observed-process limits. They are not hard whole-lifecycle bounds on all filesystem or setup/build operations. Setup/build, whole test elapsed time and child CPU are separately recorded.",
+  "freshness": "The exact request must be absent from the consumer SQLite journal before the test. A previous unresolved or completed request is not retried or counted as a new invocation.",
+  "test_retries": 0,
+  "failure_policy": "Preserve the exact job, journal, spool and fence. No new request key, automatic release, fence reset or replacement spool after an uncertain invocation.",
+  "post_release_check": "After confirmed success only, one invoke_lease attempt with the released lease must return E_HIA_LEASE; this is a separate rejected service attempt, not a native invocation."
+}

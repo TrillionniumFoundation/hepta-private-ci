@@ -15,6 +15,7 @@
 | 空 signal 上下文修复 | 在迭代之前检查 policy/window/artifact；真实红绿测试与 86 项通过记录 | [证据](../cell_system_audit_20261226/generator_context_binding/) |
 | 固定 native ELF 精化 | q32_mul 全 128 位、plasticity_delta 全 384 位输入，独立内部 pointer ABI 和调用组合 | [证明状态](../../tools/cells/hia_plasticity_q32_20261226/independent_refinement/PROOF_STATUS.json) |
 | 私有 service consumer | 实际 verify/emit/evaluate/lease/invoke/release，6 返回、2 trap、重放和预算检查 | [证据](../cell_system_audit_20261226/native_consumer_boundary/) |
+| Agentd 可选原生数值门控 | 当前 owner/签名在前，完整 Rust 提案链在后；原基线 279/279 + 1 次真服务资格，组合回归待验收 | [根审阅](NATIVE_GENERATOR_REVIEW.zh-CN.md) |
 | 完整 profile → native → Rust | 17/17 全对象或拒绝结果一致；19 次新 native 调用、4 条历史重放、9 个已释放 lease 全部拒绝 | [完整交付](../../tools/cells/hia_q32_profile_consumer_20261226/README.md) |
 | NDU 信用与数值界 | 24 个有理数三路梯度一致、2912 行为前缀；128871 有限域单步、20 Q32 路径、149 严格 margin 比较 | [推导和结果](ndu_credit/RESULTS.zh-CN.md) |
 | T1、T2、T3 | 三次实际 Colab 作业收集并释放，全部结果与重放保留 | [T1/T2](t1/)、[T3](t3/CLOUD_RESULTS.zh-CN.md) |

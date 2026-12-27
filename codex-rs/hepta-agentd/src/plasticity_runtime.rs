@@ -22,6 +22,13 @@ use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio_util::sync::CancellationToken;
 
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+use crate::NativeGeneratorErrorV1;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+use crate::PrivateNativeGeneratorV1;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+use crate::native_generator::prepare_native_generator_v1;
+
 use crate::AgentdError;
 use crate::AgentdPlasticityAnchorStoreV1;
 use crate::AgentdPlasticityHostErrorV1;
@@ -41,6 +48,8 @@ pub enum PlasticityRuntimeCallErrorV1 {
     Unavailable,
     Closed,
     Parameter(AgentdPlasticityHostErrorV1),
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    NativeGenerator(NativeGeneratorErrorV1),
     Topology(AgentdTopologyHostErrorV1),
 }
 
@@ -130,6 +139,8 @@ pub struct PlasticityRuntimeBootstrapV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    native_generator: Option<PrivateNativeGeneratorV1>,
 }
 
 impl PlasticityRuntimeBootstrapV1 {
@@ -158,13 +169,22 @@ impl PlasticityRuntimeBootstrapV1 {
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+            native_generator: None,
         })
+    }
+
+    /// Explicit deployment opt-in; callers of the proposal handle cannot configure this gate.
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    pub fn with_native_generator(mut self, native: PrivateNativeGeneratorV1) -> Self {
+        self.native_generator = Some(native);
+        self
     }
 
     pub(crate) fn into_channel(
         self,
     ) -> Result<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1), AgentdError> {
-        plasticity_runtime_channel_v1(
+        let (handle, owner) = plasticity_runtime_channel_v1(
             self.capacity,
             self.artifacts,
             self.ledger,
@@ -175,7 +195,14 @@ impl PlasticityRuntimeBootstrapV1 {
             self.parameter_anchor_store,
             self.topology_writer,
             self.topology_anchor_store,
-        )
+        )?;
+        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+        let owner = {
+            let mut owner = owner;
+            owner.native_generator = self.native_generator;
+            owner
+        };
+        Ok((handle, owner))
     }
 }
 
@@ -191,6 +218,8 @@ pub struct PlasticityRuntimeOwnerV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    native_generator: Option<PrivateNativeGeneratorV1>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -221,6 +250,8 @@ pub fn plasticity_runtime_channel_v1(
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+            native_generator: None,
         },
     ))
 }
@@ -296,6 +327,52 @@ impl PlasticityRuntimeOwnerV1 {
                         let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
                         continue;
                     }
+                    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+                    let now = if let Some(native) = self.native_generator.as_mut() {
+                        // This optional path takes time from the configured host
+                        // clock, never from the caller's historical timestamp.
+                        let plan = native.evidence_now().and_then(|current_now| {
+                            prepare_native_generator_v1(
+                                &request,
+                                &self.artifacts,
+                                &self.ledger,
+                                self.owner_evidence_resolver.as_ref(),
+                                &self.owner_evidence_policy,
+                                &self.verifier,
+                                current_now,
+                            )
+                        });
+                        let outcome = match plan {
+                            Ok(plan) => native.verify(plan).await,
+                            Err(error) => Err(error),
+                        };
+                        if let Err(error) = outcome {
+                            let _ = response
+                                .send(Err(PlasticityRuntimeCallErrorV1::NativeGenerator(error)));
+                            continue;
+                        }
+                        if cancellation.is_cancelled()
+                            || response.is_closed()
+                            || !state.plasticity_admission_ready()?
+                        {
+                            let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
+                            continue;
+                        }
+                        match native.evidence_now() {
+                            Ok(current_now) => current_now,
+                            Err(error) => {
+                                let _ = response.send(Err(
+                                    PlasticityRuntimeCallErrorV1::NativeGenerator(error),
+                                ));
+                                continue;
+                            }
+                        }
+                    } else {
+                        now
+                    };
+                    // The original host re-resolves current owners/frontiers;
+                    // the original product verifier retains every signature,
+                    // independent evaluation and durable-anchor requirement.
                     let result = propose_agentd_plasticity_v1(
                         *request,
                         &self.artifacts,
