@@ -40,7 +40,7 @@ const Z=12,N=4096,seed=1628107,U=131072
 const coords=[-3865470566/4294967296,-1/16,0,1/16,3865470566/4294967296]
 const requireThat=(ok,name)=>{if(!ok)throw Error(name)}
 const sample=(rng,size,h)=>Int16Array.from({length:size},()=>rng(2*h+1)-h)
-export function latent(gen){
+export function latent(gen,seed=1628107){
   const base=draws(seed),delta=draws(seed+100+gen)
   const m=sample(base,N,22),v=sample(base,N,22)
   const a=sample(base,N*2,40),b=sample(base,N*2,144),d=sample(base,N*2,136)
@@ -48,8 +48,8 @@ export function latent(gen){
   for(let i=0;i<N;i++){m[i]+=e[i];v[i]+=z[i]}
   return {m,v,a,b,d}
 }
-function panel(gen,phase,hash){
-  const {m,v,a,b,d}=latent(gen)
+function panel(gen,phase,hash,seed=1628107){
+  const {m,v,a,b,d}=latent(gen,seed)
   const rng=draws(seed+500+10*gen+phase),w=phase<2?12:32,n=N*w
   const ch=sample(rng,n,56),cl=sample(rng,n,10),dh=sample(rng,n,56),dl=sample(rng,n,10)
   const pe=sample(rng,2*n,3),re=sample(rng,2*n,16),qe=sample(rng,2*n,60),de=sample(rng,2*n,36)
@@ -87,8 +87,8 @@ function panel(gen,phase,hash){
   requireThat(cursor===0,"buffer")
   return sums
 }
-export function replay(makeHash,reference){
-  const ht=makeHash(),hs=makeHash(),a=[],b=[],c=[],raw=[]
+export function training(makeHash,source){
+  const ht=makeHash(),a=[],b=[],raw=[]
   for(let g=0;g<4;g++){
     let cursor=0
     const individual=new Int32Array(N*25*12)
@@ -96,16 +96,27 @@ export function replay(makeHash,reference){
       ht.update(x)
       const bytes=new DataView(x.buffer,x.byteOffset,x.byteLength)
       for(let i=0;i<x.length;i+=8)individual[cursor++]=bytes.getInt32(i,true)
-    }}))
+    }},source))
     requireThat(cursor===individual.length,"A count")
     raw.push(individual)
-    b.push(panel(g,1,ht))
+    b.push(panel(g,1,ht,source))
   }
   const train=ht.digest("hex")
-  requireThat(train===reference.commitment.train,"training replay "+train)
-  const r=panel(0,3,hs)
-  for(let g=0;g<4;g++)c.push(panel(g,2,hs))
+  return {a,b,raw,train}
+}
+
+export function future(makeHash,source){
+  const hs=makeHash(),c=[]
+  const r=panel(0,3,hs,source)
+  for(let g=0;g<4;g++)c.push(panel(g,2,hs,source))
   const assessment=hs.digest("hex")
+  return {r,c,assessment}
+}
+
+export function replay(makeHash,reference){
+  const {a,b,raw,train}=training(makeHash,seed)
+  requireThat(train===reference.commitment.train,"training replay "+train)
+  const {r,c,assessment}=future(makeHash,seed)
   requireThat(assessment===reference.assessment,"C and R replay "+assessment)
   return {a,b,c,r,raw,train,assessment}
 }
@@ -337,9 +348,8 @@ function tableFor(visible,base,b,g,cache,parent){
 }
 
 // Replay all 17 arms, including the inherited-rule swaps in the committed order.
-export function controls(data,raw,ref,makeHash){
+export function originalArms(data,raw,names,makeHash,seed){
   const {a,b,c,r}=data
-  const names=ref.method_order
   const arms=names.map(()=>new Int32Array(N).fill(Z))
   const score=names.map(()=>new Int32Array(N)),R=names.map(()=>new Int32Array(N))
   let prior=new Int32Array(N).fill(Z),prev=new Int32Array(N).fill(4),active=new Int32Array(N).fill(4)
@@ -403,17 +413,24 @@ export function controls(data,raw,ref,makeHash){
     prev=active;prior=original;active=nextRule
   }
   const decisions=hash.digest("hex")
-  requireThat(decisions===ref.commitment.decisions,"decisions "+decisions)
   const sum=x=>x.reduce((t,v)=>t+v,0)
   const stats=names.map((name,j)=>({name,C:sum(score[j]),R:sum(R[j]),declines:declines[j]}))
+  return {score,R,stats,decisions}
+}
+
+export function controls(data,raw,ref,makeHash){
+  const result=originalArms(data,raw,ref.method_order,makeHash,seed)
+  const {stats,decisions}=result
+  requireThat(decisions===ref.commitment.decisions,"decisions "+decisions)
+  const sum=x=>x.reduce((t,v)=>t+v,0)
   requireThat(stats[0].C===sum(ref.C_sums)&&stats[0].R===ref.retention_sum&&
-    declines[0]===ref.declines,"local")
+    stats[0].declines===ref.declines,"local")
   for(const [i,row] of ref.controls.entries()){
     const v=stats[i+1]
     requireThat(row.key===v.name&&stats[0].C-v.C===row.overall.sum&&
       stats[0].R-v.R===row.retention.sum&&v.declines===row.declines,"control "+row.key)
   }
-  return {score,R,stats,decisions}
+  return result
 }
 
 export function varianceBound(records,m,maxR,unit,v,price,limit){

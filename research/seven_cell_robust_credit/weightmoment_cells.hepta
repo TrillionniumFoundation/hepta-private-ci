@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 weightmoment
+exports(moment_weight)
+fn moment_weight(change:u64,noise:u64,factor:u64) -> (u64) effects(trap) entry(entry)
+block entry(change:u64,noise:u64,factor:u64)
+  bound:u64 = const() {"value":9007199254740992}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  ch:bool = compare.le(change,bound)
+  nz:bool = compare.le(noise,bound)
+  low:bool = compare.le(three,factor)
+  high:bool = compare.le(factor,four)
+  data:bool = bool.and(ch,nz)
+  step:bool = bool.and(low,high)
+  valid:bool = bool.and(data,step)
+  branch valid run(change,noise,factor) invalid()
+block run(d:u64,s:u64,m:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  cap:u64 = const() {"value":8}
+  active:bool = compare.gt(s,zero)
+  greater:bool = compare.gt(d,s)
+  top:u64 = select(greater,d,s)
+  excess:u64 = int.sub.checked(top,s)
+  delta:u64 = int.mul.checked(excess,m)
+  double:u64 = int.mul.checked(two,delta)
+  num:u64 = int.add.checked(double,s)
+  nonzero:u64 = select(active,s,one)
+  den:u64 = int.mul.checked(two,nonzero)
+  shifted:u64 = int.div.checked(num,den)
+  raw:u64 = int.add.checked(shifted,one)
+  small:bool = compare.le(raw,cap)
+  weight:u64 = select(small,raw,cap)
+  result:u64 = select(active,weight,two)
+  ret(result)
+block invalid()
+  reject:u64 = const() {"value":18446744073709551615}
+  ret(reject)
+end
