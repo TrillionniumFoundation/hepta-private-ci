@@ -1,0 +1,37 @@
+--- v1/source/execute_once.py
++++ v2/source/execute_once.py
+@@ -290,7 +290,7 @@
+             final['receipt_failure'] = failure(exc)
+             passed = False
+         print(json.dumps(final, sort_keys=True), flush=True)
+-        return 0 if passed else 1
++    return 0 if passed else 1
+ 
+ 
+ if __name__ == '__main__':
+--- v1/source/run_fixed.py
++++ v2/source/run_fixed.py
+@@ -296,7 +296,7 @@
+         print(json.dumps({'passed': passed, 'body_completed': body_completed,
+                           'wall_seconds': process['wall_seconds'], 'error': error,
+                           'finalization_errors': finalization_errors}, sort_keys=True), flush=True)
+-        return 0 if passed else 1
++    return 0 if passed else 1
+ 
+ 
+ if __name__ == '__main__':
+--- v1/source/runtime_contract.py
++++ v2/source/runtime_contract.py
+@@ -1,8 +1,8 @@
+ """Fixed new scientific scope; no executable code is run at import."""
+-PROFILE = 'ndu.direct-text.fixed-static15-pipeline.v1'
+-OPERATION_KEY = 'ndu-direct-text-static15-first-29c21622-20261227-v1'
+-SOURCE_ROOT = '/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v1/source'
+-OUTPUT_ROOT = '/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v1/first_pipeline_v1'
++PROFILE = 'ndu.direct-text.fixed-static15-pipeline.v2'
++OPERATION_KEY = 'ndu-direct-text-static15-first-29c21622-20261227-v2'
++SOURCE_ROOT = '/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v2/source'
++OUTPUT_ROOT = '/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v2/first_pipeline_v2'
+ EXPECTED_PHASE_CALLS = {
+     'admission': 2,
+     'public_restore': 65,
