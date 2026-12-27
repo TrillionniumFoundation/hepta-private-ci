@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v8 panelprefix
+exports(prefix_gate)
+fn prefix_gate(known:u64,wins:u64) -> (u64) effects(trap) entry(entry)
+block entry(known:u64,wins:u64)
+  wait:u64 = const() {"value":0}
+  keep:u64 = const() {"value":1}
+  adopt:u64 = const() {"value":2}
+  bad:u64 = const() {"value":3}
+  limit:u64 = const() {"value":5}
+  validlen:bool = compare.le(known,limit)
+  validwins:bool = compare.le(wins,known)
+  valid:bool = bool.and(validlen,validwins)
+  safe:u64 = select(validwins,wins,wait)
+  losses:u64 = int.sub.checked(known,safe)
+  quorum:bool = compare.gt(known,adopt)
+  lost:bool = compare.gt(losses,keep)
+  won:bool = compare.gt(wins,bad)
+  held:u64 = select(lost,keep,wait)
+  decided:u64 = select(won,adopt,held)
+  active:u64 = select(quorum,decided,wait)
+  result:u64 = select(valid,active,bad)
+  ret(result)
+end
