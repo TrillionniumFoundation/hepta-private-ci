@@ -39,5 +39,23 @@ class Action(unittest.TestCase):
         self.assertNotEqual(a["results"]["base"]["hits"],b["results"]["base"]["hits"])
 
 
+    def test_results(self):
+        r = json.loads(Path(__file__).with_name("calc_actions.json").read_bytes())
+        self.assertFalse(r["passed"] or r["production"] or r["settlement"])
+        self.assertEqual((r["joint_checks"],r["external_exit_checks"]),(24,9000))
+        for k,expected in (("source",272),("reverse",274),("shuffled",268)):
+            panel = r["panels"][k]
+            self.assertEqual(panel["results"]["joint"]["hits"],expected)
+            self.assertEqual(panel["passed"],k!="shuffled")
+            self.assertEqual(len(set(panel["seals"])),8)
+            self.assertEqual(c.F(panel["signed_break_even"]),c.F(expected-232,2625))
+            for name,v in panel["results"].items():
+                self.assertEqual(v["hits"],sum(v["receiver"]))
+                self.assertEqual(v["hits"],232+v["new"]-v["lost"])
+                self.assertEqual(v["net_200"],v["hits"]*200-v["calls"])
+                self.assertEqual(1000,sum(v["chosen"]))
+                self.assertLessEqual(v["hits"],445)
+
+
 if __name__=="__main__":
     unittest.main()

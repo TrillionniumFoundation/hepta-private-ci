@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE161.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cb6cc9d3ea6e2d3a5e503b9c8901e5bbc650112/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE161.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/327e3bedd38cc3de96d1a6b3ee5135917a015ed6/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -337,6 +337,8 @@
 [算术选择器](CALC_EDIT.md)在只反馈所选程序时，直接块更新、线性反传、残差反传分别对 62、60、61 题，均低于按相似度的 67 题。候选全知上限只有 114/1,318。
 
 [SVAMP 外部迁移](CALC_TRANSFER.md)中，直接写入与残差反传各对 24/1,000。只取前两数绝对差对 232 题，其中 207 题在完整扩展候选中都没有答案。
+
+[直接学习基础动作](CALC_ACTIONS.md)在已见题库的三种顺序分别对 272、274、268 题，超过固定差值 232 题。只反馈实际动作时都低于 232。打乱后一端少对 3 题。[独立简单对照](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/327e3bedd38cc3de96d1a6b3ee5135917a015ed6/qualification/trajectory-useful-learning/circuit_transfer/CALC_EXTERNAL.md)说明了原来的门槛为什么不够。
 
 ## 阻碍真实部署的证据缺口
 
