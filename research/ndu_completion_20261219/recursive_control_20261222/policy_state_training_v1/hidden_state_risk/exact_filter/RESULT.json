@@ -1,0 +1,436 @@
+{
+  "schema": "hepta.ndu.e2-entropic-filter.exact.v1",
+  "complete": true,
+  "scope": "fixed two-state rational filtering; no random draws or model execution",
+  "intended_invocations": 1,
+  "values": {
+    "inputs": {
+      "b": [
+        "1/2",
+        "1/2"
+      ],
+      "xi": [
+        "1/2",
+        "2/1"
+      ],
+      "F": [
+        "1/1",
+        "4/1"
+      ],
+      "Qu": [
+        [
+          "3/4",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "1/4"
+        ]
+      ],
+      "Ku": [
+        [
+          "3/4",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "1/2"
+        ]
+      ],
+      "Qv": [
+        [
+          "1/4",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "3/4"
+        ]
+      ],
+      "Kv": [
+        [
+          "1/4",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "3/4"
+        ]
+      ],
+      "Qz": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "Kz": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ]
+      ]
+    },
+    "tower": {
+      "Dsum": "1/1",
+      "Ksum": "6/5",
+      "moment_past": "3/1",
+      "Wu": "35/4",
+      "Wv": "49/4",
+      "root_moment": "21/2",
+      "physical_risk": "1/2"
+    },
+    "wrong_substitutions": {
+      "beta_as_physical_risk": "118/143",
+      "tilted_weights": [
+        "11/24",
+        "13/24"
+      ],
+      "tilted_weights_physical_risk": "25/48",
+      "tilted_weights_moment": "511/48",
+      "raw_tilted_weights_moment": "511/40",
+      "wrong_u_xi": [
+        "15/22",
+        "20/11"
+      ],
+      "double_tilt_risk": "5/6"
+    }
+  },
+  "branches": [
+    {
+      "name": "u",
+      "status": "reachable",
+      "D": "1/2",
+      "b": [
+        "3/4",
+        "1/4"
+      ],
+      "xi": [
+        "3/4",
+        "2/1"
+      ],
+      "m": "11/4",
+      "beta": [
+        "3/11",
+        "8/11"
+      ],
+      "Kbar": "11/20"
+    },
+    {
+      "name": "v",
+      "status": "reachable",
+      "D": "1/2",
+      "b": [
+        "1/4",
+        "3/4"
+      ],
+      "xi": [
+        "1/4",
+        "3/1"
+      ],
+      "m": "13/4",
+      "beta": [
+        "1/13",
+        "12/13"
+      ],
+      "Kbar": "13/20"
+    },
+    {
+      "name": "zero",
+      "status": "impossible_observation",
+      "D": "0/1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "A01",
+      "passed": true,
+      "detail": "1/1 == 1/1"
+    },
+    {
+      "id": "A02",
+      "passed": true,
+      "detail": "5/2 == 5/2"
+    },
+    {
+      "id": "A03",
+      "passed": true,
+      "detail": "physical Q rows sum to one"
+    },
+    {
+      "id": "A04",
+      "passed": true,
+      "detail": "nonnegative Q <= K <= 2Q; finite increment rewards in [-ln(2),0]"
+    },
+    {
+      "id": "A05",
+      "passed": true,
+      "detail": "physical and tilted supports agree"
+    },
+    {
+      "id": "A06",
+      "passed": true,
+      "detail": "hidden state is stationary"
+    },
+    {
+      "id": "U01",
+      "passed": true,
+      "detail": "1/2 == 1/2"
+    },
+    {
+      "id": "U02",
+      "passed": true,
+      "detail": "[\"3/4\",\"1/4\"] == [\"3/4\",\"1/4\"]"
+    },
+    {
+      "id": "U03",
+      "passed": true,
+      "detail": "[\"3/4\",\"2/1\"] == [\"3/4\",\"2/1\"]"
+    },
+    {
+      "id": "U04",
+      "passed": true,
+      "detail": "11/4 == 11/4"
+    },
+    {
+      "id": "U05",
+      "passed": true,
+      "detail": "[\"3/11\",\"8/11\"] == [\"3/11\",\"8/11\"]"
+    },
+    {
+      "id": "U06",
+      "passed": true,
+      "detail": "11/20 == 11/20"
+    },
+    {
+      "id": "U07",
+      "passed": true,
+      "detail": "1/1 == 1/1"
+    },
+    {
+      "id": "U08",
+      "passed": true,
+      "detail": "1/1 == 1/1"
+    },
+    {
+      "id": "U09",
+      "passed": true,
+      "detail": "11/4 == 11/4"
+    },
+    {
+      "id": "V01",
+      "passed": true,
+      "detail": "1/2 == 1/2"
+    },
+    {
+      "id": "V02",
+      "passed": true,
+      "detail": "[\"1/4\",\"3/4\"] == [\"1/4\",\"3/4\"]"
+    },
+    {
+      "id": "V03",
+      "passed": true,
+      "detail": "[\"1/4\",\"3/1\"] == [\"1/4\",\"3/1\"]"
+    },
+    {
+      "id": "V04",
+      "passed": true,
+      "detail": "13/4 == 13/4"
+    },
+    {
+      "id": "V05",
+      "passed": true,
+      "detail": "[\"1/13\",\"12/13\"] == [\"1/13\",\"12/13\"]"
+    },
+    {
+      "id": "V06",
+      "passed": true,
+      "detail": "13/20 == 13/20"
+    },
+    {
+      "id": "V07",
+      "passed": true,
+      "detail": "1/1 == 1/1"
+    },
+    {
+      "id": "V08",
+      "passed": true,
+      "detail": "1/1 == 1/1"
+    },
+    {
+      "id": "V09",
+      "passed": true,
+      "detail": "13/4 == 13/4"
+    },
+    {
+      "id": "T01",
+      "passed": true,
+      "detail": "1/1 == 1/1"
+    },
+    {
+      "id": "T02",
+      "passed": true,
+      "detail": "6/5 == 6/5"
+    },
+    {
+      "id": "T03",
+      "passed": true,
+      "detail": "tilted observation masses are not probabilities"
+    },
+    {
+      "id": "T04",
+      "passed": true,
+      "detail": "3/1 == 3/1"
+    },
+    {
+      "id": "T05",
+      "passed": true,
+      "detail": "3/1 == 3/1"
+    },
+    {
+      "id": "T06",
+      "passed": true,
+      "detail": "35/4 == 35/4"
+    },
+    {
+      "id": "T07",
+      "passed": true,
+      "detail": "49/4 == 49/4"
+    },
+    {
+      "id": "T08",
+      "passed": true,
+      "detail": "21/2 == 21/2"
+    },
+    {
+      "id": "T09",
+      "passed": true,
+      "detail": "21/2 == 21/2"
+    },
+    {
+      "id": "T10",
+      "passed": true,
+      "detail": "1/2 == 1/2"
+    },
+    {
+      "id": "T11",
+      "passed": true,
+      "detail": "1/2 == 1/2"
+    },
+    {
+      "id": "W01",
+      "passed": true,
+      "detail": "118/143 == 118/143"
+    },
+    {
+      "id": "W02",
+      "passed": true,
+      "detail": "beta is not physical risk"
+    },
+    {
+      "id": "W03",
+      "passed": true,
+      "detail": "[\"11/24\",\"13/24\"] == [\"11/24\",\"13/24\"]"
+    },
+    {
+      "id": "W04",
+      "passed": true,
+      "detail": "25/48 == 25/48"
+    },
+    {
+      "id": "W05",
+      "passed": true,
+      "detail": "511/48 == 511/48"
+    },
+    {
+      "id": "W06",
+      "passed": true,
+      "detail": "renormalized tilted observations give wrong root moment"
+    },
+    {
+      "id": "W07",
+      "passed": true,
+      "detail": "511/40 == 511/40"
+    },
+    {
+      "id": "W08",
+      "passed": true,
+      "detail": "[\"15/22\",\"20/11\"] == [\"15/22\",\"20/11\"]"
+    },
+    {
+      "id": "W09",
+      "passed": true,
+      "detail": "5/2 == 5/2"
+    },
+    {
+      "id": "W10",
+      "passed": true,
+      "detail": "Kbar cannot replace the physical denominator D"
+    },
+    {
+      "id": "W11",
+      "passed": true,
+      "detail": "5/6 == 5/6"
+    },
+    {
+      "id": "Z01",
+      "passed": true,
+      "detail": "zero-law observation is NA"
+    },
+    {
+      "id": "Z02",
+      "passed": true,
+      "detail": "0/1 == 0/1"
+    },
+    {
+      "id": "Z03",
+      "passed": true,
+      "detail": "no fabricated zero-mass posterior"
+    },
+    {
+      "id": "Z04",
+      "passed": true,
+      "detail": "no conditioning division for D=0"
+    },
+    {
+      "id": "Z05",
+      "passed": true,
+      "detail": "fixed input serialization unchanged"
+    },
+    {
+      "id": "Z06",
+      "passed": true,
+      "detail": "two reachable observations and one impossible observation"
+    }
+  ],
+  "first_error": null,
+  "work": {
+    "arithmetic": 1462,
+    "gcd_remainders": 520,
+    "assertions": 52,
+    "max_bits": 17,
+    "filter_calls": 3,
+    "rational_divisions": 20,
+    "observation_denominator_divisions": 8
+  },
+  "caps": {
+    "bits": 64,
+    "arithmetic": 8192,
+    "gcd_remainders": 4096,
+    "assertions": 64,
+    "filter_calls": 3,
+    "values": 8,
+    "branches": 3,
+    "detail_chars": 256,
+    "output_chars": 65536
+  },
+  "passed_checks": 52,
+  "output_characters": 4783
+}
