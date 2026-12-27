@@ -223,5 +223,6 @@ pub use neuron_bridge::NeuronSequenceBridgeErrorV1;
 pub use neuron_bridge::NeuronSequenceCommitV1;
 pub use neuron_bridge::NeuronSequenceDispatchV1;
 pub use neuron_bridge::NeuronSequenceOriginV1;
+pub use neuron_bridge::NeuronSequencePublicationV1;
 pub use neuron_bridge::PreparedNeuronSequenceV1;
 pub use neuron_bridge::SequenceNeuronOwnerV1;

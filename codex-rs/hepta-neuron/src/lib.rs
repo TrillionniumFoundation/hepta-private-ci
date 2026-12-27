@@ -228,6 +228,7 @@ pub use qualification::requires_external_replay_ablation;
 pub use qualification::summarize_resource_samples;
 pub use runtime::NeuronRuntime;
 pub use runtime::PreparedNeuronFeatureRequestV1;
+pub use runtime::PublishedNeuronTickV1;
 pub use runtime_binding::NeuronRuntimeBindingErrorV2;
 pub use runtime_binding::NeuronRuntimeBindingV2;
 pub use runtime_types::AnchorWitnessStore;

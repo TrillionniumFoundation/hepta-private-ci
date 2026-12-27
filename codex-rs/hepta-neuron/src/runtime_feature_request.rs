@@ -5,6 +5,10 @@ use std::sync::Weak;
 
 use super::*;
 
+#[path = "runtime_publication.rs"]
+mod publication;
+pub use publication::PublishedNeuronTickV1;
+
 /// A read-only preparation bound to the live runtime, exact input and frontier.
 /// It grants no dispatch authority and cannot be cloned or decoded from a wire.
 #[must_use]

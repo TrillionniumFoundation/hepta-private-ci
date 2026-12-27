@@ -12,6 +12,7 @@ use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
 use codex_hepta_neuron::PreparedNeuronFeatureRequestV1;
+use codex_hepta_neuron::PublishedNeuronTickV1;
 
 use super::*;
 use crate::CellSequenceReaderV1;
@@ -103,6 +104,23 @@ pub struct PreparedNeuronSequenceV1 {
     host_queue: Option<u64>,
 }
 
+/// The original dual-WAL fact plus its same-call owned neuron publication.
+/// Historical readback alone cannot construct this continuation material.
+#[must_use]
+pub struct NeuronSequencePublicationV1<C> {
+    fact: NeuronSequenceCommitV1,
+    publication: PublishedNeuronTickV1<C>,
+}
+
+impl<C> NeuronSequencePublicationV1<C> {
+    pub fn fact(&self) -> &NeuronSequenceCommitV1 {
+        &self.fact
+    }
+    pub fn into_publication(self) -> PublishedNeuronTickV1<C> {
+        self.publication
+    }
+}
+
 impl PreparedNeuronSequenceV1 {
     pub fn input(&self) -> &NeuronTickInputV1 {
         self.prepared.input()
@@ -114,8 +132,21 @@ impl PreparedNeuronSequenceV1 {
     pub fn commit<W: AnchorWitnessStore>(
         self,
         owner: &mut SequenceNeuronOwnerV1<W>,
-        mut current: impl FnMut() -> Result<(), NeuronSequenceBridgeErrorV1>,
+        current: impl FnMut() -> Result<(), NeuronSequenceBridgeErrorV1>,
     ) -> Result<NeuronSequenceCommitV1, NeuronSequenceBridgeErrorV1> {
+        self.commit_with_context(owner, (), current)
+            .map(|value| value.fact)
+    }
+
+    /// Bind the host's original opaque continuation during the actual owner
+    /// publication. Failure/late publication drops that continuation context;
+    /// the historical fact in an error cannot become a current success token.
+    pub fn commit_with_context<W: AnchorWitnessStore, C>(
+        self,
+        owner: &mut SequenceNeuronOwnerV1<W>,
+        context: C,
+        mut current: impl FnMut() -> Result<(), NeuronSequenceBridgeErrorV1>,
+    ) -> Result<NeuronSequencePublicationV1<C>, NeuronSequenceBridgeErrorV1> {
         current()?;
         check_deadline(self.deadline, self.unix_deadline)?;
         owner
@@ -133,16 +164,19 @@ impl PreparedNeuronSequenceV1 {
             *slot = Some((self.request, self.receipt.clone()));
         }
         let input = self.prepared.input().clone();
-        let result = owner.owner.tick_prepared_feature(self.prepared);
+        let result = owner
+            .owner
+            .tick_prepared_feature_with_context(self.prepared, context);
         // A preflight rejection must not leave a usable receipt in the port.
         owner
             .slot
             .lock()
             .map_err(|_| NeuronSequenceBridgeErrorV1::ReconcileOnly)?
             .take();
+        let publication = result.map_err(NeuronSequenceBridgeErrorV1::Owner)?;
         let fact = NeuronSequenceCommitV1 {
             input,
-            neuron: result.map_err(NeuronSequenceBridgeErrorV1::Owner)?,
+            neuron: publication.output().clone(),
             feature: self.receipt,
             origin: self.origin,
             original_host_queue_micros: self.host_queue,
@@ -156,7 +190,7 @@ impl PreparedNeuronSequenceV1 {
                 cause: Box::new(cause),
             });
         }
-        Ok(fact)
+        Ok(NeuronSequencePublicationV1 { fact, publication })
     }
 }
 

@@ -44,6 +44,7 @@ pub use neuron_microbatch::NeuronSequenceBridgeErrorV1;
 pub use neuron_microbatch::NeuronSequenceCommitV1;
 pub use neuron_microbatch::NeuronSequenceDispatchV1;
 pub use neuron_microbatch::NeuronSequenceOriginV1;
+pub use neuron_microbatch::NeuronSequencePublicationV1;
 pub use neuron_microbatch::PreparedNeuronSequenceV1;
 pub use neuron_microbatch::SequenceNeuronOwnerV1;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;

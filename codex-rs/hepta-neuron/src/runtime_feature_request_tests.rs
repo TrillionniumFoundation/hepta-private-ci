@@ -3,6 +3,47 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[test]
+fn publication_revalidation_checks_exact_prepared_owner_and_current_witness() {
+    // FeatureControl and the mutable MemoryWitness are protocol fixtures here;
+    // the Agentd integration exercises real worker/FileAnchorWitnessStore IO.
+    let fixture = Fixture::new();
+    let witness = MemoryWitness::default();
+    let mut runtime = bound(&fixture, witness.clone());
+    let input = input(1, Digest32::ZERO);
+    let expected = checked(runtime.prepare_feature_request(input.clone()));
+    let execution = checked(runtime.prepare_feature_request(input.clone()));
+    let mut control = FeatureControl::default();
+    let published = checked(runtime.tick_prepared_feature_with_context(
+        &mut InferenceControlModelPort::new(&mut control),
+        execution,
+        (),
+    ));
+    assert_eq!(
+        runtime.validate_feature_publication_request(&published, &expected),
+        Ok(())
+    );
+    let other = Fixture::new();
+    let foreign = bound(&other, MemoryWitness::default());
+    let foreign_request = checked(foreign.prepare_feature_request(input));
+    assert_eq!(
+        runtime.validate_feature_publication_request(&published, &foreign_request),
+        Err(NeuronRuntimeError::CheckpointMismatch)
+    );
+    assert_eq!(
+        foreign.validate_feature_publication(&published),
+        Err(NeuronRuntimeError::CheckpointMismatch)
+    );
+    let before = checked(runtime.journal.snapshot_bytes());
+    witness.fail_current.store(true, Ordering::SeqCst);
+    assert_eq!(
+        runtime.validate_feature_publication(&published),
+        Err(NeuronRuntimeError::Witness(WitnessStoreError::Unavailable))
+    );
+    assert_eq!(control.calls, 1);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
+}
+
 fn bound(fixture: &Fixture, witness: MemoryWitness) -> NeuronRuntime<MemoryWitness> {
     let native = native_config();
     checked(NeuronRuntime::bootstrap_bound_v2(

@@ -96,7 +96,9 @@ pub struct CellSequenceReaderV1<'a> {
 }
 
 impl<'a> CellSequenceReaderV1<'a> {
-    pub(crate) fn bind_neuron_request(
+    /// Describe the exact preflight request for the host's ordinary owner
+    /// admission. This creates no reservation, grant or dispatch permission.
+    pub fn bind_neuron_request(
         &self,
         prepared: &codex_hepta_neuron::PreparedNeuronFeatureRequestV1,
         context: &SequenceReaderPlanContextV1,

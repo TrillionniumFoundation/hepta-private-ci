@@ -48,6 +48,7 @@ pub use sequence_host_v2::NeuronSequenceBridgeErrorV1;
 pub use sequence_host_v2::NeuronSequenceCommitV1;
 pub use sequence_host_v2::NeuronSequenceDispatchV1;
 pub use sequence_host_v2::NeuronSequenceOriginV1;
+pub use sequence_host_v2::NeuronSequencePublicationV1;
 pub use sequence_host_v2::PreparedNeuronSequenceV1;
 pub(crate) use sequence_host_v2::SequenceHostMaterialV1;
 pub use sequence_host_v2::SequenceNeuronOwnerV1;
