@@ -1,0 +1,56 @@
+from collections import Counter,defaultdict
+from fractions import Fraction as F
+from itertools import product
+from unittest import TestCase
+from ..direct_cancel_cells.model import LABELS,loss
+from .blend import State,geometry,identity,combine,objective
+from .replay import stream_score,summarize
+
+
+A = F(1,2),F(1,2),F(0)
+B = F(1),F(0),F(0)
+
+
+class Test(TestCase):
+    def test_project(self):
+        state = State()
+        state.observe(A,B,"decline")
+        self.assertEqual(state.weights()["ridge_zero"],0)
+        self.assertEqual(state.unbounded["zero"],-F(1,3))
+        state.observe(A,B,"refer")
+        self.assertEqual(state.weights()["ridge_zero"],0)
+        self.assertEqual(state.weights()["projected_zero"],F(1,4))
+
+    def test_gap(self):
+        for seq in product(LABELS,repeat=4):
+            for p,b in ((A,A),(A,B),(B,A)):
+                state = State()
+                terms = []
+                for y in seq:
+                    x = state.weights()["ridge_zero"]
+                    c,g = geometry(p,b,y)
+                    delta = loss(combine(p,b,x),y)-loss(p,y)
+                    self.assertEqual(delta,objective(c,g,x))
+                    terms.append((c,g,x))
+                    state.observe(p,b,y)
+                v = identity(terms,"zero")
+                self.assertLessEqual(v["observed"],v["bound"])
+
+    def test_selective(self):
+        state = State()
+        trace = []
+        labels = {}
+        for i,y in enumerate(["decline","refer","refer","decline","refer"]):
+            buy = i%4==0
+            trace.append((i,0,A,B,state.weights(),y if buy else None,int(buy)))
+            labels[i] = y
+            if buy:
+                state.observe(A,B,y)
+        counts = stream_score(trace,labels,defaultdict(Counter))
+        self.assertEqual(counts["labels"],2)
+        self.assertNotEqual(counts["ridge_zero/missing"],0)
+        report = summarize({("full",0):trace},labels)
+        self.assertEqual(report["status"],2)
+        labels[0] = "refer"
+        with self.assertRaises(ValueError):
+            summarize({("full",0):trace},labels)
