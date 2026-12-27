@@ -1,0 +1,6616 @@
+{
+  "schema": "hepta.ndu.hjb-hia.inputs.v1",
+  "seed": 20261226,
+  "dynamics": "b(a)=b_base+sum(a_m*b_m); Sigma(a)=sum(a_m*B_m); common Brownian columns",
+  "critic": "V(x)=offset+linear^T*x-x^T*Q*x/2",
+  "driver": "g_base+sum(a_m*g_m)-eta*norm(Sigma(a)^T*grad(V))^2/2",
+  "actions": "a=(j/16,1-j/16), j=0,...,16; smallest j wins exact ties",
+  "source_kind": "declared deterministic rational research models; no learned critic or natural media",
+  "original_282_protocol_modified": false,
+  "cases": [
+    {
+      "case_id": "state_sweep_00",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "0"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_01",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "1/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_02",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "1/8"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_03",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "3/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_04",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "1/4"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_05",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "5/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_06",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "3/8"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_07",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "7/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_08",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_09",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "9/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_10",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "5/8"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_11",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "11/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_12",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "3/4"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_13",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "13/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_14",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "7/8"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_15",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "15/16"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "state_sweep_16",
+      "family": "state_sweep",
+      "expected_admission": "admitted",
+      "state": [
+        "1"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        "1/3"
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": "2/5",
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "half_grid_tie_00",
+      "family": "half_grid_tie",
+      "expected_admission": "admitted",
+      "state": [
+        "1/32"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "half_grid_tie_07",
+      "family": "half_grid_tie",
+      "expected_admission": "admitted",
+      "state": [
+        "15/32"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "half_grid_tie_08",
+      "family": "half_grid_tie",
+      "expected_admission": "admitted",
+      "state": [
+        "17/32"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "half_grid_tie_15",
+      "family": "half_grid_tie",
+      "expected_admission": "admitted",
+      "state": [
+        "31/32"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "shared_noise_cancellation",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        0
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            -1
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "identical_noise_linear_choice",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        1
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 1,
+      "baseline_drift": [
+        1
+      ],
+      "process_drifts": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "zero_noise_left",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        1
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 1,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "zero_noise_right",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        1
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 1,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          -1
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "flat_every_grid_point",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        0
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            0
+          ]
+        ]
+      },
+      "eta": 1,
+      "baseline_drift": [
+        1
+      ],
+      "process_drifts": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "driver_risk_without_curvature",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        0
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          2
+        ],
+        "Q": [
+          [
+            0
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        3
+      ]
+    },
+    {
+      "case_id": "two_state_curvature_only",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          1,
+          -1
+        ],
+        "Q": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        1,
+        -1
+      ],
+      "process_drifts": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        "1/3",
+        "-1/5"
+      ]
+    },
+    {
+      "case_id": "constant_shift_base",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        1,
+        -1
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0,
+          1
+        ],
+        "Q": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        0,
+        0
+      ],
+      "process_drifts": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        1,
+        0
+      ]
+    },
+    {
+      "case_id": "constant_shift_changed",
+      "family": "structured",
+      "expected_admission": "admitted",
+      "state": [
+        1,
+        -1
+      ],
+      "critic": {
+        "offset": 4,
+        "linear": [
+          0,
+          1
+        ],
+        "Q": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        2,
+        -3
+      ],
+      "process_drifts": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "base_reward": "7/3",
+      "process_rewards": [
+        1,
+        0
+      ]
+    },
+    {
+      "case_id": "gram_critic_00",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "-3/4",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_01",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "1",
+          "-1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "-1",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "-3/2"
+        ],
+        [
+          "3/2",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_02",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "-1",
+        "-1"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "1",
+          "-1/2",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "1/4",
+            "1/2",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "0",
+        "-1/2",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "1",
+          "0",
+          "-1/2"
+        ],
+        [
+          "-1",
+          "2",
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ],
+          [
+            "-1/2"
+          ],
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ],
+          [
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "0",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_03",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "0"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "-3/2"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "-1",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_04",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1/2",
+        "linear": [
+          "-1/2",
+          "-1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "3/2",
+          "1"
+        ],
+        [
+          "2",
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "1/2"
+          ],
+          [
+            "-1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "-1/2"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-1/4",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_05",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "1",
+          "-1",
+          "1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "0",
+        "1",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "0",
+          "-3/2",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "1",
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-1",
+            "-1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1/2",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "3/4",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_06",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "0"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "-1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "-1",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "-1",
+        "-1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_07",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1/2",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "-1/2",
+            "1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "-1/2",
+            "-1/2",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "1",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_08",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "-1/2",
+        "1"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "-1/2",
+          "-1",
+          "-1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2",
+            "-1/4"
+          ],
+          [
+            "0",
+            "-1/4",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "1",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "2",
+          "-2",
+          "-2"
+        ],
+        [
+          "-1",
+          "-3/2",
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "-1",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "-1/2",
+            "0"
+          ],
+          [
+            "-1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_09",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-1"
+        ],
+        [
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "1/4",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_10",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "0",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "-1/2"
+        ],
+        [
+          "3/2",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "1/2",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_11",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "-1/2",
+          "1",
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "-1/4",
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1/2",
+        "1",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "1/2",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "1/2",
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0"
+          ],
+          [
+            "-1"
+          ],
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "1/2",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_12",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "3/2"
+        ],
+        [
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "-1/2",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_13",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "1/2",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "2"
+        ],
+        [
+          "-3/2",
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1/2"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "-1/2",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_14",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "1",
+          "1",
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "1/4"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/4",
+            "0",
+            "3/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "-1",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "1/2",
+          "-2"
+        ],
+        [
+          "0",
+          "-1",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "-1"
+          ],
+          [
+            "1",
+            "1/2"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "1"
+          ],
+          [
+            "-1/2",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "3/4",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_15",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1/2",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "2"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "0",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "-1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "1/4",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_16",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "0"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "1/2",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "-1",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "1/2",
+            "-1"
+          ],
+          [
+            "-1",
+            "1/2",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1",
+            "-1/2"
+          ],
+          [
+            "-1",
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "-1/4",
+      "process_rewards": [
+        "3/4",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_17",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "-1",
+        "-1"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "-1",
+          "-1",
+          "-1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "-1/2",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "2",
+          "2",
+          "-2"
+        ],
+        [
+          "-1",
+          "-3/2",
+          "1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "1/2",
+            "0"
+          ],
+          [
+            "-1",
+            "1/2",
+            "-1"
+          ],
+          [
+            "1/2",
+            "-1/2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "-1",
+            "1",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-1/2",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_18",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "0"
+        ],
+        "Q": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "3/2"
+        ],
+        [
+          "-2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "-3/4",
+      "process_rewards": [
+        "1",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_19",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "-1",
+          "0"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1/2",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-3/2",
+          "1"
+        ],
+        [
+          "3/2",
+          "1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "-3/4",
+        "-1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_20",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1/2",
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1/2",
+        "linear": [
+          "1/2",
+          "0",
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4",
+            "0"
+          ],
+          [
+            "-1/4",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "1/2",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "1",
+          "3/2",
+          "1"
+        ],
+        [
+          "3/2",
+          "1/2",
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ],
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "3/4",
+        "1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_21",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "-3/2"
+        ],
+        [
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1/4",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_22",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "0"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "1/2",
+          "1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "2"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "1"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "1/2",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_23",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "-1",
+        "0"
+      ],
+      "critic": {
+        "offset": "-1/2",
+        "linear": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "0",
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "1",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "3/2",
+          "3/2",
+          "-1/2"
+        ],
+        [
+          "-3/2",
+          "1",
+          "1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "-1/2"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "1/2"
+          ],
+          [
+            "-1",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "-1/4",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_24",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1"
+      ],
+      "critic": {
+        "offset": "-1/2",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "1/2"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "-1/2",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "-1",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_25",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "0"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "1",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-2",
+          "-2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "1",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "0",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "-1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "-1/2",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_26",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "0",
+        "0"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "1/2",
+          "-1/2",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "-1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "-1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1",
+        "-1/2",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "2",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "-1",
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "0",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "1"
+          ],
+          [
+            "-1",
+            "1/2",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1/2",
+        "1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_27",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-3/4",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_28",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "1/2",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_29",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "-1",
+          "-1",
+          "0"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1/2",
+        "1",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "3/2",
+          "-2"
+        ],
+        [
+          "0",
+          "-1/2",
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "-1/2"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_30",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "3/2"
+        ],
+        [
+          "-2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "1",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_31",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "-1",
+          "1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-3/2",
+          "1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "-1",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "-1/2",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_32",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "-1/2",
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "-1/2",
+          "1/2",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "0"
+          ],
+          [
+            "1/4",
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "1/2",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "3/2",
+          "-3/2"
+        ],
+        [
+          "0",
+          "1",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "-1"
+          ],
+          [
+            "1",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1/2"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-1/2",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_33",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "1/2"
+        ],
+        "Q": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1/2"
+        ],
+        [
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "-1",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1/4",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_34",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "1"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "1/2",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "1/2",
+          "-3/2"
+        ],
+        [
+          "-3/2",
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "-1/2",
+            "1"
+          ],
+          [
+            "-1/2",
+            "1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "-1",
+            "-1/2",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1/2",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_35",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "-1/2",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "-1",
+          "-1",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "0",
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1/2",
+        "0",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "1/2",
+          "2",
+          "0"
+        ],
+        [
+          "-3/2",
+          "-3/2",
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "-1",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "1/2"
+          ],
+          [
+            "-1/2",
+            "1/2",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "1",
+            "-1"
+          ],
+          [
+            "1",
+            "1",
+            "-1"
+          ],
+          [
+            "-1",
+            "-1",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "-3/4",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_36",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1/2"
+        ],
+        [
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-3/4",
+      "process_rewards": [
+        "3/4",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_37",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "1/2",
+          "0"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1/2",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "2"
+        ],
+        [
+          "-1",
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "1/4",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_38",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "1/2",
+          "1/2",
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "0",
+        "-1",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "-1/2",
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ],
+          [
+            "-1"
+          ],
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "0"
+          ],
+          [
+            "1/2"
+          ],
+          [
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "-3/4",
+        "1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_39",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "-1"
+        ],
+        "Q": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "2"
+        ],
+        [
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "3/4",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_40",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "-1",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1/2",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2",
+          "1"
+        ],
+        [
+          "-3/2",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "-1"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/4",
+      "process_rewards": [
+        "1/4",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_41",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "1/2",
+        "-1"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "1/2",
+          "-1/2",
+          "1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "3/2",
+          "-3/2"
+        ],
+        [
+          "-1/2",
+          "1/2",
+          "-2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/4",
+      "process_rewards": [
+        "-1/2",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_42",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "-3/2"
+        ],
+        [
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "-1/2",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1/4",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_43",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "-1",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "-1"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "0",
+            "-1/2"
+          ],
+          [
+            "1",
+            "-1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "0",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_44",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "1",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1/2",
+        "linear": [
+          "0",
+          "-1",
+          "0"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "0",
+        "-1",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "0",
+          "2",
+          "3/2"
+        ],
+        [
+          "-1/2",
+          "-1",
+          "1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "1",
+            "1/2"
+          ],
+          [
+            "1",
+            "1/2",
+            "0"
+          ],
+          [
+            "-1",
+            "-1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "-1/2",
+            "0"
+          ],
+          [
+            "1",
+            "-1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "-3/4",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_45",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "-1"
+        ],
+        "Q": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "-1/2",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_46",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "-1",
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "-3/2"
+        ],
+        [
+          "-1/2",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1"
+          ],
+          [
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-3/4",
+      "process_rewards": [
+        "1/4",
+        "-1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_47",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1",
+        "0"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "-1/2",
+          "-1",
+          "1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "-1/2",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "-2",
+          "1/2"
+        ],
+        [
+          "3/2",
+          "3/2",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ],
+          [
+            "1"
+          ],
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "-1/2"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "-1",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_48",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "1/2"
+        ],
+        [
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "-3/4",
+      "process_rewards": [
+        "-1/4",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_49",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "0",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "-1",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "0",
+          "3/2"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "3/4",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_50",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "0",
+        "1"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "-1/2",
+          "-1/2",
+          "-1"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1",
+        "-1",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "1",
+          "-1/2",
+          "-1"
+        ],
+        [
+          "2",
+          "1/2",
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "-1/2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "-1/2",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "3/4",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_51",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "2"
+        ],
+        [
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "-1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1/2",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "-3/4",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_52",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "1"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "-1/2",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1/2",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "-1/2",
+            "0",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_53",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1/2",
+        "0"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "-1/2",
+          "-1",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4",
+            "0"
+          ],
+          [
+            "-1/4",
+            "1/2",
+            "-1/4"
+          ],
+          [
+            "0",
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1",
+        "-1/2",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-3/2",
+          "1",
+          "2"
+        ],
+        [
+          "0",
+          "1",
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "-1",
+            "1"
+          ],
+          [
+            "-1/2",
+            "-1",
+            "1"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "-1"
+          ],
+          [
+            "-1/2",
+            "1/2",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "case_id": "gram_critic_54",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-3/4",
+        "1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_55",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "0",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "-3/4",
+      "process_rewards": [
+        "-1/2",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_56",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "1",
+        "1"
+      ],
+      "critic": {
+        "offset": "-3/4",
+        "linear": [
+          "0",
+          "-1",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4",
+            "1/4"
+          ],
+          [
+            "-1/4",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "1/4",
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1",
+        "1",
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "-1/2",
+          "3/2"
+        ],
+        [
+          "-1/2",
+          "-1/2",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "0"
+          ],
+          [
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1/2"
+          ],
+          [
+            "1/2"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "1/2",
+      "process_rewards": [
+        "-1/4",
+        "-1/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_57",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "-1/2"
+        ],
+        [
+          "-1/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-1/4",
+        "1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_58",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "0"
+      ],
+      "critic": {
+        "offset": "0",
+        "linear": [
+          "-1/2",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "-1",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "-3/2",
+          "0"
+        ],
+        [
+          "2",
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "1"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/4",
+      "process_rewards": [
+        "3/4",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_59",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "1",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "-1/2",
+          "1",
+          "0"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "-1/2",
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "-1/2",
+          "1/2",
+          "-1"
+        ],
+        [
+          "1/2",
+          "2",
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "1"
+          ],
+          [
+            "-1",
+            "-1/2"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/2"
+          ],
+          [
+            "-1",
+            "-1/2"
+          ],
+          [
+            "-1/2",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1",
+        "-1/2"
+      ]
+    },
+    {
+      "case_id": "gram_critic_60",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "-2"
+        ],
+        [
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/2",
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "-3/4",
+      "process_rewards": [
+        "3/4",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_61",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1/2",
+        "0"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "1",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "0",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "1/2"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1",
+            "-1/2",
+            "-1"
+          ],
+          [
+            "1",
+            "1/2",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "0",
+            "-1"
+          ],
+          [
+            "-1/2",
+            "-1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1/4",
+      "process_rewards": [
+        "3/4",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_62",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "1/2",
+          "0",
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "1/4",
+            "1/2",
+            "0"
+          ],
+          [
+            "-1/4",
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "0",
+        "-1",
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "1",
+          "-2",
+          "-1/2"
+        ],
+        [
+          "-1",
+          "-1/2",
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-1",
+            "1/2"
+          ],
+          [
+            "1",
+            "-1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1/2",
+            "-1/2",
+            "1"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "1",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/4",
+      "process_rewards": [
+        "1",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_63",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "3/4",
+        "linear": [
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "1/2"
+      ],
+      "process_drifts": [
+        [
+          "3/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "1",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_64",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2",
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "-1",
+          "0"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "1/2",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "2",
+          "1/2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ],
+          [
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-1/2",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_65",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "1/2",
+        "-1"
+      ],
+      "critic": {
+        "offset": "1/4",
+        "linear": [
+          "-1",
+          "-1",
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "3/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "3/2",
+          "0",
+          "2"
+        ],
+        [
+          "-3/2",
+          "3/2",
+          "-1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0"
+          ],
+          [
+            "1/2"
+          ],
+          [
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "-1"
+          ],
+          [
+            "-1"
+          ],
+          [
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "1",
+        "-3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_66",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "-1/2"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1"
+      ],
+      "process_drifts": [
+        [
+          "1"
+        ],
+        [
+          "3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "1"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "-1/2",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_67",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "0",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "1",
+          "1/2"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "-1",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "1/2",
+          "3/2"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1",
+            "1/2"
+          ],
+          [
+            "-1",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "-1/2",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "0",
+      "process_rewards": [
+        "1/4",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_68",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1",
+        "1",
+        "0"
+      ],
+      "critic": {
+        "offset": "-1/4",
+        "linear": [
+          "-1",
+          "1",
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "-1/4",
+            "1/4"
+          ],
+          [
+            "-1/4",
+            "1/4",
+            "-1/4"
+          ],
+          [
+            "1/4",
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "-1",
+        "-1",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "-1",
+          "-2",
+          "-3/2"
+        ],
+        [
+          "-1/2",
+          "-1",
+          "-2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "-1/2",
+            "-1/2"
+          ],
+          [
+            "-1/2",
+            "0"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "1/2"
+          ],
+          [
+            "-1/2",
+            "-1"
+          ],
+          [
+            "-1/2",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "1",
+      "process_rewards": [
+        "-1/2",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_69",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "1/2"
+      ],
+      "critic": {
+        "offset": "1",
+        "linear": [
+          "1"
+        ],
+        "Q": [
+          [
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "0",
+      "baseline_drift": [
+        "-1/2"
+      ],
+      "process_drifts": [
+        [
+          "3/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "1/2",
+            "1/2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "1",
+            "1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1",
+      "process_rewards": [
+        "0",
+        "3/4"
+      ]
+    },
+    {
+      "case_id": "gram_critic_70",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "-1/2"
+      ],
+      "critic": {
+        "offset": "-1",
+        "linear": [
+          "1/2",
+          "0"
+        ],
+        "Q": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4"
+          ]
+        ]
+      },
+      "eta": "1/2",
+      "baseline_drift": [
+        "-1",
+        "0"
+      ],
+      "process_drifts": [
+        [
+          "2",
+          "-2"
+        ],
+        [
+          "-2",
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "1",
+            "-1"
+          ],
+          [
+            "1",
+            "-1",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "1/2",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1/2",
+            "-1/2"
+          ]
+        ]
+      ],
+      "base_reward": "-1/2",
+      "process_rewards": [
+        "1/4",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "gram_critic_71",
+      "family": "gram_critic",
+      "expected_admission": "admitted",
+      "state": [
+        "-1",
+        "1",
+        "0"
+      ],
+      "critic": {
+        "offset": "1/2",
+        "linear": [
+          "1/2",
+          "1",
+          "-1"
+        ],
+        "Q": [
+          [
+            "1/4",
+            "0",
+            "-1/4"
+          ],
+          [
+            "0",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "-1/4",
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "eta": "1",
+      "baseline_drift": [
+        "1",
+        "-1/2",
+        "1"
+      ],
+      "process_drifts": [
+        [
+          "0",
+          "2",
+          "1/2"
+        ],
+        [
+          "-3/2",
+          "3/2",
+          "-3/2"
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "-1",
+            "-1",
+            "1/2"
+          ],
+          [
+            "-1",
+            "1/2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "-1/2",
+            "1"
+          ],
+          [
+            "1",
+            "-1/2",
+            "-1"
+          ],
+          [
+            "0",
+            "-1/2",
+            "0"
+          ]
+        ]
+      ],
+      "base_reward": "3/4",
+      "process_rewards": [
+        "-1/4",
+        "-1"
+      ]
+    },
+    {
+      "case_id": "reject_negative_diagonal",
+      "family": "negative_control",
+      "expected_admission": "non_psd_gamma",
+      "state": [
+        0
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            -1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "reject_negative_determinant",
+      "family": "negative_control",
+      "expected_admission": "non_psd_gamma",
+      "state": [
+        0,
+        0
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0,
+          0
+        ],
+        "Q": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0,
+        0
+      ],
+      "process_drifts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "reject_exact_integerization_range",
+      "family": "range_control",
+      "expected_admission": "abi_range",
+      "state": [
+        0
+      ],
+      "critic": {
+        "offset": 0,
+        "linear": [
+          0
+        ],
+        "Q": [
+          [
+            1
+          ]
+        ]
+      },
+      "eta": 0,
+      "baseline_drift": [
+        0
+      ],
+      "process_drifts": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "shared_brownian_matrices": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "base_reward": 0,
+      "process_rewards": [
+        "1/257",
+        "1/263"
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@ def main():
                             "mean_elapsed_ns": statistics.mean(timings), "total_native_ns": run["total_native_ns"],
                             "warmup": run["warmup"], "repetitions": run["repetitions"]}
     with (evidence / "comparison_cases.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["case", "expected", "baseline_actual", "candidate_actual", "baseline_ns", "candidate_ns"])
         for index, value in enumerate(wanted):
             first = observed["baseline"]["observations"][index]

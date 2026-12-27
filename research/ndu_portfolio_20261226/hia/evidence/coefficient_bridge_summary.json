@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.ndu.hjb-hia.summary.v1",
+  "cases": 105,
+  "grid_points_per_case": 17,
+  "exact_hjb_identity_comparisons": 1785,
+  "exact_quadratic_derivative_stencil_comparisons": 562,
+  "admission_counts": {
+    "admitted": 102,
+    "non_psd_gamma": 2,
+    "abi_range": 1
+  },
+  "native_calls": 102,
+  "native_matches_independent_direct_hjb_oracle": 102,
+  "admitted_scaled_grid_comparisons": 1734,
+  "admitted_concave_critics": 102,
+  "all_17_selected_indices_covered": true,
+  "native_argmax_histogram": {
+    "0": 34,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 3,
+    "5": 3,
+    "6": 5,
+    "7": 3,
+    "8": 6,
+    "9": 3,
+    "10": 3,
+    "11": 3,
+    "12": 2,
+    "13": 1,
+    "14": 2,
+    "15": 3,
+    "16": 28
+  },
+  "admitted_exact_tie_cases": 5,
+  "admitted_negative_cross_curvature_cases": 29,
+  "admitted_positive_eta_cases": 55,
+  "rejected_before_native_call": [
+    "reject_negative_diagonal",
+    "reject_negative_determinant",
+    "reject_exact_integerization_range"
+  ],
+  "psd_projection_or_rounding_used": false,
+  "new_dataset_separate_from_original_282_protocol": true,
+  "original_frozen_files_unchanged_during_run": true,
+  "original_frozen_file_sha256": {
+    "workload.json": "4f72bdbcc2469acf5bd4f19e1349135fa6819c2619424b7e87a7817e09733e11",
+    "objective.json": "c01e5c932b2cb998895ce195643a46aad66cd0bf2275ff29bb1c906088d59479",
+    "cost_policy.json": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+    "selector.hia": "9e148712bc2006cb2ec587360e5e3cf19036f6d48e969cf3e9624cadad405c94",
+    "selector_closed.hia": "fede8a958175f7a6901877843d399959fbf0e7e8da7318a13ed4e95e5d7ec4dc"
+  },
+  "native_artifact_sha256": "96ffaee5861732d784414c5e00e362b2cc27b2a03645b6dcfb34e39225d9f547",
+  "hia_source_sha256": "fede8a958175f7a6901877843d399959fbf0e7e8da7318a13ed4e95e5d7ec4dc",
+  "artifact_sha256": {
+    "coefficient_bridge_inputs.json": "525a33ac4f507ce40e35a294ec3211548295dca665422cc0c2c5bd76c5a62836",
+    "coefficient_bridge.py": "68e673be401087e2f3e1e41a3d0945e390b2cc68b92a85e530d089293d4ad37f",
+    "coefficient_bridge_coefficients.json": "22eb3bc9f10fe0ab6a87cbed416ba355e701ab2e100f1ec737cf1f50a0708c82",
+    "coefficient_bridge_native.json": "f17a08407078dd399a21b4aa6b3ac14a2c4923be6f4747a235306c52e710005e",
+    "coefficient_bridge_grid.csv": "3a1c827c7fa9232786fdd8c80ce008706c042982e4ef59608d4e3eade3dc765f"
+  },
+  "claims": {
+    "local_coefficient_source_instance_closed": true,
+    "learned_critic": false,
+    "natural_media": false,
+    "global_stochastic_control_optimality": false,
+    "continuous_action_optimality": false,
+    "performance_improvement": false
+  }
+}

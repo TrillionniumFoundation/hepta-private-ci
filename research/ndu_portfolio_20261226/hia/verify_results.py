@@ -33,7 +33,7 @@ def main():
                             "total_native_ns": run["total_native_ns"], "warmup": run["warmup"],
                             "repetitions": run["repetitions"], "timing_scope": run["timing_scope"]}
     with (evidence / "native_cases.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["case", "m0", "m1", "v0", "covariance", "v1", "gamma", "expected",
                          "baseline_actual", "candidate_actual", "baseline_elapsed_ns", "candidate_elapsed_ns"])
         for index, (case, wanted) in enumerate(zip(workload["cases"], expected)):
