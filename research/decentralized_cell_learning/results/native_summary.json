@@ -1,0 +1,49 @@
+{
+  "cached_median_ms": {
+    "adam": 51.074902,
+    "centralized_ridge": 0.231881,
+    "gd": 59.317071,
+    "sharded_ridge": 1.797693
+  },
+  "fitting_median_ms": {
+    "adam": 139.059424,
+    "centralized_ridge": 105.005601,
+    "gd": 152.092259,
+    "sharded_ridge": 107.796556
+  },
+  "layouts": {
+    "centralized": {
+      "aggregation_elapsed_nanos": 8005962,
+      "fit_elapsed_nanos": 1113326,
+      "json_parse_ns": 54561233,
+      "json_preparation_ns": 320687144,
+      "process_wall_ns": 391558821,
+      "query_elapsed_nanos": 194501469,
+      "reply_bytes": 1303670,
+      "request_bytes": 7628772
+    },
+    "non_iid": {
+      "aggregation_elapsed_nanos": 20855425,
+      "fit_elapsed_nanos": 5109875,
+      "json_parse_ns": 61650273,
+      "json_preparation_ns": 305512797,
+      "process_wall_ns": 414377252,
+      "query_elapsed_nanos": 204203023,
+      "reply_bytes": 1303673,
+      "request_bytes": 7628796
+    }
+  },
+  "max_parameter_error": 2.3592239273284576e-16,
+  "max_quantization_error": 2.9796578725638928e-08,
+  "max_scaled_residual": 4.85722573273506e-17,
+  "observed_output_error": 3.1074353054605375e-07,
+  "output_error_bound": 1.5109777450561523e-05,
+  "scope": "derived summary of executed primary native qualification",
+  "source_results_sha256": "b0a4b965e49af46fb69d4fdb56e8c8ea094d59a65d62d88ad6053474c95d290e",
+  "split_prior_gap": 15.715315483430516,
+  "tuning_ms": {
+    "adam": 1116.559755,
+    "gd": 707.096794
+  },
+  "whole_run_ms": 10607.649464
+}
