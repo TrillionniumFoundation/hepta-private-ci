@@ -1,0 +1,70 @@
+{
+  "adapter": "AgentdPanelLearningHostV1",
+  "base_codex_rs": "d93b39e45e8321915e3da2a0639bf9f2066e8936",
+  "bindings": {
+    "tests/support/learning_cache.rs": "26ee631db9c4ec43d153ebbd1dc94e27e75080a024b8e6e2db1e87b22a2d8b6c",
+    "tests/support/learning_panel.rs": "880364a0406e52c85644cfe473a89b8e73fcad79771787cf54cc09956a6ea286",
+    "tests/support/learning_routed.rs": "bb774916b199d65dcb0a540975ca0c45d9a9814fd619610e37cf2fee9926264c"
+  },
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "change": {
+    "binary": "learning_runtime-043126f0c137eb47",
+    "bytes": 366430944,
+    "profile": [
+      "inherits=\"dev\"",
+      "opt-level=2",
+      "debug-assertions=true",
+      "overflow-checks=true",
+      "incremental=false",
+      "debug=0",
+      "codegen-units=16"
+    ],
+    "sha": "b1643f6a36d8733ac349e7c0280a2fcc072d6d7e626f1ee4c0e901b93f533fb2"
+  },
+  "cli": "4900ae2de0aa36cb00985e756723c238d7f94c37c4f58a635b37af938f77dbfa",
+  "cli_tree": "e970d583f4996f1b8a08af4137708332a1a921be",
+  "clippy": 0,
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--cargo-profile",
+    "signedcheck",
+    "--locked",
+    "--retries",
+    "0",
+    "--test-threads",
+    "4"
+  ],
+  "instrument": {
+    "atomic_abstain.py": "b2f671b0988a96751790312e0b5604e7203bb3a2a23add2229d43c260eb57027",
+    "paired_commits.py": "229b0e744fafeb16ae1716e90b838f03b7c8780f32e0726aef011c5aa8649756"
+  },
+  "jobs": 4,
+  "lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "offline": true,
+  "run": {
+    "raw_sha": "12425712bcba07415194979dcd65c20b34be0316a0dfdfcff19eaa86155b5dd9",
+    "summary": "417 passed, 13 skipped"
+  },
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "signedcheck_config": "a33832d4f009959fcdea95fc86d58c43551416f9cd0536a06bcabb7137e6ef06",
+  "source": {
+    "codex-rs/ext/skills/src/dynamic_skill_selector/character_ngram.rs": "a0bccc91af1069ddaca0543cdfcb8596f003cbd7c0bda6aaa1f349cfb36afc3f",
+    "codex-rs/ext/skills/src/dynamic_skill_selector/character_ngram_tests.rs": "e8b9a98832e94ee0b9edb544d17fbc6e870de5f5e545a5ca54d502b2bf39c487",
+    "codex-rs/hepta-agentd/tests/support/learning_cache.rs": "26ee631db9c4ec43d153ebbd1dc94e27e75080a024b8e6e2db1e87b22a2d8b6c",
+    "codex-rs/hepta-agentd/tests/support/learning_inference.rs": "560f163fb19a7447d2250076a60df9d4569ef16789a9d784cfd02d53ce2e2f7a"
+  },
+  "tested": {
+    "codex-rs/hepta-agentd/src/intelligence_cell.rs": "38526ee0b8589ee7eb979cbce57e2281c8ab759a5f59c9e251ed2e88ae36a67e",
+    "codex-rs/hepta-agentd/src/intelligence_cell_cohort_tests.rs": "3117ec2b4e7d3dd0c12f831677c659d38f2d7abd9ea29303a7063d82c7a8bbf9",
+    "codex-rs/hepta-agentd/src/intelligence_cell_completion.rs": "1a1fcf99e37c8ece3be039885fcac2bf17e80b97d348af4d88fef9279458c7de",
+    "codex-rs/hepta-agentd/src/intelligence_cell_role_tests.rs": "0591a6d94a9997e65826403b4e289812fc0e65f682ca0f9b11cf5c8950668391",
+    "codex-rs/hepta-agentd/src/intelligence_selected_evaluation_tests.rs": "62b25845f1992a818f6f0a41bbbb1fbc03c408ddb2995de62048bb25ea7d60d6",
+    "codex-rs/hepta-neuron/src/cell_kernel.rs": "ab567e107871a463e4c6599ed22ae7d4e97188b42845cced5a9bdb1e053ce5ba",
+    "codex-rs/hepta-neuron/src/cell_mixed.rs": "adbbed4993a38770deabbb16c11dd1017f48439642b61b04df18e9354ce37f57",
+    "codex-rs/hepta-neuron/src/cell_population.rs": "a422aa316b034402e350a21e0e3a6267e68e7f5d56f26b7e91de3100734b1b73",
+    "codex-rs/hepta-neuron/src/cell_role.rs": "69283b881d10ad87b32393c11222d6b17d9f5e3c489dad5f213a16bf979b687c"
+  }
+}
