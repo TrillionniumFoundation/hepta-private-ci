@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.fit64.four-corner-delivery-manifest.v1",
+  "revision": 2,
+  "execution_bundle": {
+    "bytes": 1504037,
+    "sha256": "9bc8fa2572cd408e6b6e337cd9ad822994b32c493c8293a175e5a3ba7bf7bbb0",
+    "blob_sha": "9600b2a024ec024a8bdd0c6fb1a08b060bb27a54"
+  },
+  "members": [
+    {
+      "name": "source/AUTH.template.json",
+      "role": "native",
+      "bytes": 8548,
+      "sha256": "42d821ec75c85b6661187ca3275351f702cded02446887ccd4893f631d1c2a86"
+    },
+    {
+      "name": "source/BRANCH_RESTRICTIONS.json",
+      "role": "native",
+      "bytes": 55676,
+      "sha256": "221aa9d36bdac246b64fe0706cb7689aaa06685417034d8b054d4adede5a77e5"
+    },
+    {
+      "name": "source/INPUTS.json",
+      "role": "native",
+      "bytes": 1425,
+      "sha256": "ed77432d5536b7c293985c4e905a9fcf5ba4be589e892d192be9b4e6150abd0b"
+    },
+    {
+      "name": "source/ORIGINAL_OUTPUT_MANIFEST.json",
+      "role": "native",
+      "bytes": 5378,
+      "sha256": "2647ecd5467b0e02ed6d1ad1a9fb2cbfdbcba54d5a052a378aa9f480ec544fec"
+    },
+    {
+      "name": "source/SOURCE_FREEZE.json",
+      "role": "native",
+      "bytes": 1717,
+      "sha256": "4f1501a70ced7162f243787e2d1917681c350f167c5f9cda4a3fc0a4381669e2"
+    },
+    {
+      "name": "source/common_clock_reference.py",
+      "role": "native",
+      "bytes": 18142,
+      "sha256": "7d846af8c44807b65ebc9185abc0c7034b2476107347d1daf61f13d9ceafeeed"
+    },
+    {
+      "name": "source/finite_risk_oracle.py",
+      "role": "native",
+      "bytes": 47205,
+      "sha256": "7cbeb5b74b49b41cb3f2c529205cef49ffe308997f789b74b823250bc5cadae5"
+    },
+    {
+      "name": "source/fit64_restricted_risk_adapter.py",
+      "role": "native",
+      "bytes": 25593,
+      "sha256": "23396770e41e1832262e63ab77e0c3b1118256339292ed6c16fac679859135c7"
+    },
+    {
+      "name": "source/fit64_risk_oracle_adapter.py",
+      "role": "native",
+      "bytes": 29744,
+      "sha256": "43dde12a766c8963badf9bb128b7d0775bd77d07eb81f6c9448fde1e07d572dc"
+    },
+    {
+      "name": "source/risk_entry.py",
+      "role": "native",
+      "bytes": 23202,
+      "sha256": "93045a239e5b796ca8c66b4ca8778c4d1b0f93f5f44c63a8bfce41773ed2830f"
+    },
+    {
+      "name": "source/risk_runtime.py",
+      "role": "native",
+      "bytes": 6115,
+      "sha256": "878b952385723f3c9c449a8501198a097cc77725577dbbad6e0983e43a4fda2a"
+    },
+    {
+      "name": "source/risk_start.py",
+      "role": "native",
+      "bytes": 14782,
+      "sha256": "adab0d1a0396b522a421fc818f12fd51cf357f95c2d7115dbbf78e06f80e3d58"
+    },
+    {
+      "name": "materialize_risk_run.py",
+      "role": "materializer_or_delivery",
+      "bytes": 18454,
+      "sha256": "08dc30be7762771105d775cf100e00415f777d7c29a8943afbbb18e395181639"
+    },
+    {
+      "name": "SOURCE_BUNDLE.json",
+      "role": "materializer_or_delivery",
+      "bytes": 252739,
+      "sha256": "73eca09b0cdda3d57fa379fb9cc5f1a74211d6ec8a61a98594d7a12372adabac"
+    },
+    {
+      "name": "MATERIALIZE_CONFIG.template.json",
+      "role": "materializer_or_delivery",
+      "bytes": 338336,
+      "sha256": "4a1d5da4478d8a7bee0868fb53372a58ef47be31c1291d53f1008e175a45fec3"
+    },
+    {
+      "name": "MATERIALIZE_REQUEST.template.json",
+      "role": "materializer_or_delivery",
+      "bytes": 405925,
+      "sha256": "4a117b2a4033eb52e57a39e5e002627ac130bbae1357fe17a7ecf1af54367f48"
+    },
+    {
+      "name": "REQUEST.template.json",
+      "role": "materializer_or_delivery",
+      "bytes": 2677,
+      "sha256": "c6b00bbad92cb1adcba13f0a45b185c379713da425c0263dc497a14961352233"
+    },
+    {
+      "name": "SCHEMA_FIX.patch",
+      "role": "materializer_or_delivery",
+      "bytes": 556,
+      "sha256": "a4fe6a4635a731612e85ebff2d027f4485d0e10ae2f06501a117b3eb2b0ab1fb"
+    },
+    {
+      "name": "PARENT_DELTA.patch",
+      "role": "materializer_or_delivery",
+      "bytes": 30773,
+      "sha256": "9d6cd7b4981059fe617deaa882bf33c8586b03ab4873ec8cd095cb95d7f6e656"
+    },
+    {
+      "name": "CONTRACT.md",
+      "role": "materializer_or_delivery",
+      "bytes": 12591,
+      "sha256": "1a8935fa1cbbf585a4feae426deeaf0f585d24200d4c7ef93abd40733c7460fc"
+    },
+    {
+      "name": "BUDGET.json",
+      "role": "materializer_or_delivery",
+      "bytes": 4071,
+      "sha256": "6bb17633c7be4e1439b5c46e5ab600fe850036938cdcbaf7dac90ad104f10c09"
+    },
+    {
+      "name": "STATIC.json",
+      "role": "materializer_or_delivery",
+      "bytes": 10885,
+      "sha256": "568d9c34fc2d7126f2c708c72b55df5a4b407eca35ce1533b262682e3eca9de6"
+    },
+    {
+      "name": "SOURCE_MAP.json",
+      "role": "materializer_or_delivery",
+      "bytes": 4847,
+      "sha256": "9378b73a4eabc88ac0ad3634cd34218883b6bb58dcacea16bae474f3f80b1a1b"
+    }
+  ],
+  "member_count": 23,
+  "member_bytes": 1319381,
+  "native_count": 12,
+  "native_bytes": 237527,
+  "Python": 7,
+  "reused_individual_blobs": [
+    {
+      "name": "risk_runtime.py",
+      "blob_sha": "d3fceaf62c8157304f191b98f83563174f336ba4",
+      "bytes": 6115,
+      "sha256": "878b952385723f3c9c449a8501198a097cc77725577dbbad6e0983e43a4fda2a"
+    },
+    {
+      "name": "fit64_risk_oracle_adapter.py",
+      "blob_sha": "75b18142d6933fc03c0dea9f5fa0c8e0be9c6b10",
+      "bytes": 29744,
+      "sha256": "43dde12a766c8963badf9bb128b7d0775bd77d07eb81f6c9448fde1e07d572dc"
+    },
+    {
+      "name": "finite_risk_oracle.py",
+      "blob_sha": "188ea6dbcb9191ff0701e3798c4f99128b98b69c",
+      "bytes": 47205,
+      "sha256": "7cbeb5b74b49b41cb3f2c529205cef49ffe308997f789b74b823250bc5cadae5"
+    },
+    {
+      "name": "common_clock_reference.py",
+      "blob_sha": "bf34e57af52475651c9aeaa2fc2d869c0c061fd4",
+      "bytes": 18142,
+      "sha256": "7d846af8c44807b65ebc9185abc0c7034b2476107347d1daf61f13d9ceafeeed"
+    },
+    {
+      "name": "INPUTS.json",
+      "blob_sha": "eaad4b1296ddb3c1e0c9dd9bed722952ee56dd0d",
+      "bytes": 1425,
+      "sha256": "ed77432d5536b7c293985c4e905a9fcf5ba4be589e892d192be9b4e6150abd0b"
+    },
+    {
+      "name": "ORIGINAL_OUTPUT_MANIFEST.json",
+      "blob_sha": "64e7b4fe41efd8b48f7e1d3a8b0646570c9a819f",
+      "bytes": 5378,
+      "sha256": "2647ecd5467b0e02ed6d1ad1a9fb2cbfdbcba54d5a052a378aa9f480ec544fec"
+    }
+  ],
+  "supersedes": {
+    "INDEX": {
+      "blob_sha": "9f957d9db27bd7e84d504584d0e1843f57cec852",
+      "bytes": 4813,
+      "sha256": "875adefdc7cdf55d608a0f429187c6e3973b20fe68d04f527a921263ac86376f"
+    },
+    "EXECUTION_BUNDLE": {
+      "blob_sha": "1ca32a23dc7ec9088c92df799368a3b23b6e11d5",
+      "bytes": 1498738,
+      "sha256": "a357677b88baa8dcb254ee1e4125d7e6609b9307aaabbcfaae902ae5c14f6fe2"
+    },
+    "MANIFEST": {
+      "blob_sha": "78280776b203e817ad2e7d78d00c9f5b57bd7a13",
+      "bytes": 5972,
+      "sha256": "6b65c673a776666c531748a75f825ea55a5e02483b49ee01af5a0f4e1b587fda"
+    },
+    "prior_package_dispatched": false
+  },
+  "actuals": null
+}

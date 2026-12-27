@@ -1,0 +1,11 @@
+--- a/risk_entry.py
++++ b/risk_entry.py
+@@ -112,7 +112,7 @@
+         raw,row=read_file(SOURCE/"INPUTS.json",WORK,128<<10)
+         input_spec=decode(raw)
+         need(row["pin"]==auth["inputs"] and
++             input_spec["schema"]=="hepta.fit64.risk-run-inputs.v1" and
+-             input_spec["schema"]=="hepta.fit64.risk-four-corner-inputs.v1" and
+              input_spec["original_output"]==str(ORIGINAL) and
+              input_spec["original_manifest"]==auth["original_manifest"] and
+              set(input_spec["members"])==set(INPUT_NAMES) and
