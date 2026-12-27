@@ -32,7 +32,12 @@ fn session(policy: PolicyV1) -> SessionV1 {
         max_refinements: 2,
         decoder_macs: [6_656, 69_632, 53_248, 200_704],
         refine_macs: [8_704; 4],
-        latent_digests: [digest(/*tag*/ 2), digest(/*tag*/ 3), digest(/*tag*/ 4), digest(/*tag*/ 5)],
+        latent_digests: [
+            digest(/*tag*/ 2),
+            digest(/*tag*/ 3),
+            digest(/*tag*/ 4),
+            digest(/*tag*/ 5),
+        ],
         policy,
     })
     .unwrap()
@@ -121,11 +126,10 @@ fn snapshot_rejections_do_not_invoke_the_evaluator_or_change_state() {
     wrong_balance.remaining_macs -= 1;
     let calls = Cell::new(/*value*/ 0);
     for expected in [wrong_session, wrong_version, wrong_latents, wrong_balance] {
-        let result: Result<_, PortfolioError> =
-            owner.choose_joint_v1(expected, |_, _, menu| {
-                calls.set(calls.get() + 1);
-                Ok(value_table(menu, [0.0; 5]))
-            });
+        let result: Result<_, PortfolioError> = owner.choose_joint_v1(expected, |_, _, menu| {
+            calls.set(calls.get() + 1);
+            Ok(value_table(menu, [0.0; 5]))
+        });
         assert_eq!(result, Err(PortfolioError::SnapshotMismatch));
         assert_unchanged(&owner, before);
     }
@@ -147,17 +151,33 @@ fn complete_table_errors_preserve_original_error_order_and_state() {
     let mut ineligible = base;
     ineligible[1].value = 1.0;
     let cases = [
-        (PolicyV1::Adaptive, cost_before_nan, PortfolioError::CostMismatch),
-        (PolicyV1::Adaptive, nan_before_cost, PortfolioError::NonFiniteValue),
+        (
+            PolicyV1::Adaptive,
+            cost_before_nan,
+            PortfolioError::CostMismatch,
+        ),
+        (
+            PolicyV1::Adaptive,
+            nan_before_cost,
+            PortfolioError::NonFiniteValue,
+        ),
         (PolicyV1::Adaptive, duplicate, PortfolioError::InvalidTable),
-        (PolicyV1::Clean, ineligible, PortfolioError::NonZeroIneligible),
+        (
+            PolicyV1::Clean,
+            ineligible,
+            PortfolioError::NonZeroIneligible,
+        ),
     ];
     for (policy, table, expected_error) in cases {
         let mut direct = session(policy.clone());
         let mut adapted = session(policy);
         let before = adapted.snapshot();
-        let direct_result =
-            direct.choose(before.session_id, before.version, before.joint_digest(), &table);
+        let direct_result = direct.choose(
+            before.session_id,
+            before.version,
+            before.joint_digest(),
+            &table,
+        );
         let calls = Cell::new(/*value*/ 0);
         let adapted_result: Result<_, PortfolioError> =
             adapted.choose_joint_v1(before, |_, _, _| {
@@ -180,12 +200,11 @@ fn canonical_tie_and_near_tie_selection_still_comes_from_choose() {
     ] {
         let mut owner = session(PolicyV1::Adaptive);
         let before = owner.snapshot();
-        let result: Result<_, PortfolioError> =
-            owner.choose_joint_v1(before, |_, _, menu| {
-                let mut table = value_table(menu, [0.0, text_value, -1.0, -1.0, -1.0]);
-                table.swap(/*a*/ 0, /*b*/ 4);
-                Ok(table)
-            });
+        let result: Result<_, PortfolioError> = owner.choose_joint_v1(before, |_, _, menu| {
+            let mut table = value_table(menu, [0.0, text_value, -1.0, -1.0, -1.0]);
+            table.swap(/*a*/ 0, /*b*/ 4);
+            Ok(table)
+        });
         assert_eq!(result.unwrap().0.action, expected);
     }
 }
@@ -195,23 +214,27 @@ fn refinement_and_emission_use_pending_versions_and_preserve_the_emit_reserve() 
     let mut owner = session(PolicyV1::Adaptive);
     for step in 0..2u8 {
         let before = owner.snapshot();
-        assert_eq!(owner.ready_menu_v1().unwrap().map(|row| row.eligible), [true; 5]);
-        let result: Result<_, PortfolioError> =
-            owner.choose_joint_v1(before, |_, _, menu| {
-                Ok(value_table(menu, [0.0, 1.0, 0.0, 0.0, 0.0]))
-            });
+        assert_eq!(
+            owner.ready_menu_v1().unwrap().map(|row| row.eligible),
+            [true; 5]
+        );
+        let result: Result<_, PortfolioError> = owner.choose_joint_v1(before, |_, _, menu| {
+            Ok(value_table(menu, [0.0, 1.0, 0.0, 0.0, 0.0]))
+        });
         let (selected, pending) = result.unwrap();
         assert_eq!(selected.action, ActionV1::Refine(ModalityV1::Text));
         assert_eq!(pending.version, u64::from(step) + 1);
         assert_eq!(pending.counts[0], u16::from(step) + 1);
-        assert_eq!(pending.remaining_macs, 347_648 - 8_704 * (u64::from(step) + 1));
+        assert_eq!(
+            pending.remaining_macs,
+            347_648 - 8_704 * (u64::from(step) + 1)
+        );
         assert_eq!(owner.ready_menu_v1(), Err(PortfolioError::PendingExecution));
         let calls = Cell::new(/*value*/ 0);
-        let blocked: Result<_, PortfolioError> =
-            owner.choose_joint_v1(pending, |_, _, menu| {
-                calls.set(calls.get() + 1);
-                Ok(value_table(menu, [0.0; 5]))
-            });
+        let blocked: Result<_, PortfolioError> = owner.choose_joint_v1(pending, |_, _, menu| {
+            calls.set(calls.get() + 1);
+            Ok(value_table(menu, [0.0; 5]))
+        });
         assert_eq!(blocked, Err(PortfolioError::PendingExecution));
         assert_eq!(calls.get(), 0);
         assert_unchanged(&owner, pending);
@@ -223,7 +246,12 @@ fn refinement_and_emission_use_pending_versions_and_preserve_the_emit_reserve() 
         );
         assert_unchanged(&owner, pending);
         owner
-            .confirm_refinement(pending.session_id, pending.version, ModalityV1::Text, hashes)
+            .confirm_refinement(
+                pending.session_id,
+                pending.version,
+                ModalityV1::Text,
+                hashes,
+            )
             .unwrap();
         assert_eq!(owner.snapshot().version, pending.version);
         assert_eq!(owner.snapshot().phase, PhaseV1::Ready);
@@ -231,11 +259,13 @@ fn refinement_and_emission_use_pending_versions_and_preserve_the_emit_reserve() 
 
     let before = owner.snapshot();
     let menu = owner.ready_menu_v1().unwrap();
-    assert_eq!(menu.map(|row| row.eligible), [true, false, false, false, false]);
-    let refused: Result<_, PortfolioError> =
-        owner.choose_joint_v1(before, |_, _, rows| {
-            Ok(value_table(rows, [0.0, 1.0, 0.0, 0.0, 0.0]))
-        });
+    assert_eq!(
+        menu.map(|row| row.eligible),
+        [true, false, false, false, false]
+    );
+    let refused: Result<_, PortfolioError> = owner.choose_joint_v1(before, |_, _, rows| {
+        Ok(value_table(rows, [0.0, 1.0, 0.0, 0.0, 0.0]))
+    });
     assert_eq!(refused, Err(PortfolioError::NonZeroIneligible));
     assert_unchanged(&owner, before);
 
@@ -247,25 +277,39 @@ fn refinement_and_emission_use_pending_versions_and_preserve_the_emit_reserve() 
     assert_eq!(pending.remaining_macs, 0);
     assert_eq!(pending.phase, PhaseV1::AwaitOutputs);
     assert_eq!(owner.ready_menu_v1(), Err(PortfolioError::PendingExecution));
-    let outputs = [digest(/*tag*/ 30), digest(/*tag*/ 31), digest(/*tag*/ 32), digest(/*tag*/ 33)];
+    let outputs = [
+        digest(/*tag*/ 30),
+        digest(/*tag*/ 31),
+        digest(/*tag*/ 32),
+        digest(/*tag*/ 33),
+    ];
     assert_eq!(
-        owner.confirm_emission(before.session_id, before.version, pending.joint_digest(), outputs),
+        owner.confirm_emission(
+            before.session_id,
+            before.version,
+            pending.joint_digest(),
+            outputs
+        ),
         Err(PortfolioError::SnapshotMismatch),
     );
     assert_unchanged(&owner, pending);
     owner
-        .confirm_emission(pending.session_id, pending.version, pending.joint_digest(), outputs)
+        .confirm_emission(
+            pending.session_id,
+            pending.version,
+            pending.joint_digest(),
+            outputs,
+        )
         .unwrap();
     let sealed = owner.snapshot();
     assert_eq!(sealed.phase, PhaseV1::Sealed);
     assert_eq!(owner.output_digests(), Some(outputs));
     assert_eq!(owner.ready_menu_v1(), Err(PortfolioError::Sealed));
     let calls = Cell::new(/*value*/ 0);
-    let blocked: Result<_, PortfolioError> =
-        owner.choose_joint_v1(sealed, |_, _, rows| {
-            calls.set(calls.get() + 1);
-            Ok(value_table(rows, [0.0; 5]))
-        });
+    let blocked: Result<_, PortfolioError> = owner.choose_joint_v1(sealed, |_, _, rows| {
+        calls.set(calls.get() + 1);
+        Ok(value_table(rows, [0.0; 5]))
+    });
     assert_eq!(blocked, Err(PortfolioError::Sealed));
     assert_eq!(calls.get(), 0);
     assert_eq!(owner.snapshot(), sealed);
