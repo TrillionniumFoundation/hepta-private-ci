@@ -21,11 +21,48 @@ impl ProductionDurableWriter {
         if self.live_verifier.is_none() {
             return Err(ProductionWriterError::LiveVerifierRequired);
         }
-        self.verify_authority().await?;
+        self.verify_observation_authority().await?;
         let result = self.lease.retained_operation(operation_id).await?;
-        self.verify_authority().await?;
+        self.verify_observation_authority().await?;
         self.verify_observation_live_authority()?;
         Ok(result)
+    }
+
+    /// Keep durability and the exact bound lease head in one read snapshot.
+    pub(super) async fn verify_observation_authority(&self) -> Result<(), ProductionWriterError> {
+        self.verify_observation_live_authority()?;
+        let mut transaction = self
+            .store
+            .observation_pool()
+            .begin()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        let journal_mode: String = sqlx::query_scalar(/*sql*/ "PRAGMA journal_mode")
+            .fetch_one(&mut *transaction)
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        let synchronous: i64 = sqlx::query_scalar(/*sql*/ "PRAGMA synchronous")
+            .fetch_one(&mut *transaction)
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        if !journal_mode.eq_ignore_ascii_case(super::PRODUCTION_DURABLE_WRITER_JOURNAL_MODE)
+            || synchronous != super::PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL
+        {
+            return Err(ProductionWriterError::Durability(format!(
+                "required journal_mode=WAL and synchronous=FULL, observed mode={journal_mode:?} synchronous={synchronous}"
+            )));
+        }
+        // Preserve the current head-only hot-path check. Whole event, outbox
+        // and operation-chain audits remain on their existing open, recovery
+        // and lifecycle paths; this helper adds no independent history.
+        self.lease
+            .require_current_transaction(&mut transaction)
+            .await?;
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        self.verify_observation_live_authority()
     }
 
     pub(super) fn verify_observation_live_authority(&self) -> Result<(), ProductionWriterError> {

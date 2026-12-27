@@ -12,7 +12,7 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
-        self.verify_authority().await?;
+        self.verify_observation_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
                 "reconcile batch limit must be 1..=256".to_string(),

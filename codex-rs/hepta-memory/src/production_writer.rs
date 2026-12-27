@@ -1125,7 +1125,7 @@ impl ProductionDurableWriter {
         &self,
         occurrence_key: impl Into<String>,
     ) -> Result<LocalOutcomeState, ProductionWriterError> {
-        self.verify_authority().await?;
+        self.verify_observation_authority().await?;
         let state = self.lease.status(occurrence_key).await?;
         self.verify_observation_live_authority()?;
         Ok(state)
@@ -1194,7 +1194,7 @@ impl ProductionDurableWriter {
                 .reconcile_hos2_target_batch(target, limit, cursor)
                 .await;
         }
-        self.verify_authority().await?;
+        self.verify_observation_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
                 "reconcile batch limit must be 1..=256".to_string(),
@@ -2747,8 +2747,9 @@ pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     /// Managed owners keep the concrete protected-entry transaction path.
     /// Override to carry the sealed claim through preparation and consume it at
     /// the actual synchronous effect entry. The compatibility default retains
-    /// delivery-only validation; it does not qualify legacy async adapters as
-    /// physical final-use boundaries.
+    /// the original active-effect fence until completion, cancellation or unwind.
+    /// Physical final-use qualification still requires the adapter's explicit
+    /// synchronous boundary.
     ///
     /// `Err(FinalUseError)` asserts that the requested destination effect or
     /// worker boundary was not entered. After possible entry, return
@@ -2766,10 +2767,10 @@ pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
                 token,
                 expected,
             } = dispatch;
-            let final_use_authority: FinalUseAuthority = authority;
-            let future = final_use_authority
-                .with_verified_use(token, &expected, || self.dispatch(request))?;
-            Ok(future.await)
+            FinalUseAuthority::with_verified_use_async(&authority, token, &expected, || {
+                self.dispatch(request)
+            })
+            .await
         })
     }
 
@@ -4945,3 +4946,7 @@ mod final_use_dispatch_tests {
 #[cfg(all(test, unix))]
 #[path = "production_notes_pre_entry_tests.rs"]
 mod notes_pre_entry_tests;
+
+#[cfg(all(test, unix))]
+#[path = "production_unmanaged_effect_guard_tests.rs"]
+mod unmanaged_effect_guard_tests;
