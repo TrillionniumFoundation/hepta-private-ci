@@ -1,0 +1,6 @@
+    pub fn of_bytes(bytes: &[u8]) -> Self {
+        let digest = Sha256::digest(bytes);
+        let mut value = [0; 32];
+        value.copy_from_slice(&digest);
+        Self(value)
+    }

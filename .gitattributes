@@ -47,3 +47,21 @@ hia/tests/fixtures/memory_recall_decision/*.rs.txt text eol=lf
 # Frozen Rust oracles are hashed and split using their exact LF source bytes.
 hia/tests/fixtures/**/*.rs text eol=lf
 hia/tests/fixtures/**/*.rs.txt text eol=lf
+
+hia/tests/fixtures/prompt_request_admission/*.rs.txt text eol=lf
+# Preserve exact original portfolio source and differential fixtures on Windows.
+hia/tests/fixtures/prompt_portfolio_selection/** text eol=lf
+
+# Preserve the exact calibrated selector and original Rust oracle sources.
+hia/tests/fixtures/intuition_selection/** text eol=lf
+
+hia/tests/fixtures/intuition_assignment/*.rs.txt text eol=lf
+
+hia/tests/fixtures/intuition_distribution/*.rs.txt text eol=lf
+hia/tests/fixtures/intuition_distribution/*.json text eol=lf
+hia/tests/fixtures/intuition_distribution/*.zlib -text
+
+# These exact historical bytes are checked by their source-authority hashes.
+hia/tests/fixtures/ndu_original_reference/dependency-authority/upstream/cpufeatures-0.2.17/Cargo.toml.txt -whitespace
+hia/tests/fixtures/prompt_portfolio_selection/source.commit.raw -whitespace
+hia/tests/fixtures/prompt_request_admission/original_optimizer.rs.txt -whitespace

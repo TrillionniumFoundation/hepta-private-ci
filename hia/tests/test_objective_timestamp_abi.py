@@ -89,6 +89,44 @@ def exercise(library, symbol, work, report):
     return inputs
 
 
+QUALIFICATION_PATHS = (
+    'codex-rs/hepta-objective/src/objective_admission.rs',
+    'codex-rs/hepta-objective/src/objective_timestamp_native.rs',
+    'codex-rs/hepta-objective/src/objective_admission_tests.rs',
+    'codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs',
+    'codex-rs/hepta-objective/src/objective_timestamp_tests.rs',
+    'codex-rs/utils/hia-native/src/objective_timestamp.rs',
+    'codex-rs/hepta-intelligence/src/objective_run.rs',
+    'codex-rs/hepta-agentd/src/objective_runtime.rs',
+    'hia/tests/fixtures/objective_timestamp_admission_original.rs.txt',
+    'hia/tests/objective_timestamp_oracle.py',
+    'hia/tests/test_objective_timestamp_abi.py',
+)
+
+
+def qualification_sources(contract, report):
+    rows = contract.get("qualification_sources")
+    require(isinstance(rows, list)
+            and all(isinstance(row, dict) for row in rows)
+            and [row.get("path") for row in rows] == list(QUALIFICATION_PATHS),
+            "current timestamp qualification source inventory differs")
+    files = []
+    for row in rows:
+        require(set(row) == {"path", "bytes", "sha256"}, "qualification source fields differ")
+        path = ROOT / row["path"]
+        require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
+        raw = path.read_bytes()
+        require(len(raw) == row["bytes"] and sha(raw) == row["sha256"],
+                "current timestamp qualification source changed: " + row["path"])
+        files.append(path)
+    require(json.loads((ROOT / "hia/toolchain.json").read_bytes())["revision"]
+            == contract["hepta_revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
+            and json.loads((ROOT / "hia/toolchain.json").read_bytes())["bootstrap_sha256"]
+            == "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a", "timestamp integration/compiler binding differs")
+    report["current_qualification_sources"] = rows
+    return files
+
+
 def verify(args, report):
     original()
     source = ROOT / "hia/objective_timestamp.hepta"
@@ -98,6 +136,7 @@ def verify(args, report):
             and contract["source_sha256"] == sha(source.read_bytes())
             and contract["source_bytes"] == source.stat().st_size
             and contract["source_authority"] == AUTHORITY, "timestamp contract/source drift")
+    qualification_files = qualification_sources(contract, report)
     formal = args.library_dir is not None
     if formal:
         from test_network_host_abi import native_inputs, recheck_inputs
@@ -112,7 +151,7 @@ def verify(args, report):
         report["development_scope"] = "Isolated raw kernel; complete build admission remains required."
     from objective_timestamp_oracle import __file__ as oracle_file
     files = [Path(__file__).resolve(), Path(oracle_file).resolve(), source, contract_path,
-             ROOT / AUTHORITY["fixture"], library]
+             ROOT / AUTHORITY["fixture"], library, *qualification_files]
     report.setdefault("inputs", {}).update({str(path): sha(path.read_bytes()) for path in files})
     before = dict(report["inputs"])
     require(all(sha(Path(path).read_bytes()) == value for path, value in before.items()),

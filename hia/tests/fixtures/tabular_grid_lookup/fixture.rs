@@ -5,7 +5,9 @@ fn key_name(prefix: char, bytes: usize, ordinal: usize) -> String {
     format!("{}{:07}", prefix.to_string().repeat(bytes - 7), ordinal)
 }
 
-fn fixture_with_cells(cells: Vec<TabularOperatorCellV1>) -> ProjectionResult<(LoadedTabularOperatorV1, usize)> {
+fn fixture_with_cells(
+    cells: Vec<TabularOperatorCellV1>,
+) -> ProjectionResult<(LoadedTabularOperatorV1, usize)> {
     let digest = Digest32::from_array([7; 32]);
     let artifact = TabularOperatorArtifactV1 {
         artifact_id: StableId::new("artifact:lookup-projection")?,
@@ -27,7 +29,12 @@ fn fixture_with_cells(cells: Vec<TabularOperatorCellV1>) -> ProjectionResult<(Lo
     Ok((LoadedTabularOperatorV1 { artifact }, payload_bytes))
 }
 
-fn fixture(sensors: usize, actions: usize, sensor_bytes: usize, action_bytes: usize) -> ProjectionResult<(LoadedTabularOperatorV1, usize)> {
+fn fixture(
+    sensors: usize,
+    actions: usize,
+    sensor_bytes: usize,
+    action_bytes: usize,
+) -> ProjectionResult<(LoadedTabularOperatorV1, usize)> {
     let mut cells = Vec::with_capacity(sensors * actions);
     let values = [i64::MIN, i64::MIN + 1, -1, 0, 1, i64::MAX - 1, i64::MAX];
     for sensor in 0..sensors {

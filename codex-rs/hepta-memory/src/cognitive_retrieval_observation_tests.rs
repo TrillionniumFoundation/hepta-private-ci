@@ -565,11 +565,17 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
         values[rank.saturating_sub(1).min(values.len() - 1)]
     }
 
+    let probe_started = std::time::Instant::now();
+    eprintln!("MEMORY_RETRIEVAL_PHASE phase=initial_open_begin elapsed_ns=0");
     let temp = TempDir::new().expect("temp");
     let owner = agent_id(/*suffix*/ 90);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
+    eprintln!(
+        "MEMORY_RETRIEVAL_PHASE phase=initial_open_end elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
     let access = CognitiveAccess::agent_private(owner);
     for index in 0..1024 {
         remember(
@@ -582,7 +588,18 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
             ),
         )
         .await;
+        if index < 4 || (index + 1) % 128 == 0 {
+            eprintln!(
+                "MEMORY_RETRIEVAL_PHASE phase=seed_progress completed={} elapsed_ns={}",
+                index + 1,
+                probe_started.elapsed().as_nanos(),
+            );
+        }
     }
+    eprintln!(
+        "MEMORY_RETRIEVAL_PHASE phase=seed_complete records=1024 elapsed_ns={}",
+        probe_started.elapsed().as_nanos(),
+    );
     let request = RetrievalRequest::new("Qualification Beacon", 200);
     let mut retrieval_micros = Vec::with_capacity(200);
     let mut revalidation_micros = Vec::with_capacity(200);
@@ -610,6 +627,13 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
                 .all(|status| matches!(status, RevalidationStatus::Current(_)))
         );
         revalidation_micros.push(started.elapsed().as_micros());
+        let completed = retrieval_micros.len();
+        if completed.is_power_of_two() || completed == 200 {
+            eprintln!(
+                "MEMORY_RETRIEVAL_PHASE phase=sample_progress completed={completed} elapsed_ns={}",
+                probe_started.elapsed().as_nanos(),
+            );
+        }
     }
     retrieval_micros.sort_unstable();
     revalidation_micros.sort_unstable();

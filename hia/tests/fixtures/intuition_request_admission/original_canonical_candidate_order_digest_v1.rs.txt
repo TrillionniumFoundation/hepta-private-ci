@@ -1,0 +1,11 @@
+pub fn canonical_candidate_order_digest_v1(
+    candidates: &[CalibratedActionCandidateV1],
+) -> Result<Digest32, CalibratedError> {
+    validate_candidate_count(candidates.len())?;
+    let mut bytes = b"hepta.intuition.calibrated-candidate-order.v1".to_vec();
+    push_len(&mut bytes, candidates.len())?;
+    for candidate in candidates {
+        push_id(&mut bytes, &candidate.candidate_id)?;
+    }
+    Ok(Digest32::of_bytes(&bytes))
+}

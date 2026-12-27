@@ -683,3 +683,7 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
 #[cfg(unix)]
 #[path = "durable_dispatch_tests.rs"]
 mod final_entry;
+
+#[cfg(all(feature = "hia-native", unix))]
+#[path = "owner_handoff_store_tests.rs"]
+mod owner_handoff_tests;

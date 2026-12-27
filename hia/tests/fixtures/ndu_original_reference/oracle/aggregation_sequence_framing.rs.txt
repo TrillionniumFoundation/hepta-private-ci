@@ -1,0 +1,284 @@
+// Source-only proposal. This is a fixed-corpus original-Rust oracle mode, not
+// an expanded HIA ABI. The ordinary aggregation mode retains 32768 updates.
+// Every arithmetic transition below calls the exact frozen aggregate_values.
+
+struct SequenceSlot {
+    operator: AggregationOperator,
+    initial: Option<i64>,
+}
+
+struct SequenceCase {
+    label: &'static str,
+    slots: Vec<SequenceSlot>,
+    updates: Vec<(usize, i64)>,
+    expected_chunks: usize,
+}
+
+struct SequenceChunk {
+    start: usize,
+    updates: usize,
+    input_bytes: usize,
+    input_digest: Digest32,
+    raw: Vec<u8>,
+}
+
+fn fixed_sequence(case_id: u64) -> Result<SequenceCase, String> {
+    let case = match case_id {
+        0 => SequenceCase {
+            label: "three-successful-chunks",
+            slots: vec![
+                SequenceSlot { operator: AggregationOperator::Sum, initial: None },
+                SequenceSlot { operator: AggregationOperator::RequireEqual, initial: None },
+            ],
+            updates: (0_usize..70000).map(|index| {
+                let value = if index % 2 == 1 { 7 } else { (index % 31) as i64 - 15 };
+                (index % 2, value)
+            }).collect(),
+            expected_chunks: 3,
+        },
+        1 => {
+            let mut updates = vec![(0_usize, 0_i64); 32768];
+            let failing_update = (0_usize, 1_i64);
+            updates.push(failing_update);
+            SequenceCase {
+                label: "overflow-on-second-chunk-first-update",
+                slots: vec![SequenceSlot {
+                    operator: AggregationOperator::Sum,
+                    initial: Some(i64::MAX),
+                }],
+                updates,
+                expected_chunks: 2,
+            }
+        }
+        2 => {
+            let mut updates = vec![(0_usize, 17_i64); 2 * 32768];
+            let failing_update = (0_usize, 18_i64);
+            updates.push(failing_update);
+            let initial_value = 17_i64;
+            SequenceCase {
+                label: "conflict-on-third-chunk-first-update",
+                slots: vec![SequenceSlot {
+                    operator: AggregationOperator::RequireEqual,
+                    initial: Some(initial_value),
+                }],
+                updates,
+                expected_chunks: 3,
+            }
+        }
+        _ => return Err("unknown fixed aggregation sequence".to_owned()),
+    };
+    Ok(case)
+}
+
+fn sequence_operator_code(operator: AggregationOperator) -> u64 {
+    match operator {
+        AggregationOperator::Sum => 1,
+        AggregationOperator::Maximum => 2,
+        AggregationOperator::Minimum => 3,
+        AggregationOperator::RequireEqual => 4,
+    }
+}
+
+// The full sequence encoding is retained only as a source-identity commitment.
+// It is never sent to HIA or to original_raw_frame if updates.len() > 32768.
+fn sequence_input_bytes(
+    slots: &[SequenceSlot],
+    states: &[Option<i64>],
+    updates: &[(usize, i64)],
+) -> Result<Vec<u8>, String> {
+    use crate::wire::{require, words};
+    require(slots.len() == states.len(), "sequence slot/state extent differs")?;
+    let mut raw = words(&[
+        1,
+        u64::try_from(slots.len()).map_err(|_| "slot count exceeds u64")?,
+        u64::try_from(updates.len()).map_err(|_| "update count exceeds u64")?,
+        0,
+    ]);
+    for (slot, state) in slots.iter().zip(states) {
+        raw.extend_from_slice(&sequence_operator_code(slot.operator).to_le_bytes());
+        raw.extend_from_slice(&u64::from(state.is_some()).to_le_bytes());
+        raw.extend_from_slice(&state.unwrap_or(/*default*/ 0).to_le_bytes());
+    }
+    for (slot, value) in updates {
+        require(*slot < slots.len(), "sequence update references missing slot")?;
+        raw.extend_from_slice(&u64::try_from(*slot).map_err(|_| "slot exceeds u64")?.to_le_bytes());
+        raw.extend_from_slice(&value.to_le_bytes());
+    }
+    Ok(raw)
+}
+
+fn sequence_reply_bytes(
+    axes: &[StableId],
+    states: &BTreeMap<StableId, FixedQ32>,
+    status: u64,
+    applied: usize,
+    failed_slot: u64,
+) -> Result<Vec<u8>, String> {
+    let mut raw = crate::wire::words(&[
+        1,
+        u64::try_from(axes.len()).map_err(|_| "slot count exceeds u64")?,
+        status,
+        u64::try_from(applied).map_err(|_| "applied count exceeds u64")?,
+        failed_slot,
+        0,
+    ]);
+    for axis in axes {
+        let state = states.get(axis);
+        raw.extend_from_slice(&u64::from(state.is_some()).to_le_bytes());
+        raw.extend_from_slice(&state.map_or(/*default*/ 0, |value| value.raw()).to_le_bytes());
+    }
+    Ok(raw)
+}
+
+pub(crate) fn original_sequence_frame(input: &[u8]) -> Result<crate::wire::FrameOutput, String> {
+    use crate::wire::{require, signed, word, words};
+    require(input.len() == 32, "sequence descriptor extent differs")?;
+    require(word(input, /*offset*/ 0)? == 1, "sequence descriptor version differs")?;
+    let case_id = word(input, /*offset*/ 8)?;
+    require(word(input, /*offset*/ 16)? == 0 && word(input, /*offset*/ 24)? == 0,
+            "sequence descriptor reserved words differ")?;
+    let case = fixed_sequence(case_id)?;
+    require(case.updates.len() <= 70000, "fixed sequence extent changed")?;
+    require(!case.updates.is_empty() && !case.slots.is_empty() && case.slots.len() <= 80,
+            "fixed sequence shape changed")?;
+    let mut axes = Vec::with_capacity(case.slots.len());
+    let mut rules = BTreeMap::new();
+    let mut initial = BTreeMap::new();
+    for (index, slot) in case.slots.iter().enumerate() {
+        let axis = StableId::new(format!("slot-{index:02}")).map_err(|e| e.to_string())?;
+        require(rules.insert(axis.clone(), slot.operator).is_none(), "duplicate sequence axis")?;
+        if let Some(value) = slot.initial {
+            initial.insert(axis.clone(), FixedQ32::from_raw(value));
+        }
+        axes.push(axis);
+    }
+    let mut all_values = Vec::with_capacity(case.updates.len());
+    for (slot, value) in &case.updates {
+        let axis = axes.get(*slot).ok_or("sequence update references missing slot")?;
+        all_values.push(AxisValue { axis: axis.clone(), value: FixedQ32::from_raw(*value) });
+    }
+
+    // One unchanged original call receives the entire ordered update vector.
+    // No native output or chunk state can affect this independent result.
+    let mut bulk_states = initial.clone();
+    let bulk_error = aggregate_values(&mut bulk_states, all_values, &rules).err();
+
+    // The original Result has no failing ordinal. Derive that ordinal by a
+    // separate continuous original replay, then compare complete prefix state
+    // and the exact typed error against the independent whole-vector call.
+    let mut prefix_states = initial.clone();
+    let mut prefix_error = None;
+    let mut applied = 0_usize;
+    for (slot, value) in &case.updates {
+        let result = aggregate_values(
+            &mut prefix_states,
+            vec![AxisValue { axis: axes[*slot].clone(), value: FixedQ32::from_raw(*value) }],
+            &rules,
+        );
+        if let Err(error) = result {
+            prefix_error = Some(error);
+            break;
+        }
+        applied = applied.checked_add(/*rhs*/ 1).ok_or("sequence applied counter overflow")?;
+    }
+    require(prefix_error == bulk_error && prefix_states == bulk_states,
+            "whole-vector and continuous original replay disagree")?;
+    let status = match bulk_error.as_ref() {
+        None => 0,
+        Some(NduError::Arithmetic) => 1,
+        Some(NduError::AggregationConflict(_)) => 2,
+        Some(error) => return Err(format!("unexpected original sequence error: {error:?}")),
+    };
+    let failed_slot = if bulk_error.is_some() {
+        u64::try_from(case.updates.get(applied).ok_or("missing failing sequence update")?.0)
+            .map_err(|_| "failing sequence slot exceeds u64")?
+    } else {
+        require(applied == case.updates.len(), "successful original sequence incomplete")?;
+        u64::MAX
+    };
+    let whole_reply = sequence_reply_bytes(&axes, &bulk_states, status, applied, failed_slot)?;
+
+    let initial_values = case.slots.iter().map(|slot| slot.initial).collect::<Vec<_>>();
+    let whole_input = sequence_input_bytes(&case.slots, &initial_values, &case.updates)?;
+    let whole_input_digest = Digest32::of_bytes(&whole_input);
+    let mut current = initial_values;
+    let mut chunks = Vec::new();
+    let mut chunk_applied = 0_usize;
+    let mut witness = format!(
+        "original_function=evaluator::aggregate_values\nsequence_label={}\noriginal_bulk_error={bulk_error:?}\noriginal_bulk_states={bulk_states:?}\n",
+        case.label,
+    ).into_bytes();
+    for start in (0..case.updates.len()).step_by(/*step*/ 32768) {
+        let end = case.updates.len().min(start + 32768);
+        let updates = &case.updates[start..end];
+        let frame = sequence_input_bytes(&case.slots, &current, updates)?;
+        require(frame.len() <= 526240 && updates.len() <= 32768,
+                "sequence attempted to enlarge the raw aggregation bound")?;
+        let result = original_raw_frame(&frame)?;
+        require(result.raw.len() == 48 + 16 * case.slots.len(), "original chunk reply extent differs")?;
+        require(word(&result.raw, /*offset*/ 0)? == 1
+                && word(&result.raw, /*offset*/ 8)? == u64::try_from(case.slots.len()).map_err(|_| "slot count exceeds u64")?
+                && word(&result.raw, /*offset*/ 40)? == 0,
+                "original chunk reply binding differs")?;
+        let chunk_status = word(&result.raw, /*offset*/ 16)?;
+        let accepted = usize::try_from(word(&result.raw, /*offset*/ 24)?)
+            .map_err(|_| "original chunk applied count exceeds usize")?;
+        let chunk_failed_slot = word(&result.raw, /*offset*/ 32)?;
+        match chunk_status {
+            0 => require(accepted == updates.len() && chunk_failed_slot == u64::MAX,
+                         "successful original chunk extent differs")?,
+            1 | 2 => {
+                let update = updates.get(accepted).ok_or("original chunk failure ordinal differs")?;
+                require(chunk_failed_slot == u64::try_from(update.0).map_err(|_| "slot exceeds u64")?,
+                        "original chunk failure slot differs")?;
+            }
+            _ => return Err("unknown original chunk status".to_owned()),
+        }
+        chunk_applied = chunk_applied.checked_add(accepted).ok_or("chunk applied counter overflow")?;
+        for (index, state) in current.iter_mut().enumerate() {
+            let present = word(&result.raw, 48 + 16 * index)?;
+            let value = signed(&result.raw, 56 + 16 * index)?;
+            require(present <= 1 && (present == 1 || value == 0), "noncanonical original chunk state")?;
+            *state = (present == 1).then_some(value);
+        }
+        witness.extend_from_slice(&result.witness);
+        chunks.push(SequenceChunk {
+            start,
+            updates: updates.len(),
+            input_bytes: frame.len(),
+            input_digest: Digest32::of_bytes(&frame),
+            raw: result.raw,
+        });
+        if chunk_status != 0 { break; }
+    }
+    let last = chunks.last().ok_or("sequence emitted no original chunk")?;
+    let mut composed = last.raw.clone();
+    composed[24..32].copy_from_slice(&u64::try_from(chunk_applied)
+        .map_err(|_| "composed applied count exceeds u64")?.to_le_bytes());
+    require(composed == whole_reply, "bounded original chunks differ from whole-vector original result")?;
+    require(chunks.len() == case.expected_chunks, "fixed original chunk count differs")?;
+
+    // Sequence response: 6 words + whole-input SHA256 + original whole reply,
+    // then (start, updates, input_bytes, reply_bytes), input SHA256, raw reply
+    // for each bounded original chunk. All integers are unsigned little-endian.
+    let mut raw = words(&[
+        1, case_id,
+        u64::try_from(case.updates.len()).map_err(|_| "sequence extent exceeds u64")?,
+        u64::try_from(chunks.len()).map_err(|_| "chunk count exceeds u64")?,
+        u64::try_from(whole_reply.len()).map_err(|_| "whole reply extent exceeds u64")?,
+        0,
+    ]);
+    raw.extend_from_slice(whole_input_digest.as_array());
+    raw.extend_from_slice(&whole_reply);
+    for chunk in chunks {
+        raw.extend_from_slice(&words(&[
+            u64::try_from(chunk.start).map_err(|_| "chunk start exceeds u64")?,
+            u64::try_from(chunk.updates).map_err(|_| "chunk extent exceeds u64")?,
+            u64::try_from(chunk.input_bytes).map_err(|_| "chunk input extent exceeds u64")?,
+            u64::try_from(chunk.raw.len()).map_err(|_| "chunk reply extent exceeds u64")?,
+        ]));
+        raw.extend_from_slice(chunk.input_digest.as_array());
+        raw.extend_from_slice(&chunk.raw);
+    }
+    Ok(crate::wire::FrameOutput { raw, witness })
+}

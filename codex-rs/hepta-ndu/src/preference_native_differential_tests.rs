@@ -150,3 +150,46 @@ fn native_preference_preserves_no_op_and_revision_overflow_precedence() {
         "revision overflow in step 64 precedes iteration exhaustion",
     );
 }
+
+#[test]
+fn native_preference_final_step_matches_original_at_one_and_sixty_four_dimensions() {
+    // The recorded one-dimensional original vector reaches convergence on the
+    // final allowed step. Only the last component changes at either width;
+    // every expected state and receipt still comes from the original solver.
+    let eta = FixedQ32::from_raw(/* raw */ 1_i64 << 28);
+    for dimensions in [1_usize, 64] {
+        for sign in [-1_i64, 1] {
+            for revision in [1_u64, u64::MAX - 64, u64::MAX - 63] {
+                let current = vec![0_i64; dimensions];
+                let mut desired = vec![0_i64; dimensions];
+                desired[dimensions - 1] = sign * 238_898;
+                let state = initial(&current, revision);
+                let target = values(&desired);
+                let expected = solve_normalized_reference(state.clone(), &target, eta);
+                let actual = solve_preference_target(state, target, eta);
+                assert_eq!(
+                    actual, expected,
+                    "complete original state/receipt/error differs: dimensions={dimensions}, sign={sign}, revision={revision}"
+                );
+                if revision == u64::MAX - 63 {
+                    assert_eq!(actual, Err(NduError::Arithmetic));
+                    continue;
+                }
+                let (terminal, termination, receipts) =
+                    actual.expect("the original solver converges on its final permitted step");
+                assert_eq!(termination.iterations, 64);
+                assert_eq!(receipts.len(), 64);
+                assert_eq!(terminal.revision.get(), revision + 64);
+                assert!(receipts[62].residual_raw() > super::RESIDUAL_TOLERANCE_RAW);
+                assert!(receipts[63].residual_raw() <= super::RESIDUAL_TOLERANCE_RAW);
+                assert_eq!(termination.terminal_state_digest, terminal.state_digest);
+                assert_eq!(receipts[63].state_digest(), terminal.state_digest);
+                assert!(
+                    terminal.values[..dimensions - 1]
+                        .iter()
+                        .all(|value| value.value == FixedQ32::ZERO)
+                );
+            }
+        }
+    }
+}

@@ -67,6 +67,14 @@ impl Error for NativeAbiError {}
     feature = "memory-engram-resource-budget",
     feature = "memory-engram-confidence",
     feature = "memory-engram-sparse-select",
+    feature = "memory-engram-active-confidence",
+    feature = "memory-engram-path-compare",
+    feature = "intuition-request-admission",
+    feature = "intuition-distribution",
+    feature = "intuition-selection",
+    feature = "intuition-assignment",
+    feature = "prompt-portfolio-selection",
+    feature = "prompt-request-admission",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -80,6 +88,7 @@ impl Error for NativeAbiError {}
     feature = "prompt-portfolio-step",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
+    feature = "agent-run-context",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -88,8 +97,17 @@ impl Error for NativeAbiError {}
     feature = "operations-lease-snapshot",
     feature = "operations-claim-transition",
     feature = "memory-outcome-transition",
+    feature = "production-queued-receipt-binding",
+    feature = "production-final-use-dispatch-binding",
+    feature = "production-reconciliation-batch",
+    feature = "memory-compact-replay",
+    feature = "production-lease-head",
+    feature = "production-authority-validation",
+    feature = "production-cognitive-receipt-validation",
+    feature = "sqlite-reconcile-transaction",
     feature = "memory-claim-transition",
     feature = "operations-terminal-transition",
+    feature = "operations-owner-handoff",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
@@ -172,6 +190,11 @@ pub use memory_claim_transition::memory_claim_transition;
 mod terminal_transition;
 #[cfg(feature = "operations-terminal-transition")]
 pub use terminal_transition::operations_terminal_transition;
+
+#[cfg(feature = "operations-owner-handoff")]
+mod operations_owner_handoff;
+#[cfg(feature = "operations-owner-handoff")]
+pub use operations_owner_handoff::operations_owner_handoff;
 
 #[cfg(feature = "objective-feasibility")]
 mod objective;
@@ -302,6 +325,11 @@ mod agent_run_transition;
 #[cfg(feature = "agent-run-transition")]
 pub use agent_run_transition::agent_run_transition;
 
+#[cfg(feature = "agent-run-context")]
+mod agent_run_context;
+#[cfg(feature = "agent-run-context")]
+pub use agent_run_context::agent_run_context;
+
 #[cfg(feature = "learning-ledger-retrieval")]
 mod learning_ledger_retrieval;
 #[cfg(feature = "learning-ledger-retrieval")]
@@ -426,6 +454,40 @@ pub use tabular_grid_lookup::tabular_grid_lookup;
 mod learned_order;
 #[cfg(feature = "cognitive-learned-order")]
 pub use learned_order::cognitive_learned_order;
+#[cfg(feature = "prompt-request-admission")]
+mod prompt_request_admission;
+#[cfg(feature = "prompt-request-admission")]
+pub use prompt_request_admission::prompt_request_admission;
+
+#[cfg(feature = "prompt-portfolio-selection")]
+mod prompt_portfolio_selection;
+#[cfg(feature = "prompt-portfolio-selection")]
+pub use prompt_portfolio_selection::prompt_portfolio_selection;
+
+#[cfg(feature = "intuition-selection")]
+mod intuition_selection;
+#[cfg(feature = "intuition-selection")]
+pub use intuition_selection::intuition_selection;
+
+#[cfg(feature = "intuition-assignment")]
+mod intuition_assignment;
+#[cfg(feature = "intuition-assignment")]
+pub use intuition_assignment::intuition_assignment;
+
+#[cfg(feature = "intuition-distribution")]
+mod intuition_distribution;
+#[cfg(feature = "intuition-distribution")]
+pub use intuition_distribution::intuition_distribution;
+
+#[cfg(feature = "intuition-request-admission")]
+mod intuition_request_admission;
+#[cfg(feature = "intuition-request-admission")]
+pub use intuition_request_admission::intuition_request_admission;
+
+#[cfg(feature = "objective-timestamp")]
+mod objective_timestamp;
+#[cfg(feature = "objective-timestamp")]
+pub use objective_timestamp::objective_timestamp;
 
 #[cfg(feature = "tabular-statistics")]
 mod tabular_statistics;
@@ -436,6 +498,16 @@ pub use tabular_statistics::tabular_statistics;
 mod tabular_cell_bounds;
 #[cfg(feature = "tabular-cell-bounds")]
 pub use tabular_cell_bounds::tabular_cell_bounds;
+
+#[cfg(feature = "memory-engram-active-confidence")]
+mod engram_active_confidence;
+#[cfg(feature = "memory-engram-active-confidence")]
+pub use engram_active_confidence::memory_engram_active_confidence;
+
+#[cfg(feature = "memory-engram-path-compare")]
+mod engram_path_compare;
+#[cfg(feature = "memory-engram-path-compare")]
+pub use engram_path_compare::memory_engram_path_compare;
 
 #[cfg(feature = "ndu-preference")]
 mod ndu_preference;
@@ -467,11 +539,6 @@ mod artifact_lifecycle;
 #[cfg(feature = "artifact-lifecycle")]
 pub use artifact_lifecycle::artifact_lifecycle;
 
-#[cfg(feature = "objective-timestamp")]
-mod objective_timestamp;
-#[cfg(feature = "objective-timestamp")]
-pub use objective_timestamp::objective_timestamp;
-
 #[cfg(feature = "intuition-calibrated")]
 mod intuition_calibrated;
 #[cfg(feature = "intuition-calibrated")]
@@ -481,3 +548,65 @@ pub use intuition_calibrated::intuition_calibrated;
 mod intuition_admission;
 #[cfg(feature = "intuition-calibrated")]
 pub use intuition_admission::intuition_admission;
+#[cfg(feature = "sqlite-reconcile-transaction")]
+mod sqlite_reconcile_transaction;
+#[cfg(feature = "sqlite-reconcile-transaction")]
+pub use sqlite_reconcile_transaction::sqlite_reconcile_transaction;
+
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    not(all(
+        target_os = "linux",
+        target_env = "gnu",
+        target_arch = "x86_64",
+        target_pointer_width = "64",
+        target_endian = "little"
+    ))
+))]
+compile_error!(
+    "sqlite-error-capture requires the explicitly admitted GNU x86_64 LP64 little-endian lane"
+);
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+pub mod sqlite_error_capture;
+
+#[cfg(feature = "memory-compact-replay")]
+mod memory_compact_replay;
+#[cfg(feature = "memory-compact-replay")]
+pub use memory_compact_replay::memory_compact_replay;
+
+#[cfg(feature = "production-lease-head")]
+mod production_lease_head;
+#[cfg(feature = "production-lease-head")]
+pub use production_lease_head::production_lease_head;
+
+#[cfg(feature = "production-queued-receipt-binding")]
+mod production_queued_receipt_binding;
+#[cfg(feature = "production-queued-receipt-binding")]
+pub use production_queued_receipt_binding::production_queued_receipt_binding;
+
+#[cfg(feature = "production-final-use-dispatch-binding")]
+mod production_final_use_dispatch_binding;
+#[cfg(feature = "production-final-use-dispatch-binding")]
+pub use production_final_use_dispatch_binding::production_final_use_dispatch_binding;
+
+#[cfg(feature = "production-authority-validation")]
+mod production_authority_validation;
+#[cfg(feature = "production-authority-validation")]
+pub use production_authority_validation::production_authority_validation;
+
+#[cfg(feature = "production-cognitive-receipt-validation")]
+mod production_cognitive_receipt_validation;
+#[cfg(feature = "production-cognitive-receipt-validation")]
+pub use production_cognitive_receipt_validation::production_cognitive_receipt_validation;
+
+#[cfg(feature = "production-reconciliation-batch")]
+mod production_reconciliation_batch;
+#[cfg(feature = "production-reconciliation-batch")]
+pub use production_reconciliation_batch::production_reconciliation_batch;

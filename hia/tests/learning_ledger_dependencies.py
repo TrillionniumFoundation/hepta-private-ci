@@ -211,7 +211,7 @@ def freeze(cargo_log, metadata_path, source, target, output):
     build_outputs = [row for row in rows if row.get("reason") == "build-script-executed"
                      and row["package_id"] in {item["cargo"]["package_id"] for item in selected.values()}]
     report = {"schema": "codex.hia.learning-ledger-original-dependency-freeze.v1", "passed": True,
-              "root_selection": "one unchanged original Types unit without default features; real SHA2 selected through resolved fingerprints",
+              "root_selection": "one actual Types dependency-producer unit without default features; real SHA2 selected through resolved fingerprints",
               "original_cargo_parent_product_qualification": False,
               "source_build_script_outputs": build_outputs,
               "native_link_search_paths_added_to_direct_rustc": [],

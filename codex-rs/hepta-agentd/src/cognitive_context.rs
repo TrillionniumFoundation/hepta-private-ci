@@ -65,6 +65,17 @@ use publication::CONTEXT_PLAN_LEASE_DURATION;
 use publication::ContextLearningPublication;
 use publication::ContextPlanLeaseV1;
 pub(crate) use publication::ContextPlanningHostV1;
+
+#[cfg(all(test, feature = "hia-native"))]
+impl ContextPlanningHostV1 {
+    pub(crate) fn test_registered_lease_count(&self) -> Result<usize, CognitiveContextError> {
+        self.leases
+            .lock()
+            .map(|leases| leases.len())
+            .map_err(|_| conflict("context plan lease registry lock poisoned"))
+    }
+}
+
 #[cfg(test)]
 use publication::ContextPublication;
 use publication::LearningAcknowledgmentState;

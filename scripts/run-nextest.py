@@ -13,6 +13,16 @@ import subprocess
 import sys
 import tempfile
 
+try:
+    import tomllib
+except ImportError:
+    # The scripts package supports Python 3.10. Missing parsing support keeps
+    # nextest's ordinary metadata path rather than adding a runtime dependency.
+    tomllib = None
+
+
+MAX_CONFIG_BYTES = 1024 * 1024
+
 
 class GraphFreeFilter:
     """Recognize a bounded, graph-free subset of nextest's filterset grammar.
@@ -167,6 +177,166 @@ def scoped_packages(args):
     return packages
 
 
+def explicit_config_file(args):
+    """Return one repository config selector, without consuming test args."""
+    selected = None
+    index = 0
+    while index < len(args) and args[index] != "--":
+        arg = args[index]
+        if arg == "--config-file":
+            index += 1
+            if index == len(args):
+                return False, None
+            value = args[index]
+        elif arg.startswith("--config-file="):
+            value = arg.split("=", 1)[1]
+        else:
+            index += 1
+            continue
+        if selected is not None or not value or value.startswith("-"):
+            return False, None
+        selected = value
+        index += 1
+    return True, selected
+
+
+def graph_free_config_document(document):
+    """Admit a small known schema; nextest still owns all config semantics."""
+
+    def table(value, fields):
+        return (
+            isinstance(value, dict)
+            and value.keys() <= fields.keys()
+            and all(fields[key](item) for key, item in value.items())
+        )
+
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def nonnegative(value):
+        return type(value) is int and value >= 0
+
+    def positive(value):
+        return type(value) is int and value > 0
+
+    def expression(value):
+        return isinstance(value, str) and graph_free_filter(value)
+
+    def slow_timeout(value):
+        return (
+            table(value, {"period": text, "terminate-after": positive})
+            and "period" in value
+        )
+
+    def overrides(value):
+        fields = {
+            "filter": expression,
+            "platform": text,
+            "test-group": text,
+            "slow-timeout": slow_timeout,
+            "retries": nonnegative,
+        }
+        return (
+            isinstance(value, list)
+            and len(value) <= 4096
+            and all(table(item, fields) and "filter" in item for item in value)
+        )
+
+    def profiles(value):
+        fields = {
+            "inherits": text,
+            "default-filter": expression,
+            "slow-timeout": slow_timeout,
+            "retries": nonnegative,
+            "junit": lambda item: table(item, {"path": text}),
+            "overrides": overrides,
+        }
+        return (
+            isinstance(value, dict)
+            and len(value) <= 256
+            and all(text(name) and table(item, fields) for name, item in value.items())
+        )
+
+    def groups(value):
+        return (
+            isinstance(value, dict)
+            and len(value) <= 1024
+            and all(
+                text(name)
+                and table(item, {"max-threads": positive})
+                and "max-threads" in item
+                for name, item in value.items()
+            )
+        )
+
+    return table(
+        document,
+        {
+            "store": lambda item: table(item, {"dir": text}),
+            "profile": profiles,
+            "test-groups": groups,
+        },
+    )
+
+
+def graph_free_config_file(path, *, required=False, user=False):
+    if tomllib is None:
+        return False
+    try:
+        with path.open("rb") as source:
+            data = source.read(MAX_CONFIG_BYTES + 1)
+        if len(data) > MAX_CONFIG_BYTES:
+            return False
+        document = tomllib.loads(data.decode("utf-8"))
+    except FileNotFoundError:
+        return not required
+    except (OSError, UnicodeError, ValueError, RecursionError):
+        return False
+    # User settings are a separate schema, with experimental/UI/recording
+    # behavior. Do not infer that an unexamined user layer is graph-free.
+    return document == {} if user else graph_free_config_document(document)
+
+
+def default_user_config_paths():
+    paths = []
+    try:
+        if sys.platform == "win32":
+            appdata = os.environ.get("APPDATA")
+            if not appdata or not Path(appdata).is_absolute():
+                return None
+            paths.append(Path(appdata) / "nextest/config.toml")
+        xdg = os.environ.get("XDG_CONFIG_HOME")
+        if xdg is not None and (not xdg or not Path(xdg).is_absolute()):
+            return None
+        directory = Path(xdg) if xdg is not None else Path.home() / ".config"
+        paths.append(directory / "nextest/config.toml")
+    except (OSError, RuntimeError):
+        return None
+    return paths
+
+
+def graph_free_configuration(args, cwd, workspace_root=None):
+    valid, explicit = explicit_config_file(args)
+    if not valid or tomllib is None:
+        return False
+    # An explicit user config remains an ordinary/full invocation, like the
+    # existing --user-config-file and --tool-config-file options.
+    if "NEXTEST_USER_CONFIG_FILE" in os.environ:
+        return False
+    user_paths = default_user_config_paths()
+    if user_paths is None or not all(
+        graph_free_config_file(path, user=True) for path in user_paths
+    ):
+        return False
+    if explicit is not None:
+        return graph_free_config_file(cwd / explicit, required=True)
+    repo_config = Path(__file__).resolve().parents[1] / "codex-rs/.config/nextest.toml"
+    configs = [cwd / ".config/nextest.toml", repo_config]
+    if workspace_root is not None:
+        configs.append(workspace_root / ".config/nextest.toml")
+    return all(graph_free_config_file(path) for path in configs)
+
+
 def use_scoped_metadata(args, cwd):
     if os.environ.get("HEPTA_NEXTTEST_FULL_METADATA") == "1":
         return False
@@ -186,7 +356,6 @@ def use_scoped_metadata(args, cwd):
         "--binaries-metadata",
         "--archive-file",
         "--workspace-remap",
-        "--config-file",
         "--tool-config-file",
         "--user-config-file",
         "--config",
@@ -204,19 +373,9 @@ def use_scoped_metadata(args, cwd):
             index + 1 == len(cargo_args) or cargo_args[index + 1].startswith("-")
         ):
             return False
-    # Graph-based overrides need resolved dependencies, even without -E.
-    repo_config = Path(__file__).resolve().parents[1] / "codex-rs/.config/nextest.toml"
-    user_config = Path(
-        os.environ.get(
-            "NEXTEST_USER_CONFIG_FILE",
-            Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-            / "nextest/config.toml",
-        )
-    )
-    for config in (cwd / ".config/nextest.toml", repo_config, user_config):
-        if config.is_file() and re.search(r"\b(?:rdeps|deps)\s*\(", config.read_text()):
-            return False
-    return True
+    # Every profile/override is inspected even with --ignore-default-filter.
+    # Parsed TOML prevents escaped graph predicates from evading the check.
+    return graph_free_configuration(args, cwd)
 
 
 def run(args):
@@ -240,9 +399,8 @@ def run(args):
         if status:
             return status
         metadata = json.loads(metadata_path.read_text())
-        workspace_config = Path(metadata["workspace_root"]) / ".config/nextest.toml"
-        if workspace_config.is_file() and re.search(
-            r"\b(?:rdeps|deps)\s*\(", workspace_config.read_text()
+        if not graph_free_configuration(
+            args, Path.cwd(), Path(metadata["workspace_root"])
         ):
             return subprocess.call(command)
         workspace_members = set(metadata["workspace_members"])

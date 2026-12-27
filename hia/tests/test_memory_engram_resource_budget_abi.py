@@ -207,7 +207,8 @@ def current_sources(report):
             "resource budget original authority differs")
     require(report.get("native_build", {}).get("current_manifest_verified") is True
             and report.get("inputs", {}).get(str(lock_path)) == sha(lock_path)
-            and contract["hepta_revision"] == lock["revision"],
+            and contract["hepta_revision"] == lock["revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
+            and lock["bootstrap_sha256"] == "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
             "resource budget contract differs from the admitted current compiler")
     rows = contract.get("qualification_sources")
     require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)

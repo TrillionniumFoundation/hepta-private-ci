@@ -86,6 +86,83 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual((item["status"], item["returncode"], item["result"]["checks"]),
                          ("failed", 8, 2))
 
+    def portfolio_report(self):
+        # Exact count projection of both original CI reports from run 50540406537.
+        # The complete reports remain immutable evidence; this fixture contains
+        # only fields consumed by positive_report, not a new execution claim.
+        return {"schema": "codex.hia.prompt-portfolio-selection-abi.v1",
+                "passed": True, "skipped": 0, "native_call_total": 2364,
+                "native_calls": {"case": 462, "continuation": 44, "cross-page": 18,
+                                 "irrelevant-order": 4, "large-capacity": 12,
+                                 "malformed": 88, "negative-setup": 8, "short": 1728}}
+
+    def test_portfolio_native_call_breakdown_preserves_recorded_report(self):
+        report = self.root / "portfolio.json"
+        raw = json.dumps(self.portfolio_report()).encode()
+        report.write_bytes(raw)
+        self.assertEqual(validate.positive_report(report, "native_calls"),
+                         {"report": str(report), "sha256": validate.sha(report),
+                          "native_calls": 2364})
+        self.assertEqual(report.read_bytes(), raw)
+
+    def test_portfolio_native_call_breakdown_rejects_invalid_counts_and_totals(self):
+        value = self.portfolio_report()
+        counts = value["native_calls"]
+        invalid = [
+            ("missing total", {key: item for key, item in value.items()
+                               if key != "native_call_total"}),
+            ("missing counts", {key: item for key, item in value.items()
+                                if key != "native_calls"}),
+            ("missing group", {**value, "native_calls": {
+                key: number for key, number in counts.items() if key != "short"},
+                "native_call_total": 636}),
+            ("unexpected group", {**value, "native_calls": {**counts, "unknown": 1},
+                                  "native_call_total": 2365}),
+            ("empty groups", {**value, "native_calls": {}, "native_call_total": 0}),
+            ("no calls", {**value, "native_calls": dict.fromkeys(counts, 0),
+                          "native_call_total": 0}),
+        ]
+        for number in (None, True, False, -1, 0, 2363, 2365, 2364.0, "2364", [], {}):
+            invalid.append((f"total {number!r}", {**value, "native_call_total": number}))
+        for number in (None, True, False, -1, 0, 462.0, "462", [], {}):
+            broken = {**value, "native_calls": {**counts, "case": number}}
+            # Keep the sum consistent when possible: zero/negative/non-integral
+            # group counts must still fail despite a positive, matching total.
+            if isinstance(number, (int, float)):
+                broken["native_call_total"] = 1902 + number
+            invalid.append((f"group {number!r}", broken))
+        for shape in (None, True, False, 2364, [], [2364], "2364"):
+            invalid.append((f"counts {shape!r}", {**value, "native_calls": shape}))
+        report = self.root / "portfolio-invalid.json"
+        for name, payload in invalid:
+            with self.subTest(name=name):
+                raw = json.dumps(payload).encode()
+                report.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    validate.positive_report(report, "native_calls")
+                self.assertEqual(report.read_bytes(), raw)
+
+    def test_portfolio_native_call_breakdown_requires_matching_successful_schema(self):
+        value = self.portfolio_report()
+        report = self.root / "portfolio-status.json"
+        for changes in ({"schema": None}, {"schema": "unreviewed-schema"},
+                        {"schema": "hepta.prompt-selection-abi.v1"},
+                        {"passed": False}, {"status": "failed"}, {"skipped": 1}):
+            with self.subTest(changes=changes):
+                report.write_text(json.dumps({**value, **changes}))
+                with self.assertRaises(ValueError):
+                    validate.positive_report(report, "native_calls")
+
+    def test_integer_native_call_reports_keep_strict_positive_counts(self):
+        report = self.root / "scalar-native-calls.json"
+        report.write_text(json.dumps({"passed": True, "native_calls": 1}))
+        self.assertEqual(validate.positive_report(report, "native_calls")["native_calls"], 1)
+        for count in (None, True, False, 0, -1, 1.0, "1", {}, {"case": 1}, []):
+            with self.subTest(count=count):
+                report.write_text(json.dumps({"passed": True, "native_calls": count}))
+                with self.assertRaises(ValueError):
+                    validate.positive_report(report, "native_calls")
+
     def test_junit_rejects_zero_skip_failures_and_missing_case_records(self):
         log = self.root / "stderr"
         log.write_text("Summary: 1 test run, 1 passed, 0 skipped\n")
@@ -852,6 +929,182 @@ class ConfidenceOracleHistoryTests(unittest.TestCase):
             ["git", "-C", str(source), "cat-file", "--batch-all-objects",
              "--batch-check=%(objectname)"], text=True)
         self.assertNotIn(self.unrequested_blob, available.splitlines())
+
+
+class NduSharedOriginalEnvironmentTests(unittest.TestCase):
+    def test_only_current_debug_profiles_are_separated(self):
+        base = {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
+            "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "1",
+            "RUST_BACKTRACE": "full",
+        }
+        original = base.copy()
+        environment, observation = validate.ndu_shared_original_environment(base)
+        self.assertEqual(environment, {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
+            "RUST_BACKTRACE": "full",
+        })
+        self.assertIsNot(environment, base)
+        self.assertEqual(base, original)
+        self.assertEqual(observation, {
+            "removed_current_overrides": {
+                "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "1",
+            },
+            "removed_current_override_keys": [
+                "CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG",
+            ],
+            "absent_current_override_keys": [],
+            "remaining_profile_override_keys": [],
+            "historical_profiles_overridden": False,
+        })
+
+    def test_absent_and_empty_current_profiles_are_distinct(self):
+        cases = (
+            ({}, {}, ["CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG"]),
+            ({"CARGO_PROFILE_DEV_DEBUG": ""}, {"CARGO_PROFILE_DEV_DEBUG": ""},
+             ["CARGO_PROFILE_TEST_DEBUG"]),
+            ({"CARGO_PROFILE_TEST_DEBUG": "0"}, {"CARGO_PROFILE_TEST_DEBUG": "0"},
+             ["CARGO_PROFILE_DEV_DEBUG"]),
+        )
+        for overrides, removed, absent in cases:
+            with self.subTest(overrides=overrides):
+                base = {"PATH": "/fixture/bin", **overrides}
+                original = base.copy()
+                environment, observation = validate.ndu_shared_original_environment(base)
+                self.assertEqual(environment, {"PATH": "/fixture/bin"})
+                self.assertEqual(base, original)
+                self.assertEqual(observation, {
+                    "removed_current_overrides": removed,
+                    "removed_current_override_keys": sorted(removed),
+                    "absent_current_override_keys": absent,
+                    "remaining_profile_override_keys": [],
+                    "historical_profiles_overridden": False,
+                })
+
+    def test_other_overrides_still_reach_original_admission(self):
+        import ndu_original_dependencies
+
+        for key in (
+            "CARGO_PROFILE_RELEASE_DEBUG", "CARGO_PROFILE_DEV_OPT_LEVEL",
+            "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS",
+            "CARGO_SOURCE_CRATES_IO_REPLACE_WITH", "RUSTC_WRAPPER", "RUSTFLAGS",
+        ):
+            with self.subTest(key=key):
+                base = {
+                    "PATH": "/fixture/bin", "CARGO_PROFILE_DEV_DEBUG": "0",
+                    "CARGO_PROFILE_TEST_DEBUG": "0", key: "unchanged-override",
+                }
+                original = base.copy()
+                environment, observation = validate.ndu_shared_original_environment(base)
+                self.assertEqual(environment, {"PATH": "/fixture/bin", key: "unchanged-override"})
+                self.assertEqual(base, original)
+                self.assertEqual(observation["remaining_profile_override_keys"],
+                                 [key] if key.startswith("CARGO_PROFILE_") else [])
+                with self.assertRaises(ValueError) as rejected:
+                    ndu_original_dependencies.admit_inherited_environment(environment)
+                self.assertEqual(str(rejected.exception),
+                                 "inherited compiler/configuration override requires separate admission: " + key)
+
+    def test_both_shared_stages_receive_the_same_separated_environment(self):
+        repo, output = Path("/fixture/repo"), Path("/fixture/output")
+        bound = {"status": "passed", "result": {"candidate": "fixed"}}
+        rust = {"status": "passed", "result": {"path": "/fixture/rustc", "sha256": "rust-sha"}}
+        results = {
+            "ndu-original-candidate": {"status": "passed", "result": {"sha256": "candidate-sha"}},
+            "ndu-original-dependencies": {"status": "passed", "result": {"sha256": "dependency-sha"}},
+            "ndu-original-reference": {"status": "passed", "result": {"sha256": "reference-sha"}},
+        }
+
+        class RecordingRun:
+            def __init__(self):
+                self.summary = {}
+                self.calls = []
+
+            def stage(self, name, *arguments, **options):
+                # Record callbacks without invoking a writer, reader or child process.
+                self.calls.append((name, arguments, options))
+                return results[name]
+
+        run = RecordingRun()
+        base = {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
+            "CARGO_PROFILE_RELEASE_DEBUG": "keep-for-original-rejection",
+        }
+        original = base.copy()
+        with patch.object(validate.Path, "home", return_value=Path("/unused-home")):
+            reference, arguments = validate.ndu_original_stages(run, repo, output, base, bound, rust)
+        self.assertEqual(base, original)
+        self.assertEqual([call[0] for call in run.calls], list(results))
+        candidate, dependency, reference_call = run.calls
+        self.assertEqual(candidate[1], ())
+        self.assertEqual(candidate[2]["depends"], (bound, rust))
+        self.assertEqual(set(candidate[2]), {"depends", "check"})
+        self.assertTrue(callable(candidate[2]["check"]))
+        selected = {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_PROFILE_RELEASE_DEBUG": "keep-for-original-rejection",
+        }
+        self.assertEqual(dependency[2]["env"], selected)
+        self.assertIs(dependency[2]["env"], reference_call[2]["env"])
+        self.assertIsNot(dependency[2]["env"], base)
+        common = [
+            "--candidate-identity", output / "reports/ndu-original-candidate.json",
+            "--candidate-identity-sha256", "candidate-sha",
+        ]
+        self.assertEqual(dependency[1], ([
+            sys.executable, "-B", repo / "hia/tests/ndu_original_dependencies.py",
+            "--rustc", "/fixture/rustc", "--rustc-observation",
+            '{"path": "/fixture/rustc", "sha256": "rust-sha"}',
+            "--archive-cache", Path("/fixture/cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"),
+            *common, "--output", output / "ndu-original-dependencies",
+            "--report", output / "reports/ndu-original-dependencies.json",
+        ],))
+        self.assertEqual(reference_call[1], ([
+            sys.executable, "-B", repo / "hia/tests/ndu_original_reference.py",
+            "--rustc", "/fixture/rustc",
+            "--dependency-report", output / "reports/ndu-original-dependencies.json",
+            "--dependency-report-sha256", "dependency-sha", *common,
+            "--output", output / "ndu-original-reference",
+            "--report", output / "reports/ndu-original-reference.json",
+        ],))
+        for call, depends, limit in (
+            (dependency, (bound, rust, results["ndu-original-candidate"]), 130),
+            (reference_call, (bound, rust, results["ndu-original-candidate"],
+                              results["ndu-original-dependencies"]), 610),
+        ):
+            self.assertEqual(set(call[2]), {"cwd", "env", "depends", "wall_seconds", "check"})
+            self.assertEqual(call[2]["cwd"], repo)
+            self.assertEqual(call[2]["depends"], depends)
+            self.assertEqual(call[2]["wall_seconds"], limit)
+            self.assertTrue(callable(call[2]["check"]))
+        self.assertIs(reference, results["ndu-original-reference"])
+        self.assertEqual(arguments, [
+            "--original-report", output / "reports/ndu-original-reference.json",
+            "--original-report-sha256", "reference-sha", *common,
+        ])
+        self.assertEqual(run.summary, {"ndu_shared_original_profile_environment": {
+            "removed_current_overrides": {
+                "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
+            },
+            "removed_current_override_keys": [
+                "CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG",
+            ],
+            "absent_current_override_keys": [],
+            "remaining_profile_override_keys": ["CARGO_PROFILE_RELEASE_DEBUG"],
+            "historical_profiles_overridden": False,
+        }})
+
+
+# These additional classes are pure data readers. They never start a compiler,
+# original oracle, native library or product consumer.
+from test_ndu_original_evidence import NduOriginalEvidenceTests
+from test_ndu_abi_report import NduExecutionRecordTests
+
+# Lifecycle unit controls inject fake process and signal APIs.
+from test_validation_stage_ownership import StageOwnershipTests
 
 
 if __name__ == "__main__":

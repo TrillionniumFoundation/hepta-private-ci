@@ -12,6 +12,8 @@ import sys
 import time
 import traceback
 
+from ndu_abi_worker import run as run_module
+
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -153,11 +155,11 @@ def malformed():
     return rows
 
 
-def run(args):
+def run_rational(args):
     started = time.monotonic()
     report_path = args.report.resolve()
     require(not report_path.exists(), 'new aggregation result required')
-    report = {'schema': 'codex.hia.ndu-aggregation-abi.v1', 'passed': False,
+    report = {'schema': 'codex.hia.ndu-aggregation-abi.v1', 'reference_mode': 'rational', 'passed': False,
               'reference': 'Python arbitrary-precision signed addition with independent checked i64 bounds.',
               'production_admission': False, 'typed_Rust_qualified': False, 'whole_product_qualified': False,
               'reference_cases': 0, 'native_calls': 0, 'malformed_cases': 0,
@@ -302,12 +304,35 @@ def run(args):
     return 0 if report['passed'] else 1
 
 
-if __name__ == '__main__':
+
+QUALIFICATION_PATHS = ('codex-rs/hepta-ndu/src/evaluator.rs', 'codex-rs/hepta-ndu/src/evaluator_tests.rs', 'codex-rs/hepta-ndu/src/aggregation_native.rs', 'codex-rs/hepta-ndu/src/aggregation_native_tests.rs', 'codex-rs/utils/hia-native/src/ndu_aggregation.rs', 'hia/tests/test_ndu_aggregation_abi.py', 'codex-rs/hepta-ndu/src/owner.rs', 'hia/tests/fixtures/rewrite_ndu_original/evaluator.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/evaluator_tests.rs.txt', 'codex-rs/hepta-memory-retrieval/src/engram.rs', 'codex-rs/hepta-memory-retrieval/src/engram_tests.rs', 'codex-rs/hepta-memory-retrieval/src/engram_support_strength.rs', 'codex-rs/hepta-memory-retrieval/src/engram_support_strength_tests.rs', 'codex-rs/hepta-memory-retrieval/Cargo.toml', 'codex-rs/hepta-memory-retrieval/src/lib.rs', 'codex-rs/hepta-memory-retrieval/src/generation_bound.rs', 'codex-rs/hepta-memory-retrieval/src/generator.rs', 'codex-rs/hepta-memory-retrieval/src/decision.rs', 'codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs', 'codex-rs/hepta-types/src/fixed.rs', 'codex-rs/hepta-types/src/identity.rs', 'codex-rs/hepta-types/src/bounded.rs', 'codex-rs/hepta-types/src/lib.rs', 'codex-rs/hepta-memory/Cargo.toml', 'codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs', 'codex-rs/hepta-agentd/Cargo.toml', 'codex-rs/utils/hia-native/Cargo.toml', 'codex-rs/utils/hia-native/build.rs', 'codex-rs/utils/hia-native/src/lib.rs', 'codex-rs/utils/hia-native/src/borrowed.rs', 'codex-rs/Cargo.lock', 'hia/joint_module_roles.json', 'hia/consumer_manifest.py', 'hia/toolchain.json', 'bazel/rules/hia_gnu_consumers.bzl', 'codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs', 'codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup.rs', 'codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_tests.rs', 'codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_reference.rs')
+
+
+def run(args):
+    if getattr(args, "reference_mode", "original-rust") == "rational":
+        return run_rational(args)
+    return run_module('ndu_aggregation', args, QUALIFICATION_PATHS)
+
+
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    libraries = parser.add_mutually_exclusive_group(required=True)
-    libraries.add_argument('--library', type=Path)
-    libraries.add_argument('--library-dir', type=Path)
-    parser.add_argument('--build-profile', choices=('current-locked',), default='current-locked')
-    parser.add_argument('--symbol', default='f0')
-    parser.add_argument('--report', type=Path, required=True)
-    raise SystemExit(run(parser.parse_args()))
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--library-dir", type=Path)
+    group.add_argument("--library", type=Path)
+    parser.add_argument("--symbol", default="f0")
+    parser.add_argument("--build-profile", choices=("current-locked",), default="current-locked")
+    parser.add_argument("--original-report", type=Path)
+    parser.add_argument("--original-report-sha256")
+    parser.add_argument("--candidate-identity", type=Path)
+    parser.add_argument("--candidate-identity-sha256")
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--reference-mode", choices=("original-rust", "rational"),
+                        default="original-rust",
+                        help="Original Rust is the production ABI gate; rational runs the retained exact-arithmetic corpus.")
+    args = parser.parse_args()
+    if args.reference_mode == "original-rust":
+        for field in ("original_report", "original_report_sha256",
+                      "candidate_identity", "candidate_identity_sha256"):
+            if getattr(args, field) is None:
+                parser.error("--" + field.replace("_", "-") + " is required for the original Rust gate")
+    raise SystemExit(run(args))

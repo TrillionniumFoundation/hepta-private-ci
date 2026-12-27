@@ -12,14 +12,21 @@ def bind(inputs, *paths):
     inputs.update({str(path): sha(path) for path in paths})
 
 
-def command(argv, work, stem):
+def command(argv, work, stem, commands=None):
     result = subprocess.run(argv, capture_output=True, timeout=240)
-    (work / (stem + ".stdout")).write_bytes(result.stdout)
-    (work / (stem + ".stderr")).write_bytes(result.stderr)
-    require(result.returncode == 0, "NDU consumer compilation failed: " + stem)
-    return {"argv": argv, "exit_code": result.returncode,
-            "stdout": str(work / (stem + ".stdout")),
-            "stderr": str(work / (stem + ".stderr"))}
+    stdout = work / (stem + ".stdout")
+    stderr = work / (stem + ".stderr")
+    stdout.write_bytes(result.stdout)
+    stderr.write_bytes(result.stderr)
+    entry = {"argv": argv, "exit_code": result.returncode,
+             "stdout": str(stdout), "stderr": str(stderr),
+             "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr),
+             "stdout_bytes": len(result.stdout), "stderr_bytes": len(result.stderr)}
+    if commands is not None:
+        commands.append(entry)
+    require(result.returncode == 0, "NDU consumer compilation failed: " + stem
+            + "\n" + result.stderr.decode("utf-8", errors="replace"))
+    return entry
 
 
 def build_consumers(work, directory, report):
@@ -27,6 +34,11 @@ def build_consumers(work, directory, report):
     bind(inputs, Path(__file__).resolve(), FIXTURES / "consumer_main.rs",
          FIXTURES / "oracle.Cargo.toml", FIXTURES / "oracle-types.Cargo.toml",
          FIXTURES / "oracle.Cargo.lock")
+    commands = []
+    report["consumer_oracle"] = {
+        "source_authority": manifest, "commands": commands, "inputs": inputs,
+        "builds_complete": False, "whole_crate_qualified": False,
+    }
     original = work / "original-consumer"
     (original / "src").mkdir(parents=True, exist_ok=False)
     shutil.copy2(FIXTURES / "oracle.Cargo.toml", original / "Cargo.toml")
@@ -46,9 +58,9 @@ def build_consumers(work, directory, report):
     for name in ("bounded", "digest", "identity", "fixed"):
         (types / "src" / (name + ".rs")).write_text(sources["types_" + name + ".rs.txt"])
     target = original / "target"
-    commands = [command([os.environ.get("CARGO", "cargo"), "build", "--locked",
-                         "--manifest-path", str(original / "Cargo.toml"),
-                         "--target-dir", str(target)], work, "original-build")]
+    command([os.environ.get("CARGO", "cargo"), "build", "--locked",
+             "--manifest-path", str(original / "Cargo.toml"),
+             "--target-dir", str(target)], work, "original-build", commands)
     old_binary = target / "debug/hia-ndu-pareto-original"
     dependencies = target / "debug/deps"
     current = work / "current-consumer"
@@ -73,18 +85,19 @@ def build_consumers(work, directory, report):
          directory / "libcodex_hia_ndu_aggregation.a",
          directory / "libcodex_hia_ndu_preference.a",
          directory / "libcodex_hia_types_fixed.a")
-    commands.append(command(
+    command(
         [rustc, "--edition=2024", "--crate-name", "codex_utils_hia_native", "--crate-type", "rlib",
          "--cfg", 'feature="ndu-pareto"', "--cfg", 'feature="ndu-scalarization"',
          "--cfg", 'feature="ndu-aggregation"', "--cfg", 'feature="ndu-preference"',
          "--cfg", 'feature="types-fixed"',
          "--cfg", 'feature="hia-native"',
-         str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)], work, "bridge-build"))
+         str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)],
+        work, "bridge-build", commands)
     libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
     require(len(libraries) == 1, "ambiguous frozen NDU primitive library")
     bind(inputs, libraries[0])
     binary = current / "consumer"
-    commands.append(command(
+    command(
         [rustc, "--edition=2024", "-C", "overflow-checks=yes", "--cfg", 'feature="hia-native"',
          str(current / "src/main.rs"), "-L", "dependency=" + str(dependencies),
          "-L", "native=" + str(directory), "-l", "static=codex_hia_ndu_pareto",
@@ -94,13 +107,14 @@ def build_consumers(work, directory, report):
          "-l", "static=codex_hia_types_fixed",
          "--extern", "codex_utils_hia_native=" + str(bridge),
          "--extern", "codex_hepta_types=" + str(libraries[0]), "-o", str(binary)],
-        work, "current-build"))
+        work, "current-build", commands)
     bind(inputs, old_binary, binary, bridge)
     for folder in (original / "src", types / "src", current / "src", dependencies):
         bind(inputs, *(p for p in folder.rglob("*") if p.is_file()))
     report["consumer_oracle"] = {
         "source_authority": manifest, "commands": commands, "inputs": dict(inputs),
         "original_binary_sha256": sha(old_binary), "current_binary_sha256": sha(binary),
+        "builds_complete": True,
         "whole_crate_qualified": False,
         "scope": "Complete unmodified original/current policy evaluator, error types, aggregation, Pareto, scalarization and digest functions with frozen real primitive types. Current safe FFI and native adapter execute. Whole NDU and Agentd crates remain separate gates.",
     }

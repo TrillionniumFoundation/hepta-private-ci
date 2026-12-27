@@ -1,0 +1,42 @@
+fn digest_receipt(
+    request: &OptimizationRequest,
+    selected: &[StableId],
+    decisions: &[CandidateDecision],
+    total_cost: u64,
+    total_gain: FixedQ32,
+    marginal_excluded_gain: FixedQ32,
+) -> Digest32 {
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"hepta.prompt-optimizer.portfolio.v1");
+    push_id(&mut bytes, &request.decision_id);
+    bytes.extend_from_slice(request.objective_digest.as_array());
+    bytes.extend_from_slice(request.registry_snapshot_digest.as_array());
+    bytes.extend_from_slice(&request.budget.to_be_bytes());
+    bytes.extend_from_slice(
+        &u64::try_from(request.maximum_selected)
+            .unwrap_or(u64::MAX)
+            .to_be_bytes(),
+    );
+    for candidate in &request.candidates {
+        push_id(&mut bytes, &candidate.candidate_id);
+        push_id(&mut bytes, &candidate.factor_id);
+        push_id(&mut bytes, &candidate.realization_id);
+        bytes.push(u8::from(candidate.admitted));
+        bytes.push(u8::from(candidate.legal));
+        bytes.extend_from_slice(&candidate.expected_gain.raw().to_be_bytes());
+        bytes.extend_from_slice(&candidate.cost.to_be_bytes());
+        bytes.extend_from_slice(candidate.registry_digest.as_array());
+        bytes.extend_from_slice(candidate.support_digest.as_array());
+    }
+    for candidate_id in selected {
+        push_id(&mut bytes, candidate_id);
+    }
+    for decision in decisions {
+        push_id(&mut bytes, &decision.candidate_id);
+        bytes.push(disposition_code(decision.disposition));
+    }
+    bytes.extend_from_slice(&total_cost.to_be_bytes());
+    bytes.extend_from_slice(&total_gain.raw().to_be_bytes());
+    bytes.extend_from_slice(&marginal_excluded_gain.raw().to_be_bytes());
+    Digest32::of_bytes(&bytes)
+}

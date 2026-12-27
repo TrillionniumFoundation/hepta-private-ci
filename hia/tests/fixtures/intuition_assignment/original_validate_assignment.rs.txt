@@ -1,0 +1,41 @@
+fn validate_assignment(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<(), CalibratedError> {
+    let AssignmentModeV1::CounterBased {
+        random_stream_digest,
+        draw,
+        abstain_probability,
+    } = &request.assignment
+    else {
+        return Ok(());
+    };
+
+    if random_stream_digest.is_zero() {
+        return Err(CalibratedError::EmptyDigest("random stream"));
+    }
+    if *draw == ProbabilityQ32::ONE {
+        return Err(CalibratedError::RandomDrawOutOfRange);
+    }
+    let eligible_ids = eligible
+        .iter()
+        .map(|candidate| candidate.candidate_id.clone())
+        .collect::<BTreeSet<_>>();
+    let mut total = u128::from(abstain_probability.raw());
+    for candidate in &request.candidates {
+        if !eligible_ids.contains(&candidate.candidate_id)
+            && candidate.assignment_probability != ProbabilityQ32::ZERO
+        {
+            return Err(CalibratedError::ProbabilityForIneligibleCandidate(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        total = total
+            .checked_add(u128::from(candidate.assignment_probability.raw()))
+            .ok_or(CalibratedError::Arithmetic)?;
+    }
+    if total != u128::from(ProbabilityQ32::ONE.raw()) {
+        return Err(CalibratedError::ProbabilityNotNormalized);
+    }
+    Ok(())
+}

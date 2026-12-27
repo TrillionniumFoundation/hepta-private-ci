@@ -1,4 +1,4 @@
-# Codex package builder
+# Codex and Hepta package builder
 
 This package contains the implementation behind `scripts/build_codex_package.py`.
 The top-level script is the stable executable entry point; these modules keep the
@@ -9,6 +9,7 @@ Run the builder through `just`:
 ```bash
 just assemble-codex-package --help
 just assemble-codex-package --variant codex-app-server
+just assemble-hepta-package --target x86_64-unknown-linux-gnu
 just assemble-codex-package --target x86_64-unknown-linux-gnu
 ```
 
@@ -40,9 +41,24 @@ artifacts; pass a GNU Linux target explicitly for native glibc local builds. If
 prints its path after the package is built.
 
 The `--variant` flag selects the package entrypoint. Supported variants are
-`codex` and `codex-app-server`. The `--package-version` flag sets the version in
+`codex`, `hepta`, and `codex-app-server`. The `--package-version` flag sets the version in
 `codex-package.json`; it defaults to `[workspace.package].version` in
 `codex-rs/Cargo.toml`.
+
+The `hepta` variant selects the existing `hepta` Cargo binary and records
+`variant: "hepta"` and `entrypoint: "bin/hepta"` in `codex-package.json`
+(`bin/hepta.exe` on Windows). It retains the shared layout and helper names
+required by the CLI. The release archive helper accepts an explicit
+`--bundle hepta` and produces `hepta-package-<target>.tar.gz` and
+`hepta-package-<target>.tar.zst` from that entrypoint. Existing `primary` and
+`app-server` bundles keep their current entrypoints and artifact names.
+
+`just build-hepta-for-release` selects the existing Bazel
+`//codex-rs/cli:hepta_release_binaries` target. These entrypoints prepare the
+current CLI package; they do not enable `hia-native`, add a qualified HIA
+platform, register a desktop app, or publish a release. The release workflow,
+installer source, and platform qualification still require explicit Hepta
+integration before those artifacts become a supported distribution.
 
 ## Source-built artifacts
 

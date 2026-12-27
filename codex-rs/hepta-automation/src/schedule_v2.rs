@@ -263,12 +263,7 @@ impl AutomationCalendarScheduleV2 {
         let reference_day = reference_local / DAY_MS;
         let stride = u64::from(self.every_days);
 
-        let mut day = if reference_day <= anchor_day {
-            anchor_day
-        } else {
-            let delta = reference_day - anchor_day;
-            anchor_day + (delta / stride) * stride
-        };
+        let mut day = crate::interval_math::latest_not_after(anchor_day, stride, reference_day)?;
 
         for _ in 0..MAX_CALENDAR_SCAN {
             let local = day
@@ -294,7 +289,7 @@ impl AutomationCalendarScheduleV2 {
             }
 
             if forward {
-                day = day.checked_add(stride).ok_or(AutomationError::Invalid)?;
+                day = crate::interval_math::baseline(day, stride)?;
                 let probe = day.checked_mul(DAY_MS).ok_or(AutomationError::Invalid)?;
                 if probe
                     >= self
@@ -1115,6 +1110,123 @@ mod tests {
                 .is_some_and(|next| next > observed)
         );
         store.close().await;
+    }
+
+    #[test]
+    fn calendar_stride_rounding_preserves_direction_and_inclusion() {
+        let mut schedule = utc_daily_schedule();
+        schedule.every_days = 3;
+        let first = DAY + 2 * HOUR;
+        let second = 4 * DAY + 2 * HOUR;
+        let third = 7 * DAY + 2 * HOUR;
+        for (reference, inclusive, strict, latest) in [
+            (0, Some(first), Some(first), None),
+            (DAY, Some(first), Some(first), None),
+            (first, Some(first), Some(second), Some(first)),
+            (first + 1, Some(second), Some(second), Some(first)),
+            (4 * DAY + HOUR, Some(second), Some(second), Some(first)),
+            (second, Some(second), Some(third), Some(second)),
+            (5 * DAY, Some(third), Some(third), Some(second)),
+        ] {
+            assert_eq!(schedule.first_at_or_after(reference), Ok(inclusive));
+            assert_eq!(schedule.next_after(reference), Ok(strict));
+            assert_eq!(schedule.latest_at_or_before(reference), Ok(latest));
+        }
+    }
+
+    #[test]
+    fn calendar_stride_uses_local_day_across_utc_midnight() {
+        let mut schedule = utc_daily_schedule();
+        schedule.timezone_id = "Etc/Fixed".to_string();
+        schedule.clock_profile.timezone_id = schedule.timezone_id.clone();
+        schedule.clock_profile.initial_offset_seconds = 3_600;
+        schedule.start_at_utc_ms = DAY - HOUR / 2;
+        schedule.every_days = 3;
+        assert_eq!(
+            schedule.first_at_or_after(DAY - HOUR / 2),
+            Ok(Some(DAY + HOUR))
+        );
+        assert_eq!(
+            schedule.first_at_or_after(4 * DAY - HOUR / 2),
+            Ok(Some(4 * DAY + HOUR))
+        );
+        assert_eq!(
+            schedule.latest_at_or_before(4 * DAY - HOUR / 2),
+            Ok(Some(DAY + HOUR))
+        );
+    }
+
+    #[test]
+    fn calendar_stride_preserves_maximum_day_interval() {
+        let mut schedule = utc_daily_schedule();
+        schedule.every_days = u16::MAX;
+        schedule.end_at_utc_ms = None;
+        schedule.clock_profile.valid_until_utc_ms = 1_000_000 * DAY;
+        assert_eq!(
+            schedule.first_at_or_after(2 * DAY),
+            Ok(Some(65_536 * DAY + 2 * HOUR))
+        );
+        assert_eq!(
+            schedule.latest_at_or_before(2 * DAY),
+            Ok(Some(DAY + 2 * HOUR))
+        );
+    }
+
+    #[test]
+    fn calendar_stride_validation_precedes_range_short_circuits() {
+        let mut schedule = utc_daily_schedule();
+        schedule.start_at_utc_ms = 10 * DAY;
+        schedule.clock_profile.valid_from_utc_ms = 5 * DAY;
+        assert_eq!(schedule.first_at_or_after(u64::MAX), Ok(None));
+        assert_eq!(schedule.latest_at_or_before(0), Ok(None));
+        assert_eq!(
+            schedule.first_at_or_after(0),
+            Err(AutomationError::Unavailable)
+        );
+        assert_eq!(
+            schedule.latest_at_or_before(u64::MAX),
+            Err(AutomationError::Unavailable)
+        );
+        schedule.every_days = 0;
+        assert_eq!(
+            schedule.first_at_or_after(u64::MAX),
+            Err(AutomationError::Invalid)
+        );
+        assert_eq!(schedule.next_after(10 * DAY), Err(AutomationError::Invalid));
+        assert_eq!(
+            schedule.latest_at_or_before(0),
+            Err(AutomationError::Invalid)
+        );
+    }
+
+    #[test]
+    fn calendar_stride_last_u64_day_retains_overflow_order() {
+        let mut schedule = utc_daily_schedule();
+        let last_midnight = (u64::MAX / DAY) * DAY;
+        schedule.start_at_utc_ms = last_midnight - DAY;
+        schedule.end_at_utc_ms = None;
+        schedule.local_time_ms = 0;
+        schedule.clock_profile.valid_until_utc_ms = u64::MAX;
+        assert_eq!(
+            schedule.first_at_or_after(last_midnight),
+            Ok(Some(last_midnight))
+        );
+        assert_eq!(
+            schedule.latest_at_or_before(u64::MAX - 1),
+            Ok(Some(last_midnight))
+        );
+        assert_eq!(
+            schedule.next_after(last_midnight),
+            Err(AutomationError::Invalid)
+        );
+        assert_eq!(
+            schedule.first_at_or_after(u64::MAX - 1),
+            Err(AutomationError::Invalid)
+        );
+        assert_eq!(
+            schedule.first_at_or_after(u64::MAX),
+            Err(AutomationError::Unavailable)
+        );
     }
 
     #[test]

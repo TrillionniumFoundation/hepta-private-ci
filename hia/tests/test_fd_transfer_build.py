@@ -83,8 +83,27 @@ def main():
             run("admit-exact-native", True)
             if (base / "out/libcodex_hia_fd_transfer.a").read_bytes() != saved[native / "libcodex_hia_fd_transfer.a"]:
                 raise AssertionError("Cargo changed the captured archive")
-            run("disabled-feature", True, {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows"},
+            run("disabled-feature", True, {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows",
+                                             "CODEX_HIA_TOOLCHAIN_JSON": "/missing/explicit/toolchain.json"},
                 ("CARGO_FEATURE_HIA_NATIVE", "CODEX_HIA_NATIVE_LIB_DIR", "OUT_DIR"))
+            relocated = base / "fd-build-script.crf" / "m"
+            relocated.mkdir(parents=True)
+            declared_out = base / "declared-fd-out"
+            declared = {"CODEX_HIA_TOOLCHAIN_JSON": str(source / "toolchain.json"),
+                        "CARGO_MANIFEST_DIR": str(relocated), "OUT_DIR": str(declared_out)}
+            run("fd-declared-source-outside-manifest-ancestors", True, declared)
+            if (declared_out / "libcodex_hia_fd_transfer.a").read_bytes() != saved[native / "libcodex_hia_fd_transfer.a"]:
+                raise AssertionError("Declared FD source changed the captured archive")
+            run("fd-declared-source-without-cargo-manifest", True, declared, ("CARGO_MANIFEST_DIR",))
+            wrong_hia = base / "wrong-source" / "hia"
+            wrong_hia.mkdir(parents=True)
+            (wrong_hia / "toolchain.json").write_bytes(saved[source / "toolchain.json"] + b"\n")
+            rejected_out = base / "rejected-declared-fd"
+            run("fd-declared-source-does-not-fall-back-to-valid-manifest", overrides={
+                "CODEX_HIA_TOOLCHAIN_JSON": str(wrong_hia / "toolchain.json"),
+                "OUT_DIR": str(rejected_out)})
+            if rejected_out.exists():
+                raise AssertionError("Wrong declared FD source staged an archive")
             for path in mutation_paths(saved, "fd_transfer"):
                 raw = saved[path]
                 if path.name != "fd_transfer.link":

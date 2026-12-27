@@ -1,0 +1,19 @@
+fn main() {
+    use std::io::{Read, Write};
+    let mut input = Vec::new();
+    std::io::stdin().read_to_end(&mut input).unwrap();
+    let mut offset = 0usize;
+    let mut output = std::io::BufWriter::new(std::io::stdout().lock());
+    while offset < input.len() {
+        assert!(offset + 8 <= input.len());
+        let length = usize::try_from(u64::from_le_bytes(input[offset..offset + 8].try_into().unwrap())).unwrap();
+        offset += 8;
+        assert!((336..=18624).contains(&length));
+        assert!(offset + length <= input.len());
+        let reply = original::evaluate(&input[offset..offset + length]);
+        output.write_all(&(reply.len() as u64).to_le_bytes()).unwrap();
+        output.write_all(&reply).unwrap();
+        offset += length;
+    }
+    output.flush().unwrap();
+}

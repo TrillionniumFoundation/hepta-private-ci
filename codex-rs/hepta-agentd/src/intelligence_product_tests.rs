@@ -1102,6 +1102,9 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
 
+#[path = "intelligence_prompt_request_tests.rs"]
+mod prompt_request_tests;
+
 #[path = "intelligence_intuition_selection_tests.rs"]
 mod intuition_selection_tests;
 
@@ -1124,3 +1127,6 @@ mod invocation_budget_tests;
 #[cfg(unix)]
 #[path = "intelligence_authority_read_tests.rs"]
 mod authority_read_tests;
+
+#[path = "intelligence_intuition_request_admission_tests.rs"]
+mod intuition_request_admission_tests;

@@ -3,6 +3,7 @@ use std::num::NonZeroUsize;
 
 use codex_protocol::protocol::SkillScope;
 use codex_utils_string::approx_token_count;
+use codex_utils_string::approx_tokens_from_byte_count;
 use codex_utils_string::take_bytes_at_char_boundary;
 
 use crate::aliases::AliasPlan;
@@ -21,7 +22,6 @@ const SKILL_METADATA_CONTEXT_WINDOW_PERCENT: usize = 2;
 const MAX_CATALOG_SKILL_DESCRIPTION_CHARS: usize = 1_024;
 const TRUNCATED_SKILL_DESCRIPTION_SUFFIX: &str = "...";
 const SKILL_DESCRIPTION_TRUNCATION_WARNING_THRESHOLD_CHARS: usize = 100;
-const APPROX_BYTES_PER_TOKEN: usize = 4;
 const SKILL_DESCRIPTION_TRUNCATED_WARNING: &str = "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest.";
 const SKILL_DESCRIPTIONS_REMOVED_WARNING_PREFIX: &str =
     "Exceeded skills context budget. All skill descriptions were removed and";
@@ -170,8 +170,12 @@ impl SkillMetadataBudget {
     fn cost_from_counts(self, chars: usize, bytes: usize) -> usize {
         match self {
             Self::Tokens(_) => {
-                bytes.saturating_add(APPROX_BYTES_PER_TOKEN.saturating_sub(1))
-                    / APPROX_BYTES_PER_TOKEN
+                // Preserve saturation at usize::MAX before the shared u64 helper.
+                let bytes = bytes.min(usize::MAX - 3);
+                match usize::try_from(approx_tokens_from_byte_count(bytes)) {
+                    Ok(tokens) => tokens,
+                    Err(_) => panic!("HIA token count does not fit usize"),
+                }
             }
             Self::Characters(_) => chars,
         }

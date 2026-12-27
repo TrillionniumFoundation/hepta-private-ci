@@ -1,0 +1,41 @@
+fn select(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<CalibratedDispositionV1, CalibratedError> {
+    match &request.assignment {
+        AssignmentModeV1::Deterministic => {
+            let selected = eligible
+                .iter()
+                .copied()
+                .max_by(|left, right| {
+                    left.utility
+                        .cmp(&right.utility)
+                        .then_with(|| left.calibrated_confidence.cmp(&right.calibrated_confidence))
+                        .then_with(|| right.candidate_id.cmp(&left.candidate_id))
+                })
+                .ok_or(CalibratedError::Arithmetic)?;
+            Ok(CalibratedDispositionV1::Selected(
+                selected.candidate_id.clone(),
+            ))
+        }
+        AssignmentModeV1::CounterBased { draw, .. } => {
+            // The complete assignment was checked before any disposition was
+            // chosen. Selection only traverses that validated distribution.
+            let target = u128::from(draw.raw());
+            let mut cumulative = 0u128;
+            for candidate in &request.candidates {
+                cumulative = cumulative
+                    .checked_add(u128::from(candidate.assignment_probability.raw()))
+                    .ok_or(CalibratedError::Arithmetic)?;
+                if target < cumulative {
+                    return Ok(CalibratedDispositionV1::Selected(
+                        candidate.candidate_id.clone(),
+                    ));
+                }
+            }
+            Ok(CalibratedDispositionV1::Abstained(
+                AbstentionReasonV1::RandomizedAbstain,
+            ))
+        }
+    }
+}

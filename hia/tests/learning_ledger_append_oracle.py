@@ -9,6 +9,7 @@ import sys
 from learning_ledger_dependencies import freeze
 import frozen_oracle_workspace as frozen_dependencies
 from learning_ledger_oracle import original_inputs as original_types_inputs
+from learning_ledger_types_source import compile_original_types
 from learning_ledger_support import copy_frozen, execute, read_json, record, recheck, require
 
 HERE = Path(__file__).resolve().parent
@@ -148,6 +149,9 @@ def build_original(work, rustc, report):
     for row in closure["files"]:
         proofs.extend((row["source_identity"], row["frozen_identity"]))
     proofs.append(record(work / "frozen-dependencies/report.json"))
+    types_manifest, type_proofs = original_types_inputs()
+    proofs.extend(type_proofs)
+    roots = compile_original_types(work, rustc, cc, closure, types_manifest, proofs, env, report)
     original = work / "retained-source"
     original.mkdir()
     for name in manifest["fixtures"]:
@@ -159,7 +163,7 @@ def build_original(work, rustc, report):
                str(original / "original_append_cli.rs"), "-C", "opt-level=0", "-C", "debuginfo=0",
                "-C", "linker=" + str(Path(cc).resolve()), "-L",
                "dependency=" + str(work / "frozen-dependencies/deps")]
-    for name, path in sorted(closure["roots"].items()):
+    for name, path in sorted(roots.items()):
         command.extend(["--extern", name + "=" + path])
     command.extend(["-o", str(binary)])
     execute("original-direct-rustc", command, work, report, env, cwd=ROOT / "codex-rs", timeout=180)
@@ -167,6 +171,7 @@ def build_original(work, rustc, report):
     proofs.extend((copied["source_identity"], copied["frozen_identity"]))
     report["original_compilation"] = {
         "source_revision": REVISION, "types_source_revision": TYPES_REVISION, "types_features": [], "rustc": str(rustc),
+        "original_types": report["original_types_compilation"],
         "rustc_version": version, "cargo": str(cargo),
         "cargo_lock": record(original_root / "codex-rs/Cargo.lock"),
         "dependency_freeze": record(work / "frozen-dependencies/report.json"),

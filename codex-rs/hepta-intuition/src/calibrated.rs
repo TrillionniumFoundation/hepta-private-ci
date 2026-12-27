@@ -20,6 +20,22 @@ use codex_hepta_types::StableId;
 #[path = "calibrated_binding.rs"]
 mod binding;
 
+#[cfg(test)]
+#[path = "calibrated_selection.rs"]
+mod selection;
+
+#[cfg(test)]
+#[path = "calibrated_assignment.rs"]
+mod assignment;
+
+#[cfg(test)]
+#[path = "calibrated_distribution.rs"]
+mod distribution;
+
+#[cfg(test)]
+#[path = "calibrated_request_admission.rs"]
+mod request_admission;
+
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
 pub use binding::decide_calibrated_v2;

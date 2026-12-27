@@ -1,0 +1,158 @@
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum RiskClass {
+    Low,
+    Elevated,
+    High,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CandidateSetCompletenessBindingV1 {
+    pub receipt_digest: Digest32,
+    pub generator_digest: Digest32,
+    pub grammar_digest: Digest32,
+    pub hard_filter_digest: Digest32,
+    pub truncation_digest: Digest32,
+    pub candidate_set_digest: Digest32,
+    pub canonical_order_digest: Digest32,
+    pub candidate_count: u32,
+    pub omitted_count_bound: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibrationArtifactV1 {
+    pub artifact_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub objective_class_digest: Digest32,
+    pub generation: u64,
+    pub valid_from_sequence: u64,
+    pub expires_after_sequence: u64,
+    pub measured_ece_ppm: u32,
+    pub subgroup_audit_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OodArtifactV1 {
+    pub artifact_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub detector_digest: Digest32,
+    pub support_digest: Digest32,
+    pub generation: u64,
+    pub valid_from_sequence: u64,
+    pub expires_after_sequence: u64,
+    pub maximum_in_domain_score: ProbabilityQ32,
+    pub measured_false_acceptance_ppm: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibratedActionCandidateV1 {
+    pub candidate_id: StableId,
+    pub legal: bool,
+    pub hard_veto: bool,
+    pub utility: FixedQ32,
+    pub calibrated_confidence: ProbabilityQ32,
+    pub ood_score: ProbabilityQ32,
+    pub assignment_probability: ProbabilityQ32,
+    pub support_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum AssignmentModeV1 {
+    Deterministic,
+    CounterBased {
+        random_stream_digest: Digest32,
+        draw: ProbabilityQ32,
+        abstain_probability: ProbabilityQ32,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibratedDecisionRequestV1 {
+    pub decision_id: StableId,
+    pub objective_digest: Digest32,
+    pub objective_class_digest: Digest32,
+    pub state_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub policy_generation: u64,
+    pub sequence: u64,
+    pub minimum_confidence: ProbabilityQ32,
+    pub maximum_ece_ppm: u32,
+    pub maximum_ood_false_acceptance_ppm: u32,
+    pub risk_class: RiskClass,
+    pub completeness: CandidateSetCompletenessBindingV1,
+    pub calibration: CalibrationArtifactV1,
+    pub ood: OodArtifactV1,
+    pub assignment: AssignmentModeV1,
+    pub candidates: Vec<CalibratedActionCandidateV1>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum SlowPathReasonV1 {
+    HighRisk,
+    OutOfDistribution,
+    LowConfidence,
+    Unsupported,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AbstentionReasonV1 {
+    NoLegalCandidate,
+    RandomizedAbstain,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum CalibratedDispositionV1 {
+    Selected(StableId),
+    SlowPath(SlowPathReasonV1),
+    Abstained(AbstentionReasonV1),
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibratedCandidatePropensityV1 {
+    pub candidate_id: StableId,
+    pub probability: ProbabilityQ32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibratedIntuitionReceiptV1 {
+    pub decision_id: StableId,
+    pub disposition: CalibratedDispositionV1,
+    pub propensities: Vec<CalibratedCandidatePropensityV1>,
+    pub abstain_probability: ProbabilityQ32,
+    pub slow_path_probability: ProbabilityQ32,
+    pub completeness_receipt_digest: Digest32,
+    pub calibration_artifact_digest: Digest32,
+    pub ood_artifact_digest: Digest32,
+    pub receipt_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum CalibratedError {
+    CandidateCountOutOfRange,
+    DuplicateCandidate(String),
+    EmptyDigest(&'static str),
+    CandidateSetMismatch,
+    CandidateOrderDigestMismatch,
+    CandidateCountMismatch,
+    IncompleteCandidateSet,
+    NonCanonicalCandidateOrder,
+    ArtifactPolicyMismatch,
+    ArtifactObjectiveMismatch,
+    ArtifactGenerationMismatch,
+    ArtifactWindowInvalid,
+    ArtifactExpired,
+    CalibrationQualityInsufficient,
+    OodQualityInsufficient,
+    ProbabilityForIneligibleCandidate(String),
+    ProbabilityNotNormalized,
+    RandomDrawOutOfRange,
+    Arithmetic,
+}
+
+impl fmt::Display for CalibratedError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl StdError for CalibratedError {}

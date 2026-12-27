@@ -333,6 +333,28 @@ fn hia_object_text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {
     slice(row.3, row.4)
 }
 
+/// Resolve an explicitly declared Bazel input without relying on its runfiles layout.
+/// Cargo callers that omit the variable retain their original ancestor lookup.
+fn hia_declared_source_root() -> Option<std::path::PathBuf> {
+    println!("cargo:rerun-if-env-changed=CODEX_HIA_TOOLCHAIN_JSON");
+    let lock = std::path::PathBuf::from(std::env::var_os("CODEX_HIA_TOOLCHAIN_JSON")?);
+    assert!(
+        lock.is_absolute(),
+        "HIA declared toolchain path must be absolute"
+    );
+    assert_eq!(
+        lock.file_name(),
+        Some(std::ffi::OsStr::new("toolchain.json")),
+        "HIA declared toolchain path must name toolchain.json"
+    );
+    assert!(lock.is_file(), "HIA declared toolchain input is missing");
+    Some(
+        lock.parent()
+            .unwrap_or_else(|| panic!("HIA declared toolchain parent"))
+            .to_path_buf(),
+    )
+}
+
 /// Validate current HIA sources and exact static build, then link captured bytes.
 /// Call only when the native feature and supported target are selected.
 pub fn link_native(module: &str) {
@@ -363,15 +385,17 @@ pub fn link_native(module: &str) {
         std::env::var_os("CODEX_HIA_NATIVE_LIB_DIR")
             .unwrap_or_else(|| panic!("HIA feature requires CODEX_HIA_NATIVE_LIB_DIR")),
     );
-    let manifest = std::path::PathBuf::from(
-        std::env::var_os("CARGO_MANIFEST_DIR")
-            .unwrap_or_else(|| panic!("Cargo manifest directory")),
-    );
-    let root = manifest
-        .ancestors()
-        .find(|p| p.join("hia/toolchain.json").is_file())
-        .unwrap_or_else(|| panic!("HIA source root"))
-        .join("hia");
+    let root = hia_declared_source_root().unwrap_or_else(|| {
+        let manifest = std::path::PathBuf::from(
+            std::env::var_os("CARGO_MANIFEST_DIR")
+                .unwrap_or_else(|| panic!("Cargo manifest directory")),
+        );
+        manifest
+            .ancestors()
+            .find(|p| p.join("hia/toolchain.json").is_file())
+            .unwrap_or_else(|| panic!("HIA source root"))
+            .join("hia")
+    });
     let receipt_bytes = hia_read(&dir.join(format!("{module}.link")));
     let link = hia_parse_link(&receipt_bytes, "codex.hia.static-link", HIA_LINK_FIELDS);
     let mode = link.mode;

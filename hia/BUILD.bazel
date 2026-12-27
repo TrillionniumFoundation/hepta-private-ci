@@ -1,3 +1,5 @@
+load(":bazel_native_artifacts.bzl", "hia_native_artifacts")
+
 filegroup(
     name = "build_inputs",
     srcs = glob(["*.hepta"]) + [
@@ -61,6 +63,12 @@ filegroup(
 )
 
 exports_files([
+    "bazel_native_artifacts.bzl",
+    "bazel_native_action.py",
+    "bazel_owner_source.py",
+    "bazel_owner_source_repository.bzl",
+    "bazel_hepta_repository.bzl",
+    "toolchain.json",
     "cargo_native_archive.rs",
     "cargo_native_elf_naming.rs",
     "cargo_native_elf_remainders.rs",
@@ -275,5 +283,74 @@ filegroup(
 filegroup(
     name = "prompt_portfolio_step_fixed_original_fixture",
     srcs = ["tests/fixtures/prompt_portfolio_step/fixed.rs.txt"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "prompt_request_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/prompt_request_admission/original_constants.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_optimizer.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_selection_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_selection/original_decide_calibrated_v2.rs.txt",
+        "tests/fixtures/intuition_selection/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_selection/original_select.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_assignment_original_fixture",
+    srcs = ["tests/fixtures/intuition_assignment/original_validate_assignment.rs.txt"],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_distribution_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_distribution/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_distribution/original_output_distribution.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+# Full source plus real Git metadata. This is not a compiled/native artifact.
+filegroup(
+    name = "native_producer_checkout",
+    srcs = ["@hepta_pinned_source//:checkout"],
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+# No default implementation is registered: a build must explicitly provide
+# fixed Python/Git/GNU tools and all their runtime inputs for this toolchain.
+toolchain_type(
+    name = "native_producer_toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+hia_native_artifacts(
+    name = "native_artifacts_gnu",
+    driver = ":build.py",
+    exec_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    hepta_checkout = ":native_producer_checkout",
+    sources = ":build_inputs",
+    tags = ["manual"],
+    target_compatible_with = [
+        "@llvm//constraints/libc:gnu.2.28",
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    toolchain_lock = ":toolchain.json",
     visibility = ["//visibility:public"],
 )
