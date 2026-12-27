@@ -1,6 +1,8 @@
 # 从智能体示范到可验证的 Cell 学习
 
-**当前最有用的结果**　[三个本地教师](THREE_TEACHERS.md)在 128 条短任务上共同产生 83 条不重复成功示范。合并读出在 512 条新表达上完成 191 条，优于最佳单源学生的 123 条，与最好的两源持平。加一个来源不一定有新增知识。
+**[根据工具回传决定下一步](DESK.md)**　中秩校准后，三位开放模型提供 89 条去重合格示范。路由学生在 576 条新表达任务中完成 300 条。[独立最优性核对](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5b821d2653aa55b909d2a6837b90fca4fdceb318/qualification/cell-routing-20261226/DESK_BUDGET.md)证明开场后最多再看两次提示的所有策略最多完成 288 条。学生和最佳双源打平。另见[主线 E6 的时钟限制](E6_CLOCK.md)。
+
+**固定工具集合的早期对照**　[三个本地教师](THREE_TEACHERS.md)在 128 条短任务上共同产生 83 条不重复成功示范。合并读出在 512 条新表达上完成 191 条，优于最佳单源学生的 123 条，与最好的两源持平。加一个来源不一定有新增知识。
 
 [四机分别求解](COLLECTIVE.md)验证了两轮交换的整数结果。[训练子空间](PROJECT_SPAN.md)的 31 维两种表示分别从本地 28、77 提高到四端的 105、199。63 维等长在同一面板上通过 261 条，丢掉旧成功 8 条。[链侧的精确界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7d8b9775b6e05d6702567f0f93dfaab1443343cb/qualification/cell-routing-20261226/SHIFT.md)表明按表达组与目标长度分别要求不退步时，当前候选混合的最高净增是零。
 
