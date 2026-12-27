@@ -1,0 +1,75 @@
+hia-asm.v1 hepta.hia.program.v8 fremont_rank
+exports(load_score,remaining)
+fn load_score(cached:u64,local_err:u64,local_mass:u64,all_err:u64,all_mass:u64,share:u64) -> (u64) effects(trap) entry(entry)
+block entry(cached:u64,local_err:u64,local_mass:u64,all_err:u64,all_mass:u64,share:u64)
+  limit:u64 = const() {"value":1000000}
+  limit_a:u64 = const() {"value":8000000}
+  limit_b:u64 = const() {"value":8000160}
+  limit_c:u64 = const() {"value":64000000}
+  limit_d:u64 = const() {"value":64001280}
+  low_b:u64 = const() {"value":60}
+  low_d:u64 = const() {"value":480}
+  first:u64 = const() {"value":1}
+  second:u64 = const() {"value":4}
+  third:u64 = const() {"value":16}
+  xok:bool = compare.le(cached,limit)
+  aok:bool = compare.le(local_err,limit_a)
+  bok:bool = compare.le(local_mass,limit_b)
+  cok:bool = compare.le(all_err,limit_c)
+  dok:bool = compare.le(all_mass,limit_d)
+  bpos:bool = compare.ge(local_mass,low_b)
+  dpos:bool = compare.ge(all_mass,low_d)
+  cover_a:bool = compare.le(local_err,all_err)
+  cover_b:bool = compare.le(local_mass,all_mass)
+  s1:bool = compare.le(share,first)
+  s2:bool = compare.eq(share,second)
+  s3:bool = compare.eq(share,third)
+  small:bool = bool.and(aok,bok)
+  large:bool = bool.and(cok,dok)
+  cap:bool = bool.and(small,large)
+  nonzero:bool = bool.and(bpos,dpos)
+  covers:bool = bool.and(cover_a,cover_b)
+  limits:bool = bool.and(nonzero,covers)
+  mass:bool = bool.and(cap,limits)
+  big:bool = bool.or(s2,s3)
+  permitted:bool = bool.or(s1,big)
+  values:bool = bool.and(xok,mass)
+  good:bool = bool.and(values,permitted)
+  branch good rank(cached,local_err,local_mass,all_err,all_mass,share) bad()
+block rank(x:u64,a:u64,b:u64,c:u64,d:u64,k:u64)
+  unit:u64 = const() {"value":4096}
+  price:u64 = const() {"value":20}
+  groups:u64 = const() {"value":8}
+  shifted:u64 = int.add.checked(x,price)
+  scale:u64 = int.mul.checked(shifted,unit)
+  top1:u64 = int.mul.checked(groups,a)
+  top2:u64 = int.mul.checked(k,c)
+  top:u64 = int.add.checked(top1,top2)
+  denominator1:u64 = int.mul.checked(groups,b)
+  denominator2:u64 = int.mul.checked(k,d)
+  denominator:u64 = int.add.checked(denominator1,denominator2)
+  numerator:u64 = int.mul.checked(top,scale)
+  score:u64 = int.div.checked(numerator,denominator)
+  ret(score)
+block bad()
+  rejected:u64 = const() {"value":18446744073709551615}
+  ret(rejected)
+end
+fn remaining(base:u64,proposal:u64,removed:u64) -> (u64) effects(trap) entry(entry)
+block entry(base:u64,proposal:u64,removed:u64)
+  bound:u64 = const() {"value":30000200}
+  i:bool = compare.le(base,bound)
+  j:bool = compare.le(proposal,bound)
+  k:bool = compare.le(removed,base)
+  ij:bool = bool.and(i,j)
+  valid:bool = bool.and(ij,k)
+  branch valid guarded(base,proposal,removed,bound) bad()
+block guarded(start:u64,other:u64,trim:u64,offset:u64)
+  kept:u64 = int.sub.checked(start,trim)
+  shifted:u64 = int.add.checked(kept,offset)
+  rank:u64 = int.sub.checked(shifted,other)
+  ret(rank)
+block bad()
+  refused:u64 = const() {"value":18446744073709551615}
+  ret(refused)
+end
