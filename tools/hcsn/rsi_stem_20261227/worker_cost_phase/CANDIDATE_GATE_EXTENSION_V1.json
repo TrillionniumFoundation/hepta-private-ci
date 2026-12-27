@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.hcsn.worker-cost-candidate-gate-extension.v1",
+  "trigger": "500M first fitting stopped on TRAIN-internal fold3 decoder range violation; no selection or 500M development metrics existed",
+  "source_job": "1a2b782eb96-d253-3da49",
+  "base_plan_sha256": "f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393",
+  "source_files": {
+    "fit_admissible.py": "0b422e7315bb9d92bbd65af4aabbe0032ede524ca643c916ee924f2f60ea3847",
+    "run_segment_admissible.py": "8120de109786bf8b52f6b29c3e5144ff19a304913942bd17f686a6c488a154b3"
+  },
+  "qualification_sha256": "66c6b4fd3535b6d4f482e7e89e7737249f93edbdadd0e207810dd8c6e5c039f8",
+  "applicable_arms": [
+    "0p5b_transfer",
+    "1b_transfer",
+    "0p5b_initial",
+    "1b_initial"
+  ],
+  "existing_100m_artifacts_or_results_changed": false,
+  "frozen_four_sources_changed": false,
+  "grid_or_fold_or_norm_or_targets_changed": false,
+  "old_decoder_limit_unchanged": true,
+  "all_candidates_attempted_on_every_training_validation_fold": true,
+  "any_invalid_fold_rejects_entire_head_candidate": true,
+  "partial_fold_scores_never_ranked": true,
+  "failed_unique_inputs_and_physical_presentations_recorded": true,
+  "unexpected_exceptions_abort": true,
+  "development_used_for_candidate_gate_design": false,
+  "prospective_replay_dataset_or_scores_accessed": false,
+  "operational_training_job_status_visible": true
+}
