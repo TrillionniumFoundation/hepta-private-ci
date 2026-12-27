@@ -6,6 +6,7 @@ import shutil
 import stat
 import subprocess
 from pathlib import Path
+import agentd_fixture_inputs as fixture_inputs
 PACKAGE="codex-hepta-agentd"
 SUPPORT=("codex-hepta-agentd","codex")
 
@@ -87,6 +88,7 @@ for path, expected in data["identities"].items():
     info=Path(path).lstat()
     actual=[getattr(info,key) for key in ("st_dev","st_ino","st_size","st_mode","st_mtime_ns","st_ctime_ns")]
     require(actual==expected,"Agentd runtime executable identity changed")
+# FIXTURE_CHECK
 arguments=sys.argv[2:]
 suite=data["tests"][binary]
 if "--exact" in arguments:
@@ -126,11 +128,13 @@ else:
 environment=os.environ.copy()
 environment.update(data["bindings"])
 os.execve(binary,[binary,*arguments],environment)
-'''
+'''.replace("# FIXTURE_CHECK", fixture_inputs.RUNTIME_CHECK)
 
 
 def bind_runtime(repo, environment, state, selection, output):
     """Bind helpers after nextest installs its own CARGO_BIN_EXE variables."""
+    fixture_record = state["support"]["fixture_inputs"]
+    fixture_inputs.recheck(fixture_record, environment)
     inventory = Path(selection["inventory"])
     require(file_record(inventory)["sha256"] == selection["inventory_sha256"],
             "Agentd compiled test inventory changed")
@@ -149,8 +153,11 @@ def bind_runtime(repo, environment, state, selection, output):
     bindings = {key: record["path"] for name, record in state["support"]["binaries"].items()
                 for key in env_keys(name)}
     bindings["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = state["support"]["binaries"]["codex"]["path"]
-    paths = set(tests) | set(bindings.values())
+    # Only test and helper paths are executables. Fixture bindings also contain
+    # a JSON input, its SHA256 and a directory; none is an executable artifact.
+    paths = set(tests) | {record["path"] for record in state["support"]["binaries"].values()}
     identities = {path: runtime_identity(path) for path in sorted(paths)}
+    bindings.update(fixture_record["environment"])
     version = subprocess.check_output(["rustc", "-vV"], cwd=repo / "codex-rs",
                                       env=environment, text=True)
     hosts = [line.removeprefix("host: ") for line in version.splitlines() if line.startswith("host: ")]
@@ -172,7 +179,8 @@ def bind_runtime(repo, environment, state, selection, output):
     payload = {"schema": "codex.hia.agentd-process-runtime.v1", "tests": tests,
                "selected_ids": selected, "bindings": bindings, "identities": identities,
                "inventory_sha256": selection["inventory_sha256"], "creation_mask": 0o077,
-               "consumer_profile": selection["profile"], "native": state["support"]["native"]}
+               "consumer_profile": selection["profile"], "native": state["support"]["native"],
+               "fixture_inputs": fixture_inputs.runtime_snapshot(fixture_record)}
     with metadata.open("x") as stream:
         json.dump(payload, stream, sort_keys=True)
         stream.write("\n")
@@ -254,6 +262,10 @@ def replay_runtime(root, prefix, selection, built, post):
         for key in env_keys(name):
             bindings[key] = copy["path"]
     bindings["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = built["binaries"]["codex"]["path"]
+    fixture_inputs.replay(root, built["fixture_inputs"], post["fixture_inputs"])
+    bindings.update(built["fixture_inputs"]["environment"])
+    require(data["fixture_inputs"] == fixture_inputs.runtime_snapshot(built["fixture_inputs"]),
+            "Agentd transported fixture runtime binding differs")
     require(data["bindings"] == bindings, "Agentd transported helper bindings differ")
     inventory = root / "logs" / (prefix + "-selection.stdout")
     require(file_record(inventory)["sha256"] == data["inventory_sha256"],
@@ -418,6 +430,7 @@ def recheck_support(state, environment, completed=False):
         binaries[name] = actual
     result = {"inputs_unchanged": True, "binaries": binaries,
               "consumer_profile": built["consumer_profile"], "native": built["native"]}
+    result["fixture_inputs"] = fixture_inputs.recheck(built["fixture_inputs"], environment)
     if "runtime" in state:
         result["runtime"] = recheck_runtime(environment, state["runtime"], completed)
     return result
@@ -475,6 +488,7 @@ def prepare_profile(run, repo, native, profile, environment, dependencies, cli, 
         if native:
             cargo_log = native_cli_cargo_log(cli)
         bind_cli(state, cli["result"], cargo_log)
+        state["support"]["fixture_inputs"] = fixture_inputs.prepare(repo, environment, run.output, name)
         return state["support"]
     frozen = run.stage(name + "-support-freeze", depends=(built, cli), check=freeze)
     def bind(_):

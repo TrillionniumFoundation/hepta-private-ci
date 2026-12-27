@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import agentd_test_support as binding
+from test_agentd_fixture_inputs import make_inputs, prepare_mocked
 
 
 class ProcessBindingTests(unittest.TestCase):
@@ -70,6 +71,7 @@ file=made/'value';file.write_text('private')
 explicit=root/'explicit';explicit.mkdir();explicit.chmod(0o775)
 keys=['CARGO_BIN_EXE_codex-hepta-agentd','CARGO_BIN_EXE_codex_hepta_agentd','CARGO_BIN_EXE_codex','HEPTA_COGNITIVE_TEST_CODEX_EXE']
 result={'bindings':{key:os.environ[key] for key in keys},
+ 'fixture_bindings':{key:os.environ[key] for key in ['HEPTA_CANONICAL_GENERATION_QUALIFICATION_INPUT','HEPTA_CANONICAL_GENERATION_QUALIFICATION_SHA256','HEPTA_TEST_SOCKET_TMPDIR']},
  'directory_mode':stat.S_IMODE(made.stat().st_mode),'file_mode':stat.S_IMODE(file.stat().st_mode),
  'explicit_mode':stat.S_IMODE(explicit.stat().st_mode),
  'agentd':subprocess.check_output([os.environ[keys[0]]],text=True).strip(),
@@ -89,6 +91,9 @@ result={'bindings':{key:os.environ[key] for key in keys},
                if not (key.startswith("CARGO_TARGET_") and key.endswith("_RUNNER"))}
         env.pop("CARGO_BUILD_TARGET", None)
         env.update(PROBE_ROOT=str(self.root))
+        repo, fixture_environment, fixture_output, doc = make_inputs(self.root / "canonical", self.root)
+        env.update(fixture_environment)
+        state["support"]["fixture_inputs"] = prepare_mocked(repo, env, output, doc)
         with patch.object(binding.subprocess, "check_output", return_value="host: x86_64-unknown-linux-gnu\n"):
             binding.bind_runtime(self.root, env, state, selection, output)
         return state, env, selection, output, prefix, binary
@@ -96,7 +101,9 @@ result={'bindings':{key:os.environ[key] for key in keys},
     def invoke(self, state, env, binary, case="probe"):
         child = dict(env)
         for key in ("CARGO_BIN_EXE_codex-hepta-agentd", "CARGO_BIN_EXE_codex_hepta_agentd",
-                    "CARGO_BIN_EXE_codex", "HEPTA_COGNITIVE_TEST_CODEX_EXE"):
+                    "CARGO_BIN_EXE_codex", "HEPTA_COGNITIVE_TEST_CODEX_EXE",
+                    binding.fixture_inputs.INPUT_ENV, binding.fixture_inputs.SHA_ENV,
+                    binding.fixture_inputs.SOCKET_ENV):
             child[key] = "/unadmitted/nextest-override"
         return subprocess.run([state["runtime"]["wrapper"]["path"], str(binary),
                                "--exact", case, "--nocapture"], env=child,
@@ -165,7 +172,9 @@ result={'bindings':{key:os.environ[key] for key in keys},
                 return row
 
         run = Run()
-        with patch.object(binding, "bind_runtime", return_value=None):
+        with patch.object(binding, "bind_runtime", return_value=None), \
+             patch.object(binding.fixture_inputs, "prepare", return_value={}), \
+             patch.object(binding.fixture_inputs, "recheck", return_value={}):
             _, _, state = binding.prepare_profile(run, root, native, "production",
                 {"CARGO_TARGET_DIR": str(target)}, (), cli, {"profile": "production"})
         return run, state, cli, cargo_log
@@ -270,6 +279,7 @@ result={'bindings':{key:os.environ[key] for key in keys},
         self.assertEqual(observed["directory_mode"], 0o700)
         self.assertEqual(observed["file_mode"], 0o600)
         self.assertEqual(observed["explicit_mode"], 0o775)
+        self.assertEqual(observed["fixture_bindings"], state["support"]["fixture_inputs"]["environment"])
         self.assertEqual(observed["bindings"]["CARGO_BIN_EXE_codex-hepta-agentd"],
                          state["support"]["binaries"][binding.PACKAGE]["path"])
         post = binding.recheck_support(state, env, True)
@@ -315,6 +325,19 @@ result={'bindings':{key:os.environ[key] for key in keys},
         result = self.invoke(state, env, binary)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse((self.root / "probe.json").exists())
+
+    def test_changed_frozen_fixture_fails_before_test_execution(self):
+        state, env, selection, output, prefix, binary = self.runtime()
+        fixture = Path(state["support"]["fixture_inputs"]["files"]["python"]["path"])
+        fixture.chmod(0o700)
+        fixture.write_bytes(b"changed fixture executable")
+        fixture.chmod(0o500)
+        result = self.invoke(state, env, binary)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "probe.json").exists())
+        self.assertFalse(Path(state["runtime"]["audit"]).exists())
+        with self.assertRaises(ValueError):
+            binding.recheck_support(state, env)
 
 
 if __name__ == "__main__":

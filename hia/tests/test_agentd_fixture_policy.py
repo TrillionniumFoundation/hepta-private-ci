@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 import test_validate as fixture
 import agentd_fixture_policy as policy
 import runtime_test_support as runtime
+from test_agentd_fixture_inputs import make_inputs
 
 
 class AgentdProfileTests(unittest.TestCase):
@@ -506,6 +507,16 @@ fn source_built_cli() {
 
         support = fixture.validate.agentd_test_support
         native_cli_cargo_log = support.native_cli_cargo_log
+        # The zero-dependency owner harness exercises real Cargo/nextest and
+        # fixture custody, but has no generation-engine implementation. Keep
+        # its small pinned inputs explicit and mock only the engine probe.
+        input_repo, input_environment, _, input_doc = make_inputs(self.root / "canonical", self.root)
+        shutil.copytree(input_repo / "scripts", self.root / "scripts", dirs_exist_ok=True)
+        inspect_output = support.fixture_inputs.encoded(input_doc["binding"])
+        host_output = support.fixture_inputs.encoded({"sys_version": "zero-dependency-harness",
+            "sys_prefix": "/host/python", "sys_base_prefix": "/host/python",
+            "sys_executable": input_doc["runtime"]["python"], "platform": "test harness",
+            "machine": "test harness", "isolated": 1, "no_site": 1, "dont_write_bytecode": True})
 
         def harness_native_cli_cargo_log(cli):
             # This zero-dependency fixture has no native policy qualification.
@@ -531,7 +542,10 @@ fn source_built_cli() {
             environment = {**os.environ, "CARGO_TERM_COLOR": "always",
                            "HIA_FIXTURE_NATIVE": "1" if native else "0",
                            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
+            environment.update(input_environment)
             with (patch.object(fixture.validate, "prepare_codex_cli", prepare_harness_cli),
+                  patch.object(support.fixture_inputs, "inspect", return_value=inspect_output),
+                  patch.object(support.fixture_inputs, "host_facts", return_value=host_output),
                   patch.object(support, "native_cli_cargo_log", side_effect=harness_native_cli_cargo_log)
                   as harness_log):
                 fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
@@ -566,11 +580,12 @@ fn source_built_cli() {
                 self.assertEqual(post["runtime"]["actual_bound_tests"],
                                  planned["profiles"][profile]["selected_test_count"])
             transport = output / "transported"
-            for directory in ("logs", "reports"):
+            for directory in ("logs", "reports", "agentd-fixture-inputs"):
                 shutil.copytree(output / directory, transport / directory)
             target = Path(run.summary["cargo_targets"]["native" if native else "default"])
             target.rename(target.with_name(target.name + "-unavailable"))
             (output / "agentd-process-support").rename(output / "retired-process-support")
+            (output / "agentd-fixture-inputs").rename(output / "retired-fixture-inputs")
             fixture.validate.validation_matrix.check_evidence(self.root, transport, {
                 "stages": run.summary["stages"],
                 "plan": {"consumer_modes": ["native" if native else "default"], "reports": {},
