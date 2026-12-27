@@ -35,7 +35,7 @@
   "qualified": false,
   "historical_qualification_transferred": false,
   "remaining_transition_services": [
-    "original SQLx pool/transaction and cancellation",
+    "guarded SQLx pool and owned acquisition/settlement across cancellation",
     "complete row/getter/error order",
     "original hash and clock services",
     "typed C transport not substituted"
@@ -57,14 +57,29 @@
       "sha256": "d1bab1a76ca0d87597f47a98f536dd09a8cc755992e04be5b763e3d09f4a7c6e"
     },
     {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 75605,
+      "sha256": "13ea489fc3e401f689b865087a0d103c1c881f69086f43ce35602220a8956f2d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_gate.rs",
+      "bytes": 3214,
+      "sha256": "5a4e19cf820683d34b77bf89f1ac22bced3351c84940d79740015f7e54d52720"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_test_support.rs",
       "bytes": 3337,
       "sha256": "e2fa239a2ceb57e3750068ea9d3f995cb25ed16d9dd7bf4dcb7b22af90a1c29f"
     },
     {
+      "path": "codex-rs/hepta-memory/src/cognitive_write_transaction.rs",
+      "bytes": 6013,
+      "sha256": "309d79ebcde5c405e9926bb442ef56815541c2637c5b96946fd1729943b2c998"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-      "bytes": 210158,
-      "sha256": "31e8718a6672b95bfd80b818a615d0a978a2ce5872de1ddd98595caf689d0e83"
+      "bytes": 211920,
+      "sha256": "ce38f10fd5e4b04358418f999eb769078f8101c52af8959f53ee57308c6fddb2"
     },
     {
       "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
@@ -87,19 +102,49 @@
       "sha256": "85164fae162e5142f830be908eef451cf5beefef31c2fcdcca2699f7e0f7d70e"
     },
     {
+      "path": "codex-rs/hepta-memory/src/local_reconcile_settlement_tests.rs",
+      "bytes": 6465,
+      "sha256": "66388e0f59c8c5f14f10a6b199f4d2fab823402aab00e2c13ce760e548df5c4b"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/local_reconcile_transaction.rs",
-      "bytes": 15458,
-      "sha256": "8a95f9ce487271fec8a0637b9df1b618d2ce61801b276422ec16da1420d07cd2"
+      "bytes": 16521,
+      "sha256": "281e42aa3ef9eacac1f570246ae90d2758737c1d21b63a4d791c1b83a95f473a"
     },
     {
       "path": "codex-rs/hepta-memory/src/local_reconcile_transaction_tests.rs",
-      "bytes": 11859,
-      "sha256": "b0a2693a38c637cf1353baa03b0379faa4e69d248ed94118bcd115506a326520"
+      "bytes": 11930,
+      "sha256": "8b0d51e189c09a9eafc9fc9d19b67fdfea5929727a8a25d701011dc61d4e14d7"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
       "bytes": 3496,
       "sha256": "d6b8bbc55ad86453699fcf8a564530aeba3c9d0316ae54667f524613cab311bd"
+    },
+    {
+      "path": "codex-rs/state/src/lib.rs",
+      "bytes": 5274,
+      "sha256": "a7fa7a07d19948526eedc91aa520740464bbddbf24ab06a28ca6322ddb51ea64"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite.rs",
+      "bytes": 16558,
+      "sha256": "8061e19f5d9a3513641c80fccc98349802dee75d31e97f52153806dd12ad18c4"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_commit_guard.rs",
+      "bytes": 1134,
+      "sha256": "007fe63bc469ed383e0bc066fb15d4bb2e15504d7b2156ab7a981d257d75269b"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_owner_pool.rs",
+      "bytes": 1982,
+      "sha256": "325f33856fff4358e288c5c28f95a0c0c6139748aa60a5ce47352d6df2e1ab0b"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_read_barrier.rs",
+      "bytes": 3121,
+      "sha256": "31540700086e4437849dfc3531ff1587d1d7ac5a33f04d99524989be6acd25dd"
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
