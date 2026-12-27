@@ -344,24 +344,23 @@ fn c_decoded<T>(value: Result<T, ColumnFailure>, convert: impl FnOnce(T) -> Deco
 #[tokio::test]
 async fn actual_detached_rows_match_original_type_utf8_null_and_i64_decoding() {
     let library = library();
-    let expressions = [
-        "1, 'a' || char(0) || 'b', 9223372036854775807, 'f', 'active', -9223372036854775808, 9223372036854775807, NULL, 'previous', 'digest'",
-        "NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL",
-        "1, CAST(x'61FF' AS TEXT), 2, 'f', 'active', 3, 4, 5, 'previous', 'digest'",
-        "1, x'FF', 2, 'f', 'active', 3, 4, 5, 'previous', 'digest'",
-        "'not an integer', 17, 2, 'f', 'active', 'not optional integer', 4, 5, 'previous', 'digest'",
+    // Literal queries preserve the original SQLite expressions and storage classes.
+    let inserts = [
+        "INSERT INTO cognitive_local_leases VALUES ('lease', 1, 'a' || char(0) || 'b', 9223372036854775807, 'f', 'active', -9223372036854775808, 9223372036854775807, NULL, 'previous', 'digest')",
+        "INSERT INTO cognitive_local_leases VALUES ('lease', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)",
+        "INSERT INTO cognitive_local_leases VALUES ('lease', 1, CAST(x'61FF' AS TEXT), 2, 'f', 'active', 3, 4, 5, 'previous', 'digest')",
+        "INSERT INTO cognitive_local_leases VALUES ('lease', 1, x'FF', 2, 'f', 'active', 3, 4, 5, 'previous', 'digest')",
+        "INSERT INTO cognitive_local_leases VALUES ('lease', 'not an integer', 17, 2, 'f', 'active', 'not optional integer', 4, 5, 'previous', 'digest')",
     ];
-    for expression in expressions {
+    for insert in inserts {
         let file = tempfile::NamedTempFile::new().expect("fresh fixture only");
         let path = file.path().canonicalize().expect("absolute fixture path");
         let mut reference = connect(&path).await;
         sqlx::query("CREATE TABLE cognitive_local_leases (lease_id, lease_sequence, owner_agent_id, generation, fencing_token, state, authority_epoch, owner_epoch, lease_expires_at_unix_seconds, previous_sha256, lease_sha256)").execute(&mut reference).await.expect("untyped fixture columns preserve storage classes");
-        sqlx::query(&format!(
-            "INSERT INTO cognitive_local_leases VALUES ('lease', {expression})"
-        ))
-        .execute(&mut reference)
-        .await
-        .expect("fixed fixture values");
+        sqlx::query(insert)
+            .execute(&mut reference)
+            .await
+            .expect("fixed fixture values");
         // Original complete fetch precedes all typed/business row decoding.
         let originals = sqlx::query(LEASE_QUERY)
             .bind("lease")
@@ -469,10 +468,7 @@ async fn actual_detached_rows_match_original_type_utf8_null_and_i64_decoding() {
             ),
             c_decoded(row_string(row, /*index*/ 9, "lease_sha256"), Decoded::Text),
         ];
-        assert_eq!(
-            actual, expected,
-            "complete original row decoding: {expression}"
-        );
+        assert_eq!(actual, expected, "complete original row decoding: {insert}");
     }
     library
         .verify_artifacts()

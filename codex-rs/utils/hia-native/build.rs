@@ -21,6 +21,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NDU_AGGREGATION").is_some() {
         link_native("ndu_aggregation");
     }
+    if std::env::var_os("CARGO_FEATURE_NDU_CANDIDATE_ADMISSION").is_some() {
+        link_native("ndu_candidate_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
         link_native("cognitive_revalidation");
     }
@@ -251,6 +254,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");
+    }
+    if std::env::var_os("CARGO_FEATURE_FD_SYNC").is_some() {
+        link_native_fd("fd_sync");
     }
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_EVENT").is_some() {
         link_native("learning_ledger_event");

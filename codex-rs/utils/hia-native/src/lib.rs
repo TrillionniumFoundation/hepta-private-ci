@@ -57,6 +57,7 @@ impl Error for NativeAbiError {}
     feature = "ledger-validation",
     feature = "ndu-preference",
     feature = "ndu-aggregation",
+    feature = "ndu-candidate-admission",
     feature = "cognitive-revalidation",
     feature = "memory-recall-decision",
     feature = "tabular-cell-bounds",
@@ -270,6 +271,9 @@ pub use exec_noise_framing::exec_noise_framing;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
+
+#[cfg(feature = "fd-sync")]
+pub mod fd_sync;
 
 #[cfg(feature = "neuron-sparse")]
 mod neuron_sparse;
@@ -518,6 +522,11 @@ pub use ndu_preference::ndu_preference;
 mod ndu_aggregation;
 #[cfg(feature = "ndu-aggregation")]
 pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "ndu-candidate-admission")]
+mod ndu_candidate_admission;
+#[cfg(feature = "ndu-candidate-admission")]
+pub use ndu_candidate_admission::ndu_candidate_admission;
 
 #[cfg(feature = "ledger-validation")]
 mod ledger_validation;

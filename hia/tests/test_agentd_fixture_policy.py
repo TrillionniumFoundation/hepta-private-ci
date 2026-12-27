@@ -354,9 +354,14 @@ class AgentdProfileTests(unittest.TestCase):
         cli.mkdir()
         (cli / "Cargo.toml").write_text(
             '[package]\nname="codex-cli"\nversion="0.0.0"\nedition="2021"\n'
-            '[[bin]]\nname="codex"\npath="main.rs"\n[features]\nhia-native=[]\n')
+            '[[bin]]\nname="codex"\npath="main.rs"\n[features]\n'
+            'hia-native=["codex-app-server/hia-native"]\n'
+            '[dependencies]\ncodex-app-server={path="../app-server"}\n')
+        (workspace / "app-server/src/lib.rs").write_text(
+            'pub fn native_mode() -> bool { cfg!(feature="hia-native") }\n')
         (cli / "main.rs").write_text(
-            'fn main() { println!("{}", if cfg!(feature="hia-native") { "1" } else { "0" }); }\n')
+            'fn main() { assert_eq!(cfg!(feature="hia-native"), codex_app_server::native_mode()); '
+            'println!("{}", if cfg!(feature="hia-native") { "1" } else { "0" }); }\n')
         cargo = ('[package]\nname="codex-hepta-agentd"\nversion="0.0.0"\n'
                  'edition="2021"\nautotests=false\n[lib]\npath="fixture/lib.rs"\ndoctest=false\n'
                  '[features]\ndefault = ["production-cognitive-write"]\n'

@@ -19,9 +19,14 @@ use sqlx::sqlite::SqliteConnectOptions;
 use sqlx::sqlite::SqliteConnection;
 use sqlx::sqlite::SqliteJournalMode;
 use sqlx::sqlite::SqliteSynchronous;
+use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
+use std::process::Child;
+use std::process::Command;
+use std::process::Stdio;
 use std::time::Duration;
+use std::time::Instant;
 
 const ORIGINAL_MIGRATION: &str = include_str!("../migrations/0005_local_lease_outbox.sql");
 const OWNER: &str = "00000000-0000-0000-0000-000000000041";
@@ -306,16 +311,102 @@ async fn actual_ignore_insert_can_commit_with_zero_changes_and_no_event() {
     library.verify_artifacts().expect("actual inputs unchanged");
 }
 
+// POSIX locks are process-owned. A SQLx connection in this process cannot
+// reliably block another SQLite image loaded into a private GNU namespace.
+struct ExclusiveDatabaseLock {
+    child: Child,
+    _directory: tempfile::TempDir,
+}
+
+impl ExclusiveDatabaseLock {
+    fn acquire(path: &Path) -> Self {
+        let directory = tempfile::tempdir().expect("fresh lock handshake directory");
+        let ready = directory.path().join("ready");
+        let script = r#"
+import json, os, sqlite3, sys
+connection = sqlite3.connect(sys.argv[1], isolation_level=None, timeout=5)
+connection.execute("CREATE TABLE qualification_lock (value INTEGER)")
+connection.execute("BEGIN EXCLUSIVE")
+with open(sys.argv[2] + ".pending", "x") as marker:
+    marker.write(str(os.getpid()))
+os.replace(sys.argv[2] + ".pending", sys.argv[2])
+print("HIA_SQLITE_EXTERNAL_LOCK=" + json.dumps({"pid": os.getpid(), "phase": "exclusive", "sqlite_version": sqlite3.sqlite_version}), flush=True)
+if sys.stdin.buffer.read(1) != b"R":
+    raise RuntimeError("missing explicit parent release")
+connection.execute("ROLLBACK")
+connection.close()
+print("HIA_SQLITE_EXTERNAL_LOCK=" + json.dumps({"pid": os.getpid(), "phase": "rolled_back_and_closed"}), flush=True)
+"#;
+        let child = Command::new("python3")
+            .args(["-I", "-u", "-c", script])
+            .arg(path)
+            .arg(&ready)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::inherit())
+            .stderr(Stdio::inherit())
+            .spawn()
+            .expect("start independent SQLite lock process");
+        let mut fixture = Self {
+            child,
+            _directory: directory,
+        };
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while !ready.exists() {
+            assert!(
+                fixture
+                    .child
+                    .try_wait()
+                    .expect("lock child status")
+                    .is_none(),
+                "lock child exited before establishing the exclusive transaction"
+            );
+            assert!(Instant::now() < deadline, "lock child readiness deadline");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        assert_eq!(
+            std::fs::read_to_string(ready).expect("lock readiness PID"),
+            fixture.child.id().to_string()
+        );
+        fixture
+    }
+
+    fn release(mut self) {
+        self.child
+            .stdin
+            .take()
+            .expect("lock release channel")
+            .write_all(b"R")
+            .expect("release independent lock");
+        let deadline = Instant::now() + Duration::from_secs(5);
+        loop {
+            if let Some(status) = self.child.try_wait().expect("lock release status") {
+                assert!(
+                    status.success(),
+                    "lock child must roll back and close successfully"
+                );
+                break;
+            }
+            assert!(Instant::now() < deadline, "lock child release deadline");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+}
+
+impl Drop for ExclusiveDatabaseLock {
+    fn drop(&mut self) {
+        if self.child.try_wait().ok().flatten().is_none() {
+            let _ = self.child.kill();
+            let _ = self.child.wait();
+        }
+    }
+}
+
 #[tokio::test]
 async fn actual_post_open_pragma_failure_reconstructs_original_sqlx_error() {
     let library = library();
     let file = tempfile::NamedTempFile::new().expect("fresh database only");
     let path = file.path().canonicalize().expect("absolute fixture");
-    let mut locker = connect(&path).await;
-    sqlx::raw_sql("CREATE TABLE qualification_lock (value INTEGER); BEGIN EXCLUSIVE;")
-        .execute(&mut locker)
-        .await
-        .expect("fixed exclusive schema lock");
+    let locker = ExclusiveDatabaseLock::acquire(&path);
     let mut session = library
         .create_durable_reconcile(/*owner*/ 41, /*database*/ 73, &path)
         .expect("durable profile");
@@ -357,11 +448,7 @@ async fn actual_post_open_pragma_failure_reconstructs_original_sqlx_error() {
     session
         .destroy()
         .expect("failed initializer physically closed");
-    sqlx::query("ROLLBACK")
-        .execute(&mut locker)
-        .await
-        .expect("fixture lock rollback");
-    locker.close().await.expect("locker closed");
+    locker.release();
     library.verify_artifacts().expect("actual inputs unchanged");
 }
 

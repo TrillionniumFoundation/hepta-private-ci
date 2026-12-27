@@ -10,13 +10,12 @@ import os
 from pathlib import Path
 import re
 import shutil
-import stat
 import subprocess
 import time
-import tomllib
 import traceback
 
 from prompt_portfolio_selection_compile_originals import identity, verify
+from prompt_portfolio_selection_dependencies import dependencies
 from test_network_host_abi import native_inputs, recheck_inputs
 
 HERE = Path(__file__).resolve().parent
@@ -76,10 +75,11 @@ def clean_environment(rustc):
     for key in list(env):
         if (key.startswith(("HEPTA_", "CODEX_HIA_")) or key in
                 ("HIA_SOURCE", "LD_PRELOAD", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER",
-                 "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS")):
+                "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CARGO_TARGET_DIR")):
             env.pop(key, None)
     # Retain the admitted private CARGO_HOME/RUSTUP_HOME/PATH and CODEX_SANDBOX.
-    # The original +1.96.0 command must still reach its existing rustup proxy.
+    # The frozen dependency producer owns its fresh target, while the pinned
+    # compiler and its rustup selection remain recorded independently.
     env["RUSTC"] = str(rustc)
     env["CARGO_BUILD_JOBS"] = "1"
     env["CARGO_INCREMENTAL"] = "0"
@@ -210,52 +210,6 @@ def frozen_sources(work, report):
     return original_root, materialized, files["original_cargo_lock"]
 
 
-def dependencies(work, rustc, env, original_lock, report):
-    lock_path = ROOT / "codex-rs/Cargo.lock"
-    track(report, lock_path)
-    current = tomllib.loads(lock_path.read_text())
-    frozen = tomllib.loads(original_lock.decode())
-    locked = lambda lock: {
-        (p["name"], p["version"], p.get("source"), p.get("checksum"))
-        for p in lock["package"] if p.get("source")}
-    assert locked(current) <= locked(frozen), "original external dependency lock drift"
-    for name in ("codex-rs/Cargo.toml", "codex-rs/rust-toolchain.toml",
-                 "codex-rs/hepta-types/Cargo.toml"):
-        track(report, ROOT / name)
-    target = work / "dependency-target"
-    assert not target.exists(), "fresh original dependency target required"
-    dependency_env = dict(env, CARGO_TARGET_DIR=str(target))
-    path = command(
-        ["cargo", "+1.96.0", "build", "--locked", "-p", "codex-hepta-types",
-         "--no-default-features", "--lib", "--message-format=json"],
-        work, "original-dependencies", report, dependency_env, 900)
-    artifacts = []
-    for line in path.read_text().splitlines():
-        row = json.loads(line)
-        if (row.get("reason") == "compiler-artifact"
-                and row.get("target", {}).get("name") == "sha2"):
-            assert not row["profile"]["test"]
-            candidates = [Path(p).resolve(strict=True) for p in row["filenames"]
-                          if p.endswith(".rlib")]
-            assert len(candidates) == 1
-            assert candidates[0].is_relative_to(target.resolve(strict=True))
-            artifacts.append((row, candidates[0]))
-    assert len(artifacts) == 1, "missing or ambiguous actual sha2 Cargo artifact"
-    artifact, sha2 = artifacts[0]
-    directory = (target / "debug/deps").resolve(strict=True)
-    assert sha2.parent == directory
-    rows = []
-    for path in sorted(directory.iterdir()):
-        assert path.is_file() and not path.is_symlink(), path
-        assert stat.S_ISREG(path.stat().st_mode), path
-        rows.append(track(report, path))
-    assert str(sha2) in {row["path"] for row in rows}
-    report["original_dependency_artifact"] = artifact
-    report["original_dependency_inputs"] = rows
-    report["original_dependency_target"] = str(target)
-    return directory, sha2, rows
-
-
 def prepare(args, work, report):
     directory = args.library_dir.resolve(strict=True)
     native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta",
@@ -283,6 +237,7 @@ def prepare(args, work, report):
     for path in (
         Path(__file__), HERE / "test_prompt_portfolio_selection_abi.py",
         HERE / "prompt_portfolio_selection_compile_originals.py",
+        HERE / "prompt_portfolio_selection_dependencies.py",
         HERE / "prompt_portfolio_selection_cases.py",
         HERE / "prompt_portfolio_selection_protocol.py", HERE / "test_network_host_abi.py",
         ROOT / "codex-rs/utils/hia-native/src/lib.rs",
@@ -292,7 +247,7 @@ def prepare(args, work, report):
     rustc, env = compiler(args.rustc, work, report)
     oracle_root, oracle_inputs, original_lock = frozen_sources(work, report)
     deps, sha2, dependency_inputs = dependencies(
-        work, rustc, env, original_lock, report)
+        work, rustc, env, original_lock, report, track=track, command=command)
     libraries = []
     for filename, symbol in (
         ("prompt_portfolio_selection.so", "f0"),

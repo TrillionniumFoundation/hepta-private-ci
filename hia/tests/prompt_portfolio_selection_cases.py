@@ -63,6 +63,22 @@ def cases():
     yield Case("same-prefix-final-byte", (
         candidate(1, candidate_id="x"*127+"b", factor_id="f"*127+"b"),
         candidate(0, candidate_id="x"*127+"a", factor_id="f"*127+"a")))
+    # Exercise byte ordering on both sides of every word and tail boundary.
+    # Expected complete receipts still come from the unchanged original Rust.
+    for length in (1, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128):
+        for position in sorted({0, min(7, length - 1), min(8, length - 1), length - 1}):
+            left = "x" * position + "a" + "x" * (length - position - 1)
+            right = "x" * position + "z" + "x" * (length - position - 1)
+            yield Case(f"word-byte-order-{length}-{position}", (
+                candidate(1, candidate_id=right, factor_id=right),
+                candidate(0, candidate_id=left, factor_id=left)),
+                conflicts=((left, right),))
+        if length > 1:
+            short, long = "x" * (length - 1), "x" * length
+            yield Case(f"word-prefix-length-{length}", (
+                candidate(1, candidate_id=long, factor_id=long),
+                candidate(0, candidate_id=short, factor_id=short)),
+                substitutes=((short, long),))
     for first_bad in (False, True):
         first = candidate(0, candidate_id="duplicate", gain=5,
                           registry=bytes(32) if first_bad else REGISTRY)

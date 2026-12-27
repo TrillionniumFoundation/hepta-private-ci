@@ -26,7 +26,7 @@ SOURCE_HASHES = {
     "codex-rs/utils/cargo-bin/src/lib.rs":
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     "codex-rs/hepta-supervisor/Cargo.toml":
-        "181d07e81a18c65e5d29d126ba648bef3494c29b765ee3767f2674009c6dd40a",
+        "d8d386adc065a456d0a764db341e852c75576a553cbbd58554939c6f034b68b9",
     "codex-rs/hepta-supervisor/src/main.rs":
         "faa5a3a03334606862aa947b290ae9600d09527d17041bc2730e05d67d56fea7",
     "codex-rs/.config/nextest.toml":
@@ -41,7 +41,7 @@ IDS = (
 )
 NATIVE_BRIDGE_FEATURES = {
     "hia-native", "supervisor-restart", "cognitive-revision",
-    "operations-claim-transition", "operations-lease-snapshot",
+    "operations-claim-transition", "operations-lease-snapshot", "fd-transfer", "fd-sync",
 }
 PACKAGE_PATHS = {
     fixture.PACKAGE: "hepta-supervisor",
