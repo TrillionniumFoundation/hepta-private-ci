@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ndu.grid16.closed-form-comparison.v1",
+  "cases": 282,
+  "actual_native_matches_fraction_oracle": true,
+  "same_frozen_context": true,
+  "runs": {
+    "baseline": {
+      "correct_cases": 282,
+      "median_elapsed_ns": 3169.5,
+      "mean_elapsed_ns": 3216.2163120567375,
+      "total_native_ns": "906973",
+      "warmup": 0,
+      "repetitions": 1
+    },
+    "candidate": {
+      "correct_cases": 282,
+      "median_elapsed_ns": 2600.5,
+      "mean_elapsed_ns": 2658.872340425532,
+      "total_native_ns": "749802",
+      "warmup": 0,
+      "repetitions": 1
+    }
+  },
+  "baseline_artifact_bytes": 21928,
+  "candidate_artifact_bytes": 13736,
+  "artifact_size_reduction_fraction": 0.37358628237869396,
+  "baseline_machine_text_bytes": 9566,
+  "candidate_machine_text_bytes": 2008,
+  "observed_median_ratio_baseline_over_candidate": 1.218804076139204,
+  "timing_scope": "ctypes scalar call including FFI overhead",
+  "timing_limitations": "One ordered pass, zero warmup, one call per case; includes FFI. Not an end-to-end model benchmark.",
+  "evaluation_outcome": "improved",
+  "source_sha256": "fede8a958175f7a6901877843d399959fbf0e7e8da7318a13ed4e95e5d7ec4dc",
+  "native_artifact_sha256": "96ffaee5861732d784414c5e00e362b2cc27b2a03645b6dcfb34e39225d9f547"
+}

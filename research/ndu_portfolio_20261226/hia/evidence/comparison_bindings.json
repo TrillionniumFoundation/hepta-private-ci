@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.ndu.grid16.comparison-bindings.v1",
+  "source": {
+    "id": "a-72b83b6bf591493483325531e7e3b666",
+    "sha256": "fede8a958175f7a6901877843d399959fbf0e7e8da7318a13ed4e95e5d7ec4dc",
+    "uri": "hia://artifacts/fa5a62027207414bbc4bf92750c39af8"
+  },
+  "context": {
+    "id": "ctx-fc0b61615a0246148547a867ca92b801",
+    "sha256": "636b12d8323062dc9cac2bb4f2a42d3336a3824bb45e463140b32426ab25108b"
+  },
+  "candidate": {
+    "id": "a-e152254cfaec43bca13334f2e98b26ca",
+    "sha256": "af0482ad89d2eb5fd161964adb9d040f5a2c56c15a46a662432264dac6db26dd",
+    "uri": "hia://artifacts/a57a8c3e39c046e09e16cefe51376ded"
+  },
+  "emission": {
+    "adopted": false,
+    "backend_profile": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "build_receipt": {
+      "id": "a-41296efb24f14795946c665a8164a956",
+      "sha256": "503ca703279a0761cb0aeeffa3fa6f27b92801b3c233425b44a2d314b7cc6c23",
+      "uri": "hia://artifacts/8d16d7f3e25147529b7a8d1f58941837"
+    },
+    "candidate": {
+      "id": "a-e152254cfaec43bca13334f2e98b26ca",
+      "sha256": "af0482ad89d2eb5fd161964adb9d040f5a2c56c15a46a662432264dac6db26dd",
+      "uri": "hia://artifacts/a57a8c3e39c046e09e16cefe51376ded"
+    },
+    "codegen_backend": "hia-direct",
+    "external_assembler_used": false,
+    "linker_used": true,
+    "llvm_codegen_used": false,
+    "native_artifact": {
+      "id": "a-5339f0df012a4506bfd656bf0391dd57",
+      "sha256": "96ffaee5861732d784414c5e00e362b2cc27b2a03645b6dcfb34e39225d9f547",
+      "uri": "hia://artifacts/6d0edf707fdb456a9eef8f66dba98e94"
+    },
+    "native_execution_observed": false,
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    }
+  },
+  "baseline_native": {
+    "id": "a-80b3607479f84cd5937991f5500bc4de",
+    "sha256": "1d851dca544e31ec92718a64cbf8dfe7820cc6fab511f6de0eb56d7502aa30ba",
+    "uri": "hia://artifacts/559b462d345f400b8c76ccaac589b97d"
+  },
+  "evaluation": {
+    "adopted": false,
+    "baseline_artifact": {
+      "id": "a-80b3607479f84cd5937991f5500bc4de",
+      "sha256": "1d851dca544e31ec92718a64cbf8dfe7820cc6fab511f6de0eb56d7502aa30ba",
+      "uri": "hia://artifacts/559b462d345f400b8c76ccaac589b97d"
+    },
+    "candidate_artifact": {
+      "id": "a-5339f0df012a4506bfd656bf0391dd57",
+      "sha256": "96ffaee5861732d784414c5e00e362b2cc27b2a03645b6dcfb34e39225d9f547",
+      "uri": "hia://artifacts/6d0edf707fdb456a9eef8f66dba98e94"
+    },
+    "evaluation_receipt": {
+      "id": "a-167a10b81db2491cae77d0c2ca140285",
+      "sha256": "bdf0a5341dd5bf622481ee264b5324121363930bf2514f0a87c6ceeef0b278e8",
+      "uri": "hia://artifacts/423c8a2082a149deb9ca463f41b04159"
+    },
+    "full_cost_ledger": {
+      "id": "a-c731e3227f4343db8798d095cbf56704",
+      "sha256": "36673aa7a0ad42963d5f7ae1619e5c93178f24362af4fe2ec1ecb296a0b12404",
+      "uri": "hia://artifacts/6ed9136aa99c4c65ae8507ef02f53286"
+    },
+    "measurements": {
+      "id": "a-a6d401742ba34c5882f1830bc79c23d9",
+      "sha256": "de5eddc94ab650c91efac3c29a1f32ca06b00e63bb7c7056d574b8b62b8b0439",
+      "uri": "hia://artifacts/fd6bc7c3087f40dca382e7fc6cb0d741"
+    },
+    "outcome": "improved",
+    "planned_workload_complete": true,
+    "report_complete": true,
+    "termination_confirmed": true
+  },
+  "build_summary": {
+    "artifact_bytes": 13736,
+    "machine_text_bytes": 2008,
+    "frame_bytes": {
+      "ndu_correlated_portfolio_grid16": 576
+    },
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": false,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    }
+  }
+}
