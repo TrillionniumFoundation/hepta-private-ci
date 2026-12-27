@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.colab.account-history-readonly.pre-scan-rejection.v1",
+  "source_commit": "345071a60135f420996db58897464b112edb41bc",
+  "H": {
+    "host": "rog",
+    "job_id": "1a2b9820d70-49c7-1655",
+    "request_digest": "d68f910cadf61c7df93cf5c94b05f5aa8183bac1e761a2c7af3426c91fb06fc3",
+    "request_fingerprint": "15460735529430424701",
+    "exit_code": 1,
+    "complete_durable": true,
+    "stdout_bytes": 1097,
+    "stderr_bytes": 0
+  },
+  "stage": "candidate helper source path admission after installed manager and authorize files were fully read",
+  "observed_error": {
+    "code": "AUTH_STATUS_PATH_UNSAFE",
+    "type": "AuthFailure"
+  },
+  "scan_attempts": 0,
+  "records_read_by_scanner": 0,
+  "provider_calls": 0,
+  "record_writes": 0,
+  "installed_changes": 0,
+  "exact_subcondition_not_observed": true,
+  "correction": "Supply already frozen helper bytes via bounded pinned stdin. Original production namespace opener, existing-lock checks and all-record validation remain unchanged.",
+  "new_execution_required": true
+}
