@@ -25,6 +25,9 @@ pub(crate) fn is_new_empty_owner(
         return Ok(false);
     }
     let run_root = current.layout.run_root();
+    if !matches!(crate::legacy_process_exit_witness::read(run_root), Ok(None)) {
+        return Ok(false);
+    }
     #[cfg(unix)]
     if !matches!(crate::process_exit_witness::read(run_root), Ok(None)) {
         return Ok(false);

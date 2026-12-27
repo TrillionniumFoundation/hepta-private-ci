@@ -18,7 +18,6 @@ use crate::SupervisorConfig;
 use crate::SupervisorError;
 use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
-#[cfg(not(unix))]
 use crate::lease::ProcessLeaseRemoval;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::signed_intent::SignedSupervisorIntent;
@@ -161,10 +160,9 @@ pub(crate) struct AgentSlot<P> {
     /// Exact terminal observation retained until lease and lifecycle cleanup finish.
     #[cfg(not(unix))]
     pub observed_exit: Option<ProcessExit>,
-    #[cfg(not(unix))]
+    // Unix keeps this only for an actual owner recovered from the legacy journal.
     pub exit_lease_removal: Option<ProcessLeaseRemoval>,
-    /// Preserve an automatic-restart fault across a fallible cleanup retry.
-    #[cfg(not(unix))]
+    /// Preserve an automatic-restart fault across cleanup and later tick failures.
     pub observed_exit_restart_fault: Option<SupervisorError>,
     /// Retain completed exit cleanup across a later control-journal ACK failure.
     pub observed_exit_control_settled: bool,
@@ -200,9 +198,7 @@ impl<P> AgentSlot<P> {
             runtime: None,
             #[cfg(not(unix))]
             observed_exit: None,
-            #[cfg(not(unix))]
             exit_lease_removal: None,
-            #[cfg(not(unix))]
             observed_exit_restart_fault: None,
             observed_exit_control_settled: false,
             matrix: MatrixCompanionSlot::new(),

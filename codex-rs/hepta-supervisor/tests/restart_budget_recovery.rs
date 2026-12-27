@@ -445,14 +445,21 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
     now += Duration::from_millis(1);
     control.crash(&agent_id);
     let budget_fault = SupervisorError::RestartBudgetExhausted(agent_id.clone()).to_string();
+    let report = supervisor.tick(now);
     assert_eq!(
-        supervisor.tick(now),
+        report,
         TickReport {
             faults: vec![AgentFault {
                 agent_id: agent_id.clone(),
                 message: budget_fault.clone(),
             }],
         }
+    );
+    assert_eq!(report.faults.len(), 1);
+    assert_eq!(report.faults[0].agent_id, agent_id);
+    assert_eq!(
+        report.faults[0].message,
+        SupervisorError::RestartBudgetExhausted(agent_id.clone()).to_string()
     );
     let snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
     assert!(!snapshot.active);
@@ -476,6 +483,12 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
             attempts: 3,
             pending: false,
         }
+    );
+    assert_eq!(control.spawn_count(&agent_id), 4);
+
+    assert_eq!(
+        supervisor.tick(now + Duration::from_secs(10)),
+        TickReport::default()
     );
     assert_eq!(control.spawn_count(&agent_id), 4);
 

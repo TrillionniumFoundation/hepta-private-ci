@@ -101,6 +101,47 @@ pub fn diagnose_recovery(
         blockers: Vec::new(),
     };
 
+    match crate::legacy_process_exit_witness::read(run_root) {
+        Ok(Some(witness)) => {
+            diagnostic.process_exit_witness_phase = Some(format!("{:?}", witness.phase));
+            diagnostic.process_exit_witness_sha256 = Some(witness.record_sha256.clone());
+            // An exact published lease with a caller-observed live owner is normal.
+            let recovery = match witness.phase {
+                crate::legacy_process_exit_witness::ProcessExitWitnessPhase::LeasePublished => {
+                    !context.live_process_present
+                }
+                crate::legacy_process_exit_witness::ProcessExitWitnessPhase::Completed
+                | crate::legacy_process_exit_witness::ProcessExitWitnessPhase::AbortedBeforeOwner => {
+                    false
+                }
+                crate::legacy_process_exit_witness::ProcessExitWitnessPhase::LaunchPrepared
+                | crate::legacy_process_exit_witness::ProcessExitWitnessPhase::OwnerBound
+                | crate::legacy_process_exit_witness::ProcessExitWitnessPhase::ExitObserved => true,
+            };
+            if recovery {
+                diagnostic.recovery_required = true;
+                push_blocker(
+                    &mut diagnostic,
+                    RecoveryBlockerKind::ProcessAmbiguity,
+                    "an exact launch or exit witness requires durable reconciliation",
+                    RecoveryOperatorAction::FenceExactProcessAndObserveExit,
+                );
+            }
+        }
+        Ok(None) => {}
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                &mut diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                "the process launch or exit witness cannot be read and validated",
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+        }
+    }
+
+    // Modern fields describe the current format when both histories are present.
+    // Every legacy blocker above remains in the diagnostic.
     #[cfg(unix)]
     inspect_process_witnesses(run_root, &mut diagnostic);
 
@@ -544,3 +585,7 @@ mod tests {
 #[cfg(test)]
 #[path = "recovery_diagnostic_lease_tests.rs"]
 mod lease_tests;
+
+#[cfg(test)]
+#[path = "process_exit_diagnostic_tests.rs"]
+mod original_process_exit_tests;

@@ -1887,10 +1887,23 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     // exit and let the ordinary tick remove its exact lease before replacing.
     control.set_matrix_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
-    assert!(!supervisor.snapshot(&fleet.first).expect("settled Matrix").matrix.active);
-    assert!(crate::lease::read_matrix_lease(
-        fleet.registry.load_agent(&fleet.first)?.layout.matrixd_process_lease(),
-    )?.is_none());
+    assert!(
+        !supervisor
+            .snapshot(&fleet.first)
+            .expect("settled Matrix")
+            .matrix
+            .active
+    );
+    assert!(
+        crate::lease::read_matrix_lease(
+            fleet
+                .registry
+                .load_agent(&fleet.first)?
+                .layout
+                .matrixd_process_lease(),
+        )?
+        .is_none()
+    );
 
     let now = now + config().restart_backoff_base;
     assert_eq!(supervisor.tick(now), TickReport::default());
@@ -2653,3 +2666,15 @@ mod signed_admission_owner_tests;
 
 #[path = "unknown_recovery_owner_tests.rs"]
 mod unknown_recovery_owner_tests;
+
+#[path = "restart_fault_after_cleanup_tests.rs"]
+mod restart_fault_after_cleanup_tests;
+
+#[path = "process_exit_recovery_tests.rs"]
+mod original_process_exit_recovery_tests;
+
+#[path = "launch_publication_tests.rs"]
+mod original_launch_publication_tests;
+
+#[path = "signed_upgrade_admission_tests.rs"]
+mod signed_upgrade_admission_tests;

@@ -54,6 +54,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         let pending = runtime.pending_exit.as_ref().ok_or_else(|| {
             SupervisorError::Invalid("observed-exit settlement has no actual exit".to_owned())
         })?;
+        // Only an owner admitted from the original journal carries this marker.
+        // Its exact legacy facts remain in that journal; new Unix exits retain
+        // the current independently acknowledged observed-exit protocol.
+        if slot.exit_lease_removal.is_some() {
+            return self.finalize_exit(agent_id, slot, runtime, pending.exit);
+        }
         let fenced = pending.already_fenced || pending.expected.generation != runtime.generation;
         let target = if fenced {
             None

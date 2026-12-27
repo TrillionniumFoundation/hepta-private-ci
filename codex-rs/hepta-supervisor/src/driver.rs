@@ -116,6 +116,9 @@ pub enum Adoption<P> {
 pub trait ProcessDriver {
     type Process: ManagedProcess;
 
+    /// An unclassified error may follow child creation. Use
+    /// [`ProcessDriverError::before_process_creation`] only when no process-creation
+    /// operation was attempted.
     fn spawn(
         &mut self,
         spec: &SpawnSpec,

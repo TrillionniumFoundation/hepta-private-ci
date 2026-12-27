@@ -18,12 +18,15 @@ use crate::SupervisorEventKind;
 use crate::control_intent;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
+#[cfg(not(unix))]
+use crate::lease::ProcessLeaseRemoval;
 use crate::lease::read_lease;
 use crate::lease::read_matrix_lease;
-#[cfg(not(unix))]
-use crate::lease::remove_lease;
 use crate::lease::validate_lease;
 use crate::lease::write_lease;
+use crate::legacy_process_exit_witness;
+use crate::process_exit_recovery::WitnessRecovery;
+use crate::process_exit_recovery::fault as exit_witness_fault;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
 use crate::runtime::RuntimePhase;
@@ -135,6 +138,16 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
         let record = self.record(agent_id)?;
+        legacy_process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(exit_witness_fault)?;
+        if let Some(previous) = legacy_process_exit_witness::read(record.layout.run_root())
+            .map_err(exit_witness_fault)?
+            && record.lifecycle.generation < previous.spawn_generation
+        {
+            return Err(SupervisorError::CorruptLease(
+                "completed legacy launch generation cannot be reused".to_string(),
+            ));
+        }
         // A retained or rejected companion identity cannot authorize a new main generation.
         if slot.matrix.runtime.is_some()
             || read_matrix_lease(record.layout.matrixd_process_lease())?.is_some()
@@ -192,6 +205,14 @@ impl<D: ProcessDriver> Supervisor<D> {
             release.release_id().clone(),
             slot.restart_attempt,
         )?;
+        #[cfg(not(unix))]
+        legacy_process_exit_witness::prepare(
+            record.layout.run_root(),
+            agent_id,
+            starting.generation,
+            release.release_id(),
+        )
+        .map_err(exit_witness_fault)?;
         let spawned = match self.driver.spawn(&spec) {
             Ok(spawned) => spawned,
             Err(error) => {
@@ -202,6 +223,16 @@ impl<D: ProcessDriver> Supervisor<D> {
                         &launch,
                     )?;
                     self.settle_launch_refusal(agent_id, slot, proof)?;
+                }
+                #[cfg(not(unix))]
+                if error.process_creation_was_not_attempted() {
+                    legacy_process_exit_witness::abort_before_owner(
+                        record.layout.run_root(),
+                        agent_id,
+                        starting.generation,
+                        release.release_id(),
+                    )
+                    .map_err(exit_witness_fault)?;
                 }
                 #[cfg(not(unix))]
                 self.transition_without_runtime(
@@ -220,10 +251,22 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: release.release_id().clone(),
             identity: spawned.identity.clone(),
         };
+        #[cfg(not(unix))]
+        let mut lease_acknowledged = false;
         let publication = (|| -> Result<(), SupervisorError> {
             #[cfg(unix)]
             crate::process_launch_witness::bind_owner(record.layout.run_root(), &launch, &lease)?;
-            write_lease(record.layout.run_root(), &lease)
+            #[cfg(not(unix))]
+            legacy_process_exit_witness::bind_owner(record.layout.run_root(), &lease)
+                .map_err(exit_witness_fault)?;
+            write_lease(record.layout.run_root(), &lease)?;
+            #[cfg(not(unix))]
+            {
+                lease_acknowledged = true;
+                legacy_process_exit_witness::mark_lease_published(record.layout.run_root(), &lease)
+                    .map_err(exit_witness_fault)?;
+            }
+            Ok(())
         })();
         if let Err(error) = publication {
             #[cfg(unix)]
@@ -296,15 +339,41 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             #[cfg(not(unix))]
             {
-                // The portable launch path keeps its existing contract.
-                let mut spawned = spawned;
-                let _ = spawned.process.kill();
-                self.transition_without_runtime(
+                // Publication and signal errors retain this exact portable owner.
+                slot.last_command = Some(release.command().clone());
+                slot.active_release = Some(release);
+                slot.runtime = Some(AgentRuntime {
+                    process: spawned.process,
+                    identity: spawned.identity,
+                    spawn_generation: starting.generation,
+                    release_id: lease.release_id.clone(),
+                    generation: starting.generation,
+                    phase: RuntimePhase::Stopping { deadline: now },
+                    healthy: false,
+                    fenced: true,
+                });
+                slot.exit_lease_removal = Some(if lease_acknowledged {
+                    ProcessLeaseRemoval::for_unacknowledged_launch(record.layout.run_root(), &lease)
+                } else {
+                    ProcessLeaseRemoval::for_failed_publication(record.layout.run_root(), &lease)
+                });
+                slot.pending_control = Some(crate::control::pending::PendingControl::Kill {
+                    spawn_generation: starting.generation,
+                });
+                slot.event(starting.generation, SupervisorEventKind::Spawned);
+                if let Err(signal) = crate::control::pending::apply_to_slot(
                     agent_id,
                     slot,
-                    starting.generation,
-                    AgentLifecycle::Failed,
-                )?;
+                    now,
+                    self.config.stop_grace,
+                ) {
+                    slot.event(
+                        starting.generation,
+                        SupervisorEventKind::DriverFault(crate::runtime::bounded_message(
+                            signal.to_string(),
+                        )),
+                    );
+                }
             }
             return Err(error);
         }
@@ -342,6 +411,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         // A retained handle remains the sole owner until its exact exit.
         if slot.runtime.is_some() {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
+        }
+        if matches!(
+            self.recover_process_exit_witness(agent_id, slot, record, now)?,
+            WitnessRecovery::Recovered
+        ) {
+            return Ok(());
         }
         #[cfg(unix)]
         if self.recover_launch_attempt(agent_id, slot, record)? {
@@ -437,6 +512,14 @@ impl<D: ProcessDriver> Supervisor<D> {
                 let mut launch_recovery_fenced = false;
                 let mut fenced_recovery = false;
                 let admission = (|| -> Result<RuntimePhase, SupervisorError> {
+                    if slot.exit_lease_removal.is_some() {
+                        legacy_process_exit_witness::ensure_bound_owner(
+                            record.layout.run_root(),
+                            &lease,
+                            legacy_process_exit_witness::LeasePublication::Published,
+                        )
+                        .map_err(exit_witness_fault)?;
+                    }
                     let retired = retired_evidence?;
                     launch_recovery_fenced = launch_recovery_evidence?;
                     fenced_recovery = retired || launch_recovery_fenced;
@@ -597,22 +680,13 @@ impl<D: ProcessDriver> Supervisor<D> {
                 launch_recovery_evidence?;
                 control_evidence?;
                 #[cfg(unix)]
-                self.settle_missing_process(agent_id, slot, record, lease)?;
-                #[cfg(not(unix))]
-                {
-                    remove_lease(record.layout.run_root(), &lease)?;
-                    let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
-                        self.transition_without_runtime(
-                            agent_id,
-                            slot,
-                            record.lifecycle.generation,
-                            AgentLifecycle::Failed,
-                        )?
-                    } else {
-                        record.lifecycle.generation
-                    };
-                    slot.event(generation, SupervisorEventKind::OrphanMissing);
+                if slot.exit_lease_removal.is_some() {
+                    self.recover_exact_missing(agent_id, slot, record, &lease)?;
+                } else {
+                    self.settle_missing_process(agent_id, slot, record, lease)?;
                 }
+                #[cfg(not(unix))]
+                self.recover_exact_missing(agent_id, slot, record, &lease)?;
             }
             Adoption::Rejected => {
                 // Semantic corruption never grants lease cleanup or replacement authority.

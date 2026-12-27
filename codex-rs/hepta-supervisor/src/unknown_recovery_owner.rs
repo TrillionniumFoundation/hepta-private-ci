@@ -48,6 +48,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             ));
         }
         // Absence of a handle or lease cannot settle an independent process journal.
+        crate::legacy_process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(crate::process_exit_recovery::fault)?;
         #[cfg(unix)]
         {
             crate::process_exit_witness::check_startable(record.layout.run_root(), agent_id)?;
@@ -125,6 +127,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             ));
         }
         // Recheck the independent journals before the same atomic intent publication.
+        crate::legacy_process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(crate::process_exit_recovery::fault)?;
         #[cfg(unix)]
         {
             crate::process_exit_witness::check_startable(record.layout.run_root(), agent_id)?;

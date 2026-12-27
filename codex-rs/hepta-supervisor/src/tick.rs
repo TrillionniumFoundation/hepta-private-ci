@@ -12,12 +12,14 @@ use crate::SupervisorError;
 use crate::SupervisorEventKind;
 use crate::control::ControlProgress;
 use crate::control::pending;
-#[cfg(not(unix))]
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
-#[cfg(not(unix))]
 use crate::lease::ProcessLease;
-#[cfg(not(unix))]
 use crate::lease::ProcessLeaseRemoval;
+use crate::legacy_process_exit_witness as process_exit_witness;
+use crate::legacy_process_exit_witness::ExitCleanup;
+use crate::legacy_process_exit_witness::ProcessExitObservationKind;
+use crate::legacy_process_exit_witness::ProcessExitWitnessPhase;
+use crate::process_exit_recovery::fault as exit_witness_fault;
 use crate::restart_budget::RestartBudgetError;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
@@ -42,7 +44,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
         self.resume_launch_refusal(agent_id, slot, launch_fleet)?;
-        let mut post_exit_fault = None;
+        // Completed-exit faults remain in the slot across later fallible phases.
         #[cfg(unix)]
         if slot.runtime.is_some()
             && let Err(error) = self.acknowledge_runtime_launch(agent_id, slot)
@@ -77,8 +79,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             match outcome {
                 RuntimeTickOutcome::Keep => slot.runtime = Some(runtime),
                 RuntimeTickOutcome::Exited { restart_fault } => {
+                    slot.observed_exit_restart_fault = restart_fault;
                     let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
-                    post_exit_fault = restart_fault;
                 }
             }
         }
@@ -127,7 +129,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             slot.restart_pending = false;
         }
         self.tick_matrix_companion(agent_id, slot, now)?;
-        if let Some(error) = post_exit_fault {
+        if let Some(error) = slot.observed_exit_restart_fault.take() {
             return Err(error);
         }
         Ok(())
@@ -531,8 +533,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         })
     }
 
-    #[cfg(not(unix))]
-    fn finalize_exit(
+    pub(crate) fn finalize_exit(
         &mut self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
@@ -548,7 +549,19 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Ok(());
         }
         let record = self.record(agent_id)?;
-        let fenced = runtime.fenced || record.lifecycle.generation != runtime.generation;
+        #[cfg(unix)]
+        let captured = &runtime
+            .pending_exit
+            .as_ref()
+            .ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "legacy settlement lost its actual exit observation".to_string(),
+                )
+            })?
+            .expected;
+        #[cfg(not(unix))]
+        let captured = &record.lifecycle;
+        let fenced = runtime.fenced || captured.generation != runtime.generation;
         let lease = ProcessLease {
             schema_version: PROCESS_LEASE_SCHEMA_VERSION,
             agent_id: agent_id.clone(),
@@ -556,44 +569,130 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: runtime.release_id.clone(),
             identity: runtime.identity.clone(),
         };
-        slot.exit_lease_removal
-            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
-            .finish(record.layout.run_root(), &lease)?;
-        let mut generation = runtime.generation;
-        if !fenced {
-            let target = match record.lifecycle.lifecycle {
-                AgentLifecycle::Starting
-                    if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+        let unpublished_launch = slot
+            .exit_lease_removal
+            .as_ref()
+            .is_some_and(ProcessLeaseRemoval::is_unpublished_launch);
+        let removal = slot
+            .exit_lease_removal
+            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease));
+        let current_witness =
+            process_exit_witness::read(record.layout.run_root()).map_err(exit_witness_fault)?;
+        let witness = match current_witness {
+            Some(witness)
+                if witness.matches_lease(&lease)
+                    && matches!(
+                        witness.phase,
+                        ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
+                    ) =>
+            {
+                if witness.exit() != Some(exit)
+                    || witness.observation_kind != Some(ProcessExitObservationKind::PolledExit)
+                {
+                    return Err(SupervisorError::CorruptLease(
+                        "exact durable exit changed during cleanup replay".to_string(),
+                    ));
+                }
+                process_exit_witness::observe(
+                    record.layout.run_root(),
+                    &lease,
+                    ProcessExitObservationKind::PolledExit,
+                    exit,
+                    witness.cleanup.ok_or_else(|| {
+                        SupervisorError::CorruptLease(
+                            "validated fixed cleanup observation is missing".to_string(),
+                        )
+                    })?,
+                )
+                .map_err(exit_witness_fault)?
+            }
+            _ => {
+                if record.lifecycle != *captured {
+                    return Err(SupervisorError::CorruptLease(
+                        "legacy exit no longer owns its captured lifecycle pre-state".to_string(),
+                    ));
+                }
+                let publication = match crate::lease::read_lease(record.layout.run_root())? {
+                    Some(actual) if actual == lease => {
+                        process_exit_witness::LeasePublication::Published
+                    }
+                    Some(_) => {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease identity changed".to_string(),
+                        ));
+                    }
+                    None if removal.absence_is_owned() => {
+                        process_exit_witness::LeasePublication::BoundOnly
+                    }
+                    None => {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease is missing".to_string(),
+                        ));
+                    }
+                };
+                process_exit_witness::ensure_bound_owner(
+                    record.layout.run_root(),
+                    &lease,
+                    publication,
+                )
+                .map_err(exit_witness_fault)?;
+                let lifecycle = if unpublished_launch
+                    && captured.generation == runtime.generation
+                    && captured.lifecycle == AgentLifecycle::Starting
                 {
                     Some(AgentLifecycle::Failed)
-                }
-                AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
-                AgentLifecycle::Running => Some(AgentLifecycle::Failed),
-                AgentLifecycle::Draining | AgentLifecycle::Failed => Some(AgentLifecycle::Stopped),
-                AgentLifecycle::Stopped => None,
-            };
-            if let Some(target) = target {
-                let next =
-                    self.registry
-                        .compare_and_transition(agent_id, runtime.generation, target)?;
-                generation = next.generation;
-                slot.event(next.generation, SupervisorEventKind::Lifecycle(target));
+                } else if fenced {
+                    None
+                } else {
+                    match captured.lifecycle {
+                        AgentLifecycle::Starting
+                            if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+                        {
+                            Some(AgentLifecycle::Failed)
+                        }
+                        AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
+                        AgentLifecycle::Running => Some(AgentLifecycle::Failed),
+                        AgentLifecycle::Draining | AgentLifecycle::Failed => {
+                            Some(AgentLifecycle::Stopped)
+                        }
+                        AgentLifecycle::Stopped => None,
+                    }
+                };
+                process_exit_witness::observe(
+                    record.layout.run_root(),
+                    &lease,
+                    ProcessExitObservationKind::PolledExit,
+                    exit,
+                    ExitCleanup {
+                        generation: captured.generation,
+                        lifecycle,
+                    },
+                )
+                .map_err(exit_witness_fault)?
             }
-        }
+        };
+        removal.remember_durable_exit();
+        removal.finish(record.layout.run_root(), &lease)?;
+        let generation = self.apply_exit_cleanup(agent_id, slot, &witness)?;
         if !runtime.fenced && fenced {
             slot.event(
                 runtime.generation,
                 SupervisorEventKind::GenerationFenced {
                     runtime: runtime.generation,
-                    registry: record.lifecycle.generation,
+                    registry: captured.generation,
                 },
             );
         }
+        process_exit_witness::complete(record.layout.run_root(), &lease)
+            .map_err(exit_witness_fault)?;
         slot.event(generation, SupervisorEventKind::Exited(exit));
-        slot.observed_exit_control_settled = true;
-        self.complete_operator_control(agent_id, slot)?;
-        slot.observed_exit_control_settled = false;
-        slot.observed_exit = None;
+        #[cfg(not(unix))]
+        {
+            slot.observed_exit_control_settled = true;
+            self.complete_operator_control(agent_id, slot)?;
+            slot.observed_exit_control_settled = false;
+            slot.observed_exit = None;
+        }
         slot.exit_lease_removal = None;
         Ok(())
     }

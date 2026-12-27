@@ -1172,6 +1172,18 @@ impl<D: ProcessDriver> Supervisor<D> {
         if let Err(error) = result {
             self.record_fault(agent_id, &error, &mut report);
         }
+        // Main cleanup may finish before a later operation returns an error.
+        // Report both faults without consuming the main fault during cleanup.
+        let post_exit_fault = self.slots.get_mut(agent_id).and_then(|slot| {
+            #[cfg(not(unix))]
+            if slot.observed_exit.is_some() {
+                return None;
+            }
+            slot.observed_exit_restart_fault.take()
+        });
+        if let Some(error) = post_exit_fault {
+            self.record_fault(agent_id, &error, &mut report);
+        }
         report
     }
 
