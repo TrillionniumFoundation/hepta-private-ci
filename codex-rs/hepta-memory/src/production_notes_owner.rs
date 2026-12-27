@@ -189,7 +189,10 @@ impl ProductionDurableWriter {
         operation_id: &str,
     ) -> Result<(), ProductionWriterError> {
         self.verify_authority().await?;
-        self.lease.verify_current().await?;
+        // Both retirement paths below audit the complete lease, event, outbox
+        // and operation history in the transaction that reads the receipt.
+        // A separate earlier snapshot repeats that audit without protecting
+        // the later receipt read or the destination acknowledgement.
         let mut request = self
             .reconciliation_request(operation_id, target.destination_id())
             .await?;
