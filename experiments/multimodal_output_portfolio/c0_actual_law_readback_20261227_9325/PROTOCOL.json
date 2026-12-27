@@ -1,0 +1,18 @@
+{
+  "schema": "ndu.c0.actual-saved-law.readback-protocol.v1",
+  "only_archive": "/home/qian-qi/work/ndu-supervised-once-93254713-20261227-v1/actual_v1.original.zip",
+  "archive_bytes": 287466778,
+  "archive_sha256": "694eef8f238212e8aebf9f01ffce19d0bcf838c51f36e9a6d1d83db3691cf75a",
+  "expected_original_scalar_returns": 32,
+  "actual_duration_micros": 1000000,
+  "reference_law": "Normalize the two positive raw F64 weights exactly as rational numbers; increments and coefficients are exact real values of their original binary64 words",
+  "condition": "27*min(normalized_weights)^2*(increment_plus-increment_minus)^2 - 16*(h*A)^2 > 0",
+  "tolerance": null,
+  "retain_all_condition_results": true,
+  "no_adaptation": true,
+  "new_native_model_codec_target_source_encoder_optimizer_FD_DP_calls": 0,
+  "N7_target_access": false,
+  "prior_complete_independent_readback_required": true,
+  "not_a_machine_F64_outward_validation": true,
+  "box_and_existing_source_unchanged": true
+}

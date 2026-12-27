@@ -57,3 +57,7 @@ J(s)-J(r^*)\le\nabla J(r^*)^\top(s-r^*)\le0.
 当前实现用 Python 标准库 Fraction 提供精确参考。生产 HIA 版本需要选择浮点或定点表示、输入域、误差余量、预算保守舍入和失败行为，再对同一端口验证。当前代码没有宣称原生性能、多个资源约束、一般非对角曲率、相关异步扩散或整个 NDU 问题的全局最优。
 
 导数复验应在新目录放入 allocator.py、differentiation.py、qualify.py、qualify_differentiation.py 和原 RESULT.json；不复制已有 DIFFERENTIATION_RESULT.json。运行 `python qualify_differentiation.py` 独占创建本次结果。旧 RESULT.json 在此作为36例固定输入读取，不运行原始 qualify.py 或覆盖已保存结果。
+
+## 边际价值误差与近似执行
+
+新增 `bounds.py` 对任意可行速率和非负预算价格返回精确原始—对偶差，并在声明的逐坐标边际价值误差下给出真实值区间、启动分支是否确定及保守执行计划的损失上界。实际32例、2,904个独立活跃面、96项敏感性检查、1,179项原始—对偶检查和1,179项保守计划检查全部通过；包含启动与闲置的四种估计／真实组合。详见[完整推导与接口](PERTURBATION_AND_DUAL_ZH.md)、[实际全部实例](BOUNDS_RESULT.json)及[执行回执](BOUNDS_EXECUTION.json)。这些界以声明误差成立为条件，实际 critic 校准仍是接线工作。

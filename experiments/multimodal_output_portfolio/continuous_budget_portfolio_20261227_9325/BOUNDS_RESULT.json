@@ -1,0 +1,2539 @@
+{
+  "N7_or_existing_candidates_changed": false,
+  "activation_cases": {
+    "both_active": 23,
+    "both_idle": 64,
+    "missed_activation": 26,
+    "unnecessary_activation": 18
+  },
+  "actual_critic_error_calibrated": false,
+  "arithmetic": "exact Fraction; no tolerance",
+  "cases": [
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/4"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/32",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/2",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/16",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/2"
+      },
+      "continuous_regret": "1/32",
+      "delta": [
+        "1/4"
+      ],
+      "estimated_oracle": [
+        "25/32",
+        [
+          "5/4"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/32",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "1/32",
+          "category": "unnecessary_activation",
+          "fee": "1/2"
+        },
+        {
+          "actual_regret": "11/64",
+          "category": "unnecessary_activation",
+          "fee": "41/64"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "25/32"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "13/16"
+        }
+      ],
+      "index": 0,
+      "rate_error_squared": "1/16",
+      "true_oracle": [
+        "1/2",
+        [
+          "1"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "2",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "1"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/4"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/32",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/2",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/16",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/2"
+      },
+      "continuous_regret": "1/32",
+      "delta": [
+        "-1/4"
+      ],
+      "estimated_oracle": [
+        "9/32",
+        [
+          "3/4"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/32",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "7/32",
+          "category": "missed_activation",
+          "fee": "9/32"
+        },
+        {
+          "actual_regret": "7/64",
+          "category": "missed_activation",
+          "fee": "25/64"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/2"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "17/32"
+        }
+      ],
+      "index": 1,
+      "rate_error_squared": "1/16",
+      "true_oracle": [
+        "1/2",
+        [
+          "1"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "2",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "1"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/128",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/8",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/64",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/8"
+      },
+      "continuous_regret": "1/128",
+      "delta": [
+        "1/8"
+      ],
+      "estimated_oracle": [
+        "1/128",
+        [
+          "1/8"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/128",
+          "category": "unnecessary_activation",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "3/256",
+          "category": "unnecessary_activation",
+          "fee": "1/256"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/128"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "5/128"
+        }
+      ],
+      "index": 2,
+      "rate_error_squared": "1/64",
+      "true_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "0"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/128",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/8",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/64",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/8"
+      },
+      "continuous_regret": "1/128",
+      "delta": [
+        "-1/8"
+      ],
+      "estimated_oracle": [
+        "49/128",
+        [
+          "7/8"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/128",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "15/128",
+          "category": "missed_activation",
+          "fee": "49/128"
+        },
+        {
+          "actual_regret": "15/256",
+          "category": "missed_activation",
+          "fee": "113/256"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/2"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "17/32"
+        }
+      ],
+      "index": 3,
+      "rate_error_squared": "1/64",
+      "true_oracle": [
+        "1/2",
+        [
+          "1"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "1"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8",
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "3/256",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/8",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "3/128",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/8"
+      },
+      "continuous_regret": "1/128",
+      "delta": [
+        "-1/8",
+        "1/8"
+      ],
+      "estimated_oracle": [
+        "985/1152",
+        [
+          "29/72",
+          "7/36"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/128",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "13/384",
+          "category": "missed_activation",
+          "fee": "985/1152"
+        },
+        {
+          "actual_regret": "13/768",
+          "category": "missed_activation",
+          "fee": "2009/2304"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "8/9"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "265/288"
+        }
+      ],
+      "index": 4,
+      "rate_error_squared": "1/64",
+      "true_oracle": [
+        "8/9",
+        [
+          "4/9",
+          "1/9"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1",
+        "curvature": [
+          "1",
+          "2"
+        ],
+        "marginal": [
+          "2",
+          "1"
+        ],
+        "resource": [
+          "2",
+          "1"
+        ],
+        "upper": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1",
+          "1"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "2",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "1",
+        "1"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 5,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "0",
+        "curvature": [
+          "1",
+          "1"
+        ],
+        "marginal": [
+          "3",
+          "-1"
+        ],
+        "resource": [
+          "1",
+          "2"
+        ],
+        "upper": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/2",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "1"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 6,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "2",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "3"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "0"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/2"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/8",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/2",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/4",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/2"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "-1/2"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 7,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "-2"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/16",
+          "3/16",
+          "3/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "11/512",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/8",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "11/256",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/8"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "-1/16",
+        "-3/16",
+        "-3/16"
+      ],
+      "estimated_oracle": [
+        "163/720",
+        [
+          "0",
+          "0",
+          "1/3"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "1/16",
+          "category": "missed_activation",
+          "fee": "163/720"
+        },
+        {
+          "actual_regret": "1/32",
+          "category": "missed_activation",
+          "fee": "371/1440"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "13/45"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "461/1440"
+        }
+      ],
+      "index": 8,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "13/45",
+        [
+          "0",
+          "0",
+          "1/3"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "2",
+        "curvature": [
+          "1/2",
+          "2",
+          "2"
+        ],
+        "marginal": [
+          "4/5",
+          "-2/5",
+          "6/5"
+        ],
+        "resource": [
+          "7/3",
+          "2/3",
+          "1/3"
+        ],
+        "upper": [
+          "0",
+          "1/3",
+          "1/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16",
+          "1/16",
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "31/768",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "5/48",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "31/384",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "5/48"
+      },
+      "continuous_regret": "1/768",
+      "delta": [
+        "3/16",
+        "-1/16",
+        "-1/16"
+      ],
+      "estimated_oracle": [
+        "3481/19200",
+        [
+          "0",
+          "0",
+          "59/120"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/768",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "41/1280",
+          "category": "missed_activation",
+          "fee": "3481/19200"
+        },
+        {
+          "actual_regret": "41/2560",
+          "category": "missed_activation",
+          "fee": "7577/38400"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "16/75"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "587/2400"
+        }
+      ],
+      "index": 9,
+      "rate_error_squared": "1/384",
+      "true_oracle": [
+        "16/75",
+        [
+          "0",
+          "0",
+          "8/15"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "11/4",
+        "curvature": [
+          "1/2",
+          "1/2",
+          "3/2"
+        ],
+        "marginal": [
+          "-1/5",
+          "6/5",
+          "4/5"
+        ],
+        "resource": [
+          "1/3",
+          "1/3",
+          "4/3"
+        ],
+        "upper": [
+          "1/3",
+          "0",
+          "2/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/16",
+          "0",
+          "3/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "23/320",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "9/128",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "23/160",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "9/128"
+      },
+      "continuous_regret": "1/4224",
+      "delta": [
+        "-1/16",
+        "0",
+        "-3/16"
+      ],
+      "estimated_oracle": [
+        "2031/3520",
+        [
+          "3/44",
+          "27/44",
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/4224",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "19/4224",
+          "category": "missed_activation",
+          "fee": "2031/3520"
+        },
+        {
+          "actual_regret": "19/8448",
+          "category": "missed_activation",
+          "fee": "24467/42240"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "12281/21120"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "12941/21120"
+        }
+      ],
+      "index": 10,
+      "rate_error_squared": "1/2112",
+      "true_oracle": [
+        "12281/21120",
+        [
+          "5/66",
+          "79/132",
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1/2",
+        "curvature": [
+          "5/4",
+          "7/4",
+          "1/4"
+        ],
+        "marginal": [
+          "4/5",
+          "7/5",
+          "1/5"
+        ],
+        "resource": [
+          "4/3",
+          "2/3",
+          "4/3"
+        ],
+        "upper": [
+          "5/3",
+          "2/3",
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16",
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "5/64",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/4",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "5/32",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/4"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "3/16",
+        "-1/16"
+      ],
+      "estimated_oracle": [
+        "293/180",
+        [
+          "4/3",
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "unnecessary_activation",
+          "fee": "62/45"
+        },
+        {
+          "actual_regret": "1/8",
+          "category": "unnecessary_activation",
+          "fee": "541/360"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "293/180"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "2389/1440"
+        }
+      ],
+      "index": 11,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "62/45",
+        [
+          "4/3",
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "7/4",
+        "curvature": [
+          "1/4",
+          "1/4"
+        ],
+        "marginal": [
+          "6/5",
+          "1/5"
+        ],
+        "resource": [
+          "2/3",
+          "4/3"
+        ],
+        "upper": [
+          "4/3",
+          "0"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "0",
+          "0",
+          "1/16",
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "23/1920",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "7/48",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "23/960",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "7/48"
+      },
+      "continuous_regret": "1/1248",
+      "delta": [
+        "0",
+        "0",
+        "-1/16",
+        "1/8"
+      ],
+      "estimated_oracle": [
+        "379103/93600",
+        [
+          "196/195",
+          "4/3",
+          "0",
+          "281/390"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/1248",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "1/1248",
+          "category": "unnecessary_activation",
+          "fee": "92687/23400"
+        },
+        {
+          "actual_regret": "189/4160",
+          "category": "unnecessary_activation",
+          "fee": "749851/187200"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "379103/93600"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "95507/23400"
+        }
+      ],
+      "index": 12,
+      "rate_error_squared": "1/624",
+      "true_oracle": [
+        "92687/23400",
+        [
+          "407/390",
+          "4/3",
+          "0",
+          "46/65"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "3",
+        "curvature": [
+          "1",
+          "3/4",
+          "5/4",
+          "3/4"
+        ],
+        "marginal": [
+          "8/5",
+          "8/5",
+          "-1/5",
+          "11/5"
+        ],
+        "resource": [
+          "2/3",
+          "2/3",
+          "7/3",
+          "2"
+        ],
+        "upper": [
+          "5/3",
+          "4/3",
+          "1/3",
+          "1"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "0",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "0",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "0"
+      ],
+      "estimated_oracle": [
+        "9/25",
+        [
+          "3/5"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "9/25"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "313/800"
+        }
+      ],
+      "index": 13,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "9/25",
+        [
+          "3/5"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "5/2",
+        "curvature": [
+          "2"
+        ],
+        "marginal": [
+          "6/5"
+        ],
+        "resource": [
+          "7/3"
+        ],
+        "upper": [
+          "5/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8",
+          "1/16",
+          "1/16",
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "49/3840",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "3/16",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "49/1920",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "3/16"
+      },
+      "continuous_regret": "9/3040",
+      "delta": [
+        "1/8",
+        "1/16",
+        "-1/16",
+        "0"
+      ],
+      "estimated_oracle": [
+        "4246757/1368000",
+        [
+          "631/1425",
+          "1/3",
+          "4/3",
+          "469/380"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "9/3040",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "461/45600",
+          "category": "missed_activation",
+          "fee": "4246757/1368000"
+        },
+        {
+          "actual_regret": "461/91200",
+          "category": "missed_activation",
+          "fee": "531709/171000"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "4260587/1368000"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "4303337/1368000"
+        }
+      ],
+      "index": 14,
+      "rate_error_squared": "9/1520",
+      "true_oracle": [
+        "4260587/1368000",
+        [
+          "1127/2850",
+          "1/3",
+          "4/3",
+          "499/380"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "11/4",
+        "curvature": [
+          "5/4",
+          "3/4",
+          "1/2",
+          "1/2"
+        ],
+        "marginal": [
+          "7/5",
+          "6/5",
+          "6/5",
+          "6/5"
+        ],
+        "resource": [
+          "5/3",
+          "1",
+          "1/3",
+          "1"
+        ],
+        "upper": [
+          "2/3",
+          "1/3",
+          "4/3",
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/16",
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/512",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "5/64",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/256",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "5/64"
+      },
+      "continuous_regret": "1/1024",
+      "delta": [
+        "-1/16",
+        "1/16"
+      ],
+      "estimated_oracle": [
+        "10201/25600",
+        [
+          "0",
+          "101/160"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/1024",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "1/1024",
+          "category": "unnecessary_activation",
+          "fee": "9/25"
+        },
+        {
+          "actual_regret": "207/10240",
+          "category": "unnecessary_activation",
+          "fee": "19417/51200"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "10201/25600"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "11001/25600"
+        }
+      ],
+      "index": 15,
+      "rate_error_squared": "1/512",
+      "true_oracle": [
+        "9/25",
+        [
+          "0",
+          "3/5"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "5/4",
+        "curvature": [
+          "2",
+          "2"
+        ],
+        "marginal": [
+          "-2/5",
+          "6/5"
+        ],
+        "resource": [
+          "1",
+          "1"
+        ],
+        "upper": [
+          "5/3",
+          "5/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "0",
+          "3/16",
+          "3/16",
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "89/1024",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/4",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "89/512",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/4"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "0",
+        "-3/16",
+        "-3/16",
+        "-1/16"
+      ],
+      "estimated_oracle": [
+        "159833/282240",
+        [
+          "1/3",
+          "0",
+          "0",
+          "41/84"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "41/1344",
+          "category": "missed_activation",
+          "fee": "159833/282240"
+        },
+        {
+          "actual_regret": "41/2688",
+          "category": "missed_activation",
+          "fee": "82069/141120"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "168443/282240"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "177263/282240"
+        }
+      ],
+      "index": 16,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "168443/282240",
+        [
+          "1/3",
+          "0",
+          "0",
+          "41/84"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "5/4",
+        "curvature": [
+          "7/4",
+          "1/4",
+          "2",
+          "1/4"
+        ],
+        "marginal": [
+          "1",
+          "-1/5",
+          "9/5",
+          "4/5"
+        ],
+        "resource": [
+          "1/3",
+          "2",
+          "1/3",
+          "7/3"
+        ],
+        "upper": [
+          "1/3",
+          "2/3",
+          "0",
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8",
+          "1/16",
+          "3/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "19/1024",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/6",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "19/512",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/6"
+      },
+      "continuous_regret": "9/1024",
+      "delta": [
+        "1/8",
+        "-1/16",
+        "-3/16"
+      ],
+      "estimated_oracle": [
+        "1089/25600",
+        [
+          "0",
+          "0",
+          "33/160"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "9/1024",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "243/5120",
+          "category": "missed_activation",
+          "fee": "1089/25600"
+        },
+        {
+          "actual_regret": "243/10240",
+          "category": "missed_activation",
+          "fee": "3393/51200"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "9/100"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "97/800"
+        }
+      ],
+      "index": 17,
+      "rate_error_squared": "9/512",
+      "true_oracle": [
+        "9/100",
+        [
+          "0",
+          "0",
+          "3/10"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "11/4",
+        "curvature": [
+          "1",
+          "1",
+          "2"
+        ],
+        "marginal": [
+          "-1/5",
+          "-1/5",
+          "3/5"
+        ],
+        "resource": [
+          "2/3",
+          "4/3",
+          "1"
+        ],
+        "upper": [
+          "0",
+          "2/3",
+          "2/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "3/256",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "99/448",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "3/128",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "99/448"
+      },
+      "continuous_regret": "3/256",
+      "delta": [
+        "3/16"
+      ],
+      "estimated_oracle": [
+        "361/768",
+        [
+          "19/24"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "3/256",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "3/256",
+          "category": "unnecessary_activation",
+          "fee": "1/3"
+        },
+        {
+          "actual_regret": "41/512",
+          "category": "unnecessary_activation",
+          "fee": "617/1536"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "361/768"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "385/768"
+        }
+      ],
+      "index": 18,
+      "rate_error_squared": "3/128",
+      "true_oracle": [
+        "1/3",
+        [
+          "2/3"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "11/4",
+        "curvature": [
+          "3/2"
+        ],
+        "marginal": [
+          "1"
+        ],
+        "resource": [
+          "7/3"
+        ],
+        "upper": [
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/160",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "27/160",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/80",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "27/160"
+      },
+      "continuous_regret": "1/160",
+      "delta": [
+        "-1/8"
+      ],
+      "estimated_oracle": [
+        "729/4000",
+        [
+          "27/50"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/160",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "59/800",
+          "category": "missed_activation",
+          "fee": "729/4000"
+        },
+        {
+          "actual_regret": "59/1600",
+          "category": "missed_activation",
+          "fee": "1753/8000"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "32/125"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1149/4000"
+        }
+      ],
+      "index": 19,
+      "rate_error_squared": "1/80",
+      "true_oracle": [
+        "32/125",
+        [
+          "16/25"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "9/4",
+        "curvature": [
+          "5/4"
+        ],
+        "marginal": [
+          "4/5"
+        ],
+        "resource": [
+          "5/3"
+        ],
+        "upper": [
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16",
+          "1/8",
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "43/1536",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "5/48",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "43/768",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "5/48"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "3/16",
+        "-1/8",
+        "0"
+      ],
+      "estimated_oracle": [
+        "221/144",
+        [
+          "1/3",
+          "1/3",
+          "2/3"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "unnecessary_activation",
+          "fee": "109/72"
+        },
+        {
+          "actual_regret": "1/96",
+          "category": "unnecessary_activation",
+          "fee": "439/288"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "221/144"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "451/288"
+        }
+      ],
+      "index": 20,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "109/72",
+        [
+          "1/3",
+          "1/3",
+          "2/3"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "7/4",
+        "curvature": [
+          "1",
+          "3/4",
+          "1/4"
+        ],
+        "marginal": [
+          "8/5",
+          "7/5",
+          "1"
+        ],
+        "resource": [
+          "1",
+          "7/3",
+          "1/3"
+        ],
+        "upper": [
+          "1/3",
+          "1/3",
+          "2/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/384",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/192",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "1/16"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 21,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "0",
+        "curvature": [
+          "3/4"
+        ],
+        "marginal": [
+          "-1/5"
+        ],
+        "resource": [
+          "1"
+        ],
+        "upper": [
+          "5/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8",
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/128",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/6",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/64",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/6"
+      },
+      "continuous_regret": "1/256",
+      "delta": [
+        "-1/8",
+        "-1/8"
+      ],
+      "estimated_oracle": [
+        "1849/6400",
+        [
+          "0",
+          "43/80"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/256",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "91/1280",
+          "category": "missed_activation",
+          "fee": "1849/6400"
+        },
+        {
+          "actual_regret": "91/2560",
+          "category": "missed_activation",
+          "fee": "4153/12800"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "9/25"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "313/800"
+        }
+      ],
+      "index": 22,
+      "rate_error_squared": "1/128",
+      "true_oracle": [
+        "9/25",
+        [
+          "0",
+          "3/5"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "3",
+        "curvature": [
+          "2",
+          "2"
+        ],
+        "marginal": [
+          "-3/5",
+          "6/5"
+        ],
+        "resource": [
+          "7/3",
+          "5/3"
+        ],
+        "upper": [
+          "0",
+          "4/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16",
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "25/896",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "3/64",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "25/448",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "3/64"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "3/16",
+        "1/8"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 23,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1/2",
+        "curvature": [
+          "3/4",
+          "7/4"
+        ],
+        "marginal": [
+          "-3/5",
+          "-4/5"
+        ],
+        "resource": [
+          "7/3",
+          "4/3"
+        ],
+        "upper": [
+          "0",
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/16",
+          "3/16",
+          "3/16",
+          "1/8"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "109/2688",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "109/1344",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "-1/16",
+        "-3/16",
+        "3/16",
+        "-1/8"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 24,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "0",
+        "curvature": [
+          "3/4",
+          "7/4",
+          "3/4",
+          "7/4"
+        ],
+        "marginal": [
+          "1",
+          "7/5",
+          "-3/5",
+          "4/5"
+        ],
+        "resource": [
+          "5/3",
+          "1/3",
+          "1",
+          "1"
+        ],
+        "upper": [
+          "0",
+          "1",
+          "0",
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16",
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "9/256",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/16",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "9/128",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/16"
+      },
+      "continuous_regret": "1961/57600",
+      "delta": [
+        "-3/16",
+        "0"
+      ],
+      "estimated_oracle": [
+        "30569/57600",
+        [
+          "1/40",
+          "1/3"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1961/57600",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "2231/57600",
+          "category": "missed_activation",
+          "fee": "30569/57600"
+        },
+        {
+          "actual_regret": "2231/115200",
+          "category": "missed_activation",
+          "fee": "7041/12800"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "41/72"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "173/288"
+        }
+      ],
+      "index": 25,
+      "rate_error_squared": "1369/28800",
+      "true_oracle": [
+        "41/72",
+        [
+          "1/3",
+          "1/3"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "3/2",
+        "curvature": [
+          "1/2",
+          "5/4"
+        ],
+        "marginal": [
+          "1/5",
+          "9/5"
+        ],
+        "resource": [
+          "2",
+          "2"
+        ],
+        "upper": [
+          "1/3",
+          "1/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "0",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "0",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "0"
+      ],
+      "estimated_oracle": [
+        "41/18",
+        [
+          "5/3"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "41/18"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "665/288"
+        }
+      ],
+      "index": 26,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "41/18",
+        [
+          "5/3"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "11/4",
+        "curvature": [
+          "1"
+        ],
+        "marginal": [
+          "11/5"
+        ],
+        "resource": [
+          "2/3"
+        ],
+        "upper": [
+          "5/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/8",
+          "0",
+          "1/8",
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/28",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/14",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "1/8",
+        "0",
+        "1/8",
+        "0"
+      ],
+      "estimated_oracle": [
+        "0",
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/32"
+        }
+      ],
+      "index": 27,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "0",
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "0",
+        "curvature": [
+          "7/4",
+          "3/4",
+          "1/4",
+          "2"
+        ],
+        "marginal": [
+          "6/5",
+          "8/5",
+          "1/5",
+          "2"
+        ],
+        "resource": [
+          "5/3",
+          "7/3",
+          "7/3",
+          "2/3"
+        ],
+        "upper": [
+          "4/3",
+          "1/3",
+          "4/3",
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "0"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "0",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "0",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "0",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "0"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "0"
+      ],
+      "estimated_oracle": [
+        "8/125",
+        [
+          "8/25"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "8/125"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "381/4000"
+        }
+      ],
+      "index": 28,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "8/125",
+        [
+          "8/25"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "9/4",
+        "curvature": [
+          "5/4"
+        ],
+        "marginal": [
+          "2/5"
+        ],
+        "resource": [
+          "7/3"
+        ],
+        "upper": [
+          "2"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "1/128",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "1/24",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "1/64",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "1/24"
+      },
+      "continuous_regret": "1/128",
+      "delta": [
+        "1/16"
+      ],
+      "estimated_oracle": [
+        "1/128",
+        [
+          "1/4"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "1/128",
+          "category": "unnecessary_activation",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "3/256",
+          "category": "unnecessary_activation",
+          "fee": "1/256"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "1/128"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "5/128"
+        }
+      ],
+      "index": 29,
+      "rate_error_squared": "1/64",
+      "true_oracle": [
+        "0",
+        [
+          "0"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "11/4",
+        "curvature": [
+          "1/4"
+        ],
+        "marginal": [
+          "0"
+        ],
+        "resource": [
+          "1/3"
+        ],
+        "upper": [
+          "2/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "9/256",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "9/80",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "9/128",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "9/80"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "3/16"
+      ],
+      "estimated_oracle": [
+        "153/400",
+        [
+          "3/5"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "0",
+          "category": "unnecessary_activation",
+          "fee": "27/100"
+        },
+        {
+          "actual_regret": "9/160",
+          "category": "unnecessary_activation",
+          "fee": "261/800"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "153/400"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "331/800"
+        }
+      ],
+      "index": 30,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "27/100",
+        [
+          "3/5"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1",
+        "curvature": [
+          "1/2"
+        ],
+        "marginal": [
+          "3/5"
+        ],
+        "resource": [
+          "5/3"
+        ],
+        "upper": [
+          "4/3"
+        ]
+      }
+    },
+    {
+      "bounds": {
+        "absolute_marginal_errors": [
+          "3/16",
+          "1/16",
+          "1/16",
+          "1/16"
+        ],
+        "exact_estimated_optimizer_continuous_regret_upper": "331/15360",
+        "exact_estimated_optimizer_wrong_activation_regret_upper": "3/64",
+        "marginal_error_calibration_performed": false,
+        "optimal_rates_D_distance_squared_upper": "331/7680",
+        "requires_fixed_feasible_domain_curvature_and_activation_fee": true,
+        "uniform_gross_value_error_upper": "3/64"
+      },
+      "continuous_regret": "0",
+      "delta": [
+        "-3/16",
+        "1/16",
+        "-1/16",
+        "-1/16"
+      ],
+      "estimated_oracle": [
+        "471/640",
+        [
+          "0",
+          "0",
+          "0",
+          "3/8"
+        ]
+      ],
+      "fees": [
+        {
+          "actual_regret": "0",
+          "category": "both_active",
+          "fee": "0"
+        },
+        {
+          "actual_regret": "3/128",
+          "category": "missed_activation",
+          "fee": "471/640"
+        },
+        {
+          "actual_regret": "3/256",
+          "category": "missed_activation",
+          "fee": "957/1280"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "243/320"
+        },
+        {
+          "actual_regret": "0",
+          "category": "both_idle",
+          "fee": "253/320"
+        }
+      ],
+      "index": 31,
+      "rate_error_squared": "0",
+      "true_oracle": [
+        "243/320",
+        [
+          "0",
+          "0",
+          "0",
+          "3/8"
+        ]
+      ],
+      "true_problem": {
+        "activation_fee": "0",
+        "budget": "1/4",
+        "curvature": [
+          "5/4",
+          "1/2",
+          "3/4",
+          "2"
+        ],
+        "marginal": [
+          "-1/5",
+          "-1/5",
+          "4/5",
+          "12/5"
+        ],
+        "resource": [
+          "4/3",
+          "2",
+          "1/3",
+          "2/3"
+        ],
+        "upper": [
+          "0",
+          "0",
+          "2/3",
+          "4/3"
+        ]
+      }
+    }
+  ],
+  "fixtures": 32,
+  "independent_faces_examined": 2904,
+  "invalid_inputs_rejected": 7,
+  "new_model_native_codec_target_calls": 0,
+  "passed": true,
+  "primal_dual_checks": 1179,
+  "robust_classifications": {
+    "active": 138,
+    "idle": 117,
+    "undetermined": 924
+  },
+  "robust_plan_checks": 1179,
+  "schema": "ndu.exact-local-value-bounds-qualification.v1",
+  "seed": 9325471302,
+  "sensitivity_checks": 96,
+  "source_sha256": {
+    "allocator.py": "3318aa29ba3f8de31e3a3a92451477e05de673eae1c615d86bb85364b560d4ab",
+    "bounds.py": "582f93a07e9ed278b71a3d0e14b207edacfece01a672406eae27f5a5a6c09d75",
+    "qualify.py": "e2848c43e5403fc1139937f35e91f8b4e2dfcb6348ecc88d80af7cefa8274446",
+    "qualify_bounds.py": "ccbbfcefdb328b682b66a3facd2df91e50f37e11f2f496d31faaaf360b11f4b7"
+  },
+  "wall_seconds": 0.28498314000171376,
+  "whole_NDU_or_generation_error_bound_claim": false
+}

@@ -21,12 +21,15 @@
 - [同起点独立 Direct 训练与完整原档独读回](../supervised_direct_once_20261227_9325/README_ZH.md)。
 - [保存硬输出表的精确费用支配与路由收益上界](../routing_ceiling_20261227_9325/README_ZH.md)。
 - [连续生成速率、预算影子价格和启动决策的精确配置器](../continuous_budget_portfolio_20261227_9325/README_ZH.md)。
+- [配置器的边际价值误差、近似求解与保守执行界](../continuous_budget_portfolio_20261227_9325/PERTURBATION_AND_DUAL_ZH.md)：精确原始—对偶检查及实际32实例验证。
 - [两原子 NDU 的全实轴单调、收缩及生成时钟局部一致性](../c0_time_consistency_20261227_9325/THEORY_ZH.md)。
+- [真实32个C0条件律的独立读回与非凹性补充](../c0_actual_law_readback_20261227_9325/README_ZH.md)：全部原字有理条件通过，单调收缩与全局凹性分别处理。
 - [原 N7 四臂的实际生成与独立全产物读回](../n7_original_GR_actual_20261227_9325/STATUS_ZH.md)。
 - [联合／Direct 新候选的冻结来源与 G 启动快照](../n7_joint_direct_frozen_20261227_9325/STATUS_ZH.md)。此封存包明确未声称 G/R 成功，后续实际完成将另附结果。
 - [联合／Direct 七窗口实际 G/R 完整成功](../n7_joint_direct_GR_actual_20261227_9325/STATUS_ZH.md)：280包、1,120硬payload，完整原档与独立读回通过。
 - [七窗口评分的冻结完整源码和实际接口验证](../n7_joint_direct_scoring_source_20261227_9325/frozen_source/PROTOCOL.json)：使用原固定硬CE、费用、候选及两参与者权重，不以源码验证替代实际评分。
 - [评分v1的组合容量问题及修复说明](../n7_joint_direct_scoring_source_20261227_9325/V1_CAPACITY_REVIEW_UPDATE_ZH.md)：在T前发现合并证明超固定节点上限，v1不得用于执行；完整分文件保存的v2单独冻结。
+- [评分v2完整冻结源码、实际资格与正式独立审查](../n7_joint_direct_scoring_source_v2_20261227_9325/README_ZH.md)：完整逐文件证明保存，不改变评分、候选、费用或节点上限。
 - [N7 与新候选的完整运行源压缩包](../n7_complete_runtime_sources_20261227_9325/MANIFEST.json)。
 - [固定更新后的复用与成本分析](../post_update_reuse_assessment_20261227_9325/REUSE_AND_COST_ASSESSMENT.md)。其中 K 步矩阵是下一阶段设计，未增加训练步骤。
 - [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照；[CPU28 完整实际成功与独立读回](../cpu28_actual_20261227_9325/STATUS_ZH.md) 单独保留。

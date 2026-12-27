@@ -172,6 +172,8 @@ Direct 256 个新硬 payload 完整生成和评分，520 次原 codec decode、0
 
 随后新增训练所需的方向导数和严格稳定面VJP。42实例、168个方向、336次扰动速率等式与336次精确二阶值展开全部通过；对照由独立原始oracle枚举18,336个活跃面获得。136次VJP/JVP恒等式精确一致；32次弱面按合同拒绝经典VJP，继续提供非线性方向导数。另验证上下界弱接触、预算弱接触、非零速率启动阈值及6项非法输入。原配置器和原36例结果未修改。这一接口只对边际价值A求导，其他问题参数固定；未运行新模型或N7科学调用。来源：[完整导数证明和结果](../continuous_budget_portfolio_20261227_9325/DIFFERENTIATION_ZH.md)。
 
+进一步将边际价值误差与近似配置解的损失界落成 `bounds.py`：任意可行率／非负影子价格提供原始—对偶差，声明的逐坐标误差提供真实最优值区间和激活／闲置／不确定判定。32例对照2,904个独立活跃面，96个敏感性比较、1,179个原始—对偶界和1,179个保守计划界全为精确有理数通过；另有7个不合法输入拒绝。四种估计与真实启动分支均已覆盖。该条件界尚不包含实际 critic 误差校准，也未执行 HIA；源码、证明与全部实例见[扰动、启动及原始—对偶界](../continuous_budget_portfolio_20261227_9325/PERTURBATION_AND_DUAL_ZH.md)。
+
 ## 10. 并发有限KL组合的真实执行补审
 
 同一研究分支的 df933cc 提交了另一个固定有限菜单优化实验。本报告已直接读取其完整状态、小数显示和独立reader结果：五组固定案例的实际动作数为3/3/3/3/5，233项生产检查、14,768项独立原件／区间／有理算术检查通过。完整729,670字节ZIP有21成员，SHA256为679d1e9857781fb9ca80c630a24694fe2a07679cc1fb941434f2e35d497e0e8c。
@@ -180,6 +182,8 @@ Direct 256 个新硬 payload 完整生成和评分，520 次原 codec decode、0
 
 这是对并发实际结果的补审，未重复计入本组新科学调用。它使离散输出组合的内层全局优化比仅有公式更完整，仍须与实际价值估计、生成质量和成本接通。来源：[并发完整运行及独立验收](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df933cc3775fac1296f27e331e2a53359f866bfe/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/ACTUAL_STATUS_ZH.md)。
 
+后续并发提交a84e475另完成最优组合Jacobian的区间包围。本报告已直接读完整理论、实际状态、数值显示和原RESULT：固定五案请求／返回／保全相符，152项包含关系检查通过；C01/C03/C04/C05获得有条件的最优策略导数包围，C02因当前充分条件失败明确返回无保证。未重跑优化器、exp/log、模型、目标或FD。C03/C04/C05对Q的矩阵诱导1范数误差上界向上显示分别为0.80690896、0.04715175、0.34201392；界仍较宽，不能将检查通过当作训练精度已满足。这是数学最优政策与在保存近似p上代入隐式公式之间的误差，不是区间分割程序自身的导数。来源：[实际策略Jacobian界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a84e475d2afc439baa6f614565034cb451b3a326/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/policy_jacobian_enclosure_v1/root_actual/ACTUAL_STATUS_ZH.md)。
+
 ## 11. 七窗口联合／Direct 的实际生成与独立读回
 
 冻结的两个新候选已经在P17的4个窗口与P37的3个窗口完成实际生成。每行联合模型24包、独立Direct16个静态诊断包，共280包、1,120硬payload；Direct主指标仍固定为static15，全部16菜单只作诊断。G实际21个阶段、5,271次具名调用，R独立恢复全部参数、状态、政策、事件律和每个硬payload；没有重新生成模型输出或读取评分目标。
@@ -187,3 +191,9 @@ Direct 256 个新硬 payload 完整生成和评分，520 次原 codec decode、0
 G科学主体wall604.932288秒、CPU522.976606秒、peak RSS270,212KiB；含归档wall646.257976秒。R独立读回wall389.227714秒、CPU372.909293秒、peak RSS296,004KiB。G原档2,093,799,819字节，SHA256为18c82ac63511c948bc21b5967528e4c616482ac2fdf12e098845132d71c0b5eb；R原档11,729,343字节，SHA256为0be2b7f2d3fdda2a9fd75c2f56972c1d66d1bb7f1e9a74b5d82673b3c7c6d59a。两者normal退出0，完整stdout/stderr和双档均通过，后续重准入还核对R逐字引用同一G。
 
 该冻结快照完成G/R；实际T/S评分另记。七行权重预先固定为前四行各1/8、后三行各1/6，使两个参与者簇各占1/2。没有将七行改成均匀独立样本。参数、费用和实际input-only policy均在目标开放前固定。来源：[G/R完整实证](../n7_joint_direct_GR_actual_20261227_9325/STATUS_ZH.md)、[评分源与固定矩阵](../n7_joint_direct_scoring_source_20261227_9325/frozen_source/PROTOCOL.json)。
+
+## 12. 实际保存条件律的全实轴单调与收缩核验
+
+实际只读作业 `1a2b8f15a3d-49c7-c39` 正常结束，exit0、stderr0；它从联合更新的287,466,778字节原档配对64个native scalar entries，恢复32个真实C0条件律。4种固定算子均满足精确条件27min(w)²d²−16(hA)²>0，h=1；最小差的显示值25.8473481144，判定使用完整有理数。最大sup范数收缩上界为9007199254740992/9810854892000571。本批原binary64权重和均精确为1，仍按声明公式规范化核验。
+
+根逐字验证全部小包、完整ZIP成员及CRC，并从32组原字重算权重、系数、条件差、收缩常数和64个请求／返回身份关联。新增模型、native、codec、encoder、优化器、FD、DP和私有目标源调用为0。结论覆盖固定字值实数参考，不把它写成整图IEEE向外区间保证。另补两条非凹性证明，明确单调收缩与全局凹性是不同性质。来源：[完整读回包](../c0_actual_law_readback_20261227_9325/README_ZH.md)。
