@@ -1,0 +1,353 @@
+--- v2r1/source/research/mm4_targets.py
++++ v2r2/source/research/mm4_targets.py
+@@ -44,13 +44,18 @@
+         required = {'operator_ledger', 'stage_A_job_id', 'independent_readback_admission',
+             'source_descriptor_full_returns', 'source_target_full_returns',
+             'installer_local_validation_reads', 'new_private_body_reads_by_this_admission',
+-            'scientific_target_release_has_not_occurred'}
++            'scientific_target_release_has_not_occurred_in_this_recovery',
++            'prior_failed_B_target_source_record', 'prior_failed_B_job_id'}
+         if (type(operator_release) is not dict or set(operator_release) != required
+                 or operator_release['source_descriptor_full_returns'] != 2
+                 or operator_release['source_target_full_returns'] != 8
+                 or operator_release['installer_local_validation_reads'] != 10
+                 or operator_release['new_private_body_reads_by_this_admission'] != 0
+-                or operator_release['scientific_target_release_has_not_occurred'] is not True
++                or operator_release['scientific_target_release_has_not_occurred_in_this_recovery'] is not True
++                or operator_release['prior_failed_B_job_id'] != '1a2b70297f3-d253-3ccb1'
++                or operator_release['prior_failed_B_target_source_record']['descriptor_reads'] != 2
++                or operator_release['prior_failed_B_target_source_record']['payload_reads'] != 0
++                or operator_release['prior_failed_B_target_source_record']['decodes'] != 0
+                 or operator_release['independent_readback_admission']['passed'] is not True):
+             raise ValueError('Actual already-admitted A/R/operator release return required')
+         self.admitted = admitted; self.public = public; self.recorder = recorder
+@@ -87,9 +92,16 @@
+             for i, ordinal in enumerate(ORDINALS):
+                 for m in range(4):
+                     item = self.descriptors[i]['targets'][m]
+-                    root = self.admitted['binding']['target_rows'][i]['files_root']
+-                    pin = {'path': str(Path(root) / relative(item['name'])),
+-                           'bytes': item['bytes'], 'sha256': item['sha256']}
++                    staged = self.admitted['binding']['target_rows'][i]
++                    # Source member name and transported destination are distinct.
++                    if item['name'] != 'private/targets/' + str(m) + '.raw':
++                        raise ValueError('Exact original descriptor member per modality')
++                    pin = staged['payloads'][m]
++                    if (set(pin) != {'path', 'bytes', 'sha256'}
++                            or pin['path'] != str(Path(staged['files_root'])/'targets'/(str(m)+'.raw'))
++                            or {k: pin[k] for k in ('bytes', 'sha256')}
++                                != {k: item[k] for k in ('bytes', 'sha256')}):
++                        raise ValueError('Verified destination and original payload identity')
+                     self.events.append({'kind': 'payload_attempt', 'ordinal': ordinal, 'mode': m, 'pin': pin})
+                     raw = r.call('mm4.target.payload_source_read', cost(), file_read, pin, 32768)
+                     self.payload_reads += 1
+@@ -125,4 +137,7 @@
+             'descriptor_reads': self.descriptor_reads, 'payload_reads': self.payload_reads,
+             'decodes': self.decodes, 'events': tuple(self.events), 'source_retries': 0,
+             'source_target_postcheck_rereads': 0,
+-            'initial_scientific_target_gate_does_not_erase_operator_or_historical_exposure': True}
++            'initial_scientific_target_gate_does_not_erase_operator_or_historical_exposure': True,
++            'source_retries_scope': 'this_once_only_recovery_attempt',
++            'prior_failed_B_job_id': self.operator_release['prior_failed_B_job_id'],
++            'prior_failed_B_target_source_record': self.operator_release['prior_failed_B_target_source_record']}
+--- v2r1/source/runner/mm4_artifacts.py
++++ v2r2/source/runner/mm4_artifacts.py
+@@ -148,8 +148,14 @@
+ 
+ def require_saved_generation(proof,admission):
+     """Check the output of admit_generation, not an operator-supplied success bit."""
++    # A retains its original source identity; only an explicit
++    # verified consumer revision can admit it under a different current MF.
++    compatible = type(proof) is dict and proof.get('source_manifest_sha256') == admission['source_manifest_sha256']
++    if not compatible and type(proof) is dict:
++        from mm4_recovery import require_consumer_bridge
++        compatible = require_consumer_bridge(proof, admission)
+     if (type(proof) is not dict or proof.get('schema')!='ndu.modal4.admitted-generation.v1'
+-        or proof.get('passed') is not True or proof.get('source_manifest_sha256')!=admission['source_manifest_sha256']
++        or proof.get('passed') is not True or not compatible
+         or proof['stage_admission']['passed'] is not True or proof['stage_admission']['stage']!='A'
+         or proof['stage_admission']['named_calls']!=1102
+         or proof['stage_admission']['new_hard_payloads']!=192
+--- v2r1/source/runner/run_modal4.py
++++ v2r2/source/runner/run_modal4.py
+@@ -19,7 +19,7 @@
+ 
+ def main():
+     ap = argparse.ArgumentParser()
+-    ap.add_argument('--stage', choices=('A', 'B'), required=True)
++    ap.add_argument('--stage', choices=('B',), required=True)
+     for n in ('source-manifest', 'executor-manifest', 'published-commit', 'publication-sha256', 'input-binding-sha256'):
+         ap.add_argument('--'+n, required=True)
+     for n in ('output', 'input-binding', 'publication'):
+@@ -27,7 +27,7 @@
+     ap.add_argument('--native-binding', type=Path)
+     ap.add_argument('--native-binding-sha256')
+     args = ap.parse_args(); out = args.output; control = SOURCE.parent
+-    name = 'first_generation_q1' if args.stage == 'A' else 'first_training_q1'
++    name = 'first_training_recovery_q1'
+     if (out != control.parent/'science' or control.parent.name != name
+             or not out.is_absolute() or out.is_symlink()
+             or any(x.is_symlink() for x in (SOURCE, control, control.parent))
+@@ -74,7 +74,7 @@
+         write(out/'PUBLICATION.original.json', raw); publication = json.loads(raw)
+         required_true = ('source_full_readback_passed', 'fragmentation_qualification_actual_verified',
+                          'public_input_actual_readback_verified', 'old_owner_and_kernel_originals_verified')
+-        if (publication.get('schema') != 'ndu.modal4.publication.v2' or publication.get('stage') != args.stage
++        if (publication.get('schema') != 'ndu.modal4.publication.v2r2' or publication.get('stage') != args.stage
+                 or publication.get('commit') != args.published_commit
+                 or publication.get('source_manifest_sha256') != args.source_manifest
+                 or publication.get('executor_manifest_sha256') != args.executor_manifest
+@@ -101,17 +101,19 @@
+             result = run(str(SOURCE), str(out), args.source_manifest, source_files,
+                 binding, args.input_binding_sha256, publication, allowance)
+         else:
+-            from mm4_resume import admit_stage_a, restore, independent_readback, admit_target_release
+-            prior = admit_stage_a(binding, source_sha=args.source_manifest, executor_sha=args.executor_manifest,
+-                source_files=source_files, output=out, publication=publication)
+-            setup['prior_A_admitted'] = True; prior_seconds = prior['A_work_seconds']
+-            independent=independent_readback(binding,prior,source_sha=args.source_manifest,
+-                executor_sha=args.executor_manifest,output=out,publication=publication)
+-            save(out/'INDEPENDENT_A_READBACK_ADMISSION.json',independent)
+-            live, recovery = restore(prior, source_sha=args.source_manifest, output=out)
+-            setup['restored_without_replay'] = True
+-            admitted_targets, operator_release = admit_target_release(binding, live, prior, independent, source=SOURCE, output=out)
+-            save(out/'TARGET_RELEASE_ADMISSION.json', operator_release)
++            from mm4_recovery import admit_recovery
++            bundle = admit_recovery(binding, source=SOURCE, source_sha=args.source_manifest,
++                executor_sha=args.executor_manifest, source_files=source_files,
++                output=out, publication=publication)
++            prior, live, recovery = bundle['prior_A'], bundle['live'], bundle['restoration']
++            admitted_targets, operator_release = bundle['admitted_targets'], bundle['operator_release']
++            setup['prior_A_admitted'] = True; setup['restored_without_replay'] = True
++            prior_seconds = prior['A_work_seconds'] + bundle['prior_failed_B']['work_seconds']
++            save(out/'RECOVERY_CUMULATIVE_WORK_ADMISSION.json', {
++                'actual_A_work_seconds': prior['A_work_seconds'],
++                'actual_failed_B_work_seconds': bundle['prior_failed_B']['work_seconds'],
++                'prior_work_seconds': prior_seconds, 'fixed_total_seconds': policy['science_seconds'],
++                'failed_attempt_is_not_erased_or_called_success': True})
+             raw = read(args.native_binding, 65536)
+             if identity(raw)['sha256'] != args.native_binding_sha256: raise ValueError('Exact new worker binding')
+             write(out/'NATIVE_BINDING.original.json', raw); native = json.loads(raw)
+@@ -128,6 +130,16 @@
+             result = run(live, admitted_targets, prior, output=str(out), source_sha=args.source_manifest,
+                 native_binding=native, publication=publication, work_seconds=remaining,
+                 recovery_report=recovery, operator_release=operator_release)
++        result = dict(result, two_predeclared_normal_jobs_not_an_automatic_retry=False,
++            recovery_profile='ndu.modal4.stage-b-recovery.v2r2',
++            original_A_source_manifest_sha256=bundle['prior_A']['source_manifest_sha256'],
++            original_A_executor_manifest_sha256=bundle['prior_A']['executor_manifest_sha256'],
++            actual_prior_failed_B=bundle['prior_failed_B'],
++            actual_named_calls_total_scope='successful_original_A_plus_this_recovery_B_only',
++            cumulative_named_attempts_including_failed_B=3895,
++            cumulative_scientific_descriptor_returns_if_success=4,
++            cumulative_scientific_payload_returns_if_success=8,
++            original_failed_B_remains_FAILED=True, automatic_retry=False)
+         setup['study_returned'] = True
+         public = {'schema': 'ndu.modal4.actual-stage-result.v2', 'stage': args.stage, 'passed': True,
+             'published_commit': args.published_commit, 'source_manifest_sha256': args.source_manifest,
+@@ -144,8 +156,10 @@
+         save(out/'FINAL_PHASE_REFERENCES.json', result['phase_references'])
+         work_seconds = time.monotonic()-work_start
+         save(out/'ACTUAL_WORK_TIME.json', {'work_seconds': work_seconds, 'stage': args.stage,
+-            'limit': allowance, 'prior_A_work_seconds': prior_seconds,
+-            'A_plus_B_work_seconds': prior_seconds+work_seconds,
++            'limit': allowance, 'prior_A_work_seconds': prior['A_work_seconds'],
++            'prior_failed_B_work_seconds': bundle['prior_failed_B']['work_seconds'],
++            'A_plus_failed_B_plus_recovery_work_seconds': prior_seconds+work_seconds,
++            'A_plus_B_work_seconds': prior['A_work_seconds']+work_seconds,
+             'includes_B_prior_readback_and_generation_training_durable_readback': True,
+             'operator_waiting_not_in_scientific_work': True})
+         if work_seconds >= allowance: raise TimeoutError('Fixed total A+B work budget')
+--- v2r1/execution/PLAN.json
++++ v2r2/execution/PLAN.json
+@@ -1,7 +1,108 @@
+ {
+   "A_R_actual_normal_and_archives_required_before_private_transfer": true,
+   "automatic_stage_transition": false,
+-  "independent_A_readback": {
++  "explicit_source_revision_and_prior_failed_attempt": {
++    "added_source_members": [
++      "bindings/RECOVERY_CONTRACT.json",
++      "bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
++      "bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
++      "runner/mm4_recovery.py"
++    ],
++    "all_11_core_modules_original": true,
++    "allowed_modified_source_members": [
++      "research/mm4_targets.py",
++      "runner/mm4_artifacts.py",
++      "runner/run_modal4.py"
++    ],
++    "control_archive": {
++      "bytes": 1620550,
++      "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control.original.zip",
++      "sha256": "4c87449fe92251e03423bdadb8dab2031c86b1fb7107cd876b38d2b5ed5337e2"
++    },
++    "cumulative_named_attempts_with_A_and_failed_B_if_success": 3895,
++    "current_B_named_calls": 2785,
++    "failed_B_job_id": "1a2b70297f3-d253-3ccb1",
++    "failed_B_normal": {
++      "logs": {
++        "bytes": 2031,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2/prior_failed_B_normal/LOGS.original.json",
++        "sha256": "d6af77efbea32ab8d7a50f8701e10990787c209b7e437bcacfd142a5a3b8b029"
++      },
++      "request": {
++        "bytes": 1637,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2/prior_failed_B_normal/REQUEST.original.json",
++        "sha256": "9962a7f10324300a9ae1719ac2fc10a938a05b686bb21ed706a25a12fa7d1359"
++      },
++      "start": {
++        "bytes": 2658,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2/prior_failed_B_normal/START.original.json",
++        "sha256": "9e0888aa3feb49fc3b2d2ddf6fd4eb7c682fcadba9814fd7755559d407a4b562"
++      },
++      "status": {
++        "bytes": 954,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2/prior_failed_B_normal/STATUS.original.json",
++        "sha256": "10cae000c6087d68227aa5b8cf137c01bae372bc5ee1c5441d8cf4fc92d70eb3"
++      }
++    },
++    "failed_B_products": {
++      "outer_receipt": {
++        "bytes": 1771,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/OUTER_RECEIPT.json",
++        "sha256": "22fb51b3894254ca9bb2d681ba08396909e9d4b8ee102c78ca35517578515cda"
++      },
++      "phase_control": {
++        "bytes": 15477,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/science/ACTUAL_PHASE_CONTROL.json",
++        "sha256": "8c3db3f53663861b5a13952c995b541bc65d3e9935d6e07ee1e89a7e3255e115"
++      },
++      "process": {
++        "bytes": 6317,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/science/PROCESS.json",
++        "sha256": "253aa3345dc01e53b65c36b9584df145e1b2b7f6277d7ce2d4b0dd5a36d84413"
++      },
++      "science_receipt": {
++        "bytes": 6773,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control/science.RECEIPT.json",
++        "sha256": "129de2a85c494ec148df4ffddd2a449a1c02f4f9dc30bdb9ad188c8d60ff8025"
++      },
++      "study_failed_prefix": {
++        "bytes": 3099,
++        "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/science/STUDY_FAILED_PREFIX.json",
++        "sha256": "49b7f70f2330086ebfef07db6fd82e4cb8bc10bedcf6b0af0be43b61149124d0"
++      }
++    },
++    "failed_B_root": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1",
++    "fixed_A_failedB_recovery_work_seconds": 1200,
++    "no_new_A_or_R_generation": true,
++    "no_new_operator_target_transfer": true,
++    "prior_commit": "50ec1553d53cd2250db6d2b6e07a259aa9dcd371",
++    "prior_executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
++    "prior_failed_B_completed_named_returns": 6,
++    "prior_failed_B_failed_named_returns": 2,
++    "prior_failed_B_named_attempts": 8,
++    "prior_failed_B_work_seconds_from_PROCESS": 79.78874542890117,
++    "prior_input_binding": {
++      "bytes": 6307,
++      "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_STAGE_B_INPUT_BINDING.json",
++      "sha256": "a455acb921dd7e2d087adaa88c936f531a353dfc48bb8e43ad01bcdb0525ad8d"
++    },
++    "prior_scientific_target_IO": {
++      "codec_returns": 0,
++      "descriptor_returns": 2,
++      "payload_attempts": 1,
++      "payload_returns": 0
++    },
++    "prior_source_directory": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/source",
++    "prior_source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
++    "schema": "ndu.modal4.recovery-contract.v2r2",
++    "science_START_authority": "root_after_review_and_actual_publication_only",
++    "science_archive": {
++      "bytes": 3147814,
++      "path": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/science.original.zip",
++      "sha256": "4ce07d126664b5149413879b27f3a0af828e574ab8aa8fe7272f00f3fc7a6ef3"
++    }
++  },
++  "independent_A_readback_reused_from_v2r1": {
+     "archive_bytes": 134217728,
+     "cpu_seconds_hard": 540,
+     "cpu_seconds_soft": 500,
+@@ -13,35 +114,25 @@
+     "targets_read": 0,
+     "work_seconds": 480
+   },
+-  "independent_zero_science_readback_stages": 1,
+-  "root": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1",
+-  "same_owner_same_physics_unchanged_source": true,
+-  "schema": "ndu.modal4.execution-plan.v2",
++  "independent_zero_science_readback_stages": 0,
++  "root": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2",
++  "same_owner_same_physics_same_all_11_core_sources": true,
++  "same_owner_same_physics_unchanged_source": false,
++  "schema": "ndu.modal4.execution-plan.v2r2",
+   "science_never_automatically_retried": true,
+-  "scientific_stages": 2,
+-  "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850",
++  "scientific_stages": 1,
++  "source_manifest_sha256": "128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0",
+   "stages": {
+-    "A": {
+-      "child_wait_seconds": 780,
+-      "cpu_seconds_hard": 700,
+-      "cpu_seconds_soft": 650,
+-      "minimum_free_disk_bytes": 25769803776,
+-      "normal_seconds": 900,
+-      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+-      "raw_total_bytes": 3758096384,
+-      "science_archive_bytes": 4294967296,
+-      "work_seconds": 600
+-    },
+     "B": {
+       "child_wait_seconds": 1320,
+       "cpu_seconds_hard": 1300,
+       "cpu_seconds_soft": 1250,
+       "minimum_free_disk_bytes": 15032385536,
+       "normal_seconds": 1470,
+-      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1",
++      "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2/first_training_recovery_q1",
+       "raw_total_bytes": 5905580032,
+       "science_archive_bytes": 6442450944,
+-      "work_seconds_before_subtracting_actual_A": 1200
++      "work_seconds_before_subtracting_actual_A_and_failed_B": 1200
+     }
+   },
+   "stream_bytes_each": 2097152
+--- v2r1/execution/execute_modal4.py
++++ v2r2/execution/execute_modal4.py
+@@ -72,13 +72,13 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser()
+-    ap.add_argument('--stage',choices=('A','B'),required=True)
++    ap.add_argument('--stage',choices=('B',),required=True)
+     for n in ('source-manifest','executor-manifest','published-commit','publication-sha256','input-binding-sha256'):
+         ap.add_argument('--'+n,required=True)
+     for n in ('source-root','output','publication','input-binding'):
+         ap.add_argument('--'+n,type=Path,required=True)
+     args=ap.parse_args();root=args.output;stage=args.stage
+-    name='first_generation_q1' if stage=='A' else 'first_training_q1'
++    name='first_training_recovery_q1'
+     if (not root.is_absolute() or root.name!=name or root.parent!=HERE.parent
+             or args.source_root!=HERE.parent/'source' or any(x.is_symlink() for x in (root,*root.parents))):
+         raise ValueError('Exact owned immutable-profile output and no alternate host/source')
+@@ -89,7 +89,7 @@
+         executor_files=manifest(HERE,'EXECUTOR_MANIFEST.json',args.executor_manifest)
+         source_files=manifest(args.source_root,'SOURCE_MANIFEST.json',args.source_manifest)
+         plan=json.loads(read(HERE/'PLAN.json',1<<20))
+-        if (plan['schema']!='ndu.modal4.execution-plan.v2' or plan['source_manifest_sha256']!=args.source_manifest
++        if (plan['schema']!='ndu.modal4.execution-plan.v2r2' or plan['source_manifest_sha256']!=args.source_manifest
+                 or plan['root']!=str(HERE.parent) or plan['stages'][stage]['output']!=str(root)
+                 or plan['science_never_automatically_retried'] is not True):
+             raise ValueError('Exact frozen two-stage execution plan')
+@@ -108,7 +108,7 @@
+         pubraw=read(args.publication,131072)
+         if identity(pubraw)['sha256']!=args.publication_sha256:raise ValueError('Actual publication SHA')
+         publication=json.loads(pubraw)
+-        if (publication.get('schema')!='ndu.modal4.publication.v2' or publication.get('stage')!=stage
++        if (publication.get('schema')!='ndu.modal4.publication.v2r2' or publication.get('stage')!=stage
+                 or publication.get('commit')!=args.published_commit or publication.get('authorize_once')!=name
+                 or publication.get('source_manifest_sha256')!=args.source_manifest
+                 or publication.get('executor_manifest_sha256')!=args.executor_manifest

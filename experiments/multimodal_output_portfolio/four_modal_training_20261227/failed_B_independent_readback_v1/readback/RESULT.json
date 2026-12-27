@@ -1,0 +1,158 @@
+{
+  "checks": 604,
+  "findings": {
+    "A_plus_B_work_seconds": 190.74232435203157,
+    "A_reused_without_replay": true,
+    "B_failed_work_seconds": 79.78874542890117,
+    "complete_archives": {
+      "control": {
+        "archive": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/control.original.zip",
+        "archive_identity": {
+          "bytes": 1620550,
+          "sha256": "4c87449fe92251e03423bdadb8dab2031c86b1fb7107cd876b38d2b5ed5337e2"
+        },
+        "full_SHA_CRC_EOF": true,
+        "manifest": {
+          "bytes": 15278,
+          "sha256": "a565e1e2be0bd43021a44c7aa565ec1a3086b185cdf882e3e0ef35061fe6b629"
+        }
+      },
+      "science": {
+        "archive": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1/science.original.zip",
+        "archive_identity": {
+          "bytes": 3147814,
+          "sha256": "4ce07d126664b5149413879b27f3a0af828e574ab8aa8fe7272f00f3fc7a6ef3"
+        },
+        "full_SHA_CRC_EOF": true,
+        "manifest": {
+          "bytes": 7027,
+          "sha256": "e5cfc917b588f7c49cba099fbff7dd7c2110e519f8380af00a8f492fdcea44c4"
+        }
+      }
+    },
+    "does_not_authorize_recovery": true,
+    "first_error": {
+      "message": "[Errno 2] No such file or directory: '/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/private_after_A_R/02/private/targets/0.raw'",
+      "type": "FileNotFoundError"
+    },
+    "native_protocol_callback_count": 5,
+    "native_protocol_operations": [
+      {
+        "count": 1,
+        "operation": "native_numeric",
+        "phase": "request"
+      },
+      {
+        "count": 1,
+        "operation": "native_numeric",
+        "phase": "returned"
+      },
+      {
+        "count": 1,
+        "operation": "native_worker_start",
+        "phase": "request"
+      },
+      {
+        "count": 1,
+        "operation": "native_worker_start",
+        "phase": "returned"
+      },
+      {
+        "count": 1,
+        "operation": "native_worker_terminal",
+        "phase": "returned"
+      }
+    ],
+    "native_scientific_LINEARIZE_VJP": 0,
+    "new_hard_outputs": 0,
+    "new_model_forward": 0,
+    "new_training_updates": 0,
+    "no_new_target_payload_or_science": true,
+    "original_A_work_seconds": 110.95357892313041,
+    "original_child": {
+      "automatic_retry": false,
+      "exit_code": 1,
+      "full_streams": true,
+      "seen": {
+        "stderr": 4994,
+        "stdout": 176
+      },
+      "stored": {
+        "stderr": 4994,
+        "stdout": 176
+      },
+      "stream_limit_exceeded": false,
+      "supervision_errors": [],
+      "timed_out": false,
+      "wall_seconds": 80.96022756909952
+    },
+    "original_max_RSS_KiB": 472820,
+    "original_normal": {
+      "exit_code": 1,
+      "job": "1a2b70297f3-d253-3ccb1",
+      "no_retry_or_timeout": true,
+      "original_request_digest": "9db8063d474990226aab8bbd7ca7ec66807f43443ba8c656ea1f5ae1de2d380a",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 311,
+          "sha256": "3974d122d85e9f4fb69f9d6b5e801f6496afa2813ecfe897edc19178158b7b24"
+        },
+        "stdout": {
+          "bytes": 174,
+          "sha256": "fb355d072c8c2bfdaf3200629b1c42f89264ce5544a7b56f6650d425cdc22cd9"
+        }
+      }
+    },
+    "original_outer_wall_seconds": 82.4531178700272,
+    "original_science_status": "FAILED",
+    "original_system_CPU_seconds": 1.097935,
+    "original_user_CPU_seconds": 73.509759,
+    "phase_counts": {
+      "baseline_score": {
+        "events": 0,
+        "frames": 20,
+        "logical_entries": 10,
+        "named_attempted": 1,
+        "named_failed": 1,
+        "named_returned": 0,
+        "physical_captures": 20,
+        "roles": {
+          "adapter_metadata": 2,
+          "core_snapshot": 2,
+          "native": 5,
+          "request": 1
+        }
+      },
+      "targets": {
+        "events": 0,
+        "frames": 36,
+        "logical_entries": 18,
+        "named_attempted": 7,
+        "named_failed": 1,
+        "named_returned": 6,
+        "physical_captures": 36,
+        "roles": {
+          "adapter_metadata": 2,
+          "core_snapshot": 3,
+          "request": 7,
+          "return": 6
+        }
+      }
+    },
+    "private_descriptor_raw_not_exported": true,
+    "secondary_finalization_error": "Phase close failure remains scientific failure",
+    "stage_controller_elapsed_seconds": 0.42695572902448475,
+    "target_IO_counts": {
+      "decode": 0,
+      "descriptor_success": 2,
+      "payload_attempt": 1,
+      "payload_success": 0,
+      "retry": 0
+    },
+    "unused_of_original_1200_seconds": 1009.2576756479684,
+    "wall_not_attributed_entirely_to_model": true
+  },
+  "passed": true,
+  "schema": "repo-audit.modal4-B-failure-readonly.result.v1"
+}
