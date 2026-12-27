@@ -175,7 +175,9 @@ impl JointPortfolioValuatorV1 {
         emission: PortfolioEmitValueV1,
         control: &WorkControlV1,
     ) -> Result<JointPortfolioDecisionV1, JointPortfolioError> {
-        control.checkpoint(0).map_err(JointPortfolioError::WorkControl)?;
+        control
+            .checkpoint(0)
+            .map_err(JointPortfolioError::WorkControl)?;
         let before = session.snapshot();
         let specs = session.action_specs().map_err(JointPortfolioError::Owner)?;
         if session.objective_identity() != (self.objective_index, self.objective_digest) {
@@ -195,18 +197,28 @@ impl JointPortfolioValuatorV1 {
         }
         let state_id = joint_portfolio_state_id_v1(session, emission.generation_context)
             .map_err(JointPortfolioError::Owner)?;
-        let actions = specs.iter().filter(|spec| spec.eligible).filter_map(|spec| {
-            match spec.action {
+        let actions = specs
+            .iter()
+            .filter(|spec| spec.eligible)
+            .filter_map(|spec| match spec.action {
                 ActionV1::Emit => None,
                 ActionV1::Refine(modality) => Some(joint_portfolio_refine_id_v1(modality)),
-            }
-        }).collect::<Result<Vec<_>, _>>().map_err(JointPortfolioError::Owner)?;
+            })
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(JointPortfolioError::Owner)?;
         let refinements = if actions.is_empty() {
             None
         } else {
-            Some(evaluate_joint_action_table_controlled_v1(
-                &self.model, &state_id, &actions, &self.target, control,
-            ).map_err(JointPortfolioError::Estimation)?)
+            Some(
+                evaluate_joint_action_table_controlled_v1(
+                    &self.model,
+                    &state_id,
+                    &actions,
+                    &self.target,
+                    control,
+                )
+                .map_err(JointPortfolioError::Estimation)?,
+            )
         };
         let mut estimates = refinements.as_ref().map(|table| table.estimates().iter());
         let mut values = Vec::with_capacity(5);
@@ -216,15 +228,35 @@ impl JointPortfolioValuatorV1 {
             } else {
                 match spec.action {
                     ActionV1::Emit => emission.value,
-                    ActionV1::Refine(_) => estimates.as_mut().and_then(Iterator::next)
-                        .ok_or(JointPortfolioError::Owner(PortfolioError::InvalidTable))?.value_f64,
+                    ActionV1::Refine(_) => {
+                        estimates
+                            .as_mut()
+                            .and_then(Iterator::next)
+                            .ok_or(JointPortfolioError::Owner(PortfolioError::InvalidTable))?
+                            .value_f64
+                    }
                 }
             };
-            values.push(ActionValueV1 { action: spec.action, value, cost_macs: spec.cost_macs });
+            values.push(ActionValueV1 {
+                action: spec.action,
+                value,
+                cost_macs: spec.cost_macs,
+            });
         }
-        control.checkpoint(refinements.as_ref().map_or(0, JointEntropicActionTableV1::structural_work_units))
+        control
+            .checkpoint(
+                refinements
+                    .as_ref()
+                    .map_or(0, JointEntropicActionTableV1::structural_work_units),
+            )
             .map_err(JointPortfolioError::WorkControl)?;
-        let selected = session.choose(before.session_id, before.version, before.joint_digest(), &values)
+        let selected = session
+            .choose(
+                before.session_id,
+                before.version,
+                before.joint_digest(),
+                &values,
+            )
             .map_err(JointPortfolioError::Owner)?;
         Ok(JointPortfolioDecisionV1 {
             before,
