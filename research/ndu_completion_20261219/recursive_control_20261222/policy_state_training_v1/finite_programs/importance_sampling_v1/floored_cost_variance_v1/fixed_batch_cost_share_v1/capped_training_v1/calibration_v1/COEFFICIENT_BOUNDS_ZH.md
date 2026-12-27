@@ -21,7 +21,7 @@ p是完整目标分解权重，q是计算样本的采样概率；二者都不自
 
 G、B不能取已观测最大值。各层样本数m_i>=1在本轮采样前固定；不同校准episode独立，当前参数和law不变。一个episode内的梯度与成本可以相关，梯度坐标不要求独立。
 
-对于归一化指数矩X=exp[-rho(R-a)]，若真实总reward下界a、完整轨迹score范数S_i、reward总参数导数范数T_i都有合法支持界，则H=X(score-rho*dR)满足G_i=S_i+rho*T_i。这需要完整模型、停止、失败依赖的导数；局部分类梯度或经验counts不自动提供它。原导数接口见[固定风险系数指数矩训练](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/10db4253a1fcd19d66ac27b32d1ac87eb11d4d30/research/ndu_completion_20261219/recursive_control_20261222/policy_state_training_v1/moment_training/ENTROPIC_MOMENT_TRAINING_ZH.md)。
+对于归一化指数矩X=exp[-rho(R-a)]，固定rho>0，并在本轮对theta求导时冻结归一化常数a。若真实总reward下界a、完整轨迹score范数S_i、reward总参数导数范数T_i都有合法支持界，则H=X(score-rho*dR)满足G_i=S_i+rho*T_i。若a随theta变化，完整导数还必须包含X*rho*grad a，支持界也应加入该项；不能沿用冻结a的公式。这需要完整模型、停止、失败依赖的导数；局部分类梯度或经验counts不自动提供它。原导数接口见[固定风险系数指数矩训练](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/10db4253a1fcd19d66ac27b32d1ac87eb11d4d30/research/ndu_completion_20261219/recursive_control_20261222/policy_state_training_v1/moment_training/ENTROPIC_MOMENT_TRAINING_ZH.md)。
 
 ## 2. 二阶矩与成本上界
 
@@ -130,7 +130,7 @@ E[f(\theta)-f(\theta')\mid calibration]\ge
               [\bar S(q)+(n-1)m_+].
 \]
 
-若Delta>=0，除以全轮期望成本上界得
+再要求真实全轮条件期望成本严格为正。tilde c_i>0只保证成本上界为正，不足以保证真实分母非零。若Delta>=0，除以全轮期望成本上界得
 
 \[
 {E[f(\theta)-f(\theta')\mid calibration]\over
