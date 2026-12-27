@@ -1,0 +1,258 @@
+{
+  "cases": [
+    {
+      "D": 2,
+      "H": 3,
+      "alpha": "1/2",
+      "delta": "1/64",
+      "epsilon": "1/256",
+      "id": "async_mixed_reads",
+      "initial": [
+        "4/1",
+        "-6/1",
+        "6/1"
+      ],
+      "kind": "mixed",
+      "period": 16,
+      "purpose": "Changing affine weights and fixed points; round-robin updates, mixed stale reads, bounded signed perturbations.",
+      "radius": "8/1",
+      "steps": 96,
+      "upper": [
+        [
+          "1/4",
+          "1/16",
+          "0/1"
+        ],
+        [
+          "1/4",
+          "1/4",
+          "1/12"
+        ],
+        [
+          "0/1",
+          "3/8",
+          "1/4"
+        ]
+      ],
+      "valid": true,
+      "weights": [
+        "1/1",
+        "2/1",
+        "3/1"
+      ]
+    },
+    {
+      "D": 0,
+      "H": 1,
+      "alpha": "1/2",
+      "delta": "1/16",
+      "epsilon": "1/32",
+      "id": "sharp_linear_drift",
+      "initial": [
+        "-3/16"
+      ],
+      "kind": "linear",
+      "period": null,
+      "purpose": "Exact equality in the synchronous tracking radius; domain is R and the fixed point drifts linearly.",
+      "radius": null,
+      "steps": 64,
+      "upper": [
+        [
+          "1/2"
+        ]
+      ],
+      "valid": true,
+      "weights": [
+        "1/1"
+      ]
+    },
+    {
+      "D": 3,
+      "H": 2,
+      "alpha": "0/1",
+      "delta": "1/8",
+      "epsilon": "1/64",
+      "id": "zero_gain",
+      "initial": [
+        "2/1",
+        "-3/1"
+      ],
+      "kind": "zero",
+      "period": 8,
+      "purpose": "alpha=0 edge, retained-coordinate drift, H>1 and startup reads clamped to time 0.",
+      "radius": "4/1",
+      "steps": 24,
+      "upper": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ]
+      ],
+      "valid": true,
+      "weights": [
+        "1/1",
+        "2/1"
+      ]
+    },
+    {
+      "D": 2,
+      "H": 1,
+      "alpha": "1/2",
+      "delta": "0/1",
+      "epsilon": "0/1",
+      "id": "static_delay_pointwise",
+      "initial": [
+        "1/1"
+      ],
+      "kind": "pointwise",
+      "period": 1,
+      "purpose": "Valid tracking theorem but e_(t+L)<=alpha*e_t is false; the contraction is a window-envelope statement.",
+      "radius": "1/1",
+      "steps": 6,
+      "upper": [
+        [
+          "1/2"
+        ]
+      ],
+      "valid": true,
+      "weights": [
+        "1/1"
+      ]
+    },
+    {
+      "D": 0,
+      "H": 1,
+      "alpha": "1/2",
+      "delta": "2/1",
+      "epsilon": "0/1",
+      "id": "alternating_fixed_points",
+      "initial": [
+        "4/3"
+      ],
+      "kind": "alternating",
+      "period": 2,
+      "purpose": "F_even=x/2, F_odd=x/2+1: exact 4/3,2/3 cycle, no common fixed point.",
+      "radius": "2/1",
+      "steps": 8,
+      "upper": [
+        [
+          "1/2"
+        ]
+      ],
+      "valid": true,
+      "weights": [
+        "1/1"
+      ]
+    },
+    {
+      "D": 0,
+      "H": 2,
+      "alpha": "1/2",
+      "delta": "0/1",
+      "epsilon": "0/1",
+      "expected_failed_assumption": "fairness",
+      "id": "counterexample_unfair",
+      "initial": [
+        "1/1",
+        "1/1"
+      ],
+      "kind": "unfair",
+      "period": 1,
+      "purpose": "Only coordinate 0 ever updates. Coordinate 1 stays at 1 forever.",
+      "radius": "1/1",
+      "steps": 12,
+      "upper": [
+        [
+          "1/2",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "1/2"
+        ]
+      ],
+      "valid": false,
+      "weights": [
+        "1/1",
+        "1/1"
+      ]
+    },
+    {
+      "D": 1,
+      "H": 1,
+      "alpha": "1/2",
+      "delta": "0/1",
+      "epsilon": "0/1",
+      "expected_failed_assumption": "read_delay",
+      "id": "counterexample_unbounded_delay",
+      "initial": [
+        "1/1"
+      ],
+      "kind": "old_read",
+      "period": 1,
+      "purpose": "All updates keep reading x_0; actual delay is unbounded and state stays at 1/2.",
+      "radius": "1/1",
+      "steps": 12,
+      "upper": [
+        [
+          "1/2"
+        ]
+      ],
+      "valid": false,
+      "weights": [
+        "1/1"
+      ]
+    },
+    {
+      "D": 0,
+      "H": 1,
+      "alpha": "1/2",
+      "delta": "0/1",
+      "epsilon": "0/1",
+      "expected_failed_assumption": "fixed_point_drift",
+      "id": "counterexample_unbounded_drift",
+      "initial": [
+        "0/1"
+      ],
+      "kind": "rapid",
+      "period": null,
+      "purpose": "F_t=x/2+2^t, p_t=2^(t+1); no finite uniform drift bound. Tracking error diverges.",
+      "radius": null,
+      "steps": 10,
+      "upper": [
+        [
+          "1/2"
+        ]
+      ],
+      "valid": false,
+      "weights": [
+        "1/1"
+      ]
+    }
+  ],
+  "exact_math": "fractions.Fraction; every mathematical rational is stored numerator/positive-denominator",
+  "identities": "All trajectories are new deterministic mathematical constructions; no data from the old seven gain tests.",
+  "no_latency_benchmark": true,
+  "no_new_model": true,
+  "no_training": true,
+  "random_sampling": false,
+  "report_timezone": "America/New_York",
+  "run_id": "f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048",
+  "schedule_scope": "Periodic round robin or all-coordinate schedules continue forever. Finite special delay schedule is continued with current reads. Explicit invalid cases intentionally violate named hypotheses.",
+  "schema": "hepta.circuit.drifting-map.plan.v1",
+  "source_files": {
+    "experiment.py": {
+      "bytes": 19395,
+      "sha256": "4f4cd1c4236784e46039eb066fb448fa3b158c04d03583d8df327e6a89d469a7"
+    },
+    "verify_results.py": {
+      "bytes": 11083,
+      "sha256": "b7ce7f32bbcf9780d8d01e25c58e3b45c88fbf5ed7ae1421b17573c73a85d9fc"
+    }
+  },
+  "start_utc": "2026-12-27T19:02:04.461691+00:00"
+}

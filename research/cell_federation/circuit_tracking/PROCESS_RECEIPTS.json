@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.circuit.drifting-map.process-receipts.v1",
+  "date": "2026-12-27",
+  "new_executions": true,
+  "new_training": false,
+  "old_gain_tests_reused": false,
+  "generator": {
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "python3 experiment.py --output results_mac_v1"
+        ],
+        "created_unix_ms": 1798398124216,
+        "cwd": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-tracking",
+        "env_keys": [],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "mac",
+        "id": "1a2b8e1a0b8-49c7-b2a",
+        "idempotency_key": "f83-drift-tracking-exact-trajectories-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8e1a0b8-49c7-b2a",
+        "request_digest": "f23d4e0c96557cd7e1ad96fc233027bb5fb6e9936faa44b95b72ab486fb73c02",
+        "request_fingerprint": 17455193546726670000,
+        "ssh_target": "hepta-mac-local",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2b8e1a0b8-49c7-b2a"
+      },
+      "launch": {
+        "backend": "detached",
+        "launcher_pid": 933,
+        "ok": true,
+        "systemd_error": "systemd user units unavailable on this platform",
+        "unit": "hepta-runtime-job-1a2b8e1a0b8-49c7-b2a"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1798398124544,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8e1a0b8-49c7-b2a",
+      "launch_nonce": "bdde7ed467bcc7742d6ea03177aa30bd",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 220,
+          "stored": 220
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": {
+      "audit_recorded": true,
+      "job_id": "1a2b8e1a0b8-49c7-b2a",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b22616c6c5f65787065637465645f6265686176696f72735f706173736564223a20747275652c2022656c61707365645f6e73223a2033363036313632352c2022696e76616c69645f636f756e7465726578616d706c6573223a20332c202272756e5f6964223a20226638332d64726966742d747261636b696e672d6d61632d3230323631323237543139303230342e3436323030305a2d6534376366303438222c202273746174655f726f7773223a203234302c20227472616e736974696f6e73223a203233322c202276616c69645f6361736573223a20357d0a",
+        "eof": true,
+        "next_offset": 220,
+        "offset": 0,
+        "size": 220,
+        "text": "{\"all_expected_behaviors_passed\": true, \"elapsed_ns\": 36061625, \"invalid_counterexamples\": 3, \"run_id\": \"f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048\", \"state_rows\": 240, \"transitions\": 232, \"valid_cases\": 5}\n"
+      }
+    }
+  },
+  "raw_replay": {
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "python3 verify_results.py --results results_mac_v1 --output EXACT_REPLAY_CHECK.json"
+        ],
+        "created_unix_ms": 1798398134164,
+        "cwd": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-tracking",
+        "env_keys": [],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "mac",
+        "id": "1a2b8e1c794-49c7-b2e",
+        "idempotency_key": "f83-drift-tracking-raw-replay-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8e1c794-49c7-b2e",
+        "request_digest": "1c95d25566cceb687453cf63d5fbc3a563d95290310dc77110bc63d3272a66a4",
+        "request_fingerprint": 2059783668830628600,
+        "ssh_target": "hepta-mac-local",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2b8e1c794-49c7-b2e"
+      },
+      "launch": {
+        "backend": "detached",
+        "launcher_pid": 1094,
+        "ok": true,
+        "systemd_error": "systemd user units unavailable on this platform",
+        "unit": "hepta-runtime-job-1a2b8e1c794-49c7-b2e"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1798398134430,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8e1c794-49c7-b2e",
+      "launch_nonce": "ff1d88fb543e651e57e45072a3de5e85",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 99,
+          "stored": 99
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": {
+      "audit_recorded": true,
+      "job_id": "1a2b8e1c794-49c7-b2e",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b22616c6c5f636865636b735f706173736564223a20747275652c2022636865636b73223a20313938392c20226661696c75726573223a205b5d2c202273746174655f726f7773223a203234302c20227472616e736974696f6e73223a203233327d0a",
+        "eof": true,
+        "next_offset": 99,
+        "offset": 0,
+        "size": 99,
+        "text": "{\"all_checks_passed\": true, \"checks\": 1989, \"failures\": [], \"state_rows\": 240, \"transitions\": 232}\n"
+      }
+    }
+  },
+  "source_writes": {
+    "experiment": {
+      "mode": 384,
+      "sha256": "4f4cd1c4236784e46039eb066fb448fa3b158c04d03583d8df327e6a89d469a7",
+      "size": 19395,
+      "version": "16777232:876885815:19395:1798398112460370427:1798398112460950430",
+      "written": 19395
+    },
+    "verifier": {
+      "mode": 384,
+      "sha256": "b7ce7f32bbcf9780d8d01e25c58e3b45c88fbf5ed7ae1421b17573c73a85d9fc",
+      "size": 11083,
+      "version": "16777232:876885827:11083:1798398113453284982:1798398113453844652",
+      "written": 11083
+    }
+  }
+}

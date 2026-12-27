@@ -1,0 +1,397 @@
+{
+  "accepted_statement": {
+    "L": "H+D",
+    "assumptions": "Fixed finite closed nonempty product domain, fixed positive block weights, uniform nonnegative gain matrix with 0<=alpha<1, every H consecutive transitions cover every coordinate, integer bounded read delay D, actual perturbed state invariance, pathwise error bound epsilon and uniform fixed-point drift delta.",
+    "decay": "M_(t+L)<=alpha*M_t for t>=L-1; limsup e_t<=c.",
+    "radius": "c=((H+alpha*D)*delta+epsilon)/(1-alpha)",
+    "recurrence": "e_t<=alpha*max_{t-L<=s<t}e_s+(H+alpha*D)*delta+epsilon for t>=L.",
+    "stale_map_extension": "If the actual map is F_(k-r), 0<=r<=P, with defined versions and uniform intervening map sup drift nu on the same domain, replace epsilon by epsilon+P*nu. This extension was not executed in the author's trajectories.",
+    "transient": "e_t<=c+alpha^floor(t/L)*max_{0<=s<L}(e_s-c)_+ for all t>=0, with alpha^0=1 including alpha=0.",
+    "transition": "Transition k produces x_(k+1) with current F_k; reads satisfy k-D<=tau_ij(k)<=k.",
+    "window": "z_t=(e_t-c)_+; M_t=max_{t-L+1<=s<=t}z_s for t>=L-1."
+  },
+  "blocking_findings": [],
+  "committed": false,
+  "decision": "PASS_CONDITIONAL_THEOREM_AND_SOURCE_PROVENANCE_REVIEW",
+  "independent_formal_summary": [
+    "For each block at t>=H+D, choose its latest update k_i in [t-H,t-1]. All of that update's read times lie in [t-H-D,t-1].",
+    "The product-domain mixed read differs from p_(k_i) by at most max_[t-H-D,t-1] e_s + D*delta in the weighted block norm.",
+    "Current-map contraction, one update perturbation, and at most H target-point drift steps give e_t<=alpha*E+(H+alpha*D)*delta+epsilon.",
+    "Subtract c=B/(1-alpha), take positive parts, and use window replacement after L steps to obtain geometric decay of rolling positive excess.",
+    "A uniform difference bound between consecutive maps yields ||p_(t+1)-p_t||_w<=nu/(1-alpha), permitting the choice delta=nu/(1-alpha), and separately yields a P*nu effective update error for old parameter versions. It does not constrain an arbitrary looser declared delta."
+  ],
+  "limitations": [
+    "This is an independent review of the conditional proof and artifact identity/count provenance, not an independent execution of the author's trajectory replay.",
+    "The old-parameter-map corollary is a derived result only; no stale-map trajectory is added or claimed.",
+    "Real deployed circuits still require established common-domain invariance, fixed coordinate semantics, global gain/drift bounds, bounded delays, fair scheduling and bounded actual errors.",
+    "The tracking radius has no automatic task-loss, utility, consensus, foundation-model or training-time interpretation.",
+    "No formal proof-assistant certificate or claim of general optimal H,D constants is made."
+  ],
+  "model_runs_started": false,
+  "native_runs_started": false,
+  "proof_checks": [
+    {
+      "assessment": "A closed subset of the fixed finite-dimensional ambient product is complete. F_t:C->C with the common weighted block bound gives a unique p_t by contraction. No common fixed point is inferred.",
+      "id": "P01",
+      "references": [
+        "README.md:11-27",
+        "THEOREM.json:6-9"
+      ],
+      "status": "pass",
+      "subject": "Complete common product domain and contraction"
+    },
+    {
+      "assessment": "Each coordinate comes from a legal state/history and thus belongs to C_i. Product structure places the recombined vector in C. It need not equal a complete historical state. The proof uses separate block bounds and fixed weights, so no simultaneous-read assumption is hidden.",
+      "id": "P02",
+      "references": [
+        "README.md:15",
+        "README.md:42-45",
+        "README.md:71-80"
+      ],
+      "status": "pass",
+      "subject": "Mixed reads"
+    },
+    {
+      "assessment": "For t>=H, the H transitions t-H,...,t-1 contain an update for every i. The latest such k_i lies in [t-H,t-1]; exact retention then gives x_(t,i)=x_(k_i+1,i). A statement about every H consecutive transitions is needed; average frequency or eventual updates alone does not imply this bound.",
+      "id": "P03",
+      "references": [
+        "README.md:29-45",
+        "README.md:61-69"
+      ],
+      "status": "pass",
+      "subject": "Fairness and last-update indices"
+    },
+    {
+      "assessment": "Taking t>=L=H+D makes k_i-D>=0, so every error e_tau and p_tau used in the recurrence is defined at nonnegative time. Negative state history may be supplied for startup, but no negative-time fixed points are needed. The initial block e_0,...,e_(L-1) absorbs all startup effects. The reported experiments clamp startup reads to time zero rather than inventing a history.",
+      "id": "P04",
+      "references": [
+        "README.md:45",
+        "README.md:53-69",
+        "THEOREM.json:16-17"
+      ],
+      "status": "pass",
+      "subject": "Startup/history"
+    },
+    {
+      "assessment": "Let E=max_[t-L,t-1] e_s. Every read block has distance to p_(k_i) at most E+D*delta. Applying the i-th gain row gives alpha*(E+D*delta). Adding update error and ||p_t-p_(k_i)||<=H*delta yields the stated recurrence. The H term is correct: output of F_k is compared with p_(k+1) even when H=1 and D=0; H-1 would omit this drift.",
+      "id": "P05",
+      "references": [
+        "README.md:71-90"
+      ],
+      "status": "pass",
+      "subject": "Tracking recurrence and the H coefficient"
+    },
+    {
+      "assessment": "The document separately requires perturbed new states, history and reads in C; unperturbed F_t(C) subset C is not treated as sufficient. Uniform pathwise perturbation/drift bounds are not replaced by empirical means or sample maxima.",
+      "id": "P06",
+      "references": [
+        "README.md:43-47",
+        "THEOREM.json:13-15"
+      ],
+      "status": "pass",
+      "subject": "Actual-state invariance and pathwise bounds"
+    },
+    {
+      "assessment": "Since B=(1-alpha)c, taking positive parts gives z_t<=alpha*max z_s. Each next entry is at most alpha*M_t and at most M_t; hence M is nonincreasing. After L new entries replace the entire old window, M_(t+L)<=alpha*M_t. This proves the limsup radius, not monotonic e_t or single-point L-step contraction.",
+      "id": "P07",
+      "references": [
+        "README.md:94-110",
+        "THEOREM.json:18-23"
+      ],
+      "status": "pass",
+      "subject": "Positive-excess envelope"
+    },
+    {
+      "assessment": "Block induction on [nL,(n+1)L-1] gives z_t<=alpha^n*M_init, including the first block n=0. The stated alpha^0=1 convention handles zero gain. The valid delayed-read example has e_6=1/8>alpha*e_3=1/16 while M_6=1/4=alpha*M_3, correctly separating the two assertions.",
+      "id": "P08",
+      "references": [
+        "README.md:111-117",
+        "README.md:182-192"
+      ],
+      "status": "pass",
+      "subject": "Transient exponent and alpha=0"
+    },
+    {
+      "assessment": "At p_t, the common-domain sup bound and contraction of F_(t+1) give (1-alpha)||p_(t+1)-p_t||<=nu. Substitution yields c_nu=(H+alpha*D)nu/(1-alpha)^2+epsilon/(1-alpha). The bound applies to the actual fixed-point difference, not to every arbitrary loose declared delta. The scalar full symmetric box affine sup formula is exact for the stated experimental box; it is not asserted for arbitrary block/operator domains.",
+      "id": "P09",
+      "references": [
+        "README.md:121-147",
+        "THEOREM.json:24-28"
+      ],
+      "status": "pass",
+      "subject": "Uniform map drift to fixed-point drift"
+    },
+    {
+      "assessment": "D bounds read-state age while the main theorem calls F_k. Under an additional uniform map sup drift, telescoping F_(k-r) to F_k at the same legal mixed read costs at most P*nu, so adding P*nu to epsilon is correct. Defined version indices and r<=min(P,k) when no negative versions exist prevent startup gaps. P is a discrete map-sequence step bound, not an unconverted wall-clock delay. No stale-map execution evidence is claimed.",
+      "id": "P10",
+      "references": [
+        "README.md:149-167",
+        "THEOREM.json:29-35"
+      ],
+      "status": "pass",
+      "subject": "Old parameter versions versus old state reads"
+    },
+    {
+      "assessment": "The alternating 1/2-contractions have fixed points 0 and 2 and the stated two-cycle, so no static-state convergence follows. The unfair example leaves one coordinate at 1; the unbounded-read example remains at 1/2. For F_t=x/2+2^t, direct solution gives the stated divergent error. The synchronous linear-drift example attains c=3/16 for every t, supporting that special-case sharpness while not claiming general H,D optimality.",
+      "id": "P11",
+      "references": [
+        "README.md:171-220"
+      ],
+      "status": "pass",
+      "subject": "Analytical examples and counterexamples"
+    },
+    {
+      "assessment": "Five valid constructions are distinct from the three intentionally invalid ones. Finite checks support indexing and exact sample behavior; the proof supplies the infinite-time result. The document does not certify real Cell gains, online loss, useful work, HCSN resets, unbounded dimension growth, a foundation model or a BP speed advantage.",
+      "id": "P12",
+      "references": [
+        "README.md:222-270",
+        "THEOREM.json:36-48"
+      ],
+      "status": "pass",
+      "subject": "Meaning of executed constructions and application limits"
+    }
+  ],
+  "provenance_review": {
+    "artifact_array_counts": {
+      "states": 240,
+      "transitions": 232
+    },
+    "author_second_implementation_checks": 1989,
+    "author_second_implementation_is_independent_author": false,
+    "current_review_checks_are_proof_and_provenance_not_new_scientific_samples": true,
+    "generator_authoritative_status": {
+      "at_unix_ms": 1798398124544,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8e1a0b8-49c7-b2a",
+      "launch_nonce": "bdde7ed467bcc7742d6ea03177aa30bd",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 220,
+          "stored": 220
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "generator_stdout": "{\"all_expected_behaviors_passed\": true, \"elapsed_ns\": 36061625, \"invalid_counterexamples\": 3, \"run_id\": \"f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048\", \"state_rows\": 240, \"transitions\": 232, \"valid_cases\": 5}\n",
+    "independent_hash_count_check_job": "mac/1a2b8ed8046-49c7-c04",
+    "independent_hash_count_check_status": {
+      "at_unix_ms": 1798398902665,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8ed8046-49c7-c04",
+      "launch_nonce": "45319458b7e7dc7e3efae365ecf8c918",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 10054,
+          "stored": 10054
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "independent_reviewer_replayed_1989_assertions": false,
+    "intentionally_invalid_cases": 3,
+    "inventory_files_checked": 11,
+    "inventory_hashes_match": true,
+    "original_process_receipt_file_retained_without_reencoding": true,
+    "per_case_structural_counts": [
+      {
+        "id": "async_mixed_reads",
+        "maps": 97,
+        "states": 97,
+        "transitions": 96
+      },
+      {
+        "id": "sharp_linear_drift",
+        "maps": 65,
+        "states": 65,
+        "transitions": 64
+      },
+      {
+        "id": "zero_gain",
+        "maps": 25,
+        "states": 25,
+        "transitions": 24
+      },
+      {
+        "id": "static_delay_pointwise",
+        "maps": 7,
+        "states": 7,
+        "transitions": 6
+      },
+      {
+        "id": "alternating_fixed_points",
+        "maps": 9,
+        "states": 9,
+        "transitions": 8
+      },
+      {
+        "id": "counterexample_unfair",
+        "maps": 13,
+        "states": 13,
+        "transitions": 12
+      },
+      {
+        "id": "counterexample_unbounded_delay",
+        "maps": 13,
+        "states": 13,
+        "transitions": 12
+      },
+      {
+        "id": "counterexample_unbounded_drift",
+        "maps": 11,
+        "states": 11,
+        "transitions": 10
+      }
+    ],
+    "producer_and_verifier_file_hashes_match": true,
+    "producer_run_id": "f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048",
+    "source_file_pins_match_plan_and_run": true,
+    "valid_constructed_cases": 5,
+    "verifier_authoritative_status": {
+      "at_unix_ms": 1798398134430,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b8e1c794-49c7-b2e",
+      "launch_nonce": "ff1d88fb543e651e57e45072a3de5e85",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 99,
+          "stored": 99
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "verifier_stdout": "{\"all_checks_passed\": true, \"checks\": 1989, \"failures\": [], \"state_rows\": 240, \"transitions\": 232}\n"
+  },
+  "pushed": false,
+  "required_changes": [],
+  "reviewer": "/root/hepta_audit, separate from the construction/proof artifact author",
+  "schema": "hepta.circuit.bounded-map-drift.independent-review.v1",
+  "scope": {
+    "author_1989_assertions_reclassified_as_independent": false,
+    "generator_and_verifier_implementation_review": "Not claimed; parent reviews those scripts separately.",
+    "model_or_native_execution_performed": false,
+    "production_code_or_worktree_modified": false,
+    "review_type": "Independent mathematical proof and source/provenance review",
+    "reviewed_documents": [
+      "README.md",
+      "THEOREM.json"
+    ],
+    "source_directory": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-tracking",
+    "trajectory_replay_performed": false
+  },
+  "source_files_modified": false,
+  "source_fingerprints": {
+    "EXACT_REPLAY_CHECK.json": {
+      "bytes": 3033,
+      "sha256": "39c3345d56fb675d1b622d6f05178473a37f647e8ea1491058706326ac542909"
+    },
+    "PROCESS_RECEIPTS.json": {
+      "bytes": 6927,
+      "sha256": "9027c37d589cf3b887e3b4145c9d4319221bbc88957b80b60f0b11b115325df3"
+    },
+    "README.md": {
+      "bytes": 12495,
+      "sha256": "c5f218a5b37eb846c8d805ed286ce70fafa0bf829c8ca0378e5987565d76489c"
+    },
+    "THEOREM.json": {
+      "bytes": 2666,
+      "sha256": "bb3e05df846281b6c7cbd401d14ceaf6b525e760741e2eff40ec67c920d93f6b"
+    },
+    "experiment.py": {
+      "bytes": 19395,
+      "sha256": "4f4cd1c4236784e46039eb066fb448fa3b158c04d03583d8df327e6a89d469a7"
+    },
+    "results_mac_v1/ARTIFACT_INVENTORY.json": {
+      "bytes": 2007,
+      "sha256": "3cf8badbde2caa9e78f32de10322684e814e6e61be8d1d98863b61eaf1458b66"
+    },
+    "results_mac_v1/PLAN.json": {
+      "bytes": 5737,
+      "sha256": "2168b4452e6938703e9d49fc422b156793a1685b1c3a2fd11b50f7965100bf0f"
+    },
+    "results_mac_v1/RUN.json": {
+      "bytes": 1237,
+      "sha256": "8e6cb35cefc506c68f94c1cd9d573c6e333e623bdd942233afb8afcb131cf677"
+    },
+    "results_mac_v1/SUMMARY.json": {
+      "bytes": 5260,
+      "sha256": "5aff3fe5e5bcdf80c50064b4f2ee114b6191a5e6a09c7155c0cf4545c55f7f79"
+    },
+    "verify_results.py": {
+      "bytes": 11083,
+      "sha256": "b7ce7f32bbcf9780d8d01e25c58e3b45c88fbf5ed7ae1421b17573c73a85d9fc"
+    }
+  },
+  "worktrees_modified": false
+}

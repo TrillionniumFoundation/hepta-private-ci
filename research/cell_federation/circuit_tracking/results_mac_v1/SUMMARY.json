@@ -1,0 +1,186 @@
+{
+  "all_expected_behaviors_passed": true,
+  "cases": [
+    {
+      "L": 5,
+      "alpha": "1/2",
+      "constructive_observation": {},
+      "delta": "1/64",
+      "envelope_checks": 88,
+      "epsilon": "1/256",
+      "expected_behavior_passed": true,
+      "id": "async_mixed_reads",
+      "named_failed_assumptions": [],
+      "path": "trajectories/async_mixed_reads.json",
+      "radius": "17/128",
+      "recurrence_checks": 92,
+      "states": 97,
+      "steps": 96,
+      "valid_theorem_case": true
+    },
+    {
+      "L": 1,
+      "alpha": "1/2",
+      "constructive_observation": {
+        "no_static_limit_claim": true,
+        "radius_attained_at_every_time": true,
+        "signed_error": [
+          "-3/16"
+        ],
+        "uniform_map_difference": "1/32"
+      },
+      "delta": "1/16",
+      "envelope_checks": 64,
+      "epsilon": "1/32",
+      "expected_behavior_passed": true,
+      "id": "sharp_linear_drift",
+      "named_failed_assumptions": [],
+      "path": "trajectories/sharp_linear_drift.json",
+      "radius": "3/16",
+      "recurrence_checks": 64,
+      "states": 65,
+      "steps": 64,
+      "valid_theorem_case": true
+    },
+    {
+      "L": 5,
+      "alpha": "0/1",
+      "constructive_observation": {},
+      "delta": "1/8",
+      "envelope_checks": 16,
+      "epsilon": "1/64",
+      "expected_behavior_passed": true,
+      "id": "zero_gain",
+      "named_failed_assumptions": [],
+      "path": "trajectories/zero_gain.json",
+      "radius": "17/64",
+      "recurrence_checks": 20,
+      "states": 25,
+      "steps": 24,
+      "valid_theorem_case": true
+    },
+    {
+      "L": 3,
+      "alpha": "1/2",
+      "constructive_observation": {
+        "L": 3,
+        "alpha_times_error_t": "1/16",
+        "error_t": "1/8",
+        "error_t_plus_L": "1/8",
+        "pointwise_contraction_is_false": true,
+        "t": 3,
+        "window_statement_holds": true
+      },
+      "delta": "0/1",
+      "envelope_checks": 2,
+      "epsilon": "0/1",
+      "expected_behavior_passed": true,
+      "id": "static_delay_pointwise",
+      "named_failed_assumptions": [],
+      "path": "trajectories/static_delay_pointwise.json",
+      "radius": "0/1",
+      "recurrence_checks": 4,
+      "states": 7,
+      "steps": 6,
+      "valid_theorem_case": true
+    },
+    {
+      "L": 1,
+      "alpha": "1/2",
+      "constructive_observation": {
+        "consecutive_states_differ": true,
+        "cycle_values": [
+          "4/3",
+          "2/3"
+        ],
+        "no_common_fixed_point": true,
+        "two_cycle_exact": true
+      },
+      "delta": "2/1",
+      "envelope_checks": 8,
+      "epsilon": "0/1",
+      "expected_behavior_passed": true,
+      "id": "alternating_fixed_points",
+      "named_failed_assumptions": [],
+      "path": "trajectories/alternating_fixed_points.json",
+      "radius": "4/1",
+      "recurrence_checks": 8,
+      "states": 9,
+      "steps": 8,
+      "valid_theorem_case": true
+    },
+    {
+      "L": 2,
+      "alpha": "1/2",
+      "constructive_observation": {
+        "second_coordinate_remains_one": true
+      },
+      "delta": "0/1",
+      "envelope_checks": 10,
+      "epsilon": "0/1",
+      "expected_behavior_passed": true,
+      "id": "counterexample_unfair",
+      "named_failed_assumptions": [
+        "fairness"
+      ],
+      "path": "trajectories/counterexample_unfair.json",
+      "radius": "0/1",
+      "recurrence_checks": 11,
+      "states": 13,
+      "steps": 12,
+      "valid_theorem_case": false
+    },
+    {
+      "L": 2,
+      "alpha": "1/2",
+      "constructive_observation": {
+        "state_remains_half_after_first_update": true
+      },
+      "delta": "0/1",
+      "envelope_checks": 10,
+      "epsilon": "0/1",
+      "expected_behavior_passed": true,
+      "id": "counterexample_unbounded_delay",
+      "named_failed_assumptions": [
+        "read_delay"
+      ],
+      "path": "trajectories/counterexample_unbounded_delay.json",
+      "radius": "0/1",
+      "recurrence_checks": 11,
+      "states": 13,
+      "steps": 12,
+      "valid_theorem_case": false
+    },
+    {
+      "L": 1,
+      "alpha": "1/2",
+      "constructive_observation": {
+        "exact_divergent_error_formula": "(4/3)*2^t+(2/3)*2^(-t)",
+        "formula_matches_all_rows": true,
+        "infinite_extension_has_no_uniform_finite_delta": true
+      },
+      "delta": "0/1",
+      "envelope_checks": 10,
+      "epsilon": "0/1",
+      "expected_behavior_passed": true,
+      "id": "counterexample_unbounded_drift",
+      "named_failed_assumptions": [
+        "fixed_point_drift"
+      ],
+      "path": "trajectories/counterexample_unbounded_drift.json",
+      "radius": "0/1",
+      "recurrence_checks": 10,
+      "states": 11,
+      "steps": 10,
+      "valid_theorem_case": false
+    }
+  ],
+  "inference_limit": "Finite exact trajectories check algebra and indexing for these declared constructions. The proof supplies the general theorem. Real Cell gains, drift, scheduling, domain invariance and usefulness were not certified.",
+  "intentionally_invalid_counterexample_count": 3,
+  "new_training": false,
+  "run_id": "f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048",
+  "schema": "hepta.circuit.drifting-map.summary.v1",
+  "total_state_rows": 240,
+  "total_transitions": 232,
+  "valid_case_count": 5
+}
