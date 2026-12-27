@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 daywealth
+exports(daywealth)
+fn daywealth(wealth:u64,credit:u64,stake:u64) -> (u64) effects(trap) entry(entry)
+block entry(wealth:u64,credit:u64,stake:u64)
+  cap:u64 = const() {"value":268435456}
+  top:u64 = const() {"value":8589934592}
+  maxbet:u64 = const() {"value":4}
+  v:bool = compare.le(wealth,cap)
+  z:bool = compare.le(credit,top)
+  r:bool = compare.le(stake,maxbet)
+  bounds:bool = bool.and(v,z)
+  valid:bool = bool.and(bounds,r)
+  branch valid step(wealth,credit,stake) reject()
+block step(w:u64,x:u64,k:u64)
+  scale:u64 = const() {"value":4294967296}
+  den:u64 = const() {"value":17179869184}
+  ceiling:u64 = const() {"value":268435456}
+  four:u64 = const() {"value":4}
+  cash:u64 = int.sub.checked(four,k)
+  fixed:u64 = int.mul.checked(cash,scale)
+  change:u64 = int.mul.checked(k,x)
+  amount:u64 = int.add.checked(fixed,change)
+  product:u64 = int.mul.checked(w,amount)
+  current:u64 = int.div.checked(product,den)
+  small:bool = compare.le(current,ceiling)
+  final:u64 = select(small,current,ceiling)
+  ret(final)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
