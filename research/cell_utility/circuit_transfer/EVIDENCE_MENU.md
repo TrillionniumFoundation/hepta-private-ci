@@ -1,8 +1,10 @@
 # 从其他智能体的示范到可撤回的多端学生
 
+最新结果见[四批联合结论](EVIDENCE_PROTECTED.md)和[06:59 分支复查](UPDATE207.md)。本页保留前三批阶段的原判断与当时的时间范围。
+
 **当前适合在已获授权的宿主中做本地影子学习。** 先记录学生建议，宿主按原策略执行，再用独立结果判断哪些动作可学。受限任务上已经看到了分步接收和跨端共享的收益。开放场景下的独立接管、通用基础模型和正式 PoN 奖励都还缺关键证据。
 
-[完整索引](INDEX.md) · [Neuron 与 Cell 分工、证明条件与论文](DESIGN_REVIEW.md) · [两仓目录审计](AUDIT.md) · [Chain 独立核对](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md) · [末次分支核对与退出计价](UPDATE198.md) · [前次增量](UPDATE190.md) · [主干续查](UPDATE195.md)
+[完整索引](INDEX.md) · [Neuron 与 Cell 分工、证明条件与论文](DESIGN_REVIEW.md) · [两仓目录审计](AUDIT.md) · [Chain 独立核对](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md) · [05:34 分支核对与退出计价](UPDATE198.md) · [前次增量](UPDATE190.md) · [主干续查](UPDATE195.md)
 
 ## 结论怎样改变工程决策
 
