@@ -284,6 +284,27 @@ impl<W: AnchorWitnessStore, E, C, K, S, N: CellKernelV1>
     }
 }
 
+type LinkedKernel = codex_hepta_neuron::CellRoleKernelV1<codex_hepta_neuron::CellMixedKernelV1>;
+
+impl<W: AnchorWitnessStore, E, C, K, S> AgentdCellPopulationStageV1<W, E, C, K, S, LinkedKernel> {
+    /// Consume the same population immediately after resolving the three
+    /// source keys. The caller cannot supply raw Decision bytes, name VERIFY as
+    /// an upstream role or advance the sources after the read and before the step.
+    /// Independent live admission and witness ownership remain host duties.
+    pub fn from_witnessed_sources(
+        run: CellPopulationRunV1<W, LinkedKernel>,
+        encoder: E,
+        control: C,
+        clock: K,
+        step: CellStepInputV1,
+        sources: [&CellStepInputV1; 3],
+        scorer: S,
+    ) -> Result<Self, CellExecutionError> {
+        let step = run.bind_decision_sources(step, sources)?;
+        Self::from_bound_population(run, encoder, control, clock, step, scorer)
+    }
+}
+
 impl<W, E, C, K, S, N> AgentdCellStageV1 for AgentdCellPopulationStageV1<W, E, C, K, S, N>
 where
     W: AnchorWitnessStore + Send,

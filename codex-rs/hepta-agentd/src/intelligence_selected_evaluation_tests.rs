@@ -165,6 +165,7 @@ enum PolicySlot {
     Legacy,
     BoundDecision,
     MixedCohort,
+    Linked([u8; 3]),
 }
 
 async fn run(observation: u8, mode: Option<ReturnMode>) -> ObservedRun {
@@ -218,18 +219,25 @@ async fn run_slot(observation: u8, mode: Option<ReturnMode>, slot: PolicySlot) -
         .expect("independently activated trust");
     let record = cell::live_record(&value);
     let checkpoints = Arc::new(Mutex::new(Vec::new()));
-    let create = match slot {
-        PolicySlot::Legacy => stage,
-        PolicySlot::BoundDecision => super::cell::support::role::decision,
-        PolicySlot::MixedCohort => super::cell::support::role::cohort::decision,
+    let control = Arc::new(Mutex::new(ControlState::default()));
+    let capture = Arc::clone(&checkpoints);
+    let path = directory.path();
+    let cell = match slot {
+        PolicySlot::Legacy => stage(path, &value, observation, control, capture),
+        PolicySlot::BoundDecision => {
+            super::cell::support::role::decision(path, &value, observation, control, capture)
+        }
+        PolicySlot::MixedCohort => super::cell::support::role::cohort::decision(
+            path,
+            &value,
+            observation,
+            control,
+            capture,
+        ),
+        PolicySlot::Linked(inputs) => {
+            super::cell::support::role::cohort::linked(path, &value, inputs, control, capture)
+        }
     };
-    let cell = create(
-        directory.path(),
-        &value,
-        observation,
-        Arc::new(Mutex::new(ControlState::default())),
-        Arc::clone(&checkpoints),
-    );
     let result = runner
         .prepare_cell_for_run_start(
             &record,
@@ -411,6 +419,60 @@ async fn mixed_cohort_keeps_the_calibrated_action_and_external_evaluation_bindin
         /*observation*/ 1,
         Some(ReturnMode::WrongCandidate),
         PolicySlot::MixedCohort,
+    )
+    .await;
+    assert!(matches!(
+        wrong.result,
+        Err(AgentdIntelligenceProductError::Canonical(_))
+    ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn linked_decision_changes_action_when_each_current_source_changes() {
+    let mut states = std::collections::BTreeSet::new();
+    for (inputs, expected) in [
+        ([3, 3, 3], 3),
+        ([1, 3, 3], 1),
+        ([3, 1, 3], 1),
+        ([3, 3, 1], 1),
+    ] {
+        let result = run_slot(
+            expected,
+            Some(ReturnMode::Exact),
+            PolicySlot::Linked(inputs),
+        )
+        .await;
+        assert_eq!(result.observed, vec![result.expected_binding.clone()]);
+        assert_eq!(result.checkpoints.len(), 1);
+        let checkpoint = &result.checkpoints[0];
+        assert_eq!(
+            checkpoint.activation_q24().and_then(|v| v.first()).copied(),
+            Some(i64::from(expected) * Q24 / 4)
+        );
+        assert!(states.insert(checkpoint.receipt.semantic_request_digest.to_string()));
+        let Ok(complete) = result.result else {
+            panic!("linked policy")
+        };
+        assert_eq!(
+            complete.policy.request.state_digest,
+            checkpoint.receipt.checkpoint_after
+        );
+        let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = complete.outcome else {
+            panic!("ready")
+        };
+        assert_eq!(
+            prepared.envelope.decision.decision,
+            AdvisoryDecisionV1::Selected {
+                candidate_id: result.expected_binding.selected_candidate_id,
+                propensity: ProbabilityQ32::ONE,
+            }
+        );
+        assert!(!prepared.envelope.evaluation_receipt_digest.is_zero());
+    }
+    let wrong = run_slot(
+        1,
+        Some(ReturnMode::WrongCandidate),
+        PolicySlot::Linked([3, 1, 3]),
     )
     .await;
     assert!(matches!(

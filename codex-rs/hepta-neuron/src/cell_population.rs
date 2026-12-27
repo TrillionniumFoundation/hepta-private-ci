@@ -276,6 +276,9 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, crate::CellR
     }
 }
 
+#[path = "cell_decision_input.rs"]
+mod decision_input;
+
 #[path = "cell_population_staged.rs"]
 mod staged;
 pub use staged::CellDeferredPreparationV1;

@@ -154,7 +154,11 @@ fn typed<K: CellKernelV1>(
     );
     let capability_profile = CellCapabilityProfileV1 {
         role,
-        observation_schema_digest: digest("observations"),
+        observation_schema_digest: if base.runtime.encoder_digest == digest("channel-encoder") {
+            codex_hepta_neuron::CellMixedKernelV1::decision_channel_schema_digest()
+        } else {
+            digest("observations")
+        },
         output_schema_digest: digest("outputs"),
         state_schema_digest: base.state_schema_digest,
         input_port_digest: digest("input-port"),
