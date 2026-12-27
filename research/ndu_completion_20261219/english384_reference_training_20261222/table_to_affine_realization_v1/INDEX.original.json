@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.fit64.table-to-native-realization-index.v1",
+  "name": "FIT64_TABLE_TO_AFFINE",
+  "scope": {
+    "law": "uniform original FIT64",
+    "public_key": "original 800 Q24 words plus legal4",
+    "risk_budget": [
+      10,
+      11
+    ],
+    "default_target": "selected policy's own positive-mass reachable keys",
+    "optional_target": "complete 240-bucket table",
+    "parameter_family": "original shared affine columns with literal Q24 export, three RNE, clip, any top tie returns3"
+  },
+  "artifacts": [
+    {
+      "name": "FIT64_TABLE_TO_AFFINE_REALIZATION_ZH.md",
+      "bytes": 23667,
+      "sha256": "398de937b30564704b1eba2b698955a5d2d1fb6b4f77b44f1aebcd7c62867ea2",
+      "lines": 200,
+      "blob": "f42fbfe661cbb5733bb3824bd800e6f342a94142",
+      "full_readback": true
+    },
+    {
+      "name": "FIT64_TABLE_TO_AFFINE_INTERFACE_ZH.md",
+      "bytes": 11742,
+      "sha256": "ad2b5b14cff0c96fc5493abc3edbca07119451f1f4f262b060936477906b4958",
+      "lines": 134,
+      "blob": "55167177193799e3533cc2a73a83e3bc1990d91d",
+      "full_readback": true
+    }
+  ],
+  "manifest": {
+    "name": "FIT64_TABLE_TO_AFFINE_MANIFEST.json",
+    "bytes": 1163,
+    "sha256": "ba83508a49086a8555d0defe4069dd48a7dc6654e20146d3f26aa7fb35eacd1a",
+    "blob": "73a45369971b46aa8c6a191d9e359717ed8260fc",
+    "full_readback": true
+  },
+  "scientific_execution": {
+    "H": 0,
+    "solver": 0,
+    "fit": 0,
+    "new_model": 0,
+    "native_head": 0,
+    "encoder": 0,
+    "rollout": 0,
+    "flow": 0,
+    "exp": 0
+  },
+  "claim_status": {
+    "theory": "conditional fixed-graph statements and exact symbolic constructions",
+    "interface": "draft only, no new parameter solver or candidate execution",
+    "old_candidate_negative": "preserved",
+    "reported_table_positive_lift": "Root summary only; pending Root full read at authorship",
+    "readout_realizability_for_actual_optimal_table": "not yet established",
+    "population_generalization": "not established",
+    "deployment": "unchanged"
+  },
+  "parent_sources": [
+    {
+      "name": "COMMON_CLOCK_REVIEW_BUNDLE",
+      "blob": "434146d277f608f560193d239c66c2b6f1ca2114",
+      "bytes": 1270175,
+      "sha256": "2b17fb092dc1b486e9a2a00ef568b2d5a17e01b634d37a8056b1b890450f9976"
+    },
+    {
+      "name": "fit64_risk_oracle_adapter.py",
+      "blob": "75b18142d6933fc03c0dea9f5fa0c8e0be9c6b10",
+      "bytes": 29744,
+      "sha256": "43dde12a766c8963badf9bb128b7d0775bd77d07eb81f6c9448fde1e07d572dc"
+    },
+    {
+      "name": "finite_risk_oracle.py",
+      "blob": "188ea6dbcb9191ff0701e3798c4f99128b98b69c",
+      "bytes": 47205,
+      "sha256": "7cbeb5b74b49b41cb3f2c529205cef49ffe308997f789b74b823250bc5cadae5"
+    }
+  ],
+  "publication": "immutable source-only objects; ordinary refs remain Root-owned"
+}
