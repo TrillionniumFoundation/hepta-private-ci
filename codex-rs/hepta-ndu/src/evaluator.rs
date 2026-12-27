@@ -10,8 +10,10 @@ use codex_hepta_types::StableId;
 use crate::AggregationOperator;
 use crate::AxisAggregationRule;
 use crate::AxisDirection;
+#[cfg(any(not(feature = "hia-native"), test))]
 use crate::AxisLimit;
 use crate::AxisValue;
+#[cfg(not(feature = "hia-native"))]
 use crate::CandidateRejectionReason;
 use crate::CandidateUtility;
 use crate::ContributionSet;
@@ -39,6 +41,9 @@ use crate::scoring::score_frontier;
 #[cfg(feature = "hia-native")]
 #[path = "aggregation_native.rs"]
 mod aggregation_native;
+#[cfg(feature = "hia-native")]
+#[path = "candidate_admission_native.rs"]
+mod candidate_admission_native;
 
 const MAX_CONTRIBUTIONS: usize = 4096;
 const MAX_CANDIDATES: usize = 128;
@@ -117,23 +122,32 @@ pub fn evaluate_candidates_with_policy(
     let mut evaluated_candidates = Vec::new();
     let mut rejected_candidates = Vec::new();
     for (candidate_id, accumulator) in grouped {
-        validate_required_organs(&candidate_id, &accumulator, &profile)?;
-        let mut reasons = Vec::new();
-        if accumulator.hard_violation {
-            reasons.push(CandidateRejectionReason::HardConstraintViolation);
-        }
-        if exceeds_any(&candidate_id, &accumulator.risk, &profile.risk_ceilings)? {
-            reasons.push(CandidateRejectionReason::RiskCeilingExceeded);
-        }
-        if exceeds_any(
-            &candidate_id,
-            &accumulator.resource,
-            &profile.resource_ceilings,
-        )? {
-            reasons.push(CandidateRejectionReason::ResourceCeilingExceeded);
-        }
+        #[cfg(feature = "hia-native")]
+        let reasons = candidate_admission_native::admit(&candidate_id, &accumulator, &profile)?;
+        #[cfg(not(feature = "hia-native"))]
+        let reasons = {
+            validate_required_organs(&candidate_id, &accumulator, &profile)?;
+            let mut reasons = Vec::new();
+            if accumulator.hard_violation {
+                reasons.push(CandidateRejectionReason::HardConstraintViolation);
+            }
+            if exceeds_any(&candidate_id, &accumulator.risk, &profile.risk_ceilings)? {
+                reasons.push(CandidateRejectionReason::RiskCeilingExceeded);
+            }
+            if exceeds_any(
+                &candidate_id,
+                &accumulator.resource,
+                &profile.resource_ceilings,
+            )? {
+                reasons.push(CandidateRejectionReason::ResourceCeilingExceeded);
+            }
+            reasons
+        };
         if reasons.is_empty() {
+            #[cfg(not(feature = "hia-native"))]
             evaluated_candidates.push(finalize_candidate(candidate_id, accumulator, &profile)?);
+            #[cfg(feature = "hia-native")]
+            evaluated_candidates.push(materialize_candidate(candidate_id, accumulator));
         } else {
             rejected_candidates.push(RejectedCandidate {
                 candidate_id,
@@ -635,6 +649,7 @@ fn validate_known_axes(
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_required_organs(
     candidate_id: &StableId,
     accumulator: &CandidateAccumulator,
@@ -651,6 +666,7 @@ fn validate_required_organs(
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn exceeds_any(
     candidate_id: &StableId,
     values: &BTreeMap<StableId, FixedQ32>,
@@ -670,9 +686,10 @@ fn exceeds_any(
     Ok(false)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn finalize_candidate(
     candidate_id: StableId,
-    mut accumulator: CandidateAccumulator,
+    accumulator: CandidateAccumulator,
     profile: &UtilityProfile,
 ) -> Result<CandidateUtility, NduError> {
     for (axis, _) in &profile.dimensions {
@@ -689,12 +706,19 @@ fn finalize_candidate(
             });
         }
     }
+    Ok(materialize_candidate(candidate_id, accumulator))
+}
+
+fn materialize_candidate(
+    candidate_id: StableId,
+    mut accumulator: CandidateAccumulator,
+) -> CandidateUtility {
     accumulator.support_digests.sort();
     let mut support = Vec::with_capacity(accumulator.support_digests.len() * 32);
     for digest in accumulator.support_digests {
         support.extend_from_slice(digest.as_array());
     }
-    Ok(CandidateUtility {
+    CandidateUtility {
         candidate_id,
         utility: into_axis_values(accumulator.utility),
         risk: into_axis_values(accumulator.risk),
@@ -702,7 +726,7 @@ fn finalize_candidate(
         uncertainty: into_axis_values(accumulator.uncertainty),
         support_digest: Digest32::of_bytes(&support),
         scalar_score: None,
-    })
+    }
 }
 
 fn into_axis_values(values: BTreeMap<StableId, FixedQ32>) -> Vec<AxisValue> {
