@@ -33,3 +33,22 @@
 - [另一组 Hepta 研究](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/34740a74277f7e9cd958cd2749fc2fc17315af89/research/cell_utility/circuit_transfer/INDEX.md)和[其 Chain 复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md)已延伸到多语菜单。其八条边完成 1,028，固定八边 1,020，全连 1,043，退出后仍有子集退步。训练条件、接收者和面板不同，不与本分支的[四边比较](MASSIVE_RESIDUAL.md)加总。
 
 本分支的[观察与撤回](MASSIVE_ONLINE.md)、[匹配比较](MASSIVE_MATCH.md)、[增长分解](MASSIVE_GROWTH.md)和[独立记账复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/c7903de7150ecf779767c6e9f073b84289f29779/qualification/cell-routing-20261226/ARRIVAL.md)保留了失败结果。真实第三方用户的持续授权、独立终局、发布后消费与撤回后停用没有被这些公开模拟替代。
+
+## 12 月 27 日 06:23 UTC，新增九臂留出与代理目标精度
+
+[第 60 次](checks60.json)主线未变，[第 61 次](checks61.json)时 Hepta 发布 [d48fa0cc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d48fa0ccdf1179ba5b8764d9f3af64588e0cd7fa)。[92 份变动](main_files61.json)包含 89 份新增、3 份修改，完整 944,213 字节与 Git blob 匹配。主线文件数从 20,849 增至 20,938。Chain main 不变。#1118 此时一次 workflow 成功，但按提交查询仍有一项 CodeQL 失败、六项成功，两个范围不同。
+
+[第七批报告](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d48fa0ccdf1179ba5b8764d9f3af64588e0cd7fa/research/wsp_continuation_20261226_29b5/SEVENTH_BATCH_FINDINGS.zh.md)在 512 对新世界上测试九个冻结候选。这里独立执行[只读复算](wsp_nine_recheck.py)，绑定四份原始公开 JSON，另算[摘要](wsp_nine_recheck.json)。
+
+- 对各臂真实 Actor 调用计数求和得 68,515。1,024 个世界乘两种环境律乘九臂等于 18,432 个条件分布。把保存的有理端点逐项代入 J=mean−risk/4−calls/100，核对 18 个 pooled 目标及 104 个有方向的经验分差区间。
+- 36 个定向比较、两种环境律、三组样本组成 216 个不同的条件记录。按公开的有限样本下界，四个指标各自达到非负下界的比较数均为零，联合也为零。配对的独立观察数仍是 512。只检查了公开下界和比较范围，没有从逐世界原始样本重新估计统计量、证明采样独立或再次训练候选。
+- 独立环境律的经验 J 增加量约为解析停止侧别 0.020716、全 MLP Adam 0.008070、同半径 49 维直接解 0.004612、同头 Adam 0.004268。只改停止侧别的对照没有改权重。B17、直接组合和固定 B17 的联合 QP 分别为 −0.005879、−0.001105 和 −0.006762。原训练表现和完整样本的描述值都不足以保证迁移。
+- [约束二次解](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d48fa0ccdf1179ba5b8764d9f3af64588e0cd7fa/research/wsp_continuation_20261226_29b5/soft_objective/SOFT_OBJECTIVE_GLOBAL_GAP.zh.md)的已存有理数能精确复现两种目标、差值、原始与对偶界之差以及乘子残差界。直接解的全局软目标差小于 5.52×10⁻¹⁶，原 Actor 仍报告 17 处受保护动作变化。增加相同目标的求解精度不能保证这 17 处都保持原状。需要显式动作约束、合并后的完整轨迹和可拒绝候选。这里只验证已发表的量之间的算术，没有私有隐藏激活可用来重建 Gram 矩阵。
+
+Hepta #8806 在[第 456 轮](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/399de25d32f0a66d6cfc26c571f4feb060150fdc/experiments/multimodal_output_portfolio/PROGRESS_456_ZH.md)给出 11,211 项输出审查，修复后准入核查了 36 份输入，科学模型调用零次。[第 458 轮](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8268e0219bc6d11900a5fbf3bc64f2854856b20e/experiments/multimodal_output_portfolio/PROGRESS_458_ZH.md)记录了两项后续故障。Runtime V2 因嵌套 owner 计量拒绝，V3 修复需另做执行核对。另一文本模块完成了 1,208 个具名调用，但读回阶段在 2 GiB 地址空间上限下超出内存，原任务仍为失败。修复后的数学证明只适用于保存的数值所定义的实数递归模型，不能把它当成所有浮点运算的累计保证。另一个[本地学习分支](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/63d95dfa3a999f07250c0d52e0366defa239b8b3/research/cell_utility/circuit_transfer/PROTECTED_VALUE.md)给出跨三批统一预算和最强联盟要求的 44.09% 覆盖上限，允许一次退出为 14.93%，采用的读出和预算不同。
+
+在固定 d48fa0cc 的 Hepta 工作树根目录为 H 的条件下，可从本目录运行下列核对。
+
+~~~sh
+python3 -B wsp_nine_recheck.py "$H" | cmp - wsp_nine_recheck.json
+~~~
