@@ -9,7 +9,8 @@
       "state": "closed_with_scope",
       "evidence": [
         "audit/CURRENT_COVERAGE.json",
-        "audit/RUNTIME_FULL_TREE.json"
+        "audit/RUNTIME_FULL_TREE.json",
+        "audit/MAIN_REFRESH_48de207.json"
       ],
       "scope": "41 current default-head path trees plus named HCSN branch inventory; targeted semantic source review, not all history"
     },
@@ -90,7 +91,8 @@
     {
       "id": "production-owner-provider-integration",
       "state": "open",
-      "exit": "canonical provider/model port integration, journal, cold replay, next-use and rollback"
+      "exit": "canonical provider/model port integration, journal, cold replay, next-use and rollback",
+      "native_pft_v1_capacity": "2..16 logical owners, one shard per owner, max64MiB each; max268435456 F32 scalars, so0.5B/1B need new explicitly admitted publication profile"
     },
     {
       "id": "whole-model-native-hia",
@@ -102,5 +104,7 @@
       "state": "open",
       "exit": "independent future-task gains from both model and improver with retained quality/cost/recovery"
     }
-  ]
+  ],
+  "final_audited_main": "48de20776b0e0cd863f6112b2c2295774f020d38",
+  "architecture_decision": "compact authored operator core, separately typed dynamics and belief/control skills; dense scales retained as qualified capacity candidates"
 }
