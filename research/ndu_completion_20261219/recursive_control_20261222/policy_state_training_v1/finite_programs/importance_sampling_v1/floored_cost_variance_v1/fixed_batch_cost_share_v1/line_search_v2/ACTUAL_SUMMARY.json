@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.fixed-batch-cost-share-line-search-actual.v2",
+  "complete": true,
+  "source_commit": "c8dd7131fd1c82d3319a63f397bb22dda78d4805",
+  "checks_commit": "588bd0ab23460e37325081dfe8da9663846b28cb",
+  "solver_calls": 21,
+  "independent_checks": 636,
+  "independent_work": {
+    "rational_operations": 5575,
+    "gcd_steps": 27861
+  },
+  "comparison_case": {
+    "name": "irrational_interior_cost_square",
+    "V1": {
+      "status": "budget_exhausted",
+      "iterations": 128,
+      "absolute_gap": "12794460456400/2399897332630009",
+      "work": {
+        "operations": 12935,
+        "gcd_steps": 115315,
+        "max_reduced_bits": 74,
+        "max_intermediate_bits": 137,
+        "evaluations": 129,
+        "updates": 128,
+        "history_bytes": 42020
+      }
+    },
+    "V2": {
+      "status": "optimal_within_tolerance",
+      "iterations": 1,
+      "absolute_gap": "50614009465174753280/17906476224227569806487305387",
+      "approximate_gap_for_display": 2.8265756384102916e-9,
+      "work": {
+        "operations": 1120,
+        "gcd_steps": 9767,
+        "max_reduced_bits": 100,
+        "max_intermediate_bits": 193,
+        "evaluations": 2,
+        "updates": 1,
+        "history_bytes": 1233,
+        "line_searches": 1,
+        "trial_attempts": 26,
+        "trial_returns": 26,
+        "bisections": 24
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "positive_batch_exact_optimum",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 0,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "single_sample_exact_optimum",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 0,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "positive_floor_active_with_zero_A",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 1,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "constant_zero_contributions",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 0,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "zero_A_positive_D_cheap_vertex",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 1,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "irrational_interior_cost_square",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 1,
+      "absolute_gap": "50614009465174753280/17906476224227569806487305387"
+    },
+    {
+      "name": "zero_iterations_retains_initial",
+      "status": "budget_exhausted",
+      "reason": "iterations",
+      "iterations": 0,
+      "absolute_gap": "8/3"
+    },
+    {
+      "name": "operations_exhaustion_retains_prefix",
+      "status": "budget_exhausted",
+      "reason": "rational_operations",
+      "iterations": 1,
+      "absolute_gap": "50614009465174753280/17906476224227569806487305387"
+    },
+    {
+      "name": "history_exhaustion_before_checkpoint",
+      "status": "budget_exhausted",
+      "reason": "history_bytes",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "gcd_exhaustion_before_domain",
+      "status": "budget_exhausted",
+      "reason": "gcd_steps",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "negative_D_rejected",
+      "status": "invalid_input",
+      "reason": "coefficient domain",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "unit_floor_mass_rejected",
+      "status": "invalid_input",
+      "reason": "floor mass must be below one",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "zero_cost_rejected",
+      "status": "invalid_input",
+      "reason": "coefficient domain",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "noncanonical_fraction_rejected",
+      "status": "invalid_input",
+      "reason": "noncanonical fraction",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "infeasible_initial_q_rejected",
+      "status": "invalid_input",
+      "reason": "feasible initial probability",
+      "iterations": null,
+      "absolute_gap": null
+    },
+    {
+      "name": "zero_bisections_keeps_standard_safeguard",
+      "status": "budget_exhausted",
+      "reason": "iterations",
+      "iterations": 4,
+      "absolute_gap": "8/3"
+    },
+    {
+      "name": "reduced_bit_exhaustion_keeps_completed_prefix",
+      "status": "budget_exhausted",
+      "reason": "reduced_bits",
+      "iterations": 0,
+      "absolute_gap": "8/3"
+    },
+    {
+      "name": "four_modality_positive_D_exact_optimum",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 0,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "four_modality_active_floor_endpoint",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 1,
+      "absolute_gap": "0"
+    },
+    {
+      "name": "positive_D_nonstationary_initial",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "iterations": 1,
+      "absolute_gap": "1651377559108642140127338968264988797592141824/2761477100464744998521652873716038147381870745636865"
+    },
+    {
+      "name": "line_bisection_limit_rejected",
+      "status": "invalid_input",
+      "reason": "bounded integer limit:line_bisections",
+      "iterations": null,
+      "absolute_gap": null
+    }
+  ],
+  "scope": "21 bounded finite-dimensional coefficient cases; no model training or wall-clock performance conclusion",
+  "known_peer_limitation": "A returned line trial can be omitted from pending_step if the following sign comparison exhausts the operation budget. Global accepted bounds remain valid. V2.1 will retain the last returned trial.",
+  "model_calls": 0,
+  "rng_calls": 0
+}
