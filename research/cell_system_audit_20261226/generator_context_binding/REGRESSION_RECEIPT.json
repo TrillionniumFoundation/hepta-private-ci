@@ -1,0 +1,64 @@
+{
+  "source_revision": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "commands": [
+    {
+      "stage": "rust-version",
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": "",
+      "elapsed_seconds": 0.011685621997457929
+    },
+    {
+      "stage": "nextest-version",
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu\n",
+      "stderr": "",
+      "elapsed_seconds": 0.010999057994922623
+    },
+    {
+      "stage": "format-red-tests",
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "rustfmt --edition 2024 --config skip_children=true hepta-plasticity/src/generator_v3.rs hepta-plasticity/src/generator_v3_context_tests.rs\n",
+      "elapsed_seconds": 0.018083140006638132
+    },
+    {
+      "stage": "original-regressions",
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-plasticity",
+        "-E",
+        "test(generator_v3::context_tests::)",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 100,
+      "stdout": "",
+      "stderr": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.7\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata\n   Compiling typenum v1.20.0\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling digest v0.10.7\n   Compiling cpufeatures v0.2.17\n   Compiling cfg-if v1.0.4\n   Compiling sha2 v0.10.9\n   Compiling codex-hepta-types v0.0.0 (/home/qq/hepta-g3-context-20261226-r5o4gdjk/repo/codex-rs/hepta-types)\n   Compiling codex-hepta-plasticity v0.0.0 (/home/qq/hepta-g3-context-20261226-r5o4gdjk/repo/codex-rs/hepta-plasticity)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.74s\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n Nextest run ID 70239657-cfd5-4f0c-a317-ca55521d810f with nextest profile: local\n    Starting 6 tests across 1 binary (80 tests skipped)\n        PASS [   0.003s] (1/6) codex-hepta-plasticity generator_v3::context_tests::valid_context_preserves_all_four_coverage_terminals\n        PASS [   0.004s] (2/6) codex-hepta-plasticity generator_v3::context_tests::present_zero_and_nonzero_signals_still_require_the_same_context\n        FAIL [   0.003s] (3/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_artifact\n  stdout \u2500\u2500\u2500\n\n    running 1 test\n    test generator_v3::context_tests::empty_signals_reject_another_policy_artifact ... FAILED\n\n    failures:\n\n    failures:\n        generator_v3::context_tests::empty_signals_reject_another_policy_artifact\n\n    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s\n\n  stderr \u2500\u2500\u2500\n\n    thread 'generator_v3::context_tests::empty_signals_reject_another_policy_artifact' (2219312) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:57:5:\n    assertion `left == right` failed\n      left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(\"2b66f183a9d4f8525bbed6e2ae42542f24ac8ca5a669d615c90f287812894d56\"), window: ProposalWindowV2 { window_id: StableId(BoundedText(\"window:context\")), window_digest: Digest32(\"9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6\") }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(\"layer:1\")), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(\"candidate:no-change:f3facf2b1e7718ca95e7e32589b8d46a53b7fe12b093797aa4b2f63b26f7d7f2\")), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(\"d83abd53b98770261f984547a5ee1642036ed0e48b584a3d95af2fcb9477a195\") })\n     right: Err(MutationPolicy(ArtifactMismatch))\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n        FAIL [   0.003s] (4/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_digest\n  stdout \u2500\u2500\u2500\n\n    running 1 test\n    test generator_v3::context_tests::empty_signals_reject_another_policy_window_digest ... FAILED\n\n    failures:\n\n    failures:\n        generator_v3::context_tests::empty_signals_reject_another_policy_window_digest\n\n    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s\n\n  stderr \u2500\u2500\u2500\n\n    thread 'generator_v3::context_tests::empty_signals_reject_another_policy_window_digest' (2219309) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:77:5:\n    assertion `left == right` failed\n      left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(\"f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87\"), window: ProposalWindowV2 { window_id: StableId(BoundedText(\"window:context\")), window_digest: Digest32(\"ff406184c9f950eb7ce863f873b6ff540fce33ad1c8885ee9899c29835633746\") }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(\"layer:1\")), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(\"candidate:no-change:b1f37feddae9ddb4f12dfc318d963dab7c2e2bb18115e5f456fb909ea2c81cd2\")), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(\"a2a338791092bb7dbced488b54b88489511f559631e10643994658813b37ecb9\") })\n     right: Err(MutationPolicy(WindowMismatch))\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n        FAIL [   0.003s] (5/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_id\n  stdout \u2500\u2500\u2500\n\n    running 1 test\n    test generator_v3::context_tests::empty_signals_reject_another_policy_window_id ... FAILED\n\n    failures:\n\n    failures:\n        generator_v3::context_tests::empty_signals_reject_another_policy_window_id\n\n    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s\n\n  stderr \u2500\u2500\u2500\n\n    thread 'generator_v3::context_tests::empty_signals_reject_another_policy_window_id' (2219311) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:67:5:\n    assertion `left == right` failed\n      left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(\"f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87\"), window: ProposalWindowV2 { window_id: StableId(BoundedText(\"window:other\")), window_digest: Digest32(\"9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6\") }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(\"layer:1\")), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(\"candidate:no-change:753b0c7e3ddce97950d5b4915225dff98f5ead1e9183aa892e3551f7f89bad59\")), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(\"d3f46cf3185472bcce4335d24511f3e964acde207e1af8fedbd5660020b670ad\") })\n     right: Err(MutationPolicy(WindowMismatch))\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n        PASS [   0.004s] (6/6) codex-hepta-plasticity generator_v3::context_tests::policy_integrity_is_checked_before_profile_context\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n     Summary [   0.004s] 6 tests run: 3 passed, 3 failed, 80 skipped\n        FAIL [   0.003s] (3/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_artifact\n        FAIL [   0.003s] (4/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_digest\n        FAIL [   0.003s] (5/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_id\nerror: test run failed\nerror: recipe `test` failed on line 7 with exit code 100\n",
+      "elapsed_seconds": 4.837762160997954
+    }
+  ],
+  "archive_sha256": "062f79486ed4438ee962f11114dc4d38171bac9c655ef71f37660c2b23ea3df4",
+  "untouched_source_files": 62,
+  "test_entrypoint": "just test -> exact pinned scripts/run-nextest.py -> cargo nextest",
+  "isolation": "Two production crates plus reference transport; own target/tmp; one build job.",
+  "red_generator_sha256": "2aab790a24343f62ec4a8a341e7da9c46b2ee21ad9795564b7fa94804d087bc2",
+  "regression_tests_sha256": "499d55be5bca580456fc94070be5e6a43e4fb80e5a8fcd1ac471859f095c17da"
+}
