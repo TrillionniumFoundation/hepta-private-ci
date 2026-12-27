@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v8 actionrange
+exports(actionrange)
+fn actionrange(parent:u64,child:u64,oldcost:u64,newcost:u64,distinct:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,child:u64,oldcost:u64,newcost:u64,distinct:u64)
+  max:u64 = const() {"value":1000000}
+  absent:u64 = const() {"value":1000001}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(parent,absent)
+  b:bool = compare.le(child,absent)
+  c:bool = compare.le(oldcost,max)
+  d:bool = compare.le(newcost,max)
+  e:bool = compare.le(distinct,one)
+  known:bool = bool.and(a,b)
+  costs:bool = bool.and(c,d)
+  args:bool = bool.and(known,costs)
+  ok:bool = bool.and(args,e)
+  branch ok relation(parent,child,oldcost,newcost,distinct) reject()
+block relation(p:u64,q:u64,u:u64,v:u64,m:u64)
+  flag:u64 = const() {"value":1}
+  different:bool = compare.le(flag,m)
+  lef:bool = compare.le(p,q)
+  rig:bool = compare.le(q,p)
+  equal:bool = bool.and(lef,rig)
+  possible:bool = bool.or(equal,different)
+  z:u64 = const() {"value":0}
+  x0:u64 = select(different,p,z)
+  x1:u64 = select(different,q,z)
+  branch possible bounds(x0,x1,u,v) reject()
+block bounds(y0:u64,y1:u64,f0:u64,f1:u64)
+  ceiling:u64 = const() {"value":1000000}
+  floor:u64 = const() {"value":0}
+  k0:bool = compare.le(y0,ceiling)
+  k1:bool = compare.le(y1,ceiling)
+  a0:u64 = select(k0,y0,floor)
+  b0:u64 = select(k0,y0,ceiling)
+  a1:u64 = select(k1,y1,floor)
+  b1:u64 = select(k1,y1,ceiling)
+  offset:u64 = const() {"value":2000000}
+  radix:u64 = const() {"value":4294967296}
+  plus:u64 = int.add.checked(offset,f0)
+  base:u64 = int.sub.checked(plus,f1)
+  left:u64 = int.add.checked(base,a1)
+  right:u64 = int.add.checked(base,b1)
+  low:u64 = int.sub.checked(left,b0)
+  high:u64 = int.sub.checked(right,a0)
+  shifted:u64 = int.mul.checked(high,radix)
+  coded:u64 = int.add.checked(shifted,low)
+  ret(coded)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
