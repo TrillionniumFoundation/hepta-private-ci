@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 plantrank
+exports(plant_rank)
+fn plant_rank(c:u64,a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(c:u64,a:u64,b:u64)
+  inf:u64 = const() {"value":9218868437227405312}
+  cap:u64 = const() {"value":9218868437227405311}
+  price:bool = compare.le(c,cap)
+  valid:bool = compare.le(b,inf)
+  ordered:bool = compare.le(a,b)
+  prices:bool = bool.and(price,valid)
+  ok:bool = bool.and(prices,ordered)
+  branch ok margin(c,a,b) reject()
+block margin(x:u64,lo:u64,hi:u64)
+  stop:bool = compare.le(x,lo)
+  branch stop none() second(x,hi)
+block second(g:u64,k:u64)
+  part:bool = compare.le(g,k)
+  branch part partial() full()
+block none()
+  zero:u64 = const() {"value":0}
+  ret(zero)
+block partial()
+  some:u64 = const() {"value":1}
+  ret(some)
+block full()
+  all:u64 = const() {"value":2}
+  ret(all)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end

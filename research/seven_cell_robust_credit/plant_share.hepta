@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v8 plantshare
+exports(plant_share)
+fn plant_share(c:u64,a:u64,b:u64,r:u64) -> (u64) effects(trap) entry(entry)
+block entry(c:u64,a:u64,b:u64,r:u64)
+  one:u64 = const() {"value":1099511627776}
+  limit:u64 = const() {"value":281474976710656}
+  cap:u64 = const() {"value":281474976710655}
+  price:bool = compare.le(c,cap)
+  valid:bool = compare.le(b,limit)
+  ordered:bool = compare.le(a,b)
+  fraction:bool = compare.le(r,one)
+  prices:bool = bool.and(price,valid)
+  masses:bool = bool.and(ordered,fraction)
+  ok:bool = bool.and(prices,masses)
+  branch ok margin(c,a,b,r) reject()
+block margin(x:u64,lo:u64,hi:u64,f:u64)
+  stop:bool = compare.le(x,lo)
+  branch stop none() second(x,hi,f)
+block second(g:u64,k:u64,v:u64)
+  part:bool = compare.le(g,k)
+  branch part partial(v) full()
+block none()
+  zero:u64 = const() {"value":0}
+  ret(zero)
+block partial(t:u64)
+  ret(t)
+block full()
+  all:u64 = const() {"value":1099511627776}
+  ret(all)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
