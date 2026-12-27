@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.hcsn.worker.pending-remote-work.v1",
+  "state": "solver extension frozen locally; next actual fit not started",
+  "remote_source": "/home/alex/hcsn_stem49878/worker_cost_source_v1",
+  "remote_root": "/home/alex/hcsn_stem49878/worker_cost_phase_v1",
+  "solver_protocol_sha256": "7ab2c68032d3d84857ee0ba9eb45eb9ff52fd8e85620698353409779beba3af9",
+  "completed_arms": [
+    "0p1b_transfer",
+    "0p1b_initial",
+    "0p5b_transfer"
+  ],
+  "one_b_transfer": {
+    "unique_features": 6612,
+    "parameters": 996587523,
+    "feature_collection_seconds": 630.7301660790035,
+    "original_job": "1a2b7b48b22-d253-3dfe2",
+    "original_job_state": "failed with PCG ValueError after successful GPU collection",
+    "fresh_solver_fit_started": false,
+    "artifact_materialized": false
+  },
+  "not_started_arms": [
+    "0p5b_initial",
+    "1b_initial"
+  ],
+  "unknown_own_request": {
+    "idempotency_key": "hcsn-worker-solver-extension-fixture-v1",
+    "job_id": null,
+    "scope": "CPU stage four exact sources and run synthetic qualifier only; no model fitting",
+    "retry_under_new_key": false
+  },
+  "peer_gpu_unknown_job": "1a2b7bfc71f-d253-3e16b",
+  "test_or_future_model_metrics_read": false,
+  "resume_order": [
+    "Resolve actual tunnel and existing unknown request/job status",
+    "Stage exact source and frozen protocol after byte checks",
+    "Run actual 1b_transfer TRAIN-only CPU fit",
+    "Materialize with full development qualification in coordinated GPU slot",
+    "Collect and fit both matched initial arms, then qualify",
+    "Freeze six-arm evidence before TEST is opened"
+  ],
+  "transport_note": "Tunnel client absence is transport failure, not a model job outcome."
+}
