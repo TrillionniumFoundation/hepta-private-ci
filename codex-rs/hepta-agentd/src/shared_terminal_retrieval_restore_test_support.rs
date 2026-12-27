@@ -55,7 +55,7 @@ fn directory(path: &Path) -> File {
     }
 }
 
-fn recover_writer(
+pub(super) fn recover_writer(
     root: &Path,
     ledger_name: &str,
     witness_name: &str,

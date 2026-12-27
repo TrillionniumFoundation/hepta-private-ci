@@ -149,6 +149,41 @@ pub(crate) fn learning_with_objective(
     objective_digest: Digest32,
 ) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
+    let signing = signing_with_objective(now, objective_digest)?;
+    let activated = signing.activated_trust.clone();
+    let create = |name: &str| {
+        OpenOptions::new()
+            .create_new(true)
+            .read(true)
+            .write(true)
+            .open(path.join(name))
+    };
+    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
+    let witness = match mode {
+        WitnessMode::Writable => writable,
+        WitnessMode::ReadOnly => {
+            drop(writable);
+            let readonly = File::open(path.join("witness"))?;
+            let recovery_file = OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(path.join("witness"))?;
+            LedgerWitnessStore::recover(recovery_file, binding)?
+                .with_append_file_for_qualification(readonly)
+        }
+    };
+    let parent = open_directory(path)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)?;
+    Ok((writer, signing))
+}
+
+/// Reconstruct only the independently configured fixture trust, without
+/// creating, writing or reopening either durable Ledger.
+pub(crate) fn signing_with_objective(
+    now: u64,
+    objective_digest: Digest32,
+) -> TestResult<Signing> {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
@@ -218,42 +253,15 @@ pub(crate) fn learning_with_objective(
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
     let activated = activate_learning_trust(&root, distribution.clone(), None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
-    let create = |name: &str| {
-        OpenOptions::new()
-            .create_new(true)
-            .read(true)
-            .write(true)
-            .open(path.join(name))
-    };
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
-    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
-        WitnessMode::ReadOnly => {
-            drop(writable);
-            let readonly = File::open(path.join("witness"))?;
-            let recovery_file = OpenOptions::new()
-                .read(true)
-                .write(true)
-                .open(path.join("witness"))?;
-            LedgerWitnessStore::recover(recovery_file, binding)?
-                .with_append_file_for_qualification(readonly)
-        }
-    };
-    let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)?;
-    Ok((
-        writer,
-        Signing {
-            now,
-            verifier,
-            activated_trust: activated,
-            root,
-            distribution,
-            principals,
-            keys,
-        },
-    ))
+    Ok(Signing {
+        now,
+        verifier,
+        activated_trust: activated,
+        root,
+        distribution,
+        principals,
+        keys,
+    })
 }
 
 pub(crate) fn artifact_owner_config(
