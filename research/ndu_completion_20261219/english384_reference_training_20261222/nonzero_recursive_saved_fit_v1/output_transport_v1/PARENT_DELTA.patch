@@ -1,0 +1,34 @@
+--- a/transport_saved_english384.py
++++ b/transport_saved_english384.py
+@@ -12,16 +12,16 @@
+ import time
+ import zlib
+ 
+-ROOT = "/dev/shm/ndu-english384-reference-282018167c22-v2"
++ROOT = "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1"
+-LEAF = "ndu-english384-reference-282018167c22-v2"
++LEAF = "ndu-english384-recursive-critic-282018167c22-v1"
+ INPUT = ROOT + "/run_v1"
+ OUTPUT_NAME = "retained_transport_v1"
+ OUTPUT = ROOT + "/" + OUTPUT_NAME
+ MANIFEST_NAME = "OUTPUT_MANIFEST.json"
+-SCIENCE_SOURCE = "64cdeb5b5023c6ea96b1583662463299b5a081ca"
++SCIENCE_SOURCE = "295902dd0e74fdb19553b3284f036203509a1cc4"
+-SCIENCE_H = "1a2b44c649a-d253-34b2d"
++SCIENCE_H = "1a2b4dae320-d253-36acf"
+-SCIENCE_DIGEST = "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e"
++SCIENCE_DIGEST = "e6cafaa90e561d0ea3317d7688188439290d86e133ff05c246a4b6a025143ab1"
+-AUX = ("AUTH.reference.json", "MATERIALIZATION_RECEIPT.json")
++AUX = ("AUTH.critic.json", "MATERIALIZATION_RECEIPT.json")
+ PYTHON_PIN = {"bytes": 7477160, "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
+ LIMITS = dict(H_seconds=180, work_seconds=140, final_seconds=170,
+     memory_bytes=536870912, cpu_percent=100, stdin_bytes=65536,
+@@ -304,7 +304,7 @@
+     mf = decode(raw)
+     need(type(mf) is dict and set(mf) == {"schema", "members", "incomplete_names",
+          "unobserved_names", "result_requires_terminal_H0_and_stdout"}
+-         and mf["schema"] == "hepta.english384.reference-outputs.v1"
++         and mf["schema"] == "hepta.english384.recursive-outputs.v1"
+          and mf["incomplete_names"] == [] and mf["unobserved_names"] == []
+          and mf["result_requires_terminal_H0_and_stdout"] is True
+          and type(mf["members"]) is dict and "RESULT.json" in mf["members"]

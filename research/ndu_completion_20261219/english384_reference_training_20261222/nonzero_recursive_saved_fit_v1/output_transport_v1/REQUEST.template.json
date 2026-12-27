@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.english384.saved-transport-request-template.v1",
+  "dispatch_allowed": false,
+  "script": {
+    "name": "transport_saved_english384.py",
+    "bytes": 31000,
+    "sha256": "b26ac2022077ec390549c1160a08fc0ca2299c7670a6cffd9a5ca22adf9061a3"
+  },
+  "tool": "h.process_start",
+  "fixed_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "-c",
+      "<EXACT_TRANSPORT_SCRIPT_UTF8>",
+      "<SHA256_OF_EXACT_CONFIG_STDIN>"
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "stdin": "<EXACT_ROOT_APPROVED_CONFIG_UTF8>",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 0,
+    "idempotency_key": "ndu-english384-recursive-retained-transport-282018167c22-v1"
+  },
+  "Root_fill_only": [
+    "CONFIG.approved=true",
+    "CONFIG.transport_source_publication=actual reviewed ordinary transport source commit"
+  ],
+  "required_before_dispatch": [
+    "Root full-source review/publication",
+    "Original terminal H0/dual EOF and MF whole pin (already populated)",
+    "Two fixed auxiliary whole pins (already populated from Root full-byte observations)",
+    "Exact config raw and SHA saved with final request"
+  ],
+  "output_root": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/retained_transport_v1",
+  "unknown_policy": "One logical fixed operation key. Preserve unknown/failed prefix; no new-key automatic restart.",
+  "actual": {
+    "config": null,
+    "request": null,
+    "H": null,
+    "outputs": null
+  }
+}

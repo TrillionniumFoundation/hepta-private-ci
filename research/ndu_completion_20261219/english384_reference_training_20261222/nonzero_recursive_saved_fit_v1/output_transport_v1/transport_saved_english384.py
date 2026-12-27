@@ -478,3 +478,235 @@ def make_part(part, members):
         need(total == part["expected_tar_bytes"], "exact_planned_tar_size")
     except BaseException as exc:
         primary = exc
+        fail(exc, "compress:"+name)
+    if gz is not None:
+        IO["gzip_close_attempts"] += 1
+        try:
+            gz.close()
+            IO["gzip_close_returns"] += 1
+        except BaseException as exc:
+            fail(exc, "gzip_close:"+name)
+            if primary is None:
+                primary = exc
+    if fd is not None:
+        try:
+            sync(fd)
+        except BaseException as exc:
+            fail(exc, "gzip_fsync:"+name)
+            if primary is None:
+                primary = exc
+    primary = close(fd, primary)
+    row["pin"] = dict(bytes=row["written"], sha256=row["_hash"].hexdigest())
+    del row["_hash"]
+    part["gzip_pin"] = row["pin"]
+    if primary is not None:
+        raise primary
+    sync(DIRS["out"])
+    part["tar_pin"] = dict(bytes=total, sha256=digest.hexdigest())
+    part["tar_crc32"] = crc & 0xffffffff
+    verify_part(part, row)
+
+
+def verify_part(part, row):
+    decoder = zlib.decompressobj(31)
+    digest, crc, total = hashlib.sha256(), 0, 0
+    def consume(raw):
+        nonlocal crc, total
+        pending = raw
+        while True:
+            clock(WORK)
+            need(IO["inflate_calls"] < LIMITS["inflate_calls"], "inflate_call_cap")
+            IO["inflate_calls"] += 1
+            old = len(pending)
+            plain = decoder.decompress(pending, 65536)
+            pending = decoder.unconsumed_tail
+            need(not decoder.unused_data and (not old or plain or len(pending) < old),
+                 "one_gzip_member_no_trailing_data_and_progress")
+            total += len(plain)
+            IO["inflated_bytes"] += len(plain)
+            need(total <= part["expected_tar_bytes"]
+                 and IO["inflated_bytes"] <= LIMITS["inflated_bytes"], "bounded_gunzip_output")
+            digest.update(plain)
+            crc = zlib.crc32(plain, crc)
+            if not pending and len(plain) < 65536:
+                break
+    observed = read_file(DIRS["out"], part["name"], part["gzip_pin"], WORK, consume=consume)
+    need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail
+         and dict(bytes=total, sha256=digest.hexdigest()) == part["tar_pin"]
+         and (crc & 0xffffffff) == part["tar_crc32"],
+         "gzip_CRC_EOF_and_full_uncompressed_tar_pin")
+    part["gzip_metadata"] = observed["metadata"]
+    part["verification"] = dict(gzip_full_readback=observed,
+        tar_bytes=total, tar_sha256=digest.hexdigest(), tar_crc32=crc & 0xffffffff,
+        gzip_CRC_and_ISIZE_accepted=True, single_member=True)
+    part["complete"] = row["complete"] = True
+    row["metadata"] = observed["metadata"]
+
+
+def put(name, value, cap):
+    raw = canonical(value)
+    need(len(raw) <= cap and name not in CREATED, "bounded_fresh_terminal_artifact")
+    row = dict(name=name, created=False, complete=False, written=0,
+               pin=pin(raw), metadata=None, _hash=hashlib.sha256())
+    CREATED[name] = row
+    fd, primary = None, None
+    try:
+        absent(name, DIRS["out"])
+        fd = opened(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, DIRS["out"])
+        row["created"] = True
+        output_write(fd, raw, row, FINAL)
+        sync(fd)
+    except BaseException as exc:
+        primary = exc
+    primary = close(fd, primary)
+    actual = dict(bytes=row["written"], sha256=row["_hash"].hexdigest())
+    del row["_hash"]
+    if primary is not None:
+        raise primary
+    need(actual == row["pin"], "terminal_whole_write")
+    sync(DIRS["out"])
+    observed = read_file(DIRS["out"], name, row["pin"], FINAL)
+    row["metadata"] = observed["metadata"]
+    row["complete"] = True
+    return row["pin"]
+
+
+def check_originals_after():
+    STATE["stage"] = "originals_after"
+    for row in ORIGINALS:
+        observed = read_file(DIRS[row["namespace"]], row["basename"], row["pin"], FINAL)
+        row["after"] = observed
+        need(same(observed, row["before"]), "original_full_bytes_and_metadata_first_last")
+    STATE["original_directories_after"] = directory_snapshot()
+    need(same(STATE["original_directories_before"], STATE["original_directories_after"]),
+         "original_run_and_aux_directories_unchanged")
+    preserve_root()
+    STATE["original_files_unchanged"] = True
+
+
+def close_all():
+    for fd in list(LIVE):
+        exc = close(fd)
+        if exc is not None:
+            fail(exc, "final_close")
+
+
+def main():
+    global CONFIG
+    groups, before_runtime, old_umask = [], None, None
+    output_map = result = manifest = None
+    try:
+        CONFIG = stdin_config()
+        STATE["transport_source_publication"] = CONFIG["transport_source_publication"]
+        STATE["stage"] = "original_admission"
+        before_runtime = read_file(None, "/usr/bin/python3.14", PYTHON_PIN, WORK)
+        STATE["runtime"] = dict(executable=before_runtime, version=sys.version,
+            zlib_build=zlib.ZLIB_VERSION, zlib_runtime=zlib.ZLIB_RUNTIME_VERSION,
+            full_runtime_epoch_claim=False,
+            implicit_stdlib_import_IO_outside_explicit_meter=True)
+        open_originals()
+        validate_manifest()
+        groups = plan_parts()
+        aggregate_crc = 0
+        def concat_crc(raw):
+            nonlocal aggregate_crc
+            aggregate_crc = zlib.crc32(raw, aggregate_crc)
+        for row in ORIGINALS:
+            row["before"] = read_file(DIRS[row["namespace"]], row["basename"], row["pin"],
+                                      WORK, consume=concat_crc)
+        manifest_row = next(r for r in ORIGINALS if r["logical_name"] == "run_v1/"+MANIFEST_NAME)
+        need(same(manifest_row["before"], STATE["original_manifest"]),
+             "original_manifest_repeated_full_identity")
+        STATE["original_concat_crc32"] = aggregate_crc & 0xffffffff
+        STATE["original_total_bytes"] = sum(r["pin"]["bytes"] for r in ORIGINALS)
+        STATE["original_file_count"] = len(ORIGINALS)
+        preserve_root()
+        old_umask = os.umask(0o077)
+        create_transport()
+        STATE["stage"] = "compress_and_readback"
+        for part, (members, count) in zip(PARTS, groups):
+            need(count == part["expected_tar_bytes"], "part_plan_join")
+            make_part(part, members)
+        check_originals_after()
+    except BaseException as exc:
+        fail(exc, STATE["stage"])
+    finally:
+        if STATE["transport_root_created"] and not STATE["original_files_unchanged"] and ORIGINALS:
+            try:
+                check_originals_after()
+            except BaseException as exc:
+                fail(exc, "failure_prefix_originals_after")
+        if before_runtime is not None:
+            try:
+                after = read_file(None, "/usr/bin/python3.14", PYTHON_PIN, FINAL)
+                STATE["runtime"]["executable_after"] = after
+                need(same(after, before_runtime), "interpreter_full_first_last")
+            except BaseException as exc:
+                fail(exc, "interpreter_after")
+        STATE["passed"] = bool(STATE["first_error"] is None and not CLEANUP
+            and STATE["original_files_unchanged"] and PARTS and all(p["complete"] for p in PARTS))
+        if "out" in DIRS:
+            try:
+                mapping = dict(schema="hepta.english384.saved-transport-map.v1",
+                    original_root=ROOT, input_root=INPUT, transport_root=OUTPUT,
+                    original_source_publication=SCIENCE_SOURCE, original_H=STATE["original_H"],
+                    original_files_unchanged=STATE["original_files_unchanged"],
+                    original_manifest=STATE["original_manifest"],
+                    logical_order=[r["logical_name"] for r in ORIGINALS], members=ORIGINALS,
+                    original_concat_crc32=STATE.get("original_concat_crc32"),
+                    original_total_bytes=STATE.get("original_total_bytes"),
+                    parts=PARTS, compression=dict(format="gzip", level=6, mtime=0,
+                      filename="", tar="USTAR", uid=0, gid=0, mode="0600", tar_mtime=0,
+                      per_part_uncompressed_cap=LIMITS["tar_part_bytes"]),
+                    original_metadata_is_in_mapping_not_tar=True,
+                    Root_must_check_every_decompressed_member=True)
+                output_map = put("MAPPING.json", mapping, LIMITS["map_bytes"])
+                STATE["mapping"] = output_map
+                STATE["parts"] = PARTS
+                STATE["limits"] = LIMITS
+                STATE["io_before_terminal"] = dict(IO)
+                STATE["cleanup_before_terminal"] = list(CLEANUP)
+                STATE["created_before_terminal"] = {k:dict(v) for k,v in CREATED.items()}
+                STATE["elapsed_before_terminal"] = time.monotonic()-START
+                result = put("RESULT.json", STATE, LIMITS["result_bytes"])
+                manifest = put("TRANSPORT_MANIFEST.json", dict(
+                    schema="hepta.english384.saved-transport-manifest.v1",
+                    passed=STATE["passed"], original_H=STATE["original_H"],
+                    members={n:r["pin"] for n,r in CREATED.items() if r["complete"]},
+                    incomplete_names=[n for n,r in CREATED.items() if not r["complete"]],
+                    terminal_H_and_final_summary_required=True), LIMITS["manifest_bytes"])
+                need(set(names(DIRS["out"], LIMITS["parts"]+3)) ==
+                     {n for n,r in CREATED.items() if r["created"]}, "exact_created_transport_set")
+                need(stamp(stated(OUTPUT_NAME, DIRS["root"]))[:6] ==
+                     STATE["transport_identity"], "same_owned_transport_directory")
+                preserve_root()
+            except BaseException as exc:
+                fail(exc, "transport_terminal_outputs")
+        close_all()
+        if old_umask is not None:
+            try:
+                os.umask(old_umask)
+            except BaseException as exc:
+                fail(exc, "restore_umask")
+        try:
+            clock(FINAL)
+        except BaseException as exc:
+            fail(exc, "final_deadline")
+        passed = bool(STATE["passed"] and STATE["first_error"] is None and not CLEANUP
+            and not LIVE and IO["opens"] == IO["closes"]
+            and result is not None and manifest is not None)
+        summary = dict(schema="hepta.english384.saved-transport-summary.v1", passed=passed,
+            first_error=STATE["first_error"], cleanup_errors=CLEANUP,
+            original_H=STATE["original_H"], original_file_count=len(ORIGINALS),
+            original_total_bytes=STATE.get("original_total_bytes"),
+            original_files_unchanged=STATE["original_files_unchanged"],
+            parts=[dict(name=p["name"],complete=p["complete"],gzip=p["gzip_pin"],
+                        tar=p["tar_pin"],tar_crc32=p["tar_crc32"]) for p in PARTS],
+            MAPPING=output_map, RESULT=result, MANIFEST=manifest, IO=dict(IO),
+            elapsed_seconds=time.monotonic()-START, model_calls=0, fit_calls=0,
+            original_quality_reassessed=False, deletes=0, automatic_retry=False)
+        print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+    return 0 if passed else 1
+
+
+raise SystemExit(main())
