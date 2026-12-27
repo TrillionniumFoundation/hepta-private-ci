@@ -1,0 +1,353 @@
+--- published442/natural400_walsh_readout_core.py
++++ candidate/natural400_adaptive_actor_core.py
+@@ -1,4 +1,4 @@
+-"""Expanded initial law plus bounded learned mass readout in full400.
++"""Expanded initial law and learned-mass observations for routing in full400.
+ 
+ Numerical research profile. The old clock features are retained to isolate the
+ initial-state change; the old tariff is explicitly unavailable through work().
+@@ -17,14 +17,14 @@
+ from natural400_common import checked,owned,seal,finite_all
+ from natural400_kernel import FrozenInnovationKernel,SignalStep
+ 
+-PROFILE="hepta.natural400.walsh792.learned-readout3144.research.v1"
++PROFILE="hepta.natural400.walsh792.learned-readout3144.actor24.research.v1"
+ QUALITY_TARIFF_ADMITTED=False
+ ETA,PRICE,CAP,TICKS,OFFSET=4.,1/2000,52,16,.25
+ INIT_UNITS,EMIT_UNITS,REFINE_UNITS=7,9,18
+ FLOOR,INTERIOR=1/16,13/16
+ DELTA=owned(np.array([.30,-.20,.15,-.25,.35],dtype="<f8"))
+ SHAPES={"body":(76,),"adapter":(8,6),"driver_raw":(2,5),
+-        "actor_w":(15,3),"actor_b":(3,)}
++        "actor_w":(15,3),"actor_b":(3,),"actor_mass":(8,3)}
+ 
+ @dataclass(frozen=True)
+ class Owner:
+@@ -37,6 +37,7 @@
+     driver_raw:np.ndarray
+     actor_w:np.ndarray
+     actor_b:np.ndarray
++    actor_mass:np.ndarray
+     identity:str
+     def arrays(self):
+         return tuple((name,getattr(self,name)) for name in SHAPES)
+@@ -50,21 +51,21 @@
+         for name,shape in SHAPES.items():
+             value=checked(getattr(self,name),shape,name)
+             if np.any(np.abs(value)>16):raise ValueError("Control parameter box [-16,16]")
+-        prefix="natural400.walsh-readout.core.owner.v1:"+self.input_weights.identity+":"+self.head_owner.identity+":"+self.initial_weights.identity+":"+self.readout_weights.identity
++        prefix="natural400.adaptive-actor.core.owner.v1:"+self.input_weights.identity+":"+self.head_owner.identity+":"+self.initial_weights.identity+":"+self.readout_weights.identity
+         if seal(prefix,self.arrays())!=self.identity:raise ValueError("Core owner changed")
+         return self
+ 
+-def make_owner(input_weights,head_owner,initial_weights,readout_weights,body,adapter,driver_raw,actor_w,actor_b):
++def make_owner(input_weights,head_owner,initial_weights,readout_weights,body,adapter,driver_raw,actor_w,actor_b,*,actor_mass):
+     if type(input_weights) is not inp.Weights:raise TypeError("Exact natural input owner")
+     input_weights.validate();heads.validate_owner(head_owner)
+     if type(initial_weights) is not initial.Owner:raise TypeError("Explicit initial-field owner")
+     initial_weights.validate()
+     if type(readout_weights) is not readout.Owner:raise TypeError("Exact learned readout owner")
+     readout_weights.validate()
+-    raw=(body,adapter,driver_raw,actor_w,actor_b)
++    raw=(body,adapter,driver_raw,actor_w,actor_b,actor_mass)
+     for (name,shape),a in zip(SHAPES.items(),raw):checked(a,shape,name)
+     arrays=tuple(owned(a) for a in raw)
+-    prefix="natural400.walsh-readout.core.owner.v1:"+input_weights.identity+":"+head_owner.identity+":"+initial_weights.identity+":"+readout_weights.identity
++    prefix="natural400.adaptive-actor.core.owner.v1:"+input_weights.identity+":"+head_owner.identity+":"+initial_weights.identity+":"+readout_weights.identity
+     return Owner(input_weights,head_owner,initial_weights,readout_weights,*arrays,seal(prefix,zip(SHAPES,arrays))).validate()
+ 
+ def remaining(depth):
+@@ -73,7 +74,7 @@
+ 
+ def work(depth,static=False):
+     remaining(depth)
+-    raise ValueError("Initial-field and learned-readout tariffs are uncalibrated; numerical research only")
++    raise ValueError("Initial-field, learned-readout and routing tariffs are uncalibrated; numerical research only")
+ 
+ def reference_path_units(depth,static=False):
+     """Mathematical legacy fee component only; not the uncalibrated new cost."""
+@@ -82,8 +83,9 @@
+         raise ValueError("Exact reference static/dynamic path")
+     return 15 if static else INIT_UNITS+REFINE_UNITS*depth+EMIT_UNITS
+ 
+-def actor(owner,boundary_features,encoded,depth,static):
++def actor(owner,boundary_features,mass_features,encoded,depth,static):
+     n=len(encoded)
++    mass_features=checked(mass_features,(n,8),"Current learned mass observations")
+     # Static stores this common dynamic-reference clock, not its true balance.
+     # The current C0 contract consumes only the first eight boundary features.
+     clock=np.broadcast_to([depth/2,remaining(depth)/CAP],(n,2))
+@@ -94,6 +96,10 @@
+         logs=np.full_like(logits,-np.inf);logs[:,0]=0.
+     else:
+         logits=features@owner.actor_w+owner.actor_b
++        # Preserve the old arithmetic path at the zero residual. The derivative
++        # with respect to actor_mass is still mass_features.T @ rawbar there.
++        if np.any(owner.actor_mass!=0):
++            logits=logits+mass_features@owner.actor_mass
+         shifted=logits-logits.max(axis=1,keepdims=True)
+         soft=np.exp(shifted);soft/=soft.sum(axis=1,keepdims=True)
+         policy=FLOOR+INTERIOR*soft;logs=np.log(policy)
+@@ -152,7 +158,7 @@
+               tuple(sorted(tree.ledger.items())))
+     arrays=[("offset_"+repr(key),value) for key,value in sorted(tree.offsets.items())]
+     arrays.append(("qualification_initial_fee",tree.qualification_initial_fee))
+-    return seal("natural400.walsh-readout.tree.v1:"+repr(metadata),arrays)
++    return seal("natural400.adaptive-actor.tree.v1:"+repr(metadata),arrays)
+ 
+ @dataclass
+ class Node:
+@@ -318,6 +324,10 @@
+         ledger[name]=initial_work[name]
+     ledger["quality_tariff_admitted"]=False
+     ledger["learned_readout_parameter_words"]=readout.PARAMETER_WORDS
++    ledger["actor_mass_parameter_words"]=24
++    ledger["actor_mass_matmul_rows"]=0
++    ledger["actor_mass_multiplications"]=0
++    ledger["actor_mass_additions"]=0
+     readout_work_names=("learned_dot_multiplications","learned_dot_additions",
+         "learned_scale_divisions","mixture_multiplications","mixture_additions",
+         "mixture_scalar_complements","mixture_unit_endpoint_copies",
+@@ -338,7 +348,12 @@
+         readout_work=readout.work(rtape)
+         for name in readout_work_names:ledger[name]+=readout_work[name]
+         state=q.State(*(getattr(state_words,k) for k in ("boundary","active","age","escape")))
+-        af,logits,soft,policy,logs=actor(owner,features[:,:8],x,depth,static)
++        af,logits,soft,policy,logs=actor(owner,features[:,:8],features[:,8:],x,depth,static)
++        if not static and depth<2 and np.any(owner.actor_mass!=0):
++            ledger["actor_mass_matmul_rows"]+=n
++            ledger["actor_mass_multiplications"]+=24*n
++            # Three 8-term products:21 reductions plus3 base-logit additions.
++            ledger["actor_mass_additions"]+=24*n
+         node=Node(path,state,rtape,htape,af,logits,soft,policy,logs,
+                   owned(reach),state_id(state))
+         tree.nodes[path]=node
+
+--- published442/natural400_walsh_readout_adjoint.py
++++ candidate/natural400_adaptive_actor_adjoint.py
+@@ -4,7 +4,7 @@
+ """
+ import numpy as np
+ import qvi_batch as q
+-import natural400_walsh_readout_core as core
++import natural400_adaptive_actor_core as core
+ import initial_walsh_field as initial
+ import natural400_heads as heads
+ import natural400_input as inp
+@@ -38,6 +38,8 @@
+         for total,bar in zip(result["head_biases"],hp["biases"]):total+=bar
+         result["actor_w"]+=node.actor_features.T@rawbar
+         result["actor_b"]+=rawbar.sum(axis=0)
++        # This parameter derivative is retained even at actor_mass==0.
++        result["actor_mass"]+=node.readout_tape.output[:,8:].T@rawbar
+         visible_bar=rawbar@owner.actor_w.T
+         expected=set() if tree.static or len(path)==2 else {1,2}
+         probs=signal_probability_bars[path]
+@@ -48,6 +50,10 @@
+             visible_bar+=tree.kernel.pullback(node.signals[action],bar)
+         feature_bar=hp["features"].copy()
+         feature_bar[:,:8]+=visible_bar[:,:8]
++        # Kernel features remain15-dimensional. Only the routing residual
++        # contributes this extra learned-mass cotangent, exactly once.
++        if np.any(owner.actor_mass!=0):
++            feature_bar[:,8:]+=rawbar@owner.actor_mass.T
+         xbar+=visible_bar[:,8:13]
+         rb=readout.pullback(node.readout_tape,feature_bar)
+         for name,a in zip(NAMES,carry[path].arrays()):a+=rb["state"][name]
+@@ -85,6 +91,8 @@
+         "input_bridge_reverse_sweeps":1,"direct_embedding_missing_added_once":True,
+         "learned_readout_reverse_examples":n*len(tree.nodes),
+         "learned_readout_parameter_blocks":2,
++        "actor_mass_parameter_blocks":1,
++        "actor_mass_cotangent_added_once":True,
+         "full_state_carry":True,"foundation_encoder_updated":False,
+         "hard_codec_derivative_claimed":False,
+         "scope":"Explicit retained-tree VJP; objective semantics belong to supplied cotangents"}
+
+--- published442/natural400_objective_walsh_readout_native.py
++++ candidate/natural400_objective_adaptive_actor_native.py
+@@ -14,7 +14,7 @@
+ from hashlib import sha256
+ from pathlib import Path
+ import numpy as np
+-import natural400_walsh_readout_core as core
++import natural400_adaptive_actor_core as core
+ import natural400_terminal as terminal
+ from natural400_common import checked, owned, seal
+ 
+
+--- published442/native_walsh_readout_entry.py
++++ candidate/native_adaptive_actor_entry.py
+@@ -1,4 +1,4 @@
+-"""Opt-in native C0 entry for the declared continuous Walsh/readout fixture.
++"""Opt-in native C0 entry for the declared continuous adaptive-routing fixture.
+ 
+ No RunStart, bank reader, training commit, deployment selector or hard-score entry.
+ The caller supplies the original live Patch/Meter and the bounded saved-word inputs.
+@@ -6,11 +6,11 @@
+ import qvi_batch as q
+ import ndu_weighted_driver as driver
+ import nobj_support
+-import natural400_objective_walsh_readout_native as objective
++import natural400_objective_adaptive_actor_native as objective
+ from native_c0_client import NativeClient
+ from native_weighted_adapter import NativeWeightedAdapter, PROFILE
+ 
+-class NativeWalshReadoutScope:
++class NativeAdaptiveActorScope:
+     def __init__(self,meter,patch,build_binding,*,before_compute):
+         if type(patch) is not nobj_support.Patch or patch.meter is not meter or not patch.originals:
+             raise TypeError("Already active original physical/codec recording Patch required")
+
+--- published442/walsh_readout_math.py
++++ candidate/adaptive_actor_math.py
+@@ -1,8 +1,8 @@
+-"""Joint twenty-two-block full-NDU direction; no automatic execution."""
++"""Joint twenty-three-block full-NDU direction; no automatic execution."""
+ import math
+ import numpy as np
+ import ntrain_parameters as old
+-import walsh_readout_parameters as parameters
++import adaptive_actor_parameters as parameters
+ from natural400_common import owned
+ from integration_math import H,ATOL,RTOL,pattern,make_extension,extension,attach_leaf_bars,finite_difference,references
+ 
+@@ -14,7 +14,7 @@
+         elif name in ("initial_mix","readout_mix"):lo,hi=0.,1.
+         elif name=="readout_potentials":lo,hi=-1.,1.
+         else:
+-            hi=16. if name in old.CONTROL_NAMES else 4.
++            hi=16. if name in old.CONTROL_NAMES or name=="actor_mass" else 4.
+             lo=-hi
+         d=np.where((a>=lo+2*H)&(a<=hi-2*H),d,0.)
+         norm=math.sqrt(float(np.sum(d*d)))
+@@ -26,7 +26,7 @@
+     d-=np.sum(d*embedding,axis=2,keepdims=True)/norm*embedding
+     d/=max(1.,math.sqrt(float(np.sum(d*d))))
+     return {"parameters":out,"embedding":owned(d),"blocks":parameters.NAMES,
+-        "parameter_words":829263,"full_graph_missing_direction":False,
++        "parameter_words":829287,"full_graph_missing_direction":False,
+         "embedding_direction_is_tangent_at_saved_words":True}
+ 
+ def shifted_owner(fixture,direction,t):
+@@ -41,7 +41,7 @@
+     embedding=float(np.sum(upstream["embedding"]*direction["embedding"]))
+     return {"parameter_contributions":rows,"embedding_contribution":embedding,
+        "analytic":math.fsum((*rows.values(),embedding)),
+-       "parameter_words":829263,"missing_bar_returned_but_no_discrete_mask_FD":True}
++       "parameter_words":829287,"missing_bar_returned_but_no_discrete_mask_FD":True}
+ 
+ def once_chain_check(upstream,first,bridge):
+     rows={}
+
+--- published442/walsh_readout_parameters.py
++++ candidate/adaptive_actor_parameters.py
+@@ -1,43 +1,47 @@
+-"""Explicit twenty-two blocks: 826119 original/Walsh plus 3144 readout words."""
++"""Explicit23blocks:829263 original/readout plus24mass-routing words."""
+ import numpy as np
+ import ntrain_parameters as old
+ import walsh_tree_parameters as base
+ import natural400_input as inp
+ import natural400_heads as heads
+ import initial_walsh_field as initial
+-import natural400_walsh_readout_core as core
++import natural400_adaptive_actor_core as core
++import natural400_walsh_readout_core as prior_core
+ import learned_mass_readout as readout
+ from natural400_common import checked, owned, seal
+ 
+ READOUT_NAMES = ("readout_potentials", "readout_mix")
+-NAMES = base.NAMES + READOUT_NAMES
+-PARAMETER_WORDS = 829263
++NAMES = base.NAMES + READOUT_NAMES + ("actor_mass",)
++PARAMETER_WORDS = 829287
+ 
+ 
+ def shapes():
+-    return dict(base.shapes(), **{name: shape for name, shape in
+-                                 zip(READOUT_NAMES, readout.SHAPES.values())})
++    return dict(base.shapes(), actor_mass=(8,3),
++                **{name:shape for name,shape in zip(READOUT_NAMES,readout.SHAPES.values())})
+ 
+ 
+ def admit(values, *, bounded=True):
+     if type(values) is not dict or set(values) != set(NAMES):
+-        raise ValueError("All twenty-two Walsh/readout parameter blocks")
++        raise ValueError("All twenty-three Walsh/readout/routing parameter blocks")
+     base.admit({name: values[name] for name in base.NAMES}, bounded=bounded)
+     for name, shape in zip(READOUT_NAMES, readout.SHAPES.values()):
+         checked(values[name], shape, name)
++    checked(values["actor_mass"],(8,3),"actor_mass")
+     if bounded:
++        if np.any(np.abs(values["actor_mass"])>16):
++            raise ValueError("Routing residual box [-16,16]")
+         if np.any(np.abs(values["readout_potentials"]) > 1):
+             raise ValueError("Learned potentials box [-1,1]")
+         if np.any(values["readout_mix"] < 0) or np.any(values["readout_mix"] > 1):
+             raise ValueError("Learned mixtures box [0,1]")
+     if sum(a.size for a in values.values()) != PARAMETER_WORDS:
+-        raise ValueError("Exactly 829263 real parameter coordinates")
++        raise ValueError("Exactly 829287 real parameter coordinates")
+     return values
+ 
+ 
+ def identity(values):
+     admit(values)
+-    return seal("natural400.walsh-readout3144.parameters.v1",
++    return seal("natural400.adaptive-actor24.parameters.v1",
+                 ((name, values[name]) for name in NAMES))
+ 
+ 
+@@ -54,6 +58,7 @@
+                   for name, key in zip(base.INITIAL_NAMES, initial.SHAPES))
+     values.update((name, owned(getattr(owner.readout_weights, key)))
+                   for name, key in zip(READOUT_NAMES, readout.SHAPES))
++    values["actor_mass"]=owned(owner.actor_mass)
+     return admit(values)
+ 
+ 
+@@ -66,29 +71,31 @@
+                                 mode="trainable_mixture")
+     readout_owner = readout.make_owner(*(values[name] for name in READOUT_NAMES))
+     return core.make_owner(input_owner, head_owner, first, readout_owner,
+-                           *(values[name] for name in old.CONTROL_NAMES))
++                           *(values[name] for name in old.CONTROL_NAMES),
++                           actor_mass=values["actor_mass"])
+ 
+ 
+-def extend_owner(original_owner, potentials, mix):
+-    """Keep original words AND original initial-field mode; no initializer."""
+-    if type(original_owner) is not base.core.Owner:
+-        raise TypeError("Exact original Walsh core owner")
++def extend_readout_owner(original_owner,actor_mass):
++    """Keep all22blocks and the original initial mode; add an explicit23rd block."""
++    if type(original_owner) is not prior_core.Owner:
++        raise TypeError("Exact previously qualified learned-readout core owner")
+     original_owner.validate()
+-    readout_owner = readout.make_owner(potentials, mix)
+-    return core.make_owner(original_owner.input_weights, original_owner.head_owner,
+-        original_owner.initial_weights, readout_owner,
+-        *(getattr(original_owner, name) for name in old.CONTROL_NAMES))
++    return core.make_owner(original_owner.input_weights,original_owner.head_owner,
++        original_owner.initial_weights,original_owner.readout_weights,
++        *(getattr(original_owner,name) for name in old.CONTROL_NAMES),
++        actor_mass=actor_mass)
+ 
+ 
+ def flatten_gradient(gradient):
+     expected = set(old.CONTROL_NAMES) | {
+-        "head_weights", "head_biases", "input_weights", "initial_weights", "readout_weights"}
++        "head_weights", "head_biases", "input_weights", "initial_weights", "readout_weights", "actor_mass"}
+     if type(gradient) is not dict or set(gradient) != expected:
+-        raise ValueError("Complete twenty-two-block gradient")
++        raise ValueError("Complete twenty-three-block gradient")
+     rw = gradient["readout_weights"]
+     if type(rw) is not dict or set(rw) != set(readout.SHAPES):
+         raise ValueError("Both learned-readout gradient blocks required")
+     out = base.flatten_gradient({name: value for name, value in gradient.items()
+-                                 if name != "readout_weights"})
++                                 if name not in ("readout_weights","actor_mass")})
+     out.update((name, owned(rw[key])) for name, key in zip(READOUT_NAMES, readout.SHAPES))
++    out["actor_mass"]=owned(gradient["actor_mass"])
+     return admit(out, bounded=False)

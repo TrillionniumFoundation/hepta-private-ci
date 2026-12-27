@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import gzip,hashlib,json,os,stat\nfrom pathlib import Path\nsrc=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/first_qualification_v1.original.zip')\nout=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-learned8-native-real-tree-input-transfer-29c21622-20261226-v1')\nexpected={'bytes':4540890,'sha256':'e09f39abec1896d462d25945235fc8e985728f070ce6b5088876733b0053301c'}\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\ndef token(s):return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns\nif any(x.is_symlink() for x in (src,*src.parents)):raise ValueError('No link source')\nwith src.open('rb') as f:\n a=os.fstat(f.fileno());raw=f.read((8<<20)+1);b=os.fstat(f.fileno())\nif not stat.S_ISREG(a.st_mode) or a.st_nlink!=1 or token(a)!=token(b) or pin(raw)!=expected:raise ValueError('Exact original archive')\nos.umask(0o077);out.mkdir(parents=False,exist_ok=False)\npacked=gzip.compress(raw,mtime=0)\nwith (out/'PURE8_OUTER.original.zip.gz').open('xb') as f:f.write(packed);f.flush();os.fsync(f.fileno())\nif (out/'PURE8_OUTER.original.zip.gz').read_bytes()!=packed:raise ValueError('Complete transport readback')\nreport={'passed':True,'source_path':str(src),'source':expected,'transport_path':str(out/'PURE8_OUTER.original.zip.gz'),'transport':pin(packed),'archive_members_decoded':0,'model_qualification_calls':0,'operation':'byte-preserving compression only'}\ntext=json.dumps(report,sort_keys=True)+'\\n'\nwith (out/'TRANSFER_RESULT.json').open('xb') as f:f.write(text.encode());f.flush();os.fsync(f.fileno())\nprint(text,end='')\n"
+  ],
+  "cpu_quota_percent": 25,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.12",
+  "host": "desktop",
+  "idempotency_key": "ndu-learned8-native-original-input-pack-29c21622-20261226-v1",
+  "memory_max_bytes": 268435456,
+  "nice": 15,
+  "timeout_seconds": 60
+}

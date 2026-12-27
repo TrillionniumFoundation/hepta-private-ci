@@ -1,0 +1,374 @@
+{
+  "algebra": {
+    "actual_map_box_C0_gross_bound": {
+      "denominator": "2000",
+      "numerator": "1873"
+    },
+    "candidate_exp_log_forward_VJP_LP_model_calls": 0,
+    "fixed_coeff_C0_gross_bound": {
+      "denominator": "2000",
+      "numerator": "1791"
+    },
+    "gain_polynomial_interval": [
+      "8/3",
+      "3"
+    ],
+    "new_policy": [
+      {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      {
+        "denominator": "8",
+        "numerator": "1"
+      }
+    ],
+    "old_feature": {
+      "denominator": "8",
+      "numerator": "-5"
+    },
+    "old_weights": [
+      {
+        "denominator": "16",
+        "numerator": "1"
+      },
+      {
+        "denominator": "16",
+        "numerator": "3"
+      },
+      {
+        "denominator": "16",
+        "numerator": "5"
+      }
+    ],
+    "polynomial_minimum": {
+      "denominator": "1",
+      "numerator": "12"
+    },
+    "rational_kappa_desired_sigmoid": {
+      "denominator": "4083263662149250",
+      "numerator": "1080863910568919"
+    },
+    "saved_word_raw_cubic_lower_bound_on_feature_box": {
+      "denominator": "36028797018963968",
+      "numerator": "-34587645138205409"
+    },
+    "scaled_moment_gap_lower": "3*exp(-3)/8",
+    "strict_gain_not_a_natural_reachability_or_IEEE_claim": true
+  },
+  "candidate_changed": false,
+  "check_count": 44,
+  "checks": [
+    {
+      "name": "identity:repo_audit_adaptive_readout_v1/source/natural400_walsh_readout_core.py",
+      "passed": true
+    },
+    {
+      "name": "identity:root_adaptive_actor_v1/source/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "name": "identity:repo_audit_adaptive_readout_v1/source/natural400_walsh_readout_adjoint.py",
+      "passed": true
+    },
+    {
+      "name": "identity:root_adaptive_actor_v1/source/natural400_adaptive_actor_adjoint.py",
+      "passed": true
+    },
+    {
+      "name": "identity:repo_audit_adaptive_readout_v1/source/natural400_objective_walsh_readout_native.py",
+      "passed": true
+    },
+    {
+      "name": "identity:root_adaptive_actor_v1/source/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "name": "identity:repo_audit_adaptive_readout_v1/source/native_walsh_readout_entry.py",
+      "passed": true
+    },
+    {
+      "name": "identity:root_adaptive_actor_v1/source/native_adaptive_actor_entry.py",
+      "passed": true
+    },
+    {
+      "name": "identity:repo_audit_adaptive_readout_v1/source/walsh_readout_math.py",
+      "passed": true
+    },
+    {
+      "name": "identity:root_adaptive_actor_v1/source/adaptive_actor_math.py",
+      "passed": true
+    },
+    {
+      "name": "identity:repo_audit_adaptive_readout_v1/source/walsh_readout_parameters.py",
+      "passed": true
+    },
+    {
+      "name": "identity:root_adaptive_actor_v1/source/adaptive_actor_parameters.py",
+      "passed": true
+    },
+    {
+      "name": "complete_exact_diff",
+      "passed": true
+    },
+    {
+      "name": "all_objective_functions_classes_unchanged",
+      "passed": true
+    },
+    {
+      "name": "whole_objective_only_core_import",
+      "passed": true
+    },
+    {
+      "name": "fee_check_AST_unchanged",
+      "passed": true
+    },
+    {
+      "name": "control_shapes_extension_only",
+      "passed": true
+    },
+    {
+      "name": "manifest_parameter_identity",
+      "passed": true
+    },
+    {
+      "name": "actor_exact_argument_layout",
+      "passed": true
+    },
+    {
+      "name": "zero_residual_forward_guard",
+      "passed": true
+    },
+    {
+      "name": "Rbar_once_unconditional",
+      "passed": true
+    },
+    {
+      "name": "ubar_once_nonzero_R",
+      "passed": true
+    },
+    {
+      "name": "one_readout_reverse_site",
+      "passed": true
+    },
+    {
+      "name": "one_initial_and_one_input_reverse_site",
+      "passed": true
+    },
+    {
+      "name": "kernel_old15_input",
+      "passed": true
+    },
+    {
+      "name": "hard_and_external_native_guard",
+      "passed": true
+    },
+    {
+      "name": "old_moment_collision",
+      "passed": true
+    },
+    {
+      "name": "old_feature",
+      "passed": true
+    },
+    {
+      "name": "finite_new_policy",
+      "passed": true
+    },
+    {
+      "name": "gain_polynomial_endpoints",
+      "passed": true
+    },
+    {
+      "name": "gain_polynomial_increasing",
+      "passed": true
+    },
+    {
+      "name": "gain_fraction_bound",
+      "passed": true
+    },
+    {
+      "name": "C0_input_under_point8",
+      "passed": true
+    },
+    {
+      "name": "fixed_coeff_child_bound",
+      "passed": true
+    },
+    {
+      "name": "any_mapped_coeff_child_bound",
+      "passed": true
+    },
+    {
+      "name": "C0_two_atom_fullrank",
+      "passed": true
+    },
+    {
+      "name": "monotonic_box_margin",
+      "passed": true
+    },
+    {
+      "name": "mapped_cubic_not_the_rational_example",
+      "passed": true
+    },
+    {
+      "name": "elementary_e_upper",
+      "passed": true
+    },
+    {
+      "name": "no_candidate_import:numpy",
+      "passed": true
+    },
+    {
+      "name": "no_candidate_import:natural400_adaptive_actor_core",
+      "passed": true
+    },
+    {
+      "name": "no_candidate_import:natural400_adaptive_actor_adjoint",
+      "passed": true
+    },
+    {
+      "name": "no_candidate_import:natural400_objective_adaptive_actor_native",
+      "passed": true
+    },
+    {
+      "name": "no_candidate_import:learned_mass_readout",
+      "passed": true
+    }
+  ],
+  "pins": [
+    {
+      "bytes": 21657,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/natural400_walsh_readout_core.py",
+      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58"
+    },
+    {
+      "bytes": 22581,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/source/natural400_adaptive_actor_core.py",
+      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
+    },
+    {
+      "bytes": 5336,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/natural400_walsh_readout_adjoint.py",
+      "sha256": "5b71e7c2255bc76f3b5c379f9e19e7b4661060086dc4a6f4109e62dfe7508791"
+    },
+    {
+      "bytes": 5809,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/source/natural400_adaptive_actor_adjoint.py",
+      "sha256": "25506d4c4d378e77631b8bba6be4a0daf92b109762abf3b3ff883310c3310381"
+    },
+    {
+      "bytes": 24357,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/natural400_objective_walsh_readout_native.py",
+      "sha256": "b851f1e8655e663e40a6555b4e6e36762c2847b53c9c3e77bf528449afc5684c"
+    },
+    {
+      "bytes": 24358,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/source/natural400_objective_adaptive_actor_native.py",
+      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
+    },
+    {
+      "bytes": 3520,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/native_walsh_readout_entry.py",
+      "sha256": "ddc3512bd03fd756338d72dbb11d9aa9de4af8a795808b0f44cee574a3a5fc82"
+    },
+    {
+      "bytes": 3525,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/source/native_adaptive_actor_entry.py",
+      "sha256": "4960c06c4c2583158ec025e0ea84ca73e9e94f8e49e83ea91f08f9b4e3091fde"
+    },
+    {
+      "bytes": 7804,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/walsh_readout_math.py",
+      "sha256": "9e44f24ce3fd3a8054b189037b1ab3ddda34e51e17cd75505697b9a0e03cc955"
+    },
+    {
+      "bytes": 7829,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/source/adaptive_actor_math.py",
+      "sha256": "04c99fda8906c1c53ed6b2465c1d3bb39fba60b387978beee5c2ed4551f56b6e"
+    },
+    {
+      "bytes": 4375,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/walsh_readout_parameters.py",
+      "sha256": "1cafd6aef1e1c7f22431b65130e720915166098447e54f6b8e64d20f1e5ec774"
+    },
+    {
+      "bytes": 4827,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/source/adaptive_actor_parameters.py",
+      "sha256": "2e8ffec3cf527b243de3bc7241a57787e0c81f6755b9760e5a4df23633f7fbed"
+    },
+    {
+      "bytes": 9223,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/learned_mass_readout.py",
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
+    },
+    {
+      "bytes": 4360,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/source/natural400_learned_composed.py",
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
+    },
+    {
+      "bytes": 3328,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/baseline_stage427/research/walsh_tree_parameters.py",
+      "sha256": "1ec7d51d4aa5938c82836491a5837c95853f129702a316bf2bebd77c78b021eb"
+    },
+    {
+      "bytes": 12659,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/baseline_stage427/research/initial_walsh_field.py",
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    {
+      "bytes": 5874,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/baseline_stage427/vendor_c0/legacy/ntrain_parameters.py",
+      "sha256": "2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06"
+    },
+    {
+      "bytes": 3691,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/baseline_stage427/vendor_c0/legacy/natural400_readout.py",
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    {
+      "bytes": 16665,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/baseline_stage427/vendor_c0/legacy/ndu_weighted_driver.py",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "bytes": 11039,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_learned8_native_chain_review_20261226_v1/baseline/vendor_c0/research/native_weighted_adapter.py",
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6"
+    },
+    {
+      "bytes": 3442,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_learned8_native_chain_review_20261226_v1/baseline/vendor_c0/legacy/natural400_kernel.py",
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    {
+      "bytes": 10538,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_learned8_native_chain_review_20261226_v1/baseline/research/integration_math.py",
+      "sha256": "f6cd261e4724195ff31af78890e681a0e2b11ddc5ee3482270d491124fd3294d"
+    },
+    {
+      "bytes": 2597,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/MANIFEST.json",
+      "sha256": "42936ffee03c91c1a40b5179cc36a5420b949b95e69b2f326feee3474589b5ac"
+    },
+    {
+      "bytes": 17768,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/SOURCE_DIFFS.patch",
+      "sha256": "6e5bee5f4515728be2daac52c4a6d8ab35f16cd6aadb233e0b70db7c6508987a"
+    },
+    {
+      "bytes": 11243,
+      "path": "/workspace/scratch/29c21622cfa1/root_adaptive_actor_v1/build_overlay.py",
+      "sha256": "a482ff77879b6ccff7b837f6b9976945cac60bbeb1bff9d36724e0ab8023d729"
+    }
+  ],
+  "review_scope": "Six-file additive source overlay; mathematical constructed profile; no execution qualification or full cache consumer.",
+  "schema": "ndu.adaptive-actor.readonly-source-algebra-review.v1",
+  "scientific_calls": 0,
+  "scientific_modules_imported": false
+}
