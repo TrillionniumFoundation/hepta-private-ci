@@ -1,0 +1,141 @@
+--- a/english_fit_cost_gap.py
++++ b/english_fit_cost_gap.py
+@@ -7,12 +7,14 @@
+ import json
+ import math
+ import struct
+-from english_pair_math import HISTORIES, Q24, Q32, controls, legal, nominal_budget, quantize, invariant
++from english_pair_math import ACTIONS, HISTORIES, Q24, Q32, controls, legal, nominal_budget, quantize, invariant
+ from english_pair_fit import critic_projections, critic_scores
+ 
+ CAPS = dict(rows=320, legal_labels=896, pair_gaps=896, dot_terms=716800,
+             gradient_terms=716800, rational_calls=8000000, integer_bits=4096,
+-            sqrt_calls=8, comparisons=1000000, input_bytes=8 << 20, output_bytes=16 << 20)
++            sqrt_calls=8, comparisons=1000000, information_cell_checks=20480,
++            connection_rows=64, connection_visits=192, information_edge_memberships=16384,
++            input_bytes=8 << 20, output_bytes=16 << 20)
+ 
+ def need(ok, message):
+     if not ok:
+@@ -295,6 +297,28 @@
+             witness = next(v for v in relevant if C(S(v[1], v[0]), width) == 0)
+             out["alias_witnesses"].append(dict(action=a, lower_uniform_error=J(D(width, R(2))),
+                 states=[witness[2], witness[3]], claim="lower bound for every deterministic function of these exact800 words only"))
++        state_table = {(r["episode_id"], tuple(r["history"])): r for r in out["states"]}
++        for row in rows:
++            for h in HISTORIES:
++                cell = teacher[row["episode_id"]][str(h)]["support"]
++                need(type(cell) is list and len(cell) == len(set(cell)) and 0 < len(cell) <= 64
++                     and row["episode_id"] in cell
++                     and all(e in cache for e in cell), "fixed positive teacher conditioning cell")
++                chosen = state_table[(row["episode_id"], h)]["selected"]
++                for e in cell:
++                    bump("information_cell_checks")
++                    need(teacher[e][str(h)]["support"] == cell
++                         and state_table[(e, h)]["selected"] == chosen,
++                         "same recorded cell and actor action on each information cell")
++                for side in (0, 1):
++                    if side not in h:
++                        child_cell = teacher[row["episode_id"]][str(h+(side,))]["support"]
++                        need(type(child_cell) is list and 0 < len(child_cell) <= 64,
++                             "bounded refined information cell")
++                        for member in child_cell:
++                            bump("information_edge_memberships")
++                            need(member in cell, "refinement preserves previously observed information")
++        out["actor_measurable_on_teacher_cells"] = True
+         out["phase"] = "four_final_objective_certificates"
+         for a in range(4):
+             out["pending"] = dict(objective_column=a)
+@@ -391,6 +415,44 @@
+         out["phase"], out["pending"] = "fit_same_law_comparison", None
+         out["comparison"] = {}
+         compare_complete_programs(out["programs"], labels, out["comparison"])
++        out["phase"] = "charged_catalogue_to_complete_program"
++        connection = dict(complete=False, rows=[], root_law="uniform original64 fit episodes")
++        out["complete_program_connection"] = connection
++        root_value, baseline_value, candidate_value, total_regret, total_upper = [zero]*5
++        for i, row in enumerate(rows):
++            e = row["episode_id"]
++            bump("connection_rows")
++            out["pending"] = dict(connection_row=i, episode_id=e)
++            original_root = P(teacher[e][str(())]["value"])
++            baseline_u = P(out["comparison"]["rows"][i]["baseline"]["utility"])
++            candidate_u = P(out["comparison"]["rows"][i]["candidate"]["utility"])
++            visited_regret, visited_upper = zero, zero
++            for step in out["programs"]["learned"][i]["events"]:
++                if step["kind"] == "critic":
++                    bump("connection_visits")
++                    record = state_table[(e, tuple(step["history"]))]
++                    need(step["selected"] == ACTIONS[record["selected"]], "original actor identity")
++                    visited_regret = A(visited_regret, P(record["teacher_regret"]))
++                    visited_upper = A(visited_upper, P(record["regret_upper"]))
++            root_value = A(root_value, D(original_root, R(64)))
++            baseline_value = A(baseline_value, D(baseline_u, R(64)))
++            candidate_value = A(candidate_value, D(candidate_u, R(64)))
++            total_regret = A(total_regret, D(visited_regret, R(64)))
++            total_upper = A(total_upper, D(visited_upper, R(64)))
++            connection["rows"].append(dict(episode_id=e, root_charged_catalogue=J(original_root),
++                candidate_terminal=J(candidate_u), baseline_terminal=J(baseline_u),
++                visited_action_regret=J(visited_regret), visited_regret_upper=J(visited_upper)))
++        need(C(S(root_value, candidate_value), total_regret) == 0,
++             "same-law conditional-tower performance difference")
++        class_gap, actual_gain = S(root_value, baseline_value), S(candidate_value, baseline_value)
++        need(C(actual_gain, S(class_gap, total_regret)) == 0
++             and C(total_regret, total_upper) <= 0, "complete program decomposition")
++        connection.update(complete=True, root_charged_catalogue=J(root_value),
++            cheap_baseline_value=J(baseline_value), current_program_value=J(candidate_value),
++            charged_catalogue_vs_cheap_baseline=J(class_gap),
++            current_action_regret=J(total_regret), propagated_action_regret_upper=J(total_upper),
++            complete_program_gain=J(actual_gain), complete_program_gain_lower=J(S(class_gap, total_upper)),
++            scope="exact empirical identity on fit64 and original information cells; no unseen-state bound")
+         out["same_output_full_route_cost_loss"] = ["-5", "4096"]
+         out["class_boundary"] = "original teacher menu has no zero-critic zero-P full-baseline program"
+         out["ideal_master_scope"] = "exact real affine of actual F64 words, clipped; no BLAS-evaluation rounding claim"
+--- a/COMPLETE_PROGRAM_COST_ADVANTAGE_ZH.md
++++ b/COMPLETE_PROGRAM_COST_ADVANTAGE_ZH.md
+@@ -43,7 +43,7 @@
+ 
+ **证明。** 相同输出对同一标签给出相同两错误指标；E、H 项相消，剩余恰是三个 D 与两个 P。取同一 μ 的期望不改变常数。证毕。
+ 
+-原 teacher 在 history 深度 d 的 terminal 分支统一使用 E=2+d、H=2、D=d+1、P=d。其 Refine backup 承接这个收费目录；并没有“选择完整 cheap baseline 程序且未来不再收费 D/P”的分支。原 rollout 的 baseline 分支恰好绕过 critic/P。因此，teacher Q* 是收费动作目录的最优值，不能据其精确拟合推出对 cheap baseline 的改进。
++原 teacher 在 history 深度 d 的 Emit 分支使用 E=2+d、H=2、D=d+1、P=d；Abstain 分支将 H 改为0，E、D、P不变。其 Refine backup 承接这个收费目录；并没有“选择完整 cheap baseline 程序且未来不再收费 D/P”的分支。原 rollout 的 baseline 分支恰好绕过 critic/P。因此，teacher Q* 是收费动作目录的最优值，不能据其精确拟合推出对 cheap baseline 的改进。
+ 
+ 这并非只存在于近似模型。取一个有限世界：两侧只有完整上下文读出正确，任一侧提前终止都产生足够大的错误代价。收费目录的精确最优策略仍可为两次 Refine 再 Emit；即使 teacher 残差、量化误差、selector gap 全为零，它仍比同输出的 cheap baseline 少5/4096。此为解析存在例，未生成或执行新的实验。
+ 
+@@ -57,6 +57,27 @@
+ 
+ 本后继固定检查只消费两个原程序：B 与当前 stable learned。它不创建第三个策略、不训练 advantage head、不改变 tie、也不根据结果选择新候选。
+ 
++### 2.1 动作目录到完整程序的精确连接
++
++固定原64世界及uniform law μ。令 \(V^*_{\rm ch}(s)=\max_aQ^*_{\rm ch}(s,a)\) 是原收费目录teacher值，Π是对原teacher信息单元可测的learned程序。要求这些单元在成员记录中一致、沿每个合法Refine嵌套；因此一个可达子单元不会重新混入已被此前观察排除的世界。Refine的Q是同一条件law下后继 \(V^*_{\rm ch}\) 的期望；终止的Q是含全部累计账的外部J条件期望，不重复扣一次过程费。Π访问Ready状态 \(s_0,\ldots,s_{\tau-1}\)，其中 \(\tau\le3\)，记
++\[
++r_t=V^*_{\rm ch}(s_t)-Q^*_{\rm ch}(s_t,a_t).
++\]
++**命题 A1b。** 在这些同law、同信息与原终值前件下，
++\[
++\mathbb E_\mu V^*_{\rm ch}(s_0)-V_\mu^\Pi
++=\mathbb E_\mu\sum_{t<\tau}r_t,\qquad
++V_\mu^\Pi-V_\mu^B=
++\bigl(\mathbb E_\mu V^*_{\rm ch}(s_0)-V_\mu^B\bigr)
++-\mathbb E_\mu\sum_{t<\tau}r_t.
++\tag{A2b}
++\]
++**证明。** 把终端延拓值设为实际 \(J_\Pi\)。每个Refine条件期望等式及最后终止的条件期望等式，使期望的 \(r_t\) 等于相邻延拓值期望之差。最多3次决策，按同一μ的条件塔相加，全部中间项消去，得到第一式；再减同一个 \(V_\mu^B\) 得第二式。根若已有public输入，先取其原条件teacher值，再按μ平均。不能改成另一个最坏law或用不相容的条件核。证毕。
++
++第二式的第一项是“收费目录最优值相对cheap完整程序的差”，第二项才是“当前actor在收费目录内的损失”。每个visited \(r_t\) 用(A4)上界，便得完整程序收益下界。若第一项已负，将动作损失降到0也不能超过cheap baseline；单纯再拟合critic无法添加缺失程序。
++
++新增固定检查先核teacher support确为一致单元、Refine子单元包含于父单元、同一单元内selected action相同，排除该actor额外区分了teacher已合并的世界；再把每个原rollout的critic事件接回320行。它只使用原已有teacher和两路原标签，精确核(A2b)，不以等式生成缺失数据、不重建teacher。对一般非线性递归，不能照搬这条无权望远镜等式；应使用第7节的正运输界。
++
+ ## 3. 将拟合、量化与 selector 分开
+ 
+ 对一个固定 fit Ready 状态 s，记 q_a=原完整条件 teacher Q*_a，m_a为实际F64 master词所定义的理想实数 affine，经原 clip 后乘64；z_a为原 integer readout 的实际Q32分数除2^32。定义
+@@ -184,7 +205,7 @@
+ \]
+ 两边分别加上baseline本点误差即可得到advantage保守下界。候选后继真实改变量有负项时，必须按已证明的正运输/signed界传播；不能把负gain乘较小导数界。风险的条件资本另用同一联合law作期望塔，零频可能分支不免除硬资源门。完整策略同μ最终门仍保留(A11)的逐输出风险比较，但utility改用真实递归值差。
+ 
+-本稿没有将非零convex Φ称作风险厌恶CRRA，也没有修改runtime正在冻结的非零200步后继。连续全模态、一般NN全局最优、未知运行失败law和物理价格均未由此闭合。
++本稿没有将非零convex Φ称作风险厌恶CRRA，也没有修改runtime正在冻结的非零200步后继。原cheap baseline的0 P调用只在本文f0评价中可直接使用；Φ依赖trueP后，若将cheap程序加入非零目录，必须另明trueP演化、Refine时长及收费合同，不能从共同付费baseline根值机械减去5/4096。连续全模态、一般NN全局最优、未知运行失败law和物理价格均未由此闭合。
+ 
+ ## 8. 固定源检查如何执行
+ 
