@@ -9,6 +9,7 @@
 | 工作 | 实际结果 | 来源 |
 |---|---|---|
 | 有序多 head 执行 | runtime tuple、预算、FinalUse、双 WAL 和恢复；184 项测试通过 | [实现](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9fb449a1759fb908a86ac178ee921e80976a2d50)、[验证](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b8b53b027548497d8736aeacba10cce273dcd081) |
+| NDU prefix → neuron publication → canonical 接续 | 真 worker、双 WAL、journal/witness 与原后续阶段；四库完整 870/870，独立评价缺失仍按原规则拒绝 | [交付](canonical_neuron_continuation/DELIVERY.zh-CN.md) |
 | worker → neuron owner | 实际双 WAL 读回、live owner token、原截止与 journal/witness publication；原三库 762 通过/1 失败，负控修正后定向 5/5 | [源码与原始验证](neuron_owner_bridge/DELIVERY.zh-CN.md) |
 | Objective 材料交接 | 验签、接纳、持久化材料传入 provider，返回时核对 exact inputs；269 项测试通过 | [交付](../cell_system_audit_20261226/objective_canonical_handoff/) |
 | 空 signal 上下文修复 | 在迭代之前检查 policy/window/artifact；真实红绿测试与 86 项通过记录 | [证据](../cell_system_audit_20261226/generator_context_binding/) |
@@ -60,7 +61,7 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 | PRED | 预测缺口及 T1/T2 结果已定位 | 训练、校准的未来预测替换零值通道 |
 | CTRL | NDU 数值契约与递归信用推导 | 实际模型估计、约束控制和 feedback |
 | VERIFY | Rust 全对象重算、固定机器码证明、身份负控 | 独立评价、数据隔离及生产注册 |
-| ACT | FinalUse、实际 worker 执行、双 WAL 及真实 neuron owner journal/witness | canonical 接续、冷 owner 恢复及生产入口 |
+| ACT | FinalUse、实际 worker 执行、双 WAL 及真实 neuron owner journal/witness | 冷 owner 恢复、独立评价及生产入口 |
 | LEARN | native scalar delta、完整候选和模型内信用实验 | 真实 eligibility/propensity、独立采用与多代改进器 |
 
 以一个共同生命周期契约、两个计算模板和七个功能谱系作为工程起点。七不是已证明的最优数量；分化数、实例数和共享计算需要同预算消融。主线十一类 role、七种 owner façade 和七职责属于不同层级。

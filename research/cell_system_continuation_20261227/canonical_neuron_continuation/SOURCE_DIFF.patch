@@ -1,0 +1,1473 @@
+--- a/codex-rs/hepta-agentd/src/intelligence_neuron_worker_test_support.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_neuron_worker_test_support.rs
+@@ -0,0 +1,356 @@
++//! Real local Reader/Unix issuer/WAL/witness, with explicit test authority and
++//! calibration selections. These fixtures install no product provider.
++use super::*;
++use codex_hepta_contracts::FinalUseGrant;
++use codex_hepta_contracts::FinalUseRevocations;
++use codex_hepta_contracts::SignedFinalUseGrant;
++use codex_hepta_infer_core::durable_control::Assignment;
++use codex_hepta_infer_core::durable_control::InferenceRequest;
++use codex_hepta_infer_core::durable_control::Reservation;
++use codex_hepta_infer_core::neuron_feature_request_digest_v1;
++use codex_hepta_infer_core::sequence_feature_v3::FeatureCoordinatesV3;
++use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;
++use codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;
++use codex_hepta_infer_core::sequence_feature_v3::ImmutableFeatureSequenceV3;
++use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
++use std::collections::BTreeSet;
++use std::io::Write;
++use std::os::unix::fs::MetadataExt;
++use std::os::unix::fs::OpenOptionsExt;
++use std::os::unix::fs::PermissionsExt;
++use std::sync::Arc;
++use std::sync::OnceLock;
++use tokio::io::AsyncReadExt;
++use tokio::io::AsyncWriteExt;
++use worker::final_use_authorizer::FinalUseAuthorizerConfig;
++use worker::final_use_authorizer::NeuronFeatureGrantOutcomeV2;
++use worker::final_use_authorizer::NeuronFeatureGrantRequestV2;
++use worker::final_use_authorizer::NeuronFeatureGrantResponseV2;
++use worker::final_use_authorizer::UnixFinalUseAuthorizer;
++
++pub fn file(root: &std::path::Path, name: &str) -> Result<std::fs::File> {
++    let file = std::fs::OpenOptions::new()
++        .read(true)
++        .write(true)
++        .create(true)
++        .truncate(false)
++        .mode(0o600)
++        .open(root.join(name))?;
++    file.sync_all()?;
++    std::fs::File::open(root)?.sync_all()?;
++    Ok(file)
++}
++
++pub fn scope(objective: Digest32) -> neuron::JournalScope {
++    neuron::JournalScope {
++        scope_digest: Digest32::of_parts(&[
++            b"hepta.neuron.subject-scope.v1",
++            &7_u32.to_be_bytes(),
++            b"subject",
++        ]),
++        objective_digest: objective,
++    }
++}
++
++pub fn source(expiry: u64) -> Result<worker::SequenceReaderProviderV1> {
++    static PROFILE: OnceLock<worker::SequenceReaderRuntimeV1> = OnceLock::new();
++    let profile = PROFILE
++        .get_or_init(|| {
++            let image = format!("/proc/{}/exe", std::process::id());
++            let out = std::process::Command::new("sha256sum")
++                .arg(image)
++                .output()
++                .expect("actual image");
++            assert!(out.status.success());
++            let text = String::from_utf8(out.stdout).expect("image digest");
++            let digest = text
++                .split_whitespace()
++                .next()
++                .expect("digest")
++                .parse()
++                .expect("digest");
++            worker::SequenceReaderRuntimeV1::bootstrap(digest).expect("actual executable profile")
++        })
++        .clone();
++    let identity = FeatureSequenceIdentityV3 {
++        base: SharedFeatureIdentityV2 {
++            principal_id: id("subject"),
++            purpose_id: id("reader"),
++            scope_id: id("scope"),
++            generation: generation(1),
++            authority_epoch: 1,
++            encoder_digest: digest("encoder"),
++            tokenizer_digest: digest("tokenizer"),
++            preprocessor_digest: digest("preprocessor"),
++            normalizer_digest: digest("normalizer"),
++            quantization_digest: digest("q24"),
++            source_frontier_digest: digest("frontier"),
++            input_digest: digest("complete source"),
++        },
++        modality: FeatureModalityV3::Text,
++        preprocessing_digest: digest("sequence-preprocess"),
++        adapter_digest: digest("sequence-adapter"),
++    };
++    let bytes = serde_json::to_vec(&serde_json::json!({
++        "schema":"hepta.sequence-reader.head.v1", "cell_id":"reader",
++        "encoder_digest":identity.base.encoder_digest.to_string(), "tokenizer_digest":identity.base.tokenizer_digest.to_string(),
++        "normalizer_digest":identity.base.normalizer_digest.to_string(), "quantization_digest":identity.base.quantization_digest.to_string(),
++        "preprocessing_digest":identity.preprocessing_digest.to_string(), "adapter_digest":identity.adapter_digest.to_string(),
++        "modality":"text", "attention":"causal", "query_q24":[Q24,0], "key_q24":[0,Q24], "value_q24":[Q24,0], "local_q24":[0,Q24], "bias_q24":0
++    }))?;
++    let mut artifact = tempfile::tempfile()?;
++    artifact.write_all(&bytes)?;
++    let artifact = worker::LoadedSequenceHeadV1::load(artifact, Digest32::of_bytes(&bytes))?;
++    let sequence = Arc::new(ImmutableFeatureSequenceV3::build(
++        identity,
++        expiry,
++        /*rows*/ 2,
++        /*width*/ 2,
++        Arc::from(vec![Q24, 0, 0, Q24]),
++        Arc::from(vec![1, 1]),
++        Arc::from(vec![FeatureCoordinatesV3::default(); 2]),
++    )?);
++    Ok(worker::SequenceReaderProviderV1::bind(
++        artifact,
++        sequence,
++        profile,
++        worker::SequenceReaderHostConfigV1 {
++            model_id: id("reader-model"),
++            maximum_attention_pairs: 3,
++        },
++    )?)
++}
++
++#[derive(Clone, Copy)]
++pub enum ResourceProfile {
++    Functional,
++    RejectAllocation,
++}
++
++pub fn owner(
++    root: &std::path::Path,
++    reader: &worker::CellSequenceReaderV1<'_>,
++    objective: Digest32,
++    name: &str,
++    resources: ResourceProfile,
++) -> Result<worker::SequenceNeuronOwnerV1<neuron::FileAnchorWitnessStore>> {
++    let native = neuron::SparseConfig {
++        model_digest: reader.head_digest(),
++        normalization_digest: digest("normalizer"),
++        generation: generation(1),
++        width: 5,
++        top_k: 1,
++        temporal_decay_q24: Q24 / 2,
++        inhibition_gain_q24: Q24,
++        inhibition: vec![],
++        activity_decay_q24: 0,
++        target_activity_q24: Q24 / 8,
++        threshold_rate_q24: Q24 / 8,
++        threshold_min_q24: -Q24,
++        threshold_max_q24: Q24,
++        eligibility_decay_q24: Q24 / 2,
++    };
++    let selected = reader.runtime();
++    let config = neuron::NeuronRuntimeConfigV1 {
++        config_id: id("config"),
++        generation: generation(1),
++        model_id: selected.model_id.clone(),
++        model_manifest_digest: selected.model_manifest_digest,
++        encoder_digest: digest("encoder"),
++        head_digest: reader.head_digest(),
++        weights_digest: selected.weights_digest,
++        tokenizer_digest: selected.tokenizer_digest,
++        preprocessor_digest: selected.preprocessor_digest,
++        quantization_digest: selected.quantization_digest,
++        runtime_digest: selected.runtime_digest,
++        device_digest: selected.device_digest,
++        normalization_digest: native.normalization_digest,
++        native_config_digest: native.digest()?,
++        input_feature_dimension: 4,
++        state_width: 5,
++        modulator_dimension: 1,
++        calibration: neuron::NeuronCalibrationProfileV1 {
++            calibration_artifact_digest: digest("fixture calibration"),
++            ood_artifact_digest: digest("fixture ood"),
++            generation: generation(1),
++            valid_from_sequence: 1,
++            expires_after_sequence: 32,
++            zero_confidence_error_q24: 16 * Q24,
++            maximum_in_domain_error_q24: 8 * Q24,
++            minimum_confidence_ppm: 500_000,
++            maximum_ood_ppm: 500_000,
++            minimum_active_ppm: 100_000,
++            maximum_active_ppm: 300_000,
++            maximum_projection_count: 8,
++            measured_ece_ppm: 1000,
++            maximum_ece_ppm: 50_000,
++            measured_false_acceptance_ppm: 1000,
++            maximum_false_acceptance_ppm: 20_000,
++        },
++        // This functional fixture allows the original 30s neural window, not a
++        // production latency qualification. Allocation rejection is exercised
++        // separately with the real worker's nonzero allocation receipt.
++        resource_envelope: neuron::NeuronResourceEnvelopeV1 {
++            p95_latency_micros: 15_000_000,
++            p99_latency_micros: 30_000_000,
++            transient_allocation_bytes: match resources {
++                ResourceProfile::Functional => 1_000_000,
++                ResourceProfile::RejectAllocation => 1,
++            },
++            checkpoint_bytes: 8192,
++            write_amplification_ppm: 4_000_000,
++        },
++    };
++    let witness = neuron::FileAnchorWitnessStore::open(
++        file(root, &format!("{name}-witness"))?,
++        scope(objective),
++        generation(1),
++        /*max_records*/ 32,
++    )?;
++    let runtime = neuron::NeuronRuntime::bootstrap_bound_v2(
++        file(root, &format!("{name}-journal"))?,
++        file(root, &format!("{name}-binding"))?,
++        scope(objective),
++        /*max_records*/ 32,
++        neuron::NeuronRuntimeBindingV2::new(native, config)?,
++        witness,
++    )?;
++    Ok(worker::SequenceNeuronOwnerV1::new(runtime)?)
++}
++
++pub fn tick(input: &CanonicalPortInputV1, body: u64) -> neuron::NeuronTickInputV1 {
++    let values = vec![Q24, 0, 0, Q24];
++    neuron::NeuronTickInputV1 {
++        tick_id: id("request"),
++        subject_id: id("subject"),
++        logical_sequence: 1,
++        monotonic_time_micros: 10,
++        checkpoint_digest: Digest32::ZERO,
++        input_feature_digest: neuron::canonical_feature_vector_digest_v1(&values),
++        feature_vector_q24: values,
++        objective_digest: input.objective_digest,
++        ndu_snapshot_digest: input.predecessor_digest,
++        body_generation: Some(body),
++        modulator_digest: None,
++    }
++}
++
++pub fn assign(
++    control: &mut DurableInferenceControl,
++    plan: &worker::neuron_microbatch::NeuronFeaturePlanV2,
++    context: &worker::SequenceReaderPlanContextV1,
++) -> Result<()> {
++    let submitted = control.submit(
++        wall_clock_ms()?,
++        InferenceRequest {
++            request_id: context.request_id.to_string(),
++            principal_id: "subject".into(),
++            model_digest: plan.runtime().model_manifest_digest.to_string(),
++            payload_digest: neuron_feature_request_digest_v1(plan.request())?.to_string(),
++            maximum_tokens: 1,
++            deadline_ms: context.deadline_unix_ms,
++            semantic_digest: plan.digest().to_string(),
++        },
++    )?;
++    let reserved = control.reserve(
++        wall_clock_ms()?,
++        context.request_id.as_str(),
++        submitted.revision,
++        Reservation {
++            reservation_id: context.reservation_id.to_string(),
++            quota_units: 1,
++            maximum_tokens: 1,
++            authority_epoch: 1,
++            valid_until_ms: context.deadline_unix_ms,
++        },
++    )?;
++    control.assign(
++        context.request_id.as_str(),
++        reserved.revision,
++        Assignment {
++            worker_id: context.worker_id.to_string(),
++            worker_generation: 1,
++            assignment_digest: digest("fixture assignment").to_string(),
++        },
++    )?;
++    Ok(())
++}
++
++pub async fn transport(
++    root: &std::path::Path,
++    context: &worker::SequenceReaderPlanContextV1,
++) -> Result<(
++    worker::SequenceReaderHostV2,
++    tokio::task::JoinHandle<Result<Digest32>>,
++)> {
++    std::fs::set_permissions(root, std::fs::Permissions::from_mode(0o700))?;
++    let socket = root.join("feature.sock");
++    let listener = tokio::net::UnixListener::bind(&socket)?;
++    std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o600))?;
++    let signing = SigningKey::from_bytes(&[23; 32]);
++    let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
++        issuer_socket: socket,
++        issuer_uid: root.metadata()?.uid(),
++        signer_id: "test.issuer".into(),
++        verifying_key: signing.verifying_key().to_bytes(),
++        authority_state_dir: root.join("final-use-authority"),
++        authority_epoch: 1,
++        revocation_revision: 1,
++        revoked_grant_ids: BTreeSet::new(),
++        issuer_timeout_ms: 2000,
++        issuer_process_identity: None,
++    })?;
++    let metrics = neuron::NeuronMetricsGroupCommitWriterV1::open(
++        file(root, "metrics")?,
++        context.scope_digest,
++        generation(1),
++    )?;
++    let host = authorizer.into_sequence_reader_host(
++        context.worker_id.clone(),
++        generation(1),
++        context.scope_digest,
++        metrics,
++    )?;
++    let server = tokio::spawn(async move {
++        let (mut stream, _) = listener.accept().await?;
++        let size = usize::try_from(stream.read_u32().await?)?;
++        if size == 0 || size > 16 * 1024 {
++            return Err("frame bound".into());
++        }
++        let mut bytes = vec![0; size];
++        stream.read_exact(&mut bytes).await?;
++        let request: NeuronFeatureGrantRequestV2 = serde_json::from_slice(&bytes)?;
++        let plan_digest = request.validate()?.digest();
++        let now = wall_clock_ms()?;
++        let grant = FinalUseGrant {
++            schema_version: 1,
++            signer_id: "test.issuer".into(),
++            authority_epoch: 1,
++            grant_id: "test.feature-grant".into(),
++            nonce: [97; 32],
++            binding: request.binding.clone(),
++            not_before_unix_ms: now.saturating_sub(1000),
++            expires_at_unix_ms: request.proposal.deadline_unix_ms.min(now + 30_000),
++        };
++        let signature = signing.sign(&grant.signing_bytes()?).to_bytes().to_vec();
++        let response = NeuronFeatureGrantResponseV2 {
++            schema_version: request.schema_version,
++            operation: request.operation,
++            plan_digest: request.plan_digest,
++            revocations: FinalUseRevocations {
++                authority_epoch: 1,
++                revision: 1,
++                revoked_grant_ids: BTreeSet::new(),
++            },
++            result: NeuronFeatureGrantOutcomeV2::Granted {
++                grant: Box::new(SignedFinalUseGrant { grant, signature }),
++            },
++        };
++        let bytes = serde_json::to_vec(&response)?;
++        stream.write_u32(u32::try_from(bytes.len())?).await?;
++        stream.write_all(&bytes).await?;
++        stream.flush().await?;
++        Ok(plan_digest)
++    });
++    Ok((host, server))
++}
+--- a/codex-rs/hepta-agentd/src/intelligence_neuron_worker_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_neuron_worker_tests.rs
+@@ -0,0 +1,328 @@
++//! Actual Objective/NDU -> real worker/dual-WAL -> owned neuron publication ->
++//! canonical continuation. Independent evaluation remains absent and rejected.
++use super::*;
++use codex_hepta_infer_core::durable_control::DurableInferenceControl;
++use codex_hepta_infer_worker_host as worker;
++use codex_hepta_intelligence::suspend_after_ndu;
++use codex_hepta_neuron as neuron;
++
++type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
++#[path = "intelligence_neuron_worker_test_support.rs"]
++mod support;
++
++#[derive(Clone, Copy)]
++enum Case {
++    MissingEvaluation,
++    DifferentRequest,
++    ForeignOwnerToken,
++    OwnerDrift,
++    WitnessExclusiveWriter,
++    Deadline,
++    ForeignPrefix,
++    PureFallback,
++    ResourceAbstention,
++}
++
++async fn exercise(case: Case) -> Result<()> {
++    let root = tempfile::tempdir()?;
++    let mut fixture = fixture();
++    let objective = fixture.request.snapshot.objective_digest();
++    let body = fixture.request.snapshot.body_generation().get();
++    fixture.request.budget.total_micros = 90_000_000;
++    // Includes real signed freshness-file reads, FinalUse acquisition and image
++    // verification. The expiry case waits out this same original window only
++    // after actual publication; it must not expire during pre-dispatch checks.
++    fixture.request.budget.neural_micros = 30_000_000;
++    let expiry = wall_clock_ms()? + 60_000;
++    let source = support::source(expiry)?;
++    let reader = worker::CellSequenceReaderV1::bind(
++        &source,
++        worker::CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0)?,
++        digest("frontier"),
++    )?;
++    let resources = if matches!(case, Case::ResourceAbstention) {
++        support::ResourceProfile::RejectAllocation
++    } else {
++        support::ResourceProfile::Functional
++    };
++    let mut owner = support::owner(root.path(), &reader, objective, "owner", resources)?;
++    let foreign = support::owner(root.path(), &reader, objective, "foreign", resources)?;
++    let authority = root.path().join("canonical-authority.json");
++    write_authority_file(
++        &authority,
++        &fixture.owners,
++        fixture.request.snapshot.revocation_frontier_digest(),
++    );
++    let mut oracle = FileBackedFreshnessOracleV1::new(authority.clone(), authority_verifier());
++    let mut ports = AgentdOwnerPortsV1::new(fixture.inputs, /*evaluation_session*/ None);
++    let mut prefix = suspend_after_ndu(
++        fixture.request,
++        &mut ports,
++        &mut oracle,
++        Instant::now() + Duration::from_secs(60),
++    )?;
++    let input = prefix.neural_input()?;
++    let mut tick = support::tick(&input, body);
++    let expected = if matches!(case, Case::ForeignOwnerToken) {
++        foreign.runtime()
++    } else {
++        owner.runtime()
++    }
++    .prepare_feature_request(tick.clone())?;
++    let token = prefix.prepare_neural_request(expected)?;
++    let deadline = token.deadline();
++    assert!(matches!(
++        prefix.prepare_neural_request(owner.runtime().prepare_feature_request(tick.clone())?),
++        Err(CanonicalIntelligenceError::ContinuationAlreadyPrepared)
++    ));
++    if matches!(case, Case::PureFallback) {
++        drop(token);
++        assert!(matches!(
++            prefix.resume(),
++            Err(CanonicalIntelligenceError::ContinuationBinding)
++        ));
++        assert!(ports.neural_tick.is_some());
++        assert_eq!(owner.runtime().current_anchor()?, None);
++        return Ok(());
++    }
++    if matches!(case, Case::DifferentRequest) {
++        tick.monotonic_time_micros += 1;
++    }
++    let context = worker::SequenceReaderPlanContextV1 {
++        request_id: tick.tick_id.clone(),
++        worker_id: id("worker"),
++        reservation_id: id("reservation"),
++        deadline_unix_ms: expiry,
++        scope_digest: support::scope(objective).scope_digest,
++        ndu_snapshot_digest: input.predecessor_digest,
++    };
++    let actual = owner.runtime().prepare_feature_request(tick.clone())?;
++    let request = reader.bind_neuron_request(&actual, &context)?;
++    let plan = reader.freeze_cell_plan(&request, &context)?;
++    let mut control =
++        DurableInferenceControl::open(root.path().join("control"), /*capacity*/ 8)?;
++    support::assign(&mut control, &plan, &context)?;
++    let (mut host, server) = support::transport(root.path(), &context).await?;
++    let dispatch = worker::NeuronSequenceDispatchV1 {
++        reader: &reader,
++        context: &context,
++        control: &mut control,
++        attempt_file: support::file(root.path(), "acquire")?,
++        resources: worker::neuron_microbatch::NeuronHostResourceSampleV1::default(),
++        input: tick,
++        deadline,
++    };
++    let material = host
++        .prepare_neuron_tick(&mut owner, dispatch, || {
++            prefix
++                .revalidate_neural_input()
++                .map(|_| ())
++                .map_err(|_| worker::NeuronSequenceBridgeErrorV1::CurrentnessUnavailable)
++        })
++        .await?;
++    assert_eq!(server.await??, plan.digest());
++    let publication = material.commit_with_context(&mut owner, token, || {
++        prefix
++            .revalidate_neural_input()
++            .map(|_| ())
++            .map_err(|_| worker::NeuronSequenceBridgeErrorV1::CurrentnessUnavailable)
++    })?;
++    assert_eq!(
++        publication.fact().feature().drive_q24,
++        vec![10_485_760, 0, 0, 0, 0]
++    );
++    let observed = publication.fact().neuron();
++    println!(
++        "ACTUAL_NEURON_RESOURCE {:?}",
++        observed.tick.resource_receipt
++    );
++    if matches!(case, Case::ResourceAbstention) {
++        assert!(observed.tick.resource_receipt.transient_allocation_bytes > 1);
++        assert!(observed.tick.abstain && observed.signal.abstain);
++    } else {
++        assert!(!observed.signal.abstain, "observed={observed:?}");
++    }
++    let anchor = owner
++        .runtime()
++        .current_anchor()?
++        .expect("actual publication");
++    let before = [
++        std::fs::read(root.path().join("control"))?,
++        std::fs::read(root.path().join("metrics"))?,
++        std::fs::read(root.path().join("owner-journal"))?,
++    ];
++    match case {
++        Case::OwnerDrift => {
++            let mut owners = fixture.owners;
++            owners[2].generation = generation(99);
++            write_authority_file(&authority, &owners, digest("revocation-frontier"));
++        }
++        Case::WitnessExclusiveWriter => {
++            assert!(matches!(
++                neuron::FileAnchorWitnessStore::open(
++                    support::file(root.path(), "owner-witness")?,
++                    support::scope(objective),
++                    generation(1),
++                    /*max_records*/ 32
++                ),
++                Err(neuron::WitnessStoreError::Busy)
++            ));
++        }
++        Case::Deadline => {
++            tokio::time::sleep_until(
++                tokio::time::Instant::from_std(deadline) + Duration::from_millis(2),
++            )
++            .await
++        }
++        Case::MissingEvaluation
++        | Case::DifferentRequest
++        | Case::ForeignOwnerToken
++        | Case::ForeignPrefix
++        | Case::PureFallback
++        | Case::ResourceAbstention => {}
++    }
++    let result = if matches!(case, Case::ForeignPrefix) {
++        drop(prefix);
++        let mut other = super::fixture();
++        other.request.budget.total_micros = 90_000_000;
++        other.request.budget.neural_micros = 30_000_000;
++        let mut other_ports =
++            AgentdOwnerPortsV1::new(other.inputs, /*evaluation_session*/ None);
++        let mut other_oracle =
++            FileBackedFreshnessOracleV1::new(authority.clone(), authority_verifier());
++        let mut other_prefix = suspend_after_ndu(
++            other.request,
++            &mut other_ports,
++            &mut other_oracle,
++            Instant::now() + Duration::from_secs(60),
++        )?;
++        let mut next = support::tick(&other_prefix.neural_input()?, body);
++        next.tick_id = id("request-2");
++        next.logical_sequence = 2;
++        next.monotonic_time_micros = 20;
++        next.checkpoint_digest = anchor.checkpoint_digest;
++        let other_token =
++            other_prefix.prepare_neural_request(owner.runtime().prepare_feature_request(next)?)?;
++        drop(other_token);
++        other_prefix.resume_with_neuron(publication.into_publication(), owner.runtime())
++    } else {
++        prefix.resume_with_neuron(publication.into_publication(), owner.runtime())
++    };
++    match case {
++        Case::MissingEvaluation | Case::WitnessExclusiveWriter => {
++            let missing = AgentdOwnerPortsV1::reject(
++                CanonicalStageV1::EvaluationAdmitted,
++                "signed evaluation",
++            );
++            assert_eq!(
++                result,
++                Err(CanonicalIntelligenceError::PortFailure {
++                    stage: CanonicalStageV1::EvaluationAdmitted,
++                    class: missing.class,
++                    evidence_digest: missing.evidence_digest
++                })
++            );
++        }
++        Case::DifferentRequest | Case::ForeignOwnerToken => assert!(
++            matches!(
++                result,
++                Err(CanonicalIntelligenceError::PortFailure {
++                    stage: CanonicalStageV1::NeuralSignalCollected,
++                    ..
++                })
++            ),
++            "{result:?}"
++        ),
++        Case::OwnerDrift => assert_eq!(
++            result,
++            Err(CanonicalIntelligenceError::StaleOwner(id("neuron.runtime")))
++        ),
++        Case::Deadline => assert!(
++            matches!(
++                result,
++                Err(CanonicalIntelligenceError::ContinuationDeadline(
++                    CanonicalStageV1::NeuralSignalCollected
++                ))
++            ),
++            "{result:?}"
++        ),
++        Case::ForeignPrefix => assert!(
++            matches!(result, Err(CanonicalIntelligenceError::ContinuationBinding)),
++            "{result:?}"
++        ),
++        Case::ResourceAbstention => assert_eq!(
++            result,
++            Err(CanonicalIntelligenceError::PortFailure {
++                stage: CanonicalStageV1::NeuralSignalCollected,
++                class: CanonicalPortFailureClassV1::Rejected,
++                evidence_digest: Digest32::of_parts(&[
++                    b"hepta.canonical-neural-publication.v1",
++                    b"neuron abstained"
++                ]),
++            })
++        ),
++        Case::PureFallback => unreachable!("returned before worker contact"),
++    }
++    assert!(ports.objective_envelope.is_none() && ports.utility_contributions.is_none());
++    assert!(
++        ports.neural_tick.is_some(),
++        "pure sparse fallback was not called"
++    );
++    assert_eq!(
++        [
++            std::fs::read(root.path().join("control"))?,
++            std::fs::read(root.path().join("metrics"))?,
++            std::fs::read(root.path().join("owner-journal"))?
++        ],
++        before
++    );
++    drop(host);
++    let metrics = neuron::NeuronMetricsGroupCommitWriterV1::open(
++        support::file(root.path(), "metrics")?,
++        context.scope_digest,
++        generation(1),
++    )?;
++    assert_eq!(metrics.completed_execution_count(), 1);
++    println!(
++        "HEPTA_CANONICAL_NEURON actual_worker=1 actual_publication=1 repeated_neural_port=0 independent_evaluation_installed=false"
++    );
++    Ok(())
++}
++
++#[tokio::test]
++async fn actual_worker_publication_resumes_to_original_missing_evaluation_boundary() -> Result<()> {
++    exercise(Case::MissingEvaluation).await
++}
++#[tokio::test]
++async fn continuation_rejects_different_actual_request_even_with_matching_objective_and_ndu()
++-> Result<()> {
++    exercise(Case::DifferentRequest).await
++}
++#[tokio::test]
++async fn continuation_rejects_same_config_token_from_foreign_live_owner() -> Result<()> {
++    exercise(Case::ForeignOwnerToken).await
++}
++#[tokio::test]
++async fn post_publication_owner_drift_prevents_canonical_use() -> Result<()> {
++    exercise(Case::OwnerDrift).await
++}
++#[tokio::test]
++async fn published_owner_retains_exclusive_witness_and_rejects_second_writer() -> Result<()> {
++    exercise(Case::WitnessExclusiveWriter).await
++}
++#[tokio::test]
++async fn post_publication_deadline_is_not_renewed_at_resume() -> Result<()> {
++    exercise(Case::Deadline).await
++}
++#[tokio::test]
++async fn publication_cannot_be_transferred_to_an_identical_second_prefix() -> Result<()> {
++    exercise(Case::ForeignPrefix).await
++}
++#[tokio::test]
++async fn issued_request_cannot_fall_back_to_the_pure_sparse_port() -> Result<()> {
++    exercise(Case::PureFallback).await
++}
++#[tokio::test]
++async fn actual_worker_resource_abstention_cannot_become_canonical_success() -> Result<()> {
++    exercise(Case::ResourceAbstention).await
++}
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -18,6 +18,10 @@
+ use std::fs::OpenOptions;
+ 
+ use super::*;
++
++#[cfg(target_os = "linux")]
++#[path = "intelligence_neuron_worker_tests.rs"]
++mod neuron_worker;
+ use codex_hepta_context_compiler::ContextItem;
+ use codex_hepta_context_compiler::ContextRole;
+ use codex_hepta_intelligence::CanonicalBudgetV1;
+--- a/codex-rs/hepta-agentd/src/neuron_runtime.rs
++++ b/codex-rs/hepta-agentd/src/neuron_runtime.rs
+@@ -16,6 +16,7 @@
+ use codex_hepta_neuron::NeuronRuntimeOutputV1;
+ use codex_hepta_neuron::NeuronTickInputV1;
+ use codex_hepta_neuron::PreparedNeuronFeatureRequestV1;
++use codex_hepta_neuron::PublishedNeuronTickV1;
+ 
+ pub struct AgentdNeuronOwner<W, P>
+ where
+@@ -61,6 +62,18 @@
+         self.runtime.tick_prepared_feature(&mut model, prepared)
+     }
+ 
++    /// Preserve an opaque host continuation through the real owned adapter and
++    /// witnessed publication. No historical output can be relabelled here.
++    pub fn tick_prepared_feature_with_context<C>(
++        &mut self,
++        prepared: PreparedNeuronFeatureRequestV1,
++        context: C,
++    ) -> Result<PublishedNeuronTickV1<C>, NeuronRuntimeError> {
++        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
++        self.runtime
++            .tick_prepared_feature_with_context(&mut model, prepared, context)
++    }
++
+     /// Start a successor journal segment while preserving the owner boundary.
+     pub fn rollover(&mut self, file: File, max_records: usize) -> Result<(), NeuronRuntimeError> {
+         self.runtime.rollover(file, max_records)
+--- a/codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs
++++ b/codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs
+@@ -96,7 +96,9 @@
+ }
+ 
+ impl<'a> CellSequenceReaderV1<'a> {
+-    pub(crate) fn bind_neuron_request(
++    /// Describe the exact preflight request for the host's ordinary owner
++    /// admission. This creates no reservation, grant or dispatch permission.
++    pub fn bind_neuron_request(
+         &self,
+         prepared: &codex_hepta_neuron::PreparedNeuronFeatureRequestV1,
+         context: &SequenceReaderPlanContextV1,
+--- a/codex-rs/hepta-infer-worker-host/src/lib.rs
++++ b/codex-rs/hepta-infer-worker-host/src/lib.rs
+@@ -44,6 +44,7 @@
+ pub use neuron_microbatch::NeuronSequenceCommitV1;
+ pub use neuron_microbatch::NeuronSequenceDispatchV1;
+ pub use neuron_microbatch::NeuronSequenceOriginV1;
++pub use neuron_microbatch::NeuronSequencePublicationV1;
+ pub use neuron_microbatch::PreparedNeuronSequenceV1;
+ pub use neuron_microbatch::SequenceNeuronOwnerV1;
+ pub use neuron_microbatch::SequenceReaderHostErrorV2;
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
+@@ -48,6 +48,7 @@
+ pub use sequence_host_v2::NeuronSequenceCommitV1;
+ pub use sequence_host_v2::NeuronSequenceDispatchV1;
+ pub use sequence_host_v2::NeuronSequenceOriginV1;
++pub use sequence_host_v2::NeuronSequencePublicationV1;
+ pub use sequence_host_v2::PreparedNeuronSequenceV1;
+ pub(crate) use sequence_host_v2::SequenceHostMaterialV1;
+ pub use sequence_host_v2::SequenceNeuronOwnerV1;
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_sequence_bridge_v1.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_sequence_bridge_v1.rs
+@@ -12,6 +12,7 @@
+ use codex_hepta_neuron::NeuronRuntimeOutputV1;
+ use codex_hepta_neuron::NeuronTickInputV1;
+ use codex_hepta_neuron::PreparedNeuronFeatureRequestV1;
++use codex_hepta_neuron::PublishedNeuronTickV1;
+ 
+ use super::*;
+ use crate::CellSequenceReaderV1;
+@@ -103,6 +104,23 @@
+     host_queue: Option<u64>,
+ }
+ 
++/// The original dual-WAL fact plus its same-call owned neuron publication.
++/// Historical readback alone cannot construct this continuation material.
++#[must_use]
++pub struct NeuronSequencePublicationV1<C> {
++    fact: NeuronSequenceCommitV1,
++    publication: PublishedNeuronTickV1<C>,
++}
++
++impl<C> NeuronSequencePublicationV1<C> {
++    pub fn fact(&self) -> &NeuronSequenceCommitV1 {
++        &self.fact
++    }
++    pub fn into_publication(self) -> PublishedNeuronTickV1<C> {
++        self.publication
++    }
++}
++
+ impl PreparedNeuronSequenceV1 {
+     pub fn input(&self) -> &NeuronTickInputV1 {
+         self.prepared.input()
+@@ -114,8 +132,21 @@
+     pub fn commit<W: AnchorWitnessStore>(
+         self,
+         owner: &mut SequenceNeuronOwnerV1<W>,
++        current: impl FnMut() -> Result<(), NeuronSequenceBridgeErrorV1>,
++    ) -> Result<NeuronSequenceCommitV1, NeuronSequenceBridgeErrorV1> {
++        self.commit_with_context(owner, (), current)
++            .map(|value| value.fact)
++    }
++
++    /// Bind the host's original opaque continuation during the actual owner
++    /// publication. Failure/late publication drops that continuation context;
++    /// the historical fact in an error cannot become a current success token.
++    pub fn commit_with_context<W: AnchorWitnessStore, C>(
++        self,
++        owner: &mut SequenceNeuronOwnerV1<W>,
++        context: C,
+         mut current: impl FnMut() -> Result<(), NeuronSequenceBridgeErrorV1>,
+-    ) -> Result<NeuronSequenceCommitV1, NeuronSequenceBridgeErrorV1> {
++    ) -> Result<NeuronSequencePublicationV1<C>, NeuronSequenceBridgeErrorV1> {
+         current()?;
+         check_deadline(self.deadline, self.unix_deadline)?;
+         owner
+@@ -133,16 +164,19 @@
+             *slot = Some((self.request, self.receipt.clone()));
+         }
+         let input = self.prepared.input().clone();
+-        let result = owner.owner.tick_prepared_feature(self.prepared);
++        let result = owner
++            .owner
++            .tick_prepared_feature_with_context(self.prepared, context);
+         // A preflight rejection must not leave a usable receipt in the port.
+         owner
+             .slot
+             .lock()
+             .map_err(|_| NeuronSequenceBridgeErrorV1::ReconcileOnly)?
+             .take();
++        let publication = result.map_err(NeuronSequenceBridgeErrorV1::Owner)?;
+         let fact = NeuronSequenceCommitV1 {
+             input,
+-            neuron: result.map_err(NeuronSequenceBridgeErrorV1::Owner)?,
++            neuron: publication.output().clone(),
+             feature: self.receipt,
+             origin: self.origin,
+             original_host_queue_micros: self.host_queue,
+@@ -156,7 +190,7 @@
+                 cause: Box::new(cause),
+             });
+         }
+-        Ok(fact)
++        Ok(NeuronSequencePublicationV1 { fact, publication })
+     }
+ }
+ 
+--- a/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs
++++ b/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs
+@@ -223,5 +223,6 @@
+ pub use neuron_bridge::NeuronSequenceCommitV1;
+ pub use neuron_bridge::NeuronSequenceDispatchV1;
+ pub use neuron_bridge::NeuronSequenceOriginV1;
++pub use neuron_bridge::NeuronSequencePublicationV1;
+ pub use neuron_bridge::PreparedNeuronSequenceV1;
+ pub use neuron_bridge::SequenceNeuronOwnerV1;
+--- a/codex-rs/hepta-intelligence/src/canonical.rs
++++ b/codex-rs/hepta-intelligence/src/canonical.rs
+@@ -475,6 +475,8 @@
+     MissingOwner(String),
+     InvalidBudget,
+     ContinuationDeadline(CanonicalStageV1),
++    ContinuationBinding,
++    ContinuationAlreadyPrepared,
+     FreshnessUnavailable(StableId),
+     StaleOwner(StableId),
+     KeyDrift(StableId),
+@@ -664,6 +666,7 @@
+ #[path = "canonical_continuation.rs"]
+ mod continuation;
+ pub use continuation::CanonicalNduPrefixV1;
++pub use continuation::CanonicalNeuralRequestV1;
+ pub use continuation::prepare_intelligence_run;
+ pub use continuation::suspend_after_ndu;
+ 
+--- a/codex-rs/hepta-intelligence/src/canonical_continuation.rs
++++ b/codex-rs/hepta-intelligence/src/canonical_continuation.rs
+@@ -1,8 +1,13 @@
+ //! An in-process suspension after the actual Objective and NDU stages. The
+ //! same mutable ports and freshness oracle remain borrowed until resume/drop.
+ use super::*;
++use std::sync::Arc;
+ use std::time::Duration;
+ use std::time::Instant;
++
++#[path = "canonical_neural_publication.rs"]
++mod neural_publication;
++pub use neural_publication::CanonicalNeuralRequestV1;
+ 
+ struct Prefix {
+     request: CanonicalIntelligenceRunRequestV1,
+@@ -48,6 +53,8 @@
+     ports: &'a mut P,
+     oracle: &'a mut O,
+     window: Window,
++    incarnation: Arc<()>,
++    neural_request_issued: bool,
+ }
+ impl<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1> CanonicalNduPrefixV1<'_, P, O> {
+     pub fn neural_deadline(&self) -> Instant {
+@@ -59,12 +66,32 @@
+             .input(CanonicalStageV1::NeuralSignalCollected, Some(self.window))
+     }
+ 
++    /// Revalidate every frozen owner immediately before deferred physical
++    /// work. Hosts call this again after acquisition/queueing, not just when
++    /// extracting the input. The original absolute cutoff is never renewed.
++    pub fn revalidate_neural_input(
++        &mut self,
++    ) -> Result<CanonicalPortInputV1, CanonicalIntelligenceError> {
++        remaining(self.window.neural, CanonicalStageV1::NeuralSignalCollected)?;
++        validate_current_snapshot(&self.prefix.request.snapshot, self.oracle)?;
++        // A blocking freshness read may itself exhaust the original window.
++        self.neural_input()
++    }
++
+     /// Revalidate all frozen owners after the pause before contacting the
+     /// neural port. Neither NDU nor Objective runs a second time.
+-    pub fn resume(self) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
+-        remaining(self.window.neural, CanonicalStageV1::NeuralSignalCollected)?;
+-        validate_current_snapshot(&self.prefix.request.snapshot, self.oracle)?;
+-        finish(self.prefix, self.ports, self.oracle, Some(self.window))
++    pub fn resume(mut self) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
++        if self.neural_request_issued {
++            return Err(CanonicalIntelligenceError::ContinuationBinding);
++        }
++        self.revalidate_neural_input()?;
++        finish(
++            self.prefix,
++            self.ports,
++            self.oracle,
++            Some(self.window),
++            P::collect_neural_signal,
++        )
+     }
+ }
+ 
+@@ -104,6 +131,8 @@
+         ports,
+         oracle,
+         window: Window { overall, neural },
++        incarnation: Arc::new(()),
++        neural_request_issued: false,
+     })
+ }
+ 
+@@ -113,7 +142,13 @@
+     oracle: &mut O,
+ ) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
+     let p = prefix(request, ports, oracle, /*window*/ None)?;
+-    finish(p, ports, oracle, /*window*/ None)
++    finish(
++        p,
++        ports,
++        oracle,
++        /*window*/ None,
++        P::collect_neural_signal,
++    )
+ }
+ fn prefix<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1>(
+     request: CanonicalIntelligenceRunRequestV1,
+@@ -153,19 +188,28 @@
+     Ok(p)
+ }
+ 
+-fn finish<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1>(
++fn finish<P, O, N>(
+     mut p: Prefix,
+     ports: &mut P,
+     oracle: &mut O,
+     window: Option<Window>,
+-) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
++    neural: N,
++) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError>
++where
++    P: CanonicalOwnerPortsV1,
++    O: CanonicalFreshnessOracleV1,
++    N: FnOnce(
++        &mut P,
++        &CanonicalPortInputV1,
++    ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1>,
++{
+     let snapshot_digest = p.request.snapshot.digest();
+     p.stage(
+         CanonicalStageV1::NeuralSignalCollected,
+         ports,
+         oracle,
+         window,
+-        P::collect_neural_signal,
++        neural,
+     )?;
+     p.stage(
+         CanonicalStageV1::PromptPortfolioBuilt,
+--- a/codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs
++++ b/codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs
+@@ -1,6 +1,9 @@
+ use super::*;
+ use std::time::Duration;
+ use std::time::Instant;
++
++#[path = "canonical_neural_current_tests.rs"]
++mod neural_current;
+ 
+ fn bounded_request() -> CanonicalIntelligenceRunRequestV1 {
+     let mut req = request();
+--- a/codex-rs/hepta-intelligence/src/canonical_neural_current_tests.rs
++++ b/codex-rs/hepta-intelligence/src/canonical_neural_current_tests.rs
+@@ -0,0 +1,111 @@
++//! Continuation freshness protocol fixtures, not a production owner/provider.
++use super::*;
++use pretty_assertions::assert_eq;
++use std::sync::Arc;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
++
++struct PausedOracle {
++    original: Oracle,
++    changed: Arc<AtomicBool>,
++    calls: Arc<AtomicUsize>,
++}
++
++impl CanonicalFreshnessOracleV1 for PausedOracle {
++    fn current(
++        &mut self,
++        owner_id: &StableId,
++    ) -> Result<CurrentOwnerStateV1, CanonicalIntelligenceError> {
++        self.calls.fetch_add(1, Ordering::SeqCst);
++        let mut current = self.original.current(owner_id)?;
++        if self.changed.load(Ordering::SeqCst) && owner_id == &id("learning.eval") {
++            current.generation = generation(current.generation.get() + 1);
++        }
++        Ok(current)
++    }
++}
++
++#[test]
++fn deferred_dispatch_rechecks_all_owners_without_replaying_the_prefix() {
++    let req = bounded_request();
++    let changed = Arc::new(AtomicBool::new(false));
++    let calls = Arc::new(AtomicUsize::new(0));
++    let mut oracle = PausedOracle {
++        original: Oracle::new(&req.snapshot),
++        changed: Arc::clone(&changed),
++        calls,
++    };
++    let mut ports = Ports::new();
++    let mut prefix = suspend_after_ndu(
++        req,
++        &mut ports,
++        &mut oracle,
++        Instant::now() + Duration::from_secs(10),
++    )
++    .expect("actual prefix");
++    let mut before = prefix.neural_input().expect("bound input");
++    let after = prefix
++        .revalidate_neural_input()
++        .expect("all owners current");
++    assert!(after.budget_micros <= before.budget_micros);
++    before.budget_micros = after.budget_micros;
++    assert_eq!(before, after);
++    changed.store(true, Ordering::SeqCst);
++    assert_eq!(
++        prefix.revalidate_neural_input(),
++        Err(CanonicalIntelligenceError::StaleOwner(id("learning.eval")))
++    );
++    assert_eq!(
++        prefix.resume(),
++        Err(CanonicalIntelligenceError::StaleOwner(id("learning.eval")))
++    );
++    assert_eq!(
++        ports.calls,
++        vec![
++            CanonicalStageV1::ObjectiveValidated,
++            CanonicalStageV1::UtilityEvaluated
++        ]
++    );
++}
++
++#[test]
++fn dispatch_revalidation_keeps_original_cutoff_and_avoids_expired_owner_contact() {
++    let mut req = bounded_request();
++    req.budget.neural_micros = 20_000;
++    let calls = Arc::new(AtomicUsize::new(0));
++    let mut oracle = PausedOracle {
++        original: Oracle::new(&req.snapshot),
++        changed: Arc::new(AtomicBool::new(false)),
++        calls: Arc::clone(&calls),
++    };
++    let mut ports = Ports::new();
++    let mut prefix = suspend_after_ndu(
++        req,
++        &mut ports,
++        &mut oracle,
++        Instant::now() + Duration::from_secs(10),
++    )
++    .expect("prefix");
++    let cutoff = prefix.neural_deadline();
++    prefix.revalidate_neural_input().expect("fresh");
++    assert_eq!(prefix.neural_deadline(), cutoff);
++    std::thread::sleep(cutoff.saturating_duration_since(Instant::now()) + Duration::from_millis(2));
++    let before = calls.load(Ordering::SeqCst);
++    assert_eq!(
++        prefix.revalidate_neural_input(),
++        Err(CanonicalIntelligenceError::ContinuationDeadline(
++            CanonicalStageV1::NeuralSignalCollected
++        ))
++    );
++    assert_eq!(calls.load(Ordering::SeqCst), before);
++    assert_eq!(prefix.neural_deadline(), cutoff);
++    drop(prefix);
++    assert_eq!(
++        ports.calls,
++        vec![
++            CanonicalStageV1::ObjectiveValidated,
++            CanonicalStageV1::UtilityEvaluated
++        ]
++    );
++}
+--- a/codex-rs/hepta-intelligence/src/canonical_neural_publication.rs
++++ b/codex-rs/hepta-intelligence/src/canonical_neural_publication.rs
+@@ -0,0 +1,155 @@
++//! One actual NDU prefix consumes one same-call witnessed neuron publication.
++use super::*;
++use codex_hepta_neuron::AnchorWitnessStore;
++use codex_hepta_neuron::NeuronRuntime;
++use codex_hepta_neuron::PreparedNeuronFeatureRequestV1;
++use codex_hepta_neuron::PublishedNeuronTickV1;
++use std::sync::Weak;
++
++/// Host-only continuation identity. It cannot be cloned, reconstructed from
++/// its descriptive input, or transferred to another otherwise identical run.
++#[must_use]
++pub struct CanonicalNeuralRequestV1 {
++    owner: Weak<()>,
++    input: CanonicalPortInputV1,
++    deadline: Instant,
++    prepared: PreparedNeuronFeatureRequestV1,
++}
++
++impl CanonicalNeuralRequestV1 {
++    pub fn input(&self) -> &CanonicalPortInputV1 {
++        &self.input
++    }
++    pub fn deadline(&self) -> Instant {
++        self.deadline
++    }
++}
++
++impl<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1> CanonicalNduPrefixV1<'_, P, O> {
++    /// Issue once from the actual Objective/NDU receipts. While acquiring and
++    /// immediately before dispatch, the host must call revalidate_neural_input
++    /// again and use this original cutoff for the actual worker/owner call.
++    pub fn prepare_neural_request(
++        &mut self,
++        prepared: PreparedNeuronFeatureRequestV1,
++    ) -> Result<CanonicalNeuralRequestV1, CanonicalIntelligenceError> {
++        if self.neural_request_issued {
++            return Err(CanonicalIntelligenceError::ContinuationAlreadyPrepared);
++        }
++        let input = self.revalidate_neural_input()?;
++        if prepared.input().objective_digest != input.objective_digest
++            || prepared.input().ndu_snapshot_digest != input.predecessor_digest
++            || prepared.input().body_generation
++                != Some(self.prefix.request.snapshot.body_generation().get())
++        {
++            return Err(CanonicalIntelligenceError::ContinuationBinding);
++        }
++        self.neural_request_issued = true;
++        Ok(CanonicalNeuralRequestV1 {
++            owner: Arc::downgrade(&self.incarnation),
++            input,
++            deadline: self.window.neural,
++            prepared,
++        })
++    }
++
++    /// Continue from the real live neuron's witnessed publication. The original
++    /// neural port is not rerun and cannot substitute another sparse tick. All
++    /// remaining ports, receipt checks and independent evaluation stay intact.
++    pub fn resume_with_neuron<W: AnchorWitnessStore>(
++        mut self,
++        published: PublishedNeuronTickV1<CanonicalNeuralRequestV1>,
++        runtime: &NeuronRuntime<W>,
++    ) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
++        if !self.neural_request_issued
++            || !Weak::ptr_eq(
++                &published.context().owner,
++                &Arc::downgrade(&self.incarnation),
++            )
++            || published.context().deadline != self.window.neural
++        {
++            return Err(CanonicalIntelligenceError::ContinuationBinding);
++        }
++        let input = self.revalidate_neural_input()?;
++        validate_binding(&input, &published)?;
++        let result = finish(
++            self.prefix,
++            self.ports,
++            self.oracle,
++            Some(self.window),
++            |_, actual| {
++                validate_binding(actual, &published).map_err(|_| failure("prefix binding"))?;
++                runtime
++                    .validate_feature_publication_request(&published, &published.context().prepared)
++                    .map_err(|_| failure("exact current neuron publication"))?;
++                let output = published.output();
++                if output.signal.authority.grants_any() {
++                    return Err(failure("neuron authority"));
++                }
++                if output.tick.abstain
++                    || output.signal.abstain
++                    || output.tick.checkpoint_after.is_zero()
++                {
++                    return Err(failure("neuron abstained"));
++                }
++                Ok(CanonicalPortReceiptV1 {
++                    stage: actual.stage,
++                    producer: StableId::new("neuron.runtime")
++                        .map_err(|_| failure("neuron identity"))?,
++                    snapshot_digest: actual.snapshot_digest,
++                    predecessor_digest: actual.predecessor_digest,
++                    output_digest: output.tick.checkpoint_after,
++                    decision: CanonicalPortDecisionV1::Continue,
++                    authority: AuthorityPosture::DENY_ALL,
++                })
++            },
++        )?;
++        runtime
++            .validate_feature_publication_request(&published, &published.context().prepared)
++            .map_err(|_| CanonicalIntelligenceError::PortFailure {
++                stage: CanonicalStageV1::NeuralSignalCollected,
++                class: CanonicalPortFailureClassV1::Rejected,
++                evidence_digest: failure("publication changed before handoff").evidence_digest,
++            })?;
++        let final_stage = match &result {
++            CanonicalRunOutcomeV1::Ready(_) => CanonicalStageV1::EvaluationAdmitted,
++            CanonicalRunOutcomeV1::Abstained(_) | CanonicalRunOutcomeV1::SlowPath(_) => {
++                CanonicalStageV1::IntuitionDecided
++            }
++        };
++        remaining(self.window.overall, final_stage)?;
++        Ok(result)
++    }
++}
++
++fn validate_binding(
++    input: &CanonicalPortInputV1,
++    published: &PublishedNeuronTickV1<CanonicalNeuralRequestV1>,
++) -> Result<(), CanonicalIntelligenceError> {
++    let expected = &published.context().input;
++    let tick = published.input();
++    if input.run_id != expected.run_id
++        || input.snapshot_digest != expected.snapshot_digest
++        || input.candidate_set_digest != expected.candidate_set_digest
++        || input.objective_digest != expected.objective_digest
++        || input.predecessor_digest != expected.predecessor_digest
++        || input.stage != CanonicalStageV1::NeuralSignalCollected
++        || expected.stage != input.stage
++        || input.budget_micros > expected.budget_micros
++        || tick.objective_digest != input.objective_digest
++        || tick.ndu_snapshot_digest != input.predecessor_digest
++    {
++        return Err(CanonicalIntelligenceError::ContinuationBinding);
++    }
++    Ok(())
++}
++
++fn failure(label: &str) -> CanonicalPortFailureV1 {
++    CanonicalPortFailureV1 {
++        class: CanonicalPortFailureClassV1::Rejected,
++        evidence_digest: Digest32::of_parts(&[
++            b"hepta.canonical-neural-publication.v1",
++            label.as_bytes(),
++        ]),
++    }
++}
+--- a/codex-rs/hepta-intelligence/src/lib.rs
++++ b/codex-rs/hepta-intelligence/src/lib.rs
+@@ -21,6 +21,7 @@
+ pub use canonical::CanonicalIntelligenceRunRequestV1;
+ pub use canonical::CanonicalIntelligenceSnapshotV1;
+ pub use canonical::CanonicalNduPrefixV1;
++pub use canonical::CanonicalNeuralRequestV1;
+ pub use canonical::CanonicalOwnerPortsV1;
+ pub use canonical::CanonicalPortDecisionV1;
+ pub use canonical::CanonicalPortFailureClassV1;
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -228,6 +228,7 @@
+ pub use qualification::summarize_resource_samples;
+ pub use runtime::NeuronRuntime;
+ pub use runtime::PreparedNeuronFeatureRequestV1;
++pub use runtime::PublishedNeuronTickV1;
+ pub use runtime_binding::NeuronRuntimeBindingErrorV2;
+ pub use runtime_binding::NeuronRuntimeBindingV2;
+ pub use runtime_types::AnchorWitnessStore;
+--- a/codex-rs/hepta-neuron/src/runtime.rs
++++ b/codex-rs/hepta-neuron/src/runtime.rs
+@@ -27,6 +27,8 @@
+ #[path = "runtime_feature_request.rs"]
+ mod feature_request;
+ pub use feature_request::PreparedNeuronFeatureRequestV1;
++
++pub use feature_request::PublishedNeuronTickV1;
+ 
+ #[derive(Clone)]
+ struct PendingWitness {
+--- a/codex-rs/hepta-neuron/src/runtime_feature_request.rs
++++ b/codex-rs/hepta-neuron/src/runtime_feature_request.rs
+@@ -4,6 +4,10 @@
+ use std::sync::Weak;
+ 
+ use super::*;
++
++#[path = "runtime_publication.rs"]
++mod publication;
++pub use publication::PublishedNeuronTickV1;
+ 
+ /// A read-only preparation bound to the live runtime, exact input and frontier.
+ /// It grants no dispatch authority and cannot be cloned or decoded from a wire.
+--- a/codex-rs/hepta-neuron/src/runtime_feature_request_tests.rs
++++ b/codex-rs/hepta-neuron/src/runtime_feature_request_tests.rs
+@@ -2,6 +2,47 @@
+ //! worker-host bridge tests. FeatureControl here remains a protocol fixture.
+ use super::*;
+ use pretty_assertions::assert_eq;
++
++#[test]
++fn publication_revalidation_checks_exact_prepared_owner_and_current_witness() {
++    // FeatureControl and the mutable MemoryWitness are protocol fixtures here;
++    // the Agentd integration exercises real worker/FileAnchorWitnessStore IO.
++    let fixture = Fixture::new();
++    let witness = MemoryWitness::default();
++    let mut runtime = bound(&fixture, witness.clone());
++    let input = input(1, Digest32::ZERO);
++    let expected = checked(runtime.prepare_feature_request(input.clone()));
++    let execution = checked(runtime.prepare_feature_request(input.clone()));
++    let mut control = FeatureControl::default();
++    let published = checked(runtime.tick_prepared_feature_with_context(
++        &mut InferenceControlModelPort::new(&mut control),
++        execution,
++        (),
++    ));
++    assert_eq!(
++        runtime.validate_feature_publication_request(&published, &expected),
++        Ok(())
++    );
++    let other = Fixture::new();
++    let foreign = bound(&other, MemoryWitness::default());
++    let foreign_request = checked(foreign.prepare_feature_request(input));
++    assert_eq!(
++        runtime.validate_feature_publication_request(&published, &foreign_request),
++        Err(NeuronRuntimeError::CheckpointMismatch)
++    );
++    assert_eq!(
++        foreign.validate_feature_publication(&published),
++        Err(NeuronRuntimeError::CheckpointMismatch)
++    );
++    let before = checked(runtime.journal.snapshot_bytes());
++    witness.fail_current.store(true, Ordering::SeqCst);
++    assert_eq!(
++        runtime.validate_feature_publication(&published),
++        Err(NeuronRuntimeError::Witness(WitnessStoreError::Unavailable))
++    );
++    assert_eq!(control.calls, 1);
++    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
++}
+ 
+ fn bound(fixture: &Fixture, witness: MemoryWitness) -> NeuronRuntime<MemoryWitness> {
+     let native = native_config();
+--- a/codex-rs/hepta-neuron/src/runtime_publication.rs
++++ b/codex-rs/hepta-neuron/src/runtime_publication.rs
+@@ -0,0 +1,93 @@
++//! Same-call publication with a host's opaque continuation context.
++use std::sync::Arc;
++use std::sync::Weak;
++
++use super::*;
++
++/// A real journal/witness publication, never constructible from a wire DTO or
++/// a checkpoint digest. This envelope has no Clone implementation. The host
++/// context keeps its own type semantics; canonical continuation uses a private,
++/// non-cloneable context with no interior mutation surface.
++#[must_use]
++pub struct PublishedNeuronTickV1<C> {
++    prepared: PreparedNeuronFeatureRequestV1,
++    output: NeuronRuntimeOutputV1,
++    anchor: JournalAnchor,
++    context: C,
++}
++
++impl<C> PublishedNeuronTickV1<C> {
++    pub fn input(&self) -> &NeuronTickInputV1 {
++        self.prepared.input()
++    }
++    pub fn output(&self) -> &NeuronRuntimeOutputV1 {
++        &self.output
++    }
++    pub fn context(&self) -> &C {
++        &self.context
++    }
++}
++
++impl<W: AnchorWitnessStore> NeuronRuntime<W> {
++    /// Carry the host's original continuation through this actual publication.
++    /// Reconciliation of an older publication cannot manufacture this token.
++    pub fn tick_prepared_feature_with_context<C>(
++        &mut self,
++        model: &mut InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
++        prepared: PreparedNeuronFeatureRequestV1,
++        context: C,
++    ) -> Result<PublishedNeuronTickV1<C>, NeuronRuntimeError> {
++        self.validate_feature_request(&prepared)?;
++        let output = self.apply_deferred_feature(model, prepared.input().clone())?;
++        let anchor = JournalAnchor {
++            sequence: prepared.input().logical_sequence,
++            checkpoint_digest: output.tick.checkpoint_after,
++        };
++        Ok(PublishedNeuronTickV1 {
++            prepared,
++            output,
++            anchor,
++            context,
++        })
++    }
++
++    /// Admission of a published fact still requires this live owner and its
++    /// current independent witness. A later tick, reopen or witness drift fails.
++    pub fn validate_feature_publication<C>(
++        &self,
++        published: &PublishedNeuronTickV1<C>,
++    ) -> Result<(), NeuronRuntimeError> {
++        if !Weak::ptr_eq(
++            &published.prepared.owner,
++            &Arc::downgrade(&self.owner_incarnation),
++        ) || published.prepared.config != self.config
++            || self.binding.is_none()
++            || self.pending.is_some()
++            || self.current_anchor()? != Some(published.anchor)
++            || self.witness.current()? != Some(published.anchor)
++        {
++            return Err(NeuronRuntimeError::CheckpointMismatch);
++        }
++        Ok(())
++    }
++
++    /// Match the exact request retained before work, including its live owner,
++    /// complete input/configuration, runtime model request and old frontier.
++    pub fn validate_feature_publication_request<C>(
++        &self,
++        published: &PublishedNeuronTickV1<C>,
++        expected: &PreparedNeuronFeatureRequestV1,
++    ) -> Result<(), NeuronRuntimeError> {
++        let actual = &published.prepared;
++        if !Weak::ptr_eq(&actual.owner, &expected.owner)
++            || actual.config != expected.config
++            || actual.input != expected.input
++            || actual.request != expected.request
++            || actual.anchor != expected.anchor
++            || actual.scope != expected.scope
++        {
++            return Err(NeuronRuntimeError::CheckpointMismatch);
++        }
++        self.validate_feature_publication(published)
++    }
++}
