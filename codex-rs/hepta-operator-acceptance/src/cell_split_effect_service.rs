@@ -55,7 +55,22 @@ pub trait CellSplitDurableEffectBackendV1 {
     /// enforce/consume final-use atomically with its physical mutation.
     fn authorize_execute(&mut self, intent: &CellSplitExecutionIntentV1)
     -> Result<(), Self::Error>;
+    /// Commit the exact intent. An implementation may reconcile an already
+    /// committed intent only after validating its original receipt and current
+    /// authority. This acknowledgement alone is not fresh Execute evidence.
     fn commit_once(&mut self, intent: &CellSplitExecutionIntentV1) -> Result<(), Self::Error>;
+
+    /// Commit a new physical effect for an RPC Execute. An already committed
+    /// effect must not be adopted as this call's fresh mutation. Implementations
+    /// with idempotent commit_once semantics must override this method; wrappers
+    /// must forward the wrapped backend's fresh boundary, not commit_once.
+    /// The default preserves existing backends' strict commit behavior.
+    fn commit_fresh_once(
+        &mut self,
+        intent: &CellSplitExecutionIntentV1,
+    ) -> Result<(), Self::Error> {
+        self.commit_once(intent)
+    }
     fn read_committed(
         &mut self,
         intent: &CellSplitExecutionIntentV1,
@@ -208,7 +223,7 @@ impl<B: CellSplitDurableEffectBackendV1> CellSplitEffectServiceV1<B> {
                     .authorize_execute(&request.intent)
                     .map_err(|e| CellSplitEffectRpcErrorV1::Rejected(e.to_string()))?;
                 self.backend
-                    .commit_once(&request.intent)
+                    .commit_fresh_once(&request.intent)
                     .map_err(|e| CellSplitEffectRpcErrorV1::Rejected(e.to_string()))?;
                 let committed = self.read_verified(&request.intent)?.ok_or(
                     CellSplitEffectRpcErrorV1::Invalid("effect absent after commit"),

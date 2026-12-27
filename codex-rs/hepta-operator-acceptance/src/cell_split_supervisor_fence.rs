@@ -362,6 +362,19 @@ impl<P: CellSplitSupervisorRuntimePortV1> CellSplitDurableEffectBackendV1
     }
 
     fn commit_once(&mut self, intent: &CellSplitExecutionIntentV1) -> Result<(), Self::Error> {
+        // actual_effect validates the frozen intent, original checkpoint and
+        // live independently owned authority before an idempotent acknowledgement.
+        // The RPC Execute boundary uses commit_fresh_once instead.
+        if self.actual_effect(intent)?.is_some() {
+            return Ok(());
+        }
+        self.commit_fresh_once(intent)
+    }
+
+    fn commit_fresh_once(
+        &mut self,
+        intent: &CellSplitExecutionIntentV1,
+    ) -> Result<(), Self::Error> {
         if self.actual_effect(intent)?.is_some() {
             // Finalization already exists; only a fresh signed ReadBack may
             // reconcile it. It is not evidence caused by this new Execute.

@@ -347,10 +347,10 @@ fn requires_closed_old_writer_and_current_route_before_finalizing() {
     let root = root();
     let allowed = Arc::new(AtomicBool::new(false));
     let mut owner = owner(root.path(), allowed.clone());
-    assert!(owner.commit_once(&intent()).is_err());
+    assert!(owner.commit_fresh_once(&intent()).is_err());
     allowed.store(true, Ordering::Release);
     owner
-        .commit_once(&intent())
+        .commit_fresh_once(&intent())
         .expect("actual journal retirement");
     let original = owner
         .read_committed(&intent())
@@ -359,9 +359,17 @@ fn requires_closed_old_writer_and_current_route_before_finalizing() {
     assert_eq!(original.owner_sequence, 9);
     assert!(owner.verify_current(&intent(), &original).expect("live"));
     assert!(matches!(
-        owner.commit_once(&intent()),
+        owner.commit_fresh_once(&intent()),
         Err(CellSplitSupervisorFenceErrorV1::Ambiguous)
     ));
+    owner
+        .commit_once(&intent())
+        .expect("exact committed intent remains locally idempotent");
+    assert_eq!(
+        owner.read_committed(&intent()).unwrap(),
+        Some(original.clone())
+    );
+    assert_eq!(owner.current_sequence().unwrap(), original.owner_sequence);
     drop(owner);
     let mut reopened = owner_factory(root.path(), allowed.clone());
     assert_eq!(
@@ -370,6 +378,8 @@ fn requires_closed_old_writer_and_current_route_before_finalizing() {
     );
     allowed.store(false, Ordering::Release);
     assert!(reopened.verify_current(&intent(), &original).is_err());
+    assert!(reopened.commit_once(&intent()).is_err());
+    assert!(reopened.commit_fresh_once(&intent()).is_err());
 }
 fn owner_factory(
     root: &Path,
