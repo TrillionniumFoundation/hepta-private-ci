@@ -500,7 +500,7 @@ def scan(files, auth_raw):
         key = "" if str(path.parent) == "." else str(path.parent)
         result["source_v1/" + relative] = read_file(DIRS[key], path.name, pin(raw), FINAL_END)
     result["transport_v1/" + AUTH_NAME] = read_file(transport, AUTH_NAME, pin(auth_raw), FINAL_END)
-    need(len(result) == 25, "all24_sources_plus_AUTH_read")
+    need(len(result) == 28, "all27_sources_plus_AUTH_read")
     return result
 
 

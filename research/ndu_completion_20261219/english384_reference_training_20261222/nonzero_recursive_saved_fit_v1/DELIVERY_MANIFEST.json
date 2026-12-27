@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.english384.nonzero-saved-fit-delivery-manifest.v1",
+  "schema": "hepta.english384.recursive-delivery-manifest.fix02.v1",
   "payloads": [
     {
       "name": "minilm_start.py",
@@ -225,15 +225,15 @@
     },
     {
       "name": "materialize_english384.py",
-      "blob_sha": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+      "blob_sha": "7c6efb400fc89ee9ca50fa86bf437c7087799ca7",
       "bytes": 25360,
-      "sha256": "28fc3f08e88e66f0216a6db23590e307115944cceaea34b9b88746aa9c647817"
+      "sha256": "3b4b4537c2b964791e8cab6d0c02deade33239d62aeb6adec0ff417a853f34ad"
     },
     {
       "name": "MATERIALIZER_DELTA.patch",
-      "blob_sha": "f140b7ddfdef4c3e0dbf9af4e51ab6d561c30119",
-      "bytes": 8908,
-      "sha256": "3473fcf2339941c65ad34e0b074a514170899676c06d2ba9631e999d134122e4"
+      "blob_sha": "21191fbb13ffaca45502566cce621d1cc77da22a",
+      "bytes": 9337,
+      "sha256": "d791820212c63bb0d06c67288833af130158eed5780574b0905af691aac7c4fe"
     },
     {
       "name": "MATERIALIZE_CONFIG.template.json",
@@ -243,9 +243,9 @@
     },
     {
       "name": "MATERIALIZER_CONTRACT.json",
-      "blob_sha": "e8f6c4f47dabbf7110971b5b17f70daa86865c2a",
-      "bytes": 6061,
-      "sha256": "9baa53f9fffc2dba020f2dac4e13aa9dda9e947c5bbdf459d83e02c1325e6354"
+      "blob_sha": "e2771a1694e4d819a6927440329c56f60ee4a4f4",
+      "bytes": 6949,
+      "sha256": "efb73e73e81edb0bfe7049a963367da4de1b387fe9d3c486e1037d7c06a66fcf"
     },
     {
       "name": "MATERIALIZER_BUDGET.json",
@@ -273,9 +273,9 @@
     },
     {
       "name": "MATERIALIZE_REQUEST.template.json",
-      "blob_sha": "987329c493bcf144bc9262481b1330d38d215772",
+      "blob_sha": "c2e015f55889aae6c9b0b74448dcca4d1a5edd22",
       "bytes": 945427,
-      "sha256": "791612049f95810b7ae25b57e6c3d32ba9ec2fb3627a3bd3bbb58d524744e4bc"
+      "sha256": "c535176e30cb4a5ad098ababe061473b81424dd6717f40b9afa921bba2af6f75"
     },
     {
       "name": "FRACTIONS_EVIDENCE_BINDING_CONTRACT.json",
@@ -291,9 +291,9 @@
     },
     {
       "name": "STATIC_REVIEW.json",
-      "blob_sha": "a33ea73308bcc76efc8f6c86d74e3bc16a0a7af2",
-      "bytes": 10559,
-      "sha256": "5584c9bab7a3c955d827698fa4c9fbed45ad7e24e3790ad2c8798b7c02ad500b"
+      "blob_sha": "8c50b352e804abe94908d2f2a1014c23c2f2110f",
+      "bytes": 11632,
+      "sha256": "d5edcab2826a811eef104e0ee75936cde9360525dd72c2365ed4cab59bffbccb"
     },
     {
       "name": "RUNTIME_PAGED_FIX01.patch",
@@ -318,11 +318,24 @@
       "blob_sha": "5b55d0e90fd477bc16cec6e77ec6ca145ac31ac5",
       "bytes": 9559,
       "sha256": "fef20a10e0f3561fd1461e2cf8b90a537a8c900e3f09cd53a0d6b47bca37b5a3"
+    },
+    {
+      "name": "MATERIALIZER_COUNT_FIX02.patch",
+      "blob_sha": "aa1c54ad16943ca6ca80fb1887503693b184dff5",
+      "bytes": 493,
+      "sha256": "30b02b803caf499bc34dbc16eba24c00e1388de771be4078c58c7cf38b55f5d7"
+    },
+    {
+      "name": "FIX02_REVIEW.json",
+      "blob_sha": "2e082e3ea4ed07732adc96de92034616f6828f50",
+      "bytes": 2343,
+      "sha256": "de3fa02cfc7ba7d4a8f4129d44ca33811bf367a8fcbdf81568317ef991547e94"
     }
   ],
-  "count": 53,
-  "bytes": 3216100,
+  "count": 55,
+  "bytes": 3221326,
   "complete_full_readback": true,
+  "readback_basis": "Unchanged48 payloads retain the prior immutable full-readback evidence; all7 revised/additional payloads were freshly full-read back. No candidate execution.",
   "source_only": true,
   "new_science": null
 }

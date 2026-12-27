@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.root.recursive-materializer-count-fix02.v1",
+  "previous_source_commit": "492a26d07dc47f50510e950271ec81ff6e18b05c",
+  "previous_delivery": "cc54bb1108f951cc90c643eb30973127c58837df",
+  "corrected_delivery": "d924e4cfcf541776a4452f2c1ec31bb4fe398d81",
+  "finding": {
+    "schema": "hepta.root.pre-dispatch-source-finding.v1",
+    "materializer_blob": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+    "finding": "scan asserts len(result)==25 although SOURCE_COUNT=27 plus AUTH requires28",
+    "discovered_before_any_H": true,
+    "science_payload_changes": false,
+    "status": "awaiting pinned minimal materializer correction",
+    "previous_root_and_peer_static_review_missed": true
+  },
+  "Root_exact_bidirectional_delta": {
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 1
+  },
+  "exact_inline_materializer": true,
+  "other_typed_request_fields_and_full_stdin_unchanged": true,
+  "unchanged_payloads_full_pins_and_cached_bytes": 48,
+  "source_count": 27,
+  "compile_only_python": 15,
+  "scan_each_pass": 28,
+  "full_counts_are_source_plus_authority": true,
+  "remaining_old_24_or_25_literals": false,
+  "pre_dispatch_source_fix_accepted": true,
+  "materialization_actual": null,
+  "science_actual": null,
+  "previous_static_reviews_superseded_for_materializer_count": true
+}

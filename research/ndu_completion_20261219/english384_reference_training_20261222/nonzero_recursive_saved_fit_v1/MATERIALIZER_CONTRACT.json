@@ -7,9 +7,9 @@
     "sha256": "b7e7152b37788e3f523a11d1ddc6c99f5e7ddea87e87947d6fa3384a3956d9c4"
   },
   "delta": {
-    "hunks": 9,
-    "added": 54,
-    "removed": 17,
+    "hunks": 10,
+    "added": 55,
+    "removed": 18,
     "bidirectional_exact": true,
     "parent": {
       "name": "materialize_english384.py",
@@ -132,5 +132,26 @@
     "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
     "not_in_materializer_stdin": true,
     "requests": "Three separate existing create-only file writes by Root, each followed by complete readback; never concatenate these originals into the source materializer stdin."
+  },
+  "fix02": {
+    "parent_delivery": {
+      "blob_sha": "cc54bb1108f951cc90c643eb30973127c58837df",
+      "bytes": 25433,
+      "sha256": "e85967c2d707134a3fb8113b5e2ed4dfb00f5bdcff9b50d713712e69fc28198d"
+    },
+    "unexecuted_parent_materializer": {
+      "name": "materialize_english384.py",
+      "blob_sha": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+      "bytes": 25360,
+      "sha256": "28fc3f08e88e66f0216a6db23590e307115944cceaea34b9b88746aa9c647817"
+    },
+    "change": "Only source/AUTH readback terminal count25->28 and messageall24->all27; no science/native/source-freeze/AUTH/config change.",
+    "patch": {
+      "name": "MATERIALIZER_COUNT_FIX02.patch",
+      "blob_sha": "aa1c54ad16943ca6ca80fb1887503693b184dff5",
+      "bytes": 493,
+      "sha256": "30b02b803caf499bc34dbc16eba24c00e1388de771be4078c58c7cf38b55f5d7"
+    },
+    "all28_each_of_two_passes": true
   }
 }

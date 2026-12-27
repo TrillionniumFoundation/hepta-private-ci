@@ -16,15 +16,21 @@
       "exact_forward_reverse": true
     },
     "materializer": {
-      "hunks": 9,
-      "added": 54,
-      "removed": 17,
+      "hunks": 10,
+      "added": 55,
+      "removed": 18,
       "exact_forward_reverse": true
     },
     "runtime_paged_FIX01": {
       "hunks": 1,
       "added": 33,
       "removed": 13,
+      "exact_forward_reverse": true
+    },
+    "materializer_FIX02": {
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
       "exact_forward_reverse": true
     }
   },
@@ -273,7 +279,8 @@
     "No path discovery or previous8/37 observation is used as approval. Three real H evidence artifacts join published11c32083 and all nine original pages without fabricating a single flat read.",
     "Parent first-error, partial export/readout and late-result/manifest/close/free-floor gates remain.",
     "Source materializer is create-only,27+AUTH,15 compile-only before writes; three observation sidecars separately require Root full-byte copy.",
-    "Pure JSON joining of the full actual report confirms42 baseline/44 after-final files,34 old182 intersections and exact10 Root-approved extras281398 bytes; no candidate Python executed."
+    "Pure JSON joining of the full actual report confirms42 baseline/44 after-final files,34 old182 intersections and exact10 Root-approved extras281398 bytes; no candidate Python executed.",
+    "Root found retained terminal count25 incompatible with27 source+AUTH; FIX02 independently checks26 bundle files+freeze=27 source and two28-item scans. Every24/25 literal in final materializer is absent. Original frozen science remains identical."
   ],
   "constraints": {
     "nonzero_actual": null,
@@ -303,5 +310,26 @@
     "blob_sha": "bd50aa12db25c5d574527b1f84110957f4990b25",
     "bytes": 1687,
     "sha256": "d61b44c6bd623b5494f7e64c2c9eb7de9c4f8ae234aceb800076935aedab31c6"
+  },
+  "fix02": {
+    "discovery": "Root before any dispatch",
+    "old_nonexecuted": true,
+    "parent_materializer": {
+      "name": "materialize_english384.py",
+      "blob_sha": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+      "bytes": 25360,
+      "sha256": "28fc3f08e88e66f0216a6db23590e307115944cceaea34b9b88746aa9c647817"
+    },
+    "patch": {
+      "name": "MATERIALIZER_COUNT_FIX02.patch",
+      "blob_sha": "aa1c54ad16943ca6ca80fb1887503693b184dff5",
+      "bytes": 493,
+      "sha256": "30b02b803caf499bc34dbc16eba24c00e1388de771be4078c58c7cf38b55f5d7"
+    },
+    "source_rows": 27,
+    "freeze_rows": 26,
+    "python_rows": 15,
+    "scan_rows": 28,
+    "science_changed": false
   }
 }

@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.english384.recursive-materializer-count-fix02.v1",
+  "finding": {
+    "status": "closed_source_only",
+    "location": "materialize_english384.py:scan final gate",
+    "old": "len(result)==25/all24_sources_plus_AUTH_read",
+    "required": "len(result)==28/all27_sources_plus_AUTH_read",
+    "effect": "Deterministic rejection after two first-pass source/AUTH reads; no prior H executed."
+  },
+  "source_delta": {
+    "name": "MATERIALIZER_COUNT_FIX02.patch",
+    "blob_sha": "aa1c54ad16943ca6ca80fb1887503693b184dff5",
+    "bytes": 493,
+    "sha256": "30b02b803caf499bc34dbc16eba24c00e1388de771be4078c58c7cf38b55f5d7"
+  },
+  "full_parent_delta": {
+    "name": "MATERIALIZER_DELTA.patch",
+    "blob_sha": "21191fbb13ffaca45502566cce621d1cc77da22a",
+    "bytes": 9337,
+    "sha256": "d791820212c63bb0d06c67288833af130158eed5780574b0905af691aac7c4fe"
+  },
+  "counts": {
+    "bundle_files": 26,
+    "source_freeze": 1,
+    "source_total": 27,
+    "authority": 1,
+    "scan_each_pass": 28,
+    "receipt": 1,
+    "total_written_files": 29,
+    "python_compile_only": 15
+  },
+  "preserved": {
+    "native_source_count": 27,
+    "native_bytes": 618433,
+    "source_bundle": {
+      "name": "SOURCE_BUNDLE.json",
+      "blob_sha": "8aa7ccbcad62305cca2b923a907fe2733ee5ff0c",
+      "bytes": 669753,
+      "sha256": "7d23324c781cd25dc5784c9e58bebe5d75bd2976895f8b5f4ebfa52759bd5c73"
+    },
+    "source_freeze": {
+      "name": "SOURCE_FREEZE.json",
+      "blob_sha": "ff785acdd34e03c89647c51f2ca41404874352b1",
+      "bytes": 3886,
+      "sha256": "8c9f2094c5b40839f105c0e0afbe3b0cc896ea988727db54a19e8e1d71f68294"
+    },
+    "config": {
+      "name": "MATERIALIZE_CONFIG.template.json",
+      "blob_sha": "98fa01156c43ad98aa00d6911c9d4a94a0088c60",
+      "bytes": 757997,
+      "sha256": "bf15d69958f30539ce60e2016885955c18cb10b2123a7ddd70da001d9dcef9cf"
+    },
+    "scientific_code": true,
+    "teacher": true,
+    "stable_fitter": true,
+    "AUTH_template": true,
+    "sidecars": true,
+    "budgets": true,
+    "request_key": true
+  },
+  "request_change": "Only inline argv[4] Python code and materializer provenance pin differ. Other typed arguments and exact stdin unchanged.",
+  "all_old_24_25_literals_absent": true,
+  "current_candidate_execution": 0,
+  "H": 0,
+  "host": 0,
+  "normal_refs": 0,
+  "new_science_actual": null
+}

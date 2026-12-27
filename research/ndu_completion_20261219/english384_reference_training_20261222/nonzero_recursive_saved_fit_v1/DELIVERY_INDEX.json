@@ -3,9 +3,9 @@
   "status": "Frozen source only. Original fractions observation accepted; no new teacher, fit, numeric epoch, materialization or H executed.",
   "manifest": {
     "name": "DELIVERY_MANIFEST.json",
-    "blob_sha": "33107cfd6d676d48ff6bfbae6eb847f67818e30e",
-    "bytes": 11857,
-    "sha256": "b84af672bc49f6608af45330f71276f5fcd2e2bd3d76566cb252cc7f91780c3e"
+    "blob_sha": "11bfed4f79750dd6eb37aa2c609c308eb2ed3186",
+    "bytes": 12476,
+    "sha256": "29fd2b8d0fb89c6dc0a1017d1d900a9985278f619cff216fc754fcaa5ba5eef9"
   },
   "payloads": [
     {
@@ -232,15 +232,15 @@
     },
     {
       "name": "materialize_english384.py",
-      "blob_sha": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+      "blob_sha": "7c6efb400fc89ee9ca50fa86bf437c7087799ca7",
       "bytes": 25360,
-      "sha256": "28fc3f08e88e66f0216a6db23590e307115944cceaea34b9b88746aa9c647817"
+      "sha256": "3b4b4537c2b964791e8cab6d0c02deade33239d62aeb6adec0ff417a853f34ad"
     },
     {
       "name": "MATERIALIZER_DELTA.patch",
-      "blob_sha": "f140b7ddfdef4c3e0dbf9af4e51ab6d561c30119",
-      "bytes": 8908,
-      "sha256": "3473fcf2339941c65ad34e0b074a514170899676c06d2ba9631e999d134122e4"
+      "blob_sha": "21191fbb13ffaca45502566cce621d1cc77da22a",
+      "bytes": 9337,
+      "sha256": "d791820212c63bb0d06c67288833af130158eed5780574b0905af691aac7c4fe"
     },
     {
       "name": "MATERIALIZE_CONFIG.template.json",
@@ -250,9 +250,9 @@
     },
     {
       "name": "MATERIALIZER_CONTRACT.json",
-      "blob_sha": "e8f6c4f47dabbf7110971b5b17f70daa86865c2a",
-      "bytes": 6061,
-      "sha256": "9baa53f9fffc2dba020f2dac4e13aa9dda9e947c5bbdf459d83e02c1325e6354"
+      "blob_sha": "e2771a1694e4d819a6927440329c56f60ee4a4f4",
+      "bytes": 6949,
+      "sha256": "efb73e73e81edb0bfe7049a963367da4de1b387fe9d3c486e1037d7c06a66fcf"
     },
     {
       "name": "MATERIALIZER_BUDGET.json",
@@ -280,9 +280,9 @@
     },
     {
       "name": "MATERIALIZE_REQUEST.template.json",
-      "blob_sha": "987329c493bcf144bc9262481b1330d38d215772",
+      "blob_sha": "c2e015f55889aae6c9b0b74448dcca4d1a5edd22",
       "bytes": 945427,
-      "sha256": "791612049f95810b7ae25b57e6c3d32ba9ec2fb3627a3bd3bbb58d524744e4bc"
+      "sha256": "c535176e30cb4a5ad098ababe061473b81424dd6717f40b9afa921bba2af6f75"
     },
     {
       "name": "FRACTIONS_EVIDENCE_BINDING_CONTRACT.json",
@@ -298,9 +298,9 @@
     },
     {
       "name": "STATIC_REVIEW.json",
-      "blob_sha": "a33ea73308bcc76efc8f6c86d74e3bc16a0a7af2",
-      "bytes": 10559,
-      "sha256": "5584c9bab7a3c955d827698fa4c9fbed45ad7e24e3790ad2c8798b7c02ad500b"
+      "blob_sha": "8c50b352e804abe94908d2f2a1014c23c2f2110f",
+      "bytes": 11632,
+      "sha256": "d5edcab2826a811eef104e0ee75936cde9360525dd72c2365ed4cab59bffbccb"
     },
     {
       "name": "RUNTIME_PAGED_FIX01.patch",
@@ -325,10 +325,22 @@
       "blob_sha": "5b55d0e90fd477bc16cec6e77ec6ca145ac31ac5",
       "bytes": 9559,
       "sha256": "fef20a10e0f3561fd1461e2cf8b90a537a8c900e3f09cd53a0d6b47bca37b5a3"
+    },
+    {
+      "name": "MATERIALIZER_COUNT_FIX02.patch",
+      "blob_sha": "aa1c54ad16943ca6ca80fb1887503693b184dff5",
+      "bytes": 493,
+      "sha256": "30b02b803caf499bc34dbc16eba24c00e1388de771be4078c58c7cf38b55f5d7"
+    },
+    {
+      "name": "FIX02_REVIEW.json",
+      "blob_sha": "2e082e3ea4ed07732adc96de92034616f6828f50",
+      "bytes": 2343,
+      "sha256": "de3fa02cfc7ba7d4a8f4129d44ca33811bf367a8fcbdf81568317ef991547e94"
     }
   ],
-  "payload_count": 53,
-  "payload_bytes": 3216100,
+  "payload_count": 55,
+  "payload_bytes": 3221326,
   "native": {
     "count": 27,
     "bytes": 618433,
@@ -424,14 +436,14 @@
       "bidirectional_exact": true
     },
     "materializer": {
-      "hunks": 9,
-      "added": 54,
-      "removed": 17,
+      "hunks": 10,
+      "added": 55,
+      "removed": 18,
       "patch": {
         "name": "MATERIALIZER_DELTA.patch",
-        "blob_sha": "f140b7ddfdef4c3e0dbf9af4e51ab6d561c30119",
-        "bytes": 8908,
-        "sha256": "3473fcf2339941c65ad34e0b074a514170899676c06d2ba9631e999d134122e4"
+        "blob_sha": "21191fbb13ffaca45502566cce621d1cc77da22a",
+        "bytes": 9337,
+        "sha256": "d791820212c63bb0d06c67288833af130158eed5780574b0905af691aac7c4fe"
       },
       "bidirectional_exact": true
     },
@@ -456,6 +468,30 @@
         "sha256": "998a3e0bdc7e573b2c6d18cbbf7df9a0be252fd76895dbf924d693ec03dec33c"
       },
       "scope": "One observation provenance paragraph; mathematical assertions unchanged"
+    },
+    "materializer_FIX02": {
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "patch": {
+        "name": "MATERIALIZER_COUNT_FIX02.patch",
+        "blob_sha": "aa1c54ad16943ca6ca80fb1887503693b184dff5",
+        "bytes": 493,
+        "sha256": "30b02b803caf499bc34dbc16eba24c00e1388de771be4078c58c7cf38b55f5d7"
+      },
+      "bidirectional_exact": true,
+      "parent": {
+        "name": "materialize_english384.py",
+        "blob_sha": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+        "bytes": 25360,
+        "sha256": "28fc3f08e88e66f0216a6db23590e307115944cceaea34b9b88746aa9c647817"
+      },
+      "child": {
+        "name": "materialize_english384.py",
+        "blob_sha": "7c6efb400fc89ee9ca50fa86bf437c7087799ca7",
+        "bytes": 25360,
+        "sha256": "3b4b4537c2b964791e8cab6d0c02deade33239d62aeb6adec0ff417a853f34ad"
+      }
     }
   },
   "scientific_scope": {
@@ -564,9 +600,9 @@
     "prefilled_extension": "Only actual accepted11c32083, not new scientific success",
     "code": {
       "name": "materialize_english384.py",
-      "blob_sha": "3713cdb63f0045b8f1409808472d382ef88bdf74",
+      "blob_sha": "7c6efb400fc89ee9ca50fa86bf437c7087799ca7",
       "bytes": 25360,
-      "sha256": "28fc3f08e88e66f0216a6db23590e307115944cceaea34b9b88746aa9c647817"
+      "sha256": "3b4b4537c2b964791e8cab6d0c02deade33239d62aeb6adec0ff417a853f34ad"
     },
     "config_template": {
       "name": "MATERIALIZE_CONFIG.template.json",
@@ -576,9 +612,9 @@
     },
     "full_request_template": {
       "name": "MATERIALIZE_REQUEST.template.json",
-      "blob_sha": "987329c493bcf144bc9262481b1330d38d215772",
+      "blob_sha": "c2e015f55889aae6c9b0b74448dcca4d1a5edd22",
       "bytes": 945427,
-      "sha256": "791612049f95810b7ae25b57e6c3d32ba9ec2fb3627a3bd3bbb58d524744e4bc"
+      "sha256": "c535176e30cb4a5ad098ababe061473b81424dd6717f40b9afa921bba2af6f75"
     },
     "template_stdin_bytes": 757997,
     "stdin_cap": 1048576,
@@ -653,7 +689,19 @@
     "checks": 123,
     "failures": [],
     "all53_payloads_full_readback_equal": true,
-    "independent_peer": null
+    "independent_peer": null,
+    "FIX02": {
+      "all7_changed_objects_full_readback_equal": true,
+      "counts": {
+        "bundle": 26,
+        "source_plus_freeze": 27,
+        "source_plus_AUTH": 28,
+        "python": 15
+      },
+      "all_old24_25_literals_removed": true,
+      "source_candidate_not_executed": true,
+      "prior_readback_claims_scope": "The inherited53-payload record remains historical; this FIX02 turn reread the seven revised/additional objects and reused unchanged immutable pins."
+    }
   },
   "scope_limits": [
     "The fixed recursive law uses frozen true P and one common visible-transcript conditional law. It is a finite recursive reference, not a continuous NDU or generalization proof.",
@@ -686,5 +734,24 @@
     "model": 0,
     "fit": 0,
     "normal_ref": 0
+  },
+  "fix02": {
+    "retained_previous_delivery": {
+      "blob_sha": "cc54bb1108f951cc90c643eb30973127c58837df",
+      "bytes": 25433,
+      "sha256": "e85967c2d707134a3fb8113b5e2ed4dfb00f5bdcff9b50d713712e69fc28198d"
+    },
+    "finding": "Root identified stale scan count25; exact27source+AUTH28 gate corrected before any dispatch.",
+    "report": {
+      "name": "FIX02_REVIEW.json",
+      "blob_sha": "2e082e3ea4ed07732adc96de92034616f6828f50",
+      "bytes": 2343,
+      "sha256": "de3fa02cfc7ba7d4a8f4129d44ca33811bf367a8fcbdf81568317ef991547e94"
+    },
+    "science_native_changed": false,
+    "source_freeze_changed": false,
+    "source_bundle_changed": false,
+    "AUTH_changed": false,
+    "config_changed": false
   }
 }

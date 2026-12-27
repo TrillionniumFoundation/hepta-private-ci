@@ -148,6 +148,15 @@
      # All content/authority checks precede compilation, and every compile
      # precedes any mkdir/open-for-write. Compilation does not run imports.
      for name in python_names:
+@@ -463,7 +500,7 @@
+         key = "" if str(path.parent) == "." else str(path.parent)
+         result["source_v1/" + relative] = read_file(DIRS[key], path.name, pin(raw), FINAL_END)
+     result["transport_v1/" + AUTH_NAME] = read_file(transport, AUTH_NAME, pin(auth_raw), FINAL_END)
+-    need(len(result) == 25, "all24_sources_plus_AUTH_read")
++    need(len(result) == 28, "all27_sources_plus_AUTH_read")
+     return result
+ 
+ 
 @@ -538,7 +575,7 @@
          except BaseException as exc:
              err(exc)
