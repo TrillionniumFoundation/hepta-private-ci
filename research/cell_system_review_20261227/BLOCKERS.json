@@ -1,162 +1,192 @@
 {
-  "schema": "hepta.cell-system.audit-blockers.v1",
-  "date": "2026-12-27",
-  "timezone": "America/New_York",
-  "baseline": "0de78184cdf6892155b0ca6e9b15789409c3c99c",
-  "production_fix_commit": "5856de889c00228937033eb31539485e67934990",
   "T5_preexecution_commit": "90a03492417982213b6230476bd33c8f20499831",
+  "T6_preexecution_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "T7_preexecution_commit": "d03960646fbb1b00f2a7a54b13c453dc74e1c603",
   "all_original_goal_blockers_closed": false,
-  "production_RSI_established": false,
   "all_remote_branches_semantically_audited": false,
-  "scheduled_continuation_created": false,
+  "baseline": "0de78184cdf6892155b0ca6e9b15789409c3c99c",
   "blockers": [
     {
+      "evidence": "inventory/SUMMARY.json",
       "id": "whole_main_census",
-      "status": "completed",
       "result_or_exit": "21,357 tracked entries;20,864 text scans;5,915 remote heads.",
       "scope": "Complete metadata/text census, targeted semantic review; not every branch executed.",
-      "evidence": "inventory/SUMMARY.json"
+      "status": "completed"
     },
     {
+      "evidence": "validation/generator_context/FINAL_VALIDATION.json",
       "id": "empty_signal_policy_binding",
-      "status": "closed",
       "result_or_exit": "Six production guard lines; original three regressions fail; fixed86 pass.",
       "scope": "Regression reproduced on original code;fixed exact-source isolated and later standard-workspace target-crate suites both pass;not all repository suites.",
-      "evidence": "validation/generator_context/FINAL_VALIDATION.json"
+      "status": "closed"
     },
     {
+      "evidence": "validation/scale_metrics/README.md",
       "id": "scale_metric_shape",
-      "status": "closed",
       "result_or_exit": "Sixteen tests pass; numeric/finite/type/resource checks.",
       "scope": "Shape validation does not authenticate external measurements.",
-      "evidence": "validation/scale_metrics/README.md"
+      "status": "closed"
     },
     {
+      "evidence": "season_review/RESULT.json",
       "id": "saved_season_independent_review",
-      "status": "closed_for_frozen_inputs",
       "result_or_exit": "24 comparisons and 8/240/7776/59049 paths recomputed; no jointly passing path.",
       "scope": "No new task samples or runtime rerun.",
-      "evidence": "season_review/RESULT.json"
+      "status": "closed_for_frozen_inputs"
     },
     {
+      "evidence": "t4/local/INDEPENDENT_REVIEW.json",
       "id": "T4_finite_model_execution",
-      "status": "completed",
       "result_or_exit": "9216 actual native updates; complete journals; independent curve/source/arithmetic review.",
       "scope": "Known two-state model; forward/gradient Python; no Agentd adoption.",
-      "evidence": "t4/local/INDEPENDENT_REVIEW.json"
+      "status": "completed"
     },
     {
+      "evidence": "t4/colab/LOCAL_CLOUD_COMPARISON.json",
       "id": "T4_cloud_replay",
-      "status": "completed",
       "result_or_exit": "Owned Colab CPU child exit0;9216calls;13 independent comparison checks pass;all scientific values match local;COLLECTED and released.",
       "scope": "Exact execution replication;no additional task family,production adoption or full-native gradient.",
-      "evidence": "t4/colab/LOCAL_CLOUD_COMPARISON.json"
+      "status": "completed"
     },
     {
+      "evidence": "t5/local/INDEPENDENT_REVIEW.json",
       "id": "T5_scale_diagnostic",
-      "status": "completed",
       "result_or_exit": "New prepublished protocol;9216calls;18 source files unchanged;independent full curve/journal/arithmetic review passed;all outcomes retained.",
       "scope": "Matches preprojection Linfinity radius;boundary saturation and broadcast two-cycles observed;no T4 causal effect-size or RSI inference.",
-      "evidence": "t5/local/INDEPENDENT_REVIEW.json"
+      "status": "completed"
     },
     {
+      "evidence": "t5/MATHEMATICAL_REVIEW.md",
       "id": "finite_NDU_math",
-      "status": "closed_under_declared_assumptions",
       "result_or_exit": "Invariant value interval, exact credit, Q32 one-step bound and conditional projected ascent.",
       "scope": "Finite known model and stated quantization parameters; no global learning convergence.",
-      "evidence": "t5/MATHEMATICAL_REVIEW.md"
+      "status": "closed_under_declared_assumptions"
     },
     {
+      "evidence": "review/ARCHITECTURE.md",
       "id": "real_canonical_provider",
-      "status": "open",
       "result_or_exit": "Implement authenticated host-owned invocation provider for actual objective/model/source owners.",
       "scope": "Preserve canonical composition and original admission.",
-      "evidence": "review/ARCHITECTURE.md"
+      "status": "open"
     },
     {
+      "evidence": "review/ARCHITECTURE.md",
       "id": "ordinary_request_learning",
-      "status": "open",
       "result_or_exit": "Connect real outcomes to learning producer, evaluation, adoption/rejection and cold next-use.",
       "scope": "Current submit entry calls are tests.",
-      "evidence": "review/ARCHITECTURE.md"
+      "status": "open"
     },
     {
+      "evidence": "review/SEVEN_CELLS.md",
       "id": "seven_family_kernel_binding",
-      "status": "open",
       "result_or_exit": "Versioned seven-family/eleven-role/kernel/state/effect binding in real execution.",
       "scope": "Role description does not change V1 live execution automatically.",
-      "evidence": "review/SEVEN_CELLS.md"
+      "status": "open"
     },
     {
+      "evidence": "review/ARCHITECTURE.md",
       "id": "full_HIA_training",
-      "status": "open",
       "result_or_exit": "Batch numerical ABI, real worker integration, complete floating/special-function kernels and derivatives.",
       "scope": "Native scalar delta is demonstrated; full forward/credit/training is not.",
-      "evidence": "review/ARCHITECTURE.md"
+      "status": "open"
     },
     {
+      "evidence": "review/NEUROSCIENCE.md",
       "id": "independent_task_quality",
-      "status": "open",
       "result_or_exit": "New independently held future tasks, strong baselines, matched total costs and retention.",
       "scope": "Known-model studies and historical controlled tasks do not close this.",
-      "evidence": "review/NEUROSCIENCE.md"
+      "status": "open"
     },
     {
+      "evidence": "review/NEUROSCIENCE.md",
       "id": "useful_neural_circuit",
-      "status": "open",
       "result_or_exit": "Same-budget topology and causal intervention tests showing task/transfer gain.",
       "scope": "Graph shape or communication volume alone is insufficient.",
-      "evidence": "review/NEUROSCIENCE.md"
+      "status": "open"
     },
     {
+      "evidence": "review/NEUROSCIENCE.md",
       "id": "optimal_stem_and_population",
-      "status": "open",
       "result_or_exit": "Compare heterogeneous kernels and role split/merge with fixed resources and old-task preservation.",
       "scope": "Seven is a functional taxonomy, not a biological optimum.",
-      "evidence": "review/NEUROSCIENCE.md"
+      "status": "open"
     },
     {
+      "evidence": "review/SEVEN_CELLS.md",
       "id": "genuine_recursive_improvement",
-      "status": "open",
       "result_or_exit": "Parent/improver 2x2 swaps and future-generation tasks under complete fixed costs.",
       "scope": "State/weight adaptation and fixed selector changes do not establish improver evolution.",
-      "evidence": "review/SEVEN_CELLS.md"
+      "status": "open"
     },
     {
+      "evidence": "validation/generator_workspace/FINAL_VALIDATION.json",
       "id": "standard_workspace_target_crate_gate",
-      "status": "closed",
       "result_or_exit": "Unmodified standard main workspace just test -p codex-hepta-plasticity --locked --retries 0:86pass0fail0skip;five pinned Git dependencies resolved;289 files unchanged.",
       "scope": "Standard workspace resolution plus target crate;not all repository test suites.",
-      "evidence": "validation/generator_workspace/FINAL_VALIDATION.json"
+      "status": "closed"
     },
     {
+      "evidence": "t6/local/independent/hepta-cell-222d-t6-results-review.json",
       "id": "T5_broadcast_cycle_mechanism",
-      "status": "closed_for_three_saved_regressions",
       "result_or_exit": "T6 frozen before execution;3120 native calls;three old regressions make strict training progress without accepted cycles;independent80digit review passed;24 fresh pairs tie and one assessment case worsens.",
       "scope": "Training acceptance mechanism for three disclosed old finite-model regressions;not global stationarity,fresh-task superiority,production adoption or RSI.",
-      "evidence": "t6/local/independent/hepta-cell-222d-t6-results-review.json"
+      "status": "closed_for_three_saved_regressions"
     },
     {
+      "evidence": "t6/static_math/MANIFEST.json",
       "id": "T6_saved_tied_global_gap",
-      "status": "closed_for_three_saved_tied_objectives",
       "result_or_exit": "Three full-box strict-concavity proofs;1089 final negative-curvature intervals;all continuous global value gaps below exact1e-12;2175 interval evaluations and14206 independent structure checks.",
       "scope": "Post-hoc static analysis only;nonzero gradients and positive one-Q32 steps remain;no exact stationary or untied/generalization/RSI claim.",
-      "evidence": "t6/static_math/MANIFEST.json"
+      "status": "closed_for_three_saved_tied_objectives"
     },
     {
+      "evidence": "t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.validation.json",
       "id": "T6_portable_static_verification",
-      "status": "closed_for_frozen_saved_inputs",
       "result_or_exit": "Relocated-source full final-leaf recomputation passes40266 assertions;1155queries;three damaged-input cases rejected with zero model evaluations.",
       "scope": "Read-only result verification, not a new training sample or independent AD implementation.",
-      "evidence": "t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.validation.json"
+      "status": "closed_for_frozen_saved_inputs"
     },
     {
+      "evidence": "t7/local/review/hepta-cell-222d-t7-results-review.combined.json",
       "id": "T7_interior_peak_step_control",
-      "status": "preexecution_source_review_passed",
-      "result_or_exit": "24 full-catalog families;three arms;same acceptance gate primary control;35sources and37payload members checked before data generation.",
-      "scope": "Artificial finite-model mechanism experiment;execution/results pending at this preexecution snapshot.",
-      "evidence": "t7/preexecution/hepta-cell-222d-t7-preexecution-review.json"
+      "result_or_exit": "One local bounded execution;72fits;2229candidates;4458native calls;24/24 mechanism and both assessment contrasts positive;409008 independent numerical assertions and53496 strict integer fields pass.",
+      "scope": "Constructed known finite model,tied policy,three-point jitter support;adaptive uses4.385x fixed-gate native calls;not exact stationarity,net benefit,production adoption or RSI.",
+      "status": "completed_for_declared_interior_peak_catalog"
+    },
+    {
+      "evidence": "RECOVERY_20261227.md",
+      "id": "recovered_published_workspace",
+      "result_or_exit": "GitHub74e9 restored;211 file sizes and SHA256 identical;local executor subsequently unstable again.",
+      "scope": "Published artifacts remain recoverable;ROG is the primary candidate/evidence location.",
+      "status": "closed_for_211_published_files"
+    },
+    {
+      "evidence": "validation/canonical_objective/recovered_candidate/SOURCE_TEST_BINDING.json",
+      "id": "authenticated_objective_prompt_standard_gate",
+      "result_or_exit": "331selected296pass35fail plus6defaultignored;3bb source reviewed,0newRust runs,no production activation.",
+      "scope": "No test-pass or integration claim for this candidate yet.",
+      "status": "c8_runtime_failed_3bb_fixture_corrected_pending_standard_gate"
+    },
+    {
+      "evidence": "RECOVERY_20261227.md",
+      "id": "T7_posthoc_stopping_artifact_recovery",
+      "result_or_exit": "Session observations retain basic20/24 and ArmijoA/B23/24 plus rational-check completion;raw unpublished files missing.",
+      "scope": "Not a present reproducible delivery;packaged session2048 unknown;not measured online speedup.",
+      "status": "unpublished_original_artifacts_missing"
+    },
+    {
+      "evidence": "t8/recovery/PRIMARY_PUBLICATION_MANIFEST.json",
+      "id": "T8_online_stopping_total_cost",
+      "result_or_exit": "10core+10dependencies exact;newfixedpreflight passed0world0fit0native. One future bounded attempt must verify paths and actual full costs.",
+      "status": "preexecution_source_frozen"
     }
   ],
-  "T6_preexecution_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4"
+  "date": "2026-12-27",
+  "production_RSI_established": false,
+  "production_fix_commit": "5856de889c00228937033eb31539485e67934990",
+  "recovery_ledger": "RECOVERY_20261227.md",
+  "scheduled_continuation_created": false,
+  "schema": "hepta.cell-system.audit-blockers.v1",
+  "timezone": "America/New_York",
+  "total_actual_native_calls_this_review_excluding_historical_T3": 35226
 }

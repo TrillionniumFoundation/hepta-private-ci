@@ -1,4 +1,4 @@
-# T7 preexecution source: interior peaks and matched acceptance gates
+# T7: interior peaks, matched acceptance gates and retained results
 
 This directory freezes a constructed, finite-model mechanism experiment.
 It follows the complete T6 result, where all fresh families took identical
@@ -16,6 +16,17 @@ arm retains the original finite-step cycling behavior.
   119,694-byte cloud entry identity and its 37-member source payload.
 - [preexecution](preexecution): independent source, import-layout, archive and
   fixed-algebra review performed before any T7 data or native execution.
+
+## Actual execution and independent review
+
+The source and preexecution review were published at
+`d03960646fbb1b00f2a7a54b13c453dc74e1c603` before data generation.
+The one completed local bounded run and its independent checks are preserved in
+[local/README.md](local/README.md): 72 fits, 2,229 candidates, 4,458 native calls,
+all 24 primary mechanism comparisons positive, and all actual costs retained.
+Independent numerical and strict-integer reviews passed on the same original
+artifact. The cloud selection attempts did not execute scientific work.
+The frozen scientific files and their source lock remain unchanged.
 
 ## Local reproduction
 

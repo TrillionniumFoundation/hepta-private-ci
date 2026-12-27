@@ -147,3 +147,56 @@ runtime validation is recorded separately from the preceding independent
 mathematical review; these are not two independent implementations of the AD
 arithmetic. All new verifier costs are separate from the original study and
 static-search budgets.
+
+## Independently recheck the saved T7 result
+
+T7 ran once as a local bounded Linux child after the preferred cloud resources
+could not be obtained. Read the original archive directly; no extraction,
+training, random drawing or native invocation is required for these checks.
+
+The two originally frozen numerical checker sources are archived as `.py.gz`
+without changing any executed byte. First materialize the actual v2 source in
+the separate temporary directory, using a new target file:
+
+```python
+import gzip
+from pathlib import Path
+
+review = Path("research/cell_system_review_20261227/t7/local/review")
+name = "hepta-cell-222d-t7-saved-results-check-v2.py"
+with (Path("TASK_DIR") / name).open("xb") as output:
+    output.write(gzip.decompress((review / (name + ".gz")).read_bytes()))
+```
+
+```text
+python3 -B TASK_DIR/hepta-cell-222d-t7-saved-results-check-v2.py --plan research/cell_system_review_20261227/t7/local/review/hepta-cell-222d-t7-saved-results-verifier-plan-local.json --execution-mode local-bounded --repo REPOSITORY_ABSOLUTE_PATH --artifact research/cell_system_review_20261227/t7/local/t7_local_raw_results.tar.gz --output TASK_DIR/new-T7-numerical-review.json
+python3 -B research/cell_system_review_20261227/t7/local/review/hepta-cell-222d-t7-native-field-types.py --artifact research/cell_system_review_20261227/t7/local/t7_local_raw_results.tar.gz --output TASK_DIR/new-T7-integer-types.json
+```
+
+Use the actual absolute checkout path and an existing separate temporary
+directory. Both output files must be new. A combined pass requires both checks
+to succeed and to bind the same original archive SHA256
+`c9c9388edc57fe4f103e741309e25ca2347248d08c224566399afde37cb70f2b`.
+Do not pass a cloud receipt for this local execution.
+
+The numerical verifier checks 35 frozen source files, the exact 18-member local
+archive, saved coefficient construction, all 72 fits, 2,229 candidates, 4,458
+native returns, fit-before-assessment barrier identities, all comparisons and
+the original actual costs. Its implementation is independent of the study's
+fit, generator, evaluator and native modules. Saved jitter metadata is checked;
+the random generator is not independently replayed. Resource caps are 180 CPU
+seconds, 300 wall seconds and 11,000 unique saved world/parameter evaluations.
+The extra integer-type check excludes bool and validates signed-i64 fields,
+under separate 5 CPU/10 wall second limits.
+
+The retained actual checks passed 409,008 numerical assertions, 9,300 saved
+interval enclosures and 53,496 integer fields. They used 12.269438 and 0.086096
+CPU seconds respectively. Full numerical output is stored as
+`hepta-cell-222d-t7-results-review.json.gz`; its decoded SHA256 is
+`1583a74d4579395802147aa6f5dcbcf84ccfee8e8c9e0bc3bd9593f6764de241`.
+The old checker and original cloud-mode plan are retained separately, together
+with the pre-result local-mode supplement and unchanged numerical definitions.
+
+The [T7 source README](t7/README.md) documents a distinct new experiment.
+Such a run performs additional native calls and must use a new attempt path;
+it must never replace the original data or be counted as a saved-data recheck.

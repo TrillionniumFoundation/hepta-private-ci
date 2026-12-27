@@ -1,5 +1,7 @@
 # Hepta cell system：全仓审计与实际推进
 
+运行状态更新：已发布工件可从GitHub恢复；ROG隧道目前离线，T8与Objective候选已恢复到当前工作区。具体编译失败、缺失临时产物和推进记录见[RECOVERY_20261227.md](RECOVERY_20261227.md)。
+
 2026-12-27，America/New_York。审计主线 `0de78184cdf6892155b0ca6e9b15789409c3c99c`；生产修复进入 main 的提交 `5856de889c00228937033eb31539485e67934990`；T5 在新数据生成前发布协议/源码的提交 `90a03492417982213b6230476bd33c8f20499831`。
 
 ## 判断与交付
@@ -237,4 +239,50 @@ T4 源码在 t4/source；其原始 tar.gz 保留 source lock、输入、曲线�
 
 [T7](t7/README.md)在生成新数据前规定完整 24 目录族与三个对照：固定步无条件接受、固定步使用同一接受门、自适应步使用同一接受门。解析构造保证峰值在内部并与粗步长网格分离，主比较专门检验缩步的作用。每个 fit 最多 48 个候选，总计最多 6,912 次 native 调用；全部拟合完成并保存后才生成评估世界。
 
-独立事前审查核对 35 个锁定源、37 个 payload 成员、18 个源 AST、精确模板生成、导入布局和固定有理数界，360 项检查通过。审查中发现的逐 fit 保存、云端事后清单身份与重入覆盖问题已在数据生成前修复。旧 T4/T5/T6 结果保持原样。这里记录的是事前方案；T7 实际执行、成本、正负结果和独立复核将单独保存。
+独立事前审查核对 35 个锁定源、37 个 payload 成员、18 个源 AST、精确模板生成、导入布局和固定有理数界，360 项检查通过。审查中发现的逐 fit 保存、云端事后清单身份与重入覆盖问题已在数据生成前修复。旧 T4/T5/T6 结果保持原样。这里记录事前方案；随后完成的实际结果单独保存在下节。
+
+## T7 实际完成：缩步作用可分辨，额外成本必须计入
+
+源冻结提交为 `d03960646fbb1b00f2a7a54b13c453dc74e1c603`。
+优先检查的 Colab/Kaggle 资源未能取得，最终只有一次本地受限执行：72 fits、
+2,229 候选、4,458 次真实 HIA Q32 调用；exit 0、无超时、35 源未变。
+原 runner 记录 child CPU 31.852348 秒、外层 wall 32.326832 秒。
+全部资源拒绝、真实原始数据和来源说明见 [T7 local](t7/local/README.md)。
+
+| 方法 | 接受／拒绝 | 实际 native 调用 | fit CPU 秒 | 平均 assessment 增益 |
+|---|---:|---:|---:|---:|
+| 固定步、无门 | 1,152／0 | 2,304 | 16.329904 | 9.187117238123e-7 |
+| 固定步、同门 | 176／24 | 400 | 2.993008 | 9.227956767197e-7 |
+| 缩步、同门 | 205／672 | 1,754 | 11.933067 | 9.235647076788e-7 |
+
+24 族全部触发拒绝后以更小步长继续接受；相对固定门的训练严格改善全部成立，
+相对两个对照的 assessment 都为 24 胜、0 负、0 平。主比较平均差值为
+`7.69030959085464e-10`，同时使用固定门 4.385 倍 native 调用。
+固定无门保留 496 次接受后下降和 960 次接受态二周期命中；两种门控方法接受态
+下降／重复／二周期均为 0。所有不利结果和实际成本完整保存。
+
+独立 80 位向外算术复核通过 409,008 项断言、9,300 项区间包含、全部候选和
+4,458 个整数 oracle；补充 53,496 个整数类型检查也通过，绑定同一原始归档。
+数值检查 CPU 12.269438 秒，类型检查另计 0.086096 秒；没有重新拟合或调用 native。
+24 个终点的导数区间仍都排除零，最后一格也仍有小于 floor 的严格改善。
+因此停止不能改称精确驻点或网格最优。计算量更低的停止规则需要单独证明和检验。
+
+![T7 complete catalog effects and actual cost](figures/t7_precision_and_cost.png)
+
+[完整独立审查](t7/local/review/hepta-cell-222d-t7-results-review.md)、
+[绘图源值](figures/T7_SOURCE_VALUES.json)、[只读复现](REPRODUCE.md#independently-recheck-the-saved-t7-result)。
+T7 支持的是已知有限模型、一维绑定策略、三点 jitter 目录内的步长机制；
+它没有关闭真实任务质量、生产采用、七细胞分化、完整 HIA 训练或 RSI 的系统出口。
+
+
+## T8 在线停止规则：执行前冻结
+
+T8 在原回溯中加入经过严格曲率界验证的在线停止：仅当 `(1-alpha)^2 M^2/(2 mu) < 1e-12`、alpha=1/4 时提前结束；不能证明或恰好等于门槛时继续原规则。事前固定278001–278024、三臂72fits、12训练/32后生成评估世界，最多48候选；核心10文件及10依赖与原ROG准确一致，新固定预检0world/fit/native。原ROG14个文件仍离线缺失，新预检/封装单列，没有伪造原时间。本次提交科学执行次数0。下一步单次受限执行将检查Q32终点、接受路径、候选前缀和被省略的拒绝后缀，并计入曲率、guard、日志和收尾总成本。该catalog仍是构造有限模型，非新真实任务族。
+
+[协议](t8/PROTOCOL.json)、[方法](t8/METHOD.md)、[源码锁](t8/SOURCE_LOCK.json)、[恢复清单](t8/recovery/PRIMARY_PUBLICATION_MANIFEST.json)、[资源选择](t8/recovery/PRIMARY_RESOURCE_SELECTION.json)。
+
+## Objective/Prompt 候选的当前标准门
+
+第三轮c8实际编译并选择331项：296通过、35失败，另有6项原有默认ignored。失败观察为30个Unix socket路径过长、3个缺真实codex CLI、1个过期fixture在预期检查前被WAL拒绝、1个未确定原因的mock零请求。完整第三轮raw/JUnit仍在离线ROG，当前交付只保留其身份、缓存响应和解析观察。新3bb候选仅将过期fixture observed_at移到deadline前1ms，保留deadline、断言、真实AuthBus/WAL。完整17文件源码、patch、身份和驱动已保存，尚未Rust复验或激活生产。下一标准门仍用真实CLI build、短私有TMPDIR和原just test/fix/fmt，逐项核对9个必跑测试；不改依赖、sandbox/network条件或原aggregate门。
+
+[候选交付](validation/canonical_objective/recovered_candidate/README.md)、[来源与测试绑定](validation/canonical_objective/recovered_candidate/SOURCE_TEST_BINDING.json)。
