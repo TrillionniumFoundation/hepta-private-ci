@@ -48,5 +48,29 @@ class Match(unittest.TestCase):
         self.assertFalse(r["passed"])
 
 
+    def test_result(self):
+        data = json.loads((c.p.HERE/"calc_match.json").read_bytes())
+        self.assertEqual([z["ok"] for z in data["lessons"]],[257,471,398,632])
+        self.assertTrue(all(sum(r.values())==c.N for r in data["lessons"]))
+        self.assertEqual(len({b["predictions"] for b in data["batches"]}),8)
+        for b in data["batches"]:
+            self.assertTrue(b["common"]<=b["thinned"]==min(b["eligible"])<=b["before"])
+        for name,primary,baseline in zip(c.PANELS,[35,24,37],[40,40,37]):
+            row = data["panels"][name]
+            self.assertEqual(row["scores"]["rotate0"][2],primary)
+            self.assertEqual(row["scores"]["fixed0"][2],baseline)
+            self.assertFalse(row["passed"])
+            for i,(a,b,owners) in enumerate(row["rotate_minus_fixed"]):
+                self.assertEqual(a-b,sum(owners))
+                self.assertEqual(a-b,primary-row["scores"]["fixed%d"%i][2])
+        self.assertEqual(data["uniform"][2],"8168119573/268435456")
+        self.assertFalse(data["passed"] or data["production"])
+
+    @unittest.skipUnless(os.getenv("ARITHMETIC_ROOT") and os.getenv("CALC_SEALS"),"public source files")
+    def test_full(self):
+        out = c.replay(Path(os.environ["ARITHMETIC_ROOT"]),Path(os.environ["CALC_SEALS"]))
+        self.assertEqual((c.p.canonical(out)+"\n").encode(),(c.p.HERE/"calc_match.json").read_bytes())
+
+
 if __name__=="__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE159.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2270ee0b20b44415db659069dcb7570f435adf70/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE159.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0309c4a69d9c5fb7cef32d6f187766f5bbc48bbb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -325,6 +325,8 @@
 [独立数值终态](CALC.md)让四个模拟接收者只看各自过去的计算器示范。本机答对 13/1,318，四端共用 35，人工库 61，组合 67。四端未超过人工对照。
 
 [工具执行](CALC_SDK.md)用本地 Agents SDK 启动 4,857 次学生程序，逐一核对 18,271 次调用。返回数值 4,855 次，其中 176 次与官方答案相同。
+
+[示范预算对照](CALC_MATCH.md)澄清本机 13 对共享 35。让单个来源也覆盖全部历史题后，最强单列为 40。仅用同一批四列均可用的题时，八种选择都对 37 题。[独立复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0309c4a69d9c5fb7cef32d6f187766f5bbc48bbb/qualification/trajectory-useful-learning/circuit_transfer/CALC_OUTCOME.md)已核对八批逐步调用。
 
 ## 阻碍真实部署的证据缺口
 
