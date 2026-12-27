@@ -106,7 +106,7 @@ Q(s,a)=-\eta^{-1}\log\sum_i p_i
 \]
 联合配对、稀有共同失败和目标版本都影响这个值。采样数据按 episode 和真实时间拆分，critic 用冻结或 cross-fit 版本，独立测试样本不回用于选模型或调阈值。先与 validation-selected 固定 schedule、uniform、risk-neutral 和相同预算的强控制基线比较。
 
-本轮实际接线是 `JointPortfolioValuatorV1::choose`：读取 `ModalityPortfolioSessionV1::action_specs`，对全部合法 refinement 调用 `evaluate_joint_action_table_controlled_v1`，结合显式 `PortfolioEmitValueV1` 后只执行一次 owner `choose`。任何合法动作缺联合支持或缺 continuation 都在 owner 变更前失败。
+本轮接线包括两种入口。`JointPortfolioValuatorV1::choose` 对全部合法 refinement 调用 `evaluate_joint_action_table_controlled_v1`，结合显式 `PortfolioEmitValueV1` 后只执行一次 owner `choose`；该外部 Emit 声明绑定 snapshot、context、contract 与完整 target，但绑定本身不能证明其 CE 数值正确。新增 `choose_joint_emit` 用同一个冻结模型和 target 估计全部合法动作，包括随机解码 Emit；专用终端 continuation 必须为零，所有 Emit atoms 必须到该终端。其完整合同与均值替代导致 stop 翻转的负例见 [Emit 合同](EMIT_CONTRACT_ZH.md)。任何合法动作缺支持或缺 continuation 都在 owner 变更前失败。
 
 `joint_portfolio_state_id_v1` 当前绑定 latent、剩余预算、refinement 次数、objective、PolicyV1 及完整 committed plan，以及 `generation_context`。后者声明生成器/encoder 版本与快照外的条件、cache、belief、噪声状态。session ID/version 留给执行快照核对；数据模型状态可以跨同义 session 复用。名字或摘要本身不证明 context 充分，exact-state 表也不自动泛化到未见 latent。
 
@@ -138,6 +138,8 @@ J_\rho(\Theta,\beta)=-\eta^{-1}\log
 
 若改用 `X=T_Theta(epsilon)`、且基底 `epsilon` 的分布与参数无关，可在适当可微与可积条件下使用重参数化路径导数；该坐标下概率项为零。不能对同一个已重参数化分布再加一遍原输出密度的 score 项而重复计数。混合离散/连续模型可同时使用各自对应的 score 与路径项，但必须明确每项来自哪一个随机坐标。
 
+本轮[完整梯度核验](TRAINING_GRADIENT_ZH.md)给出了遗漏概率项导致更新方向反转的闭式例子，并在九参数有限生成器上完成144坐标数值核验及8个初值的完整消融。完整梯度提高固定CE，同时原始质量下降；因此需要的质量底线应写入约束并单独验收。该有限例检验求导实现，不代表自然多模态模型训练已经完成。
+
 离散 token、动作、停止、first-passage 和 reset 还需适用的 likelihood-ratio、事件敏感度、合格松弛或其他估计器，并报告偏差与方差。通用反向传播、BSDE 的 `Z` 或一个小 Bellman residual 都不自动提供这些导数。连续时间生成模型的控制微调已有正式相关方法可作为对照。[7,8]
 
 `J` 和外部评价标准在 actor/生成器优化期间固定。若允许 utility 估计器通过任意平移、缩放或改写成功定义来最大化自身输出，目标会失去任务含义。效用模型应拟合独立观察，不参加这种自我增分；学习 preference 也受相同固定任务约束。
@@ -150,9 +152,13 @@ J_\rho(\Theta,\beta)=-\eta^{-1}\log
 
 完整计费包括 encoder、critic/候选搜索、模型采样、通信、实际 refinement、所有必需 decoder、失败重试和训练/部署开销。refinement 前必须留出完成必需输出的资源。MAC、估值器结构 work unit 和 wall time 是三种量，需要真实设备测量建立对应。
 
+估值采样本身也会消耗资源。当前原生代码直接遍历已拟合的有限 count-law atoms；反复重采同一张表不会增加关于真实生成器的独立信息。本轮 anytime 方法适用于满足其冻结条件的新样本情形。若这些样本需要实际生成或外部观察，采样动作与费用也必须进入资源状态。已有 [`information_action.rs`](../../codex-rs/hepta-ndu/src/information_action.rs) 可复用单注册效用轴的声明费用与预付检查，但其 backup 是精确 Q64 原始权重线性和，不是本轮 entropic backup，也不提供真实价格或总体误差校准。未知费用不能按零处理。
+
 当前 MP1 的 351232 总 MAC、3584 初始化、330240 decoder reserve、每次 8704 refinement 和最多两次 refinement 属于固定研究 profile；不能直接宣称这些数值是自然大模型的实测成本。普通运行时接通与设备延迟属于另一个验收层。
 
 **HIA 有用，落点是可测、可验证的生成控制与数值内核。** 本轮 [HIA 微核](hia/README.md) 对两个兼容过程的局部相关二次 Hamiltonian，按 17 点网格执行精确整数选择；风险与协方差资格、整数范围、并列规则和有限网格误差都有明确合同。全局神经模型提供的系数是否正确仍要独立验证。
+
+新增[HJB系数桥接](hia/COEFFICIENT_BRIDGE_ZH.md)从明确critic、漂移和共享Brownian矩阵推得有效曲率 `Gamma_mn=tr(B_m^T(eta*gradV*gradV^T-HessV)B_n)`。102组合法输入的实际HIA调用与直接HJB枚举一致；该有效曲率已经包含风险参数和critic曲率，不能再重复乘风险系数。
 
 实际发现的 direct Linux x86-64 profile 以整数/布尔标量为主，微核由 `hia-direct` 发出机器码。该合同没有浮点 tensor/GPU 或完整 autodiff；仓内软件浮点内核的存在不会改变这个已观察的 native opcode 边界。基础模型训练目前应使用已可运行的 tensor 后端和优先可用的 HeptaRuntime Colab/Kaggle 资源；HIA 扩展按具体算子与设备资格逐步接入。
 
@@ -160,7 +166,7 @@ J_\rho(\Theta,\beta)=-\eta^{-1}\log
 
 既有一般模型、Merton 区分、HJB、联合律和梯度参见 [原理论](../../experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md)，固定分阶段样本结论参见 [原有限时域附录](../../experiments/multimodal_output_portfolio/native_joint_20261223/FINITE_HORIZON_SPLIT_ZH.md)。
 
-本轮真正新增：原生联合估值到 MP1 owner 的接线与完整政策/context 状态编码；[随时有效区间、预算停止和防饥饿独立 holdout](ANYTIME_ENTROPIC_ZH.md)；实际 HIA 局部有限网格微核。它们分别推进执行、统计决策和原生数值能力，范围不能互相替代。
+本轮真正新增：原生联合估值到 MP1 owner 的接线、完整政策/context 状态编码，以及必完成 decoder profile 的同表联合 Emit；[随时有效区间、预算停止和防饥饿独立 holdout](ANYTIME_ENTROPIC_ZH.md)；实际 HIA 局部有限网格微核。它们分别推进执行、统计决策和原生数值能力，范围不能互相替代。
 
 下一项模型验收应在一版实际冻结的联合生成器上，采集真实 `(state,action,outcome,successor)`，将完整估值—实际 refinement—后继回填—decoder 交付贯通，再做等总资源、预先固定数据拆分的质量对照。只有在这一步有效后，才把第三阶段的全模型 NDU 更新视为可检验的训练改进。
 
