@@ -7,13 +7,17 @@ Its `durable` module is private; its root `CognitiveStore` is a separate
 in-memory qualification model. The owner remains the original writer and its
 `LocalLeaseOutbox` in the already recovered database.
 
-This document binds the owner mechanisms to integrated source
-`3115ed9925eecf9556f9933e95e13d63c4e3c83c`. Agentd attachment, the live verifier,
-FinalUse authority, external grant provider and native HOS2 transport require
-their own reviewed host composition. The HOS2 adapter's process-bound control
-file and sealed bootstrap discovery values do not themselves authorize a native
-operation. The Agentd integration descriptions below are requirements, not a
-claim of completed product activation or guest qualification.
+Agentd's explicit production host retains the live verifier, FinalUse authority
+and external grant provider. Its native HOS2 composition accepts the original
+process-bound control file and sealed bootstrap image supplied by the trusted
+launcher; discovery values alone do not authorize a native operation. The
+default runtime synthesizes no grant or device. Source integration and the
+Memory owner tests do not establish native guest qualification.
+
+The original proposal workflow remains inert historical source at
+`qualification/main-consolidation/hos2-beb4/retained-workflow/`; it is not an
+active GitHub Actions workflow. Actual validation receipts must identify the
+source and deployment profile they exercised.
 
 ## Durable identity and admission
 
@@ -41,22 +45,28 @@ predecessor cannot unlock the next D. An independent namespace starts its own
 sequence. `expected_predecessor_sha256` is the existing destination CAS field;
 it is not used as an operation-order dependency.
 
-Migration `0019_operation_pre_boundary_rejections.sql` adds the immutable proof
-table and an expression index over the original outbox's boot, space and
-hexadecimal sequence fields. Migration
+Canonical migration `0019_operation_pre_boundary_rejections.sql` adds the
+immutable proof table and an expression index over the original outbox's boot,
+space and hexadecimal sequence fields. Migration
 `0024_pre_boundary_rejection_insert_guard.sql` rejects every proof identity
 collision before SQLite can perform a REPLACE deletion, including either
 declared unique key and an explicit rowid. This guard also applies with
 `recursive_triggers=OFF`; ordinary insertion of a fresh proof remains in the
-original claim-settlement transaction. Existing migrations 0001 through 0023
-are not rewritten. The compiled schema oracle binds all 154 required objects,
-including the new trigger definition, and the migration ledger contains the
-exact 24 compiled entries.
-This does not create an automatic production upgrade bypass: the original
-exact-cut recovery entry refuses a store whose schema/migration lineage differs
-from its authenticated current cut. Existing deployments must use their
-authorized schema-transition procedure before admitting the new runtime;
-recovery never falls back to ordinary writable `CognitiveStore::open`.
+original claim-settlement transaction.
+
+The canonical chain retains its original 0001 through 0024 SQL and appends
+0025 and 0026. The compiled schema oracle checks all 159 required objects and
+the exact applicable 26-entry migration ledger. The separately recognized
+Replay26 lineage retains the original historical replay SQL, descriptions and
+checksums at its approved versions. Historical Replay18 through Replay24
+inputs use their explicit, witnessed migration path. The lineage checks do not
+accept arbitrary mixtures of individual checksum aliases.
+
+These migrations do not relax authenticated exact-cut recovery: a store whose
+schema or migration lineage differs from its authenticated current cut is
+refused. Existing deployments must use the applicable original schema-transition
+procedure before admitting the new runtime; recovery never falls back to
+ordinary writable `CognitiveStore::open`.
 
 ## FinalUse and effects
 
@@ -132,7 +142,8 @@ The actual observer takes the same gate before discovery and holds it through
 settlement; a busy batch returns zero and retries at the existing bounded
 recovery cadence. It cannot query an older Applied receipt while a live
 dispatch is handing a contradictory result to the original journal. This is
-not a claim that a SQL transaction or issuer lock spans the native ioctl.
+not the same mechanism as the protected entry's SQLite transaction, nor does it
+retain an issuer lock across native execution.
 
 Cancellation or unwinding inside that use, or failure to persist an observed
 contradiction, stops HOS2 dispatch and observation by that still-live owner.
@@ -161,8 +172,12 @@ external implementations claiming to be a native device.
 ## Definite rejection before native entry
 
 The original writer alone can create the non-serializable
-`PreBoundaryRejected` value, in the `final_use.claim` or synchronous
-`with_verified_use` error branch, before the adapter callback was invoked.
+`PreBoundaryRejected` value after a rejected `final_use.claim`, a rejected
+synchronous `with_verified_use` entry, or the concrete CPU policy's typed refusal
+before native install. The CPU policy has fixed read-only native observation,
+clock and value checks; it accepts no caller-supplied callback. A general
+`Hos2InstallAdmission` error remains indeterminate and cannot create this proof.
+
 An append-only proof in the same database binds the original operation,
 payload, dispatch event, entered/settled claim heads, authority epochs and
 rejected nonce. The old event remains `Indeterminate`; it is never rewritten
@@ -194,19 +209,21 @@ from exactly that settled head and requires a nonce absent from all rejected
 grants for this K. It retains the original 64-attempt maximum and existing
 backoff; it does not extend those limits. `production_hos2_proof_tests.rs` covers
 both REPLACE forms against every identity, complete row preservation, an
-existing proof crossing migration 0024 while preserving all 23 prior migration
-ledger entries, normal reauthorization and fresh proof insertion, and refusal
+existing proof crossing the original 0023 boundary into the current 26-entry
+chain while preserving all 23 prior migration ledger entries, normal
+reauthorization and fresh proof insertion, and refusal
 of a weakened guard on reopen.
 
-The separate R3 Agentd reconciliation-loop design must first ask the existing
-host for eligible proofs. Only then may its attached grant provider receive the
-original `FinalUseBinding`. Issuer refusal preserves the pending proof. An expired
-or revoked grant must never be self-renewed. The same existing dispatcher
-consumes a fresh external signed grant; a parallel retry dispatcher is not part
-of the contract. The separate observer queries source-unknown operations. A
-proof from an older fence authorizes no retry and suppresses no successor
-observation. Shutdown cancellation must be checked before requesting a new
-grant. The owner APIs alone do not establish that this Agentd loop is installed.
+The actual Agentd production reconciliation loop first asks the existing host
+for eligible proofs. Only then does the already attached grant provider receive
+the original `FinalUseBinding`. Issuer refusal preserves the pending proof.
+An expired or revoked grant is never self-renewed. The same existing dispatcher
+consumes a fresh externally signed grant; no parallel retry dispatcher is added.
+The separate observer then queries source-unknown operations. A proof from an
+older fence authorizes no retry and suppresses no successor observation.
+Shutdown cancellation is checked before each pair of bounded reauthorization
+and observation batches. It is not checked before every issuer request within
+a batch; the external issuer and target still require their own response bounds.
 
 | Original source and claim | Permitted next action |
 | --- | --- |
@@ -232,15 +249,19 @@ and rejects gaps, unknown outcomes, foreign namespaces or invalid receipts.
 The scan retains the existing bounded outbox capacity. A digest of those
 original operation IDs and event hashes is provenance, not a new signature.
 
-Only this path constructs the non-serializable
-`Hos2RetirementPermit`. A caller cannot provide a boolean, receipt string or
-frontier digest to construct it. After all SQLite awaits, the writer checks the
-original live authority verifier again immediately before the synchronous
-target call; a writer without that retained verifier is refused. This is an
-authorization observation at that check, not a retained issuer or SQLite lock
-across the ioctl. Later revocation still follows the original authority's
-entry semantics. The adapter must independently hold the kernel's
-original `history.ack` capability for that exact boot and namespace; a manager's
+Only this path constructs the non-serializable `Hos2RetirementPermit`. A caller
+cannot provide a boolean, receipt string or frontier digest to construct it.
+The caller retains the same SQLite barrier transaction through complete prefix
+validation, the protected owner's Current acknowledgement when managed, and the
+synchronous native retirement call. The Current acknowledgement binds that
+whole owner cut; an unrelated publication cannot authorize retirement.
+
+After all preceding awaits, the writer rechecks the original live authority
+immediately before native entry. This is an authorization observation, not an
+issuer lock. The SQLite transaction is released only through the actual rollback
+acknowledgement; cancellation or an uncertain settlement retains the existing
+pool fence. The adapter must independently hold the kernel's original
+`history.ack` capability for that exact boot and namespace; a manager's
 observation slot does not acquire acknowledgement authority from the permit.
 
 There is no second acknowledgement ledger or mutable source cursor. If the
@@ -263,8 +284,9 @@ unknown, no source permit can be produced.
 | `production_hos2_owner.rs` | Original terminal append and private retirement permit |
 | `production_hos2_execution.rs` | Live dispatch/observer exclusion inside the existing retained writer owner |
 | `operation_pre_boundary.rs`, `production_reauthorization.rs` | Original claim-chain proof, CAS, and bounded discovery |
-| `hepta-agentd/src/production_writer_host.rs`, `runtime.rs` | Separate proposed issuer and recovery-loop composition; requires source and execution qualification |
-| `hepta-agentd/src/hos2_device.rs` | Separate proposed Linux file, bootstrap, ioctl and history capability transport; not guest qualification |
+| `production_hos2_cpu_policy.rs`, `production_target_entry.rs` | Closed CPU refusal and concrete protected entry; general callbacks create no non-entry proof |
+| `hepta-agentd/src/production_writer_host.rs`, `production_writer_reconcile.rs`, `runtime.rs` | Explicitly attached issuer and bounded original-owner recovery loop |
+| `hepta-agentd/src/hos2_device.rs`, `native_hos2_owner.rs` | Explicit process-bound file/bootstrap transport and original Root/writer composition; source integration is not guest qualification |
 
 `production_hos2_tests.rs` uses the real SQLite owner and original FinalUse
 nonce store. `production_hos2_ordering_tests.rs` exercises concurrent admission,
@@ -272,11 +294,12 @@ forged terminal strings, durable terminal-prefix retirement, and lost native
 acknowledgements. `production_hos2_process_tests.rs` kills the actual test
 process before and after proof persistence, after fresh Claim/Enter, and after
 the device's persisted effect. Both the claim-rejection and entry-rejection
-branches are covered by these source fixtures. The separate Agentd proposal's
-`hepta-agentd/src/production_hos2_host_tests.rs` is intended to exercise its real
-recovery loop with an external test issuer and check that unknown operations
-are observed without resending. Memory package execution does not qualify those
-Agentd tests.
+branches remain covered across all nine crash windows. The process fixture runs
+at most two independent child cases concurrently, retaining each original
+deadline and assertion. Agentd's
+`hepta-agentd/src/production_hos2_host_tests.rs` covers its recovery-loop contract
+with an explicit external test issuer. Memory package execution does not
+qualify the separate Agentd test scope.
 
 `production_hos2_conflict_tests.rs` reproduces an older D receipt with a
 different cap, runs the actual public observer while the contradictory
@@ -288,9 +311,12 @@ owner never queries the older receipt even after database access recovers.
 It also exhausts the real SQLite pool
 after a successful authority check, revokes the original verifier during that
 await, and verifies that the device receives no retirement call.
-The separate Agentd proposal's `hepta-agentd/src/hos2_device_tests.rs` exercises
-its adapter and bounded frame decoder against scripted replies: Conflict
-followed by old Applied,
+`production_hos2_observation_current_tests.rs` additionally exhausts the actual
+observation pool after rollback, revokes the issuer during the final SQL wait,
+and verifies that retained-terminal and next-sequence reads both refuse while
+leaving the source cut and device call counts unchanged.
+Agentd's `hepta-agentd/src/hos2_device_tests.rs` exercises its adapter and bounded
+frame decoder against scripted replies: Conflict followed by old Applied,
 all four shared acknowledgement fields, malformed success and a lost reply.
 It also checks known ceiling/slot refusals before ioctl, recovery observation
 of the original manager namespace, and changed-boot history unavailability.
@@ -314,15 +340,18 @@ formatting or lock generation does not substitute for the original native gates.
 
 ## Native qualification boundary
 
-G1-d's current three-process C qualification profile and its `G1DQUAL1` history
-tag do not prove Hepta SQLite durability. Production attachment must run the
+The earlier G1-d three-process C qualification profile and its `G1DQUAL1`
+history tag do not prove Hepta SQLite durability. Production attachment must run the
 real recovered writer and externally supplied grant provider in the trusted
-process composition. Its discovery page is the existing 192-byte HOS2BOOT v2
-page: manager/recovery have distinct D namespaces, the workload has no control
-slots, and only the recovery holder has the original history acknowledgement
-capability. QueryAbi and process identifiers are discovery, not authority.
+process composition. That historical profile's discovery page is the 192-byte
+HOS2BOOT v2 page: manager/recovery have distinct D namespaces, the workload has
+no control slots, and only the recovery holder has the original history
+acknowledgement capability. The current explicit G2 attachment separately
+checks its initial-v3 or successor-v4 sealed image and process-bound file before
+opening the original protected host. QueryAbi and process identifiers remain
+discovery, not authority.
 
-The disk-backed destination fixtures and current C profile do not establish a
+The disk-backed destination fixtures and historical C profile do not establish a
 real recovered Hepta process executing against the native device. The Linux
 adapter still needs that source-bound guest qualification, including the
 externally supplied grant provider and independently authenticated recovery cut.
