@@ -1,0 +1,1 @@
+"""Authorized synthetic feedback. No task metadata is a prediction input."""
