@@ -1,0 +1,89 @@
+hia-asm.v1 hepta.hia.program.v8 tvstop
+exports(crossing,debit,stop_if)
+fn crossing(up:u64,down:u64,adverse:u64,radius:u64,total:u64) -> (u64) effects(trap) entry(entry)
+block entry(up:u64,down:u64,adverse:u64,radius:u64,total:u64)
+  cap:u64 = const() {"value":1000000}
+  one:u64 = const() {"value":1}
+  a:bool = compare.ge(total,one)
+  b:bool = compare.le(total,cap)
+  c:bool = compare.le(up,total)
+  d:bool = compare.le(down,total)
+  e:bool = compare.le(adverse,one)
+  f:bool = compare.le(radius,total)
+  x:bool = bool.and(a,b)
+  y:bool = bool.and(c,d)
+  z:bool = bool.and(e,f)
+  xy:bool = bool.and(x,y)
+  good:bool = bool.and(xy,z)
+  branch good mass(up,down,adverse,radius,total) bad()
+block mass(u:u64,dn:u64,adv:u64,r:u64,n:u64)
+  sum:u64 = int.add.checked(u,dn)
+  maxdown:u64 = int.mul.checked(adv,n)
+  ok1:bool = compare.le(sum,n)
+  ok2:bool = compare.le(dn,maxdown)
+  valid:bool = bool.and(ok1,ok2)
+  branch valid margin(u,dn,adv,r) bad()
+block margin(positive:u64,negative:u64,possible:u64,eps:u64)
+  no:u64 = const() {"value":0}
+  yes:u64 = const() {"value":1}
+  doubled:u64 = int.add.checked(eps,eps)
+  lower:u64 = int.add.checked(negative,doubled)
+  meets:bool = compare.ge(positive,lower)
+  free:bool = compare.eq(possible,no)
+  passed:bool = bool.or(free,meets)
+  out:u64 = select(passed,yes,no)
+  ret(out)
+block bad()
+  code:u64 = const() {"value":18446744073709551615}
+  ret(code)
+end
+fn debit(moved:u64,spread:u64,used:u64) -> (u64) effects(trap) entry(entry)
+block entry(moved:u64,spread:u64,used:u64)
+  maxmass:u64 = const() {"value":1000000}
+  maxspan:u64 = const() {"value":4000000000}
+  maxloss:u64 = const() {"value":4000000000000000}
+  a:bool = compare.le(moved,maxmass)
+  b:bool = compare.le(spread,maxspan)
+  c:bool = compare.le(used,maxloss)
+  ab:bool = bool.and(a,b)
+  good:bool = bool.and(ab,c)
+  branch good add(moved,spread,used,maxloss) bad()
+block add(p:u64,delta:u64,spent:u64,cap:u64)
+  cost:u64 = int.mul.checked(p,delta)
+  sum:u64 = int.add.checked(cost,spent)
+  fits:bool = compare.le(sum,cap)
+  branch fits done(sum) bad()
+block done(total:u64)
+  ret(total)
+block bad()
+  code:u64 = const() {"value":18446744073709551615}
+  ret(code)
+end
+fn stop_if(parent:u64,candidate:u64,verified:u64,credit:u64,charge:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,candidate:u64,verified:u64,credit:u64,charge:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  five:u64 = const() {"value":5}
+  maxcredit:u64 = const() {"value":2000000000000000}
+  maxcharge:u64 = const() {"value":4000000000000000}
+  a:bool = compare.ge(parent,one)
+  b:bool = compare.le(parent,three)
+  c:bool = compare.eq(candidate,zero)
+  d:bool = compare.gt(candidate,three)
+  e:bool = compare.le(candidate,five)
+  f:bool = compare.eq(verified,one)
+  g:bool = compare.le(credit,maxcredit)
+  h:bool = compare.le(charge,maxcharge)
+  i:bool = compare.gt(credit,charge)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.or(c,d)
+  ef:bool = bool.and(e,f)
+  gh:bool = bool.and(g,h)
+  a1:bool = bool.and(ab,cd)
+  a2:bool = bool.and(ef,gh)
+  a3:bool = bool.and(a1,a2)
+  ok:bool = bool.and(a3,i)
+  action:u64 = select(ok,candidate,parent)
+  ret(action)
+end
