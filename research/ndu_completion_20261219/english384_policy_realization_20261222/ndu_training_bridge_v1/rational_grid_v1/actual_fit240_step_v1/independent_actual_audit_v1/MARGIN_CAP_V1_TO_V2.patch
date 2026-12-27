@@ -1,0 +1,29 @@
+diff --git a/ANALYZE_MARGIN_CAP.js b/ANALYZE_MARGIN_CAP.js
+--- a/ANALYZE_MARGIN_CAP.js
++++ b/ANALYZE_MARGIN_CAP.js
+@@ -5,14 +5,14 @@
+ function need(ok,name){checks++;if(!ok)throw Error("margin analysis: "+name);}
+ function abs(x){return x<0n?-x:x;}
+ function gcd(a,b){a=abs(a);b=abs(b);while(b){const t=a%b;a=b;b=t;if(++gcdSteps>200000)throw Error("analysis gcd cap");}return a;}
+-function rat(n,d=1n){if(d<0n){n=-n;d=-d;}need(d>0n,"positive denominator");const g=gcd(n,d);return[n/g,d/g];}
++function rat(n,d=1n){if(d<0n){n=-n;d=-d;}need(d>0n,"positive denominator");need(abs(n).toString(2).length<=2048&&d.toString(2).length<=2048,"analysis bit cap");return[n,d];}
+ function read(v){return rat(BigInt(v[0]),BigInt(v[1]));}
+ function add(a,b){return rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);}
+ function sub(a,b){return rat(a[0]*b[1]-b[0]*a[1],a[1]*b[1]);}
+ function mul(a,b){return rat(a[0]*b[0],a[1]*b[1]);}
+ function div(a,b){return rat(a[0]*b[1],a[1]*b[0]);}
+ function cmp(a,b){const z=a[0]*b[1]-b[0]*a[1];return z<0n?-1:z>0n?1:0;}
+-function wire(a){return a.map(String);}
++function wire(a){const g=gcd(a[0],a[1]);return[(a[0]/g).toString(),(a[1]/g).toString()];}
+ function num(a){return Number(a[0])/Number(a[1]);}
+ function min(a,b){return cmp(a,b)<=0?a:b;}
+ function down32(a){
+@@ -52,7 +52,7 @@
+  if(minIdealSlack===null||cmp(slack,minIdealSlack)<0)minIdealSlack=slack;
+ }
+ return {
+- schema:"hepta.FIT240.saved-gradient-margin-cap-analysis.v1",
++ schema:"hepta.FIT240.saved-gradient-margin-cap-analysis.v2",
+  status:"diagnostic_on_fixed_original_gradient_no_new_candidate",
+  fixed_formula:"cap=min(original_geometry_cap,min_positive_d (margin-(3/Q+||phi||1/Q))/(2d)); eta=min(cap,r/(L*mhi))",
+  counts:{checks,gradient_direction_products:products,gcd_steps:gcdSteps,legal_pairs:pairs.length,decreasing,flat,increasing},
