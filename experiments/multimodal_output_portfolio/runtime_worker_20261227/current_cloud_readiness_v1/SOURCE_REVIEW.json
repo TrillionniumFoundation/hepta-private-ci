@@ -1,0 +1,41 @@
+{
+  "schema": "repo-audit.cloud-readiness-source-review.v1",
+  "providers": [
+    "colab",
+    "kaggle"
+  ],
+  "account": "qiqian",
+  "accelerator": "T4",
+  "source_review": {
+    "current_entry_sha256": "bb872d00d0b7139d972d196c0e0059423713bf722ee77c5247d44f21dcb00d85",
+    "current_bootstrap_sha256": "460f386f11e9d3fbc17c018095e80c6fa315fe5e4c77fd8ecdc431b4acd0ddb4",
+    "published_evaluator_blob": "22e9bf173d099b9f66f26390f7334e403a343bea",
+    "published_evaluator_sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+    "reviewed_evaluator_lines": [
+      1137,
+      1224,
+      1269,
+      1285,
+      2199,
+      2214
+    ],
+    "evaluate_calls": [
+      "colab manage inventory",
+      "colab manage readiness",
+      "kaggle batch quota",
+      "kaggle batch readiness --request-id assessment-<uuid>"
+    ],
+    "no_plan_execute_or_cloud_allocation_call": true,
+    "current_manifest_optional_read": "generic MCP internal error; no current runtime manifest identity claimed; original fixed bootstrap enforces all 23 module hashes"
+  },
+  "authorization": "root explicitly authorized one current readonly evaluate per named provider/account; no new science, login, account rotation or credentials reading",
+  "execution_contract": {
+    "provider_timeout_arg": 20,
+    "normal_timeout_seconds": 270,
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 2147483648,
+    "nice": 15
+  },
+  "request_delta_from_stage437": "idempotency_key only",
+  "known_limit": "readiness is current evidence, not guaranteed allocation; successful CLI exit does not imply ready"
+}

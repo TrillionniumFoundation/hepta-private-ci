@@ -1,0 +1,70 @@
+{
+  "schema": "repo-audit.cloud-current-readiness.pending-recovery.v1",
+  "scope": "two explicit qiqian T4 evaluate requests, not training or allocation",
+  "rows": [
+    {
+      "provider": "colab",
+      "account": "qiqian",
+      "request": {
+        "path": "colab/REQUEST.json",
+        "bytes": 461,
+        "sha256": "f9515840becd12cbd09e0f595a5f7ed4c233f2868383ddccd610bdc8c8bf86a5"
+      },
+      "idempotency_key": "ndu-cloud-current-readonly-qiqian-colab-29c21622-20261227-v1",
+      "normal_start_submissions": 1,
+      "normal_launch_state": "UNKNOWN",
+      "job_id": null,
+      "current_readiness": null,
+      "original_tool_error": "MCP -32603 Internal error",
+      "replayed": false
+    },
+    {
+      "provider": "kaggle",
+      "account": "qiqian",
+      "request": {
+        "path": "kaggle/REQUEST.json",
+        "bytes": 463,
+        "sha256": "f3ec9c7a823eef8ab156a202e3f2c63c2b67cf4a6cecd79d5e1f13f5eadd7e5b"
+      },
+      "idempotency_key": "ndu-cloud-current-readonly-qiqian-kaggle-29c21622-20261227-v1",
+      "normal_start_submissions": 1,
+      "normal_launch_state": "UNKNOWN",
+      "job_id": null,
+      "current_readiness": null,
+      "original_tool_error": "MCP -32603 Internal error",
+      "replayed": false
+    }
+  ],
+  "recovery_observations": [
+    {
+      "file": "INVENTORY_01.tool.json",
+      "status": "MCP internal error"
+    },
+    {
+      "file": "INVENTORY_02.tool.json",
+      "status": "pending background observation"
+    },
+    {
+      "file": "INVENTORY_03.tool.json",
+      "status": "durable inventory source entry bound exceeded"
+    },
+    {
+      "file": "RECOVERY_SEARCH_RESULTS_01.tool.json",
+      "status": "limited at 10000 entries, 3597457 bytes, 0 matches; incomplete traversal"
+    },
+    {
+      "file": "RECOVERY_TIME_SEARCH_RESULTS_01.tool.json",
+      "status": "limited at 1000 entries, 0 bytes, 0 matches; incomplete traversal"
+    },
+    {
+      "file": "RECOVERY_DIRECTORY.tool.json",
+      "status": "remote helper SSH255 connection closed"
+    }
+  ],
+  "no_absence_conclusion_from_limited_search": true,
+  "historical_437_is_not_current_evidence": true,
+  "cloud_scientific_runs_started": 0,
+  "credentials_read_or_login_attempted": false,
+  "account_rotation": false,
+  "next_action": "Recover the original two durable identities and collect their original normal status/streams. Do not resubmit either cloud evaluate until original outcome is resolved."
+}
