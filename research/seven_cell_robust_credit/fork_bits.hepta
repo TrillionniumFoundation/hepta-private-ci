@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 pairedmemory
+exports(fork_bits)
+fn fork_bits(state:u64,op:u64,value:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,op:u64,value:u64)
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  valid_state:bool = compare.le(state,three)
+  valid_op:bool = compare.le(op,three)
+  valid_bit:bool = compare.le(value,one)
+  token:bool = bool.and(valid_op,valid_bit)
+  ok:bool = bool.and(valid_state,token)
+  branch ok command(state,op,value) reject()
+block command(s:u64,k:u64,x:u64)
+  nil:u64 = const() {"value":0}
+  first:bool = compare.le(k,nil)
+  branch first opening(s,x) rest(s,k,x)
+block opening(start:u64,bit:u64)
+  empty:u64 = const() {"value":0}
+  clean:bool = compare.le(start,empty)
+  branch clean result(bit) reject()
+block rest(p:u64,c:u64,y:u64)
+  low:u64 = const() {"value":1}
+  second:bool = compare.le(c,low)
+  branch second write(p,y) later(p,c,y)
+block write(a:u64,b:u64)
+  single:u64 = const() {"value":1}
+  writable:bool = compare.le(a,single)
+  high:u64 = int.add.checked(b,b)
+  pair:u64 = int.add.checked(high,a)
+  branch writable result(pair) reject()
+block later(m:u64,cmd:u64,key:u64)
+  two:u64 = const() {"value":2}
+  skip:bool = compare.le(cmd,two)
+  branch skip result(m) read(m,key)
+block read(v:u64,index:u64)
+  width:u64 = const() {"value":1}
+  part:u64 = int.shr.checked(v,index)
+  upper:u64 = int.shr.checked(part,width)
+  even:u64 = int.add.checked(upper,upper)
+  answer:u64 = int.sub.checked(part,even)
+  ret(answer)
+block result(word:u64)
+  ret(word)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
