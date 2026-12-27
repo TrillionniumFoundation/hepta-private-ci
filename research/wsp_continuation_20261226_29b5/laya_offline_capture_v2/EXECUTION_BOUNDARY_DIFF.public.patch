@@ -1,0 +1,77 @@
+--- capture_core.py.offline_v1
++++ capture_core.py.offline_v2
+@@ -49,6 +49,10 @@
+     job = json.loads(read_bound(request["job"]))
+     child = json.loads(read_bound(request["models"]["candidate"]["manifest"]))
+     parent = json.loads(read_bound(request["models"]["parent"]["manifest"]))
++    need(child["candidate_id"] == request["candidate_id"], "REQUESTED_CANDIDATE_ID")
++    for role, manifest in (("parent", parent), ("candidate", child)):
++        need(manifest["adapter_sha256"] == request["models"][role]["adapter"]["identity"]["sha256"],
++             "MANIFEST_ADAPTER_IDENTITY:" + role)
+     need(rows["job"] == request["job"]["identity"] and rows["candidate"] ==
+          request["models"]["candidate"]["manifest"]["identity"], "ROW_ORIGIN_BINDING")
+     need(child["parent_id"] == parent["candidate_id"] == job["parent_id"], "PARENT_ID")
+@@ -87,7 +91,7 @@
+ 
+ def run_capture(request, output, hip_context):
+     import torch
+-    from safetensors.torch import load_file
++    from safetensors.torch import load as load_safetensors_bytes
+     from laya_cell.model import (load_verified_laya, require_pocket4_gpu,
+                                  tensor_hash, worker_resource_usage)
+     from laya_cell.resident_model import ResidentDecisionCell
+@@ -153,8 +157,9 @@
+     try:
+         for role in ("parent", "candidate"):
+             item = request["models"][role]
+-            read_bound(item["adapter"])
+-            state = load_file(item["adapter"]["path"], device="cpu")
++            # Deserialize exactly the bytes that passed the manifest-bound hash,
++            # not a second path open that could observe an intermediate ABA.
++            state = load_safetensors_bytes(read_bound(item["adapter"]))
+             cell.restore_parent(state, allow_scorer_only=role == "parent")
+             cell.eval()
+             before = {k: tensor_hash(v) for k, v in cell.trainable_state().items()}
+--- supervise_offline_capture.py.offline_v1
++++ supervise_offline_capture.py.offline_v2
+@@ -20,7 +20,7 @@
+ 
+ def load_request(path):
+     raw = Path(path).read_bytes(); request = json.loads(raw)
+-    need(request["schema"] == "hepta.wsp.laya-offline-activation-request.v1", "REQUEST_SCHEMA")
++    need(request["schema"] == "hepta.wsp.laya-offline-activation-request.v2", "REQUEST_SCHEMA")
+     need(request["read_only_historical_replay"] is True and request["new_holdout_rows"] == 0,
+          "REPLAY_SCOPE")
+     need(request["execution_profile"] == "OFFLINE_HISTORICAL_REPLAY", "OFFLINE_REPLAY_PROFILE")
+@@ -37,6 +37,7 @@
+     """No model package is imported here; all selected original bytes are pinned."""
+     guard = json.loads(read_bound(request["active_guard_config"]))
+     config = json.loads(read_bound(request["active_original_config"]))
++    read_bound(request["safetensors_buffer_loader_source"])
+     need(guard["original_config"] == request["active_original_config"]["path"] and
+          guard["original_config_sha256"] == request["active_original_config"]["identity"]["sha256"],
+          "ACTIVE_ORIGINAL_CONFIGURATION")
+@@ -117,7 +118,7 @@
+     if guard.get("value_priority") is not None:
+         hold, reason, value_evidence = priority.decision(guard["value_priority"], "trainer", now)
+         if hold: reasons.append(reason)
+-    report = {"schema": "hepta.wsp.laya-offline-activation-preflight.v1", "at_ms": now,
++    report = {"schema": "hepta.wsp.laya-offline-activation-preflight.v2", "at_ms": now,
+         "ready_before_shared_lease": not reasons, "reasons": sorted(set(reasons)),
+         "active_controller_pid": controller, "original_controller_status": pin(rawstatus),
+         "original_status_state_observed": status["state"],
+@@ -176,6 +177,14 @@
+          "CURRENT_BOUND_ADMISSION")
+     output = Path(request["output_directory"])
+     need(Path(args.admission).parent == output and output.is_dir(), "OWN_OUTPUT")
++    # The internal entry validates current admission itself. A same-owner
++    # controller-supplied receipt is not a substitute for fresh policy/caps.
++    worker_limits = execution_cgroup()
++    worker_check, _, _ = preflight(request)
++    write_once(output/"WORKER_PREFLIGHT.private.json", wire({
++        "request": request_pin, "fresh_check": worker_check,
++        "execution_limits": worker_limits, "shared_lease_verified": True})+b"\n")
++    need(worker_check["ready_before_shared_lease"] is True, "WORKER_CURRENT_RESOURCE_OR_PRIORITY_HOLD")
+     from laya_cell import resident_hip_runtime as hip
+     context = hip.prepare_worker(config, "predict")
+     readonly = [config["base_directory"], str(Path(config["python"]).parent.parent),

@@ -1,0 +1,2842 @@
+{
+  "CPU_seconds": 2.151074312,
+  "coordinates_recomputed": 109080,
+  "familywise_alpha": "1/1000",
+  "full_world_execution_replayed": false,
+  "input_identities": {
+    "grids": {
+      "bytes": 61524,
+      "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+    },
+    "moments": {
+      "bytes": 5826346,
+      "sha256": "cfcde3b140ef11c62ef62055d46e7a5757bd5e9de1158c879b82d4d6580fbf2f"
+    },
+    "report": {
+      "bytes": 128742,
+      "sha256": "3db41c81437f315226a2c7692ca66ce13d50fbff3f0852d24debc95fefcc800e"
+    },
+    "support": {
+      "bytes": 2996,
+      "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+    }
+  },
+  "new_PMF_computations": 0,
+  "new_model_forwards": 0,
+  "original_moment_accumulation_independently_rebuilt": false,
+  "passed": true,
+  "sample_pairs": 512,
+  "schema": "hepta.wsp.independent-paired-bounds-review.v1",
+  "summaries": [
+    {
+      "candidate": "ball_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.821753127683418,
+        "calls": -1.2529142602579064,
+        "mean": -0.4660769038631058,
+        "risk": -1.3725883248709325
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8216021040526343,
+        "calls": -1.2555660943183329,
+        "mean": -0.46588024186046767,
+        "risk": -1.3726648049959331
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8149803689832568,
+        "calls": -1.1175995630276254,
+        "mean": -0.46194637850698245,
+        "risk": -1.3674319793839924
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8305394121139558,
+        "calls": -1.2542010639210206,
+        "mean": -0.47533435633838145,
+        "risk": -1.3706521805454563
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8287267168435511,
+        "calls": -1.2304150209709561,
+        "mean": -0.47468315645742465,
+        "risk": -1.3669576407056678
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.82868996269365,
+        "calls": -1.2265011122282117,
+        "mean": -0.47481070591734187,
+        "risk": -1.3664569826161042
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8320808379153639,
+        "calls": -1.1951570643413287,
+        "mean": -0.4765926154540888,
+        "risk": -1.3741466072714472
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8301941927282119,
+        "calls": -1.1812523731649534,
+        "mean": -0.4757405081025004,
+        "risk": -1.3705646435762482
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8301047332685455,
+        "calls": -1.1770612832704705,
+        "mean": -0.4758049786247103,
+        "risk": -1.370116567244522
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8392355013822842,
+        "calls": -1.1829288304586627,
+        "mean": -0.48185284358333924,
+        "risk": -1.3822134779774335
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8319789802369641,
+        "calls": -1.2308925859813915,
+        "mean": -0.47626927231774024,
+        "risk": -1.3736031282376397
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8291926286541025,
+        "calls": -1.1928896310677053,
+        "mean": -0.47499862008249233,
+        "risk": -1.3690604490437321
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8291032555271667,
+        "calls": -1.188714590478891,
+        "mean": -0.47506387824869356,
+        "risk": -1.3686089254947367
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.839061987074732,
+        "calls": -1.2174374847552445,
+        "mean": -0.4814794047148734,
+        "risk": -1.3816328300492244
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.822004580991017,
+        "calls": -1.2861169432330348,
+        "mean": -0.4667145897507179,
+        "risk": -1.369715287231875
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8150620415966994,
+        "calls": -1.095890410958904,
+        "mean": -0.4616129260048812,
+        "risk": -1.3699608459289165
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8178245464699437,
+        "calls": -1.2278069628222816,
+        "mean": -0.46368921686308023,
+        "risk": -1.3674290399145628
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8176629615616913,
+        "calls": -1.2228585872615485,
+        "mean": -0.4637096145689474,
+        "risk": -1.3668990444805134
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8373406117436444,
+        "calls": -1.2151877658463421,
+        "mean": -0.48040828945699116,
+        "risk": -1.3791217785127594
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8367809403098292,
+        "calls": -1.3742505144368078,
+        "mean": -0.48021390764486255,
+        "risk": -1.3712981100823942
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8385739705766004,
+        "calls": -1.374857545679615,
+        "mean": -0.4813424765638371,
+        "risk": -1.3739316742238687
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8251139435289798,
+        "calls": -1.2897157020135865,
+        "mean": -0.4689991011870587,
+        "risk": -1.372870741287141
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.822794035109423,
+        "calls": -1.2631245389375967,
+        "mean": -0.46815724751370297,
+        "risk": -1.3680221688253762
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8227915314388149,
+        "calls": -1.2601699164741005,
+        "mean": -0.46830688003163445,
+        "risk": -1.367531808969758
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8405070872206121,
+        "calls": -1.2842524483504276,
+        "mean": -0.48239374890341186,
+        "risk": -1.3810832553347838
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.840112711823673,
+        "calls": -1.4596314348310766,
+        "mean": -0.482247554848261,
+        "risk": -1.3730753705084051
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8408082748449727,
+        "calls": -1.3931311546695706,
+        "mean": -0.4832396583275632,
+        "risk": -1.374549219882855
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8255287107666617,
+        "calls": -1.2897157020135865,
+        "mean": -0.46938272223623995,
+        "risk": -1.3729953260411434
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8470072970405643,
+        "calls": -1.2770024368893464,
+        "mean": -0.48994962036854667,
+        "risk": -1.3771506092124968
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8441388487028693,
+        "calls": -1.2312069951762765,
+        "mean": -0.48885097222240437,
+        "risk": -1.3719032261148083
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8440563877495617,
+        "calls": -1.2270935724064325,
+        "mean": -0.48892271275238924,
+        "risk": -1.3714509570924323
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8518527626673165,
+        "calls": -1.2536835524198877,
+        "mean": -0.493463066132814,
+        "risk": -1.3834114440412142
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8440977588544089,
+        "calls": -1.3603434413901907,
+        "mean": -0.4870316793233082,
+        "risk": -1.3738505804687946
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.843729058254543,
+        "calls": -1.281495900169959,
+        "mean": -0.48718025629610134,
+        "risk": -1.3749353718269686
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8474043052808646,
+        "calls": -1.2770024368893464,
+        "mean": -0.4903227129238799,
+        "risk": -1.377246271952365
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.8457273805352262,
+        "calls": -1.2071208397128885,
+        "mean": -0.4901584527414188,
+        "risk": -1.3739908775867142
+      },
+      "parent": "b17",
+      "passes": false
+    },
+    {
+      "candidate": "ball_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8223202789886253,
+        "calls": -1.2528626349874903,
+        "mean": -0.46596632187703757,
+        "risk": -1.3753013230468514
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8221001428852346,
+        "calls": -1.2555201221253514,
+        "mean": -0.4657009525038348,
+        "risk": -1.3753759566405852
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8155633552734116,
+        "calls": -1.1176251476909047,
+        "mean": -0.4618578514380495,
+        "risk": -1.3701170094338124
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8305488648370947,
+        "calls": -1.2541997864855192,
+        "mean": -0.47465856975451437,
+        "risk": -1.3733931888709006
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8285799509316732,
+        "calls": -1.230492087017595,
+        "mean": -0.4738532760048959,
+        "risk": -1.3696870162264057
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8286173995475886,
+        "calls": -1.226572180825029,
+        "mean": -0.474048428093722,
+        "risk": -1.369212998582465
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.832394828606949,
+        "calls": -1.1950489949592344,
+        "mean": -0.47624305680428897,
+        "risk": -1.3768051274122706
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8304225446967128,
+        "calls": -1.1812478585777988,
+        "mean": -0.47530101452160756,
+        "risk": -1.3732362063573091
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8303886281056221,
+        "calls": -1.177047172521313,
+        "mean": -0.47541521097212036,
+        "risk": -1.3728117816331542
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8396139767339157,
+        "calls": -1.1828482015537,
+        "mean": -0.4816275385955535,
+        "risk": -1.3846318244913007
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8322039437444805,
+        "calls": -1.2308318751068514,
+        "mean": -0.47581732566065343,
+        "risk": -1.376313197331034
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8294101883648858,
+        "calls": -1.1929052183815767,
+        "mean": -0.4745408022008903,
+        "risk": -1.3717613359207188
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8293695991043754,
+        "calls": -1.1887206019534144,
+        "mean": -0.47464895913605787,
+        "risk": -1.3713337357951332
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8393891013553316,
+        "calls": -1.217381351480689,
+        "mean": -0.48119020456422557,
+        "risk": -1.3841003331051966
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8226108899281339,
+        "calls": -1.286143211270907,
+        "mean": -0.4666260615123212,
+        "risk": -1.3724935852124145
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8161710832555412,
+        "calls": -1.095890410958904,
+        "mean": -0.46205013894982183,
+        "risk": -1.3726481607845218
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8183969640158076,
+        "calls": -1.2279176402465273,
+        "mean": -0.4635801397484602,
+        "risk": -1.3701505914595287
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8183040802687727,
+        "calls": -1.2229597545802493,
+        "mean": -0.4636622757392384,
+        "risk": -1.3696488279349268
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8378689209791772,
+        "calls": -1.2152214053066972,
+        "mean": -0.4803185039105088,
+        "risk": -1.3815928120624057
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8374354527352268,
+        "calls": -1.3743604014664021,
+        "mean": -0.4801812746990448,
+        "risk": -1.374042296086072
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8389467447583847,
+        "calls": -1.3749631473172672,
+        "mean": -0.4810502359856868,
+        "risk": -1.376587509198101
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8263660448127167,
+        "calls": -1.289714328607737,
+        "mean": -0.46956990459687825,
+        "risk": -1.3755959877190445
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8238780334730933,
+        "calls": -1.2632142223637501,
+        "mean": -0.4685622322353877,
+        "risk": -1.3707346360562727
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8239414815547917,
+        "calls": -1.2602493742650238,
+        "mean": -0.46877146758138205,
+        "risk": -1.370270080923038
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8414270661818719,
+        "calls": -1.2842284982372398,
+        "mean": -0.48269784312305813,
+        "risk": -1.3835477523057655
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8411043987081874,
+        "calls": -1.4597276968224364,
+        "mean": -0.482551848486137,
+        "risk": -1.3758210930153045
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8415531251416523,
+        "calls": -1.3932030888761828,
+        "mean": -0.4833271733385526,
+        "risk": -1.3771756836573514
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8265867438894963,
+        "calls": -1.289714328607737,
+        "mean": -0.46977825687917396,
+        "risk": -1.3756453748969795
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8475719222413187,
+        "calls": -1.2769291176777302,
+        "mean": -0.48983733940095586,
+        "risk": -1.379861166654342
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8446352075000139,
+        "calls": -1.23119464955234,
+        "mean": -0.4886751895498202,
+        "risk": -1.3745922858186812
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.844607259725673,
+        "calls": -1.227071608190118,
+        "mean": -0.4887955176945755,
+        "risk": -1.3741641037967847
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8527422210122434,
+        "calls": -1.2536098229885868,
+        "mean": -0.4937340190635569,
+        "risk": -1.3858884148752026
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8449605443758412,
+        "calls": -1.3603151447833737,
+        "mean": -0.48720348792310114,
+        "risk": -1.3766156200196253
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8444903294938112,
+        "calls": -1.2814373096189742,
+        "mean": -0.48727364632822884,
+        "risk": -1.3776092402775706
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8477977833802507,
+        "calls": -1.2769291176777302,
+        "mean": -0.4900581256381495,
+        "risk": -1.3798814662612957
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.8458227414664744,
+        "calls": -1.2070407192397306,
+        "mean": -0.48961590284090756,
+        "risk": -1.376545725732678
+      },
+      "parent": "b17",
+      "passes": false
+    },
+    {
+      "candidate": "ball_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4803250175969895,
+        "calls": -1.242059009924229,
+        "mean": -0.5678075273931836,
+        "risk": -3.6003876004182547
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4783652011273898,
+        "calls": -1.2208750378493347,
+        "mean": -0.5683775640394684,
+        "risk": -3.5911155468377123
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4781918128014697,
+        "calls": -1.1616873078013725,
+        "mean": -0.5682007992811428,
+        "risk": -3.593496561769253
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4834654671790777,
+        "calls": -1.230667184841043,
+        "mean": -0.5687806440053728,
+        "risk": -3.6095126053011777
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.485029967519825,
+        "calls": -1.2134785926418519,
+        "mean": -0.5702819675761686,
+        "risk": -3.6104528560689517
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.48567191073636,
+        "calls": -1.2012817575283579,
+        "mean": -0.5705088794135194,
+        "risk": -3.6126008549902284
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4863221144007472,
+        "calls": -1.0711190037576803,
+        "mean": -0.5758642689607267,
+        "risk": -3.5989866216097743
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4965426565204316,
+        "calls": -1.0849427290357267,
+        "mean": -0.5860298353046683,
+        "risk": -3.598653575701624
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4980083037596477,
+        "calls": -1.0873462748853422,
+        "mean": -0.586427480810893,
+        "risk": -3.602829440799605
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.503027991042592,
+        "calls": -1.1004743022254633,
+        "mean": -0.5919638804639912,
+        "risk": -3.6002374702253856
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.50498507360672,
+        "calls": -1.1266299133401199,
+        "mean": -0.5916309240371275,
+        "risk": -3.6083514017447653
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.516037465399924,
+        "calls": -1.1489650114883334,
+        "mean": -0.6018211692418758,
+        "risk": -3.6109065841726595
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5163146262570966,
+        "calls": -1.1510061912348244,
+        "mean": -0.6010795950424213,
+        "risk": -3.6148998772093086
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5219282275388557,
+        "calls": -1.169724223722914,
+        "mean": -0.6070374907297977,
+        "risk": -3.612773978287316
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5113103584158067,
+        "calls": -1.372618064009884,
+        "mean": -0.5860803456919367,
+        "risk": -3.6460153283350847
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4556415481287963,
+        "calls": -1.095890410958904,
+        "mean": -0.5472785417462414,
+        "risk": -3.5896164090918643
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4674408398300616,
+        "calls": -1.2713212532672842,
+        "mean": -0.5545466469567718,
+        "risk": -3.6007239213624684
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4672449609389955,
+        "calls": -1.2664720687114892,
+        "mean": -0.5544246453650613,
+        "risk": -3.6006223795472767
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4715983808274327,
+        "calls": -1.282768658317839,
+        "mean": -0.5574391858003058,
+        "risk": -3.6053260337757935
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.489101303333127,
+        "calls": -1.662092872701955,
+        "mean": -0.5546162071800235,
+        "risk": -3.671456669704336
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4717049868441272,
+        "calls": -1.516122140894121,
+        "mean": -0.5458879867892021,
+        "risk": -3.642623114583935
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4978312159294356,
+        "calls": -1.2702417081931354,
+        "mean": -0.5846573415089306,
+        "risk": -3.6018858293542952
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5113821723591627,
+        "calls": -1.346088804583812,
+        "mean": -0.5951810017602785,
+        "risk": -3.6109611302121842
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5108450435343161,
+        "calls": -1.3453792976222627,
+        "mean": -0.5942921750097747,
+        "risk": -3.6123963021932757
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.519384471509377,
+        "calls": -1.3709035338790831,
+        "mean": -0.6015156697504525,
+        "risk": -3.616639065680535
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5295377041011893,
+        "calls": -1.725811483018404,
+        "mean": -0.5931467147367714,
+        "risk": -3.6765314981369355
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5014168269964052,
+        "calls": -1.5669191903934516,
+        "mean": -0.5750279840778463,
+        "risk": -3.6428786040584975
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.543879549173627,
+        "calls": -1.2702417081931354,
+        "mean": -0.6297916335861226,
+        "risk": -3.6055419940222926
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5033612543166803,
+        "calls": -1.2057475651661629,
+        "mean": -0.5890988055981077,
+        "risk": -3.6088198922676438
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.517959206810027,
+        "calls": -1.2600174930820427,
+        "mean": -0.6018491419030355,
+        "risk": -3.614039559904684
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.517766820749352,
+        "calls": -1.2599142381031014,
+        "mean": -0.6010663390630974,
+        "risk": -3.6164053572208945
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5241374284082456,
+        "calls": -1.2784085671869851,
+        "mean": -0.6071064651670158,
+        "risk": -3.61698751027744
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5231087096795515,
+        "calls": -1.5408447922059214,
+        "mean": -0.5917521138919133,
+        "risk": -3.6637925914623155
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4947309769798058,
+        "calls": -1.366983930376473,
+        "mean": -0.5732434363569052,
+        "risk": -3.6312708052765434
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.5493710399133418,
+        "calls": -1.2057475651661629,
+        "mean": -0.6341773610078982,
+        "risk": -3.6125448130151274
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4876957241717725,
+        "calls": -1.160001993143057,
+        "mean": -0.5768678138748125,
+        "risk": -3.5969115614621177
+      },
+      "parent": "b17",
+      "passes": false
+    },
+    {
+      "candidate": "ball_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4806921753715612,
+        "calls": -1.2419804498074842,
+        "mean": -0.5672683963068933,
+        "risk": -3.6040158982663724
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4790819693555628,
+        "calls": -1.2208431757002745,
+        "mean": -0.5682000144174758,
+        "risk": -3.5946940927243367
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4801157035889545,
+        "calls": -1.1617365711240024,
+        "mean": -0.5691231465452565,
+        "risk": -3.597500765329832
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.483021951438525,
+        "calls": -1.23053241175432,
+        "mean": -0.5676504449028675,
+        "risk": -3.6122647296724573
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4853413227061045,
+        "calls": -1.2134162843301506,
+        "mean": -0.5697950377076573,
+        "risk": -3.6136484886205826
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4856867295341023,
+        "calls": -1.2012206913071595,
+        "mean": -0.5698022725145375,
+        "risk": -3.615489000425973
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4872625798219188,
+        "calls": -1.0711383865773811,
+        "mean": -0.5759117290220688,
+        "risk": -3.602557867736305
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.499732062285768,
+        "calls": -1.0850150481956162,
+        "mean": -0.5883023813474291,
+        "risk": -3.6023181218255313
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5010999686638689,
+        "calls": -1.0874171781516724,
+        "mean": -0.5886897625935973,
+        "risk": -3.6061441371550194
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5076147709855563,
+        "calls": -1.1006649734199678,
+        "mean": -0.5955892462239154,
+        "risk": -3.604075500109765
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5077120445299417,
+        "calls": -1.126689936940321,
+        "mean": -0.5934883638818403,
+        "risk": -3.6118271251147926
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5205569533123424,
+        "calls": -1.1490296670686546,
+        "mean": -0.6055558324909833,
+        "risk": -3.61404329660269
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5206415597799732,
+        "calls": -1.1510676171323269,
+        "mean": -0.6047092637688861,
+        "risk": -3.6176864793590546
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5277485975112564,
+        "calls": -1.169894202184511,
+        "mean": -0.6120401051286242,
+        "risk": -3.6160382014431485
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5138908421075203,
+        "calls": -1.3726266299103613,
+        "mean": -0.5881416096276253,
+        "risk": -3.6480918647231655
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4537876583967797,
+        "calls": -1.095890410958904,
+        "mean": -0.5445248231328229,
+        "risk": -3.5932157246174707
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4662040404926884,
+        "calls": -1.2712793626617855,
+        "mean": -0.5524268825007956,
+        "risk": -3.6042574574611
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4658234519886848,
+        "calls": -1.2664301187000364,
+        "mean": -0.5521692314408787,
+        "risk": -3.6039596774432234
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.470654020880826,
+        "calls": -1.2828141422870607,
+        "mean": -0.5555963705674216,
+        "risk": -3.6089180355621355
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4859538646869386,
+        "calls": -1.661982216534902,
+        "mean": -0.5512314889065801,
+        "risk": -3.6724102144600383
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4686883541341786,
+        "calls": -1.5160419278919026,
+        "mean": -0.542324546095188,
+        "risk": -3.6448135550402867
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.501110694649336,
+        "calls": -1.2703201687013796,
+        "mean": -0.587005797452959,
+        "risk": -3.6056067820374524
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5161901994655618,
+        "calls": -1.3460699733861643,
+        "mean": -0.5990493542585591,
+        "risk": -3.614720581892564
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5155076462088746,
+        "calls": -1.3453533918580383,
+        "mean": -0.598096507337285,
+        "risk": -3.615830419812037
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.525409503442935,
+        "calls": -1.3709805442687468,
+        "mean": -0.6065978555875233,
+        "risk": -3.6204073696508967
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5316228124157436,
+        "calls": -1.7257251486633027,
+        "mean": -0.5949132082179128,
+        "risk": -3.6778094108447905
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5024101807876604,
+        "calls": -1.5668617988149498,
+        "mean": -0.5753130190851355,
+        "risk": -3.645714174857501
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5544147553589969,
+        "calls": -1.2703201687013796,
+        "mean": -0.6392659021495853,
+        "risk": -3.609782606089591
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.506067297298096,
+        "calls": -1.2058575462843548,
+        "mean": -0.590995846110988,
+        "risk": -3.6120515028970575
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5222406100214094,
+        "calls": -1.260018048952634,
+        "mean": -0.6053472718278556,
+        "risk": -3.6171726308161096
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5218616993057152,
+        "calls": -1.259907235862131,
+        "mean": -0.6044685698631767,
+        "risk": -3.619176228335669
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5297474515061653,
+        "calls": -1.2785275100530635,
+        "mean": -0.6119159207394927,
+        "risk": -3.6201850226645673
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5250571414237468,
+        "calls": -1.5407547960255725,
+        "mean": -0.5933795105330829,
+        "risk": -3.665080331721633
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4951604108793664,
+        "calls": -1.3669363064060907,
+        "mean": -0.5729841824469686,
+        "risk": -3.6340274614733477
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.5595773808036557,
+        "calls": -1.2058575462843548,
+        "mean": -0.6434527047818268,
+        "risk": -3.616264402235942
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4883149959801112,
+        "calls": -1.1600206853955173,
+        "mean": -0.5766417563944238,
+        "risk": -3.600292130926929
+      },
+      "parent": "b17",
+      "passes": false
+    },
+    {
+      "candidate": "ball_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4109227826588142,
+        "calls": -1.2024351219688107,
+        "mean": -0.5631720943865475,
+        "risk": -3.3429053482103144
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4101503756214109,
+        "calls": -1.1951041903284947,
+        "mean": -0.5633877167852608,
+        "risk": -3.339246467731461
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4086658893385586,
+        "calls": -1.1299137443829983,
+        "mean": -0.5626599887022321,
+        "risk": -3.3388270527699855
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4131456989917426,
+        "calls": -1.1998886202443941,
+        "mean": -0.5643273003341935,
+        "risk": -3.3472780498204204
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4141471105257302,
+        "calls": -1.1843504363584028,
+        "mean": -0.5656405567750267,
+        "risk": -3.346652197548478
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4141195315449329,
+        "calls": -1.1795417618513302,
+        "mean": -0.5656789253614842,
+        "risk": -3.3465807542597417
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.415214017678069,
+        "calls": -1.0695062828791932,
+        "mean": -0.5689730239610801,
+        "risk": -3.342183723552788
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4190157337889582,
+        "calls": -1.065072236451724,
+        "mean": -0.573182410216495,
+        "risk": -3.3407304048317843
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4192835328310427,
+        "calls": -1.0651353480849397,
+        "mean": -0.5732707005547153,
+        "risk": -3.3414459151819123
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.424930484977392,
+        "calls": -1.0755813910260652,
+        "mean": -0.5781694860013482,
+        "risk": -3.344020740263133
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4234794069026133,
+        "calls": -1.1174100988586373,
+        "mean": -0.575415472359758,
+        "risk": -3.3475593342170757
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4276142468670345,
+        "calls": -1.1117868388297252,
+        "mean": -0.5796791107503912,
+        "risk": -3.347269070913384
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4274167049446431,
+        "calls": -1.112008548154363,
+        "mean": -0.5792982084429049,
+        "risk": -3.3479936440807787
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4337217242067268,
+        "calls": -1.1299190344628827,
+        "mean": -0.584764218667477,
+        "risk": -3.3506332607784843
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.423824589169381,
+        "calls": -1.2793419846054215,
+        "mean": -0.5710197200034549,
+        "risk": -3.3600457972794877
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.3973065669580866,
+        "calls": -1.0958904112568766,
+        "mean": -0.5519777470068872,
+        "risk": -3.3374796633545225
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4028513079633105,
+        "calls": -1.2045125949252544,
+        "mean": -0.5552075520337221,
+        "risk": -3.342394519921344
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4024787714827807,
+        "calls": -1.2015489522318619,
+        "mean": -0.5551909045471974,
+        "risk": -3.341089509653058
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4099357917138047,
+        "calls": -1.2064327079459076,
+        "mean": -0.5612000056215367,
+        "risk": -3.3466858360512357
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4165097118906431,
+        "calls": -1.4545399423988428,
+        "mean": -0.5593365840756334,
+        "risk": -3.3705109135640856
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4082040143446006,
+        "calls": -1.3841386924854318,
+        "mean": -0.5547778869965614,
+        "risk": -3.35833896169274
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4200689046674337,
+        "calls": -1.2383054732020582,
+        "mean": -0.5716038738204909,
+        "risk": -3.344327904459689
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4256960579320452,
+        "calls": -1.256793112044954,
+        "mean": -0.5763165410400267,
+        "risk": -3.347246343086276
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.425210366211745,
+        "calls": -1.2551376276344561,
+        "mean": -0.5759743504788759,
+        "risk": -3.346738557826099
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4345549298264835,
+        "calls": -1.2734415153058616,
+        "mean": -0.583762313315253,
+        "risk": -3.352232805432688
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.437832507145132,
+        "calls": -1.517984151657486,
+        "mean": -0.5792469776826793,
+        "risk": -3.373622751783512
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4250381955986802,
+        "calls": -1.4181056817669468,
+        "mean": -0.5713038471087858,
+        "risk": -3.3582131666888992
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4430537819851006,
+        "calls": -1.2383054732020582,
+        "mean": -0.5942132206708715,
+        "risk": -3.3458300263288345
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4289626818328927,
+        "calls": -1.1854057219126264,
+        "mean": -0.5798204246166028,
+        "risk": -3.3491527999886546
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4339574661363923,
+        "calls": -1.1890770216344966,
+        "mean": -0.5845542035456728,
+        "risk": -3.3500499694974986
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4336687866897155,
+        "calls": -1.1882626527423412,
+        "mean": -0.5842676362015152,
+        "risk": -3.350074095843108
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4394934856973258,
+        "calls": -1.2045368453662093,
+        "mean": -0.5891031933541182,
+        "risk": -3.3533796955581816
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4363221248441942,
+        "calls": -1.3875930505504068,
+        "mean": -0.5799977785657123,
+        "risk": -3.369793663091911
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.423950441640521,
+        "calls": -1.2796932959781357,
+        "mean": -0.5725693274527976,
+        "risk": -3.354336724911769
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.4510950052281688,
+        "calls": -1.1854057219126264,
+        "mean": -0.6015742273432838,
+        "risk": -3.350666882663035
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.421554506885733,
+        "calls": -1.131163137441798,
+        "mean": -0.5745831527082657,
+        "risk": -3.3426388912121974
+      },
+      "parent": "b17",
+      "passes": false
+    },
+    {
+      "candidate": "ball_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4115680035696663,
+        "calls": -1.2023577843374667,
+        "mean": -0.5629370932200141,
+        "risk": -3.3464293300251104
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.410940558436793,
+        "calls": -1.1950500306375138,
+        "mean": -0.5632942837795736,
+        "risk": -3.3427830974033768
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "ball_direct",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.41000753380528,
+        "calls": -1.129945098878445,
+        "mean": -0.5630788736030226,
+        "risk": -3.3425168368538922
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.412975949639605,
+        "calls": -1.1998133118536884,
+        "mean": -0.5633632090084082,
+        "risk": -3.3504584300506397
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4142601074423835,
+        "calls": -1.184351510565558,
+        "mean": -0.5649145398872932,
+        "risk": -3.350008209797739
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "full_mlp_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4141173470923527,
+        "calls": -1.1795359793971991,
+        "mean": -0.5648677096742706,
+        "risk": -3.3498171104964403
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4159491023102073,
+        "calls": -1.0694814207734848,
+        "mean": -0.5688434450678074,
+        "risk": -3.3456433721386607
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4207383703556018,
+        "calls": -1.0651088235726738,
+        "mean": -0.5740318096213687,
+        "risk": -3.3442218899940253
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4209662624834116,
+        "calls": -1.0651614243687415,
+        "mean": -0.5741156153250223,
+        "risk": -3.3447961316588075
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "q46",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.427404295289927,
+        "calls": -1.0756328791552272,
+        "mean": -0.5797723896917301,
+        "risk": -3.3475023072265793
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.424961268613067,
+        "calls": -1.1174200511041865,
+        "mean": -0.5760669540354936,
+        "risk": -3.3508804562661267
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4299590620255813,
+        "calls": -1.1118351048752906,
+        "mean": -0.5812384399778138,
+        "risk": -3.3504090839960585
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4296760930155168,
+        "calls": -1.1120467306256419,
+        "mean": -0.5808070236841149,
+        "risk": -3.3509944081005827
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.436800657608194,
+        "calls": -1.129970955076277,
+        "mean": -0.5870595961540742,
+        "risk": -3.353765407613428
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "naive_q46_b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4256095623960316,
+        "calls": -1.2793550376532372,
+        "mean": -0.5719959267696061,
+        "risk": -3.363280340999573
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.3968943972824859,
+        "calls": -1.0958904112568766,
+        "mean": -0.5506796621442901,
+        "risk": -3.3410233241025082
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4026386573238956,
+        "calls": -1.2045347433950453,
+        "mean": -0.5541332202135248,
+        "risk": -3.345840358705681
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4022049874341316,
+        "calls": -1.2015633183646164,
+        "mean": -0.5540753766782693,
+        "risk": -3.3444559102888642
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.409829382694264,
+        "calls": -1.2064649865311026,
+        "mean": -0.5602536439463022,
+        "risk": -3.350044355530603
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.415328493420765,
+        "calls": -1.454559039006966,
+        "mean": -0.5574711323613512,
+        "risk": -3.3732470826773775
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "analytic_terminal",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4069916300842762,
+        "calls": -1.3841616826849579,
+        "mean": -0.552807656717473,
+        "risk": -3.3613694261598144
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4222342992764998,
+        "calls": -1.238328968173138,
+        "mean": -0.5728871244573823,
+        "risk": -3.3478555405495443
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4285464283845453,
+        "calls": -1.2568164865672056,
+        "mean": -0.5783016290109089,
+        "risk": -3.3507065380318575
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4280168923845786,
+        "calls": -1.255151614348862,
+        "mean": -0.5779502385914,
+        "risk": -3.35006055059876
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.43798519755856,
+        "calls": -1.273466043186271,
+        "mean": -0.5863502863697295,
+        "risk": -3.3556010030278713
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4394441322930038,
+        "calls": -1.518000439980167,
+        "mean": -0.5801480730676911,
+        "risk": -3.376464219302044
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4260652215116938,
+        "calls": -1.4181227689317992,
+        "mean": -0.5715040458951219,
+        "risk": -3.361519791709015
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "b17",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.448858243830589,
+        "calls": -1.238328968173138,
+        "mean": -0.5990887627348516,
+        "risk": -3.3495447656560247
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.430567272509111,
+        "calls": -1.1854286658372462,
+        "mean": -0.5805924600355993,
+        "risk": -3.352482103260557
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4363493700681473,
+        "calls": -1.1890808057149667,
+        "mean": -0.5861335678280208,
+        "risk": -3.3532999767319076
+      },
+      "parent": "ball_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.435984238106566,
+        "calls": -1.1882567667540203,
+        "mean": -0.5858064976412783,
+        "risk": -3.3531806911909894
+      },
+      "parent": "ball_direct",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.44279137508223,
+        "calls": -1.2045578795484735,
+        "mean": -0.5916047206304783,
+        "risk": -3.356564302625068
+      },
+      "parent": "full_mlp_adam",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4379010668923256,
+        "calls": -1.3875472359731276,
+        "mean": -0.5808521710621196,
+        "risk": -3.372693693881899
+      },
+      "parent": "q46",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4248859021943585,
+        "calls": -1.2796491043777312,
+        "mean": -0.5726609378721007,
+        "risk": -3.3577138931139214
+      },
+      "parent": "naive_q46_b17",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.4564424609840363,
+        "calls": -1.1854286658372462,
+        "mean": -0.6060474957717183,
+        "risk": -3.3541627142157817
+      },
+      "parent": "analytic_terminal",
+      "passes": false
+    },
+    {
+      "candidate": "joint_b17_q",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.422111720653985,
+        "calls": -1.1311396460017062,
+        "mean": -0.5742979508818724,
+        "risk": -3.346009493248382
+      },
+      "parent": "b17",
+      "passes": false
+    }
+  ],
+  "summary_bounds_verified": 864,
+  "wall_seconds": 2.1522412579506636
+}
