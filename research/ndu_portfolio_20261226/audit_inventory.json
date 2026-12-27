@@ -1,0 +1,530 @@
+{
+  "schema": "hepta.ndu-portfolio.audit-inventory.v1",
+  "date": "2026-12-26",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "inventory_method": "git ls-tree -r --name-only fixed commit; git ls-tree -r for blob identities",
+  "leaf_paths": 20586,
+  "cargo_manifests": 239,
+  "rust_sources": 6970,
+  "python_sources": 2445,
+  "hia_sources": 30,
+  "hepta_top_level_crates": [
+    "codex-rs/hepta-agent-protocol/Cargo.toml",
+    "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml",
+    "codex-rs/hepta-authbus/Cargo.toml",
+    "codex-rs/hepta-automation/Cargo.toml",
+    "codex-rs/hepta-bao-adapter/Cargo.toml",
+    "codex-rs/hepta-bellman-operator/Cargo.toml",
+    "codex-rs/hepta-codex-adapter/Cargo.toml",
+    "codex-rs/hepta-cognitive-read/Cargo.toml",
+    "codex-rs/hepta-cognitive-store/Cargo.toml",
+    "codex-rs/hepta-cognitive-types/Cargo.toml",
+    "codex-rs/hepta-compact-engine/Cargo.toml",
+    "codex-rs/hepta-compiled-use/Cargo.toml",
+    "codex-rs/hepta-context-compiler/Cargo.toml",
+    "codex-rs/hepta-contracts/Cargo.toml",
+    "codex-rs/hepta-control-plane/Cargo.toml",
+    "codex-rs/hepta-evidence/Cargo.toml",
+    "codex-rs/hepta-fleet/Cargo.toml",
+    "codex-rs/hepta-infer-core/Cargo.toml",
+    "codex-rs/hepta-infer-worker-host/Cargo.toml",
+    "codex-rs/hepta-inferd/Cargo.toml",
+    "codex-rs/hepta-intelligence-eval/Cargo.toml",
+    "codex-rs/hepta-intelligence/Cargo.toml",
+    "codex-rs/hepta-intuition/Cargo.toml",
+    "codex-rs/hepta-kg/Cargo.toml",
+    "codex-rs/hepta-learning-artifacts/Cargo.toml",
+    "codex-rs/hepta-learning-ledger/Cargo.toml",
+    "codex-rs/hepta-matrix-protocol/Cargo.toml",
+    "codex-rs/hepta-matrix-sdk/Cargo.toml",
+    "codex-rs/hepta-matrix-store/Cargo.toml",
+    "codex-rs/hepta-matrixd/Cargo.toml",
+    "codex-rs/hepta-memory-federation/Cargo.toml",
+    "codex-rs/hepta-memory-retrieval/Cargo.toml",
+    "codex-rs/hepta-memory/Cargo.toml",
+    "codex-rs/hepta-native-gateway/Cargo.toml",
+    "codex-rs/hepta-ndu/Cargo.toml",
+    "codex-rs/hepta-neuron/Cargo.toml",
+    "codex-rs/hepta-objective/Cargo.toml",
+    "codex-rs/hepta-operations/Cargo.toml",
+    "codex-rs/hepta-operator-acceptance/Cargo.toml",
+    "codex-rs/hepta-paths/Cargo.toml",
+    "codex-rs/hepta-plasticity/Cargo.toml",
+    "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+    "codex-rs/hepta-prompt-registry/Cargo.toml",
+    "codex-rs/hepta-runtime/Cargo.toml",
+    "codex-rs/hepta-shadow-qualification/Cargo.toml",
+    "codex-rs/hepta-supervisor/Cargo.toml",
+    "codex-rs/hepta-types/Cargo.toml",
+    "codex-rs/hepta-wire/Cargo.toml"
+  ],
+  "top_level_counts": {
+    ".cargo": 1,
+    ".codex": 18,
+    ".devcontainer": 11,
+    ".g1": 6,
+    ".github": 159,
+    ".vscode": 3,
+    "<root>": 33,
+    "apps": 93,
+    "bazel": 18,
+    "codex-cli": 7,
+    "codex-rs": 10423,
+    "docs": 244,
+    "evidence": 16,
+    "experiments": 89,
+    "external": 2,
+    "patches": 28,
+    "qa": 31,
+    "qualification": 683,
+    "research": 7203,
+    "scratch": 1,
+    "scripts": 191,
+    "sdk": 118,
+    "third_party": 15,
+    "tools": 1193
+  },
+  "scope": {
+    "all_git_leaf_paths_inventoried": true,
+    "every_file_semantically_audited": false,
+    "all_remote_branches_reviewed": false,
+    "full_workspace_tests_executed_by_auditor": false,
+    "historical_training_reexecuted_by_auditor": false,
+    "historical_private_e64_package_reverified": false
+  },
+  "registered_modules": [
+    {
+      "id": "platform.types",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "platform.wire",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "kernel.authority",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "kernel.operations",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "kernel.evidence",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "runtime.supervisor",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "runtime.fleet",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "runtime.agentd",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "runtime.codex",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "auth.authbus",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "secrets.heptabao",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "inference.control",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "inference.worker",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "objective.compiler",
+      "source_root_present": true,
+      "production_implementation": true
+    },
+    {
+      "id": "utility.ndu",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "neuron.runtime",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "intuition.policy",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "prompt.registry",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "prompt.optimizer",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "context.compiler",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "intelligence.control",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "cognitive.types",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "cognitive.store",
+      "source_root_present": true,
+      "production_implementation": true
+    },
+    {
+      "id": "cognitive.read",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "memory.retrieval",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "memory.federation",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "knowledge.graph",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "compact.engine",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "learning.ledger",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "learning.operator",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "learning.eval",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "learning.artifacts",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "learning.plasticity",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "automation.taskflow",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "channel.matrix",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "browser.servo",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "ui.control",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "ui.native",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "control.runtime",
+      "source_root_present": true,
+      "production_implementation": false
+    },
+    {
+      "id": "control.engineering",
+      "source_root_present": true,
+      "production_implementation": false
+    }
+  ],
+  "focused_source_review": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/AGENTS.md"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "55aa156e954222c27203ada1261e994c6258aca8",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/README.md"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-agentd/src/config.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-agentd/src/main.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5231fed894f15b6e5ba6255523709067ea656e3d",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-bellman-operator/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_action_table.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "17acd6a685cb78b9a304fcee34b5c446b8e9de1c",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-bellman-operator/src/joint_action_table.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95c1739f70cd8a1baeb2be15a8c8cd9574be668c",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-bellman-operator/src/joint_entropic.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3b2712484c257e5ae2d61fb57fa523c6669e0cd3",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-bellman-operator/src/joint_world_model.rs"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/work_control.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e5d070ea8162e98353961aa133636c5d965bbfdc",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-bellman-operator/src/work_control.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-ndu/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-ndu/src/feedback_generation.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-ndu/src/lib.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-ndu/src/modality_portfolio.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/EXECUTION.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "becfb068fb3556d0d44036fb05585faefb1c486d",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-neuron/EXECUTION.md"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-neuron/src/continuous_time.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-neuron/src/multimodal_stem.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/codex-rs/hepta-neuron/src/shared_encoder.rs"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "52697aa3ff59984986b95711d79cc139cc57147f",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/docs/DEVELOPMENT.md"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85a89d141ea690905a88146c5edefd4a2a1430f1",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/docs/STATUS.md"
+    },
+    {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/docs/learning/NDU_FBSDE_SPEC.md"
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/docs/modules/MODULES.json"
+    },
+    {
+      "path": "docs/modules/SOURCE_BINDINGS.json",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd25123a5af3c62633ed3819a9fd678d031a8dc0",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/docs/modules/SOURCE_BINDINGS.json"
+    },
+    {
+      "path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3150d8b367552e69b9988cff9548f8c2840c8dd1",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/docs/modules/intelligence.control/IMPLEMENTATION_MAP.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/BLOCKERS_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1f1f3b68ac7d6bc9d7fb55935189ac9a48d666f7",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/experiments/multimodal_output_portfolio/native_joint_20261223/BLOCKERS_ZH.md"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9b225566cc6d72f28c337d684d942bc91f063542",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/README_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "68c66220ef9019f5d8de882fb6474840db7f9612",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/experiments/multimodal_output_portfolio/native_joint_20261223/README_ZH.md"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/SCOPE.json",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "77906f641ca16a623e7b7305bdec7d712ae5594f",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/experiments/multimodal_output_portfolio/native_joint_20261223/SCOPE.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cc407ed1ab1a50e032e78f39149cdb26653a1e34",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26eb2d635916be55600fdd1c47cc4d07d24e2805/experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md"
+    }
+  ],
+  "historical_research_evidence": {
+    "commit": "7d005e3801343c6b154477c6ffb9909d0a495109",
+    "read_paths": [
+      "research/ndu_continuation_20261223/README.md",
+      "research/ndu_continuation_20261223/RESULTS_ZH.md",
+      "research/ndu_natural_p16_20261223/README_ZH.md"
+    ],
+    "status": "published summary/source review; no independent raw artifact replay by this audit"
+  },
+  "baseline_gaps": [
+    "MP1 joint model/target/state/Emit adapter",
+    "natural encoder bank to trainable initial state",
+    "natural four-modality decoders and joint quality",
+    "population calibration and rare outcomes",
+    "full encoder/dynamics/decoder NDU gradients",
+    "matched total-cost advantage over strong baselines",
+    "qualified HIA tensor/device/training backend",
+    "ordinary Agentd provider/state/evaluation wiring and durable recovery"
+  ]
+}
