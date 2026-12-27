@@ -1,0 +1,93 @@
+{
+  "after": "c04c5526c75f5f3f7cc3101e6d93fe726e82d27a",
+  "before": "343547d67c673edc703aba58e0784c74b03d0a93",
+  "cli": "a88734926d9690b6ee8af26d4bfb9f4a2a2f0bf10d447c46c8d7a01b4b287b7c",
+  "junit": {
+    "bytes": 92703,
+    "cases": 427,
+    "errors": 0,
+    "failures": 0,
+    "sha256": "0c3b3964e7363bff70010cdb9e5d67d48e88aa97ad862e13d9b453418829ce77"
+  },
+  "logs": {
+    "attribAgentC": {
+      "bytes": 33716,
+      "passed": 3,
+      "sha256": "837fd10eceec13a805eb4d45cdd70a1d6e0ff441364e5a7125c17d94e4133d7b",
+      "tests": [
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::allocation_changes_fitted_means_with_identical_observed_returns",
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::credit_reconstruction_across_processes",
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::same_value_correction_invalidates_the_previous_credit_estimator"
+      ],
+      "warnings": 91
+    },
+    "attribBellD": {
+      "bytes": 10236,
+      "passed": 67,
+      "sha256": "107659f0f7fc133de982e029b322b13553f373c4d2072c527127e930b9e073a2",
+      "tests": [
+        "owner_terminal::credit::tests::a_recorded_zero_is_not_missing_credit",
+        "owner_terminal::credit::tests::repeated_target_cannot_select_first_or_last"
+      ],
+      "warnings": 1
+    },
+    "attribBuildD": {
+      "bytes": 26889,
+      "passed": 0,
+      "sha256": "ba7caf8226945b1fc192e39be9f82284bc96a32d14d4c00be2bb0b6257c0b224",
+      "tests": [],
+      "warnings": 76
+    },
+    "attribCheckC": {
+      "bytes": 79787,
+      "passed": 0,
+      "sha256": "909f9466910c6d812ce87afdabc25d74fd3427c3ce620736c2583e838727cb51",
+      "tests": [],
+      "warnings": 134
+    },
+    "attribFixC": {
+      "bytes": 73043,
+      "passed": 0,
+      "sha256": "0fecf49eb57170c5f5d31ddcde9541fbd2259762ed9880dbcac635668d76a1a5",
+      "tests": [],
+      "warnings": 119
+    },
+    "attribFmtC": {
+      "bytes": 0,
+      "passed": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": [],
+      "warnings": 0
+    },
+    "attribFullA": {
+      "bytes": 114857,
+      "passed": 405,
+      "sha256": "d3487db1dd2d9bbefd9ff1088dc8977c9232be7dac7ffb96d04158fa80591ccc",
+      "tests": [
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::allocation_changes_fitted_means_with_identical_observed_returns",
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::same_value_correction_invalidates_the_previous_credit_estimator"
+      ],
+      "warnings": 104
+    },
+    "attribFullD": {
+      "bytes": 101068,
+      "passed": 427,
+      "sha256": "8f4e82db495de96c48519d72039bf006f7e15827eb493b21ed97a99091a8d545",
+      "tests": [
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::allocation_changes_fitted_means_with_identical_observed_returns",
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::credit_reconstruction_across_processes",
+        "intuition_policy::shared_terminal_runtime_tests::credit_fit_tests::same_value_correction_invalidates_the_previous_credit_estimator"
+      ],
+      "warnings": 104
+    }
+  },
+  "post_test_missing": 10371,
+  "profile": "a33832d4f009959fcdea95fc86d58c43551416f9cd0536a06bcabb7137e6ef06",
+  "source": {
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_fit_tests.rs": "bf5e2e87b5057071e61416af627b5b0efe81049d7c17da0b98aa773f282918b2",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs": "c913ead9e57a3d180de93b61699f7013bc59c6a9b2d3c828ad14c1c030df6407",
+    "codex-rs/hepta-bellman-operator/src/lib.rs": "37a8e634f890805601270ebfbba9d71e1275281d74983d3d71b973c07222f025",
+    "codex-rs/hepta-bellman-operator/src/owner_credit.rs": "6e02286ad39778c50f45a4d9c0ef4bc3e72254ebbd227235f24e018eec9f4fd7",
+    "codex-rs/hepta-bellman-operator/src/owner_terminal.rs": "fc5ae2578c7ce7d2d04f78a97a3213dca70f817f504c736346edff0313b2426f"
+  }
+}

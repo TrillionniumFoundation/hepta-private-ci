@@ -25,6 +25,12 @@ use crate::TabularOperatorPlanV1;
 use crate::TabularOperatorSampleV1;
 use crate::fit_tabular_operator_strict_v2;
 
+#[path = "owner_credit.rs"]
+mod credit;
+pub use credit::ArtifactCreditCellV1;
+pub use credit::ArtifactCreditEstimateV1;
+pub use credit::fit_artifact_credit_cell_from_owner_v1;
+
 const MAX_SOURCE_RECORDS: usize = 4096;
 
 #[derive(Clone, Debug)]
