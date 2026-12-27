@@ -1,0 +1,123 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_reciprocal_edge_v1
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  cap:usize = buffer.len(output)
+  len:usize = const() {"value":34}
+  pair:usize = const() {"value":16}
+  ok1:bool = compare.eq(n,len)
+  ok2:bool = compare.ge(cap,pair)
+  fits:bool = bool.and(ok1,ok2)
+  branch fits parse(input,output) length()
+block parse(inp:readbuf,out:mutbuf)
+  begin:usize = const() {"value":0}
+  second:usize = const() {"value":1}
+  v:u8 = buffer.load(inp,begin)
+  w:u8 = buffer.load(inp,second)
+  x:u64 = int.cast(v) {"mode":"wrap"}
+  y:u64 = int.cast(w) {"mode":"wrap"}
+  limit:u64 = const() {"value":60}
+  xok:bool = compare.lt(x,limit)
+  yok:bool = compare.lt(y,limit)
+  diff:bool = compare.ne(x,y)
+  pair_ok:bool = bool.and(xok,yok)
+  valid:bool = bool.and(pair_ok,diff)
+  branch valid rows(inp,out,x,y,limit) ids()
+block rows(i:readbuf,o:mutbuf,a:u64,b:u64,width:u64)
+  p:usize = const() {"value":2}
+  q:usize = const() {"value":10}
+  r:usize = const() {"value":18}
+  s:usize = const() {"value":26}
+  eight:usize = const() {"value":8}
+  ax:u64 = call(i,p,eight) {"function":"hr_read"}
+  ai:u64 = call(i,q,eight) {"function":"hr_read"}
+  bx:u64 = call(i,r,eight) {"function":"hr_read"}
+  bi:u64 = call(i,s,eight) {"function":"hr_read"}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  bit_a:u64 = int.shl.checked(one,a)
+  bit_b:u64 = int.shl.checked(one,b)
+  high:u64 = int.shl.checked(one,width)
+  left:u64 = bit.or(ax,ai)
+  right:u64 = bit.or(bx,bi)
+  all:u64 = bit.or(left,right)
+  range_ok:bool = compare.lt(all,high)
+  loop_a:u64 = bit.and(left,bit_a)
+  loop_b:u64 = bit.and(right,bit_b)
+  used_a:u64 = bit.and(ax,bit_b)
+  used_b:u64 = bit.and(bi,bit_a)
+  loops:u64 = bit.or(loop_a,loop_b)
+  used:u64 = bit.or(used_a,used_b)
+  bad:u64 = bit.or(loops,used)
+  no_used:bool = compare.eq(bad,zero)
+  prev_a:u64 = bit.and(ai,bit_b)
+  prev_b:u64 = bit.and(bx,bit_a)
+  pa:bool = compare.ne(prev_a,zero)
+  pb:bool = compare.ne(prev_b,zero)
+  same:bool = compare.eq(pa,pb)
+  shape:bool = bool.and(range_ok,no_used)
+  good:bool = bool.and(shape,same)
+  ra:u64 = bit.and(ax,ai)
+  rb:u64 = bit.and(bx,bi)
+  common:u64 = bit.and(ra,rb)
+  branch good gate(o,pa,one,zero,common) invalid()
+block gate(og:mutbuf,yes:bool,u:u64,z:u64,c:u64)
+  branch yes save(og,u,c) save(og,z,z)
+block save(os:mutbuf,m:u64,bits:u64)
+  offset:usize = const() {"value":0}
+  next:usize = const() {"value":8}
+  written0:u32 = call(os,offset,m) {"function":"hr_write"}
+  written1:u32 = call(os,next,bits) {"function":"hr_write"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block length()
+  bad_size:u32 = const() {"value":102}
+  ret(bad_size)
+block ids()
+  bad_ids:u32 = const() {"value":100}
+  ret(bad_ids)
+block invalid()
+  bad_data:u32 = const() {"value":101}
+  ret(bad_data)
+end
+
+fn hr_read(input:readbuf, offset:usize, width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf, offset:usize, width:usize)
+  zero:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  jump loop(input,offset,width,zero,empty,empty)
+block loop(li:readbuf,lp:usize,lw:usize,ln:usize,ls:u64,lv:u64)
+  raw:u8 = buffer.load(li,lp)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  part:u64 = int.shl.checked(byte,ls)
+  value:u64 = bit.or(lv,part)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(ls,eight)
+  done:bool = compare.eq(next,lw)
+  branch done finish(value) loop(li,next_at,lw,next,next_shift,value)
+block finish(result:u64)
+  ret(result)
+end
+
+fn hr_write(output:mutbuf, offset:usize, value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf, offset:usize, value:u64)
+  zero:usize = const() {"value":0}
+  jump loop(output,offset,value,zero)
+block loop(lo:mutbuf,lp:usize,lv:u64,ln:usize)
+  byte:u8 = int.cast(lv) {"mode":"wrap"}
+  _ = buffer.store(lo,lp,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  width:usize = const() {"value":8}
+  shift:u64 = const() {"value":8}
+  remain:u64 = int.shr.checked(lv,shift)
+  done:bool = compare.eq(next,width)
+  branch done finish() loop(lo,next_at,remain,next)
+block finish()
+  result:u32 = const() {"value":0}
+  ret(result)
+end
