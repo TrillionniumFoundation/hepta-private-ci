@@ -110,7 +110,7 @@ ACT 只覆盖原最终 head 的前 64 列。父适配器没有 ACT A/B；零 B �
 
 原历史源码把 PRICE 的 scorer 输入保存在作业闭包内，并在缓存命中时重新计算 live scorer；它不是简单缓存输出概率。PRICE 阶段结束后释放该引用。ACT 另外捕获整个 ACT head 的输入，依赖最终 PRICE 输出；不能把 PRICE 更新前的 ACT 输入当作更新后的输入。该历史 ACT 阶段记录了 20 次 encoder 调用和 80 次 head 调用。
 
-原源码持久化目标只有 adapter 与 candidate manifest。本次只读检查了该候选 artifact 目录和其 GPU 临时目录深度不超过 2 的条目：artifact 恰为这两个文件，临时目录只有编译/库缓存目录与零字节时间戳，没有激活张量。本结论限定于这些实际位置和已审源码写入路径，不宣称扫描了整个主机。
+对本次实际作业，落盘产物为 adapter 与 candidate manifest。原源码还存在可选的父 ACT calibration logits 持久缓存分支；该作业未设置 parent_action_cache_profile，按原模块 enabled() 判定未启用，candidate 也没有该缓存收据。这个可选缓存保存输出 logits，不是 scorer 或 ACT 的隐藏输入。本次只读检查了该候选 artifact 目录和其 GPU 临时目录深度不超过 2 的条目：artifact 恰为这两个文件，临时目录只有编译/库缓存目录与零字节时间戳，没有激活张量。本结论限定于这些实际位置和已审源码写入路径，不宣称扫描了整个主机。
 
 因此，当前可直接开展的是保存概率的精确校准审计；要在真实 Laya scorer/ACT 权重上完成可重现的闭式修复，还缺少与这批输入、该父/子参数及 dtype/运算序绑定的真实隐藏输入。可在后续正式冻结前向时保存 scorer 输入与 PRICE 之后的 ACT 输入，再将同一缓存交给直接解和梯度对照。本次没有启动这类前向或更改训练服务。既有输出收据不能倒推出这些隐藏特征，也不能支撑“已修复真实 Laya 内部表示”的结论。
 
