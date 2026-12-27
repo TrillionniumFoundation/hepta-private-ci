@@ -917,3 +917,90 @@ fn empty_global_cache_floor_is_not_rolled_back() {
         Err(CellWorkerError::StaleFeatureGeneration),
     );
 }
+
+#[test]
+fn feature_only_snapshot_cannot_publish_or_advance_source_cache_identity() {
+    let scope = id("scope:source-bound");
+    let encoder = digest("encoder:source-bound");
+    let feature_only = ImmutableFeatureSnapshotV1::new(generation(1), encoder, vec![7, 7, 7])
+        .expect("feature-only snapshot remains available");
+    let key = FeatureCacheKeyV1 {
+        scope_id: scope.clone(),
+        encoder_digest: encoder,
+        input_digest: feature_only.input_digest(),
+    };
+    let mut cache = FeatureCacheV1::default();
+    let empty = cache.clone();
+    assert_eq!(
+        cache.insert(scope.clone(), feature_only.clone()),
+        Err(CellWorkerError::UnboundFeatureInput),
+    );
+    assert_eq!(cache, empty, "rejection must not allocate a scope fence");
+
+    let bound = ImmutableFeatureSnapshotV1::new_for_input(
+        generation(1),
+        encoder,
+        key.input_digest,
+        vec![7, 7, 7],
+    )
+    .expect("explicit source binding");
+    cache
+        .insert(scope.clone(), bound.clone())
+        .expect("admit source");
+    let before = cache.clone();
+    assert_eq!(
+        cache.insert(scope.clone(), feature_only),
+        Err(CellWorkerError::UnboundFeatureInput),
+        "matching feature bytes and digest do not supply source provenance",
+    );
+    assert_eq!(cache, before);
+    let next_feature_only = ImmutableFeatureSnapshotV1::new(generation(2), encoder, vec![8, 8, 8])
+        .expect("next synthetic generation");
+    assert_eq!(
+        cache.insert(scope, next_feature_only),
+        Err(CellWorkerError::UnboundFeatureInput),
+    );
+    assert_eq!(cache, before, "rejection must not retire a live generation");
+    assert_eq!(cache.get(&key, generation(1)), Some(&bound));
+}
+
+#[test]
+fn source_bound_cache_keeps_equal_features_for_distinct_original_inputs() {
+    let scope = id("scope:equal-features");
+    let encoder = digest("encoder:equal-features");
+    let first = ImmutableFeatureSnapshotV1::new_for_input(
+        generation(1),
+        encoder,
+        digest("original:first"),
+        vec![7, 7, 7],
+    )
+    .expect("first source binding");
+    let second = ImmutableFeatureSnapshotV1::new_for_input(
+        generation(1),
+        encoder,
+        digest("original:second"),
+        vec![7, 7, 7],
+    )
+    .expect("second source binding");
+    assert_eq!(first.features(), second.features());
+    let first_key = FeatureCacheKeyV1 {
+        scope_id: scope.clone(),
+        encoder_digest: encoder,
+        input_digest: first.input_digest(),
+    };
+    let second_key = FeatureCacheKeyV1 {
+        scope_id: scope.clone(),
+        encoder_digest: encoder,
+        input_digest: second.input_digest(),
+    };
+    let mut cache = FeatureCacheV1::default();
+    cache
+        .insert(scope.clone(), first.clone())
+        .expect("first admission");
+    cache
+        .insert(scope, second.clone())
+        .expect("second admission");
+    assert_eq!(cache.len(), 2);
+    assert_eq!(cache.get(&first_key, generation(1)), Some(&first));
+    assert_eq!(cache.get(&second_key, generation(1)), Some(&second));
+}

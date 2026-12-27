@@ -70,11 +70,17 @@ pub struct FeatureCacheV1 {
 }
 
 impl FeatureCacheV1 {
+    /// Admit a snapshot only when its original input identity is explicit.
+    /// Feature-only construction cannot silently substitute feature values for
+    /// source provenance or advance a cache generation fence.
     pub fn insert(
         &mut self,
         scope_id: StableId,
         snapshot: ImmutableFeatureSnapshotV1,
     ) -> Result<(), CellWorkerError> {
+        if !snapshot.has_source_input_binding() {
+            return Err(CellWorkerError::UnboundFeatureInput);
+        }
         let generation = snapshot.generation();
         if self
             .minimum_generation
@@ -426,6 +432,7 @@ pub enum CellWorkerError {
     EmptyCellSet,
     IndexCapacity,
     FeatureSnapshotConflict,
+    UnboundFeatureInput,
     StaleFeatureGeneration,
     InvalidModelKey,
     ZeroBatchSize,

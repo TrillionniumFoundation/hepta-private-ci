@@ -267,7 +267,21 @@ impl<D: ProcessDriver> Supervisor<D> {
                 },
             );
         }
-        let control_result = self.retry_operator_control(agent_id, slot, runtime, now);
+        // The current observation already passed complete fleet admission.
+        // Probe only the no-pending-control path with the original guarded reader.
+        // Pending controls retain their original fresh admission and durable ACK.
+        let control_pending = if runtime.fenced || slot.pending_control.is_some() {
+            Ok(true)
+        } else {
+            crate::control_intent::has_unresolved(observed_record.layout.run_root())
+                .map_err(|error| SupervisorError::Invalid(error.to_string()))
+        };
+        let control_result = match control_pending {
+            Ok(false) => Ok(ControlProgress::Unchanged),
+            Ok(true) => self.retry_operator_control(agent_id, slot, runtime, now),
+            // Retain the error until after poll and the original exit-cleanup path.
+            Err(error) => Err(error),
+        };
         // A successful termination CAS changed the exact exit pre-state.
         if observed_record.lifecycle.generation != runtime.generation {
             observed_record = self.record(agent_id)?;

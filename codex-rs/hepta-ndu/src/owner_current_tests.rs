@@ -2,6 +2,8 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_contracts::AuthorityFrontierStore;
@@ -52,15 +54,17 @@ fn feed(now: u64, epoch: u64, revision: u64, revoked: &[&str]) -> SignedFinalUse
 }
 
 fn current_fixture() -> (Fixture, Arc<Clock>) {
-    let mut fixture = fixture();
+    // Keep issuance, authority validation, and observation in one test clock domain.
+    // A fixed time also makes accidental use of the wall clock fail deterministically.
+    let now = 1_000_000;
+    let clock = Arc::new(Clock(AtomicU64::new(now)));
+    let mut fixture = fixture_with_clock(clock.clone());
     for label in ["first", "second"] {
         let mutation = append_mutation(label);
         let signed = fixture.sign(&mutation, label);
         must(fixture.owner.apply_mutation(&signed, mutation));
     }
     select(&mut fixture, "first", "select-first");
-    let now = must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis() as u64;
-    let clock = Arc::new(Clock(AtomicU64::new(now)));
     let verifier = must(FinalUseRevocationFeedVerifier::new(
         "ndu-feed".into(),
         SigningKey::from_bytes(&[92; 32]).verifying_key().to_bytes(),
@@ -259,11 +263,11 @@ fn grant_expiry_feed_expiry_clock_failure_and_other_owner_refuse() {
     must(fixture.owner.revalidate_current_projection(&proof));
 }
 
-// Keep the current parent fixture unchanged: only the added read tests need
-// grants for a prepared observation rather than for a mutation.
+// Read grants use the configured authority clock, matching mutation grants
+// and the current-read observer without a second wall-clock sample.
 impl Fixture {
     fn sign_binding(&mut self, binding: FinalUseBinding, grant_id: &str) -> SignedFinalUseGrant {
-        let now = must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis() as u64;
+        let now = must(self.authority.observe_now_unix_ms());
         let mut nonce = [0_u8; 32];
         nonce[0] = self.next_nonce;
         let Some(next_nonce) = self.next_nonce.checked_add(1) else {

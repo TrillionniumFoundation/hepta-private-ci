@@ -29,10 +29,16 @@ pub struct ImmutableFeatureSnapshotV1 {
     generation: Generation,
     encoder_digest: Digest32,
     input_digest: Digest32,
+    source_input_bound: bool,
     features: Arc<[i64]>,
 }
 
 impl ImmutableFeatureSnapshotV1 {
+    /// Construct a feature-only snapshot for synthetic inputs and head evaluation.
+    ///
+    /// Its input digest is a fingerprint of the feature values, not evidence of
+    /// an original source input. It cannot be admitted to `FeatureCacheV1`.
+    /// Use `new_for_input` or `encode` when the snapshot will enter that cache.
     pub fn new(
         generation: Generation,
         encoder_digest: Digest32,
@@ -52,6 +58,7 @@ impl ImmutableFeatureSnapshotV1 {
             generation,
             encoder_digest,
             input_digest: Digest32::of_bytes(&feature_bytes),
+            source_input_bound: false,
             features: Arc::from(features),
         })
     }
@@ -88,6 +95,11 @@ impl ImmutableFeatureSnapshotV1 {
         )
     }
 
+    /// Bind immutable features to the digest of the original source input.
+    ///
+    /// Distinct inputs can encode into identical features. The caller must
+    /// independently verify this provenance; supplying a digest declares the
+    /// binding and does not authenticate the input or encoder.
     pub fn new_for_input(
         generation: Generation,
         encoder_digest: Digest32,
@@ -99,6 +111,7 @@ impl ImmutableFeatureSnapshotV1 {
         }
         let mut snapshot = Self::new(generation, encoder_digest, features)?;
         snapshot.input_digest = input_digest;
+        snapshot.source_input_bound = true;
         Ok(snapshot)
     }
 
@@ -112,9 +125,16 @@ impl ImmutableFeatureSnapshotV1 {
         self.encoder_digest
     }
 
+    /// Return the bound source digest, or the feature fingerprint from `new`.
+    /// Feature-only fingerprints are not eligible source identities for the cache.
     #[must_use]
     pub const fn input_digest(&self) -> Digest32 {
         self.input_digest
+    }
+
+    #[must_use]
+    pub(crate) const fn has_source_input_binding(&self) -> bool {
+        self.source_input_bound
     }
 
     #[must_use]

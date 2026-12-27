@@ -1121,6 +1121,7 @@ pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
 pub use plasticity_host::AgentdPlasticityHostErrorV1;
 pub use plasticity_host::AgentdPlasticityOwnersV1;
 pub use plasticity_host::AgentdPlasticityOwnersV1 as AgentdPlasticityAdmissionSourcesV1;
+pub use plasticity_host::AgentdPlasticityOwnersV1 as AgentdPlasticityAdmissionStores;
 pub use plasticity_host::PlasticityOwnerEvidenceErrorV1;
 pub use plasticity_host::PlasticityOwnerEvidenceKindV1;
 pub use plasticity_host::PlasticityOwnerEvidencePolicyErrorV1;
