@@ -25,9 +25,30 @@ enum Settlement {
     Rollback,
 }
 
+enum WriteBegin {
+    Immediate,
+    Deferred,
+}
+
 impl CognitiveStore {
     pub(crate) async fn begin_write_transaction(
         &self,
+    ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
+        self.begin_write_transaction_kind(WriteBegin::Immediate)
+            .await
+    }
+
+    /// Preserve deferred SQLite acquisition for federation's existing writers.
+    pub(crate) async fn begin_deferred_write_transaction(
+        &self,
+    ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
+        self.begin_write_transaction_kind(WriteBegin::Deferred)
+            .await
+    }
+
+    async fn begin_write_transaction_kind(
+        &self,
+        begin: WriteBegin,
     ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
         self.commit_gate.require_open()?;
         let task = self.commit_gate.track_acquisition().map_err(unavailable)?;
@@ -38,7 +59,10 @@ impl CognitiveStore {
         drop(tokio::spawn(async move {
             let _task = task;
             let _open_guard = open_guard;
-            let result = pool.begin_with("BEGIN IMMEDIATE").await;
+            let result = match begin {
+                WriteBegin::Immediate => pool.begin_with("BEGIN IMMEDIATE").await,
+                WriteBegin::Deferred => pool.begin().await,
+            };
             if let Err(Ok(transaction)) = reply.send(result) {
                 // A cancelled caller stops waiting; this owner keeps the
                 // acquired transaction until rollback has completed.
