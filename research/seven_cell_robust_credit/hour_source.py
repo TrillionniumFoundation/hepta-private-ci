@@ -53,7 +53,8 @@ def query(site,year,phase):
     a,b = period(year,phase)
     params = {"$select":field+","+total,
               "$where":f"{field} >= '{a}T00:00:00.000' AND {field} < '{b}T00:00:00.000'",
-              "$order":field,"$limit":4000}
+              "$order":field,"$limit":20000 if phase=="C" or (site=="upms-nr8w" and
+                  (year,phase) in ((2022,"B"),(2025,"A"))) else 4000}
     return "https://data.seattle.gov/resource/"+site+".csv?"+urlencode(params)
 
 
@@ -62,6 +63,15 @@ def parse(data,site,year,phase):
     rows = csv.reader(io.StringIO(data.decode("ascii"),newline=""),strict=True)
     check(tuple(next(rows))==FIELDS[site])
     a,b = period(year,phase)
+    if (site,year,phase)==("upms-nr8w",2022,"B") and digest(data)==(
+            "ff60b9f2c4ee6e2c7ff32064b012501bfbacc6ff2641e39ad2dcdc328e1c2f52"):
+        # The complete response mixes quarter-hour and hourly rows. No labels enter the study.
+        stamps = [datetime.fromisoformat(stamp) for stamp,_ in rows]
+        check(len(stamps)==len(set(stamps))==5184)
+        check([sum(t.minute==m for t in stamps) for m in (0,15,30,45)]==[2952,744,744,744])
+        check(all(t.month==5 or t.minute==0 for t in stamps))
+        return [[] for _ in range(8)],dict(bytes=len(data),sha256=digest(data),rows=5184,
+                excluded="mixed_intervals",nonhour=2232,pairs=[0]*8)
     series = defaultdict(list)
     for stamp,value in rows:
         time = datetime.fromisoformat(stamp)
@@ -79,7 +89,7 @@ def parse(data,site,year,phase):
         else:
             invalid += 1
     counts = sum(map(len,series.values()))
-    check(counts<4000 and counts==len(numbers)+invalid+duplicates)
+    check(counts<int(query(site,year,phase).rsplit("=",1)[1]) and counts==len(numbers)+invalid+duplicates)
     groups = [[] for _ in range(8)]
     for t,y in numbers.items():
         past = t-timedelta(days=7)
