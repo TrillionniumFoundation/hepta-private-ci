@@ -38,8 +38,8 @@ def rebuild(repo,expected):
         for key,ids in groups.items():
             masses = defaultdict(Counter)
             for x,(_,pred) in mapping.items():
-                positive = pairs[x,True]/len(ids)
-                negative = pairs[x,False]/len(ids)
+                positive = F(pairs[x,True],len(ids))
+                negative = F(pairs[x,False],len(ids))
                 for i in ids:
                     q = pred[i][1][0][-1]
                     masses[q][True] += positive
