@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.FIT64.task-cpu600-v2-root-source-review.v1",
+  "complete": true,
+  "bundle": {
+    "bytes": 2155671,
+    "sha256": "5d7383dbc582882ebc82e6901f968d1e94114c78cf0b2cee7338e53c6229db5e"
+  },
+  "parent_source": "6ca55e663aca87926e9be69aebe20062860b1351",
+  "payload_count": 41,
+  "payload_bytes": 2013152,
+  "exact_delta": {
+    "files": [
+      "b/cloud_code.template.py",
+      "b/cloud_source/task_cpu600_entry.py",
+      "b/pack_task_cpu600.py",
+      "b/build_package.js",
+      "b/cloud_source/CLOUD_BINDING.json",
+      "b/cloud_source/INPUTS.json"
+    ],
+    "unchanged_cloud": [
+      "cloud_source/common_clock_graph.py",
+      "cloud_source/common_clock_inputs.py",
+      "cloud_source/common_clock_reference.py",
+      "cloud_source/DATA_MIGRATION_INVENTORY.json",
+      "cloud_source/english_pair_fit.py",
+      "cloud_source/english_pair_math.py",
+      "cloud_source/english_pair_reference.py",
+      "cloud_source/english384_head_export.py",
+      "cloud_source/PUBLIC_TASK_SUPERVISION.json",
+      "cloud_source/SAVED_INPUTS.json",
+      "cloud_source/SHARED_TASK_HEAD_SCALED_CANDIDATE.json",
+      "cloud_source/SHARED_TASK_HEAD_SCALED_RESULT.json",
+      "cloud_source/task_cpu600_frames.py",
+      "cloud_source/task_cpu600_io.py",
+      "cloud_source/task_cpu600_journal.py",
+      "cloud_source/task_cpu600_runtime.py",
+      "cloud_source/task_rebuild_inputs.py",
+      "cloud_source/TASK_REBUILD_NORMALIZATION.json",
+      "cloud_source/TASK_REBUILD_OBJECTIVE.json",
+      "cloud_source/task_rebuild_run.py",
+      "cloud_source/task_rebuild_structure.py",
+      "cloud_source/task_rebuild_values.py"
+    ]
+  },
+  "unchanged_controls": [
+    "process_profile",
+    "scientific_core",
+    "fixed_codec",
+    "physical_input_caps",
+    "logical_input_caps"
+  ],
+  "task": "ndu-colab-ndu272-cpu600-282018-v2",
+  "provision_key": "hc-6dca37c6e2a6e0e8e0d88257bfcc440dc4c94502",
+  "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+  "binding_mode": "normal-router-owned-at-execution",
+  "external_acceptance": {
+    "required": true,
+    "subject": "actual new normal Router plan/execute + original provision/bound + private_input_execution + complete provider attestations and artifacts",
+    "performed": false
+  },
+  "packer": {
+    "source": "056a5e381fc767629198a1970baaf995aacf5f477bb77e753513e77915e32f7a",
+    "package": "24a9ffe70c930b9e870e289c86e8c55143d3fd0656db646a4402b3cf2b0cbfed",
+    "materializer": "c7ea4df011be2c588b0ed24e69c486b4c2d706bfd7ff5c321c62ee009aa2e9db",
+    "stdin_bytes": 945107,
+    "stdin_sha256": "175750f7ea17d86ed3445babec025b93ea50215337c303b5f0f73866b8c65a96"
+  },
+  "actual_pack": null,
+  "actual_plan": null,
+  "actual_execute": null,
+  "actual_science": null
+}
