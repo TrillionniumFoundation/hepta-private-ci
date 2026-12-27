@@ -161,3 +161,194 @@ def pack_materials(io, materials, cfg, record):
     accepted = cfg["accepted_locate"]
     complete_H(accepted["H"])
     source = ROOT / "prepare_inputs_v1" / ("LOCATE." + peer + ".json")
+    locate, locate_row, _ = io.json(source, accepted["pin"], 32 << 20)
+    need(locate["schema"] == "hepta.minilm.split-material-location.v1"
+         and locate["host"] == peer and locate["scope"] == materials.scope
+         and locate["complete"] is True and locate["first_error"] is None
+         and locate["cleanup_errors"] == [] and locate["material_pin"] == materials_module.MATERIAL_PIN
+         and set(locate["files"]).isdisjoint(locate["missing"])
+         and set(locate["files"]) | set(locate["missing"]) == set(materials.by_path)
+         and len(locate["missing"]) == len(set(locate["missing"])),
+         "exact_desktop_missing_set_only")
+    materials.inputs["requested_locate"] = {"path": str(source), **locate_row}
+    roots = materials.roots(cfg["candidate_roots"])
+    selected = {}
+    record["selected_originals"] = selected
+    for name in locate["missing"]:
+        got, tried = materials.find(materials.by_path[name], roots)
+        need(got is not None, "missing_exact_original_for_transport:" + name)
+        selected[name] = got
+
+    def read(spec):
+        before = selected[spec["path"]]
+        row, raw = materials.source_read(spec, before["source"])
+        verify_content(spec, raw)
+        need(row == {k: before[k] for k in ("pin", "metadata")},
+             "selected_export_input_unchanged")
+        return row, raw
+
+    return pack(io, output_directory("pack", cfg["host"]),
+                [materials.by_path[k] for k in sorted(selected)], read, record,
+                {"kind": "fixed_material_subset", "material_pin": materials_module.MATERIAL_PIN,
+                 "scope": materials.scope, "requested_locate_pin": accepted["pin"]})
+
+
+def output_path(action, host):
+    return ROOT / {
+        "pack": ("transport_materials_to_desktop_v1" if host == "rog"
+                 else "transport_workspace_to_rog_v1"),
+        "pack_build": "transport_build_to_rog_v1",
+        "receive_build": "receive_build_run_v1",
+        "install": "prepare_install_" + host + "_v1",
+        "git_export": "git_export_v1"}[action]
+
+
+def main():
+    global materials_module
+    cfg, config_pin, freeze_row = bootstrap()
+    from split_prepare_io import IO, LIMITS, encoded
+    materials_module = importlib.import_module("split_materials")
+    io = IO(cfg["action"])
+    io.started = STARTED
+    io.work = STARTED + LIMITS[cfg["action"]][0]
+    io.final = STARTED + LIMITS[cfg["action"]][1]
+    io.deadline = io.work
+    record = {"schema": "hepta.minilm.split-preparation-result.v1",
+              "action": cfg["action"], "host": cfg["host"], "scope": cfg["scope"],
+              "source_freeze": freeze_row["pin"], "config_pin": config_pin,
+              "material_pin": materials_module.MATERIAL_PIN,
+              "source_publication": cfg["source_publication"],
+              "first_error": None, "cleanup_errors": [], "late_output_error": None,
+              "complete": False, "Owner_calls": 0, "Cargo_calls": 0, "model_calls": 0,
+              "qualification_calls": 0, "bootstrap": EARLY, "outputs": {}}
+    old = root_top(io)
+    record["old_top"] = old
+    materials = None
+    try:
+        materials = materials_module.Materials(io, cfg["scope"])
+        if cfg["action"] == "locate":
+            record["schema"] = "hepta.minilm.split-material-location.v1"
+            materials.attach_git(cfg["accepted_git_export"])
+            materials.locate(materials.roots(cfg["candidate_roots"]), record)
+        elif cfg["action"] == "pack":
+            pack_materials(io, materials, cfg, record)
+        elif cfg["action"] == "install":
+            importlib.import_module("split_install").install(io, materials, cfg, record)
+        elif cfg["action"] == "git_export":
+            importlib.import_module("split_git_export").export(io, materials, cfg, record)
+        elif cfg["action"] == "pack_build":
+            importlib.import_module("split_build_transfer").export_build(io, cfg, record)
+        else:
+            importlib.import_module("split_build_transfer").receive_build(io, cfg, record)
+    except BaseException as exc:
+        record_error(record, exc)
+    finally:
+        io.deadline = io.final
+        try:
+            if materials is not None:
+                materials.unchanged_inputs()
+            for path, wanted in EARLY["files"].items():
+                row, _ = io.read(path, 4 << 20)
+                need(row == wanted, "prepare_source_full_after:" + path)
+            now = root_top(io)
+            need(now["exists"] == old["exists"] and now["identity"] == old["identity"],
+                 "same_owned_root_identity")
+            for name, value in old["entries"].items():
+                need(now["entries"].get(name) == value, "existing_top_entry_preserved:" + name)
+            allowed = {
+                "locate": set(), "git_export": {"git_export_v1"},
+                "pack": ({"transport_materials_to_desktop_v1"} if cfg["host"] == "rog"
+                         else {"transport_workspace_to_rog_v1"}),
+                "pack_build": {"transport_build_to_rog_v1"},
+                "install": {"source_v1", "checkout_v1", "cargo_home",
+                            "COMPILER_PROFILE.desktop.actual.json",
+                            "COMPILER_PROFILE.rog.actual.json", "NUMERIC_BINDING.actual.json"},
+                "receive_build": {"received_build_v1"},
+            }[cfg["action"]]
+            need(set(now["entries"]) - set(old["entries"]) <= allowed,
+                 "only_stage_authorized_new_members")
+            need(not io.close_errors, "all_owned_FDs_closed_without_recorded_error")
+            if cfg["action"] != "locate":
+                io.free()
+            record["after_top"] = now
+        except BaseException as exc:
+            record_error(record, exc)
+        record["complete"] = record["first_error"] is None and not record["cleanup_errors"]
+        record["IO_before_outputs"] = io.report()
+        record["write_prefix"] = decode(encoded(io.writes))
+        late = None
+        if cfg["action"] != "locate":
+            try:
+                output = output_path(cfg["action"], cfg["host"])
+                eligible = os.path.lexists(output)
+                if cfg["action"] == "install":
+                    eligible = os.path.lexists(ROOT / "source_v1")
+                elif cfg["action"] == "receive_build":
+                    eligible = os.path.lexists(ROOT / "received_build_v1")
+                if eligible:
+                    if not os.path.lexists(output):
+                        io.new_dir(output)
+                    raw = encoded(record)
+                    need(len(raw) <= 32 << 20, "bounded_complete_preparation_result")
+                    result = io.put(output / "RESULT.json", raw, 0o600)
+                    members = {}
+                    for row in io.writes:
+                        if row["complete"]:
+                            rel = Path(row["path"]).relative_to(ROOT).as_posix()
+                            members[rel] = {"pin": row["pin"], "metadata": row["metadata"]}
+                    if cfg["action"] == "git_export":
+                        for name in ("cat_file.argv.json", "cat_file.stdin.bin",
+                                     "cat_file.stdout.bin", "cat_file.stderr.bin",
+                                     "cat_file.receipt.json"):
+                            path = output / "commands" / name
+                            if os.path.lexists(path):
+                                item, _ = io.read(path, 128 << 20)
+                                members[path.relative_to(ROOT).as_posix()] = item
+                    manifest = encoded({"schema": "hepta.minilm.split-preparation-manifest.v1",
+                        "files": members, "source_freeze": freeze_row["pin"],
+                        "complete_observed_prefix": True, "stage_passed": record["complete"]})
+                    need(len(manifest) <= 8 << 20, "bounded_preparation_manifest")
+                    io.put(output / "OUTPUT_MANIFEST.json", manifest, 0o600)
+                    need(not io.close_errors, "late_close_status")
+                    io.free()
+                    record["published_result_pin"] = result["pin"]
+                else:
+                    record["no_output_directory_before_admission_failure"] = True
+            except BaseException as exc:
+                late = exc
+                record_error(record, exc, "late_output_error")
+        final_ok = bool(record["complete"] and late is None and not io.close_errors)
+        if cfg["action"] == "locate" or "published_result_pin" not in record:
+            record["complete"] = final_ok
+            record["IO_final"] = io.report()
+            raw = encoded(record)
+            need(len(raw) <= 32 << 20, "bounded_readonly_or_failure_full_stdout")
+        else:
+            raw = encoded({"schema": "hepta.minilm.split-preparation-summary.v1",
+                "action": cfg["action"], "host": cfg["host"], "passed": final_ok,
+                "result_pin": record["published_result_pin"], "first_error": record["first_error"],
+                "late_output_error": record["late_output_error"], "close_errors": io.close_errors,
+                "IO_final": io.report(), "Owner_calls": record["Owner_calls"],
+                "Cargo_calls": 0, "model_calls": 0, "qualification_calls": 0})
+        io.check()
+        need(sys.stdout.buffer.write(raw) == len(raw), "complete_stdout")
+        sys.stdout.buffer.flush()
+        io.check()
+        return 0 if final_ok else 1
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except BaseException as exc:
+        raw = (json.dumps({"schema": "hepta.minilm.split-preparation-bootstrap-failure.v1",
+            "complete": False, "first_error": {"type": type(exc).__name__,
+            "message": str(exc)[:2000]}, "bootstrap": EARLY}, sort_keys=True,
+            separators=(",", ":"), allow_nan=False) + "\n").encode()
+        try:
+            sys.stdout.buffer.write(raw)
+            sys.stdout.buffer.flush()
+        finally:
+            raise SystemExit(2)
