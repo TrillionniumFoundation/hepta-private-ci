@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 daily
+exports(remainder)
+fn remainder(proposal:u64,incumbent:u64,threshold:u64,ratio:u64,available:u64) -> (u64) effects(trap) entry(entry)
+block entry(proposal:u64,incumbent:u64,threshold:u64,ratio:u64,available:u64)
+  limit:u64 = const() {"value":4096000000}
+  unit:u64 = const() {"value":4096}
+  balance:u64 = const() {"value":4096000000000}
+  a:bool = compare.le(proposal,limit)
+  b:bool = compare.le(incumbent,limit)
+  c:bool = compare.le(threshold,limit)
+  d:bool = compare.le(ratio,unit)
+  e:bool = compare.le(available,balance)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  group:bool = bool.and(ab,cd)
+  ok:bool = bool.and(group,e)
+  branch ok offer(proposal,incumbent,threshold,ratio,available,unit) bad()
+block offer(new:u64,old:u64,price:u64,weight:u64,left:u64,scale:u64)
+  wanted:u64 = int.mul.checked(old,weight)
+  value:u64 = int.mul.checked(new,scale)
+  meets:bool = compare.ge(new,price)
+  relative:bool = compare.ge(value,wanted)
+  better:bool = compare.gt(new,old)
+  large:u64 = select(better,new,old)
+  charge:u64 = int.sub.checked(large,new)
+  fits:bool = compare.le(charge,left)
+  pair:bool = bool.and(meets,relative)
+  take:bool = bool.and(pair,fits)
+  branch take apply(left,charge) bad()
+block apply(incoming:u64,cost:u64)
+  remaining:u64 = int.sub.checked(incoming,cost)
+  ret(remaining)
+block bad()
+  sentinel:u64 = const() {"value":18446744073709551615}
+  ret(sentinel)
+end
