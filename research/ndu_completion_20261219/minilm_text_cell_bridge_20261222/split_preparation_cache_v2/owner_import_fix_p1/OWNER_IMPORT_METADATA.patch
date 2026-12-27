@@ -1,0 +1,192 @@
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -35,8 +35,8 @@
+       "sha256": "4dc9193d7e41ac3f82d159d457a62d6844f61d01440cf5e5c1e7b9ebe362c86d"
+     },
+     "split_git_export.py": {
+-      "bytes": 9374,
+-      "sha256": "f6fd860fe86c6821963fe84f0125143822da19d3c2e966a77da56c3709500d04"
++      "bytes": 12547,
++      "sha256": "aa889c88527f9284228f4a5a1333e7cbbf922456ffc8fc7466e90285dc545a59"
+     },
+     "split_install.py": {
+       "bytes": 12641,
+--- a/CONFIGS.template.json
++++ b/CONFIGS.template.json
+@@ -8,8 +8,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "desktop",
+       "hostname": null,
+@@ -40,8 +40,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "rog",
+       "hostname": null,
+@@ -69,8 +69,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "desktop",
+       "hostname": null,
+@@ -104,8 +104,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "rog",
+       "hostname": null,
+@@ -139,8 +139,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "desktop",
+       "hostname": null,
+@@ -174,8 +174,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "rog",
+       "hostname": null,
+@@ -206,8 +206,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "desktop",
+       "hostname": null,
+@@ -246,8 +246,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "rog",
+       "hostname": null,
+@@ -286,8 +286,8 @@
+       "source_review_complete": false,
+       "source_publication": null,
+       "source_freeze": {
+-        "bytes": 1999,
+-        "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++        "bytes": 2000,
++        "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+       },
+       "host": "desktop",
+       "hostname": null,
+@@ -325,5 +325,6 @@
+     "H": null,
+     "result_pin": null
+   },
+-  "version": "common-cache-v2"
++  "version": "common-cache-v2-owner-import-p1",
++  "owner_import_fix": "PREP-P1-OWNER-IMPORT; exact original helper definitions loaded from the already frozen COMMON_FIXED_BUNDLE before unchanged Owner."
+ }
+--- a/REQUESTS.template.json
++++ b/REQUESTS.template.json
+@@ -14,7 +14,7 @@
+           "-S",
+           "-B",
+           "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+-          "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9",
++          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+           null
+         ],
+         "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+@@ -23,7 +23,7 @@
+           "LANG": "C",
+           "LC_ALL": "C"
+         },
+-        "idempotency_key": "ndu-minilm13-split-prep-desktop-locate-282018-v2",
++        "idempotency_key": "ndu-minilm13-split-prep-desktop-locate-282018-v2-p1",
+         "timeout_seconds": 900,
+         "memory_max_bytes": 536870912,
+         "cpu_quota_percent": 200,
+@@ -48,7 +48,7 @@
+           "-S",
+           "-B",
+           "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+-          "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9",
++          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+           null
+         ],
+         "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+@@ -57,7 +57,7 @@
+           "LANG": "C",
+           "LC_ALL": "C"
+         },
+-        "idempotency_key": "ndu-minilm13-split-prep-rog-locate-282018-v2",
++        "idempotency_key": "ndu-minilm13-split-prep-rog-locate-282018-v2-p1",
+         "timeout_seconds": 900,
+         "memory_max_bytes": 536870912,
+         "cpu_quota_percent": 200,
+@@ -82,7 +82,7 @@
+           "-S",
+           "-B",
+           "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+-          "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9",
++          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+           null
+         ],
+         "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+@@ -91,7 +91,7 @@
+           "LANG": "C",
+           "LC_ALL": "C"
+         },
+-        "idempotency_key": "ndu-minilm13-split-prep-desktop-git-export-282018-v2",
++        "idempotency_key": "ndu-minilm13-split-prep-desktop-git-export-282018-v2-p1",
+         "timeout_seconds": 900,
+         "memory_max_bytes": 2147483648,
+         "cpu_quota_percent": 200,
+@@ -116,7 +116,7 @@
+           "-S",
+           "-B",
+           "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+-          "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9",
++          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+           null
+         ],
+         "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+@@ -125,7 +125,7 @@
+           "LANG": "C",
+           "LC_ALL": "C"
+         },
+-        "idempotency_key": "ndu-minilm13-split-prep-rog-pack-materials-282018-v2",

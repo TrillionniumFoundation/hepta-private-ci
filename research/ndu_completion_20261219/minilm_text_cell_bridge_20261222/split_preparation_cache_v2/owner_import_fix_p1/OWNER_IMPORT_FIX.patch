@@ -1,0 +1,104 @@
+--- a/split_git_export.py
++++ b/split_git_export.py
+@@ -1,6 +1,6 @@
+ """One optional local Git object extraction using the unchanged original process Owner."""
+ from pathlib import Path
+-import importlib.util
++from types import ModuleType
+ import os
+ import stat
+ import sys
+@@ -8,6 +8,52 @@
+ from split_materials import MATERIAL_PIN
+ 
+ 
++COMMON_FIXED_BUNDLE_PIN = {"bytes": 2288240, "sha256":
++    "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"}
++OWNER_HELPER_PIN = {"bytes": 9429, "sha256":
++    "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6"}
++OWNER_HELPERS = ("check_time", "require", "write_json", "write_new")
++
++
++def _owner_from_verified_bytes(helper_raw, owner_raw, helper_origin, owner_origin, record):
++    need("byte_inputs" not in sys.modules and "split_original_Owner" not in sys.modules,
++         "fresh_original_Owner_module_names")
++    need(type(helper_raw) is bytes and pin(helper_raw) == OWNER_HELPER_PIN
++         and type(owner_raw) is bytes and pin(owner_raw) == OWNER_PIN,
++         "exact_original_Owner_and_helper_bytes")
++    record.update(helper_origin=helper_origin, owner_origin=owner_origin,
++                  helper_pin=pin(helper_raw), owner_pin=pin(owner_raw),
++                  compile_attempts=0, compile_returns=0, exec_attempts=0, exec_returns=0,
++                  helper_registered=False, owner_registered=False, imports={})
++    record["compile_attempts"] += 1
++    helper_code = compile(helper_raw, helper_origin, "exec", dont_inherit=True, optimize=0)
++    record["compile_returns"] += 1
++    record["compile_attempts"] += 1
++    owner_code = compile(owner_raw, owner_origin, "exec", dont_inherit=True, optimize=0)
++    record["compile_returns"] += 1
++    helper = ModuleType("byte_inputs")
++    helper.__file__, helper.__package__ = helper_origin, ""
++    sys.modules["byte_inputs"] = helper
++    record["helper_registered"] = True
++    record["exec_attempts"] += 1
++    exec(helper_code, helper.__dict__)
++    record["exec_returns"] += 1
++    owner = ModuleType("split_original_Owner")
++    owner.__file__, owner.__package__ = owner_origin, ""
++    sys.modules["split_original_Owner"] = owner
++    record["owner_registered"] = True
++    record["exec_attempts"] += 1
++    exec(owner_code, owner.__dict__)
++    record["exec_returns"] += 1
++    need(sys.modules["byte_inputs"] is helper and sys.modules["split_original_Owner"] is owner,
++         "original_Owner_module_identity_retained")
++    for name in OWNER_HELPERS:
++        record["imports"][name] = (getattr(owner, name, None) is getattr(helper, name, None)
++                                   and callable(getattr(helper, name, None)))
++    need(all(record["imports"].values()), "four_original_Owner_import_bindings")
++    return owner
++
++
+ class Disk:
+     def __init__(self, io):
+         self.io, self.samples = io, []
+@@ -116,12 +162,23 @@
+     compiler(io, prof, plan, record["compiler_before"])
+     need("/usr/bin/git" in record["compiler_before"]["fixed"],
+          "actual_fixed_git_binary")
++    bundle_path = SOURCE / "COMMON_FIXED_BUNDLE.json"
++    bundle, bundle_row, _ = io.json(bundle_path, COMMON_FIXED_BUNDLE_PIN, 4 << 20)
++    materials.inputs["Git_owner_helper_bundle"] = {"path": str(bundle_path), **bundle_row}
++    need(bundle["schema"] == "hepta.minilm.split-common-fixed-bundle.v1"
++         and bundle["count"] == 21 and bundle["bytes"] == 2129306,
++         "fixed_original_Owner_helper_container")
++    member = bundle["files"]["byte_inputs.py"]
++    need(member["encoding"] == "utf-8" and type(member["content"]) is str
++         and member["pin"] == OWNER_HELPER_PIN, "exact_original_Owner_helper_member")
++    helper_raw = member["content"].encode("utf-8", "strict")
++    need(pin(helper_raw) == OWNER_HELPER_PIN, "whole_original_Owner_helper_content")
+     owner_row, owner_raw = io.read(SOURCE / "owned_command.py", OWNER_PIN["bytes"], keep=True)
+     need(owner_row["pin"] == OWNER_PIN, "unchanged_original_Owner7")
+-    compile(owner_raw, str(SOURCE / "owned_command.py"), "exec", dont_inherit=True)
+-    spec = importlib.util.spec_from_file_location("split_original_Owner", SOURCE / "owned_command.py")
+-    owner = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(owner)
++    record["owner_import"] = {"helper_container": {"path": str(bundle_path), **bundle_row}}
++    owner = _owner_from_verified_bytes(
++        helper_raw, owner_raw, str(bundle_path) + "!byte_inputs.py",
++        str(SOURCE / "owned_command.py"), record["owner_import"])
+     output = ROOT / "git_export_v1"
+     io.new_dir(output)
+     io.new_dir(output / "commands")
+--- a/materialize_split_prepare.py
++++ b/materialize_split_prepare.py
+@@ -11,8 +11,8 @@
+ SOURCE = ROOT / "prepare_source_v1"
+ OUT = ROOT / "prepare_materialization_v1"
+ BUNDLE = Path("/home/qian-qi/.cache/ndu-mm384-split-preparation-282018-v2.bundle.json")
+-BUNDLE_PIN = {"bytes":5526025,"sha256":"331ab76968678c7f83ea9f38a36745e05d1342f21c47fcd37ff8707044496521"}
+-FREEZE_PIN = {"bytes":1999,"sha256":"48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"}
++BUNDLE_PIN = {"bytes":5529375,"sha256":"9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74"}
++FREEZE_PIN = {"bytes":2000,"sha256":"62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"}
+ SOURCE_NAMES = ["CACHE_LINK_PAIRS.json","COMMON_FIXED_BUNDLE.json","MATERIALS.json","SOURCE_DELTA_BUNDLE.json","SOURCE_MAP.template.json","owned_command.py","run_split_prepare.py","split_build_transfer.py","split_git_export.py","split_install.py","split_materials.py","split_pack.py","split_prepare_io.py"]
+ STAGING = ("prepare_inputs_v1", "received_material_parts_v1", "received_build_parts_v1")
+ STARTED = time.monotonic()
