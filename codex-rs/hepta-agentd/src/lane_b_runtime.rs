@@ -15,6 +15,10 @@ mod transition_native;
 #[path = "lane_b_start_cancel_native.rs"]
 mod start_cancel_native;
 
+#[cfg(feature = "hia-native")]
+#[path = "lane_b_drain_native.rs"]
+mod drain_native;
+
 #[path = "lane_b_memory_input.rs"]
 mod memory_input;
 pub(crate) use memory_input::CurrentRunMemoryInputV1;
@@ -586,26 +590,33 @@ impl AgentRunCoordinator {
         validate_cancel_reason(reason)?;
         self.accepting_runs = false;
         for record in self.runs.values_mut() {
-            if expire_record(record, now_ms)? {
-                continue;
+            #[cfg(feature = "hia-native")]
+            {
+                drain_native::drain(record, now_ms, reason)?;
             }
-            match record.phase {
-                RunPhase::Admitted | RunPhase::ContextAttached => {
-                    record.phase = RunPhase::Cancelled;
-                    record.cancel_reason = Some(reason.to_string());
-                    advance_revision(record)?;
+            #[cfg(not(feature = "hia-native"))]
+            {
+                if expire_record(record, now_ms)? {
+                    continue;
                 }
-                RunPhase::Dispatched => {
-                    record.phase = RunPhase::Cancelling;
-                    record.cancel_reason = Some(reason.to_string());
-                    record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                    advance_revision(record)?;
+                match record.phase {
+                    RunPhase::Admitted | RunPhase::ContextAttached => {
+                        record.phase = RunPhase::Cancelled;
+                        record.cancel_reason = Some(reason.to_string());
+                        advance_revision(record)?;
+                    }
+                    RunPhase::Dispatched => {
+                        record.phase = RunPhase::Cancelling;
+                        record.cancel_reason = Some(reason.to_string());
+                        record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
+                        advance_revision(record)?;
+                    }
+                    RunPhase::Cancelling
+                    | RunPhase::Cancelled
+                    | RunPhase::Succeeded
+                    | RunPhase::Failed
+                    | RunPhase::Indeterminate => {}
                 }
-                RunPhase::Cancelling
-                | RunPhase::Cancelled
-                | RunPhase::Succeeded
-                | RunPhase::Failed
-                | RunPhase::Indeterminate => {}
             }
         }
         Ok(self.unresolved_run_count())

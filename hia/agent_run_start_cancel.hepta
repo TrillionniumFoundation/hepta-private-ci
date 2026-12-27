@@ -19,7 +19,12 @@ block header(hs:readbuf,ho:mutbuf)
   v13:u64 = const() {"value":1}
   v14:bool = compare.le(v10,v13)
   v15:bool = bool.and(v12,v14)
-  branch v15 operation(hs,ho,v10) invalid()
+  v339:u64 = const() {"value":2}
+  v340:bool = compare.eq(v8,v339)
+  v341:bool = compare.eq(v10,v339)
+  v342:bool = bool.and(v340,v341)
+  v343:bool = bool.or(v15,v342)
+  branch v343 operation(hs,ho,v10) invalid()
 block operation(os:readbuf,oo:mutbuf,op:u64)
   v16:u64 = const() {"value":0}
   v17:bool = compare.eq(op,v16)
@@ -286,14 +291,20 @@ block result(zs:readbuf,zo:mutbuf,status:u64)
 end
 fn cancel_decision(source:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf)
+  v344:usize = const() {"value":8}
+  v345:u64 = buffer.load.u64.le(source,v344)
+  v346:u64 = const() {"value":2}
+  v347:bool = compare.eq(v345,v346)
+  branch v347 expiry(source,output) revision(source,output)
+block revision(revs:readbuf,revo:mutbuf)
   v195:usize = const() {"value":24}
-  v196:u64 = buffer.load.u64.le(source,v195)
+  v196:u64 = buffer.load.u64.le(revs,v195)
   v197:usize = const() {"value":32}
-  v198:u64 = buffer.load.u64.le(source,v197)
+  v198:u64 = buffer.load.u64.le(revs,v197)
   v199:bool = compare.eq(v196,v198)
   v200:u64 = const() {"value":2}
   v201:u64 = const() {"value":3}
-  branch v199 expiry(source,output) unchanged(source,output,v200,v201)
+  branch v199 expiry(revs,revo) unchanged(revs,revo,v200,v201)
 block expiry(es:readbuf,eo:mutbuf)
   v202:usize = const() {"value":16}
   v203:u64 = buffer.load.u64.le(es,v202)
@@ -311,7 +322,20 @@ block expiry(es:readbuf,eo:mutbuf)
   v215:bool = bool.and(v211,v213)
   v216:bool = bool.and(v215,v214)
   branch v216 ack_elapsed(es,eo) deadline(es,eo)
-block ack_elapsed(asrc:readbuf,aout:mutbuf)
+block ack_elapsed(acks:readbuf,acko:mutbuf)
+  v348:usize = const() {"value":8}
+  v349:u64 = buffer.load.u64.le(acks,v348)
+  v350:u64 = const() {"value":2}
+  v351:bool = compare.eq(v349,v350)
+  branch v351 drain_ack(acks,acko) cancel_ack(acks,acko)
+block drain_ack(dacks:readbuf,dacko:mutbuf)
+  v352:u64 = const() {"value":7}
+  v353:u64 = const() {"value":0}
+  v354:u64 = const() {"value":1}
+  v355:u64 = const() {"value":2}
+  v356:u32 = call(dacks,dacko,v352,v353,v354,v353,v353,v355) {"function":"advance"}
+  ret(v356)
+block cancel_ack(asrc:readbuf,aout:mutbuf)
   v217:u64 = const() {"value":7}
   v218:u64 = const() {"value":0}
   v219:u64 = const() {"value":1}
@@ -373,7 +397,14 @@ block dispatch(is:readbuf,io:mutbuf,ir:u64)
 block cancelling(cs:readbuf,co:mutbuf,cp:u64)
   v258:u64 = const() {"value":3}
   v259:bool = compare.eq(cp,v258)
-  branch v259 reason(cs,co) terminal(cs,co,cp)
+  branch v259 cancelling_mode(cs,co) terminal(cs,co,cp)
+block cancelling_mode(modes:readbuf,modeo:mutbuf)
+  v357:usize = const() {"value":8}
+  v358:u64 = buffer.load.u64.le(modes,v357)
+  v359:u64 = const() {"value":2}
+  v360:bool = compare.eq(v358,v359)
+  v361:u64 = const() {"value":1}
+  branch v360 unchanged(modes,modeo,v361,v361) reason(modes,modeo)
 block reason(rs:readbuf,ro:mutbuf)
   v260:usize = const() {"value":72}
   v261:u64 = buffer.load.u64.le(rs,v260)
@@ -405,7 +436,12 @@ block terminal(ts2:readbuf,to2:mutbuf,tp2:u64)
   v283:u64 = const() {"value":2}
   v284:u64 = const() {"value":5}
   v285:u64 = const() {"value":3}
-  branch v281 unchanged(ts2,to2,v282,v283) unchanged(ts2,to2,v284,v285)
+  v362:usize = const() {"value":8}
+  v363:u64 = buffer.load.u64.le(ts2,v362)
+  v364:u64 = const() {"value":2}
+  v365:bool = compare.eq(v363,v364)
+  v366:bool = bool.or(v281,v365)
+  branch v366 unchanged(ts2,to2,v282,v283) unchanged(ts2,to2,v284,v285)
 block unchanged(us:readbuf,uo:mutbuf,status:u64,disposition:u64)
   v286:usize = const() {"value":16}
   v287:u64 = buffer.load.u64.le(us,v286)
@@ -462,8 +498,8 @@ block increment(ns:readbuf,no:mutbuf,np:u64,nreason:u64,na:u64,nav:u64,nstatus:u
 end
 fn emit(source:readbuf,output:mutbuf,status:u64,phase:u64,revision:u64,reason:u64,ack:u64,ack_value:u64,disposition:u64) -> (u32) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf,status:u64,phase:u64,revision:u64,reason:u64,ack:u64,ack_value:u64,disposition:u64)
-  v321:u64 = const() {"value":1}
   v322:usize = const() {"value":0}
+  v321:u64 = buffer.load.u64.le(source,v322)
   _ = buffer.store.u64.le(output,v322,v321)
   v323:usize = const() {"value":8}
   _ = buffer.store.u64.le(output,v323,status)

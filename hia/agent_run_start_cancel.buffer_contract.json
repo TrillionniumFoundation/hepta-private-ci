@@ -2,8 +2,8 @@
   "schema": "codex.hia.agent-run-start-cancel.buffer-contract.v1",
   "abi": "borrowed-buffers-u32-v1",
   "symbol": "codex_hia_agent_run_start_cancel",
-  "source_bytes": 19515,
-  "source_sha256": "bec06bcd2d9c79612b7b53737f819b50b74e8791c4694c28bdd48f76579a6a3e",
+  "source_bytes": 20939,
+  "source_sha256": "640d87064448bf519b8b91c2a15f949818c08dc149d152151090756869c94b66",
   "source_schema": "hepta.hia.program.v9",
   "input_bytes": 1152,
   "output_min_bytes": 1216,
@@ -14,7 +14,8 @@
   "whole_product_qualified": false,
   "operations": {
     "0": "start: complete canonical snapshot equality, existing replay/conflict before admission and both capacity limits",
-    "1": "cancel: revision, acknowledgement expiry, run deadline expiry, then phase and complete Option<String> reason equality"
+    "1": "cancel: revision, acknowledgement expiry, run deadline expiry, then phase and complete Option<String> reason equality",
+    "2": "version2 drain: per-record acknowledgement expiry, run deadline expiry, then cancellation of Admitted/ContextAttached/Dispatched; other phases preserve reason and state"
   },
   "start_words": [
     "version=1",
@@ -84,7 +85,7 @@
     "comparison": "Exact UTF-8 bytes including all whitespace and final bytes; the owner validates public string admission before the native seam."
   },
   "reply_words": [
-    "version=1",
+    "version=request version; 1 for start/cancel, 2 for drain",
     "operation-specific status",
     "next_phase",
     "next_revision",
@@ -123,7 +124,8 @@
   ],
   "owner_before_native": [
     "start: validate_snapshot including original field/deadline priority, then encode owned map snapshot/counts",
-    "cancel: validate run identity and reason before owned map lookup; HIA owns revision and expiry order"
+    "cancel: validate run identity and reason before owned map lookup; HIA owns revision and expiry order",
+    "drain: validate reason and close admissions before ordered per-record calls; HIA owns each expiry and phase/reason/ack/revision mutation, including partial overflow effects"
   ],
   "unchanged_existing_abi": "agent_run_transition remains separate, including its original operation2 refusal",
   "qualification": {
@@ -132,6 +134,22 @@
     "native_production_admission": "NOT_RUN",
     "original_cases": 19016,
     "native_calls_per_symbol": 25259,
+    "concurrent_workers": 8,
+    "concurrent_calls_per_symbol": 256
+  },
+  "drain_extension": {
+    "version": 2,
+    "operation": 2,
+    "frame": "The original cancel frame and padding; expected_revision word is ignored because drain has no caller revision precondition.",
+    "reply": "version2 with existing status/action encoding; status0 changed, status1 unchanged, status6 ArithmeticOverflow. Acknowledgement expiry succeeds after moving to Indeterminate.",
+    "original_reference": "hia/tests/fixtures/agent_run_start_cancel/drain_manifest.json",
+    "old_namespace": "version1 operation2 and version2 operations0/1 remain invalid with no writes",
+    "host_owner": "Public reason validation, admission closure, ordered BTreeMap traversal and unresolved count remain with AgentRunCoordinator.",
+    "raw_gate": "hia/tests/test_agent_run_drain_abi.py",
+    "owner_tests": "codex-hepta-agentd lane_b_drain_native_tests",
+    "native_production_admission": "NOT_RUN",
+    "original_cases": 18120,
+    "native_calls_per_symbol": 19703,
     "concurrent_workers": 8,
     "concurrent_calls_per_symbol": 256
   }
