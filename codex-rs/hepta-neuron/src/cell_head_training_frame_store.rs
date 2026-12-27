@@ -71,7 +71,7 @@ impl<P: Profile, W: AnchorWitnessStore> Store<P, W> {
             length: 0,
             healthy: false,
         };
-        store.recover()?;
+        Self::recover(&mut store)?;
         Ok(store)
     }
 

@@ -18,6 +18,7 @@ use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
 use codex_hepta_learning_artifacts::SignedArtifactSelectionV1;
+use codex_hepta_learning_artifacts::VerifiedCurrentRegistryViewV1;
 use codex_hepta_learning_artifacts::WithdrawalBoundArtifactAdmissionV3;
 use codex_hepta_learning_artifacts::load_guarded_selected_candidate_v1;
 use codex_hepta_learning_artifacts::validate_artifact_publication_v3;
@@ -104,7 +105,7 @@ impl<B: InventoryCellReleaseBundleV1> TypedInventoryCellReleaseHostV1<B> {
             .map_err(|_| "memory artifact owner lock poisoned".to_string())?;
         let admitted_at = now()?;
         validate_admission(&service, &admission, admitted_at)?;
-        let current = service
+        let current: VerifiedCurrentRegistryViewV1 = service
             .current_registry_view(admitted_at)
             .map_err(|error| error.to_string())?;
         let selected_current = current.receipt();
@@ -224,7 +225,7 @@ fn revalidate_state<B: InventoryCellReleaseBundleV1>(
         return Err("memory selection validity window elapsed".to_string());
     }
     validate_admission(service, &state.admission, now)?;
-    let current = service
+    let current: VerifiedCurrentRegistryViewV1 = service
         .current_registry_view(now)
         .map_err(|error| error.to_string())?;
     if current.receipt() != state.selected_current

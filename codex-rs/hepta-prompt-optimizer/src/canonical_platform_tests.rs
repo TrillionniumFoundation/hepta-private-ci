@@ -50,7 +50,7 @@ fn unsupported_prompt_registry_rejects_without_creating_or_rewriting_state() -> 
     let before = capture_tree(temporary.path())?;
     for root in [temporary.path().join("missing"), existing] {
         assert!(matches!(
-            DurablePromptRegistry::open_state_dir(&root, 64),
+            DurablePromptRegistry::open_state_dir(&root, /*maximum_records*/ 64),
             Err(DurableRegistryError::UnsafeStateDirectory)
         ));
         assert_eq!(capture_tree(temporary.path())?, before);

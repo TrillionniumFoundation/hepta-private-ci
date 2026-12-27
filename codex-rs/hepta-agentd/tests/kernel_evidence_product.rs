@@ -69,8 +69,8 @@ fn evidence_fixture_rejects_empty_id_and_accepts_valid_id() -> Result<()> {
             candidate.clone(),
             EvidenceClaimClassV1::ExactSource,
             EvidenceIssuerRoleV1::Architecture,
-            1,
-            None,
+            /*observed_unix_ms*/ 1,
+            /*expires_unix_ms*/ None,
             json!({"fixture": "invalid-id"}),
         )
         .is_err(),
@@ -81,8 +81,8 @@ fn evidence_fixture_rejects_empty_id_and_accepts_valid_id() -> Result<()> {
         candidate,
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
-        1,
-        None,
+        /*observed_unix_ms*/ 1,
+        /*expires_unix_ms*/ None,
         json!({"fixture": "valid-id"}),
     )?;
     ensure!(

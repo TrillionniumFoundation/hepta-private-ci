@@ -218,6 +218,7 @@ product_callers = [
   "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
   "codex-rs/hepta-learning-artifacts/src/selected.rs",
   "codex-rs/hepta-learning-artifacts/src/selected_initial_smollm.rs",
+  "codex-rs/hepta-agentd/src/inventory_cell_release.rs",
 ]
 caller_markers = ["VerifiedCurrentRegistryViewV1", "with_current"]
 
@@ -274,7 +275,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs", "codex-rs/hepta-neuron/src/runtime_durable.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -369,7 +370,8 @@ product_callers = [
   "codex-rs/hepta-contracts/src/final_use_control.rs",
   "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
   "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
-  "codex-rs/hepta-supervisor/src/global_control.rs"
+  "codex-rs/hepta-supervisor/src/global_control.rs",
+  "codex-rs/hepta-agentd/src/browser_revocation_feed.rs",
 ]
 caller_markers = ["update_revocations"]
 
@@ -804,7 +806,7 @@ symbol = "FinalUseAuthority::with_verified_effect"
 call_pattern = '(?:\bauthority\s*\.\s*|\bFinalUseAuthority\s*::\s*)with_verified_effect\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-neuron/src/runtime_durable.rs"]
 caller_markers = ["with_verified_effect"]
 
 [[protected_file]]
@@ -895,7 +897,9 @@ sequence = ["witness.current()?.is_some()", "return Err(Error::Binding(", "Self:
 
 [[protected_file.required_function_order]]
 function = "fn create_empty_original("
-sequence = ["LockedFileProductEvaluationExecutionStoreV1::create(file, binding)?", "compare_and_swap(None, anchor(journal.anchor())?)", "Ok(Self"]
+sequence = ["LockedFileProductEvaluationExecutionStoreV1::create(file, binding)?",
+  "compare_and_swap(             None, anchor(journal.anchor())?)",
+  "Ok(Self"]
 
 [[protected_file.required_function_order]]
 function = "fn recover_bound("
@@ -1456,6 +1460,7 @@ product_callers = [
   "codex-rs/hepta-learning-ledger/src/feedback_projection.rs",
   "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
   "codex-rs/hepta-bellman-operator/src/memory_training.rs",
+  "codex-rs/hepta-learning-ledger/src/reserved_dataset.rs",
 ]
 caller_markers = []
 
@@ -2300,11 +2305,11 @@ sequence = [
   "r.take(MAGIC.len())? != MAGIC",
   "return Err(invalid())",
   "AgentId::parse(r.read_text()?)",
-  "r.read_count(64)?",
+  "r.read_count(          64)?",
   "Vec::with_capacity(n)",
-  "r.read_count(64)?",
+  "r.read_count(          64)?",
   "Vec::with_capacity(n)",
-  "r.take(1)? != [2]",
+  "r.take(      1)? != [2]",
   "return Err(invalid())",
   "LearningEvidenceRoleV1::Evaluator",
   "signature: r.array()?",
@@ -2558,8 +2563,25 @@ required_order = [
   ["fn execute_training_from_original_dataset<","self.require_dataset(dataset)?","let operation_started_at","super::super::now()",".in_lane(move |owners, _source|","owners.execute_profiled_training(","&source","&cancellation","operation_started_at",".await??","if let Some(started_at)","let fresh_now = super::super::now()","fresh_now < started_at","fresh_now >= dataset.request.envelope.expiry_unix_seconds","return Err(OriginalCellQ24TrainingStageErrorV1::CommitUncertain.into())","Ok(completed)","fn readback_from_original_dataset<"],
   ["fn readback_from_original_dataset<","self.require_dataset(dataset)?","self.in_lane(move |owners, _source|","owners.read_profiled_completion(&source)",".await?","fn receipt_attestation_from_original_dataset<"],
   ["fn receipt_attestation_from_original_dataset<","self.readback_from_original_dataset(dataset, source).await?","if &completed.receipt != expected","return Err(OriginalCellQ24TrainingStageErrorV1::Binding(","Ok(completed.attestation)","fn execute_profiled_training<"],
-  ["fn execute_profiled_training<","source.require_current(&self.receipts.config.dataset)?","self.training.require_profiled_batch(","source.material.batch()","self.prepare_profiled_training(cancellation, operation_started_at)?","source.require_current(&self.receipts.config.dataset)?","self.complete_profiled_training(prepared, operation_started_at)?","source.require_current(&self.receipts.config.dataset)?","self.read_original_completion()?","Ok((completed, new_work_started_at))","fn read_profiled_completion<"],
-  ["fn read_profiled_completion<","source.require_current(&self.receipts.config.dataset)?","self.training.require_profiled_batch(","source.material.batch()","self.read_original_completion()?","source.require_current(&self.receipts.config.dataset)?","self.read_original_completion()?","fn prepare_profiled_training("],
+  ["fn execute_profiled_training<",
+  "source.require_current(&self.receipts.config.dataset)?",
+  "let batch = source.material.batch();",
+  "self.training.require_profiled_batch(batch)?",
+  "self.prepare_profiled_training(cancellation, operation_started_at)?",
+  "source.require_current(&self.receipts.config.dataset)?",
+  "self.complete_profiled_training(prepared, operation_started_at)?",
+  "source.require_current(&self.receipts.config.dataset)?",
+  "self.read_original_completion()?",
+  "Ok((completed, new_work_started_at))",
+  "fn read_profiled_completion<"],
+  ["fn read_profiled_completion<",
+  "source.require_current(&self.receipts.config.dataset)?",
+  "let batch = source.material.batch();",
+  "self.training.require_profiled_batch(batch)?",
+  "self.read_original_completion()?",
+  "source.require_current(&self.receipts.config.dataset)?",
+  "self.read_original_completion()?",
+  "fn prepare_profiled_training("],
 ]
 
 [[protected_file.required_function_order]]
@@ -2579,10 +2601,10 @@ sequence = [
   ".require_request_source(",
   "&request.source_run_id",
   "request.completed_task_receipt",
-  "self.ledger.try_lock()",
-  "let before = ledger.read_current_durable_snapshot()",
+  "self\n            .ledger\n            .try_lock()",
+  "let before = ledger\n            .read_current_durable_snapshot()",
   ".revalidate(&ledger, &self.source, &self.identity)?",
-  "let after = ledger.read_current_durable_snapshot()",
+  "let after = ledger\n            .read_current_durable_snapshot()",
   "if before.head_digest != after.head_digest",
   "before.records().len() != after.records().len()",
   "return Err(ProfiledCellQ24DatasetErrorV1::Binding(",
@@ -2594,11 +2616,12 @@ function = "fn prepare_profiled_training("
 sequence = [
   "self.receipts.journal.read(&self.receipts.saved)",
   ".read_original_completion()",
+  ".map(Box::new)",
   ".map(ProfiledTrainingPreparation::Completed)",
   "Err(LearningOriginalOwnerErrorV1::Store(",
   "ProductEvaluationExecutionStoreErrorV1::Missing",
   "let retained_outcome",
-  "CellQ24TrainingOwnerV1::readback_with_source(training, &OriginalQ24OwnerReadV1)",
+  "CellQ24TrainingOwnerV1::readback_with_source(\n                    training,\n                    &OriginalQ24OwnerReadV1,\n                )",
   "Ok(outcome) => Some(outcome)",
   "Err(CellQ24TrainingOwnerErrorV1::Store(",
   "ProductEvaluationExecutionStoreErrorV1::Missing",
@@ -2612,7 +2635,7 @@ sequence = [
   "return Err(OriginalCellQ24TrainingStageErrorV1::DeadlineExceeded)",
   "let outcome = match retained_outcome",
   "Some(outcome) => outcome",
-  "None => training.fit_or_readback_with_source(cancellation, &OriginalQ24OwnerReadV1)?",
+  "None => training\n                        .fit_or_readback_with_source(cancellation, &OriginalQ24OwnerReadV1)?",
   "training.require_live_source_if_captured()?",
   "Ok(ProfiledTrainingPreparation::Unattested",
   "checked_at: now",
@@ -2622,16 +2645,16 @@ sequence = [
 function = "fn complete_profiled_training("
 sequence = [
   "match prepared",
-  "ProfiledTrainingPreparation::Completed(completed) => Ok((completed, None))",
-  "ProfiledTrainingPreparation::Unattested { outcome, checked_at }",
-  "let fresh_now = super::super::now()",
+  "ProfiledTrainingPreparation::Completed(completed) => Ok((*completed, None))",
+  "ProfiledTrainingPreparation::Unattested {\n                outcome,\n                checked_at,\n            }",
+  "let fresh_now =\n                    super::super::now()",
   "fresh_now < checked_at",
-  "fresh_now >= self.receipts.config.dataset.request.envelope.expiry_unix_seconds",
+  "fresh_now\n                        >= self\n                            .receipts\n                            .config\n                            .dataset\n                            .request\n                            .envelope\n                            .expiry_unix_seconds",
   "return Err(OriginalCellQ24TrainingStageErrorV1::DeadlineExceeded)",
-  "self.receipts.attest_completion_with_source(",
+  "self\n                    .receipts\n                    .attest_completion_with_source(",
   "&mut self.training",
   "&OriginalQ24OwnerReadV1",
-  "Ok((OriginalCellQ24TrainingCompletionV1",
+  "Ok((\n                    OriginalCellQ24TrainingCompletionV1",
   "Some(operation_started_at)",
 ]
 top_level = [
