@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.plasticity-clock-independent-review.v1",
+  "candidate_version": "hepta.plasticity-host-clock-candidate.v2",
+  "base_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "base_overlay": "inherited plasticity-runtime-admission-from-3bb.patch; only lifetime fixture shares a modified path",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "base_sha256": "925e2fc780b4dc7ba6b5188076e33ba0aabde1c18471d3098c559ca5d8133df9",
+      "candidate_sha256": "5e692f2f5d3633e3ad6d2d0bc21494ba037a7a849d9ead3daca7ff559c1dc431",
+      "bytes": 15163,
+      "lines": 413,
+      "measured_candidate_sha256": "5e692f2f5d3633e3ad6d2d0bc21494ba037a7a849d9ead3daca7ff559c1dc431",
+      "measured_base_sha256": "925e2fc780b4dc7ba6b5188076e33ba0aabde1c18471d3098c559ca5d8133df9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "base_sha256": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45",
+      "candidate_sha256": "4cde715f642fa0e14b007aecd57408d12d3882e754980b472c05ec68e40ee438",
+      "bytes": 40497,
+      "lines": 1143,
+      "measured_candidate_sha256": "4cde715f642fa0e14b007aecd57408d12d3882e754980b472c05ec68e40ee438",
+      "measured_base_sha256": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+      "base_sha256": null,
+      "candidate_sha256": "a5f7d7964e1d5f5353d21e550e455b66a5a2c55ed820b15d3edb0043fd5a9042",
+      "bytes": 12513,
+      "lines": 276,
+      "measured_candidate_sha256": "a5f7d7964e1d5f5353d21e550e455b66a5a2c55ed820b15d3edb0043fd5a9042",
+      "measured_base_sha256": null
+    }
+  ],
+  "author_manifest_matches": true,
+  "patch": "plasticity-host-clock-v2.patch",
+  "patch_sha256": "a8dc777f7b7dc3b51da50bc164e123c0c6a762b7511e7db466d40cfad4789d6f",
+  "rust_tests_executed_by_this_reviewer": false,
+  "scope": "Independent read-only source/test review and actual file identity measurements"
+}
