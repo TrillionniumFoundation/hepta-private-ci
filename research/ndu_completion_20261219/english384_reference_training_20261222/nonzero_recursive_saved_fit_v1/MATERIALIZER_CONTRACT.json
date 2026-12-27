@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.english384.recursive-materializer-contract.v1",
+  "parent": {
+    "name": "materialize_english384.py",
+    "blob_sha": "f900165508dff20d61a2816520ae4076d89141bb",
+    "bytes": 23173,
+    "sha256": "b7e7152b37788e3f523a11d1ddc6c99f5e7ddea87e87947d6fa3384a3956d9c4"
+  },
+  "delta": {
+    "hunks": 9,
+    "added": 54,
+    "removed": 17,
+    "bidirectional_exact": true,
+    "parent": {
+      "name": "materialize_english384.py",
+      "blob_sha": "f900165508dff20d61a2816520ae4076d89141bb",
+      "bytes": 23173,
+      "sha256": "b7e7152b37788e3f523a11d1ddc6c99f5e7ddea87e87947d6fa3384a3956d9c4"
+    }
+  },
+  "root": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1",
+  "source": "source_v1",
+  "transport": "transport_v1",
+  "source_members": 27,
+  "source_bytes": 618433,
+  "source_directories": 1,
+  "authority": "transport_v1/AUTH.critic.json",
+  "receipt": "transport_v1/MATERIALIZATION_RECEIPT.json",
+  "forbidden_run_creation": "run_v1",
+  "input_fields": [
+    "bundle_utf8",
+    "authority"
+  ],
+  "fixed_bundle": {
+    "bytes": 669753,
+    "sha256": "7d23324c781cd25dc5784c9e58bebe5d75bd2976895f8b5f4ebfa52759bd5c73"
+  },
+  "fixed_freeze": {
+    "bytes": 3886,
+    "sha256": "8c9f2094c5b40839f105c0e0afbe3b0cc896ea988727db54a19e8e1d71f68294"
+  },
+  "fixed_template": {
+    "bytes": 8664,
+    "sha256": "6de4c37c5a14683ba135474aa22ff6015111ff24c5b93589c60b945953a230ab"
+  },
+  "authority_rule": {
+    "only_Root_changes": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms",
+      "fractions_extension"
+    ],
+    "approved": true,
+    "source_publication": "Actual normal source commit; lowercase40 nonzero",
+    "source_freeze": {
+      "bytes": 3886,
+      "sha256": "8c9f2094c5b40839f105c0e0afbe3b0cc896ea988727db54a19e8e1d71f68294"
+    },
+    "expiry": "now+600000 < expires_at_ms <=now+86400000, checked at materialization and again by science entry/finalization",
+    "serialization": "sort_keys=True, ensure_ascii=True, separators=(comma,colon), allow_nan=False, one LF. Returned authority pin is computed from these actual UTF8 bytes.",
+    "template_current_slots": {
+      "approved": false,
+      "source_publication": null,
+      "source_freeze": null,
+      "expires_at_ms": null,
+      "fractions_extension": "Pre-filled only with the actual Root-accepted11c32083 publication; this does not approve the new fit."
+    },
+    "runtime_extension": "The exact accepted nine-page observation and ten-file delta are prefilled. Root may replace this declared slot only with an explicitly reviewed actual; all raw evidence must independently match before the fit."
+  },
+  "validation_order": [
+    "Bound complete stdin; reject duplicate JSON keys and nonfinite JSON.",
+    "Whole bundle exact pin, complete26 member map plus separately pinned SOURCE_FREEZE; reject duplicate/illegal paths and perfile mismatches.",
+    "Exact AUTH type-sensitive equality except five declared Root fields; runtime extension slot has fixed six-field schema, exact three evidence names, H0 flags, and bounded approved extras. No budget or source overrides.",
+    "Compile-only all15 Python texts and discard code before any mkdir/file write; execute/import none.",
+    "Open fixed /dev/shm ancestry with O_NOFOLLOW and held dirfds. Preserve existing root top-level names/metadata; require source,transport,run absent.",
+    "Create dirs700/files600 with umask077/O_EXCL/O_NOFOLLOW; retain every failed prefix and never delete or overwrite.",
+    "Two full28-file source+AUTH readbacks, SHA/mode/nlink/uid/ninefield stamps and exact directory sets; run absent.",
+    "Close source descriptors, create-only receipt, full receipt readback, final transport set, all closes/umask/clock and terminal stdout."
+  ],
+  "acceptance": "Original H0/full durable terminal+dualEOF AND final stdout/materialization_complete AND all27 source+AUTH/receipt exact readbacks. This receipt covers source+AUTH only; it explicitly reports fractions_evidence_materialized=false and scientific_readiness_certified=false. The three actual evidence sidecars must be separately create-only copied and fully verified before science. Any late close/error fails stdout/H.",
+  "does_not_run": [
+    "critic",
+    "operator cases",
+    "model",
+    "encoder",
+    "task/P fit",
+    "old13",
+    "Cargo",
+    "network"
+  ],
+  "future": {
+    "approved_AUTH": null,
+    "actual_config_pin": null,
+    "H": null,
+    "receipt": null,
+    "Root_acceptance": null
+  },
+  "fractions_sidecar_copy": {
+    "writer_scope": "Root uses existing create-only file API; no candidate execution or scientific H",
+    "names": [
+      "FRACTIONS_OBSERVATION.json",
+      "FRACTIONS_H_STATUS.json",
+      "FRACTIONS_H_READ.json"
+    ],
+    "parent": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/transport_v1",
+    "pins": "exact authority.fractions_extension.inputs; original UTF8 bytes, no JSON reserialization",
+    "file_caps": [
+      2097152,
+      32768,
+      8388608
+    ],
+    "total_max_bytes": 10518528,
+    "existing_files": "never overwritten; stop on any unexpected existing target",
+    "readback": "full bytes/SHA and unchanged version after copy; source_v1 unchanged and run_v1 absent",
+    "actual": null,
+    "exact_actual_bytes": 594228,
+    "exact_pins": {
+      "FRACTIONS_OBSERVATION.json": {
+        "bytes": 143816,
+        "sha256": "b7edec22c63761cdc3a192ded5b5ecc67100a17a6c85f418c77ed77633fc2d34"
+      },
+      "FRACTIONS_H_STATUS.json": {
+        "bytes": 737,
+        "sha256": "80e58592ec36eeb859030f6fd39a35e58b1816e825d9317f2f5b011f8a3c00a8"
+      },
+      "FRACTIONS_H_READ.json": {
+        "bytes": 449675,
+        "sha256": "9feb7639f877dcf5753bfcf975ff8a8ec9c7106fe462a7d30aa8c66aa13d073b"
+      }
+    },
+    "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
+    "not_in_materializer_stdin": true,
+    "requests": "Three separate existing create-only file writes by Root, each followed by complete readback; never concatenate these originals into the source materializer stdin."
+  }
+}

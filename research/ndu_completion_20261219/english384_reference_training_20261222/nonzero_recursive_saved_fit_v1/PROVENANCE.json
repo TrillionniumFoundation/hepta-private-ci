@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.english384.recursive-provenance.v1",
+  "source_only": true,
+  "parent_source": {
+    "index": "435ab4d0833dd998b01818bc965472f4066b9920",
+    "publication": "67dd8dba974e64fd4f4364115ed6a4a186bdfa55",
+    "actual_publication": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+    "actual_scope": "Root accepted stable200 and34 outputs. No nonzero quality claim."
+  },
+  "upstream_recursive": {
+    "index": "bd8f753d3b902b207b325c30b69b569484ddbb18",
+    "bridge": {
+      "blob_sha": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+      "bytes": 16206,
+      "sha256": "e94aa33b4fe90e07ca7fd2d9a98579b455b1f49449e8da9200b2be597fe4881b"
+    },
+    "operator": {
+      "name": "english_pair_recursive.py",
+      "blob_sha": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+      "bytes": 19787,
+      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa"
+    },
+    "unchanged": true
+  },
+  "original_data": {
+    "source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+    "manifest_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+    "archive_publication": "2f875a328a8112fc2d4a597ed4d242a0959974fa",
+    "extra_fit_only_extraction_publication": "e9dc7511adabebb2b70c110ee93a1115d49cc30c",
+    "no_recomputation": true
+  },
+  "content_derivations": {
+    "entry": {
+      "parent": {
+        "name": "minilm_start.py",
+        "blob_sha": "8b6369e80ac6698449dad6fa0bc7efe8d665ea74",
+        "bytes": 36323,
+        "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
+      },
+      "child": {
+        "name": "minilm_start.py",
+        "blob_sha": "8a0358dfd6f41c6092b334456caa5591521efec3",
+        "bytes": 38725,
+        "sha256": "d3f20f44880cbc3ab4478304fee8410e2648412ec656b831821651383b8259dd"
+      },
+      "patch": {
+        "name": "ENTRY_DELTA.patch",
+        "blob_sha": "3348df50a8a33fda1ee6ac5505bd33369f5c5585",
+        "bytes": 17149,
+        "sha256": "9a1f06e9d57831fc52184dfa150d541292740372934508fa912877171c33b29d"
+      },
+      "hunks": 18,
+      "added": 71,
+      "removed": 39
+    },
+    "adapter": {
+      "parent": {
+        "name": "refit_saved_critic.py",
+        "blob_sha": "36c59192c5dd78a0634729e9301e4bd601cdd971",
+        "bytes": 11813,
+        "sha256": "54d2638d76d57bb06d44e747afd6364bec2aec4cc39d185466317770a33e43cf"
+      },
+      "parent_name": "refit_saved_critic.py",
+      "child": {
+        "name": "refit_recursive_critic.py",
+        "blob_sha": "338345bff06056641cb84c1b9cd7095a6adffe88",
+        "bytes": 25187,
+        "sha256": "4a532c95991e1dfa10854349afb26288be8f05408dfc1ed6c3fe3278e7700daf"
+      },
+      "child_name": "refit_recursive_critic.py",
+      "patch": {
+        "name": "ADAPTER_DELTA.patch",
+        "blob_sha": "2dd0e94f07ea68a842d591b4ddc729d0306d4c5e",
+        "bytes": 19952,
+        "sha256": "7d5bd4954e90a9ea0a05a42fa0e75236d9bffe86b20a49095f0e5aee72921022"
+      },
+      "hunks": 7,
+      "added": 221,
+      "removed": 19,
+      "note": "Content patch labelled by new target; parent full bytes explicitly pinned."
+    },
+    "new_runtime_consumer": {
+      "name": "recursive_runtime.py",
+      "blob_sha": "77895760484ac2b1c6c34ec1d187ae2598ffd605",
+      "bytes": 9980,
+      "sha256": "7ee854fb903f2b3cbaf624bd38fb05fe78a68edb8604fe75b52ca3417312fc4c"
+    },
+    "runtime_paged_FIX01": {
+      "parent": {
+        "name": "recursive_runtime.py",
+        "blob_sha": "619c3f658d138fa29f543876f66916a08987edbb",
+        "bytes": 8634,
+        "sha256": "66e8daf742ee618fed0ce100bc434f1cc352df8ca50ec8cb7fccf99f902b211d"
+      },
+      "child": {
+        "name": "recursive_runtime.py",
+        "blob_sha": "77895760484ac2b1c6c34ec1d187ae2598ffd605",
+        "bytes": 9980,
+        "sha256": "7ee854fb903f2b3cbaf624bd38fb05fe78a68edb8604fe75b52ca3417312fc4c"
+      },
+      "patch": {
+        "name": "RUNTIME_PAGED_FIX01.patch",
+        "blob_sha": "9c78af1bef3fde4c0586da7b40949871c5724674",
+        "bytes": 3600,
+        "sha256": "02bb18e78026da09963c51afb5281febbf481c11a3a5ce30b94bdecab1ecc608"
+      },
+      "hunks": 1,
+      "added": 33,
+      "removed": 13,
+      "scope": "Only replaces an unexecuted assumed flat read with all nine original page objects; old619c and c3d48 core retained."
+    }
+  },
+  "future_actuals": {
+    "runtime_extension": {
+      "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
+      "H": {
+        "job_id": "1a2b4ac040b-d253-360c5",
+        "request_digest": "364c343789f3bc92713f55b579861c747433309bb3925f9e55b96587d20d5e03",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal": true,
+        "stdout_eof": true,
+        "stderr_eof": true
+      },
+      "extra_files": 10,
+      "extra_bytes": 281398,
+      "source_observation_only": true
+    },
+    "teacher": null,
+    "fit": null,
+    "audit": null,
+    "adoption": false
+  }
+}
