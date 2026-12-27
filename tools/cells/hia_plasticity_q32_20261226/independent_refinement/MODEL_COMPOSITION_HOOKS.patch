@@ -1,0 +1,60 @@
+--- model_x64.py
++++ model_x64_composed.py
+@@ -249,12 +249,18 @@
+         self.minimum_stack_offset = min(self.minimum_stack_offset, offset)
+         return offset
+ 
++    def caller_region_allowed(self, offset, size, write):
++        return False
++
++    def summarize_call(self, state, target, nextpc):
++        return False
++
+     def memory(self, state, address, size, value=None):
+         write = value is not None
+         offset = self.offset(address)
+         if offset is not None:
+             low = self.stack_offset(state)
+-            allowed = low <= offset and offset + size <= (0 if write else 8)
++            allowed = (low <= offset and offset + size <= (0 if write else 8)) or self.caller_region_allowed(offset, size, write)
+             if not allowed:
+                 self.faults.append(state.path)
+                 state.path = self.z.BoolVal(False, ctx=self.ctx)
+@@ -332,13 +338,13 @@
+         if action not in ("cmp", "test"):
+             state.registers[destination] = self.z.simplify(result)
+ 
+-    def run(self):
++    def run(self, initial_state=None):
+         z = self.z
+         stack = {i: z.Extract(8 * i + 7, 8 * i, self.return_address) for i in range(8)}
+         initial = State(self.entry, z.BoolVal(True, ctx=self.ctx), dict(self.initial),
+                         {f: z.Bool("initial_" + f, ctx=self.ctx) for f in ("zf", "cf", "sl")},
+                         stack, {0: self.return_address}, self.t.memory)
+-        pending = [initial]
++        pending = [initial if initial_state is None else initial_state]
+         states = 0
+         while pending:
+             state = pending.pop()
+@@ -462,8 +468,11 @@
+                     regs[4] = z.simplify(regs[4] - self.value(8))
+                     self.memory(state, regs[4], 8, self.codebase + self.value(nextpc))
+                     if target == "abort":
+-                        self.outcomes.append(dict(kind="abort", path=state.path, value=self.value(0), memory=state.memory))
++                        self.outcomes.append(dict(kind="abort", path=state.path, value=self.value(0), memory=state.memory, state=state.fork(state.pc, state.path)))
+                         break
++                    if self.summarize_call(state, target, nextpc):
++                        state.pc = nextpc
++                        continue
+                     if self.acyclic_scalar_calls:
+                         require(target not in {self.entry, *(frame[1] for frame in state.call_frames)},
+                                 "recursive machine call is outside the scalar-call profile")
+@@ -485,7 +494,7 @@
+                         restored = z.And(regs[4] == self.sp + self.value(8),
+                                          *[regs[r] == self.initial[r] for r in (3, 5, 12, 13, 14, 15)])
+                         self.abi_faults.append(z.And(state.path, z.Not(restored)))
+-                        self.outcomes.append(dict(kind="return", path=state.path, value=regs[0], memory=state.memory))
++                        self.outcomes.append(dict(kind="return", path=state.path, value=regs[0], memory=state.memory, state=state.fork(state.pc, state.path)))
+                         break
+                     displacement = z.simplify(address - self.codebase)
+                     if not z.is_bv_value(displacement) or displacement.as_long() not in self.code:
