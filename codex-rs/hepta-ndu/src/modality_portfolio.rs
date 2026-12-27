@@ -168,6 +168,11 @@ impl SessionV1 {
         (self.config.q_index, self.config.q_digest)
     }
 
+    /// The immutable policy regime also determines future feasible controls.
+    pub fn policy(&self) -> &PolicyV1 {
+        &self.config.policy
+    }
+
     /// Canonical action order and owner-authoritative eligibility. Reading this
     /// table never charges MACs or advances a session.
     pub fn action_specs(&self) -> Result<[ActionSpecV1; 5], PortfolioError> {
