@@ -1,0 +1,293 @@
+{
+  "schema": "hepta.ndu.entropic-moment-step.exact.v1",
+  "complete": true,
+  "scope": "one exact two-outcome mathematical update; no random sampling or model training",
+  "intended_invocations": 1,
+  "values": {
+    "L_zero": "5/8",
+    "moment_gradient_bad_sample": "2/1",
+    "moment_gradient_good_sample": "-1/2",
+    "mean_moment_gradient": "3/4",
+    "analytic_moment_gradient": "3/4",
+    "mean_self_normalized_CE_gradient": "0/1",
+    "true_CE_gradient": "-6/5",
+    "gradient_second_moment": "17/8",
+    "gradient_variance": "25/16",
+    "alpha": "1/32",
+    "theta_if_bad_training_sample": "-1/16",
+    "theta_if_good_training_sample": "1/64",
+    "expected_new_L": "311/512",
+    "expected_L_drop": "9/512",
+    "M_zero": "5/2",
+    "expected_new_M": "311/128",
+    "product_of_two_new_moments": "6031/1024",
+    "arithmetic_mean_square_minus_product": "225/16384"
+  },
+  "branches": [
+    {
+      "label": "bad_training_sample",
+      "theta": "-1/16",
+      "bad_probability": "7/16",
+      "moment": "37/16",
+      "normalized_moment": "37/64"
+    },
+    {
+      "label": "good_training_sample",
+      "theta": "1/64",
+      "bad_probability": "33/64",
+      "moment": "163/64",
+      "normalized_moment": "163/256"
+    }
+  ],
+  "checks": [
+    {
+      "id": "A01_mass",
+      "passed": true,
+      "detail": {
+        "actual": "1/1",
+        "expected": "1/1"
+      }
+    },
+    {
+      "id": "A02_score_mean",
+      "passed": true,
+      "detail": {
+        "actual": "0/1",
+        "expected": "0/1"
+      }
+    },
+    {
+      "id": "A03_normalized_moment",
+      "passed": true,
+      "detail": {
+        "actual": "5/8",
+        "expected": "5/8"
+      }
+    },
+    {
+      "id": "A04_analytic_moment_gradient",
+      "passed": true,
+      "detail": {
+        "actual": "3/4",
+        "expected": "3/4"
+      }
+    },
+    {
+      "id": "A05_ratio_gradient_mean",
+      "passed": true,
+      "detail": {
+        "actual": "0/1",
+        "expected": "0/1"
+      }
+    },
+    {
+      "id": "A06_true_CE_gradient",
+      "passed": true,
+      "detail": {
+        "actual": "-6/5",
+        "expected": "-6/5"
+      }
+    },
+    {
+      "id": "A07_exact_gradient_scaling",
+      "passed": true,
+      "detail": {
+        "actual": "-6/5",
+        "expected": "-6/5"
+      }
+    },
+    {
+      "id": "A08_bad_sample_gradient",
+      "passed": true,
+      "detail": {
+        "actual": "2/1",
+        "expected": "2/1"
+      }
+    },
+    {
+      "id": "A09_good_sample_gradient",
+      "passed": true,
+      "detail": {
+        "actual": "-1/2",
+        "expected": "-1/2"
+      }
+    },
+    {
+      "id": "A10_moment_estimator_unbiased",
+      "passed": true,
+      "detail": {
+        "actual": "3/4",
+        "expected": "3/4"
+      }
+    },
+    {
+      "id": "A11_gradient_second_moment",
+      "passed": true,
+      "detail": {
+        "actual": "17/8",
+        "expected": "17/8"
+      }
+    },
+    {
+      "id": "A12_gradient_variance",
+      "passed": true,
+      "detail": {
+        "actual": "25/16",
+        "expected": "25/16"
+      }
+    },
+    {
+      "id": "B01_step",
+      "passed": true,
+      "detail": {
+        "actual": "1/32",
+        "expected": "1/32"
+      }
+    },
+    {
+      "id": "B02_bad_branch_theta",
+      "passed": true,
+      "detail": {
+        "actual": "-1/16",
+        "expected": "-1/16"
+      }
+    },
+    {
+      "id": "B03_good_branch_theta",
+      "passed": true,
+      "detail": {
+        "actual": "1/64",
+        "expected": "1/64"
+      }
+    },
+    {
+      "id": "B04_both_steps_in_legal_domain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B05_bad_branch_probability",
+      "passed": true,
+      "detail": {
+        "actual": "7/16",
+        "expected": "7/16"
+      }
+    },
+    {
+      "id": "B06_good_branch_probability",
+      "passed": true,
+      "detail": {
+        "actual": "33/64",
+        "expected": "33/64"
+      }
+    },
+    {
+      "id": "B07_bad_branch_moment",
+      "passed": true,
+      "detail": {
+        "actual": "37/16",
+        "expected": "37/16"
+      }
+    },
+    {
+      "id": "B08_good_branch_moment",
+      "passed": true,
+      "detail": {
+        "actual": "163/64",
+        "expected": "163/64"
+      }
+    },
+    {
+      "id": "B09_expected_new_L",
+      "passed": true,
+      "detail": {
+        "actual": "311/512",
+        "expected": "311/512"
+      }
+    },
+    {
+      "id": "B10_expected_moment_drop",
+      "passed": true,
+      "detail": {
+        "actual": "9/512",
+        "expected": "9/512"
+      }
+    },
+    {
+      "id": "B11_drop_matches_affine_objective",
+      "passed": true,
+      "detail": {
+        "actual": "9/512",
+        "expected": "9/512"
+      }
+    },
+    {
+      "id": "B12_one_branch_improves_CE",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B13_one_branch_worsens_CE",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B14_expected_new_M",
+      "passed": true,
+      "detail": {
+        "actual": "311/128",
+        "expected": "311/128"
+      }
+    },
+    {
+      "id": "B15_expected_moment_decreases",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B16_new_moment_product",
+      "passed": true,
+      "detail": {
+        "actual": "6031/1024",
+        "expected": "6031/1024"
+      }
+    },
+    {
+      "id": "B17_expected_conditional_CE_improves",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B18_Jensen_gap_identity",
+      "passed": true,
+      "detail": {
+        "actual": "225/16384",
+        "expected": "225/16384"
+      }
+    },
+    {
+      "id": "B19_good_sample_step_violates_half_risk_budget",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B20_bad_sample_step_respects_half_risk_budget",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "first_error": null,
+  "work": {
+    "arithmetic": 572,
+    "gcd_remainders": 258,
+    "assertions": 32,
+    "max_bits": 27
+  },
+  "caps": {
+    "bits": 64,
+    "arithmetic": 2048,
+    "gcd_remainders": 1024,
+    "assertions": 40
+  },
+  "passed_assertions": 32
+}
