@@ -26,6 +26,7 @@
 - [联合／Direct 新候选的冻结来源与 G 启动快照](../n7_joint_direct_frozen_20261227_9325/STATUS_ZH.md)。此封存包明确未声称 G/R 成功，后续实际完成将另附结果。
 - [联合／Direct 七窗口实际 G/R 完整成功](../n7_joint_direct_GR_actual_20261227_9325/STATUS_ZH.md)：280包、1,120硬payload，完整原档与独立读回通过。
 - [七窗口评分的冻结完整源码和实际接口验证](../n7_joint_direct_scoring_source_20261227_9325/frozen_source/PROTOCOL.json)：使用原固定硬CE、费用、候选及两参与者权重，不以源码验证替代实际评分。
+- [评分v1的组合容量问题及修复说明](../n7_joint_direct_scoring_source_20261227_9325/V1_CAPACITY_REVIEW_UPDATE_ZH.md)：在T前发现合并证明超固定节点上限，v1不得用于执行；完整分文件保存的v2单独冻结。
 - [N7 与新候选的完整运行源压缩包](../n7_complete_runtime_sources_20261227_9325/MANIFEST.json)。
 - [固定更新后的复用与成本分析](../post_update_reuse_assessment_20261227_9325/REUSE_AND_COST_ASSESSMENT.md)。其中 K 步矩阵是下一阶段设计，未增加训练步骤。
 - [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照；[CPU28 完整实际成功与独立读回](../cpu28_actual_20261227_9325/STATUS_ZH.md) 单独保留。
