@@ -39,5 +39,8 @@ The executed local and global scripts are preserved exactly, including their
 original paths. Their plans, full numerical records, validation and cost logs
 are included. Re-running a full search would constitute another analysis with
 its own costs; it must not overwrite these records. A separate portable
-read-only verifier can re-evaluate the final partition without repeating the
-search or training process.
+read-only verifier re-evaluates the final partition without repeating the
+search or training process. Its implementation, original validation records,
+full recomputed output and damaged-input cases are in
+[portable](portable), with command-line instructions in
+[REPRODUCE.md](../../REPRODUCE.md#recompute-the-saved-global-proof-partition).

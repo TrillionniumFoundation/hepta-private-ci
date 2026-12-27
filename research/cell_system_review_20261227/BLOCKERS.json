@@ -142,6 +142,20 @@
       "result_or_exit": "Three full-box strict-concavity proofs;1089 final negative-curvature intervals;all continuous global value gaps below exact1e-12;2175 interval evaluations and14206 independent structure checks.",
       "scope": "Post-hoc static analysis only;nonzero gradients and positive one-Q32 steps remain;no exact stationary or untied/generalization/RSI claim.",
       "evidence": "t6/static_math/MANIFEST.json"
+    },
+    {
+      "id": "T6_portable_static_verification",
+      "status": "closed_for_frozen_saved_inputs",
+      "result_or_exit": "Relocated-source full final-leaf recomputation passes40266 assertions;1155queries;three damaged-input cases rejected with zero model evaluations.",
+      "scope": "Read-only result verification, not a new training sample or independent AD implementation.",
+      "evidence": "t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.validation.json"
+    },
+    {
+      "id": "T7_interior_peak_step_control",
+      "status": "preexecution_source_review_passed",
+      "result_or_exit": "24 full-catalog families;three arms;same acceptance gate primary control;35sources and37payload members checked before data generation.",
+      "scope": "Artificial finite-model mechanism experiment;execution/results pending at this preexecution snapshot.",
+      "evidence": "t7/preexecution/hepta-cell-222d-t7-preexecution-review.json"
     }
   ],
   "T6_preexecution_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4"

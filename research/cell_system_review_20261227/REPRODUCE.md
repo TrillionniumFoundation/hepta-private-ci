@@ -119,3 +119,31 @@ The raw T6 archive identity and every extracted member are recorded in
 `t6/local/MANIFEST.json`. Original T6 code remains in `t6/`, with its dependencies
 bound by the preexecution source lock. Do not edit locked source to reproduce
 an observation, and do not replace retained failed or worsened outcomes.
+
+## Recompute the saved global proof partition
+
+The portable verifier checks the original decoded input hashes, all 24 frozen
+T6 source files, exact interval coverage, the endpoint/root/gap derivation and
+every one of the 1,089 final negative-curvature leaves. It does not repeat the
+adaptive search, generate data, train or invoke the native image.
+
+```text
+python3 -B research/cell_system_review_20261227/t6/static_math/portable/hepta-cell-222d-t6-verify-static-portable.py --repo REPOSITORY_ABSOLUTE_PATH --local-result research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.json --global-result research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-global-static-review.json.gz --ad-helper research/cell_system_review_20261227/t6/static_math/hepta-cell-222d-t6-stationarity-review.py --output TASK_DIR/new-static-verification.json
+```
+
+The output parent must exist and the output file must be new. The explicitly
+supplied AD helper must match its original SHA256; it is imported unchanged.
+The command works from a relocated checkout and accepts either plain or
+gzip-compressed original result JSON. Historical absolute paths are treated as
+provenance labels, not opened as input locations. POSIX and Python 3.10 or newer
+with the standard library are required.
+
+The retained validation used a separately located frozen source tree and
+recomputed 1,155 point/interval queries, including all final leaves, in
+62.349109 CPU seconds and 101.869195 wall seconds. Its 40,266 assertions and
+3,360 saved-enclosure checks passed. Three separately saved damaged-input
+cases were rejected before any model evaluation. The implementation author's
+runtime validation is recorded separately from the preceding independent
+mathematical review; these are not two independent implementations of the AD
+arithmetic. All new verifier costs are separate from the original study and
+static-search budgets.
