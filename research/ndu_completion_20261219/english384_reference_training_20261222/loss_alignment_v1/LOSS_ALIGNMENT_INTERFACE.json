@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.ep11.loss-alignment-proposed-interface.v1",
+  "status": "theorem_and_interface_only_no_candidate_selected_or_executed",
+  "existing_source_bindings": {
+    "common_clock_index": "f44d4f337d67d60df303bd69b281f68073bdac78",
+    "graph": "52d845141a22192ea9bff7076f713e59412db27e",
+    "DP": "4621a59ab02de766dc6db5f2990f86efb4a06fbf",
+    "jointfit": "47aa5d0f1b6996b22c28e0c1b0b132459c6ef6af",
+    "finite_step_proof_bundle": "f74058b8f3d9c5adace786be2299dbfc462f649c",
+    "risk_oracle_index": "7933199202f10e0718183c68b289e154b01857c2",
+    "risk_oracle_source": "188ea6dbcb9191ff0701e3798c4f99128b98b69c",
+    "post_small_originals": "7488b008bf1924e2978c085b88b50c96361bfc87"
+  },
+  "source_scope": "Already-read source identities. Root's new risk actual was reported pending whole-original acceptance and is not consumed here.",
+  "current_profile": {
+    "visible_key": "exact800Q24 plus legal4; legal encoded at x[793:797]",
+    "typed_scale": "2^24",
+    "normalized_clip": "[-1/16,1/16]",
+    "utility_scale": 64,
+    "terminal_value_box": [
+      "-4",
+      "0"
+    ],
+    "same_cell_service": "F_E(sum p*child), not sum p*F_E(child)",
+    "flow": "F_E(y)=4*E*y/(4+(1-E)*y)",
+    "full_service_clock": 11,
+    "prefix_operations": 2,
+    "risk_budget_finite_FIT64": [
+      "10/64",
+      "11/64"
+    ],
+    "population_budget_inferred": false,
+    "coarse_reach_weight": "nu_s=M_s/320; d_pi<=5*nu; sum d_pi<=3",
+    "coarse_utility_transport": "d_pi/3<=omega_pi<=3*d_pi; only for frozen whole-clock profile",
+    "selector_tie": "any legal top tie returns slot3 even when not itself top; chosen action must remain legal",
+    "qualification_counters_inherited_as_success": false,
+    "original_objective": {
+      "rows": 320,
+      "kappa": "1/4",
+      "normalized_error": "unclipped f_theta minus original F64 Y=q/64",
+      "data": "(1/320)*sum_i[sum_a(e_ia-mean(e_i))^2+(1/4)*k_i*mean(e_i)^2]",
+      "ridge": "||W||_F^2/1024; bias unpenalized; no factor1/2",
+      "centered_error": "D_Y<=F_Y, not <=F_Y-F_Y_star; utility squared error conversion4096",
+      "grouping": "only original same-teacher/same-mask/same-target rows; do not average target aliases"
+    }
+  },
+  "reference_input": {
+    "actual_accepted_record": null,
+    "actual_full_pin": null,
+    "complete_program_scope_pin": null,
+    "root_law_pin": null,
+    "known_existing_fields": [
+      "selected_policy.by_key_id",
+      "selected_policy.by_choice_gid",
+      "selected_policy.nodes"
+    ],
+    "requires": [
+      "complete same-public-key feasible program/witness",
+      "complete actual clock/fees/paid/failure semantics",
+      "certified utility lower and both risk bounds under same root law",
+      "actual resource and shared-key compatibility"
+    ],
+    "insufficient": [
+      "work-limit upper alone",
+      "unconstrained scalar greedy labels",
+      "summary positive gain without complete originals"
+    ],
+    "off_reference_completion": null
+  },
+  "modes": {
+    "exact_realization": {
+      "coverage": "all reference reachable public keys R_pi, not only an observed rollout",
+      "validation": "actual typed/RNE/clip/tie actions identical, full resource contract unchanged",
+      "claim": "same finite-law paths/fees/utility/risks by induction",
+      "unmatched_key": "no transfer certificate",
+      "zero_mass": "hard resources checked on all structural branches"
+    },
+    "bounded_change": {
+      "coverage": "whole candidate-reachable union and complete reference suffix at each history",
+      "targets": "same-reference Q/V/risk intervals; no scalar-teacher substitution",
+      "utility": "signed candidate-occupation/secant transport",
+      "risk": "ordinary candidate probabilities, separate capital/error margins",
+      "missing_off_path_completion": "reject this mode; do not fill counterfactual zeroes"
+    }
+  },
+  "proposal_only": {
+    "new_objective": null,
+    "coefficients": null,
+    "step": null,
+    "iterations": null,
+    "new_qualification": null,
+    "allowed_math_templates": [
+      "centered score-error certificate with absolute-value anchor when value is claimed",
+      "cost-sensitive coupled square hinge",
+      "three linear clipped-margin hinge families for a frozen compatible table"
+    ],
+    "old_200_updates_reused_as_new_qualification": false,
+    "forward_counts_new_actual": null,
+    "reference_target_choice_uses_CAL_or_UJI": false
+  },
+  "certificate_fields": {
+    "loss": [
+      "A",
+      "T=sum(bar_omega^2/beta)",
+      "target_interval_error",
+      "clip_range",
+      "typed_quantization_range",
+      "selector_alpha",
+      "certified upper for same theta and original F64 targets if using saved F; optimization gap alone insufficient"
+    ],
+    "program": [
+      "d_sigma",
+      "same_operator_secants_or_whole_box_envelopes",
+      "two risk capitals",
+      "all positive and zero-mass hard resource branches",
+      "full actor/public aliases"
+    ],
+    "complete_gain": "same-mu lower, never difference of independently minimized values",
+    "realization_margin": "raw difference>=eta; selected>=-c+eta; competitor<=c-eta; declared quantization envelope, no post-cal threshold search",
+    "continuous_infeasibility_scope": "only written continuous margin system, not entire typed/native class",
+    "current_data_status": "FIT64 and previous CAL/UJI/test remain exposed/development",
+    "reference_extension": "Counterfactual extension on the same complete DAG/conditional law, not an undefined zero-probability conditional expectation or presumed feasible pasted policy. If binding state restricts actions, require compatible continuation or include full service/root/terminal potential residuals.",
+    "reference_negative_advantage_loss": "Optional fixed cminus=[-A0_lower]+/64 and coupled hinge [f_a-f_reference+cminus]+^2 control only negative advantage; strict gain also needs reached positive advantage and independent risks. Full residuals required if using a non-continuation potential."
+  },
+  "fresh_data_requirements": {
+    "full_program_option": "M complete programs frozen before independent new calibration; same-root weighted errors, complete failure outputs",
+    "partial_logs_option": "separate coverage/propensity or controlled conditional-joint model and errors required",
+    "conditional_model_option": "predeclared finite complete row/atom support with fixed iid row samples and uniform TV events; zero-frequency branches retained",
+    "calibration_confidence": "simultaneous one-sided U for all 2*M*N_mu; baseline self-difference exact0",
+    "mixing": "one shared independent public seed; complete selector cost; constant w uses same w for every risk/law",
+    "recursive_value": "full conditional operator required; marginal terminal error rates alone insufficient",
+    "unknown_sample_count": null,
+    "unknown_future_dataset": null,
+    "mixing_baseline_zero": "Only the identical comparator program, or separately proved unchanged risk after full selector prefix, has exact zero. A paid selector prefix that may change failures creates a different branch0 program requiring its own risk bound. If prefix changes branch0 risk, include that branch in M and the simultaneous event; never omit its confidence cost."
+  },
+  "no_new_operations": {
+    "fits": 0,
+    "teacher": 0,
+    "gradient": 0,
+    "rollout": 0,
+    "model": 0,
+    "H": 0,
+    "host": 0,
+    "normal_ref": 0
+  },
+  "actuals": {
+    "new_candidate": null,
+    "new_training": null,
+    "new_calibration": null,
+    "new_native_or_HIA": null
+  },
+  "root_acceptance_report": {
+    "normal_commit": "2a463c208782b4349ec41cdea6af1364379427b2",
+    "reported_by": "Root",
+    "scope": "Root accepted complete original risk-oracle positive-gain actual",
+    "independently_read_by_this_author": false,
+    "exact_training_witness_binding": null,
+    "historical_pending_summary_preserved": true
+  }
+}
