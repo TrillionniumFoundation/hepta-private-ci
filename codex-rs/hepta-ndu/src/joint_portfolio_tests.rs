@@ -111,6 +111,7 @@ fn emission(owner: &SessionV1, value: f64) -> PortfolioEmitValueV1 {
         value,
         source_digest: digest("observed-emission-source"),
         contract_digest: digest("net-outcome-contract"),
+        target_digest: target(0.0).digest(),
     }
 }
 
@@ -214,9 +215,11 @@ fn unsupported_eligible_action_cannot_be_replaced_with_zero() {
         ).unwrap().value_f64;
         assert!(value < -1.0);
     }
+    let mut supplied = emission(&base, -0.2);
+    supplied.target_digest = frozen.digest();
     let adapter = valuator(fitted, frozen);
     let mut owner = base.clone();
-    assert_eq!(adapter.choose(&mut owner, emission(&base, -0.2), &control(18)),
+    assert_eq!(adapter.choose(&mut owner, supplied, &control(18)),
         Err(JointPortfolioError::Estimation(JointActionTableError::WorldModel(WorldModelError::UnsupportedStateAction))));
     assert_eq!(owner, base);
 }
@@ -229,8 +232,10 @@ fn missing_continuation_and_cancellation_preserve_the_entire_owner() {
         id("incomplete-target"), digest("net-outcome-contract"), 1.0,
         vec![(id("low"), -0.5), (id("high"), 0.5), (id("image"), -0.1)],
     ).unwrap();
+    let mut supplied = emission(&base, -0.2);
+    supplied.target_digest = incomplete.digest();
     let mut owner = base.clone();
-    assert_eq!(valuator(fitted.clone(), incomplete).choose(&mut owner, emission(&base, -0.2), &control(18)),
+    assert_eq!(valuator(fitted.clone(), incomplete).choose(&mut owner, supplied, &control(18)),
         Err(JointPortfolioError::Estimation(JointActionTableError::Entropic(JointEntropicError::MissingContinuation("video".to_string())))));
     assert_eq!(owner, base);
     let (cancelled, cancellation) = WorkControlV1::new(60_000, 18).unwrap();
@@ -254,6 +259,15 @@ fn emission_validation_preserves_the_entire_owner() {
     let mut wrong_contract = emission(&base, -0.2);
     wrong_contract.contract_digest = digest("different-units-or-cost-contract");
     cases.push((wrong_contract, JointPortfolioError::ContractMismatch));
+    let mut wrong_target = emission(&base, -0.2);
+    wrong_target.target_digest = target(0.25).digest();
+    cases.push((wrong_target, JointPortfolioError::EmissionTargetMismatch));
+    let mut wrong_risk = emission(&base, -0.2);
+    wrong_risk.target_digest = FrozenJointEntropicTargetV1::new(
+        id("frozen-target"), digest("net-outcome-contract"), /*eta*/ 2.0,
+        vec![(id("low"), -0.5), (id("high"), 0.5), (id("image"), -0.1), (id("video"), -0.3)],
+    ).unwrap().digest();
+    cases.push((wrong_risk, JointPortfolioError::EmissionTargetMismatch));
     let mut empty_context = emission(&base, -0.2);
     empty_context.generation_context = Digest32::ZERO;
     cases.push((empty_context, JointPortfolioError::Owner(PortfolioError::InvalidConfiguration)));

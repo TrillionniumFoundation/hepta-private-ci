@@ -52,7 +52,9 @@ fn encoded(condition: f64) -> ForwardState {
     // A condition supplied by the input request, not a held-out target label.
     let h = (0.8 * condition + 0.2 * condition.powi(2)).tanh();
     let latent = std::array::from_fn(|m| ((0.4 + 0.1 * m as f64) * h - 0.3).tanh());
-    let context = digest(&condition.to_bits().to_be_bytes());
+    let mut context_bytes = b"finite-tanh-encoder-refiner-decoder-binary-noise-v1\0".to_vec();
+    context_bytes.extend_from_slice(&condition.to_bits().to_be_bytes());
+    let context = digest(&context_bytes);
     ForwardState {
         owner: Session::new(Config {
             session_id: 41, q_index: 0, q_digest: digest(b"joint fixture objective v1"),
@@ -147,6 +149,7 @@ fn encoded_joint_forward_reaches_sealed_outputs_on_every_noise_path() {
         let model = fit_joint_transition_model(id("neural-fixture"), digest(b"enumerated-forward-v1"), samples).unwrap();
         let target = FrozenJointEntropicTargetV1::new(id("exact-finite-continuation"),
             digest(b"net-joint-units"), ETA, values.iter().map(|(s, v)| (s.clone(), *v)).collect()).unwrap();
+        let target_digest = target.digest();
         let valuator = JointPortfolioValuatorV1::new(model, target, /*objective_index*/ 0,
             digest(b"joint fixture objective v1")).unwrap();
         for noises in [[-1.0, -1.0], [-1.0, 1.0], [1.0, -1.0], [1.0, 1.0]] {
@@ -158,6 +161,7 @@ fn encoded_joint_forward_reaches_sealed_outputs_on_every_noise_path() {
                     snapshot: state.owner.snapshot(), generation_context: state.context,
                     value: terminal(&state), source_digest: digest(b"executed decoder criterion"),
                     contract_digest: digest(b"net-joint-units"),
+                    target_digest,
                 };
                 let decision = valuator.choose(&mut state.owner, emit, &work).unwrap();
                 assert!((decision.selected.value - values[&state_id]).abs() < 1e-12);

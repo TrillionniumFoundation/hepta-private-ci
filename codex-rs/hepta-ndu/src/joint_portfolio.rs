@@ -37,6 +37,9 @@ pub struct PortfolioEmitValueV1 {
     pub value: f64,
     pub source_digest: Digest32,
     pub contract_digest: Digest32,
+    /// Frozen estimation identity, including the entropic risk parameter.
+    /// This binds the declaration; it does not verify the supplied value.
+    pub target_digest: Digest32,
 }
 
 /// Full estimation record plus the MP1 owner's one selected pending action.
@@ -70,6 +73,7 @@ pub enum JointPortfolioError {
     SnapshotMismatch,
     InvalidEmission,
     ContractMismatch,
+    EmissionTargetMismatch,
     Owner(PortfolioError),
     Estimation(JointActionTableError),
     WorkControl(WorkControlError),
@@ -176,6 +180,9 @@ impl JointPortfolioValuatorV1 {
         }
         if emission.contract_digest != self.target.contract_digest() {
             return Err(JointPortfolioError::ContractMismatch);
+        }
+        if emission.target_digest != self.target.digest() {
+            return Err(JointPortfolioError::EmissionTargetMismatch);
         }
         let state_id = joint_portfolio_state_id_v1(session, emission.generation_context)
             .map_err(JointPortfolioError::Owner)?;
