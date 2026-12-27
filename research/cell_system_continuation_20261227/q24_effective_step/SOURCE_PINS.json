@@ -1,0 +1,590 @@
+{
+  "ref": "d202e6602d5bc98db069c5e00c3f7824dc591ccc",
+  "scope": "Selected exact source ranges only; not full-text semantic completion",
+  "sources": [
+    {
+      "path": "types.rs",
+      "repository_path": "codex-rs/hepta-plasticity/src/types.rs",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d202e6602d5bc98db069c5e00c3f7824dc591ccc/codex-rs/hepta-plasticity/src/types.rs",
+      "sha": "f72b6cd4fbe265db171c14cf0e16eb46ed76dd30",
+      "review": "selected function/constant ranges",
+      "selected": [
+        {
+          "line": 17,
+          "text": "pub(crate) const PER_LAYER_MAX_RELATIVE_PPM: u32 = 5_000;"
+        },
+        {
+          "line": 18,
+          "text": "pub(crate) const GLOBAL_MAX_RELATIVE_PPM: u32 = 2_500;"
+        },
+        {
+          "line": 19,
+          "text": "pub(crate) const PPM_DENOMINATOR: u128 = 1_000_000;"
+        }
+      ]
+    },
+    {
+      "path": "generator_v3.rs",
+      "repository_path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d202e6602d5bc98db069c5e00c3f7824dc591ccc/codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "sha": "dd301003fe18a0ccc7df2e946193eb47d5f50879",
+      "review": "selected function/constant ranges",
+      "selected": [
+        {
+          "line": 586,
+          "text": "fn within_trust_region("
+        },
+        {
+          "line": 587,
+          "text": "    deltas: &[ParameterDeltaV2],"
+        },
+        {
+          "line": 588,
+          "text": "    denominator_by_layer: &BTreeMap<StableId, u128>,"
+        },
+        {
+          "line": 589,
+          "text": "    global_baseline: u128,"
+        },
+        {
+          "line": 590,
+          "text": ") -> Result<bool, ParameterGeneratorErrorV3> {"
+        },
+        {
+          "line": 591,
+          "text": "    let mut delta_by_layer = BTreeMap::<StableId, u128>::new();"
+        },
+        {
+          "line": 592,
+          "text": "    let mut global_delta = 0_u128;"
+        },
+        {
+          "line": 593,
+          "text": "    for delta in deltas {"
+        },
+        {
+          "line": 594,
+          "text": "        let raw = i128::from(delta.delta.raw());"
+        },
+        {
+          "line": 595,
+          "text": "        let squared ="
+        },
+        {
+          "line": 596,
+          "text": "            u128::try_from(raw * raw).map_err(|_| ParameterGeneratorErrorV3::Arithmetic)?;"
+        },
+        {
+          "line": 597,
+          "text": "        let total = delta_by_layer.entry(delta.layer_id.clone()).or_default();"
+        },
+        {
+          "line": 598,
+          "text": "        *total = total"
+        },
+        {
+          "line": 599,
+          "text": "            .checked_add(squared)"
+        },
+        {
+          "line": 600,
+          "text": "            .ok_or(ParameterGeneratorErrorV3::Arithmetic)?;"
+        },
+        {
+          "line": 601,
+          "text": "        global_delta = global_delta"
+        },
+        {
+          "line": 602,
+          "text": "            .checked_add(squared)"
+        },
+        {
+          "line": 603,
+          "text": "            .ok_or(ParameterGeneratorErrorV3::Arithmetic)?;"
+        },
+        {
+          "line": 604,
+          "text": "    }"
+        },
+        {
+          "line": 605,
+          "text": "    for (layer_id, delta_squared) in delta_by_layer {"
+        },
+        {
+          "line": 606,
+          "text": "        let baseline = denominator_by_layer"
+        },
+        {
+          "line": 607,
+          "text": "            .get(&layer_id)"
+        },
+        {
+          "line": 608,
+          "text": "            .copied()"
+        },
+        {
+          "line": 609,
+          "text": "            .ok_or_else(|| ParameterGeneratorErrorV3::MissingNormLayer(layer_id.to_string()))?;"
+        },
+        {
+          "line": 610,
+          "text": "        if !within_relative_limit(delta_squared, baseline, PER_LAYER_MAX_RELATIVE_PPM)? {"
+        },
+        {
+          "line": 611,
+          "text": "            return Ok(false);"
+        },
+        {
+          "line": 612,
+          "text": "        }"
+        },
+        {
+          "line": 613,
+          "text": "    }"
+        },
+        {
+          "line": 614,
+          "text": "    within_relative_limit(global_delta, global_baseline, GLOBAL_MAX_RELATIVE_PPM)"
+        },
+        {
+          "line": 615,
+          "text": "}"
+        },
+        {
+          "line": 616,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "parameter_v2.rs",
+      "repository_path": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d202e6602d5bc98db069c5e00c3f7824dc591ccc/codex-rs/hepta-plasticity/src/parameter_v2.rs",
+      "sha": "bfbfc27f8f4210ced8eee4210c6120e7cb8a2d00",
+      "review": "selected function/constant ranges",
+      "selected": [
+        {
+          "line": 275,
+          "text": "fn compute_norm_metrics("
+        },
+        {
+          "line": 276,
+          "text": "    candidate_id: &StableId,"
+        },
+        {
+          "line": 277,
+          "text": "    deltas: &[ParameterDeltaV2],"
+        },
+        {
+          "line": 278,
+          "text": "    profile: &ParameterNormProfileV2,"
+        },
+        {
+          "line": 279,
+          "text": ") -> Result<CandidateNormMetricsV2, Error> {"
+        },
+        {
+          "line": 280,
+          "text": "    let mut delta_by_layer: BTreeMap<StableId, u128> = profile"
+        },
+        {
+          "line": 281,
+          "text": "        .layers"
+        },
+        {
+          "line": 282,
+          "text": "        .iter()"
+        },
+        {
+          "line": 283,
+          "text": "        .map(|layer| (layer.layer_id.clone(), 0))"
+        },
+        {
+          "line": 284,
+          "text": "        .collect();"
+        },
+        {
+          "line": 285,
+          "text": "    for delta in deltas {"
+        },
+        {
+          "line": 286,
+          "text": "        let raw = i128::from(delta.delta.raw());"
+        },
+        {
+          "line": 287,
+          "text": "        let squared = u128::try_from(raw * raw).map_err(|_| Error::Arithmetic)?;"
+        },
+        {
+          "line": 288,
+          "text": "        let Some(layer_total) = delta_by_layer.get_mut(&delta.layer_id) else {"
+        },
+        {
+          "line": 289,
+          "text": "            return Err(Error::MissingNormLayer(delta.layer_id.to_string()));"
+        },
+        {
+          "line": 290,
+          "text": "        };"
+        },
+        {
+          "line": 291,
+          "text": "        *layer_total = layer_total.checked_add(squared).ok_or(Error::Arithmetic)?;"
+        },
+        {
+          "line": 292,
+          "text": "    }"
+        },
+        {
+          "line": 293,
+          "text": "    let mut layers = Vec::with_capacity(profile.layers.len());"
+        },
+        {
+          "line": 294,
+          "text": "    let mut global_delta = 0_u128;"
+        },
+        {
+          "line": 295,
+          "text": "    for denominator in &profile.layers {"
+        },
+        {
+          "line": 296,
+          "text": "        let delta_squared = delta_by_layer"
+        },
+        {
+          "line": 297,
+          "text": "            .get(&denominator.layer_id)"
+        },
+        {
+          "line": 298,
+          "text": "            .copied()"
+        },
+        {
+          "line": 299,
+          "text": "            .ok_or_else(|| Error::MissingNormLayer(denominator.layer_id.to_string()))?;"
+        },
+        {
+          "line": 300,
+          "text": "        if !within_relative_limit("
+        },
+        {
+          "line": 301,
+          "text": "            delta_squared,"
+        },
+        {
+          "line": 302,
+          "text": "            denominator.baseline_squared_l2_raw_q64,"
+        },
+        {
+          "line": 303,
+          "text": "            profile.per_layer_max_relative_ppm,"
+        },
+        {
+          "line": 304,
+          "text": "        )? {"
+        },
+        {
+          "line": 305,
+          "text": "            return Err(Error::PerLayerTrustRegionExceeded(format!("
+        },
+        {
+          "line": 306,
+          "text": "                \"{}:{}\","
+        },
+        {
+          "line": 307,
+          "text": "                candidate_id, denominator.layer_id"
+        },
+        {
+          "line": 308,
+          "text": "            )));"
+        },
+        {
+          "line": 309,
+          "text": "        }"
+        },
+        {
+          "line": 310,
+          "text": "        global_delta = global_delta"
+        },
+        {
+          "line": 311,
+          "text": "            .checked_add(delta_squared)"
+        },
+        {
+          "line": 312,
+          "text": "            .ok_or(Error::Arithmetic)?;"
+        },
+        {
+          "line": 313,
+          "text": "        layers.push(LayerRelativeNormV2 {"
+        },
+        {
+          "line": 314,
+          "text": "            layer_id: denominator.layer_id.clone(),"
+        },
+        {
+          "line": 315,
+          "text": "            delta_squared_l2_raw_q64: delta_squared,"
+        },
+        {
+          "line": 316,
+          "text": "            baseline_squared_l2_raw_q64: denominator.baseline_squared_l2_raw_q64,"
+        },
+        {
+          "line": 317,
+          "text": "        });"
+        },
+        {
+          "line": 318,
+          "text": "    }"
+        },
+        {
+          "line": 319,
+          "text": "    if !within_relative_limit("
+        },
+        {
+          "line": 320,
+          "text": "        global_delta,"
+        },
+        {
+          "line": 321,
+          "text": "        profile.global_baseline_squared_l2_raw_q64,"
+        },
+        {
+          "line": 322,
+          "text": "        profile.global_max_relative_ppm,"
+        },
+        {
+          "line": 323,
+          "text": "    )? {"
+        },
+        {
+          "line": 324,
+          "text": "        return Err(Error::GlobalTrustRegionExceeded(candidate_id.to_string()));"
+        },
+        {
+          "line": 325,
+          "text": "    }"
+        },
+        {
+          "line": 326,
+          "text": "    Ok(CandidateNormMetricsV2 {"
+        },
+        {
+          "line": 327,
+          "text": "        layers,"
+        },
+        {
+          "line": 328,
+          "text": "        global_delta_squared_l2_raw_q64: global_delta,"
+        },
+        {
+          "line": 329,
+          "text": "        global_baseline_squared_l2_raw_q64: profile.global_baseline_squared_l2_raw_q64,"
+        },
+        {
+          "line": 330,
+          "text": "    })"
+        },
+        {
+          "line": 331,
+          "text": "}"
+        },
+        {
+          "line": 332,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "parameter_mutation_policy_v1.rs",
+      "repository_path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d202e6602d5bc98db069c5e00c3f7824dc591ccc/codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+      "sha": "36f1052b2618202890188e4b49d4ddd859a1b6d6",
+      "review": "selected function/constant ranges",
+      "selected": [
+        {
+          "line": 130,
+          "text": "pub fn authorize_parameter_mutation_v1("
+        },
+        {
+          "line": 131,
+          "text": "    policy: &ParameterMutationPolicyV1,"
+        },
+        {
+          "line": 132,
+          "text": "    selected_artifact_digest: Digest32,"
+        },
+        {
+          "line": 133,
+          "text": "    window: &ProposalWindowV2,"
+        },
+        {
+          "line": 134,
+          "text": "    layer_id: &StableId,"
+        },
+        {
+          "line": 135,
+          "text": "    parameter_id: &StableId,"
+        },
+        {
+          "line": 136,
+          "text": "    lower_bound: FixedQ32,"
+        },
+        {
+          "line": 137,
+          "text": "    upper_bound: FixedQ32,"
+        },
+        {
+          "line": 138,
+          "text": ") -> Result<(), ParameterMutationPolicyErrorV1> {"
+        },
+        {
+          "line": 139,
+          "text": "    verify_parameter_mutation_policy_v1(policy)?;"
+        },
+        {
+          "line": 140,
+          "text": "    if policy.selected_artifact_digest != selected_artifact_digest {"
+        },
+        {
+          "line": 141,
+          "text": "        return Err(ParameterMutationPolicyErrorV1::ArtifactMismatch);"
+        },
+        {
+          "line": 142,
+          "text": "    }"
+        },
+        {
+          "line": 143,
+          "text": "    if &policy.window != window {"
+        },
+        {
+          "line": 144,
+          "text": "        return Err(ParameterMutationPolicyErrorV1::WindowMismatch);"
+        },
+        {
+          "line": 145,
+          "text": "    }"
+        },
+        {
+          "line": 146,
+          "text": "    let rule = policy"
+        },
+        {
+          "line": 147,
+          "text": "        .rules"
+        },
+        {
+          "line": 148,
+          "text": "        .binary_search_by(|rule| rule.parameter_id.cmp(parameter_id))"
+        },
+        {
+          "line": 149,
+          "text": "        .ok()"
+        },
+        {
+          "line": 150,
+          "text": "        .and_then(|index| policy.rules.get(index))"
+        },
+        {
+          "line": 151,
+          "text": "        .ok_or_else(|| ParameterMutationPolicyErrorV1::MissingRule(parameter_id.to_string()))?;"
+        },
+        {
+          "line": 152,
+          "text": "    if &rule.layer_id != layer_id {"
+        },
+        {
+          "line": 153,
+          "text": "        return Err(ParameterMutationPolicyErrorV1::LayerMismatch("
+        },
+        {
+          "line": 154,
+          "text": "            parameter_id.to_string(),"
+        },
+        {
+          "line": 155,
+          "text": "        ));"
+        },
+        {
+          "line": 156,
+          "text": "    }"
+        },
+        {
+          "line": 157,
+          "text": "    if rule.surface != ParameterMutationSurfaceV1::LearnableParameter {"
+        },
+        {
+          "line": 158,
+          "text": "        return Err(ParameterMutationPolicyErrorV1::ProtectedSurface("
+        },
+        {
+          "line": 159,
+          "text": "            parameter_id.to_string(),"
+        },
+        {
+          "line": 160,
+          "text": "        ));"
+        },
+        {
+          "line": 161,
+          "text": "    }"
+        },
+        {
+          "line": 162,
+          "text": "    if lower_bound > upper_bound {"
+        },
+        {
+          "line": 163,
+          "text": "        return Err(ParameterMutationPolicyErrorV1::InvertedBounds("
+        },
+        {
+          "line": 164,
+          "text": "            parameter_id.to_string(),"
+        },
+        {
+          "line": 165,
+          "text": "        ));"
+        },
+        {
+          "line": 166,
+          "text": "    }"
+        },
+        {
+          "line": 167,
+          "text": "    if lower_bound < rule.minimum_delta || upper_bound > rule.maximum_delta {"
+        },
+        {
+          "line": 168,
+          "text": "        return Err(ParameterMutationPolicyErrorV1::BoundsEscape("
+        },
+        {
+          "line": 169,
+          "text": "            parameter_id.to_string(),"
+        },
+        {
+          "line": 170,
+          "text": "        ));"
+        },
+        {
+          "line": 171,
+          "text": "    }"
+        },
+        {
+          "line": 172,
+          "text": "    Ok(())"
+        },
+        {
+          "line": 173,
+          "text": "}"
+        },
+        {
+          "line": 174,
+          "text": ""
+        }
+      ]
+    }
+  ]
+}
