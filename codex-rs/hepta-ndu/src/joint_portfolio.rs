@@ -26,6 +26,15 @@ use crate::modality_portfolio::PortfolioError;
 use crate::modality_portfolio::SessionV1;
 use crate::modality_portfolio::SnapshotV1;
 
+#[path = "joint_emission.rs"]
+mod joint_emission;
+
+pub use joint_emission::JointEmissionDecisionV1;
+pub use joint_emission::JointEmissionError;
+pub use joint_emission::PortfolioJointContextV1;
+pub use joint_emission::joint_portfolio_emit_id_v1;
+pub use joint_emission::joint_portfolio_terminal_id_v1;
+
 /// Explicit emission value for the exact pre-decision execution snapshot.
 /// Source and contract identities are declarations, not independent verification.
 #[derive(Clone, Debug, PartialEq)]
