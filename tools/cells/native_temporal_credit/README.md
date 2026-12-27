@@ -66,9 +66,9 @@ receipt before claiming that the cloud campaign ran.
 
 ## Interpretation
 
-The independent oracle predicts that both full and diagonal traces reach a
-Q16 reported heldout loss of zero. It also predicts a smaller exact-real
-reference loss for the diagonal control at the fixed 64-update budget.
+The Colab native execution and independent post-audit agree that both full and
+diagonal traces reach a Q16 reported heldout loss of zero. The exact-real
+reference loss is smaller for the diagonal control at the fixed 64-update budget.
 Preserve this control result. Zero Q16 reported loss is a resolution limit,
 not an exact fit. The post-audit retains the mathematical real-relaxation loss
 at the native returned weights, labelled separately from native loss.
@@ -77,3 +77,10 @@ Runtime persistence, authenticated outcome/credit, independent proposal
 selection, adoption and cold next-use remain separate integration obligations.
 In particular, the host copying weights between experiment calls is not a
 production journal or a crash-recovery implementation.
+
+The actual 2,345-call campaign, provider completion/release, complete compressed
+records and scientific figure are retained under
+`research/cell_system_review_20261227/native_temporal_credit/`. The cloud audit
+additionally takes `--source-manifest CLOUD_INPUT_MANIFEST.json --cloud-source
+cloud_v9.py`; both are retained there. `RESULTS_ZH.md` reports the full controls,
+timing scope and observed limits.

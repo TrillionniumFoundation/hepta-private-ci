@@ -1,0 +1,63 @@
+{
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "artifact_manifest": {
+    "cell_v9_campaign.json.gz": {
+      "sha256": "e9e02cd5f2b566ce104db2dd1f5f8de6ead6c5abc1d5a2a5d54c0c088751357e",
+      "size": 251379
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "38471d55e7dab41049fd7b4b71c6a45c8ae35977b9743000688e1be71740d5cc",
+      "size": 283
+    }
+  },
+  "collected_at": "2026-12-27T17:19:48.655847+00:00",
+  "missing_expected_artifacts": [],
+  "observation": {
+    "cloud_execution_stopped": true,
+    "code_sha256": "01d830707b605be3f3c3d87c024f80fab7e1ffacb10e418679a75e7bc5944e39",
+    "error_code": null,
+    "payload_sha256": "04856aafd65707e231c88f784a9a9e110b2f6101248f404bff945fb3c4f6194e",
+    "state": "succeeded",
+    "submit_attempts": 1
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "provider": "colab",
+  "public_scope": "Account identities, endpoint/kernel/session routing and user-local paths omitted; exact source and artifact digests retained.",
+  "raw_collection_receipt_sha256": "fd11ec0fdbc5ad463746f5a8200893e60028ad57dd896d6d92c8ac0a6b1a68d6",
+  "release": {
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "updated_at": "2026-12-27T17:19:48.327179+00:00"
+  },
+  "release_effect_confirmed": true,
+  "request_id": "cell-v9-f8053-tomas-20261227",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "schema": "hepta.cell.colab-execution-public.v1",
+  "source_sha256": "01d830707b605be3f3c3d87c024f80fab7e1ffacb10e418679a75e7bc5944e39",
+  "state": "COLLECTED"
+}
