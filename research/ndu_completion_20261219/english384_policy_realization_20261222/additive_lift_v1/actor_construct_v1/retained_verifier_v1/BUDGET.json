@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.joint96.additive-retained-verifier-budget.v1",
+  "entry": "verifyRetainedActor",
+  "future_calls": 1,
+  "actual_calls": 0,
+  "limits": {
+    "input_bytes": 5242880,
+    "hash_bytes": 33554432,
+    "json_chars": 20971520,
+    "json_nodes": 3000000,
+    "json_depth": 64,
+    "guards": 40000000,
+    "arithmetic": 16000000,
+    "loop_iterations": 8000000,
+    "word_reads": 20000,
+    "bits": 8192,
+    "elapsed_ms": 90000,
+    "rows": 240,
+    "files": 40,
+    "grams": 3,
+    "scale_attempts": 64,
+    "rne": 207936,
+    "equality_nodes": 8000000,
+    "output_bytes": 2097152
+  },
+  "dot_product_multiplications": {
+    "gram": 903663,
+    "stored_residual": 148116,
+    "raw_affine": 768000,
+    "independent_side": 737280,
+    "independent_control": 30720,
+    "total": 2587779
+  },
+  "old_source_calls": {
+    "fit": 0,
+    "Gram_solve": 0,
+    "export": 0,
+    "Reader": 0,
+    "selector": 0,
+    "DP": 0,
+    "flow": 0,
+    "model": 0,
+    "H": 0
+  },
+  "retained_inputs": {
+    "capture_bytes": 4136837,
+    "capture_sha256": "1bfd0b1c178e35e4c26930a1a8960558f0e2f70d7bacac2b420a6e3793db5a14",
+    "original_files": 40,
+    "original_file_bytes": 2323413,
+    "reference_files": 2
+  },
+  "notes": [
+    "Arithmetic counts refer to explicitly wrapped BigInt operations, not all JS instructions.",
+    "Original Reader 2949120 projection products are distinct from independent verifier 737280 side products.",
+    "No numerical verdict has been computed before Root review."
+  ],
+  "actual": null
+}

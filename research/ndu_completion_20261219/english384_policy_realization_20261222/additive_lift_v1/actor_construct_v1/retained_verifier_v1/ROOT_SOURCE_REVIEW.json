@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.joint96.actor-retained-root-source-review.v1",
+  "source_blob": "9251b9219adde941e26ba418b88c4a81fd2fad73",
+  "source_bytes": 81280,
+  "source_sha256": "eccbc59bd693e073bdb6e29aa254a698629adca9715bf5f4b35744972ace9476",
+  "complete_source_read": true,
+  "source_lines": 944,
+  "checks": [
+    {
+      "name": "whole_source_bundle",
+      "passed": true
+    },
+    {
+      "name": "member:VERIFY_RETAINED_ACTOR.js",
+      "passed": true
+    },
+    {
+      "name": "member:README_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "member:BUDGET.json",
+      "passed": true
+    },
+    {
+      "name": "member:REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "original_capture",
+      "passed": true
+    },
+    {
+      "name": "freeze_original_semantics",
+      "passed": true
+    },
+    {
+      "name": "input_original_semantics",
+      "passed": true
+    },
+    {
+      "name": "freeze_original_pin",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:GEOMETRY.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:NORMALIZATION.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:OBJECTIVE.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_entry.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_gram.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_io.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_potentials.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_reader.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:actor_scale.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:common_clock_reference.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:english384_head_export.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:english_pair_fit.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:english_pair_math.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:english_pair_reference.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:task_cpu600_frames.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_source:task_cpu600_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "H_original_binding",
+      "passed": true
+    },
+    {
+      "name": "single_original_capture_entry",
+      "passed": true
+    },
+    {
+      "name": "fixed_arithmetic_budget",
+      "passed": true
+    },
+    {
+      "name": "no_source_or_external_calls",
+      "passed": true
+    },
+    {
+      "name": "syntax_only_parse",
+      "passed": true
+    }
+  ],
+  "review": {
+    "independence": "Consumes retained original capture bytes. No candidate fit, Gram solve, exporter, Reader/selector implementation, DP, flow or host API is called. Recorded update deltas are checked, not newly searched.",
+    "exact_arithmetic": "Own finite IEEE754 word decomposition, exact common dyadic grid, signed ties-to-even, raw Gram integer products and stored F64 interpolation residuals. Bias remains inside third RNE. Actual typed HEAD coefficients feed independent scores.",
+    "scope": "Frozen 240 public rows and existing transport/runtime observations; no fresh host observation, global graph recomputation, rank proof, generalization or Rust/Cell adoption.",
+    "bounds": "Input pin precedes parsing; duplicate JSON keys rejected; wide integer tokens preserved. Fixed byte/BigInt/arithmetic/loop/word/row/output/time gates retain first failure prefix.",
+    "source_hygiene": "Complete source is embedded verbatim in ORIGINAL_SOURCE_BUNDLE.json. Unchanged codec archive helpers are defined but gunzip/legacy unwrap/losslessJSON are not called by this verifier."
+  },
+  "numerical_entry_calls": 0,
+  "syntax_only_parses": 1
+}
