@@ -1,0 +1,7 @@
+# 数值源码 freeze 元数据修复
+
+原共享freeze缺少minilm_numeric.py必读的numeric_source_files字段。数值导入前会因此KeyError；原13科学操作尚未执行。安装成功记录只证明原文件完整落地，不能代替数值资格。
+
+修复只在旧外层JSON末尾新增四个原v6文件的bytes/SHA256映射，共597字节。两机实际安装结果中四文件身份一致；24件控制源码、Owner、原8+4+1测试、数值binding、模型、费用和风险规则均不变。新freeze3388B，SHA256 756ab659a0bc521dfc744c6a47cc33af1963b3051ff2c1bb33b848753794648a。
+
+旧freeze原字另存source_v1之外，SOURCE仍恰24源加freeze。更新使用旧完整版本条件，任一未知写入先读回原路径核状态。两机新freeze一致并完整源快照通过后才发布阶段AUTH。desktop build和ROG accepted_build/transfer/integration全部绑定同一新freeze；既有observer v4身份保持。
