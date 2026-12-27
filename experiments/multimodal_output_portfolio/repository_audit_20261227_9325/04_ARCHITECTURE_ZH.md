@@ -63,7 +63,24 @@ HIA 适合部署小型控制器、显式状态转移、固定点概率／预算�
 
 来源：[完整 HIA phase 及原始证据索引](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0b508458f7fa0d5b6ac3345eae5100e21929410f/research/hcsn_foundation_20261227/hia_phase/README.md)。本轮没有以该独立 profile 的前向证据替代 MM4 所需的物理 VJP。
 
-执行顺序宜为：先冻结 forward/VJP 语义和作用域，再逐个迁移算子，最后验证组合图。每个内核绑定输入域、误差、梯度、成本、后端版本和失败行为。HIA 提供高效且可控的执行；数据、学习方法和外部验证决定模型能力。
+### 后续 main 0ee2 的两状态 HIA renewal
+
+后续main已把实际事件stem的两状态仿射更新做成另一套HIA原生组件：b_next=db·b+g·a+rb，a_next=da·a+ra，两者均读取旧状态。ELF为13,800字节。原生范围仅为此更新，矩阵、RMS、Call/Put/Hit、指数、time/gate/head及整网仍在外部，不能与三状态完整phase混用。
+
+声明域为Q=2^24、状态及系数词在[0,Q]，另检查db+g+rb≤Q、da+ra≤Q及收缩行和≤floor(122Q/125)。系数floor后，完整分子加Q/2再右移24位，最大分子Q²+Q/2低于u64范围。源特定g=0.75·0.25·Hit·integral、lambda=0.5+Hit和duration≥0.05给出rho=122/125；对于同一实数系数序列，声明递推满足E_next≤rho·E+3.5/Q，统一误差界8.69234403e−6，不包含任意外部准备或整个F32网络误差。
+
+| 新原生资格 | 已保存结果 |
+|---|---:|
+| 状态步／原生标量调用 | 6,144 / 12,852 |
+| 与任意精度整数递推的最大差 | 0 |
+| 与独立F64递推的b／ready最大差 | 1.3383468e−6 / 1.2745178e−6 |
+| 独立RK4差 | 2.6225910e−11 |
+
+另核对每种Torch dtype的77个系数点及128个冻结服务状态步。Float32准备曾有一个2.98e−8行和越界；显式float32入口允许2^-23原始准备预算，之后仍只floor并经过全部精确整数guards，旧失败保留。最终入口用显式require、拒绝-O、独立新输出目录及独占文件；两项真实回归确认优化模式拒绝、已有输出拒绝且原字节/名称/mtime不变。baseline与candidate为同一ELF，未提供加速比，也未声明独立Core到机器精化。
+
+本段直接阅读最新README、资格、profile、334行适配器和回归原件，属于主分支既有执行的补审。来源：[两状态原生范围及原档](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/hia_renewal/README.md)、[最终资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/hia_renewal/QUALIFICATION.json)。
+
+执行顺序宜为：先冻结forward/VJP语义，再迁移算子并验证组合图。连续速率须转换成已准入duration或另定profile，不能把任意小r·dt直接送进duration≥0.05的旧核。HIA提供明确的执行和验证接口；实际性能仍需批量内核及独立测量，数据和外部验证决定模型能力。
 
 ## 3. 建议的运行接口
 

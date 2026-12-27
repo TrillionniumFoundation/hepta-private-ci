@@ -176,9 +176,11 @@ q^+=\arg\min_q\left\{\langle r,q\rangle+\tau^{-1}{\rm KL}(q\|q^0)\right\}
 
 对于固定 prior、温度和菜单，M 对 Q 单调、现金平移等变且 sup 范数 1-Lipschitz，因为每个固定 p 的 CE 有这三种性质，取 supremum 后仍保留。因此局部近似与后继误差可沿有共同域界的递归算子传播；实际部署由估计 Q 选出的策略仍承受第 5 节的 2epsilon 机会损失，不能把值估计的 epsilon 界直接当作策略损失。
 
-并发研究已经在同一分支冻结此有限菜单 solver 的源码与独立证明，支持域为 1–5 动作、明确有理参数范围及全正 prior。本次补审读取了其两份完整推导；冻结源码不等于实际数值资格已成功，也不等于连续动作控制或本轮 MM4 硬输出已获全局最优。若行动分布会反过来改变条件值 Q、动力学或费用，必须求解这个耦合问题。
+并发研究已经在同一分支冻结此有限菜单 solver 的源码与独立证明，支持域为 1–5 动作、明确有理参数范围及全正 prior。本次补审先读取两份完整推导，随后又读取 df933cc 的真实运行及独立读回：固定五组案例实际动作为3/3/3/3/5，233项生产检查和14,768项独立检查通过，显式组合的全局差界均小于预定1/4096。它补齐有限菜单内层求解；不等于连续动作控制或本轮 MM4 硬输出已获全局最优。若行动分布会反过来改变条件值 Q、动力学或费用，必须求解这个耦合问题。
 
 来源：[有限菜单全局推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2cc1c113f050255121165c3106043125f2dbf79/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/source_release_v1/THEORY_ZH.md)、[独立数学复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2cc1c113f050255121165c3106043125f2dbf79/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/source_release_v1/root_review/THEOREMS_ZH.md)。
+
+后续实际来源：[固定KL矩阵运行与独立验收](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df933cc3775fac1296f27e331e2a53359f866bfe/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/ACTUAL_STATUS_ZH.md)。该并发目录中的“Direct尚需完成”属于其写入时快照；本报告第3章已记录后来实际完成的独立Direct，不修改原来源的历史文字。
 
 
 ## 8. 多模态生成时钟：从资源份额到合法的前向动力学
@@ -239,3 +241,29 @@ A_m=\partial_{s_m}V+b_m^\top\nabla_{z_m}V
 解冻 encoder 或共享骨干前，应把 running utility、状态依赖偏好与风险系数绑定到可独立验证的观察和固定解释，或规定表征变换下的效用不变性。若把内部坐标 S 改为 T(S)，对应依赖该坐标的效用解释也必须一致变换，不能让重新编码本身产生奖励。一个较容易控制的起点是固定外部 terminal／成本、固定风险和折扣系数，以及与实际创新信息一致的 driver；训练出的 critic 负责估计该问题的价值。
 
 当前实验单独计算真正硬输出外部 CE，并没有用内部 NDU 单独宣布采用；N7 也固定外部 CE 为共同主指标。未来完整 encoder／骨干更新必须保留这条独立评价，并补上表示与评分语义的约束。HIA 的内存和数值检查可以核验实现身份，不能自行证明内部奖励具有正确的外部含义。
+
+## 10. 两原子 NDU 的全实轴收缩与时间步一致性
+
+对固定正权重 w_-+w_+=1、实际增量差 d≠0、h>0、ρ>0、κ≥0、A≥0，令 m=w_-v_-+w_+v_+、z=(v_+−v_-)/d，定义 C_h(v)=y 为下式的唯一实根：
+
+\[
+(1+h\rho)y+h\kappa y^3=m-hA\tanh^2 z.
+\]
+
+左边严格递增且覆盖实轴，故根对任意实数 continuation 存在且唯一。利用 sup_z|2tanh(z)sech²(z)|=4/(3√3)，下列完全显式条件保证两个输入方向在全实轴上严格单调：
+
+\[
+16(hA)^2<27\min(w_-,w_+)^2d^2.
+\]
+
+两偏导之和为 1/(1+hρ+3hκy²)，于是同 law、同系数下得到 sup 范数收缩常数至多 1/(1+hρ)。理想两原子 Brownian 增量满足 d²=h/[p(1−p)]；在 p∈[1/16,15/16]、A≤1/4 时，全部 0<h<9/5 满足上述条件，h=1 的平方量差至少为4/5。实际 binary64 权重和增量必须先按原字值独立核验，当前 native continuation box 与 ABI 保持其原有定义。
+
+若 v_±=V(t+h,x+bh+σx_±)，V 具有局部有界的 C^{2,4} 导数，标量 Brownian、局部固定系数下的残差为
+
+\[
+\frac{C_h(v)-V}{h}
+=V_t+bV_x+\tfrac12\sigma^2V_{xx}
+-\rho V-\kappa V^3-A\tanh^2(\sigma V_x)+O(\sqrt h).
+\]
+
+这给出与相应 BSDE／PDE 的局部一致性，并明确 running utility 和费用必须按 h 缩放；一次启动费则属于另外的停止或 impulse 决策。全局 PDE 收敛还需要比较原理、状态近似和稳定性等条件。完整证明及独立根审：[全实轴界与生成时钟一致性](../c0_time_consistency_20261227_9325/THEORY_ZH.md)、[ROOT_REVIEW.json](../c0_time_consistency_20261227_9325/ROOT_REVIEW.json)。

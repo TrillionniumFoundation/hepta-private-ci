@@ -33,6 +33,8 @@
 
 根随后重新读取实际 HeptaRuntime `host_list`：返回 ai395、desktop、mac、main、pocket4、rog、x230 七个已配置主机名，没有 Colab/Kaggle 命名主机。此只读结果见 [COMPUTE_HOST_DISCOVERY.json](COMPUTE_HOST_DISCOVERY.json)。它说明当前直接主机端口的配置范围，不排除仓库中的其他云端启动入口；本轮未修改管理员配置或声称完成云端资格。
 
+随后补读的并发 KL 矩阵记录已实际优先尝试 Colab：第一次在入口参数阶段失败、未开始科学矩阵；第二次返回 ACCOUNT_OR_REQUEST_BUSY，inspect 仍为 PLANNED、没有资源分配或执行回执。该组保留两次失败和单独路由修订，才在 ROG 运行相同冻结矩阵一次。其科学运行与完整独读回均成功。这里明确属于并发来源，不将其描述成本组重新进行的云探测或跨平台性能比较。来源：[KL实际执行及Colab原件索引](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df933cc3775fac1296f27e331e2a53359f866bfe/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/ACTUAL_STATUS_ZH.md)。
+
 实际科学 job、只读复核、环境恢复、资产传输和推理分别记账。完整原档写入占用相当时间，训练工作负载的总墙钟不是单次推理延迟，也没有证明 GPU 或 HIA 加速比。原费用 profile 明确 hardware_time_calibrated=false；固定 0.0005 等为效用单位。未来若把收费换成测量的延迟、能耗或货币，应固定新 profile、保留原对照并重新比较。
 
 ## 4. 仍影响原目标的实质问题
@@ -45,7 +47,7 @@
 | 语义基座 | 实际冻结多模态 encoder，MM4 输入嵌入 VJP 已验；事件 HCSN 有三档功能实现 | encoder 权重、共享骨干和生成器的端到端学习及广泛任务质量 |
 | 全局收益 | 原全局定义、费用位置和全部静态表保持；固定 N2 输出中 paid 被 Stop 净值严格支配，已计算路由收益上界 | 改善继续生成的真实质量并获得动态净收益；保留实际静态旁路，成本按新固定实测 profile 单独比较 |
 | 资源配置 | 预算状态、影子价格及局部闭式模型；新增1—4模态对角QP精确配置和启动决策，独立活跃面枚举验证 | 学得真实边际价值；实际延迟、内存、通信及能耗测量，异步生成与实际系统费用一致 |
-| HIA 执行 | 真实插值与有限域完整 phase；独立前向／轨迹证据 | 完整 forward/VJP、矩阵／encoder／heads、跨 ISA 与组合误差约束 |
+| HIA 执行 | 真实插值、三状态完整phase、两状态affine renewal；有限轨迹与明确整数误差模型 | 完整forward/VJP、批量矩阵／encoder／heads、跨ISA、独立机器精化与组合误差约束 |
 | Cell 生产运行 | 权重／状态身份、有限本地续算、研究候选工件 | owner 实际采用、代际隔离、在线会话切换及下一次真实使用反馈 |
 | 泛化与统计 | 旧开发样本和明确七窗口、参与者簇身份 | 更多独立主体与任务，报告配对结果、簇依赖和所有失败 |
 

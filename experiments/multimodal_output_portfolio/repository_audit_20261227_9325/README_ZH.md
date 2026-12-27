@@ -1,6 +1,6 @@
 # Hepta 全模态输出组合与 NDU：研究审计索引
 
-本轮先完成 main c185339f 的全仓结构核验，随后补审至 **0b508458f7fa0d5b6ac3345eae5100e21929410f**。后者完整清单含 **22,030 个文件**，由所有叶子重建的 Git 根树 **19cae9330095927a5b87c899fd771af12f7fd6ff** 与提交匹配。语义深入审查聚焦 NDU、四模态训练、HCSN 和运行时；结构清单不等于逐行语义审核。
+本轮先完成main c185339f的全仓结构核验，再补审0b508458，随后固定补审至 **0ee2e903989acacb471fdb183b163f6d6208fd88**。最终完整清单含 **22,062个文件**，由所有叶子重建的Git根树 **676c713ae14facacf6a364e2d0ad8cfb23341744** 与提交匹配。语义深入审查聚焦NDU、四模态训练、HCSN和运行时；结构清单不等于逐行语义审核。
 
 ## 正式报告
 
@@ -21,6 +21,11 @@
 - [同起点独立 Direct 训练与完整原档独读回](../supervised_direct_once_20261227_9325/README_ZH.md)。
 - [保存硬输出表的精确费用支配与路由收益上界](../routing_ceiling_20261227_9325/README_ZH.md)。
 - [连续生成速率、预算影子价格和启动决策的精确配置器](../continuous_budget_portfolio_20261227_9325/README_ZH.md)。
+- [两原子 NDU 的全实轴单调、收缩及生成时钟局部一致性](../c0_time_consistency_20261227_9325/THEORY_ZH.md)。
+- [原 N7 四臂的实际生成与独立全产物读回](../n7_original_GR_actual_20261227_9325/STATUS_ZH.md)。
+- [联合／Direct 新候选的冻结来源与 G 启动快照](../n7_joint_direct_frozen_20261227_9325/STATUS_ZH.md)。此封存包明确未声称 G/R 成功，后续实际完成将另附结果。
+- [N7 与新候选的完整运行源压缩包](../n7_complete_runtime_sources_20261227_9325/MANIFEST.json)。
+- [固定更新后的复用与成本分析](../post_update_reuse_assessment_20261227_9325/REUSE_AND_COST_ASSESSMENT.md)。其中 K 步矩阵是下一阶段设计，未增加训练步骤。
 - [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照；[CPU28 完整实际成功与独立读回](../cpu28_actual_20261227_9325/STATUS_ZH.md) 单独保留。
 
 联合更新的真实硬 CE 从 0.8021760375 增为 0.8044550327；同权重最佳静态为 0.8176315271，差距仍为负。96 对变化 payload 全为 numeric，硬文本未变。这是已见开发数据上的有限一步，尚未建立动态方案优于静态、端到端语义训练或通用 foundation 能力。
@@ -30,5 +35,7 @@
 ## 完整结构证据
 
 MAIN_C185_INVENTORY.json.gz、MAIN_C185_DELTA.json.gz、BRANCH_SCOPE.json.gz、RELATED_BRANCH_DISCOVERY.json.gz 保留原始审计身份。MAIN_0B508_INVENTORY.json.gz 是新完整清单；MAIN_0B508_API_PACKET.json 保留实际 API 输入，update_inventory_0b508.py 读取原清单与新子树、重建 Git 根树并交叉核对完整 176 路径差异。MAIN_0B508_SUMMARY.json 记录实际执行结果。输出使用独占创建；复验应在新空目录保留必要输入后运行，避免覆写历史结果。
+
+后续MAIN_0EE2_*及update_inventory_0ee2.py从已验证0b508更新34条变更，再重建全部22,062叶子。首次基础verifier的版本不匹配失败另存，原c185 verifier保持不变。各版清单均以自己的固定commit为准。
 
 本地共享盘满与容器重建导致部分未推草稿和 L1 小资格原档丢失。105 个已推文件已逐 blob 恢复，完整科学原档在 ROG 留存。恢复记录为 PUBLISHED_FILES_RECOVERY.json；本报告据保留来源重新编写，不冒称未保存草稿逐字恢复。
