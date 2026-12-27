@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.english384.fit-cost-request-template.v1",
+  "is_template": true,
+  "tool": "h.process_start",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "3cf6af4ba7980bcd58dadb80d3cf2fca9ba10e440f4b60907b479dbe73bede40",
+      "--authority-sha",
+      "<ROOT_BOUND_AUTH_CANONICAL_SHA256>"
+    ],
+    "cwd": "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/source_v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-english384-fit-cost-audit-282018167c22-v1"
+  },
+  "before_dispatch": [
+    "Root accepts actual materialization H0 and summary+receipt+two complete readbacks.",
+    "Bind last argv to actual AUTH.audit.json complete SHA; no other argv/source/limits changes.",
+    "run_v1 must remain absent. Original saved fit roots remain immutable inputs."
+  ],
+  "no_retry": true,
+  "actual": null
+}

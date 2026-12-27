@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.english384.fit-cost-materializer-budget.v1",
+  "source_count": 26,
+  "source_bytes": 688129,
+  "compile_only_count": 11,
+  "authority_max_bytes": 65536,
+  "receipt_max_bytes": 65536,
+  "stdin_max_bytes": 1048576,
+  "template_stdin_bytes": 853250,
+  "configured_limits": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "read_requested_bytes": 4194304,
+    "write_bytes": 1048576,
+    "read_calls": 2048,
+    "write_calls": 256,
+    "opens": 512,
+    "fsyncs": 128,
+    "stats": 4096,
+    "listings": 128,
+    "live_fds": 16
+  },
+  "conservative_normal_bounds": {
+    "read_requested_bytes": 2752626,
+    "write_bytes": 819201,
+    "opens": 89,
+    "fsyncs": 62,
+    "readbacks": 55,
+    "source_AUTH_two_passes": 54,
+    "receipt_full_read": 1
+  },
+  "source_file_cap_bytes": 524288,
+  "scope": "26source+AUTH27 two passes; source_v1/transport_v1 only, run_v1 absent. Preserve existing ordinary root top-level names/metadata.",
+  "failure": "No cleanup or rollback; first error/created prefixes retained. Receipt requires final stdout/H0 for final-close acceptance.",
+  "time_boundary": "Synchronous Python compile and OS operations are not individually interruptible by deadline checks; H120 is the external limit."
+}

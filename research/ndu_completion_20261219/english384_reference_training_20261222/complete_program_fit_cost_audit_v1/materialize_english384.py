@@ -552,3 +552,8 @@ def main():
             "candidate_execution": False, "model": False, "fit": False}
         # A failed stdout write is an uncaught process failure, never H0.
         print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False),
+              flush=True)
+    return 0 if success else 1
+
+
+raise SystemExit(main())
