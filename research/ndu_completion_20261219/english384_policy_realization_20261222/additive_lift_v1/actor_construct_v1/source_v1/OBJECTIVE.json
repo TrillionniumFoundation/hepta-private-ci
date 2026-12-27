@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.joint96.additive-objective.v1",
+  "objective": "deterministic margin-one multiclass perceptron over L/R/control one-hot additive potentials",
+  "order": "original SHARED_PUBLIC_POLICY.rows order, joined byte-exactly to geometry",
+  "initialization": "all 48x4,48x4,5x4 integer entries zero",
+  "legal_competitor": "highest current integer potential sum excluding target; ties lowest native slot",
+  "update": "if target-competitor<1, three target entries +=1 and same three competitor entries -=1",
+  "maximum_passes": 4096,
+  "maximum_updates": 100000,
+  "stop": "full pass with zero updates; cap exhaustion is failure/unknown",
+  "final_readonly_validation_rows": 240,
+  "conversion": "three fixed Gram systems, 4 RHS each, deterministic F64 partial pivot; no ridge",
+  "pivot_threshold": "2^-40 * max(1,max_abs_Gram)",
+  "exact_F64_component_residual_bound": "1/64",
+  "common_scales": {
+    "exponents": [
+      0,
+      63
+    ],
+    "first_C_and_clip_and_original_quantizer_pass_only": true
+  },
+  "no_scientific_parameter_scan": true,
+  "native_reader_candidates": 1,
+  "ranking_logits_not_NDU_value_targets": true,
+  "teacher_target_division_by64": 0,
+  "original_reader_utility_scale": 64,
+  "original_200_step_loss_called": false
+}
