@@ -64,6 +64,16 @@ def selected(rows,seen):
     return out,why
 
 
+def checked_actions(text):
+    # Preserve the original 18-character scalar bound. Invalid operations count as failures.
+    try:
+        return a.actions(text)
+    except ValueError as err:
+        if str(err)!="number":
+            raise
+        return [None]*4
+
+
 def frozen(svamp):
     rows,truth = a.read(svamp)
     ids = [j for j in range(len(rows)) if j%4!=2]
@@ -147,7 +157,7 @@ def report(gsm,svamp,path,folder=None):
     def truth(j):
         i,text = rows[j]
         ok = answers(data[i])
-        return [int(value in ok) for value in a.actions(text)]
+        return [int(value in ok) for value in checked_actions(text)]
     n = len(rows)
     ids = list(range(n))
     ordered = sorted(ids,key=lambda j:sha256(split(rows[j][1])[0].encode()).digest())
@@ -169,6 +179,7 @@ def report(gsm,svamp,path,folder=None):
               four=evaluate(panels,FOUR,n),frozen_sources=examples,frozen_prior_actions=4*examples,
               missing_answer=sum(not answers(data[i]) for i,t in rows),
               insufficient=sum(len(re.findall(p.DIGITS,t))<2 for i,t in rows),
+              out_of_range=sum(any(len(v)>18 for v in re.findall(p.DIGITS,t)[:2]) for _,t in rows),
               scale=SCALE,passed=primary["passes"],production=False,settlement=False)
 
 

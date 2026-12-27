@@ -19,6 +19,10 @@ class Port(unittest.TestCase):
         self.assertEqual(excluded,{"example":1,"duplicate":1,"previous":1})
         self.assertEqual(r.answers(dict(lSolutions=["1.25","5/4","bad","1/0",None])),{r.F(5,4)})
 
+    def test_oversize(self):
+        self.assertEqual(r.checked_actions("1.23456789012345678 and 2"),[None]*4)
+        self.assertEqual(r.checked_actions("6 then 3"),[3,9,18,2])
+
     def test_payments(self):
         def scenario(net):
             return {"source":dict(masks={"11":dict(net=net,hits=5)},policies={"base":1},frozen={"hits":3})}
