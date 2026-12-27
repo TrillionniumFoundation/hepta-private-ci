@@ -336,3 +336,340 @@ REPORT = {"schema":"hepta.minilm.warm-target-source-v4-materialization.v1",
     "Owner_calls":0,"compiler_calls":0,"model_calls":0,"science_calls":0,
     "network":0,"subprocess":0,"cleanup":CLEANUP}
 
+
+def need(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+def clock(deadline):
+    need(time.monotonic() < deadline, "materialization_absolute_deadline")
+
+def pin(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def stamp(st):
+    return [st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+            st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+
+def unique(pairs):
+    out = {}
+    for key, value in pairs:
+        need(key not in out, "duplicate_JSON_key")
+        out[key] = value
+    return out
+
+def decode(raw):
+    return json.loads(raw, object_pairs_hook=unique,
+        parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite_JSON")))
+
+def canonical(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=True,
+                      separators=(",", ":"), allow_nan=False).encode("ascii") + b"\n"
+
+def note(exc, late=False):
+    item = {"type": type(exc).__name__, "message": str(exc)[:2000]}
+    if REPORT["first_error"] is None:
+        REPORT["first_error"] = item
+    if late and REPORT["late_error"] is None:
+        REPORT["late_error"] = item
+    if len(REPORT["errors"]) < 32:
+        REPORT["errors"].append(item)
+
+def hex64(x):
+    return type(x) is str and len(x) == 64 and set(x) <= set("0123456789abcdef")
+
+def opened(path, flags, mode=0o600, dir_fd=None):
+    need(IO["opens"] < 256, "explicit_open_cap")
+    IO["opens"] += 1
+    return os.open(path, flags | os.O_NOFOLLOW | os.O_CLOEXEC, mode, dir_fd=dir_fd)
+
+def closed(fd, primary):
+    if fd is None:
+        return primary
+    try:
+        os.close(fd)
+        IO["closes"] += 1
+    except BaseException as exc:
+        CLEANUP.append({"type": type(exc).__name__, "message": str(exc)[:1000]})
+        if primary is None:
+            primary = exc
+    return primary
+
+def fsynced(fd):
+    need(IO["fsyncs"] < 128, "fsync_cap")
+    IO["fsyncs"] += 1
+    os.fsync(fd)
+
+def read_fd(fd, size, deadline):
+    chunks, count = [], 0
+    while True:
+        clock(deadline)
+        ask = min(65536, size - count + 1)
+        need(ask > 0 and IO["read_calls"] < 1024 and
+             IO["read_requested_bytes"] + ask <= READ_CAP, "read_request_cap")
+        IO["read_calls"] += 1
+        IO["read_requested_bytes"] += ask
+        raw = os.read(fd, ask)
+        IO["read_returned_bytes"] += len(raw)
+        count += len(raw)
+        need(count <= size, "no_read_growth")
+        if not raw:
+            break
+        chunks.append(raw)
+    need(count == size, "full_read_to_EOF")
+    return b"".join(chunks)
+
+def read_regular(path, expected, deadline, require_mode=False):
+    clock(deadline)
+    need(path.is_absolute() and path.resolve(strict=True) == path
+         and not any(p.is_symlink() for p in (path, *path.parents)), "canonical_no_symlink")
+    before = path.lstat()
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+         and before.st_uid == os.getuid() and before.st_size == expected["bytes"]
+         and before.st_size <= 4 << 20, "owned_single_link_bounded_regular")
+    if require_mode:
+        need(stat.S_IMODE(before.st_mode) == 0o600, "file_mode600")
+    fd, primary, raw = None, None, None
+    cleanup_at = len(CLEANUP)
+    try:
+        fd = opened(path, os.O_RDONLY)
+        need(stamp(os.fstat(fd)) == stamp(before), "opened_read_identity")
+        raw = read_fd(fd, before.st_size, deadline)
+        need(pin(raw) == expected and stamp(os.fstat(fd)) == stamp(before)
+             and stamp(path.lstat()) == stamp(before), "full_pin_and_metadata_stable")
+    except BaseException as exc:
+        primary = exc
+    primary = closed(fd, primary)
+    if primary is not None:
+        raise primary
+    need(len(CLEANUP) == cleanup_at, "late_read_close")
+    return raw, {"pin": pin(raw), "metadata": stamp(before)}
+
+def write_new(directory_fd, directory, name, raw, deadline):
+    clock(deadline)
+    path = directory / name
+    key = str(path.relative_to(ROOT))
+    need(key not in CREATED and type(raw) is bytes
+         and IO["write_bytes"] + len(raw) <= WRITE_CAP, "whole_create_only_write_cap")
+    row = {"intended": pin(raw), "created": False, "complete": False}
+    CREATED[key] = row
+    fd, primary, pos = None, None, 0
+    cleanup_at = len(CLEANUP)
+    try:
+        fd = opened(name, os.O_CREAT | os.O_EXCL | os.O_WRONLY, dir_fd=directory_fd)
+        row["created"] = True
+        st = os.fstat(fd)
+        need(stat.S_ISREG(st.st_mode) and stat.S_IMODE(st.st_mode) == 0o600
+             and st.st_nlink == 1 and st.st_uid == os.getuid(), "created_mode_owner_link")
+        while pos < len(raw):
+            clock(deadline)
+            need(IO["write_calls"] < 1024, "write_call_cap")
+            IO["write_calls"] += 1
+            n = os.write(fd, raw[pos:pos+65536])
+            need(0 < n <= min(65536, len(raw)-pos), "write_progress")
+            pos += n
+            IO["write_bytes"] += n
+        fsynced(fd)
+        after = os.fstat(fd)
+        need(after.st_size == len(raw) and stamp(path.lstat()) == stamp(after),
+             "written_path_identity")
+        row["write_metadata"] = stamp(after)
+    except BaseException as exc:
+        primary = exc
+    primary = closed(fd, primary)
+    if primary is not None:
+        raise primary
+    need(len(CLEANUP) == cleanup_at, "late_write_close")
+    row["complete"] = True
+    return row
+
+
+
+def inventory(path, limit):
+    clock(FINAL)
+    need(path.resolve(strict=True) == path and not path.is_symlink(), "canonical_inventory")
+    before = path.lstat()
+    need(stat.S_ISDIR(before.st_mode), "inventory_directory")
+    rows, iterator, primary = {}, None, None
+    try:
+        need(IO["directory_scans"]<16,"directory_scan_cap")
+        IO["directory_scans"] += 1
+        iterator = os.scandir(path)
+        while True:
+            clock(FINAL)
+            need(IO["directory_next_calls"]<1024,"directory_next_cap")
+            IO["directory_next_calls"] += 1
+            try:
+                item = next(iterator)
+            except StopIteration:
+                break
+            need(len(rows)<limit and item.name not in rows,"bounded_inventory")
+            rows[item.name] = stamp(item.stat(follow_symlinks=False))
+    except BaseException as exc:
+        primary = exc
+    finally:
+        if iterator is not None:
+            try:
+                iterator.close()
+                IO["directory_closes"] += 1
+            except BaseException as exc:
+                CLEANUP.append({"type":type(exc).__name__,"message":str(exc)[:1000]})
+                if primary is None:
+                    primary = exc
+    if primary is not None:
+        raise primary
+    rows = dict(sorted(rows.items()))
+    need(stamp(path.lstat()) == stamp(before), "directory_stable_during_inventory")
+    return {"directory": stamp(before), "entries": rows}
+
+def old_source_inventory():
+    row = inventory(OLD_SOURCE, 64)
+    need(set(row["entries"]) == set(OLD_FILES) | {"SOURCE_FREEZE.json"},
+         "preserved_source_v3_exact25_inventory")
+    # source_v1 and its runtime lock are outside this read set and remain untouched.
+    return row
+
+def source_set():
+    row = inventory(SOURCE, 64)
+    need(stat.S_IMODE(row["directory"][2])==0o700 and row["directory"][3]==os.getuid(),
+         "new_source_owned700_directory")
+    need(set(row["entries"]) == set(NEW_FILES) | {"SOURCE_FREEZE.json"},
+         "new_exact26_source_inventory")
+    return row
+
+def scan_new(expected, deadline):
+    source_set()
+    out = {}
+    for relative, wanted in expected.items():
+        _, out[relative] = read_regular(ROOT/relative, wanted, deadline, True)
+    need(len(out) == 27, "all27_new_payloads")
+    return out
+
+def read_config():
+    need(len(sys.argv) == 3 and sys.argv[1] == "--config-sha" and hex64(sys.argv[2]),
+         "one_complete_CONFIG_digest")
+    chunks, total = [], 0
+    while True:
+        clock(WORK)
+        ask = min(65536, STDIN_CAP-total+1)
+        need(ask > 0 and IO["read_calls"] < 1024 and
+             IO["read_requested_bytes"]+ask <= READ_CAP, "stdin_read_cap")
+        IO["read_calls"] += 1
+        IO["read_requested_bytes"] += ask
+        raw = os.read(0, ask)
+        IO["read_returned_bytes"] += len(raw)
+        total += len(raw)
+        need(total <= STDIN_CAP, "small_complete_CONFIG")
+        if not raw:
+            break
+        chunks.append(raw)
+    raw = b"".join(chunks)
+    need(pin(raw)["sha256"] == sys.argv[2], "actual_CONFIG_full_SHA")
+    cfg = decode(raw)
+    need(type(cfg) is dict and set(cfg) == {
+        "schema","approved","host","source_publication","parent_source_index",
+        "old_freeze","new_freeze","old_binding","new_binding","new_warm_source"},
+        "exact_materialization_CONFIG")
+    need(cfg["schema"] == "hepta.minilm.warm-target-source-v4-config.v1"
+         and cfg["approved"] is True and cfg["host"] in ("desktop","rog"),
+         "Root_selected_source_materialization")
+    commit = cfg["source_publication"]
+    need(type(commit) is str and len(commit) == 40 and
+         set(commit) <= set("0123456789abcdef") and commit != "0"*40,
+         "actual_normal_source_publication")
+    need(cfg["parent_source_index"] == PARENT_SOURCE_INDEX and
+         cfg["old_freeze"] == OLD_FREEZE_PIN and cfg["new_freeze"] == NEW_FREEZE_PIN and
+         cfg["old_binding"] == OLD_BINDING_PIN and cfg["new_binding"] == NEW_BINDING_PIN,
+         "exact_parent_and_successor_pins")
+    item = cfg["new_warm_source"]
+    need(type(item) is dict and set(item) == {"pin","raw_utf8"} and
+         item["pin"] == NEW_FILES["warm_inventory.py"] and type(item["raw_utf8"]) is str and
+         pin(item["raw_utf8"].encode("utf-8")) == NEW_FILES["warm_inventory.py"],
+         "exact_frozen_warm_module_source_not_execution")
+    executable, minor = ("/usr/bin/python3.12",(3,12)) if cfg["host"]=="desktop" else (
+        "/usr/bin/python3.14",(3,14))
+    need(sys.executable == executable and sys.version_info[:2] == minor,
+         "selected_original_host_controller")
+    REPORT.update(config_pin=pin(raw), host=cfg["host"], source_publication=commit)
+    return cfg
+
+
+
+def prepare_payloads(cfg):
+    old_expected = {"source_v3/"+name: wanted for name,wanted in OLD_FILES.items()}
+    old_expected["source_v3/SOURCE_FREEZE.json"] = OLD_FREEZE_PIN
+    old_expected[OLD_BINDING.name] = OLD_BINDING_PIN
+    raw_inputs = {}
+    for relative, wanted in old_expected.items():
+        raw, observed = read_regular(ROOT/relative, wanted, WORK)
+        raw_inputs[relative] = raw
+        REPORT["old_inputs_before"][relative] = observed
+    need(len(raw_inputs) == 26 and sum(len(v) for v in raw_inputs.values()) == 2202447,
+         "complete26_pinned_parent_inputs")
+    host_map = decode(raw_inputs["source_v3/HOST_EPOCHS.json"])
+    host = host_map["hosts"]["build" if cfg["host"]=="desktop" else "integration"]
+    need(host["ready"] is True and host["host_alias"] == cfg["host"]
+         and host["hostname"] == os.uname().nodename
+         and host["machine"] == os.uname().machine == "x86_64"
+         and host["control_version"] == sys.version, "same_selected_host_controller_identity")
+    old_freeze = raw_inputs["source_v3/SOURCE_FREEZE.json"]
+    f = decode(old_freeze)
+    need(type(f) is dict and set(f) == {"schema","source_root","files","numeric_source_files"}
+         and f["schema"] == "hepta.minilm.qualification-freeze.v1"
+         and f["source_root"] == str(OLD_SOURCE) and f["files"] == OLD_FILES
+         and len(f["numeric_source_files"]) == 4, "exact_parent_freeze_with_four_v6_pins")
+    payload = {}
+    for name, wanted in NEW_FILES.items():
+        if name == "warm_inventory.py":
+            body = cfg["new_warm_source"]["raw_utf8"].encode("utf-8")
+        else:
+            body = raw_inputs["source_v3/"+name]
+            for row in (item for item in CHANGES if item["name"]==name):
+                before, after = row["old_ascii"].encode("ascii"), row["new_ascii"].encode("ascii")
+                need(row["count"]==1 and body.count(before)==1, "one_exact_source_splice:"+name)
+                body = body.replace(before, after, 1)
+        need(pin(body) == wanted, "whole_successor_source_pin:"+name)
+        if name.endswith(".json"):
+            decode(body)
+        payload["source_v4/"+name] = body
+    wanted_freeze = dict(f, source_root=str(SOURCE), files=NEW_FILES)
+    new_freeze = (json.dumps(wanted_freeze, ensure_ascii=True, separators=(",", ":"),
+                             allow_nan=False) + "\n").encode("utf-8")
+    need(pin(new_freeze) == NEW_FREEZE_PIN and decode(new_freeze) == wanted_freeze,
+         "exact_successor_freeze_preserves_all_four_numeric_sources")
+    payload["source_v4/SOURCE_FREEZE.json"] = new_freeze
+    old_binding = raw_inputs[OLD_BINDING.name]
+    need(old_binding.count(str(OLD_SOURCE).encode("ascii")) == 1, "one_binding_local_source")
+    new_binding = old_binding.replace(str(OLD_SOURCE).encode("ascii"), str(SOURCE).encode("ascii"))
+    binding = decode(old_binding)
+    wanted_binding = dict(binding)
+    wanted_binding["runtime"] = dict(binding["runtime"])
+    wanted_binding["runtime"]["allowed_roots"] = list(binding["runtime"]["allowed_roots"])
+    need(wanted_binding["runtime"]["allowed_roots"][-2:] == [
+         str(OLD_SOURCE), str(ROOT/"checkout_v1")], "original_two_local_namespace_roots")
+    wanted_binding["runtime"]["allowed_roots"][-2] = str(SOURCE)
+    need(pin(new_binding) == NEW_BINDING_PIN and decode(new_binding) == wanted_binding,
+         "binding_only_one_local_source_relocation")
+    payload[NEW_BINDING.name] = new_binding
+    need(len(payload) == 27 and sum(len(v) for v in payload.values()) == 2263799,
+         "exact27_successor_payload_bytes")
+    for relative, body in payload.items():
+        if relative.endswith(".py"):
+            clock(WORK)
+            code = compile(body, str(ROOT/relative), "exec", dont_inherit=True, optimize=0)
+            del code
+            REPORT["compile_only"].append({"name":relative,"pin":pin(body)})
+    need(len(REPORT["compile_only"]) == 15, "all15_Python_compile_only_before_any_write")
+    return payload, {name:pin(raw) for name,raw in payload.items()}
+
+
+
+def check_root_delta(before, after, complete):
+    old = before["entries"]
+    now = after["entries"]
+    additions = {"source_v4", NEW_BINDING.name, OUTPUT.name}
+    need(set(old) <= set(now) and set(now)-set(old) <= additions, "no_old_root_entry_removed_or_extra_added")
+    for name, metadata in old.items():
+        need(now[name] == metadata, "old_root_entry_metadata_preserved:"+name)
+    if complete:
+        need(set(now)-set(old) == additions, "exact_three_new_root_entries")
