@@ -1,0 +1,224 @@
+{
+  "schema": "hepta.sequence-reader.ordered-head-bank-validation.v1",
+  "baseline_commit": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "host": "ai395",
+  "tool_versions": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "nextest": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu",
+    "just": "just 1.58.0"
+  },
+  "test_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "--locked",
+    "--test-threads",
+    "2"
+  ],
+  "default_features": true,
+  "all_features": false,
+  "tests": {
+    "passed": 184,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 100.5,
+    "new_cases": [
+      "PASS [   6.633s] (162/184) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::head_bank::explicit_bank_executes_every_ordered_head_on_the_original_features",
+      "PASS [   6.503s] (160/184) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::head_bank::bank_order_and_total_budget_have_distinct_complete_final_use_bindings",
+      "PASS [   6.523s] (159/184) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::head_bank::bank_bounds_duplicate_members_and_incompatible_heads_are_rejected_at_binding",
+      "PASS [   6.510s] (161/184) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::head_bank::cell_readout_requires_an_explicit_matching_bank_instead_of_scalar_relabelling",
+      "PASS [   6.770s] (177/184) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::head_bank::scalar_reordered_and_other_budget_grants_cannot_authorize_a_bank_and_recovery_is_read_only",
+      "PASS [   7.400s] (173/184) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::head_bank::head_bank_cell_recovers_the_original_vector_without_a_second_dispatch"
+    ]
+  },
+  "test_source_sha256": {
+    "codex-rs/hepta-infer-worker-host/BUILD.bazel": "480c1698fe1d38d5a6e97f0d268b1fd108e13d4b67f27bf4158d8a6c1d9eac4b",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "3ef2e33f20237cbe0f362448069db6a63aafe28d3fd119a72558698d33e8aca8",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_head_bank_bridge_tests.rs": "6fb785dc2e844be9d88d51342e513b1287d9cfe9bbd00b95dc2786bb37902746",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs": "988dedc2616caca4ac122a79594d6464fc7e00ea907e2b1f02501454edd30f9d",
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_integration_tests.rs": "f0107f77ef99dad75fe87e8244d8457912647b598ec25da45e5a9710bcaae3ae",
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_v1.rs": "82a4cd5dbe6e0eab42f2d9bc01706a50db9070542f769e20fb7e3570e9d5e7e3",
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_head_bank_v1_tests.rs": "e09d47aa4ea97be44db8c51fba0b8484354fa9f61771e3c41ba59a2251336f96",
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs": "ba6893279ad40ddae8511776ea8a4ef3446a65c8d295c59cdb33499ae225ce22",
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs": "7abffb058b0258ccbf9db25b35a430d7df6c99487da87d0ddd56438aa2b781bc",
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs": "885d6ce81957ed20efcdbcbde5ff649efa5f27f210ca48bfa31ea60b4d0f1361"
+  },
+  "final_sources_identical_to_tested": true,
+  "codex_test_binary": {
+    "path": "/home/qq/hepta-head-bank-3aaa-20261226/target/debug/codex",
+    "sha256": "0e7dd5ad9624284ec20b79d2ff2d647d792e0d6325c1b5b3fb1223a6874c7d2a",
+    "bytes": 563574976
+  },
+  "completed_jobs": {
+    "initial_compile": "1a2b6a232ed-d253-3bf9b",
+    "first_test_round": "1a2b6b3f451-d253-3c1e0",
+    "passing_round": "1a2b6b772b9-d253-3c257",
+    "post_test_checks": "1a2b6bd92b4-d253-3c375"
+  },
+  "failed_rounds": [
+    {
+      "exit_code": 101,
+      "tests_executed": 0,
+      "reason": "Frozen baseline docs/modules/MODULES.json was not materialized in the sparse checkout.",
+      "resolution": "Read and materialize the exact same commit input; no source change or feature relaxation."
+    },
+    {
+      "exit_code": 100,
+      "passed": 182,
+      "failed": 2,
+      "skipped": 0,
+      "reasons": [
+        "The existing native app-server case lacked the real codex test binary.",
+        "The new Cell recovery test attempted a second metrics owner while its caller still held the original exclusive lock."
+      ],
+      "resolution": [
+        "Build the real locked codex-cli binary and explicitly bind CARGO_BIN_EXE_codex.",
+        "Release caller/control before the final metrics audit; production owner locking unchanged."
+      ]
+    }
+  ],
+  "post_test_checks": [
+    {
+      "stage": "just-fix-worker-lib",
+      "command": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "started_unix": 1798362207.733448,
+      "finished_unix": 1798362355.228095
+    },
+    {
+      "stage": "fmt-final",
+      "command": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "started_unix": 1798362355.2282896,
+      "finished_unix": 1798362355.4446335
+    },
+    {
+      "stage": "diff-check-final",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "started_unix": 1798362355.4448597,
+      "finished_unix": 1798362355.4504645
+    }
+  ],
+  "lint_notes": {
+    "command_exit_code": 0,
+    "candidate_source_changed": false,
+    "existing_worker_warnings": {
+      "final_use_feature_grant_v2_tests.rs": 6,
+      "native_app_server.rs": 1
+    },
+    "zero_warning_claim": false
+  },
+  "scope": {
+    "same_build_reopen_only": true,
+    "cross_upgrade_old_grant_or_receipt_compatibility_proved": false,
+    "whole_workspace_tests": false,
+    "canonical_daemon_activation_added": false,
+    "seven_cognitive_role_closure_claimed": false,
+    "hia_executor_added": false,
+    "production_authority_fixtures_claimed": false
+  },
+  "evidence": {
+    "test-invocation.json": {
+      "sha256": "b739fdb8e44cbe141f8984e3bd02900d67951d3a32a10d1746acf80e5d933b40",
+      "bytes": 1886
+    },
+    "test-default-lib.result.json": {
+      "sha256": "d32e27bb968614f23aaa08812cda09fbb6219706ad52e5d219fd1b0c779365ff",
+      "bytes": 1973
+    },
+    "test-default-lib.log": {
+      "sha256": "fe5d693163c60caaab1aa585e8f5065e91cde4a4ad4129bd02a73d70a7c1a32a",
+      "bytes": 127208
+    },
+    "test-default-lib-v2.invocation.json": {
+      "sha256": "04ba4d3b806dd7848816633cbc02c045f5e7c8f3fb51ef1d07cbe8aa0c611e2c",
+      "bytes": 2039
+    },
+    "test-default-lib-v2.result.json": {
+      "sha256": "296026a66b5894a890e26f23c409f8d1da2f255c9277746a4a66d2199915db10",
+      "bytes": 2126
+    },
+    "test-default-lib-v2.log": {
+      "sha256": "ab0c22f0c07483ad1829cb37f24b1c585630a7278a6c891eeb24c9e1dde90362",
+      "bytes": 76401
+    },
+    "test-default-lib-v3.invocation.json": {
+      "sha256": "98880b64928d04b5c109cb74aecc68cc3bc17dbf8e569961a07afb46dafcdf5c",
+      "bytes": 1732
+    },
+    "test-default-lib-v3.result.json": {
+      "sha256": "c3c7a1ea04457f98ee67af907a704904ba1d0c27683ae64f7410c03e7a44cae4",
+      "bytes": 324
+    },
+    "test-default-lib-v3.log": {
+      "sha256": "7473487ce6bef6e692b1999eb90608a58bf366255051a7c793c1a79d8b751eaa",
+      "bytes": 71305
+    },
+    "build-codex-test-fixture.result.json": {
+      "sha256": "dc8e67e8081c18476e1ecdc403182ecd7fa66ef7764f79b78cb93b463bfebf2f",
+      "bytes": 269
+    },
+    "build-codex-test-fixture.log": {
+      "sha256": "64050447f84440754afb8ae573c924121622caeee8e4c356354cc9b734059ff3",
+      "bytes": 54109
+    },
+    "just-fix-worker-lib.result.json": {
+      "sha256": "f78584644b6f47efee396cd65ca0e64cb9496766463c3eb5b50ce19a770d4caf",
+      "bytes": 290
+    },
+    "just-fix-worker-lib.log": {
+      "sha256": "2c39f31b5a15b98ab976efee8f05aa78cd23cbd4edb46434e9771a078886d21a",
+      "bytes": 72803
+    },
+    "fmt-final.result.json": {
+      "sha256": "b864ad6cfacf4682f7c9a661e7713f97203e2c672a53eaab4a501667d32d50c9",
+      "bytes": 206
+    },
+    "fmt-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "diff-check-final.result.json": {
+      "sha256": "56e3e8bcd905d668c525d60bfb20dbe76ec11caa4f310d070a3889f6bf67e90b",
+      "bytes": 185
+    },
+    "diff-check-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final-checks.result.json": {
+      "sha256": "500682914d56d2b4e66aae9aafd3cc920b84a1c1dbe5d06164fc2044ae526d6f",
+      "bytes": 3131
+    },
+    "formatted-manifest.json": {
+      "sha256": "6fbd159a6fb9ba680b2853d94e1885ad3759889f66f272f3f6bbf6324e823614",
+      "bytes": 3155
+    },
+    "formatted-patch.tar.gz": {
+      "sha256": "dfb28e411096b4b95285e4347c2f9c67ae81acfad5c83e0a4413c26dab295c4b",
+      "bytes": 18475
+    },
+    "dotslash-provenance.json": {
+      "sha256": "501e152802533c6220617ff42369201456cadf0c03031ff0f49638ca5ad24750",
+      "bytes": 311
+    }
+  }
+}
