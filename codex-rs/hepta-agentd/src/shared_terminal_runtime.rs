@@ -24,6 +24,8 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_credit.rs"]
+mod credit;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -361,6 +363,32 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::Dataset(Box::new(dataset))
             }
+            Request::Credit {
+                ledger_binding_digest,
+                predecessor,
+                batch,
+                evidence,
+            } => self.append_credit(
+                ledger_binding_digest,
+                predecessor,
+                *batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
+            Request::HistoricalCredit {
+                ledger_binding_digest,
+                predecessor,
+                batch,
+                evidence,
+            } => self.historical_credit(
+                ledger_binding_digest,
+                predecessor,
+                &batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
             Request::Train {
                 policy_id,
                 dataset,

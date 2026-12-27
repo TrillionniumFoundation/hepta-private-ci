@@ -11,6 +11,7 @@ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
@@ -63,6 +64,20 @@ pub enum SharedTerminalRuntimeRequestV1 {
     HistoricalOutcome {
         predecessor: Digest32,
         outcome: Box<AuthenticatedOutcomeV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// Append independently allocated credit to this exact existing owner.
+    Credit {
+        ledger_binding_digest: Digest32,
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// Reconcile original credit without refreshing its expired authority.
+    HistoricalCredit {
+        ledger_binding_digest: Digest32,
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
     Freeze {
@@ -216,6 +231,23 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if let SharedTerminalRuntimeRequestV1::Credit {
+            ledger_binding_digest,
+            batch,
+            ..
+        }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit {
+            ledger_binding_digest,
+            batch,
+            ..
+        } = &request
+            && (*ledger_binding_digest == Digest32::ZERO
+                || !(1..=256).contains(&batch.allocations.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "credit owner or allocation bounds",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
             decision,
