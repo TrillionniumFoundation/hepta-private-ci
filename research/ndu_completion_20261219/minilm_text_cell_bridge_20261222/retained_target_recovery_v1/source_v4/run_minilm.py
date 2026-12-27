@@ -391,3 +391,142 @@ def integration_stage(auth, freeze, freeze_pin, auth_sha, record, output, env, d
     require(len(checks.OBSERVED) == 2, "one_numeric_and_one_real_Cell_Owner")
 
 
+def main(mode, freeze, freeze_pin, auth_sha, bootstrap):
+    started = time.monotonic()
+    work_seconds, final_seconds = (1680, 1760) if mode == "build" else (540, 580)
+    work, final = started+work_seconds, started+final_seconds
+    output = BUILD if mode == "build" else INTEGRATION
+    record = {"schema": "hepta.minilm.qualification-result.v1", "stage": mode, "passed": False,
+        "first_error": None, "cleanup_errors": [], "tests": [], "commands": checks.OBSERVED,
+        "source_freeze": freeze_pin, "bootstrap": bootstrap, "source_before": {}, "source_after": {},
+        "tree_before": {}, "tree_after": {}, "cache_before": {}, "cache_after": {},
+        "owner_runtime_before": {}, "owner_runtime_after": {},
+        "compiler_before": None, "compiler_after": None, "artifact": None,
+        "observer_before": {}, "observer_after": {}}
+    auth = tree = cache = host = warm = None
+    auth_pin = None
+    meter = None
+    created = False
+    try:
+        require(mode in ("build", "integration") and not os.path.lexists(output),
+            "fresh_fixed_qualification_stage")
+        auth, auth_row = read_json(ROOT/("AUTH_build_v3.json" if mode == "build" else "AUTH_integration_v1.json"), work)
+        auth_pin = auth_row["pin"]
+        require(auth_pin["sha256"] == auth_sha and auth["schema"] == "hepta.minilm.qualification-AUTH.v1"
+            and auth["approved"] is True and auth["source_review_complete"] is True
+            and auth["materialization_complete"] is True and auth["stage"] == mode
+            and auth["source_freeze"] == freeze_pin and auth["source_root"] == str(SOURCE)
+            and auth["output_root"] == str(output) and auth["workspace"] == str(TREE)
+            and auth["cargo_home"] == str(CACHE) and auth["target"] == str(TARGET),
+            "Root_approved_exact_stage")
+        source_snapshot(freeze, freeze_pin, work, record["source_before"])
+        require(len(freeze["files"]) == 25, "fixed_split_flat_source_count")
+        host, host_row = split_host.load_host(mode, work, freeze)
+        require(auth["compiler_profile"] == host["compiler_profile_pin"],
+                "stage_actual_host_compiler_profile")
+        record["host_epoch"] = {"selected": host, "input": host_row}
+        output.mkdir(mode=0o700)
+        created = True
+        (output/"commands").mkdir(mode=0o700)
+        (output/"tmp").mkdir(mode=0o700)
+        runtime_snapshot(work, record["owner_runtime_before"], host)
+        expected_profile, _ = read_json(ROOT/host["compiler_profile_file"], work,
+                                        auth["compiler_profile"], 1 << 20)
+        record["compiler_before"] = build_profile.snapshot(work, host["tool_plan_file"])
+        require(record["compiler_before"] == expected_profile, "current_complete_compiler_profile")
+        tree, _ = read_json(SOURCE/"TREE.json", work)
+        tree_snapshot(tree, work, record["tree_before"])
+        if mode == "build":
+            cache, _ = read_json(SOURCE/"CACHE_PLAN.json", work)
+            # Original cache function and exact ten-alias rules remain unchanged.
+            cache_snapshot(cache, work, record["cache_before"], initial=False)
+            import warm_inventory as warm
+            record["warm_admission"] = {}
+            warm.admit_for_build(auth["accepted_warm"], work, record["warm_admission"],
+                                 __import__("minilm_disk"), freeze["files"]["warm_inventory.py"])
+        meter = split_host.SplitDisk(final, mode)
+        meter.check_free(work, "initial", force=True)
+        meter.sample(ROOT, work, strict=True)
+        env = command_environment(output)
+        if mode == "build":
+            build_stage(record, output, env, work, meter)
+        else:
+            integration_stage(auth, freeze, freeze_pin, auth_sha, record, output, env, work, meter)
+    except BaseException as exc:
+        record_error(record, exc)
+    finally:
+        for label, action in (
+            ("warm_originals", lambda: warm.immutable_after_Cargo(auth["accepted_warm"], final,
+                record["warm_admission"]) if warm and
+                record.get("warm_admission", {}).get("admitted") is True else None),
+            ("artifact", lambda: artifact_after(record["artifact"], final)
+                if record["artifact"] and record["artifact"].get("retained") else None),
+            ("transfer", lambda: split_host.transfer_after(record, final)),
+            ("owner_runtime", lambda: runtime_snapshot(final, record["owner_runtime_after"], host)),
+            ("compiler", lambda: record.update(compiler_after=build_profile.snapshot(final, host["tool_plan_file"]))
+                if record["compiler_before"] is not None else None),
+            ("tree", lambda: tree_snapshot(tree, final, record["tree_after"]) if tree else None),
+            ("cache", lambda: cache_snapshot(cache, final, record["cache_after"]) if cache else None),
+            ("source", lambda: source_snapshot(freeze, freeze_pin, final, record["source_after"])),
+            ("observer", lambda: observer_snapshot(auth, final, record["observer_after"])
+                if mode == "integration" and record["observer_before"] else None),
+            ("disk", lambda: meter.sample(ROOT, final, strict=True) if meter else None)):
+            try:
+                action()
+            except BaseException as exc:
+                record_error(record, exc)
+        try:
+            require(record["source_before"] == record["source_after"]
+                and record["owner_runtime_before"] == record["owner_runtime_after"]
+                and record["compiler_before"] == record["compiler_after"]
+                and record["tree_before"] == record["tree_after"], "all_fixed_boundary_identities")
+            if mode == "integration":
+                require(record["observer_before"].get("complete") is True
+                    and record["observer_before"] == record["observer_after"],
+                    "complete_observer_evidence_and_selected_binding_before_after")
+            if cache is not None:
+                pairs, _ = read_json(SOURCE/"CACHE_LINK_PAIRS.json", final)
+                exception = {r["primary"] for r in pairs["pairs"]}
+                require(set(record["cache_before"]) == set(record["cache_after"]), "whole_cache_boundary")
+                for rel, before in record["cache_before"].items():
+                    after = record["cache_after"][rel]
+                    require(before["pin"] == after["pin"] and (rel in exception
+                        or before["metadata"] == after["metadata"]), "original_ten_pair_cache_rule")
+            if record.get("retained_artifact"):
+                item = record["retained_artifact"]
+                pin, _, metadata = bio.read_file(item["path"], final, 512 << 20)
+                require(pin == item["pin"] and metadata == item["metadata"], "retained_binary_after")
+            for name, row in record.get("selected_packets", {}).items():
+                pin, _, metadata = bio.read_file(output/"numeric"/name, final, 131072)
+                require(pin == row["pin"] and metadata == row["metadata"], "selected_packet_after")
+            require(not any((output/"tmp").iterdir()), "original_test_TMPDIR_closed_empty")
+            if auth_pin is not None:
+                pin, _, _ = bio.read_file(ROOT/("AUTH_build_v3.json" if mode == "build" else "AUTH_integration_v1.json"), final, 65536)
+                require(pin == auth_pin, "AUTH_after")
+        except BaseException as exc:
+            record_error(record, exc)
+        record["disk"] = None if meter is None else meter.report()
+        record["command_read_reservations"] = checks.RESERVATIONS
+        record["io_before_final_outputs"] = dict(bio.IO)
+        record["cleanup_errors"].extend(bio.CLEANUP)
+        record["elapsed_before_final_outputs"] = time.monotonic()-started
+        record["passed"] = (record["first_error"] is None and not record["cleanup_errors"]
+            and len(record["tests"]) == (8 if mode == "build" else 1))
+        if created:
+            try:
+                members = output_inventory(output, final)
+                saved = put_json(output/"RESULT.json", record, final, 16 << 20)
+                members["RESULT.json"] = saved
+                put_json(output/"MANIFEST.json", members, final, 1 << 20)
+            except BaseException as exc:
+                record_error(record, exc)
+                record["passed"] = False
+                try:
+                    put_json(output/"FINALIZATION_FAILED.json", {"first_error": record["first_error"],
+                        "cleanup_errors": record["cleanup_errors"], "passed": False},
+                        final, 65536)
+                except BaseException:
+                    pass
+        print(json.dumps({"stage": mode, "passed": record["passed"],
+            "first_error": record["first_error"], "output": str(output)}, sort_keys=True), flush=True)
+    return 0 if record["passed"] else 1
