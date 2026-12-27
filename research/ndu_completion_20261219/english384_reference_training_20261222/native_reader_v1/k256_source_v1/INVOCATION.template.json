@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.sequence-reader.critic4-k256-native-invocation-template.v1",
+  "dispatchable": false,
+  "required_build": {
+    "source_publication": null,
+    "source_tree": null,
+    "retained_test_executable": null,
+    "accepted_build_result": null
+  },
+  "executable": null,
+  "cwd": null,
+  "args": [
+    "sequence_reader_provider_v1::critic_native_tests::accepted_k256_eight_heads_and_88_keys_match_original_reader",
+    "--ignored",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "env": {
+    "HEPTA_CRITIC4_K256_FIXTURE": null,
+    "HEPTA_CRITIC4_K256_FIXTURE_SHA256": "0a957ce9220a4b69a9a98fb6f4e37505fe4c25d1389a043753ea0d63737646ba",
+    "HEPTA_CRITIC4_K256_HEAD_DIRECTORY": null
+  },
+  "required_existing_list_member": "sequence_reader_provider_v1::critic_native_tests::accepted_k256_eight_heads_and_88_keys_match_original_reader",
+  "do_not_replay_the_old13": true,
+  "required_output": {
+    "schema": "hepta.sequence-reader.critic4-k256-native-check.v1",
+    "prefix": "HEPTA_CRITIC4_K256_NATIVE ",
+    "passed": true,
+    "stage": "complete",
+    "readout_complete": true,
+    "inputs_unchanged": true,
+    "matching_rows": 88,
+    "loaded_heads": 8,
+    "io": {
+      "path_read_attempts": 18,
+      "path_read_returns": 18,
+      "verified_bytes": 1204436,
+      "loader_attempts": 8,
+      "loader_returns": 8,
+      "accepted_loader_bytes": 49380,
+      "writes": 0
+    },
+    "work": {
+      "kernel_attempts": 176,
+      "kernel_returns": 176,
+      "head_returns": 704,
+      "attention_pairs": 704,
+      "control_multiplies": 11264,
+      "control_returns": 352
+    },
+    "interaction_work": {
+      "attempts": 88,
+      "offset_adds": 176,
+      "multiplies": 176,
+      "rne_returns": 88,
+      "slot_adds": 176
+    },
+    "row_count": 88,
+    "all_rows_complete_and_matches": true,
+    "all_rows_J_matches_expected": true,
+    "first_error": null
+  },
+  "acceptance": "Root requires original Owner success, complete/durable/terminal H and both complete streams, exactly one selected K256 test and complete matching numeric record. Missing/filtered case, JSON cap fallback or exit0 alone is not acceptance.",
+  "limits": {
+    "fixture_bytes": 2097152,
+    "HEAD_each_bytes": 65536,
+    "result_JSON_bytes": 262144,
+    "normal_verified_and_loader_bytes": 1253816,
+    "Owner": "Use the existing separately admitted retained-test Owner; no new process runner or higher budget is supplied."
+  },
+  "source_expiry": "Root-supplied scope is checked against real Unix ms before admission and for every saved row; no automatic refresh.",
+  "actual_H": null,
+  "actual_receipt": null,
+  "required_output_key_semantics": {
+    "loaded_heads": "array length8, not scalar field",
+    "row_count": "rows array length",
+    "all_rows_complete_and_matches": "each rows[i].progress.complete and rows[i].matches true",
+    "all_rows_J_matches_expected": "each rows[i].actual.interaction_q24 equals its accepted fixture assertion",
+    "io": "exact normal-path counters for this fixed fixture and original HEAD byte sizes"
+  },
+  "fixture_binding": {
+    "document": "ACTUAL_INPUTS.json",
+    "publication": "993d4125ac9d6a07903980597e603ff946c31649",
+    "blob_sha": "d8eb9f77e9967d230325a4baee9d118884acb1dd",
+    "bytes": 552838,
+    "sha256": "0a957ce9220a4b69a9a98fb6f4e37505fe4c25d1389a043753ea0d63737646ba"
+  },
+  "additive_test_action": "Preserved in source but not automatically rerun by this one K256 invocation."
+}
