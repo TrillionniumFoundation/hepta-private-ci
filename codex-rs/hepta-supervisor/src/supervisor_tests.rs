@@ -2684,3 +2684,6 @@ mod signed_admission_owner_tests;
 
 #[path = "unknown_recovery_owner_tests.rs"]
 mod unknown_recovery_owner_tests;
+
+#[path = "supervisor_signed_grant_tests.rs"]
+mod signed_grant;

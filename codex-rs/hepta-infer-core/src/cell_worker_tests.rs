@@ -124,6 +124,7 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
     }
     assert_eq!(pool.drain().requests.len(), MAX_BATCH_ITEMS);
     assert_eq!(pool.drain().requests.len(), 1);
+    assert_eq!(pool.scheduling_metrics().groups_dequeued, 2);
     assert_eq!(
         pool.scheduling_metrics().activations_dequeued,
         (MAX_BATCH_ITEMS + 1) as u64
