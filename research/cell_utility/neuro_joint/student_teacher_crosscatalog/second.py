@@ -110,7 +110,7 @@ def optimize(levels,prices):
             if t==12:
                 stage[0][row] = low
                 stage[1][row] = high
-                stage[2][row] = prices[b.KNOWN][0]
+                stage[2][row] = prices[b.representative(b.KNOWN)][0]
                 continue
             edges = b.options(row,True)
             for j,cost in enumerate((low,high,low)):
