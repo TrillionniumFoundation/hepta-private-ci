@@ -6132,6 +6132,8 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
     let peer_output_changed = Arc::clone(&output_changed);
     let requested_close_started = Arc::new(AtomicBool::new(false));
     let peer_requested_close_started = Arc::clone(&requested_close_started);
+    let queued_response_sent = Arc::new(AtomicBool::new(/*v*/ false));
+    let peer_queued_response_sent = Arc::clone(&queued_response_sent);
     let reset_during_requested_close = Arc::new(AtomicBool::new(false));
     let peer_reset_during_requested_close = Arc::clone(&reset_during_requested_close);
     let (send_queued_tx, mut send_queued_rx) = oneshot::channel();
@@ -6140,6 +6142,7 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
         let mut socket = accept_async(stream).await?;
         let mut initial_sent = false;
         let mut queued_sent = false;
+        let mut queued_completion_seen = false;
         let mut response_ordinal = 0;
         loop {
             tokio::select! {
@@ -6196,6 +6199,11 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
                     let value: Value = serde_json::from_str(text.as_ref())?;
                     peer_output.lock().expect("V2 output capture poisoned").push(value.clone());
                     peer_output_changed.notify_one();
+                    if value["item"]["type"].as_str() == Some("function_call_output")
+                        && value["item"]["call_id"].as_str() == Some("call-v2-queued-task")
+                    {
+                        queued_completion_seen = true;
+                    }
                     if !initial_sent {
                         assert_eq!(value["type"].as_str(), Some("session.update"));
                         initial_sent = true;
@@ -6225,6 +6233,11 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
                                 "type": event_type,
                                 "response": { "id": response_id }
                             }).to_string().into())).await?;
+                        }
+                        if queued_completion_seen {
+                            // Both actual peer replies must finish before the client can close.
+                            peer_queued_response_sent.store(true, Ordering::Release);
+                            peer_output_changed.notify_one();
                         }
                     }
                 }
@@ -6443,7 +6456,10 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
         &output,
         &output_changed,
         "queued task completion",
-        |message| message["item"]["call_id"].as_str() == Some("call-v2-queued-task"),
+        |message| {
+            message["item"]["call_id"].as_str() == Some("call-v2-queued-task")
+                && queued_response_sent.load(Ordering::Acquire)
+        },
     )
     .await?;
     assert_eq!(
