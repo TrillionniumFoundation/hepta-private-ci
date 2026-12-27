@@ -333,13 +333,40 @@ fn original_prompt_revision_change_during_actual_full_body_proof_prevents_http()
             .as_ref()
             .expect("original provider lease terminal")
             .receipt;
-        let prompt_terminal = test
+        let intent = &evidence.attempts[0].intent.intent;
+        assert_eq!(&terminal.intent, intent);
+        let prompt_runtime = test
             .agentd
             ._fixture
             .state
             .prompt_pipeline_owner()
-            .runtime_owner()
-            .terminal_record(terminal.attempt_id.as_str())?
+            .runtime_owner();
+        let prompt_history = prompt_runtime.canonical_dispatched_runs()?;
+        assert_eq!(prompt_history.len(), 1);
+        assert_eq!(
+            prompt_history[0].run_id()?.as_str(),
+            test.agentd.request.body.run_id
+        );
+        assert_eq!(prompt_history[0].dispatches().len(), 1);
+        let host_dispatch = &prompt_history[0].dispatches()[0];
+        // Prompt retains Core host IDs; EvidenceStore derives its own attempt ID.
+        assert_eq!(
+            codex_hepta_contracts::ProviderInvocationIntent::for_host_attempt_id(
+                &host_dispatch.attempt_id,
+                intent.binding.clone(),
+            ),
+            *intent
+        );
+        assert_eq!(
+            codex_hepta_contracts::Sha256Digest::for_bytes(
+                host_dispatch.request_binding_id.as_bytes()
+            ),
+            intent.binding.host_request_binding_id_sha256
+        );
+        assert_eq!(intent.binding.thread_id, host_dispatch.thread_id);
+        assert_eq!(intent.binding.turn_id, host_dispatch.turn_id);
+        let prompt_terminal = prompt_runtime
+            .terminal_record(host_dispatch.attempt_id.as_str())?
             .expect("original Prompt owner observes the same pre-send failure");
         assert_eq!(
             prompt_terminal.outcome,
