@@ -1,0 +1,19 @@
+diff --git a/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs b/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs
+index 80ce48e..f2612a4 100644
+--- a/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs
++++ b/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs
+@@ -219,8 +219,13 @@ impl DriverHost {
+             return Err("capture test requires a real source-built Codex executable".into());
+         }
++        let catalog = match std::env::var_os("HEPTA_TEST_CAPTURE_CATALOG").as_deref() {
++            None => "",
++            Some(value) if value == "off" => "[features]\nplugins = false\n",
++            Some(_) => return Err("invalid capture catalog condition".into()),
++        };
+         std::fs::write(
+             identity.home_root.join("config.toml"),
+             format!(
+-                "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n"
++                "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n{catalog}"
+             ),
+         )?;
