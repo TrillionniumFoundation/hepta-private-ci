@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.colab.history-scan.root-source-review.v1",
+  "complete": true,
+  "source_only": true,
+  "bundle": {
+    "blob": "949f4d3383942618f8aa6b9bfa1db6c1070cdb3f",
+    "bytes": 176303,
+    "sha256": "c445d8b19c1e730a89d1dd936ad168dda11b437743806c5d17cdcfa9060fd8a4"
+  },
+  "full_new_sources_read": [
+    "provision_history_scan.py:202 lines",
+    "qualify_history_scan.py:259 lines",
+    "MANAGER_DELTA.patch",
+    "SCAN_SUCCESSOR_CONTRACT_ZH.md",
+    "STATIC_REVIEW.json"
+  ],
+  "exact_parent": {
+    "bytes": 68749,
+    "sha256": "fc8976def311ee9a5cbee4b8ba6522ccd3d8a4715fdb40e8c5dcf372ba341053"
+  },
+  "exact_child": {
+    "bytes": 68838,
+    "sha256": "c6ad6540e76cdef6587f93ef43808b435a43c5ab308bbb5613db80238fe8927d"
+  },
+  "checks": {
+    "two_replacements_forward_and_inverse": true,
+    "original_records_1024_body_unchanged": true,
+    "original_conflict_predicate_preserved": true,
+    "call_still_inside_original_bind_exclusive_lock": true,
+    "negative_requires_all_pages_and_final_namespace_checks": true,
+    "all_json_bodies_include_released_records": true,
+    "no_cloud_or_record_mutation_in_scanner": true,
+    "bounded_inventory_before_list_construction": true,
+    "bounded_reads_and_shared_deadline": true,
+    "whole_current_source_and_synthetic_case_text_read": true,
+    "declared_case_count": 17
+  },
+  "scope_notes": [
+    "Candidate is an explicit admitted-source successor, not permission to circumvent original installed gates",
+    "Contract calls census commit 4961b5c1320fd5684a3f6e6d3865bca880a4b73e a blob; treat it as a commit; source manuscript retained verbatim",
+    "Same-account negative-scan interpretation and deployment require complete writer-lock evidence",
+    "Original released request remains released and is not re-executed",
+    "User already authorized task fixes and GitHub publication; this source phase adds no permission request"
+  ],
+  "offline_request": {
+    "key": "ndu-colab-history-scan-offline-282018-v1",
+    "wrapper_bytes": 7672,
+    "wrapper_sha256": "de647392daa1bbbf2f7c3d2013ee4b93f3de6e3e9d61a53faadaf52cb2e176dd",
+    "source_pack_bytes": 20520,
+    "source_pack_sha256": "5e5b40a7cea2bd48b49798b092b48677f0374c88aff336de1ee7a88556d4952a",
+    "expected_new_qualification_entries": 1,
+    "expected_cases": 17,
+    "host_timeout_seconds": 60,
+    "CPU_seconds": [
+      50,
+      55
+    ],
+    "memory_bytes": 268435456,
+    "new_private_root": "/home/qian-qi/.cache/ndu-colab-history-scan-282018-v1"
+  },
+  "actual": {
+    "offline": null,
+    "account_readonly": null,
+    "installed_successor": null,
+    "cloud_bind": null
+  },
+  "all_writers_verified": false
+}
