@@ -1,0 +1,82 @@
+{
+  "base": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "before_claiming_fixed": "Full original third-gate evidence must be read when access returns, and a new separately authorized standard run must produce complete actual evidence. Static changes alone do not close any actual failed test.",
+  "candidate_patch": {
+    "actual_rust_gate_runs": 0,
+    "bytes": 75606,
+    "change": "Only observed_at = checked(now_ms - 1) * 1000; original objective deadline, assertions, AuthBus and WAL paths unchanged.",
+    "changed_from_c8": [
+      "codex-rs/hepta-agentd/src/state_isolation_tests.rs"
+    ],
+    "patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+    "production_activated": false,
+    "status": "source_reviewed_not_Rust_revalidated"
+  },
+  "diagnostic_requirements": [
+    "Retain primary test/caller Result before mock teardown can obscure its context; keep expected one request and all success assertions.",
+    "Save stdout, stderr and fresh full JUnit even on failure; distinguish six default ignored entries from 331 actually selected cases.",
+    "Bind tested baseline-plus-patch identity separately from the workflow/control commit.",
+    "Do not accept artifact upload success, an empty formatter diff or a command exit without required test outcomes as a Rust gate pass."
+  ],
+  "exact_commands_inherited_not_run": [
+    [
+      "cargo",
+      "build",
+      "--locked",
+      "--profile",
+      "dev-small",
+      "-p",
+      "codex-cli",
+      "--bin",
+      "codex"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked",
+      "--retries",
+      "0",
+      "--cargo-profile",
+      "dev-small"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked",
+      "--profile",
+      "dev-small"
+    ],
+    [
+      "just",
+      "fmt"
+    ],
+    [
+      "git",
+      "diff",
+      "--check"
+    ]
+  ],
+  "executable_request_or_authorization": false,
+  "minimum_changes_to_failed_setup": [
+    "Build the genuine locked codex-cli binary using the same dev-small profile and absolute CARGO_TARGET_DIR before the standard suite.",
+    "Use a short newly owned TMPDIR and record exact socket path bytes; do not remove test cases or alter sandbox/authority.",
+    "Apply only the already-reviewed observed_at fixture correction relative to C8, preserving original deadline and all auth/WAL assertions."
+  ],
+  "required_tests_exact": [
+    "registry_read_and_bounded_enumeration_use_actual_admission_and_reject_revocation",
+    "registry_read_refuses_empty_busy_and_poisoned_original_owner",
+    "current_enumeration_cannot_backdate_an_expired_registered_realization",
+    "signed_objective_enumerates_original_prompt_owner_and_rejects_changed_publication_inputs",
+    "canonical_objective_handoff_rejects_provider_returned_substitution_before_runner",
+    "durable_deadline_rejects_expiry_without_rounding_up_or_overflow",
+    "preparation_uses_the_earlier_budget_or_durable_deadline",
+    "canonical_runner_uses_the_durable_running_generation_and_fence",
+    "current_durable_run_start_requires_live_owner_trust"
+  ],
+  "schema": "ndu.objective.next-standard-gate-requirements.v1",
+  "short_owned_tmpdir_inherited": "/tmp/h222d-obj4"
+}

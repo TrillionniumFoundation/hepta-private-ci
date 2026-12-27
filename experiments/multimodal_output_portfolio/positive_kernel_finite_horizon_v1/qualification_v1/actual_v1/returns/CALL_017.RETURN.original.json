@@ -1,0 +1,33 @@
+{
+  "items": [
+    [
+      "ordinal",
+      17
+    ],
+    [
+      "label",
+      "Q08:unnormalized_kernel"
+    ],
+    [
+      "role",
+      "backward"
+    ],
+    [
+      "status",
+      "raised"
+    ],
+    [
+      "error_type",
+      "ValueError"
+    ],
+    [
+      "message",
+      "Exact positive normalized kernel required"
+    ],
+    [
+      "traceback",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 121, in backward\n    _validate_action(action, len(optimal[t + 1]))\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 75, in _validate_action\n    raise ValueError(\"Exact positive normalized kernel required\")\nValueError: Exact positive normalized kernel required\n"
+    ]
+  ],
+  "type": "dict"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    [
+      "ordinal",
+      19
+    ],
+    [
+      "label",
+      "Q08:kernel_dimension"
+    ],
+    [
+      "role",
+      "backward"
+    ],
+    [
+      "status",
+      "raised"
+    ],
+    [
+      "error_type",
+      "ValueError"
+    ],
+    [
+      "message",
+      "Kernel must cover the entire next state layer"
+    ],
+    [
+      "traceback",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 121, in backward\n    _validate_action(action, len(optimal[t + 1]))\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 71, in _validate_action\n    raise ValueError(\"Kernel must cover the entire next state layer\")\nValueError: Kernel must cover the entire next state layer\n"
+    ]
+  ],
+  "type": "dict"
+}

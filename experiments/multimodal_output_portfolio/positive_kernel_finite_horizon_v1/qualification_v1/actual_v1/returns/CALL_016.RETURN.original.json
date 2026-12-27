@@ -1,0 +1,33 @@
+{
+  "items": [
+    [
+      "ordinal",
+      16
+    ],
+    [
+      "label",
+      "Q08:float_error"
+    ],
+    [
+      "role",
+      "action_error"
+    ],
+    [
+      "status",
+      "raised"
+    ],
+    [
+      "error_type",
+      "TypeError"
+    ],
+    [
+      "message",
+      "action error operand must be an explicit exact Fraction"
+    ],
+    [
+      "traceback",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/experiment.py\", line 68, in call\n    value = fn(*args, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 27, in action_error\n    _fraction(value, \"action error operand\")\n  File \"/workspace/scratch/29c21622cfa1/ndu_finite_horizon_qualification_v1/source/error_bounds.py\", line 13, in _fraction\n    raise TypeError(name + \" must be an explicit exact Fraction\")\nTypeError: action error operand must be an explicit exact Fraction\n"
+    ]
+  ],
+  "type": "dict"
+}

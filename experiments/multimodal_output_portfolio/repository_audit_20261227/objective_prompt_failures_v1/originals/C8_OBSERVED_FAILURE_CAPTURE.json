@@ -1,0 +1,69 @@
+{
+  "archive": {
+    "bytes": 85651,
+    "sha256": "4027506bcc49f878429b410cd3dc8949b6611b1e8eed9dcdc4f0de556639c163"
+  },
+  "capture": "/home/qian-qi/hepta-cell-audit-222d-20261227/objective-runtime-failure-c8f882-v1",
+  "failed": 35,
+  "junit": {
+    "bytes": 137949,
+    "sha256": "a27bfd8c98aeab7b561c8e62cdbefd589758a14e26097b2d4bb2580b102a2924"
+  },
+  "other_failures": [
+    {
+      "classname": "codex-hepta-agentd",
+      "contains_sun_len": false,
+      "name": "state::isolation_tests::current_durable_run_start_requires_live_owner_trust",
+      "text": "\n            \nthread 'state::isolation_tests::current_durable_run_start_requires_live_owner_trust' (3063813) panicked at hepta-agentd/src/state_isolation_tests.rs:631:10:\nappend expired durable record: InvalidSnapshot(\"admission\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n            \n\nrunning 1 test\ntest state::isolation_tests::current_durable_run_start_requires_live_owner_trust ... FAILED\n\nfailures:\n\nfailures:\n    state::isolation_tests::current_durable_run_start_requires_live_owner_trust\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 275 filtered out; finished in 0.36s\n\n\n\n            \n\nthread 'state::isolation_tests::current_durable_run_start_requires_live_owner_trust' (3063813) panicked at hepta-agentd/src/state_isolation_tests.rs:631:10:\nappend expired durable record: InvalidSnapshot(\"admission\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n        "
+    },
+    {
+      "classname": "codex-hepta-agentd::native_terminal_capture_driver",
+      "contains_sun_len": false,
+      "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "text": "\n            \nError: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"Cargo binary was not found at /home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-bd3b-v1/target/dev-small/codex\" }\n\n            \n\nrunning 1 test\ntest actual_driver_captures_censored_evidence_and_recovers_cancelled_reply ... FAILED\n\nfailures:\n\nfailures:\n    actual_driver_captures_censored_evidence_and_recovers_cancelled_reply\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\n\n\n\n            \nError: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"Cargo binary was not found at /home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-bd3b-v1/target/dev-small/codex\" }\n\n\n        "
+    },
+    {
+      "classname": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "contains_sun_len": false,
+      "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "text": "\n            \nError: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"Cargo binary was not found at /home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-bd3b-v1/target/dev-small/codex\" }\n\n            \n\nrunning 1 test\ntest actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends ... FAILED\n\nfailures:\n\nfailures:\n    actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s\n\n\n\n            \nError: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"Cargo binary was not found at /home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-bd3b-v1/target/dev-small/codex\" }\n\n\n        "
+    },
+    {
+      "classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "contains_sun_len": false,
+      "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "text": "\n            \nError: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"Cargo binary was not found at /home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-bd3b-v1/target/dev-small/codex\" }\n\n            \n\nrunning 1 test\ntest cold_history_preserves_outcome_ack_without_claiming_relation_admission ... FAILED\n\nfailures:\n\nfailures:\n    cold_history_preserves_outcome_ack_without_claiming_relation_admission\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s\n\n\n\n            \nError: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"Cargo binary was not found at /home/qian-qi/hepta-cell-audit-222d-20261227/objective-validation-bd3b-v1/target/dev-small/codex\" }\n\n\n        "
+    },
+    {
+      "classname": "codex-hepta-agentd::runtime_codex_product_e2e",
+      "contains_sun_len": false,
+      "name": "runtime_codex_product_caller_commits_one_authorized_terminal_turn",
+      "text": "\n            \nthread 'runtime_codex_product_caller_commits_one_authorized_terminal_turn' (3065011) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:\nVerifications failed:\n- Mock #1.\nExpected range of matching incoming requests: == 1\nNumber of matched incoming requests: 0\n\nThe server did not receive any request.\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n            \n\nrunning 1 test\ntest runtime_codex_product_caller_commits_one_authorized_terminal_turn ... FAILED\n\nfailures:\n\nfailures:\n    runtime_codex_product_caller_commits_one_authorized_terminal_turn\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s\n\n\n\n            \n\nthread 'runtime_codex_product_caller_commits_one_authorized_terminal_turn' (3065011) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:\nVerifications failed:\n- Mock #1.\nExpected range of matching incoming requests: == 1\nNumber of matched incoming requests: 0\n\nThe server did not receive any request.\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n        "
+    }
+  ],
+  "passed": 296,
+  "skipped": 0,
+  "sun_len_failure_count": 30,
+  "test_stage": {
+    "child_system_cpu_seconds": 36.572944,
+    "child_user_cpu_seconds": 144.66753,
+    "children_cumulative_maxrss_kib": 3161044,
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked",
+      "--retries",
+      "0",
+      "--cargo-profile",
+      "dev-small"
+    ],
+    "exit_code": 100,
+    "name": "test",
+    "stderr": "test.stderr.log",
+    "stdout": "test.stdout.log",
+    "wall_seconds": 126.2117430891376
+  },
+  "testcases": 331
+}
