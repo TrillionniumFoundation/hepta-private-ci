@@ -1,0 +1,66 @@
+{
+  "Git_mutations": 0,
+  "blocking_findings": [
+    "B01 contradictory baseline_generation/baseline phase gate",
+    "B02 missing operator_preparation on restored public binding"
+  ],
+  "candidate_imports": 0,
+  "candidate_post_review_pins": {
+    "SOURCE_PACKET.json": {
+      "bytes": 997598,
+      "sha256": "a89e91d61ad8b4a2057d23fed335fd3e36ed6fd5871f696bba25f0a73914004c"
+    },
+    "execution/EXECUTOR_MANIFEST.json": {
+      "bytes": 879,
+      "sha256": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170"
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "bytes": 11192,
+      "sha256": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d"
+    }
+  },
+  "candidate_root": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2_runner",
+  "file_manifest": {
+    "bytes": 641,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_wrapper_peer_v1/FILE_MANIFEST.json",
+    "sha256": "0cdebf9716bb53cbfcd3e24f408837b43e89bf6d45083b73e762b40e1bf49377"
+  },
+  "identity_checks": 338,
+  "identity_checks_passed": true,
+  "normal_starts": 0,
+  "original_candidate_unchanged": true,
+  "outstanding": "Independent author revision and exact-delta review. Current main-diff task deferred for this higher-priority wrapper review.",
+  "private_body_reads": 0,
+  "review": {
+    "bytes": 14649,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_wrapper_peer_v1/REVIEW.json",
+    "sha256": "357cc06f63e6f3f152c0bd960a9220958b5030574c22bc75f39200d3d912d360"
+  },
+  "reviewed_new_python_files": [
+    "source/research/mm4_contract.py",
+    "source/research/mm4_direct.py",
+    "source/research/mm4_direction_math.py",
+    "source/research/mm4_fees.py",
+    "source/research/mm4_inputs.py",
+    "source/research/mm4_phase_control.py",
+    "source/research/mm4_restore.py",
+    "source/research/mm4_result.py",
+    "source/research/mm4_stage_a.py",
+    "source/research/mm4_stage_b.py",
+    "source/research/mm4_target_cache.py",
+    "source/research/mm4_targets.py",
+    "source/research/mm4_training.py",
+    "source/runner/mm4_environment.py",
+    "source/runner/mm4_public.py",
+    "source/runner/mm4_resume.py",
+    "source/runner/run_modal4.py",
+    "execution/execute_modal4.py",
+    "execution/mm4_success.py",
+    "execution/verify_stage_a.py"
+  ],
+  "root": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_wrapper_peer_v1",
+  "schema": "repo-audit.modal4.wrapper-peer.handoff.v1",
+  "science_calls": 0,
+  "scope_note": "M01: integrity validators do invoke existing seal/hash functions; no new owner construction or scientific replay.",
+  "status": "SOURCE_REVIEW_COMPLETE_CANDIDATE_HOLD"
+}

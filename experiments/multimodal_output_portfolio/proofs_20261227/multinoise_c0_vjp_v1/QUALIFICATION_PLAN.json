@@ -1,0 +1,56 @@
+{
+  "acceptance_conditions": [
+    {
+      "id": "V01",
+      "purpose": "m1/m2 layout and scalar-risk relation",
+      "requires": "Explicit plus/minus mapping; compare each child direction, not only symmetric values."
+    },
+    {
+      "id": "V02",
+      "purpose": "radial zero/signed zero and small nonzero radius",
+      "requires": "Finite continuous g=0; no 0/0, undeclared clipping, underflow or shared scalar/radial assumption for m>1."
+    },
+    {
+      "id": "V03",
+      "purpose": "Complete five variable groups",
+      "requires": "Independent child/ell/beta/kappa/nu directions and JVP-dot-VJP. Joint direction alone does not independently validate each block."
+    },
+    {
+      "id": "V04",
+      "purpose": "CFL interior/equality/outside",
+      "requires": "Exact input-word CFL; justified F64 sign/sum error check; zero partial allowed at boundary; reject outside admitted profile; never clamp negative bars."
+    },
+    {
+      "id": "V05",
+      "purpose": "Max unique/tie/near-tie/negative seed",
+      "requires": "Retain all roots, mask and first-max choice; separate branch/Clarke from actual directional derivative; no real winner claim without root intervals."
+    },
+    {
+      "id": "V06",
+      "purpose": "Handle/source/layout/nonfinite/EOF/retention faults",
+      "requires": "Original errors before rejection, same-session immutable primal, distinct returned/durable/unknown counters, no fallback."
+    },
+    {
+      "id": "V07",
+      "purpose": "Clock and exterior fee",
+      "requires": "Exact model h, no silent integer-microsecond conversion; fee applied once outside root; no Q24/F64 relabeling."
+    },
+    {
+      "id": "V08",
+      "purpose": "Real native/Runtime/HIA boundary",
+      "requires": "Real pinned build, complete raw requests/returns and numerical receipt; native correctness separate from HIA registration/refinement."
+    }
+  ],
+  "executed_cases_in_current_task": 0,
+  "future_execution_must_freeze": [
+    "all request words and counts",
+    "step sizes and separate resolved signal bounds",
+    "root/derivative tolerances with their error model",
+    "source/build/profile/normal authorization",
+    "CPU/memory/wall/storage cap",
+    "failure/no-retry policy"
+  ],
+  "old_qualifications_replayed": 0,
+  "schema": "ndu.multinoise.c0-future-qualification-plan.v1",
+  "status": "UNEXECUTED_NOT_AUTHORIZED_BY_THIS_REVIEW"
+}

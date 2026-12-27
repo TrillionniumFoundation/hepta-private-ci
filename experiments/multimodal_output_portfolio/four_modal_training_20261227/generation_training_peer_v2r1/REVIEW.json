@@ -1,0 +1,274 @@
+{
+  "author_revision_identity": {
+    "bytes": 16475,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2r1_runner/REVISION_IDENTITY.json",
+    "sha256": "ad374da826d22d9200ce7db9a227464e9dd658f20764278549b05fbf2890aed7"
+  },
+  "binding_and_execution_review": {
+    "A_R_B_unique_outputs_and_keys": true,
+    "A_before_target_transfer": "Normal A plus both complete archives, full typed192 readback and actual independent normal R are required before the operator 2+8 transfer. TargetIO requires this same generation identity.",
+    "R_metadata_extra": "LIVE_RECOVERY_INTEGRITY_RETURN.json and explicit scope fields add bounded metadata only; the fixed R caps are unchanged.",
+    "all_ten_template_deltas": "Only explicit new owned root, three key suffixes, source/executor manifest hashes, and changed public-binding byte hash. JSON values otherwise exactly match original templates.",
+    "requests": {
+      "A": {
+        "executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "key": "ndu-modal4-stage-a-first-29c21622-20261226-v2r1",
+        "normal_seconds": 900,
+        "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_q1",
+        "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+      },
+      "B": {
+        "executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "key": "ndu-modal4-stage-b-first-29c21622-20261226-v2r1",
+        "normal_seconds": 1470,
+        "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_training_q1",
+        "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+      },
+      "R": {
+        "executor_manifest_sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd",
+        "key": "ndu-modal4-stage-a-readback-first-29c21622-20261226-v2r1",
+        "normal_seconds": 600,
+        "output": "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/first_generation_readback_q1",
+        "source_manifest_sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+      }
+    },
+    "source_first_and_no_automatic_transition": "Unchanged original execute_modal4/run_modal4/verify_stage_a contract; real source publication and actual bound inputs remain mandatory.",
+    "templates_checked": {
+      "OPERATOR_AFTER_A_R_TARGET_RELEASE.template.json": {
+        "bytes": 13799,
+        "sha256": "c3462e7034c889ecd8e957fa4e4ae1a76f58255be104575a4013f544072cd5d5"
+      },
+      "PENDING_NORMAL_REQUEST_A.json": {
+        "bytes": 1590,
+        "sha256": "56b53afc5927a670518215bdff67c88a7cecb91468770f13164cfe650d3df199"
+      },
+      "PENDING_NORMAL_REQUEST_B.json": {
+        "bytes": 1561,
+        "sha256": "ed4fb52f4b0f78eca7b42e756dcc20238e5ffc2c9d19b3fa87547ecc02407d3b"
+      },
+      "PENDING_NORMAL_REQUEST_R.json": {
+        "bytes": 1559,
+        "sha256": "a97962d26933af688ba3d36c2824e5ef91a99d2af31bdd6205ef8eae0d099a56"
+      },
+      "ROOT_PUBLICATION_A.template.json": {
+        "bytes": 877,
+        "sha256": "c7d23f2bb805e62de1185fa4deb39098fdce2045ee9aef4fd5ae4490bebd05c3"
+      },
+      "ROOT_PUBLICATION_B.template.json": {
+        "bytes": 1192,
+        "sha256": "5de6886f3baa8e9caef60f9cf4719ff6badba37850ce8a770ea37a410db2799c"
+      },
+      "ROOT_PUBLICATION_R.template.json": {
+        "bytes": 610,
+        "sha256": "bcdb66ce0292d9497cfc5b5caf3b4b9c8affe3a839c778e7dcb990403fe67fd1"
+      },
+      "ROOT_PUBLIC_INPUT_BINDING.proposed.json": {
+        "bytes": 6220,
+        "sha256": "170f1026b7e7536d9c94f4845b9f505fbb830b0cc36dae12658a37cf2b9aae2d"
+      },
+      "ROOT_STAGE_A_READBACK_BINDING.template.json": {
+        "bytes": 2683,
+        "sha256": "528cba398b7b438b92338186937642807f8d98eb30f41c0cd2aa0fe74004d1e6"
+      },
+      "ROOT_STAGE_B_INPUT_BINDING.template.json": {
+        "bytes": 5807,
+        "sha256": "2d67abde8da717399259390407b2b534e90c9dfb80f26a5783f6bf1ea280bfd9"
+      }
+    }
+  },
+  "candidate": {
+    "bytes": 1003583,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2r1_runner/SOURCE_PACKET.json",
+    "sha256": "f9a2f30bba27b1fa80353e356982b99f25bb0064bda292e2f4425729781bcd09"
+  },
+  "candidate_handoff": {
+    "bytes": 3351,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2r1_runner/SOURCE_HANDOFF.json",
+    "sha256": "035b93cc4a5572d997dca0077709b3d1630d08e4ce4bb616de0f12375c325554"
+  },
+  "changes": {
+    "changed_existing_members": 8,
+    "changed_python": [
+      "execution/verify_stage_a.py",
+      "source/research/mm4_stage_b.py",
+      "source/research/mm4_targets.py",
+      "source/runner/mm4_resume.py"
+    ],
+    "deleted_members": 0,
+    "four_retention_modules_and_27_type_registry": true,
+    "inherited_members_recompared_to_originals": 56,
+    "new_file": "source/REVISION.json",
+    "new_members": 1,
+    "old_members_unchanged": 75,
+    "original_eleven_core": true,
+    "protocol_math_costs_capacity_resources_training_target_cache_inputs_and_outer_success": "all exact original bytes",
+    "source_and_executor_files_including_manifests": 84
+  },
+  "conclusion": "所审 V2R1 修订闭包没有剩余确定源码阻断。原 V2 的两项确定准入错误已修正，R 的 seal/hash 范围已明确。该结论不替代实际纯资格、A/R 成功、目标转运或 B 科学结果。",
+  "exact_patch": {
+    "bytes": 19854,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2r1_runner/MINIMAL_V2_TO_V2R1.patch",
+    "sha256": "6ec26a07963dacba80058bde4162e6742554552d6821220f0361bcb7b69b171e"
+  },
+  "exact_semantic_read_scope": {
+    "metadata_full_read": [
+      "SOURCE_HANDOFF.json",
+      "REVISION_IDENTITY.json",
+      "MINIMAL_V2_TO_V2R1.patch",
+      "source/REVISION.json",
+      "source/SOURCE_MANIFEST.json",
+      "execution/EXECUTOR_MANIFEST.json",
+      "execution/PLAN.json",
+      "source/THEORY_AND_EXECUTION_ZH.md"
+    ],
+    "revision_changed_python_full_read": [
+      "execution/verify_stage_a.py",
+      "source/research/mm4_stage_b.py",
+      "source/research/mm4_targets.py",
+      "source/runner/mm4_resume.py"
+    ],
+    "templates": [
+      "OPERATOR_AFTER_A_R_TARGET_RELEASE.template.json",
+      "PENDING_NORMAL_REQUEST_A.json",
+      "PENDING_NORMAL_REQUEST_B.json",
+      "PENDING_NORMAL_REQUEST_R.json",
+      "ROOT_PUBLICATION_A.template.json",
+      "ROOT_PUBLICATION_B.template.json",
+      "ROOT_PUBLICATION_R.template.json",
+      "ROOT_PUBLIC_INPUT_BINDING.proposed.json",
+      "ROOT_STAGE_A_READBACK_BINDING.template.json",
+      "ROOT_STAGE_B_INPUT_BINDING.template.json"
+    ],
+    "unchanged_critical_interfaces_reread": [
+      "source/research/mm4_target_cache.py",
+      "source/core/modal_finite_table.py",
+      "source/runner/run_modal4.py"
+    ],
+    "unchanged_semantics": "Prior complete review is referenced; identity comparison is not mislabeled as a second full semantic reread of every inherited module."
+  },
+  "execution_authorization": false,
+  "executor_manifest": {
+    "bytes": 879,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2r1_runner/execution/EXECUTOR_MANIFEST.json",
+    "sha256": "a3d11635ba4ee2fc25188077261f2dbe46e30762166a4d5b5be749fc277475dd"
+  },
+  "independent_identity_report": {
+    "bytes": 99674,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_wrapper_peer_v2r1/INDEPENDENT_IDENTITIES.json",
+    "sha256": "dc900a281da5a9f5f2cbac2e257d918d47bcd74e711835950edb45c13f42c55a"
+  },
+  "operations": {
+    "Git_mutations": 0,
+    "candidate_compile_or_tests": 0,
+    "candidate_imports": 0,
+    "metadata_identity_checks": 455,
+    "normal_START": 0,
+    "scientific_calls": 0,
+    "targets_media_F32_weights_body_reads": 0
+  },
+  "prior_complete_review": {
+    "bytes": 14649,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_modal4_wrapper_peer_v1/REVIEW.json",
+    "sha256": "357cc06f63e6f3f152c0bd960a9220958b5030574c22bc75f39200d3d912d360"
+  },
+  "prior_complete_review_status_preserved": "HOLD applies to original a89e91d6 only; no original source/report was overwritten or retroactively passed.",
+  "resolved_findings": [
+    {
+      "evidence": [
+        "source/research/mm4_targets.py:68-71",
+        "source/research/mm4_target_cache.py:ReleasedTargets.initial",
+        "source/core/modal_finite_table.py:TargetRelease.release",
+        "source/runner/mm4_resume.py:independent_readback"
+      ],
+      "id": "B01",
+      "original": "TargetIO required baseline while ReleasedTargets supplied baseline_generation.",
+      "resolution": "TargetIO now checks phase_id=baseline_generation, matching the unchanged actual PhaseRetention and ReleasedTargets path. It also matches generation_seal to the exact independently read-back R generation_identity before first target attempt."
+    },
+    {
+      "evidence": [
+        "source/runner/run_modal4.py:113-130",
+        "source/runner/mm4_resume.py:admit_target_release return",
+        "source/research/mm4_stage_b.py:TargetIO construction",
+        "source/research/mm4_targets.py:43-76"
+      ],
+      "id": "B02",
+      "independently_ast_compared_key_set": [
+        "independent_readback_admission",
+        "installer_local_validation_reads",
+        "new_private_body_reads_by_this_admission",
+        "operator_ledger",
+        "scientific_target_release_has_not_occurred",
+        "source_descriptor_full_returns",
+        "source_target_full_returns",
+        "stage_A_job_id"
+      ],
+      "original": "The exact admitted public binding had no operator_preparation field; the target callback attempted that lookup.",
+      "resolution": "run_modal4 retains the actual return of admit_target_release; Stage B now passes that same object explicitly as operator_release. TargetIO requires the exact eight producer keys and records that object. No absent field is fabricated, and the public source binding remains unchanged. The first-source snapshot is inside the existing try so failed status is retained if snapshot publication fails."
+    },
+    {
+      "evidence": [
+        "source/runner/mm4_resume.py:restore",
+        "source/runner/mm4_resume.py:independent_readback",
+        "execution/verify_stage_a.py:restoration and RESULT gates"
+      ],
+      "id": "M01",
+      "original": "Whole-job zero seal/hash wording was broader than the real post-restore validation calls.",
+      "resolution": "GraphView.restore_live zero constructor/forward/seal count remains scoped to that function. Existing table/owner/critic/kernel integrity rechecks are separately recorded as recomputed, while new owner construction or identity replacement and scientific replay remain zero. R producer and B consumer use the same updated schema."
+    }
+  ],
+  "resource_contract": {
+    "AS_bytes": 2147483648,
+    "CPU_quota_percent": 100,
+    "R_work": 480,
+    "nice": 15,
+    "no_completion_guarantee": true,
+    "normal_seconds": {
+      "A": 900,
+      "B": 1470,
+      "R": 600
+    },
+    "python": "/usr/bin/python3.14",
+    "remaining_risks": [
+      "Actual qualified fragmentation identity must be bound by root; source-only review does not invent success pins.",
+      "Per-logical ACK I/O, full A/R/B readbacks and unchanged 2 GiB/caps remain practical execution risks.",
+      "Direct has equal output parameter capacity but a separately trained sample set and no extra drive/critic capacity; no claim of globally optimal Direct or generalization."
+    ],
+    "scientific_A_work": 600,
+    "scientific_B_remaining_work": "1200 minus actual Stage A and B preparation wall; unchanged original code"
+  },
+  "root_next_step": "Root may use this source-delta review in its publication/materialization decision. Every real execution and target transfer still needs its explicit actual bindings.",
+  "schema": "repo-audit.modal4.wrapper-revision-peer.v1",
+  "source_manifest": {
+    "bytes": 11327,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2r1_runner/source/SOURCE_MANIFEST.json",
+    "sha256": "d0001b60af78ef8d1a6e1d873a191f8616f9c83ae0136856d89c3652263c2850"
+  },
+  "status": "SOURCE_DELTA_PASS",
+  "successful_path_counts_preserved": {
+    "A_logical": 2368,
+    "A_named": 1102,
+    "B_logical": 5985,
+    "B_named": 2785,
+    "FD": 0,
+    "LP": 0,
+    "R_scientific": 0,
+    "VJP": 0,
+    "baseline_bundles": 48,
+    "baseline_payloads": 192,
+    "count_scope": "Source-derived successful path. No actual A/R/B calls are claimed by this peer.",
+    "direct_bundles": 32,
+    "direct_payloads": 128,
+    "encoder": 0,
+    "fresh_LINEARIZE": 16,
+    "operator_returns_and_installer_reads": "separately admitted actual ledger; not erased by first-scientific-read claim",
+    "scientific_target_descriptor_returns": 2,
+    "scientific_target_payload_returns": 8,
+    "shared_bundles": 48,
+    "shared_payloads": 192,
+    "target_decodes": 8,
+    "total_bundles": 128,
+    "total_logical": 8353,
+    "total_named": 3887,
+    "total_payloads": 512
+  }
+}

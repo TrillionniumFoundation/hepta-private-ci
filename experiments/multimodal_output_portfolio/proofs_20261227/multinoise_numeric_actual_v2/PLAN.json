@@ -1,0 +1,91 @@
+{
+  "CPU_soft_hard_seconds": [
+    220,
+    230
+  ],
+  "actions": [
+    [
+      [
+        0.12,
+        -0.08
+      ],
+      [
+        [
+          0.7,
+          0.2
+        ],
+        [
+          0.1,
+          0.6
+        ]
+      ],
+      0.0
+    ],
+    [
+      [
+        -0.09,
+        0.11
+      ],
+      [
+        [
+          0.5,
+          -0.15
+        ],
+        [
+          0.2,
+          0.8
+        ]
+      ],
+      0.04
+    ]
+  ],
+  "beta": 0.2,
+  "each_risk_kind_has_its_own_fixed_external_forcing": true,
+  "external_normal_wall_cap_seconds": 240,
+  "global_n": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "grid_side": "4*n",
+  "kappa": 0.1,
+  "limits_are_upper_bounds_not_completion_guarantees": true,
+  "local_n": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "m": 2,
+  "nu": 0.7,
+  "planned_scalar_bisection_updates": {
+    "global": 920125440,
+    "local": 3932160,
+    "outside": 192,
+    "total": 924057792
+  },
+  "predecessor_source": {
+    "bytes": 10901,
+    "sha256": "932c29165deb9ed30922311edb5834661bd947a272ae40e4b2d1c1eff308e0c3"
+  },
+  "predeclared_checks": [
+    "all finite and original files retained",
+    "root residual <=1e-12",
+    "finest global Linf < coarsest Linf /4",
+    "last local ratio in[3,5]",
+    "outside-CFL increased child decreases root"
+  ],
+  "profile": "ndu.multinoise.manufactured.periodic.v2",
+  "risk_models": [
+    "component",
+    "radial"
+  ],
+  "root_bisections": 48,
+  "source_file": {
+    "bytes": 13294,
+    "sha256": "77775089bf54f42b0f43c192321dbe128f32407639f15a734287639760b41258"
+  },
+  "target_or_model_inputs": 0
+}

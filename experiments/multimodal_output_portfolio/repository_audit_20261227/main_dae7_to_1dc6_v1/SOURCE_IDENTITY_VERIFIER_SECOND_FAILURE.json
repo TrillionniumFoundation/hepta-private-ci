@@ -1,0 +1,17 @@
+{
+  "schema": "repo-audit.metadata-verifier-correction.v1",
+  "original_script": {
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_main_delta_dae7_1dc6_v1/verify_read_source_identities_v2.py",
+    "bytes": 5783,
+    "sha256": "9509003f4323cb579a68c5fbe498b6569801ee3463f759e2d1a12ac4865c1ec3"
+  },
+  "failure": {
+    "type": "KeyError",
+    "key": "research/hcsn_audit_20261227/runtime/cloud_v2/colab/qualification_source.py",
+    "line": 62
+  },
+  "cause": "The verification report lists a source filename relative to the cloud bundle; the published source is in cloud_v2/, while four result artifacts are in cloud_v2/colab/.",
+  "correction": "Use the exact already-verified published path for the source; retain all 19 extracted original byte files and revalidate existing extracts instead of writing them again.",
+  "candidate_or_repository_changes": false,
+  "science_calls": 0
+}

@@ -1,0 +1,338 @@
+{
+  "action_max": {
+    "aliases": "Scatter-add every actual action/input occurrence exactly once.",
+    "finite_only": true,
+    "mode": "FIRST_MAX_LOWEST_INDEX",
+    "real_winner": "Independent real-root intervals plus strict gap required; otherwise F64_SELECTED_BRANCH only",
+    "retained": [
+      "all roots and conditioning/source",
+      "winner",
+      "complete active equality mask",
+      "rule version"
+    ],
+    "same_h_and_risk_kind": true,
+    "seed": "b to chosen action only",
+    "selection": "initialize 0, replace only on strictly greater root; copy selected original root word",
+    "tie": "finite numeric == including +/-0, not isclose or bit equality",
+    "tie_semantics": "one branch/Clarke choice, not all directional derivatives or unique Jacobian"
+  },
+  "authority": "DENY_ALL; numeric receipt grants no dispatch/artifact/model authority.",
+  "coefficient_axis": [
+    "ell",
+    "beta",
+    "kappa",
+    "nu"
+  ],
+  "derivative_semantics": "Real implicit direct-stencil formula evaluated at retained F64 primal; not IEEE execution AD, not hard-codec derivative.",
+  "ell_scope": "External independent input. State/parameter dependencies of ell and other slots require upstream chain accumulation once.",
+  "encoding": {
+    "arrays": "C contiguous <f8, size exactly 8*product(shape), no object dtype/padding/implicit transpose",
+    "f64_word": "Exactly 16 lowercase IEEE754 binary64 hex digits. Preserve signed zero, no JSON float substitute.",
+    "finite": "All numeric request/return fields finite; raw error/return retained before reject, no NaN/Inf repair.",
+    "max_VJP_per_context": 1,
+    "max_commands": 4096,
+    "max_line_bytes": 32768,
+    "max_live_contexts": 1024,
+    "request_digest": "Canonical request excluding LF; file retention SHA includes complete LF.",
+    "sha256": "Full 64 hex digits, never truncate.",
+    "transport": "New canonical ASCII JSON Lines: sorted keys, compact separators, exactly one LF. Strict key set, no duplicates/noncanonical forms."
+  },
+  "equation": "(1+beta*h)*y+kappa*h*y^3=sum(children)/(2*m)+h*ell-nu*h*R(z)",
+  "fixed": [
+    "h",
+    "m",
+    "uniform law 1/(2*m)",
+    "noise geometry",
+    "risk enum"
+  ],
+  "floating_options": "No silent fast-math/reassociation/FMA or FTZ/DAZ assumptions; a changed mode requires another named profile. No floating environment verified here.",
+  "h_cotangent_scope": "FIXED_NOT_REQUESTED, not a zero total derivative of trainable h",
+  "hia_control": {
+    "arithmetic": "Checked u64 arithmetic and range rejection; never silently truncate u128.",
+    "catalog": "Actual manifest/backend/catalog must match before future registration; supplied saved observations are not unified.",
+    "dispatch": "bool is not atomic reservation/execution; admitted Runtime scheduler must reserve/invoke/reconcile/release separately.",
+    "missing": [
+      "HIA F64/sqrt/tanh/cubic/VJP opcodes",
+      "native-C0 external import in saved backend",
+      "new Runtime registration",
+      "Q24/F64 equivalence"
+    ],
+    "observed_ABI": "integer/bool scalar inputs, at most one scalar/unit result",
+    "proposed_signature": "admit_numeric_descriptor_v1(profile_token:u64,manifest_token:u64,lease_token:u64,remaining_calls:u64,requested_calls:u64,remaining_bytes:u64,requested_bytes:u64,remaining_cpu_ms:u64,requested_cpu_ms:u64)->bool",
+    "tokens": "Host-owned registry handles resolving full pinned identities/leases, not truncated SHA or reinterpreted F64 values."
+  },
+  "independent_slots": [
+    "children",
+    "ell",
+    "beta",
+    "kappa",
+    "nu"
+  ],
+  "initial_proposed_domain": {
+    "abs_children_max": "8",
+    "abs_ell_max": "8",
+    "abs_seed_max": "65536",
+    "beta_exact": [
+      "0",
+      "1"
+    ],
+    "cfl_exact": "16*exact_f64(nu)^2*m*exact_f64(h)<=27",
+    "h_exact": [
+      "1/65536",
+      "1"
+    ],
+    "kappa_exact": [
+      "0",
+      "1"
+    ],
+    "m": [
+      1,
+      8
+    ],
+    "new_domain_not_inherited_from_old_scalar": true,
+    "nu_exact": [
+      "0",
+      "1"
+    ],
+    "outside_CFL": "Reject; a separate diagnostic profile would be required.",
+    "real_magnitude_only": {
+      "D_max": 1730,
+      "abs_rhs_max": 24,
+      "abs_root_max": 24
+    },
+    "source_manufactured_m": 2
+  },
+  "numeric_profile": "ndu.native-multinoise-direct-stencil-c0.f64-shadow.v1",
+  "numerical_algorithm_obligations": [
+    "radial z=0 explicitly returns g=0 without evaluating 0/0",
+    "no undeclared small-r clipping; pin stable norm/quotient or certified expansion",
+    "preserve original root/residual/width/partials before finite or tolerance gates",
+    "CFL equality admits zero child partial; no inherited strict-positive gate",
+    "no clipping negative floating partials to pass a theorem gate"
+  ],
+  "outside_fee": "Not inside primitive. net=y-fee gives separate fee_bar=-seed.",
+  "primal_return_fields": [
+    "schema",
+    "operation",
+    "sequence",
+    "request_sha256",
+    "conditioning_sha256",
+    "profile_sha256",
+    "source_manifest_sha256",
+    "session_handle",
+    "m",
+    "risk_kind",
+    "h_word",
+    "coefficient_words",
+    "children_words",
+    "root_word",
+    "mean_word",
+    "stencil_scale_word",
+    "rhs_word",
+    "z_words",
+    "risk_word",
+    "risk_gradient_words",
+    "denominator_word",
+    "unit_children_partials_words",
+    "unit_coefficient_partials_words",
+    "root_diagnostics",
+    "derivative_semantics",
+    "authority"
+  ],
+  "requests": {
+    "C0_STEP": [
+      "schema",
+      "operation",
+      "sequence",
+      "conditioning_sha256",
+      "profile_sha256",
+      "source_manifest_sha256",
+      "m",
+      "risk_kind",
+      "h_word",
+      "coefficient_words",
+      "children_words"
+    ],
+    "C0_VJP": [
+      "schema",
+      "operation",
+      "sequence",
+      "profile_sha256",
+      "source_manifest_sha256",
+      "session_handle",
+      "original_primal_request_sha256",
+      "seed_word"
+    ],
+    "HELLO": [
+      "schema",
+      "operation",
+      "sequence",
+      "profile_sha256",
+      "source_manifest_sha256"
+    ],
+    "QUIT": [
+      "schema",
+      "operation",
+      "sequence"
+    ],
+    "children_words": "m nested pairs [plus,minus]",
+    "coefficient_words": "4 words ell,beta,kappa,nu",
+    "handle": "Actual issued immutable primal, exact request and same live process. No caller-made/cross-process reuse.",
+    "sequence_rule": "Consecutive positive integers beginning HELLO=1; unsupported commands/fields refuse and stop."
+  },
+  "retention": {
+    "after": "raw complete return/error before semantic inspection",
+    "before": "request and intent under published numeric retention profile",
+    "counts": [
+      "attempted",
+      "returned",
+      "recorded",
+      "durable",
+      "refused",
+      "unknown"
+    ],
+    "failure": "Prefix preserved; no auto retry, failed handle reuse, or old scalar fallback.",
+    "success": [
+      "all operations counted",
+      "all original typed/array words readback",
+      "close marker plus process and normal success",
+      "full streams EOF/bytes",
+      "source-after identical",
+      "stream archive SHA/CRC/EOF",
+      "QUIT/exit0"
+    ]
+  },
+  "risk_kind": [
+    "component",
+    "radial"
+  ],
+  "root_diagnostics": {
+    "CFL": "Bind exact h/nu words and m, distinct from floating derivative-error proof.",
+    "algorithm": "Complete implementation source pin; implicit formula is not AD of bisection.",
+    "fields": [
+      "algorithm_id",
+      "iterations",
+      "lower_word",
+      "upper_word",
+      "width_word",
+      "residual_word",
+      "residual_semantics",
+      "bracket_semantics",
+      "cfl_exact_input_check"
+    ],
+    "residual_and_bracket": "Ordinary F64 diagnostics unless separately supplied real directed certificates."
+  },
+  "schema": "ndu.multinoise.c0-proposed-abi.v1",
+  "shapes": {
+    "max_per_point": {
+      "active_mask": [
+        "K"
+      ],
+      "child_bars": [
+        "K",
+        "m",
+        2
+      ],
+      "chosen_index": [],
+      "coefficient_bars": [
+        "K",
+        4
+      ],
+      "root": [
+        "K"
+      ]
+    },
+    "optional_batch": {
+      "B_bound": "Separate execution profile must fix a finite B; no unbounded batch here.",
+      "K_range": [
+        1,
+        8
+      ],
+      "child_offset": "(((b*K+a)*m+j)*2+sign)",
+      "children": [
+        "B",
+        "K",
+        "m",
+        2
+      ],
+      "coefficient_offset": "((b*K+a)*4+slot)",
+      "coefficients": [
+        "B",
+        "K",
+        4
+      ],
+      "h": [],
+      "implicit_broadcast": false
+    },
+    "primal": {
+      "denominator": [],
+      "mean": [],
+      "risk": [],
+      "risk_gradient": [
+        "m"
+      ],
+      "root": [],
+      "unit_children_partials": [
+        "m",
+        2
+      ],
+      "unit_coefficient_partials": [
+        4
+      ],
+      "z": [
+        "m"
+      ]
+    },
+    "request": {
+      "beta": [],
+      "children": [
+        "m",
+        2
+      ],
+      "ell": [],
+      "h": [],
+      "kappa": [],
+      "nu": []
+    },
+    "vjp": {
+      "children_bar": [
+        "m",
+        2
+      ],
+      "coefficient_bar": [
+        4
+      ]
+    }
+  },
+  "sign_axis": [
+    "plus",
+    "minus"
+  ],
+  "source_admission": [
+    "published source/profile/build closure",
+    "actual binary SHA and toolchain/build receipt",
+    "libm/compiler/flags and norm/tanh/root implementations",
+    "input artifact shape/layout/bytes/SHA",
+    "model-reference h and units",
+    "normal parent job/operation identity",
+    "explicit work/CPU/memory/wall/byte budgets"
+  ],
+  "status": "SOURCE_ONLY_NOT_IMPLEMENTED_NOT_REGISTERED_NOT_QUALIFIED",
+  "vjp_return_fields": [
+    "schema",
+    "operation",
+    "sequence",
+    "request_sha256",
+    "original_primal_request_sha256",
+    "profile_sha256",
+    "source_manifest_sha256",
+    "session_handle",
+    "seed_word",
+    "children_bar_words",
+    "coefficient_bar_words",
+    "h_cotangent_scope",
+    "derivative_semantics",
+    "authority"
+  ],
+  "z": "(c[j,0]-c[j,1])/(2*sqrt(m*h))"
+}

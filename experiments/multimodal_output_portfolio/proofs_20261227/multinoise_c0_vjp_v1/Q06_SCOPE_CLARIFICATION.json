@@ -1,0 +1,51 @@
+{
+  "actual_originals_independently_read_in_this_task": false,
+  "bindings": [
+    {
+      "bytes": 25900,
+      "name": "sources/qualify_fragmentation.py",
+      "original_path": "/workspace/scratch/29c21622cfa1/runtime_hia_multimodal_retention_v1/frozen_source/qualify_fragmentation.py",
+      "review_scope": "current Q06 label/predicate only; frozen pure8 unchanged",
+      "sha256": "8caea963f196926949ca3ae66b713aaf2e694ab73772b08b7930ff17c649aded"
+    },
+    {
+      "bytes": 19473,
+      "name": "sources/mm4_recording.py",
+      "original_path": "/workspace/scratch/29c21622cfa1/runtime_hia_multimodal_retention_v1/frozen_source/mm4_recording.py",
+      "review_scope": "current _capture/retain/close ordering only",
+      "sha256": "a1d9f370ed1c0065b1b78773f1c7a8adc5b78a6a0388058148de692720bb1a93"
+    },
+    {
+      "bytes": 6755,
+      "name": "sources/modal_recording.py",
+      "original_path": "/workspace/scratch/29c21622cfa1/runtime_hia_multimodal_retention_v1/frozen_source/vendor/modal_recording.py",
+      "review_scope": "current call/snapshot/record ordering only",
+      "sha256": "df6a1168034caa92f344be2316dc3d3545eb3cee86f815cb14cd572310bc495f"
+    }
+  ],
+  "future_change": "Clarify documentation and optionally assert all separate fields in a new version; keep frozen source/result and 40 original checks intact.",
+  "no_blocker": "The source fails closed before target entry; the label is broader than its asserted predicate, not a permission or data-loss bypass.",
+  "observed_by_parent": {
+    "all_40_checks_passed": true,
+    "pure8_normal_succeeded": true,
+    "request_retained": false
+  },
+  "original_check_name": "request retained but no operator entered",
+  "original_predicate": "len(rec.rows)==1 and rec.rows[0][operator_entered] is False",
+  "predicate_scope": "one ledger row and no operator entry; does not test request_retained or data_durable",
+  "recommended_scope_text": "One request ledger; target operator not entered. The retainer may have durable original bytes while withholding its authorization ACK. Check actual logical entry/marker separately before asserting durability.",
+  "schema": "ndu.modal4.fragmentation.Q06-scope-clarification.v1",
+  "separate_concepts": {
+    "ack_returned": "retainer callback returned successfully to caller",
+    "data_durable": "storage wrote/ACKed complete data before semantic seal check",
+    "request_retained": "legacy Recorder flag set only after callback returns, not equivalent to data_durable"
+  },
+  "source_control_flow": [
+    "Recorder creates row with request_retained=false",
+    "PhaseRetention._capture writes all logical parts and complete manifest, flushes and checks durable descriptors",
+    "retain then checks target seal and raises before ACK return",
+    "Recorder never executes request_retained=true or operator_entered=true",
+    "failed_prefix retains truthful ledger; failure cannot become PHASE_REFERENCE"
+  ],
+  "status": "POST_EXECUTION_STATIC_CLARIFICATION_NO_SOURCE_CHANGE_NO_RERUN"
+}

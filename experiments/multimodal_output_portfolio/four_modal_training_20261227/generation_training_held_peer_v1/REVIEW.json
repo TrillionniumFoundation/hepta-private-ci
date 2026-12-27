@@ -1,0 +1,313 @@
+{
+  "schema": "repo-audit.modal4.wrapper-source-review.v1",
+  "conclusion": "HOLD_TWO_DETERMINATE_PRE_TARGET_WIRING_BLOCKERS",
+  "reviewer": "/root/repo_audit",
+  "review_mode": "Independent full source read of new wrapper, with original core and retention source identities cross-checked; no candidate import or numerical execution",
+  "candidate_root": "/workspace/scratch/29c21622cfa1/ndu_four_modal_actuator_v2_runner",
+  "candidate_packet": {
+    "bytes": 997598,
+    "sha256": "a89e91d61ad8b4a2057d23fed335fd3e36ed6fd5871f696bba25f0a73914004c"
+  },
+  "source_manifest": {
+    "bytes": 11192,
+    "sha256": "b8c9f7f0ff04891a44f274d8d361c01984fae47c31579ad01f9e6934b5e6358d"
+  },
+  "executor_manifest": {
+    "bytes": 879,
+    "sha256": "b9ab04d660a3a272626adaba7bc8b04e310411c5268c9c3fdca9ddfd1b04f170"
+  },
+  "identity_checks": {
+    "report": "INDEPENDENT_IDENTITIES.json",
+    "bytes": 44813,
+    "sha256": "ba12e1ec17f42527cdd03edeb42e0291f4bc5ee56263587eaa654e703ee56b9f",
+    "checks": 338,
+    "passed": true,
+    "source_members_excluding_manifest": 75,
+    "executor_members_excluding_manifest": 6,
+    "all_files_including_manifests": 83,
+    "inherited_byte_exact_members": 56,
+    "scope": "Identity/metadata arithmetic pass does not clear the two source wiring blockers."
+  },
+  "full_new_source_read": [
+    "source/research/mm4_contract.py",
+    "source/research/mm4_direct.py",
+    "source/research/mm4_direction_math.py",
+    "source/research/mm4_fees.py",
+    "source/research/mm4_inputs.py",
+    "source/research/mm4_phase_control.py",
+    "source/research/mm4_restore.py",
+    "source/research/mm4_result.py",
+    "source/research/mm4_stage_a.py",
+    "source/research/mm4_stage_b.py",
+    "source/research/mm4_target_cache.py",
+    "source/research/mm4_targets.py",
+    "source/research/mm4_training.py",
+    "source/runner/mm4_environment.py",
+    "source/runner/mm4_public.py",
+    "source/runner/mm4_resume.py",
+    "source/runner/run_modal4.py",
+    "execution/execute_modal4.py",
+    "execution/mm4_success.py",
+    "execution/verify_stage_a.py"
+  ],
+  "inherited_source_interface_rereads": [
+    "source/core/modal_study.py",
+    "source/core/modal_execution.py",
+    "source/core/modal_proposals.py",
+    "source/core/modal_finite_table.py",
+    "source/core/modal_finite_objective.py",
+    "source/vendor/natural400_media.py",
+    "source/runner/mm4_artifacts.py",
+    "source/runner/mm4_recording.py (integration portion through native_retain and closure entry)",
+    "source/runner/mm4_typed.py (admitted_classes and Encoder)",
+    "source/core/modal_actuators.py (owner validation and zero_owner)",
+    "source/vendor/natural400_objective_adaptive_actor_native.py (_step_record)"
+  ],
+  "metadata_read": [
+    "SOURCE_HANDOFF.json",
+    "source/INHERITANCE_PINS.json",
+    "source/PROTOCOL.json",
+    "execution/PLAN.json",
+    "IMPLEMENTATION_CONTRACT_ZH.md",
+    "source/THEORY_AND_EXECUTION_ZH.md",
+    "templates/PENDING_NORMAL_REQUEST_A.json",
+    "templates/PENDING_NORMAL_REQUEST_R.json",
+    "templates/PENDING_NORMAL_REQUEST_B.json",
+    "templates/ROOT_PUBLICATION_A.template.json",
+    "templates/ROOT_PUBLICATION_R.template.json",
+    "templates/ROOT_PUBLICATION_B.template.json",
+    "templates/ROOT_PUBLIC_INPUT_BINDING.proposed.json",
+    "templates/ROOT_STAGE_A_READBACK_BINDING.template.json",
+    "templates/ROOT_STAGE_B_INPUT_BINDING.template.json"
+  ],
+  "blockers": [
+    {
+      "id": "B01",
+      "file": "source/research/mm4_targets.py",
+      "lines": [
+        55
+      ],
+      "related_file": "source/research/mm4_target_cache.py",
+      "related_lines": [
+        55,
+        65
+      ],
+      "finding": "The same generation_receipt must pass phase_id='baseline_generation' in ReleasedTargets.initial, then phase_id='baseline' in TargetIO.__call__. No unchanged receipt can satisfy both.",
+      "first_failure_location": "Before first private descriptor or payload read",
+      "required_correction": "Use the exact original Stage A baseline_generation receipt authority in both gates; do not weaken receipt verification.",
+      "author_notified": true,
+      "parent_notified": true
+    },
+    {
+      "id": "B02",
+      "file": "source/research/mm4_targets.py",
+      "lines": [
+        57,
+        60
+      ],
+      "related_files": {
+        "source/research/mm4_inputs.py": [
+          31,
+          36
+        ],
+        "source/runner/mm4_resume.py": [
+          230,
+          236
+        ]
+      },
+      "finding": "TargetIO reads admitted['binding']['operator_preparation'], but the exact public-binding key set contains public_preparation and no operator_preparation. Resume adds target_rows only. After correcting B01, this expression necessarily raises KeyError before the first descriptor read.",
+      "required_correction": "Explicitly transport the actually admitted operator release ledger/report into TargetIO under a new bound field or argument; preserve its real A/R identities and provenance. Do not synthesize the old T field or erase the operator I/O record.",
+      "author_notified": true,
+      "parent_notified": true
+    }
+  ],
+  "metadata_scope_note": {
+    "id": "M01",
+    "files": {
+      "execution/verify_stage_a.py": [
+        62,
+        75
+      ],
+      "source/runner/mm4_resume.py": [
+        126,
+        129
+      ],
+      "source/core/modal_actuators.py": [
+        39,
+        60
+      ]
+    },
+    "finding": "The live graph is restored without constructors or new owner/forward/native computations, but restore() then performs integrity validation. Owner.validate and table.verify_closed reach existing identity seal/hash functions. A literal claim of zero seal function calls for the entire R job is broader than the executed source.",
+    "appropriate_scope": "No new owner construction, scientific forward, codec, native, optimizer or resealing to new identities; existing saved identities are recomputed for integrity validation.",
+    "classification": "Claim wording/scope correction, distinct from the two inevitable target-entry failures"
+  },
+  "stage_order_review": {
+    "A": "Public-only metadata and 16 actual public files, unchanged 23-block owner and two kernel members, new zero actuator/critic, full 48 bundles/192 hard payloads, lossless typed close and durable handoff. Stage A carries no native client or target reader.",
+    "R": "Independent normal source gate, exact A request/start/status/full streams, original A result/process/source-after/child and both archive identities; full archive checks, all typed generation records and 192 bytes; exact saved-class graph restoration with word/alias comparison. No constructor-based replay.",
+    "operator_release": "Only the root can perform the separately recorded desktop-to-ROG two descriptor and eight payload transport after actual A and R success. The wrapper checks this source ledger against fixed metadata identities and declares operator source returns and ten install validation reads separately.",
+    "B": "Re-admits A and R, restores A rather than rerunning its generation, then loads targets once and reuses that immutable development target return for separately generated shared and Direct candidates. B still blocked by B01/B02.",
+    "no_automatic_stage_transition": true,
+    "prior_failed_or_unknown_results_not_relabelled": true,
+    "qualification": "Actual retention pure8 and all source/owner/public input authority remain mandatory root publication gates; the review is not their execution result."
+  },
+  "counts": {
+    "basis": "Source call-path derivation plus independent integer consistency of frozen protocol. These are planned successful-path counts, not observed execution.",
+    "phases": [
+      {
+        "name": "inputs",
+        "named": 74,
+        "snapshots": 2,
+        "native_callbacks": 0,
+        "logical": 152
+      },
+      {
+        "name": "baseline_generation",
+        "named": 1028,
+        "snapshots": 158,
+        "native_callbacks": 0,
+        "logical": 2216
+      },
+      {
+        "name": "targets",
+        "named": 22,
+        "snapshots": 3,
+        "native_callbacks": 0,
+        "logical": 49
+      },
+      {
+        "name": "baseline_score",
+        "named": 463,
+        "snapshots": 9,
+        "native_callbacks": 39,
+        "logical": 976
+      },
+      {
+        "name": "training",
+        "named": 59,
+        "snapshots": 51,
+        "native_callbacks": 0,
+        "logical": 171
+      },
+      {
+        "name": "shared",
+        "named": 1491,
+        "snapshots": 164,
+        "native_callbacks": 39,
+        "logical": 3187
+      },
+      {
+        "name": "direct",
+        "named": 749,
+        "snapshots": 97,
+        "native_callbacks": 0,
+        "logical": 1597
+      },
+      {
+        "name": "summary",
+        "named": 1,
+        "snapshots": 1,
+        "native_callbacks": 0,
+        "logical": 5
+      }
+    ],
+    "A_named": 1102,
+    "B_named": 2785,
+    "total_named": 3887,
+    "A_logical": 2368,
+    "B_logical": 5985,
+    "total_logical": 8353,
+    "logical_formula": "2*named + snapshots + native_callbacks + 2 admission/final-ledger per phase",
+    "hard_bundles": 128,
+    "hard_payloads": 512,
+    "pre_first_scientific_target": 192,
+    "post_supervision_shared": 192,
+    "post_supervision_direct": 128,
+    "native_sessions": 2,
+    "native_LINEARIZE": 16,
+    "native_VJP": 0,
+    "physical_q_steps": 512,
+    "root_preparations": 6,
+    "new_encoder": 0,
+    "new_compile": 0,
+    "LP": 0,
+    "FD": 0,
+    "new_global_physical_VJP": 0,
+    "scientific_target_descriptors": 2,
+    "scientific_target_payload_files": 8,
+    "target_decodes": 8,
+    "target_cache_reuses": 2,
+    "R_new_scientific_calls": 0,
+    "physical_fragment_counts": "Actual only; do not equate them with logical counts",
+    "call_derivations": {
+      "inputs": "34 public/promotion/packet/codec calls +31 owner/kernel restore calls +1 input admission +8 init/fee/binding calls =74",
+      "generation": "Each row:6 root +8 common actuator/validate +2 critic/policy +8*23 paid branch +24*13 compose/codec +2 paid-text checks =514; N2=1028",
+      "score": "1 target callback +48*(1 hard_reward+4 decode+4 visible checks)+2*(4 C0+2 action/path CE)+18 context CE=463",
+      "training": "Shared6 numeric target+6 alignment+6 text+18 numeric+1 drive+2 critic PB+normalize+proposal=41; Direct6 target+2 alignment+2 text+6 numeric+normalize+proposal=18",
+      "direct": "Each row6 root+8 actuator/validate+16*13 compose/codec=222; then1 cache callback+32*9 hard score/codec+16 context CE=749",
+      "native": "Per endpoint2 worker-start records+2 HELLO+8*(2 LINEARIZE+2 scalar)+2 QUIT+1 terminal=39"
+    }
+  },
+  "training_and_comparison": {
+    "frozen_original_words": 829287,
+    "new_generator_words": 16140,
+    "shared_and_direct_output_capacity_each": 16120,
+    "extra_shared_drive_words": 20,
+    "extra_shared_critic_words": 115,
+    "independent_direct": "Direct directions are derived separately from two original root samples per modality. Shared uses root plus its two actual paid states for six samples per modality. Both use one fixed 1/16 simultaneous normalized projected proposal.",
+    "limits": "Equal output parameter capacity and allowed deployment resource bound do not mean equal total parameters, training work, or a globally optimized Direct class.",
+    "derivatives": "Text cross-entropy and numeric Huber fixed-feature directions are explicitly surrogate proposals; drive contrast is a finite heuristic. Critic pullback is partial routing credit at fixed actual hard payoffs and state. No hard codec or total physical generator gradient claim.",
+    "fees": "Static mask prices, conditional entry, actual four-root residual preparation, critic, terminal child charges and current fees have explicit distinct locations. Actual old F64 Emit/Refine words and new nominal modal fees are distinguished. Offline enumeration/storage cost is reported separately from deployed path tariff.",
+    "selection": "Complete 50-entry finite menu retains all negatives. Static mask is fixed across both rows. Saved-word CE non-decrease and strict NDU margin 2^-24 determine eligibility, then deterministic earliest tie. Same-owner static and independently trained Direct are both reported. This is development fitting, not a real-number/IEEE theorem or global optimum."
+  },
+  "resources": {
+    "AS_bytes": 2147483648,
+    "CPU_percent": 100,
+    "nice": 15,
+    "A": {
+      "work_seconds": 600,
+      "child_seconds": 780,
+      "normal_seconds": 900,
+      "raw_bytes": 3758096384,
+      "science_archive_bytes": 4294967296,
+      "free_disk_bytes": 25769803776
+    },
+    "R": {
+      "work_seconds": 480,
+      "normal_seconds": 600,
+      "raw_bytes": 67108864,
+      "archive_bytes": 134217728,
+      "separate_readonly_IO": true
+    },
+    "B": {
+      "total_A_plus_B_work_seconds": 1200,
+      "prior_A_actual_time_subtracted": true,
+      "B_admission_and_readback_time_included": true,
+      "child_seconds": 1320,
+      "normal_seconds": 1470,
+      "raw_bytes": 5905580032,
+      "science_archive_bytes": 6442450944,
+      "free_disk_bytes": 15032385536
+    },
+    "native_each_CPU_soft_hard": [
+      20,
+      25
+    ],
+    "native_each_AS_bytes": 134217728,
+    "risks": "Caps are upper bounds, not a demonstrated completion guarantee. Durable work at every logical record and multiple full readbacks can exhaust wall budgets. Per-process native CPU limits are not an aggregate process-tree CPU bound.",
+    "same_caps_required_on_revised_candidate": true
+  },
+  "review_events": [
+    "One display-only metadata probe assumed SOURCE_PACKET entries were dictionaries; actual entries are source strings. AttributeError occurred before the later reads; corrected without candidate execution.",
+    "First new review-directory mkdir failed ENOSPC before any review file was written. Root freed independently verified duplicate artifacts; small review files were then saved.",
+    "Some commentary tool requests were aborted before dispatch by incoming messages; no candidate or normal job was executed."
+  ],
+  "not_performed": {
+    "candidate_imports": 0,
+    "scientific_calls": 0,
+    "normal_START": 0,
+    "target_or_media_or_embedding_or_weight_body_reads": 0,
+    "Git_ref_mutations": 0,
+    "CI_runs": 0
+  },
+  "next_step": "Author preserves the original frozen candidate, fixes the two source wiring errors in an independent revision, and supplies an exact delta. Recheck changed admission/target paths and all derived identity fields before root publication. Current-main diff was deferred when the higher-priority A/R/B freeze arrived."
+}
