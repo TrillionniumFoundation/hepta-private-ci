@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.hia.k256-native-fixed-budget.v1",
+  "host": "x230",
+  "H": {
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "work_shared_seconds": 60,
+  "failure_finalization_until_seconds": 105,
+  "child_count": 7,
+  "valid_child_wall_seconds": 8,
+  "each_abort_child_wall_seconds": 3,
+  "each_child_CPU_seconds": 4,
+  "child_stdout_byte_cap": 1048576,
+  "child_stderr_byte_cap": 1048576,
+  "child_core_dump_allowed": false,
+  "target_calls": {
+    "saved_valid": 88,
+    "domain_grid_valid": 25,
+    "signed_rounding_valid": 32,
+    "bounds_abort": 6,
+    "all_attempts": 151,
+    "normal_returns": 145
+  },
+  "runtime_snapshots": {
+    "child_full_snapshot_count": 8,
+    "per_snapshot_max_files": 160,
+    "per_snapshot_read_bytes": 50331648,
+    "parent_final_union_full_read_count": 1,
+    "parent_process_total_read_cap_bytes": 134217728
+  },
+  "managed_aggregate_read_bound_bytes": 545259520,
+  "old_total_output_cap_bytes": 96468992,
+  "per_created_file_byte_cap": 1048576,
+  "success_root_files": 49,
+  "success_run_outputs": 37,
+  "materialized_source_input_files": 11,
+  "stdin": {
+    "bytes": 642029,
+    "sha256": "ae780809e78c81f2aaed8de473beec9ba5a434f4e0fba57825d498e8e6d61e7e"
+  },
+  "materialized_source_input_bytes": 663336,
+  "materializer_read_upper_bytes": 2025617,
+  "materializer_read_reserve_bytes": 2097152,
+  "no_new_solver_queries": true,
+  "no_model_or_fit": true,
+  "actual_H": null,
+  "actual_counts": null,
+  "notes": [
+    "Managed read counts cover explicit file reads, not all loader/page-cache/OS IO.",
+    "Runtime paths and libc/libffi pins are observed in the actual children, not borrowed from the old Z3 observation.",
+    "Root must review and dispatch the fixed request before any native call. No current result is prefilled."
+  ]
+}
