@@ -1,0 +1,1286 @@
+{
+  "all_route_journals_equal": true,
+  "all_selected_scores_and_action_digests_equal": true,
+  "modes": {
+    "dense_mean": {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_seconds_median": 0.35062000000000015,
+      "journal_bytes": 0,
+      "reply_bytes_range": [
+        4096859,
+        4096859
+      ],
+      "request_bytes": 1471093,
+      "wall_ns_max": 451312794,
+      "wall_ns_median": 380873611,
+      "wall_ns_min": 334855037
+    },
+    "fixed": {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_seconds_median": 0.11885499999999949,
+      "journal_bytes": 0,
+      "reply_bytes_range": [
+        1628477,
+        1628479
+      ],
+      "request_bytes": 1471093,
+      "wall_ns_max": 217046941,
+      "wall_ns_median": 123957644,
+      "wall_ns_min": 114867568
+    },
+    "learned_eager": {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_seconds_median": 0.7569359999999987,
+      "journal_bytes": 2951372,
+      "reply_bytes_range": [
+        1612478,
+        1612480
+      ],
+      "request_bytes": 1471093,
+      "wall_ns_max": 1630018841,
+      "wall_ns_median": 841579019,
+      "wall_ns_min": 534019667
+    },
+    "learned_lazy": {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_seconds_median": 0.49185400000000024,
+      "journal_bytes": 2951372,
+      "reply_bytes_range": [
+        1612468,
+        1612470
+      ],
+      "request_bytes": 1471093,
+      "wall_ns_max": 898456422,
+      "wall_ns_median": 511869441,
+      "wall_ns_min": 389645537
+    },
+    "pooled": {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_seconds_median": 0.12476799999999955,
+      "journal_bytes": 0,
+      "reply_bytes_range": [
+        1628477,
+        1628480
+      ],
+      "request_bytes": 1471093,
+      "wall_ns_max": 184037005,
+      "wall_ns_median": 138910986,
+      "wall_ns_min": 93556411
+    },
+    "random": {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_seconds_median": 0.23700900000000025,
+      "journal_bytes": 0,
+      "reply_bytes_range": [
+        1446687,
+        1446691
+      ],
+      "request_bytes": 1471093,
+      "wall_ns_max": 492722850,
+      "wall_ns_median": 248168115,
+      "wall_ns_min": 82735577
+    }
+  },
+  "observations": [
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.03633599999999999,
+      "cpu_user_seconds": 0.07257799999999999,
+      "driver_before_serialization_ns": 89070136,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "pooled",
+      "name": "warmup-pooled",
+      "phase_ns": {
+        "batch_route_and_journal": 9101495,
+        "expert_and_response_build": 44068747,
+        "load_and_model": 20326372
+      },
+      "repetition": -1,
+      "reply_bytes": 1628478,
+      "reply_sha256": "f0f85aa10aa870b61d73efbbf7d83dfd1f7564a67c137a096cf405188bc04434",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 113915784
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.05996499999999999,
+      "cpu_user_seconds": 0.23218099999999997,
+      "driver_before_serialization_ns": 254569965,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "fixed",
+      "name": "warmup-fixed",
+      "phase_ns": {
+        "batch_route_and_journal": 33893063,
+        "expert_and_response_build": 139017093,
+        "load_and_model": 53718268
+      },
+      "repetition": -1,
+      "reply_bytes": 1628480,
+      "reply_sha256": "a3db1b1164da54da77cd09c646b3f7c3bc73f5ff6515a8a6c9f968cddde7546b",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 369613431
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.017451999999999995,
+      "cpu_user_seconds": 0.10927700000000001,
+      "driver_before_serialization_ns": 107751296,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "random",
+      "name": "warmup-random",
+      "phase_ns": {
+        "batch_route_and_journal": 11941508,
+        "expert_and_response_build": 71439594,
+        "load_and_model": 12118239
+      },
+      "repetition": -1,
+      "reply_bytes": 1446689,
+      "reply_sha256": "8b86237b5ac0a64abcafec85d4117b56539945abb8f5f056e66b9f831264e8d7",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 129301582
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.065058,
+      "cpu_user_seconds": 0.32704399999999995,
+      "driver_before_serialization_ns": 330201070,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "dense_mean",
+      "name": "warmup-dense_mean",
+      "phase_ns": {
+        "batch_route_and_journal": 18556685,
+        "expert_and_response_build": 216035944,
+        "load_and_model": 17908142
+      },
+      "repetition": -1,
+      "reply_bytes": 4096859,
+      "reply_sha256": "e82e81b8441b0427df10e60726fc3c7e88950535987539f97bdaf58ec3938013",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 459992738
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.264603,
+      "cpu_user_seconds": 0.332704,
+      "driver_before_serialization_ns": 614736043,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_lazy",
+      "name": "warmup-learned_lazy",
+      "phase_ns": {
+        "batch_route_and_journal": 335515598,
+        "expert_and_response_build": 199529574,
+        "load_and_model": 12555762
+      },
+      "repetition": -1,
+      "reply_bytes": 1612470,
+      "reply_sha256": "f54f0597eb1f67a866aad7c02f7a7254564b9f028e2e4f9621efdcda5bf39389",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 749088312
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.607318,
+      "cpu_user_seconds": 0.8543940000000001,
+      "driver_before_serialization_ns": 1348948276,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_eager",
+      "name": "warmup-learned_eager",
+      "phase_ns": {
+        "batch_route_and_journal": 707032861,
+        "expert_and_response_build": 470051130,
+        "load_and_model": 44862356
+      },
+      "repetition": -1,
+      "reply_bytes": 1612480,
+      "reply_sha256": "338d479e7eb7dddfe1e4803cb4450d759cd960ba583014551c9a3bf189e5283a",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 1536386342
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.02743999999999991,
+      "cpu_user_seconds": 0.06324599999999991,
+      "driver_before_serialization_ns": 75084538,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "pooled",
+      "name": "repeat-0-pooled",
+      "phase_ns": {
+        "batch_route_and_journal": 8814704,
+        "expert_and_response_build": 43104040,
+        "load_and_model": 9264998
+      },
+      "repetition": 0,
+      "reply_bytes": 1628477,
+      "reply_sha256": "0e680c37a6adef502604d850508cb99cfc6a8bb8ea52ef87a6a1a6b5071493e7",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 93556411
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.07950400000000002,
+      "cpu_user_seconds": 0.13201399999999985,
+      "driver_before_serialization_ns": 195319755,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "fixed",
+      "name": "repeat-0-fixed",
+      "phase_ns": {
+        "batch_route_and_journal": 9604587,
+        "expert_and_response_build": 91709094,
+        "load_and_model": 9624987
+      },
+      "repetition": 0,
+      "reply_bytes": 1628477,
+      "reply_sha256": "057c6548af8ddf66ee86ee253e09fb33ca7490a1c9395b807b506434115cc53e",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 217046941
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.10370600000000008,
+      "cpu_user_seconds": 0.13330300000000017,
+      "driver_before_serialization_ns": 219842662,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "random",
+      "name": "repeat-0-random",
+      "phase_ns": {
+        "batch_route_and_journal": 26220546,
+        "expert_and_response_build": 100495884,
+        "load_and_model": 42395867
+      },
+      "repetition": 0,
+      "reply_bytes": 1446690,
+      "reply_sha256": "a00fccbe8611a90ad33c0f2fa3972da0685bd04eda80aba5ae1bb58af3cbbb8d",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 248168115
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.04980499999999988,
+      "cpu_user_seconds": 0.25275800000000004,
+      "driver_before_serialization_ns": 252686340,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "dense_mean",
+      "name": "repeat-0-dense_mean",
+      "phase_ns": {
+        "batch_route_and_journal": 16737498,
+        "expert_and_response_build": 200495827,
+        "load_and_model": 10105483
+      },
+      "repetition": 0,
+      "reply_bytes": 4096859,
+      "reply_sha256": "c6bc3cacf1144afa700cae2a3a1aac5c75088ce03ab35eba7a6f96d80b08f600",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 334855037
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.248788,
+      "cpu_user_seconds": 0.24306600000000023,
+      "driver_before_serialization_ns": 496941441,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_lazy",
+      "name": "repeat-0-learned_lazy",
+      "phase_ns": {
+        "batch_route_and_journal": 272239855,
+        "expert_and_response_build": 114641935,
+        "load_and_model": 20748568
+      },
+      "repetition": 0,
+      "reply_bytes": 1612470,
+      "reply_sha256": "9c4e9af4953a6cf82382ca2be3a32f5d6a6303a6f6874f8c4affb7b0f73cad44",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 511869441
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.18156000000000017,
+      "cpu_user_seconds": 0.33932899999999977,
+      "driver_before_serialization_ns": 517198399,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_eager",
+      "name": "repeat-0-learned_eager",
+      "phase_ns": {
+        "batch_route_and_journal": 235776576,
+        "expert_and_response_build": 220265164,
+        "load_and_model": 9199496
+      },
+      "repetition": 0,
+      "reply_bytes": 1612478,
+      "reply_sha256": "4349159ea325637c3358e6b022dbef565a0ff3cd7e6549c8ddb7dabadbe1f450",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 534019667
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.044444999999999846,
+      "cpu_user_seconds": 0.07427500000000009,
+      "driver_before_serialization_ns": 103940828,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "fixed",
+      "name": "repeat-1-fixed",
+      "phase_ns": {
+        "batch_route_and_journal": 12774234,
+        "expert_and_response_build": 48528501,
+        "load_and_model": 9490554
+      },
+      "repetition": 1,
+      "reply_bytes": 1628478,
+      "reply_sha256": "806a32c5fbda0da605a85cf398f8535cd62f71e5616b9800d077e48b1e8460e0",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 122254718
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.015840999999999994,
+      "cpu_user_seconds": 0.07543999999999995,
+      "driver_before_serialization_ns": 84148762,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "random",
+      "name": "repeat-1-random",
+      "phase_ns": {
+        "batch_route_and_journal": 9871175,
+        "expert_and_response_build": 47566551,
+        "load_and_model": 12405390
+      },
+      "repetition": 1,
+      "reply_bytes": 1446687,
+      "reply_sha256": "5c5597fcedab725332dc1c458e75608e6cf3186b5879be0da256da5bda7363bc",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 97812073
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.010671000000000097,
+      "cpu_user_seconds": 0.3260480000000001,
+      "driver_before_serialization_ns": 313489360,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "dense_mean",
+      "name": "repeat-1-dense_mean",
+      "phase_ns": {
+        "batch_route_and_journal": 12937433,
+        "expert_and_response_build": 260360720,
+        "load_and_model": 17667168
+      },
+      "repetition": 1,
+      "reply_bytes": 4096859,
+      "reply_sha256": "10e4c060cd1dec219c10753ca841afd83e2a956c25808eb65595ddb3751b00ee",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 351120618
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.3513829999999998,
+      "cpu_user_seconds": 0.2510490000000001,
+      "driver_before_serialization_ns": 618891338,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_lazy",
+      "name": "repeat-1-learned_lazy",
+      "phase_ns": {
+        "batch_route_and_journal": 492572088,
+        "expert_and_response_build": 74480016,
+        "load_and_model": 11439681
+      },
+      "repetition": 1,
+      "reply_bytes": 1612469,
+      "reply_sha256": "9fa88f2bb2331f5d6ed790c8b588520d652b56499f9f5e5e11085e7acdfa3a20",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 645414607
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.527282,
+      "cpu_user_seconds": 0.8952960000000001,
+      "driver_before_serialization_ns": 1492404090,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_eager",
+      "name": "repeat-1-learned_eager",
+      "phase_ns": {
+        "batch_route_and_journal": 394881247,
+        "expert_and_response_build": 842672990,
+        "load_and_model": 11338716
+      },
+      "repetition": 1,
+      "reply_bytes": 1612480,
+      "reply_sha256": "2ecd5a3f9c72cb77a8e07eabb054c10f0573dd91a6a65ea9bc7bdf996429d22e",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 1630018841
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.03849999999999998,
+      "cpu_user_seconds": 0.08626799999999957,
+      "driver_before_serialization_ns": 121597332,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "pooled",
+      "name": "repeat-1-pooled",
+      "phase_ns": {
+        "batch_route_and_journal": 20435133,
+        "expert_and_response_build": 62443125,
+        "load_and_model": 23833642
+      },
+      "repetition": 1,
+      "reply_bytes": 1628480,
+      "reply_sha256": "af0f4d3f698519a8e6e8afcdfea73760f77a6bb9aa11fab59da9fec3aafe12f4",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 138910986
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.09860099999999994,
+      "cpu_user_seconds": 0.2787500000000005,
+      "driver_before_serialization_ns": 365544936,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "random",
+      "name": "repeat-2-random",
+      "phase_ns": {
+        "batch_route_and_journal": 30704487,
+        "expert_and_response_build": 228435841,
+        "load_and_model": 27324546
+      },
+      "repetition": 2,
+      "reply_bytes": 1446690,
+      "reply_sha256": "8f398d09afca20c04fffc600141e254bbd12f39e7ed232567fd1b90fd48aefd7",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 396318741
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.07316800000000034,
+      "cpu_user_seconds": 0.2936539999999992,
+      "driver_before_serialization_ns": 329198633,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "dense_mean",
+      "name": "repeat-2-dense_mean",
+      "phase_ns": {
+        "batch_route_and_journal": 38699545,
+        "expert_and_response_build": 202921356,
+        "load_and_model": 60241338
+      },
+      "repetition": 2,
+      "reply_bytes": 4096859,
+      "reply_sha256": "783602d3f2a8024aeb6889cf7b98229f834ced24a025dd9e8712379117afadbb",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 380873611
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.19800299999999993,
+      "cpu_user_seconds": 0.17502500000000065,
+      "driver_before_serialization_ns": 372103082,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_lazy",
+      "name": "repeat-2-learned_lazy",
+      "phase_ns": {
+        "batch_route_and_journal": 282292067,
+        "expert_and_response_build": 41198682,
+        "load_and_model": 13831081
+      },
+      "repetition": 2,
+      "reply_bytes": 1612469,
+      "reply_sha256": "081d3633edff43b95b1092d18335b23f1dcf1ac3b77f0c5b335cf20b6efb8ed6",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 389645537
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.3982709999999998,
+      "cpu_user_seconds": 0.5957559999999997,
+      "driver_before_serialization_ns": 1032020245,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_eager",
+      "name": "repeat-2-learned_eager",
+      "phase_ns": {
+        "batch_route_and_journal": 514051308,
+        "expert_and_response_build": 453832772,
+        "load_and_model": 19159018
+      },
+      "repetition": 2,
+      "reply_bytes": 1612480,
+      "reply_sha256": "148dcdd37ca3209c4dcfa4596a24eefebbf9a47d35c7ed1fb14145313a7a05c7",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 1056422018
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.05559000000000003,
+      "cpu_user_seconds": 0.08961600000000036,
+      "driver_before_serialization_ns": 123971760,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "pooled",
+      "name": "repeat-2-pooled",
+      "phase_ns": {
+        "batch_route_and_journal": 13843372,
+        "expert_and_response_build": 60698194,
+        "load_and_model": 33312574
+      },
+      "repetition": 2,
+      "reply_bytes": 1628480,
+      "reply_sha256": "dc204361fc48579bb71e8b68977c9f9699425915e591f16f7fac818738d67e24",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 162693780
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.018736000000000086,
+      "cpu_user_seconds": 0.1001189999999994,
+      "driver_before_serialization_ns": 100374876,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "fixed",
+      "name": "repeat-2-fixed",
+      "phase_ns": {
+        "batch_route_and_journal": 19856788,
+        "expert_and_response_build": 45121931,
+        "load_and_model": 21613992
+      },
+      "repetition": 2,
+      "reply_bytes": 1628479,
+      "reply_sha256": "77726ce1ba1db65bb2526b991f471e94f142082899bd67e9b9cfcc955f21aaad",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 123957644
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.06341999999999981,
+      "cpu_user_seconds": 0.33776200000000056,
+      "driver_before_serialization_ns": 335575401,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "dense_mean",
+      "name": "repeat-3-dense_mean",
+      "phase_ns": {
+        "batch_route_and_journal": 10093562,
+        "expert_and_response_build": 269949189,
+        "load_and_model": 16689861
+      },
+      "repetition": 3,
+      "reply_bytes": 4096859,
+      "reply_sha256": "5a3cba2ad76a84ba537ffcdefa063c5ea6914aec4e40a7ebe384fb5eaacfaf40",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 433842161
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.3892630000000006,
+      "cpu_user_seconds": 0.45876800000000006,
+      "driver_before_serialization_ns": 831468475,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_lazy",
+      "name": "repeat-3-learned_lazy",
+      "phase_ns": {
+        "batch_route_and_journal": 648608909,
+        "expert_and_response_build": 116394448,
+        "load_and_model": 15427367
+      },
+      "repetition": 3,
+      "reply_bytes": 1612470,
+      "reply_sha256": "02105dbfa6a00d8b5d14698aa8ac521a714d10175b5785a8193c88de38021d75",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 898456422
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.20172399999999957,
+      "cpu_user_seconds": 0.45847899999999964,
+      "driver_before_serialization_ns": 573494634,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_eager",
+      "name": "repeat-3-learned_eager",
+      "phase_ns": {
+        "batch_route_and_journal": 263504993,
+        "expert_and_response_build": 236601567,
+        "load_and_model": 12874232
+      },
+      "repetition": 3,
+      "reply_bytes": 1612479,
+      "reply_sha256": "3e51953e619b25085df610276a5b7a42cff3286b4c4edf09f5f3ed6341b45198",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 691503017
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.01621399999999973,
+      "cpu_user_seconds": 0.10086499999999976,
+      "driver_before_serialization_ns": 103386494,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "pooled",
+      "name": "repeat-3-pooled",
+      "phase_ns": {
+        "batch_route_and_journal": 9123537,
+        "expert_and_response_build": 38156240,
+        "load_and_model": 37972059
+      },
+      "repetition": 3,
+      "reply_bytes": 1628479,
+      "reply_sha256": "3c25dc0be7fbf24e7d775762cdfdfca412ada8cfdd7767dbd0b97a97958f03b5",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 119540480
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.0068869999999998655,
+      "cpu_user_seconds": 0.10590499999999992,
+      "driver_before_serialization_ns": 102807383,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "fixed",
+      "name": "repeat-3-fixed",
+      "phase_ns": {
+        "batch_route_and_journal": 14156859,
+        "expert_and_response_build": 55085265,
+        "load_and_model": 9362878
+      },
+      "repetition": 3,
+      "reply_bytes": 1628478,
+      "reply_sha256": "5fa3799d4ad30c3bf41febbbb3881388ef79c8d7b67031a47df7ae08f3e507a3",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 114867568
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.0182910000000005,
+      "cpu_user_seconds": 0.06255699999999997,
+      "driver_before_serialization_ns": 68122917,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "random",
+      "name": "repeat-3-random",
+      "phase_ns": {
+        "batch_route_and_journal": 11202655,
+        "expert_and_response_build": 37243708,
+        "load_and_model": 7263370
+      },
+      "repetition": 3,
+      "reply_bytes": 1446687,
+      "reply_sha256": "3fb6fb15b737b24a21983b285ca1c70ce4f7f9af2afa60709de3419b911b8e09",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 82735577
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 0,
+        "direct_head_completed": 0,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.17567000000000021,
+      "cpu_user_seconds": 0.27364300000000075,
+      "driver_before_serialization_ns": 444995575,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_lazy",
+      "name": "repeat-4-learned_lazy",
+      "phase_ns": {
+        "batch_route_and_journal": 312244709,
+        "expert_and_response_build": 62609209,
+        "load_and_model": 8923262
+      },
+      "repetition": 4,
+      "reply_bytes": 1612468,
+      "reply_sha256": "b6ce5c6fc6281680a12b7f861951a5568ea0af615588cd0b61eeb643db3ea9f7",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 458892426
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 37088,
+        "direct_head_completed": 37088,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 9272,
+        "route_api_completed": 9272,
+        "selected_api_attempts": 9272,
+        "selected_api_completed": 9272
+      },
+      "cpu_system_seconds": 0.2739339999999997,
+      "cpu_user_seconds": 0.48300199999999904,
+      "driver_before_serialization_ns": 807586035,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 2951372,
+      "journal_sha256": "488bff3e63f7a8f48096adc9512e3dd0e55410874b55bc9a40160cc2895ace9e",
+      "mode": "learned_eager",
+      "name": "repeat-4-learned_eager",
+      "phase_ns": {
+        "batch_route_and_journal": 422309414,
+        "expert_and_response_build": 260352714,
+        "load_and_model": 64794844
+      },
+      "repetition": 4,
+      "reply_bytes": 1612479,
+      "reply_sha256": "8b68e7f214c05fe81826135066bf889a9862dc7232612a858c55a1c13661f593",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 841579019
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.043239999999999945,
+      "cpu_user_seconds": 0.1385670000000001,
+      "driver_before_serialization_ns": 150796793,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "pooled",
+      "name": "repeat-4-pooled",
+      "phase_ns": {
+        "batch_route_and_journal": 17769841,
+        "expert_and_response_build": 71465443,
+        "load_and_model": 47251095
+      },
+      "repetition": 4,
+      "reply_bytes": 1628480,
+      "reply_sha256": "3a1c71238a7ced983511cbe170869ce44924e1d38bf1fe16b99af5e1c232bed4",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 184037005
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.030834999999999724,
+      "cpu_user_seconds": 0.10140200000000021,
+      "driver_before_serialization_ns": 106264096,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "fixed",
+      "name": "repeat-4-fixed",
+      "phase_ns": {
+        "batch_route_and_journal": 12871869,
+        "expert_and_response_build": 61552786,
+        "load_and_model": 15179752
+      },
+      "repetition": 4,
+      "reply_bytes": 1628479,
+      "reply_sha256": "033c2c33aaea7aa6f367288abe070e87cc7b20c8764d78eefe64cf13dfdb85fe",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 143607271
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 9272,
+        "direct_head_completed": 9272,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.11490899999999993,
+      "cpu_user_seconds": 0.3407020000000003,
+      "driver_before_serialization_ns": 465856231,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "random",
+      "name": "repeat-4-random",
+      "phase_ns": {
+        "batch_route_and_journal": 89422971,
+        "expert_and_response_build": 217224262,
+        "load_and_model": 123244040
+      },
+      "repetition": 4,
+      "reply_bytes": 1446691,
+      "reply_sha256": "ee67772dbdd3900ef875de4cfd9f6f9f5993ee8dc58b45d6c1f7d57678270319",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 492722850
+    },
+    {
+      "counters": {
+        "direct_head_attempts": 46360,
+        "direct_head_completed": 46360,
+        "encoder_driver_calls": 2318,
+        "route_api_attempts": 0,
+        "route_api_completed": 0,
+        "selected_api_attempts": 0,
+        "selected_api_completed": 0
+      },
+      "cpu_system_seconds": 0.037540000000000795,
+      "cpu_user_seconds": 0.31307999999999936,
+      "driver_before_serialization_ns": 285705798,
+      "error": null,
+      "exit": 0,
+      "journal_bytes": 0,
+      "journal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "dense_mean",
+      "name": "repeat-4-dense_mean",
+      "phase_ns": {
+        "batch_route_and_journal": 24556301,
+        "expert_and_response_build": 181568499,
+        "load_and_model": 53562005
+      },
+      "repetition": 4,
+      "reply_bytes": 4096859,
+      "reply_sha256": "2c58ac7c785adab10a3d6874f1a2511e538e8fbf417340ca376f6ecfb6deada5",
+      "request_bytes": 1471093,
+      "request_sha256": "3cb6a6dfe8984c061e6a5172044b1f2cf7c436a7320c4a9d9d144ea555e66419",
+      "stderr_bytes": 0,
+      "wall_ns": 451312794
+    }
+  ]
+}

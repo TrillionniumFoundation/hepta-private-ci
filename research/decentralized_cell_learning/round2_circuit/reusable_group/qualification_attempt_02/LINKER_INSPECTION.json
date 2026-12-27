@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/tmp/native-round2-tools-13e483/rust-1.96.0/bin/rustc",
+    "--edition=2024",
+    "--print",
+    "link-args",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "lto=thin",
+    "-C",
+    "codegen-units=4",
+    "/workspace/scratch/13e483fbd7f5/native-reusable-router-validation/linker_probe.rs",
+    "-o",
+    "/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe"
+  ],
+  "exit": 0,
+  "link_command": "LC_ALL=\"C\" PATH=\"/tmp/native-round2-tools-13e483/rust-1.96.0/lib/rustlib/x86_64-unknown-linux-gnu/bin:/tmp/native-round2-tools-13e483/rust-1.96.0/lib/rustlib/x86_64-unknown-linux-gnu/bin/self-contained:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback\" VSLANG=\"1033\" \"cc\" \"-m64\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.1d1up9w5dzam3s0gavlx6qje0.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.addr2line-7332afdb7c497c18.addr2line.b604f91bb7126aba-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.adler2-1a5ed75d5c26ebee.adler2.1c507ef889fb3a66-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.alloc-014953c3b9baf9fb.alloc.c54872da263eaafc-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.cfg_if-3ff0fef50080def9.cfg_if.c8ccf4a520d88c9e-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.core-453f32fa017ed245.core.18c8dd30382e7099-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.gimli-450bda1d0c598761.gimli.5f807aa0deadf91b-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.hashbrown-59596c199a54ca21.hashbrown.1ed8098d1feb076b-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.libc-1dc420fbe18863eb.libc.2778c2412ca107b6-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.linker_probe.d5452cb2e7ee2bc1-cgu.0.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.linker_probe.d5452cb2e7ee2bc1-cgu.1.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.linker_probe.d5452cb2e7ee2bc1-cgu.2.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.memchr-abefe77331704504.memchr.947b08d54ba2400d-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.miniz_oxide-da87283dcee16634.miniz_oxide.407be772a0126e1f-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.object-ab914635bf0ede63.object.987e993d0dad041f-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.panic_unwind-de60adb9058f5162.panic_unwind.efa3340ef767f86-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.rustc_demangle-c5d0e250bd248df9.rustc_demangle.953ebd3261e084cf-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.rustc_std_workspace_alloc-b42ee6d8f028df8b.rustc_std_workspace_alloc.cec98c24427f8c7e-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.rustc_std_workspace_core-bb7de4782468bc6a.rustc_std_workspace_core.7f1988d3963826ec-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.std-46ee58edabb6fcaa.std.52919eca6bce4da3-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.std_detect-f73b3ef316290e55.std_detect.d94bbe6576ca57d4-cgu.0.rcgu.o.rcgu.o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe.unwind-1f32b2b1ac1120c6.unwind.401a13692f3830cc-cgu.0.rcgu.o.rcgu.o\" \"-Wl,--as-needed\" \"-Wl,-Bstatic\" \"/tmp/native-round2-tools-13e483/rust-1.96.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-5038ab22032f73aa.rlib\" \"-Wl,-Bdynamic\" \"-lgcc_s\" \"-lutil\" \"-lrt\" \"-lpthread\" \"-lm\" \"-ldl\" \"-lc\" \"-L\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/rustchKQsKj/raw-dylibs\" \"-B/tmp/native-round2-tools-13e483/rust-1.96.0/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld\" \"-fuse-ld=lld\" \"-Wl,--eh-frame-hdr\" \"-Wl,-z,noexecstack\" \"-L\" \"/tmp/native-round2-tools-13e483/rust-1.96.0/lib/rustlib/x86_64-unknown-linux-gnu/lib\" \"-o\" \"/home/agent/hepta-r2-relief-13e483-71z_uohd/reusable-router-tmp/linker_probe\" \"-Wl,--gc-sections\" \"-pie\" \"-Wl,-z,relro,-z,now\" \"-Wl,-O1\" \"-nodefaultlibs\"\n",
+  "lld_help_exit": 0,
+  "thread_options": [
+    "  --lto-partitions=<value>",
+    "  --plugin-opt=lto-partitions=<value>",
+    "                          Alias for --lto-partitions",
+    "  --thinlto-jobs=<value>  Number of ThinLTO jobs. Default to --threads=",
+    "  --threads=<value>       Number of threads. '1' disables multi-threading. By default all available hardware threads are used"
+  ],
+  "log_sha256": "b312922558a6c8e012a02a4ebc0aa68559325a304481128070f7145ca01753ab"
+}

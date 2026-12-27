@@ -1,0 +1,7 @@
+{
+  "phase": "before any held-out scoring or native execution",
+  "defect": "Out-of-fold utility target used the floating fitted expert before Q24 quantization; the protocol requires quantized fitted heads.",
+  "repair": "Quantize each out-of-fold expert and evaluate by Python integer semantics before forming router training losses. Preserve source, frozen choices and inputs from initial preparation.",
+  "protocol_changed": false,
+  "held_out_labels_scored": false
+}
