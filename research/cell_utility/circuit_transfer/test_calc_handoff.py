@@ -53,5 +53,32 @@ class Handoff(unittest.TestCase):
                          [3,1,1,1,2,3,0,[0,1,-1,0]])
 
 
+    def test_summary(self):
+        result = json.loads((h.p.HERE/"calc_handoff.json").read_bytes())
+        self.assertEqual(result["worlds"],192)
+        self.assertEqual(result["parsing"],{"parsed":5252,"differences":0,"unparsed":20,"unparsed_true":0})
+        self.assertEqual(result["relative"],[-1,-1,-1,0])
+        self.assertFalse(result["passed"] or result["production"] or result["live_calls"])
+        for table in result["tables"].values():
+            for values in table.values():
+                for active,shadow,retracted,changed in values:
+                    self.assertEqual(shadow[6]-active[6],retracted)
+                    self.assertGreaterEqual(changed,abs(active[1]-shadow[1]))
+                    for n,hits,new,lost,harm,calls,learned,net in (active,shadow):
+                        self.assertTrue(calls>=n>=hits>=new>=0)
+                        self.assertTrue(n-hits>=harm>=lost>=0)
+                        self.assertEqual(new-lost,sum(net))
+
+    @unittest.skipUnless(os.getenv("HANDOFF_ROOT"),"sealed public handoffs")
+    def test_decisions(self):
+        result = json.loads((h.p.HERE/"calc_handoff.json").read_bytes())
+        for b,expected in enumerate(result["seals"]):
+            path = Path(os.environ["HANDOFF_ROOT"])/("handoff%d.json"%b)
+            rows = json.loads(path.read_bytes())
+            self.assertEqual(h.p.digest(rows),expected)
+            self.assertEqual([j for j,v in rows],[j for j in range(h.s.N) if j*8//h.s.N==b])
+            self.assertTrue(all(len(v)==192 for j,v in rows))
+
+
 if __name__=="__main__":
     unittest.main()
