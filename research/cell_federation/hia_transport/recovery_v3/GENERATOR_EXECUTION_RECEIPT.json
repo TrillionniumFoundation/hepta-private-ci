@@ -1,0 +1,50 @@
+{
+  "job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/generate_inputs_recovery_v3.py",
+        "--transport",
+        "/Users/qianqi/hepta-f83-cell-research-20261227/review-worktree/tools/cell_learning/transport.py"
+      ],
+      "created_unix_ms": 1798394289754,
+      "cwd": null,
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "mac",
+      "id": "1a2b8a71e5a-49c7-70d",
+      "idempotency_key": "f83-cell-affine-hia-recovery-generator-run-v3",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8a71e5a-49c7-70d",
+      "request_digest": "0c69d9164d4228a492a199e28d2445273b8d83ba53c8be5ace0bd5908bde27b5",
+      "request_fingerprint": null,
+      "ssh_target": "hepta-mac-local",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b8a71e5a-49c7-70d"
+    },
+    "launch": {
+      "backend": "detached",
+      "launcher_pid": 19331,
+      "ok": true,
+      "systemd_error": "systemd user units unavailable on this platform",
+      "unit": "hepta-runtime-job-1a2b8a71e5a-49c7-70d"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "process_read": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b8a71e5a-49c7-70d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2265787472615f776f726b6c6f61645f736861323536223a202235306238363331336233663732396664653434363962373239626235323632646563343335386438633662373939316136663633623965363735313733383937222c202265787472615f776f726b6c6f61645f75746638223a20227b5c2263617365735c223a5b7b5c22617267756d656e74735c223a5b3236383433353435372c3933393532343130325d2c5c2265787065637465645c223a7b5c227374617475735c223a5c22747261707065645c227d2c5c2266756e6374696f6e5c223a5c22616666696e655f726f775c227d2c7b5c22617267756d656e74735c223a5b31383434363734343037333730393535313631352c31383434363734343037333033383436323937305d2c5c2265787065637465645c223a7b5c227374617475735c223a5c22747261707065645c227d2c5c2266756e6374696f6e5c223a5c22616666696e655f726f775c227d2c7b5c22617267756d656e74735c223a5b3135303939343934342c3233343838313032345d2c5c2265787065637465645c223a7b5c227374617475735c223a5c2272657475726e65645c222c5c2276616c7565735c223a5b3133363331343838305d7d2c5c2266756e6374696f6e5c223a5c22616666696e655f726f775c227d5d2c5c2272657065746974696f6e735c223a312c5c22736368656d615c223a5c2268657074612e6869612e6167656e742e776f726b6c6f61642e76315c222c5c227761726d75705f697465726174696f6e735c223a307d5c6e222c20226f726967696e616c5f636f72655f65786163745f6d61746368223a20747275652c20226f726967696e616c5f636f756e7473223a207b2272657475726e6564223a2034362c202274726170706564223a2031367d2c20227265666572656e63655f736861323536223a202230616539303362666537653039623031386337313461396435663164636439383639633864353831313135316631306238646533376361333563303535366365222c20227536345f6d61785f776972655f696e6469636573223a205b34322c2034345d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 788,\n    \"offset\": 0,\n    \"size\": 788,\n    \"text\": \"{\\\"extra_workload_sha256\\\": \\\"50b86313b3f729fde4469b729bb5262dec4358d8c6b7991a6f63b9e675173897\\\", \\\"extra_workload_utf8\\\": \\\"{\\\\\\\"cases\\\\\\\":[{\\\\\\\"arguments\\\\\\\":[268435457,939524102],\\\\\\\"expected\\\\\\\":{\\\\\\\"status\\\\\\\":\\\\\\\"trapped\\\\\\\"},\\\\\\\"function\\\\\\\":\\\\\\\"affine_row\\\\\\\"},{\\\\\\\"arguments\\\\\\\":[18446744073709551615,18446744073038462970],\\\\\\\"expected\\\\\\\":{\\\\\\\"status\\\\\\\":\\\\\\\"trapped\\\\\\\"},\\\\\\\"function\\\\\\\":\\\\\\\"affine_row\\\\\\\"},{\\\\\\\"arguments\\\\\\\":[150994944,234881024],\\\\\\\"expected\\\\\\\":{\\\\\\\"status\\\\\\\":\\\\\\\"returned\\\\\\\",\\\\\\\"values\\\\\\\":[136314880]},\\\\\\\"function\\\\\\\":\\\\\\\"affine_row\\\\\\\"}],\\\\\\\"repetitions\\\\\\\":1,\\\\\\\"schema\\\\\\\":\\\\\\\"hepta.hia.agent.workload.v1\\\\\\\",\\\\\\\"warmup_iterations\\\\\\\":0}\\\\n\\\", \\\"original_core_exact_match\\\": true, \\\"original_counts\\\": {\\\"returned\\\": 46, \\\"trapped\\\": 16}, \\\"reference_sha256\\\": \\\"0ae903bfe7e09b018c714a9d5f1dcd9869c8d5811151f10b8de37ca35c0556ce\\\", \\\"u64_max_wire_indices\\\": [42, 44]}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "request_fingerprint_note": "Exact opaque u64 field was unavailable after a client JSON Number parse; use preserved host/job idempotency_key and request_digest. Native/workload bytes are untouched."
+}

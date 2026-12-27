@@ -1,0 +1,514 @@
+{
+  "schema": "hepta.cell-affine.service-artifact-index.v1",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "artifacts": [
+    {
+      "role": "original_source",
+      "artifact": {
+        "id": "a-bb358c2ff94d474f946c6610d814412f",
+        "sha256": "a3c34f2523160d00be33b55792123b5854ea1a9f6ad24604b3196ae4bdd581d2",
+        "uri": "hia://artifacts/0a707e7b8d114086a7088eaa716b5e84"
+      },
+      "stored_path": "tools/cell_learning/hia/affine_row.core.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "retained exact UTF-8 upload payload; SHA256 revalidated against immutable service artifact"
+    },
+    {
+      "role": "original_workload",
+      "artifact": {
+        "id": "a-138cd470abb444f2892a28aa15732058",
+        "sha256": "6aa3fb69886a242698934b25a6a9b3a4707a75d4ef67d35237c0f373b865e885",
+        "uri": "hia://artifacts/59ea0229df974d9b81f1f82192012c15"
+      },
+      "stored_path": "tools/cell_learning/hia/workload.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "retained exact UTF-8 upload payload; SHA256 revalidated against immutable service artifact"
+    },
+    {
+      "role": "original_objective",
+      "artifact": {
+        "id": "a-60dc4c033a1442bd8a4f544a14bc6dbc",
+        "sha256": "3c42666cc4460ecded5e27368f5e26a4fa6172f147b5f2b14c99b43b50ab6337",
+        "uri": "hia://artifacts/295cac516b0e4afdac0d0323d6e569d6"
+      },
+      "stored_path": "tools/cell_learning/hia/objective.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "retained exact UTF-8 upload payload; SHA256 revalidated against immutable service artifact"
+    },
+    {
+      "role": "original_cost_policy",
+      "artifact": {
+        "id": "a-692ca0f1e305408181862721cdfc8cec",
+        "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+        "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+      },
+      "stored_path": "tools/cell_learning/hia/cost_policy.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "retained exact UTF-8 upload payload; SHA256 revalidated against immutable service artifact"
+    },
+    {
+      "role": "original_build_receipt",
+      "artifact": {
+        "id": "a-d2a3dabe860744e7809e6a808ef67461",
+        "sha256": "e73ea1c28f2712b4042628690052154511fb6317ac5809bf5258f1ab27a6c28d",
+        "uri": "hia://artifacts/e31cbd0fc62c46a5b19c90f5b9b9c572"
+      },
+      "stored_path": "research/cell_federation/hia_transport/NATIVE_BUILD.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_context_manifest",
+      "artifact": {
+        "id": "a-e5f4a7fb97984abc8fa5f4b2f2ad168c",
+        "sha256": "14a03442ea4f722be215ab25d2646c323a65da0fff9dc73479b6f78cb5c455d0",
+        "uri": "hia://artifacts/a95c22153c6a47d6af79d89bfc668313"
+      },
+      "stored_path": "research/cell_federation/hia_transport/CONTEXT_MANIFEST.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_canonical_core",
+      "artifact": {
+        "id": "a-735c4c638b174074bbd151294858617e",
+        "sha256": "7b7499b4539cebba1da0d7f395196e4a93519eddb34054d2001ab1201b362e04",
+        "uri": "hia://artifacts/3fe4fb7889bc4c848837ae8bef169f44"
+      },
+      "stored_path": "research/cell_federation/hia_transport/CANONICAL_CORE.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_core_verification_receipt",
+      "artifact": {
+        "id": "a-b8d226240045447e9081dc95f93f7d95",
+        "sha256": "3980aac1588e20e085173a1ca026158ee16972e8f73c2c15ca3ebf76508ad563",
+        "uri": "hia://artifacts/10423349db584c6684524c72c2e1d8a8"
+      },
+      "stored_path": "research/cell_federation/hia_transport/CORE_VERIFICATION_RECEIPT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_native_verification_receipt",
+      "artifact": {
+        "id": "a-3c913726c57f48e5accc106b2c32ff23",
+        "sha256": "66842207214d5d596d29ce1c30660a0f807993fb76cbae548485de517a0111de",
+        "uri": "hia://artifacts/f07b0c88a4c94a2d8b513f7d5fb1ed73"
+      },
+      "stored_path": "research/cell_federation/hia_transport/NATIVE_VERIFICATION_RECEIPT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_refinement_evidence",
+      "artifact": {
+        "id": "a-9b1a83218c5c4279a703fb9d7ac5cafb",
+        "sha256": "1dc331f61053eb93f46bea01fa45e3c8b3a2c2d41b664d71d71cbea7ee059934",
+        "uri": "hia://artifacts/fc328b8d8838470e9737958dfc42f647"
+      },
+      "stored_path": "research/cell_federation/hia_transport/REFINEMENT_EVIDENCE.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_native_elf",
+      "artifact": {
+        "id": "a-7f41a574fa384212b2bcfe305adae653",
+        "sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+        "uri": "hia://artifacts/ab44459b23834b0cab52a81111526468"
+      },
+      "stored_path": "research/cell_federation/hia_transport/affine_row.so",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_native_object",
+      "artifact": {
+        "id": "a-58723dc818cc4238898ac56cde8d183d",
+        "sha256": "ea49f74a054acd174b29a93bdb51bb7a8bc50ff37d8710cab6cbd5c6a8402269",
+        "uri": "hia://artifacts/3509d156f8194c3c82e2dcd3e4a12aed"
+      },
+      "stored_path": "research/cell_federation/hia_transport/affine_row.o",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_evaluation_receipt",
+      "artifact": {
+        "id": "a-656bc72ecfaf48bf9fbd97d605de9d3b",
+        "sha256": "d9b43b6ed661ea0878a6a3d62fb6e29e894afb6d20000e1c3c280cb444ee94b6",
+        "uri": "hia://artifacts/b393a3602b8e4e668bf099b9a5caa686"
+      },
+      "stored_path": "research/cell_federation/hia_transport/EVALUATION_RECEIPT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_measurements",
+      "artifact": {
+        "id": "a-02b56430ceda49098c77b60ec12298ab",
+        "sha256": "06edaf0cc2cf9d7d9592b8fe236049014c4ce1520260e6b809c8bdef05903c47",
+        "uri": "hia://artifacts/e3a04fce15aa45d5b3ac09c47b668598"
+      },
+      "stored_path": "research/cell_federation/hia_transport/MEASUREMENTS.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_cost_ledger",
+      "artifact": {
+        "id": "a-c2326bf73c0749d8804e969083485e19",
+        "sha256": "b5c33a69ec1aa95b9f851e397e9da0ab2bdf0b543ed64889e5bf69887676e156",
+        "uri": "hia://artifacts/03e4b1c29e54448c8b7f7d7b7111cba1"
+      },
+      "stored_path": "research/cell_federation/hia_transport/COST_LEDGER.json.gz",
+      "storage_encoding": "gzip",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_build",
+      "artifact": {
+        "id": "a-995ac6f3e3944dd3be9983b3c5ba300a",
+        "sha256": "1e68400b388fd0fb0998dbbf1e5fd77e17de3e2456dec0daa18d4e220d3ddd27",
+        "uri": "hia://artifacts/96dbb42497e74db89dbf34a94e2c231f"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/NATIVE_BUILD.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_context_manifest",
+      "artifact": {
+        "id": "a-6657e886a6774bc1bd00601d28c5ecb9",
+        "sha256": "70d471611d1fc273bc69845ac78201dfe94536bad4ff6df55ae6d31d26b0d7fc",
+        "uri": "hia://artifacts/846822e0b3c848a9ba92bc32a0bcd950"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/CONTEXT_MANIFEST.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_core_verification_receipt",
+      "artifact": {
+        "id": "a-bd7f268814e34dcd81abb1c4431f9563",
+        "sha256": "807113b92289253c936718eaeffa4adcf3b52c0f3226216ab8960528c3d846f6",
+        "uri": "hia://artifacts/1ac14048939e44f2a2a7ccc7286d36b9"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/CORE_VERIFICATION_RECEIPT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_native_verification_receipt",
+      "artifact": {
+        "id": "a-ace1aa283ecd4faa9dba7e5541007066",
+        "sha256": "aa4c43ab376bf8cd182075557b162933f5b0b428a8930b465b6eccd164e56fe2",
+        "uri": "hia://artifacts/402739aa8fd449088cdd3fb019e950b7"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/NATIVE_VERIFICATION_RECEIPT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_evaluation_receipt",
+      "artifact": {
+        "id": "a-f164f7a9eb6648b18b24d566eb917f43",
+        "sha256": "c72212b258dbdb3334bbf819699ff00e83ba1c5c308a9ac47a22952e0de45ad5",
+        "uri": "hia://artifacts/91f52abe5231476aa0ec6c3493815d36"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/EVALUATION_RECEIPT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_measurements",
+      "artifact": {
+        "id": "a-306e4ad566c04bd38b27312531458e21",
+        "sha256": "531a53f65c9cb80ed5d46dda7bab15c61f5f5627d7925fdfaeb9ac312dd14fc7",
+        "uri": "hia://artifacts/4a4e40f49c604b4c9bdb8064a1f32e6c"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/MEASUREMENTS.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_cost_ledger",
+      "artifact": {
+        "id": "a-28dddead772a4942a0e250e9a091271d",
+        "sha256": "94388dd3a0bb9bce03e78283386eeb1503408d40c0051544eb752646aed5cfd6",
+        "uri": "hia://artifacts/c6d04aa33dfb42a087d5089d61e5053a"
+      },
+      "stored_path": "research/cell_federation/hia_transport/cancellation_v3/COST_LEDGER.json.gz",
+      "storage_encoding": "gzip",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_workload_v3",
+      "artifact": {
+        "id": "a-6b0b8433cb0e4a508a6a39db1fef13c4",
+        "sha256": "50b86313b3f729fde4469b729bb5262dec4358d8c6b7991a6f63b9e675173897",
+        "uri": "hia://artifacts/933db8631a6442489e898f0d0ab781e4"
+      },
+      "stored_path": "tools/cell_learning/hia/cancellation_workload.v3.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "exact raw UTF-8 emitted by the Python recovery generator and uploaded as text"
+    },
+    {
+      "role": "failed_extra_workload_v2",
+      "artifact": {
+        "id": "a-5eec231cab744cc18fa81b090e888aa1",
+        "sha256": "5fbc494ba83709b44459d5f64d6489f780b4313ba862f6c57e657147e985457d",
+        "uri": "hia://artifacts/9366b7b777fa44958a06e3d12d64cf05"
+      },
+      "stored_path": "research/cell_federation/hia_transport/failed_attempts/cancellation_workload.v2.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "retained failed admission input"
+    },
+    {
+      "role": "extra_canonical_core",
+      "artifact": {
+        "id": "a-27decb63496a4470bdb6043e2a5831e3",
+        "sha256": "7b7499b4539cebba1da0d7f395196e4a93519eddb34054d2001ab1201b362e04",
+        "uri": "hia://artifacts/8f9e0b44b90d41d08c14a1ccd37792ed"
+      },
+      "stored_path": "research/cell_federation/hia_transport/CANONICAL_CORE.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_native_elf",
+      "artifact": {
+        "id": "a-9fd6c4bc0a7e4981bd7bcb68cdafc366",
+        "sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+        "uri": "hia://artifacts/290e1f83f48e4dffa3afdf76940c4caa"
+      },
+      "stored_path": "research/cell_federation/hia_transport/affine_row.so",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_native_object",
+      "artifact": {
+        "id": "a-58723dc818cc4238898ac56cde8d183d",
+        "sha256": "ea49f74a054acd174b29a93bdb51bb7a8bc50ff37d8710cab6cbd5c6a8402269",
+        "uri": "hia://artifacts/3509d156f8194c3c82e2dcd3e4a12aed"
+      },
+      "stored_path": "research/cell_federation/hia_transport/affine_row.o",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "core_core_admission_evidence_artifact",
+      "artifact": {
+        "id": "a-bce7ee4b1c5547d5bc8f72497980a378",
+        "sha256": "2f98d4beb7776392c8de3d1eb1f48eee0a67d99eb98005cc89212dc2b2832fce",
+        "uri": "hia://artifacts/40e7c83d223f474baa7ef11341361c5b"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/CORE_CORE_ADMISSION_EVIDENCE_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "core_core_admission_assumptions_artifact",
+      "artifact": {
+        "id": "a-56b587e120214c0ba8d4b0130d6446b3",
+        "sha256": "692af268cbc16f5a466f331a18981b6ee0d1f686444570f4455c4270bdc6514d",
+        "uri": "hia://artifacts/58eb30276a3f4ba5b18187552b3ddf2a"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/CORE_CORE_ADMISSION_ASSUMPTIONS_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "native_encoding_check_evidence_artifact",
+      "artifact": {
+        "id": "a-7fc7b52af4e947728c91e83c1710aba9",
+        "sha256": "76cbde961614410d8cbf2ef4e9e9431c57ed3b3c686cb5e3e4b2acea97d27dad",
+        "uri": "hia://artifacts/045bf68ab6d742458e457044e6ef0cbf"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/NATIVE_ENCODING_CHECK_EVIDENCE_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "native_encoding_check_assumptions_artifact",
+      "artifact": {
+        "id": "a-5a9f9e53d1a244c0bd7fa5ccb75393ff",
+        "sha256": "d456a49fafb4e384961ca9026da1cf4b257583ba3cdc6ab90fed67376d6872fd",
+        "uri": "hia://artifacts/599be72cf51648f3b1dd9ee7df485bdd"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/NATIVE_ENCODING_CHECK_ASSUMPTIONS_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "native_lowering_refinement_evidence_artifact",
+      "artifact": {
+        "id": "a-9b1a83218c5c4279a703fb9d7ac5cafb",
+        "sha256": "1dc331f61053eb93f46bea01fa45e3c8b3a2c2d41b664d71d71cbea7ee059934",
+        "uri": "hia://artifacts/fc328b8d8838470e9737958dfc42f647"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/NATIVE_LOWERING_REFINEMENT_EVIDENCE_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "native_lowering_refinement_assumptions_artifact",
+      "artifact": {
+        "id": "a-17382d7633684c8c8f86603f797ee97c",
+        "sha256": "badd0404d09c231e2dffd18cb0c8c1ef3991d9fa2813cf67b5795082e8c3cb34",
+        "uri": "hia://artifacts/309a58177c97443688c2f3248961c35d"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/NATIVE_LOWERING_REFINEMENT_ASSUMPTIONS_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "original_candidate_diagnostics",
+      "artifact": {
+        "id": "a-8218a63e6d064610959fcf75aa1e069b",
+        "sha256": "2a5bb256497b330013b4c71951afd5bbd68c1d5de73e1b9dca0b550bcca41015",
+        "uri": "hia://artifacts/6ebd777b67c6494b9b0d097ff2adcf8f"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/ORIGINAL_CANDIDATE_DIAGNOSTICS.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_candidate_diagnostics",
+      "artifact": {
+        "id": "a-8218a63e6d064610959fcf75aa1e069b",
+        "sha256": "2a5bb256497b330013b4c71951afd5bbd68c1d5de73e1b9dca0b550bcca41015",
+        "uri": "hia://artifacts/6ebd777b67c6494b9b0d097ff2adcf8f"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/EXTRA_CANDIDATE_DIAGNOSTICS.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_core_core_admission_evidence_artifact",
+      "artifact": {
+        "id": "a-fae9e670da2646759746bacf1b39c0e1",
+        "sha256": "03b0c4baa2a754d1af98e9eae0ef4ae3994628bac67fdc89686a3c60526ab4a9",
+        "uri": "hia://artifacts/fc6beb01d8394b77a7cf40703e7728c0"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/EXTRA_CORE_CORE_ADMISSION_EVIDENCE_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_core_core_admission_assumptions_artifact",
+      "artifact": {
+        "id": "a-3a29445c5ec348bd996ed030a08c28a7",
+        "sha256": "0862dd8d749390bdc499061f40c2ed31d388fbf0b760134a810563a5f98b6478",
+        "uri": "hia://artifacts/b274bec39818437094251d5d08213f2d"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/EXTRA_CORE_CORE_ADMISSION_ASSUMPTIONS_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_native_encoding_check_evidence_artifact",
+      "artifact": {
+        "id": "a-4a750af55748489aa288cf0cb9203923",
+        "sha256": "5ddf8597851778c8d3f6438e9c160ab8596921929d5d617adf0a1a4f4a99f522",
+        "uri": "hia://artifacts/5d12108d447041768ad4370650c513ec"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/EXTRA_NATIVE_ENCODING_CHECK_EVIDENCE_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    },
+    {
+      "role": "extra_native_encoding_check_assumptions_artifact",
+      "artifact": {
+        "id": "a-22bb50b6542f43c0ad239e8a57836466",
+        "sha256": "6fcbbb63dd8f1f8b34c5e4ce483307f1c486804363dd2d66ea7c756a6f763eb0",
+        "uri": "hia://artifacts/e4a5fcca2531446fbdba0fd9f74e4ed8"
+      },
+      "stored_path": "research/cell_federation/hia_transport/proofs/EXTRA_NATIVE_ENCODING_CHECK_ASSUMPTIONS_ARTIFACT.json",
+      "storage_encoding": "identity",
+      "sha256_domain": "uncompressed artifact bytes",
+      "origin": "immutable HIA artifact read"
+    }
+  ],
+  "original_generator_recovered": false,
+  "original_native_evaluation_reexecuted": false,
+  "extra_native_evaluation_separate": true,
+  "native_scope": "fixed two-input affine raw-row adapter only",
+  "repository_base_commit": null,
+  "reference_transport_sha256": "0ae903bfe7e09b018c714a9d5f1dcd9869c8d5811151f10b8de37ca35c0556ce"
+}

@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "c0_product_fits_u64": true,
+      "c0_times_ux_decimal": "6755399466221568",
+      "c1_product_fits_u64": true,
+      "c1_times_uy_decimal": "3940649699115008",
+      "core_model_without_only_input_guards": {
+        "all_other_checked_operations_pass": true,
+        "first_checked_failure": null,
+        "output_guard_subtraction_decimal": "132120576",
+        "output_q24_decimal": "2097152",
+        "output_wire_decimal": "136314880"
+      },
+      "encoded_unbounded_dot_decimal": "35184372088832",
+      "encoded_unbounded_expression_is_native_result": false,
+      "encoded_unbounded_quotient_q24_decimal": "2097152",
+      "guard_deleted_native_variant_executed": false,
+      "index": 0,
+      "label": "positive-both-inputs-out-of-range",
+      "native_with_original_guards": {
+        "baseline_native": {
+          "returncode": -6,
+          "status": "trapped"
+        },
+        "candidate_native": {
+          "returncode": -6,
+          "status": "trapped"
+        }
+      },
+      "negative_plus_offset_decimal": "6720215094132736",
+      "negative_sum_fits_u64": true,
+      "old_field_decimal": "2097152",
+      "purpose": "input-guard-set isolation by exact Core arithmetic; not independent y-guard isolation",
+      "signed_reference_dot_decimal": "35184372088832",
+      "signed_reference_output_q24_decimal": "2097152",
+      "wire_arguments_decimal": [
+        "268435457",
+        "939524102"
+      ],
+      "x_q24_decimal": "134217729",
+      "y_q24_decimal": "805306374"
+    },
+    {
+      "c0_product_fits_u64": false,
+      "c0_times_ux_decimal": "464227514732017603062005760",
+      "c1_product_fits_u64": false,
+      "c1_times_uy_decimal": "77371252452521517388922880",
+      "core_model_without_only_input_guards": {
+        "all_other_checked_operations_pass": false,
+        "first_checked_failure": "positive: int.mul.checked(c0, ux)",
+        "output_q24_decimal": null,
+        "output_wire_decimal": null
+      },
+      "encoded_unbounded_dot_decimal": "386856262276716520278065152",
+      "encoded_unbounded_expression_is_native_result": false,
+      "encoded_unbounded_quotient_q24_decimal": "23058430092139036672",
+      "guard_deleted_native_variant_executed": false,
+      "index": 1,
+      "label": "negative-both-inputs-out-of-range",
+      "native_with_original_guards": {
+        "baseline_native": {
+          "returncode": -6,
+          "status": "trapped"
+        },
+        "candidate_native": {
+          "returncode": -6,
+          "status": "trapped"
+        }
+      },
+      "negative_plus_offset_decimal": "77371252455301082783940608",
+      "negative_sum_fits_u64": false,
+      "old_field_decimal": "2097152",
+      "purpose": "invalid encoded-wire rejection; not input-guard isolation",
+      "signed_reference_dot_decimal": "35184372088832",
+      "signed_reference_output_q24_decimal": "2097152",
+      "wire_arguments_decimal": [
+        "18446744073709551615",
+        "18446744073038462970"
+      ],
+      "x_q24_decimal": "-134217729",
+      "y_q24_decimal": "-805306374"
+    },
+    {
+      "c0_product_fits_u64": true,
+      "c0_times_ux_decimal": "3799912185593856",
+      "c1_product_fits_u64": true,
+      "c1_times_uy_decimal": "985162418487296",
+      "core_model_without_only_input_guards": {
+        "all_other_checked_operations_pass": true,
+        "first_checked_failure": null,
+        "output_q24_decimal": "2097152",
+        "output_wire_decimal": "136314880"
+      },
+      "encoded_unbounded_dot_decimal": "35184372088832",
+      "encoded_unbounded_expression_is_native_result": false,
+      "encoded_unbounded_quotient_q24_decimal": "2097152",
+      "guard_deleted_native_variant_executed": false,
+      "index": 2,
+      "label": "valid-cancellation-control",
+      "native_with_original_guards": {
+        "baseline_native": {
+          "elapsed_ns": "8995",
+          "mismatch": false,
+          "status": "returned",
+          "values": [
+            136314880
+          ]
+        },
+        "candidate_native": {
+          "elapsed_ns": "8056",
+          "mismatch": false,
+          "status": "returned",
+          "values": [
+            136314880
+          ]
+        }
+      },
+      "negative_plus_offset_decimal": "3764727813505024",
+      "negative_sum_fits_u64": true,
+      "old_field_decimal": "2097152",
+      "purpose": "valid control",
+      "signed_reference_dot_decimal": "35184372088832",
+      "signed_reference_output_q24_decimal": "2097152",
+      "wire_arguments_decimal": [
+        "150994944",
+        "234881024"
+      ],
+      "x_q24_decimal": "16777216",
+      "y_q24_decimal": "100663296"
+    }
+  ],
+  "constants_decimal": {
+    "c0": "25165824",
+    "c1": "4194304",
+    "limit": "134217728",
+    "offset": "2779565395017728",
+    "shift": "24",
+    "wire_max": "268435456"
+  },
+  "corrected_at_utc": "2026-12-27T18:28:34.573321+00:00",
+  "corrected_claim": "Only positive case 0 isolates the input guard set against the remaining arithmetic path. Negative case 1 still overflows its first checked multiplication without those guards and remains an invalid wire rejection case.",
+  "guard_deleted_native_variant_executed": false,
+  "integer_representation": "Large exact quantities are decimal strings, never JSON Number roundtrips.",
+  "interpretation_only": true,
+  "legacy_field": "cancellation_cases[*].output_without_input_guards_q24",
+  "legacy_field_mathematical_meaning": "The unencoded, unbounded signed reference dot C0*x-C1*y+Q^2/8 divided by Q with truncation toward zero. It is not the output of the existing u64 Core after removing its input guards.",
+  "method": "Exact Python integer arithmetic on constants and operation order read from frozen Core and arguments read from frozen original UTF-8 JSON; no native program was rebuilt or executed.",
+  "native_results_superseded": false,
+  "original_artifact_bytes_modified": false,
+  "previous_delivery_manifest_sha256": "335fea721f0f388007a3f5cfe288fdf3d09de0a61f84465f38ba8b30e43daa2f",
+  "previous_readme_claim": "\u8ffd\u52a0 `cancellation_workload.v3.json` \u4f7f\u7528\u72ec\u7acb context \u548c job\uff0c\u5305\u542b\u4e24\u9879\u201c\u8f93\u5165\u5747\u8d8a\u754c\uff0c\u4f46\u82e5\u5220\u53bb\u8f93\u5165\u68c0\u67e5\u5219 dot \u4f1a\u4e92\u76f8\u62b5\u6d88\u5230\u5408\u6cd5\u8f93\u51fa\u201d\u7684\u53cd\u4f8b\uff0c\u4ee5\u53ca\u4e00\u9879\u6709\u6548\u63a7\u5236\u3002\u4e24\u81c2\u5404 1 \u8fd4\u56de\u30012 trap\u3002\u8ffd\u52a0\u6d4b\u8bd5\u6ca1\u6709\u66ff\u6362\u6216\u91cd\u8dd1\u539f 62 cases\u3002",
+  "schema": "hepta.cell-affine.cancellation-interpretation.v2",
+  "source_core_sha256": "a3c34f2523160d00be33b55792123b5854ea1a9f6ad24604b3196ae4bdd581d2",
+  "u64_max_decimal": "18446744073709551615",
+  "unchanged_measurements": {
+    "path": "research/cell_federation/hia_transport/cancellation_v3/MEASUREMENTS.json",
+    "sha256": "531a53f65c9cb80ed5d46dda7bab15c61f5f5627d7925fdfaeb9ac312dd14fc7"
+  },
+  "unchanged_native_validation": {
+    "path": "research/cell_federation/hia_transport/NATIVE_VALIDATION.json",
+    "sha256": "529c67bfeb5d2d3786ecac308c89fa68001c17e456e583e3c95ec744197dac1e"
+  },
+  "unchanged_oracle": {
+    "path": "research/cell_federation/hia_transport/recovery_v3/ORACLE_RECHECK.json",
+    "sha256": "c2d1c82a01ab2b93330a176d3a60703f7ce6881c54f6fa18de2afe6f4fa19b36"
+  },
+  "unchanged_workload": {
+    "path": "tools/cell_learning/hia/cancellation_workload.v3.json",
+    "sha256": "50b86313b3f729fde4469b729bb5262dec4358d8c6b7991a6f63b9e675173897"
+  }
+}
