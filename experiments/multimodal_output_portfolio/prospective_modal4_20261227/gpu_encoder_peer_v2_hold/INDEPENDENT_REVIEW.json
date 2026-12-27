@@ -1,0 +1,92 @@
+{
+  "Git_writes": 0,
+  "actual_scientific_success": null,
+  "asset_GETs": 0,
+  "author_handoff": {
+    "bytes": 7125,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_colab_encoder_execution_v1/HANDOFF_V2.json",
+    "sha256": "bab1066e4906626f16e3ac67efda6d83455fc3074a8d8974b32cf051c20dfc50"
+  },
+  "blockers": [
+    {
+      "actual_evidence": {
+        "bytes": 1814,
+        "path": "/workspace/scratch/29c21622cfa1/runtime_hia_colab_encoder_execution_v1/provenance/GPU_ENVIRONMENT.original.json",
+        "sha256": "7d0cc407a0c1aa3c349ef02574d4e550951fd6379f193749492ce38002237555"
+      },
+      "author_acknowledged": true,
+      "entry": "protocol/gpu_protocol_extra.py:161",
+      "id": "B01",
+      "kind": "actual_interpreter_alias_identity_mismatch",
+      "rejecting_gate": "protocol/gpu_protocol_extra.py:141",
+      "revision_not_yet_reviewed": true,
+      "saved_return": "protocol/gpu_prepare.py:186"
+    }
+  ],
+  "candidate_imports": 0,
+  "cloud_runs": 0,
+  "contract_observations": [
+    {
+      "files": [
+        "science/gpu_io.py",
+        "science/gpu_returns.py"
+      ],
+      "id": "C02",
+      "kind": "file_fsync_without_directory_fsync_does_not_prove_namespace_crash_durability",
+      "normal_completion_not_claimed_impossible": true
+    },
+    {
+      "budget_not_modified": true,
+      "id": "C03",
+      "kind": "submit_plus_run_caps_exceed_normal_wall_before_graces",
+      "seconds": {
+        "normal": 1800,
+        "run": 1740,
+        "submit": 90
+      }
+    }
+  ],
+  "identity_check_count": 122,
+  "identity_checks": {
+    "bytes": 21477,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_gpu_owned_encoder_peer_v2/IDENTITY_CHECKS.json",
+    "sha256": "2bd9df8472dd14a106df4d93739e0ccb7738010f737f9440aaa4f831626927a7"
+  },
+  "identity_checks_passed": true,
+  "metadata_job_state": "UNKNOWN",
+  "not_claimed": [
+    "All inherited cloud controller branches semantically reread",
+    "Actual environment or pure10 success",
+    "GPU/CPU exact word equality",
+    "Crash namespace durability from file fsync alone",
+    "New revision approved"
+  ],
+  "old_or_frozen_candidate_modified": false,
+  "pure_cases_executed": 0,
+  "python_AST_only": 27,
+  "read_list": {
+    "bytes": 18947,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_gpu_owned_encoder_peer_v2/READ_LIST.json",
+    "sha256": "b9e16d36739fd4bd43c5d22ed27a9b0420ce4ae1aaf4e732e7f08d918ace0c69"
+  },
+  "remote_writes": 0,
+  "review": {
+    "bytes": 7363,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_gpu_owned_encoder_peer_v2/REVIEW_ZH.md",
+    "sha256": "65897c347c7546019281f717ea5fe1f787cddd02662f0ff088d9383fab5240eb"
+  },
+  "schema": "repo-audit.gpu-owned-encoder.independent-source-review.v2",
+  "source_manifest": {
+    "bytes": 5231,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_colab_encoder_execution_v1/source_v2/SOURCE_MANIFEST.json",
+    "sha256": "9523c767d9f458395a95c593a81cc69bd346f501339bc3d55ff52b7cffdfd832"
+  },
+  "source_members": 40,
+  "source_packet": {
+    "bytes": 533386,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_colab_encoder_execution_v1/SOURCE_PACKET_V2.json",
+    "sha256": "6c75a583b34f37be21aec9b879381bb014fd77f0bb4d9748a90fa61d8bef4f4a"
+  },
+  "status": "HOLD",
+  "target_reads": 0
+}

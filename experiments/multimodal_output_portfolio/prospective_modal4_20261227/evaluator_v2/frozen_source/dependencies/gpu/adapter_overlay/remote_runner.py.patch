@@ -1,0 +1,75 @@
+--- original/remote_runner.py
++++ new/remote_runner.py
+@@ -39,7 +39,7 @@
+     if (not isinstance(capture, dict)
+             or capture.get("schema") != "hepta-colab-stage-receipts-v1"
+             or capture.get("adapter_source_sha256") !=
+-            "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c"
++            'a07baf2613d4a4ed7cbf24f2610e8ca46b7f728b7b49471dca3061a7b5fe7d02'
+             or capture.get("sink_source_sha256") !=
+             "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"):
+         raise ValueError("private_chunk_source_binding_mismatch")
+@@ -50,6 +50,7 @@
+ 
+     private = payload["private_inputs"]
+     protocols = {
++        'hepta-colab-private-inputs-owned-gpu-v1': 'd47e4a95ae1040c5ee840eee67f8badcc023223cc0bd3799459a5c80dda872e9',
+         "hepta-colab-private-inputs-owned-encoder-v1":
+             "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276",
+         "hepta-colab-private-inputs-v1":
+@@ -173,6 +174,9 @@
+             raise ValueError("invalid_resource_" + name)
+     if payload["max_output_bytes"] > payload["max_artifact_bytes"]:
+         raise ValueError("output_budget_exceeds_artifact_budget")
++    if (isinstance(payload.get("private_inputs"), dict)
++            and payload["private_inputs"].get("schema") == 'hepta-colab-private-inputs-owned-gpu-v1'):
++        return gpu_payload_resources(payload)
+     if (isinstance(payload.get("private_inputs"), dict)
+             and payload["private_inputs"].get("schema") == "hepta-colab-private-inputs-owned-encoder-v1"):
+         return _hepta_owned_encoder_resource_contract(payload)
+@@ -451,7 +455,7 @@
+ 
+ def _hepta_owned_main(payload):
+     resource_contract = _hepta_validate_resources(payload)
+-    if resource_contract is None or resource_contract['name'] != 'private-owned-encoder-cpu1560-as16g-art96m-v1':
++    if resource_contract is None or resource_contract['name'] not in ('private-owned-encoder-cpu1560-as16g-art96m-v1','private-owned-t4-encoder-1560-assets2g-results128m-v1'):
+         raise ValueError('owned_encoder_explicit_parent_contract')
+     capture = _hepta_phase_capture(payload)
+     transport = _hepta_chunk_transport_context(payload, capture)
+@@ -646,7 +650,7 @@
+     if hashlib.sha256(encoded).hexdigest() != payload["code_sha256"]:
+         raise RuntimeError("code_hash_mismatch")
+     if (resource_contract is not None
+-            and resource_contract["name"] == "private-owned-encoder-cpu1560-as16g-art96m-v1"):
++            and resource_contract["name"] in ('private-owned-encoder-cpu1560-as16g-art96m-v1','private-owned-t4-encoder-1560-assets2g-results128m-v1')):
+         code_fd = os.open(script, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         with os.fdopen(code_fd, "wb") as stream:
+             stream.write(encoded)
+@@ -733,6 +737,18 @@
+                 print(json.dumps({**identity, "state": "running", "active_phase": phase}), flush=True)
+                 reason = None
+                 while observe_leader() is None:
++                    if resource_contract['name'] == 'private-owned-t4-encoder-1560-assets2g-results128m-v1' and phase == 'science':
++                        # A sampled leader RSS monitor, not a cgroup or aggregate guarantee.
++                        with open('/proc/%d/status' % proc.pid) as status_file:
++                            fields = dict(line.split(':',1) for line in status_file if ':' in line)
++                        resident = fields.get('VmRSS', '0 kB').split()
++                        if len(resident)!=2 or resident[1]!='kB':
++                            raise RuntimeError('gpu_rss_observation_format')
++                        rss = int(resident[0])*1024
++                        item['max_observed_leader_rss_bytes'] = max(item.get('max_observed_leader_rss_bytes',0),rss)
++                        if rss > 8 << 30:
++                            reason = 'gpu_child_rss_monitor_limit'
++                            break
+                     if cancellation_pending():
+                         reason = "cancel_requested"
+                         break
+@@ -855,7 +871,7 @@
+ 
+ 
+ if "_HEPTA_PAYLOAD" in globals():
+-    if isinstance(_HEPTA_PAYLOAD.get("private_inputs"), dict) and _HEPTA_PAYLOAD["private_inputs"].get("schema") == "hepta-colab-private-inputs-owned-encoder-v1":
++    if isinstance(_HEPTA_PAYLOAD.get("private_inputs"), dict) and _HEPTA_PAYLOAD["private_inputs"].get("schema") in ('hepta-colab-private-inputs-owned-encoder-v1','hepta-colab-private-inputs-owned-gpu-v1'):
+         _hepta_owned_main(_HEPTA_PAYLOAD)
+     else:
+         _hepta_main(_HEPTA_PAYLOAD)

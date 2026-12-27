@@ -1,0 +1,20 @@
+--- V2/source/n7_score.py
++++ V2R1/source/n7_score.py
+@@ -1,7 +1,7 @@
+ """Post-readback fixed-arm scoring; no inference replay or test selection."""
+ import gc
+ from pathlib import Path
+-from mm4_public import save
++from mm4_public import save,project
+ from modal_recording import cost
+ import mm4_fees
+ from pe_contract import EPISODES,ARM_NAMES,digest,keys,validate_arms,declared_matrix
+@@ -49,7 +49,7 @@
+                 open_phase,open_rec=phase(phases,pid,work,count,source_sha=source_sha,
+                     seconds=120,raw_cap=256<<20)
+                 fees=mm4_fees.per_row(row['packet'],price)
+-                if digest(mm4_fees.record(row['packet'],fees,price))!=digest(item['fees']):
++                if digest(project(mm4_fees.record(row['packet'],fees,price)))!=digest(item['fees']):
+                     raise ValueError('Actual same-row saved fee words and exact fractions')
+                 score=hard_scores(row,targets['targets'][i],recorder=open_rec)
+                 native=None

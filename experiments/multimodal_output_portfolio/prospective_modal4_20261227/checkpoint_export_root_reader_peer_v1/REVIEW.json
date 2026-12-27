@@ -1,0 +1,39 @@
+{
+  "candidate_imports": 0,
+  "coverage": "Full source semantic read; one AST/compile only; no import or function call.",
+  "findings": [
+    {
+      "conclusion": "Each of 116 fixed chunks requires a matching original tool response with exact source version, offset, byte count, SHA and base64. Whole gzip and whole decompressed ZIP pins close the final byte identity. Error originals remain listed.",
+      "topic": "download and gzip"
+    },
+    {
+      "conclusion": "Exact39 names and original manifest SHA, regular stored nonencrypted entries, complete z.read CRC checking, per-member bytes/SHA and expanded set/full16538951B are all explicit. Four public metadata originals are compared bytewise; model-freeze canonical identity is independently recomputed.",
+      "topic": "original ZIP"
+    },
+    {
+      "conclusion": "The whole58-entry NPZ is fixed before parsing. Literal NPY headers reject object/other dtype and Fortran order; shape word count and full remaining bytes bind EOF. F64 raw words are independently checked against each original descriptor; host big endian handled before finite/value checks. Duplicate58 names cannot pass the exact58 expected set. No owner reconstruction or NumPy/model execution.",
+      "topic": "NPZ and NPY"
+    },
+    {
+      "conclusion": "changed_words compares saved 64-bit word equality; this remains endian-invariant. max_abs_update and l2_update are ordinary binary64 diagnostics, not exact-real intervals or gradient proofs.",
+      "topic": "parameter changes"
+    }
+  ],
+  "new_scientific_calls": 0,
+  "new_target_reads": 0,
+  "remote_calls": 0,
+  "schema": "repo-audit.checkpoint-export471-source-peer.v1",
+  "scope_limits": [
+    "This is not actual successful execution or cloud/transport readiness.",
+    "Fixed complete original SHA provides the admissible input identity; this is not a general hostile-archive parser security audit.",
+    "write_same validates bytes when reusing a cache path but does not claim crash durability via directory fsync.",
+    "No new complete archive or original numerical payload was read by this peer; parent owns actual execution."
+  ],
+  "source": {
+    "bytes": 9895,
+    "path": "/workspace/scratch/29c21622cfa1/verify_checkpoint_export471.py",
+    "sha256": "b4b092b5a80ef602dcaaed6c02b48f528a79b02c06e5eb4dc7f7788b60034a7c"
+  },
+  "source_modified": false,
+  "status": "NO_DEFINITE_BLOCKER_IN_REVIEWED_FIXED_ORIGINAL_SCOPE"
+}

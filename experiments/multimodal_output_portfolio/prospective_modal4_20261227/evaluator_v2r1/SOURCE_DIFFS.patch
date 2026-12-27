@@ -1,0 +1,99 @@
+--- V2/PLAN.json
++++ V2R1/PLAN.json
+@@ -4,7 +4,7 @@
+   "automatic_stage_chain_or_retry": false,
+   "bounds_are_not_measured_costs": true,
+   "control_archive_bytes": 67108864,
+-  "root": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-20261226-v2",
++  "root": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-20261226-v2r1",
+   "schema": "ndu.modal4.n7.execution-plan.v2",
+   "stages": {
+     "G": {
+@@ -14,7 +14,7 @@
+         2100
+       ],
+       "minimum_free_bytes": 21474836480,
+-      "normal_key": "ndu-prospective-n7-generation-first-29c21622-v2",
++      "normal_key": "ndu-prospective-n7-generation-first-29c21622-v2r1",
+       "normal_seconds": 2400,
+       "output": "first_generation_q1",
+       "science_archive_bytes": 8589934592,
+@@ -27,7 +27,7 @@
+         2100
+       ],
+       "minimum_free_bytes": 1073741824,
+-      "normal_key": "ndu-prospective-n7-readback-first-29c21622-v2",
++      "normal_key": "ndu-prospective-n7-readback-first-29c21622-v2r1",
+       "normal_seconds": 2400,
+       "output": "first_generation_readback_q1",
+       "science_archive_bytes": 268435456,
+@@ -40,7 +40,7 @@
+         1500
+       ],
+       "minimum_free_bytes": 10737418240,
+-      "normal_key": "ndu-prospective-n7-scoring-first-29c21622-v2",
++      "normal_key": "ndu-prospective-n7-scoring-first-29c21622-v2r1",
+       "normal_seconds": 1800,
+       "output": "first_scoring_q1",
+       "science_archive_bytes": 4294967296,
+@@ -53,7 +53,7 @@
+         300
+       ],
+       "minimum_free_bytes": 134217728,
+-      "normal_key": "ndu-prospective-n7-target-install-first-29c21622-v2",
++      "normal_key": "ndu-prospective-n7-target-install-first-29c21622-v2r1",
+       "normal_seconds": 480,
+       "output": "first_target_install_q1",
+       "science_archive_bytes": 16777216,
+--- V2/source/n7_contract.py
++++ V2R1/source/n7_contract.py
+@@ -1,23 +1,23 @@
+ """Finite N7 G/R/S contract. Limits are not measured runtime claims."""
+ from pathlib import Path
+ 
+-PROFILE='ndu.modal4.prospective-evaluator.v2'
+-ROOT='/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-20261226-v2'
++PROFILE='ndu.modal4.prospective-evaluator.v2r1'
++ROOT='/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-20261226-v2r1'
+ WINDOW_SOURCE='afc89ebf1ae501a0c40b4511f447f6c080801fa7907629ef1c0c566e2a632003'
+ BRIDGE_SOURCE='9e46e4fb0b15e9150cf598ce8e18d146ac605640be5c581b4f5fb689ac55f268'
+ B2_SOURCE='128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0'
+ PYTHON='/usr/bin/python3.14'
+ STAGES={
+- 'G':{'output':'first_generation_q1','normal_key':'ndu-prospective-n7-generation-first-29c21622-v2',
++ 'G':{'output':'first_generation_q1','normal_key':'ndu-prospective-n7-generation-first-29c21622-v2r1',
+       'work_seconds':1800,'child_wait_seconds':2160,'normal_seconds':2400,
+       'cpu_seconds':[2040,2100],'science_archive_bytes':8<<30,'minimum_free_bytes':20<<30},
+- 'R':{'output':'first_generation_readback_q1','normal_key':'ndu-prospective-n7-readback-first-29c21622-v2',
++ 'R':{'output':'first_generation_readback_q1','normal_key':'ndu-prospective-n7-readback-first-29c21622-v2r1',
+       'work_seconds':1800,'child_wait_seconds':2160,'normal_seconds':2400,
+       'cpu_seconds':[2040,2100],'science_archive_bytes':256<<20,'minimum_free_bytes':1<<30},
+- 'T':{'output':'first_target_install_q1','normal_key':'ndu-prospective-n7-target-install-first-29c21622-v2',
++ 'T':{'output':'first_target_install_q1','normal_key':'ndu-prospective-n7-target-install-first-29c21622-v2r1',
+       'work_seconds':180,'child_wait_seconds':360,'normal_seconds':480,
+       'cpu_seconds':[240,300],'science_archive_bytes':16<<20,'minimum_free_bytes':128<<20},
+- 'S':{'output':'first_scoring_q1','normal_key':'ndu-prospective-n7-scoring-first-29c21622-v2',
++ 'S':{'output':'first_scoring_q1','normal_key':'ndu-prospective-n7-scoring-first-29c21622-v2r1',
+       'work_seconds':1200,'child_wait_seconds':1560,'normal_seconds':1800,
+       'cpu_seconds':[1440,1500],'science_archive_bytes':4<<30,'minimum_free_bytes':10<<30}}
+ ADDRESS_SPACE=2<<30
+--- V2/source/n7_score.py
++++ V2R1/source/n7_score.py
+@@ -1,7 +1,7 @@
+ """Post-readback fixed-arm scoring; no inference replay or test selection."""
+ import gc
+ from pathlib import Path
+-from mm4_public import save
++from mm4_public import save,project
+ from modal_recording import cost
+ import mm4_fees
+ from pe_contract import EPISODES,ARM_NAMES,digest,keys,validate_arms,declared_matrix
+@@ -49,7 +49,7 @@
+                 open_phase,open_rec=phase(phases,pid,work,count,source_sha=source_sha,
+                     seconds=120,raw_cap=256<<20)
+                 fees=mm4_fees.per_row(row['packet'],price)
+-                if digest(mm4_fees.record(row['packet'],fees,price))!=digest(item['fees']):
++                if digest(project(mm4_fees.record(row['packet'],fees,price)))!=digest(item['fees']):
+                     raise ValueError('Actual same-row saved fee words and exact fractions')
+                 score=hard_scores(row,targets['targets'][i],recorder=open_rec)
+                 native=None
