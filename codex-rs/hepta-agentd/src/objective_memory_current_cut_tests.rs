@@ -43,7 +43,13 @@ fn mutate_original_store(
                     scope: CognitiveScope::AgentPrivate,
                     kind: LedgerSourceKind::ExplicitMemoryDirective,
                     event_key: "last-material-callback".to_owned(),
-                    content: b"actual final callback source event".to_vec(),
+                    content: match mutation {
+                        Mutation::Source => "actual final callback source event",
+                        Mutation::Correction => "lemon corrected by the actual final callback",
+                        Mutation::Tombstone => "actual final callback withdrawal",
+                    }
+                    .as_bytes()
+                    .to_vec(),
                     observed_at_unix_seconds: now,
                 };
                 match mutation {

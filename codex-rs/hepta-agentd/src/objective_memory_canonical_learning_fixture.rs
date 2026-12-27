@@ -38,6 +38,7 @@ pub(super) use cold::ColdRestartCut;
 pub(super) struct LearningFixture {
     pub(super) base: FullFixture,
     pub(super) generation: Arc<GenerationState>,
+    pub(super) completed_rankings: Option<u64>,
     pub(super) owners: Arc<LearningOwners>,
     pub(super) handle: SharedTerminalRuntimeHandleV1,
     artifact_configuration_time: u64,
@@ -133,6 +134,7 @@ impl LearningFixture {
         Ok(Self {
             base,
             generation,
+            completed_rankings: None,
             owners,
             handle,
             artifact_configuration_time,
@@ -187,9 +189,23 @@ impl LearningFixture {
     }
 
     pub(super) async fn stop(self) -> Result<()> {
+        if let Some(completed_rankings) = self.completed_rankings {
+            assert_eq!(
+                super::ranking_count(&self.generation),
+                completed_rankings,
+                "recovery and replay add no ranked Memory reads after Completed"
+            );
+        }
         self.cancellation.cancel();
         self.task.await??;
         self.base.stop().await;
+        if let Some(completed_rankings) = self.completed_rankings {
+            assert_eq!(
+                super::ranking_count(&self.generation),
+                completed_rankings,
+                "shutdown preserves the original Completed ranking baseline"
+            );
+        }
         Ok(())
     }
 }

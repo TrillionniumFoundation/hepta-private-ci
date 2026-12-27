@@ -75,9 +75,18 @@ impl LearningFixture {
         cut: ColdRestartCut,
         scope: RestartOwners,
     ) -> Result<ColdLearningFixture> {
+        let completed_rankings = self
+            .completed_rankings
+            .ok_or_else(|| anyhow::anyhow!("actual Completed ranking baseline absent"))?;
+        assert_eq!(
+            ranking_count(&self.generation),
+            completed_rankings,
+            "recovery and replay preserve the actual Completed ranking baseline"
+        );
         let LearningFixture {
             base,
             generation,
+            completed_rankings: _,
             owners,
             handle,
             artifact_configuration_time,
@@ -97,7 +106,10 @@ impl LearningFixture {
         }
         drop(handle);
         let old_rankings = ranking_count(&generation);
-        assert_eq!(old_rankings, 1);
+        assert_eq!(
+            old_rankings, completed_rankings,
+            "retiring the caller adds no ranked Memory read"
+        );
         let FullFixture {
             agentd,
             app,
@@ -115,6 +127,11 @@ impl LearningFixture {
         drop(_memory);
         drop(adapters);
         drop(observed);
+        assert_eq!(
+            ranking_count(&generation),
+            completed_rankings,
+            "the old ranker remains at its Completed baseline until retirement"
+        );
         drop(generation);
         let InputFixture {
             _fixture,

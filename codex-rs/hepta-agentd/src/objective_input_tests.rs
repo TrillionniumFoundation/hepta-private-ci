@@ -234,7 +234,7 @@ async fn attach_with_profile(
     let client = AgentdClient::new(
         identity.control_socket.clone(),
         identity.agent_id.clone(),
-        1,
+        identity.spawn_generation,
     )
     .unwrap();
     (client, cancellation, task)

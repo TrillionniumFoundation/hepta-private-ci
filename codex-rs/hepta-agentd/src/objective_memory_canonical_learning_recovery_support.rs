@@ -42,6 +42,16 @@ pub(super) async fn completed(
     let output = observer::read_output(&fixture, &turn).await?;
     assert_eq!(output.text, observer::ANSWER);
     assert_eq!(actual_posts(server).await.len(), 1);
+    let completed_rankings = ranking_count(&fixture.generation);
+    // Initial read, prediction refresh, contribution, final-use guard and body.
+    assert_eq!(completed_rankings, 5);
+    assert!(
+        fixture
+            .completed_rankings
+            .replace(completed_rankings)
+            .is_none(),
+        "one ranking baseline from the actual completed provider request"
+    );
     Ok((fixture, output))
 }
 

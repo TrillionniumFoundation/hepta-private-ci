@@ -242,12 +242,47 @@ async fn every_original_physical_attempt_requires_its_own_immutable_intent() {
     let fixture = Fixture::new().await;
     let owner = fixture.open();
     fixture.stage(&owner, true);
+    let first = fixture.dispatch();
     owner
-        .record_dispatch(fixture.dispatch())
+        .record_dispatch(first.clone())
         .expect("first original attempt");
     let mut second = fixture.dispatch();
     second.attempt_id = "attempt:two".to_owned();
     second.request_binding_id = "request:two".to_owned();
+    second.dispatched_unix_ms = 7;
+    assert!(
+        owner.record_dispatch(second.clone()).is_err(),
+        "an unresolved first attempt must continue to block the second"
+    );
+    // Complete only the first physical attempt. The turn remains open, and
+    // no second immutable provider intent is added to the SQLite evidence.
+    owner
+        .record(PromptRuntimeTerminalRecordV1 {
+            compilation_id: first.compilation_id.clone(),
+            context_attachment_digest: first.context_attachment_digest,
+            context_payload_digest: first.context_payload_digest,
+            source_binding_digest: first.source_binding_digest,
+            thread_id: first.thread_id.clone(),
+            turn_id: first.turn_id.clone(),
+            attempt_id: first.attempt_id.clone(),
+            request_binding_id: first.request_binding_id.clone(),
+            provider_request_digest: first.provider_request_digest,
+            outcome: PromptRuntimeTerminalOutcomeV1::Delivered,
+            end_turn: Some(false),
+            terminal_reason_code: None,
+            delivery_observation: Some(PromptDeliveryObservationV1 {
+                compilation_id: first.compilation_id,
+                provider_request_digest: first.provider_request_digest,
+                delivered: true,
+                rejected_reason: None,
+                observed_token_positions: None,
+                truncation_observed: false,
+            }),
+            completed_output: None,
+            observed_unix_ms: 6,
+        })
+        .expect("original first-attempt terminal writer");
+    assert_eq!(owner.staged_count().expect("continuation stage"), 1);
     owner
         .record_dispatch(second)
         .expect("second original physical attempt");
