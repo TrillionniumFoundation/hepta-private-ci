@@ -1,0 +1,166 @@
+{
+  "fixed_manifest": "dae7d4d28e332fc0e6d1569a2b64e87ef4c3e958",
+  "shifts": [
+    {
+      "p": "b17",
+      "law": "learned",
+      "edited": 11,
+      "positive": 0,
+      "negative": 11,
+      "ood_mass": "-4627730969064001/1152921504606846976",
+      "pooled_mass": "-4627730969064001/2305843009213693952",
+      "dominance": "parent"
+    },
+    {
+      "p": "b17",
+      "law": "independent",
+      "edited": 11,
+      "positive": 0,
+      "negative": 11,
+      "ood_mass": "-2558718034899315/576460752303423488",
+      "pooled_mass": "-2558718034899315/1152921504606846976",
+      "dominance": "parent"
+    },
+    {
+      "p": "ball_direct",
+      "law": "learned",
+      "edited": 9,
+      "positive": 7,
+      "negative": 2,
+      "ood_mass": "1637014650391693/1152921504606846976",
+      "pooled_mass": "1637014650391693/2305843009213693952",
+      "dominance": "child"
+    },
+    {
+      "p": "ball_direct",
+      "law": "independent",
+      "edited": 9,
+      "positive": 7,
+      "negative": 2,
+      "ood_mass": "1985333800999755/1152921504606846976",
+      "pooled_mass": "1985333800999755/2305843009213693952",
+      "dominance": "child"
+    },
+    {
+      "p": "ball_adam",
+      "law": "learned",
+      "edited": 10,
+      "positive": 9,
+      "negative": 1,
+      "ood_mass": "2296075886524007/1152921504606846976",
+      "pooled_mass": "2296075886524007/2305843009213693952",
+      "dominance": "child"
+    },
+    {
+      "p": "ball_adam",
+      "law": "independent",
+      "edited": 10,
+      "positive": 9,
+      "negative": 1,
+      "ood_mass": "5480084602097525/2305843009213693952",
+      "pooled_mass": "5480084602097525/4611686018427387904",
+      "dominance": "child"
+    },
+    {
+      "p": "full_mlp_adam",
+      "law": "learned",
+      "edited": 15,
+      "positive": 14,
+      "negative": 1,
+      "ood_mass": "8473026602971381/2305843009213693952",
+      "pooled_mass": "8473026602971381/4611686018427387904",
+      "dominance": "child"
+    },
+    {
+      "p": "full_mlp_adam",
+      "law": "independent",
+      "edited": 15,
+      "positive": 14,
+      "negative": 1,
+      "ood_mass": "10060191649497609/2305843009213693952",
+      "pooled_mass": "10060191649497609/4611686018427387904",
+      "dominance": "child"
+    }
+  ],
+  "checks": [
+    {
+      "fees": [
+        0
+      ],
+      "tests": 64,
+      "dominant": 40,
+      "mean_up_tail_worse": 0,
+      "mean_up_no_dominance": 0,
+      "prefix_suffix_false_positive": 0,
+      "atom_exact": 14
+    },
+    {
+      "fees": [
+        0,
+        2
+      ],
+      "tests": 1024,
+      "dominant": 400,
+      "mean_up_tail_worse": 19,
+      "mean_up_no_dominance": 88,
+      "prefix_suffix_false_positive": 0,
+      "atom_exact": 0
+    },
+    {
+      "fees": [
+        0,
+        1,
+        2
+      ],
+      "tests": 16384,
+      "dominant": 4508,
+      "mean_up_tail_worse": 520,
+      "mean_up_no_dominance": 2780,
+      "prefix_suffix_false_positive": 0,
+      "atom_exact": 0
+    },
+    {
+      "fees": [
+        0,
+        4,
+        8
+      ],
+      "tests": 16384,
+      "dominant": 4508,
+      "mean_up_tail_worse": 976,
+      "mean_up_no_dominance": 2780,
+      "prefix_suffix_false_positive": 0,
+      "atom_exact": 0
+    },
+    {
+      "fees": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "tests": 262144,
+      "dominant": 50160,
+      "mean_up_tail_worse": 21362,
+      "mean_up_no_dominance": 65752,
+      "prefix_suffix_false_positive": 5468,
+      "atom_exact": 0
+    },
+    {
+      "fees": [
+        0,
+        12,
+        24
+      ],
+      "tests": 16384,
+      "dominant": 4000,
+      "mean_up_tail_worse": 694,
+      "mean_up_no_dominance": 3288,
+      "prefix_suffix_false_positive": 508,
+      "atom_exact": 0
+    }
+  ],
+  "tests": 312384,
+  "new_worlds": 0,
+  "population_test": false
+}
