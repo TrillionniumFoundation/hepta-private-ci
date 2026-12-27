@@ -1,0 +1,68 @@
+{
+  "candidate_execution_count": 0,
+  "new_scientific_experiments": 0,
+  "reader_attempts": [
+    {
+      "checks": 469,
+      "executed_only_readonly_metadata_arithmetic": true,
+      "failed_checks": [],
+      "failure": {
+        "message": "Unresolved source listed by historical TSV: research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_main_0ee2e9_uncovered_v1/audit_saved.py\", line 217, in <module>\n    try: main()\n         ^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_main_0ee2e9_uncovered_v1/audit_saved.py\", line 80, in main\n    raise ValueError('Unresolved source listed by historical TSV: '+row['path'])\nValueError: Unresolved source listed by historical TSV: research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md\n",
+        "type": "ValueError"
+      },
+      "passed": false,
+      "reader_source": "audit_saved.py",
+      "result": "saved_review_actual_v1/RESULT.json",
+      "result_bytes": 2890,
+      "result_sha256": "78c19d564b8a6533abf9aa181a254bf5484a8dbb5db4386a7ea11fe8b392749a"
+    },
+    {
+      "checks": 1939,
+      "executed_only_readonly_metadata_arithmetic": true,
+      "failed_checks": [],
+      "failure": {
+        "message": "'source_artifact_sha256'",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_main_0ee2e9_uncovered_v1/audit_saved_v2.py\", line 219, in <module>\n    try: main()\n         ^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_main_0ee2e9_uncovered_v1/audit_saved_v2.py\", line 141, in main\n    check(group+'/projection_not_full_measurement',full['source_artifact_sha256']==ev['measurements']['sha256']==summary['measurements']['sha256'] and 'reference_runs' not in m and 'reference_runs' in full['selection'] and full['schema']=='hepta.hcsn.hia-native-measurement-projection.v1')\n                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'source_artifact_sha256'\n",
+        "type": "KeyError"
+      },
+      "passed": false,
+      "reader_source": "audit_saved_v2.py",
+      "result": "saved_review_actual_v2/RESULT.json",
+      "result_bytes": 26274,
+      "result_sha256": "c3ffc85ef681998bf19ab2570f00ec03eec22b93910e6f1e9386968178830fb9"
+    },
+    {
+      "checks": 10041,
+      "executed_only_readonly_metadata_arithmetic": true,
+      "failed_checks": [
+        {
+          "check": "hia_renewal/reference_wall_sum",
+          "passed": false
+        }
+      ],
+      "failure": {
+        "message": "'tools/hcsn/direct_stem_20261227/model.py'",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_main_0ee2e9_uncovered_v1/audit_saved_v3.py\", line 219, in <module>\n    try: main()\n         ^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_main_0ee2e9_uncovered_v1/audit_saved_v3.py\", line 176, in main\n    check('trace/pinned_upstream_model',sha(all_data['tools/hcsn/direct_stem_20261227/model.py'])==qual['upstream_consumer_comparison']['source_sha256'])\n                                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'tools/hcsn/direct_stem_20261227/model.py'\n",
+        "type": "KeyError"
+      },
+      "passed": false,
+      "reader_source": "audit_saved_v3.py",
+      "result": "saved_review_actual_v3/RESULT.json",
+      "result_bytes": 29195,
+      "result_sha256": "21978a7ae28d1ff29c807b5390ce047f635a2f52cbe3e803d0630e07725361f9"
+    },
+    {
+      "checks": 10103,
+      "executed_only_readonly_metadata_arithmetic": true,
+      "failed_checks": [],
+      "failure": null,
+      "passed": true,
+      "reader_source": "audit_saved_v4.py",
+      "result": "saved_review_actual_v4/RESULT.json",
+      "result_bytes": 33813,
+      "result_sha256": "e9ec28bf52852c1c8b0c527753b088ccff264c1b242c58c2d143edbdf9f88304"
+    }
+  ],
+  "schema": "repo-audit.readonly-reader-history.v1"
+}

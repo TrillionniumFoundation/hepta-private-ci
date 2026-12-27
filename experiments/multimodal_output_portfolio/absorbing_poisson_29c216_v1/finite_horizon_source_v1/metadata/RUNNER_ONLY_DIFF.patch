@@ -1,0 +1,84 @@
+--- frozen_local/source/run_once.py
++++ finite_horizon/source/run_once.py
+@@ -17,16 +17,16 @@
+ import zlib
+ 
+ 
+-VERSION = "ndu.modal4.absorbing-jump.once.v1"
++VERSION = "ndu.modal4.absorbing-poisson.finite-horizon.once.v1"
+ MIB = 1 << 20
+-LIMITS = {"cpu_soft_seconds": 100, "cpu_hard_seconds": 120,
++LIMITS = {"cpu_soft_seconds": 440, "cpu_hard_seconds": 470,
+           "address_space_bytes": 512 * MIB, "single_cpu": True,
+-          "math_wall_seconds": 110, "finalization_wall_seconds": 30,
+-          "absolute_wall_seconds": 140, "journal_bytes": 20 * MIB,
+-          "single_record_bytes": 2 * MIB, "record_count": 5000,
+-          "named_request_count": 594, "raw_total_bytes": 24 * MIB,
+-          "zip_bytes": 25 * MIB, "receipt_bytes": MIB, "artifact_total_bytes": 25 * MIB,
+-          "export_total_bytes": 64 * MIB, "minimum_free_disk_bytes": 128 * MIB}
++          "math_wall_seconds": 480, "finalization_wall_seconds": 60,
++          "absolute_wall_seconds": 540, "journal_bytes": 72 * MIB,
++          "single_record_bytes": 4 * MIB, "record_count": 16000,
++          "named_request_count": 6048, "raw_total_bytes": 96 * MIB,
++          "zip_bytes": 97 * MIB, "receipt_bytes": MIB, "artifact_total_bytes": 98 * MIB,
++          "export_total_bytes": 200 * MIB, "minimum_free_disk_bytes": 384 * MIB}
+ STATE = {"finalizing": False}
+ 
+ 
+@@ -234,7 +234,7 @@
+             raise AssertionError(name)
+ 
+     def control(self, name, value):
+-        return self.store.create(name, encoded(self.strict.project(value)), 3 * MIB)
++        return self.store.create(name, encoded(self.strict.project(value)), 8 * MIB)
+ 
+     def saved_value(self, pin):
+         if pin not in self.index:
+@@ -401,7 +401,7 @@
+         fs = os.statvfs(root)
+         free = fs.f_bavail * fs.f_frsize
+         if free < LIMITS["minimum_free_disk_bytes"]:
+-            raise BudgetExceeded("At least 128 MiB of available output disk required")
++            raise BudgetExceeded("At least 384 MiB of available output disk required")
+         affinity = sorted(os.sched_getaffinity(0))
+         if not affinity:
+             raise ValueError("No admitted CPU")
+@@ -415,7 +415,7 @@
+         sys.path.insert(0, str(package / "source"))
+         sys.path.insert(0, str(package / "source" / "vendor"))
+         from vendor import kl_portfolio_once as strict
+-        from jump_experiment import evaluate
++        from fh_experiment import evaluate
+         import jump_input
+         store.create("ENVIRONMENT.json", encoded({"python": sys.version, "raw_executable": sys.executable,
+             "resolved_executable": str(Path(sys.executable).resolve()), "executable": file_pin(Path(sys.executable).resolve()),
+@@ -476,8 +476,9 @@
+                   "final_pass_requires_sibling_receipt_and_normal_exit_zero": True,
+                   "old_profiles_models_targets_unchanged": True,
+                   "original_native_model_codec_or_new_target_calls": 0,
+-                  "new_model": "one-live-node absorbing Poisson local Hamiltonian at saved Stop-gross anchor",
+-                  "full_horizon_ODE_or_deployment": False}
++                  "new_model": "one-live-node absorbing Poisson finite-horizon recursive utility",
++                  "finite_horizon_interval_Euler_body_completed": body_returned,
++                  "generator_or_clock_deployment": False}
+         try:
+             store.create("RESULT.json", encoded(result), 3 * MIB)
+             archive = archive_all(store, artifact)
+@@ -487,7 +488,7 @@
+         receipt = {"schema": VERSION, "passed": passed, "normal_must_succeed": True,
+                    "failure": failure, "finalization_errors": errors, "source_manifest_sha256": expected_manifest,
+                    "counts": counts, "archive": archive, "source_before": before, "source_after": after,
+-                   "single_process_cpu_hard_seconds": 120,
++                   "single_process_cpu_hard_seconds": LIMITS["cpu_hard_seconds"],
+                    "wall_seconds_hex": (time.monotonic() - started).hex(),
+                    "no_auto_retry": True}
+         try:
+@@ -497,7 +498,7 @@
+             actual_raw = inventory(root)["bytes"]
+             actual_zip = artifact.stat().st_size if artifact.exists() else 0
+             if actual_zip + len(data) > LIMITS["artifact_total_bytes"]:
+-                raise BudgetExceeded("Complete ZIP plus receipt exceeds 25 MiB artifact cap")
++                raise BudgetExceeded("Complete ZIP plus receipt exceeds 98 MiB artifact cap")
+             if actual_raw + actual_zip + len(data) + 3 * MIB > LIMITS["export_total_bytes"]:
+                 raise BudgetExceeded("Whole output cap including reserved normal streams")
+             with receipt_path.open("xb") as f:

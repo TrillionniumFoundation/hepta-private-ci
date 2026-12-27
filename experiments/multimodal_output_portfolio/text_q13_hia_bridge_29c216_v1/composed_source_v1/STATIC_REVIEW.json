@@ -1,0 +1,107 @@
+{
+  "Core_or_quantizer_or_extractor_runs": 0,
+  "core": {
+    "bytes": 11338,
+    "sha256": "8098724e7a7fda28df69e5ea7992a3b114ca04706ada0f0f8b4e63d5c685ebff"
+  },
+  "expanded_operations_by_source_count": 33,
+  "inherited_sources_unchanged": 9,
+  "interrupted_authoring": "Some patch submissions were explicitly aborted before dispatch; final files are only successful writes. These are not candidate execution attempts.",
+  "new_numeric_results": 0,
+  "official_checker_imports": 0,
+  "passed": true,
+  "preparation": {
+    "exit_code": 0,
+    "kind": "static Core construction and nine exact source copies",
+    "tool_chunk": "a16a0e"
+  },
+  "python_files": [
+    {
+      "bytes": 7271,
+      "path": "prepare_source_only.py",
+      "sha256": "1b3c08d4b49ed616fc639e6ab597026a14d18ff511926d70a0922eccdb1dc15b"
+    },
+    {
+      "bytes": 7845,
+      "path": "seal_source_only.py",
+      "sha256": "8cbbdbaa2f8cd5a80925f231d9b602497a008a263fcb9858eb81bfc17b06e85a"
+    },
+    {
+      "bytes": 5300,
+      "path": "source/compose_io.py",
+      "sha256": "46a0262d8cdaf7e000e92b3b3084500c696da1a226355d4b50ec0a8c94b86a5f"
+    },
+    {
+      "bytes": 19769,
+      "path": "source/compose_saved.py",
+      "sha256": "c4c2f6cb45a56ff4d395a554f600e528c0e708f0c1206db88af7368b1da34c6c"
+    },
+    {
+      "bytes": 13646,
+      "path": "source/run_once.py",
+      "sha256": "0b2e4e36b9868e5186c209db7b40f5fccaf5cef50e689df82247b8659fde68ac"
+    },
+    {
+      "bytes": 7023,
+      "path": "upstream/OLD_q13_io.original.py",
+      "sha256": "58e17d691f89aec5f8c2b1c4bc2b6482a76561dd2b1db1faaf3141a0f9724d07"
+    },
+    {
+      "bytes": 14391,
+      "path": "upstream/OLD_q13_math.original.py",
+      "sha256": "eac45bde15d1b11df5d7afac3b772eefc7660edd53d471b81a4f787abac5a252"
+    },
+    {
+      "bytes": 17078,
+      "path": "upstream/OLD_qualification.original.py",
+      "sha256": "84becdd5ad39e7f766d2ee3e65abfe23e7dc94f19e0fc8b022f11b25c499a525"
+    },
+    {
+      "bytes": 57903,
+      "path": "upstream/hia_safe_core.deployed_identity.py",
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+    },
+    {
+      "bytes": 10786,
+      "path": "vendor/audit_io.py",
+      "sha256": "df1cc3d157f1880ae8ed2a9ce03c7f29ff1ddba774d9e740de97b485210517a2"
+    }
+  ],
+  "runtime_imports": {
+    "source/compose_io.py": [
+      "pathlib",
+      "hashlib",
+      "json",
+      "os",
+      "stat",
+      "time",
+      "traceback"
+    ],
+    "source/compose_saved.py": [
+      "pathlib",
+      "base64",
+      "sys",
+      "audit_io",
+      "compose_io"
+    ],
+    "source/run_once.py": [
+      "pathlib",
+      "hashlib",
+      "json",
+      "os",
+      "resource",
+      "shutil",
+      "signal",
+      "stat",
+      "sys",
+      "time",
+      "traceback",
+      "zipfile",
+      "compose_saved"
+    ]
+  },
+  "schema": "ndu.q13-composed.static-review.v1",
+  "scope": "Source bytes, AST/compile-only, literal Core structure/counts; no candidate interpretation or saved-class extraction.",
+  "source_callsites": 4,
+  "source_operations": 28
+}
