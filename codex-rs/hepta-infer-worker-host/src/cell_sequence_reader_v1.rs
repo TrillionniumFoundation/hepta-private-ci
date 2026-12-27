@@ -96,6 +96,47 @@ pub struct CellSequenceReaderV1<'a> {
 }
 
 impl<'a> CellSequenceReaderV1<'a> {
+    pub(crate) fn bind_neuron_request(
+        &self,
+        prepared: &codex_hepta_neuron::PreparedNeuronFeatureRequestV1,
+        context: &SequenceReaderPlanContextV1,
+    ) -> Result<NeuronFeatureRequestV1, SequenceProviderErrorV1> {
+        let config = prepared.configuration();
+        let selected = NeuronModelRuntimeTupleV1 {
+            model_id: config.model_id.clone(),
+            model_manifest_digest: config.model_manifest_digest,
+            weights_digest: config.weights_digest,
+            tokenizer_digest: config.tokenizer_digest,
+            preprocessor_digest: config.preprocessor_digest,
+            quantization_digest: config.quantization_digest,
+            runtime_digest: config.runtime_digest,
+            device_digest: config.device_digest,
+        };
+        let source = &self.provider.sequence.identity().base;
+        if selected != self.runtime
+            || prepared.input().subject_id != source.principal_id
+            || config.normalization_digest != source.normalizer_digest
+            || context.scope_digest != prepared.scope().scope_digest
+            || context.ndu_snapshot_digest != prepared.input().ndu_snapshot_digest
+        {
+            return Err(SequenceProviderErrorV1::InvalidPlan);
+        }
+        let model = prepared.request();
+        let request = NeuronFeatureRequestV1 {
+            request_id: model.request_id.clone(),
+            generation: model.generation,
+            model_id: model.model_id.clone(),
+            encoder_digest: model.encoder_digest,
+            head_digest: model.head_digest,
+            weights_digest: model.weights_digest,
+            input_digest: model.input_digest,
+            feature_vector_q24: model.feature_vector_q24.clone(),
+            expected_output_width: model.expected_output_width,
+        };
+        self.validate_request(&request)?;
+        Ok(request)
+    }
+
     pub fn bind(
         provider: &'a SequenceReaderProviderV1,
         readout: CellSequenceReadoutV1,

@@ -216,3 +216,12 @@ impl SequenceReaderHostV2 {
 mod cell_bridge;
 pub use cell_bridge::CellSequenceBridgeErrorV1;
 pub use cell_bridge::CellSequenceDispatchV1;
+
+#[path = "neuron_sequence_bridge_v1.rs"]
+mod neuron_bridge;
+pub use neuron_bridge::NeuronSequenceBridgeErrorV1;
+pub use neuron_bridge::NeuronSequenceCommitV1;
+pub use neuron_bridge::NeuronSequenceDispatchV1;
+pub use neuron_bridge::NeuronSequenceOriginV1;
+pub use neuron_bridge::PreparedNeuronSequenceV1;
+pub use neuron_bridge::SequenceNeuronOwnerV1;
