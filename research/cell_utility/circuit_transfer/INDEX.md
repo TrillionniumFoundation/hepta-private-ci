@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE124.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/3050c97dbc0597e5b64bb41adde93fa40452bf39/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE130.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9399429b3f1fd72d3edb7680f656e0980d797115/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -279,6 +279,8 @@
 [无清单自主执行](ORDER_PROMPT.md) 移除未来需求后，近邻完整同序从给定清单时局部排序的 354 条降至 8 条。加入停止并精确搜索路径得到 12/756，仍低于整段众数 22。
 
 [按批反馈](ORDER_FEEDBACK.md) 把首次任务的完整复现从 4 提高到 11/289，增量全部来自电信。重复请求从 8 提高到 85/467，只看同根历史达到 98。
+
+[01:17 两仓增量复核](UPDATE130.md) 核对 70 篇变动文档与 16 个数据对象。1,004 段留出会话中解析方案少误发，但整段准确和拟合速度均落后普通八遍反传。
 
 ## 阻碍真实部署的证据缺口
 
