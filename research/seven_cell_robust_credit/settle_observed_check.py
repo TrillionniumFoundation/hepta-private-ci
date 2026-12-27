@@ -54,7 +54,23 @@ def reconstruct(archive,mode,stamps,observations=None):
                 assignment=report["assignment"],ids=ids,tables=tables,logs=logs)
 
 
-def run(archive,root):
+def build_pin(probe):
+    expected = json.loads((HERE/"settle_observed_build.json").read_bytes())
+    if probe is None:
+        return expected["sha"]
+    check(probe in ("reference","probe"))
+    from intent_driver_marks import PINS
+    book = json.loads((HERE/"settle_driver_build.json").read_bytes())
+    check(book["restored"]==PINS and book["generator"]==digest((HERE/"intent_driver_marks.py").read_bytes()))
+    check(book["probe"]["sha"]!=book["reference"]["sha"])
+    for k in ("reference","probe"):
+        row = book[k]
+        check(row["cli"]=="3c1c067f103e9c29dec1a3e50784055da9fee99fc0e207e9983326fff7120375")
+        check(row["profile"]==expected["profile"] and canonical(row["sha"]))
+    return book[probe]["sha"]
+
+
+def run(archive,root,*,probe=None):
     raw = (root/"observed").read_bytes()
     obs = json.loads(raw)
     info = json.loads((root/"assignment").read_bytes())
@@ -73,7 +89,7 @@ def run(archive,root):
     result = dict(source=digest(raw),mode=mode,role=role,channel=x["channel"],manifest=digest(public),
                   stamps=stamps,counts={p:phase_audit(root/p,mode,info["pins"][p],x["tables"][p]) for p in role})
     if role=="AC":
-        image = json.loads((HERE/"settle_observed_build.json").read_bytes())["sha"]
+        image = build_pin(probe)
         check(obs["binary"]==image)
         check(all(x[k]==obs[k] for k in ["assignment","transcript","logs","fences"]))
         fields = {"exchange_ns":16,"elapsed_ns":8,"roundtrip_ns":80}
