@@ -1,0 +1,580 @@
+{
+  "CPU_seconds": 0.428454086,
+  "coordinates_recomputed": 21210,
+  "familywise_alpha": "1/40",
+  "full_world_execution_replayed": false,
+  "input_identities": {
+    "grids": {
+      "bytes": 61524,
+      "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+    },
+    "moments": {
+      "bytes": 1132193,
+      "sha256": "639eb651e3778a95db7095d088067251e5c4d937fe3726dabf13057999ddcc69"
+    },
+    "report": {
+      "bytes": 29681,
+      "sha256": "972ef799cf0d837b3e16ce5c8de8f4083dfefb1556b6a0e1aece851278f25428"
+    },
+    "support": {
+      "bytes": 2996,
+      "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+    }
+  },
+  "new_PMF_computations": 0,
+  "new_model_forwards": 0,
+  "original_moment_accumulation_independently_rebuilt": false,
+  "passed": true,
+  "sample_pairs": 512,
+  "schema": "hepta.wsp.independent-paired-bounds-review.v1",
+  "summaries": [
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.60383827044724,
+        "calls": -0.8434081192960886,
+        "mean": -0.3461865269061936,
+        "risk": -0.9968706493923419
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.6038471498855296,
+        "calls": -0.8473484134805174,
+        "mean": -0.34614935163360994,
+        "risk": -0.9968972564684578
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.6041589817766855,
+        "calls": -0.8555350143759476,
+        "mean": -0.34632174818441697,
+        "risk": -0.9971275337940362
+      },
+      "parent": "fosd_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.6144011486036386,
+        "calls": -1.1706271041381537,
+        "mean": -0.3495078556280288,
+        "risk": -1.012748087736913
+      },
+      "parent": "direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.610468658830654,
+        "calls": -1.03335100700637,
+        "mean": -0.3492790359604638,
+        "risk": -1.0034244512005064
+      },
+      "parent": "adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.6073320826705995,
+        "calls": -0.8718329288029394,
+        "mean": -0.34890219403935685,
+        "risk": -0.9988462373728527
+      },
+      "parent": "gated_direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -0.6070087258867958,
+        "calls": -0.8623879582767687,
+        "mean": -0.349164073313154,
+        "risk": -0.9968830919634962
+      },
+      "parent": "gated_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6044641957437875,
+        "calls": -0.8433036413344487,
+        "mean": -0.3461853725065229,
+        "risk": -0.9993831472956802
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6044745214790934,
+        "calls": -0.8473135860556713,
+        "mean": -0.3461490595708311,
+        "risk": -0.9994093041908222
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6047837157780286,
+        "calls": -0.8554813319388442,
+        "mean": -0.3463210550815293,
+        "risk": -0.9996313895084432
+      },
+      "parent": "fosd_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6152553900422251,
+        "calls": -1.1705983986769342,
+        "mean": -0.3497267426909254,
+        "risk": -1.0152906534581212
+      },
+      "parent": "direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6112756213029851,
+        "calls": -1.033365852381365,
+        "mean": -0.34942805299607443,
+        "risk": -1.0060556391323878
+      },
+      "parent": "adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6080325498773623,
+        "calls": -0.8717875662768368,
+        "mean": -0.34898224706976166,
+        "risk": -1.0013297085793293
+      },
+      "parent": "gated_direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -0.6076214131993589,
+        "calls": -0.8623774804398503,
+        "mean": -0.349145199402833,
+        "risk": -0.9994097559685099
+      },
+      "parent": "gated_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.10013363273613,
+        "calls": -0.8443606904462442,
+        "mean": -0.4203498890408639,
+        "risk": -2.6853605471632145
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.0998070100025203,
+        "calls": -0.8473486875750371,
+        "mean": -0.4197652481721045,
+        "risk": -2.6862730998186617
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.1018673847834615,
+        "calls": -0.8524675214908083,
+        "mean": -0.42067034323343383,
+        "risk": -2.690689465340478
+      },
+      "parent": "fosd_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.1173401480636185,
+        "calls": -1.0294282589434998,
+        "mean": -0.42365630232532037,
+        "risk": -2.7335582525954525
+      },
+      "parent": "direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.106618170318699,
+        "calls": -0.9553354457402952,
+        "mean": -0.421317227653794,
+        "risk": -2.702990352830009
+      },
+      "parent": "adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.1003946698211944,
+        "calls": -0.8613769808225227,
+        "mean": -0.4203301689623576,
+        "risk": -2.6858029242024464
+      },
+      "parent": "gated_direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.099114482738503,
+        "calls": -0.8495341661881585,
+        "mean": -0.41930185069448783,
+        "risk": -2.6852691615285353
+      },
+      "parent": "gated_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.1012419345813227,
+        "calls": -0.844370276778457,
+        "mean": -0.4202925562589244,
+        "risk": -2.690022702218455
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.100991165649648,
+        "calls": -0.8473485846305544,
+        "mean": -0.4197652333364164,
+        "risk": -2.6910097858677045
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.1027814598225318,
+        "calls": -0.8524718199489797,
+        "mean": -0.4205928371236807,
+        "risk": -2.6946556179974452
+      },
+      "parent": "fosd_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.1177438480663455,
+        "calls": -1.029668660689069,
+        "mean": -0.42339826350063847,
+        "risk": -2.7361955918352656
+      },
+      "parent": "direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.1079143263304765,
+        "calls": -0.9555305016370349,
+        "mean": -0.4217373504130494,
+        "risk": -2.706486683604227
+      },
+      "parent": "adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.1012922399896872,
+        "calls": -0.861374962582554,
+        "mean": -0.42019089495386724,
+        "risk": -2.6899503816399775
+      },
+      "parent": "gated_direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.1001628561107626,
+        "calls": -0.8495340628920458,
+        "mean": -0.41930183598677406,
+        "risk": -2.6894627179802724
+      },
+      "parent": "gated_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.045833812792301,
+        "calls": -0.8153134168687967,
+        "mean": -0.41863108531409515,
+        "risk": -2.476198373238072
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.0462609814681594,
+        "calls": -0.8301085913809294,
+        "mean": -0.4186144226293219,
+        "risk": -2.4773818917001127
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.0465836001359277,
+        "calls": -0.8327885240694967,
+        "mean": -0.4189858563413003,
+        "risk": -2.4770794342157294
+      },
+      "parent": "fosd_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.0583296912000018,
+        "calls": -1.0574404732055567,
+        "mean": -0.42073788201100654,
+        "risk": -2.5080696178277586
+      },
+      "parent": "direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.051656604917862,
+        "calls": -0.9613159750025616,
+        "mean": -0.419836090342009,
+        "risk": -2.488829419303309
+      },
+      "parent": "adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.0468108207839968,
+        "calls": -0.8393054964324717,
+        "mean": -0.4187878095386685,
+        "risk": -2.4785198251240144
+      },
+      "parent": "gated_direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "law": "learned",
+      "lower_bound_display": {
+        "J": -1.046892570735291,
+        "calls": -0.8392728904872572,
+        "mean": -0.41930351389025966,
+        "risk": -2.4767853117606347
+      },
+      "parent": "gated_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.0466417172776663,
+        "calls": -0.815276912859992,
+        "mean": -0.4186030201165413,
+        "risk": -2.4795437121301
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.047099230522477,
+        "calls": -0.8300889743541873,
+        "mean": -0.4186141706799827,
+        "risk": -2.4807366803958106
+      },
+      "parent": "e6",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.047326946537539,
+        "calls": -0.8327798675036636,
+        "mean": -0.4189481484150599,
+        "risk": -2.48020399778977
+      },
+      "parent": "fosd_adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.0588683155335605,
+        "calls": -1.0575288965494047,
+        "mean": -0.42070429054222663,
+        "risk": -2.5103549441033595
+      },
+      "parent": "direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.0525191962289684,
+        "calls": -0.961389171527214,
+        "mean": -0.4199957240513942,
+        "risk": -2.4916383218492086
+      },
+      "parent": "adam",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.0475704979207952,
+        "calls": -0.839281493027204,
+        "mean": -0.4187813511501378,
+        "risk": -2.481585327361541
+      },
+      "parent": "gated_direct",
+      "passes": false
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "law": "independent",
+      "lower_bound_display": {
+        "J": -1.0476724086370275,
+        "calls": -0.8392658927070151,
+        "mean": -0.4192967612512349,
+        "risk": -2.4799319538348903
+      },
+      "parent": "gated_adam",
+      "passes": false
+    }
+  ],
+  "summary_bounds_verified": 168,
+  "wall_seconds": 0.4303930678870529
+}

@@ -1,0 +1,63 @@
+{
+  "assumptions": [
+    "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+    "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+    "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+    "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+    "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+    "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+  ],
+  "checker_sha256": "c5dc044607db861e68d6139a0d38a8195e15e235e6df787e6b67ee8d1e22e11e",
+  "core_canonical_sha256": "877484ea227fac83fbdb02feae3700936ae758ae39d88f65ee8a560452aae144",
+  "independent_qualification_observation_checks": 255,
+  "model_quality_claim": false,
+  "native_sha256": "d3eabf725493b86576a3dba09356681a4cc63595ece53eecf167878614aa0cac",
+  "object_sha256": "ea7fbef0d87dcd7694349b12951b33612eba1b315cb950daacb071265ae0562c",
+  "outcome": "proved",
+  "production_eligible": false,
+  "profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+  "qualification": {
+    "abi": "u64 parent,u64 candidate,u64 actual_tick,u64 target_tick -> u64",
+    "additional_payload_cases": 36,
+    "all_7_by_7_clock_pairs": true,
+    "caller": "ctypes SysV AMD64; sealed immutable ELF bytes",
+    "checkpoint_writes": 0,
+    "core_file_sha256": "20df0e44d4331a748d0a5a5e134bf42d447ff2ec4675188a7f9f6720c7fddf42",
+    "cpu_seconds": 0.0007075530000000031,
+    "f64_payloads_interpreted_or_modified": false,
+    "invalid_clock_cases": 72,
+    "model_quality_claim": false,
+    "nan_payloads_and_signed_zeros_preserved": true,
+    "native_artifact_sha256": "d3eabf725493b86576a3dba09356681a4cc63595ece53eecf167878614aa0cac",
+    "native_calls": 255,
+    "native_condition_fallback_to_python": false,
+    "native_execution": true,
+    "passed": true,
+    "payload_families_per_full_clock_grid": 3,
+    "production_adoption": false,
+    "schema": "hepta.wsp.native-clock-qualification.v1",
+    "source_pins": {
+      "native_clock.py": "46b0f76fa0e9d042bc0053bbdb73d25ef49c032d5f58ce7c403a09eeb0286207",
+      "qualify_clock.py": "a7776713de305a755daea5adea20507dca90ccdd3cedcd24e8f455a00c7143ba"
+    },
+    "statistics_authority_granted": false,
+    "symbol": "wsp_clock_select",
+    "wall_seconds": 0.0007103290408849716,
+    "workload_sha256": "6e43947b4fe6af5b4e130bd8e714cc2fd52393ce722460c8ae3cf6cb096f93ea"
+  },
+  "schema": "hepta.wsp.clock-native-proof-public-receipt.v1",
+  "validation_claims": {
+    "acyclic_model_termination_checked": true,
+    "all_input_refinement_in_independent_model": true,
+    "core_abort_and_foreign_memory_effects_preserved": true,
+    "exact_final_image_and_relocations_bound": true,
+    "foreign_memory_access_bounds_checked": true,
+    "foreign_pointer_provenance_or_liveness_proved": false,
+    "machine_checked_isa_refinement_proved": false,
+    "python_checker_soundness_proved": false,
+    "serialized_receipt_authorizes_execution": false,
+    "sysv_saved_registers_and_stack_checked": true,
+    "timing_or_side_channels_proved": false,
+    "whole_language_soundness_proved": false
+  }
+}
