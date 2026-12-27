@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.floored-cv-interval-root-actual-summary.v1",
+  "status": "passed",
+  "solver_calls": 8,
+  "checks": 254,
+  "source_commits": [
+    "58c8feccb0830acf7dc71121b6b2b99221757249",
+    "e11df42a9b8149c1fa4e6ba20753d46ad7d72e0f",
+    "c8618f749d1addcd668163b99a8bb4b0dab6a0bb"
+  ],
+  "calls": [
+    {
+      "id": "active_positive",
+      "status": "value_enclosed",
+      "reason": "value_gap",
+      "iterations": {
+        "domain": 38,
+        "outer": 15,
+        "inner": 36,
+        "input_precision": 0
+      },
+      "work": {
+        "operations": 10385,
+        "rational_constructions": 7111,
+        "comparisons": 3274,
+        "gcd_steps": 168284,
+        "isqrt_calls": 387,
+        "isqrt_steps": 14345,
+        "max_reduced_bits": 558,
+        "max_intermediate_bits": 828,
+        "max_shifted_bits": 184
+      },
+      "trace_events": 143,
+      "exact_optimal_value": false
+    },
+    {
+      "id": "active_zero_A",
+      "status": "value_enclosed",
+      "reason": "value_gap",
+      "iterations": {
+        "domain": 39,
+        "outer": 14,
+        "inner": 44,
+        "input_precision": 0
+      },
+      "work": {
+        "operations": 12213,
+        "rational_constructions": 8705,
+        "comparisons": 3508,
+        "gcd_steps": 208644,
+        "isqrt_calls": 422,
+        "isqrt_steps": 14852,
+        "max_reduced_bits": 566,
+        "max_intermediate_bits": 858,
+        "max_shifted_bits": 188
+      },
+      "trace_events": 153,
+      "exact_optimal_value": false
+    },
+    {
+      "id": "equal_cost",
+      "status": "value_enclosed",
+      "reason": "value_gap",
+      "iterations": {
+        "domain": 39,
+        "outer": 1,
+        "inner": 1,
+        "input_precision": 0
+      },
+      "work": {
+        "operations": 2586,
+        "rational_constructions": 1593,
+        "comparisons": 993,
+        "gcd_steps": 19412,
+        "isqrt_calls": 124,
+        "isqrt_steps": 3777,
+        "max_reduced_bits": 158,
+        "max_intermediate_bits": 223,
+        "max_shifted_bits": 186
+      },
+      "trace_events": 62,
+      "exact_optimal_value": true
+    },
+    {
+      "id": "zero_variance",
+      "status": "value_enclosed",
+      "reason": "exact_zero_variance",
+      "iterations": {
+        "domain": 0,
+        "outer": 0,
+        "inner": 0,
+        "input_precision": 0
+      },
+      "work": {
+        "operations": 92,
+        "rational_constructions": 58,
+        "comparisons": 34,
+        "gcd_steps": 176,
+        "isqrt_calls": 4,
+        "isqrt_steps": 2,
+        "max_reduced_bits": 35,
+        "max_intermediate_bits": 35,
+        "max_shifted_bits": 0
+      },
+      "trace_events": 2,
+      "exact_optimal_value": true
+    },
+    {
+      "id": "irrational_CS",
+      "status": "value_enclosed",
+      "reason": "value_gap",
+      "iterations": {
+        "domain": 37,
+        "outer": 17,
+        "inner": 33,
+        "input_precision": 1
+      },
+      "work": {
+        "operations": 8588,
+        "rational_constructions": 5706,
+        "comparisons": 2882,
+        "gcd_steps": 173370,
+        "isqrt_calls": 259,
+        "isqrt_steps": 10191,
+        "max_reduced_bits": 424,
+        "max_intermediate_bits": 565,
+        "max_shifted_bits": 186
+      },
+      "trace_events": 146,
+      "exact_optimal_value": false
+    },
+    {
+      "id": "invalid_floor_sum",
+      "status": "invalid",
+      "reason": "floor_sum",
+      "iterations": {
+        "domain": 0,
+        "outer": 0,
+        "inner": 0,
+        "input_precision": 0
+      },
+      "work": {
+        "operations": 20,
+        "rational_constructions": 11,
+        "comparisons": 9,
+        "gcd_steps": 16,
+        "isqrt_calls": 0,
+        "isqrt_steps": 0,
+        "max_reduced_bits": 35,
+        "max_intermediate_bits": 35,
+        "max_shifted_bits": 0
+      },
+      "trace_events": 0,
+      "exact_optimal_value": null
+    },
+    {
+      "id": "input_domain_unresolved",
+      "status": "domain_unresolved",
+      "reason": "M_root_sum_interval",
+      "iterations": {
+        "domain": 0,
+        "outer": 0,
+        "inner": 0,
+        "input_precision": 1
+      },
+      "work": {
+        "operations": 50,
+        "rational_constructions": 32,
+        "comparisons": 18,
+        "gcd_steps": 52,
+        "isqrt_calls": 5,
+        "isqrt_steps": 2,
+        "max_reduced_bits": 35,
+        "max_intermediate_bits": 35,
+        "max_shifted_bits": 2
+      },
+      "trace_events": 2,
+      "exact_optimal_value": null
+    },
+    {
+      "id": "outer_budget_zero",
+      "status": "budget_exhausted",
+      "reason": "outer_steps",
+      "iterations": {
+        "domain": 38,
+        "outer": 0,
+        "inner": 0,
+        "input_precision": 0
+      },
+      "work": {
+        "operations": 3021,
+        "rational_constructions": 1899,
+        "comparisons": 1122,
+        "gcd_steps": 35606,
+        "isqrt_calls": 180,
+        "isqrt_steps": 5196,
+        "max_reduced_bits": 299,
+        "max_intermediate_bits": 319,
+        "max_shifted_bits": 183
+      },
+      "trace_events": 59,
+      "exact_optimal_value": false
+    }
+  ],
+  "verification_work": {
+    "rational_constructions": 459,
+    "comparisons": 125,
+    "gcd_steps": 11633,
+    "max_bits": 501,
+    "max_intermediate_bits": 980
+  },
+  "verification_caps": {
+    "rationalConstructions": 50000,
+    "comparisons": 50000,
+    "gcdSteps": 2000000,
+    "rationalBits": 8192,
+    "intermediateBits": 16385,
+    "solverCalls": 8
+  },
+  "original_calls_bytes": 499778,
+  "original_calls_sha256": "b231c554e027737619576aa6d3ed98de848cef6d4c9ba8596f9082d6aa679a24",
+  "model_calls": 0,
+  "rng_calls": 0,
+  "old_fixture_calls": 0
+}
