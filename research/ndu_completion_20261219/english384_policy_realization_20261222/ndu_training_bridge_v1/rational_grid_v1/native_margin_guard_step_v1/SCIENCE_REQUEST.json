@@ -1,0 +1,30 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/time",
+  "args": [
+    "--format",
+    "HEPTA_CHILD_EXIT=%x\nHEPTA_CHILD_USER_SECONDS=%U\nHEPTA_CHILD_SYSTEM_SECONDS=%S\nHEPTA_CHILD_ELAPSED_SECONDS=%e\nHEPTA_CHILD_MAX_RSS_KIB=%M\n",
+    "--output",
+    "/home/qian-qi/.cache/ndu-fit240-native-margin-one-step-282018-v1/CHILD_USAGE.txt",
+    "/usr/bin/python3.14",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/.cache/ndu-fit240-native-margin-one-step-282018-v1/inputs/run_fit240_grid.py",
+    "--input-root",
+    "/home/qian-qi/.cache/ndu-fit240-native-margin-one-step-282018-v1/inputs",
+    "--output-root",
+    "/home/qian-qi/.cache/ndu-fit240-native-margin-one-step-282018-v1/run_v1",
+    "--source-freeze-sha256",
+    "8f38f1795f1408f437ee3376b6e6fd0118a707c49c73db225696737ae9eb9ed7"
+  ],
+  "cwd": "/home/qian-qi/.cache/ndu-fit240-native-margin-one-step-282018-v1",
+  "env": {
+    "LC_ALL": "C"
+  },
+  "timeout_seconds": 600,
+  "memory_max_bytes": 1073741824,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "idempotency_key": "ndu-fit240-native-margin-one-step-282018-v1"
+}
