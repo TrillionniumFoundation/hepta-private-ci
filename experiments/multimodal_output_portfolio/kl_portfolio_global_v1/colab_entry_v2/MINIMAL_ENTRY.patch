@@ -1,0 +1,31 @@
+--- V1/source/kl_portfolio_once.py
++++ V2/source/kl_portfolio_once.py
+@@ -1274,6 +1274,19 @@
+     return 0 if passed else 1
+ 
+ 
++def normalize_entry_argv(argv, script_file):
++    """Only the formal provider's single repeated absolute script path is removed."""
++    args = list(argv)
++    if len(args) == 1:
++        try:
++            supplied = Path(args[0])
++            if supplied.is_absolute() and supplied.resolve() == Path(script_file).resolve():
++                return []
++        except (OSError, RuntimeError, ValueError):
++            pass
++    return args
++
++
+ def main():
+     if hasattr(sys, "set_int_max_str_digits"):
+         sys.set_int_max_str_digits(12000)
+@@ -1282,7 +1295,7 @@
+     parser.add_argument("--artifact", type=Path, default=Path(ARTIFACT))
+     parser.add_argument("--expected-source-sha")
+     parser.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+-    args = parser.parse_args()
++    args = parser.parse_args(normalize_entry_argv(sys.argv[1:], __file__))
+     # The formal --source plan pins the staged file outside this program. Its
+     # no-argv entry records that file's actual hash and passes it to the child.
+     # A direct normal invocation may additionally supply the frozen hash here.

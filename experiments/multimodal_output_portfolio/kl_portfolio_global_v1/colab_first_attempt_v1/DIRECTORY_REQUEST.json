@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-kl-public-stage-directory-29c21622-v1",
+  "timeout_seconds": 30,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "nice": 15,
+  "stdin": "from pathlib import Path\nimport json,os\np=Path('/home/qian-qi/work/ndu-kl-portfolio-global-public-29c21622-v1')\nassert p.parent.is_dir() and not p.parent.is_symlink()\np.mkdir(exist_ok=False)\nr={'schema':'ndu.kl.colab-stage.v1','source_commit':'d2cc1c113f050255121165c3106043125f2dbf79','source_sha256':'a7054c4b44b0862b4ee2a82213425acf274e13b9b61f8684c620ebdde3ed78b7','source_bytes':62981,'scientific_calls':0}\nwith (p/'STAGING_IDENTITY.json').open('x') as f:\n f.write(json.dumps(r,sort_keys=True)+'\\n');f.flush();os.fsync(f.fileno())\nprint(json.dumps({'directory':str(p),'identity':r},sort_keys=True))\n"
+}
