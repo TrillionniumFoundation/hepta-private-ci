@@ -1,0 +1,52 @@
+{
+  "application_conditions": [
+    "All coefficients, successors, probabilities and feasible policy membership must be measurable for the measurable-function statement; the feasible policy set must be nonempty. These are required interface assumptions, not supplied by two-row FD.",
+    "The same coefficients, transition and action set are fixed when comparing V and W. An arbitrary V-dependent policy or preference map cannot be substituted into the proof.",
+    "Saved exp(logword) masses need not sum to exactly one. Same-mass CE remains monotone, translation-equivariant and sup-norm 1-Lipschitz, but min/max preservation and the invariant interval acquire a -log(total_mass)/eta offset unless a normalized real-law interpretation or an explicit error allowance is supplied.",
+    "A common uniform residual and derivative domain are necessary. Finite observed states, two FD directions and a positive actual VJP do not establish them."
+  ],
+  "boundary_counterexample": {
+    "A_kappa_cost": 0,
+    "consequence": "Every constant V in [0,1] is a fixed point. Thus the draft correctly does not infer infinite-horizon uniqueness when beta may equal one.",
+    "g": 0,
+    "operator": "T V=max(0,V)",
+    "rho0": 0,
+    "transition": "self-loop"
+  },
+  "checked": [
+    {
+      "claim": "M1",
+      "finding": "The maximum of |2 tanh(z) sech(z)^2| is 4/(3 sqrt(3)); min(p,q)|d| >= 4A/(3 sqrt(3)) suffices for both partial derivatives to be nonnegative, including negative d."
+    },
+    {
+      "claim": "M2",
+      "finding": "On [L,U]^2, |r prime(z)| <= 2|z| <= 2(U-L)/|d|; min(p,q)d^2 >= 2A(U-L) suffices. The entire comparison line must remain in the stated box."
+    },
+    {
+      "claim": "invariant lower endpoint",
+      "finding": "The negative sign is correct. L <= -((1+rho0)C+Amax)/rho0 implies L+C<=0 and F(L+c)<= (1+rho0)(L+C)<=L-Amax; hence v-c>=L. No upper bound on nonnegative kappa is needed for this argument."
+    },
+    {
+      "claim": "invariant upper endpoint",
+      "finding": "U>=0 gives F(U)>=U and the right-hand side<=U, hence v-c<=U."
+    },
+    {
+      "claim": "action CE",
+      "finding": "For fixed normalized nonnegative pi and eta>0, its posterior partials are nonnegative and sum to one. A fixed Emit coordinate and beta-Lipschitz continuation coordinates give beta overall. A nonempty value-independent feasible policy set preserves this under supremum."
+    },
+    {
+      "claim": "fixed point and critic",
+      "finding": "The invariant closed bounded function space is complete. The uniform beta<1 yields uniqueness and residual error epsilon/(1-beta); adding the two residual estimates yields the stated conservative policy bound (2 epsilon+epsilon_a)/(1-beta)."
+    }
+  ],
+  "new_experiments": false,
+  "numerical_or_scientific_execution": 0,
+  "review": "No determined blocker under the explicitly fixed normalized real-law, uniform derivative, bounded-coefficient and measurability hypotheses. This is a mathematical source review, not validation of those hypotheses over all reachable owners.",
+  "schema": "ndu.recursive-bellman.independent-mathematical-review.v1",
+  "source": {
+    "bytes": 5865,
+    "path": "/workspace/scratch/29c21622cfa1/root_recursive_bellman_v1/CONTRACTION_AND_CRITIC_ZH.md",
+    "sha256": "0ce30259fa6cef0e85e2299c2f42576c0a818ed67e030a433dd4e083db153357"
+  },
+  "source_changed": false
+}

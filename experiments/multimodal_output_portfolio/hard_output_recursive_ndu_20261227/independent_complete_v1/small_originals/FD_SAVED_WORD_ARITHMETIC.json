@@ -1,0 +1,98 @@
+{
+  "fixed_contract": {
+    "absolute_tolerance": 5.960464477539063e-08,
+    "directions": [
+      "D0_emit_bias",
+      "D1_remaining_plus_bounded_mass"
+    ],
+    "endpoint_order": [
+      "D0_plus",
+      "D0_minus",
+      "D1_plus",
+      "D1_minus"
+    ],
+    "minimum_absolute_analytic_signal": 5.960464477539063e-08,
+    "relative_tolerance": 1.52587890625e-05,
+    "rule": "abs(fd-dot) <= atol + rtol*max(abs(fd),abs(dot))",
+    "step": 0.000244140625
+  },
+  "new_gradient_computations": 0,
+  "new_scientific_evaluations": 0,
+  "rows": [
+    {
+      "direction": 0,
+      "exact_FD": {
+        "denominator": "4398046511104",
+        "numerator": "204948949153"
+      },
+      "exact_gradient_dot": {
+        "denominator": "1152921504606846976",
+        "numerator": "53726137814169627"
+      },
+      "exact_saved_word_error": {
+        "denominator": "144115188075855872",
+        "numerator": "60925699"
+      },
+      "exact_saved_word_threshold": {
+        "denominator": "9444732965739290427392",
+        "numerator": "7278717180192515"
+      },
+      "is_whole_IEEE_graph_error_bound": false,
+      "saved": {
+        "absolute_error": 4.227569613823867e-10,
+        "analytic": 0.046599996269902653,
+        "finite": true,
+        "finite_difference": 0.04659999584714569,
+        "minus_root": 0.6509548561231119,
+        "nonzero_signal": true,
+        "plus_root": 0.6509776100273341,
+        "relative_scale": 0.046599996269902653,
+        "step": 0.000244140625,
+        "threshold": 7.70664158171122e-07,
+        "within_frozen_tolerance": true
+      },
+      "saved_analytic_minus_exact_dot": {
+        "denominator": "1152921504606846976",
+        "numerator": "-3"
+      }
+    },
+    {
+      "direction": 1,
+      "exact_FD": {
+        "denominator": "4398046511104",
+        "numerator": "151315226797"
+      },
+      "exact_gradient_dot": {
+        "denominator": "590295810358705651712",
+        "numerator": "20309186046990941539"
+      },
+      "exact_saved_word_error": {
+        "denominator": "9007199254740992",
+        "numerator": "1441847"
+      },
+      "exact_saved_word_threshold": {
+        "denominator": "590295810358705651712",
+        "numerator": "345077958010935"
+      },
+      "is_whole_IEEE_graph_error_bound": false,
+      "saved": {
+        "absolute_error": 1.600771737386708e-10,
+        "analytic": 0.0344050994274373,
+        "finite": true,
+        "finite_difference": 0.03440509926736013,
+        "minus_root": 0.6509578331772041,
+        "nonzero_signal": true,
+        "plus_root": 0.6509746325420808,
+        "relative_scale": 0.0344050994274373,
+        "step": 0.000244140625,
+        "threshold": 5.845847996129959e-07,
+        "within_frozen_tolerance": true
+      },
+      "saved_analytic_minus_exact_dot": {
+        "denominator": "590295810358705651712",
+        "numerator": "669"
+      }
+    }
+  ],
+  "whole_graph_outward_bound": false
+}
