@@ -1,0 +1,64 @@
+hia-asm.v1 hepta.hia.program.v8 renewalcert
+exports(renewalcert)
+fn renewalcert(db:u64,g:u64,rb:u64,da:u64,ra:u64) -> (u64) effects(trap) entry(entry)
+block entry(db:u64,g:u64,rb:u64,da:u64,ra:u64)
+  q:u64 = const() {"value":16777216}
+  c0:bool = compare.le(db,q)
+  c1:bool = compare.le(g,q)
+  c2:bool = compare.le(rb,q)
+  c3:bool = compare.le(da,q)
+  c4:bool = compare.le(ra,q)
+  c01:bool = bool.and(c0,c1)
+  c23:bool = bool.and(c2,c3)
+  c03:bool = bool.and(c01,c23)
+  box:bool = bool.and(c03,c4)
+  branch box domain(db,g,rb,da,ra,q) reject()
+block domain(b:u64,k:u64,x:u64,a:u64,y:u64,scale:u64)
+  cap:u64 = const() {"value":16374562}
+  row:u64 = int.add.checked(b,k)
+  first:u64 = int.add.checked(row,x)
+  second:u64 = int.add.checked(a,y)
+  e0:bool = compare.le(row,cap)
+  e1:bool = compare.le(a,cap)
+  e2:bool = compare.le(first,scale)
+  e3:bool = compare.le(second,scale)
+  rows:bool = bool.and(e0,e1)
+  sums:bool = bool.and(e2,e3)
+  admit:bool = bool.and(rows,sums)
+  branch admit certify(b,k,a,scale) reject()
+block certify(p:u64,m:u64,r:u64,unit:u64)
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  sixteen:u64 = const() {"value":16}
+  zero:u64 = const() {"value":0}
+  acap:u64 = const() {"value":16000}
+  abase:u64 = const() {"value":395}
+  zcap:u64 = const() {"value":135958400}
+  zbase:u64 = const() {"value":4725543}
+  zslope:u64 = const() {"value":7536000}
+  ar:u64 = int.sub.checked(unit,r)
+  zr:u64 = int.sub.checked(unit,p)
+  dx:u64 = int.mul.checked(m,sixteen)
+  dy:u64 = int.mul.checked(r,three)
+  cut:u64 = int.mul.checked(p,three)
+  amt:u64 = int.add.checked(dx,dy)
+  pos:bool = compare.le(cut,amt)
+  hi:u64 = select(pos,amt,cut)
+  dif:u64 = int.sub.checked(hi,cut)
+  la:u64 = int.mul.checked(ar,acap)
+  needa:u64 = int.mul.checked(unit,abase)
+  lz:u64 = int.mul.checked(zr,zcap)
+  mainz:u64 = int.mul.checked(unit,zbase)
+  sidez:u64 = int.mul.checked(dif,zslope)
+  needz:u64 = int.add.checked(mainz,sidez)
+  oka:bool = compare.le(needa,la)
+  okz:bool = compare.le(needz,lz)
+  astatus:u64 = select(oka,zero,two)
+  zstatus:u64 = select(okz,zero,four)
+  result:u64 = int.add.checked(astatus,zstatus)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":1}
+  ret(invalid)
+end
