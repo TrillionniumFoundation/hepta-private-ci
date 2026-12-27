@@ -105,13 +105,18 @@ def select(config_path, compiler):
 
 def compile_components(config_path, compiler, sources, output, *, text_builder=None, source_framer=None):
     """Compile the complete inventory without enlarging an original package."""
-    # Preserve the existing selected-backend routes and their error ordering.
-    # The original HIA layout kernel continues to own its bounded admission.
-    if len(sources) <= 128:
+    import native_source_batches as batches
+    try:
+        groups = batches.partition(sources)
+    except ValueError:
+        if len(sources) > 128:
+            raise
+        # Original single-package backends retain malformed-input admission
+        # and its error ordering, including the selected HIA layout kernel.
+        groups = None
+    if groups is None or len(groups) == 1:
         return _compile_one(config_path, compiler, sources, output,
                             text_builder=text_builder, source_framer=source_framer)
-    import native_source_batches as batches
-    groups = batches.partition(sources)
     return batches.compile_components(config_path, compiler, sources, output, groups,
                                       compile_one=_compile_one, text_builder=text_builder,
                                       source_framer=source_framer)

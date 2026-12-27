@@ -327,5 +327,74 @@ class Batching(unittest.TestCase):
                     preparation.producing_build(directory, prepared)
 
 
+class SourceDispatchBounds(unittest.TestCase):
+    def test_byte_overflow_below_member_cap_uses_bounded_selected_batches(self):
+        payload = b"x" * P.MEMBER_LIMIT
+        sources = {f"member_{index:03d}": payload for index in range(64)}
+
+        def single(config, compiler, members, output, **options):
+            return [list(members)], [len(P.package(members))]
+
+        def multiple(config, compiler, members, output, groups, **options):
+            return [list(group) for group in groups], [len(P.package(group)) for group in groups]
+
+        for selection in ({}, {"text_builder": object()},
+                          {"text_builder": object(), "source_framer": object()}):
+            with self.subTest(selection=list(selection)), \
+                 mock.patch.object(P, "_compile_one", side_effect=single) as child, \
+                 mock.patch.object(B, "compile_components", side_effect=multiple) as batches:
+                names, sizes = P.compile_components(None, None, sources, Path("unused"), **selection)
+                self.assertEqual([len(group) for group in names], [63, 1])
+                self.assertEqual([name for group in names for name in group], list(sources))
+                self.assertTrue(all(size <= P.LIMIT for size in sizes))
+                self.assertIs(batches.call_args.kwargs["text_builder"], selection.get("text_builder"))
+                self.assertIs(batches.call_args.kwargs["source_framer"], selection.get("source_framer"))
+                child.assert_not_called()
+
+    def test_exact_wire_bound_keeps_original_single_package(self):
+        payload = b"x" * P.MEMBER_LIMIT
+        sources = {f"member_{index:03d}": payload for index in range(64)}
+        overhead = 24 + sum(24 + len(name) + len(".hepta") for name in sources)
+        sources["member_063"] = payload[:-overhead]
+
+        def single(config, compiler, members, output, **options):
+            return P.package(members)
+
+        with mock.patch.object(P, "_compile_one", side_effect=single) as child, \
+             mock.patch.object(B, "compile_components") as batches:
+            wire = P.compile_components(None, None, sources, Path("unused"))
+            self.assertEqual(len(wire), P.LIMIT)
+            self.assertEqual(list(P.unpack(wire)), [name + ".hepta" for name in sources])
+            child.assert_called_once()
+            batches.assert_not_called()
+
+    def test_overlarge_member_retains_original_one_mib_refusal(self):
+        sources = {"valid": b"x" * (P.MEMBER_LIMIT + 1)}
+        with tempfile.TemporaryDirectory() as directory, \
+             mock.patch.object(P, "select", return_value=({}, {})), \
+             mock.patch.object(P.subprocess, "run") as process, \
+             mock.patch.object(B, "compile_components") as batches:
+            with self.assertRaisesRegex(ValueError, "source exceeds original 1 MiB bound"):
+                P.compile_components(None, None, sources, Path(directory))
+            process.assert_not_called()
+            batches.assert_not_called()
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_malformed_selected_layout_retains_original_admission(self):
+        layout = mock.Mock()
+        layout.package.side_effect = ValueError("original selected layout refusal")
+        with tempfile.TemporaryDirectory() as directory, \
+             mock.patch.object(P, "select", return_value=({}, {})), \
+             mock.patch.object(P.subprocess, "run") as process, \
+             mock.patch.object(B, "compile_components") as batches:
+            with self.assertRaisesRegex(ValueError, "original selected layout refusal"):
+                P.compile_components(None, None, {"valid": b""}, Path(directory),
+                                     text_builder=object(), source_framer=layout)
+            layout.package.assert_called_once_with({"valid": b""})
+            process.assert_not_called()
+            batches.assert_not_called()
+
+
+
 if __name__ == "__main__":
     unittest.main()
