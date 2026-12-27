@@ -1,0 +1,311 @@
+{
+  "schema": "hepta.english384.fixed-fit-cost-audit-request.v1",
+  "status": "source-only; Root review and one invocation required; no execution by author",
+  "entry": {
+    "module": {
+      "name": "english_fit_cost_gap.py",
+      "blob_sha": "c6d75a361da8c0e4a4acb0ade107cd02ed2be863",
+      "bytes": 33499,
+      "sha256": "e204ca710fb187066969f87a7b1dcf37b23baa7bac3ad8b325151cdd479017aa",
+      "lines": 558
+    },
+    "function": "run_fit_audit",
+    "calls": 1,
+    "source_load_order": [
+      "english_pair_math",
+      "english_pair_fit",
+      "english384_head_export",
+      "english_pair_reference",
+      "english_fit_cost_gap"
+    ],
+    "runtime_source_dependencies": [
+      {
+        "name": "english_pair_math.py",
+        "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+        "bytes": 7124,
+        "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c",
+        "origin": "Git_blob"
+      },
+      {
+        "name": "english_pair_fit.py",
+        "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+        "bytes": 10797,
+        "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4",
+        "origin": "Git_blob"
+      },
+      {
+        "name": "english384_head_export.py",
+        "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+        "bytes": 5609,
+        "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2",
+        "origin": "Git_blob"
+      },
+      {
+        "name": "english_pair_reference.py",
+        "blob_sha": "a9ff8ae53ab5f0810d46d86fa5069b03a964a2df",
+        "bytes": 22467,
+        "sha256": "26f0547bfcde1e753eaedac0296bc41064e480233918f0049734b923ee04810b",
+        "origin": "Git_blob"
+      }
+    ],
+    "syntax_preflight": "Before the one invocation, Root may compile each of these five exact Python sources with compile(raw, name, 'exec', dont_inherit=True, optimize=0). No fit, teacher, encoder or previous tests are called by compilation. This package has not compiled them.",
+    "call": "result = run_fit_audit(spec_raw, original_raw, stable_raw, read_fit_outcomes, commit_outputs)",
+    "unused_public_helper": "certified_f0_choice remains a specified arithmetic interface; this fixed call does not execute additional synthetic examples.",
+    "no_retries": true
+  },
+  "inputs": {
+    "spec_raw": {
+      "name": "SAVED_INPUTS.json",
+      "blob_sha": "9e8db05a3523d266811884aaf149b8abc37d60c2",
+      "bytes": 93381,
+      "sha256": "f3c1c613e1102e0a545a3b579391c5e173f713099ea75678a63aab93bdd24c5d",
+      "origin": "Git_blob"
+    },
+    "original_raw": {
+      "fixed_names": "the exact268 original_pins keys from SAVED_INPUTS.json plus FIT_TASK_SCORES.json",
+      "required_count": 269,
+      "required_bytes": 3375758,
+      "retained_parent_normal_ref": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+      "original_manifest": {
+        "bytes": 232415,
+        "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+      },
+      "original_archive": {
+        "publication": "2f875a328a8112fc2d4a597ed4d242a0959974fa",
+        "mapping": {
+          "blob_sha": "90e0910f6fd0a6bbf858c31e20a00241c7e14d7b",
+          "bytes": 2037262,
+          "sha256": "1ee3c8aa31823c74f9cf929aba60d7adc16996a549fa36f0ce2710feefe18148"
+        },
+        "gzip": {
+          "bytes": 4186353,
+          "sha256": "6df1f0711b9627f8ee73b9f99713ed31e11d35cd5d1737753df532989b7ac012"
+        },
+        "copied_at_execution": false
+      },
+      "extra": {
+        "name": "FIT_TASK_SCORES.json",
+        "bytes": 3027,
+        "sha256": "6234212b5686546b156b2f6cb6cbac49f4d9d4b40b3632427c44ed1fbd46b651",
+        "origin": "original1982-file archive member; no content supplied by a new fit"
+      }
+    },
+    "stable_raw": [
+      {
+        "name": "TRAIN_CRITIC.json",
+        "blob_sha": "3089738a0d378b33ee1c1fa9d48172b48c6f88fc",
+        "bytes": 938010,
+        "sha256": "2cd9c0c90efd6d7483f4a1db8e43891ccd2a8b561547c01fdc5c8f1b9c9e94cc",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/TRAIN_CRITIC.json"
+      },
+      {
+        "name": "CRITIC_Q24.json",
+        "blob_sha": "8882ae623f4a0a8ba9bee39bee046b74369f088c",
+        "bytes": 17213,
+        "sha256": "6cddebb200fde4443025d084faa2adac9a6a72866f381564ad5c3ac8dcbfac91",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/CRITIC_Q24.json"
+      },
+      {
+        "name": "CRITIC_QUANTIZATION_CERTIFICATE.json",
+        "blob_sha": "9691401ddd1ccc93ac6dffe343f1c70409241abf",
+        "bytes": 2128,
+        "sha256": "f4ea5b55a698c8ab6f79d76385cc95db7ca089c5ecf920c505eb45d481a13cb1",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/CRITIC_QUANTIZATION_CERTIFICATE.json"
+      },
+      {
+        "name": "TEACHER_F64_ROUNDING.json",
+        "blob_sha": "76db7f38716bcdcc1c3906f46393499e83f7b1a9",
+        "bytes": 142,
+        "sha256": "233d2a8c5a41a030217d9d3dff5a0bc95836571a96c5d09694f750e68f58b380",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/TEACHER_F64_ROUNDING.json"
+      }
+    ],
+    "outcomes_late": {
+      "name": "fit.outcomes.jsonl",
+      "ref": "e9dc7511adabebb2b70c110ee93a1115d49cc30c",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/extracted_nonzero_fit_inputs/fit.outcomes.jsonl",
+      "blob_sha": "79b9f1de54e4f573cafda7a60becbf9b6e079a2b",
+      "bytes": 10112,
+      "sha256": "212fc39fffc004c3b99c7a5ee80ea7baee4f7d4e275e285104c32390fd98898b",
+      "lines": 64
+    },
+    "provenance_only_manifest": {
+      "name": "DATA_MANIFEST.json",
+      "ref": "7807d5b59aafee220dd6e4976254560c4c30fa6d",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/extracted_nonzero_fit_inputs/DATA_MANIFEST.json",
+      "blob_sha": "d14f5351a8533cae054c567bda4ac4f8d1175008",
+      "bytes": 1285,
+      "sha256": "6f30820b501421d7414f421d1d2a3de840f184217a3c24252be53ee0a2ae1bf7",
+      "lines": 1
+    },
+    "executable_input_count": 275,
+    "executable_input_bytes": 4436744,
+    "count_note": "275 = one map +269 original raw objects +4 stable objects +one late outcomes. The 1285-byte DATA_MANIFEST is a source/provenance binding, not a second input read by the module.",
+    "runtime_rows": "only original fit64; all five Ready histories; labels are the original terminal[2] array",
+    "excluded": [
+      "CAL_* contents",
+      "TEST_* contents",
+      "UJI",
+      "new labels",
+      "new outcome mapping",
+      "new teacher",
+      "new task/P parameters",
+      "a redefinition of cheap baseline"
+    ],
+    "caller_identity": "Root must retain the exact supplier bytes and their source receipts. This pure module verifies bytes, not ordinary-host metadata or H closure."
+  },
+  "callbacks": {
+    "commit_outputs": {
+      "calls_on_complete": 1,
+      "name": "FIT_COMPLETE_PROGRAM_OUTPUTS.json",
+      "input": "canonical ASCII JSON bytes with all128 original-program outputs and outcome_labels_opened=false",
+      "required_receipt_fields": [
+        "name",
+        "bytes",
+        "sha256"
+      ],
+      "external_contract": "The caller owns create-only persistence, full write, fsync, full readback and failure preservation. The returned matching pin alone does not prove durability. No label callback is invoked until this callback returns the exact pin.",
+      "max_success_bytes": 16777216
+    },
+    "read_fit_outcomes": {
+      "calls_on_complete": 1,
+      "name": "fit.outcomes.jsonl",
+      "bytes": 10112,
+      "sha256": "212fc39fffc004c3b99c7a5ee80ea7baee4f7d4e275e285104c32390fd98898b",
+      "order": "Only after the completed128-output commit; never substitute scalar teacher labels for the two terminal labels."
+    }
+  },
+  "fixed_work": {
+    "source_compilation_attempts_proposed": 5,
+    "audit_invocations": 1,
+    "fit_worlds": 64,
+    "ordered_histories": 5,
+    "ready_rows": 320,
+    "legal_action_counts": [
+      320,
+      128,
+      128,
+      320
+    ],
+    "legal_action_labels": 896,
+    "unordered_legal_pair_gaps": 896,
+    "exact_dot_terms": 716800,
+    "exact_gradient_terms": 716800,
+    "final_objective_columns": 4,
+    "exact_norm_sqrt_ceil_calls": 8,
+    "original_rollout_calls": {
+      "baseline": 64,
+      "learned": 64,
+      "total": 128,
+      "P0": 0
+    },
+    "table_integer_readout": {
+      "head_attempts": 2560,
+      "head_returns": 2560,
+      "projection_multiplies": 3932160,
+      "attention_pairs": 2560,
+      "control_multiplies": 40960,
+      "control_returns": 1280
+    },
+    "rollout_arithmetic_bound": {
+      "new_critic_projection_head_calls": 0,
+      "control_returns_max": 768,
+      "control_multiplies_max": 24576,
+      "preference_attempts_max": 128,
+      "preference_multiplies_max": 8192,
+      "new_task_head_calls": 0,
+      "task_scores": "exact original saved scores; original nominal paid Emit charges are still retained"
+    },
+    "unknown_actual_counts": "learned path decisions/refinements/errors/gain/clip/tie counts depend on the fixed fit data; no values are prefilled from CAL/TEST.",
+    "fit_calls": 0,
+    "encoder_forwards": 0,
+    "teacher_rebuilds": 0,
+    "new_parameter_updates": 0,
+    "old_qualifications": 0,
+    "standalone_synthetic_cases": 0,
+    "information_cell_action_and_consistency_checks_max": 20480,
+    "information_refinement_memberships_max": 16384,
+    "complete_program_connection_rows": 64,
+    "complete_program_connection_visits_max": 192,
+    "connection_condition": "Same original information partitions, nested along Refine; same chosen action within each cell; no local replacement of root law."
+  },
+  "numeric_profile": {
+    "master": "finite actual F64 little-endian words, interpreted exactly as dyadic rationals; current master-to-export RNE equality checked",
+    "target": "same original teacher numerator/denominator F64 conversion and /64 used by accepted stable fit",
+    "exact_rationals": "Python integer pairs; math.gcd after each R normalization; no NumPy/Fraction/BLAS dependency",
+    "normalized_integer_bit_cap": 4096,
+    "pre_normalization_gate": "R checks its numerator/denominator before gcd. Two already bounded operands can allocate at most8193 bits for one rejected product-plus-sum before the next gate; this is not a claim of all interpreter memory<=4096 bits.",
+    "rational_constructor_cap": 8000000,
+    "comparison_cap": 1000000,
+    "sqrt_enclosure": "ceil(2^32*sqrt(x))/2^32 using integer isqrt and exact upward correction; eight calls",
+    "utility_scale": 64,
+    "unchanged_normalized_clip": [
+      "-1/16",
+      "1/16"
+    ],
+    "quantum_bound_fallback": "25728/2^24, ideal real affine+clip only; not teacher error and not F64 evaluation rounding",
+    "F64_runtime_evaluation_rounding_bound": null,
+    "teacher_unseen_error_bound": null
+  },
+  "outputs": {
+    "fixed_commit": "FIT_COMPLETE_PROGRAM_OUTPUTS.json",
+    "returned_result_schema": "hepta.english384.fit-gap-audit.v1",
+    "on_complete": "All896 original teacher labels,320 master/integer/selector decompositions,896 action gaps,four final objective equalities and support-gap bounds,two128-program prefixes and the matched64 fit risk/gain comparison. Exact same-law performance-difference identity: complete-program gain = charged-catalogue-vs-cheap-baseline gap minus visited action regret. Its conservative lower bound uses only the existing row error terms.",
+    "empirical_gate": "uniform original64 fit law: strict complete-program utility gain AND both separate error differences<=0; no independent-validation or production adoption claim",
+    "no_result_promises": {
+      "actual_gate": null,
+      "mean_gain": null,
+      "per_output_risks": null,
+      "alias_witnesses": null,
+      "optimization_gap": null
+    },
+    "success_result_bytes_cap": 16777216,
+    "failure_prefix": "first_error,phase,pending and existing state/action/objective/rollout/comparison prefixes; no automatic retry. Partial comparison uses caller-owned output. A killed process still needs external Owner evidence; the function cannot promise a durable mid-call prefix.",
+    "proposed_caller_capture_limit_bytes": 67108864,
+    "failure_capture_bound_note": "The success16MiB gate is post-serialization. Caller capture is separately64MiB; conservative fixed-schema envelope uses <=320 state records at128KiB, <=256 duplicated episode records at16KiB, <=64 comparison rows and64 connection rows, each at16KiB, four32KiB objective records, four16KiB alias records and1MiB remaining metadata. Bound relies on exact pinned short IDs and <=4096-bit rational fields. It is not a measured result size."
+  },
+  "execution_boundary": {
+    "no_new_runner_or_owner": true,
+    "only_Root_may_execute": true,
+    "ordinary_host_actions_by_author": 0,
+    "proposed_memory_max_bytes": 536870912,
+    "proposed_wall_seconds": 600,
+    "timing_status": "proposed external limit; no clock in pure module and no measured timing",
+    "actual_interpreter_pin": null,
+    "actual_owner_identity": null,
+    "actual_result": null,
+    "actual_publication": null,
+    "numeric_prerequisite": "Root must bind the chosen CPython and stdlib epoch before dispatch; no borrowing of the NumPy fit epoch as a claim about this new stdlib computation.",
+    "output_directory": null
+  },
+  "revision": {
+    "preserved_preview_module": {
+      "blob_sha": "1a02d93728ad053858724b8d85f11ca3dde91394",
+      "bytes": 29128,
+      "sha256": "c8215b82c6ad9f5be4243f97ffc306e5144722a08b49d7e0bad293969eaa8a4e",
+      "lines": 496
+    },
+    "preserved_preview_proof": {
+      "blob_sha": "9091475bd7261a8f47b9b215f2c0d8833fb4668f",
+      "bytes": 14718,
+      "sha256": "317f71e21f3cede31b2fd349807dd66f5c09f736b0b2dc1e1b696e6544f40222",
+      "lines": 193
+    },
+    "patch": {
+      "name": "PREVIEW_TO_FINAL.patch",
+      "blob_sha": "8fd35d89e173dc260292380d8848fd006918ded6",
+      "bytes": 11535,
+      "sha256": "2c07dfbfc3a31559d998fb7a20e28576b7bf936c82696327b0acd47de147f254",
+      "lines": 141
+    },
+    "scope": "Emit H2 / Abstain H0 wording correction; same-law dynamic-to-complete-program identity and bounded finite-data check. No new candidate, fit, label set or synthetic suite."
+  }
+}
