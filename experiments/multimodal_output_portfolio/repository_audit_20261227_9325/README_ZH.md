@@ -30,6 +30,7 @@
 - [七窗口评分的冻结完整源码和实际接口验证](../n7_joint_direct_scoring_source_20261227_9325/frozen_source/PROTOCOL.json)：使用原固定硬CE、费用、候选及两参与者权重，不以源码验证替代实际评分。
 - [评分v1的组合容量问题及修复说明](../n7_joint_direct_scoring_source_20261227_9325/V1_CAPACITY_REVIEW_UPDATE_ZH.md)：在T前发现合并证明超固定节点上限，v1不得用于执行；完整分文件保存的v2单独冻结。
 - [评分v2完整冻结源码、实际资格与正式独立审查](../n7_joint_direct_scoring_source_v2_20261227_9325/README_ZH.md)：完整逐文件证明保存，不改变评分、候选、费用或节点上限。
+- [实际目标运输与T安装闭环](../n7_target_release_actual_20261227_9325/STATUS_ZH.md)：完整gate后35原件一次运输、原T和双档准入成功，评分结果另记。
 - [N7 与新候选的完整运行源压缩包](../n7_complete_runtime_sources_20261227_9325/MANIFEST.json)。
 - [固定更新后的复用与成本分析](../post_update_reuse_assessment_20261227_9325/REUSE_AND_COST_ASSESSMENT.md)。其中 K 步矩阵是下一阶段设计，未增加训练步骤。
 - [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照；[CPU28 完整实际成功与独立读回](../cpu28_actual_20261227_9325/STATUS_ZH.md) 单独保留。
