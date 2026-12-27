@@ -1,0 +1,200 @@
+{
+  "all_original_artifact_bytes_hash_verified": true,
+  "artifacts": {
+    "build_receipt.json": {
+      "bytes": 8341,
+      "exceeds_512000_byte_git_blob_limit": false,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/build_receipt.json",
+      "sha256": "42dde828b20a0436dce190fef621a429992abb1b923267a3f0ad773a32b64e06"
+    },
+    "cost.json": {
+      "bytes": 1005339,
+      "exceeds_512000_byte_git_blob_limit": true,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/cost.json",
+      "sha256": "6612025c5e7d903365952c6a0d82ff7f538aab62e1dcc4355113630592e35aad"
+    },
+    "evaluation.json": {
+      "bytes": 2142,
+      "exceeds_512000_byte_git_blob_limit": false,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/evaluation.json",
+      "sha256": "b96487f191065bdb04b7051a1e4d8fe9d83513071962746cc67a8a0cb1b3f9cf"
+    },
+    "measurements.json": {
+      "bytes": 1188344,
+      "exceeds_512000_byte_git_blob_limit": true,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/measurements.json",
+      "sha256": "7b1f3ba0bee28064a24aea0225c674d8173a39603d96db6a03c81eddad967814"
+    },
+    "native_artifact.so": {
+      "bytes": 13712,
+      "exceeds_512000_byte_git_blob_limit": false,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/native_artifact.so",
+      "sha256": "fd88f493d76bfcf04c2b9bbf220be62a3e1f961e1f4ac1b236a51cf1e75e7954"
+    },
+    "native_evidence.json": {
+      "bytes": 18390,
+      "exceeds_512000_byte_git_blob_limit": false,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/native_evidence.json",
+      "sha256": "bbe83e0de94c48c1045698d5f1a76d0c337f8f647c8e12a8ee90c334b578c9fa"
+    },
+    "object_artifact.o": {
+      "bytes": 1648,
+      "exceeds_512000_byte_git_blob_limit": false,
+      "local_path": "/home/agent/ndu_interval_guard_20261227/native_retrieval/completed_pages/object_artifact.o",
+      "sha256": "5c541286808aabc967e61cdd60a06174e1a12460a8c5dd383ec4ca715cc25c2d"
+    }
+  },
+  "baseline_and_candidate_native_and_vm_matched_all_cases": true,
+  "cases": {
+    "cases_with_large_integer_arguments": 303,
+    "large_integer_argument_occurrences": 1316,
+    "returned": 365,
+    "trapped": 3
+  },
+  "core_sha256": "14e8002a45dfae59dc3a193b852fe12b46ea82f1eaeda407ac1c735754c9fdc8",
+  "integer_parser": "Python json.loads, exact int; no JavaScript numeric round trip",
+  "large_artifact_delivery": "Complete original measurements.json and cost.json require authorized release assets; do not split into Git blobs or change repository limits.",
+  "maximum_argument": 18446744073709551615,
+  "native_binary_reexecuted": false,
+  "native_evaluation_reexecuted": false,
+  "native_returned_call_elapsed_ns_sum": {
+    "baseline": 998509,
+    "candidate": 1004443
+  },
+  "net_optimization_benefit_proved": false,
+  "observed_outcome": "unchanged",
+  "passed": true,
+  "proof_assumptions": [
+    {
+      "id": "identified_checker_execution",
+      "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+    },
+    {
+      "id": "safe_core_assumption_0",
+      "statement": "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address."
+    },
+    {
+      "id": "safe_core_assumption_1",
+      "statement": "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call."
+    },
+    {
+      "id": "safe_core_assumption_2",
+      "statement": "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract."
+    },
+    {
+      "id": "safe_core_assumption_3",
+      "statement": "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved."
+    },
+    {
+      "id": "safe_core_assumption_4",
+      "statement": "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI."
+    },
+    {
+      "id": "safe_core_assumption_5",
+      "statement": "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+    },
+    {
+      "id": "agent_scalar_projection",
+      "statement": "The Agent path admits only the final shared ELF of one unsigned scalar acyclic function and an empty foreign export manifest; the broader raw checker's borrowed-range support is not exposed here."
+    }
+  ],
+  "proof_claim": {
+    "id": "lowering_refinement",
+    "statement": "For every input to the exact retained final ELF in the single-function unsigned scalar acyclic Safe Core profile, the independent Core/x86/ELF models establish return/abort refinement, modeled memory bounds, SysV saved-register/stack preservation and model termination, under the stated caller, loader and solver assumptions; no borrowed/foreign entry is admitted."
+  },
+  "proof_obligations": [
+    {
+      "elapsed_seconds": 0.008994746021926403,
+      "expected": "sat",
+      "name": "caller_contract_nonvacuous",
+      "query_file": "00-caller_contract_nonvacuous.smt2",
+      "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "result": "sat"
+    },
+    {
+      "elapsed_seconds": 0.0001783239422366023,
+      "expected": "unsat",
+      "name": "machine_memory_access_bounds",
+      "query_file": "01-machine_memory_access_bounds.smt2",
+      "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "result": "unsat"
+    },
+    {
+      "elapsed_seconds": 0.0007067059632390738,
+      "expected": "unsat",
+      "name": "sysv_stack_alignment_and_preservation",
+      "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+      "query_sha256": "ea3aa32a8459d0af2d32a68b2bce60313dd1332215f856a7544b84516259551e",
+      "result": "unsat"
+    },
+    {
+      "elapsed_seconds": 0.006967041059397161,
+      "expected": "unsat",
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "query_sha256": "e7af112f945a73374380b2d6230b7ff0f96882941d32affeed160d173fa5038f",
+      "result": "unsat"
+    },
+    {
+      "elapsed_seconds": 0.11775396903976798,
+      "expected": "unsat",
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "query_sha256": "d041e022890aa0af6f7da160643eebd366f659ff11670dde276044ffa7c01752",
+      "result": "unsat"
+    }
+  ],
+  "python_reference_source_sha256": "3d8fad730c91645e1822c77c3fc54e42bdbe5b5ea5922e72a9cae5b91bbd21b5",
+  "schema": "hepta.ndu.interval-native-original-artifact-review.v1",
+  "scope": "A six-u64 three-action interval guard and its retained final ELF; not a neural-generator, floating-point NDU, universal HIA-soundness, or all-modal optimality proof.",
+  "solver_reexecuted": false,
+  "source_sha256": "a8b6b6dc13ca8b15b29e6b00d0d0e697a4b94bc5f51f778d6deadb8304ca77ad",
+  "timing_scope": "Original observed 365 normal calls per side, including ctypes FFI overhead; no speedup test or new timing execution.",
+  "trap_process_returncodes": {
+    "baseline": [
+      -6,
+      -6,
+      -6
+    ],
+    "candidate": [
+      -6,
+      -6,
+      -6
+    ]
+  },
+  "unproved_obligations": [
+    {
+      "id": "checker_soundness",
+      "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+    },
+    {
+      "id": "whole_language_soundness",
+      "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+    },
+    {
+      "id": "termination_outside_profile",
+      "statement": "Termination outside the checker's stated domain is not established."
+    },
+    {
+      "id": "concurrency_and_side_channels",
+      "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+    },
+    {
+      "id": "complete_hardware_isa_refinement",
+      "statement": "The independent Core/x86/ELF models are trusted; their refinement to the complete hardware ISA and actual CPU behavior is not kernel-proved."
+    },
+    {
+      "id": "caller_ffi_loader_validity",
+      "statement": "Modeled SysV saved state, stack alignment and memory bounds are checked; real caller validity, stack liveness, loader mapping, abort resolution and absence of hostile interposition remain assumptions."
+    },
+    {
+      "id": "resources_outside_machine_model",
+      "statement": "The model admits a live 16 KiB stack and acyclic execution; real stack exhaustion, heap/process resources, wall time and native execution costs are not proved."
+    },
+    {
+      "id": "distinct_native_trap_codes",
+      "statement": "Native traps are observed as nonreturning abort; preservation of individual HIA trap codes is not established."
+    }
+  ],
+  "workload_sha256": "44cab5d975ecfc77db29afa9ba948acd11029155b2ee0d86857645259737a82e"
+}
