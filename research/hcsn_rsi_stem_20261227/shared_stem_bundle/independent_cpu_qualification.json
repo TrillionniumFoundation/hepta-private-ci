@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.hcsn.shared-stem-bundle-qualification.v1",
+  "artifact": {
+    "path": "/tmp/hcsn-stem-bundle-qualification-l3l_rvp2/bundle.pt",
+    "sha256": "bbe146762da9fdeb7763bc38402e4c1ba4718d2ec7d68917b45dccd010013b9c",
+    "bytes": 32645
+  },
+  "source_sha256": "1e4b968d42904803218e7c6d359a7bd36ec7046b81f018d4564af0876b7b9f3b",
+  "qualifier_sha256": "fc64c7f3c03bc976f4e18b422c4122d2d2a747bb641c3708c7446dbbad57420e",
+  "synthetic_artifact": true,
+  "inputs": "deterministic numerical fixtures; no quality labels",
+  "temporary_synthetic_artifacts_removed_at_exit": true,
+  "results": {
+    "market_max_abs_differences": {
+      "prediction_raw": 0.0,
+      "prediction_normalized": 0.0,
+      "prediction_increment_normalized": 0.0,
+      "hidden": 0.0,
+      "drive_normalized": 0.0,
+      "value_normalized": 0.0
+    },
+    "worker_max_abs_differences": {
+      "hidden": 0.0,
+      "cost_log": 0.0,
+      "exit_logits": 0.0,
+      "decoded/log_location": 0.0,
+      "decoded/back_transformed_log_location_ms": 0.0,
+      "decoded/nonzero_exit_probability": 0.0
+    },
+    "shared_core_parameter_objects": 24,
+    "shared_core_storage": true,
+    "market_windows": 8,
+    "market_steps_per_window": 24,
+    "worker_cold_events": 8,
+    "first_core_block_forward_calls": 9,
+    "expected_forward_calls": 9,
+    "cross_domain_call_state_isolation": true,
+    "unique_parameters": 3884,
+    "device": "cpu",
+    "torch_version": "2.10.0+cpu",
+    "all_numerical_differences_zero": true
+  },
+  "rejection_checks": [
+    "unknown domain",
+    "worker input cannot enter market schema",
+    "different core",
+    "initialized control cannot masquerade as transfer",
+    "residual runtime lineage changed",
+    "modified serialized tensor",
+    "modified serialized domain contract",
+    "modified normalization",
+    "mutated resident generation",
+    "wrong file digest"
+  ],
+  "qualified": true,
+  "training_updates": 0,
+  "quality_evaluation": false,
+  "native_owner_receipt": null
+}

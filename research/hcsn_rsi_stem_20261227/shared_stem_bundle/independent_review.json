@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.shared-stem-bundle.independent-review.v1",
+  "review_method": "read-only source inspection plus independent CPU synthetic qualification in Torch 2.10.0+cpu; no real checkpoints, GPU or quality data",
+  "reviewed_at_utc": "2026-12-27T12:48:26.184233+00:00",
+  "source_hashes": {
+    "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/stem_bundle/bundle.py": "1e4b968d42904803218e7c6d359a7bd36ec7046b81f018d4564af0876b7b9f3b",
+    "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/stem_bundle/qualify_bundle.py": "fc64c7f3c03bc976f4e18b422c4122d2d2a747bb641c3708c7446dbbad57420e",
+    "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/prediction_residual_phase/runtime.py": "43e1863c5e293173bc1ca82753e480d769516240ebdc8a19271b3e38f0dd1f0a",
+    "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/prediction_residual_phase/common.py": "8d79405ccc2fe59aa0fdf388a26bd23d18e256a8a8e4179a09210491f2908073",
+    "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/worker_cost_phase/common.py": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b",
+    "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/worker_cost_phase/phase.py": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4",
+    "/tmp/hcsn_stem49878/rsi_data_audit/STEM_BUNDLE_INDEPENDENT_CPU_R3.json": "67f5f2e81877d4007196b3d8616f70a5179c5d5c9e6b0515b6036bf0c57a23a2"
+  },
+  "findings": [
+    {
+      "id": "BUNDLE-MARKET-SOURCE-01",
+      "status": "closed_in_r3_independently_retested",
+      "severity": "provenance_guard_gap",
+      "description": "Previous build_payload verified worker phase_sources but did not compare market lineage.phase_sources with residual_common.source_hashes. Newly recording current source files was not a verification of the source artifact lineage.",
+      "closure": "R3 checks full market residual phase source map before constructing bundle, records collect/fit too, and independently rejects a changed runtime.py lineage hash."
+    }
+  ],
+  "remaining_correctness_blockers_for_the_declared_packaging_scope": [],
+  "confirmed": [
+    "Market and worker retain separate input projections and all role-private heads; every core tensor is checked for same shape/dtype/value before deduplication.",
+    "Worker blocks is assigned the exact market blocks ModuleList; independent fixture verifies parameter identity and data_ptr equality, with resident parameter-count verification.",
+    "Both original decoding implementations are called; market preserves current+increment geometry and worker preserves tanh/Q24/cold-T1 semantics.",
+    "Serialized domain metadata/source artifact bindings have a digest; resident weights, metadata and config changes are checked during infer.",
+    "No training, calibration, cross-domain persistent state, native owner receipt, or foundation-quality assertion is introduced."
+  ],
+  "independent_cpu_results": {
+    "unique_parameters": 3884,
+    "shared_core_parameter_objects": 24,
+    "first_core_block_forward_calls": 9,
+    "all_12_output_group_max_absolute_differences": 0,
+    "rejection_checks_passed": 10,
+    "cross_domain_call_state_isolation": true
+  },
+  "scope_limits": [
+    "Independent CPU numerical qualification is synthetic width16/layers3, 3884 unique parameters; 24 shared core parameter objects and 9 forward calls belong to that fixture, not a completed full-size/GPU qualification.",
+    "Numerical equality is relative to original runtimes on the same tested execution profile. It is not a cross-device or changed-TF32/thread guarantee.",
+    "A single shared core with two separate domain frontends is physical parameter reuse; no shared action/value semantics, joint training, or causal cross-domain memory has been established.",
+    "The public infer API is a research inference bank, not a replacement for scoped SharedLatentSession or native owner authorization."
+  ],
+  "peer_files_modified": false,
+  "gpu_used": false,
+  "scientific_test_targets_read": false
+}
