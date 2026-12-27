@@ -31,14 +31,19 @@ def unpack(query,ids,mode,slot):
     return actions,stamp
 
 
-def settle(root):
+def settle(root,*,reader=None,panels=False):
     info = json.loads((root/"assignment").read_bytes())
     require(list(info["pins"])==["B"] and not any((root/k).exists() for k in "AC"),"B only")
     ids,mode = info["ids"],info["mode"]
     pin,folder = info["pins"]["B"],root/"B"
     channel = sha256()
     timings,stamps = [],[]
-    with closing(Store(folder,pin,lambda i,s:ask(folder,pin,i,s)[0])) as payer:
+    from settle_group import Group
+    if reader is None:
+        def reader(i,s):
+            return ask(folder,pin,i,s)[0]
+    factory = Group if panels else Store
+    with closing(factory(folder,pin,reader)) as payer:
         send(["ready","B",mode])
         for slot in range(8):
             query = receive()
@@ -46,11 +51,15 @@ def settle(root):
             actions,stamp = unpack(query,ids,mode,slot)
             require(stamp not in stamps,"reused panel")
             stamps.append(stamp)
-            bits = []
-            for j,line in enumerate(actions):
-                hit,status = payer.score(10*slot+j,line)
-                require(status=="new","duplicate")
-                bits.append(hit)
+            if panels:
+                bits,status = payer.settle(slot,actions)
+                require(status=="new","duplicate panel")
+            else:
+                bits = []
+                for j,line in enumerate(actions):
+                    hit,status = payer.score(10*slot+j,line)
+                    require(status=="new","duplicate")
+                    bits.append(hit)
             key = [*evidence(mode,slot,actions,bits),stamp]
             reply = ["scored",*key,bits]
             account(channel,query,reply)

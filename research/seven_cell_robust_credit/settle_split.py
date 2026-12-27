@@ -90,7 +90,7 @@ class Remote:
         return hit,"new"
 
 
-def experiment(root,binary,worker=Remote,*,prepaid=False,observed=False,assemble=combined):
+def experiment(root,binary,worker=Remote,*,prepaid=False,observed=False,assemble=combined,scorer=Scorer):
     require(not (prepaid and observed),"conflicting settlement")
     info = json.loads((root/"assignment").read_bytes())
     require(set(info["pins"])==set("AC") and not (root/"B").exists(),"AC only")
@@ -104,7 +104,7 @@ def experiment(root,binary,worker=Remote,*,prepaid=False,observed=False,assemble
     with ExitStack() as context:
         scorers = {"B":remote}
         for key in "AC":
-            peer = Scorer(root/key,info["pins"][key])
+            peer = scorer(root/key,info["pins"][key])
             context.callback(peer.close)
             scorers[key] = peer
         folder = context.enter_context(TemporaryDirectory(prefix="bx-"))
