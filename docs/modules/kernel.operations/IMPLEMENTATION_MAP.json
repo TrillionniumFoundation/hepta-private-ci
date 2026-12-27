@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "192171b3a12801bc6531739aa5985c977b840b49",
-    "tree": "24cba48c011afbd65b5c8faab8d3a695c987b341"
+    "commit": "b093ccf241609d5dae11ee33e89462c1836b4de0",
+    "tree": "6ed6ea742e5e6a67b27d46c0c10a7eb9ad9dbfca"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "laneId": "LANE-A-FOUNDATION",
@@ -141,7 +141,10 @@
         "hia/tests/test_memory_outcome_transition_abi.py",
         "hia/tests/fixtures/memory_outcome_transition/original.json",
         "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
-        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::inherited_dispatch_reconciles_then_releases_without_redispatch",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::inherited_dispatch_reconciles_then_rolls_back_without_redispatch",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::current_replay_finalization_keeps_inherited_history_and_peer_guard"
       ],
       "sourcePathExists": true,
       "designOperation": "authorized_dispatch",
@@ -204,7 +207,9 @@
         "hia/tests/test_memory_outcome_transition_abi.py",
         "hia/tests/fixtures/memory_outcome_transition/original.json",
         "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
-        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::coverage_extensions::lost_ack_cold_reopen_reconciles_without_redispatch",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::coverage_extensions::untouched_predecessor_remains_isolated_during_touched_recovery"
       ],
       "sourcePathExists": true,
       "designOperation": "observe_terminal",
@@ -384,7 +389,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-        "blobSha": "6fb453805af5aec9d1d0d277546476015cd08e4a"
+        "blobSha": "923f509f975ba829648789e59b5026c90fdc1c7f"
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
@@ -396,7 +401,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/production_writer.rs",
-        "blobSha": "c2a0e4505ba6b7a22f89da33bd813ec5039ce6f5"
+        "blobSha": "404204c27ead95b70cddf2f2183e35debabe735f"
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
@@ -404,7 +409,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
-        "blobSha": "acb755e7ffd5d7d19f3438507a75a86d22fa6991"
+        "blobSha": "62723e2988bebbd5350df6fc3be43aa10747b1e4"
       },
       {
         "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
@@ -428,7 +433,7 @@
       },
       {
         "path": "codex-rs/hepta-agentd/src/state.rs",
-        "blobSha": "47d9e390c56b47fac83df2e43a4f660addcf41cc"
+        "blobSha": "50664ff8c7ed79108ba3f434a7b10ef6df2c2e41"
       },
       {
         "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
@@ -437,12 +442,16 @@
       {
         "path": "codex-rs/hepta-agentd/src/config_tests.rs",
         "blobSha": "e1f3fa191bd46090380a338134ffd84c0a44a5e3"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs",
+        "blobSha": "cc915f62b3f23234e618f04d8c94ecd653a1d45b"
       }
     ]
   },
   "observedAtHead": {
-    "commit": "192171b3a12801bc6531739aa5985c977b840b49",
-    "tree": "24cba48c011afbd65b5c8faab8d3a695c987b341"
+    "commit": "b093ccf241609d5dae11ee33e89462c1836b4de0",
+    "tree": "6ed6ea742e5e6a67b27d46c0c10a7eb9ad9dbfca"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -459,7 +468,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "4bb09394e1c3fe2cf855685fdb371f806422988c"
+      "object": "3a635f6baf397c7531537fff38255ac8192785f3"
     },
     {
       "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
@@ -479,7 +488,7 @@
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "62d92945517e0820227a17ddd0b1deb755e3f964"
+      "object": "3639319098bb87ee512b64cced2bc4cefa2bba1e"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
@@ -499,7 +508,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-      "object": "6fb453805af5aec9d1d0d277546476015cd08e4a"
+      "object": "923f509f975ba829648789e59b5026c90fdc1c7f"
     },
     {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
@@ -543,15 +552,19 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
-      "object": "acb755e7ffd5d7d19f3438507a75a86d22fa6991"
+      "object": "62723e2988bebbd5350df6fc3be43aa10747b1e4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs",
+      "object": "cc915f62b3f23234e618f04d8c94ecd653a1d45b"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "c2a0e4505ba6b7a22f89da33bd813ec5039ce6f5"
+      "object": "404204c27ead95b70cddf2f2183e35debabe735f"
     },
     {
       "path": "codex-rs/hepta-operations",
-      "object": "4b14a74af7bfae031cdc91cf027751e696225c1e"
+      "object": "f7c14175883f8e84865b7de2b8548b94b0717bc0"
     },
     {
       "path": "codex-rs/hepta-operations/src/ledger.rs",

@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "320f1dceb48cc921603383f124aea542d0d5fa74",
-    "tree": "efb014459e3f0855972d0263a1f8ab84c6315952"
+    "commit": "b093ccf241609d5dae11ee33e89462c1836b4de0",
+    "tree": "6ed6ea742e5e6a67b27d46c0c10a7eb9ad9dbfca"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.store",
@@ -60,7 +60,10 @@
         "hia/tests/test_memory_outcome_transition_abi.py",
         "hia/tests/fixtures/memory_outcome_transition/original.json",
         "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
-        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::inherited_dispatch_reconciles_then_releases_without_redispatch",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::inherited_dispatch_reconciles_then_rolls_back_without_redispatch",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::current_replay_finalization_keeps_inherited_history_and_peer_guard"
       ],
       "sourcePathExists": true,
       "designOperation": "authoritative_memory_and_memory_revision_bound_fact_set_storage",
@@ -168,7 +171,9 @@
         "hia/tests/test_memory_outcome_transition_abi.py",
         "hia/tests/fixtures/memory_outcome_transition/original.json",
         "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
-        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::coverage_extensions::lost_ack_cold_reopen_reconciles_without_redispatch",
+        "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs::coverage_extensions::untouched_predecessor_remains_isolated_during_touched_recovery"
       ],
       "sourcePathExists": true,
       "designOperation": "open_with_recovery",
@@ -527,7 +532,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "30be30f63ee6f83791df93e0a57559e94d683847"
+      "object": "6433d618726952de5ed996cce94bebd48594765f"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -571,7 +576,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/Cargo.toml",
-      "object": "562d00dbaf4a0206d984be0cd1e32e95ae952023"
+      "object": "282c58f4c0a003a0a8cdae911c646302be8b6d55"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
@@ -583,7 +588,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs",
-      "object": "86799a559e233d12094cb7a39ee3858d221cda21"
+      "object": "9efb04a8c1464ff3fe0bfd284893bf89bcb8a038"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_rank_native.rs",
@@ -611,7 +616,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
-      "object": "0219ac7cbc47ae34cc012db8248779f5f85ffe2f"
+      "object": "1e02fec934a49dee6469ac35363818bc02cdc15b"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
@@ -623,7 +628,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
-      "object": "97ee5e63a5e382f515a00515fc1f4fb0380a6384"
+      "object": "5b6993b778883d1bc2f5e3e7bfcaa6e4c26360e3"
     },
     {
       "path": "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
@@ -635,7 +640,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-      "object": "6fb453805af5aec9d1d0d277546476015cd08e4a"
+      "object": "923f509f975ba829648789e59b5026c90fdc1c7f"
     },
     {
       "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
@@ -670,8 +675,16 @@
       "object": "d60b26a7ae3dae182d4a568f7e4a3acb71fade3b"
     },
     {
+      "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+      "object": "62723e2988bebbd5350df6fc3be43aa10747b1e4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_inherited_terminal_tests.rs",
+      "object": "cc915f62b3f23234e618f04d8c94ecd653a1d45b"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "c2a0e4505ba6b7a22f89da33bd813ec5039ce6f5"
+      "object": "404204c27ead95b70cddf2f2183e35debabe735f"
     },
     {
       "path": "codex-rs/hepta-memory/src/recall.rs",
@@ -691,7 +704,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/shared_experience.rs",
-      "object": "8d30cdf47f2b6ba3da4c707705f01526221e8521"
+      "object": "d913d95da24aa3d1a82464aad132d8ae3881ccab"
     },
     {
       "path": "codex-rs/hepta-memory/src/shared_experience_tests.rs",
@@ -727,15 +740,15 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "71dc1bfdef620c069e75f7eedf2173be706273c7"
+      "object": "e9f35ea2adbfc46bb568d7959064488b41428b21"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "bbc4bad49cc2b4cbd908cf2037b5755d63e4561e"
+      "object": "ffd03dd2cf8a6941fe1116dbb0c5178ddc85b87d"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "694c456faecaf39d4d6d9763412802e793bf260d"
+      "object": "0f01b6238c0f66bf3a5903dabc3d2f0b2081ae68"
     },
     {
       "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
@@ -771,7 +784,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "0a46abceb231fd0ec6e05da9c6f06e732571389f"
+      "object": "1a8e4c17391baf2ab36ecafb47e717651156a00f"
     },
     {
       "path": "hia/memory_claim_transition.hepta",
@@ -851,7 +864,7 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "cf35f4f8838422e4b82da047fa14dde657a2734e"
+      "object": "477dcb29a974eca9b8513c8e9d8a9127afbc8a4b"
     }
   ]
 }
