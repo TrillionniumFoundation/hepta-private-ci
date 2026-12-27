@@ -1,0 +1,99 @@
+hia-asm.v1 hepta.hia.program.v6 cell_plasticity_q32_20261226
+exports(q32_mul,plasticity_delta)
+fn q32_mul(a:i64,b:i64) -> (i64) effects(trap) entry(entry)
+block entry(a:i64,b:i64)
+  signed_zero:i64 = const() {"value":0}
+  a_bits:u64 = int.cast(a) {"mode":"wrap"}
+  b_bits:u64 = int.cast(b) {"mode":"wrap"}
+  a_negative:bool = compare.lt(a,signed_zero)
+  b_negative:bool = compare.lt(b,signed_zero)
+  result_negative:bool = compare.ne(a_negative,b_negative)
+  branch a_negative negate_a(a_bits,b_bits,b_negative,result_negative) ready_b(a_bits,b_bits,b_negative,result_negative)
+block negate_a(na:u64,nb:u64,bn:bool,rn:bool)
+  azero:u64 = const() {"value":0}
+  a_magnitude:u64 = int.sub.wrap(azero,na)
+  jump ready_b(a_magnitude,nb,bn,rn)
+block ready_b(am:u64,bb:u64,bneg:bool,rneg:bool)
+  branch bneg negate_b(am,bb,rneg) product(am,bb,rneg)
+block negate_b(ba:u64,br:u64,bs:bool)
+  bzero:u64 = const() {"value":0}
+  b_magnitude:u64 = int.sub.wrap(bzero,br)
+  jump product(ba,b_magnitude,bs)
+block product(pa:u64,pb:u64,ps:bool)
+  base:u64 = const() {"value":4294967296}
+  shift:u64 = const() {"value":32}
+  a_low:u64 = int.rem.checked(pa,base)
+  b_low:u64 = int.rem.checked(pb,base)
+  a_high:u64 = int.shr.checked(pa,shift)
+  b_high:u64 = int.shr.checked(pb,shift)
+  p00:u64 = int.mul.checked(a_low,b_low)
+  p01:u64 = int.mul.checked(a_low,b_high)
+  p10:u64 = int.mul.checked(a_high,b_low)
+  p11:u64 = int.mul.checked(a_high,b_high)
+  carry00:u64 = int.shr.checked(p00,shift)
+  p01_low:u64 = int.rem.checked(p01,base)
+  p10_low:u64 = int.rem.checked(p10,base)
+  low_pair:u64 = int.add.checked(p01_low,p10_low)
+  low_sum:u64 = int.add.checked(low_pair,carry00)
+  low:u64 = int.rem.checked(low_sum,base)
+  low_carry:u64 = int.shr.checked(low_sum,shift)
+  p01_high:u64 = int.shr.checked(p01,shift)
+  p10_high:u64 = int.shr.checked(p10,shift)
+  high_one:u64 = int.add.checked(p11,p01_high)
+  high_two:u64 = int.add.checked(high_one,p10_high)
+  high:u64 = int.add.checked(high_two,low_carry)
+  branch ps negative_limit(high,low) positive_limit(high,low)
+block negative_limit(nh:u64,nl:u64)
+  negative_max:u64 = const() {"value":9223372036854775808}
+  negative_sign:bool = const() {"value":true}
+  jump high_bound(nh,nl,negative_max,negative_sign)
+block positive_limit(ph:u64,pl:u64)
+  positive_max:u64 = const() {"value":9223372036854775807}
+  positive_sign:bool = const() {"value":false}
+  jump high_bound(ph,pl,positive_max,positive_sign)
+block high_bound(hh:u64,hl:u64,limit:u64,hs:bool)
+  high_shift:u64 = const() {"value":32}
+  limit_high:u64 = int.shr.checked(limit,high_shift)
+  high_fits:bool = compare.le(hh,limit_high)
+  branch high_fits compose(hh,hl,limit,hs) overflow()
+block compose(ch:u64,cl:u64,cap:u64,cs:bool)
+  compose_shift:u64 = const() {"value":32}
+  shifted:u64 = int.shl.checked(ch,compose_shift)
+  magnitude:u64 = int.add.checked(shifted,cl)
+  magnitude_fits:bool = compare.le(magnitude,cap)
+  branch magnitude_fits restore(magnitude,cs) overflow()
+block restore(rm:u64,rs:bool)
+  branch rs negative_result(rm) positive_result(rm)
+block negative_result(nm:u64)
+  restore_zero:u64 = const() {"value":0}
+  restored_bits:u64 = int.sub.wrap(restore_zero,nm)
+  negative_answer:i64 = int.cast(restored_bits) {"mode":"wrap"}
+  ret(negative_answer)
+block positive_result(pm:u64)
+  positive_answer:i64 = int.cast(pm) {"mode":"checked"}
+  ret(positive_answer)
+block overflow()
+  trap overflow
+end
+fn plasticity_delta(e:i64,m:i64,eta:i64,scale:i64,lo:i64,hi:i64) -> (i64) effects(trap) entry(entry)
+block entry(e:i64,m:i64,eta:i64,scale:i64,lo:i64,hi:i64)
+  em:i64 = call(e,m) {"function":"q32_mul"}
+  em_eta:i64 = call(em,eta) {"function":"q32_mul"}
+  delta:i64 = call(em_eta,scale) {"function":"q32_mul"}
+  valid_bounds:bool = compare.le(lo,hi)
+  branch valid_bounds clamp_low(delta,lo,hi) invalid_bounds()
+block clamp_low(ld:i64,ll:i64,lh:i64)
+  below:bool = compare.lt(ld,ll)
+  branch below lower_result(ll) clamp_high(ld,lh)
+block clamp_high(hd:i64,hu:i64)
+  above:bool = compare.gt(hd,hu)
+  branch above upper_result(hu) delta_result(hd)
+block lower_result(lr:i64)
+  ret(lr)
+block upper_result(ur:i64)
+  ret(ur)
+block delta_result(dr:i64)
+  ret(dr)
+block invalid_bounds()
+  trap bounds
+end
