@@ -1,0 +1,234 @@
+{
+  "schema": "hepta.joint-capped-training-fixed-cases.v1",
+  "solver_calls": 7,
+  "cases": [
+    {
+      "id": "capped_exact_KKT",
+      "input": {
+        "A": [
+          "1",
+          "7"
+        ],
+        "c": [
+          "1",
+          "4"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "n": 2,
+        "m_lower": "4",
+        "m_upper": "4",
+        "L": "1",
+        "eta_max": "108/659",
+        "tolerance": "0",
+        "initial_q": [
+          "3/4",
+          "1/4"
+        ],
+        "initial_eta": "108/659"
+      },
+      "analytical_optimum": "53568/434281",
+      "expected_status": "optimal_within_tolerance",
+      "expected_updates": 0
+    },
+    {
+      "id": "capped_nonoptimal",
+      "input": {
+        "A": [
+          "1",
+          "7"
+        ],
+        "c": [
+          "1",
+          "4"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "n": 2,
+        "m_lower": "4",
+        "m_upper": "4",
+        "L": "1",
+        "eta_max": "108/659",
+        "tolerance": "1/1000000",
+        "initial_q": [
+          "1/2",
+          "1/2"
+        ],
+        "initial_eta": "0",
+        "limits": {
+          "iterations": 8,
+          "line_bisections": 12
+        }
+      },
+      "analytical_optimum": "53568/434281",
+      "expected_status": "optimal_within_tolerance_or_budget_exhausted",
+      "expected_updates": null
+    },
+    {
+      "id": "one_branch_interior",
+      "input": {
+        "A": [
+          "4"
+        ],
+        "c": [
+          "2"
+        ],
+        "l": [
+          "1/10"
+        ],
+        "n": 1,
+        "m_lower": "1",
+        "m_upper": "1",
+        "L": "1",
+        "eta_max": "1",
+        "tolerance": "0",
+        "initial_eta": "0"
+      },
+      "analytical_optimum": "1/16",
+      "expected_status": "optimal_within_tolerance",
+      "expected_updates": 1
+    },
+    {
+      "id": "zero_A_positive_D",
+      "input": {
+        "A": [
+          "0",
+          "1"
+        ],
+        "c": [
+          "2",
+          "2"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "n": 2,
+        "m_lower": "1",
+        "m_upper": "1",
+        "L": "1",
+        "eta_max": "1",
+        "tolerance": "0",
+        "initial_q": [
+          "1/10",
+          "9/10"
+        ],
+        "initial_eta": "18/19"
+      },
+      "analytical_optimum": "9/76",
+      "expected_status": "optimal_within_tolerance",
+      "expected_updates": 0
+    },
+    {
+      "id": "zero_step_cap",
+      "input": {
+        "A": [
+          "1",
+          "7"
+        ],
+        "c": [
+          "1",
+          "4"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "n": 2,
+        "m_lower": "4",
+        "m_upper": "4",
+        "L": "1",
+        "eta_max": "0",
+        "tolerance": "0"
+      },
+      "analytical_optimum": "0",
+      "expected_status": "optimal_within_tolerance",
+      "expected_updates": 0
+    },
+    {
+      "id": "iteration_zero",
+      "input": {
+        "A": [
+          "1",
+          "7"
+        ],
+        "c": [
+          "1",
+          "4"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "n": 2,
+        "m_lower": "4",
+        "m_upper": "4",
+        "L": "1",
+        "eta_max": "108/659",
+        "tolerance": "0",
+        "limits": {
+          "iterations": 0
+        }
+      },
+      "analytical_optimum": "53568/434281",
+      "expected_status": "budget_exhausted",
+      "expected_updates": 0
+    },
+    {
+      "id": "invalid_mean_bounds",
+      "input": {
+        "A": [
+          "1",
+          "7"
+        ],
+        "c": [
+          "1",
+          "4"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "n": 2,
+        "m_lower": "5",
+        "m_upper": "4",
+        "L": "1",
+        "eta_max": "108/659",
+        "tolerance": "0"
+      },
+      "analytical_optimum": null,
+      "expected_status": "invalid_input",
+      "expected_updates": null
+    }
+  ],
+  "nine_path_atoms": [
+    {
+      "probability": "1/2",
+      "Y": "2",
+      "cost": "1"
+    },
+    {
+      "probability": "1/5",
+      "Y": "-4",
+      "cost": "4"
+    },
+    {
+      "probability": "3/10",
+      "Y": "6",
+      "cost": "4"
+    }
+  ],
+  "nine_path_expectations": {
+    "probability": "1",
+    "mean": "2",
+    "second_moment": "10",
+    "expected_batch_cost": "5",
+    "objective_at_eta_1": "1",
+    "objective_at_eta_2_5": "-4/5"
+  },
+  "actual_execution": null
+}
