@@ -43,4 +43,16 @@ class TestGeneration(unittest.TestCase):
             self.assertEqual(r['generation'][k+'_off']['results']['128']['all'],
                dict(tokens=80,correct=21+int(k=='base'),format=40,exit_think=40,stop=40))
         self.assertEqual(r['comparisons']['off_128_base_to_both'],dict(gain=0,loss=1,both=21,neither=18))
+    def test_extra(self):
+        r=doc('report-extra')
+        self.assertEqual(sha(pack(r)),'8ac4c9606ffe2ce6d2d2ceaad1e7a8ef1d479bda4009bf4e05c0f77f8435326f')
+        check(r,True)
+        for group,d in doc('report').items():
+            for k,v in d.items():self.assertEqual(v,r[group][k])
+        for k in ('lower','upper'):
+            for phase in ('on','off'):
+                for t in ('16','64','128'):
+                    a=r['generation']
+                    self.assertEqual(a[k+'_'+phase]['results'][t]['all'],
+                                     a['both_'+phase]['results'][t]['all'])
 if __name__=='__main__':unittest.main()
