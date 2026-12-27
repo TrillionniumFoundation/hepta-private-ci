@@ -1,0 +1,144 @@
+{
+  "blobs": 10314,
+  "candidate": "34187341a6b6898be0170a0f7977daadd91cb477",
+  "cli": "b8c7eae97c912ba601754c1a38367069dba9c0dc2ac4406309b5393fb5f58693",
+  "junit": {
+    "bytes": 75375,
+    "cases": 347,
+    "errors": 0,
+    "failures": 0,
+    "sha256": "5679b08b030445370575b4558ee28a226a2cbd8f3d6261a591870adb6fdb3311"
+  },
+  "logs": {
+    "join19CLI": {
+      "bytes": 53834,
+      "count": 0,
+      "sha256": "50504756e2f3d5149b93cda0f6347aa98fbea78e4b9cdc243d3a7cac67a79df9",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 76
+    },
+    "join19Full": {
+      "bytes": 108236,
+      "count": 347,
+      "sha256": "36de8b89ebb19e1504fc34cdf0ef3968f6f2d305a97acf096c44d0129e6c2be8",
+      "summary": [
+        "Summary [  32.634s] 347 tests run: 347 passed, 6 skipped"
+      ],
+      "test_sha256": "61ba57dcf1d7ab395f0aa23cdbf28572ff4ad4a6b5e8478547a7efc7cdb0c5ba",
+      "warning_lines": 96
+    }
+  },
+  "new_relative_to_research": [
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_policy_receipt"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_keeps_half_configuration_and_production_closed"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_rejects_provider_returned_substitution_before_runner"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::prompt_registry::signed_objective_enumerates_original_prompt_owner_and_rejects_changed_publication_inputs"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::provider_budget::signed_objective_provider_timeout_retains_publication_without_admitting_late_work"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::expired_completed_work_and_panicking_work_cannot_return_prepared_success"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::inherited_budget_reaches_real_owner_checks_without_a_second_permit"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::pending_owner_wait_rechecks_deadline_when_completion_and_timer_are_both_ready"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::published_budget_caps_both_signed_limits_and_never_restarts_elapsed_time"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::real_budget_expiry_after_start_closes_an_independently_live_coordinator_run"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::timed_out_and_dropped_invocation_workers_hold_all_slots_until_actual_completion"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::cleanup_conflict_preserves_original_error_and_the_changed_record"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::cleanup_missing_run_preserves_original_error_and_does_not_create_a_record"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::failed_idempotent_attempt_preserves_every_existing_run_phase_and_revision"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::injected_budget_and_clock_errors_close_new_run_without_changing_the_error"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::real_mixed_attachment_failure_closes_new_run_and_keeps_the_tombstone"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::real_wall_clock_expiry_after_start_closes_new_run_before_returning_failure"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::successful_new_and_idempotent_attachment_keep_original_receipts"
+    ],
+    [
+      "codex-hepta-agentd",
+      "objective_deadline::tests::durable_deadline_rejects_expiry_without_rounding_up_or_overflow"
+    ],
+    [
+      "codex-hepta-agentd",
+      "objective_deadline::tests::preparation_uses_the_earlier_budget_or_durable_deadline"
+    ],
+    [
+      "codex-hepta-agentd",
+      "plasticity_runtime::lifetime_tests::admission_tests::plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes"
+    ],
+    [
+      "codex-hepta-agentd",
+      "prompt_runtime::registry_read::tests::current_enumeration_cannot_backdate_an_expired_registered_realization"
+    ],
+    [
+      "codex-hepta-agentd",
+      "prompt_runtime::registry_read::tests::registry_read_and_bounded_enumeration_use_actual_admission_and_reject_revocation"
+    ],
+    [
+      "codex-hepta-agentd",
+      "prompt_runtime::registry_read::tests::registry_read_refuses_empty_busy_and_poisoned_original_owner"
+    ]
+  ],
+  "not_covered_from_research": 110,
+  "paths": 10443,
+  "shared_with_research": 322,
+  "stages": {
+    "base": "34187341a6b6898be0170a0f7977daadd91cb477",
+    "pre": "e29337c2bbb6215047c68ad4152dafecadff9d9c",
+    "start": "783ff0acc9bbb8b7323cf9403fda3ee2b4754878",
+    "v4": "87f064b8f3303d6dddf822e136eba8fe62d25048",
+    "v5": "aedb2d82acc7d945975a31e9cacf7197eb3be1da"
+  }
+}
