@@ -1,0 +1,353 @@
+{
+  "automatic_retry": false,
+  "cases": {
+    "analytic_LS": {
+      "Adam_gradient_updates": 16384,
+      "Adam_solves": 4,
+      "dimension": "3x53",
+      "direct_solves": 4,
+      "exact_known_optimum_and_ball_and_residual_certificate": true,
+      "names": [
+        "interior",
+        "common_lambda_boundary",
+        "zero_rhs",
+        "distinct_blocks"
+      ],
+      "systems": 4
+    },
+    "empirical_descriptions": {
+      "independent_sorted_tail_metric_enclosures": 96,
+      "mixture_rows": 24,
+      "uses_same_16_synthetic_records": true
+    },
+    "guards": [
+      "learned_truth_filename",
+      "independent_requires_candidate_pin",
+      "exact_ball",
+      "exact_spd",
+      "numeric_spectral",
+      "terminal_legal_mask",
+      "raw_size_before_JSON",
+      "duplicate_pair",
+      "poisoned_after_failure",
+      "incomplete_pairs"
+    ],
+    "information_boundary": {
+      "Actor_predict": 0,
+      "Oracle_instances": 0,
+      "checkpoint_loads": 0,
+      "definition_loads": 1,
+      "truth_numeric_reads": 0
+    },
+    "paired": {
+      "actual_cross_term": true,
+      "functional_interval_checks": 121200,
+      "moment_coordinates": 15150,
+      "rows": 30,
+      "synthetic_pairs": 8,
+      "synthetic_records": 16
+    },
+    "selection": {
+      "earliest_tie_checked": true,
+      "scenarios": [
+        "improvement",
+        "fallback",
+        "equal"
+      ],
+      "synthetic_policy_functional_vectors_per_scenario": 640,
+      "synthetic_records_per_scenario": 64,
+      "zero_fallback_scope_checked": true
+    },
+    "shared_Gram": {
+      "all_Gram_words": 8427,
+      "all_RHS_words": 159,
+      "c_exact": "875/2048",
+      "legal_target_words": 32,
+      "synthetic_batches": 2
+    },
+    "teacher": {
+      "abstract_fixtures": 2,
+      "checks": [
+        "inclusive current call cancellation",
+        "already computed V pure-save",
+        "F64 terminal tie restriction gap"
+      ],
+      "exact_DPs": 4
+    }
+  },
+  "changed_gate_retry": false,
+  "execution_authorized_by_this_document": false,
+  "first_failure_preserved": true,
+  "fresh_entropy": 0,
+  "input_before_after": "every item in inputs plus this protocol before completion; not a claim of rehashing checkpoint/truth, which are not execution inputs",
+  "input_files_expected": 54,
+  "inputs": {
+    "ASSETS.json": {
+      "bytes": 2192,
+      "sha256": "04a3948d2f0217d06af76fabcffedcd4c0bbbe72302fa32ae9509394a383077d"
+    },
+    "MATH_AND_INFORMATION_CONTRACT.zh.md": {
+      "bytes": 12789,
+      "sha256": "6bee846ddebb92396374a7b217084dfeff9877b21a521fcdcae944f9dcc443a6"
+    },
+    "PAIR_GATE_DERIVATION.diff": {
+      "bytes": 2673,
+      "sha256": "11b5073a3d5841dadf23175b0489d7f1f6a208bf5eceb1ee6068fa27ff465003"
+    },
+    "PROVIDER_SELECTION.public.json": {
+      "bytes": 1331,
+      "sha256": "88544a9cdbb99a01ef02b2ae661117d5caa5c380cd6d7643cdc0af03cf6fd0e7"
+    },
+    "README.zh.md": {
+      "bytes": 6327,
+      "sha256": "1d31820a1baf825b33011f405f95914afc0f9155c3bdabacb0fa935829811f15"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 2881,
+      "sha256": "5e2a6356326abbc1e813a7f2590bc041331b3213d716ed4bad2d58441d932178"
+    },
+    "assets/learned/checked_replay.py": {
+      "bytes": 2614,
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "assets/learned/generator.json": {
+      "bytes": 423,
+      "sha256": "55002d8c8bac1482503c46ecff74e231872c7fd889081d7adf0696a49691de36"
+    },
+    "assets/learned/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "assets/learned/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "assets/learned/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "assets/learned/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "assets/learned/proposal_adapter.py": {
+      "bytes": 4874,
+      "sha256": "427ffb340a24d94e37e32f3a0380546bf1d7493e93e188066edc1ae92b80d14d"
+    },
+    "assets/learned/run_audit.py": {
+      "bytes": 20554,
+      "sha256": "a6f4fb24c706c989ae716a95a619b032b7bb3f08840dd41cea48492fe0012821"
+    },
+    "assets/learned/run_head_edit.py": {
+      "bytes": 18348,
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    },
+    "assets/learned/run_kaggle_holdout.py": {
+      "bytes": 17734,
+      "sha256": "841aad7bf946dd5485760b1883df2ffb6d3a081e56dff9958584f4e23166c484"
+    },
+    "assets/learned/value_core.py": {
+      "bytes": 14774,
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+    },
+    "candidate/common.py": {
+      "bytes": 4424,
+      "sha256": "bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a"
+    },
+    "candidate/describe.py": {
+      "bytes": 3199,
+      "sha256": "a08d1f14a0b7a6f3003022922f20f7465ad76673b82aa3aa81dec102b888e2bc"
+    },
+    "candidate/entry.py": {
+      "bytes": 7824,
+      "sha256": "11f5f2f663ecf285ed1cfb4363f5c273cec13f3a440a87a44e4b933e37f207dd"
+    },
+    "candidate/exact.py": {
+      "bytes": 12187,
+      "sha256": "7cdad79bab7313a0e67743dab3778999d8358587d8a1827896d84f2c534e1707"
+    },
+    "candidate/fit_worker.py": {
+      "bytes": 3809,
+      "sha256": "38adb47b180801bc84a56e97869a67217d36ce1bf2355588c1715d4e02185941"
+    },
+    "candidate/gram.py": {
+      "bytes": 4182,
+      "sha256": "7b6ac6658e250fc6dd429dfcecddf1e8b9b606413a3b60c2b2ba6ee4861e81a2"
+    },
+    "candidate/graph.py": {
+      "bytes": 2578,
+      "sha256": "1c47ce09de5d42defbccdd59cf64e0d84d78b952bfaddef539a07ffb0134d12d"
+    },
+    "candidate/lazy_eval.py": {
+      "bytes": 7356,
+      "sha256": "24545e9651aed27a354b9296ffb691d7d9f7ee7a57a03aef3466158a65c3544a"
+    },
+    "candidate/loader.py": {
+      "bytes": 8639,
+      "sha256": "92924e1dcc0cf731cc3294c3bd3959e5651f565abad661155e9ad598d1669c03"
+    },
+    "candidate/orchestrate.py": {
+      "bytes": 20637,
+      "sha256": "17a7b9ccc806b641cb898029881b640ae1509e84224a41e29c7862b1bf2e2316"
+    },
+    "candidate/pair_gate.py": {
+      "bytes": 19241,
+      "sha256": "c1d42df4c3129ff9ec76502819ffe54393e14c486e8d4836d4e0acd11bd34246"
+    },
+    "candidate/prepare_request.py": {
+      "bytes": 4133,
+      "sha256": "de06783e392c599ce35b3c9d8da212aea573bf6c1fbb7255760b52cf9a602810"
+    },
+    "candidate/qualify_analytic.py": {
+      "bytes": 20956,
+      "sha256": "5eff5675f1f90ff288bf71f398d5eca539fa47c9f350501cbfc8145d03065be0"
+    },
+    "candidate/qualify_phase_gates.py": {
+      "bytes": 8220,
+      "sha256": "610d8a8ff42a3577bbd20881c1f130cb0d264cf6f811ff18e0d8408d9d8ea6ee"
+    },
+    "candidate/sampler.py": {
+      "bytes": 2673,
+      "sha256": "f55b8ca62350c37c8c4c7831d2284967a56d499d90bb39fefbef223f1b3a42b1"
+    },
+    "candidate/selection.py": {
+      "bytes": 5635,
+      "sha256": "92b429ba489733a6ac1092ffec464f7f3147ab9cabc35e1eb05ea2bf023f1483"
+    },
+    "candidate/solve.py": {
+      "bytes": 6529,
+      "sha256": "4d1d0fa997eefb35dc4969331c16dd85a145dfae79913c060f872ba64dccaddd"
+    },
+    "candidate/threadpoolctl.py": {
+      "bytes": 50722,
+      "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+    },
+    "dependency/DEPENDENCY_MANIFEST.json": {
+      "bytes": 1443,
+      "sha256": "a2f84961a5978696d3f34e3247992d3c3b7646d159e6a72f103c481cdd11f64c"
+    },
+    "dependency/overlay/threadpoolctl-3.6.0.dist-info/METADATA": {
+      "bytes": 13843,
+      "sha256": "a45df8d07ea1883d772183a501d7d526076aa70dfcfddb276a2cbdc04def5341"
+    },
+    "dependency/overlay/threadpoolctl-3.6.0.dist-info/RECORD": {
+      "bytes": 402,
+      "sha256": "f834ba52503ed5d2a5cddda97fa0c5d58028d9bee91f703a4af816beb4b30313"
+    },
+    "dependency/overlay/threadpoolctl-3.6.0.dist-info/WHEEL": {
+      "bytes": 82,
+      "sha256": "ff6a3334508b59cf776cae1628708ef9e0d410d0e5a3e76073d714deaa2460ee"
+    },
+    "dependency/overlay/threadpoolctl-3.6.0.dist-info/licenses/LICENSE": {
+      "bytes": 1507,
+      "sha256": "81ac619075248b06e53660b652d10e485f4675f5d0ae0f97ea22370da1f7e23b"
+    },
+    "dependency/threadpoolctl-3.6.0-py3-none-any.whl": {
+      "bytes": 18638,
+      "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb"
+    },
+    "reference/EXPOSED512_COST_RESULT.public.json": {
+      "bytes": 3361,
+      "sha256": "f678cf4454d422241533d41d2fc53c2dcd569a94947b07aa6c27babfcd759959"
+    },
+    "reference/PAIRED_PROOF.v2.zh.md": {
+      "bytes": 12499,
+      "sha256": "a343d6ce49687e71a2393822ca119617a7aa3ef2c2a511883364e182688b9755"
+    },
+    "reference/PAIRED_PROOF_v1_to_v2.diff": {
+      "bytes": 1777,
+      "sha256": "7c1f0b26fa5e9cda658db1c9a1b91edcdd789f6a65932b4aa00193fd4b84dbf0"
+    },
+    "reference/REGRET_LOW_COST_DIAGNOSTIC_DESIGN.zh.md": {
+      "bytes": 4065,
+      "sha256": "14b18d7ac9e21f7a470c237375cea904efdc217bfd642ff367596da8d52f3781"
+    },
+    "reference/REGRET_REGRET_PROOF.zh.md": {
+      "bytes": 11932,
+      "sha256": "fa6aecc00a1653e51027c48bd5f7da28d360a5778469991cde106386bfe7f53a"
+    },
+    "reference/REGRET_SOURCE_REVIEW.json": {
+      "bytes": 2115,
+      "sha256": "c478779f35e61808935db8f275679fddc9042b3309e3d7ba49a569ac602e2af5"
+    },
+    "statistics_assets/design_source/PROTOCOL.json": {
+      "bytes": 1669,
+      "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+    },
+    "statistics_assets/design_source/RESULT.public.json": {
+      "bytes": 55356,
+      "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+    },
+    "statistics_assets/design_source/SOURCE_GRIDS.public.json": {
+      "bytes": 61524,
+      "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+    },
+    "statistics_assets/design_source/SUPPORT_RESULT.public.json": {
+      "bytes": 2996,
+      "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+    },
+    "statistics_assets/design_source/joint_protocol.json": {
+      "bytes": 12063,
+      "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+    },
+    "statistics_assets/numeric_core/alphabet.py": {
+      "bytes": 4221,
+      "sha256": "ae23f81a593edc5347d678bfd41215786973506af7a7b595db0d19d76410de2e"
+    },
+    "statistics_assets/numeric_core/intervals.py": {
+      "bytes": 6803,
+      "sha256": "d5b672d6f8a55eea12d7c8ece7befe008658b8b3324b8885463c4d42cf784d45"
+    }
+  },
+  "numeric_environment": {
+    "Actor_calls": 0,
+    "Oracle_instances": 0,
+    "checkpoint_read": false,
+    "independent_numeric_table_reads": 0,
+    "numpy": "2.3.5",
+    "python": "3.11.15",
+    "thread_env_value": "1",
+    "threadpoolctl": "3.6.0 pinned task-private original module",
+    "torch_import": false
+  },
+  "outputs": [
+    "RESULT.json",
+    "PAIRED_COMPONENT_REPORT.json",
+    "SELECTION_COMPONENT_REPORT.json",
+    "four analytic solver result JSON files",
+    "synthetic GRAM packet",
+    "one oversized guard fixture"
+  ],
+  "previous_failure": {
+    "archive": {
+      "bytes": 175634,
+      "sha256": "8af31cc72e59c8e5a943f22f6f730ddee1007178f95d476326e8e88eac033588"
+    },
+    "job_id": "1a2afd3775a-d253-2acce",
+    "reason": "missing threadpoolctl before component calls",
+    "status": "failed retained; not converted into completion"
+  },
+  "real_candidate_fits": 0,
+  "real_model_calls": 0,
+  "real_policy_PMFs": 0,
+  "real_worlds": 0,
+  "recovery_scope": "dependency and real-phase evidence gates only; numerical qualifier source 5eff5675f1f90ff288bf71f398d5eca539fa47c9f350501cbfc8145d03065be0 unchanged",
+  "resources": {
+    "AS": 2147483648,
+    "CPU_hard": 130,
+    "CPU_soft": 120,
+    "FSIZE": 16777216,
+    "alarm": 180,
+    "nice": 19,
+    "outer_timeout_seconds": 210,
+    "requested_cpu_quota_percent": 100,
+    "requested_memory_max_bytes": 536870912
+  },
+  "revision": 2,
+  "schema": "hepta.new-lsq159.analytic-qualification.v1",
+  "scope": "deterministic analytic/component qualification; not old512 replay or future population test",
+  "source_manifest": {
+    "bytes": 2881,
+    "sha256": "5e2a6356326abbc1e813a7f2590bc041331b3213d716ed4bad2d58441d932178"
+  }
+}

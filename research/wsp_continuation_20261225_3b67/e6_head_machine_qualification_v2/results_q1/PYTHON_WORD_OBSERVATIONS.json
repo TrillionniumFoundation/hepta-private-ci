@@ -1,0 +1,89 @@
+[
+  {
+    "double_bytes": 8,
+    "event": "layout",
+    "implementation": "cpython",
+    "mant_dig": 53,
+    "max_exp": 1024,
+    "min_exp": -1021,
+    "radix": 2
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "0",
+      "1"
+    ],
+    "input_word": "0000000000000000",
+    "matches_expected": true,
+    "returned_bytes_hex": "0000000000000000"
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "0",
+      "1"
+    ],
+    "input_word": "8000000000000000",
+    "matches_expected": true,
+    "returned_bytes_hex": "0000000000000080"
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "1",
+      "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+    ],
+    "input_word": "0000000000000001",
+    "matches_expected": true,
+    "returned_bytes_hex": "0100000000000000"
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368",
+      "1"
+    ],
+    "input_word": "7fefffffffffffff",
+    "matches_expected": true,
+    "returned_bytes_hex": "ffffffffffffef7f"
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "1",
+      "1"
+    ],
+    "input_word": "3ff0000000000000",
+    "matches_expected": true,
+    "returned_bytes_hex": "000000000000f03f"
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "4503599627370497",
+      "4503599627370496"
+    ],
+    "input_word": "3ff0000000000001",
+    "matches_expected": true,
+    "returned_bytes_hex": "010000000000f03f"
+  },
+  {
+    "event": "codec",
+    "exact_value": [
+      "-1",
+      "18014398509481984"
+    ],
+    "input_word": "bc90000000000000",
+    "matches_expected": true,
+    "returned_bytes_hex": "00000000000090bc"
+  },
+  {
+    "event": "host_subtraction",
+    "observed_word": "3ff0000000000000",
+    "rounding_term": [
+      "-1",
+      "18014398509481984"
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+--- qualified_distance/COMPILE.py
++++ guarded_patch/COMPILE.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Single source admission/emission check for BIAS3_DISTANCE, with zero arithmetic calls."""
++"""Single source admission/emission check for BIAS3_PATCH, with zero arithmetic calls."""
+ import argparse
+ import hashlib
+ import json
+@@ -14,7 +14,7 @@
+ import traceback
+ sys.dont_write_bytecode = True
+ 
+-FIXED_NUMERIC_CONTRACT = {'function': 'exact_bias3_distance_ball', 'input_bytes': 56, 'workspace_bytes': 3168, 'output_bytes': 8, 'word_order': ['old0', 'new0', 'old1', 'new1', 'old2', 'new2', 'radius'], 'word_encoding': 'binary64 bits, u64 little endian, canonical byte hex', 'radius_domain': 'canonical +0 or positive finite; -0 and negative finite rejected', 'old_new_signed_zero': 'both signs accepted and equal as exact real values', 'status_priority': ['extent:3', 'any of seven words nonfinite:1', 'radius sign bit:4'], 'input_error_outputs_unchanged': [1, 3, 4], 'status_zero_includes_outside_ball': True, 'accepted_output': 'sum(F(new_i)-F(old_i))^2 <= F(R)^2: 1; otherwise 0', 'workspace_final': ['exact distance squared', 'same-sign positive 2*old*new sum', 'radius squared'], 'limbs_per_integer': 132, 'limb_bits': 32, 'storage_bits_per_limb': 64, 'square_lattice_scale': '2^2148', 'no_floating_point_subtraction_or_arithmetic': True, 'internal_status_2': 'Invariant failure only; partial workspace allowed, output unchanged; no valid oracle case expects it.'}
++FIXED_NUMERIC_CONTRACT = {'function': 'apply_bias3_with_exact_radius', 'buffer_bytes': [56, 32, 32, 3168, 8], 'buffer_kinds': ['readbuf', 'readbuf', 'mutbuf', 'mutbuf', 'mutbuf'], 'buffers_distinct': True, 'word_order': ['old0', 'new0', 'old1', 'new1', 'old2', 'new2', 'radius'], 'word_encoding': 'binary64 bits, u64 little endian, canonical byte hex', 'radius_domain': 'canonical +0 or positive finite; -0 and negative finite rejected', 'parent_matches': 'all four current words bit-equal expected parent, then packet old0..2 match expected0..2', 'status_priority': ['all five extents:3', 'parent index0..3: mismatch:5 then nonfinite:1 at each index', 'packet old words mismatch:5', 'distance: nonfinite:1 then radius sign:4', 'distance internal:2', 'exact outside:6', 'accepted write:0'], 'model_unchanged_on_normal_refusal': [1, 3, 4, 5, 6], 'protected_belief_offset_bytes': 24, 'protected_belief_bytes': 8, 'accepted_output': 'write the three new words iff exact squared distance <= exact radius squared', 'workspace_and_relation_can_change_on_outside': True, 'limbs_per_integer': 132, 'limb_bits': 32, 'storage_bits_per_limb': 64, 'square_lattice_scale': '2^2148', 'no_floating_point_subtraction_or_arithmetic': True, 'internal_status_2': 'Inherited distance invariant failure; model unchanged, partial work allowed.', 'inverse_scope': 'Three independent frozen forward/inverse pairs, all32 model bytes checked; no crash atomicity claim.', 'live_checkpoint_or_production_mutation': False}
+ 
+ 
+ def need(value, message):
+@@ -65,21 +65,21 @@
+     here = Path(__file__).resolve().parent
+     raw_protocol = args.protocol.read_bytes()
+     p = json.loads(raw_protocol)
+-    need(p["schema"] == "hepta.bias3-distance.compile-only-protocol.v1" and p["status"] == "frozen_not_run",
++    need(p["schema"] == "hepta.bias3-patch.compile-only-protocol.v1" and p["status"] == "frozen_not_run",
+          "frozen compile-only protocol")
+     need(args.protocol.resolve(strict=True) == here / 'COMPILE_PROTOCOL.json', 'fixed protocol path')
+     need(hashlib.sha256(raw_protocol).hexdigest() == args.protocol_sha256, 'exact entry protocol pin')
+     need(args.approval.resolve(strict=True) == here / 'ROOT_COMPILE_APPROVAL.json', 'fixed independent approval path')
+     approval_raw = checked_file(args.approval, {'bytes': args.approval_bytes, 'sha256': args.approval_sha256})
+     approval = json.loads(approval_raw)
+-    need(approval.get('schema') == 'hepta.native-bias3-distance.compile-approval.v1' and approval.get('approved') is True and approval.get('operation_key') == p['operation_key']
++    need(approval.get('schema') == 'hepta.native-bias3-patch.compile-approval.v1' and approval.get('approved') is True and approval.get('operation_key') == p['operation_key']
+          and approval.get('protocol') == pin(raw_protocol)
+          and approval.get('runner') == p['new_sources']['COMPILE.py'], 'independent exact entry approval')
+-    need(canonical(p["numeric_contract"]) == canonical(FIXED_NUMERIC_CONTRACT), "exact old/new and +0 radius contract")
++    need(canonical(p["numeric_contract"]) == canonical(FIXED_NUMERIC_CONTRACT), "exact parent, write and radius contract")
+     output = here / "compile_q1"
+     output.mkdir(mode=0o700, exist_ok=False)
+     start, cpu = time.monotonic(), time.process_time()
+-    result = {"schema": "hepta.bias3-distance.compile-only-result.v1", "passed": False,
++    result = {"schema": "hepta.bias3-patch.compile-only-result.v1", "passed": False,
+               "operation_key": p["operation_key"], "protocol": pin(raw_protocol),
+               "oracle_cases": 0, "matrix_generation": 0, "Core_executions": 0,
+               "native_executions": 0, "model_forwards": 0, "backward_calls": 0,
+@@ -159,15 +159,16 @@
+         program = Session(client, prefix=p["operation_key"])
+         # This descriptor only supplies a typed ABI context. It is never run.
+         workload = {"schema": "hepta.hia.agent.workload.v2",
+-            "foreign_buffer_exports": [{"function": "exact_bias3_distance_ball", "max_buffer_bytes": 3168}],
+-            "cases": [{"function": "exact_bias3_distance_ball", "arguments": [
++            "foreign_buffer_exports": [{"function": "apply_bias3_with_exact_radius", "max_buffer_bytes": 3168}],
++            "cases": [{"function": "apply_bias3_with_exact_radius", "arguments": [
++                {"byte_length": 0, "fill_byte": 0}, {"byte_length": 0, "fill_byte": 0},
+                 {"byte_length": 0, "fill_byte": 0}, {"byte_length": 0, "fill_byte": 0},
+                 {"byte_length": 0, "fill_byte": 0}]}],
+             "warmup_iterations": 0, "repetitions": 1}
+         write("COMPILE_CONTEXT_WORKLOAD.json", workload)
+         program.freeze(workload, budget=p["context_budget"])
+         result["phase"] = "compile"
+-        candidate = program.import_program(sources[str(here / "BIAS3_DISTANCE.hia")].decode("utf-8"), format="hia-asm.v1")
++        candidate = program.import_program(sources[str(here / "BIAS3_PATCH.hia")].decode("utf-8"), format="hia-asm.v1")
+         verified = program.verify(candidate)
+         result["core_admission"] = write("CORE_VERIFICATION.json", verified)
+         built = program.emit(candidate, receipts=[verified["verification_receipt"]])
+@@ -184,7 +185,7 @@
+         result["compile_counts"] = {"candidate_import": 1, "Core_admission": 1,
+                                    "native_emission": 1, "encoding_rederivation": 1}
+         result["native_artifact"] = built.get("native_artifact")
+-        result["native_image"] = write("BIAS3_DISTANCE.so", program.read(built["native_artifact"]))
++        result["native_image"] = write("BIAS3_PATCH.so", program.read(built["native_artifact"]))
+         result["phase"] = "completed"
+         result["passed"] = True
+     except BaseException as exc:

@@ -1,0 +1,64 @@
+{
+  "CPU_seconds": 0.173724186,
+  "cases": [
+    {
+      "ACT_rows": 40,
+      "ideal_v2_ACT_excluded": 40,
+      "lower_gap_min_approx": 2510.753668500728,
+      "minimum_ideal_ACT_deficit_approx": 1597.1459859718134,
+      "raw_target_excluded": 20,
+      "reference": "historical_parent_base",
+      "upper_gap_max_approx": 2730.4958212095944
+    },
+    {
+      "ACT_rows": 40,
+      "ideal_v2_ACT_excluded": 40,
+      "lower_gap_min_approx": 2506.1867723280498,
+      "minimum_ideal_ACT_deficit_approx": 1592.2251330401855,
+      "raw_target_excluded": 20,
+      "reference": "prospective_child_merged",
+      "upper_gap_max_approx": 2735.416674141222
+    }
+  ],
+  "counts": {
+    "backward": 0,
+    "bound_calls": 144,
+    "candidates": 0,
+    "native": 0,
+    "new_decoder": 0,
+    "new_head": 0,
+    "new_labels": 0
+  },
+  "exact": {
+    "bytes": 326218,
+    "sha256": "c9ea00fbf6eb3bf808a5ef46a4448e8c1d209a89147b13f3fcff96e2f33d7a44"
+  },
+  "geometry": {
+    "bytes": 5614884,
+    "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+  },
+  "noop_archive": {
+    "bytes": 87670,
+    "sha256": "8c0ecc82aa360dd95eb4d7e1f1081ee99e7adc0d58ad5be2d40ba490d9783220"
+  },
+  "protocol": {
+    "bytes": 2328,
+    "sha256": "a64cd6a297796793cf3b143f80daee908e77d5072c08ba6a2b9779a105ff50a8"
+  },
+  "schema": "hepta.act-variable-factor-bound-result.v1",
+  "scope": [
+    "A has all64 finite F32 coordinates and B has both arbitrary finite F32 coordinates; raw bias and other192 inputs per row remain fixed.",
+    "All active primitive arithmetic must satisfy the original bound: RNE32, gradual underflow, at most128 dot rounding nodes, and finite dot/branch/final values. This audit does not establish a universal actual backend contract.",
+    "Merged ACT layer obeys extra exact S<=L^2D and the original gate; original F64 norm_report and libm pow are not executed or globally bounded. Global and PRICE byte constraints are omitted only to enlarge the family for exclusion.",
+    "Historical base and prospective reconstructed child references are kept distinct; exact radii come from the pinned geometry artifact, never displayed decimals.",
+    "Reported recommended-ACT exclusion concerns ideal fixed-temperature sigmoid with original5/6 andOOD conditions; actual torch.softmax global error is still unproved.",
+    "This is a conditional mathematical extension on already exposed72 inputs, not a candidate, quality improvement, BP comparison, production change or fresh holdout."
+  ],
+  "source": {
+    "bytes": 5960,
+    "sha256": "a396789727b045ec14b80ccd9252a3b128b64c04fcac43aad129a8d26cfebd32"
+  },
+  "status": "completed_conditional_math_only",
+  "universal_B_extra_bound_approx": 6.10356255528464e-05,
+  "wall_seconds": 0.1756976950000535
+}

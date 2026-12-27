@@ -1,0 +1,34 @@
+{
+  "HIA_calls": 0,
+  "checkpoint_reads": 0,
+  "created_utc": "2026-12-25T16:27:22.363741+00:00",
+  "dot_orders": [
+    "sequential",
+    "reverse",
+    "balanced",
+    "fma"
+  ],
+  "execution": "single local bounded validation after independent source review; no model or remote resource access",
+  "failure_rule": "Retain every attempted result; no fixture/source change under the same protocol.",
+  "fixed_cases": 68,
+  "fixed_seed": 202612251637,
+  "model_calls": 0,
+  "new_quality_claim": false,
+  "schema": "hepta.act-rank-one-bound-qualification-protocol.v1",
+  "source_files": {
+    "DERIVATION.zh.md": {
+      "bytes": 3697,
+      "sha256": "925c74bd2fc6a37b2531d88162aae218496c79c1d376195676c82290f773135a"
+    },
+    "bound.py": {
+      "bytes": 4701,
+      "sha256": "f630d5d6bec61e21d2a9a9646ed6565def3c7658aa77524967a7baf47e917881"
+    },
+    "qualify.py": {
+      "bytes": 7981,
+      "sha256": "90c86a83176d25a302d1811e56d8f9e8c8deb8165c9251c82b9816bfde34eb5d"
+    }
+  },
+  "source_scope": "Conditional merged-F32-budget to unmerged rank-one margin bound; synthetic exact-rational binary32 oracle only",
+  "wall_budget_seconds": 90
+}

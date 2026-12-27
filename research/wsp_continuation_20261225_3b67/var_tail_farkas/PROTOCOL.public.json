@@ -1,0 +1,241 @@
+{
+  "acceptance": {
+    "all_inputs_sources_protocol_before_after": true,
+    "all_nonnegative_columns_at_least": 0,
+    "arithmetic": "exact Fraction",
+    "free_tau_coefficient": 0,
+    "inequality_weights_nonnegative": true,
+    "mass_repair": "r=max(0,-min C_x); add r to original sum(x,z)<=8 weight; RHS+=8r",
+    "rhs_strictly_negative": true
+  },
+  "counts": {
+    "BP": 0,
+    "analytic_ratio_x_columns": 1453,
+    "defect_pairs": 15,
+    "maximum_LP": 1,
+    "maximum_complete_column_evaluations": 5876,
+    "maximum_original_matrix_decodes": 1,
+    "model": 0,
+    "new_DP": 0,
+    "new_PMF": 0,
+    "new_eta_scan": 0,
+    "old_scientific_reruns": 0,
+    "weight_edits": 0
+  },
+  "environment_module_pins": {
+    "highs": {
+      "bytes": 3982848,
+      "sha256": "dcb888e12421b0e5957ade6d11be50bdc8b41f839cdd109dd3432b83fe084898"
+    },
+    "numpy": {
+      "bytes": 25919,
+      "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+    },
+    "scipy": {
+      "bytes": 4193,
+      "sha256": "c9326e5349a2f35154f621af16f51adb3eebca35efd16b8aa65e27b0c4782ee8"
+    }
+  },
+  "environment_versions": {
+    "highs": "1.8.0",
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "execution_before_entry_review": false,
+  "failure": "Preserve completed artifacts; numerical failure is unresolved; a source/resource/after-gate failure emits no new global claim; no automatic retry.",
+  "inheritance": "Outer relaxation/source-law cover and retained high/U11 certificates are inherited from pinned prior completed evidence. This task independently certifies only low matrix infeasibility, not prior DP/PMF proofs.",
+  "input_original_members": {
+    "GLOBAL_UPPER.json": "results_q1/GLOBAL_UPPER.json",
+    "HIGH_DUAL_CERTIFICATE.json": "results_q1/secondary_above1_DUAL_CERTIFICATE.json",
+    "INTERVAL_ARTIFACTS.json": "results_q1/ARTIFACTS.json",
+    "INTERVAL_ENVIRONMENT.json": "results_q1/ENVIRONMENT.json",
+    "INTERVAL_INPUTS_AFTER.jsonl": "results_q1/INPUTS_AFTER.jsonl",
+    "INTERVAL_OUTER_TERMINAL.json": "OUTER_TERMINAL_Q1.json",
+    "INTERVAL_PROTOCOL.json": "PROTOCOL.json",
+    "INTERVAL_RESULT.json": "results_q1/RESULT.json",
+    "INTERVAL_ROOT_ENTRY_REVIEW.md": "ROOT_ENTRY_REVIEW.zh.md",
+    "INTERVAL_SOURCES_AFTER.json": "results_q1/SOURCES_AFTER.json",
+    "LOW_RESULT.json": "results_q1/secondary_below1_RESULT.json",
+    "MATRIX.private.bin.gz": "results_q1/secondary_below1_MATRIX.private.bin.gz",
+    "SUPPORT_COVERAGE.json": "results_q1/SUPPORT_COVERAGE.json"
+  },
+  "inputs": {
+    "GLOBAL_UPPER.json": {
+      "bytes": 24737,
+      "sha256": "6edf637439c1b872a996e43ed816f665a96c0349c0ad544f62e1f47959d7ad11"
+    },
+    "HIGH_DUAL_CERTIFICATE.json": {
+      "bytes": 25032,
+      "sha256": "bb3457b019018be9729b86504e6456ed34e58c601369ec28c1745bfec98078da"
+    },
+    "INTERVAL_ARTIFACTS.json": {
+      "bytes": 7855,
+      "sha256": "57b4f5ad4a1ef3255b3fb83daa330cdd8f264e38748a44a85981eb1ddc28b309"
+    },
+    "INTERVAL_COLLECTION_MANIFEST.json": {
+      "bytes": 8190,
+      "sha256": "aa7c7d05e9c2d062afbde0a5d885799935615caa894b1a73531c5538f3db051b"
+    },
+    "INTERVAL_ENVIRONMENT.json": {
+      "bytes": 890,
+      "sha256": "3af89aa96892ff9cf460740683bdb04d10b19c6e1601a6b5ef39a646f923e0e0"
+    },
+    "INTERVAL_INPUTS_AFTER.jsonl": {
+      "bytes": 2547,
+      "sha256": "7a8d4448931b31fedcc7c968e5ef410dd43151865fad24825416c1f5bad56480"
+    },
+    "INTERVAL_OUTER_TERMINAL.json": {
+      "bytes": 315,
+      "sha256": "82eb9a25ad019ff5e541fba00c2f078885faab5aa2567e0c93b204266c6a13a4"
+    },
+    "INTERVAL_PROTOCOL.json": {
+      "bytes": 9054,
+      "sha256": "d964099376f95dedc89b6bbb8ccc760e2b16855dcf164e35b9ec413bb09274dc"
+    },
+    "INTERVAL_RESULT.json": {
+      "bytes": 68368,
+      "sha256": "cba3054651338e9ffb9e4e60e30cecebe3a7a70851fd62ac306cfd47cb1ac114"
+    },
+    "INTERVAL_ROOT_ENTRY_REVIEW.md": {
+      "bytes": 1784,
+      "sha256": "bcd3c93074fc8f640e81878aa0b215df14a98ee50c322bbb1cf3c2cf3d2c08da"
+    },
+    "INTERVAL_SOURCES_AFTER.json": {
+      "bytes": 1709,
+      "sha256": "d0965179082d49c41fdb7dfeaf2c15d56e66c5681c28ec007861ae49656e60f6"
+    },
+    "LOW_RESULT.json": {
+      "bytes": 7683,
+      "sha256": "393762d1261c5d242e3b0df74fa81f06afb6e3f97d9131ca2b761fa33be907b3"
+    },
+    "MATRIX.private.bin.gz": {
+      "bytes": 10397282,
+      "sha256": "30f489266f396067db6ee5dcd701b8adbaa1bf1f70bf45412b5a188b7efe3d75"
+    },
+    "SUPPORT_COVERAGE.json": {
+      "bytes": 127,
+      "sha256": "f6cc9d25ab0abb194a51884848c535d2609e3952cadc297937a07d1c7f2410a7"
+    }
+  },
+  "io": {
+    "exclusive_outputs": true,
+    "input_directory_relative": "input",
+    "output_directory_relative": "results_q1",
+    "remote_directory": "[PRIVATE_PROJECT_PATH_REDACTED]"
+  },
+  "matrix_uncompressed": {
+    "bytes": 23693611,
+    "sha256": "706d5c0356efc54ea05849e67d50200f8515757e9ea1016f2527ffcb0cac23c6"
+  },
+  "outer_requests": {
+    "cpu_quota_percent": 100,
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "wsp25-3b67-low-var-farkas-v2",
+    "isolated_python": true,
+    "memory_max_bytes": 536870912,
+    "nice": 19,
+    "timeout_seconds": 75
+  },
+  "posthoc": true,
+  "preparation": {
+    "AST_only": true,
+    "copy_pinned_prior_inputs": true,
+    "scientific_modules_not_imported": true
+  },
+  "prior_archive_reference": {
+    "bytes": 29552949,
+    "path": "[PRIVATE_PROJECT_PATH_REDACTED]",
+    "rehash_or_copy_whole_archive_required": false,
+    "sha256": "9bb8967b9b3b372cfea3c3ed0733bbea6b97e43601783f30d9af426bcc843817"
+  },
+  "proposal_order": [
+    "one_sparse_mean_plus_strict_tail",
+    "one_normalized_Farkas_LP_only_if_first_not_certified"
+  ],
+  "public_derivation": {
+    "not_an_executable_protocol": true,
+    "original_private_inputs_and_protocol_required": true,
+    "original_protocol": {
+      "bytes": 8262,
+      "sha256": "82a5274ac5a4eeb023257c511d805fdea24e28c0d027f09fce05ae18ddced888"
+    },
+    "replacements": [
+      "/io/remote_directory",
+      "/prior_archive_reference/path"
+    ]
+  },
+  "resources": {
+    "CPU_seconds": [
+      45,
+      50
+    ],
+    "address_space_bytes": 1073741824,
+    "alarm_seconds": 60,
+    "max_file_bytes": 33554432,
+    "max_total_output_bytes": 100663296,
+    "max_uncompressed_bytes": 67108864,
+    "rational_bit_limit": 65536
+  },
+  "schema": "hepta.low-var-farkas-run.v1",
+  "scope": {
+    "fresh_holdout": false,
+    "matrix_to_true_common_policy_outer_relation_inherited": true,
+    "new_global_if_success": "max(0, retained_U11, retained_high_upper), only after all after gates",
+    "old_high_negative_not_used_as_low_proof": true,
+    "old_status2_is_not_certificate": true,
+    "otherwise": "retain inherited P",
+    "parameter159_implementation": false,
+    "source_laws_support_costs_budgets_unchanged": true,
+    "true_optimum_zero_claim": false
+  },
+  "solver": {
+    "method": "highs-ds",
+    "options": {
+      "disp": true,
+      "dual_feasibility_tolerance": 1e-09,
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-09,
+      "threads": 1,
+      "time_limit": 10
+    }
+  },
+  "sources": {
+    "DESIGN_PROTOCOL.json": {
+      "bytes": 8232,
+      "sha256": "7221c50a2b7775c0f7bb35c6157d0503c2d4a434d12d39df953b0b8851d1d30d"
+    },
+    "ENTRY_CONTRACT.md": {
+      "bytes": 2716,
+      "sha256": "6e7c0fd82a858292b1ef35f63d2f0fc031d2906f2900fd5c328fec3a13387523"
+    },
+    "FARKAS_BUILDERS.py": {
+      "bytes": 11126,
+      "sha256": "a15308b4084fd9d3e55e8adef30e57887fcae7f3b405093ddd7a52d2d999f968"
+    },
+    "FARKAS_PROOF_AND_COST.zh.md": {
+      "bytes": 8483,
+      "sha256": "020e26d3ae8d77cbd14f22dba77459b5d1d40287bbb22771bbda6bb0927ee6c7"
+    },
+    "RUN_FARKAS.py": {
+      "bytes": 25296,
+      "sha256": "0ff82086d224971f409e8b3af5abf669c0035a604285ccef9fcf0a7ddb2691f6"
+    },
+    "SOURCE_V2.diff": {
+      "bytes": 2126,
+      "sha256": "6efa5c8ccfa23b163f809b3d25fc68e3f82f7f3cd75f5e2ebcccbc81bce2ca13"
+    },
+    "SUPERSEDED_PRELAUNCH_V1.json": {
+      "bytes": 585,
+      "sha256": "3b01e0b9206d2d733c99860fb65aa8c176edb1fcf1ab2c1e258a75aa08de4987"
+    },
+    "reference/INPUTS_AND_CERTIFICATES.py": {
+      "bytes": 15462,
+      "sha256": "e11719ee9e78b454320d3ff018ed0a8f38bf34adbd84b928392b723c89f85113"
+    }
+  },
+  "status": "frozen",
+  "supersession": "v1 preparation preserved; pre-launch exception scope narrowed; zero prior science",
+  "timing": "Per-stage costs; RESULT pre-final-serialization; stdout through final manifest; outer wrapper additionally includes interpreter startup."
+}

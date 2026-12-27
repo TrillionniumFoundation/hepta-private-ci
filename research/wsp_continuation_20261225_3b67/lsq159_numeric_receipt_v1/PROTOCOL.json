@@ -1,0 +1,209 @@
+{
+  "acceptance": [
+    "14 tests and 17 declared reviews complete successfully",
+    "Complete independent expected Fraction values and refusal status assertions pass",
+    "All result authority flags remain null/false",
+    "All 16 sources plus freeze and approval have identical before/after bytes",
+    "Full original failure details remain retained",
+    "External original job status is separately confirmed successful and durable"
+  ],
+  "actual_kernel_receipt": null,
+  "approval_contract": {
+    "approved_value": true,
+    "protocol_and_freeze": "exact {bytes,sha256} pins; no approval file is created by preparation",
+    "required_keys": [
+      "schema",
+      "approved",
+      "operation_key",
+      "protocol",
+      "freeze"
+    ],
+    "schema": "hepta.lsq159.numeric-receipt-synthetic-approval.v1"
+  },
+  "execution_authorized": false,
+  "expected": {
+    "Core_calls": 0,
+    "TEST_reads": 0,
+    "backward_calls": 0,
+    "kernel_runs": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "owned_calls": 0,
+    "receipt_reviews": 17,
+    "result_status_histogram": {
+      "NOT_EVALUATED": 5,
+      "NUMERICAL_INADMISSIBLE": 1,
+      "NUMERIC_CERTIFIED_PROPOSAL": 6,
+      "NUMERIC_REFUSED": 1,
+      "UNKNOWN": 4
+    },
+    "review_order": [
+      "zero_exact_solution",
+      "fixed_lambda_exact_solution",
+      "coupled_exact_solution",
+      "nonzero_residual_no_epsilon",
+      "exact_original_radius",
+      "next_f64_word_outside_radius",
+      "signed_zero_numeric_equality",
+      "signed_zero_lambda_word_mismatch",
+      "nonpositive_exact_ldl",
+      "nonfinite_actual_candidate",
+      "wrong_original_done_request",
+      "kernel_after_boolean_to_integer",
+      "unknown_termination",
+      "completed_kernel_refusal",
+      "completed_refusal_changed_output",
+      "actual_input_changed",
+      "generation_boolean_not_integer"
+    ],
+    "teacher_calls": 0,
+    "unittest_methods": 14
+  },
+  "failure": {
+    "after_mismatch_overrides_pass": true,
+    "automatic_retry": false,
+    "failfast": true,
+    "new_key_after_unknown": false,
+    "partial_counts_retained": true,
+    "source_or_output_failure_is_success": false,
+    "unknown_is_quality_reject": false
+  },
+  "implementation_scope": [
+    "No provider, Session, lifecycle or Rust source mutation",
+    "No new quality/rollback permission",
+    "No imports or execution of original fit sources",
+    "No new numerical LDL native or Core run",
+    "No TEST/encoder/teacher inputs"
+  ],
+  "mathematical_contract": {
+    "fraction_bit_cap": 16384,
+    "gap_epsilon_threshold": null,
+    "integer_string_limit_in_private_runner": 100000,
+    "m": "1/131072",
+    "objective": "c + sum(delta_a.T G_a delta_a - 2 b_a.T delta_a)",
+    "output_coordinates": "stored residual delta[3,53], no parent theta addition",
+    "radius": "708199901541993/1125899906842624",
+    "reservation": "1099511627775/1099511627776"
+  },
+  "operation_key": "wsp-3b67-lsq159-numeric-receipt-synthetic-v1-q1",
+  "outputs": [
+    "run_q1/RESULT.json",
+    "run_q1/REVIEW_RECORDS.json",
+    "run_q1/unittest.txt",
+    "external trusted process status and stdout/stderr receipts"
+  ],
+  "planned_repository_directory": "workers/weight/qualification/lsq159_numeric_receipt_v1",
+  "preconditions": [
+    "Root independently reviews exact sources, proof and protocol",
+    "ROOT_EXECUTION_APPROVAL.json create-only binds this protocol raw pin and FREEZE raw pin",
+    "All 16 frozen file identities match",
+    "Isolated no-site Python, no imported NumPy/Torch/Hepta modules",
+    "Fresh run_q1 directory; never overwrite an unknown or completed attempt",
+    "Actual CPU/memory/nice limits match declared ceiling"
+  ],
+  "provenance": {
+    "fixture_origin": "synthetic_fixture",
+    "future_actual_receipt_requires": "trusted original owned run and source/compiler/ABI/buffer/termination evidence; not qualified here",
+    "kernel_fixture": "explicit nonexecutable bytes",
+    "reader": "in-memory synthetic store, not HIA or a mock counted as native"
+  },
+  "purpose": "Qualify one read-only content-bound exact LS159 proposal receipt using synthetic records with independent rational answers.",
+  "resource": {
+    "actual_cgroup_readback_required": true,
+    "args": [
+      "-I",
+      "-S",
+      "QUALIFY.py"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "task-private prepared directory",
+    "executable": "/usr/bin/python3",
+    "gpu": false,
+    "host": "rog",
+    "inner_address_space_bytes": 268435456,
+    "inner_alarm_seconds": 50,
+    "inner_cpu_hard_seconds": 50,
+    "inner_cpu_soft_seconds": 45,
+    "memory_max_bytes": 268435456,
+    "network_or_dependency_install": false,
+    "nice": 19,
+    "outer_timeout_seconds": 60,
+    "output_limit_bytes": 33554432,
+    "scope": "Only this supervised process. Does not claim a host-wide resource upper bound; final record writing remains under the outer process timeout."
+  },
+  "schema": "hepta.lsq159.numeric-receipt-synthetic-protocol.v1",
+  "scientific_boundary": {
+    "actual_candidate_fitting": false,
+    "actual_data_read": false,
+    "actual_parameter_writes": false,
+    "common_lambda": "each fixture explicitly fixed, no search",
+    "old_direct_or_Adam_changed": false,
+    "synthetic_G_blocks": 3,
+    "synthetic_candidate_coordinate_count": 159,
+    "synthetic_dimension": 53
+  },
+  "source_base": "TrillionniumFoundation/hepta-runtime@2a6b3e4ccd93b69039a8ad5fc1457a1b5dd51f27",
+  "source_pins": {
+    "CONTRACT_DESIGN.json": {
+      "bytes": 3787,
+      "sha256": "fa91e2854b4f6f1d6edb2a6da5b923bce04de095508e4856e8b299b36d01514f"
+    },
+    "PROOF_AND_SCOPE.zh.md": {
+      "bytes": 11061,
+      "sha256": "d7550fc2904f961a8df5b67c7d04079e9e2d00e496d4785606a6ea234129bd44"
+    },
+    "QUALIFY.py": {
+      "bytes": 12124,
+      "sha256": "f6eefd5f14ff75be0d6d4ae9d9b1827fe880a42b54b62bd588cb752c33152885"
+    },
+    "README.md": {
+      "bytes": 3850,
+      "sha256": "3d1ff37b0765a46074377824430934bffd7549fd61a00af5880ab8083b9ddda3"
+    },
+    "SOURCE_ORIGINS.json": {
+      "bytes": 5372,
+      "sha256": "7427ec8231e9173444453570f7c2998f7887f74f6f9a58667cc0f2feb476c95e"
+    },
+    "numeric_receipt.py": {
+      "bytes": 18780,
+      "sha256": "cf7757c4076019742a994077b6aa509d111967cdac137519f240ab01330a0213"
+    },
+    "reference/LAMBDA_AND_CERTIFICATE.zh.md": {
+      "bytes": 9272,
+      "sha256": "a5ba9fda1f567aadeac04318494acae04b61de2020ece167ea24163ad79a483a"
+    },
+    "reference/NATIVE_KERNEL_CONTRACT.zh.md": {
+      "bytes": 10128,
+      "sha256": "eb0df9b2b46e900f814cae1acfe3485ac3c5d7e3ab4c62ae318429bb2b5e4242"
+    },
+    "reference/PROTOCOL_DESIGN.json": {
+      "bytes": 6210,
+      "sha256": "81350aab9b11c961dd71044a38c25742ca785862082a52d1207c40ae1e6ab213"
+    },
+    "reference/common.py": {
+      "bytes": 4424,
+      "sha256": "bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a"
+    },
+    "reference/exact.py": {
+      "bytes": 12187,
+      "sha256": "7cdad79bab7313a0e67743dab3778999d8358587d8a1827896d84f2c534e1707"
+    },
+    "reference/fit_worker.py": {
+      "bytes": 3809,
+      "sha256": "38adb47b180801bc84a56e97869a67217d36ce1bf2355588c1715d4e02185941"
+    },
+    "reference/gram.py": {
+      "bytes": 4182,
+      "sha256": "7b6ac6658e250fc6dd429dfcecddf1e8b9b606413a3b60c2b2ba6ee4861e81a2"
+    },
+    "reference/solve.py": {
+      "bytes": 6529,
+      "sha256": "4d1d0fa997eefb35dc4969331c16dd85a145dfae79913c060f872ba64dccaddd"
+    },
+    "test_numeric_receipt.py": {
+      "bytes": 14696,
+      "sha256": "a1c15f8780936791ff534872d165d28bc0b4dbf274511f54a895cb78137b3c0d"
+    }
+  },
+  "state": "prepared_not_run"
+}

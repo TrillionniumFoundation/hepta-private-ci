@@ -1,0 +1,84 @@
+{
+  "failed_actual_attempts": [
+    {
+      "admission_failure": {
+        "active_leases": 0,
+        "candidate_import_started": false,
+        "failure": "E_HIA_SCHEMA scalar root workload declared as v2 without required foreign_buffer_exports",
+        "leases": 0,
+        "owned_table_present": false,
+        "qualification_exit_code": 1,
+        "result": {
+          "bytes": 3215,
+          "sha256": "0ad8bf9221fc822f6673ee5cd8b4ffda9b9b146061973079b4f094da0a03f7a6"
+        },
+        "schema": "hepta.joint-q1-admission-failure-readonly.v1",
+        "slot_rows": 0,
+        "user_kernel_execution_started": false
+      },
+      "attempt": "q1",
+      "terminal": {
+        "exit_code": 1,
+        "stderr.txt": {
+          "bytes": 1932,
+          "sha256": "94715434063a126d6df5c89d1d3d69d1d2f11f8d1841369c1275339b788b56e4"
+        },
+        "stdout.txt": {
+          "bytes": 591,
+          "sha256": "e85502fe0b884706734efa5f194e1c6846cd367b77663ff2f74528fd4aab2dc5"
+        },
+        "timed_out": false,
+        "wrapper_wall_seconds": 1.2734100540001236
+      },
+      "terminal_pin": {
+        "bytes": 334,
+        "sha256": "84f1bf719a71bd30305947375d32a4345b4ba89be742315dd389e9ee543c2130"
+      }
+    },
+    {
+      "admission_failure": {
+        "active_leases": 0,
+        "failure": "E_HIA_ASSEMBLY_FORMAT root source header v2 declared as v1",
+        "leases": 0,
+        "owned_table_present": false,
+        "qualification_exit_code": 1,
+        "result": {
+          "bytes": 3335,
+          "sha256": "c13953101e64c2e2e7934ae195d46565f05586654b8a20c0fe658762a69a1877"
+        },
+        "schema": "hepta.joint-q2-admission-failure-readonly.v1",
+        "slot_rows": 0,
+        "user_kernel_execution_started": false
+      },
+      "attempt": "q2",
+      "terminal": {
+        "exit_code": 1,
+        "stderr.txt": {
+          "bytes": 2034,
+          "sha256": "2d4fa77ed8c8785fcc8ca0e5449bbf87e8b301ef193612970b7460814957a795"
+        },
+        "stdout.txt": {
+          "bytes": 610,
+          "sha256": "ded6e716736b4b83064385bbbaa9cef7444c4e7f5dfd976b60ca6193b1f025fc"
+        },
+        "timed_out": false,
+        "wrapper_wall_seconds": 1.5222647939990566
+      },
+      "terminal_pin": {
+        "bytes": 334,
+        "sha256": "97fe33f42b6de11360427fe445509259d2720232ecb39283039a440b4b0108f1"
+      }
+    }
+  ],
+  "original_source_or_results_overwritten": false,
+  "q3_revision_scope": "driver workload tag and source-format declaration only; product core and both parameter objects unchanged",
+  "schema": "hepta.joint-source-failure-history.v1",
+  "successful_attempt": "q3",
+  "unexecuted_v3": {
+    "protocol": {
+      "bytes": 56592,
+      "sha256": "b366878a646bd402f7526147e356ae0f891d579180e803741d3feb8dad677df4"
+    },
+    "reason": "Static schema review found workload.v2 requires at least one foreign buffer export; no run occurred."
+  }
+}

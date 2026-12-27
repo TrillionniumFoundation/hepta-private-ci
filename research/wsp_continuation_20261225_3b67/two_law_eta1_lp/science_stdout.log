@@ -1,0 +1,48 @@
+Running HiGHS 1.8.0 (git hash: unknown): Copyright (c) 2024 HiGHS under MIT licence terms
+WARNING: LP matrix packed vector contains 70 |values| in [2.6977e-17, 4.11213e-15] less than or equal to 1e-09: ignored
+Coefficient ranges:
+  Matrix [1e-03, 9e+00]
+  Cost   [1e+00, 1e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [5e-02, 8e+00]
+Presolving model
+425 rows, 1469 cols, 13176 nonzeros  0s
+201 rows, 1245 cols, 11695 nonzeros  0s
+184 rows, 1191 cols, 11305 nonzeros  0s
+Presolve : Reductions: rows 184(-256); columns 1191(-278); elements 11305(-1886)
+Solving the presolved LP
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -5.0000000000e+02 Ph1: 2(2000); Du: 1(0.5) 0s
+        105    -5.5511151231e-17 Pr: 0(0) 0s
+Solving the original LP from the solution after postsolve
+Model status        : Optimal
+Simplex   iterations: 105
+Objective value     :  0.0000000000e+00
+Relative P-D gap    :  0.0000000000e+00
+HiGHS run time      :          0.05
+Running HiGHS 1.8.0 (git hash: unknown): Copyright (c) 2024 HiGHS under MIT licence terms
+WARNING: LP matrix packed vector contains 80 |values| in [2.6977e-17, 3.9968e-14] less than or equal to 1e-09: ignored
+Coefficient ranges:
+  Matrix [1e-03, 9e+00]
+  Cost   [1e+00, 1e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [5e-02, 8e+00]
+Presolving model
+425 rows, 1469 cols, 13176 nonzeros  0s
+201 rows, 1245 cols, 11695 nonzeros  0s
+184 rows, 1191 cols, 11305 nonzeros  0s
+Presolve : Reductions: rows 184(-256); columns 1191(-278); elements 11305(-1886)
+Solving the presolved LP
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -5.0000000000e+02 Ph1: 2(2000); Du: 1(0.5) 0s
+        105    -5.5511151231e-17 Pr: 0(0) 0s
+Solving the original LP from the solution after postsolve
+Model status        : Optimal
+Simplex   iterations: 105
+Objective value     :  0.0000000000e+00
+Relative P-D gap    :  0.0000000000e+00
+HiGHS run time      :          0.06
+{"RESULT": {"bytes": 88569, "sha256": "ba504d9cecdab5afe5c868b91042d51630d2ed16b78e6a40263443484b716c77"}, "counts": {"reused_probability_module": {"evaluation_secondary_closure_rows": 396, "inherited_pmf_decodes": 2, "new_actual_root_pmf_evaluations": 2, "reused_primary_closure_edges": 437, "reused_primary_closure_nodes": 396}, "this_experiment": {"analytical_mixture_PMFs": 2, "closed_form_root_budget_repairs": 1, "constructed_u32_proposal_policies": 1, "direct_existing_root_terminal_distributions": 2, "exact_corrected_dual_certificates": 1, "exact_dual_column_evaluations": 2938, "existing_root_baseline_matrix_row_checks": 880, "inherited_E6_PMF_decodes": 2, "input_original_edge_bindings": 437, "input_original_terminal_bindings": 792, "numerical_LP_dispatch_intents": 2, "numerical_LP_dispatches": 2, "numerical_LP_returns": 2, "old_potential_diagnostic_runs_repeated": 0, "original_law_PMF_evaluations_completed": 2, "original_law_PMF_evaluations_started": 2}}, "experiment_completed": true, "failure": null}
+{"automatic_retry": false, "child_max_RSS_KiB": 175696, "child_system_CPU_seconds": 0.094498, "child_user_CPU_seconds": 2.14561, "exit_code": 0, "protocol_sha256": "8991f44cfb987bc49c93eddacf30cf5b60d99e924cbc040b852d6ffa8688d1dd", "schema": "hepta-two-law-q1-outer-terminal-v1", "wall_seconds": 2.9164467570371926}

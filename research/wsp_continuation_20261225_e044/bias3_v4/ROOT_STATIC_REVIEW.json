@@ -1,0 +1,90 @@
+{
+  "schema": "hepta-bias3-v4-root-static-review",
+  "protocol": {
+    "bytes": 7674,
+    "sha256": "778dc8081a20c12d83cf0696da5e224e07b1a96f09a89a443bf3528452506cb7"
+  },
+  "reviewed_sources": {
+    "bias_program.py": {
+      "bytes": 2242,
+      "sha256": "d4126e0228d2af901d2e4b2f6d2ca1e679c1327ef397d14b74ef802fac4d380d"
+    },
+    "checkpoint_edit.py": {
+      "bytes": 3786,
+      "sha256": "c619d468b039f6e2717a570d661828729a8a18e0c2f2a9b4464693c9ef699a66"
+    },
+    "cloud_entry.py": {
+      "bytes": 5177,
+      "sha256": "84ec39151c090c872397bcdf8a13b8e4510ab79bb71ac981282e879a1d4d7b9c"
+    },
+    "context.py": {
+      "bytes": 2649,
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f"
+    },
+    "io_helpers.py": {
+      "bytes": 552,
+      "sha256": "cf3a6b0a35018f6eed0dde1c34b72fc414d21c0ca356ac233e201228ddd7b15c"
+    },
+    "run.py": {
+      "bytes": 17409,
+      "sha256": "17c10f62c304240c1856df827c4d2c3c0cf3a8c5b5eff617240985054023ad01"
+    },
+    "semantic_actor.py": {
+      "bytes": 4259,
+      "sha256": "8a1fac224554f8da871a01858133d4250b59b9af978bfce358adf8867349e166"
+    },
+    "source/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "source/joint_law.py": {
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+    },
+    "source/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "source/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "source/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "source/policy.py": {
+      "bytes": 991,
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d"
+    },
+    "source/risk_graph.py": {
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    },
+    "source/risk_summary.py": {
+      "bytes": 1916,
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11"
+    },
+    "statistics.py": {
+      "bytes": 4708,
+      "sha256": "34562a8a60cd701894016ac5445b7c7f05e1f9de3b7771ed0fac90b99421c45e"
+    },
+    "worlds.py": {
+      "bytes": 8414,
+      "sha256": "12f219fd3ede5261756eb2fac4ab3b9601362e5000c7bd0ae2aa1425dfc9203d"
+    }
+  },
+  "scientific_executions_before_review": 0,
+  "checked": [
+    "fixed five gammas with only original b2[:3] writable",
+    "exact saved F64 differences and full other 4321 word protection",
+    "original Actor first-argmax and all-state finite prefix qualification",
+    "selection before nominal law access; new test randomness after sealed full materialization",
+    "all eight arms retained, original mean/risk/call gates, no reselection",
+    "whole-world paired bootstrap re-pools payoff before CVaR",
+    "exact before-gzip restore on rejected staged candidate",
+    "same CPU45/46, wall60, AS1GiB resource ceilings"
+  ],
+  "blocking_findings": [],
+  "quality_claim": "No new model-quality result exists at preregistration."
+}

@@ -1,0 +1,450 @@
+{
+  "algorithm": {
+    "baseline_values": "Decode full retained suffixes; shift exact fee before fixed-eta hinge; verify every original baseline Bellman row.",
+    "candidate_identity": "Exact candidate occupancy times baseline-Q advantage, with zero advantage for full-support fallback.",
+    "candidate_subsets_searched": 0,
+    "each_world_metrics_keep_eta_slack": true,
+    "old_plans_combined_by_baseline_occupancy": false,
+    "pooled_CVaR": "Tail-integrate equal-world mixture; not average per-world CVaR.",
+    "root_forward_passes": {
+      "baseline": 128,
+      "one_composite": 128
+    }
+  },
+  "counters_scope": "Completed operations and explicit attempted top-level calls are distinct; failures preserve partial counters, never invent zeros for unknown work.",
+  "data_inputs": {
+    "NPZ_members_decoded": [
+      "e6_actions.npy"
+    ],
+    "NPZ_other_members_decoded": [],
+    "all_active_before_after": 902,
+    "index": {
+      "bytes": 127167,
+      "sha256": "2b4165b0c18e7f5a23df6f7af25f901b58ed98a030c2275a362a8f7798249d24"
+    },
+    "new_suffix_DP_passes": 0,
+    "old_plan_PMF_numeric_decodes": 0,
+    "old_plan_policy_reexecutions": 0,
+    "original_TRAIN_files": 384,
+    "saved_artifact_files": 518
+  },
+  "exact_success_counts": {
+    "exact/baseline_bellman_components_verified": 182952,
+    "exact/baseline_bellman_rows_verified": 60984,
+    "exact/baseline_root_pmfs": 128,
+    "exact/composite_root_pmfs": 128,
+    "exact/full_support_nodes_checked": 60984,
+    "exact/performance_difference_component_checks": 384,
+    "exact/performance_difference_vector_checks": 128,
+    "exact/pooled_certificate_checks": 1,
+    "exact/q_vector_queries": 67333,
+    "exact/retained_alternative_identities_verified": 5972,
+    "exact/retained_baseline_pmfs_decoded": 128,
+    "exact/retained_baseline_vectors_decoded": 60984,
+    "exact/retained_legal_suffix_atoms_decoded": 391895,
+    "exact/retained_legal_suffix_pmfs_decoded": 216220,
+    "exact/retained_positive_local_rows_verified": 1386,
+    "exact/retained_selected_nodes": 377,
+    "exact/retained_selected_tick_0": 44,
+    "exact/retained_selected_tick_1": 43,
+    "exact/retained_selected_tick_2": 43,
+    "exact/retained_selected_tick_3": 57,
+    "exact/retained_selected_tick_4": 62,
+    "exact/retained_selected_tick_5": 121,
+    "exact/retained_selected_tick_6": 7,
+    "exact/retained_single_tick_plan_decoded_rows": 896,
+    "exact/tail_metric_evaluations": 258,
+    "exact/world_certificate_attempts": 128,
+    "exact/world_certificates_completed": 128,
+    "graph/action_arrays_decoded": 128,
+    "graph/action_words_decoded": 57635,
+    "graph/augmented_states_built": 60984,
+    "graph/laws_parsed": 128,
+    "graph/physical_states_parsed": 57635
+  },
+  "execution_authorized": false,
+  "failure": "NOT_COMPLETED with raw prefix; no source/radius/eta/subset/backend changes, no retry or new key. Hard kill may leave no final RESULT.",
+  "finalization": "Cancel internal alarm for evidence closure only; hard CPU and external wall remain. Report pre-finalization time separately from trusted terminal.",
+  "finite_caps": {
+    "JSONL_line_bytes": 2097152,
+    "augmented_nodes_per_world": 32768,
+    "local_fraction_bits": 16384,
+    "physical_nodes_per_world": 5461,
+    "pooled_PMF_atoms": 65536,
+    "pooled_fraction_bits": 262144,
+    "row_edges": 64,
+    "saved_gzip_expansion_bytes": 33554432,
+    "world_PMF_atoms": 32768,
+    "world_gzip_expansion_bytes": 33554432,
+    "worlds": 128
+  },
+  "fixed_eta": "42604052474924893/36028797018963968",
+  "gates": [
+    "Exact root approval per stage",
+    "Same-byte verified source execution",
+    "Pinned interpreter and actual cgroup",
+    "Same-freeze tiny trusted completion before data",
+    "All original pins before and after",
+    "Full exact fee closure and cached baseline actions",
+    "Saved table identity/tie rules and seven-plan partition",
+    "Full-support baseline Bellman checks",
+    "Actual candidate-occupancy vector identities",
+    "Frozen pooled optimal eta and actual pooled CVaR/J",
+    "Inclusive final output cap"
+  ],
+  "operation_keys": {
+    "data": "wsp25-3b67-e6-saved-multitick-data-v1-q1",
+    "tiny": "wsp25-3b67-e6-saved-multitick-tiny-v1-q1"
+  },
+  "policy": "Union of every frozen changed local row from all seven ticks; original cached E6 on every other full-support state.",
+  "prepared_execution_counts": {
+    "Core_native": 0,
+    "NPZ_reads": 0,
+    "PMF_propagations": 0,
+    "actual_WORLD_reads": 0,
+    "fixture_calls": 0,
+    "model_calls": 0,
+    "module_imports": 0
+  },
+  "python_environment": {
+    "command_executable": "/usr/bin/python3",
+    "executable": "/usr/bin/python3.14",
+    "executable_identity": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "float_info": {
+      "mant_dig": 53,
+      "max_exp": 1024,
+      "min_exp": -1021,
+      "radix": 2,
+      "rounds": 1
+    },
+    "implementation": "cpython",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "resources": {
+    "data": {
+      "address_space_bytes": 536870912,
+      "alarm_seconds": 60,
+      "cpu_quota_percent": 100,
+      "cpu_seconds": [
+        45,
+        50
+      ],
+      "host": "rog",
+      "memory_max_bytes": 536870912,
+      "nice": 19,
+      "one_cpu_affinity": true,
+      "outer_timeout_seconds": 75,
+      "per_file_bytes": 16777216,
+      "total_output_bytes": 67108864
+    },
+    "tiny": {
+      "address_space_bytes": 134217728,
+      "alarm_seconds": 15,
+      "cpu_quota_percent": 100,
+      "cpu_seconds": [
+        8,
+        10
+      ],
+      "host": "rog",
+      "memory_max_bytes": 134217728,
+      "nice": 19,
+      "one_cpu_affinity": true,
+      "outer_timeout_seconds": 25,
+      "per_file_bytes": 1048576,
+      "total_output_bytes": 4194304
+    }
+  },
+  "schema": "hepta.e6.saved-multitick.protocol.v1",
+  "scope": {
+    "decision": null,
+    "optimal_value_upper_bound_claimed": false,
+    "planner_target_only": true,
+    "production_eligible": false,
+    "shared147_or159_realizability_verified": false,
+    "source_law": "original saved TRAIN learned law",
+    "zero_model_or_fitting_or_TEST": true
+  },
+  "sources": {
+    "ENTRY.py": {
+      "bytes": 19474,
+      "sha256": "3ec90c59ac2702ba53d8ea7024c1f4a9b5d7b93b55ce8fe1da4505887faa9025"
+    },
+    "ENTRY_CONTRACT.zh.md": {
+      "bytes": 3623,
+      "sha256": "7545d18661848a6d784e297f367c912f2f6f9f4927f21faa95bd4c8f3f01c1df"
+    },
+    "FIXTURE_DESIGN.json": {
+      "bytes": 1198,
+      "sha256": "cea64abffe03f501d3e13d6f5d6eee0e687dd136e899c9675832f3bfcd779813"
+    },
+    "INPUTS.private.json": {
+      "bytes": 127167,
+      "sha256": "2b4165b0c18e7f5a23df6f7af25f901b58ed98a030c2275a362a8f7798249d24"
+    },
+    "PROOF_AND_SCOPE.zh.md": {
+      "bytes": 12199,
+      "sha256": "de71ee72933be2c0629e20585065100dc8faab37e68b5109085f668bbd9185df"
+    },
+    "README.zh.md": {
+      "bytes": 1599,
+      "sha256": "3e171f73a9899805fc748bc6fd2cba1341ca1e76bb0d55739808c0f2e2b86e98"
+    },
+    "REFERENCE_ORIGINS.private.json": {
+      "bytes": 4557,
+      "sha256": "36b7e301506190ca067d0d17a99d3f62ba59c044595fdf79bd22a28c568b61b4"
+    },
+    "antichain_exact.py": {
+      "bytes": 16894,
+      "sha256": "9478581b4509884a6b3445f148e907143aa09f3ee58294c1eba46a5aa6cf8f3e"
+    },
+    "composite.py": {
+      "bytes": 11098,
+      "sha256": "d4c3ecc00737071bcf048512592865b339f82e926460ca3f504aaf4b4871b05b"
+    },
+    "evidence_io.py": {
+      "bytes": 8566,
+      "sha256": "87a24295cdc3fc578fa52465478537ac6ff2bcfc8e6ba27cf17b1e5ee7dc012e"
+    },
+    "reference/ORIGINAL_INPUTS.private.json": {
+      "bytes": 62495,
+      "sha256": "e3955fbf6f7e55cf6ca83cc0ec767d2df1d46b33fb6b52395692c807ca06e3ac"
+    },
+    "reference/ORIGINAL_INPUTS_AFTER.json": {
+      "bytes": 48529,
+      "sha256": "5aa8bb0b709002c969df3d72183693800a6173239eb16e3b633d12fd08e85d01"
+    },
+    "reference/ORIGINAL_INPUTS_ROG.private.json": {
+      "bytes": 61500,
+      "sha256": "ec378a9a8539fe541a4ef43784ed6446a093f997f981a9f7f4e9f60666af6f5b"
+    },
+    "reference/ORIGINAL_MANIFEST.json": {
+      "bytes": 60965,
+      "sha256": "d5d318ed8a31f1e74b00ce834d8acd1e1fd402d34c090d7647d4b2ad2fdad583"
+    },
+    "reference/ORIGINAL_POOLED_BASELINE.json": {
+      "bytes": 65179,
+      "sha256": "6d58436453ce9c8ba79f242f9e399c9c1516ecfb974109e8a9838095d830c2ef"
+    },
+    "reference/ORIGINAL_POOLED_REPORT.json": {
+      "bytes": 314991,
+      "sha256": "337093011fa432707dac5e7e67546bb1b88470deb06f81ff3abbb8637eaec7b9"
+    },
+    "reference/ORIGINAL_PROOF_AND_SCOPE.zh.md": {
+      "bytes": 11328,
+      "sha256": "0fb65bc40a69606893ec9cf78377e5bbcb4ae4de8b9972507e0244dc3cc521e8"
+    },
+    "reference/ORIGINAL_PROTOCOL.json": {
+      "bytes": 8495,
+      "sha256": "7afd3dd205deb36a291babc4707f22119627c8c3c3fd641f64d4a98ac29c80d1"
+    },
+    "reference/ORIGINAL_RESULT.json": {
+      "bytes": 2413,
+      "sha256": "c951905c8b7f55a106b416c0c0925b6c04d0d0eb789e6824851a011449fb4491"
+    },
+    "reference/ORIGINAL_SOURCES_AFTER.json": {
+      "bytes": 2969,
+      "sha256": "71714b10a71d621b65a089e641e20f0670cc92723b5452941f27cdbcb4c58160"
+    },
+    "reference/ORIGINAL_TRUSTED_TERMINAL.json": {
+      "bytes": 731,
+      "sha256": "18e6780d7df1b7985a30f00f99a38b280f715aff0a175a499e1c7f7364bd3120"
+    },
+    "saved.py": {
+      "bytes": 8082,
+      "sha256": "367cc7622cfe566c0ddd4e723f2c8c304cb3f7aeaa5be2c8fd41888ed07c841b"
+    },
+    "source_graph.py": {
+      "bytes": 9924,
+      "sha256": "029b68cf4d50e3ed54f8d3512c74eb23d124eeba90a643e1f8ecc9dbcb2fbde3"
+    },
+    "test_tiny.py": {
+      "bytes": 10401,
+      "sha256": "76d986d830cd61816def5bdec5ec1b9ee86fe81325b158728e09fac1276eb240"
+    }
+  },
+  "state": "PREPARED_NOT_EXECUTED",
+  "tie_rule": "Verify original maximum local safe lower gain, then lowest action index. Never substitute a newly computed choice.",
+  "tiny_expected": {
+    "baseline_root_pmfs": 6,
+    "composite_root_pmfs": 4,
+    "expected_refusals": 23,
+    "explicit_API_calls": 29,
+    "manual_expectations": {
+      "mixed_fees": {
+        "actual_J_change": "5/16",
+        "delta_hinge": "-1/4",
+        "delta_mean": "1/4",
+        "fixed_eta": "1/4",
+        "world_eta_slack": "19/4"
+      },
+      "new_reach": {
+        "delta_calls": "-1",
+        "delta_mean": "1",
+        "newly_reached_action": 4
+      },
+      "overlap": {
+        "delta_mean": "1",
+        "wrong_old_occupancy_prediction": "3/4"
+      },
+      "pooled": {
+        "J_lower": "3/50",
+        "actual_J_change": "31/100",
+        "incorrect_average_world_risk": "1/20",
+        "risk": "1"
+      },
+      "tie": {
+        "equal_safe_lower_gain": "101/100",
+        "selected_lowest_index": 4
+      }
+    },
+    "methods": 12,
+    "numeric_execution_count": 0,
+    "prepared_only": true,
+    "real_world_or_NPZ_inputs": 0,
+    "returns": 6,
+    "schema": "hepta.e6.saved-multitick.tiny-menu.v1",
+    "successful_worlds": [
+      "overlapping_ticks_changed_occupancy",
+      "new_zero_old_occupancy_baseline_fallback",
+      "mixed_exact_fees_disappearing_selected",
+      "no_changes"
+    ],
+    "world_certificate_attempts": 15,
+    "world_certificates_completed": 4
+  },
+  "world_ids": [
+    "0000",
+    "0001",
+    "0002",
+    "0003",
+    "0004",
+    "0005",
+    "0006",
+    "0007",
+    "0008",
+    "0009",
+    "0010",
+    "0011",
+    "0012",
+    "0013",
+    "0014",
+    "0015",
+    "0016",
+    "0017",
+    "0018",
+    "0019",
+    "0020",
+    "0021",
+    "0022",
+    "0023",
+    "0024",
+    "0025",
+    "0026",
+    "0027",
+    "0028",
+    "0029",
+    "0030",
+    "0031",
+    "0032",
+    "0033",
+    "0034",
+    "0035",
+    "0036",
+    "0037",
+    "0038",
+    "0039",
+    "0040",
+    "0041",
+    "0042",
+    "0043",
+    "0044",
+    "0045",
+    "0046",
+    "0047",
+    "0048",
+    "0049",
+    "0050",
+    "0051",
+    "0052",
+    "0053",
+    "0054",
+    "0055",
+    "0056",
+    "0057",
+    "0058",
+    "0059",
+    "0060",
+    "0061",
+    "0062",
+    "0063",
+    "0064",
+    "0065",
+    "0066",
+    "0067",
+    "0068",
+    "0069",
+    "0070",
+    "0071",
+    "0072",
+    "0073",
+    "0074",
+    "0075",
+    "0076",
+    "0077",
+    "0078",
+    "0079",
+    "0080",
+    "0081",
+    "0082",
+    "0083",
+    "0084",
+    "0085",
+    "0086",
+    "0087",
+    "0088",
+    "0089",
+    "0090",
+    "0091",
+    "0092",
+    "0093",
+    "0094",
+    "0095",
+    "0096",
+    "0097",
+    "0098",
+    "0099",
+    "0100",
+    "0101",
+    "0102",
+    "0103",
+    "0104",
+    "0105",
+    "0106",
+    "0107",
+    "0108",
+    "0109",
+    "0110",
+    "0111",
+    "0112",
+    "0113",
+    "0114",
+    "0115",
+    "0116",
+    "0117",
+    "0118",
+    "0119",
+    "0120",
+    "0121",
+    "0122",
+    "0123",
+    "0124",
+    "0125",
+    "0126",
+    "0127"
+  ],
+  "world_weights": "1/128"
+}

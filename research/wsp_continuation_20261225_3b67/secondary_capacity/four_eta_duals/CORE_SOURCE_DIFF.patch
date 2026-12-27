@@ -1,0 +1,159 @@
+--- original_q1_core_excerpts.py
++++ new_four_eta_core_excerpts.py
+@@ -1,68 +1,102 @@
+-def build_matrix(legacy, nodes, budgets, root):
++def build_matrix(legacy, nodes, budgets, root, eta):
+     cols = legacy.columns(nodes)
+-    need(len(cols) == 1453, "secondary variable count")
+-    rewards, hinges = legacy.coefficients(nodes, cols, ETA)
+-    objective = [checked(r-5*h-F(1,100)) for r, h in zip(rewards, hinges)]
++    need(len(cols) == 1453 and ONE <= eta <= budgets["CVaR"], "generic source-bound fixed eta")
++    rewards, hinges = legacy.coefficients(nodes, cols, eta)
++    need(len(rewards) == len(hinges) == 1453 and all(value >= ZERO for value in hinges),
++         "original conditional reward and hinge columns")
++    objective = [checked(reward - 5*hinge - CALL_PRICE)
++                 for reward, hinge in zip(rewards, hinges)]
+     flows = [dict() for _ in nodes]
+-    for j, (node, action) in enumerate(cols):
+-        add(flows[node], j, ONE)
++    for column, (node, action) in enumerate(cols):
++        add(flows[node], column, ONE)
+         for probability, child in nodes[node]["edges"].get(action, ()):
+-            add(flows[child], j, -probability)
+-    eq = [("secondary_flow_" + str(i), row, ONE if i == 0 else ZERO) for i, row in enumerate(flows)]
++            add(flows[child], column, -probability)
++    eq = [("secondary_flow_" + str(index), row, ONE if index == 0 else ZERO)
++          for index, row in enumerate(flows)]
+     ub = [
+-        ("secondary_mean", {j:-r for j,r in enumerate(rewards) if r}, -budgets["mean"]),
+-        ("secondary_hinge1", {j:20*h for j,h in enumerate(hinges) if h}, budgets["CVaR"]-ETA),
+-        ("secondary_calls", {j:ONE for j in range(len(cols))}, budgets["calls"])]
+-    offset = checked(-ETA/4-root["J"])
+-    maximum_reward = max(r for node in nodes for a in (0,4,5) for r,p in legacy.terminal_atoms(node,a) if p)
+-    structural_upper = checked(maximum_reward-ETA/4-F(1,100)-root["J"])
+-    need(structural_upper >= 0, "structural fixed-eta upper")
+-    return {"cols":cols,"eq":eq,"ub":ub,"objective":objective,"offset":offset,
+-            "rewards":rewards,"hinges":hinges,"structural_upper":structural_upper}
++        ("secondary_mean", {j: -value for j, value in enumerate(rewards) if value}, -budgets["mean"]),
++        ("secondary_hinge_eta", {j: 20*value for j, value in enumerate(hinges) if value}, budgets["CVaR"]-eta),
++        ("secondary_calls", {j: ONE for j in range(1453)}, budgets["calls"])]
++    offset = checked(-eta/4 - root["J"])
++    structural_upper = checked(ONE - eta/4 - CALL_PRICE - root["J"])
++    matrix = {"eta": eta, "cols": cols, "eq": eq, "ub": ub, "objective": objective,
++              "offset": offset, "rewards": rewards, "hinges": hinges,
++              "structural_upper": structural_upper}
++    root_column = cols.index((0, 4))
++    residuals = [checked(row.get(root_column, ZERO) - rhs) for _, row, rhs in eq]
++    need(residuals == [ZERO]*396, "root occupancy satisfies every flow row")
++    root_values = [row.get(root_column, ZERO) for _, row, _ in ub]
++    slacks = [checked(rhs-value) for value, (_, _, rhs) in zip(root_values, ub)]
++    root_gain = checked(objective[root_column]+offset)
++    need(all(value >= ZERO for value in slacks) and root_gain == (ONE-eta)/4 and
++         rewards[root_column] == root["mean"] and hinges[root_column] == ZERO and
++         eta + 20*hinges[root_column] == eta and structural_upper >= root_gain,
++         "root fixed-eta feasibility and negative-or-zero hinge gain")
++    need(ub[2][2] == 7 and all(ub[2][1].get(j) == ONE for j in range(1453)),
++         "uniform calls repair row")
++    matrix["root_hinge_gain"] = root_gain
++    matrix["root_check"] = {"flow_residuals": residuals, "budget_values": root_values,
++                            "budget_slacks": slacks, "H_eta": eta,
++                            "fixed_hinge_gain": root_gain, "actual_root_gain": ZERO,
++                            "actual_CVaR": root["CVaR"], "source_R_max_upper": ONE}
++    COUNT["new_root_flow_rows_checked"] += 396
++    COUNT["fixed_eta_matrices_constructed"] += 1
++    return matrix
+ 
+ def packed_matrix(matrix):
+-    return {"schema":"hepta-secondary-capacity-eta1-matrix-v1", "nonnegative_variables":1453,
+-            "free_variables":0, "equalities":396, "inequalities":3, "eta":ETA,
+-            "columns":matrix["cols"], "objective":matrix["objective"], "offset":matrix["offset"],
++    return {"schema": "hepta-secondary-four-eta-matrix-v1",
++            "eta": matrix["eta"], "nonnegative_variables":1453, "free_variables":0,
++            "equalities":396, "inequalities":3, "columns":matrix["cols"],
++            "objective":matrix["objective"], "offset":matrix["offset"],
+             "eq":[{"label":label,"rhs":rhs,"entries":sorted(row.items())} for label,row,rhs in matrix["eq"]],
+             "ub":[{"label":label,"rhs":rhs,"entries":sorted(row.items())} for label,row,rhs in matrix["ub"]]}
+ 
+ def dual_columns(matrix, y, z):
+     need(len(y) == 396 and len(z) == 3, "dual dimensions")
+-    values = [-v for v in matrix["objective"]]
+-    for multiplier,(_,row,_) in zip(y,matrix["eq"]):
+-        for j,coefficient in row.items():
+-            values[j] = checked(values[j]+multiplier*coefficient)
+-    for multiplier,(_,row,_) in zip(z,matrix["ub"]):
+-        for j,coefficient in row.items():
+-            values[j] = checked(values[j]+multiplier*coefficient)
+-    rhs = checked(sum((v*row[2] for v,row in zip(y,matrix["eq"])),ZERO) +
+-                  sum((v*row[2] for v,row in zip(z,matrix["ub"])),ZERO) + matrix["offset"])
++    values = [-value for value in matrix["objective"]]
++    for multiplier, (_, row, _) in zip(y, matrix["eq"]):
++        for column, coefficient in row.items():
++            values[column] = checked(values[column]+multiplier*coefficient)
++    for multiplier, (_, row, _) in zip(z, matrix["ub"]):
++        for column, coefficient in row.items():
++            values[column] = checked(values[column]+multiplier*coefficient)
++    rhs = checked(sum((value*row[2] for value, row in zip(y, matrix["eq"])), ZERO) +
++                  sum((value*row[2] for value, row in zip(z, matrix["ub"])), ZERO) + matrix["offset"])
+     COUNT["exact_dual_columns_checked"] += 1453
+-    return values,rhs
++    return values, rhs
+ 
+-def certify_dual(matrix, y_float, z_float):
++def certify_dual(matrix, y_float, z_float, prefix, matrix_identity):
+     need(len(y_float) == 396 and len(z_float) == 3 and
+-         all(math.isfinite(float(v)) for v in list(y_float)+list(z_float)), "finite proposed dual")
+-    y = [F(float(v)) for v in y_float]
+-    raw_z = [F(float(v)) for v in z_float]
+-    z = [max(v,ZERO) for v in raw_z]
+-    before, before_rhs = dual_columns(matrix,y,z)
+-    repair = max(ZERO,-min(before))
+-    repaired = z.copy(); repaired[2] += repair
+-    after, upper = dual_columns(matrix,y,repaired)
+-    need(all(v >= 0 for v in repaired) and min(after) >= 0 and
+-         all(b+repair == a for b,a in zip(before,after)), "full column repair")
+-    need(upper == before_rhs+matrix["ub"][2][2]*repair and upper >= 0,
+-         "calls repair RHS and feasible-root lower")
+-    save("DUAL_WEIGHTS.private.json.gz",{"y":y,"raw_z":raw_z,"nonnegative_z":z,
+-         "repaired_z":repaired,"repair":repair},compress=True)
+-    save("DUAL_COLUMNS_BEFORE.private.json.gz",{"columns":before,"rhs":before_rhs},compress=True)
+-    save("DUAL_COLUMNS_AFTER.private.json.gz",{"columns":after,"rhs":upper},compress=True)
+-    certificate = {"verified":True,"fixed_eta":ETA,"no_all_eta_upper":True,
+-        "minimum_before":min(before),"minimum_after":min(after),"repair":repair,
+-        "repair_row":"secondary_calls","repair_rhs":matrix["ub"][2][2],
+-        "clipped_inequality_multipliers":sum(v < 0 for v in raw_z),
+-        "bound_before_repair":before_rhs,"fixed_eta_gain_upper":upper}
+-    save("DUAL_CERTIFICATE.json",certificate)
+-    return upper,certificate
++         all(math.isfinite(float(value)) for value in list(y_float)+list(z_float)),
++         "finite proposed dual")
++    y = [checked(F(float(value))) for value in y_float]
++    raw_z = [checked(F(float(value))) for value in z_float]
++    z = [max(value, ZERO) for value in raw_z]
++    before, before_rhs = dual_columns(matrix, y, z)
++    repair = max(ZERO, -min(before))
++    repaired = z.copy()
++    repaired[2] += repair
++    after, upper = dual_columns(matrix, y, repaired)
++    need(all(value >= ZERO for value in repaired) and min(after) >= ZERO and
++         all(a == b+repair for b, a in zip(before, after)), "all dual columns repaired exactly")
++    need(upper == before_rhs + 7*repair and upper >= matrix["root_hinge_gain"],
++         "exact 7e repair and feasible-root fixed-hinge lower")
++    weights = save(prefix+"_DUAL_WEIGHTS.private.json.gz",
++        {"eta":matrix["eta"],"y":y,"raw_z":raw_z,"nonnegative_z":z,
++         "repaired_z":repaired,"repair":repair}, compress=True)
++    before_file = save(prefix+"_DUAL_COLUMNS_BEFORE.private.json.gz",
++                       {"columns":before,"rhs":before_rhs}, compress=True)
++    after_file = save(prefix+"_DUAL_COLUMNS_AFTER.private.json.gz",
++                      {"columns":after,"rhs":upper}, compress=True)
++    certificate = {"verified":True,"eta":matrix["eta"],"matrix":matrix_identity,
++        "dual_weights":weights,"before_columns":before_file,"after_columns":after_file,
++        "columns_before":1453,"columns_after":1453,"minimum_before":min(before),
++        "minimum_after":min(after),"repair":repair,"repair_row":"secondary_calls",
++        "repair_rhs":F(7),"clipped_inequality_multipliers":sum(value < ZERO for value in raw_z),
++        "bound_before_repair":before_rhs,"fixed_eta_gain_upper":upper,
++        "known_feasible_root_hinge_gain":matrix["root_hinge_gain"],
++        "upper_may_be_negative":True,"no_numerical_status_used_as_certificate":True,
++        "no_policy_or_PMF_propagation":True}
++    save(prefix+"_DUAL_CERTIFICATE.json", certificate)
++    COUNT["certified_dual_proposals"] += 1
++    return upper, certificate

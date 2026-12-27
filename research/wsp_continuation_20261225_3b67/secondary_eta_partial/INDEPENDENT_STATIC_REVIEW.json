@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-independent-static-review.v1",
+  "reviewer": "methodology",
+  "revision": 2,
+  "pins": {
+    "SOURCE.py": {
+      "bytes": 30396,
+      "sha256": "1284a5422e081d6ee76ca18f571241316f1ee30bbdc5fac3f6e0947d8c13be27"
+    },
+    "PROOF.zh.md": {
+      "bytes": 4418,
+      "sha256": "b898e861c9e4a5bba79ccecf74b584ff4d24bd45c601284b6e2f4ca77671f00b"
+    },
+    "PROTOCOL.json": {
+      "bytes": 22999,
+      "sha256": "b261c46af7d9a7d56ad086e03aa486d5917b361b2c07f09af911b4a09cc2ce5d"
+    },
+    "FREEZE.json": {
+      "bytes": 801,
+      "sha256": "bf55489f43d45d55a669cdef233de9cb826192fb9a48d8ba6b1545e98102152d"
+    }
+  },
+  "blocking_findings": [],
+  "review_scope": "Full SOURCE, proof, protocol, V2 diff; static only. No scientific module import or execution, no input matrix decoding, no new dual transform.",
+  "verified_in_source": [
+    "Canonical rational/binary input decoder verifies sign, reduced numerator/denominator, hash and Q64 identity, exact column labels and matrix dimensions.",
+    "Actual U11 equality and inequality duals are rebound to original Q1; all original columns and the dual RHS are recomputed exactly. Transformation uses this actual objective, not a clipped or combined upper.",
+    "Separate original secondary posterior, fee, potential and terminal defect values bind four secondary coefficient families across all1468 nonnegative columns. z signs are -g and continuation local hinge is0.",
+    "The retained primary screen/source identities and original276 eta pointers are bound. Complete secondary192 support is rederived from frozen fee support and original risk cap. No status2 inference replaces a bound.",
+    "For each point, c=20*wR+5*wG, k=wR+wG/4; all transformed slacks receive the exact deficit via the mass<=8 row. Free tau stays1; added objective is8*repair. Exact eta1 control restores the retained dual and original min upper.",
+    "All192 point uppers are retained, including negative fixed-hinge uppers. Original primary upper is combined only after dual qualification. Interval x uses hi, z uses lo, RHS uses lo; all signs and every covered point/repair domination are checked.",
+    "Three intervals reuse only five predeclared saved endpoints. No extra coefficients/LP/policy rollout or new state is introduced.",
+    "Revision2 rereads all10 original input files after all195 point/interval certificates and before the global upper fields. Partial failure retains after pins and completed false; unchanged is not asserted before the check.",
+    "Only a fully completed grid yields max(0,max_t min(dual,primary)) and zero feasible lower. Positive tiny upper is not exact-zero optimality. Count checks bind195*1468 and195 free columns."
+  ],
+  "reporting_notes": [
+    "State the after check as one complete reread of10 inputs after all195 certificates. The protocol sentence After every point/interval certificate is collective here; source and fixed counts do not reread ten inputs after each individual certificate.",
+    "Read completed and input_files_unchanged_verified before using global bound fields. Resource hard termination may preserve only partial files.",
+    "Mathematical validity still inherits the explicitly pinned original U11 relaxation, mass<=8 proof, primary all-eta screen and feasible own-law zero-gain baseline. This review is not a new audit of those private executions."
+  ],
+  "operations": {
+    "new_LP": 0,
+    "new_DP": 0,
+    "new_PMF": 0,
+    "dual_transform": 0,
+    "model": 0,
+    "scientific_source_execution": 0
+  },
+  "conclusion": "No static blocker for the one root-authorized frozen revision2 execution."
+}

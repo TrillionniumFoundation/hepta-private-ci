@@ -1,0 +1,58 @@
+{
+  "schema": "bounded-old-recovery-index-review-public-v1",
+  "known_installed_recovery_directories": 2,
+  "installed_recovery_directory_contents": "three Python helper files each; no terminal reports in these two deployment directories",
+  "selected_existing_report_count": 4,
+  "reports": [
+    {
+      "report_name": "terminal-unavailable.json",
+      "bytes": 1365,
+      "sha256": "5f0b21b32d9eab21450eafabc7d3639742d357c52b256e4bd5dfa75819184801",
+      "reported_time_NY": "2026-11-18T06:30:55.788000-05:00",
+      "schema": "heptatrader.current100k-weight-shadow-terminal-unavailable.v1",
+      "state": "FINAL_UNAVAILABLE_NO_SELECTION",
+      "recovery_complete": null,
+      "current_identity_present": false,
+      "role": "weight shadow unavailable index"
+    },
+    {
+      "report_name": "terminal-unavailable.json",
+      "bytes": 1349,
+      "sha256": "4f5231184b4438d46cfaee5fa3f5cc4aff1750acb5498d435d70ef33b12df744",
+      "reported_time_NY": "2026-11-18T10:49:28.934000-05:00",
+      "schema": "heptatrader.current100k-weight-shadow-terminal-unavailable.v1",
+      "state": "FINAL_UNAVAILABLE_NO_SELECTION",
+      "recovery_complete": null,
+      "current_identity_present": false,
+      "role": "weight shadow unavailable index"
+    },
+    {
+      "report_name": "native-passive-recovery-1793713023912.json",
+      "bytes": 5447,
+      "sha256": "1a8acc81c467a2743ef1f975e94989d405abb121da8126ac9faeb6858dea2aca",
+      "reported_time_NY": "2026-11-03T08:37:03.912000-05:00",
+      "schema": "heptatrader.weight-study-native-passive-recovery.v1",
+      "state": null,
+      "recovery_complete": true,
+      "current_identity_present": false,
+      "role": "prior native service recovery"
+    },
+    {
+      "report_name": "native-restart-precheck-1793713077940.json",
+      "bytes": 39363,
+      "sha256": "513c6d5f2228bcdf05d297a5d411fbd0655f7009f217621093e6cffdc0b51dcb",
+      "reported_time_NY": "2026-11-03T08:37:57.940000-05:00",
+      "schema": "heptatrader.weight-study-restarted-native-precheck.v1",
+      "state": null,
+      "recovery_complete": null,
+      "current_identity_present": false,
+      "role": "prior native service recovery"
+    }
+  ],
+  "current_E5_place_sent_NY": "2026-11-03T17:32:00.570000-05:00",
+  "new_broker_requests": 0,
+  "credential_contents_read": false,
+  "finding": "No matching current req_id or correlation in these four reports; old native recovery predates the current E5 send. Later weight-shadow unavailable indices are not order terminal evidence.",
+  "scope": "bounded known-directory metadata and four selected report reads, not an exhaustive search of the host or broker history",
+  "metadata_retry": "One read-only SSH listing initially failed with session refusal, then succeeded; no broker request was retried."
+}

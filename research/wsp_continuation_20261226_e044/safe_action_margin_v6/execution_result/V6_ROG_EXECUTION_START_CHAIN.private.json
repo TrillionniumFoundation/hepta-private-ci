@@ -1,0 +1,213 @@
+{
+  "schema": "hepta-v6-real-rog-start-chain",
+  "upload_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"\\\"\\\"\\\"One exclusive private ROG staging upload. No scientific execution.\\\"\\\"\\\"\\nimport base64\\nimport hashlib\\nimport io\\nimport json\\nimport os\\nfrom pathlib import Path,PurePosixPath\\nimport stat\\nimport sys\\nimport zipfile\\n\\ndef pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\\ndef main():\\n    os.umask(0o077)\\n    request=json.loads(sys.stdin.read());raw=base64.b64decode(request['payload_base64'],validate=True)\\n    assert pin(raw)==request['identity'] and len(raw)<=1<<20\\n    root=Path('/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226')\\n    assert root.parent==Path('/home/qian-qi') and root.parent.is_dir() and not root.parent.is_symlink()\\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\\n        names=archive.namelist();assert len(names)==len(set(names))<=32\\n        manifest=json.loads(archive.read('PAYLOAD_MANIFEST.json'))\\n        assert set(names)==set(manifest['members'])|{'PAYLOAD_MANIFEST.json'}\\n        assert not manifest['science_start_allowed'] and not manifest['execution_authority_included']\\n        data={}\\n        for name in names:\\n            relative=PurePosixPath(name)\\n            assert not relative.is_absolute() and '..' not in relative.parts and '\\\\\\\\' not in name and str(relative)==name\\n            content=archive.read(name);assert len(content)<=4<<20\\n            if name!='PAYLOAD_MANIFEST.json':assert pin(content)==manifest['members'][name]\\n            data[name]=content\\n    root.mkdir(mode=0o700,exist_ok=False)\\n    result={}\\n    for name,content in sorted(data.items()):\\n        target=root/name;target.parent.mkdir(parents=True,exist_ok=True)\\n        fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\\n        with os.fdopen(fd,'wb') as stream:stream.write(content);stream.flush();os.fsync(stream.fileno())\\n        info=target.stat();assert stat.S_IMODE(info.st_mode)==0o600 and info.st_nlink==1\\n        assert pin(target.read_bytes())==pin(content);result[name]=pin(content)\\n    receipt={'schema':'hepta-v6-exclusive-startup-upload','remote_root':str(root),'payload':pin(raw),\\n        'members':result,'all_read_back_equal':True,'single_link_mode_0600':True,\\n        'science_started':False,'execution_authority_installed':False}\\n    with (root/'UPLOAD_RECEIPT.json').open('x') as stream:json.dump(receipt,stream,sort_keys=True);stream.write('\\\\n')\\n    print(json.dumps(receipt),flush=True)\\n\\nif __name__=='__main__':main()\\n\"\n    ],\n    \"created_unix_ms\": 1798294968000,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b2bb96c0-d253-30178\",\n    \"idempotency_key\": \"e044-v6-safe-margin-rog-upload-20261226-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b2bb96c0-d253-30178\",\n    \"request_digest\": \"9b9aa44d24393e9c98cd539bd1b7a88f79d7cc62888e24a1f6f05a0a9887f7cf\",\n    \"request_fingerprint\": 11212454873519439516,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2bb96c0-d253-30178\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2bb96c0-d253-30178\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "upload_immutable_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"data_base64\":\"eyJyZXN1bHRUeXBlIjoiY29tcGxldGUiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XG4gIFwiYXVkaXRfcmVjb3JkZWRcIjogdHJ1ZSxcbiAgXCJqb2JfaWRcIjogXCIxYTJiMmJiOTZjMC1kMjUzLTMwMTc4XCIsXG4gIFwic3RkZXJyXCI6IHtcbiAgICBcImJ5dGVzX2hleFwiOiBcIlwiLFxuICAgIFwiZW9mXCI6IHRydWUsXG4gICAgXCJuZXh0X29mZnNldFwiOiAwLFxuICAgIFwib2Zmc2V0XCI6IDAsXG4gICAgXCJzaXplXCI6IDAsXG4gICAgXCJ0ZXh0XCI6IFwiXCJcbiAgfSxcbiAgXCJzdGRvdXRcIjoge1xuICAgIFwiYnl0ZXNfaGV4XCI6IFwiN2IyMjczNjM2ODY1NmQ2MTIyM2EyMDIyNjg2NTcwNzQ2MTJkNzYzNjJkNjU3ODYzNmM3NTczNjk3NjY1MmQ3Mzc0NjE3Mjc0NzU3MDJkNzU3MDZjNmY2MTY0MjIyYzIwMjI3MjY1NmQ2Zjc0NjU1ZjcyNmY2Zjc0MjIzYTIwMjIyZjY4NmY2ZDY1MmY3MTY5NjE2ZTJkNzE2OTJmNjg2NTcwNzQ2MTJkNzc3MzcwMmQ2NTMwMzQzNDJkNzM2MTY2NjUyZDZkNjE3MjY3Njk2ZTJkNzYzNjJkMzIzMDMyMzYzMTMyMzIzNjIyMmMyMDIyNzA2MTc5NmM2ZjYxNjQyMjNhMjA3YjIyNjI3OTc0NjU3MzIyM2EyMDM0MzIzMTM4MzgzODJjMjAyMjczNjg2MTMyMzUzNjIyM2EyMDIyMzQ2MjY2NjYzMzM0Mzk2NDM4MzM2MTM3MzU2MTYxMzUzODMyMzAzNDY1MzUzODM3NjEzMDMxMzY2NTY1NjQ2MjM5Mzc2NTYyMzczNjYyMzMzNDM4MzU2NDM1MzUzOTY0Mzc2NTMyNjY2NTMzNjM2NjM2MzIzMjM4Mzc2MzM5MzcyMjdkMmMyMDIyNmQ2NTZkNjI2NTcyNzMyMjNhMjA3YjIyNTA0MTU5NGM0ZjQxNDQ1ZjRkNDE0ZTQ5NDY0NTUzNTQyZTZhNzM2ZjZlMjIzYTIwN2IyMjYyNzk3NDY1NzMyMjNhMjAzMTM4MzIzMjJjMjAyMjczNjg2MTMyMzUzNjIyM2EyMDIyMzMzNTM3NjY2NTM1MzAzNjY0NjMzNjY2MzMzOTMwMzkzOTYxNjEzMTM2MzIzMDY2NjQzNjMxMzYzNzM5MzA2NjM3NjMzODM4MzUzODYyMzYzMzYyNjYzMzYyMzAzNTY2NjEzMTY1MzQzOTM1NjIzNDMzNjQ2NTY1MzYzODM0MzAyMjdkMmMyMDIyNjg2ZjczNzQyZjQ4NGY1MzU0NWY0NDUyNDk1NjQ1NTI1ZjQzNGY0ZTU0NTI0MTQzNTQyZTdhNjgyZTZkNjQyMjNhMjA3YjIyNjI3OTc0NjU3MzIyM2EyMDMyMzgzNzMzMmMyMDIyNzM2ODYxMzIzNTM2MjIzYTIwMjI2MTY2MzkzMzM5NjEzODMwNjE2MTM0MzUzNjYzNjEzNzY0MzEzMjMwMzEzODM4MzkzMDYzMzIzMTY1NjE2MzY1MzI2NTM5MzMzNzMxMzQ2NTMzMzE2NTMyNjQ2NjMzMzY2MjM2NjYzNDMzMzQ2MTM1MzMzNTMyNjI2NjM1MzYzNTIyN2QyYzIwMjI2ODZmNzM3NDJmNzA3MjY1NzA2MTcyNjU1ZjcwNjE2MzZiNjU3NDJlNzA3OTIyM2EyMDdiMjI2Mjc5NzQ2NTczMjIzYTIwMzczMTMxMzgyYzIwMjI3MzY4NjEzMjM1MzYyMjNhMjAyMjM5MzYzODYxMzAzMTMwMzU2MTM3MzY2MjMwMzY2NjY1MzAzMjM4MzAzNTYyMzIzODMzMzk2MTY2NjE2MjM5MzMzNzMwMzY2NjMyNjUzOTMzNjIzNjM0MzY2MTM2MzkzNTM1NjMzODY1NjIzMzMxNjEzMDM5MzczMTM1MzU2MTM4MjI3ZDJjMjAyMjY4NmY3Mzc0MmY3MDcyNjU3MDYxNzI2NTVmNzA3MjZmNzQ2ZjYzNmY2YzJlNzA3OTIyM2EyMDdiMjI2Mjc5NzQ2NTczMjIzYTIwMzEzMjM0MzQzNzJjMjAyMjczNjg2MTMyMzUzNjIyM2EyMDIyNjI2MzMyMzM2NTM0NjQzMzMyMzMzMDMzNjEzMTM4MzI2NjMwMzAzNjYyMzMzMTY1NjUzODM2MzYzMDMyMzczNjMxMzE2NjMwMzQ2NDM3NjU2MTYzMzYzNjYzNjYzNDY1MzkzMzMxNjUzMzMyMzQzODYxNjMzOTYxMzU2MTY0MzUyMjdkMmMyMDIyNjg2ZjczNzQyZjcyNzU2ZTVmNjI2Zjc1NmU2NDY1NjQ1ZjcyNmY2NzVmNzA2OTcwNjU2YzY5NmU2NTJlNzA3OTIyM2EyMDdiMjI2Mjc5NzQ2NTczMjIzYTIwMzIzMDM1MzUzMDJjMjAyMjczNjg2MTMyMzUzNjIyM2EyMDIyNjYzNzM0NjY2NjMyNjMzOTMzMzAzNjMwNjQ2NjY1NjMzNzMwMzg2NDYzMzM2NjMxMzg2NTM2NjU2NjYxMzMzNzMyMzY2NjM5NjEzNTMxMzMzMzY2NjE2NDM4NjYzNDM1MzUzNjMzMzYzOTM3Mzg2NDM4NjI2MTY2MzY2NTM0MzkyMjdkMmMyMDIyNmY3MjY5Njc2OTZlNjE2YzJmNDUzNjJlNzA3MjY5NzY2MTc0NjUyZTZhNzM2ZjZlMmU2NzdhMjIzYTIwN2IyMjYyNzk3NDY1NzMyMjNhMjAzMTM3MzIzMjMyMzIyYzIwMjI3MzY4NjEzMjM1MzYyMjNhMjAyMjY0NjEzNzY1MzczNzMwMzEzODY2MzUzNTMxMzIzNjY2NjUzNzM1NjM2MjM4MzM2MjMxMzAzMTMzNjE2MzMxMzEzNzYyMzQzNDM0MzMzMTM0MzIzMjM4MzQzMzM4NjEzMTY1MzE2MTYyNjQ2NTM4MzYzNjYyMzYzMjMwNjUzMzY0MjI3ZDJjMjAyMjcwNzI2NTcwNjE3MjY1NjQyZjRkNGY0NDQ1NGMyZTcwNzI2OTc2NjE3NDY1MmU2YTczNmY2ZTJlNjc3YTIyM2EyMDdiMjI2Mjc5NzQ2NTczMjIzYTIwMzEzNjMxMzkzMjMyMmMyMDIyNzM2ODYxMzIzNTM2MjIzYTIwMjIzNTY1NjIzNjMwNjM2NDM5NjUzMzMxMzkzOTYyMzYzMzM1NjUzNzMzNjYzNzMyMzA2MzY0Mzk2MTYxMzkzNjY0MzYzODY2NjYzMDY2MzE2NDY1NjMzMzM4MzQzNjMwNjUzMTM0MzkzMDM0NjYzOTM4NjE2MTYzNjEzNzM2NjUzNTIyN2QyYzIwMjI3MDcyNjU3MDYxNzI2NTY0MmY1MDUyNDU1MDQxNTI0MTU0NDk0ZjRlNWY1MjQ1NDM0NTQ5NTA1NDJlNmE3MzZmNmUyMjNhMjA3YjIyNjI3OTc0NjU3MzIyM2EyMDM3MzIzNjJjMjAyMjczNjg2MTMyMzUzNjIyM2EyMDIyMzA2NDMwNjMzODYxMzAzNzM2MzAzMzM0MzQzODM0Mzg2NjM1MzgzNzY0NjU2NDY1MzQ2NDY1NjEzMDM3NjU2NTMyNjUzMTMyNjEzNDM1MzA2NjM2MzAzNjYzMzkzMzYxNjQ2MzMyMzQ2MzM1NjUzMjMzNjMzMTM0NjQ2MzM3MzEyMjdkMmMyMDIyNzA3MjY1NzA2MTcyNjU2NDJmNTA1MjRmNTQ0ZjQzNGY0YzJlNmE3MzZmNmUyMjNhMjA3YjIyNjI3OTc0NjU3MzIyM2EyMDMxMzEzNDM5MzUyYzIwMjI3MzY4NjEzMjM1MzYyMjNhMjAyMjY1NjEzMzM5MzgzMTYyMzI2MjY1NjY2MjM1NjI2NjM0MzY2MzYzNjE2MTM0MzQzMzM4MzEzNjM2MzMzMzYyNjYzMDM0MzYzODYzNjMzMzYyNjUzODYzMzQzMjY1MzAzOTYyNjYzMzM1Mzc2NDY2MzMzMjY2NjE2NDYxMzgzNzM1MjI3ZDJjMjAyMjcwNzI2NTcwNjE3MjY1NjQyZjczNmY3NTcyNjM2NTVmNjU2ZTc0NzI3OTJlNzA3OTIyM2EyMDdiMjI2Mjc5NzQ2NTczMjIzYTIwMzgzMzM2MzYyYzIwMjI3MzY4NjEzMjM1MzYyMjNhMjAyMjY1NjQ2MzMxNjU2NDYyMzM2MjY2MzU2MjM2MzIzNDM3NjQzODM3MzkzNTM1MzYzMzM0NjU2MTY1MzkzNTMwNjIzMDM0MzMzNjY0NjQzMjM1NjM2NDYxNjIzMjYyNjY2MTM0NjE2NTM3MzEzOTMzNjEzODM5NjYzMjYzMzgzODM2MjI3ZDJjMjAyMjcwNzI2NTcwNjE3MjY1NjQyZjczNmY3NTcyNjM2NTczMmU3YTY5NzAyMjNhMjA3YjIyNjI3OTc0NjU3MzIyM2EyMDM2MzEzODM3MzEyYzIwMjI3MzY4NjEzMjM1MzYyMjNhMjAyMjYyMzU2MTYzNjIzMTM2NjM2MjM3MzI2NjY1MzY2NjM3MzgzNDMzMzA2MjM5MzYzNDY1NjMzODMyMzEzNDMwMzYzMjM4MzE2MjM2MzI2NjY0MzAzODM4NjQzODYzNjU2MzM3MzI2NTM0MzMzNzM0NjY2NDMxMzM2MjY0NjQ2NTM4MjI3ZDdkMmMyMDIyNjE2YzZjNWY3MjY1NjE2NDVmNjI2MTYzNmI1ZjY1NzE3NTYxNmMyMjNhMjA3NDcyNzU2NTJjMjAyMjczNjk2ZTY3NmM2NTVmNmM2OTZlNmI1ZjZkNmY2NDY1NWYzMDM2MzAzMDIyM2EyMDc0NzI3NTY1MmMyMDIyNzM2MzY5NjU2ZTYzNjU1ZjczNzQ2MTcyNzQ2NTY0MjIzYTIwNjY2MTZjNzM2NTJjMjAyMjY1Nzg2NTYzNzU3NDY5NmY2ZTVmNjE3NTc0Njg2ZjcyNjk3NDc5NWY2OTZlNzM3NDYxNmM2YzY1NjQyMjNhMjA2NjYxNmM3MzY1N2QwYVwiLFxuICAgIFwiZW9mXCI6IHRydWUsXG4gICAgXCJuZXh0X29mZnNldFwiOiAxNzQ4LFxuICAgIFwib2Zmc2V0XCI6IDAsXG4gICAgXCJzaXplXCI6IDE3NDgsXG4gICAgXCJ0ZXh0XCI6IFwie1xcXCJzY2hlbWFcXFwiOiBcXFwiaGVwdGEtdjYtZXhjbHVzaXZlLXN0YXJ0dXAtdXBsb2FkXFxcIiwgXFxcInJlbW90ZV9yb290XFxcIjogXFxcIi9ob21lL3FpYW4tcWkvaGVwdGEtd3NwLWUwNDQtc2FmZS1tYXJnaW4tdjYtMjAyNjEyMjZcXFwiLCBcXFwicGF5bG9hZFxcXCI6IHtcXFwiYnl0ZXNcXFwiOiA0MjE4ODgsIFxcXCJzaGEyNTZcXFwiOiBcXFwiNGJmZjM0OWQ4M2E3NWFhNTgyMDRlNTg3YTAxNmVlZGI5N2ViNzZiMzQ4NWQ1NTlkN2UyZmUzY2Y2MjI4N2M5N1xcXCJ9LCBcXFwibWVtYmVyc1xcXCI6IHtcXFwiUEFZTE9BRF9NQU5JRkVTVC5qc29uXFxcIjoge1xcXCJieXRlc1xcXCI6IDE4MjIsIFxcXCJzaGEyNTZcXFwiOiBcXFwiMzU3ZmU1MDZkYzZmMzkwOTlhYTE2MjBmZDYxNjc5MGY3Yzg4NThiNjNiZjNiMDVmYTFlNDk1YjQzZGVlNjg0MFxcXCJ9LCBcXFwiaG9zdC9IT1NUX0RSSVZFUl9DT05UUkFDVC56aC5tZFxcXCI6IHtcXFwiYnl0ZXNcXFwiOiAyODczLCBcXFwic2hhMjU2XFxcIjogXFxcImFmOTM5YTgwYWE0NTZjYTdkMTIwMTg4OTBjMjFlYWNlMmU5MzcxNGUzMWUyZGYzNmI2ZjQzNGE1MzUyYmY1NjVcXFwifSwgXFxcImhvc3QvcHJlcGFyZV9wYWNrZXQucHlcXFwiOiB7XFxcImJ5dGVzXFxcIjogNzExOCwgXFxcInNoYTI1NlxcXCI6IFxcXCI5NjhhMDEwNWE3NmIwNmZlMDI4MDViMjgzOWFmYWI5MzcwNmYyZTkzYjY0NmE2OTU1YzhlYjMxYTA5NzE1NWE4XFxcIn0sIFxcXCJob3N0L3ByZXBhcmVfcHJvdG9jb2wucHlcXFwiOiB7XFxcImJ5dGVzXFxcIjogMTI0NDcsIFxcXCJzaGEyNTZcXFwiOiBcXFwiYmMyM2U0ZDMyMzAzYTE4MmYwMDZiMzFlZTg2NjAyNzYxMWYwNGQ3ZWFjNjZjZjRlOTMxZTMyNDhhYzlhNWFkNVxcXCJ9LCBcXFwiaG9zdC9ydW5fYm91bmRlZF9yb2dfcGlwZWxpbmUucHlcXFwiOiB7XFxcImJ5dGVzXFxcIjogMjA1NTAsIFxcXCJzaGEyNTZcXFwiOiBcXFwiZjc0ZmYyYzkzMDYwZGZlYzcwOGRjM2YxOGU2ZWZhMzcyNmY5YTUxMzNmYWQ4ZjQ1NTYzNjk3OGQ4YmFmNmU0OVxcXCJ9LCBcXFwib3JpZ2luYWwvRTYucHJpdmF0ZS5qc29uLmd6XFxcIjoge1xcXCJieXRlc1xcXCI6IDE3MjIyMiwgXFxcInNoYTI1NlxcXCI6IFxcXCJkYTdlNzcwMThmNTUxMjZmZTc1Y2I4M2IxMDEzYWMxMTdiNDQ0MzE0MjI4NDM4YTFlMWFiZGU4NjZiNjIwZTNkXFxcIn0sIFxcXCJwcmVwYXJlZC9NT0RFTC5wcml2YXRlLmpzb24uZ3pcXFwiOiB7XFxcImJ5dGVzXFxcIjogMTYxOTIyLCBcXFwic2hhMjU2XFxcIjogXFxcIjVlYjYwY2Q5ZTMxOTliNjM1ZTczZjcyMGNkOWFhOTZkNjhmZjBmMWRlYzM4NDYwZTE0OTA0Zjk4YWFjYTc2ZTVcXFwifSwgXFxcInByZXBhcmVkL1BSRVBBUkFUSU9OX1JFQ0VJUFQuanNvblxcXCI6IHtcXFwiYnl0ZXNcXFwiOiA3MjYsIFxcXCJzaGEyNTZcXFwiOiBcXFwiMGQwYzhhMDc2MDM0NDg0OGY1ODdkZWRlNGRlYTA3ZWUyZTEyYTQ1MGY2MDZjOTNhZGMyNGM1ZTIzYzE0ZGM3MVxcXCJ9LCBcXFwicHJlcGFyZWQvUFJPVE9DT0wuanNvblxcXCI6IHtcXFwiYnl0ZXNcXFwiOiAxMTQ5NSwgXFxcInNoYTI1NlxcXCI6IFxcXCJlYTM5ODFiMmJlZmI1YmY0NmNjYWE0NDM4MTY2MzNiZjA0NjhjYzNiZThjNDJlMDliZjM1N2RmMzJmYWRhODc1XFxcIn0sIFxcXCJwcmVwYXJlZC9zb3VyY2VfZW50cnkucHlcXFwiOiB7XFxcImJ5dGVzXFxcIjogODM2NiwgXFxcInNoYTI1NlxcXCI6IFxcXCJlZGMxZWRiM2JmNWI2MjQ3ZDg3OTU1NjM0ZWFlOTUwYjA0MzZkZDI1Y2RhYjJiZmE0YWU3MTkzYTg5ZjJjODg2XFxcIn0sIFxcXCJwcmVwYXJlZC9zb3VyY2VzLnppcFxcXCI6IHtcXFwiYnl0ZXNcXFwiOiA2MTg3MSwgXFxcInNoYTI1NlxcXCI6IFxcXCJiNWFjYjE2Y2I3MmZlNmY3ODQzMGI5NjRlYzgyMTQwNjI4MWI2MmZkMDg4ZDhjZWM3MmU0Mzc0ZmQxM2JkZGU4XFxcIn19LCBcXFwiYWxsX3JlYWRfYmFja19lcXVhbFxcXCI6IHRydWUsIFxcXCJzaW5nbGVfbGlua19tb2RlXzA2MDBcXFwiOiB0cnVlLCBcXFwic2NpZW5jZV9zdGFydGVkXFxcIjogZmFsc2UsIFxcXCJleGVjdXRpb25fYXV0aG9yaXR5X2luc3RhbGxlZFxcXCI6IGZhbHNlfVxcblwiXG4gIH1cbn0ifV0sImlzRXJyb3IiOmZhbHNlfQ==\",\"delivery_proven\":false,\"eof\":true,\"format\":\"serialized_original_native_sdk_payload_before_operation_metadata_and_transport_normalization\",\"immutable_snapshot\":true,\"next_offset\":6052,\"offset\":0,\"operation_id\":\"427407de20eebb62672c55dba39ed43119eb39889514d336ff51d2f11e8c1daf\",\"ownership_scope\":\"authenticated_private_operator_credential\",\"payload_kind\":\"native_result\",\"result_sha256\":\"62a628708871d7a5170112c08dfc0abf97aa25ddf7d1e151deb931ae2dc3f2e4\",\"session_scope\":\"authenticated_private_operator_credential\",\"total_bytes\":6052}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "upload_original_payload": {
+    "resultType": "complete",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b2bb96c0-d253-30178\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202268657074612d76362d6578636c75736976652d737461727475702d75706c6f6164222c202272656d6f74655f726f6f74223a20222f686f6d652f7169616e2d71692f68657074612d7773702d653034342d736166652d6d617267696e2d76362d3230323631323236222c20227061796c6f6164223a207b226279746573223a203432313838382c2022736861323536223a202234626666333439643833613735616135383230346535383761303136656564623937656237366233343835643535396437653266653363663632323837633937227d2c20226d656d62657273223a207b225041594c4f41445f4d414e49464553542e6a736f6e223a207b226279746573223a20313832322c2022736861323536223a202233353766653530366463366633393039396161313632306664363136373930663763383835386236336266336230356661316534393562343364656536383430227d2c2022686f73742f484f53545f4452495645525f434f4e54524143542e7a682e6d64223a207b226279746573223a20323837332c2022736861323536223a202261663933396138306161343536636137643132303138383930633231656163653265393337313465333165326466333662366634333461353335326266353635227d2c2022686f73742f707265706172655f7061636b65742e7079223a207b226279746573223a20373131382c2022736861323536223a202239363861303130356137366230366665303238303562323833396166616239333730366632653933623634366136393535633865623331613039373135356138227d2c2022686f73742f707265706172655f70726f746f636f6c2e7079223a207b226279746573223a2031323434372c2022736861323536223a202262633233653464333233303361313832663030366233316565383636303237363131663034643765616336366366346539333165333234386163396135616435227d2c2022686f73742f72756e5f626f756e6465645f726f675f706970656c696e652e7079223a207b226279746573223a2032303535302c2022736861323536223a202266373466663263393330363064666563373038646333663138653665666133373236663961353133336661643866343535363336393738643862616636653439227d2c20226f726967696e616c2f45362e707269766174652e6a736f6e2e677a223a207b226279746573223a203137323232322c2022736861323536223a202264613765373730313866353531323666653735636238336231303133616331313762343434333134323238343338613165316162646538363662363230653364227d2c202270726570617265642f4d4f44454c2e707269766174652e6a736f6e2e677a223a207b226279746573223a203136313932322c2022736861323536223a202235656236306364396533313939623633356537336637323063643961613936643638666630663164656333383436306531343930346639386161636137366535227d2c202270726570617265642f5052455041524154494f4e5f524543454950542e6a736f6e223a207b226279746573223a203732362c2022736861323536223a202230643063386130373630333434383438663538376465646534646561303765653265313261343530663630366339336164633234633565323363313464633731227d2c202270726570617265642f50524f544f434f4c2e6a736f6e223a207b226279746573223a2031313439352c2022736861323536223a202265613339383162326265666235626634366363616134343338313636333362663034363863633362653863343265303962663335376466333266616461383735227d2c202270726570617265642f736f757263655f656e7472792e7079223a207b226279746573223a20383336362c2022736861323536223a202265646331656462336266356236323437643837393535363334656165393530623034333664643235636461623262666134616537313933613839663263383836227d2c202270726570617265642f736f75726365732e7a6970223a207b226279746573223a2036313837312c2022736861323536223a202262356163623136636237326665366637383433306239363465633832313430363238316236326664303838643863656337326534333734666431336264646538227d7d2c2022616c6c5f726561645f6261636b5f657175616c223a20747275652c202273696e676c655f6c696e6b5f6d6f64655f30363030223a20747275652c2022736369656e63655f73746172746564223a2066616c73652c2022657865637574696f6e5f617574686f726974795f696e7374616c6c6564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 1748,\n    \"offset\": 0,\n    \"size\": 1748,\n    \"text\": \"{\\\"schema\\\": \\\"hepta-v6-exclusive-startup-upload\\\", \\\"remote_root\\\": \\\"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226\\\", \\\"payload\\\": {\\\"bytes\\\": 421888, \\\"sha256\\\": \\\"4bff349d83a75aa58204e587a016eedb97eb76b3485d559d7e2fe3cf62287c97\\\"}, \\\"members\\\": {\\\"PAYLOAD_MANIFEST.json\\\": {\\\"bytes\\\": 1822, \\\"sha256\\\": \\\"357fe506dc6f39099aa1620fd616790f7c8858b63bf3b05fa1e495b43dee6840\\\"}, \\\"host/HOST_DRIVER_CONTRACT.zh.md\\\": {\\\"bytes\\\": 2873, \\\"sha256\\\": \\\"af939a80aa456ca7d12018890c21eace2e93714e31e2df36b6f434a5352bf565\\\"}, \\\"host/prepare_packet.py\\\": {\\\"bytes\\\": 7118, \\\"sha256\\\": \\\"968a0105a76b06fe02805b2839afab93706f2e93b646a6955c8eb31a097155a8\\\"}, \\\"host/prepare_protocol.py\\\": {\\\"bytes\\\": 12447, \\\"sha256\\\": \\\"bc23e4d32303a182f006b31ee866027611f04d7eac66cf4e931e3248ac9a5ad5\\\"}, \\\"host/run_bounded_rog_pipeline.py\\\": {\\\"bytes\\\": 20550, \\\"sha256\\\": \\\"f74ff2c93060dfec708dc3f18e6efa3726f9a5133fad8f455636978d8baf6e49\\\"}, \\\"original/E6.private.json.gz\\\": {\\\"bytes\\\": 172222, \\\"sha256\\\": \\\"da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d\\\"}, \\\"prepared/MODEL.private.json.gz\\\": {\\\"bytes\\\": 161922, \\\"sha256\\\": \\\"5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5\\\"}, \\\"prepared/PREPARATION_RECEIPT.json\\\": {\\\"bytes\\\": 726, \\\"sha256\\\": \\\"0d0c8a0760344848f587dede4dea07ee2e12a450f606c93adc24c5e23c14dc71\\\"}, \\\"prepared/PROTOCOL.json\\\": {\\\"bytes\\\": 11495, \\\"sha256\\\": \\\"ea3981b2befb5bf46ccaa443816633bf0468cc3be8c42e09bf357df32fada875\\\"}, \\\"prepared/source_entry.py\\\": {\\\"bytes\\\": 8366, \\\"sha256\\\": \\\"edc1edb3bf5b6247d87955634eae950b0436dd25cdab2bfa4ae7193a89f2c886\\\"}, \\\"prepared/sources.zip\\\": {\\\"bytes\\\": 61871, \\\"sha256\\\": \\\"b5acb16cb72fe6f78430b964ec821406281b62fd088d8cec72e4374fd13bdde8\\\"}}, \\\"all_read_back_equal\\\": true, \\\"single_link_mode_0600\\\": true, \\\"science_started\\\": false, \\\"execution_authority_installed\\\": false}\\n\"\n  }\n}"
+      }
+    ],
+    "isError": false
+  },
+  "upload_verified": {
+    "schema": "hepta-v6-exclusive-startup-upload",
+    "remote_root": "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226",
+    "payload": {
+      "bytes": 421888,
+      "sha256": "4bff349d83a75aa58204e587a016eedb97eb76b3485d559d7e2fe3cf62287c97"
+    },
+    "members": {
+      "PAYLOAD_MANIFEST.json": {
+        "bytes": 1822,
+        "sha256": "357fe506dc6f39099aa1620fd616790f7c8858b63bf3b05fa1e495b43dee6840"
+      },
+      "host/HOST_DRIVER_CONTRACT.zh.md": {
+        "bytes": 2873,
+        "sha256": "af939a80aa456ca7d12018890c21eace2e93714e31e2df36b6f434a5352bf565"
+      },
+      "host/prepare_packet.py": {
+        "bytes": 7118,
+        "sha256": "968a0105a76b06fe02805b2839afab93706f2e93b646a6955c8eb31a097155a8"
+      },
+      "host/prepare_protocol.py": {
+        "bytes": 12447,
+        "sha256": "bc23e4d32303a182f006b31ee866027611f04d7eac66cf4e931e3248ac9a5ad5"
+      },
+      "host/run_bounded_rog_pipeline.py": {
+        "bytes": 20550,
+        "sha256": "f74ff2c93060dfec708dc3f18e6efa3726f9a5133fad8f455636978d8baf6e49"
+      },
+      "original/E6.private.json.gz": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "prepared/MODEL.private.json.gz": {
+        "bytes": 161922,
+        "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+      },
+      "prepared/PREPARATION_RECEIPT.json": {
+        "bytes": 726,
+        "sha256": "0d0c8a0760344848f587dede4dea07ee2e12a450f606c93adc24c5e23c14dc71"
+      },
+      "prepared/PROTOCOL.json": {
+        "bytes": 11495,
+        "sha256": "ea3981b2befb5bf46ccaa443816633bf0468cc3be8c42e09bf357df32fada875"
+      },
+      "prepared/source_entry.py": {
+        "bytes": 8366,
+        "sha256": "edc1edb3bf5b6247d87955634eae950b0436dd25cdab2bfa4ae7193a89f2c886"
+      },
+      "prepared/sources.zip": {
+        "bytes": 61871,
+        "sha256": "b5acb16cb72fe6f78430b964ec821406281b62fd088d8cec72e4374fd13bdde8"
+      }
+    },
+    "all_read_back_equal": true,
+    "single_link_mode_0600": true,
+    "science_started": false,
+    "execution_authority_installed": false
+  },
+  "authority_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import os,sys,json,hashlib,stat,resource\\nfrom pathlib import Path\\nresource.setrlimit(resource.RLIMIT_CPU,(15,16));resource.setrlimit(resource.RLIMIT_AS,(256<<20,256<<20));resource.setrlimit(resource.RLIMIT_FSIZE,(4<<20,4<<20));os.umask(0o077)\\ndef pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\\nroot=Path('/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226')\\nrequest=json.load(sys.stdin);files={name:text.encode('utf-8') for name,text in request.items()}\\nassert set(files)=={'AUTHORITY.json','RESOURCE_EXECUTION_BASIS.json','ROG_QUALIFIED_ENVIRONMENT.json'}\\nauth=json.loads(files['AUTHORITY.json']);assert auth['route']=='authorized_bounded_rog_fallback'\\nassert pin((root/'prepared'/'PROTOCOL.json').read_bytes())==auth['protocol']\\nassert {name:pin((root/'host'/name).read_bytes()) for name in auth['host_sources']}==auth['host_sources']\\nassert pin(files['RESOURCE_EXECUTION_BASIS.json'])['sha256']==auth['resource_readiness_receipt_sha256']\\nassert pin(files['ROG_QUALIFIED_ENVIRONMENT.json'])==auth['qualified_environment']\\nenv=json.loads(files['ROG_QUALIFIED_ENVIRONMENT.json']);assert env['ready'] and env['executable']=='/usr/bin/python3'\\nassert env['new_worlds']==env['models_read']==env['fits']==0\\nassert env['caps']['CPU']==[45,46] and env['caps']['AS']==[1<<30,1<<30] and len(env['affinity'])==1\\ndep=Path(auth['PYTHONPATH']);assert str(dep)=='/home/qian-qi/hepta-wsp-e044-v6-deps-20261226'\\nfor name,identity in env['dependency_files'].items():assert pin((dep/name).read_bytes())==identity\\nupload=json.loads((root/'UPLOAD_RECEIPT.json').read_bytes());assert upload['all_read_back_equal'] and not upload['science_started']\\nassert upload['payload']=={'bytes':421888,'sha256':'4bff349d83a75aa58204e587a016eedb97eb76b3485d559d7e2fe3cf62287c97'}\\nassert not (root/'science_run_r1').exists()\\nfor name,raw in files.items():\\n    path=root/name\\n    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_WRONLY,0o600)\\n    with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\\n    s=path.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and path.read_bytes()==raw\\nreceipt={'schema':'hepta-v6-exclusive-authority-install','root':str(root),'files':{name:pin(raw) for name,raw in files.items()},'host_sources':auth['host_sources'],'protocol':auth['protocol'],'interpreter':'/usr/bin/python3','PYTHONPATH':auth['PYTHONPATH'],'scientific_execution_started':False}\\nraw=json.dumps(receipt,sort_keys=True,separators=(',',':')).encode()+bytes([10])\\nwith (root/'AUTHORITY_INSTALL_RECEIPT.json').open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\\nfd=os.open(root,os.O_DIRECTORY);os.fsync(fd);os.close(fd)\\nprint(raw.decode(),end='')\\n\"\n    ],\n    \"created_unix_ms\": 1798295077915,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b2bd441b-d253-301b8\",\n    \"idempotency_key\": \"e044-v6-safe-margin-rog-authority-20261226-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b2bd441b-d253-301b8\",\n    \"request_digest\": \"7c3d8282fd6959d3cdbf33f21ee93f4869d1a16136d0948764b6bd8dd3482a4c\",\n    \"request_fingerprint\": 8952455133391313363,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2bd441b-d253-301b8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2bd441b-d253-301b8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "authority_observations": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798295078494,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b2bd441b-d253-301b8\",\n  \"launch_nonce\": \"9bfb782c965309636c96f364bd5cc1c0\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1075,\n      \"stored\": 1075\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b2bd441b-d253-301b8\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22505954484f4e50415448223a222f686f6d652f7169616e2d71692f68657074612d7773702d653034342d76362d646570732d3230323631323236222c2266696c6573223a7b22415554484f524954592e6a736f6e223a7b226279746573223a313236392c22736861323536223a2235333134313937616538336433383665383537383830646434363666353965313035376161663535306531386165636461373835373434386332353239383536227d2c225245534f555243455f455845435554494f4e5f42415349532e6a736f6e223a7b226279746573223a393932372c22736861323536223a2233333661353539396334393830333535323936386134303430396331326436393666396132646164656634366638643239633530383435323264383832393765227d2c22524f475f5155414c49464945445f454e5649524f4e4d454e542e6a736f6e223a7b226279746573223a323137342c22736861323536223a2232363739373138373966336636326164306338636361373138626338353934383465623532303137396230663230363663376135646530393932343963376262227d7d2c22686f73745f736f7572636573223a7b22707265706172655f7061636b65742e7079223a7b226279746573223a373131382c22736861323536223a2239363861303130356137366230366665303238303562323833396166616239333730366632653933623634366136393535633865623331613039373135356138227d2c22707265706172655f70726f746f636f6c2e7079223a7b226279746573223a31323434372c22736861323536223a2262633233653464333233303361313832663030366233316565383636303237363131663034643765616336366366346539333165333234386163396135616435227d2c2272756e5f626f756e6465645f726f675f706970656c696e652e7079223a7b226279746573223a32303535302c22736861323536223a2266373466663263393330363064666563373038646333663138653665666133373236663961353133336661643866343535363336393738643862616636653439227d7d2c22696e746572707265746572223a222f7573722f62696e2f707974686f6e33222c2270726f746f636f6c223a7b226279746573223a31313439352c22736861323536223a2265613339383162326265666235626634366363616134343338313636333362663034363863633362653863343265303962663335376466333266616461383735227d2c22726f6f74223a222f686f6d652f7169616e2d71692f68657074612d7773702d653034342d736166652d6d617267696e2d76362d3230323631323236222c22736368656d61223a2268657074612d76362d6578636c75736976652d617574686f726974792d696e7374616c6c222c22736369656e74696669635f657865637574696f6e5f73746172746564223a66616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 1075,\n    \"offset\": 0,\n    \"size\": 1075,\n    \"text\": \"{\\\"PYTHONPATH\\\":\\\"/home/qian-qi/hepta-wsp-e044-v6-deps-20261226\\\",\\\"files\\\":{\\\"AUTHORITY.json\\\":{\\\"bytes\\\":1269,\\\"sha256\\\":\\\"5314197ae83d386e857880dd466f59e1057aaf550e18aecda7857448c2529856\\\"},\\\"RESOURCE_EXECUTION_BASIS.json\\\":{\\\"bytes\\\":9927,\\\"sha256\\\":\\\"336a5599c49803552968a40409c12d696f9a2dadef46f8d29c5084522d88297e\\\"},\\\"ROG_QUALIFIED_ENVIRONMENT.json\\\":{\\\"bytes\\\":2174,\\\"sha256\\\":\\\"267971879f3f62ad0c8cca718bc859484eb520179b0f2066c7a5de099249c7bb\\\"}},\\\"host_sources\\\":{\\\"prepare_packet.py\\\":{\\\"bytes\\\":7118,\\\"sha256\\\":\\\"968a0105a76b06fe02805b2839afab93706f2e93b646a6955c8eb31a097155a8\\\"},\\\"prepare_protocol.py\\\":{\\\"bytes\\\":12447,\\\"sha256\\\":\\\"bc23e4d32303a182f006b31ee866027611f04d7eac66cf4e931e3248ac9a5ad5\\\"},\\\"run_bounded_rog_pipeline.py\\\":{\\\"bytes\\\":20550,\\\"sha256\\\":\\\"f74ff2c93060dfec708dc3f18e6efa3726f9a5133fad8f455636978d8baf6e49\\\"}},\\\"interpreter\\\":\\\"/usr/bin/python3\\\",\\\"protocol\\\":{\\\"bytes\\\":11495,\\\"sha256\\\":\\\"ea3981b2befb5bf46ccaa443816633bf0468cc3be8c42e09bf357df32fada875\\\"},\\\"root\\\":\\\"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226\\\",\\\"schema\\\":\\\"hepta-v6-exclusive-authority-install\\\",\\\"scientific_execution_started\\\":false}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "authority_receipt": {
+    "PYTHONPATH": "/home/qian-qi/hepta-wsp-e044-v6-deps-20261226",
+    "files": {
+      "AUTHORITY.json": {
+        "bytes": 1269,
+        "sha256": "5314197ae83d386e857880dd466f59e1057aaf550e18aecda7857448c2529856"
+      },
+      "RESOURCE_EXECUTION_BASIS.json": {
+        "bytes": 9927,
+        "sha256": "336a5599c49803552968a40409c12d696f9a2dadef46f8d29c5084522d88297e"
+      },
+      "ROG_QUALIFIED_ENVIRONMENT.json": {
+        "bytes": 2174,
+        "sha256": "267971879f3f62ad0c8cca718bc859484eb520179b0f2066c7a5de099249c7bb"
+      }
+    },
+    "host_sources": {
+      "prepare_packet.py": {
+        "bytes": 7118,
+        "sha256": "968a0105a76b06fe02805b2839afab93706f2e93b646a6955c8eb31a097155a8"
+      },
+      "prepare_protocol.py": {
+        "bytes": 12447,
+        "sha256": "bc23e4d32303a182f006b31ee866027611f04d7eac66cf4e931e3248ac9a5ad5"
+      },
+      "run_bounded_rog_pipeline.py": {
+        "bytes": 20550,
+        "sha256": "f74ff2c93060dfec708dc3f18e6efa3726f9a5133fad8f455636978d8baf6e49"
+      }
+    },
+    "interpreter": "/usr/bin/python3",
+    "protocol": {
+      "bytes": 11495,
+      "sha256": "ea3981b2befb5bf46ccaa443816633bf0468cc3be8c42e09bf357df32fada875"
+    },
+    "root": "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226",
+    "schema": "hepta-v6-exclusive-authority-install",
+    "scientific_execution_started": false
+  },
+  "science_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/host/run_bounded_rog_pipeline.py",
+      "--prepared",
+      "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/prepared",
+      "--authority",
+      "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/AUTHORITY.json",
+      "--run-root",
+      "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/science_run_r1",
+      "--original-checkpoint",
+      "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/original/E6.private.json.gz",
+      "--interpreter",
+      "/usr/bin/python3"
+    ],
+    "cwd": "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226",
+    "env": {
+      "PYTHONPATH": "/home/qian-qi/hepta-wsp-e044-v6-deps-20261226",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "idempotency_key": "e044-v6-safe-margin-rog-pipeline-20261226-r1",
+    "timeout_seconds": 7300,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15
+  },
+  "science_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/host/run_bounded_rog_pipeline.py\",\n      \"--prepared\",\n      \"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/prepared\",\n      \"--authority\",\n      \"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/AUTHORITY.json\",\n      \"--run-root\",\n      \"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/science_run_r1\",\n      \"--original-checkpoint\",\n      \"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/original/E6.private.json.gz\",\n      \"--interpreter\",\n      \"/usr/bin/python3\"\n    ],\n    \"created_unix_ms\": 1798295102090,\n    \"cwd\": \"/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"PYTHONPATH\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b2bda28a-d253-301c9\",\n    \"idempotency_key\": \"e044-v6-safe-margin-rog-pipeline-20261226-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b2bda28a-d253-301c9\",\n    \"request_digest\": \"ae3f4e05acb90f320cf53ab5761915c12d2eb9447d87556f1c19e57158fcb131\",\n    \"request_fingerprint\": 12555840072411844402,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2bda28a-d253-301c9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2bda28a-d253-301c9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "science_dispatched_once": true,
+  "other_host_science": false,
+  "original_unknown_discovery_unchanged": "1a2b29b7963-d253-2fd4f"
+}

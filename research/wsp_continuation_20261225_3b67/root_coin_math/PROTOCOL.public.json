@@ -1,0 +1,117 @@
+{
+  "artifacts": [
+    "PROTOCOL.json",
+    "RESULT.json",
+    "FRACTIONS.private.json",
+    "SUMMARY.json"
+  ],
+  "baseline_CVaR": "75660473739824333/72057594037927936",
+  "baseline_archive": {
+    "bytes": 10101,
+    "sha256": "f5f3ec21779a41e4039b22256a35c2b0a70deb5271f43bf410b122f0489cb940"
+  },
+  "baseline_files": {
+    "CANDIDATE.private.json": {
+      "bytes": 4050,
+      "sha256": "5fcbe59369b252ff62020a2575fc62aabcc155baa658d86376cafe44e049a1cf"
+    },
+    "PMF_archived_independent_support_safe.private.bin": {
+      "bytes": 69,
+      "sha256": "7c8c135c84de974b2dbeb80785f08d33c49b7c28094c248478c2dd81d5d269ab"
+    },
+    "PMF_learned_exact_support_safe.private.bin": {
+      "bytes": 4156,
+      "sha256": "4d2d362b6edba4bd840f8d0d858f916c1c11567e933a96cecc73e47dec9026d1"
+    },
+    "RESULT.json": {
+      "bytes": 17969,
+      "sha256": "c96ba1080c4ca1b0975b5058c0b64a7bc9ecfe1ab56e57cfd441e7557144a57a"
+    }
+  },
+  "candidate_probabilities": [
+    "exact root probability",
+    "IEEE binary32 nearest-even",
+    "IEEE binary32 downward",
+    "IEEE binary64 nearest-even",
+    "IEEE binary64 downward",
+    "floor(p*2^24)/2^24",
+    "floor(p*2^32)/2^32",
+    "floor(p*2^53)/2^53",
+    "floor(p*2^64)/2^64"
+  ],
+  "compute": {
+    "CPU_hard_seconds": 31,
+    "CPU_soft_seconds": 30,
+    "address_space_bytes": 1073741824,
+    "affinity_CPUs": 1,
+    "artifact_max_bytes": 4194304,
+    "standard_library_only": true,
+    "wall_seconds": 45
+  },
+  "forbidden": [
+    "new LP solves",
+    "new DP solves",
+    "new model forward",
+    "gradient",
+    "sampling",
+    "dependency installation",
+    "original weight edits",
+    "secondary reselection",
+    "population improvement claim"
+  ],
+  "grid_audit": "For the four float candidates and b=24,32,53,64, exact probability of uniform j/2^b < q is ceil(q*2^b)/2^b; no implementation-specific RNG claim",
+  "inputs": {
+    "POLICY.private.json": {
+      "bytes": 4780,
+      "sha256": "d5de6fe26136b951d1219947be29a5bc59cb523d9d6e682a208adc9a0ce35a5a"
+    },
+    "RESULT.json": {
+      "bytes": 15223,
+      "sha256": "acf14e97997e4e6533bda3a1da1ddcd8934d42231ed38246dce14278580a9d5e"
+    }
+  },
+  "native_boundary_probe": "Assess K32 and K32+1 exactly under both archived laws; secondary does not select or alter K32",
+  "native_threshold": "K32=floor(p*2^32), selected from primary source probability before any secondary diagnostic; compare u32 draw < K32",
+  "pre_execution_review_amendment": {
+    "candidates_changed": false,
+    "original_protocol": {
+      "bytes": 4044,
+      "sha256": "73ab440cbfa5cb19591493fa126dc11972be816fb4925ad7aefe69c4e5b0187f"
+    },
+    "original_source": {
+      "bytes": 23603,
+      "sha256": "a3c0ab5f88d25d141868ef9187ecabf85d8cda24e05c416bac8b97f8ebdab01b"
+    },
+    "reason": "Only primary is exactly risk-active. Archived secondary CVaR has nonzero positive slack despite the same display. Preserve exact own-law evaluation and move pure K32 derivation before either law decode.",
+    "science_runs_before_amendment": 0
+  },
+  "provenance": {
+    "original_constrained_protocol": {
+      "bytes": 3248,
+      "sha256": "5130759888163d38b6b9c69454f24919c7abc7cf9c11465f432514fcc9a7e0bb"
+    },
+    "original_constrained_source": {
+      "bytes": 45232,
+      "sha256": "3cfd20f6e31ba7ec4f6c59f91e0f9f5eaa291ce0033e614492309ab633d7f76b"
+    },
+    "runtime_commit": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e"
+  },
+  "quality_budgets": "Exact inherited CVaR and calls; conservative inherited outward Q64 upper for E6 mean, exact conditional PMF metrics",
+  "risk_geometry": "Recover conditional WAIT and immediate SUBMIT_0 laws algebraically; exact finite-support CVaR quantile breakpoints on q in [0,1], interval feasibility and segment slopes",
+  "schema": "hepta-root-coin-qualification-protocol-v1",
+  "scope": {
+    "independent_random_control_parameter": true,
+    "native_execution_qualified_by_this_run": false,
+    "original159_realizability": false,
+    "secondary_diagnostic_only": true
+  },
+  "selected_PMF_pins": "Primary and secondary four-part PMF pins inherited from pinned RESULT.json, checked before decoding",
+  "source": {
+    "bytes": 23981,
+    "sha256": "06437ad75b9929494bfaec7600cd878fe155bd9ac13f12e66a6dd0239369e95c"
+  },
+  "source_baseline_archive": "PRIVATE_INPUTS/SUPPORT_BASELINES.private.zip",
+  "source_optimum_gap": "Use inherited global upper outer Q64 endpoint; do not replace nonzero certificate gap by strict optimality",
+  "source_result_directory": "PRIVATE_INPUTS/ndu_budget_lp_results",
+  "task": "wsp25-3b67-constrained-root-coin-v1"
+}

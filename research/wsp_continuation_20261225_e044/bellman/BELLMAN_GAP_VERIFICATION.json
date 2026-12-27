@@ -1,0 +1,1075 @@
+{
+  "CPU_seconds": 0.6094032719999999,
+  "fixture": {
+    "passed": true,
+    "problem": {
+      "bytes": 512,
+      "sha256": "f1c004fc9270a1363b7c0d5cd9b7be3f7ce436193c3fffaf028d9e3cabd6e0b3"
+    },
+    "scope": "abstract four-node reward MDP, not a Hepta market",
+    "verification": {
+      "J_decomposition_residual": "0",
+      "J_difference_teacher_minus_candidate": "167/300",
+      "candidate": {
+        "actions": {
+          "bytes": 4,
+          "sha256": "43690e5df6d6d606e0adc62b3365cd66549a14245e04e184653acac9a55ecf7a"
+        },
+        "gap_by_action": {
+          "1": "0",
+          "5": "47/300"
+        },
+        "gap_by_tick": {
+          "0": "0",
+          "1": "47/300",
+          "2": "0"
+        },
+        "largest_contributions": [
+          {
+            "action": 5,
+            "fee": "0",
+            "local_Bellman_gap": "47/100",
+            "node": 1,
+            "occupancy": "1/3",
+            "physical": 1,
+            "teacher_action": 1,
+            "tick": 1,
+            "weighted_Bellman_gap": "47/300"
+          }
+        ],
+        "metrics": {
+          "F_eta": "163/300",
+          "J": "163/300",
+          "calls": "8/3",
+          "eta_gap": "0",
+          "mean": "41/50",
+          "pooled_CVaR95": "1",
+          "support": "119/150"
+        },
+        "payoff_support_size": 2,
+        "positive_Bellman_gap_states": 1,
+        "positive_occupancy_states": 4,
+        "root_support_gap": "47/300",
+        "sum_weighted_Bellman_gap": "47/300",
+        "teacher_root": "19/20",
+        "telescoping_residual": "0"
+      },
+      "eta_gap_difference_teacher_minus_candidate": "2/5",
+      "teacher": {
+        "actions": {
+          "bytes": 4,
+          "sha256": "cb912a76b653b6483345f45e78290b01d2883a01052131145c5c2d44b4d408c2"
+        },
+        "gap_by_action": {
+          "1": "0",
+          "5": "0"
+        },
+        "gap_by_tick": {
+          "0": "0",
+          "1": "0",
+          "2": "0"
+        },
+        "largest_contributions": [],
+        "metrics": {
+          "F_eta": "7/10",
+          "J": "11/10",
+          "calls": "3",
+          "eta_gap": "2/5",
+          "mean": "49/50",
+          "pooled_CVaR95": "-3/5",
+          "support": "19/20"
+        },
+        "payoff_support_size": 2,
+        "positive_Bellman_gap_states": 0,
+        "positive_occupancy_states": 4,
+        "root_support_gap": "0",
+        "sum_weighted_Bellman_gap": "0",
+        "teacher_root": "19/20",
+        "telescoping_residual": "0"
+      }
+    }
+  },
+  "helper_sources": {
+    "bellman_gap.py": {
+      "bytes": 9096,
+      "sha256": "b29c31b176353bfce96e769ad4d741b66eb1e437eb134cfd21d607cdf3f7533a"
+    },
+    "verify_bellman_gap.py": {
+      "bytes": 8743,
+      "sha256": "db0a75e69e14b82bfb88c66a3531764b70a2316b65215272c20a1f4996f05318"
+    }
+  },
+  "saved_training_world": {
+    "augmented_states": 780,
+    "budgets_vs_E6": {
+      "adam_raw": {
+        "J_minus_E6": "0",
+        "calls_minus_E6": "0",
+        "mean_minus_E6": "0",
+        "risk_minus_E6": "0"
+      },
+      "direct49_raw": {
+        "J_minus_E6": "0",
+        "calls_minus_E6": "0",
+        "mean_minus_E6": "0",
+        "risk_minus_E6": "0"
+      },
+      "direct_raw": {
+        "J_minus_E6": "0",
+        "calls_minus_E6": "0",
+        "mean_minus_E6": "0",
+        "risk_minus_E6": "0"
+      },
+      "e6": {
+        "J_minus_E6": "0",
+        "calls_minus_E6": "0",
+        "mean_minus_E6": "0",
+        "risk_minus_E6": "0"
+      },
+      "teacher": {
+        "J_minus_E6": "0",
+        "calls_minus_E6": "0",
+        "mean_minus_E6": "0",
+        "risk_minus_E6": "0"
+      },
+      "zero159": {
+        "J_minus_E6": "0",
+        "calls_minus_E6": "0",
+        "mean_minus_E6": "0",
+        "risk_minus_E6": "0"
+      }
+    },
+    "candidate_pins": {
+      "adam_raw": {
+        "bytes": 1272,
+        "sha256": "aa087acad25af771247b840195e1d702036f1e42be0d4a60cf37f4b7050b3f18"
+      },
+      "direct49_raw": {
+        "bytes": 1272,
+        "sha256": "2062a54b7873b3037f7a97e6d3e278358e904c216fe1b9a81de11eee4000784e"
+      },
+      "direct_raw": {
+        "bytes": 1272,
+        "sha256": "a836e61e5e29b07204cec5bc4a802d3c6e49aeda06acdeccf00edaec2efe491d"
+      }
+    },
+    "checkpoint": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "encoder_forwards": 0,
+    "groups": {
+      "all_terminals": {
+        "policies": {
+          "adam_raw": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "b65f0a290c3261742ef6e8e293d16d1ec22aecc67092f6ca141bcf391bb57a54"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "direct49_raw": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "4737716ff7ce7c2a13dec689eb69be7a6c5254ec5895e55db4c001b9d2fccb09"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "direct_raw": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "034907142e13bfcca716f1d3bfc6d2ed5f932c329c1fa2a9e5cb3b4b1189a1f0"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "e6": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "faa7accc7ddeeb93e1699f33f7655adab3da21b6ad702f852e23e50b2b743656"
+              },
+              "gap_by_action": {
+                "3": "0",
+                "4": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "teacher": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "zero159": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "ac10b4daa93fe4ef1e91f6d2d6dc1e374f6e141ee84ff3e22d6b8d489079acc3"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          }
+        },
+        "problem": {
+          "bytes": 380504,
+          "sha256": "f67cd88ffee14d6eb50e90b7a2e70747c7ce5e0851099ab9996275018b62d3b8"
+        }
+      },
+      "fixed_terminal": {
+        "policies": {
+          "adam_raw": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "b65f0a290c3261742ef6e8e293d16d1ec22aecc67092f6ca141bcf391bb57a54"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "direct49_raw": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "4737716ff7ce7c2a13dec689eb69be7a6c5254ec5895e55db4c001b9d2fccb09"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "direct_raw": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "034907142e13bfcca716f1d3bfc6d2ed5f932c329c1fa2a9e5cb3b4b1189a1f0"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "teacher": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          },
+          "zero159": {
+            "J_decomposition_residual": "0",
+            "J_difference_teacher_minus_candidate": "0",
+            "candidate": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "ac10b4daa93fe4ef1e91f6d2d6dc1e374f6e141ee84ff3e22d6b8d489079acc3"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "3": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            },
+            "eta_gap_difference_teacher_minus_candidate": "0",
+            "teacher": {
+              "actions": {
+                "bytes": 780,
+                "sha256": "fa80c438724f09c6744dfb35582870f5bfdb68ae889675c2af9f216560f10e19"
+              },
+              "gap_by_action": {
+                "0": "0",
+                "1": "0",
+                "5": "0"
+              },
+              "gap_by_tick": {
+                "0": "0",
+                "1": "0",
+                "2": "0",
+                "3": "0",
+                "4": "0",
+                "5": "0",
+                "6": "0"
+              },
+              "largest_contributions": [],
+              "metrics": {
+                "F_eta": "686726842921769/28147497671065600",
+                "J": "686726842921769/28147497671065600",
+                "calls": "1",
+                "eta_gap": "0",
+                "mean": "320203049495953/1125899906842624",
+                "pooled_CVaR95": "1",
+                "support": "7723601260688169/28147497671065600"
+              },
+              "payoff_support_size": 2,
+              "positive_Bellman_gap_states": 0,
+              "positive_occupancy_states": 1,
+              "root_support_gap": "0",
+              "sum_weighted_Bellman_gap": "0",
+              "teacher_root": "7723601260688169/28147497671065600",
+              "telescoping_residual": "0"
+            }
+          }
+        },
+        "problem": {
+          "bytes": 158556,
+          "sha256": "9786f76b612c0711e9e9add8e2fbca687266b9bc985dc840117297e44494c24c"
+        }
+      }
+    },
+    "new_training_candidates": 0,
+    "new_worlds": 0,
+    "parameter_writes": 0,
+    "passed": true,
+    "physical_states": 711,
+    "scope": "first saved training world; learned-law state/action attribution only; no test tuning or weight localization",
+    "seal": {
+      "bytes": 61492,
+      "sha256": "53ebbce47d218e9763f670469168bd39fcc79eb1bc2b68c8f790150c3742931c"
+    },
+    "source_pins_checked": true,
+    "used_for_selection": false,
+    "world_file": {
+      "bytes": 250305,
+      "sha256": "47da84d74aa9297f910170787ccc6254ed4f90d53db8cd4612677cafdd9f2bd6"
+    }
+  },
+  "schema": "hepta-readonly-bellman-attribution-v1",
+  "wall_seconds": 0.6215201699997124
+}

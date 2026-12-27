@@ -1,0 +1,511 @@
+{
+  "action_optimizer_admitted": true,
+  "action_profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+  "baseline_job": "1a2ae35ef1a-d253-2838f",
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "control": {
+    "expected_decision": "REJECT",
+    "new_word_bits": [
+      0,
+      0
+    ],
+    "payload_words": [
+      64,
+      65
+    ],
+    "selection": "fixed earlier mechanism ablation; no new label/metric search",
+    "support_tensor": "model.act_head.2.B"
+  },
+  "coordinator_dependencies": {
+    "activation": "private exact byte copies of only required distributions; -I -S remains; no general site/PYTHONPATH",
+    "active_files": [
+      "attr/__init__.py",
+      "attr/__init__.pyi",
+      "attr/_cmp.py",
+      "attr/_cmp.pyi",
+      "attr/_compat.py",
+      "attr/_config.py",
+      "attr/_funcs.py",
+      "attr/_make.py",
+      "attr/_next_gen.py",
+      "attr/_typing_compat.pyi",
+      "attr/_version_info.py",
+      "attr/_version_info.pyi",
+      "attr/converters.py",
+      "attr/converters.pyi",
+      "attr/exceptions.py",
+      "attr/exceptions.pyi",
+      "attr/filters.py",
+      "attr/filters.pyi",
+      "attr/py.typed",
+      "attr/setters.py",
+      "attr/setters.pyi",
+      "attr/validators.py",
+      "attr/validators.pyi",
+      "attrs-25.4.0.dist-info/INSTALLER",
+      "attrs-25.4.0.dist-info/METADATA",
+      "attrs-25.4.0.dist-info/WHEEL",
+      "attrs/__init__.py",
+      "attrs/__init__.pyi",
+      "attrs/converters.py",
+      "attrs/exceptions.py",
+      "attrs/filters.py",
+      "attrs/py.typed",
+      "attrs/setters.py",
+      "attrs/validators.py",
+      "jsonschema-4.19.2.dist-info/INSTALLER",
+      "jsonschema-4.19.2.dist-info/METADATA",
+      "jsonschema-4.19.2.dist-info/WHEEL",
+      "jsonschema-4.19.2.dist-info/entry_points.txt",
+      "jsonschema/__init__.py",
+      "jsonschema/__main__.py",
+      "jsonschema/_format.py",
+      "jsonschema/_keywords.py",
+      "jsonschema/_legacy_keywords.py",
+      "jsonschema/_types.py",
+      "jsonschema/_typing.py",
+      "jsonschema/_utils.py",
+      "jsonschema/benchmarks/__init__.py",
+      "jsonschema/benchmarks/issue232.py",
+      "jsonschema/benchmarks/issue232/issue.json",
+      "jsonschema/benchmarks/json_schema_test_suite.py",
+      "jsonschema/benchmarks/nested_schemas.py",
+      "jsonschema/benchmarks/subcomponents.py",
+      "jsonschema/benchmarks/unused_registry.py",
+      "jsonschema/benchmarks/validator_creation.py",
+      "jsonschema/cli.py",
+      "jsonschema/exceptions.py",
+      "jsonschema/protocols.py",
+      "jsonschema/tests/__init__.py",
+      "jsonschema/tests/_suite.py",
+      "jsonschema/tests/fuzz_validate.py",
+      "jsonschema/tests/test_cli.py",
+      "jsonschema/tests/test_deprecations.py",
+      "jsonschema/tests/test_exceptions.py",
+      "jsonschema/tests/test_format.py",
+      "jsonschema/tests/test_jsonschema_test_suite.py",
+      "jsonschema/tests/test_types.py",
+      "jsonschema/tests/test_utils.py",
+      "jsonschema/tests/test_validators.py",
+      "jsonschema/validators.py",
+      "jsonschema_specifications-2023.12.1.dist-info/INSTALLER",
+      "jsonschema_specifications-2023.12.1.dist-info/METADATA",
+      "jsonschema_specifications-2023.12.1.dist-info/WHEEL",
+      "jsonschema_specifications/__init__.py",
+      "jsonschema_specifications/_core.py",
+      "jsonschema_specifications/schemas/draft201909/metaschema.json",
+      "jsonschema_specifications/schemas/draft201909/vocabularies/applicator",
+      "jsonschema_specifications/schemas/draft201909/vocabularies/content",
+      "jsonschema_specifications/schemas/draft201909/vocabularies/core",
+      "jsonschema_specifications/schemas/draft201909/vocabularies/format",
+      "jsonschema_specifications/schemas/draft201909/vocabularies/meta-data",
+      "jsonschema_specifications/schemas/draft201909/vocabularies/validation",
+      "jsonschema_specifications/schemas/draft202012/metaschema.json",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/applicator",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/content",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/core",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/format-annotation",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/format-assertion",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/meta-data",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/unevaluated",
+      "jsonschema_specifications/schemas/draft202012/vocabularies/validation",
+      "jsonschema_specifications/schemas/draft3/metaschema.json",
+      "jsonschema_specifications/schemas/draft4/metaschema.json",
+      "jsonschema_specifications/schemas/draft6/metaschema.json",
+      "jsonschema_specifications/schemas/draft7/metaschema.json",
+      "jsonschema_specifications/tests/__init__.py",
+      "jsonschema_specifications/tests/test_jsonschema_specifications.py",
+      "referencing-0.36.2.dist-info/INSTALLER",
+      "referencing-0.36.2.dist-info/METADATA",
+      "referencing-0.36.2.dist-info/WHEEL",
+      "referencing/__init__.py",
+      "referencing/_attrs.py",
+      "referencing/_attrs.pyi",
+      "referencing/_core.py",
+      "referencing/exceptions.py",
+      "referencing/jsonschema.py",
+      "referencing/py.typed",
+      "referencing/retrieval.py",
+      "referencing/tests/__init__.py",
+      "referencing/tests/test_core.py",
+      "referencing/tests/test_exceptions.py",
+      "referencing/tests/test_jsonschema.py",
+      "referencing/tests/test_referencing_suite.py",
+      "referencing/tests/test_retrieval.py",
+      "referencing/typing.py",
+      "rpds/__init__.py",
+      "rpds/__init__.pyi",
+      "rpds/py.typed",
+      "rpds/rpds.cpython-314-x86_64-linux-gnu.so",
+      "rpds_py-0.27.1.dist-info/INSTALLER",
+      "rpds_py-0.27.1.dist-info/METADATA",
+      "rpds_py-0.27.1.dist-info/WHEEL"
+    ],
+    "excluded_conditional_dependency": "typing-extensions is only required by referencing for python<3.13; interpreter is fixed3.14.4; actual isolated schema import check is required before run",
+    "inventory_scope": "current installed system package bytes, not a retrospective version assertion about the old successful F32 run",
+    "minimum_interpreter": "original system /usr/bin/python3,3.14.4",
+    "total_bytes": 1614285,
+    "versions": {
+      "attrs": "25.4.0",
+      "jsonschema": "4.19.2",
+      "jsonschema-specifications": "2023.12.1",
+      "referencing": "0.36.2",
+      "rpds-py": "0.27.1"
+    }
+  },
+  "expected_adapters": {
+    "restored": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "stage": {
+      "bytes": 9988,
+      "sha256": "c0181aac1d645767352f19ce63c9f0df252cc5e7fc78dfa907d8021b9c7de912"
+    }
+  },
+  "expected_calls": {
+    "actual_ACT2_head": 144,
+    "backward": 0,
+    "base_hook": 144,
+    "broker": 0,
+    "compile_admission_cases": 1,
+    "full_encoder": 0,
+    "optimizer": 0,
+    "original_v2_inference": 144,
+    "owned_native": 2
+  },
+  "f32_helper": {
+    "bytes": 23425,
+    "sha256": "1491888e3ebf9553b50adec101d9fcba88c2c76af2710a506623421da70275f3"
+  },
+  "fixed_gate": {
+    "ACT40": "raw correct>=original20; original-v2 diagnostic cost<=0.5; coverage>=40",
+    "PRICE32": "all ACT2 logit bytes preserved on rows0..31; not PRICE scorer rerun",
+    "decision_source": "Coordinator recomputes keep/raw correctness from actual evaluator logit bytes and cost/coverage from actual v2 inference output. Evaluator passed flag is insufficient.",
+    "restoration": "all9988 bytes equal; all72 ACT2 logits and original v2 reports equal; zero leases and trusted terminal"
+  },
+  "hepta_package_sha256": "b704385a7c3808646848a6006db5e82633e319ff12dba7618204a0e1eb236d54",
+  "jobctl_binary": {
+    "bytes": 879672,
+    "sha256": "c531df288c47683dda31f344356af84a5ffbfa33f0c98b7159457fd63449be38"
+  },
+  "kernel": {
+    "bytes": 8720,
+    "sha256": "71b61f0b1e3b99183e7543f688ea76056ef1d58e0ffff5fc01cbb32b8bf61e7d"
+  },
+  "kernel_origin": {
+    "commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+    "path": "examples/hia_f32_patch/patch_f32.hia",
+    "repository": "TrillionniumFoundation/Hepta"
+  },
+  "label_binding": {
+    "capture_manifest_sha256": "275be5f17c125871fbc7cc319722336d00d0a53db55f8f86a9a0f92796284180",
+    "original_index_sha256": "b54a802fc8c44cad345eeb3907e08eead4743fea39859292587422fcd105cee3"
+  },
+  "local_inputs": {
+    "reference/COORDINATOR_SYSTEM_DEPENDENCIES.json": {
+      "bytes": 24592,
+      "sha256": "301e93967bb3780a3d603dafcfb31856faa8fc3dda95b89d5019db3477e3b2b5"
+    },
+    "reference/NOOP_LAUNCH_BINDING.json": {
+      "bytes": 1425,
+      "sha256": "ce2a8376bbfae1b9293ec1d31af466108b139ce688ca6cac525cf2e05fe11c4a"
+    },
+    "reference/NOOP_TERMINAL.json": {
+      "bytes": 730,
+      "sha256": "d645672531c04bb0a1167a5b76d761a94c76066d7f453a4ff36c5408328fe8d8"
+    }
+  },
+  "new_sources": {
+    "COORDINATOR_BOOTSTRAP.py": {
+      "bytes": 6283,
+      "sha256": "37128b783b63031e125acaee45c80d50bc2608952a1468f101cc9357fea1370f"
+    },
+    "RUN_LOOP.py": {
+      "bytes": 29784,
+      "sha256": "d55ff66896e6d7dcdbfc5e9149afb81367be3529f4788410ff41321556cfa8f8"
+    },
+    "SEMANTIC_HEAD.py": {
+      "bytes": 21070,
+      "sha256": "1db7e90aea88e017e53724a28b84c0046bb508f2108cf85c26711924761d61a9"
+    },
+    "test_loop_contract.py": {
+      "bytes": 8872,
+      "sha256": "f65d90714a249e16a2d17c1dbfef2b9269c6ec75fc1f676fe9755a9d6d4c1dda"
+    }
+  },
+  "newer_documentary_commit": "05e4420d26772f6e0a9f8270868f83be6b3b0923",
+  "numeric": {
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu"
+  },
+  "ood_return_contract": {
+    "OOD": "same admitted status; action_correct_probs=[None], count=1, actual abs(F32 z0-z1)>10*original temperature, ESCALATE_OOD_ACTION_LOGIT_SHIFT",
+    "acceptance": "OOD is a normal coverage failure, not an evaluator exception; recommendation and row probability remain bound to report",
+    "admitted": true,
+    "normal": "FROZEN_TRAIN_TEMPERATURE_RESEARCH_ONLY; list of one finite actual probability",
+    "whole_None": "only original NO_TRAINING_SUPPORT_ALL_ESCALATE when action_optimizer_admitted=false; rejected by this frozen admitted profile"
+  },
+  "operation_key": "wsp-3b67-f32-semantic-rollback-q2",
+  "operation_root": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/semantic_loop_recovery_v2/run_q2",
+  "paths": {
+    "checkpoint": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/f32_checkpoint.private.safetensors",
+    "f32_helper": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/qualify_f32_route.py",
+    "hepta_source": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/hepta_source",
+    "kernel": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/f32_kernel.hia",
+    "noop_root": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4",
+    "overlay": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_env_v4/overlay",
+    "runtime_binary": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/frozen_runtime_73e12/hepta-runtime",
+    "runtime_source": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/release_source",
+    "sessions_parent": "${OPERATOR_HOME}/hepta-wsp-3b67",
+    "temporary_root": "${OPERATOR_HOME}/hepta-wsp-3b67/native_route_v1/semantic_loop_recovery_v2/run_q2/tmp",
+    "torch_package": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_env_v4/torch"
+  },
+  "previous_prepared_protocol": {
+    "bytes": 14378,
+    "sha256": "bc850160420384c4251fac101a6b1725b20583e8d73da0d5fd2a2870753ff54c"
+  },
+  "recovery_changes": [
+    "distinct output root and operation key after trusted preparation failure",
+    "explicit private dependency closure for coordinator only",
+    "unchanged reviewed RUN_LOOP.py and SEMANTIC_HEAD.py",
+    "unchanged head child -I-S, original Torch/NumPy/inference/cached inputs and gate",
+    "no previous Runtime release gate repeated"
+  ],
+  "recovery_from": {
+    "compile_journal_bytes": 0,
+    "exit_code": 1,
+    "failure": "jsonschema unavailable under coordinator -I-S before first ToolClient hia_describe dispatch",
+    "job_id": "1a2ae9e1a98-d253-28f73",
+    "model_head_forwards": 0,
+    "new_key_requires_no_unknown_invoke": true,
+    "original_records_immutable": true,
+    "original_source_unchanged": true,
+    "owned_HIA_calls": 0,
+    "partial_service_contexts": 0,
+    "partial_service_leases": 0,
+    "partial_service_requests": 0,
+    "partial_service_slots": 0,
+    "result": {
+      "bytes": 8449,
+      "sha256": "7f0d871ca3037b95ada2e128080809e449cd82490bf84336ab8a041edc41a558"
+    },
+    "trusted_terminal": "failed",
+    "worker_started": false
+  },
+  "resources": {
+    "CPU_percent": 200,
+    "artifact_acceptance_limit_bytes": 33554432,
+    "evaluator_CPU_seconds": [
+      90,
+      91
+    ],
+    "evaluator_address_space_bytes": 4294967296,
+    "evaluator_parent_wait_seconds": 135,
+    "evaluator_wall_seconds": 120,
+    "host": "rog",
+    "main_alarm_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "minimum_host_memory_bytes": 6442450944,
+    "minimum_temporary_filesystem_free_bytes": 1073741824,
+    "nice": 19,
+    "supervisor_timeout_seconds": 600,
+    "worker_idle_seconds": 180,
+    "worker_lifetime_seconds": 360
+  },
+  "revision": 3,
+  "rollback": {
+    "failed_evaluation": "failure stays failure even if file rollback succeeds; missing semantic output stays unverified",
+    "input": "actual9516-byte payload returned through Rust binary_read, never a reconstructed candidate",
+    "trigger": "actual frozen gate rejects, or evaluator/controller fails after complete stage output verified",
+    "unknown": "no replay/new key/inverse without complete verified stage bytes; no second inverse if original inverse unknown"
+  },
+  "route_sources": {
+    "Cargo.lock": {
+      "bytes": 90199,
+      "sha256": "d3cda2ac15280c6c5dc864dee1a2eb8481ccbca790d71c54d7ed698c12e79050"
+    },
+    "src/mcp/runtime/effect_owner_fence_tests.rs": {
+      "bytes": 48445,
+      "sha256": "0c8baac305e9c9cc6df9a596b4f82263e3dd7515831ba63c5d2064f465691804"
+    },
+    "src/mcp/server.rs": {
+      "bytes": 194900,
+      "sha256": "bcbb9773545a6e14868b2e2bcab31f8e47ba36101120bb633d59439f11ec81ad"
+    },
+    "src/mcp/server_tests.rs": {
+      "bytes": 60397,
+      "sha256": "b6045129ceafd0238c5c470d57ed0d724828240d31b8df9425a2a9f42ac09616"
+    },
+    "src/mcp/weight.rs": {
+      "bytes": 29882,
+      "sha256": "f25947800fa139793f98b52b17b1899469d360ed195630f596ec00462c0ce031"
+    },
+    "src/mcp/weight_close.rs": {
+      "bytes": 12805,
+      "sha256": "b63a13189a046bcf49563aa1e431389f41534f0f92ed5e1b79272dbf502faf81"
+    },
+    "src/mcp/weight_config.rs": {
+      "bytes": 7957,
+      "sha256": "5f745b180fecf1cd6700e4022e2154132ed4581cce7fb8f23353b601557bbdac"
+    },
+    "src/mcp/weight_native.rs": {
+      "bytes": 16055,
+      "sha256": "a830cdd8f09cae9655c97d94aa4d64885054240ae01431f86a8941703c96ae8e"
+    },
+    "src/mcp/weight_native_cleanup.rs": {
+      "bytes": 16247,
+      "sha256": "ce988f368bc10245e4e4db04a79fc016ba87d5c7d2d91cd755f1ae7d9f4c2cd8"
+    },
+    "src/mcp/weight_native_cleanup_tests.rs": {
+      "bytes": 15983,
+      "sha256": "e72bc277c101af0a4a744f2078e775b3520ba6b905a0b0270f03b604c81cf6bf"
+    },
+    "src/mcp/weight_native_tests.rs": {
+      "bytes": 10769,
+      "sha256": "6e78516af486d3808001490610d5ff863c769acd45ddc55cd803df1eb74ff7b9"
+    },
+    "workers/weight/qualify_native_route.py": {
+      "bytes": 19005,
+      "sha256": "0e6c461d31f85743295cdd5e816c7039bbb44868532eaa22f136502f47137fae"
+    },
+    "workers/weight/qualify_native_route_mcp.py": {
+      "bytes": 19166,
+      "sha256": "ac52f43ff78ad4750f5343ac59954ea54b0b6871b731453764bd3a71ceb1a5c6"
+    },
+    "workers/weight/weight_runtime/native_factory.py": {
+      "bytes": 14313,
+      "sha256": "080c151a056e7b0d608b5ef862435bd141727412a065cd7b84639f145b5fb026"
+    },
+    "workers/weight/weight_runtime/native_lifecycle.py": {
+      "bytes": 26555,
+      "sha256": "3119c75e0ba8325228357ccb86eea0a5dd1063ea3be65b4f5731de8d8712a2cc"
+    },
+    "workers/weight/weight_runtime/transport.py": {
+      "bytes": 25178,
+      "sha256": "297a9759cda1a22d423ee53f4cfa7b720877f73cb60ec7b11e378790f174c01a"
+    }
+  },
+  "runtime_actual_MCP_result_sha256": "76a65e5da19cdeedd73affb4a0a446376618b2f80a424f8960bce91b54edd772",
+  "runtime_binary": {
+    "bytes": 29598104,
+    "sha256": "d9145aec4c88cb00fe7e11e8f0f6925b8f10e81a84388577019d50514c1d0ee8"
+  },
+  "runtime_release_gate_sha256": "cc4ac50dd6536bf7039f8dccddce6ceb542e1792989dbddad1bf165177ec8889",
+  "runtime_source_commit": "73e12d840c9c9a8c47661c0432483d820b01d010",
+  "runtime_source_tree": "75a911b3ab1afb43cff89350dec0fde00853bb8f",
+  "schema": "hepta.f32-semantic-rollback-protocol.v1",
+  "scope": {
+    "automatic_rollback_scope": "isolated adapter artifact/candidate buffer; not live resident adoption",
+    "live_model_mutated": false,
+    "native_quality_role_invoked": false,
+    "new_holdout": false,
+    "old_results_relabelled": false,
+    "prior_33_primitive_cases_rerun": false,
+    "prior_full_Runtime_matrix_rerun": false,
+    "production_adoption": false,
+    "quality_improvement_claim": false,
+    "semantic_backend": "original frozen Torch CPU head; no encoder",
+    "unused_native_roles": [
+      "quality",
+      "affine"
+    ]
+  },
+  "semantic_inputs": {
+    "A": {
+      "bytes": 256,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/CHILD_A.private.f32le",
+      "sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999"
+    },
+    "B": {
+      "bytes": 8,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/CHILD_B.private.f32le",
+      "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f"
+    },
+    "base_bias": {
+      "bytes": 8,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/BASE_ACT_BIAS.private.f32le",
+      "sha256": "2bf279b75c3254967656f10b26460ecbda88397b5e9344ddd56c8b4c6f8ffd90"
+    },
+    "base_logits": {
+      "bytes": 576,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/BASE_LOGITS.private.f32le",
+      "sha256": "d2ba540ca891eb91093abefd035b93fafe5cd984177369049f814dd07098cdf6"
+    },
+    "base_weight": {
+      "bytes": 2048,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/BASE_ACT_WEIGHT.private.f32le",
+      "sha256": "1c6eb4f79ccd9167befead4ee916584039d2a58d9551c4965eb01c815d7baff3"
+    },
+    "baseline_logits": {
+      "bytes": 576,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/REPLAY_LOGITS.private.f32le",
+      "sha256": "d3d4d0633e1d11d736f3936025e88ee373d414e9d809c1016129dc44c4814195"
+    },
+    "baseline_result": {
+      "bytes": 159131,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/RESULT.json",
+      "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+    },
+    "candidate_manifest": {
+      "bytes": 219353,
+      "path": "${OPERATOR_HOME}/wsp0b80-pocket72-parent-child-cpu-inputs-v1/child_candidate.json",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    "features": {
+      "bytes": 73728,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/results_v3/ACT256.private.f32le",
+      "sha256": "abbc9b6c632747650ad5270de0edf40804cf53ad4d9088d73fea3fc012b80d43"
+    },
+    "inference_source": {
+      "bytes": 14484,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/reference/resident_action_v2_research.py",
+      "sha256": "57107c7d5ba3eb72dd20ca7985a454f7c70b9c57dcfe417454fa49396edd5674"
+    },
+    "integrity_source": {
+      "bytes": 7283,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/reference/integrity.py",
+      "sha256": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694"
+    },
+    "labels": {
+      "bytes": 20574,
+      "path": "${OPERATOR_HOME}/wsp0b80-pocket72-parent-child-cpu-inputs-v1/LABELS.private.json",
+      "sha256": "ae55ea11f9ecd10e7def2a485a99958c89f11623bd69ae1bc7a11926ca02f8ec"
+    },
+    "model_source": {
+      "bytes": 4248,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/reference/resident_model.py",
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    "noop_source": {
+      "bytes": 18825,
+      "path": "${OPERATOR_HOME}/hepta-wsp-3b67/act_head_noop_v4/NOOP_SOURCE.py",
+      "sha256": "23344365ad72ae8cd8a74f35282069754200b9a87279e18c548b6d6881f945c3"
+    },
+    "numeric_profile": {
+      "bytes": 13439,
+      "path": "${OPERATOR_HOME}/wsp0b80-pocket72-parent-child-cpu-inputs-v1/REFERENCE_NUMERIC_PROFILE.json",
+      "sha256": "151140588ae83ea55d81439dc3a8be8bbb893d27841e79462adc051039737952"
+    }
+  },
+  "status": "frozen_not_run",
+  "temperature": 2688.9150390625,
+  "temporary_storage_contract": {
+    "artifact_bound_includes_remaining_temporary_files": true,
+    "before_and_after_free_bytes_recorded": true,
+    "coordinator_and_semantic_child": "new mode0700 canonical operation_root/tmp; explicit TMPDIR; no shared /tmp; semantic child validates the same frozen path",
+    "native_worker": "unchanged administrator service roots; pinned Hepta _invoke_lease_body passes _temporary_root=self.store.root to run_native_batch; compiler temporary directories also use store.root",
+    "peak_bytes_claimed": false,
+    "production_profile_changed": false,
+    "retained_tmp_bytes_recorded": true,
+    "worker_environment_changed": false
+  },
+  "timing": {
+    "main_alarm_not_total_cleanup_bound": true,
+    "record_environment_preflight_and_each_evaluator_inventory": true,
+    "record_import_setup_and_actual_forward_separately": true,
+    "record_native_compile_read_eval_cleanup_and_total": true,
+    "source_preparation_cost_separately_documented": true,
+    "training_speedup_claim": false
+  }
+}

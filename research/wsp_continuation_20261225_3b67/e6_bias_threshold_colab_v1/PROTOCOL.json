@@ -1,0 +1,159 @@
+{
+  "actual_data_counts": {
+    "all_Fraction_operations_exhaustively_counted": false,
+    "failure_counter_scope": "Threshold piece/RN counts are added only after a completed state: exact on success, lower bounds on failure. Parent RN attempt/return counters update per individual call.",
+    "gzip_rows_files": 256,
+    "internal_single_threshold_upper_bound": 4158,
+    "parent_RN_adds": 5544,
+    "partial_internal_RN_work_on_failure_may_be_unaccounted": true,
+    "physical_rows": 1386,
+    "rank_comparisons_upper_bound": 2772,
+    "state_threshold_calls_upper_bound": 1386,
+    "world_joins": 128
+  },
+  "approval_required": true,
+  "cost_rule": "Separate cloud inverse tiny, rank tiny, saved-data scan and whole-entry times; do not count old local menus as cloud execution.",
+  "data_manifest": {
+    "bytes": 36797,
+    "sha256": "c38b4c401f63b24cd6e6c523956ca7f1780ba9445875b6f7f2cf6af6da0373fa"
+  },
+  "data_zip": {
+    "bytes": 1259806,
+    "sha256": "b120e4d1023dcdb0491b9be4e668d97bd2b05e0a1ded5845e0528ec74a3fec5c"
+  },
+  "entry": {
+    "bytes": 20392,
+    "sha256": "433d30595cccd285dcb8eab60fe4e3cbefc9d619dfad443ed5cf718054e41432"
+  },
+  "expected_synthetic": {
+    "inverse": {
+      "api": 93,
+      "bisection_RN_additions": 5082,
+      "bisection_predicates": 2541,
+      "direct_helper_fraction_conversions": 95,
+      "refusals": 27,
+      "returns": 66
+    },
+    "rank": {
+      "RN_operations": 0,
+      "api": 32,
+      "pair_comparisons": 15,
+      "proved_cases": 9,
+      "refusals": 18,
+      "returns": 14,
+      "unproved_cases": 5
+    }
+  },
+  "failure_rule": "One task/key. Preserve trusted first failure and all partial artifacts. Unknown means inspect original identity, no new key, parameter/menu changes or automatic rerun. If no row ZIP was produced, emit an explicitly failed metadata ZIP; it is not complete row evidence.",
+  "outputs": [
+    "RESULT.json",
+    "ROWS.private.zip",
+    "ENVIRONMENT.json"
+  ],
+  "prior_evidence": {
+    "e6_bias_threshold_inputs_v1/PACK_MANIFEST.json": {
+      "bytes": 36797,
+      "sha256": "c38b4c401f63b24cd6e6c523956ca7f1780ba9445875b6f7f2cf6af6da0373fa"
+    },
+    "e6_bias_threshold_inputs_v1/PACK_RESULT.json": {
+      "bytes": 853,
+      "sha256": "06c7610389a71a6cb62f01a63c87fd8711917d07c6963dc1d590e1166b47556f"
+    },
+    "e6_bias_threshold_inverse_v1/tiny_q1/RESULT.json": {
+      "bytes": 2382,
+      "sha256": "e8f7b2f468c0bca5f5c47a696de60983f6053b99162327c1c8bfe8b734010a91"
+    },
+    "e6_rank_lock_qualification_v1/tiny_q1/RESULT.json": {
+      "bytes": 2883,
+      "sha256": "b2dc54cde7747f97a5cab56880419733bab516bcd1c90edd2c28010db6eb8968"
+    },
+    "hepta77092_colab_contract_v1/execution_v1/SAVED_ARTIFACT_AUDIT.json": {
+      "bytes": 2966,
+      "sha256": "8785d863905750aac7d3de5e20f3a68ad0ecef500806ceea07c270054568fca5"
+    },
+    "hepta77092_colab_contract_v1/execution_v1/outputs/RESULT.json": {
+      "bytes": 1259,
+      "sha256": "4f64a7aa525aaba7a35ed6e7952387cb15100edeef87e9f4b48af590829f2ab3"
+    }
+  },
+  "resources": {
+    "additional_AS_bytes": 536870912,
+    "additional_CPU_soft_hard": [
+      30,
+      35
+    ],
+    "additional_alarm_seconds": 50,
+    "affinity_cpus": 1,
+    "cgroup_enforced": false,
+    "complete_collected_artifacts_max_bytes": 8388608,
+    "declared_three_artifacts_max_bytes": 7340032,
+    "per_artifact_max_bytes": 4194304,
+    "profile_wall_seconds": 600,
+    "provider_internal_profile": "private-cpu-process-600-as16g-v1",
+    "provider_profile": "private-ml-cpu600-as16g-art96m-v1"
+  },
+  "routing_gate": "Require the 32 previously observed installed routing files unchanged before plan and after release; stop before plan on any mismatch.",
+  "routing_source_pins": {
+    "bytes": 6282,
+    "sha256": "9be54e6bdffdb7b30517704058a0fe7751506711d5ac64fd4ce79d62d9a4d36f"
+  },
+  "rows_zip_success_members": 129,
+  "schema": "hepta.e6.saved-threshold-colab.protocol.v1",
+  "scope": {
+    "candidate_selection": false,
+    "interpretation": "Exact two-RN thresholds on the saved positive-support rows; not full-policy or generalization quality.",
+    "model_calls": 0,
+    "new_NumPy_forward_equivalence": false,
+    "new_graph_PMF_TEST": 0,
+    "new_worlds": 0,
+    "parameter_writes": 0,
+    "saved_positive_rows": 1386,
+    "worlds": 128
+  },
+  "sequence": [
+    "Verify provider actual code SHA and exact private CPU600 profile; observe actual interpreter/direct dependencies.",
+    "Open only fixed source ZIP, verify six original modules and materialize exact bytes.",
+    "Load original RN/threshold/rank modules; run original 93-API inverse menu on this cloud.",
+    "Run original 32-API rank menu on this cloud; keep separate results and counters.",
+    "Only after both menus pass does this entry open actual data ZIP, verify all259 original payloads, and invoke original data_scan.run once.",
+    "Preserve full128 row groups and exact Fraction encodings, including any not-proved rank classifications.",
+    "Recheck every file actually read, all materialized sources, actual entry and selected interpreter dependencies.",
+    "Collect original results/logs/attestations and enforce complete transport size then verify task-owned release."
+  ],
+  "source_manifest": {
+    "bytes": 1379,
+    "sha256": "bd0be3d0ede7518b26c54d2342c85870299187c7fdbae8d002d40c141899b36d"
+  },
+  "source_modules": {
+    "data_scan.py": {
+      "bytes": 12744,
+      "sha256": "ebfdf0d474f4bb39089bf5a999d14cf7977eef8ea2a12820560f34a9b97f6ebc"
+    },
+    "rank_lock.py": {
+      "bytes": 2926,
+      "sha256": "90c46d75828795753d52e151c45111bc41e838b8cce8ec3138b17c981f0a62c7"
+    },
+    "rn64_reference.py": {
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    "test_rank_lock.py": {
+      "bytes": 8670,
+      "sha256": "a1cf75876dea854209ed180a6f71e010b94eb02d29fbeebe295c0ff7492a4ae4"
+    },
+    "test_tiny.py": {
+      "bytes": 10168,
+      "sha256": "f9604db4611cbc7610879dabf376aef8ca1ecc2b4a0f717a27c780c7e0a015a5"
+    },
+    "threshold.py": {
+      "bytes": 8251,
+      "sha256": "dcc684daa6b4b9198759cc0eb609fc3d20eca6895600128a32a58a093222ec01"
+    }
+  },
+  "source_zip": {
+    "bytes": 20536,
+    "sha256": "19d6a2a36e07230167e7654648c243dc6e56dcd7753aaa4d3b112fe3351d0bdc"
+  },
+  "state": "FROZEN_NOT_EXECUTED_AWAITING_ROOT_AUTHORIZATION",
+  "task_id": "wsp3b67-colab-e6-bias-threshold-v1"
+}

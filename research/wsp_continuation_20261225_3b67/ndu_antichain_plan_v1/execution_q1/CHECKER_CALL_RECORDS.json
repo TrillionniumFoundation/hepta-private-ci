@@ -1,0 +1,5395 @@
+[
+  {
+    "label": "two_disjoint",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 400,
+          "numerator": 153
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 400,
+          "numerator": 141
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": 9
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -997
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -3
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 23
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -297
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 9
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": 153
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        },
+        {
+          "calls": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 8,
+            "numerator": 1
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 400,
+          "numerator": 153
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": -3
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "slack_required",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 20,
+          "numerator": 1
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 19
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "hinge_change": {
+          "denominator": 5,
+          "numerator": -4
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 3
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": false
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -251
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": -2
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 2
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 25,
+          "numerator": -49
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "mean": {
+          "denominator": 5,
+          "numerator": -6
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 3
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 10,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          1,
+          {
+            "denominator": 10,
+            "numerator": 9
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 20,
+            "numerator": 1
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "hinge_change": {
+            "denominator": 5,
+            "numerator": -4
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 3
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 10,
+            "numerator": 3
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "hinge_change": {
+            "denominator": 10,
+            "numerator": 1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 2
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 20,
+            "numerator": 11
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 3
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 1
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 5,
+            "numerator": 4
+          },
+          "node_id": "s",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 20,
+          "numerator": 11
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 5,
+          "numerator": 4
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 1
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": false
+      },
+      "residual_measure": [],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "threshold_switch",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 100,
+          "numerator": 93
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "hinge_change": {
+          "denominator": 100,
+          "numerator": 1
+        },
+        "risk_change_upper": {
+          "denominator": 5,
+          "numerator": 1
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": false
+      },
+      "baseline": {
+        "J": {
+          "denominator": 50,
+          "numerator": -63
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": -1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 1
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 100,
+          "numerator": -13
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "mean": {
+          "denominator": 50,
+          "numerator": -1
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 2
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          1,
+          {
+            "denominator": 100,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          1,
+          {
+            "denominator": 100,
+            "numerator": 99
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 100,
+            "numerator": 113
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 50,
+            "numerator": -49
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": -3
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 100,
+            "numerator": 93
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "hinge_change": {
+            "denominator": 100,
+            "numerator": 1
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": 1
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 100,
+            "numerator": 73
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 1
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 50,
+            "numerator": 49
+          },
+          "node_id": "s",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 100,
+          "numerator": 113
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 50,
+          "numerator": 49
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": -3
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "zero_occupancy",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 4,
+            "numerator": -19
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 19
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 2
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "unreached",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "empty_plan",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "plan_00",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 4,
+            "numerator": -19
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 19
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 8,
+            "numerator": -19
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 19
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        },
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "reversed_00",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 4,
+            "numerator": -19
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 19
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 8,
+            "numerator": -19
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 19
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        },
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "plan_01",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 100,
+          "numerator": 13
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": 5
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 4,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 200,
+            "numerator": -799
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 33
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 50,
+            "numerator": -81
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 7
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 100,
+            "numerator": 13
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        },
+        {
+          "calls": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 8,
+            "numerator": 1
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 100,
+          "numerator": 13
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": -1
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "reversed_01",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 100,
+          "numerator": 13
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": 5
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 4,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 200,
+            "numerator": -799
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 33
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 50,
+            "numerator": -81
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 7
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 100,
+            "numerator": 13
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 8,
+            "numerator": 1
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        },
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 100,
+          "numerator": 13
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": -1
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "plan_10",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 400,
+          "numerator": 101
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 400,
+          "numerator": 89
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": 11
+        },
+        "mean": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 4,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -1299
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 14
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -599
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 7
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": 101
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        },
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 400,
+          "numerator": 101
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": -1
+        },
+        "mean": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "reversed_10",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 400,
+          "numerator": 101
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 400,
+          "numerator": 89
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": 11
+        },
+        "mean": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 4,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -1299
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 14
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -599
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 7
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": 101
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "mean": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 0
+        },
+        {
+          "calls": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 400,
+          "numerator": 101
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": -1
+        },
+        "mean": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "plan_11",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 400,
+          "numerator": 153
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 400,
+          "numerator": 141
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": 9
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -997
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -3
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 23
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -297
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 9
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": 153
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        },
+        {
+          "calls": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 8,
+            "numerator": 1
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 400,
+          "numerator": 153
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": -3
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "reversed_11",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 400,
+          "numerator": 153
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 400,
+          "numerator": 141
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": 9
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 4,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -997
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 8,
+            "numerator": -3
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 23
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": -297
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 9
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 400,
+            "numerator": 153
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 8,
+            "numerator": 1
+          },
+          "node_id": "right",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        },
+        {
+          "calls": {
+            "denominator": 4,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "node_id": "left",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 400,
+          "numerator": 153
+        },
+        "calls": {
+          "denominator": 4,
+          "numerator": -3
+        },
+        "mean": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_0",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 10000,
+          "numerator": -3797
+        },
+        "calls": {
+          "denominator": 100,
+          "numerator": 197
+        },
+        "mean": {
+          "denominator": 50,
+          "numerator": -3
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 6
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 10000,
+          "numerator": -3797
+        },
+        "calls": {
+          "denominator": 100,
+          "numerator": 197
+        },
+        "mean": {
+          "denominator": 50,
+          "numerator": -3
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 6
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          1,
+          {
+            "denominator": 100,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          2,
+          {
+            "denominator": 100,
+            "numerator": 97
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 5,
+            "numerator": -1
+          },
+          "baseline_slack": {
+            "denominator": 5,
+            "numerator": 4
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": 4
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          1,
+          {
+            "denominator": 100,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          2,
+          {
+            "denominator": 100,
+            "numerator": 97
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_1",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 2000,
+          "numerator": -1239
+        },
+        "calls": {
+          "denominator": 20,
+          "numerator": 39
+        },
+        "mean": {
+          "denominator": 10,
+          "numerator": -1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 2
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 2000,
+          "numerator": -1239
+        },
+        "calls": {
+          "denominator": 20,
+          "numerator": 39
+        },
+        "mean": {
+          "denominator": 10,
+          "numerator": -1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 2
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          1,
+          {
+            "denominator": 20,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          2,
+          {
+            "denominator": 20,
+            "numerator": 19
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          1,
+          {
+            "denominator": 20,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          2,
+          {
+            "denominator": 20,
+            "numerator": 19
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_2",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 5000,
+          "numerator": 2503
+        },
+        "calls": {
+          "denominator": 50,
+          "numerator": 147
+        },
+        "mean": {
+          "denominator": 25,
+          "numerator": 22
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 7
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 5000,
+          "numerator": 2503
+        },
+        "calls": {
+          "denominator": 50,
+          "numerator": 147
+        },
+        "mean": {
+          "denominator": 25,
+          "numerator": 22
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 7
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 100,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          2,
+          {
+            "denominator": 25,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          3,
+          {
+            "denominator": 20,
+            "numerator": 19
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 5,
+            "numerator": -2
+          },
+          "baseline_slack": {
+            "denominator": 5,
+            "numerator": 8
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 3
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": 8
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 100,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          2,
+          {
+            "denominator": 25,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          3,
+          {
+            "denominator": 20,
+            "numerator": 19
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_3",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 8,
+          "numerator": -1
+        },
+        "baseline_slack": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 2,
+          "numerator": 1
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": false
+      },
+      "baseline": {
+        "J": {
+          "denominator": 50,
+          "numerator": 43
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 2,
+          "numerator": -1
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 50,
+          "numerator": 43
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "risk": {
+          "denominator": 2,
+          "numerator": -1
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 8,
+            "numerator": -9
+          },
+          "baseline_slack": {
+            "denominator": 2,
+            "numerator": 9
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 2,
+            "numerator": 9
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 2,
+            "numerator": 1
+          },
+          1,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_4",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 5000,
+          "numerator": -1347
+        },
+        "calls": {
+          "denominator": 50,
+          "numerator": 147
+        },
+        "mean": {
+          "denominator": 25,
+          "numerator": -1
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 4
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 5000,
+          "numerator": -1347
+        },
+        "calls": {
+          "denominator": 50,
+          "numerator": 147
+        },
+        "mean": {
+          "denominator": 25,
+          "numerator": -1
+        },
+        "risk": {
+          "denominator": 5,
+          "numerator": 4
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          1,
+          {
+            "denominator": 50,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          2,
+          {
+            "denominator": 50,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 25,
+            "numerator": 24
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 20,
+            "numerator": -1
+          },
+          "baseline_slack": {
+            "denominator": 5,
+            "numerator": 1
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": 1
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          1,
+          {
+            "denominator": 50,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -1
+          },
+          2,
+          {
+            "denominator": 50,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 25,
+            "numerator": 24
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_5",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 4,
+          "numerator": -1
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 1
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": false
+      },
+      "baseline": {
+        "J": {
+          "denominator": 50,
+          "numerator": 59
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 7
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": -1
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 50,
+          "numerator": 59
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 7
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": -1
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          7,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          7,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_6",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 4,
+          "numerator": -57
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 57
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 57
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": false
+      },
+      "baseline": {
+        "J": {
+          "denominator": 25,
+          "numerator": -94
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": -3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 3
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 25,
+          "numerator": -94
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": -3
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 3
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 3
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "atom_tail_7",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": false,
+      "all_record_gates_pass": false,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100000,
+          "numerator": 53491
+        },
+        "calls": {
+          "denominator": 1000,
+          "numerator": 3909
+        },
+        "mean": {
+          "denominator": 1000,
+          "numerator": 879
+        },
+        "risk": {
+          "denominator": 50,
+          "numerator": 61
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 100000,
+          "numerator": 53491
+        },
+        "calls": {
+          "denominator": 1000,
+          "numerator": 3909
+        },
+        "mean": {
+          "denominator": 1000,
+          "numerator": 879
+        },
+        "risk": {
+          "denominator": 50,
+          "numerator": 61
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 1000,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          2,
+          {
+            "denominator": 1000,
+            "numerator": 29
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 100,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          4,
+          {
+            "denominator": 50,
+            "numerator": 47
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 20,
+            "numerator": -1
+          },
+          "baseline_slack": {
+            "denominator": 5,
+            "numerator": 1
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": 1
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 5,
+            "numerator": -1
+          },
+          "baseline_slack": {
+            "denominator": 5,
+            "numerator": 4
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 2
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 5,
+            "numerator": 4
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 200,
+            "numerator": -89
+          },
+          "baseline_slack": {
+            "denominator": 50,
+            "numerator": 89
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 3
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 50,
+            "numerator": 89
+          }
+        }
+      ],
+      "contributions": [],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "record_gates": {
+        "J_strict_increase": false,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": -3
+          },
+          1,
+          {
+            "denominator": 1000,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": -2
+          },
+          2,
+          {
+            "denominator": 1000,
+            "numerator": 29
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 100,
+            "numerator": 3
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          4,
+          {
+            "denominator": 50,
+            "numerator": 47
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  },
+  {
+    "label": "reach_sum",
+    "message": "reach sum exceeds antichain necessary bound",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "negative_residual",
+    "message": "negative residual measure",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "negative_reach",
+    "message": "reach range",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "excess_reach",
+    "message": "reach range",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "duplicate_node",
+    "message": "duplicate node",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "list_pmf",
+    "message": "PMF extent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "empty_pmf",
+    "message": "PMF extent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "duplicate_atom",
+    "message": "canonical distinct atom order",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "unsorted_pmf",
+    "message": "canonical distinct atom order",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "zero_mass",
+    "message": "positive mass",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "negative_mass",
+    "message": "positive mass",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "mass_not_one",
+    "message": "PMF total mass",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "float_reward",
+    "message": "reward: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "float_mass",
+    "message": "mass: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_reward",
+    "message": "reward: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_calls",
+    "message": "calls range/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_mass",
+    "message": "mass: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "reward_low",
+    "message": "reward range",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "reward_high",
+    "message": "reward range",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "calls_low",
+    "message": "calls range/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "calls_high",
+    "message": "calls range/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bad_atom_shape",
+    "message": "PMF atom",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "rational_extent",
+    "message": "reward: rational extent",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "nodes_list",
+    "message": "node extent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "selected_list",
+    "message": "selected mapping",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "missing_selection",
+    "message": "missing selected node",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "extra_selection",
+    "message": "extra selected node",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_selected",
+    "message": "selected action absent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "absent_selected",
+    "message": "selected action absent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "float_eta",
+    "message": "anchor eta: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_eta",
+    "message": "anchor eta: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "eta_low",
+    "message": "anchor eta range",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "eta_high",
+    "message": "anchor eta range",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "extra_node_field",
+    "message": "node fields",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "float_reach",
+    "message": "reach: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_reach",
+    "message": "reach: exact int/Fraction required",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_parent",
+    "message": "parent action",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "absent_parent",
+    "message": "parent absent from menu",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "nonascii_id",
+    "message": "node identifier",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "empty_id",
+    "message": "node identifier",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "oversize_id",
+    "message": "node identifier",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "control_id",
+    "message": "node identifier",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "empty_menu",
+    "message": "action menu",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "bool_menu_action",
+    "message": "menu action",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "invalid_menu_action",
+    "message": "menu action",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "missing_node_field",
+    "message": "node fields",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "node_extent",
+    "message": "node extent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "atom_extent",
+    "message": "PMF extent/type",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "aggregate_extent",
+    "message": "aggregate atom extent",
+    "outcome": "contract_refusal"
+  },
+  {
+    "label": "input_preservation",
+    "outcome": "returned",
+    "value": {
+      "adoption": null,
+      "all_anchor_sufficient_gates_pass": true,
+      "all_record_gates_pass": true,
+      "anchor": {
+        "J_change_lower": {
+          "denominator": 200,
+          "numerator": 101
+        },
+        "baseline_slack": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "eta": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "hinge_change": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk_change_upper": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "anchor_sufficient_gates": {
+        "J_lower_strictly_positive": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_upper_nonpositive": true
+      },
+      "baseline": {
+        "J": {
+          "denominator": 100,
+          "numerator": -3
+        },
+        "calls": {
+          "denominator": 1,
+          "numerator": 3
+        },
+        "mean": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate": {
+        "J": {
+          "denominator": 40,
+          "numerator": 19
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": 5
+        },
+        "mean": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "candidate_pmf": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          2,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "complete_threshold_envelope": [
+        {
+          "J_change_lower": {
+            "denominator": 200,
+            "numerator": -349
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 19
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": -1
+          },
+          "hinge_change": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 9
+          }
+        },
+        {
+          "J_change_lower": {
+            "denominator": 200,
+            "numerator": 101
+          },
+          "baseline_slack": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "eta": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "hinge_change": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "risk_change_upper": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "calls": {
+            "denominator": 2,
+            "numerator": -1
+          },
+          "mean": {
+            "denominator": 2,
+            "numerator": 1
+          },
+          "node_id": "a",
+          "parent_action": 0,
+          "reach": {
+            "denominator": 2,
+            "numerator": 1
+          },
+          "selected_action": 1
+        }
+      ],
+      "decision": null,
+      "difference": {
+        "J": {
+          "denominator": 200,
+          "numerator": 101
+        },
+        "calls": {
+          "denominator": 2,
+          "numerator": -1
+        },
+        "mean": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "risk": {
+          "denominator": 1,
+          "numerator": 0
+        }
+      },
+      "external_antecedents": [
+        "complete source-bound finite DAG and law",
+        "true complete-support antichain and true baseline reach probabilities",
+        "all suffix measures include common prefix reward and calls",
+        "same original policy at every other full-support node",
+        "actual saved parameter words implement the specified actions"
+      ],
+      "external_origin_verified": false,
+      "graph_and_antichain_verified": false,
+      "model_quality_qualified": false,
+      "parameter_implementation_verified": false,
+      "production_qualified": false,
+      "reach_sum": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "record_gates": {
+        "J_strict_increase": true,
+        "calls_nonincrease": true,
+        "mean_nondecrease": true,
+        "risk_nonincrease": true
+      },
+      "residual_measure": [
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          3,
+          {
+            "denominator": 2,
+            "numerator": 1
+          }
+        ]
+      ],
+      "schema": "hepta.ndu-antichain.conditional-exact-record.v1",
+      "status": "conditional_exact_record_arithmetic"
+    }
+  }
+]

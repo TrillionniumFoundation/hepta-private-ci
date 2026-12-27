@@ -1,0 +1,9 @@
+# 最终local event v2：独立分布核验装配
+
+source-only，全部142实际输入为null，0tiny/Actor/root-forward/PMF。RUN相对原版仅更新FRONTIER_SOURCE为18602B/d834973c02240f594907c3b32631942b93f5bfe3b6edd099a892b651e527c15e；它绑定local event TASK v2。六个数学/IO模块原字保持，旧12次wire tiny原件继承，不重跑、不冒称实际128world资格。
+
+后续需装入14个metadata原件与128个actor_rows：local event v2 RESULT/EVENTS.private.zip、原输入ZIP/INPUT_BINDING，已完成FullActor RESULT/128行/总action向量，frontier RESULT/实际candidate32B，各生产者可信终态、回收及outer原件。原Actor RUN固定25954B/1f7e2abc653bff460ae09260bef759a856ed890463e7d943e3a480d49f3f3b17。不得用projected或synthetic动作替代。
+
+root核全142身份后才冻结REQUEST/ROOT_APPROVAL/准确命令。旧逻辑key对应互斥未执行版本，不授权旧新各跑一次。RUN_ONCE仅ROOT目录变化、函数AST相同；资源和原interpreter/1050stdlib门不变。两个UNBOUND命令参数不可执行。
+
+未来仍是128个已曝光TRAIN中实际Actor策略的独立forward和pooled比较，不重算event/threshold/选择，不调用模型或新TEST。分布相等只闭合此固定来源域的语义一致性，不是泛化收益。

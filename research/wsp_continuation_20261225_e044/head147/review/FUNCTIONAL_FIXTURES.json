@@ -1,0 +1,67 @@
+{
+  "candidate_selection": false,
+  "checkpoint_reads": 0,
+  "checks": {
+    "absorbed_weight_addition": {
+      "actual_parameter_change": false,
+      "actual_saved_weight_score": 0.0,
+      "meaning": "nonzero requested delta can be absorbed by F64 storage rounding",
+      "planned_residual_score": 1.0
+    },
+    "legal_mask_and_first_tie": {
+      "empty_mask_rejected": true,
+      "illegal_maximum_excluded": true,
+      "tied_legal_action": 2
+    },
+    "real_order_theorem_needs_float_margin_gate": {
+      "F64_action": 1,
+      "ideal_continuation_score": "18014398509481983/18014398509481984",
+      "meaning": "a negative Bellman advantage may round to a tie that favors an earlier continuation index",
+      "real_teacher_action": 5,
+      "stored_continuation_score": 1.0,
+      "terminal_score": 1.0
+    },
+    "rounded_difference_can_false_accept_ball": {
+      "exact_ball_check": false,
+      "exact_realized_difference": "18014398509481985/36028797018963968",
+      "meaning": "lift both saved words to Fraction before subtracting",
+      "naive_ball_check": true,
+      "old_word": "00000000000080bc",
+      "radius": "1/2",
+      "requested": "1/2",
+      "rounded_subtraction_difference": "1/2",
+      "saved_word": "000000000000e03f"
+    },
+    "same_delta_different_evaluation_order": {
+      "actual_saved_weight_score": 2.7755575615628914e-17,
+      "meaning": "even exact parameter addition does not make old-output-plus-residual bit equivalent",
+      "planned_residual_score": 0.0,
+      "realized_delta_exactly_equals_request": true,
+      "residual_action": 0,
+      "saved_actor_action": 1
+    },
+    "scale_must_be_common_and_positive": {
+      "common_positive_preserves_order": true,
+      "different_action_scales_can_reverse_order": true,
+      "negative_scale_reverses_terminal_advantage": true
+    },
+    "zero_addition_is_not_generic_bit_identity": {
+      "after_plus_zero_word": "0000000000000000",
+      "bit_equal": false,
+      "meaning": "zero edit should return the original bytes or copy unchanged words without addition",
+      "numeric_equal": true,
+      "old_word": "0000000000000080"
+    }
+  },
+  "gradient_calls": 0,
+  "passed": true,
+  "production_parameter_writes": 0,
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "schema": "hepta-head147-functional-contract-fixtures-v1",
+  "scope": "synthetic functional counterexamples and necessary contract conditions",
+  "source_sha256": "f103ae29de896a9c30e0d0c88aceca617ff6d17bda001b1c41780f305fd9f046",
+  "world_reads": 0
+}

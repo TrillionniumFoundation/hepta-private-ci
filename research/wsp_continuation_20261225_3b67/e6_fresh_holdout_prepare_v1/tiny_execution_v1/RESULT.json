@@ -1,0 +1,3671 @@
+{
+  "CPU_seconds": 0.42970748200000003,
+  "Core_calls": 0,
+  "HIA_native_calls": 0,
+  "actual_Actor_calls": 0,
+  "actual_TRAIN_TEST_reads": 0,
+  "actual_entropy_calls": 0,
+  "actual_executable": "<RESEARCH_ROOT>/pythia_lan_v1/env/bin/python",
+  "actual_python": "3.11.15 (main, Apr 14 2026, 14:28:36) [Clang 22.1.3 ]",
+  "adoption_authorized": false,
+  "after_errors": [],
+  "after_resource": {
+    "affinity": [
+      0
+    ],
+    "files": {
+      "cpu.max": "100000 100000",
+      "memory.current": "107094016",
+      "memory.max": "536870912"
+    },
+    "nice": 19,
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b187644c-d253-2dfb1.service",
+    "rlimits": {
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_CPU": [
+        30,
+        35
+      ],
+      "RLIMIT_FSIZE": [
+        4194304,
+        4194304
+      ]
+    }
+  },
+  "alarm_excludes_final_hash_and_publication": true,
+  "alarm_remaining_when_cancelled": 44,
+  "before_resource": {
+    "affinity": [
+      0
+    ],
+    "files": {
+      "cpu.max": "100000 100000",
+      "memory.current": "32804864",
+      "memory.max": "536870912"
+    },
+    "nice": 19,
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b187644c-d253-2dfb1.service",
+    "rlimits": {
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_CPU": [
+        30,
+        35
+      ],
+      "RLIMIT_FSIZE": [
+        4194304,
+        4194304
+      ]
+    }
+  },
+  "count_scope": "40 selected top-level checks; nested statistics helpers are not separately instrumented. CPU/wall include them.",
+  "decision": null,
+  "environment_counts": {
+    "ctypes_imports_for_readonly_fenv": 1,
+    "dependency_bytes_hashed_after": 31643997,
+    "dependency_bytes_hashed_before": 31643997,
+    "dependency_files_read_after": 9,
+    "dependency_files_read_before": 9,
+    "fenv_observations": 2,
+    "full_blas_library_observations": 2,
+    "libm_readonly_fegetmode_attempts": 2,
+    "libm_readonly_fegetmode_returns": 2,
+    "libm_readonly_fegetround_attempts": 2,
+    "libm_readonly_fegetround_returns": 2,
+    "numeric_profile_observations": 2,
+    "numpy_import_attempts": 1,
+    "numpy_imports": 1,
+    "observed_blas_binary_hashes": 2,
+    "readonly_fenv_library_loads": 1
+  },
+  "failure": null,
+  "fixture_result": {
+    "Core_calls": 0,
+    "TRAIN_TEST_reads": 0,
+    "actual_Actor_calls": 0,
+    "actual_entropy_calls": 0,
+    "adoption_authorized": false,
+    "conditional_manual_PMFS": 4,
+    "counts": {
+      "expected_refusals": 23,
+      "returns": 17,
+      "top_level_attempts": 40
+    },
+    "decision": null,
+    "errors": [],
+    "failures": [],
+    "generated_worlds": 0,
+    "methods": 16,
+    "native_calls": 0,
+    "numeric_observations": [
+      {
+        "expected_exact_iid_variance": "2",
+        "expected_exact_pooled_mean_and_variance": "0",
+        "iid_mean_lower": "0",
+        "iid_variance_upper": "2",
+        "pooled_mean_lower": "-1/4294967296",
+        "pooled_variance_upper": "1/9223372036854775808",
+        "report": {
+          "binding": {
+            "CVaR_tail_mass": "1/20",
+            "actual_pair_square_includes_cross_term": true,
+            "candidate_bindings": {
+              "candidate": {
+                "bytes": 32,
+                "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            "confidence_failure_alpha": "1/20",
+            "etas": [
+              {
+                "candidate": "candidate",
+                "cohort": "iid",
+                "eta": "1",
+                "law": "independent"
+              },
+              {
+                "candidate": "candidate",
+                "cohort": "iid",
+                "eta": "1",
+                "law": "learned"
+              },
+              {
+                "candidate": "candidate",
+                "cohort": "ood",
+                "eta": "1",
+                "law": "independent"
+              },
+              {
+                "candidate": "candidate",
+                "cohort": "ood",
+                "eta": "1",
+                "law": "learned"
+              },
+              {
+                "candidate": "candidate",
+                "cohort": "pooled",
+                "eta": "1",
+                "law": "independent"
+              },
+              {
+                "candidate": "candidate",
+                "cohort": "pooled",
+                "eta": "1",
+                "law": "learned"
+              }
+            ],
+            "evidence_scope": "synthetic-component-qualification",
+            "expected_pairs": 2,
+            "family_size": 3030,
+            "grid_penalty": "1/274877906944",
+            "groups": [
+              [
+                "learned",
+                "candidate",
+                "e6"
+              ],
+              [
+                "independent",
+                "candidate",
+                "e6"
+              ]
+            ],
+            "log_upper": "12",
+            "old_TEST_or_surrogate_weights_not_reused": true,
+            "pins": {
+              "design_source/PROTOCOL.json": {
+                "bytes": 1669,
+                "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+              },
+              "design_source/RESULT.public.json": {
+                "bytes": 55356,
+                "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+              },
+              "design_source/SOURCE_GRIDS.public.json": {
+                "bytes": 61524,
+                "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+              },
+              "design_source/SUPPORT_RESULT.public.json": {
+                "bytes": 2996,
+                "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+              },
+              "design_source/joint_protocol.json": {
+                "bytes": 12063,
+                "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+              },
+              "numeric_core/alphabet.py": {
+                "bytes": 4221,
+                "sha256": "ae23f81a593edc5347d678bfd41215786973506af7a7b595db0d19d76410de2e"
+              },
+              "numeric_core/intervals.py": {
+                "bytes": 6803,
+                "sha256": "d5b672d6f8a55eea12d7c8ece7befe008658b8b3324b8885463c4d42cf784d45"
+              }
+            },
+            "pooled_unit": "one paired IID/OOD equal-threshold functional average",
+            "schema": "hepta.e6.fresh-holdout.one-comparison-paired-binding.v1"
+          },
+          "binding_sha256": "e9c25d796b8756253478940f0333eb1fb638c94893cc7a7fbe024fe11ff7f559",
+          "counts": {
+            "iid": 2,
+            "ood": 2,
+            "pooled": 2
+          },
+          "current_population_qualification": false,
+          "external_sampling_and_provenance_gate": "not_performed_by_this_numerical_component",
+          "input_files_unchanged": true,
+          "input_records": 4,
+          "interval_coordinates": 3030,
+          "no_policy_execution_or_training_interface": true,
+          "pairs": 2,
+          "production_adoption": false,
+          "schema": "hepta.e6.fresh-holdout.paired-numerical-report.v1",
+          "summaries": [
+            {
+              "candidate": "candidate",
+              "candidate_fixed_eta": "1",
+              "cohort": "iid",
+              "finite_sample_inequalities_pass": false,
+              "independent_observations": 2,
+              "law": "learned",
+              "lower_bounds": {
+                "J": "-69169789877992233149446461361/120892581961462917470617600",
+                "calls": "-336",
+                "mean": "-176864613683433698670725221/1208925819614629174706176",
+                "risk": "-2043085177370333915186906565/1208925819614629174706176"
+              },
+              "parent": "e6",
+              "risk_bottleneck_grid_eta": "-549755813887/549755813888"
+            },
+            {
+              "candidate": "candidate",
+              "candidate_fixed_eta": "1",
+              "cohort": "iid",
+              "finite_sample_inequalities_pass": false,
+              "independent_observations": 2,
+              "law": "independent",
+              "lower_bounds": {
+                "J": "-69169789877992233149446461361/120892581961462917470617600",
+                "calls": "-336",
+                "mean": "-176864613683433698670725221/1208925819614629174706176",
+                "risk": "-2043085177370333915186906565/1208925819614629174706176"
+              },
+              "parent": "e6",
+              "risk_bottleneck_grid_eta": "-549755813887/549755813888"
+            },
+            {
+              "candidate": "candidate",
+              "candidate_fixed_eta": "1",
+              "cohort": "ood",
+              "finite_sample_inequalities_pass": false,
+              "independent_observations": 2,
+              "law": "learned",
+              "lower_bounds": {
+                "J": "-90495241335994292129492080561/120892581961462917470617600",
+                "calls": "-336",
+                "mean": "-212407032780103796970801253/1208925819614629174706176",
+                "risk": "-2753933559303735881188427205/1208925819614629174706176"
+              },
+              "parent": "e6",
+              "risk_bottleneck_grid_eta": "-549755813887/549755813888"
+            },
+            {
+              "candidate": "candidate",
+              "candidate_fixed_eta": "1",
+              "cohort": "ood",
+              "finite_sample_inequalities_pass": false,
+              "independent_observations": 2,
+              "law": "independent",
+              "lower_bounds": {
+                "J": "-90495241335994292129492080561/120892581961462917470617600",
+                "calls": "-336",
+                "mean": "-212407032780103796970801253/1208925819614629174706176",
+                "risk": "-2753933559303735881188427205/1208925819614629174706176"
+              },
+              "parent": "e6",
+              "risk_bottleneck_grid_eta": "-549755813887/549755813888"
+            },
+            {
+              "candidate": "candidate",
+              "candidate_fixed_eta": "1",
+              "cohort": "pooled",
+              "finite_sample_inequalities_pass": false,
+              "independent_observations": 2,
+              "law": "learned",
+              "lower_bounds": {
+                "J": "-89902991057175637899768223289/120892581961462917470617600",
+                "calls": "-101549768848043954453647891/302231454903657293676544",
+                "mean": "-51621132497975162630607379/302231454903657293676544",
+                "risk": "-2753933559303735881188427205/1208925819614629174706176"
+              },
+              "parent": "e6",
+              "risk_bottleneck_grid_eta": "-549755813887/549755813888"
+            },
+            {
+              "candidate": "candidate",
+              "candidate_fixed_eta": "1",
+              "cohort": "pooled",
+              "finite_sample_inequalities_pass": false,
+              "independent_observations": 2,
+              "law": "independent",
+              "lower_bounds": {
+                "J": "-89902991057175637899768223289/120892581961462917470617600",
+                "calls": "-101549768848043954453647891/302231454903657293676544",
+                "mean": "-51621132497975162630607379/302231454903657293676544",
+                "risk": "-2753933559303735881188427205/1208925819614629174706176"
+              },
+              "parent": "e6",
+              "risk_bottleneck_grid_eta": "-549755813887/549755813888"
+            }
+          ]
+        }
+      }
+    ],
+    "real_world_PMFS": 0,
+    "synthetic_helper_counters": {
+      "FAKE_entropy_callback_calls": 1,
+      "synthetic_outcomes_calls": 3,
+      "synthetic_policy_callback_calls": 5,
+      "synthetic_posterior_calls": 4
+    },
+    "top_level_cases": [
+      {
+        "case": "flow.learned.e6",
+        "outcome": "returned"
+      },
+      {
+        "case": "flow.learned.candidate",
+        "outcome": "returned"
+      },
+      {
+        "case": "flow.independent.e6",
+        "outcome": "returned"
+      },
+      {
+        "case": "flow.independent.candidate",
+        "outcome": "returned"
+      },
+      {
+        "case": "cache.first_fee",
+        "outcome": "returned"
+      },
+      {
+        "case": "cache.second_fee",
+        "outcome": "returned"
+      },
+      {
+        "case": "edges.normalized_decimal",
+        "outcome": "returned"
+      },
+      {
+        "case": "flow.bool_action",
+        "error": "ACTUAL_LEGAL_ACTION",
+        "outcome": "refused"
+      },
+      {
+        "case": "flow.unknown_law",
+        "error": "DECLARED_LAW_MODEL_PAIR",
+        "outcome": "refused"
+      },
+      {
+        "case": "flow.empty_mask",
+        "error": "ORIGINAL_SIX_ACTION_MASK",
+        "outcome": "refused"
+      },
+      {
+        "case": "joint.roundtrip",
+        "outcome": "returned"
+      },
+      {
+        "case": "joint.wrong_calls",
+        "error": "EXACT_MEAN_CALLS_AND_AUXILIARY_RANGES",
+        "outcome": "refused"
+      },
+      {
+        "case": "joint.bool_tick",
+        "error": "JOINT_ROW_AND_CALLS",
+        "outcome": "refused"
+      },
+      {
+        "case": "fraction.unreduced",
+        "error": "CANONICAL_REDUCED_FRACTION",
+        "outcome": "refused"
+      },
+      {
+        "case": "fraction.bool",
+        "error": "FRACTION_STRING",
+        "outcome": "refused"
+      },
+      {
+        "case": "pool.mixture_tail",
+        "outcome": "returned"
+      },
+      {
+        "case": "pool.thirds_enclosure",
+        "outcome": "returned"
+      },
+      {
+        "case": "pool.duplicate",
+        "error": "ONE_COMPLETE_WORLD_PER_POOL",
+        "outcome": "refused"
+      },
+      {
+        "case": "pool.partial",
+        "error": "NO_PARTIAL_POOL_REPORT",
+        "outcome": "refused"
+      },
+      {
+        "case": "pool.nonunit_tail",
+        "error": "COMPLETE_UNIT_GRID_PMF",
+        "outcome": "refused"
+      },
+      {
+        "case": "empirical.identical",
+        "outcome": "returned"
+      },
+      {
+        "case": "empirical.missing_law",
+        "error": "EXACT_EMPIRICAL_WORLD_ID",
+        "outcome": "refused"
+      },
+      {
+        "case": "empirical.poisoned_report",
+        "error": "ALL_PREDECLARED_WORLDS_REQUIRED",
+        "outcome": "refused"
+      },
+      {
+        "case": "entropy.fixed_callback",
+        "outcome": "returned"
+      },
+      {
+        "case": "entropy.no_retry",
+        "error": "ONE_ENTROPY_ACQUISITION",
+        "outcome": "refused"
+      },
+      {
+        "case": "entropy.intent_failure",
+        "error": "FIXED_INTENT_WRITE_FAILURE",
+        "outcome": "refused"
+      },
+      {
+        "case": "projection.complete",
+        "outcome": "returned"
+      },
+      {
+        "case": "projection.bad_joint",
+        "error": "EXACT_MEAN_CALLS_AND_AUXILIARY_RANGES",
+        "outcome": "refused"
+      },
+      {
+        "case": "statistics.construct",
+        "outcome": "returned"
+      },
+      {
+        "case": "statistics.pair0",
+        "outcome": "returned"
+      },
+      {
+        "case": "statistics.pair1",
+        "outcome": "returned"
+      },
+      {
+        "case": "statistics.report",
+        "outcome": "returned"
+      },
+      {
+        "case": "statistics.duplicate_pair",
+        "error": "PAIR_ID",
+        "outcome": "refused"
+      },
+      {
+        "case": "statistics.poisoned",
+        "error": "POISONED_STATISTICS",
+        "outcome": "refused"
+      },
+      {
+        "case": "statistics.one_observation",
+        "error": "EXPECTED_PAIRS",
+        "outcome": "refused"
+      },
+      {
+        "case": "statistics.changed_eta",
+        "error": "FRESH_PREDECLARED_FIXED_ETA_ONE",
+        "outcome": "refused"
+      },
+      {
+        "case": "statistics.unbound_candidate",
+        "error": "ONE_FROZEN_B2_CANDIDATE_BINDING",
+        "outcome": "refused"
+      },
+      {
+        "case": "admission.missing_closed_inputs",
+        "error": "CLOSED_FRESH_INPUT_SET_NO_OLD_TEST",
+        "outcome": "refused"
+      },
+      {
+        "case": "admission.null_candidate",
+        "error": "EXACT_INPUT_IDENTITY",
+        "outcome": "refused"
+      },
+      {
+        "case": "admission.wrong_candidate_bytes",
+        "error": "ONE_PRESELECTED_CANDIDATE",
+        "outcome": "refused"
+      }
+    ]
+  },
+  "floating_controls_after": {
+    "blas": {
+      "loaded_blas_file": {
+        "bytes": 25034001,
+        "path": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        }
+      ]
+    },
+    "fenv": {
+      "controls": {
+        "mxcsr_control_bits": 8064,
+        "x87_control_word": 895
+      },
+      "fegetround": 0,
+      "historical_unsaved_floating_environment_claim": false,
+      "inside_BLAS_instruction_sequence_verified": false,
+      "mxcsr": 8098,
+      "mxcsr_status_flags": 34,
+      "raw_femode_hex": "7f030000a21f0000",
+      "reserved_field_observed": 0,
+      "x87_control_word": 895
+    },
+    "files": {
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy-2.3.5.dist-info/RECORD": {
+        "bytes": 125914,
+        "sha256": "87e0b94d524b233acc904a02292901e4748891d64405e806fef1c1013a9bf46a"
+      },
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+        "bytes": 2833617,
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+      },
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+        "bytes": 250985,
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+      },
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "/usr/include/fenv.h": {
+        "bytes": 5862,
+        "sha256": "9489f9fd6585c88ddf3ceee759b0c97cc8071b3cad457c1d3ccfa127bcd6fda5"
+      },
+      "/usr/include/x86_64-linux-gnu/bits/fenv.h": {
+        "bytes": 3370,
+        "sha256": "7a0c516b3dfbcf3d92947769fa8b8e829fda076adb9f55d2d871ff34f565e2c6"
+      },
+      "/usr/include/x86_64-linux-gnu/gnu/libc-version.h": {
+        "bytes": 1264,
+        "sha256": "42f8b40601829209b23b82953268eddc0d55f9bbe88185ca77e29f6ac528652c"
+      },
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "bytes": 2190608,
+        "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+      },
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+        "bytes": 1198376,
+        "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+      }
+    },
+    "floating_status_flags_recorded_not_required_equal": true,
+    "no_rounding_or_exception_control_writes": true
+  },
+  "floating_controls_before": {
+    "blas": {
+      "loaded_blas_file": {
+        "bytes": 25034001,
+        "path": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        }
+      ]
+    },
+    "fenv": {
+      "controls": {
+        "mxcsr_control_bits": 8064,
+        "x87_control_word": 895
+      },
+      "fegetround": 0,
+      "historical_unsaved_floating_environment_claim": false,
+      "inside_BLAS_instruction_sequence_verified": false,
+      "mxcsr": 8098,
+      "mxcsr_status_flags": 34,
+      "raw_femode_hex": "7f030000a21f0000",
+      "reserved_field_observed": 0,
+      "x87_control_word": 895
+    },
+    "files": {
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy-2.3.5.dist-info/RECORD": {
+        "bytes": 125914,
+        "sha256": "87e0b94d524b233acc904a02292901e4748891d64405e806fef1c1013a9bf46a"
+      },
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+        "bytes": 2833617,
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+      },
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+        "bytes": 250985,
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+      },
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "/usr/include/fenv.h": {
+        "bytes": 5862,
+        "sha256": "9489f9fd6585c88ddf3ceee759b0c97cc8071b3cad457c1d3ccfa127bcd6fda5"
+      },
+      "/usr/include/x86_64-linux-gnu/bits/fenv.h": {
+        "bytes": 3370,
+        "sha256": "7a0c516b3dfbcf3d92947769fa8b8e829fda076adb9f55d2d871ff34f565e2c6"
+      },
+      "/usr/include/x86_64-linux-gnu/gnu/libc-version.h": {
+        "bytes": 1264,
+        "sha256": "42f8b40601829209b23b82953268eddc0d55f9bbe88185ca77e29f6ac528652c"
+      },
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "bytes": 2190608,
+        "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+      },
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+        "bytes": 1198376,
+        "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+      }
+    }
+  },
+  "fresh_worlds": 0,
+  "maxrss_KiB_linux": 65916,
+  "numeric_profile_after": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "numpy_core": {
+      "bytes": 10800745,
+      "sha256": "0d0e64bcc05c6c9b888abaf35c3ac090acc884e955c8acbedb54c774533bbb3a"
+    },
+    "python": "3.11.15",
+    "thread_env": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "threadpoolctl": {
+      "source": {
+        "bytes": 50722,
+        "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+      },
+      "version": "3.6.0"
+    },
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      }
+    ]
+  },
+  "numeric_profile_before": {
+    "dependency_import_CPU_seconds": 0.047775106,
+    "dependency_import_wall_seconds": 0.1254904940724373,
+    "numpy_core_file": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy/_core/_multiarray_umath.cpython-311-x86_64-linux-gnu.so",
+    "numpy_file": "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy/__init__.py",
+    "profile": {
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "numpy_core": {
+        "bytes": 10800745,
+        "sha256": "0d0e64bcc05c6c9b888abaf35c3ac090acc884e955c8acbedb54c774533bbb3a"
+      },
+      "python": "3.11.15",
+      "thread_env": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "threadpoolctl": {
+        "source": {
+          "bytes": 50722,
+          "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+        },
+        "version": "3.6.0"
+      },
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        }
+      ]
+    },
+    "scope": "Original recorded NumPy profile; finite four-output GEMV capture is separately word-gated. No universal BLAS or new-bias equivalence claim."
+  },
+  "operation_key": "wsp-3b67-e6-fresh-holdout-contract-tiny-v1-q1",
+  "original_outer_trusted_terminal_required": true,
+  "passed": true,
+  "schema": "hepta.e6.fresh-holdout.tiny-result.v1",
+  "source_after": {
+    "<OPERATOR_HOME>/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 21609352,
+        "sha256": "6ec402210289b1d16bf3440775d3595e93f92e1e0ec808d4607b85f528592159"
+      },
+      "version": [
+        66306,
+        27954395,
+        21609352,
+        1796631696537772277,
+        1796631696538680664,
+        33225,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/DEPENDENCY_BINARIES.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1256,
+        "sha256": "57532b305ebb705e10a1c3d4fbf9f316f745f01e7c96e2298d37c220a68b87ca"
+      },
+      "version": [
+        66306,
+        38304027,
+        1256,
+        1798274502361848701,
+        1798274502362480143,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/ENVIRONMENT_CONTRACT.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1704,
+        "sha256": "d8961a6fd8a2abcec739ea9bc310ce09b0fbf929eba2caa4a701a86f7f34145a"
+      },
+      "version": [
+        66306,
+        38304028,
+        1704,
+        1798274502363639853,
+        1798274502364480155,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/FENV_CONTRACT.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1674,
+        "sha256": "814c118a843840201c3908f5dc6c996d718cc7bd5b7677b22194f17896667534"
+      },
+      "version": [
+        66306,
+        38304031,
+        1674,
+        1798274502365894624,
+        1798274502366480167,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/FREEZE_PREPARED.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 13485,
+        "sha256": "731d44dcf59613bee6888b415b30b948387f96b59f6d25f9866f7ed61dfe048d"
+      },
+      "version": [
+        66306,
+        38304036,
+        13485,
+        1798274502367318757,
+        1798274502367480173,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/IMPLEMENTATION_AND_EXECUTION_PLAN.zh.md": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9318,
+        "sha256": "d7e03248cebe84b7723f179acd9d080b5ba2a551952f65b9250f14267dd61db0"
+      },
+      "version": [
+        66306,
+        38304037,
+        9318,
+        1798274502368751216,
+        1798274502369480186,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/ONE_PAIR_STATISTICS_SOURCE_DIFF.patch": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6024,
+        "sha256": "8ea304bb6845b71786bc4636513214f6d7eb3bf535dff839b814c60de1909ca7"
+      },
+      "version": [
+        66306,
+        38304040,
+        6024,
+        1798274502372892037,
+        1798274502373480210,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/PREPARATION_AUDIT.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 10914,
+        "sha256": "07294fc43e13a1319da2d4adda36d5a5df71e23a657e3c7f45fcc176548a08ed"
+      },
+      "version": [
+        66306,
+        38304042,
+        10914,
+        1798274502374892121,
+        1798274502375480222,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/PROTOCOL_PREPARED.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 22892,
+        "sha256": "96bb1ceed12d81f3c52c3e2536b2bfdac65a2895e72d1ea1c0b808b159d232ea"
+      },
+      "version": [
+        66306,
+        38304047,
+        22892,
+        1798274502376728637,
+        1798274502377480235,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/QUALIFY_TINY.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12879,
+        "sha256": "6a5af0d672047b69970f88218dcd4261b972ff22ceaaf30c981077437218e9fb"
+      },
+      "version": [
+        66306,
+        38304048,
+        12879,
+        1798274502378134456,
+        1798274502378480241,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/REFERENCE_COPY_RECEIPT.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8512,
+        "sha256": "e4de86cd6404ed17f434914d91637710745fb61fdcf19862cbfe1b5cfdea11bd"
+      },
+      "version": [
+        66306,
+        38304050,
+        8512,
+        1798274502379903205,
+        1798274502380480253,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/ROOT_TINY_EXECUTION_APPROVAL.json": {
+      "cap": 1048576,
+      "identity": {
+        "bytes": 1201,
+        "sha256": "20c635c06f13568c208eba941d7dd758eeda0e073d7681d9991c878472cbf7a7"
+      },
+      "version": [
+        66306,
+        38304097,
+        1201,
+        1798274761903834446,
+        1798274761907834464,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/RUN.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 25118,
+        "sha256": "b4b6c69aa12e0e1887ef098e4339450de537afd586db2d0523e5cf2a31f0c9ee"
+      },
+      "version": [
+        66306,
+        38304059,
+        25118,
+        1798274502388887897,
+        1798274502389480308,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/STATISTICS_AND_INFORMATION_PROOF.zh.md": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 10573,
+        "sha256": "c062cadb6eabbc27c36277dfb90f276f02c7c0c4b14d5228fdaeaacf266b79b9"
+      },
+      "version": [
+        66306,
+        38304062,
+        10573,
+        1798274502392665277,
+        1798274502393480332,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/STATISTICS_TRANSFORM_RECEIPT.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3692,
+        "sha256": "984bd3943a147459d49d0031642d0faf2b459d1cd716394e142bfaf89ef5f6cf"
+      },
+      "version": [
+        66306,
+        38304064,
+        3692,
+        1798274502394451429,
+        1798274502394480339,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/TINY_EXPECTED.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3671,
+        "sha256": "b81474b2d9c827aea7adaec633711335f84117f3dd18c51ac90033befa4de374"
+      },
+      "version": [
+        66306,
+        38304066,
+        3671,
+        1798274502395342321,
+        1798274502395480345,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/TINY_REQUEST.json": {
+      "cap": 1048576,
+      "identity": {
+        "bytes": 1019,
+        "sha256": "9c514399194c13517b40dd5ed0f2328df56afaac8d4b14d22ec6d6b58f2739ac"
+      },
+      "version": [
+        66306,
+        38304068,
+        1019,
+        1798274502396895616,
+        1798274502397480357,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/actor_check.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9490,
+        "sha256": "30650275097d378f4cd424b209f04f393a43935725a70bc902a7fb5a6353d453"
+      },
+      "version": [
+        66306,
+        38304070,
+        9490,
+        1798274502398367108,
+        1798274502398480363,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/actor_loader.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 5197,
+        "sha256": "cf63b42e25752d5d23bd11b76bb8edae6704aa0999a99d161c05918c04bc35bc"
+      },
+      "version": [
+        66306,
+        38304071,
+        5197,
+        1798274502399471881,
+        1798274502400480375,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/actual_policy.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3023,
+        "sha256": "d873d4ab5b3e3ed9f3d583ef11fe7e2d4e4f93d039888d96be8b19363b89bdad"
+      },
+      "version": [
+        66306,
+        38304074,
+        3023,
+        1798274502401026820,
+        1798274502401480381,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/bound_io.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6265,
+        "sha256": "66bc7c9b41dbea063efdf8afcf9d172788e4a8b209a97dc538964687dc620b30"
+      },
+      "version": [
+        66306,
+        38304076,
+        6265,
+        1798274502402369008,
+        1798274502402480387,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/controls.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6543,
+        "sha256": "3ffda21035467ca21052c8b2fc7a0ce8d12dae8220ff7264eedb836fd8b6efd1"
+      },
+      "version": [
+        66306,
+        38304077,
+        6543,
+        1798274502403715786,
+        1798274502403715786,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/domain.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4127,
+        "sha256": "5925149bcb90e9e9f33ecc6efdd7012a358326536d3f6e191d9adc4b40ced42c"
+      },
+      "version": [
+        66306,
+        38304079,
+        4127,
+        1798274502404468579,
+        1798274502404480400,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/empirical.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8161,
+        "sha256": "92961f7a0cc74a0ce6bc679b76cfbd0024ceaad974b65e0f916d77d92a0dca36"
+      },
+      "version": [
+        66306,
+        38304080,
+        8161,
+        1798274502405460621,
+        1798274502406480412,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/environment.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3172,
+        "sha256": "6974e9ce55a27723edd8e8d49c113a81123b12a60481e88d8b036d8fc4da5782"
+      },
+      "version": [
+        66306,
+        38304081,
+        3172,
+        1798274502407294072,
+        1798274502407480418,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/evidence_io.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8566,
+        "sha256": "87a24295cdc3fc578fa52465478537ac6ff2bcfc8e6ba27cf17b1e5ee7dc012e"
+      },
+      "version": [
+        66306,
+        38304086,
+        8566,
+        1798274502408653723,
+        1798274502408653723,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/fp_environment.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6220,
+        "sha256": "258a5ca731c0adcc036190da05c46432ee00950f22d7d68f3f97007baa922c6e"
+      },
+      "version": [
+        66306,
+        38304087,
+        6220,
+        1798274502409480430,
+        1798274502410480436,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/one_pair_statistics.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 19137,
+        "sha256": "1e4fe76c24182b943e9ac4b0dac70ad3d7593f448d138ce29125699922306bd2"
+      },
+      "version": [
+        66306,
+        38304088,
+        19137,
+        1798274502411445914,
+        1798274502412480449,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/orchestrate.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9738,
+        "sha256": "657c62601da73da32497d48ef20de48869a6edbe6d05738b75cd9944b67656d0"
+      },
+      "version": [
+        66306,
+        38304089,
+        9738,
+        1798274502413001313,
+        1798274502413480455,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/policy_flow.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8465,
+        "sha256": "5a3dd88f85fdef864d1bb1d8372141367da5a891bbd698f82901beea81d70282"
+      },
+      "version": [
+        66306,
+        38304090,
+        8465,
+        1798274502414579445,
+        1798274502415480467,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/PARENT_HEAD_IDENTITIES.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1440,
+        "sha256": "4ababff09067617ba84b1a6b0ef2903b10c4c48bdd52638975114925684aad83"
+      },
+      "version": [
+        66306,
+        38463221,
+        1440,
+        1798274502416663386,
+        1798274502416663386,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/evaluation/joint_law.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4396,
+        "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+      },
+      "version": [
+        66306,
+        38463224,
+        4396,
+        1798274502417857527,
+        1798274502418480485,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/evaluation/joint_law.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 288,
+        "sha256": "1b18c013c59ca71edd5c83e23b38f7e79de8d644a57c9cdd9bf4adba62bf5dbc"
+      },
+      "version": [
+        66306,
+        38463225,
+        288,
+        1798274502419437081,
+        1798274502420480498,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/checked_replay.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2614,
+        "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+      },
+      "version": [
+        66306,
+        38463227,
+        2614,
+        1798274502421906536,
+        1798274502422480510,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/checked_replay.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 290,
+        "sha256": "6de28363d8c98083588afb16ebc9e73d1ed156c677536db9fc6a574d4f27de47"
+      },
+      "version": [
+        66306,
+        38463228,
+        290,
+        1798274502423581690,
+        1798274502424480522,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/generator.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 423,
+        "sha256": "55002d8c8bac1482503c46ecff74e231872c7fd889081d7adf0696a49691de36"
+      },
+      "version": [
+        66306,
+        38463229,
+        423,
+        1798274502425111631,
+        1798274502425480528,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/generator.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 285,
+        "sha256": "84e5959513939099f7ca3b5b48715bf48826b912b45739d37ac077fbaa635566"
+      },
+      "version": [
+        66306,
+        38463230,
+        285,
+        1798274502426593773,
+        1798274502426593773,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/joint_deploy.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      "version": [
+        66306,
+        38463231,
+        4445,
+        1798274502427476790,
+        1798274502427480540,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/joint_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      "version": [
+        66306,
+        38463232,
+        12845,
+        1798274502428900492,
+        1798274502428900492,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/legacy_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      "version": [
+        66306,
+        38463233,
+        12163,
+        1798274502429845516,
+        1798274502430480559,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/planning.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12785,
+        "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+      },
+      "version": [
+        66306,
+        38463234,
+        12785,
+        1798274502431380937,
+        1798274502431480565,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/planning.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 286,
+        "sha256": "17f92db1007e820d22cccb462d3eec44ca2e25c9c5248f9cba86f03f0c644582"
+      },
+      "version": [
+        66306,
+        38463235,
+        286,
+        1798274502432730510,
+        1798274502432730510,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/proposal_adapter.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4874,
+        "sha256": "427ffb340a24d94e37e32f3a0380546bf1d7493e93e188066edc1ae92b80d14d"
+      },
+      "version": [
+        66306,
+        38463236,
+        4874,
+        1798274502433473985,
+        1798274502433480577,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/proposal_adapter.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 292,
+        "sha256": "62766851c13b0837cf6dc0a45eefb9b706e0dedec606b236756119cc9ae62122"
+      },
+      "version": [
+        66306,
+        38463237,
+        292,
+        1798274502434907446,
+        1798274502435480589,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_audit.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 20554,
+        "sha256": "a6f4fb24c706c989ae716a95a619b032b7bb3f08840dd41cea48492fe0012821"
+      },
+      "version": [
+        66306,
+        38463238,
+        20554,
+        1798274502436892621,
+        1798274502437480602,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_audit.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 287,
+        "sha256": "aa350b48197a6e26614851371d295b7718645981664ab512d5553361b29f1bed"
+      },
+      "version": [
+        66306,
+        38463239,
+        287,
+        1798274502438467898,
+        1798274502439480614,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_head_edit.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 18348,
+        "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+      },
+      "version": [
+        66306,
+        38463240,
+        18348,
+        1798274502440423839,
+        1798274502441480626,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_head_edit.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 291,
+        "sha256": "39665fc4233b1e3938cb69b38ac4595695e63b69311c072156335b59aca2b6a3"
+      },
+      "version": [
+        66306,
+        38463241,
+        291,
+        1798274502442895648,
+        1798274502443480638,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_kaggle_holdout.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 17734,
+        "sha256": "841aad7bf946dd5485760b1883df2ffb6d3a081e56dff9958584f4e23166c484"
+      },
+      "version": [
+        66306,
+        38463242,
+        17734,
+        1798274502444208652,
+        1798274502444480644,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_kaggle_holdout.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 296,
+        "sha256": "814579bbc360d052afffd53e6806d648ea584dfa61476e932efeeaac161e97c9"
+      },
+      "version": [
+        66306,
+        38463243,
+        296,
+        1798274502445764602,
+        1798274502445764602,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/value_core.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 14774,
+        "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+      },
+      "version": [
+        66306,
+        38463244,
+        14774,
+        1798274502446512355,
+        1798274502447480663,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/value_core.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 288,
+        "sha256": "38e3e8edb3e4def93029ea81bc476275d5c4e5cd15d38210515756890c4e84c6"
+      },
+      "version": [
+        66306,
+        38463245,
+        288,
+        1798274502448093853,
+        1798274502448480669,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/capture_head.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 7450,
+        "sha256": "b9fab07acd524dfd6576195feb3a7a2b9230e5b5233145c1573e0ae2fb2735d1"
+      },
+      "version": [
+        66306,
+        38463246,
+        7450,
+        1798274502449621461,
+        1798274502450480681,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/common.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4424,
+        "sha256": "bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a"
+      },
+      "version": [
+        66306,
+        38463247,
+        4424,
+        1798274502450965553,
+        1798274502450965553,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/graph.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2578,
+        "sha256": "1c47ce09de5d42defbccdd59cf64e0d84d78b952bfaddef539a07ffb0134d12d"
+      },
+      "version": [
+        66306,
+        38463248,
+        2578,
+        1798274502451707315,
+        1798274502451707315,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/joint_deploy.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      "version": [
+        66306,
+        38463249,
+        4445,
+        1798274502452910072,
+        1798274502453480699,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/joint_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      "version": [
+        66306,
+        38463250,
+        12845,
+        1798274502454890720,
+        1798274502455480712,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/legacy_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      "version": [
+        66306,
+        38463251,
+        12163,
+        1798274502456350770,
+        1798274502456480718,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_ASSETS.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2192,
+        "sha256": "04a3948d2f0217d06af76fabcffedcd4c0bbbe72302fa32ae9509394a383077d"
+      },
+      "version": [
+        66306,
+        38463252,
+        2192,
+        1798274502457899346,
+        1798274502458480730,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_lazy_eval.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 7356,
+        "sha256": "24545e9651aed27a354b9296ffb691d7d9f7ee7a57a03aef3466158a65c3544a"
+      },
+      "version": [
+        66306,
+        38463253,
+        7356,
+        1798274502459899089,
+        1798274502460480742,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_loader.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8639,
+        "sha256": "92924e1dcc0cf731cc3294c3bd3959e5651f565abad661155e9ad598d1669c03"
+      },
+      "version": [
+        66306,
+        38463254,
+        8639,
+        1798274502461889014,
+        1798274502462480754,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_pair_gate.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 19241,
+        "sha256": "c1d42df4c3129ff9ec76502819ffe54393e14c486e8d4836d4e0acd11bd34246"
+      },
+      "version": [
+        66306,
+        38463255,
+        19241,
+        1798274502463889609,
+        1798274502464480767,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_sampler.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2673,
+        "sha256": "f55b8ca62350c37c8c4c7831d2284967a56d499d90bb39fefbef223f1b3a42b1"
+      },
+      "version": [
+        66306,
+        38463256,
+        2673,
+        1798274502465892127,
+        1798274502466480779,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/rn64_reference.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 17687,
+        "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+      },
+      "version": [
+        66306,
+        38463257,
+        17687,
+        1798274502467277617,
+        1798274502468480791,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/PROTOCOL.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1669,
+        "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+      },
+      "version": [
+        66306,
+        38601632,
+        1669,
+        1798274502470922858,
+        1798274502471480809,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/PROTOCOL.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 307,
+        "sha256": "9bacb018679332d3961b3d5fb3757f6d1539c5507e06f4147115df3f01e66c80"
+      },
+      "version": [
+        66306,
+        38601633,
+        307,
+        1798274502472899328,
+        1798274502473480822,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/RESULT.public.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 55356,
+        "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+      },
+      "version": [
+        66306,
+        38601634,
+        55356,
+        1798274502474891897,
+        1798274502475480834,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/RESULT.public.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 314,
+        "sha256": "acd983e72719cf73eb0834e50256e86739725bf8f2c3cd78e020a16de5d2e971"
+      },
+      "version": [
+        66306,
+        38601635,
+        314,
+        1798274502476894456,
+        1798274502477480846,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SOURCE_GRIDS.public.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 61524,
+        "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+      },
+      "version": [
+        66306,
+        38601636,
+        61524,
+        1798274502478890281,
+        1798274502479480859,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SOURCE_GRIDS.public.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 320,
+        "sha256": "0d6dccd9ebb9d4a1b3b0cbe182d58dc0b9d368380e97c461dac63a26f3ee4183"
+      },
+      "version": [
+        66306,
+        38601637,
+        320,
+        1798274502480516363,
+        1798274502480516363,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SUPPORT_RESULT.public.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2996,
+        "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+      },
+      "version": [
+        66306,
+        38601638,
+        2996,
+        1798274502481750269,
+        1798274502482480877,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SUPPORT_RESULT.public.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 320,
+        "sha256": "7e4b13258a2da30002426d68d81952e4cde48d89c15cf74a8ecdeb9025ab0a89"
+      },
+      "version": [
+        66306,
+        38601639,
+        320,
+        1798274502483335915,
+        1798274502483480883,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/joint_protocol.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12063,
+        "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+      },
+      "version": [
+        66306,
+        38601640,
+        12063,
+        1798274502484779013,
+        1798274502485480895,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/joint_protocol.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 315,
+        "sha256": "7eb7ceb630c516a4980fffa9a6e194caeaf03241c32778a0f91975e79a1392b6"
+      },
+      "version": [
+        66306,
+        38601641,
+        315,
+        1798274502486831185,
+        1798274502488480913,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/alphabet.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4221,
+        "sha256": "ae23f81a593edc5347d678bfd41215786973506af7a7b595db0d19d76410de2e"
+      },
+      "version": [
+        66306,
+        38601643,
+        4221,
+        1798274502489698596,
+        1798274502489698596,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/alphabet.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 304,
+        "sha256": "5e49886a385402011c39dba30e1f084c5ba929a84bd52f813d71c4ebc85bd405"
+      },
+      "version": [
+        66306,
+        38601644,
+        304,
+        1798274502490639712,
+        1798274502491480932,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/intervals.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6803,
+        "sha256": "d5b672d6f8a55eea12d7c8ece7befe008658b8b3324b8885463c4d42cf784d45"
+      },
+      "version": [
+        66306,
+        38601645,
+        6803,
+        1798274502492345414,
+        1798274502492480938,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/intervals.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 305,
+        "sha256": "5a21ec06203a98203c07e270dce61cb4d93871312af499726537583b09a7220d"
+      },
+      "version": [
+        66306,
+        38601646,
+        305,
+        1798274502493880134,
+        1798274502494480950,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 50722,
+        "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+      },
+      "version": [
+        66306,
+        38463258,
+        50722,
+        1798274502495220389,
+        1798274502495480956,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/sampling.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3095,
+        "sha256": "36379890ed604f86dca9e2aa80a967f4e90cd45f3358730690cb00c7eecdba9b"
+      },
+      "version": [
+        66306,
+        38304091,
+        3095,
+        1798274502496651465,
+        1798274502497480968,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/selection_contract.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9224,
+        "sha256": "f103849f71062d6b8c63a65e7f540605638e85822527ab49a840d1698dc4b7ba"
+      },
+      "version": [
+        66306,
+        38304094,
+        9224,
+        1798274502498551852,
+        1798274502498551852,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/test_tiny.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 16233,
+        "sha256": "63d4e4894172e7c7818ff8e9255f77532eed9ee90bd3aff7ebd897a98d8d9592"
+      },
+      "version": [
+        66306,
+        38304095,
+        16233,
+        1798274502499879483,
+        1798274502500480987,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy-2.3.5.dist-info/RECORD": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 125914,
+        "sha256": "87e0b94d524b233acc904a02292901e4748891d64405e806fef1c1013a9bf46a"
+      },
+      "version": [
+        66306,
+        40902620,
+        125914,
+        1798210149283684906,
+        1798210149292489714,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 2833617,
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+      },
+      "version": [
+        66306,
+        40902076,
+        2833617,
+        1798210148422489781,
+        1798210148422489781,
+        33225,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 250985,
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+      },
+      "version": [
+        66306,
+        40902077,
+        250985,
+        1798210148423489781,
+        1798210148423489781,
+        33225,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "version": [
+        66306,
+        40902078,
+        25034001,
+        1798210148483489776,
+        1798210148483489776,
+        33225,
+        1
+      ]
+    },
+    "/usr/include/fenv.h": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 5862,
+        "sha256": "9489f9fd6585c88ddf3ceee759b0c97cc8071b3cad457c1d3ccfa127bcd6fda5"
+      },
+      "version": [
+        66306,
+        17198397,
+        5862,
+        1797868307000000000,
+        1798197691538128119,
+        33188,
+        1
+      ]
+    },
+    "/usr/include/x86_64-linux-gnu/bits/fenv.h": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 3370,
+        "sha256": "7a0c516b3dfbcf3d92947769fa8b8e829fda076adb9f55d2d871ff34f565e2c6"
+      },
+      "version": [
+        66306,
+        17567120,
+        3370,
+        1797868307000000000,
+        1798197691547128112,
+        33188,
+        1
+      ]
+    },
+    "/usr/include/x86_64-linux-gnu/gnu/libc-version.h": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 1264,
+        "sha256": "42f8b40601829209b23b82953268eddc0d55f9bbe88185ca77e29f6ac528652c"
+      },
+      "version": [
+        66306,
+        17567420,
+        1264,
+        1797868307000000000,
+        1798197691561128100,
+        33188,
+        1
+      ]
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 2190608,
+        "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+      },
+      "version": [
+        66306,
+        17170842,
+        2190608,
+        1797868307000000000,
+        1798197692582127257,
+        33261,
+        1
+      ]
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 1198376,
+        "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+      },
+      "version": [
+        66306,
+        17170852,
+        1198376,
+        1797868307000000000,
+        1798197692582127257,
+        33188,
+        1
+      ]
+    }
+  },
+  "source_after_equal": true,
+  "source_before": {
+    "<OPERATOR_HOME>/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 21609352,
+        "sha256": "6ec402210289b1d16bf3440775d3595e93f92e1e0ec808d4607b85f528592159"
+      },
+      "version": [
+        66306,
+        27954395,
+        21609352,
+        1796631696537772277,
+        1796631696538680664,
+        33225,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/DEPENDENCY_BINARIES.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1256,
+        "sha256": "57532b305ebb705e10a1c3d4fbf9f316f745f01e7c96e2298d37c220a68b87ca"
+      },
+      "version": [
+        66306,
+        38304027,
+        1256,
+        1798274502361848701,
+        1798274502362480143,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/ENVIRONMENT_CONTRACT.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1704,
+        "sha256": "d8961a6fd8a2abcec739ea9bc310ce09b0fbf929eba2caa4a701a86f7f34145a"
+      },
+      "version": [
+        66306,
+        38304028,
+        1704,
+        1798274502363639853,
+        1798274502364480155,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/FENV_CONTRACT.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1674,
+        "sha256": "814c118a843840201c3908f5dc6c996d718cc7bd5b7677b22194f17896667534"
+      },
+      "version": [
+        66306,
+        38304031,
+        1674,
+        1798274502365894624,
+        1798274502366480167,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/FREEZE_PREPARED.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 13485,
+        "sha256": "731d44dcf59613bee6888b415b30b948387f96b59f6d25f9866f7ed61dfe048d"
+      },
+      "version": [
+        66306,
+        38304036,
+        13485,
+        1798274502367318757,
+        1798274502367480173,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/IMPLEMENTATION_AND_EXECUTION_PLAN.zh.md": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9318,
+        "sha256": "d7e03248cebe84b7723f179acd9d080b5ba2a551952f65b9250f14267dd61db0"
+      },
+      "version": [
+        66306,
+        38304037,
+        9318,
+        1798274502368751216,
+        1798274502369480186,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/ONE_PAIR_STATISTICS_SOURCE_DIFF.patch": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6024,
+        "sha256": "8ea304bb6845b71786bc4636513214f6d7eb3bf535dff839b814c60de1909ca7"
+      },
+      "version": [
+        66306,
+        38304040,
+        6024,
+        1798274502372892037,
+        1798274502373480210,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/PREPARATION_AUDIT.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 10914,
+        "sha256": "07294fc43e13a1319da2d4adda36d5a5df71e23a657e3c7f45fcc176548a08ed"
+      },
+      "version": [
+        66306,
+        38304042,
+        10914,
+        1798274502374892121,
+        1798274502375480222,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/PROTOCOL_PREPARED.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 22892,
+        "sha256": "96bb1ceed12d81f3c52c3e2536b2bfdac65a2895e72d1ea1c0b808b159d232ea"
+      },
+      "version": [
+        66306,
+        38304047,
+        22892,
+        1798274502376728637,
+        1798274502377480235,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/QUALIFY_TINY.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12879,
+        "sha256": "6a5af0d672047b69970f88218dcd4261b972ff22ceaaf30c981077437218e9fb"
+      },
+      "version": [
+        66306,
+        38304048,
+        12879,
+        1798274502378134456,
+        1798274502378480241,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/REFERENCE_COPY_RECEIPT.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8512,
+        "sha256": "e4de86cd6404ed17f434914d91637710745fb61fdcf19862cbfe1b5cfdea11bd"
+      },
+      "version": [
+        66306,
+        38304050,
+        8512,
+        1798274502379903205,
+        1798274502380480253,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/ROOT_TINY_EXECUTION_APPROVAL.json": {
+      "cap": 1048576,
+      "identity": {
+        "bytes": 1201,
+        "sha256": "20c635c06f13568c208eba941d7dd758eeda0e073d7681d9991c878472cbf7a7"
+      },
+      "version": [
+        66306,
+        38304097,
+        1201,
+        1798274761903834446,
+        1798274761907834464,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/RUN.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 25118,
+        "sha256": "b4b6c69aa12e0e1887ef098e4339450de537afd586db2d0523e5cf2a31f0c9ee"
+      },
+      "version": [
+        66306,
+        38304059,
+        25118,
+        1798274502388887897,
+        1798274502389480308,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/STATISTICS_AND_INFORMATION_PROOF.zh.md": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 10573,
+        "sha256": "c062cadb6eabbc27c36277dfb90f276f02c7c0c4b14d5228fdaeaacf266b79b9"
+      },
+      "version": [
+        66306,
+        38304062,
+        10573,
+        1798274502392665277,
+        1798274502393480332,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/STATISTICS_TRANSFORM_RECEIPT.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3692,
+        "sha256": "984bd3943a147459d49d0031642d0faf2b459d1cd716394e142bfaf89ef5f6cf"
+      },
+      "version": [
+        66306,
+        38304064,
+        3692,
+        1798274502394451429,
+        1798274502394480339,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/TINY_EXPECTED.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3671,
+        "sha256": "b81474b2d9c827aea7adaec633711335f84117f3dd18c51ac90033befa4de374"
+      },
+      "version": [
+        66306,
+        38304066,
+        3671,
+        1798274502395342321,
+        1798274502395480345,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/TINY_REQUEST.json": {
+      "cap": 1048576,
+      "identity": {
+        "bytes": 1019,
+        "sha256": "9c514399194c13517b40dd5ed0f2328df56afaac8d4b14d22ec6d6b58f2739ac"
+      },
+      "version": [
+        66306,
+        38304068,
+        1019,
+        1798274502396895616,
+        1798274502397480357,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/actor_check.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9490,
+        "sha256": "30650275097d378f4cd424b209f04f393a43935725a70bc902a7fb5a6353d453"
+      },
+      "version": [
+        66306,
+        38304070,
+        9490,
+        1798274502398367108,
+        1798274502398480363,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/actor_loader.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 5197,
+        "sha256": "cf63b42e25752d5d23bd11b76bb8edae6704aa0999a99d161c05918c04bc35bc"
+      },
+      "version": [
+        66306,
+        38304071,
+        5197,
+        1798274502399471881,
+        1798274502400480375,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/actual_policy.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3023,
+        "sha256": "d873d4ab5b3e3ed9f3d583ef11fe7e2d4e4f93d039888d96be8b19363b89bdad"
+      },
+      "version": [
+        66306,
+        38304074,
+        3023,
+        1798274502401026820,
+        1798274502401480381,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/bound_io.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6265,
+        "sha256": "66bc7c9b41dbea063efdf8afcf9d172788e4a8b209a97dc538964687dc620b30"
+      },
+      "version": [
+        66306,
+        38304076,
+        6265,
+        1798274502402369008,
+        1798274502402480387,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/controls.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6543,
+        "sha256": "3ffda21035467ca21052c8b2fc7a0ce8d12dae8220ff7264eedb836fd8b6efd1"
+      },
+      "version": [
+        66306,
+        38304077,
+        6543,
+        1798274502403715786,
+        1798274502403715786,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/domain.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4127,
+        "sha256": "5925149bcb90e9e9f33ecc6efdd7012a358326536d3f6e191d9adc4b40ced42c"
+      },
+      "version": [
+        66306,
+        38304079,
+        4127,
+        1798274502404468579,
+        1798274502404480400,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/empirical.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8161,
+        "sha256": "92961f7a0cc74a0ce6bc679b76cfbd0024ceaad974b65e0f916d77d92a0dca36"
+      },
+      "version": [
+        66306,
+        38304080,
+        8161,
+        1798274502405460621,
+        1798274502406480412,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/environment.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3172,
+        "sha256": "6974e9ce55a27723edd8e8d49c113a81123b12a60481e88d8b036d8fc4da5782"
+      },
+      "version": [
+        66306,
+        38304081,
+        3172,
+        1798274502407294072,
+        1798274502407480418,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/evidence_io.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8566,
+        "sha256": "87a24295cdc3fc578fa52465478537ac6ff2bcfc8e6ba27cf17b1e5ee7dc012e"
+      },
+      "version": [
+        66306,
+        38304086,
+        8566,
+        1798274502408653723,
+        1798274502408653723,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/fp_environment.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6220,
+        "sha256": "258a5ca731c0adcc036190da05c46432ee00950f22d7d68f3f97007baa922c6e"
+      },
+      "version": [
+        66306,
+        38304087,
+        6220,
+        1798274502409480430,
+        1798274502410480436,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/one_pair_statistics.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 19137,
+        "sha256": "1e4fe76c24182b943e9ac4b0dac70ad3d7593f448d138ce29125699922306bd2"
+      },
+      "version": [
+        66306,
+        38304088,
+        19137,
+        1798274502411445914,
+        1798274502412480449,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/orchestrate.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9738,
+        "sha256": "657c62601da73da32497d48ef20de48869a6edbe6d05738b75cd9944b67656d0"
+      },
+      "version": [
+        66306,
+        38304089,
+        9738,
+        1798274502413001313,
+        1798274502413480455,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/policy_flow.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8465,
+        "sha256": "5a3dd88f85fdef864d1bb1d8372141367da5a891bbd698f82901beea81d70282"
+      },
+      "version": [
+        66306,
+        38304090,
+        8465,
+        1798274502414579445,
+        1798274502415480467,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/PARENT_HEAD_IDENTITIES.private.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1440,
+        "sha256": "4ababff09067617ba84b1a6b0ef2903b10c4c48bdd52638975114925684aad83"
+      },
+      "version": [
+        66306,
+        38463221,
+        1440,
+        1798274502416663386,
+        1798274502416663386,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/evaluation/joint_law.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4396,
+        "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+      },
+      "version": [
+        66306,
+        38463224,
+        4396,
+        1798274502417857527,
+        1798274502418480485,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/evaluation/joint_law.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 288,
+        "sha256": "1b18c013c59ca71edd5c83e23b38f7e79de8d644a57c9cdd9bf4adba62bf5dbc"
+      },
+      "version": [
+        66306,
+        38463225,
+        288,
+        1798274502419437081,
+        1798274502420480498,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/checked_replay.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2614,
+        "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+      },
+      "version": [
+        66306,
+        38463227,
+        2614,
+        1798274502421906536,
+        1798274502422480510,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/checked_replay.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 290,
+        "sha256": "6de28363d8c98083588afb16ebc9e73d1ed156c677536db9fc6a574d4f27de47"
+      },
+      "version": [
+        66306,
+        38463228,
+        290,
+        1798274502423581690,
+        1798274502424480522,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/generator.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 423,
+        "sha256": "55002d8c8bac1482503c46ecff74e231872c7fd889081d7adf0696a49691de36"
+      },
+      "version": [
+        66306,
+        38463229,
+        423,
+        1798274502425111631,
+        1798274502425480528,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/generator.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 285,
+        "sha256": "84e5959513939099f7ca3b5b48715bf48826b912b45739d37ac077fbaa635566"
+      },
+      "version": [
+        66306,
+        38463230,
+        285,
+        1798274502426593773,
+        1798274502426593773,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/joint_deploy.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      "version": [
+        66306,
+        38463231,
+        4445,
+        1798274502427476790,
+        1798274502427480540,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/joint_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      "version": [
+        66306,
+        38463232,
+        12845,
+        1798274502428900492,
+        1798274502428900492,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/legacy_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      "version": [
+        66306,
+        38463233,
+        12163,
+        1798274502429845516,
+        1798274502430480559,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/planning.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12785,
+        "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+      },
+      "version": [
+        66306,
+        38463234,
+        12785,
+        1798274502431380937,
+        1798274502431480565,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/planning.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 286,
+        "sha256": "17f92db1007e820d22cccb462d3eec44ca2e25c9c5248f9cba86f03f0c644582"
+      },
+      "version": [
+        66306,
+        38463235,
+        286,
+        1798274502432730510,
+        1798274502432730510,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/proposal_adapter.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4874,
+        "sha256": "427ffb340a24d94e37e32f3a0380546bf1d7493e93e188066edc1ae92b80d14d"
+      },
+      "version": [
+        66306,
+        38463236,
+        4874,
+        1798274502433473985,
+        1798274502433480577,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/proposal_adapter.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 292,
+        "sha256": "62766851c13b0837cf6dc0a45eefb9b706e0dedec606b236756119cc9ae62122"
+      },
+      "version": [
+        66306,
+        38463237,
+        292,
+        1798274502434907446,
+        1798274502435480589,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_audit.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 20554,
+        "sha256": "a6f4fb24c706c989ae716a95a619b032b7bb3f08840dd41cea48492fe0012821"
+      },
+      "version": [
+        66306,
+        38463238,
+        20554,
+        1798274502436892621,
+        1798274502437480602,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_audit.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 287,
+        "sha256": "aa350b48197a6e26614851371d295b7718645981664ab512d5553361b29f1bed"
+      },
+      "version": [
+        66306,
+        38463239,
+        287,
+        1798274502438467898,
+        1798274502439480614,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_head_edit.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 18348,
+        "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+      },
+      "version": [
+        66306,
+        38463240,
+        18348,
+        1798274502440423839,
+        1798274502441480626,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_head_edit.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 291,
+        "sha256": "39665fc4233b1e3938cb69b38ac4595695e63b69311c072156335b59aca2b6a3"
+      },
+      "version": [
+        66306,
+        38463241,
+        291,
+        1798274502442895648,
+        1798274502443480638,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_kaggle_holdout.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 17734,
+        "sha256": "841aad7bf946dd5485760b1883df2ffb6d3a081e56dff9958584f4e23166c484"
+      },
+      "version": [
+        66306,
+        38463242,
+        17734,
+        1798274502444208652,
+        1798274502444480644,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/run_kaggle_holdout.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 296,
+        "sha256": "814579bbc360d052afffd53e6806d648ea584dfa61476e932efeeaac161e97c9"
+      },
+      "version": [
+        66306,
+        38463243,
+        296,
+        1798274502445764602,
+        1798274502445764602,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/value_core.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 14774,
+        "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+      },
+      "version": [
+        66306,
+        38463244,
+        14774,
+        1798274502446512355,
+        1798274502447480663,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/assets/learned/value_core.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 288,
+        "sha256": "38e3e8edb3e4def93029ea81bc476275d5c4e5cd15d38210515756890c4e84c6"
+      },
+      "version": [
+        66306,
+        38463245,
+        288,
+        1798274502448093853,
+        1798274502448480669,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/capture_head.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 7450,
+        "sha256": "b9fab07acd524dfd6576195feb3a7a2b9230e5b5233145c1573e0ae2fb2735d1"
+      },
+      "version": [
+        66306,
+        38463246,
+        7450,
+        1798274502449621461,
+        1798274502450480681,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/common.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4424,
+        "sha256": "bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a"
+      },
+      "version": [
+        66306,
+        38463247,
+        4424,
+        1798274502450965553,
+        1798274502450965553,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/graph.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2578,
+        "sha256": "1c47ce09de5d42defbccdd59cf64e0d84d78b952bfaddef539a07ffb0134d12d"
+      },
+      "version": [
+        66306,
+        38463248,
+        2578,
+        1798274502451707315,
+        1798274502451707315,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/joint_deploy.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      "version": [
+        66306,
+        38463249,
+        4445,
+        1798274502452910072,
+        1798274502453480699,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/joint_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      "version": [
+        66306,
+        38463250,
+        12845,
+        1798274502454890720,
+        1798274502455480712,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/legacy_task.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      "version": [
+        66306,
+        38463251,
+        12163,
+        1798274502456350770,
+        1798274502456480718,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_ASSETS.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2192,
+        "sha256": "04a3948d2f0217d06af76fabcffedcd4c0bbbe72302fa32ae9509394a383077d"
+      },
+      "version": [
+        66306,
+        38463252,
+        2192,
+        1798274502457899346,
+        1798274502458480730,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_lazy_eval.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 7356,
+        "sha256": "24545e9651aed27a354b9296ffb691d7d9f7ee7a57a03aef3466158a65c3544a"
+      },
+      "version": [
+        66306,
+        38463253,
+        7356,
+        1798274502459899089,
+        1798274502460480742,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_loader.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 8639,
+        "sha256": "92924e1dcc0cf731cc3294c3bd3959e5651f565abad661155e9ad598d1669c03"
+      },
+      "version": [
+        66306,
+        38463254,
+        8639,
+        1798274502461889014,
+        1798274502462480754,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_pair_gate.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 19241,
+        "sha256": "c1d42df4c3129ff9ec76502819ffe54393e14c486e8d4836d4e0acd11bd34246"
+      },
+      "version": [
+        66306,
+        38463255,
+        19241,
+        1798274502463889609,
+        1798274502464480767,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/original_sampler.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2673,
+        "sha256": "f55b8ca62350c37c8c4c7831d2284967a56d499d90bb39fefbef223f1b3a42b1"
+      },
+      "version": [
+        66306,
+        38463256,
+        2673,
+        1798274502465892127,
+        1798274502466480779,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/rn64_reference.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 17687,
+        "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+      },
+      "version": [
+        66306,
+        38463257,
+        17687,
+        1798274502467277617,
+        1798274502468480791,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/PROTOCOL.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 1669,
+        "sha256": "6c05206d23ee2c8e228814cc662f48741bcce5813f94ea4db17021ed6e1fd679"
+      },
+      "version": [
+        66306,
+        38601632,
+        1669,
+        1798274502470922858,
+        1798274502471480809,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/PROTOCOL.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 307,
+        "sha256": "9bacb018679332d3961b3d5fb3757f6d1539c5507e06f4147115df3f01e66c80"
+      },
+      "version": [
+        66306,
+        38601633,
+        307,
+        1798274502472899328,
+        1798274502473480822,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/RESULT.public.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 55356,
+        "sha256": "b3d28db85d373d53584bbeb77cf541f68be38abd2d4d5b7a2581fd7eb8413b23"
+      },
+      "version": [
+        66306,
+        38601634,
+        55356,
+        1798274502474891897,
+        1798274502475480834,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/RESULT.public.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 314,
+        "sha256": "acd983e72719cf73eb0834e50256e86739725bf8f2c3cd78e020a16de5d2e971"
+      },
+      "version": [
+        66306,
+        38601635,
+        314,
+        1798274502476894456,
+        1798274502477480846,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SOURCE_GRIDS.public.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 61524,
+        "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+      },
+      "version": [
+        66306,
+        38601636,
+        61524,
+        1798274502478890281,
+        1798274502479480859,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SOURCE_GRIDS.public.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 320,
+        "sha256": "0d6dccd9ebb9d4a1b3b0cbe182d58dc0b9d368380e97c461dac63a26f3ee4183"
+      },
+      "version": [
+        66306,
+        38601637,
+        320,
+        1798274502480516363,
+        1798274502480516363,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SUPPORT_RESULT.public.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 2996,
+        "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+      },
+      "version": [
+        66306,
+        38601638,
+        2996,
+        1798274502481750269,
+        1798274502482480877,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/SUPPORT_RESULT.public.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 320,
+        "sha256": "7e4b13258a2da30002426d68d81952e4cde48d89c15cf74a8ecdeb9025ab0a89"
+      },
+      "version": [
+        66306,
+        38601639,
+        320,
+        1798274502483335915,
+        1798274502483480883,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/joint_protocol.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 12063,
+        "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+      },
+      "version": [
+        66306,
+        38601640,
+        12063,
+        1798274502484779013,
+        1798274502485480895,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/design_source/joint_protocol.json.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 315,
+        "sha256": "7eb7ceb630c516a4980fffa9a6e194caeaf03241c32778a0f91975e79a1392b6"
+      },
+      "version": [
+        66306,
+        38601641,
+        315,
+        1798274502486831185,
+        1798274502488480913,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/alphabet.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 4221,
+        "sha256": "ae23f81a593edc5347d678bfd41215786973506af7a7b595db0d19d76410de2e"
+      },
+      "version": [
+        66306,
+        38601643,
+        4221,
+        1798274502489698596,
+        1798274502489698596,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/alphabet.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 304,
+        "sha256": "5e49886a385402011c39dba30e1f084c5ba929a84bd52f813d71c4ebc85bd405"
+      },
+      "version": [
+        66306,
+        38601644,
+        304,
+        1798274502490639712,
+        1798274502491480932,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/intervals.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 6803,
+        "sha256": "d5b672d6f8a55eea12d7c8ece7befe008658b8b3324b8885463c4d42cf784d45"
+      },
+      "version": [
+        66306,
+        38601645,
+        6803,
+        1798274502492345414,
+        1798274502492480938,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/statistics_assets/numeric_core/intervals.py.origin.json": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 305,
+        "sha256": "5a21ec06203a98203c07e270dce61cb4d93871312af499726537583b09a7220d"
+      },
+      "version": [
+        66306,
+        38601646,
+        305,
+        1798274502493880134,
+        1798274502494480950,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 50722,
+        "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+      },
+      "version": [
+        66306,
+        38463258,
+        50722,
+        1798274502495220389,
+        1798274502495480956,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/sampling.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 3095,
+        "sha256": "36379890ed604f86dca9e2aa80a967f4e90cd45f3358730690cb00c7eecdba9b"
+      },
+      "version": [
+        66306,
+        38304091,
+        3095,
+        1798274502496651465,
+        1798274502497480968,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/selection_contract.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 9224,
+        "sha256": "f103849f71062d6b8c63a65e7f540605638e85822527ab49a840d1698dc4b7ba"
+      },
+      "version": [
+        66306,
+        38304094,
+        9224,
+        1798274502498551852,
+        1798274502498551852,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/e6_fresh_holdout_prepare_v1/test_tiny.py": {
+      "cap": 2097152,
+      "identity": {
+        "bytes": 16233,
+        "sha256": "63d4e4894172e7c7818ff8e9255f77532eed9ee90bd3aff7ebd897a98d8d9592"
+      },
+      "version": [
+        66306,
+        38304095,
+        16233,
+        1798274502499879483,
+        1798274502500480987,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy-2.3.5.dist-info/RECORD": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 125914,
+        "sha256": "87e0b94d524b233acc904a02292901e4748891d64405e806fef1c1013a9bf46a"
+      },
+      "version": [
+        66306,
+        40902620,
+        125914,
+        1798210149283684906,
+        1798210149292489714,
+        33152,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 2833617,
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+      },
+      "version": [
+        66306,
+        40902076,
+        2833617,
+        1798210148422489781,
+        1798210148422489781,
+        33225,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 250985,
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+      },
+      "version": [
+        66306,
+        40902077,
+        250985,
+        1798210148423489781,
+        1798210148423489781,
+        33225,
+        1
+      ]
+    },
+    "<RESEARCH_ROOT>/pythia_lan_v1/env/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "version": [
+        66306,
+        40902078,
+        25034001,
+        1798210148483489776,
+        1798210148483489776,
+        33225,
+        1
+      ]
+    },
+    "/usr/include/fenv.h": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 5862,
+        "sha256": "9489f9fd6585c88ddf3ceee759b0c97cc8071b3cad457c1d3ccfa127bcd6fda5"
+      },
+      "version": [
+        66306,
+        17198397,
+        5862,
+        1797868307000000000,
+        1798197691538128119,
+        33188,
+        1
+      ]
+    },
+    "/usr/include/x86_64-linux-gnu/bits/fenv.h": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 3370,
+        "sha256": "7a0c516b3dfbcf3d92947769fa8b8e829fda076adb9f55d2d871ff34f565e2c6"
+      },
+      "version": [
+        66306,
+        17567120,
+        3370,
+        1797868307000000000,
+        1798197691547128112,
+        33188,
+        1
+      ]
+    },
+    "/usr/include/x86_64-linux-gnu/gnu/libc-version.h": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 1264,
+        "sha256": "42f8b40601829209b23b82953268eddc0d55f9bbe88185ca77e29f6ac528652c"
+      },
+      "version": [
+        66306,
+        17567420,
+        1264,
+        1797868307000000000,
+        1798197691561128100,
+        33188,
+        1
+      ]
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 2190608,
+        "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+      },
+      "version": [
+        66306,
+        17170842,
+        2190608,
+        1797868307000000000,
+        1798197692582127257,
+        33261,
+        1
+      ]
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "cap": 67108864,
+      "identity": {
+        "bytes": 1198376,
+        "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+      },
+      "version": [
+        66306,
+        17170852,
+        1198376,
+        1797868307000000000,
+        1798197692582127257,
+        33188,
+        1
+      ]
+    }
+  },
+  "wall_seconds": 0.7977153321262449
+}

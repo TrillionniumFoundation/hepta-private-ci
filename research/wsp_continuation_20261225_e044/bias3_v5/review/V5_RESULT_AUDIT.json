@@ -1,0 +1,337 @@
+{
+  "schema": "hepta-bias3-v5-independent-root-result-audit",
+  "passed": true,
+  "inputs": {
+    "PROTOCOL.json": {
+      "bytes": 9108,
+      "sha256": "c59843d4badd04e6f5e5355c4b7546808749d3a1dbb518813643d3a19d6eda2c"
+    },
+    "RESULT.json": {
+      "bytes": 132019,
+      "sha256": "1c691730f3c6952f66591ab3ac65d394282d4443cf3640c83c8836b0796ee966"
+    },
+    "CANDIDATES_SEALED.json": {
+      "bytes": 50599,
+      "sha256": "c7b3fdf55acdad367a36504b75d7095e00eaec393bdffe30daa67b064a10a643"
+    },
+    "FULL_MATERIALIZATION.json": {
+      "bytes": 21284,
+      "sha256": "8838ea6e9a7d83e67a533b567a927f7fff91f8c13ed639f56221b2e00df026c6"
+    },
+    "TEST_RANDOMNESS_AFTER_SEAL.json": {
+      "bytes": 222,
+      "sha256": "e8772029b25f78481e97c9e5b136d1a9dc0b0e4e3989c83e5b886c4c3f355d9e"
+    },
+    "TEST_PMF_RECORDS.private.json.gz": {
+      "bytes": 45865,
+      "sha256": "34b2694af2663d4b1e0114948027d4a48d07001ddcc8b0c9752135ee6b1d3a13"
+    },
+    "TEST_QUALIFICATIONS.private.json.gz": {
+      "bytes": 3173,
+      "sha256": "862b4d10df4146a53fffd679f53c756bf97551519c3282ffbd056b05dd70a632"
+    },
+    "SELECTION_QUALIFICATIONS.private.json.gz": {
+      "bytes": 619,
+      "sha256": "4fbe50491c67da135a081f7ed28dfaa885335ef22974b9093fd3843a53658ef7"
+    },
+    "STATISTICS.json": {
+      "bytes": 19117,
+      "sha256": "062788d6506430aa044dbd3e0de4d88312f5ca66eb726d9c44fb9daf53560b4e"
+    },
+    "RESEARCH_ROLLBACK_RECEIPT.json": {
+      "bytes": 965,
+      "sha256": "f8a1db0be1139e9638ff1d2f84c564716de0b474935db4093311b16a7d39ee11"
+    }
+  },
+  "preregistration_commit": "eceb20bdfb8fd6fb28a9e9ff4ecc7a7746d30b0e",
+  "selected_labels": {
+    "j_selected": "bias_g2",
+    "strict_selected": "bias_g2"
+  },
+  "checkpoint_checks": {
+    "e6": {
+      "complete_checkpoint": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "exact_actual_norm_squared": "0",
+      "protected_words": 4321
+    },
+    "zero_bias3": {
+      "complete_checkpoint": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "exact_actual_norm_squared": "0",
+      "protected_words": 4321
+    },
+    "bias_g0": {
+      "complete_checkpoint": {
+        "bytes": 162016,
+        "sha256": "b557c94b398cd799995ff26b9482b598eb81801763f4c29992bd568d1f14de37"
+      },
+      "exact_actual_norm_squared": "3/1048576",
+      "protected_words": 4321
+    },
+    "bias_g1": {
+      "complete_checkpoint": {
+        "bytes": 162017,
+        "sha256": "dc544169efde93a8b3c90194a6f5e126d3aef6ec912f59e510ed1b45f3eae624"
+      },
+      "exact_actual_norm_squared": "3/65536",
+      "protected_words": 4321
+    },
+    "bias_g2": {
+      "complete_checkpoint": {
+        "bytes": 162015,
+        "sha256": "9968af3e356dc08bd096db64222c2ff0ccda7ad5f90a434b20c30b6ce11dad6d"
+      },
+      "exact_actual_norm_squared": "3/4096",
+      "protected_words": 4321
+    },
+    "bias_g3": {
+      "complete_checkpoint": {
+        "bytes": 162016,
+        "sha256": "3b6d105ba25c079bc81f4d0f84f3331bb0e9c3fd8eda8d9cfd9c3c035386f0d7"
+      },
+      "exact_actual_norm_squared": "3/256",
+      "protected_words": 4321
+    },
+    "bias_g4": {
+      "complete_checkpoint": {
+        "bytes": 162020,
+        "sha256": "e21a65f6a5299cad8ea8b00e9f1a80f51bd5362cc7cbe01f9a00b38cdfa839cb"
+      },
+      "exact_actual_norm_squared": "3/16",
+      "protected_words": 4321
+    },
+    "strict_selected": {
+      "complete_checkpoint": {
+        "bytes": 162015,
+        "sha256": "9968af3e356dc08bd096db64222c2ff0ccda7ad5f90a434b20c30b6ce11dad6d"
+      },
+      "exact_actual_norm_squared": "3/4096",
+      "protected_words": 4321
+    },
+    "j_selected": {
+      "complete_checkpoint": {
+        "bytes": 162015,
+        "sha256": "9968af3e356dc08bd096db64222c2ff0ccda7ad5f90a434b20c30b6ce11dad6d"
+      },
+      "exact_actual_norm_squared": "3/4096",
+      "protected_words": 4321
+    }
+  },
+  "exact_metric_checks": 108,
+  "bootstrap_metric_contrasts_recomputed": 64,
+  "maximum_bootstrap_formula_difference": 1.0824674490095276e-15,
+  "test_worlds": 64,
+  "logical_arms": 9,
+  "exact_world_call_inequalities": 1152,
+  "physical_states": 29312,
+  "staging_checks": {
+    "strict_selected": {
+      "status": "rejected_and_restored_before_bytes",
+      "after": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "failed_gates": {
+        "learned": [
+          "mean"
+        ],
+        "independent": [
+          "mean"
+        ]
+      }
+    },
+    "j_selected": {
+      "status": "rejected_and_restored_before_bytes",
+      "after": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "failed_gates": {
+        "learned": [
+          "J"
+        ],
+        "independent": [
+          "J"
+        ]
+      }
+    }
+  },
+  "stages": {
+    "programs": {
+      "schema": "hepta-bias3-v5-local-stage-receipt-v1",
+      "phase": "programs",
+      "provider": "local_explicit_fallback",
+      "source_entry": {
+        "bytes": 5179,
+        "sha256": "c65510f64da4a77ac975a0fb50f351fafe69f5c0caf6ea696c8434208bd3dae7"
+      },
+      "limits": {
+        "RLIMIT_CPU": [
+          45,
+          46
+        ],
+        "RLIMIT_AS": [
+          1073741824,
+          1073741824
+        ],
+        "RLIMIT_FSIZE": [
+          4194304,
+          4194304
+        ],
+        "RLIMIT_CORE": [
+          0,
+          0
+        ],
+        "RLIMIT_NOFILE": [
+          64,
+          64
+        ]
+      },
+      "wall_timer_seconds": 60.0,
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "cloud_scientific_execution": false,
+      "completed": true,
+      "CPU_seconds": 1.437985394,
+      "wall_seconds": 1.5575232069986669,
+      "peak_RSS_KiB": 31756
+    },
+    "select": {
+      "schema": "hepta-bias3-v5-local-stage-receipt-v1",
+      "phase": "select",
+      "provider": "local_explicit_fallback",
+      "source_entry": {
+        "bytes": 5179,
+        "sha256": "c65510f64da4a77ac975a0fb50f351fafe69f5c0caf6ea696c8434208bd3dae7"
+      },
+      "limits": {
+        "RLIMIT_CPU": [
+          45,
+          46
+        ],
+        "RLIMIT_AS": [
+          1073741824,
+          1073741824
+        ],
+        "RLIMIT_FSIZE": [
+          4194304,
+          4194304
+        ],
+        "RLIMIT_CORE": [
+          0,
+          0
+        ],
+        "RLIMIT_NOFILE": [
+          64,
+          64
+        ]
+      },
+      "wall_timer_seconds": 60.0,
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "cloud_scientific_execution": false,
+      "completed": true,
+      "CPU_seconds": 5.787270561,
+      "wall_seconds": 5.940722470000765,
+      "peak_RSS_KiB": 42500
+    },
+    "materialize": {
+      "schema": "hepta-bias3-v5-local-stage-receipt-v1",
+      "phase": "materialize",
+      "provider": "local_explicit_fallback",
+      "source_entry": {
+        "bytes": 5179,
+        "sha256": "c65510f64da4a77ac975a0fb50f351fafe69f5c0caf6ea696c8434208bd3dae7"
+      },
+      "limits": {
+        "RLIMIT_CPU": [
+          45,
+          46
+        ],
+        "RLIMIT_AS": [
+          1073741824,
+          1073741824
+        ],
+        "RLIMIT_FSIZE": [
+          4194304,
+          4194304
+        ],
+        "RLIMIT_CORE": [
+          0,
+          0
+        ],
+        "RLIMIT_NOFILE": [
+          64,
+          64
+        ]
+      },
+      "wall_timer_seconds": 60.0,
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "cloud_scientific_execution": false,
+      "completed": true,
+      "CPU_seconds": 2.532149341,
+      "wall_seconds": 2.568375475000721,
+      "peak_RSS_KiB": 36852
+    },
+    "evaluate": {
+      "schema": "hepta-bias3-v5-local-stage-receipt-v1",
+      "phase": "evaluate",
+      "provider": "local_explicit_fallback",
+      "source_entry": {
+        "bytes": 5179,
+        "sha256": "c65510f64da4a77ac975a0fb50f351fafe69f5c0caf6ea696c8434208bd3dae7"
+      },
+      "limits": {
+        "RLIMIT_CPU": [
+          45,
+          46
+        ],
+        "RLIMIT_AS": [
+          1073741824,
+          1073741824
+        ],
+        "RLIMIT_FSIZE": [
+          4194304,
+          4194304
+        ],
+        "RLIMIT_CORE": [
+          0,
+          0
+        ],
+        "RLIMIT_NOFILE": [
+          64,
+          64
+        ]
+      },
+      "wall_timer_seconds": 60.0,
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "cloud_scientific_execution": false,
+      "completed": true,
+      "CPU_seconds": 22.194883979,
+      "wall_seconds": 22.59799600899896,
+      "peak_RSS_KiB": 101116
+    }
+  },
+  "total_stage_CPU_seconds": 31.952289275,
+  "read_only": true,
+  "new_worlds": 0,
+  "new_Actor_calls": 0,
+  "new_parameter_fit_calls": 0,
+  "prefix_scope": "saved qualification record consistency and independently recomputed PMF call bounds; no new Actor rerun",
+  "CPU_seconds": 1.1520730369999999
+}

@@ -1,0 +1,160 @@
+{
+  "archive": {
+    "bytes": 13421,
+    "sha256": "3f6d29b08ba4b4f9cce740034e1e62b52c74c67b6db74b926e02d4e53f1f35bd"
+  },
+  "certificate": {
+    "L": "-447603312025807/9007199254740992",
+    "Q48_domain": [
+      "-177049975385498",
+      "177049975385498"
+    ],
+    "U": "776707037671739/9007199254740992",
+    "all_excluded_joint_margin_upper": "164551862822929/9007199254740992",
+    "candidate_integers": [
+      "19129849214024",
+      "19129849214025"
+    ],
+    "continuous_upper": "82275931411483/4503599627370496",
+    "crossing": "612155174848773/9007199254740992",
+    "crossing_peak": "82275931411483/4503599627370496",
+    "excluded_neighbor_integers": [
+      "19129849214023",
+      "19129849214026"
+    ],
+    "fixed_ceiling_C": "2437135813005/70368744177664",
+    "global_Q48_joint_maximum_certified": true,
+    "proof_mode": "both nearest evaluated; every farther grid point bounded by affine cone",
+    "radius": "708199901541993/1125899906842624",
+    "rounding_absolute_error_bound": "1/9007199254740992",
+    "rounding_binade_exponent": 0,
+    "rounding_contract": "IEEE754 F64 round-to-nearest ties-to-even",
+    "rounding_magnitude_bound": "663241598298863/562949953421312",
+    "scope": "One shared READ-bias Q48 axis, original radius, exact affine AND F64 scores, every legal fixed/editable comparison; not all159",
+    "selected_joint_margin": "164551862822961/9007199254740992"
+  },
+  "comparisons": [
+    {
+      "label": "old_minimum_change",
+      "minimum_F64": "2097169/9007199254740992",
+      "minimum_exact": "2097169/9007199254740992",
+      "minimum_joint": "2097169/9007199254740992",
+      "new_actor_calls": 0,
+      "squared_L2": "195653053529171412402393649/79228162514264337593543950336"
+    },
+    {
+      "label": "bp64_f64",
+      "minimum_F64": "77391222658647/4503599627370496",
+      "minimum_exact": "619129781269177/36028797018963968",
+      "minimum_joint": "77391222658647/4503599627370496",
+      "new_actor_calls": 0,
+      "squared_L2": "5805897610397146584568175484025/1298074214633706907132624082305024"
+    },
+    {
+      "label": "bp64_q48",
+      "minimum_F64": "154782445317297/9007199254740992",
+      "minimum_exact": "154782445317297/9007199254740992",
+      "minimum_joint": "154782445317297/9007199254740992",
+      "new_actor_calls": 0,
+      "squared_L2": "22147741738880918863353049/4951760157141521099596496896"
+    }
+  ],
+  "counts": {
+    "candidate_Q96_row_admissions": 8,
+    "new_original_risk159_action_calls": 8
+  },
+  "proposals": [
+    {
+      "actual_actor_calls": 8,
+      "bias": "2391231151753/35184372088832",
+      "joint_margin": "164551862822961/9007199254740992",
+      "k": "19129849214024"
+    },
+    {
+      "actual_actor_calls": 0,
+      "bias": "19129849214025/281474976710656",
+      "joint_margin": "164551862822939/9007199254740992",
+      "k": "19129849214025"
+    }
+  ],
+  "protocol": {
+    "bytes": 5296,
+    "sha256": "25445d55102d8415564b384876ab73374b3c3b05e33e5557ee7ec75bf582e501"
+  },
+  "report": {
+    "bytes": 4236,
+    "sha256": "dbeaa85651565cec3550138d5c4eea8a35d061faf3d245faaed8a866e6ae2812"
+  },
+  "resources": {
+    "CPU_seconds_before_final_serialization": 0.041723778999999996,
+    "environment": {
+      "NumPy": "2.3.5",
+      "Python": "3.14.4",
+      "executable": "/usr/bin/python3",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+      "threads": 1
+    },
+    "max_RSS_KiB": 41480,
+    "wall_seconds_before_final_serialization": 0.07472420204430819
+  },
+  "result": {
+    "bytes": 3150,
+    "sha256": "d46116014b210f3555560539f36b2d6edd3d0ba72db66bc4c70745cd6cbe385b"
+  },
+  "schema": "hepta.one-bias-maxmargin-public-result.v1",
+  "scope": {
+    "all159_optimality": false,
+    "allF64_scalar_optimality": false,
+    "extra_source_J_gain": false,
+    "new_backward_LP_DP_encoder_native_worlds": 0,
+    "old_candidate_replaced": false,
+    "population_robustness": false
+  },
+  "selected": {
+    "all_action_additive_error_strict_radius": "164551862822961/18014398509481984",
+    "bias": "2391231151753/35184372088832",
+    "k": "19129849214024",
+    "minimum_F64_margin": "164551862822961/9007199254740992",
+    "minimum_exact_margin": "164551862822961/9007199254740992",
+    "minimum_joint_margin": "164551862822961/9007199254740992",
+    "parameters": {
+      "bytes": 1272,
+      "file": "maxmargin.f64le",
+      "sha256": "095c187c6f67fa925c8d5c50a390e4efea905b27e1d8ca751fae011f0658a755"
+    },
+    "perturbation_scope": "Same eight rows/masks; independent error per score strictly below m/2. No unseen feature or dynamics bound.",
+    "qualification": {
+      "F64_action_mismatches": [],
+      "L1": "2391231151753/35184372088832",
+      "L2_display": 0.06796287697605408,
+      "accepted": true,
+      "all_F64_scores_finite": true,
+      "changed_F64_words_from_positive_zero": 1,
+      "codec_failures": [],
+      "exact_action_mismatches": [],
+      "exact_inequality_violations": [],
+      "minimum_strict_margin": "164551862822961/9007199254740992",
+      "minimum_weak_margin": "164551862822971/9007199254740992",
+      "nonzero_coordinates": 1,
+      "parameters": {
+        "bytes": 1272,
+        "sha256": "095c187c6f67fa925c8d5c50a390e4efea905b27e1d8ca751fae011f0658a755"
+      },
+      "squared_L2": "5717986421113978914973009/1237940039285380274899124224",
+      "ties_differ_between_arithmetic": 0,
+      "within_original_L2_ball": true
+    },
+    "scores": {
+      "bytes": 3116,
+      "file": "SELECTED_SCORES.private.json",
+      "sha256": "84fd8be8a46e7fedabe8b262aab3f807cf88b243416b00ff0011a17791cca342"
+    },
+    "squared_L2": "5717986421113978914973009/1237940039285380274899124224"
+  },
+  "source": {
+    "bytes": 15833,
+    "sha256": "718dee84ddc26db645ee1e755597f9aa947a90cfc6b2639f58a379f7484bda0e"
+  },
+  "sparse_mathematical_proposal_rows": 16,
+  "unique_global_Q48_one_coordinate_maximum_on_this_instance": true
+}

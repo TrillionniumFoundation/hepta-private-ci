@@ -1,0 +1,62 @@
+{
+  "Core_steps_max": 176326,
+  "Core_steps_sum_all60": 3079754,
+  "all_inputs_after_equal": true,
+  "complete_buffer_records": 600,
+  "four_way_observations": 120,
+  "inputs": {
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 65520,
+      "sha256": "f25c3c58883b77c7404e783eb9ebd9010569787052ff40c3ec49c87c74c930a4"
+    },
+    "compile_q1/BIAS3_PATCH.so": {
+      "bytes": 38520,
+      "sha256": "ab13ab7e3939cde1ff60c80bdbc260dfe60eaf50ecd9f23c51e5798b82207448"
+    },
+    "run_q1/BIAS3_PATCH.so": {
+      "bytes": 38520,
+      "sha256": "ab13ab7e3939cde1ff60c80bdbc260dfe60eaf50ecd9f23c51e5798b82207448"
+    },
+    "run_q1/EVALUATION.json": {
+      "bytes": 1252,
+      "sha256": "cf78858670f58eee4197c0530c94f6427a61dbef19d9b71c18974bc6d8f22ad1"
+    },
+    "run_q1/MEASUREMENTS.json": {
+      "bytes": 547566,
+      "sha256": "ab0157fc0ce7b1e7cc0d811f7af8f608d37627c1906a727dfbb95e60c6b9c7af"
+    },
+    "run_q1/ORACLE.json": {
+      "bytes": 448509,
+      "sha256": "3e3c5cb594ae03729ab6a55d0c9986cfb31d4f3d3c8280cc5ed5d072c30cb1f2"
+    },
+    "run_q1/RESULT.json": {
+      "bytes": 183399,
+      "sha256": "c85581c2e7cd453cb9e27cf27c8c66ea976df19d98ab325248e4ce4b64aa8840"
+    }
+  },
+  "inverse_pairs_32_bytes": [
+    [
+      "apply_bias3_with_exact_radius:signed_zero_forward",
+      "apply_bias3_with_exact_radius:signed_zero_inverse"
+    ],
+    [
+      "apply_bias3_with_exact_radius:minsub_forward",
+      "apply_bias3_with_exact_radius:minsub_inverse"
+    ],
+    [
+      "apply_bias3_with_exact_radius:nonzero_boundary_forward",
+      "apply_bias3_with_exact_radius:nonzero_boundary_inverse"
+    ]
+  ],
+  "new_oracle_Core_native_or_model_calls": 0,
+  "passed": true,
+  "schema": "hepta.bias3-patch.saved-observation-audit.v1",
+  "status_counts": {
+    "0": 11,
+    "1": 4,
+    "3": 6,
+    "4": 2,
+    "5": 4,
+    "6": 3
+  }
+}

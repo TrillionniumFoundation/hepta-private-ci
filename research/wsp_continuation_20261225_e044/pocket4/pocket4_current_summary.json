@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.wsp.pocket4.current-observation.v1",
+  "observation_new_york": "2026-12-25T20:11:05.778-05:00",
+  "independent_file_snapshots": true,
+  "trainer_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "training_data_refresh_performed": false,
+  "memory_available_bytes": 12645232640,
+  "full_memory_psi": {
+    "avg10": 2.16,
+    "avg60": 1.52
+  },
+  "source_data_state": "CAPTURE_UNAVAILABLE",
+  "current_segment_capture_counts": {
+    "FAILURE": 43,
+    "QUOTE": 0
+  },
+  "source_failures": {
+    "SOCKET_CONNECT_FAILED": 43
+  },
+  "source_fresh": false,
+  "active_prediction_workers": 0,
+  "evaluation_counts": {
+    "REJECTED": 71
+  },
+  "closed_coverage_diagnostics": {
+    "authorization_effect": "NONE",
+    "censored_reason_unrecorded": 0,
+    "censored_reasons": {
+      "NO_PREDICTION_IN_FIXED_SLOT": 1601,
+      "OUTCOME_MISSING": 3,
+      "PATH_GAP": 3,
+      "PREDICTION_PROCESS_FAILED": 7
+    },
+    "closed_plans_without_verifiable_deadline": 0,
+    "counts": {
+      "CENSORED": 1614,
+      "OBSERVED": 475,
+      "pending": 0
+    },
+    "counts_scope": "PLANS_WITH_COMPATIBLE_FINAL_PROGRESS_ONLY_HISTORY_NOT_RECONSTRUCTED",
+    "eligible_closed_plans": 71,
+    "first_admission_denial_reasons": {
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB": 5,
+      "HOST_FULL_MEMORY_PSI_PRESSURE": 62,
+      "LATEST_SOURCE_QUOTE_NOT_FRESH": 18,
+      "OPERATOR_RESOURCE_HOLD": 2,
+      "OTHER_RESEARCH_WORKER_ACTIVE": 38,
+      "SOURCE_CONTINUITY_NOT_READY": 11,
+      "SOURCE_QUALITY_HOLD_NO_REFRESH_AUTHORITY": 11,
+      "VALUE_PRIORITY_FRESH_FLAT_ORIGINAL_REQUEST": 24
+    },
+    "first_admission_denial_scope": "FIRST_RECORDED_DENIAL_NOT_COMPLETE_CAUSAL_ATTRIBUTION",
+    "first_admission_denial_slots": 143,
+    "model_performance_result": false,
+    "no_prediction_disposition_unrecorded": 0,
+    "no_prediction_dispositions": {
+      "ADMISSION_DENIAL_OBSERVED": 49,
+      "FUTILITY_SUPPRESSED": 1552
+    },
+    "observational_only": true,
+    "pending_count_scope": "SLOTS_WITHOUT_RECORDED_OUTCOME_NOT_ACTIVE_TRIALS",
+    "plans_with_diagnostics": 21,
+    "plans_without_diagnostics": 50,
+    "prediction_process_failed": {
+      "detail_unrecorded": 0,
+      "details": {
+        "RuntimeError: Failed to initialize cpuinfo!": 1,
+        "WORKER_SIGNAL_SIGSEGV": 2,
+        "laya_cell.integrity.ContractError: INPUT_SLOT_EXPIRED:MODEL_LOAD_OR_SCHEDULING_LATE": 2,
+        "laya_cell.integrity.ContractError: RECENT_SOURCE_CANNOT_SKIP_RECENT_ARCHIVE": 1,
+        "laya_cell.source_read_budget.SourceReadDeadline: INPUT_SLOT_EXPIRED:DURING_QUOTE_READ": 1
+      },
+      "phase_unrecorded": 0,
+      "phases": {
+        "INFERENCE": 1,
+        "VALIDATE_AND_LOAD": 2,
+        "WAIT_FOR_FIXED_SLOT_INPUT": 4
+      }
+    },
+    "scope": "RECORDED_FINAL_PROGRESS_AFTER_ORIGINAL_COMPLETE_DEADLINE"
+  },
+  "automatic_trading": false,
+  "orders_sent": 0,
+  "canonical_owner_connected": false,
+  "next_regular_calendar_open": "2026-12-27T17:15:00.000-05:00",
+  "calendar_is_source_or_trade_authorization": false,
+  "source_identities": [
+    {
+      "kind": "control/status.json",
+      "sha256": "0c8996c603f7079c71cf1e8877c39513fa70aa9a930997e0fe793a103d940b73",
+      "bytes": 16249,
+      "version": "66306:33475730:16249:1798247445262128667:1798247445262128667"
+    },
+    {
+      "kind": "input/status.json",
+      "sha256": "f4b38d7d99470e19f1cafbb5c47149d6baa23c4bb200893b9f886accce6a6425",
+      "bytes": 2871,
+      "version": "66306:33475966:2871:1798247465778714089:1798247465778714089"
+    },
+    {
+      "kind": "evaluation/status.json",
+      "sha256": "cf414c566797f42e78baf6782f7a95f4ddd1ae9889cb051ee689fb54202ce887",
+      "bytes": 2893,
+      "version": "66306:33475927:2893:1798247467306638927:1798247467306638927"
+    }
+  ],
+  "operations": {
+    "read_only_status_files": 3,
+    "model_forward": 0,
+    "weight_write": 0,
+    "training": 0,
+    "order_operations": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.pocket4.cash-restart-structural-protocol.v1",
+  "authorization": "readonly diagnosis of actual ledger failure predicate; no service/broker/order/auth changes",
+  "input_pins": {
+    "environment": {
+      "bytes": 1162,
+      "sha256": "75380e4d6fc9496b5b8300e96f7f09d50e2baebce03739ec5232151d9db88e5a"
+    },
+    "journal": {
+      "bytes": 53092563,
+      "sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80"
+    },
+    "checkpoint": {
+      "bytes": 192,
+      "sha256": "d8cd76d6474bd318bbc30b7be80399fbb017f58cd8ec755bb9f942b17e57b447"
+    }
+  },
+  "source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+  "source_blob": "2c25816274a91aa33021b3b5a4d39cbd92aaa503",
+  "structure": "Pure stdlib structural transcription of catch-up predicates. Strict JSON and selected field types/defaults, original checkpoint sha256: prefix, original cash/crypto/time/source filtering. Does not execute production parser or verify original credential anchor.",
+  "privacy": "No original journal/account/order values returned. Record line numbers, SHA256, enum event types, predicate names and aggregate counts only. No credential file reads.",
+  "limits": {
+    "cpu_soft": 30,
+    "cpu_hard": 35,
+    "memory_max_bytes": 268435456,
+    "address_space_bytes": 268435456,
+    "alarm_seconds": 45,
+    "outer_seconds": 60,
+    "max_file_bytes": 67108864,
+    "max_records": 100000,
+    "max_record_bytes": 1048576,
+    "max_relevant_records": 20000
+  },
+  "mutation": {
+    "service": 0,
+    "broker_request": 0,
+    "orders": 0,
+    "ledger": 0,
+    "guard": 0,
+    "authorization": 0
+  },
+  "previous_probe_correction": "The preliminary metadata probe compared raw hex with a prefixed checkpoint field. Its false result remains in evidence; production source Sha256Text returns 'sha256:' + hex. This audit uses that exact format, not a relaxed hash gate.",
+  "failure_rule": "Any pin/schema/budget failure preserves original output; no implicit replay. A diagnosed production rejection is a successful readonly diagnosis, not recovery."
+}

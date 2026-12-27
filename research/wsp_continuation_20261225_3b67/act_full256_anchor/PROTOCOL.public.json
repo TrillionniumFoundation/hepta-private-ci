@@ -1,0 +1,171 @@
+{
+  "NOOP_archive": {
+    "bytes": 87670,
+    "sha256": "8c0ecc82aa360dd95eb4d7e1f1081ee99e7adc0d58ad5be2d40ba490d9783220"
+  },
+  "NOOP_result": {
+    "bytes": 159131,
+    "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+  },
+  "budget_reporting": {
+    "actual_F64_or_merged_gate": false,
+    "centers": [
+      "historical_parent_base",
+      "prospective_child_merged"
+    ],
+    "formula": "distance_squared=||new_v-[old_center64,zeros192]||^2/2+old_E_perp; denominator=old_full512_reference_squared",
+    "global_gate": false,
+    "inherited_tail_zero": "pinned original geometry source initialized merged=W and only wrote columns0..63; new192 reference displacements exactly0",
+    "intervals": "rational outward sqrt intervals at80 fractional bits",
+    "new_d256_machine_bound": false,
+    "old_radius": "same old ideal L^2*reference_squared; report anchor membership separately for each reference"
+  },
+  "compute": {
+    "H_CPUQuota_percent": 100,
+    "H_MemoryMax_bytes": 536870912,
+    "H_nice": 19,
+    "H_timeout_seconds": 180,
+    "environment_policy": "reuse existing standard library only; record actual Python; no package installation or backend search",
+    "executable": "<private path:.compute.executable>",
+    "flags": [
+      "-I",
+      "-S"
+    ],
+    "host": "rog",
+    "inner_CPU_hard_seconds": 121,
+    "inner_CPU_soft_seconds": 120,
+    "inner_RLIMIT_AS_bytes": 536870912,
+    "inner_affinity_count": 1,
+    "inner_wall_alarm_seconds": 150,
+    "maximum_each_artifact_bytes": 33554432,
+    "maximum_total_artifact_bytes": 67108864
+  },
+  "excluded_work": {
+    "LP": 0,
+    "RNE32_reconstruction": 0,
+    "backward": 0,
+    "checkpoint_changes": 0,
+    "decoder": 0,
+    "encoder": 0,
+    "finite_parameter_binary_emission": 0,
+    "head": 0,
+    "live_process_or_guard_changes": 0,
+    "native": 0
+  },
+  "expected_artifacts": [
+    "STRUCTURE.private.json",
+    "ANCHORS.private.json",
+    "RESULT.json",
+    "stdout",
+    "stderr",
+    "H_requests_and_receipts",
+    "source_bundle",
+    "collection_manifest"
+  ],
+  "failure_policy": "preserve first failure and partial counts/artifacts, no automatic run under new resource/backend/protocol; Gram failure does not switch algorithms; inconsistent anchor does not imply classification impossibility",
+  "fixed_information": {
+    "ACT_already_exposed": 40,
+    "A_support": "new256-coordinate real direction instead of original64; 192 added head coordinates, no new encoder dimensions",
+    "PRICE_already_exposed": 32,
+    "PRICE_protection": "H_PRICE*Delta_v=0 for ACT branch ideal outputs, not price-forecast loss or actual8-byte preservation",
+    "actual_softmax_contract": false,
+    "hidden": "all original256 F32 words per row from original NOOP archive; not zero-padded prefix features",
+    "intercept": "c_i is the difference of the two saved rounded NOOP base logits; not recomputed exact W*h+b",
+    "new_holdout": false,
+    "new_labels": 0,
+    "samples": 72,
+    "tie_rule_raw": "ACT0 g>=0; ESC1 g<0",
+    "upstream_bias_and_B": "fixed original upstream and bias; fixed nonzero antisymmetric B",
+    "v2_inner": "ACT0 g>=theta_high; ESC1 g<theta_low; inclusive -10T<=g<=10T"
+  },
+  "geometry_certificate": {
+    "bytes": 5614884,
+    "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+  },
+  "interpretation": "at most real cache anchor expressibility and its real norm; no new model quality, generalization, original budget or machine adoption claim",
+  "max_scientific_runs": 1,
+  "operation_key": "wsp25-3b67-act-full256-exact-v1",
+  "paths": {
+    "NOOP_archive": "<private path:.paths.NOOP_archive>",
+    "geometry_certificate": "<private path:.paths.geometry_certificate>"
+  },
+  "phase_A": {
+    "K": "stack PRICE32 and ACT40 in original row order, 72x256",
+    "PRICE_rank": "32 follows from already-proved prefix rank and32 total rows",
+    "acceptance": "all72 equalities, selected-row/Gram residuals and minimum-norm identity exact; target strict/weak semantics exact",
+    "anchors": [
+      {
+        "ACT0": "old ideal gap",
+        "ESC1": "-1",
+        "PRICE": "old ideal gap",
+        "name": "raw_only",
+        "required": "raw40; all40 inclusive coverage"
+      },
+      {
+        "ACT0": "theta_high+1",
+        "ESC1": "old ideal gap",
+        "PRICE": "old ideal gap",
+        "name": "ideal_v2_only",
+        "required": "ideal-v2 inner40; all40 inclusive coverage"
+      },
+      {
+        "ACT0": "theta_high+1",
+        "ESC1": "-1",
+        "PRICE": "old ideal gap",
+        "name": "raw_and_ideal_v2",
+        "required": "raw40 and ideal-v2 inner40; all40 inclusive coverage"
+      }
+    ],
+    "column_statistics": "zero and constant columns only across frozen72 rows",
+    "inconsistent": "preserve residuals, classify only that equality anchor; no auto new anchors, LP or representation change",
+    "inherited_prefix_ranks": {
+      "ACT40": 35,
+      "ALL72": 36,
+      "PRICE32": 32
+    },
+    "minimum_scope": "minimum real Delta_v norm for fixed equality anchor only, not classification halfspace or machine gate optimum",
+    "protected_ACT_rank": "rank(K)-32; rank alone below40 is not classification infeasibility",
+    "rank_calls": "one exact Bareiss K rank; if rank<72, one additional ACT40 rank; never recompute old prefix ranks",
+    "solution": "primitive independent rows R; G=RR^T; G*alpha=t; Delta_v=R^T*alpha",
+    "solver": "one exact integer positive-definite Gram Bareiss factorization with3 integerized rational RHS; no floating solver",
+    "thresholds": "reuse exact5/6 lower and original binary64-comparator upper from pinned geometry certificate; no new threshold fit"
+  },
+  "publication": {
+    "is_executable": false,
+    "original_private_protocol": {
+      "bytes": 6737,
+      "sha256": "b082e32c5284594bcbc853cf8994f158a6b15bf08a04f16a33959c1dbf025a14"
+    },
+    "private_paths_redacted": [
+      ".compute.executable",
+      ".paths.NOOP_archive",
+      ".paths.geometry_certificate",
+      ".remote_directory"
+    ],
+    "restoration_required": "authorized original NOOP archive, geometry certificate and original private protocol; public copy cannot be passed directly to SOURCE.py"
+  },
+  "purpose": "Source-bound exact full256 ACT head-response rank and three fixed equality anchors; no new forward or machine parameter proposal",
+  "remote_directory": "<private path:.remote_directory>",
+  "schema": "hepta-act-full256-public-protocol-v1",
+  "source_files": {
+    "PROOF.zh.md": {
+      "bytes": 6625,
+      "sha256": "decdba09499bac8cc63011396f18abe7c8a605e3d3a6c64ff882af8326e64db8"
+    },
+    "SOURCE.py": {
+      "bytes": 21071,
+      "sha256": "7f8b0fa1af365a846ec7e7666d3abb6e4fd7a7c04b0eafa9d50bbfe568197934"
+    },
+    "reference/geometry_reference.py": {
+      "bytes": 24384,
+      "sha256": "682971a959bd96c14a83de73783ff447643bd64a0274d5aa6cab61145e985630"
+    },
+    "reference/resident_model.py": {
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    }
+  },
+  "status": "frozen_for_root_static_review_before_one_run",
+  "temperature_denominator": 1024,
+  "temperature_numerator": 2753449
+}

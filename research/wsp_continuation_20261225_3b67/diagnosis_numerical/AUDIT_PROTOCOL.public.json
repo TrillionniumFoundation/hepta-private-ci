@@ -1,0 +1,293 @@
+{
+  "arithmetic": {
+    "acceptance": "exact integer records and binary64 bits; no epsilon tolerance",
+    "mean10": "((v0+v1)+(v2+v3))+((v4+v5)+(v6+v7)), then add v8, v9, divide by10; fixed upstream NumPy1.26.4 blob5640a1f0",
+    "rank_pass": "gain=round(mean10(rec-src),14); gain>0 and round(gain*100,10)>=0 and round(max(src-rec),14)<=.02",
+    "recall": "integer true-positive/class-count to F64",
+    "selection": "max(round(validation_BA,14),-bound_recorded_norm,-order) among admissible; otherwise source",
+    "summary": "explicit left accumulation preserves original Python3.11 semantics on local Python3.14"
+  },
+  "checks": [
+    "Read all original249 archive payload bytes and CRC/SHA, exact manifest and all224 pretest seal members.",
+    "Pin original executed source39600f4b and protocolb905a39b, compare original24-source manifest metadata/bytes/Gitblob and original source config.",
+    "Pin exact five official Git inputs: paired predictions, uncertainty, numerics, NumPy1.26.4 pairwise source. Numerics binds correct24-source manifest rather than unavailable82-file entry.",
+    "Strict NPY1.0 parser for little-endian int64 and UTF32LE and Fortran bool; objects/pickle forbidden; NPZ paths/count/expanded-size bounded.",
+    "Recount333 candidates and source/test confusion matrices,10 recalls,balanced accuracy,lost repair; exact Fraction BA retained.",
+    "Use explicit NumPy n10 pairwise binary64 ordering; exact binary64 bits required for all scalar metrics and original Python3.11 left-sum aggregates; no tolerance loosening.",
+    "Recompute72 menus,source-inclusive budget<=10,diagnosis lowest recall tie lowest class,predeclared direction/alpha/epoch/order,full-strength shared identity,QP protected-prediction count,original round-based gate,tie-breaks,and fallback.",
+    "Bound original norms and QP geometric violation records via JSONL/history/opaque PT/container/seal; do not claim norm/tensor-support/solver recomputation.",
+    "Verify original logged all-nine selection before any test, nine serialization phases before test-data/source/selected, zero reported early test; trusted original terminal/log bytes.",
+    "Recount53 test prediction vectors into72 rows,eight original summaries,and descriptive nine-point paired contrasts versus saved Adam.",
+    "Compare all36x10000 official correctness booleans from case-major five-method Fortran layout; labels must match exact order; ASTRA only name/order, not a new execution.",
+    "Retain every mismatch index and both vector SHA, never modify scientific gates or choose new candidates from official reference.",
+    "All36 input files plus audit source/protocol rehashed after completion; no existing output overwritten."
+  ],
+  "execution": {
+    "PT_deserializations": 0,
+    "automatic_retries": false,
+    "network_calls": 0,
+    "new_backward": 0,
+    "new_models": 0,
+    "new_scientific_runs": 0,
+    "prior_science_job_repeated": false,
+    "stdlib_only": true,
+    "upstream_code_imports": 0
+  },
+  "executor_origin": {
+    "kind": "independent_rebuild",
+    "not_restoration_or_minimal_diff": true,
+    "reason": "local executor offline; original source was not recovered",
+    "retained_v1_failure": {
+      "bytes": 3546,
+      "sha256": "fa6c464b75a3d195ed73145bfbb4f03a92a626cf6a1ad9ea006fd8d74d2f664a"
+    },
+    "retained_v1_protocol": {
+      "bytes": 10851,
+      "sha256": "58d9825c7e89ac52e040059907abde2cb9c5f3cd8b9caef0ded00140389037fb"
+    },
+    "retained_v1_source": {
+      "bytes": 40015,
+      "sha256": "e121984d12e1970b967f5646b579014d16ef0dede40a477b93f5c9ef5fda8ad7"
+    },
+    "v1_metric_recomputations": 0,
+    "v1_new_models": 0,
+    "v1_status": "failed before metrics, numerics provenance selected wrong82-file manifest; original files retained offline"
+  },
+  "expected_counts": {
+    "candidate_entries": 378,
+    "case_count": 9,
+    "menu_count": 72,
+    "metric_recomputations": 737,
+    "official_boolean_comparisons": 360000,
+    "official_correctness_vectors": 36,
+    "pinned_original_source_files": 24,
+    "pinned_primary_inputs": 12,
+    "raw_members": 250,
+    "raw_payload_bytes": 31913390,
+    "raw_payloads": 249,
+    "reused_metrics": 45,
+    "seal_members": 224,
+    "selected_checkpoints": 44,
+    "test_vectors": 53,
+    "unique_candidates": 333
+  },
+  "failure_policy": "First failure retained with partial JSONL/result; no automatic changed-code/budget/assertion replay. Official mismatches are explicit data status internally_verified_official_differences_preserved, not forced equality.",
+  "inputs": {
+    "GIT_INPUT_MANIFEST.json": {
+      "bytes": 1899,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/GIT_INPUT_MANIFEST.json",
+      "sha256": "deb2d41d3ffb43877e3caf217c3a70265ff6260817015923ecea5c9476ba50ef"
+    },
+    "STREAM.raw.json": {
+      "bytes": 27704,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/STREAM.raw.json",
+      "sha256": "b8cbb1f8d1dcae6522b51d0054a65eeea3bc8c127b150cf02ec0ec6649757472"
+    },
+    "TERMINAL.raw.json": {
+      "bytes": 732,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/TERMINAL.raw.json",
+      "sha256": "2a3f8cc3ca927f4484c442729bff02ddbaefd67b3e55c603f94035b19021e64d"
+    },
+    "archive": {
+      "bytes": 6227234,
+      "path": "TASK_ROOT/numerical_archive_v1/NUMERICAL_Q1_PRIVATE_RAW.zip",
+      "sha256": "a33bf0b8ca18f6db8ebae006da58c2679689cf2ffa764494c178bc0b65cca2a1"
+    },
+    "numerics.py": {
+      "bytes": 16115,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/numerics.py",
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27"
+    },
+    "numpy_loops_utils.h.src": {
+      "bytes": 7842,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/numpy_loops_utils.h.src",
+      "sha256": "010d518e293705f4842ce64454bb4d3219c42366d98ac29962c8cbe3023b1148"
+    },
+    "paired_fashion.npz": {
+      "bytes": 44513,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/paired_fashion.npz",
+      "sha256": "981d39ece9e663ce5d0dc8ab497a12a4cab1579d143b175a41d4772ece147a7e"
+    },
+    "paired_mnist.npz": {
+      "bytes": 19409,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/paired_mnist.npz",
+      "sha256": "64abfc715fabb83f9123948a57544d9e05e319e7f37f93df69580b2eaa89c25a"
+    },
+    "semantic_manifest": {
+      "bytes": 11242,
+      "path": "TASK_ROOT/data_semantic_v2/SEMANTIC_DATA_MANIFEST.json",
+      "sha256": "9237ce1c5a8cc6a9b5e52678cc76a4dc09213ebf4c7eede66c7c8829f287e7bb"
+    },
+    "stdout.log": {
+      "bytes": 8704,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/stdout.log",
+      "sha256": "9092df4b7e627fae17b73a06328e7719cd4dd9e0a8dabbe4f5faa22963cd655a"
+    },
+    "uncertainty.py": {
+      "bytes": 3333,
+      "path": "TASK_ROOT/saved_audit_rebuilt_v2/input/uncertainty.py",
+      "sha256": "3fb42f9eb540b156f302b9c396bf0ce14ceaaaa51ecccf8bf61e5081590c09e0"
+    },
+    "upstream_manifest": {
+      "bytes": 8585,
+      "path": "TASK_ROOT/input_transfer_v1/upstream/HEPTA_INPUT_MANIFEST.json",
+      "sha256": "0bdbbbf043295ba898602bb52ca40ecb5fcc95f8d8665130059a6f7182865348"
+    }
+  },
+  "limits": {
+    "address_space_bytes": 536870912,
+    "alarm_seconds": 60,
+    "cpu_affinity_count": 1,
+    "cpu_seconds": [
+      30,
+      35
+    ],
+    "file_bytes": 16777216,
+    "outer_timeout_seconds": 75
+  },
+  "original_manifest": {
+    "bytes": 47976,
+    "sha256": "cf6d62b8decf737eece04fd01e20c9108bc2e1603e87f9737004c24e6b160791"
+  },
+  "output_directory": "TASK_ROOT/saved_audit_rebuilt_v2/result_q1",
+  "preexecution": "Source AST parsed only; metadata and raw source identities checked. No rebuilt auditor metrics or official comparison executed before approval.",
+  "schema": "hepta.diagnosis-rebuilt-saved-audit-protocol.v2",
+  "scope_limits": [
+    "No new checkpoint/model/candidate/forward/backward/HIA/trading/deployment.",
+    "PT files only read as opaque bytes for SHA/Git identity, never loaded as tensors.",
+    "Original weight norms/support/fingerprints and QP geometric solution remain original-run evidence.",
+    "Saved labels and semantic preparation identity audited; training IDX not reloaded.",
+    "Historical repair NPZ byte identity remains missing/open.",
+    "Official ASTRA name/order is not a new ASTRA run.",
+    "Same nine published checkpoints/shared test: descriptive results only, no new bootstrap, significance test or generalization claim.",
+    "Seal/code/log order consistency is not an independent trusted timestamp service."
+  ],
+  "source": {
+    "bytes": 36282,
+    "sha256": "61b3f2640ffef7161bd07b8466317afb4d3c6f335bd0e820ae1ef4ae65a3cfa6"
+  },
+  "status": "frozen_not_run",
+  "upstream_files": {
+    "LICENSE": {
+      "bytes": 11357,
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "confirmatory/baselines.py": {
+      "bytes": 5055,
+      "git_blob": "9c42a7058abaeb55339fb737561eadd7c1af5eee",
+      "sha256": "62863d8e9f52fc617e459703175465504fd69b119bff2da5a622b5dad0da7866"
+    },
+    "confirmatory/checkpoints/1001/US1/model.pt": {
+      "bytes": 103945,
+      "git_blob": "32e2fa406682b97591c2cd00d3ec90436c93e37b",
+      "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11"
+    },
+    "confirmatory/checkpoints/2002/US1/model.pt": {
+      "bytes": 103945,
+      "git_blob": "d5d29db065de951cba1be76f08f52e3c76254fad",
+      "sha256": "f28ef14fd9193f98105d89094109806552e795005837672c96272db40044883d"
+    },
+    "confirmatory/checkpoints/3003/US1/model.pt": {
+      "bytes": 103945,
+      "git_blob": "053708f2829babafd90d92beaba03618d809e5ec",
+      "sha256": "d830c70de37c5ba3bbe5e23e5fbf23b9f032b5ae70963ed23de2e5cf50ca1098"
+    },
+    "confirmatory/config.json": {
+      "bytes": 317,
+      "git_blob": "ec25ff46f8dbafc667bd072bdbcb969dbc92b89a",
+      "sha256": "b21f8684ab242477f32f5355ff32147081ae3ba1a992164450877beab3c8f7b5"
+    },
+    "confirmatory/prepare.py": {
+      "bytes": 6646,
+      "git_blob": "1c32f771cbff301b3055eb4d4b9a9e7ed8afab20",
+      "sha256": "ff241d7109c732cb07fac024987b81c0cf180846c89b7891496d38f444b34caf"
+    },
+    "fashion_panel/checkpoints/1001/US1_2/model.pt": {
+      "bytes": 103552,
+      "git_blob": "874f0077999c157af7a5778434361610ad2d3b87",
+      "sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433"
+    },
+    "fashion_panel/checkpoints/1001/US1_9/model.pt": {
+      "bytes": 103552,
+      "git_blob": "54aae013d9189654ef775314951d5958ed33740a",
+      "sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc"
+    },
+    "fashion_panel/checkpoints/2002/US1_2/model.pt": {
+      "bytes": 103552,
+      "git_blob": "618c0a73952917ad902dd65524e660868471a160",
+      "sha256": "8c40fd4a4784cfe5cb7b51ef74f7a38dd8e91fe2ad01e6d8be32de452b509059"
+    },
+    "fashion_panel/checkpoints/2002/US1_9/model.pt": {
+      "bytes": 103552,
+      "git_blob": "350fe1f5238c49ff04f2178bc21ab4147967f4dd",
+      "sha256": "84b38bc9b5f34ea605715a81eeef526ac16bfeb837f4cf0b308f4de8af4885ea"
+    },
+    "fashion_panel/checkpoints/3003/US1_2/model.pt": {
+      "bytes": 103552,
+      "git_blob": "c26d39fc47cf91ea5b8b2d2675f1788e2b177792",
+      "sha256": "51e5f708195c5f5cf42a22c4dc7e40b4efeb2c5d6c75430d71e715b88ed9cc88"
+    },
+    "fashion_panel/checkpoints/3003/US1_9/model.pt": {
+      "bytes": 103552,
+      "git_blob": "bca8c1340a8e2df78812d440f205781ebb938917",
+      "sha256": "94de707094e277587cf8ec514a5868861355f98c6bc0c27716275659846cc1b2"
+    },
+    "fashion_panel/private/manifest.json": {
+      "bytes": 1892748,
+      "git_blob": "82a65ff370bdbd48fb276b2bdf17c0ce1de700b3",
+      "sha256": "f91dab47e76544f8e7b059b9b6a1bc205c7c1635cb5b9e1849eff4195b7986ef"
+    },
+    "harness_private/manifest.json": {
+      "bytes": 650098,
+      "git_blob": "ad5059c35874e2a5e76bb89e8b8a02e369b9c056",
+      "sha256": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd"
+    },
+    "network.py": {
+      "bytes": 371,
+      "git_blob": "506fa121c711b86cfbe5052a3aed623cc7d488dc",
+      "sha256": "c18ee675d6a7d8fbfdab72c167a7e9945d9b12a7e68cf0b6af5ece942205ac22"
+    },
+    "requirements-numerical.txt": {
+      "bytes": 67,
+      "git_blob": "d726149b18eac9d97bd8c9c521552c2a3ab9f8c2",
+      "sha256": "e1bc3bde1b5d144d08a089ec7c34e698df48d13a895bbce96c96adb1a2b3d844"
+    },
+    "requirements.txt": {
+      "bytes": 47,
+      "git_blob": "e39890eb24eb1097b75924a2bb733a2f26ccb1f6",
+      "sha256": "8fcff4d8750b9a923d5ebd65fcdbba06b508bae38e411307b72fd730605b4114"
+    },
+    "review_followup/manifest.json": {
+      "bytes": 8062,
+      "git_blob": "a6341b047a05b0aca8cd7b1c8905d475f115ef28",
+      "sha256": "9f6851419b5f1c27a8d1dce061a9872090734766f74decef108b574adcf21739"
+    },
+    "review_followup/methods.py": {
+      "bytes": 7732,
+      "git_blob": "85c801d49fd163d897b760eb4ae174754a8432a2",
+      "sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2"
+    },
+    "submission_analysis/common.py": {
+      "bytes": 679,
+      "git_blob": "c0bb352633855c05bd722ae91de25ec7f3d76faa",
+      "sha256": "40d4eeb30b2ad80c6eef473f95812ccad685c98c849f0b28787116d8ea951d97"
+    },
+    "submission_analysis/numerics.py": {
+      "bytes": 16115,
+      "git_blob": "465627b7211e7fe8007cfc0aff0cd971130b1f37",
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27"
+    },
+    "train.py": {
+      "bytes": 6271,
+      "git_blob": "53188206296bc39e8b0df671a4127d6636f44e74",
+      "sha256": "ac894dc1fe5e735cffac717445a22abad551cb0eaa20e6c562c685e6db961b1f"
+    },
+    "train_small_models.py": {
+      "bytes": 13207,
+      "git_blob": "9940e1f03d41703cadfb9f7af0782439cd683ee4",
+      "sha256": "2d8c4e54fe67e77002cf320ede173a50178c9cfdd609b2cdd40b2801bfc500bb"
+    }
+  },
+  "upstream_root": "TASK_ROOT/input_transfer_v1/upstream"
+}

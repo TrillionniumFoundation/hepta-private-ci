@@ -1,0 +1,19 @@
+--- source_only_v1/pair_gate.py
++++ pair_gate.py
+@@ -90,6 +90,7 @@
+     def __init__(self, source_root, *, expected_pairs, evidence_scope):
+         require(type(expected_pairs) is int and 2 <= expected_pairs <= (1 << 20), "EXPECTED_PAIRS")
+         require(evidence_scope in ("exposed-fixture-numerical-qualification",
++                                   "synthetic-component-qualification",
+                                    "prospective-fixed-pairs-external-provenance-required"), "EVIDENCE_SCOPE")
+         self.root = Path(source_root)
+         self.expected_pairs = expected_pairs
+@@ -320,7 +321,7 @@
+         return {
+             "schema": "hepta.paired-five-comparison.numerical-report.v1",
+             "binding": self.binding, "binding_sha256": hashlib.sha256(self._binding_bytes).hexdigest(),
+-            "pairs": self.expected_pairs, "worlds": 2 * self.expected_pairs,
++            "pairs": self.expected_pairs, "input_records": 2 * self.expected_pairs,
+             "counts": {c: self.moments[c].count for c in COHORTS},
+             "interval_coordinates": FAMILY_SIZE, "summaries": summaries,
+             "input_files_unchanged": True,

@@ -1,0 +1,39 @@
+--- v1/INPUTS.json
++++ v2/INPUTS.json
+@@ -1,4 +1,10 @@
+ {
++  "additional_original_runtime_routing_files": {
++    "pyproject.toml": {
++      "bytes": 426,
++      "sha256": "97b48ef4d10f96bab48f1149d8f4093e4080c4bfb9cb361a9e4951bbbf54eb0e"
++    }
++  },
+   "frozen_files": {
+     "ASSEMBLE.py": {
+       "bytes": 5781,
+@@ -2109,6 +2115,10 @@
+     "hepta/windows_capture.py": {
+       "bytes": 9497,
+       "sha256": "0daadfd048cdf08d31344cd2485e78ef3efaac4055850f0ea13501e813414baa"
++    },
++    "pyproject.toml": {
++      "bytes": 426,
++      "sha256": "97b48ef4d10f96bab48f1149d8f4093e4080c4bfb9cb361a9e4951bbbf54eb0e"
+     },
+     "tools/check_hia_arm64_linked_function.py": {
+       "bytes": 17792,
+@@ -3422,5 +3432,14 @@
+       "sha256": "14adaeb0297acbebbf6b3f65cec30a0b4dbc5bd17fde73fbdef5e3c6c65d5a23"
+     }
+   },
++  "routing_marker_source": {
++    "binary_read_receipt": {
++      "bytes": 873,
++      "sha256": "625e0ad54ad5da591a8408e6b1ec25ee22b280fb0c2248b65d424d2be56b0fad"
++    },
++    "old_310_package_and_203_support_do_not_include_this_marker": true,
++    "original_514_git_recovery_does_not_claim_marker_identity": true,
++    "path": "/home/qian-qi/hepta-wsp-3b67/native_route_v1/hepta_source/pyproject.toml"
++  },
+   "schema": "hepta.core-budget.engineering-inputs.v1"
+ }

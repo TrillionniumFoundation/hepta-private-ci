@@ -1,0 +1,48 @@
+{
+  "bound_source": {
+    "bytes": 4701,
+    "sha256": "f630d5d6bec61e21d2a9a9646ed6565def3c7658aa77524967a7baf47e917881"
+  },
+  "failure": "Stop on failure and preserve original files; no data-dependent rerun or scope widening.",
+  "frozen_utc": "2026-12-25T18:00:33.103662+00:00",
+  "geometry": {
+    "bytes": 5614884,
+    "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+  },
+  "geometry_path": "PRIVATE_INPUT_LOCATION/CERTIFICATE.private.json",
+  "new_head_decoder_backward_candidate_native_labels": 0,
+  "noop_archive": {
+    "bytes": 87670,
+    "sha256": "8c0ecc82aa360dd95eb4d7e1f1081ee99e7adc0d58ad5be2d40ba490d9783220"
+  },
+  "noop_path": "PRIVATE_INPUT_LOCATION/NOOP_RESULT_BUNDLE.private.zip",
+  "planned_exact_bound_calls": 144,
+  "publication": {
+    "kind": "post_run_path_projection",
+    "original_protocol": {
+      "bytes": 2328,
+      "sha256": "a64cd6a297796793cf3b143f80daee908e77d5072c08ba6a2b9779a105ff50a8"
+    },
+    "purpose": "Remove environment-local paths; frozen source and input pins remain unchanged. This is not the executed private protocol."
+  },
+  "resources": {
+    "CPU_hard_seconds": 32,
+    "CPU_soft_seconds": 30,
+    "cores": 1,
+    "memory_bytes": 268435456,
+    "wall_alarm_seconds": 40
+  },
+  "schema": "hepta.act-variable-factor-bound-protocol.v1",
+  "scope": [
+    "A has all64 finite F32 coordinates and B has both arbitrary finite F32 coordinates; raw bias and other192 inputs per row remain fixed.",
+    "All active primitive arithmetic must satisfy the original bound: RNE32, gradual underflow, at most128 dot rounding nodes, and finite dot/branch/final values. This audit does not establish a universal actual backend contract.",
+    "Merged ACT layer obeys extra exact S<=L^2D and the original gate; original F64 norm_report and libm pow are not executed or globally bounded. Global and PRICE byte constraints are omitted only to enlarge the family for exclusion.",
+    "Historical base and prospective reconstructed child references are kept distinct; exact radii come from the pinned geometry artifact, never displayed decimals.",
+    "Reported recommended-ACT exclusion concerns ideal fixed-temperature sigmoid with original5/6 andOOD conditions; actual torch.softmax global error is still unproved.",
+    "This is a conditional mathematical extension on already exposed72 inputs, not a candidate, quality improvement, BP comparison, production change or fresh holdout."
+  ],
+  "source": {
+    "bytes": 5960,
+    "sha256": "a396789727b045ec14b80ccd9252a3b128b64c04fcac43aad129a8d26cfebd32"
+  }
+}

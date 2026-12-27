@@ -1,0 +1,41 @@
+{
+  "accepted_original_preconditions": [
+    "Both saved parameter vectors are feasible in the same declared ball.",
+    "The original spectral certificate proves 0 <= f_D - f_star <= epsilon_D for the identical sealed compiled quadratic.",
+    "Original field/source binding is provided by the parent's prior full-result readback; this algebraic run does not reread the remote original files."
+  ],
+  "identity": "f_A-f_D <= f_A-f_star <= f_A-f_D+epsilon_D",
+  "no_new_scientific_evaluation": true,
+  "schema": "hepta.lsq159.saved-objective-gap-protocol.v1",
+  "scope": "read-only exact algebra on three fields supplied by the parent from already retrieved saved results",
+  "shared_Gram_manifest": {
+    "bytes": 1937,
+    "sha256": "4d5c3d83ea6e6b1932fd68f0bbdd59fdf0805ecf083401d116073fdfa007ae45"
+  },
+  "source": {
+    "bytes": 3107,
+    "sha256": "56f047ff31d89573e75bcc77d5f82c146272dc9ff66174b21be572ebc78fc4ae"
+  },
+  "source_results": {
+    "adam": {
+      "bytes": 2971,
+      "fields": [
+        "certificate.objective_on_f64_compiled_matrix"
+      ],
+      "sha256": "1f393c260001ac861f863daa7a528277cfe1ca8f0783e29a498f2953dd32d854"
+    },
+    "spectral": {
+      "bytes": 2873,
+      "fields": [
+        "certificate.objective_on_f64_compiled_matrix",
+        "certificate.certified_suboptimality_upper"
+      ],
+      "sha256": "13e7a0afe16c90e8f339c0f63f4a913563f10715bf21d5ba4e61e099eb7edf01"
+    }
+  },
+  "supplied_exact_fields": {
+    "adam_objective": "757065631028126248387591332551134192670503545780565033/98079714615416886934934209737619787751599303819750539264",
+    "spectral_objective": "2772297518279322989524952243208005139098852204940366951/392318858461667547739736838950479151006397215279002157056",
+    "spectral_suboptimality_upper": "9311155395056010955499812921784034809072170298193660083090833/4903113575360271352487155459336541955181798614589696973175471766493877764096"
+  }
+}

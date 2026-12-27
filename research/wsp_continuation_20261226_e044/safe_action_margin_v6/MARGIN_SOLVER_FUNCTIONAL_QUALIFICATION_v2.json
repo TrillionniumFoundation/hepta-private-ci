@@ -1,0 +1,903 @@
+{
+  "schema": "hepta-margin-optimizer-synthetic-qualification-v1",
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "opposing_active",
+      "exact_minimizer": [
+        "1/4"
+      ],
+      "exact_objective": "7/16",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.24999999999999997
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.4375,
+            "history": [
+              0.53125,
+              0.4375
+            ],
+            "termination": "small_stationarity_residual",
+            "last_subproblem_mu": 0.0,
+            "counts": {
+              "forward_matvecs": 8,
+              "transpose_matvecs": 1,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 1,
+              "line_minimizations": 1,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.0008243419999999779
+          },
+          "certificate": {
+            "objective": "1135814937804493543741046072016899/2596148429267413814265248164610048",
+            "lower_bound": "567907468902246771870523036008445/1298074214633706907132624082305024",
+            "gap_upper_bound": "9/2596148429267413814265248164610048",
+            "norm_squared": "81129638414606663681390495662081/1298074214633706907132624082305024",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "9/1298074214633706907132624082305024",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "3/2596148429267413814265248164610048"
+        },
+        "head_adam": {
+          "delta": [
+            0.24999999606094495
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.4375,
+            "best_step": 294,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.088765483
+          },
+          "certificate": {
+            "objective": "1135814937804493604164407133843571/2596148429267413814265248164610048",
+            "lower_bound": "567907468902246711447161974181773/1298074214633706907132624082305024",
+            "gap_upper_bound": "181270083185480025/2596148429267413814265248164610048",
+            "norm_squared": "81129635858013803794354236766929/1298074214633706907132624082305024",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "181270083185480025/1298074214633706907132624082305024",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "60423361061826675/2596148429267413814265248164610048"
+        },
+        "apg": {
+          "delta": [
+            0.24999999976716936
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.4375,
+            "best_step": 1,
+            "steps": 4096,
+            "final_L": 3.0000000027939677,
+            "restarts": 0,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.118954897
+          },
+          "certificate": {
+            "objective": "16140901064495857667/36893488147419103232",
+            "lower_bound": "8070450532247928829/18446744073709551616",
+            "gap_upper_bound": "9/36893488147419103232",
+            "norm_squared": "1152921502459363329/18446744073709551616",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "9/18446744073709551616",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "3/36893488147419103232"
+        }
+      }
+    },
+    {
+      "name": "ball_active",
+      "exact_minimizer": [
+        "1/8"
+      ],
+      "exact_objective": "59/128",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.1249999999998863
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.46093750000004263,
+            "history": [
+              0.53125,
+              0.46093750000004263
+            ],
+            "termination": "small_stationarity_residual",
+            "last_subproblem_mu": 3.0000000000054565,
+            "counts": {
+              "forward_matvecs": 8,
+              "transpose_matvecs": 1,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 1,
+              "line_minimizations": 1,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.0005136110000000249
+          },
+          "certificate": {
+            "objective": "4786648666462236995952516062560259/10384593717069655257060992658440192",
+            "lower_bound": "5262975866855620385735660261845054405765742591/11417981541652871345324822583224491587391193088",
+            "gap_upper_bound": "973674503220232402676950887383045/22835963083305742690649645166448983174782386176",
+            "norm_squared": "81129638414459089728800886374401/5192296858534827628530496329220096",
+            "radius_squared": "1/64",
+            "feasible": true,
+            "mu": "1649267441665/549755813888",
+            "stationarity_residual_squared": "324637406782825737804977945985025/1569275433846670190958947355801916604025588861116008628224",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "1649267441665/549755813888",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "442775900964759060483/10384593717069655257060992658440192"
+        },
+        "head_adam": {
+          "delta": [
+            0.12499999999988631
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.46093750000004263,
+            "best_step": 9,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.10055384299999998
+          },
+          "certificate": {
+            "objective": "71326623357269718377431043/154742504910672534362390528",
+            "lower_bound": "35663311678631560653832191/77371252455336267181195264",
+            "gap_upper_bound": "6597069766661/154742504910672534362390528",
+            "norm_squared": "1208925819612430151450625/77371252455336267181195264",
+            "radius_squared": "1/64",
+            "feasible": true,
+            "mu": "1649267441665/549755813888",
+            "stationarity_residual_squared": "4835703278462914745335809/23384026197294446691258957323460528314494920687616",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "1649267441665/549755813888",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "6597069766659/154742504910672534362390528"
+        },
+        "apg": {
+          "delta": [
+            0.12499999999988631
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.46093750000004263,
+            "best_step": 1,
+            "steps": 4096,
+            "final_L": 3.0000000027939677,
+            "restarts": 0,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.09567143700000003
+          },
+          "certificate": {
+            "objective": "71326623357269718377431043/154742504910672534362390528",
+            "lower_bound": "35663311678631560653832191/77371252455336267181195264",
+            "gap_upper_bound": "6597069766661/154742504910672534362390528",
+            "norm_squared": "1208925819612430151450625/77371252455336267181195264",
+            "radius_squared": "1/64",
+            "feasible": true,
+            "mu": "1649267441665/549755813888",
+            "stationarity_residual_squared": "4835703278462914745335809/23384026197294446691258957323460528314494920687616",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "1649267441665/549755813888",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "6597069766659/154742504910672534362390528"
+        }
+      }
+    },
+    {
+      "name": "enter_at_zero",
+      "exact_minimizer": [
+        "1/3"
+      ],
+      "exact_objective": "1/3",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.33333333333333326
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.3333333333333333,
+            "history": [
+              0.5,
+              0.3333333333333333
+            ],
+            "termination": "small_stationarity_residual",
+            "last_subproblem_mu": 0.0,
+            "counts": {
+              "forward_matvecs": 10,
+              "transpose_matvecs": 1,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 1,
+              "line_minimizations": 1,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.0002710419999999436
+          },
+          "certificate": {
+            "objective": "13521606402434446949298167524011/40564819207303340847894502572032",
+            "lower_bound": "6760803201217223474649083762005/20282409603651670423947251286016",
+            "gap_upper_bound": "1/40564819207303340847894502572032",
+            "norm_squared": "2253601067072406824083110727225/20282409603651670423947251286016",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "1/20282409603651670423947251286016",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "1/121694457621910022543683507716096"
+        },
+        "head_adam": {
+          "delta": [
+            0.33333333438558993
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.33333333333333326,
+            "best_step": 376,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.09759548799999995
+          },
+          "certificate": {
+            "objective": "216345702438951152266734291351331/649037107316853453566312041152512",
+            "lower_bound": "108172851219475574516421729224925/324518553658426726783156020576256",
+            "gap_upper_bound": "3233890832901481/649037107316853453566312041152512",
+            "norm_squared": "36057617300809718110305520177761/324518553658426726783156020576256",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "3233890832901481/324518553658426726783156020576256",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "3233890832901481/1947111321950560360698936123457536"
+        },
+        "apg": {
+          "delta": [
+            0.3333333330228925
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.33333333333333337,
+            "best_step": 1,
+            "steps": 4096,
+            "final_L": 3.0000000027939677,
+            "restarts": 1,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.088784572
+          },
+          "certificate": {
+            "objective": "768614336404564651/2305843009213693952",
+            "lower_bound": "384307168202282325/1152921504606846976",
+            "gap_upper_bound": "1/2305843009213693952",
+            "norm_squared": "128102389162151481/1152921504606846976",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "1/1152921504606846976",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "1/6917529027641081856"
+        }
+      }
+    },
+    {
+      "name": "cross_active_boundary",
+      "exact_minimizer": [
+        "5/12"
+      ],
+      "exact_objective": "13/48",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.4166666666666667
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.2708333333333333,
+            "history": [
+              0.5,
+              0.2708333333333333
+            ],
+            "termination": "small_stationarity_residual",
+            "last_subproblem_mu": 0.0,
+            "counts": {
+              "forward_matvecs": 10,
+              "transpose_matvecs": 1,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 1,
+              "line_minimizations": 1,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.00027714000000000905
+          },
+          "certificate": {
+            "objective": "175780883231647810340876177812139/649037107316853453566312041152512",
+            "lower_bound": "87890441615823905170438088906069/324518553658426726783156020576256",
+            "gap_upper_bound": "1/649037107316853453566312041152512",
+            "norm_squared": "56340026676810200626075283983929/324518553658426726783156020576256",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "1/324518553658426726783156020576256",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "1/1947111321950560360698936123457536"
+        },
+        "head_adam": {
+          "delta": [
+            0.41666666296544114
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.2708333333333333,
+            "best_step": 322,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.22069878900000006
+          },
+          "certificate": {
+            "objective": "175780883231647823677683737433147/649037107316853453566312041152512",
+            "lower_bound": "87890441615823891833630529285061/324518553658426726783156020576256",
+            "gap_upper_bound": "40010422678863025/649037107316853453566312041152512",
+            "norm_squared": "56340025675879903665022286475625/324518553658426726783156020576256",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "40010422678863025/324518553658426726783156020576256",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "40010422678863025/1947111321950560360698936123457536"
+        },
+        "apg": {
+          "delta": [
+            0.41666666668853364
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.2708333333333333,
+            "best_step": 3,
+            "steps": 4096,
+            "final_L": 3.0000000027939677,
+            "restarts": 1,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.285043242
+          },
+          "certificate": {
+            "objective": "175780883231647810341341697499179/649037107316853453566312041152512",
+            "lower_bound": "87890441615823905169972569219029/324518553658426726783156020576256",
+            "gap_upper_bound": "1396559061121/649037107316853453566312041152512",
+            "norm_squared": "56340026682723727176943076494009/324518553658426726783156020576256",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "1396559061121/324518553658426726783156020576256",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "1396559061121/1947111321950560360698936123457536"
+        }
+      }
+    },
+    {
+      "name": "zero_row_constant",
+      "exact_minimizer": [
+        "0"
+      ],
+      "exact_objective": "1/2",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.0
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.5,
+            "history": [
+              0.5
+            ],
+            "termination": "unchanged_quadratic_solution",
+            "last_subproblem_mu": 0.0,
+            "counts": {
+              "forward_matvecs": 2,
+              "transpose_matvecs": 0,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.010529593999999864
+          },
+          "certificate": {
+            "objective": "1/2",
+            "lower_bound": "1/2",
+            "gap_upper_bound": "0",
+            "norm_squared": "0",
+            "radius_squared": "1",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "0",
+            "active_hinges": 1,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "0"
+        },
+        "head_adam": {
+          "delta": [
+            0.0
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.5,
+            "best_step": 0,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.12866332800000002
+          },
+          "certificate": {
+            "objective": "1/2",
+            "lower_bound": "1/2",
+            "gap_upper_bound": "0",
+            "norm_squared": "0",
+            "radius_squared": "1",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "0",
+            "active_hinges": 1,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "0"
+        },
+        "apg": {
+          "delta": [
+            0.0
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.5,
+            "best_step": 0,
+            "steps": 4096,
+            "final_L": 1.0000000009313226,
+            "restarts": 0,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.09296673299999991
+          },
+          "certificate": {
+            "objective": "1/2",
+            "lower_bound": "1/2",
+            "gap_upper_bound": "0",
+            "norm_squared": "0",
+            "radius_squared": "1",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "0",
+            "active_hinges": 1,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "0"
+        }
+      }
+    },
+    {
+      "name": "zero_objective",
+      "exact_minimizer": [
+        "0"
+      ],
+      "exact_objective": "0",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.0
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.0,
+            "history": [
+              0.0
+            ],
+            "termination": "unchanged_quadratic_solution",
+            "last_subproblem_mu": 0.0,
+            "counts": {
+              "forward_matvecs": 2,
+              "transpose_matvecs": 0,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.0004463519999999832
+          },
+          "certificate": {
+            "objective": "0",
+            "lower_bound": "0",
+            "gap_upper_bound": "0",
+            "norm_squared": "0",
+            "radius_squared": "1",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "0",
+            "active_hinges": 0,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "0"
+        },
+        "head_adam": {
+          "delta": [
+            0.0
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.0,
+            "best_step": 0,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.10924311999999992
+          },
+          "certificate": {
+            "objective": "0",
+            "lower_bound": "0",
+            "gap_upper_bound": "0",
+            "norm_squared": "0",
+            "radius_squared": "1",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "0",
+            "active_hinges": 0,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "0"
+        },
+        "apg": {
+          "delta": [
+            0.0
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.0,
+            "best_step": 0,
+            "steps": 4096,
+            "final_L": 3.0000000027939677,
+            "restarts": 0,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.17610077700000004
+          },
+          "certificate": {
+            "objective": "0",
+            "lower_bound": "0",
+            "gap_upper_bound": "0",
+            "norm_squared": "0",
+            "radius_squared": "1",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "0",
+            "active_hinges": 0,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "0"
+        }
+      }
+    },
+    {
+      "name": "two_independent",
+      "exact_minimizer": [
+        "1/2",
+        "1/4"
+      ],
+      "exact_objective": "5/16",
+      "methods": {
+        "direct": {
+          "delta": [
+            0.49999999999999994,
+            0.24999999999999997
+          ],
+          "run": {
+            "method": "active_quadratic",
+            "value": 0.3125,
+            "history": [
+              0.625,
+              0.3125
+            ],
+            "termination": "small_stationarity_residual",
+            "last_subproblem_mu": 0.0,
+            "counts": {
+              "forward_matvecs": 8,
+              "transpose_matvecs": 1,
+              "eigendecompositions": 1,
+              "linear_system_solves": 1,
+              "gradient_updates": 0,
+              "quadratic_steps": 1,
+              "line_minimizations": 1,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.0026847679999999485
+          },
+          "certificate": {
+            "objective": "405648192073033408478945025720325/1298074214633706907132624082305024",
+            "lower_bound": "405648192073033408478945025720315/1298074214633706907132624082305024",
+            "gap_upper_bound": "5/649037107316853453566312041152512",
+            "norm_squared": "405648192073033318406952478310405/1298074214633706907132624082305024",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "5/324518553658426726783156020576256",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "5/1298074214633706907132624082305024"
+        },
+        "head_adam": {
+          "delta": [
+            0.5000000012447323,
+            0.2500000048827496
+          ],
+          "run": {
+            "method": "head_adam",
+            "value": 0.3125,
+            "best_step": 321,
+            "steps": 4096,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 0,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 0
+            },
+            "CPU_seconds": 0.11234527699999997
+          },
+          "certificate": {
+            "objective": "101412048018258360359457737706105/324518553658426726783156020576256",
+            "lower_bound": "101412048018258343880014775154055/324518553658426726783156020576256",
+            "gap_upper_bound": "8239721481276025/162259276829213363391578010288128",
+            "norm_squared": "101412049214468509620586194963065/324518553658426726783156020576256",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "8239721481276025/81129638414606681695789005144064",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "8239721481276025/324518553658426726783156020576256"
+        },
+        "apg": {
+          "delta": [
+            0.4999999995343387,
+            0.24999999976716936
+          ],
+          "run": {
+            "method": "accelerated_projected_gradient",
+            "value": 0.3125,
+            "best_step": 1,
+            "steps": 4096,
+            "final_L": 2.000000001862645,
+            "restarts": 0,
+            "counts": {
+              "forward_matvecs": 8193,
+              "transpose_matvecs": 4096,
+              "eigendecompositions": 1,
+              "linear_system_solves": 0,
+              "gradient_updates": 4096,
+              "quadratic_steps": 0,
+              "line_minimizations": 0,
+              "backtracking_checks": 4096
+            },
+            "CPU_seconds": 0.157053487
+          },
+          "certificate": {
+            "objective": "5764607523034234885/18446744073709551616",
+            "lower_bound": "5764607523034234875/18446744073709551616",
+            "gap_upper_bound": "5/9223372036854775808",
+            "norm_squared": "5764607512296816645/18446744073709551616",
+            "radius_squared": "4",
+            "feasible": true,
+            "mu": "0",
+            "stationarity_residual_squared": "5/4611686018427387904",
+            "active_hinges": 2,
+            "Fenchel_dual_exact_match": true,
+            "dual_tau_proposal": "0",
+            "scope": "compiled finite F64 coefficient convex hinge program only"
+          },
+          "exact_objective_excess": "5/18446744073709551616"
+        }
+      }
+    }
+  ],
+  "fraction_realized_difference_preserved": true,
+  "solver_source": {
+    "bytes": 11003,
+    "sha256": "677e09b90e4ce41e3dccfd31b69980f645b0c79badcbbc26e6344e6f6660b384"
+  },
+  "test_source_sha256": "880c60e2e73ccfbeee8fcd6f737fcf08622031dec9fa747426851b37785a3fdb",
+  "optimizer_fixture_calls": 21,
+  "new_empirical_worlds": 0,
+  "checkpoint_reads": 0,
+  "Actor_calls": 0,
+  "scientific_fits": 0,
+  "holdout_reads": 0,
+  "CPU_seconds": 1.935400003
+}

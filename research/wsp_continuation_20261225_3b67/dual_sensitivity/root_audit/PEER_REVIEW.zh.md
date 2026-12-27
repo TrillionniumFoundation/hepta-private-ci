@@ -1,0 +1,13 @@
+# 保存敏感性结果的独立恒等式核验器：只读静审
+
+审查者 /root/methodology；未执行核验器、Fraction案例、LP、PMF或模型。
+
+首先完整阅读 prepared v1 VERIFY.py（11179 B，91eb1c6208c799de7cfa16775281a85db4285dca41209ca48e5eb5efeb1657cc）与协议7794193c4c1c21e34adba23a6dd92f96a4575bdbaa8eee4bff814ebd8c9e06e8。指出一处预运行编码资格缺口：重复sha缓存命中时只核Q64，未核本次hex分子/分母/符号。此意见不表示已冻结科学RESULT存在错误。
+
+随后只读核最小diff及实际v2文件：VERIFY.v2.py，11243 B，7207ebcce3ac98feae90e11746fb57d7af0737984da18d579fb36fe445c77ebc；PROTOCOL.v2.json，1371 B，8856dfbba0e10a89ca5acfc33ed728f37993281ddf0eb8c5af9b244538ce24de；SOURCE.v1_to_v2.diff，1462 B，d26d6c245b20d80b2bdb5fbd074c2365d50f00f9d5251f89973ae6ab6c8546a0。原prepared v1保留，尚无audit科学执行。
+
+修复后，每次q读取都先检查规范n/d/sign、完整规范编码hash，再构造Fraction；缓存命中另外比较数值相同，最后核Q64。该修复没有改变预算、价格、TV数学或输入身份。encoded_occurrences计公式重复读取在内的编码核验次数，不是唯一JSON节点数。
+
+其余完整静审未发现阻断：三个low比例及零轴、下一eta支撑gap、high零/目标边界、六个价格重评、两严格价格临界、中心权重和让步、三TV分支与全域min，均与175656 B原RESULT字段和推导一致。high明确包含两条secondary尾乘子；参考VaR不在旧支撑的范围限制保留。compact十进制通过原理性Fraction/Q64链给出向外包围。全输入/source/protocol的after一致之前不置passed。
+
+核验器的范围是两件已pin保存文件的内部恒等式和序列化资格；原矩阵、世界到矩阵、旧全eta覆盖与对偶逐列有效性继承既有审计，不由这次核验器重新建立。该静审也不构成实际执行回执或独立源数据验证。

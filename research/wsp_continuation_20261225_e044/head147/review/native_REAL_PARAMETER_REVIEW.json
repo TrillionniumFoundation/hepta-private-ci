@@ -1,0 +1,162 @@
+{
+  "Actor_prediction_calls": 0,
+  "CPU_seconds": 2.019296045,
+  "cases": [
+    {
+      "case": "positive_zero",
+      "passed": true
+    },
+    {
+      "case": "negative_zero",
+      "passed": true
+    },
+    {
+      "actual_norm_squared": "7393/34359738368",
+      "case": "all_147_coordinates",
+      "changed_saved_coordinates": 147,
+      "full_before_blob_restore": true,
+      "passed": true,
+      "protected_json_leaves_compared": 20602
+    },
+    {
+      "case": "six_real_half_ulp_rounds",
+      "passed": true,
+      "rows": [
+        {
+          "coordinate": [
+            "network",
+            "w2",
+            0,
+            0
+          ],
+          "delta_bits_le": "000000000000503c",
+          "mode": "rounded_no_parameter_change",
+          "new_bits_le": "0000008045c1a7bf",
+          "old_bits_le": "0000008045c1a7bf"
+        },
+        {
+          "coordinate": [
+            "network",
+            "b2",
+            0
+          ],
+          "delta_bits_le": "000000000000503c",
+          "mode": "rounded_no_parameter_change",
+          "new_bits_le": "000000a00f75adbf",
+          "old_bits_le": "000000a00f75adbf"
+        },
+        {
+          "coordinate": [
+            "network",
+            "w2",
+            1,
+            0
+          ],
+          "delta_bits_le": "000000000000703c",
+          "mode": "rounded_no_parameter_change",
+          "new_bits_le": "000000001aa0c8bf",
+          "old_bits_le": "000000001aa0c8bf"
+        },
+        {
+          "coordinate": [
+            "network",
+            "b2",
+            1
+          ],
+          "delta_bits_le": "000000000000003c",
+          "mode": "rounded_no_parameter_change",
+          "new_bits_le": "000000a0454753bf",
+          "old_bits_le": "000000a0454753bf"
+        },
+        {
+          "coordinate": [
+            "network",
+            "w2",
+            2,
+            0
+          ],
+          "delta_bits_le": "000000000000403c",
+          "mode": "rounded_no_parameter_change",
+          "new_bits_le": "000000a02f809fbf",
+          "old_bits_le": "000000a02f809fbf"
+        },
+        {
+          "coordinate": [
+            "network",
+            "b2",
+            2
+          ],
+          "delta_bits_le": "000000000000303c",
+          "mode": "rounded_no_parameter_change",
+          "new_bits_le": "00000000b9e98cbf",
+          "old_bits_le": "00000000b9e98cbf"
+        }
+      ]
+    },
+    {
+      "actual_norm_squared": "0",
+      "case": "nonzero_request_absorbed_by_rounding",
+      "passed": true,
+      "requested_norm_squared": "1/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376"
+    },
+    {
+      "after_bits_le": "9a9999f19092e03f",
+      "case": "real_parameter_naive_inverse_counterexample",
+      "coordinate": [
+        "network",
+        "w2",
+        0,
+        13
+      ],
+      "delta": "5404319552844595/18014398509481984",
+      "naive_subtract_bits_le": "02000060dde3cb3f",
+      "old_bits_le": "00000060dde3cb3f",
+      "passed": true,
+      "saved_before_blob_restore_exact": true
+    },
+    {
+      "actual_delta": "1351079888211149/4503599627370496",
+      "actual_squared_excess": "10808639105689191/324518553658426726783156020576256",
+      "case": "real_parameter_planned_vs_saved_budget_counterexample",
+      "coordinate": [
+        "network",
+        "w2",
+        0,
+        13
+      ],
+      "correctly_rejected": true,
+      "passed": true,
+      "planned_delta": "5404319552844595/18014398509481984",
+      "radius": "5404319552844595/18014398509481984"
+    }
+  ],
+  "edit_source": {
+    "bytes": 3786,
+    "sha256": "c619d468b039f6e2717a570d661828729a8a18e0c2f2a9b4464693c9ef699a66"
+  },
+  "input_model": {
+    "bytes": 161922,
+    "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+  },
+  "new_candidates_for_scientific_selection": 0,
+  "new_world_samples": 0,
+  "nominal_raw_present": false,
+  "numpy": "2.3.5",
+  "optimize_flag": 0,
+  "parameter_fit_calls": 0,
+  "passed": true,
+  "python": "3.12.16",
+  "restore_refusals": {
+    "changed_before": true,
+    "changed_current": true
+  },
+  "review_script": {
+    "bytes": 8964,
+    "sha256": "f2763145d26b38d124bd707da2666ce9968c84fec6cf12c733dab64121dc7594"
+  },
+  "schema": "hepta.head147.independent-real-parameter-review.v1",
+  "scope": "functional and numeric review on a frozen fit-only E6 model; no model-quality evaluation or v3 execution",
+  "source_checkpoint_unchanged": true,
+  "test_records_read": false,
+  "wall_seconds": 1.7349980970002434
+}
