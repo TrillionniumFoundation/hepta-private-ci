@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.FIT64.joint96.training-weight-inputs.v1",
+  "actual_acceptance": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "877feda3aeebb0769e93dce00d16da0eb722d29a",
+    "reported_by": "Root; this source preparation reuses the already fully retained originals"
+  },
+  "retained_originals_bundle": {
+    "blob": "2996d725bc1fe9d6cc45ddf50f1327aed6408780",
+    "bytes": 4795858,
+    "sha256": "a97cce7f51fc7b4e306f5e5bf6fcaba307d79c02231749a7d0ba39d366e0d82a"
+  },
+  "logical_inputs": [
+    {
+      "field": "graph_utf8",
+      "filename": "COMMON_CLOCK_GRAPH.json",
+      "bytes": 6376475,
+      "sha256": "72ac930cb95684b97b782b80093c4a7b2b4072950cd2797a42981e2dceacb859"
+    },
+    {
+      "field": "teacher_utf8",
+      "filename": "COMMON_CLOCK_TEACHER.json",
+      "bytes": 1063257,
+      "sha256": "8d32f661ac593197583f76a5c0a4b579b3ebdde813820dc924347eb19aa6c135"
+    },
+    {
+      "field": "policy_utf8",
+      "filename": "SHARED_PUBLIC_POLICY.json",
+      "bytes": 1465478,
+      "sha256": "8dff4c2527de9d82645137bffd3b3c7975ce97a087e0524787f0df71a07b9756"
+    }
+  ],
+  "logical_input_bytes": 8905210,
+  "original_h": {
+    "host": "rog",
+    "job": "1a2b923fa4f-49c7-1029",
+    "request_digest": "aac30907aac88b77191f5a6dcc514f5266f516f10a04c0cec1bbe33c44011493",
+    "fingerprint_decimal": "12304688535441017719",
+    "replay_permitted": false
+  },
+  "definition_source_fully_read": {
+    "commit": "20185d6f10923d1b577df05042c9e0a6faed4ce4",
+    "path": "research/ndu_completion_20261219/english384_policy_realization_20261222/ndu_training_bridge_v1/NDU_POLICY_REGRET_TRAINING_ZH.md",
+    "bytes": 8984,
+    "sha256": "96c6b978c42ad14b6a5a5a323ab9ce2f423131627bad779a2e47abafb886d46f"
+  },
+  "root_reported_superseding_theory": {
+    "commit": "247b3b2cad5a172a70a0dc5853f7346b456c0f34",
+    "bytes": 10748,
+    "sha256": "8a813bfa8840e13c616b61882cc9e483c912949fb0fc0f18be8e78bcce347646",
+    "epsilon_G_support_lambda_definitions_unchanged": true,
+    "full_text_read_by_this_agent": false,
+    "changes": "Full cost k0; positive cost and nonnegative-descent denominator; batch conditional iid; fixed quantization margin; F64 update error; same-graph reference. No pilot or parameter update is part of this constructor."
+  },
+  "exact_utf8_required": true,
+  "parse_and_reserialize_inputs_permitted": false,
+  "retained_wire_rule": "All rational endpoints are canonical signed decimal numerator / positive decimal denominator strings. The fixed original files contain only safe-integer JSON numbers; their exact raw UTF8 SHA is admitted before parse.",
+  "source_clock_evidence": {
+    "graph": {
+      "filename": "common_clock_graph.py",
+      "bytes": 15474,
+      "sha256": "6f46367f0fbd8bf16b400dd514e427b93f53e1b9d88ecf3794c07f88518ed8df",
+      "rule": "row.state is captured at node entry; started_state is the pending state before elapsed duration; successor input clock advances by duration."
+    },
+    "kernel": {
+      "filename": "common_clock_reference.py",
+      "bytes": 18142,
+      "sha256": "7d846af8c44807b65ebc9185abc0c7034b2476107347d1daf61f13d9ceafeeed",
+      "rule": "coefficient=(4Q32-sum(P))/(256Q32); late_backup first takes conditional mean, then flow."
+    }
+  },
+  "new_actual": null
+}

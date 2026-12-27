@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.FIT64.joint96.training-weight-budget.v1",
+  "mode": "Source-only; one future Root-reviewed in-memory V8 constructor and one independent checker, no H request",
+  "source_limit_bytes": 131072,
+  "input_bytes": 8905210,
+  "input_cap_bytes": 9437184,
+  "per_component": {
+    "guards": 1000000,
+    "checked_arithmetic": 100000,
+    "gcd_remainder_steps": 4000000,
+    "integer_bits": 2048,
+    "nodes": 4096,
+    "arcs": 8192,
+    "rows": 240,
+    "public_words": 192000,
+    "cooperative_wall_ms": 60000
+  },
+  "checker_additional": {
+    "graph_walk_steps": 20000,
+    "explicit_frontier_entries": 16384,
+    "teacher_rational_pairs": 1920,
+    "candidate_rational_pairs": 4096
+  },
+  "constructor_additional": {
+    "teacher_rational_pairs": 1920,
+    "teacher_denominator_exponent": 256,
+    "individual_final_row_bytes": 12288,
+    "all_rows_bytes": 3145728,
+    "weights_bytes": 4194304
+  },
+  "wrapper": {
+    "calls": {
+      "constructor": 1,
+      "checker_at_most": 1
+    },
+    "cooperative_wall_ms": 125000,
+    "source_module_bytes": 65536,
+    "hash_calls": 16,
+    "hash_bytes": 25165824,
+    "utf8_calls": 1000,
+    "utf8_returned_bytes": 50331648,
+    "final_result_extra_utf8_cap": 131072
+  },
+  "output_caps": {
+    "WEIGHTS_JSON": 4194304,
+    "INDEPENDENT_CHECK_JSON": 131072,
+    "RESULT_JSON": 131072,
+    "total_logical_bytes": 4456448
+  },
+  "arithmetic_accounting": "checked_arithmetic counts calls to checked rational/integer add, product, comparisons and reductions as instrumented in each file; Euclid remainder steps are counted separately. Fixed bit tests, sign operations, parsing, exact-grid quotient conversion, sorting, JSON and SHA operations are additional bounded work under the explicit input/structure/bit/utility caps, not claimed to be the same work unit.",
+  "integer_bound_note": "For admitted dyadic original endpoints d<=2^256 and |Q|<=4, a common grid D<=2^256 exists. Lambda numerators at common denominator 64D are <=5760D. All emitted normalized ratios have numerators/denominators below 2^270; the constructor's unreduced products/additions need fewer than 600 bits under these invariants. Runtime checks independently cap every checked BigInt at 2048 bits; candidate wire integers are independently bounded before cross multiplication.",
+  "memory_note": "No claim of a measured or enforced V8 RSS limit. Input/output strings, graph sizes, BigInt widths and UTF8 allocations have the listed logical caps. Parsed JS object overhead and garbage collection remain properties of Root's V8 runtime. No host process, filesystem, network, threads, native owner, model or runtime allocation is requested.",
+  "clock_note": "Cooperative Date.now checks, not a preemptive hard syscall deadline. Abort or runtime replacement must remain an incomplete attempt, never an inferred pass.",
+  "science_calls": {
+    "fit": 0,
+    "head": 0,
+    "encoder": 0,
+    "model": 0,
+    "flow": 0,
+    "exp": 0,
+    "graph_construction": 0,
+    "risk_oracle": 0,
+    "geometry": 0
+  },
+  "source_preparation_actual": {
+    "constructor_calls": 0,
+    "checker_calls": 0,
+    "qualification_calls": 0,
+    "H": 0,
+    "new_fit": 0,
+    "new_model": 0
+  },
+  "outcome_slots": {
+    "constructor": null,
+    "independent_checker": null,
+    "total_Lambda": null,
+    "numerical_term": null,
+    "active_groups": null,
+    "work_actual": null
+  }
+}

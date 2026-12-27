@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.FIT64.joint96.training-weight-single-call-request.v1",
+  "state": "source_only_pending_Root_review_and_unique_call",
+  "backend": "Root functions.exec V8; no H process request",
+  "entrypoint": "runJoint96TrainingWeightQualification",
+  "runner": {
+    "filename": "run_qualification.js",
+    "bytes": 4421,
+    "sha256": "07d515437301047e3b989ce4c08a0b432f9eed56c10a6a7b045ab43e846c7eab"
+  },
+  "helper": {
+    "filename": "archive_helpers.js",
+    "bytes": 9536,
+    "sha256": "045d1f58cb0b0ac239377eee92516b2002f32217ca612c4ea96534beb2e30877",
+    "usage": "Evaluate this frozen helper once to obtain H. Only utf8 and sha256 are passed to constructor/checker. No gunzip, file or network operation is invoked by this request."
+  },
+  "source_arguments": {
+    "constructor_utf8": {
+      "filename": "construct_training_weights.js",
+      "bytes": 15771,
+      "sha256": "aecae149ec7e6439830ff87168fe962aaf42837593dc648cf80f5d66d7e99f10"
+    },
+    "checker_utf8": {
+      "filename": "check_training_weights.js",
+      "bytes": 16227,
+      "sha256": "45b115fd8b87e98a1e073d4cbdc791fe5c4eb0fb2a3a9e552a26efe9b9a78deb"
+    }
+  },
+  "input_arguments": [
+    {
+      "field": "graph_utf8",
+      "filename": "COMMON_CLOCK_GRAPH.json",
+      "bytes": 6376475,
+      "sha256": "72ac930cb95684b97b782b80093c4a7b2b4072950cd2797a42981e2dceacb859"
+    },
+    {
+      "field": "teacher_utf8",
+      "filename": "COMMON_CLOCK_TEACHER.json",
+      "bytes": 1063257,
+      "sha256": "8d32f661ac593197583f76a5c0a4b579b3ebdde813820dc924347eb19aa6c135"
+    },
+    {
+      "field": "policy_utf8",
+      "filename": "SHARED_PUBLIC_POLICY.json",
+      "bytes": 1465478,
+      "sha256": "8dff4c2527de9d82645137bffd3b3c7975ce97a087e0524787f0df71a07b9756"
+    }
+  ],
+  "input_origin": {
+    "blob": "2996d725bc1fe9d6cc45ddf50f1327aed6408780",
+    "bytes": 4795858,
+    "sha256": "a97cce7f51fc7b4e306f5e5bf6fcaba307d79c02231749a7d0ba39d366e0d82a"
+  },
+  "invocation": "const H = Function(helper_utf8)(); const run = Function(runner_utf8)(); const actual = run({graph_utf8,teacher_utf8,policy_utf8},{constructor_utf8,checker_utf8},H);",
+  "invocation_count": 1,
+  "constructor_count": 1,
+  "independent_checker_count": 1,
+  "if_constructor_failed": "Retain weights_utf8 and RESULT; checker is not called.",
+  "if_checker_failed": "Retain unchanged weights_utf8, check_utf8 and RESULT. No second constructor/checker call, label change, denominator change or budget increase.",
+  "retain": [
+    "WEIGHTS.json = actual.weights_utf8, if returned",
+    "INDEPENDENT_CHECK.json = actual.check_utf8, if returned",
+    "RESULT.json = actual.result_utf8",
+    "unmodified three input pins and four frozen source pins"
+  ],
+  "fixed_publication_namespace": "research/ndu_completion_20261219/english384_policy_realization_20261222/ndu_training_bridge_v1/exact_weight_constructor_v1/",
+  "root_writes_refs": true,
+  "agent_writes_refs": false,
+  "source_preparation_executes_candidate": false,
+  "actual": {
+    "job": null,
+    "result": null,
+    "weights": null,
+    "independent_check": null
+  }
+}
