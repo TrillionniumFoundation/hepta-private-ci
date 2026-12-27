@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-c\",\n      \"from pathlib import Path\\nimport json\\nroot=Path('/home/qian-qi/work/ndu-four-modal-development-inputs-29c21622-20261226-v1')\\nassert root.parent==Path('/home/qian-qi/work') and root.parent.is_dir()\\nassert not root.exists() and not root.is_symlink()\\nroot.mkdir(mode=0o700)\\npaths=[root/'public',root/'public'/'observed',root/'public'/'observed'/'02',root/'public'/'observed'/'03',root/'public'/'embeddings']\\nfor p in paths:p.mkdir(mode=0o700)\\nprint(json.dumps({'created':str(root),'subdirectories':len(paths),'target_reads':0,'science_calls':0}),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1798360284615,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b6a03dc7-d253-3bf27\",\n    \"idempotency_key\": \"ndu-four-modal-public-inputs-directory-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b6a03dc7-d253-3bf27\",\n    \"request_digest\": \"ba3e1e7db8ff0b6becf31bb1312189c7ac81e33a73d78e3fdebd2f7659f2a22f\",\n    \"request_fingerprint\": 13420197464934124395,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b6a03dc7-d253-3bf27\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b6a03dc7-d253-3bf27\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}
