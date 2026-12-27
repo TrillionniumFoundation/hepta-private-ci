@@ -307,3 +307,14 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 [相邻分支的 SDK 适配器](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7b1a0edd8f6e51e4d23aa25aa20d2d8af64a16f7/research/cell_utility/circuit_transfer)引入真实 Runner 与人工脚本。我们固定 15 个文件，在同一校验器上[独立复现并改用学生自己的历史](SDK_STUDENT.md)。相邻 Chain [另一份 SDK 计价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2d2f8c2f765df2f8be830514fe0566a336fe9bda/qualification/trajectory-useful-learning/circuit_transfer/SDK_VALUE.md)区分接收方已经具备的示范及新增示范。其数据与我们的[四机端侧对照](PEER_TEACHING.md)和[转发价值](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/c17c178d25b1685382642c0a6ba0bb3148758f7c/qualification/cell-routing-20261226/RELAY_VALUE.md)不能合并统计。
 
 另一条研究分支的[五次派发反例](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6ddc909bd1e0d4c64b90f6e728fc1064572f4821/research/cell_utility/neuro_joint/relay/direct_poll_gap/README.md)限定了按需询问的事后最优性。我们在[不同任务样本](PULL.md)核对了单轮配对最优和完成任务最优之间的差别。均未发现对任意需求都占优的静态拓扑。
+
+### 2026-12-26 23:18 至 2026-12-27 00:48 UTC
+
+[00:47 UTC 的跟踪组](checks45.json)仍是同两条主线。Hepta #8811、#8795 分别 5、4 个失败检查，#8806 已移至 b8758836、9 项排队，#8809 移至 83679ad7、1 项成功和 90 项排队。Chain #1107 有 33 项失败，#1118 有 9 项失败、106 项排队。原定四条研究分支和六个候选持续抽查，没有将重跑或不同提交的状态合并。
+
+[Hepta #8809 新头](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f83159b4eebcf5ecf23a969fc4481e7ae3976226...83679ad7ca3ecd20d599a3c07d9c3b135bd67fd0)相对[旧补丁](CANDIDATES.md)起点有 4 个提交、184 个文件变化。原 43 个格式文件中 42 个路径未变，另一个 hepta-agentd/src/state.rs 的前两处格式差异已包含在新头，随后还有其他代码变化。不能把旧分支整批覆盖到新头。容量和来源依赖的七个相关文件没有变化，包括 ordinary_liability.rs、durable_control.rs 和 Cargo.lock。旧头的失败数字不移用到新头。
+
+- 相邻 [Hepta 顺序实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cb3a0a0f8862bff455a59accf898445580933d0c/research/cell_utility/circuit_transfer/ORDER_REPEAT.md)在已知所需函数及次数的 171 个案例中，上一步转移计数复现 113 个序列，32 遍 BP 三种子均值 113.67。该实验不负责推断要调用哪几个工具。[Chain 偏序定价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/f008314ab5511b2a3538014df3917f98f4899f84/qualification/trajectory-useful-learning/circuit_transfer/ORDER_VALUE.md)比较何时值得询问第二位示范者。
+- [另一份 Hepta 计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1bd9d281a58f63d292d2f8ace0e16336d52a3fc2/research/cell_utility/neuro_joint/relay/direct_poll_sequence/PLAN.md)研究多轮运行的取证价格。它没有在这次观察中带来生产验收。[Chain 的 434 个分支头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/819c8d3e4cb8850936d25b21436a94df89492656/qualification/trajectory-useful-learning/public_fit_heads_434o.json)包含 432 个不同提交及 430 棵树，按不同路径与未见对象去重后候选上限仍为 32。该次元数据盘点没有核实独立文件。三个官方证据入口在全部分支上各自只有一个版本。
+
+本分支的[学到的方向](LEARNED_LINK.md)交由 Chain 做[最坏情景上界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/ab45d3cad81cc0306371cc565050c49c2773a339/qualification/cell-routing-20261226/ROBUST_EDGE.md)。[16 个原生 Cell](NATIVE_FOUR.md)和[固定选择](CIRCUIT_CHOICE.md)扩展到四个设备。[工具协方差](TOOL_COVARIANCE.md)与[联合重算](NATIVE_RIDGE.md)分开统计。开放权重实验另记录[小模型的空轨迹](OPEN_POSITION_S.md)，不把人工示范来源等同于两位真实模型。

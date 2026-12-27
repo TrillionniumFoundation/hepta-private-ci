@@ -1,10 +1,14 @@
 # 从智能体示范到可验证的 Cell 学习
 
+**[16 个原生 Cell](NATIVE_RIDGE.md)分布在四台机器，联合读出经 HIA 标记 3 次复核，修复了 21,104 项行动中的 1 项差异。** 已知词项重组 1,948/2,048，换成八类表达后 196/512，最初保留题 20/78。两来源是互补脚本。独立的 [Chain 归因](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0c5c39bb11e3d05c153e6076caebd2dc87360846/qualification/cell-routing-20261226/RIDGE_CREDIT.md)枚举 64 个组合，六方的平均加入贡献都为正，但有 72/192 种加入情形使某个面板退步。
+
+[原生协方差](NATIVE_FOUR.md)、[一万种连接中的开发选择](CIRCUIT_CHOICE.md)及[四维相关校正](TOOL_COVARIANCE.md)保留了各自不及联合训练的结果。[新表达与冻结表示计划](TRANSFER_WORDS_PLAN.md)继续检验稀疏化是否可外推。不能由已有结果推出扩大网络会自动形成可独立使用的基础模型。
+
 **[真实 SDK 闭环](SDK_STUDENT.md)已用本地只读脚本完成每轮 80 次教师、720 次学生、两轮独立执行。** 两位教师发出不同动作顺序时，拒绝并列会在 5 个新组合上全部失败。对允许交换次序的任务，改学完整工具集合或按编号打破并列都可通过 5 个。[有理数复查](sdk_exact.json)另有 19,200 个判定中的 4 个恰好平分，秩一编辑与重训在未舍入时出现分歧。尚未验证真实用户或通用基础模型升级。
 
 **[四台设备交换偏好](PEER_TEACHING.md)完成 4,070/4,096 个任务。** 相比隔离多完成 38 个，最终能力相同。[链侧把教师和转发分别计量](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/c17c178d25b1685382642c0a6ba0bb3148758f7c/qualification/cell-routing-20261226/RELAY_VALUE.md)，没有据此自动付款。[需求和延迟](PULL.md)显示 64 节点原序下按需减少 68.4% 逻辑流量，但前提是两段消息能按时完成。[HIA 字节路径](HIA_BYTES.md)已另测优化后的计算和全程耗时。
 
-[开放权重教师实验](OPEN_TEACHER_PLAN.md)已冻结[输入](open_tasks.json)、[版本](open_weights.json)与[本地推理检查](open_probe.json)。对照程序和人工小矩阵只能说明实现可运行。
+[开放权重教师实验](OPEN_TEACHER_PLAN.md)已冻结[输入](open_tasks.json)、[版本](open_weights.json)与[本地推理检查](open_probe.json)。[SmolLM2 的第一次实跑及后续诊断](OPEN_POSITION_S.md)已发现首步选择结束的系统性问题。模型本身的成绩不能用加入任务先验的控制器替换。
 
 **[在线主动纠正](TICKET_ONLINE.md)在结构化工单上每条串行流只问两个额外动作，修复了三种初始化的未见组合。** [对齐训练](TICKET_MATCH.md)表明全体示范分数不变仍能反转 256 个独立任务。[两机 HIA](HIA_INTERVAL.md)复现动作与撤回，但本版未取得速度优势。[链侧价值复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5ffdca2d48d989f57a1f8ad65f85c47484817903/qualification/cell-routing-20261226/ONLINE_VALUE.md)显示单人退出计价会漏算所有重复贡献。
 
