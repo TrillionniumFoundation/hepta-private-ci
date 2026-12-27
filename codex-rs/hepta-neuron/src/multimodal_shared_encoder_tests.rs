@@ -59,7 +59,10 @@ fn projector(modality: &str, weight: i64) -> ModalityProjectorV1 {
 fn stem_output(modality: &str, first: i64, ignored: i64) -> MultimodalStemOutputV1 {
     let stem = must(MultimodalStemProjectionV1::new(
         generation(/*value*/ 1),
-        vec![projector("modality:text", Q24), projector("modality:image", Q24 / 2)],
+        vec![
+            projector("modality:text", Q24),
+            projector("modality:image", Q24 / 2),
+        ],
     ));
     let inputs = vec![ModalityInputV1 {
         modality_id: id(modality),
@@ -118,7 +121,10 @@ fn stem_mask_and_order_reach_one_driver_and_the_existing_cell_head() {
     let cells = vec![id("cell:image"), id("cell:other")];
     let mut owner = owner(generation(/*value*/ 1), EchoDriver::default());
     let linked = must(encode_multimodal_for_cells_v1(
-        &mut owner, id("request:stem"), &stem, &cells,
+        &mut owner,
+        id("request:stem"),
+        &stem,
+        &cells,
     ));
     assert_eq!(linked.stem(), &stem);
     assert_eq!(linked.stem().missing_mask(), 1);
@@ -145,7 +151,10 @@ fn stem_mask_and_order_reach_one_driver_and_the_existing_cell_head() {
         Q24,
     );
     let head = must(CellHeadV1::new(
-        cells[0].clone(), generation(/*value*/ 1), owner.encoder_digest(), head_digest,
+        cells[0].clone(),
+        generation(/*value*/ 1),
+        owner.encoder_digest(),
+        head_digest,
         /*input_width*/ 4,
         /*action_width*/ 1,
         weights,
@@ -163,7 +172,10 @@ fn stem_mask_and_order_reach_one_driver_and_the_existing_cell_head() {
     let Some(seen) = driver.last_request else {
         panic!("accepted invocation did not reach the driver");
     };
-    assert_eq!(seen.input_features_q24.as_slice(), stem.feature_vector_q24());
+    assert_eq!(
+        seen.input_features_q24.as_slice(),
+        stem.feature_vector_q24()
+    );
     assert_eq!(seen.input_digest, linked.features().input_digest());
 }
 
@@ -200,10 +212,16 @@ fn equal_feature_vectors_keep_distinct_source_provenance() {
     let cells = vec![id("cell:0")];
     let mut owner = owner(generation(/*value*/ 1), EchoDriver::default());
     let left = must(encode_multimodal_for_cells_v1(
-        &mut owner, id("request:equal"), &first, &cells,
+        &mut owner,
+        id("request:equal"),
+        &first,
+        &cells,
     ));
     let right = must(encode_multimodal_for_cells_v1(
-        &mut owner, id("request:equal"), &second, &cells,
+        &mut owner,
+        id("request:equal"),
+        &second,
+        &cells,
     ));
     assert_eq!(left.features(), right.features());
     assert_ne!(left.binding_digest(), right.binding_digest());
@@ -213,11 +231,17 @@ fn equal_feature_vectors_keep_distinct_source_provenance() {
 #[test]
 fn returned_output_failure_is_propagated_without_retry() {
     let stem = stem_output("modality:text", Q24, /*ignored*/ 0);
-    let driver = EchoDriver { wrong_output_digest: true, ..EchoDriver::default() };
+    let driver = EchoDriver {
+        wrong_output_digest: true,
+        ..EchoDriver::default()
+    };
     let mut owner = owner(generation(/*value*/ 1), driver);
     assert_eq!(
         encode_multimodal_for_cells_v1(
-            &mut owner, id("request:bad-output"), &stem, &[id("cell:0")],
+            &mut owner,
+            id("request:bad-output"),
+            &stem,
+            &[id("cell:0")],
         ),
         Err(SharedEncoderError::OutputDigestMismatch),
     );
