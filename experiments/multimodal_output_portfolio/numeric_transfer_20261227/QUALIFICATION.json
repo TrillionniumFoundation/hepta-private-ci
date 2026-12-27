@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.numeric-transfer.qualification.v1",
+  "passed": true,
+  "checks": {
+    "softmax_sharpness_and_random_pairs": {
+      "passed": true,
+      "random_pairs": 400,
+      "sharp_witnesses": 8,
+      "maximum_sharp_absolute_error": 1.3877787807814457e-17,
+      "maximum_observed_bound_violation": 0.0
+    },
+    "bernoulli_and_unknown_rounding_residuals": {
+      "passed": true,
+      "sharp_witnesses": 6,
+      "negative_example": "Identical ideal logits have TV zero; rounded PMFs (.5,.5) and (.51,.49) have TV .01."
+    },
+    "conditional_path_coupling": {
+      "passed": true,
+      "exact_rational_cases": 160,
+      "sharp_witness_tv": 0.73,
+      "incomplete_prefix_coverage_counterexample_tv": 0.5
+    },
+    "branch_specific_hepta_coupling": {
+      "passed": true,
+      "complete_16_leaf_cases": 100
+    },
+    "weighted_pixel_quality": {
+      "passed": true,
+      "random_64_pixel_cases": 500,
+      "sharp_witnesses": 6
+    },
+    "entropic_joint_sharp_modulus": {
+      "passed": true,
+      "independent_high_precision_witnesses": 360,
+      "random_distributions_and_rewards": 500,
+      "maximum_relative_error": 3.258296463295701e-16,
+      "mpmath_decimal_precision": 160
+    },
+    "registered_profile_and_input_rejection": {
+      "passed": true,
+      "invalid_cases_rejected": 5,
+      "synthetic_composition_example": {
+        "path_tv_bound": 9.999650004999978e-05,
+        "pixel_linf_error": 1e-05,
+        "quality_error_bound": 1.99999e-05,
+        "quality_arithmetic_error": 0.0,
+        "reward_linf_error_bound": 1.99999e-05,
+        "shared_reward_interval": [
+          -0.09,
+          1.0
+        ],
+        "reward_span": 1.09,
+        "eta": 2.0,
+        "tv_only_ce_modulus": 0.00039214776201815455,
+        "additive_ce_bound": 0.00041214766201815457,
+        "joint_ce_bound": 0.0004121299843368132,
+        "costs_identical_on_matched_paths_required": true,
+        "all_reachable_conditional_prefixes_required": true,
+        "is_outward_rounded_certificate": false,
+        "hia_backend_measured": false
+      }
+    }
+  },
+  "check_groups": 7,
+  "wall_seconds": 1.4209531579981558,
+  "source_sha256": {
+    "numeric_transfer_bound.py": "6114392c69a26a12411753520ddbcb975c66efea0fbc2471448220924eb94070",
+    "qualify_numeric_transfer.py": "6e8edd12ef2c31c0d5d76f2b365f6aafef7c2438c68b2ddbaf9d5ab89e54bbd2"
+  },
+  "data_scope": "Synthetic/rational laws only; no train/test/MNIST data or HIA/F32 backend measured",
+  "numpy_version": "2.3.5",
+  "mpmath_version": "1.3.0"
+}

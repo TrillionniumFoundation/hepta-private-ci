@@ -1,0 +1,20 @@
+{
+  "actual_net": "joint_quality - 5e-6*selected_path_linear_MAC; reproduce saved actual utility",
+  "client_date": "2026-12-27",
+  "cost_and_routes": "Actual sampled selected-path MAC, count of each registered route and head charges; full-law expected metrics remain separate.",
+  "future_reuse": "The same new benchmark becomes historical after first read; diagnostics cannot turn it into a fresh holdout.",
+  "groups": [
+    "all10000rows",
+    "observed corruption sigma .05,.2,.4",
+    "digit label 0,1,2,3,4,5,6,7,8,9"
+  ],
+  "joint_quality": "mean((token==label)*(1-weighted_pixel_mse)); must reproduce saved actual quality",
+  "primary_comparison_family_changed": false,
+  "registered_before_new_dataset_read": true,
+  "reporting": "All groups and all registered strategies/checkpoints; no removal of adverse or small groups, no subgroup confidence intervals or new significance labels.",
+  "schema": "hepta.ndu.output-diagnostics.v1",
+  "scope": "Descriptive diagnostics of actual sampled output arrays, alongside existing complete-law primary metrics. No subgroup inference or result-based model selection.",
+  "token_accuracy": "mean(token == true label)",
+  "training_changed": false,
+  "weighted_pixel_mse": "sum((1+3*target)*(generated_image-target)^2)/sum(1+3*target), computed for every output including wrong-token cases"
+}
