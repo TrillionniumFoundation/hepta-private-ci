@@ -403,3 +403,9 @@ def run_experiment(np, owners, open_labels, encode, persist, tick, bindings, sta
          {"task": 39321600, "preference": 6553600, "critic": 409600000},
          "three fixed logical dense arithmetic counts; not physical BLAS FLOPs")
     state["reference_technical_complete"] = True
+    state["complete"] = True
+    state["runtime_qualification13_completed_here"] = False
+    state["Rust_or_Cell_executed"] = False
+    state["production_adopted"] = False
+    return state
+
