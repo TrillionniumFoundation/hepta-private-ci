@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.cell-system.continuation-blockers.v2",
+  "schema": "hepta.cell-system.continuation-blockers.v3",
   "date_local": "2026-12-27",
   "timezone": "America/New_York",
   "source_baseline": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
@@ -70,7 +70,15 @@
       "status": "verified_with_stated_scope",
       "commit": "ac7392bcb1ea30c990759778b4f0715e89fc894f",
       "result": "First router timeout retained and owned runtime released; new source adds fsynced native intents/results and outer timeout 300 seconds. Two actual scalar checks and failure controls passed.",
-      "scope": "T4 learning result still pending; first failed attempt's call count and child CPU are unknown."
+      "scope": "First failed attempt's call count and child CPU remain unknown. Frozen v2 later completed locally; all cloud failures remain retained."
+    },
+    {
+      "id": "T4-learning-execution-and-record-audit",
+      "status": "verified_with_stated_scope",
+      "source_commit": "ac7392bcb1ea30c990759778b4f0715e89fc894f",
+      "evidence": "t4/RESULTS.zh-CN.md",
+      "result": "Local frozen v2 completed: 9216 actual native calls, 4608 curve rows, 96 parameter chains; independent record reconstruction and assessment residual <=1.39e-17.",
+      "scope": "Unit propagation beats correct recursive gradient in all 24 families under frozen raw learning rate. Direction-versus-magnitude confound requires a new frozen experiment; no superiority claim."
     }
   ],
   "open_items": [
@@ -100,7 +108,7 @@
       "description": "Grounded NDU modulation, eligibility and behavior propensity",
       "acceptance": "Trace real feedback; compare reference and local updates under valid data support.",
       "status": "open",
-      "current_remaining": "Actual behavior propensity, full execution prefix, delayed feedback provenance and estimated q/k; new finite-model NDU experiment pending."
+      "current_remaining": "Actual behavior propensity, full execution prefix, delayed feedback provenance and estimated q/k remain. Finite T4 completed; T5 equal-step comparison is being prepared after unit propagation won all 24 raw-rate families."
     },
     {
       "id": "native-generator-integration",
