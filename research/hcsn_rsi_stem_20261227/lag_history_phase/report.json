@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.hcsn.exploratory-causal-history-residual.v1",
+  "selected": "lag1/ridge:0.0001",
+  "parameters": 72,
+  "source_sha256": "0a40cfb795289a754a248f0a787624ee0d47365e48c40f2cbf6b646f0ab80fb5",
+  "selection_sha256": "9dde34c11a76b54fa41a74fe2d189bf99bb678f22620b91999063a2dc8192448",
+  "metrics": {
+    "train": {
+      "transition_rows": 121187,
+      "components": 484748,
+      "mse": 0.09760283402667592,
+      "per_coordinate_mse": [
+        0.11584277622916626,
+        0.11562871266513342,
+        0.11531298469890129,
+        0.043626862513502764
+      ],
+      "mae": 0.11768982275771006,
+      "bias": -1.769754137528392e-11,
+      "raw_mse": 0.30335696935679757,
+      "raw_per_coordinate_mse": [
+        0.40117583761217296,
+        0.39972434650862815,
+        0.39642462107217064,
+        0.01610307223421864
+      ],
+      "raw_units": "basis_points"
+    },
+    "development": {
+      "transition_rows": 3105,
+      "components": 12420,
+      "mse": 0.013714924524992143,
+      "per_coordinate_mse": [
+        0.01288519070253568,
+        0.012308236047180891,
+        0.012209773251426479,
+        0.01745649809882551
+      ],
+      "mae": 0.07082298781789327,
+      "bias": 0.0010511812565900049,
+      "raw_mse": 0.03389755072364282,
+      "raw_per_coordinate_mse": [
+        0.044622783924448586,
+        0.04254913418332007,
+        0.04197493237394266,
+        0.006443352412859955
+      ],
+      "raw_units": "basis_points"
+    }
+  },
+  "elapsed_fit_and_evaluate_seconds": 0.8492532149975887,
+  "candidate_protocol_proposed_after_earlier_100m_development_findings": true,
+  "independent_of_frozen_scale_phase_selection": true,
+  "external_development_used_for_this_selection": false,
+  "external_test_used": false,
+  "gpu_used": false,
+  "foundation_claim_established": false
+}
