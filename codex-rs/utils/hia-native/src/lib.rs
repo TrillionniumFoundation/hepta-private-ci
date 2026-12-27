@@ -585,6 +585,10 @@ compile_error!(
 ))]
 pub mod sqlite_error_capture;
 
+#[cfg(feature = "sqlite-owned-resource-v7")]
+#[path = "sqlite_owned_resource_v7/mod.rs"]
+pub mod sqlite_owned_resource_v7;
+
 #[cfg(feature = "memory-compact-replay")]
 mod memory_compact_replay;
 #[cfg(feature = "memory-compact-replay")]
