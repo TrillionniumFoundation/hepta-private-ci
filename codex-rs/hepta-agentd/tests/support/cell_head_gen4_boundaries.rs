@@ -146,11 +146,20 @@ pub async fn expire(m: &memory::Memory, label: &str) -> TestResult {
     let wait_start_ms = m.clock.now_unix_ms()?;
     let mut waited = 0_u128;
     let mut requested = 0_u64;
-    while m.clock.now_unix_ms()? < until {
+    // Each real clock read durably checks and advances its retained frontier.
+    // Expiry waiting is fixture setup, outside the protocol entry budget.
+    // Sleep for the observed remainder instead of adding a polling history
+    // to the later Current entry; recheck the original clock after every wake.
+    loop {
+        let now_ms = m.clock.now_unix_ms()?;
+        if now_ms >= until {
+            break;
+        }
+        let remaining_ms = until - now_ms;
         let began = std::time::Instant::now();
-        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        tokio::time::sleep(std::time::Duration::from_millis(remaining_ms)).await;
         waited += began.elapsed().as_nanos();
-        requested += 20;
+        requested += remaining_ms;
     }
     let mut entered = false;
     let denied = m

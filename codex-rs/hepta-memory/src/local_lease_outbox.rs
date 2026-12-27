@@ -40,6 +40,8 @@ use crate::production_hos2::Hos2TerminalReceipt;
 mod notes_fence;
 #[path = "local_retirement_ack.rs"]
 mod retirement_ack;
+#[path = "local_lease_outbox_row_digest.rs"]
+mod row_digest;
 
 #[path = "local_calculator_pre_entry.rs"]
 mod calculator_pre_entry;
@@ -4561,17 +4563,20 @@ async fn verify_event_chain(
         let payload_json: String = row
             .try_get("payload_json")
             .map_err(crate::cognitive_store::unavailable)?;
-        let payload_sha256 = digest_from_row(row, "payload_sha256")?;
-        if Sha256Digest::for_bytes(payload_json.as_bytes()) != payload_sha256 {
-            return Err(corrupt("event payload digest mismatch"));
-        }
+        let payload_sha256 = row_digest::checked_digest_from_row(
+            row,
+            "payload_sha256",
+            Sha256Digest::for_bytes(payload_json.as_bytes()),
+            "event payload digest mismatch",
+        )?;
         let previous_sha256 = digest_from_row(row, "previous_sha256")?;
         if previous_sha256 != previous {
             return Err(corrupt("event previous digest mismatch"));
         }
-        let event_sha256 = digest_from_row(row, "event_sha256")?;
-        if event_sha256
-            != event_digest(
+        let event_sha256 = row_digest::checked_digest_from_row(
+            row,
+            "event_sha256",
+            event_digest(
                 lease_id,
                 sequence,
                 &event_id,
@@ -4582,10 +4587,9 @@ async fn verify_event_chain(
                 &kind,
                 &payload_sha256,
                 &previous,
-            )
-        {
-            return Err(corrupt("event digest mismatch"));
-        }
+            ),
+            "event digest mismatch",
+        )?;
         advance_outcome_state(&mut outcome_states, &mut seen_kinds, &occurrence_key, &kind)?;
         previous = event_sha256.clone();
         events.push(EventRow {
@@ -4852,17 +4856,20 @@ async fn verify_outbox_chain(
         let payload_json: String = row
             .try_get("payload_json")
             .map_err(crate::cognitive_store::unavailable)?;
-        let payload_sha256 = digest_from_row(row, "payload_sha256")?;
-        if Sha256Digest::for_bytes(payload_json.as_bytes()) != payload_sha256 {
-            return Err(corrupt("outbox payload digest mismatch"));
-        }
+        let payload_sha256 = row_digest::checked_digest_from_row(
+            row,
+            "payload_sha256",
+            Sha256Digest::for_bytes(payload_json.as_bytes()),
+            "outbox payload digest mismatch",
+        )?;
         let previous_sha256 = digest_from_row(row, "previous_sha256")?;
         if previous_sha256 != previous {
             return Err(corrupt("outbox previous digest mismatch"));
         }
-        let outbox_sha256 = digest_from_row(row, "outbox_sha256")?;
-        if outbox_sha256
-            != outbox_digest(
+        let outbox_sha256 = row_digest::checked_digest_from_row(
+            row,
+            "outbox_sha256",
+            outbox_digest(
                 lease_id,
                 sequence,
                 &outbox_id,
@@ -4874,10 +4881,9 @@ async fn verify_outbox_chain(
                 &topic,
                 &payload_sha256,
                 &previous,
-            )
-        {
-            return Err(corrupt("outbox digest mismatch"));
-        }
+            ),
+            "outbox digest mismatch",
+        )?;
         previous = outbox_sha256.clone();
         outbox_rows.push(OutboxRow {
             sequence,

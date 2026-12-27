@@ -140,6 +140,12 @@ pub(super) fn verify_pairing(
     events: &[EventRow],
     outboxes: &[OutboxRow],
 ) -> Result<(), LocalLeaseOutboxError> {
+    if !events
+        .iter()
+        .any(|event| event.kind == "reconcile_rejected")
+    {
+        return Ok(());
+    }
     let outboxes: BTreeMap<&str, &OutboxRow> = outboxes
         .iter()
         .map(|outbox| (outbox.occurrence_key.as_str(), outbox))

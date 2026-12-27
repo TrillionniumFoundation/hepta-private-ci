@@ -1,0 +1,93 @@
+use codex_hepta_contracts::Sha256Digest;
+use pretty_assertions::assert_eq;
+use sqlx::Connection;
+use sqlx::SqliteConnection;
+use sqlx::sqlite::SqliteRow;
+
+use super::super::LocalLeaseOutboxError;
+use super::super::corrupt;
+use super::super::digest_from_row;
+use super::checked_digest_from_row;
+
+type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
+
+#[tokio::test]
+async fn canonical_digest_comparison_keeps_the_exact_sqlite_value() -> TestResult {
+    let mut connection = SqliteConnection::connect(":memory:").await?;
+    for byte in u8::MIN..=u8::MAX {
+        let expected = Sha256Digest::for_bytes(&[byte; 32]);
+        let row = sqlx::query("SELECT ? AS digest")
+            .bind(expected.as_str())
+            .fetch_one(&mut connection)
+            .await?;
+        assert_eq!(
+            checked_digest_from_row(&row, "digest", expected.clone(), "digest mismatch")?,
+            expected,
+        );
+    }
+    connection.close().await?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn digest_comparison_preserves_original_sqlite_and_format_errors() -> TestResult {
+    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let recomputed = Sha256Digest::for_bytes(b"complete-history-record");
+    let legacy = |row: &SqliteRow| -> Result<Sha256Digest, LocalLeaseOutboxError> {
+        let stored = digest_from_row(row, "digest")?;
+        if stored != recomputed {
+            return Err(corrupt("digest mismatch"));
+        }
+        Ok(stored)
+    };
+    let candidates = [
+        recomputed.as_str().to_string(),
+        Sha256Digest::for_bytes(b"different-record")
+            .as_str()
+            .to_string(),
+        String::new(),
+        "0".repeat(/*n*/ 63),
+        "0".repeat(/*n*/ 65),
+        "A".repeat(/*n*/ 64),
+        "g".repeat(/*n*/ 64),
+        "é".repeat(/*n*/ 32),
+        "\0".repeat(/*n*/ 64),
+    ];
+    for candidate in candidates {
+        let legacy_row = sqlx::query("SELECT ? AS digest")
+            .bind(&candidate)
+            .fetch_one(&mut connection)
+            .await?;
+        let expected = legacy(&legacy_row)
+            .map(|digest| digest.as_str().to_string())
+            .map_err(|error| error.to_string());
+        let row = sqlx::query("SELECT ? AS digest")
+            .bind(candidate)
+            .fetch_one(&mut connection)
+            .await?;
+        let actual = checked_digest_from_row(&row, "digest", recomputed.clone(), "digest mismatch")
+            .map(|digest| digest.as_str().to_string())
+            .map_err(|error| error.to_string());
+        assert_eq!(actual, expected);
+    }
+    for query in [
+        "SELECT NULL AS digest",
+        "SELECT 7 AS digest",
+        "SELECT 1.25 AS digest",
+        "SELECT x'616263' AS digest",
+        "SELECT CAST(x'80' AS TEXT) AS digest",
+        "SELECT 'missing' AS another_column",
+    ] {
+        let legacy_row = sqlx::query(query).fetch_one(&mut connection).await?;
+        let expected = legacy(&legacy_row)
+            .map(|digest| digest.as_str().to_string())
+            .map_err(|error| error.to_string());
+        let row = sqlx::query(query).fetch_one(&mut connection).await?;
+        let actual = checked_digest_from_row(&row, "digest", recomputed.clone(), "digest mismatch")
+            .map(|digest| digest.as_str().to_string())
+            .map_err(|error| error.to_string());
+        assert_eq!(actual, expected);
+    }
+    connection.close().await?;
+    Ok(())
+}
