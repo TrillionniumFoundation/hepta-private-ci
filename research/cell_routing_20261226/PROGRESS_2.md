@@ -52,3 +52,12 @@ Hepta #8806 在[第 456 轮](https://github.com/TrillionniumFoundation/hepta-pri
 ~~~sh
 python3 -B wsp_nine_recheck.py "$H" | cmp - wsp_nine_recheck.json
 ~~~
+
+## 12 月 27 日 06:38 至 06:53 UTC，双仓和可比计时
+
+[第 62 次](checks62.json)与[第 63 次](checks63.json)复查，两仓 main 仍为 d48fa0cc 与 660e56dd。06:42 UTC [再次分页](branch_inventory108.json)，Hepta 有 5,914 个分支、5,910 个不同头，Chain 有 434 个分支、432 个不同头。启用独立研究分支后继续移动的头也包括本分支。Hepta 主线此时有 20,938 个路径，Chain 有 41,872 个。没有把分页期间的不同返回混成某一瞬间的原子快照。
+
+- [#8809 两个提交](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/e56fd240b86d6843db9f23e3bf8eb4aeb8d42719...f3a31665a8c64f0172b00bad675454dc242d3a51)的常规对比截在 300 项。按提交重新分页得 6 和 608 个路径，两次分别核对文件去重与增删行总数，合计 614 个不同路径。[逐树复查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f3a31665a8c64f0172b00bad675454dc242d3a51)的 [50 份关键对象](candidate_8809_refresh.json)表明，相对 f83159b4，七个[容量与依赖检查](candidate_8809.py)输入均相同。早前的 43 个格式修正文件中有 39 个仍为原文件，4 个已被独立修改，无一与整个对应修订文件逐字相同。只说明文件级相等关系，不能据此断定格式错误仍有 43 个。当前 87 项检查排队。
+- [#8806 第 460 轮](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7fc1a955b6db0bcaa61d4c690c3c1303df98d7d3/experiments/multimodal_output_portfolio/PROGRESS_460_ZH.md)对原任务失败后的存档完成独立只读恢复。原 V2 仍记录内存错误。已存的同一共享 T 静态 NDU 为 0.956939、动态为 0.877258。原 Direct 求解在候选越过严格参数界后退回零，不能作为同容量的有效 Direct 对照。固定树上继续动作相对立即输出有上界，最小停止优势约 0.064026，只适用于那两个已知开发输入和固定树。当前九项检查排队。
+- Hepta #8811、#8795 仍分别有 5、4 个失败检查。Chain #1107、#1118 分别有 33、1 个失败检查。后者的一个成功工作流不消除另报的 CodeQL 失败。这些都是候选提交上的状态，未将其归于这里的研究脚本。
+- 相邻研究把[带符号损失梯度与直接更新](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47bc8ab0f33839b68be7cb86541b41c37877c9fc/research/cell_utility/circuit_transfer/CACHED_GRADIENT.md)放在同一逆矩阵和投影缓存上。读取[原始 30 对纳秒数](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47bc8ab0f33839b68be7cb86541b41c37877c9fc/research/cell_utility/circuit_transfer/cached_gradient.json)，核对 blob 后[另算中位数、次序和范围](cached_gradient_recheck.json)。同一条 260 事件路径，直接法 32.710021 ms，反传 32.9562085 ms。以同一对反传用时除直接法用时，30 个比值中位数 1.006832，范围 0.972497 至 1.035435。直接法较快 21 次，没有一对达到 1.10 倍，亦没有达到 27 次的预定要求。相邻分支报告 228 次有效变动后各在 7,122 行上动作相同。计时统计在此独立重算，未把相邻分支的运行当成本分支新跑的 30 次。
