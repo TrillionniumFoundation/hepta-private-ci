@@ -238,3 +238,7 @@ fn finite_model_projection(model: &GenerationCompletionModelV1) -> Digest32 {
     }
     Digest32::of_bytes(&bytes)
 }
+
+#[cfg(test)]
+#[path = "generation_execution_evidence_tests.rs"]
+mod tests;
