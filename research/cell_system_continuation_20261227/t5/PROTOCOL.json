@@ -1,0 +1,107 @@
+{
+  "acceptance_scope": "Numerical consistency and directional/terminal comparisons within the declared model. No production adoption decision, no independent real-world confirmation.",
+  "assessment_order": "Save all 192 fits and both native receipts before generating any assessment worlds.",
+  "assessment_seed_offset": 51000000,
+  "assessment_worlds": 32,
+  "beta": 0.6,
+  "bootstrap": {
+    "method": "paired family resampling, separately within each gamma stratum, percentile 2.5/97.5",
+    "replicates": 10000,
+    "scope": "Descriptive uncertainty under the declared simulated-family sampling model, not independent real-world validation.",
+    "seed": 775001
+  },
+  "comparisons": "Compare methods within each optimizer. Different raw versus normalized learning rates are explicit; cross-optimizer scores are descriptive. No post-result rate, family or method selection.",
+  "controls": "Frozen zero policy; local b is correct for every arm, fixed_discount and unit alter only alpha propagation, shared_broadcast averages the two exact recursive components.",
+  "cost_scope": "Same training worlds, horizon, iterations and native calls; retain CPU/wall including diagnostic reference. No claim of equal FLOPs or complete cloud/monetary/energy lifecycle cost.",
+  "delta_bound_q32": 134217728,
+  "expected_fits": 192,
+  "expected_native_calls": 18432,
+  "failures": "Nonfinite, gradient/model bound, identity mismatch, step-norm mismatch, normalized clipping/projection or incomplete expected counts aborts child; retain failure and partial artifacts; no replacement seeds or silent rerun.",
+  "gamma_values": [
+    -0.15,
+    0.15
+  ],
+  "gradient_absolute_limit": 12,
+  "horizon": 10,
+  "id": "cells-ndu-T5-20261227-v1",
+  "independent_data_custody": false,
+  "iterations": 48,
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "child_cpu_seconds": 220,
+    "child_wall_seconds": 240,
+    "file_bytes": 33554432
+  },
+  "methods": [
+    "recursive",
+    "fixed_discount",
+    "unit",
+    "shared_broadcast"
+  ],
+  "native_image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+  "native_journal": "One fixed-rate native instance and fsynced per-call journal per optimizer, explicit immutable protocol copies; no runtime mutation of the learning rate.",
+  "objective_computation": "Binary64 scalar Bellman recursion with a separate direct sensitivity implementation; no native forward or gradient.",
+  "optimizer_order": [
+    "raw",
+    "l2_normalized"
+  ],
+  "optimizers": {
+    "l2_normalized": {
+      "learning_rate_q32": 67108864,
+      "normalization": "aggregate_gradient_l2"
+    },
+    "raw": {
+      "learning_rate_q32": 268435456,
+      "normalization": "none"
+    }
+  },
+  "outer_execution_timeout_seconds": 300,
+  "parameter_bound_q32": 3865470566,
+  "parent_results_commit": "2c8e5af29ce057a37f27527e502de4d07b3196a3",
+  "parent_source_commit": "ac7392bcb1ea30c990759778b4f0715e89fc894f",
+  "primary_endpoint": "Paired assessment NDU: normalized recursive minus normalized unit; retain all 24 family outcomes.",
+  "replicate_seeds": [
+    275001,
+    275002,
+    275003,
+    275004,
+    275005,
+    275006,
+    275007,
+    275008,
+    275009,
+    275010,
+    275011,
+    275012,
+    275013,
+    275014,
+    275015,
+    275016,
+    275017,
+    275018,
+    275019,
+    275020,
+    275021,
+    275022,
+    275023,
+    275024
+  ],
+  "reward_absolute_bound": 0.2,
+  "schema": "hepta.cell.ndu-credit-T5-protocol.v1",
+  "scope": "Finite known two-state nonlinear recursive-utility model; prespecified raw versus L2-normalized credit directions on 24 new development families.",
+  "secondary_endpoints": [
+    "Same raw comparison on the new families",
+    "Other within-optimizer recursive-minus-other comparisons",
+    "Actual Q32 step length, delta clipping, parameter projection, training directional derivatives and CPU/wall cost"
+  ],
+  "source_context": {
+    "NDU_derivation_commit": "de2075d91eb77c4bf029ae44a07ed8bdcddd22e4",
+    "fixed_kernel_refinement_commit": "ba07f07097de1d64331057398fdab0dce1e9a08f"
+  },
+  "step_norm_tolerance_q32_units": 4,
+  "terminal_absolute_bound": 0.2,
+  "training_seed_offset": 17000000,
+  "training_worlds": 12,
+  "update_computation": "Pass negative ascent gradient to the frozen NativeUpdates minimization wrapper; Q32 input nearest conversion, three sequential toward-zero native multiplications, delta clamp, host parameter projection.",
+  "value_bound": 1
+}
