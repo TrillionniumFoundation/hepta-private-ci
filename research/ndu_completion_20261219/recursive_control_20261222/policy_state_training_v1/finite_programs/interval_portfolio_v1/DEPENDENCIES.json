@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.ndu.two-risk-interval-portfolio-dependencies.v1",
+  "entry": "runTwoRiskIntervalChecks(createTwoRiskIntervalPortfolioSolver, createTwoRiskPortfolioSolver)",
+  "exactSolver": {
+    "commit": "50fcb278cf6e81f59e8fdd21f0582f589dec6ecf",
+    "path": "research/ndu_completion_20261219/recursive_control_20261222/policy_state_training_v1/finite_programs/two_risk_exact/TWO_RISK_COMPLETE_PROGRAM_SOLVER.js",
+    "bytes": 13429,
+    "sha256": "fc140185206737b0670b038727f709c0165ae2a4c60b0b10ee358357bcdef9f3"
+  },
+  "intervalSolver": {
+    "filename": "TWO_RISK_INTERVAL_PORTFOLIO.js",
+    "bytes": 5497,
+    "sha256": "d907f342081b37c845ff88b4a85f754a61b2c241bc0c261120b424a160e74fd5"
+  },
+  "checks": {
+    "filename": "TWO_RISK_INTERVAL_CHECKS.js",
+    "bytes": 7277,
+    "sha256": "1451c2120e8cc47f50ddd4c79cf1e4b04e49f372620d4275084ba040c53c9181"
+  },
+  "priorTheory": {
+    "completeProgramBlob": "7e45b60cc06e51611c642091a44e39d593cb7fd5",
+    "completeProgramSha256": "e31115522abf64aeecb56849205ed88e43a89ce794aa89c6f5fb3314e96d3483",
+    "encoderBudgetFrontierBlob": "414c4c19b306e82a68c22fbbbccac34177900951",
+    "encoderBudgetFrontierSha256": "081bd72c15dcf0054290248fb9e11c43d23d39c138b7ee4325c433664f571b96"
+  },
+  "executionPlan": {
+    "intervalExactLpSolves": 9,
+    "separateTruthLpSolves": 1,
+    "errorPropagationTestDoubleCalls": 1,
+    "oldFixtureInvocations": 0,
+    "randomDraws": 0,
+    "modelForwards": 0,
+    "trainingUpdates": 0,
+    "remoteCalls": 0
+  }
+}
