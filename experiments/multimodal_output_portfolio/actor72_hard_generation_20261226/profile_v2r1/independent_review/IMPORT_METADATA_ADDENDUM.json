@@ -1,0 +1,18 @@
+{
+  "candidate_mutated": false,
+  "correct_scope": "C imports the objective helper module. Its native_weighted_adapter import is lazy inside an adapter gate that C does not call. No recursive evaluator/C0/native primitive is executed by this interface.",
+  "incorrect_field": {
+    "member": "natural400_objective_adaptive_actor_native.py",
+    "not_imported_by_generation_or_cache": true
+  },
+  "location": [
+    "SOURCE_PINS.json",
+    "DEPENDENCIES_RECOVERED_445.json"
+  ],
+  "required_reporting": "Preserve frozen r1; report actual module imports rather than the incorrect unused metadata boolean. No new model/qualification or numerical-code revision follows from this note.",
+  "root_and_author_notified": true,
+  "schema": "repo-audit.actor72-gc.import-metadata-addendum.v1",
+  "severity": "nonblocking metadata description; actual imported-source record must use real imports",
+  "source_evidence": "source/actor72_external_ce.py imports natural400_objective_adaptive_actor_native as objective at line8 to call _ce/_context.",
+  "subject_packet_sha256": "62e20f8ef9be98fe248d02aee8994d31a0e49e63968aaaae9e009cd0e7948fc6"
+}

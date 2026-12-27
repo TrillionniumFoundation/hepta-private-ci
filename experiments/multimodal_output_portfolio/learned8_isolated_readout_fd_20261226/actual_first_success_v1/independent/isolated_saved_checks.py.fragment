@@ -1,0 +1,92 @@
+def flat_owner(owner):
+    out={n:owner[n] for n in ("body","adapter","driver_raw","actor_w","actor_b")}
+    out.update((n,owner["input_weights"][n]) for n in ("stem_w","stem_b","fusion_w","fusion_b"))
+    for i in range(4):out["head_w"+str(i)]=owner["head_owner"]["weights"][i];out["head_b"+str(i)]=owner["head_owner"]["biases"][i]
+    out.update(("initial_"+n,owner["initial_weights"][n]) for n in ("gain","bias","mix"))
+    if "readout_weights" in owner:out.update(("readout_"+n,owner["readout_weights"][n]) for n in ("potentials","mix"))
+    return out
+
+def gradient_stats(sel,k):
+    g,u,rev=sel[("tree_pullback","fresh_base")]["value"]
+    flat={n:g[n] for n in ("body","adapter","driver_raw","actor_w","actor_b")};flat.update(g["input_weights"])
+    for i in range(4):flat["head_w"+str(i)]=g["head_weights"][i];flat["head_b"+str(i)]=g["head_biases"][i]
+    flat.update(("initial_"+n,v) for n,v in g["initial_weights"].items());flat.update(("readout_"+n,v) for n,v in g["readout_weights"].items())
+    f=sel[("flatten_twenty_two_block_gradient","fresh_base")]["value"]
+    directions=sel[("isolated_readout_directions","fresh_base")]["value"]
+    ck("22 saved gradient blocks",len(flat)==22 and set(flat)==set(f)==set(k["scope"]["parameter_names"]))
+    rows=[]
+    for name in k["scope"]["parameter_names"]:
+        a,b=flat[name],f[name]
+        ck("Gradient flatten exact "+name,a.dtype.str==b.dtype.str=="<f8" and a.shape==b.shape and a.tobytes()==b.tobytes() and np.isfinite(a).all())
+        ss=exact_dot(a,a);lo=hi=math.sqrt(float(ss))
+        while Fraction.from_float(lo)**2>ss:lo=math.nextafter(lo,-math.inf)
+        while Fraction.from_float(hi)**2<ss:hi=math.nextafter(hi,math.inf)
+        row={"block":name,"shape":list(a.shape),"words":int(a.size),"sha256":hashlib.sha256(a.tobytes()).hexdigest(),"max_abs":float(np.max(np.abs(a))),"nonzero":int(np.count_nonzero(a)),"sum_squares_exact":ss,"l2_lower":lo,"l2_upper":hi}
+        if name in directions:
+            d=directions[name];expected=k["isolated_directions"][name]
+            norm=math.sqrt(math.fsum(float(x)*float(x) for x in a.ravel()))
+            product=math.fsum(float(x)*float(y) for x,y in zip(a.ravel(),d["direction"].ravel()))
+            ck("Original normalized direction "+name,norm==d["gradient_norm_f64"]==expected["gradient_norm_f64"] and norm>=1e-10 and d["direction"].shape==a.shape and np.isfinite(d["direction"]).all() and d["direction"].tobytes()==(a/norm).tobytes())
+            ck("Original positive analytic pairing "+name,product==d["analytic"]==expected["analytic"] and product>0 and d["nonzero_coordinates"]==row["nonzero"] and d["qualification_only_not_training"])
+            ck("JSON projection same direction words "+name,np.array(expected["direction"],dtype="<f8").shape==a.shape and np.array(expected["direction"],dtype="<f8").tobytes()==d["direction"].tobytes())
+            row.update(direction_sha256=hashlib.sha256(d["direction"].tobytes()).hexdigest(),analytic=product,exact_dot=exact_dot(a,d["direction"]),norm_f64=norm)
+        rows.append(row)
+    ck("All829263gradientwords",sum(x["words"] for x in rows)==829263)
+    ck("Full reverse counts",rev==k["scope"]["physical_reverse_counts"] and rev["complete_edge_reverse_sweeps"]==20 and rev["initial_reverse_sweeps"]==rev["input_bridge_reverse_sweeps"]==1 and rev["legacy_initial_reverse_sweeps"]==0)
+    first=sel[("walsh_initial_pullback","fresh_base")]["value"];bridge=sel[("input_pullback","fresh_base")]["value"]
+    for name in ("embedding","missing"):
+        combined=bridge[name]+first[name]
+        ck("Direct plus encoded merge once "+name,u[name].dtype==combined.dtype and u[name].shape==combined.shape and u[name].tobytes()==combined.tobytes())
+    result={"tree_pullback_capture":sel[("tree_pullback","fresh_base")]["capture"],"direction_capture":sel[("isolated_readout_directions","fresh_base")]["capture"],"blocks":rows,"reverse":rev,"new_VJP_or_direction_calls":0,"scope":"Saved full gradient statistics and exact normalization/pairing arithmetic; two directions, not a full coordinate basis"}
+    put("SAVED_GRADIENT_AND_DIRECTIONS.json",result)
+    return {"blocks":22,"words":829263,"direct_encoded_merges":2,"isolated_directions":2,"tree_pullback_capture":result["tree_pullback_capture"]}
+
+def saved_words(sel,k):
+    base=sel[("tree_forward","fresh_base")]["value"]
+    basep=flat_owner(base["owner"]);dirs=sel[("isolated_readout_directions","fresh_base")]["value"]
+    ck("Fresh base tree identity",base["identity"]==k["scope"]["base_tree"] and base["owner"]["identity"]==k["scope"]["expanded_owner"] and len(base["nodes"])==21 and not base["static"])
+    rows=[];identities=[];ordinal=0
+    def eq(a,b,label,case):
+        ok=a.dtype==b.dtype and a.shape==b.shape and a.tobytes()==b.tobytes()
+        ck("Frozen words "+case+":"+label,ok)
+        return {"label":label,"words":int(a.size),"word_equal":ok}
+    for name in ("readout_mix","readout_potentials"):
+        for h in (.0625,.03125):
+            for sign in (1,-1):
+                case=name+("_h" if h==.0625 else "_half")+("_plus" if sign==1 else "_minus")
+                entry=sel[("tree_forward",case)];tree=entry["value"];owner=flat_owner(tree["owner"]);checks=[]
+                ck("Fresh trial identity "+case,tree["identity"]!=base["identity"] and tree["identity"] not in [x["tree_identity"] for x in identities] and not tree["static"] and set(tree["nodes"])==set(base["nodes"]))
+                for block in k["scope"]["parameter_names"]:
+                    if block!=name:checks.append(eq(basep[block],owner[block],"fixed_owner/"+block,case))
+                shifted=basep[name]+(sign*h)*dirs[name]["direction"]
+                eq(shifted,owner[name],"selected_block_shift",case)
+                for field,actual in (("embedding","embedding"),("missing","missing"),("input5","output")):
+                    checks.append(eq(base["input_tape"][actual],tree["input_tape"][actual],field,case))
+                for n in ("weight","bias"):eq(base["kernel"][n],tree["kernel"][n],"kernel_"+n,case)
+                eq(base["qualification_initial_fee"],tree["qualification_initial_fee"],"qualification_fee",case)
+                ck("Initial mode preserved "+case,base["owner"]["initial_weights"]["mode"]==tree["owner"]["initial_weights"]["mode"]==k["scope"]["initial_mode"])
+                changed=0
+                for path in sorted(base["nodes"],key=lambda x:(len(x),x)):
+                    a,b=base["nodes"][path],tree["nodes"][path]
+                    for field in ("boundary","active","age","escape"):checks.append(eq(a["state"][field],b["state"][field],repr(path)+":"+field,case))
+                    for field in ("actor_features","actor_logits","soft_policy","policy","log_policy","log_reach"):checks.append(eq(a[field],b[field],repr(path)+":"+field,case))
+                    ck("Same signal keys "+case+repr(path),set(a["signals"])==set(b["signals"]))
+                    for action in a["signals"]:
+                        for field in ("raw","probability_plus"):checks.append(eq(a["signals"][action][field],b["signals"][action][field],repr(path)+":"+str(action)+":"+field,case))
+                    for x,y in zip(a["head_tape"]["outputs"],b["head_tape"]["outputs"]):
+                        ck("Same head shape "+case+repr(path),x.dtype==y.dtype and x.shape==y.shape)
+                        changed+=int(np.count_nonzero(x.view(np.uint64)!=y.view(np.uint64)))
+                saved=k["frozen_graph_checks"][ordinal];ordinal+=1
+                ck("Full saved frozen report "+case,checks==saved["checks"] and changed==saved["changed_head_words"] and changed>0 and saved["selected_block"]==name and saved["passed"] and saved["initial_mode_same"])
+                scalar=sel[("isolated_scalar",case)]["value"]
+                obj=sel[("native_objective_independent",case)]["value"]
+                ck("Scalar/objective/tree provenance "+case,scalar["tree_identity"]==tree["identity"]==obj["tree_identity"] and scalar["objective_identity"]==obj["identity"] and scalar["recursive_ndu"]==obj["recursive_ndu"] and scalar["external_ce_fixed_M_diagnostic"]==obj["external_ce"] and scalar["block"]==name and scalar["h"]==h and scalar["sign"]==sign)
+                fd=next(x for x in k["full_NDU_fd"] if x["block"]==name and x["h"]==h)
+                ck("FD scalar words bound "+case,scalar["recursive_ndu"]==fd["plus" if sign==1 else "minus"])
+                for path in base["nodes"]:eq(obj["moments"][path],sel[("native_objective_independent","fresh_base")]["value"]["moments"][path],"fixed_M"+repr(path),case)
+                rows.append({"case":case,"capture":entry["capture"],"checks":checks,"changed_head_words":changed,"selected_shift_words":int(shifted.size)})
+                identities.append({"case":case,"tree_identity":tree["identity"],"objective_identity":obj["identity"],"scalar":scalar["recursive_ndu"],"external_ce_fixed_M":scalar["external_ce_fixed_M_diagnostic"]})
+    ck("8frozen actual graphs",len(rows)==8)
+    put("SAVED_EIGHT_FROZEN_GRAPHS.json",{"rows":rows,"identities":identities,"new_forward_or_reverse":0,"content_identity_scope":"All tensor words independently compared. Cross-capture Python object-is assertions are retained source/producer evidence, not reconstructed as object identity by this inert reader."})
+    return {"trial_graphs":8,"saved_word_comparisons":sum(len(x["checks"]) for x in rows),"selected_shift_checks":8,"fixed_M_word_checks":8*21}
+
