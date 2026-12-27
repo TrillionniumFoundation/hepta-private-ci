@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.minilm.retained-target-source-v4-index.v1",
+  "status": "source_only_ready_for_Root_review",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_repository_prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/retained_target_recovery_v1",
+  "parent_source_v3_index": {
+    "blob": "d2ba7ca595e143605427d93fb938d57a76fbd632",
+    "bytes": 5673,
+    "sha256": "dd73648c247b204ae808a65a43bd865d5008e9e90a37303800010bfa5281f7a2"
+  },
+  "execution_bundle": {
+    "filename": "EXECUTION_BUNDLE.json",
+    "blob": "38b7fdfdf46cf8f335bb343f3d1266ba85390189",
+    "bytes": 3273344,
+    "sha256": "636e8059fcfc41a235ad5f2c5a6cfc6632e660d7f130ccfdd9ac990dc5452b54"
+  },
+  "manifest": {
+    "filename": "MANIFEST.json",
+    "blob": "840accf1c277c6c6b7a3d1fbcf07498d39881fa5",
+    "bytes": 10211,
+    "sha256": "00e913538e5fa78514b49a40e344ccef2cb222d2a0be7f305e5213cb54eb45a8"
+  },
+  "payloads": {
+    "count": 42,
+    "bytes": 3022872,
+    "full_contents_in_bundle": true
+  },
+  "native": {
+    "sources": 25,
+    "source_inventory_including_freeze": 26,
+    "payload_count": 27,
+    "payload_bytes": 2263799,
+    "Python_compile_only": 15,
+    "receipt_count": 1
+  },
+  "primary_entries": {
+    "producer": {
+      "path": "source_v4/warm_inventory.py",
+      "pin": {
+        "bytes": 53399,
+        "sha256": "20e0069b0d9ed472a5f5994f54aa2a4ba7a58ec2af7c2b3e0f0dcf7b94fc5bc3"
+      },
+      "git_blob_id": "c0afe38dfc2e1e33764d819276daaf7571b63213"
+    },
+    "materializer": {
+      "path": "materialize_source_v4.py",
+      "pin": {
+        "bytes": 64375,
+        "sha256": "d4196364809301fb0a209e3c2a4265bddc7ce9d5e1d2324e8f480f6fb052396f"
+      },
+      "git_blob_id": "d70d955d7215a58972f5bf48bf29a4b3e86830d3"
+    },
+    "build_entry": {
+      "path": "source_v4/minilm_start.py",
+      "pin": {
+        "bytes": 3236,
+        "sha256": "f86e29facc94b345f5cc83545e17a0ac458287649de7a78524f175846e58a0e5"
+      },
+      "git_blob_id": "ca578c1aa666dcfb4cbe6390171897cb3d4db711"
+    },
+    "freeze": {
+      "path": "source_v4/SOURCE_FREEZE.json",
+      "pin": {
+        "bytes": 3500,
+        "sha256": "4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947"
+      },
+      "git_blob_id": "8b96632c1fe63656f65e06dcedcd6cfc74a21ab0"
+    },
+    "binding": {
+      "path": "NUMERIC_BINDING.source_v4.actual.json",
+      "pin": {
+        "bytes": 47938,
+        "sha256": "ba71ee4ceddbd65f4a4df0cf18146f531f83d634b6f37dfc33fdbfed9dfda5d7"
+      },
+      "git_blob_id": "8786fe3678b9da04a516153f2121b2eb2ccb9eed"
+    }
+  },
+  "requests": [
+    "WARM_CAPTURE_REQUEST.template.json",
+    "MATERIALIZE_REQUESTS.template.json",
+    "BUILD_REQUEST.template.json"
+  ],
+  "sequence": [
+    "Root bind old H1 and source publication; one two-pass read-only target/cache producer with new output only",
+    "Root accept full producer H0, gzip decoded manifest, RESULT and MANIFEST",
+    "Root two create-only source_v4 materializations, 15 syntax compiles each; no scientific work",
+    "Root approve AUTH_build_v3; one third full content pass within unchanged H/work, then second actual Cargo plus first eight pure tests",
+    "If successful, original fixed retained-ELF transfer and first ROG four ORT plus one Cell via unchanged two Owners"
+  ],
+  "history": {
+    "old_build_run_v1": "H1 before Owner",
+    "old_build_run_v2": "H1, one actual Cargo stopped at deadline; all seven originals retained",
+    "new_build_run_v3": "pending third stage/second actual Cargo; success not asserted",
+    "original13": "8+4+1 unchanged and pending",
+    "accepted_meter_comparison_normal": "3ecb68336bdd02c5c49c986566d97b04a5305b23",
+    "accepted_meter_source_normal": "e113d8de578cbf051209c024b6c7a80ca029a4d5"
+  },
+  "exact_delta": {
+    "source": {
+      "targets": 7,
+      "hunks": 17,
+      "added": 1192,
+      "removed": 52,
+      "new_file": "warm_inventory.py"
+    },
+    "materializer": {
+      "hunks": 25,
+      "added": 136,
+      "removed": 159
+    },
+    "metadata": {
+      "hunks": 2,
+      "added": 2,
+      "removed": 2
+    },
+    "forward_and_reverse": true,
+    "old_Owner_and_cold_cache_function_unchanged": true
+  },
+  "budgets": {
+    "producer_H_seconds": 1200,
+    "producer_read_cap": 30064771072,
+    "producer_write_cap": 134217728,
+    "producer_memory": 1073741824,
+    "preCargo_independent_read_cap": 17179869184,
+    "preCargo_time_in_original_build_clock": true,
+    "combined_separate_warm_read_caps": 47244640256,
+    "original_Reader_cap": 8589934592,
+    "build_H_seconds": 1800,
+    "build_memory": 8589934592,
+    "free_and_root_gates": 12884901888,
+    "aggregate_gate": 21474836480,
+    "content_formula": "2q preparation + q pre-Cargo = 3q, all repeated names charged, plus control/retention reads",
+    "materializer_H_seconds": 120,
+    "materializer_read_cap": 16777216,
+    "materializer_write_cap": 4194304
+  },
+  "validation": {
+    "author": "cached source/lexical/diff/template checks only",
+    "Python_parse": 0,
+    "execution": 0,
+    "independent_peer": null
+  },
+  "future_actuals": {
+    "warm_H": null,
+    "warm_manifest": null,
+    "warm_result": null,
+    "decoded_target_manifest": null,
+    "materializations": null,
+    "build_H": null,
+    "build_result": null,
+    "integration_H": null
+  },
+  "scope_limits": [
+    "Full content/metadata before-after observations are not an atomic snapshot or writer lock.",
+    "No deletion, cleanup, target copying, cache copying or automatic cold fallback.",
+    "No new model/fit/qualification family; original fixture Cell remains fixture, not trained head.",
+    "Physical I/O and available capacity are not inferred from logical bytes or historical observations."
+  ]
+}
