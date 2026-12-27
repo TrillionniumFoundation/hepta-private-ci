@@ -63,7 +63,7 @@ def enumeration(program):
             for f in range(WIDTH) if not (mask>>f)&1]
 
 
-def trials(route,branches,item):
+def trials(route,branches,item,apply=response):
     code,modes = route
     state,r,y,live = tensors(item["rank"])
     dest = np.asarray(code)[state]
@@ -71,14 +71,14 @@ def trials(route,branches,item):
     stats = batch(route,pre)
     parent = np.zeros_like(r)
     for i,k in enumerate(modes):
-        parent += np.where(dest==i,response(r,stats[i],k),0)
+        parent += np.where(dest==i,apply(r,stats[i],k),0)
     base = assign(parent,live)
     total = int(np.where(base,20,y).sum())
     # All proposals use exactly the same number of reads. The price cancels.
     for i,f in branches:
         left = sumup(t for s,t in pre.items() if code[s]==i and not ((s>>f)&1))
         right = minus(stats[i],left)
-        x,z = [np.stack([response(r,side,k) for k in range(len(RULES))]) for side in (left,right)]
+        x,z = [np.stack([apply(r,side,k) for k in range(len(RULES))]) for side in (left,right)]
         pairs = np.where(((state>>f)&1)==0,x[:,None],z[None,:])
         read = assign(np.where(dest==i,pairs,parent),live)
         delta = read.astype(np.int64)-base
@@ -89,9 +89,9 @@ def trials(route,branches,item):
             yield (i,f,a,b),(total,int(saving[a,b]),int(hits[a,b]),int(distance[a,b]))
 
 
-def rank_edits(program,route,training):
+def rank_edits(program,route,training,evaluate=trials):
     branches = enumeration(program)
-    all_scores = [dict(trials(route,branches,training[t])) for t in sorted(training)]
+    all_scores = [dict(evaluate(route,branches,training[t])) for t in sorted(training)]
     evidence,options = [],[]
     for edit in sorted(all_scores[0]):
         rows = [d[edit] for d in all_scores]
@@ -125,9 +125,9 @@ def rank_edits(program,route,training):
     return programs,meta
 
 
-def grow(program,training,machine):
+def grow(program,training,machine,edit=rank_edits):
     route = machine.compile(program)
-    selected,report = rank_edits(program,route,training)
+    selected,report = edit(program,route,training)
     result = []
     for index,p in enumerate([program]+selected):
         mapped = route if index==0 else machine.compile(p)
