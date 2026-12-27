@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.fit64.single-cross-parameter-contract.v1",
+  "candidate": {
+    "bytes": 60644,
+    "sha256": "23e1194f2026ec858e889fabb8fb129160732de33cf1f80bf321221f62a75ead"
+  },
+  "candidate_blob": "8c79a878112b15cd1bfb3fcc7dc1f9b32c3ce3a5",
+  "expected_primary_keys": 88,
+  "weight_shape": [
+    800,
+    4
+  ],
+  "bias_shape": [
+    4
+  ],
+  "Q24": 16777216,
+  "master": {
+    "definition": "exact integer code / 2^24",
+    "zero": "positive F64 zero",
+    "finite_conversion_error": "0",
+    "parameter_words": 3204
+  },
+  "constraints": {
+    "side_l2_squared_codes_max": 4397912294400,
+    "control_l1_codes_max": 8388480,
+    "bias_abs_code_max": 2097120,
+    "per_action_side_blocks": [
+      [
+        0,
+        384
+      ],
+      [
+        384,
+        768
+      ]
+    ],
+    "control_block": [
+      768,
+      800
+    ],
+    "original_inner_factor": "65535/65536",
+    "tested_with_exact_integer_arithmetic": true,
+    "projection_calls": 0
+  },
+  "fits": 0,
+  "teacher_calls": 0,
+  "encoder_calls": 0,
+  "oracle_solves": 0,
+  "flow_calls": 0,
+  "policy_rollouts": 0,
+  "old_P_estimator_steps": 0,
+  "NumPy_imports": 0,
+  "new_hyperparameter_selection": 0,
+  "CALTEST_rows": 0,
+  "original_numeric_sources": {
+    "english_pair_math.py": {
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c"
+    },
+    "english_pair_fit.py": {
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4"
+    },
+    "english_critic_conditioned.py": {
+      "bytes": 17566,
+      "sha256": "3079df6ee7e377b24decb72d1171482cf003c49161632e2e0e2104c3bad0f897"
+    },
+    "english_critic_certificates.py": {
+      "bytes": 4714,
+      "sha256": "9b71e446c2b52322a81e45ca922774c38178c7db178d7bbcf508437e50af33a3"
+    },
+    "english384_head_export.py": {
+      "bytes": 5609,
+      "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2"
+    }
+  },
+  "typed_exports": {
+    "count": 8,
+    "files_per_export": [
+      "MASTER.json",
+      "HEAD.json",
+      "EXPORT.json"
+    ],
+    "roles": [
+      "critic-emit-left",
+      "critic-emit-right",
+      "critic-left-left",
+      "critic-left-right",
+      "critic-right-left",
+      "critic-right-right",
+      "critic-abstain-left",
+      "critic-abstain-right"
+    ],
+    "slot0_meaning": {
+      "root": "charged_compiled_LR",
+      "later": "EmitPair"
+    },
+    "side_head": "query=key=0; value=local=exact original384 coefficients; bias=0",
+    "control_and_four_biases": "original whole control+bias RNE retained; one fixed public cross correction is then added before original clip",
+    "head_Cells_not_new_NDU_subjects": true
+  },
+  "reader": {
+    "implementation": "unchanged original quantizer, 8 typed exports and head projections; fixed K256 single_cross_critic_scores combiner with original signed RNE",
+    "three_RNE": "unchanged original side/control RNE; one additional signed RNE for the single cross correction",
+    "clip_q24": [
+      -1048576,
+      1048576
+    ],
+    "utility_scale": 64,
+    "score_Q32_lattice_quantum": 16384,
+    "selector": "unique legal maximum else native slot3, even if3 was not in the tied maxima",
+    "physical_calls": {
+      "head_attempts": 704,
+      "head_returns": 704,
+      "attention_pairs": 704,
+      "projection_multiplies": 1081344,
+      "control_multiplies": 11264,
+      "control_returns": 352,
+      "score_words": 352
+    },
+    "negative_result": "all returned mismatch rows retained; no fitting or retry",
+    "cross": {
+      "scale": 256,
+      "shift_q24": 8192,
+      "signed_numerator": -7,
+      "denominator": 131072,
+      "original_math_rnd": true,
+      "new_projection_parameters": 0,
+      "new_input_coordinates": 0,
+      "full_head_domain": {
+        "K": 256,
+        "shift_q24": "8192",
+        "denominator": "131072",
+        "head_abs": "134217728",
+        "shift_abs": "134225920",
+        "product_abs": "18016597599846400",
+        "scaled_numerator_abs": "126116183198924800",
+        "scaled_numerator_bits": 57,
+        "correction_abs": "962190118400",
+        "base_mixed_abs": "278921216",
+        "full_mixed_abs": "962469039616",
+        "full_mixed_bits": 40,
+        "source": "exact integer inequalities for all original head clip outputs, independent of observed88 rows"
+      },
+      "calls": 88,
+      "projection_reads": 176,
+      "shift_adds": 176,
+      "variable_products": 88,
+      "constant_products": 88,
+      "signed_RNE": 88,
+      "score_adjustments": 176
+    }
+  },
+  "admission": {
+    "full_public_key": "original canonical800 Q24 words plus physical legal4; source audit ids never become features",
+    "primary_set": "positive-mass choice keys in original selected-edge closure, joined to saved witness",
+    "off_path_default_keys_not_required_to_match": true,
+    "original_root_world_mass": 64,
+    "source_before_after": true,
+    "parameter_before_after": true,
+    "loaded_stdlib_and_maps_before_after": true,
+    "original_policy_registry_count": 240,
+    "fixed_fixture_complete": true
+  },
+  "provenance": {
+    "training_field_names_are_legacy_schema": true,
+    "training_source_sha256": "this acceptance source freeze",
+    "training_result_sha256": "whole fixed direct-candidate artifact",
+    "dataset_manifest_sha256": "original common-clock44-output manifest",
+    "objective_sha256": "this parameter acceptance contract; no fitted loss",
+    "normalization_sha256": "this exact Q24/C/clip/readout contract",
+    "numeric_epoch_sha256": "whole current RUNTIME_BEFORE observation, not prior MiniLM numerical catalog"
+  },
+  "scope": {
+    "raw_scores_or_raw_trace_identity": false,
+    "critic_value_calibration": false,
+    "new_environment_epoch_observed_not_a_model_qualification": true,
+    "population_generalization": false,
+    "live_Rust_or_Cell_execution": false,
+    "production_adopted": false,
+    "old_negative_results_preserved": true,
+    "original_additive_reader_class": false,
+    "same_fee_clock_requires_extended_service_admission": true,
+    "only_after_complete_extended_reader_match_and_final_H_acceptance": "same selected slots and fixed graph operational paths; old nominal cost/NDU additionally require admission of bounded cross arithmetic into the same registered services",
+    "new_reader_fee_admitted": false
+  },
+  "actual": {
+    "H": null,
+    "typed_export": null,
+    "extended_readout": null,
+    "Root_acceptance": null,
+    "fee_admission": null
+  },
+  "old_policy": {
+    "path": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/run_v1/ADAPTER_RESULT.json",
+    "pin": {
+      "bytes": 1717726,
+      "sha256": "37e5b15a79a9b28f141426b5cb29c2aed2ac5635516d79d0239349d1b885ea10"
+    },
+    "blob": "bf31fbd4c2d05d2fe9856bbaa1582ef1622da2de",
+    "schema": "hepta.fit64.ep11.single-law-risk-oracle-adapter.v1"
+  },
+  "fixture": {
+    "bytes": 557211,
+    "sha256": "cfd297664588493bed97ef5dcc466e90f20fa0945466649de2f6c47187f307bb",
+    "blob": "7d951fd7eaa5af00ec70512ba63a5a631bf6a16b"
+  },
+  "fixed_cross_scale": 256
+}
