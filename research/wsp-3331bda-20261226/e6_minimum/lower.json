@@ -1,0 +1,139 @@
+{
+  "branches": {
+    "large": {
+      "base": -0.28213586189986495,
+      "ceilings": [
+        -0.28213586189986495,
+        -0.22913586189986496,
+        -0.17613586189986496,
+        -0.12313586189986495,
+        -0.07013586189986495,
+        -0.017135861899864935
+      ],
+      "cost": {
+        "1": {
+          "boxes": 654,
+          "max_boxes": 5,
+          "max_depth": 2,
+          "neurons": 48,
+          "supports": 648
+        },
+        "2": {
+          "boxes": 9441,
+          "max_boxes": 23,
+          "max_depth": 4,
+          "neurons": 48,
+          "supports": 5047
+        },
+        "3": {
+          "boxes": 261788,
+          "max_boxes": 83,
+          "max_depth": 6,
+          "neurons": 48,
+          "supports": 22878
+        },
+        "4": {
+          "boxes": 4900556,
+          "max_boxes": 373,
+          "max_depth": 10,
+          "neurons": 48,
+          "supports": 76248
+        },
+        "5": {
+          "boxes": 22190921,
+          "max_boxes": 1693,
+          "max_depth": 13,
+          "neurons": 16,
+          "supports": 77633
+        }
+      },
+      "counts": "a25f5b0f63d8b953a36bb7ddff2a7c1e495d5ab170c40285191e2a485e1c5080",
+      "gain": [
+        0.0,
+        0.053,
+        0.106,
+        0.159,
+        0.212,
+        0.265
+      ],
+      "inputs": "ac90882610c6256d58991655d481447031071aab9356b4c0c75d3589de43b08e",
+      "separately_certified": 32,
+      "separately_largest": -0.014163582126772559
+    },
+    "small": {
+      "base": -0.10322372632673288,
+      "ceilings": [
+        -0.10322372632673288,
+        -0.06982372632673288,
+        -0.05332372632673288,
+        -0.03222372632673287,
+        -0.015723726326732884,
+        -0.00032372632673287327
+      ],
+      "cost": {
+        "1": {
+          "boxes": 959,
+          "max_boxes": 17,
+          "max_depth": 5,
+          "neurons": 48,
+          "supports": 815
+        },
+        "2": {
+          "boxes": 29634,
+          "max_boxes": 75,
+          "max_depth": 9,
+          "neurons": 48,
+          "supports": 6560
+        },
+        "3": {
+          "boxes": 861939,
+          "max_boxes": 375,
+          "max_depth": 15,
+          "neurons": 48,
+          "supports": 28011
+        },
+        "4": {
+          "boxes": 16233134,
+          "max_boxes": 1803,
+          "max_depth": 18,
+          "neurons": 48,
+          "supports": 120240
+        },
+        "5": {
+          "boxes": 67093125,
+          "max_boxes": 10263,
+          "max_depth": 20,
+          "neurons": 16,
+          "supports": 81045
+        }
+      },
+      "counts": "09aab93c1df5c208235c4e128e328845ea8da9eae73c6e2884ae93b2201625db",
+      "gain": [
+        0.0,
+        0.0334,
+        0.0499,
+        0.07100000000000001,
+        0.0875,
+        0.1029
+      ],
+      "inputs": "1ad1670d733f6896731dc9a441b6372ea1eefbfb49976a2eaf681cc43cfbb1bf",
+      "separately_certified": 32,
+      "separately_largest": -0.014163582126772559
+    }
+  },
+  "case": "cheap 627",
+  "excluded_through": 5,
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "source": {
+    "../e6_multiread/misses.json": "f2e0e8bb41fccb180571069eb02f67e3d166f25abce62f57d8773b7e476abeee",
+    "../e6_multiread/rescue.py": "d8eea1f1d6e565f7006be0f74e83dcacdee6862872a3a2f7a23c302713540247",
+    "bound.cpp": "8419a7f1ad46e68880a91e5055b1a78a8fb274ff03ac947d8b298750dbbb57c8",
+    "certify_lower.py": "9b6bffda543467e8403afdd42f4b581a6a670e993cd343b6658e02f853c5d842",
+    "core.py": "b7c3bc2db91c9eb1621a53fbce6e7a3a62c11c8fdf981f557a619f66e91ad112"
+  }
+}
