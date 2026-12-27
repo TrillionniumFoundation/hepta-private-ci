@@ -6,6 +6,7 @@
 use super::*;
 use codex_hepta_agentd::AgentCancellationDisposition;
 use codex_hepta_agentd::AgentContextAttachment;
+use codex_hepta_agentd::AgentRunPhase;
 use codex_hepta_agentd::AgentRunReceipt;
 use codex_hepta_agentd::AgentRunSnapshot;
 use codex_hepta_agentd::test_support::CognitiveTestHost;

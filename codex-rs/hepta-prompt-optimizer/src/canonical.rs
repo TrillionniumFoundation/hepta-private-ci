@@ -1411,3 +1411,8 @@ impl StdError for CanonicalPromptError {}
 #[cfg(test)]
 #[path = "canonical_tests.rs"]
 mod tests;
+
+// Unix and Windows have native storage owners; other platforms remain fail-closed.
+#[cfg(all(test, not(any(unix, windows))))]
+#[path = "canonical_platform_tests.rs"]
+mod platform_tests;

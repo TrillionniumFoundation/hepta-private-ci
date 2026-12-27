@@ -56,6 +56,42 @@ const ARCHITECTURE_ISSUER: &str = "issuer:evidence-architecture";
 const SECURITY_ISSUER: &str = "issuer:evidence-security";
 const TERMINAL_ISSUER: &str = "issuer:evidence-terminal";
 
+#[test]
+fn evidence_fixture_rejects_empty_id_and_accepts_valid_id() -> Result<()> {
+    let candidate = EvidenceCandidateV1 {
+        candidate_id: "candidate:kernel-evidence-fixture".to_string(),
+        source_commit: "a".repeat(40),
+        source_tree: "b".repeat(40),
+    };
+    ensure!(
+        base_evidence(
+            "",
+            candidate.clone(),
+            EvidenceClaimClassV1::ExactSource,
+            EvidenceIssuerRoleV1::Architecture,
+            1,
+            None,
+            json!({"fixture": "invalid-id"}),
+        )
+        .is_err(),
+        "empty evidence fixture ID must be rejected",
+    );
+    let valid = base_evidence(
+        "evidence:kernel-evidence-fixture",
+        candidate,
+        EvidenceClaimClassV1::ExactSource,
+        EvidenceIssuerRoleV1::Architecture,
+        1,
+        None,
+        json!({"fixture": "valid-id"}),
+    )?;
+    ensure!(
+        valid.evidence_id.as_str() == "evidence:kernel-evidence-fixture",
+        "valid evidence fixture ID was not preserved",
+    );
+    Ok(())
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_terminal_observer()
 -> Result<()> {

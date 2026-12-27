@@ -59,8 +59,11 @@ impl InventoryCellOwnerV1 {
     pub fn new(
         writer: std::sync::Arc<crate::ProductionDurableWriter>,
     ) -> Result<Self, crate::ProductionWriterError> {
-        let mutation = writer.cognitive_mutation_capability()?;
-        Ok(Self { writer, mutation })
+        let production_mutation = writer.cognitive_mutation_capability()?;
+        Ok(Self {
+            writer,
+            mutation: production_mutation,
+        })
     }
 
     pub fn owner_agent_id(&self) -> &AgentId {
