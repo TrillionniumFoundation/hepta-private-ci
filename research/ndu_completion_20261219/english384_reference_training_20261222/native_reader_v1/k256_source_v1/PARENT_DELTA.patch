@@ -1,0 +1,374 @@
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_critic4_v1.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_critic4_v1.rs
+@@ -19,7 +19,12 @@
+ const WIDTH: usize = 384;
+ const CONTROL_L1: i128 = 8_388_480;
+ const BIAS_ABS: i64 = 2_097_120;
++const INTERACTION_ABS: i64 = 962_190_118_400;
++const K256_MIXED_ABS: i64 = 962_469_039_616;
+ 
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++enum ReadoutProfile { Additive, K256 }
++
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct CriticControlQ24V1 {
+     pub weights_q24: [[i64; 32]; 4],
+@@ -46,6 +51,11 @@
+     pub attention_pairs: u64,
+     pub control_multiplies: u64,
+     pub control_returns: u64,
++    pub interaction_attempts: u64,
++    pub interaction_offset_adds: u64,
++    pub interaction_multiplies: u64,
++    pub interaction_rne_returns: u64,
++    pub interaction_slot_adds: u64,
+ }
+ 
+ /// One original kernel head observation preserved in the caller-owned prefix.
+@@ -69,6 +79,15 @@
+     pub authority: AuthorityPosture,
+ }
+ 
++/// Exact fixed cross-side expression; fields retain the completed arithmetic prefix.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SequenceCritic4InteractionV1 {
++    pub offsets_q24: [i64; 2],
++    pub numerator: i64,
++    pub rounded_product: Option<i64>,
++    pub j_q24: Option<i64>,
++}
++
+ /// Caller-owned prefix, including successful first-side work if the second fails.
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct SequenceCritic4ProgressV1 {
+@@ -77,13 +96,14 @@
+     /// [rounded control, mixed, clipped, Q32 score], one entry per returned slot.
+     pub slots: Vec<[i64; 4]>,
+     pub work: SequenceCritic4WorkV1,
++    pub interaction: Option<SequenceCritic4InteractionV1>,
+     pub complete: bool,
+ }
+ impl Default for SequenceCritic4ProgressV1 {
+     fn default() -> Self {
+         Self {
+             stage: "not_started", side_batches: [None, None], slots: Vec::new(),
++            work: SequenceCritic4WorkV1::default(), interaction: None, complete: false,
+-            work: SequenceCritic4WorkV1::default(), complete: false,
+         }
+     }
+ }
+@@ -95,6 +115,7 @@
+     pub mixed_q24: [i64; 4],
+     pub clipped_q24: [i64; 4],
+     pub scores_q32: [i64; 4],
++    pub interaction_q24: Option<i64>,
+     pub ties: Vec<usize>,
+     pub selected: usize,
+     pub authority: AuthorityPosture,
+@@ -150,12 +171,69 @@
+     i64::try_from(signed).map_err(|_| SequenceCritic4ErrorV1::Arithmetic)
+ }
+ 
++/// Fixed signed nearest/ties-even division by131072, followed by negation.
++/// The original Reader bounds each projection by8Q; |numerator|<2^57.
++fn k256_interaction(
++    projections: &[[i64; 2]; 4], progress: &mut SequenceCritic4ProgressV1,
++) -> Result<i64, SequenceCritic4ErrorV1> {
++    progress.stage = "k256_interaction";
++    progress.work.interaction_attempts += 1;
++    let offsets = [projections[1][0] + 8192, projections[1][1] + 8192];
++    progress.work.interaction_offset_adds += 2;
++    let product = i128::from(offsets[0]) * i128::from(offsets[1]);
++    progress.work.interaction_multiplies += 1;
++    let numerator = 7_i128 * product;
++    progress.work.interaction_multiplies += 1;
++    if numerator.abs() >= 1_i128 << 57 {
++        return Err(SequenceCritic4ErrorV1::Arithmetic);
++    }
++    progress.interaction = Some(SequenceCritic4InteractionV1 {
++        offsets_q24: offsets,
++        numerator: i64::try_from(numerator).map_err(|_| SequenceCritic4ErrorV1::Arithmetic)?,
++        rounded_product: None, j_q24: None,
++    });
++    let divisor = 131_072_i128;
++    let magnitude = numerator.abs();
++    let quotient = magnitude / divisor;
++    let remainder = magnitude % divisor;
++    let round_up = remainder * 2 > divisor
++        || (remainder * 2 == divisor && quotient % 2 != 0);
++    let rounded = (quotient + if round_up { 1 } else { 0 }) * numerator.signum();
++    let rounded = i64::try_from(rounded).map_err(|_| SequenceCritic4ErrorV1::Arithmetic)?;
++    progress.work.interaction_rne_returns += 1;
++    let saved = progress.interaction.as_mut().ok_or(SequenceCritic4ErrorV1::Arithmetic)?;
++    saved.rounded_product = Some(rounded);
++    let j = rounded.checked_neg().ok_or(SequenceCritic4ErrorV1::Arithmetic)?;
++    saved.j_q24 = Some(j);
++    if !(-INTERACTION_ABS..=INTERACTION_ABS).contains(&j) {
++        return Err(SequenceCritic4ErrorV1::Arithmetic);
++    }
++    Ok(j)
++}
++
+ /// Requires independently admitted critic HEAD identities/profile and C constraints.
+ /// The fixed native test verifies those original bytes; this function grants no use.
+ pub fn evaluate_sequence_critic4_v1(
+     request: SequenceCritic4RequestV1<'_>,
+     progress: &mut SequenceCritic4ProgressV1,
+ ) -> Result<SequenceCritic4ObservationV1, SequenceCritic4ErrorV1> {
++    evaluate_profile(request, progress, ReadoutProfile::Additive)
++}
++
++/// Explicit K256 model: slot1+=J, slot2-=J before the unchanged clip/scale/tie.
++/// This model's additional work is observed; no physical price or clock is granted.
++pub fn evaluate_sequence_critic4_k256_v1(
++    request: SequenceCritic4RequestV1<'_>,
++    progress: &mut SequenceCritic4ProgressV1,
++) -> Result<SequenceCritic4ObservationV1, SequenceCritic4ErrorV1> {
++    evaluate_profile(request, progress, ReadoutProfile::K256)
++}
++
++fn evaluate_profile(
++    request: SequenceCritic4RequestV1<'_>,
++    progress: &mut SequenceCritic4ProgressV1,
++    profile: ReadoutProfile,
++) -> Result<SequenceCritic4ObservationV1, SequenceCritic4ErrorV1> {
+     if &*progress != &SequenceCritic4ProgressV1::default() {
+         return Err(SequenceCritic4ErrorV1::ProgressNotFresh);
+     }
+@@ -202,6 +280,7 @@
+         });
+     }
+     let mut projections = [[0_i64; 2]; 4];
++    let side_bound = if profile == ReadoutProfile::K256 { 8 * Q } else { 3 * Q };
+     for (side, heads) in [&left, &right].iter().enumerate() {
+         let batch = progress.side_batches[side].as_ref()
+             .ok_or(SequenceCritic4ErrorV1::Arithmetic)?;
+@@ -210,11 +289,14 @@
+         { return Err(SequenceCritic4ErrorV1::Arithmetic); }
+         for (a, cell) in batch.cells.iter().enumerate() {
+             if &cell.cell_id != heads[a].cell_id() || cell.head_digest != heads[a].digest()
++                || cell.attention_pairs != 1 || !(-side_bound..=side_bound).contains(&cell.score_q24)
+-                || cell.attention_pairs != 1 || !(-3*Q..=3*Q).contains(&cell.score_q24)
+             { return Err(SequenceCritic4ErrorV1::InvalidHead); }
+             projections[a][side] = cell.score_q24;
+         }
+     }
++    let interaction = if profile == ReadoutProfile::K256 {
++        Some(k256_interaction(&projections, progress)?)
++    } else { None };
+     progress.stage = "control_aggregate";
+     let mut rounded = [0_i64; 4];
+     let mut mixed = [0_i64; 4];
+@@ -228,11 +310,19 @@
+             progress.work.control_multiplies += 1;
+         }
+         rounded[a] = control_rne(total)?;
++        let mut sum = i128::from(projections[a][0]) + i128::from(projections[a][1])
+-        let sum = i128::from(projections[a][0]) + i128::from(projections[a][1])
+             + i128::from(rounded[a]);
++        // Preserve the original additive admission before the new expression.
+         if sum.abs() > i128::from(53*Q/8) {
+             return Err(SequenceCritic4ErrorV1::Arithmetic);
+         }
++        if let Some(j) = interaction {
++            if a == 1 { sum += i128::from(j); progress.work.interaction_slot_adds += 1; }
++            if a == 2 { sum -= i128::from(j); progress.work.interaction_slot_adds += 1; }
++        }
++        if interaction.is_some() && sum.abs() > i128::from(K256_MIXED_ABS) {
++            return Err(SequenceCritic4ErrorV1::Arithmetic);
++        }
+         mixed[a] = i64::try_from(sum).map_err(|_| SequenceCritic4ErrorV1::Arithmetic)?;
+         clipped[a] = mixed[a].clamp(-Q/16, Q/16);
+         scores[a] = (clipped[a] << 8) * 64;
+@@ -247,7 +337,7 @@
+     progress.complete = true;
+     Ok(SequenceCritic4ObservationV1 {
+         projections_q24: projections, control_q24: rounded, mixed_q24: mixed,
++        clipped_q24: clipped, scores_q32: scores, interaction_q24: interaction, ties, selected,
+-        clipped_q24: clipped, scores_q32: scores, ties, selected,
+         authority: AuthorityPosture::DENY_ALL,
+     })
+ }
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_critic4_native_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_critic4_native_tests.rs
+@@ -2,7 +2,7 @@
+ use super::critic4::{
+     CriticControlQ24V1, SequenceCritic4ProgressV1, SequenceCritic4RequestV1,
+     SequenceCritic4WorkV1,
++    evaluate_sequence_critic4_v1, evaluate_sequence_critic4_k256_v1,
+-    evaluate_sequence_critic4_v1,
+ };
+ use crate::LoadedSequenceHeadV1;
+ use crate::model_worker::SequenceReadFenceV3;
+@@ -54,7 +54,7 @@
+ #[serde(deny_unknown_fields)]
+ struct Expected {
+     projections_q24: [[i64; 2]; 4], scores_q32: [i64; 4],
++    selected: usize, ties: Vec<usize>, interaction_q24: Option<i64>,
+-    selected: usize, ties: Vec<usize>,
+ }
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -193,23 +193,35 @@
+         "scores_q24":b.cells.iter().map(|c| c.score_q24).collect::<Vec<_>>(),
+         "attention_pairs":b.attention_pairs,
+     }))).collect();
++    let mut value = json!({"stage":p.stage,"complete":p.complete,"sides":sides,"slots":p.slots,
+-    json!({"stage":p.stage,"complete":p.complete,"sides":sides,"slots":p.slots,
+         "work":{"kernel_attempts":p.work.kernel_attempts,"kernel_returns":p.work.kernel_returns,
+             "head_returns":p.work.head_returns,"attention_pairs":p.work.attention_pairs,
++            "control_multiplies":p.work.control_multiplies,"control_returns":p.work.control_returns}});
++    if p.work.interaction_attempts != 0 {
++        value["interaction"] = p.interaction.as_ref().map(|j| json!({
++            "offsets_q24":j.offsets_q24,"numerator_decimal":j.numerator.to_string(),
++            "rounded_product":j.rounded_product,"j_q24":j.j_q24})).unwrap_or(Value::Null);
++        value["interaction_work"] = json!({"attempts":p.work.interaction_attempts,
++            "offset_adds":p.work.interaction_offset_adds,"multiplies":p.work.interaction_multiplies,
++            "rne_returns":p.work.interaction_rne_returns,"slot_adds":p.work.interaction_slot_adds});
++    }
++    value
+-            "control_multiplies":p.work.control_multiplies,"control_returns":p.work.control_returns}})
+ }
+ 
++fn run(record: &mut Value, io: &mut Io, k256: bool) -> R<()> {
++    let prefix = if k256 { "HEPTA_CRITIC4_K256" } else { "HEPTA_CRITIC4" };
++    let fixture_path = PathBuf::from(std::env::var(format!("{prefix}_FIXTURE")).map_err(|e| e.to_string())?);
++    let fixture_sha = digest(&std::env::var(format!("{prefix}_FIXTURE_SHA256")).map_err(|e| e.to_string())?)?;
++    let head_dir = PathBuf::from(std::env::var(format!("{prefix}_HEAD_DIRECTORY")).map_err(|e| e.to_string())?);
+-fn run(record: &mut Value, io: &mut Io) -> R<()> {
+-    let fixture_path = PathBuf::from(std::env::var("HEPTA_CRITIC4_FIXTURE").map_err(|e| e.to_string())?);
+-    let fixture_sha = digest(&std::env::var("HEPTA_CRITIC4_FIXTURE_SHA256").map_err(|e| e.to_string())?)?;
+-    let head_dir = PathBuf::from(std::env::var("HEPTA_CRITIC4_HEAD_DIRECTORY").map_err(|e| e.to_string())?);
+     canonical_path(&head_dir)?;
+     need(fs::symlink_metadata(&head_dir).map_err(|e| e.to_string())?.is_dir(), "selected head directory")?;
+     let (file, raw, fixture_stamp) = open_selected(&fixture_path, FIXTURE_CAP, None, fixture_sha, io)?;
+     drop(file);
+     record["fixture"] = json!({"bytes":raw.len(),"sha256":fixture_sha.to_string()});
+     let f: Fixture = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
++    let fixture_schema = if k256 { "hepta.sequence-reader.critic4-k256-native-fixture.v1" }
++        else { "hepta.sequence-reader.critic4-native-fixture.v1" };
++    need(f.schema == fixture_schema
+-    need(f.schema == "hepta.sequence-reader.critic4-native-fixture.v1"
+          && f.heads.len() == 8 && f.control.len() == 4 && f.rows.len() == 88, "fixed8/4/88 fixture")?;
+     need(f.scope.authority_epoch > 0 && f.scope.generation > 0
+          && now_ms()? < f.scope.expires_at_ms, "current numeric source scope")?;
+@@ -222,7 +234,9 @@
+         need(row.audit_key_id < 240 && audit_ids.insert(row.audit_key_id)
+              && row.query_input_q24.len() == 800
+              && row.query_input_q24.iter().all(|x| (-Q..=Q).contains(x))
++             && row.legal[0] && row.legal[3]
++             && row.expected.interaction_q24.is_some() == k256,
++             "all88 original complete public inputs and explicit arithmetic profile")?;
+-             && row.legal[0] && row.legal[3], "all88 original complete public inputs")?;
+         need(keys.insert(key_digest(row).to_string()), "distinct complete800 plus legal4 keys")?;
+     }
+     let mut ordered: Vec<_> = f.heads.iter().collect();
+@@ -282,32 +296,46 @@
+         let words: [i64; 32] = row.query_input_q24[768..800].try_into().map_err(|_| "control shape")?;
+         let mut p = SequenceCritic4ProgressV1::default();
+         // No expected value, audit ID or desired slot enters this request.
++        let request = SequenceCritic4RequestV1 {
+-        let result = evaluate_sequence_critic4_v1(SequenceCritic4RequestV1 {
+             left:&left,right:&right,left_fence:&left_fence,right_fence:&right_fence,
+             heads:&heads,control:&control,control_words_q24:&words,legal:row.legal,
++        };
++        let result = if k256 { evaluate_sequence_critic4_k256_v1(request, &mut p) }
++            else { evaluate_sequence_critic4_v1(request, &mut p) };
+-        }, &mut p);
+         total.kernel_attempts += p.work.kernel_attempts;
+         total.kernel_returns += p.work.kernel_returns;
+         total.head_returns += p.work.head_returns;
+         total.attention_pairs += p.work.attention_pairs;
+         total.control_multiplies += p.work.control_multiplies;
+         total.control_returns += p.work.control_returns;
++        total.interaction_attempts += p.work.interaction_attempts;
++        total.interaction_offset_adds += p.work.interaction_offset_adds;
++        total.interaction_multiplies += p.work.interaction_multiplies;
++        total.interaction_rne_returns += p.work.interaction_rne_returns;
++        total.interaction_slot_adds += p.work.interaction_slot_adds;
+         record["work"] = json!({"kernel_attempts":total.kernel_attempts,
+             "kernel_returns":total.kernel_returns,"head_returns":total.head_returns,
+             "attention_pairs":total.attention_pairs,"control_multiplies":total.control_multiplies,
+             "control_returns":total.control_returns});
++        if k256 {
++            record["interaction_work"] = json!({"attempts":total.interaction_attempts,
++                "offset_adds":total.interaction_offset_adds,"multiplies":total.interaction_multiplies,
++                "rne_returns":total.interaction_rne_returns,"slot_adds":total.interaction_slot_adds});
++        }
+         let mut item = json!({"audit_key_id":row.audit_key_id,"input_digest":key_digest(row).to_string(),
+             "progress":progress_json(&p),"matches":null});
+         if let Ok(actual) = &result {
+             let same = actual.projections_q24 == row.expected.projections_q24
+                 && actual.scores_q32 == row.expected.scores_q32
++                && actual.selected == row.expected.selected && actual.ties == row.expected.ties
++                && actual.interaction_q24 == row.expected.interaction_q24;
+-                && actual.selected == row.expected.selected && actual.ties == row.expected.ties;
+             matching += usize::from(same);
+             record["matching_rows"] = json!(matching);
+             item["actual"] = json!({"projections_q24":actual.projections_q24,
+                 "control_q24":actual.control_q24,"mixed_q24":actual.mixed_q24,
+                 "clipped_q24":actual.clipped_q24,"scores_q32":actual.scores_q32,
+                 "selected":actual.selected,"ties":actual.ties});
++            if k256 { item["actual"]["interaction_q24"] = json!(actual.interaction_q24); }
+             item["matches"] = json!(same);
+         }
+         record["rows"].as_array_mut().ok_or("record rows")?.push(item);
+@@ -333,6 +361,10 @@
+          && total.head_returns == 704 && total.attention_pairs == 704
+          && total.control_multiplies == 11264 && total.control_returns == 352,
+          "original kernel and control work observed at all88 keys")?;
++    let n = if k256 { 88 } else { 0 };
++    need(total.interaction_attempts == n && total.interaction_offset_adds == 2*n
++         && total.interaction_multiplies == 2*n && total.interaction_rne_returns == n
++         && total.interaction_slot_adds == 2*n, "fixed interaction work matches explicit profile")?;
+     record["summary"] = json!({"kernel_calls":total.kernel_returns,"head_returns":total.head_returns,
+         "attention_pairs":total.attention_pairs,
+         "logical_projection_multiply_terms":total.head_returns * 1536,
+@@ -343,16 +375,17 @@
+     Ok(())
+ }
+ 
++fn run_profile(k256: bool) -> R<()> {
++    let schema = if k256 { "hepta.sequence-reader.critic4-k256-native-check.v1" }
++        else { "hepta.sequence-reader.critic4-native-check.v1" };
++    let marker = if k256 { "HEPTA_CRITIC4_K256_NATIVE" } else { "HEPTA_CRITIC4_NATIVE" };
++    let mut record = json!({"schema":schema,
+-#[test]
+-#[ignore = "requires exact selected8 original HEAD files and a Root-bound saved88 fixture"]
+-fn accepted_eight_heads_and_88_keys_match_original_reader() -> R<()> {
+-    let mut record = json!({"schema":"hepta.sequence-reader.critic4-native-check.v1",
+         "stage":"admission","rows":[],"loaded_heads":[],"matching_rows":0,
+         "readout_complete":false,"inputs_unchanged":false,"passed":false,"first_error":null,
+         "encoder_calls":0,"fits":0,"Cell_dispatches":0,"NDU_effect_grants":0,
+         "saved_nominal_inputs":true,"critic_value_calibration_claimed":false});
+     let mut io = Io::default();
++    let result = run(&mut record, &mut io, k256);
+-    let result = run(&mut record, &mut io);
+     record["passed"] = json!(result.is_ok());
+     if let Err(error) = &result {
+         record["first_error"] = json!(error.chars().take(2048).collect::<String>());
+@@ -363,10 +396,22 @@
+         "accepted_loader_bytes":io.accepted_loader_bytes,"writes":0});
+     let raw = serde_json::to_string(&record).map_err(|e| e.to_string())?;
+     if raw.len() > RESULT_CAP {
++        println!("{marker} {}", json!({"passed":false,"first_error":"bounded result cap",
+-        println!("HEPTA_CRITIC4_NATIVE {}", json!({"passed":false,"first_error":"bounded result cap",
+             "readout_complete":record["readout_complete"],"retained_rows":record["rows"].as_array().map(Vec::len)}));
+         return Err("bounded result cap; full result not emitted".to_owned());
+     }
++    println!("{marker} {raw}");
+-    println!("HEPTA_CRITIC4_NATIVE {raw}");
+     result
+ }
++
++#[test]
++#[ignore = "requires exact selected8 original HEAD files and a Root-bound saved88 fixture"]
++fn accepted_eight_heads_and_88_keys_match_original_reader() -> R<()> {
++    run_profile(false)
++}
++
++#[test]
++#[ignore = "requires separately accepted K256 HEADs and original Python88 interaction evidence"]
++fn accepted_k256_eight_heads_and_88_keys_match_original_reader() -> R<()> {
++    run_profile(true)
++}
