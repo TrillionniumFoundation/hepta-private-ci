@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.hcsn.gradient-cost-comparison.protocol.v1",
+  "registration_order": "Written before executing any new numerical comparison; no result-driven threshold or optimizer tuning",
+  "upstream_commit": "67eb35aecc0f6878160b84f378fb83bc7749bbf7",
+  "upstream_source_sha256": {
+    "tools/hcsn/forward_tangent_edit_20261227/tangent.py": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+    "tools/hcsn/forward_tangent_edit_20261227/qualify.py": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+    "tools/hcsn/forward_tangent_edit_20261227/PROTOCOL.json": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+    "tools/hcsn/fixed_upper_moving_implicit_edit_20261222/implicit.py": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+    "tools/hcsn/fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "tools/hcsn/fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+    "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+  },
+  "upstream_protocol": {
+    "schema": "hepta.hcsn.forward-tangent.protocol.v1",
+    "scope": "synthetic fixed-input moving-implicit trajectory; no real dataset or speed comparison",
+    "time_steps": 64,
+    "input_dimensions": 2,
+    "stored_parameters": 6,
+    "free_parameters_with_retention": 4,
+    "time_index": "t=1,...,64",
+    "input_formula": [
+      "sin(0.13*t)",
+      "cos(0.07*t)"
+    ],
+    "external_goal_formula": [
+      "0.45+0.06*sin(0.13*t)-0.025*cos(0.07*t)",
+      "0.065+0.006*cos(0.09*t)"
+    ],
+    "head_rows": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "initial_state": [
+      -0.2,
+      -0.2,
+      -0.5
+    ],
+    "initial_theta": [
+      [
+        0.12,
+        -0.08
+      ],
+      [
+        -0.05,
+        0.06
+      ],
+      [
+        0.86,
+        0.0
+      ]
+    ],
+    "retained_design": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "retained_replay": "16 zero-input steps from the same initial state",
+    "iteration_budget": 8,
+    "damping": 0.001,
+    "trust_radius": 1.0,
+    "armijo": 0.0001,
+    "max_halvings": 16,
+    "min_improvement": 1e-12,
+    "finite_difference_step": 1e-06,
+    "finite_difference_scaled_tolerance": 2e-05,
+    "forbidden_derivative_route": "MovingImplicit.pullback; guarded by a raising counter",
+    "negative_controls": [
+      "stale parameter tangent",
+      "changed task identity",
+      "nonfinite weights or goals",
+      "constant-head no descent",
+      "sign-flipped tangent rejected by free replay",
+      "missing old-recovery coupling fails finite differences"
+    ],
+    "no_hidden_teacher": "Goals are the two explicit numerical formulas above. No target-generating HCSN weights are constructed."
+  },
+  "quality_gate": {
+    "sum_squared_loss_at_most": 0.63,
+    "fixed_intercepts_bitwise": true,
+    "retained_zero_input_steps": 16,
+    "retained_state_drift_exactly": 0.0
+  },
+  "methods": [
+    "forward_gn",
+    "reverse_lbfgs",
+    "forward_lbfgs"
+  ],
+  "method_notes": {
+    "forward_gn": "Existing analytic six-column tangent and damped GN update, including original independent candidate replays and SVDs",
+    "reverse_lbfgs": "Explicit backward sweep over all 64 state transitions, with all per-time losses, followed by transparent limited-memory BFGS",
+    "forward_lbfgs": "Same L-BFGS implementation/options as reverse_lbfgs; scalar gradient from existing forward six-column Jacobian; isolates differentiation direction"
+  },
+  "optimizer": {
+    "maximum_updates": 100,
+    "maximum_training_rollouts": 128,
+    "maximum_halvings": 16,
+    "armijo": 0.0001,
+    "minimum_resolved_improvement": 1e-12,
+    "trust_radius": 1.0,
+    "gn_damping": 0.001,
+    "lbfgs_history": 10,
+    "lbfgs_curvature_relative_threshold": 1e-12,
+    "lbfgs_initial_inverse_hessian_scale": 1.0,
+    "lbfgs_subsequent_scale": "s dot y / (y dot y)",
+    "lbfgs_non_descent": "clear history and retry negative gradient once",
+    "parameter_constraints": "Only first four row-major coordinates change; two intercepts exactly pinned",
+    "stop": "first accepted candidate meeting quality threshold, or declared budget/no-descent failure",
+    "linearization_replay_policy": "All three methods freshly replay the current trajectory for each derivative evaluation; candidate Armijo tests use full free nonlinear replay without derivative construction"
+  },
+  "derivative_validation": {
+    "initial_full_parameter_finite_differences": true,
+    "every_final_directional_finite_difference": true,
+    "finite_difference_step": 1e-06,
+    "finite_difference_scaled_tolerance": 2e-05,
+    "forward_reverse_scaled_tolerance": 1e-10,
+    "final_direction": "cos(arange(6)+0.2), normalized to Euclidean length one",
+    "shared_scalar_gradient_probes": "Five initial-theta paired forward/reverse full-loss-gradient evaluations, alternating order; includes each primal rollout"
+  },
+  "repetitions": {
+    "training_repetitions_per_method": 5,
+    "order": "cyclic rotation of declared method order by repetition index",
+    "warmup_training_runs": 0,
+    "keep_all_failures": true,
+    "rerun_policy": "No optimizer/threshold tuning. Correctness failures invalidate timing conclusions; implementation corrections require retained receipts."
+  },
+  "accounting": {
+    "time_scopes": [
+      "model setup",
+      "training through first accepted quality candidate or failure",
+      "final actual evaluation plus 16-step retained before/after rollouts",
+      "derivative cross-validation",
+      "total per trial",
+      "complete process including imports and report serialization"
+    ],
+    "work_counts": [
+      "all successful/failed implicit step attempts",
+      "successful-step reported scalar root equation evaluations",
+      "rollouts per named role including every rejected candidate",
+      "local Jacobian constructions",
+      "forward tangent steps and sensitivity columns",
+      "explicit reverse sweeps and reverse state steps",
+      "SVD/least-squares solves",
+      "L-BFGS pairs used/inserted/skipped and direction resets",
+      "independent step ledger",
+      "model setup cost inversions and cost-excess evaluations"
+    ],
+    "failed_step_root_counts": "Unknown internal evaluations disclosed when a step fails; do not infer zero",
+    "storage": "Report retained NumPy array buffers separately; not a peak RSS claim",
+    "scope_warning": "Whole GN versus L-BFGS differences mix optimizer and differentiation choices; paired L-BFGS and scalar-gradient probes isolate direction more closely. Only this synthetic six-stored/four-free-parameter system; no large-model speed claim."
+  }
+}
