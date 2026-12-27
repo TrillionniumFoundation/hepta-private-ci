@@ -137,12 +137,34 @@ impl InputFixture {
             &AuthBusObjectiveIngress,
         ),
     ) -> Self {
+        Self::start_with_profile_setup_and_sequence(wrap, retain_original_config, profile, 1, setup)
+            .await
+    }
+
+    async fn start_with_profile_setup_and_sequence(
+        wrap: impl FnOnce(
+            Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        retain_original_config: bool,
+        profile: ServingProfile,
+        signed_sequence: u64,
+        setup: impl FnOnce(
+            &Arc<AgentdState>,
+            &mut Option<Arc<std::sync::Mutex<crate::AgentdConfig>>>,
+            &AuthBusObjectiveIngress,
+        ),
+    ) -> Self {
+        assert!(signed_sequence > 0, "real signed sequence");
         let mut fixture = if retain_original_config {
             Fixture::with_profile_and_config(profile, true).await
         } else {
             Fixture::with_profile(profile).await
         };
         let mut request = request(&fixture, /*sequence*/ 1, &["read"]);
+        // Keep the tested source/body; reserve an earlier signed publication
+        // only for fixtures that explicitly request historical training.
+        request.sequence = signed_sequence;
+        request.message_id = format!("objective:{signed_sequence}");
         request.body.authority_epoch = 11;
         sign_request(&fixture, &mut request);
         setup(&fixture.state, &mut fixture.config, &request);

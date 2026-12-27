@@ -2,6 +2,7 @@
 //! Four separate fixture Ledgers and two independent selection receipts are
 //! retained. Explicit labels are functional test data, not measured usefulness.
 use crate::AgentdConfig;
+use crate::AgentdState;
 use crate::CognitiveContextItem;
 use crate::CurrentCognitiveSelectionTrust;
 use crate::MemoryContextValueCalibrationRowV1;
@@ -180,13 +181,17 @@ impl CanonicalCalibrationFixture {
     #[allow(clippy::too_many_arguments)]
     pub(super) fn new(
         config: &AgentdConfig,
+        agentd: &AgentdState,
         record: &RunStartRecordV1,
         query: &str,
         items: &[CognitiveContextItem],
         raw_targets: &[FixedQ32],
         calibrated_targets: &[FixedQ32],
     ) -> TestResult<Self> {
-        if record.snapshot.generation != config.identity().spawn_generation
+        let current_generation = agentd.current_generation()?;
+        let identity = config.identity();
+        if identity != agentd.identity()
+            || record.snapshot.generation != current_generation
             || record.snapshot.objective_digest.is_zero()
             || calibrated_targets
                 .iter()
@@ -367,6 +372,11 @@ impl CanonicalCalibrationFixture {
             )?,
             model_pin.payload_digest
         );
+        if agentd.current_generation()? != current_generation {
+            return Err(
+                "original canonical generation changed during calibration qualification".into(),
+            );
+        }
         Ok(Self {
             ranker,
             values,

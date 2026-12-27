@@ -215,7 +215,7 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
             .prompt_token_budget
             .lock()
             .expect("original fixture request budget")
-            .unwrap_or(16_384);
+            .unwrap_or(profile.maximum_context_tokens);
         let prompt = crate::prompt_runtime::canonical_memory_prompt_fixture(
             &owner.prompt_pipeline_owner(),
             objective,
@@ -319,10 +319,11 @@ impl FullFixture {
             &crate::AuthBusObjectiveIngress,
         ),
     ) -> Result<Self> {
-        let agentd = InputFixture::start_with_profile_and_setup(
+        let agentd = InputFixture::start_with_profile_setup_and_sequence(
             wrap,
             generation_model.is_some(),
             profile,
+            if generation_model.is_some() { 2 } else { 1 },
             setup,
         )
         .await;
