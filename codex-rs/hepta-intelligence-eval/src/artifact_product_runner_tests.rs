@@ -477,3 +477,6 @@ fn artifact_comparison_uses_original_signed_qualification_and_committed_sink() -
     assert!(!qualified.authority.grants_any());
     Ok(())
 }
+
+#[path = "artifact_product_completed_replay_tests.rs"]
+mod completed_replay;

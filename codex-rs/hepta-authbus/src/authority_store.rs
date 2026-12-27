@@ -15,6 +15,9 @@ use crate::PolicyEffect;
 use crate::PolicySpec;
 use crate::TrustedTimeSample;
 
+#[path = "authority_migration_profile.rs"]
+mod migration_profile;
+
 const MAX_POLICIES: i64 = 4096;
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
@@ -44,9 +47,9 @@ impl AuthBusAuthorityStore {
                 "SQLite quick_check failed",
             ));
         }
-        if let Err(error) = MIGRATOR.run(&pool).await {
+        if let Err(error) = migration_profile::migrate_known_history(&pool).await {
             pool.close().await;
-            return Err(storage(error));
+            return Err(error);
         }
         if let Err(error) = crate::authority_schema::verify_schema(&pool, &MIGRATOR).await {
             pool.close().await;

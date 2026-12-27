@@ -214,9 +214,12 @@ selected action. `hepta-intelligence/src/plasticity_product.rs` also consumes
 signed V2 evidence. These paths authenticate their evidence but do not require
 a `ProductQualificationReceiptV1`; a nonzero receipt digest is not proof of
 sealed estimator execution, authoritative durable holdout consumption or
-qualification publication. The public self-evolution preparation wrapper
-similarly accepts a signed longitudinal bundle; a stronger consumer must bind
-its selection evidence to the sealed qualification and actual artifact.
+qualification publication. The explicitly named
+`self_evolution_compatibility_v1::prepare_self_evolution_selection_v1` accepts the
+original signed longitudinal bundle without a product qualification. Root
+self-evolution preparation requires the current sealed qualification. A consumer
+must choose its declared profile and cannot pass a compatibility token as a
+current qualified selection.
 
 An action/proposal ID does not itself identify a qualified policy artifact.
 The model-qualified V2 and published-product Agentd paths below add explicit
@@ -450,3 +453,71 @@ acceptance gates for this composition. The regression sources exercise real
 temporary ledger/witness files and TaskFlow stores, complete role payloads,
 multi-page replay and interrupted terminal suffixes; their presence is not a
 claim that those native runs or a production deployment have passed.
+
+## Separate self-evolution input and signature contracts
+
+The root selection API retains its current mandatory qualification argument,
+qualified receipt commitments, current-use fences and V2 ordinary/V3 product
+selector payloads. The original successful ten-argument preparation is restored
+under `self_evolution_compatibility_v1`, with the original public types, exact
+V1 ordinary and V2 product-bound selector bytes, original bounded dataset/ledger
+verification, future-window checks, independently signed selector and rollback
+admission, and complete selected-candidate citation consumer. The product-bound
+compatibility entry still requires the original sealed qualification and exact
+candidate binding; it is not an unsigned alternative.
+
+The compatibility namespace's opaque prepared, selected, rollback and census
+values are distinct from the root values. Neither namespace exposes a conversion
+that can manufacture the other's private token. Each admission entry verifies
+only its own exact payload. The real-ingress regressions use the existing signed
+ledger/product fixture: qualification-free preparation, original rollback,
+authentic cross-profile signature rejection, current qualified success and
+original dataset/generation/candidate-byte rejection are separate assertions.
+No caller is automatically retried through a less restrictive entry.
+
+A selection proves its stated evidence admission, not current durable-state
+compatibility, live writer fencing, preservation of successor writes, model
+activation or FinalUse. The existing Agentd model/current-owner consumers retain
+root qualified tokens and their original current-use checks. Historical V1
+material must explicitly choose the compatibility namespace and its lower
+provenance claim; it cannot be relabelled as a current V2/V3 qualification.
+
+## Artifact-bound completed execution and exact replay meaning
+
+`evaluate_artifact_temporal_comparison` retains the current direct evaluation
+contract: once the holdout is consumed, a repeated call fails before another
+provider release. The added `evaluate_or_readback_artifact_temporal_comparison`
+validates the same ordered artifact bytes/generations/runtime/adapter identities
+and exact frozen product plan, then delegates to the original durable execution
+claim/complete/readback owner. A newly claimed execution invokes the existing
+adapter and evaluator attestor once. An existing completed execution verifies
+its original signature and raw bounded record under the current temporal plans,
+namespace, evaluator and current holdout owner. Pending or unknown work remains
+unresolved and cannot trigger another computation or signature.
+
+`readback_artifact_temporal_comparison` accepts neither a provider nor an
+attestor. It cannot claim or complete an execution. Cold reopening uses the
+actual locked holdout and execution files and independently retained minimum
+anchors; a public receipt or digest is not a substitute for either owner.
+
+This is an explicit semantic migration of the original exact-plan replay test:
+the successful repeated result is the original authenticated receipt, including
+its `Recorded` holdout disposition, and both durable anchors stay unchanged.
+The original two provider releases and synthesized `IdempotentReplay` receipt
+are superseded by one provider release and a completed-record read. The former
+strict repeat-release rejection test and all original artifact mismatch,
+post-consumption failure, payload bound and durable qualification assertions
+remain in place alongside the restored positive result-replay case.
+
+## Trusted threshold diagnostic compatibility
+
+Under the non-default `trusted-inprocess-eval` feature,
+`evaluate_legacy_inprocess_v1` keeps the current incomplete-evidence-first
+classification. `evaluate_legacy_failed_metrics_first_v1` explicitly preserves
+the original V1 comparator: when a known regression coexists with unsupported
+metrics, it returns `Ineligible` with the original failed-metric list and digest;
+the current entry returns `InsufficientEvidence`. Both decline eligibility.
+The two classifications and their evidence digests are not treated as identical.
+All original threshold tests are retained against the historical function,
+while the existing incomplete-evidence regression stays bound to the current
+function. Neither trusted entry is signed production admission.

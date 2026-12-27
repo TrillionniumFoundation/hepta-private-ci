@@ -4,6 +4,8 @@ This is the restored engineering contract for the Rust implementation. Source
 qualification is recorded by CI for the exact source, dependency graph and
 prospective merge; deployed-host acceptance is recorded by the independent
 owners described below.
+Restoring source or historical controls does not inherit prior execution results.
+Qualification identifies the exact source tree, command and selected controls.
 
 This matrix is the strict acceptance boundary for the typed `CellSplitV1`
 implementation. A source owner seam is evidence that the repository rejects
@@ -88,6 +90,9 @@ have real target-host evidence and durable automatic long-horizon selection,
 all eight production criteria require the external evidence column; a source
 merge or native regression result does not supply that evidence. The missing evidence is intentionally represented
 as typed gates rather than inferred from a digest or a unit test.
+Until the external evidence column is supplied, the historical strict result
+remains **0/8 fully complete**. This condition is not changed by a source merge,
+a local test or the presence of an owner API.
 
 ## First-party CNS kernel execution bridge (opt-in, not production-complete)
 

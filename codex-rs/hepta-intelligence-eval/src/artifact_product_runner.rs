@@ -247,3 +247,6 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         )
     }
 }
+
+#[path = "artifact_product_replay.rs"]
+mod replay;

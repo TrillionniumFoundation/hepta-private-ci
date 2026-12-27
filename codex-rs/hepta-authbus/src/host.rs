@@ -468,6 +468,20 @@ impl AuthBusAuthorityHost {
         self.finish(result).await
     }
 
+    pub async fn settle_for_issuer(
+        &self,
+        issuer_id: &StableId,
+        key_epoch: Generation,
+        evidence: &SignedSettlementEvidence,
+        time: TrustedTimeSample,
+    ) -> Result<Settlement, AuthBusAuthorityError> {
+        let result = self
+            .store
+            .settle_for_issuer(issuer_id, key_epoch, evidence, time)
+            .await;
+        self.finish(result).await
+    }
+
     pub async fn compact_terminal_reservations(
         &self,
         older_than_ms: u64,

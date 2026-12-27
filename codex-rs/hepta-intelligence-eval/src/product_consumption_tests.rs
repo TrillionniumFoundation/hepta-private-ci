@@ -85,3 +85,6 @@ fn persisted_product_qualification_is_consumed_with_its_estimator_execution() {
     assert!(!consumed.consumption_digest().is_zero());
     assert!(!consumed.qualification().authority.grants_any());
 }
+
+#[path = "product_consumption_original_tests.rs"]
+mod original_boundaries;

@@ -6,7 +6,10 @@ load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 
 codex_rust_crate(
     name = "hepta-authbus",
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob([
+        "migrations/**",
+        "migration_compat/**",
+    ]),
     crate_name = "codex_hepta_authbus",
 )
 
@@ -22,7 +25,10 @@ rust_library(
         normal = True,
         normal_dev = True,
     ),
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob([
+        "migrations/**",
+        "migration_compat/**",
+    ]),
     crate_features = ["qualification-issuer-retirement"],
     crate_name = "codex_hepta_authbus",
     crate_root = "src/lib.rs",

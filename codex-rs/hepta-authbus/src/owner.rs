@@ -685,6 +685,32 @@ impl AuthBusEffectPort<'_> {
             })
             .await
     }
+    /// Settle against the caller's expected issuer identity and epoch.
+    ///
+    /// The supplied identity is a selector. The same serialized owner reads
+    /// the current durable key and revocation state inside its transaction;
+    /// caller-owned registration snapshots cannot grant settlement authority.
+    pub async fn settle_for_issuer(
+        &self,
+        issuer_id: &StableId,
+        key_epoch: Generation,
+        evidence: &SignedSettlementEvidence,
+        time: TrustedTimeSample,
+    ) -> Result<Settlement, AuthBusAuthorityError> {
+        self.owner
+            .mutate(|| {
+                let issuer_id = issuer_id.clone();
+                let evidence = SignedSettlementEvidence {
+                    claims: evidence.claims.clone(),
+                    signature: evidence.signature.clone(),
+                };
+                move |host| async move {
+                    host.settle_for_issuer(&issuer_id, key_epoch, &evidence, time)
+                        .await
+                }
+            })
+            .await
+    }
 }
 
 #[derive(Clone, Copy)]

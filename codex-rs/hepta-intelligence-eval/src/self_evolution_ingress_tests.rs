@@ -619,3 +619,6 @@ fn qualified_payload_requires_both_publication_commitments() {
 
 #[path = "self_evolution_product_selection_tests.rs"]
 mod product_selection_tests;
+
+#[path = "self_evolution_compatibility_ingress_tests.rs"]
+mod compatibility_profile;

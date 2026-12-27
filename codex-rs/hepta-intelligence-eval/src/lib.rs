@@ -149,6 +149,9 @@ mod risk_budget;
 pub use risk_budget::BudgetedFinalHoldoutCasStoreV1;
 pub use risk_budget::FinalHoldoutRiskAnchorV1;
 pub use risk_budget::FinalHoldoutRiskPolicyV1;
+/// Explicit historical signed selection profile; its opaque tokens are distinct
+/// from the root qualified selection and product admission types.
+pub mod self_evolution_compatibility_v1;
 mod self_evolution_selection;
 mod sequential;
 mod signed_evaluation;
@@ -185,6 +188,9 @@ pub(crate) use closure::decide_independently_v2;
 pub use closure::freeze_cross_fold_plan;
 pub use closure::freeze_cross_fold_plan_v2;
 
+#[cfg(any(test, feature = "trusted-inprocess-eval"))]
+mod legacy_threshold_compatibility;
+
 /// Trusted in-process compatibility surface.
 ///
 /// This module is absent from default builds. It must never be used as a
@@ -193,6 +199,10 @@ pub use closure::freeze_cross_fold_plan_v2;
 #[cfg(feature = "trusted-inprocess-eval")]
 pub mod trusted_inprocess {
     use super::*;
+
+    /// Original failed-metrics-first diagnostics. This remains trusted-only and
+    /// does not produce a qualification, selection or activation authority.
+    pub use super::legacy_threshold_compatibility::evaluate_legacy_failed_metrics_first_v1;
 
     /// Legacy threshold comparator retained only for bounded compatibility tests.
     #[deprecated(

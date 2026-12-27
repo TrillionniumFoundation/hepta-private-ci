@@ -617,3 +617,6 @@ async fn dispatch_claim_is_exclusive_but_recording_an_existing_attempt_remains_i
         winner
     );
 }
+
+#[path = "settlement_original_tests.rs"]
+mod original_contracts;

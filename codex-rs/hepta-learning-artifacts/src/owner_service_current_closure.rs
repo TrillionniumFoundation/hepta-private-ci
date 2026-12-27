@@ -40,7 +40,6 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
-        self.host.require_settled_revocations()?;
         self.ensure_observation_guard()?;
         let previous_recovery = self.recovery_required.clone();
         match self.host.recover_publication(&request.operation_id) {
@@ -55,6 +54,9 @@ impl LearningArtifactOwnerService {
                 return Err(error.into());
             }
         }
+        // Retain the actual pending operation before a full inventory scan
+        // can reject an obstructed terminal staging entry.
+        self.host.require_settled_revocations()?;
         self.validate_request(request)?;
         let closed = match self.host.close_current_after_withdrawal(
             &request.operation_id,

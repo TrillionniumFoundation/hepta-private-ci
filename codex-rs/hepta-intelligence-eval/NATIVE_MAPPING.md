@@ -205,3 +205,29 @@ the real product producer. Current dispatch/WaitWithEvidence tests keep their
 original bodies under the explicitly renamed interfaces.
 The operator-acceptance target-host fixture remains a source simulation and
 does not establish external target-host or production qualification.
+
+## Explicit historical selection and completed artifact evaluation
+
+| Contract | Public entry | Source | Preserved boundary |
+| --- | --- | --- | --- |
+| Original qualification-free signed selection | `self_evolution_compatibility_v1::prepare_self_evolution_selection_v1` | `src/self_evolution_compatibility_v1.rs` | original ten inputs, authoritative dataset/ledger, signed longitudinal timing and independent Selector; original V1 payload |
+| Original product-bound selection | `self_evolution_compatibility_v1::prepare_self_evolution_product_selection_v1` | `src/self_evolution_compatibility_product.rs` | real sealed qualification and candidate binding; original product-bound V2 payload |
+| Current qualified selection | root `prepare_self_evolution_selection_v1` / `prepare_self_evolution_product_selection_v1` | `src/self_evolution_selection.rs`, `src/self_evolution_product_selection.rs` | mandatory sealed qualification; current V2/V3 payloads and retained current-use checks |
+| Original selected-candidate citation census | `self_evolution_compatibility_v1::verify_memory_citation_census_v1` | `src/self_evolution_compatibility_citation.rs` | original independent census/audit verification; accepts only this namespace's opaque selected token |
+| Completed artifact-bound evaluation | `ProductEvaluationRunnerV1::evaluate_or_readback_artifact_temporal_comparison` / `readback_artifact_temporal_comparison` | `src/artifact_product_replay.rs` | actual artifact bytes, original execution store, evaluator signature, current holdout and temporal-plan checks; no repeated provider release |
+| Original threshold classification | `trusted_inprocess::evaluate_legacy_failed_metrics_first_v1` | `src/legacy_threshold_compatibility.rs` | feature-gated historical failed-metrics-first diagnostic and original V1 evidence digest; not production ingress |
+
+Compatibility selection/rollback/census tokens have distinct Rust types from the
+root qualified types. There is no implicit conversion, fallback or promotion to
+current qualified admission. Existing Agentd qualified consumers keep the root
+APIs and current signature versions. Both selection profiles retain `DENY_ALL`;
+rollback evidence does not establish compatibility with current durable state,
+writer fencing or preservation of successor writes.
+
+The original artifact replay success is represented by authenticated readback
+of the completed execution. Its returned holdout disposition is the recorded
+`Recorded` value; the provider and attestor remain at one call and the durable
+anchors do not advance. The original repeated-release count of two and synthetic
+`IdempotentReplay` result are not claimed for this API. The current direct
+artifact evaluation entry continues to reject a second release, and pending or
+unknown execution acknowledgements never authorize recomputation.

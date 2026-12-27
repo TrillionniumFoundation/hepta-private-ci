@@ -78,14 +78,14 @@ impl ProductEvaluationExecutionStoreV1 for Executions {
     }
 }
 
-struct Attestor {
-    principal: AuthenticatedPrincipalV1,
-    key: SigningKey,
-    trust: Digest32,
-    objective: Digest32,
-    calls: usize,
-    unavailable: bool,
-    original: Option<ProductTemporalEvaluationReceiptV1>,
+pub(super) struct Attestor {
+    pub(super) principal: AuthenticatedPrincipalV1,
+    pub(super) key: SigningKey,
+    pub(super) trust: Digest32,
+    pub(super) objective: Digest32,
+    pub(super) calls: usize,
+    pub(super) unavailable: bool,
+    pub(super) original: Option<ProductTemporalEvaluationReceiptV1>,
 }
 
 impl ProductEvaluationExecutionAttestorV1 for Attestor {

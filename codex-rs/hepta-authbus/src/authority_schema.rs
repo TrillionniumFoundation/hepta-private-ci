@@ -4,7 +4,8 @@
 //! triggers. The transient reference contains no authority data and never acts
 //! as a second owner; it supplies SQLite's canonical schema representation.
 
-use sqlx::SqlitePool;
+use sqlx::Executor;
+use sqlx::Sqlite;
 use sqlx::migrate::Migrator;
 use sqlx::sqlite::SqlitePoolOptions;
 
@@ -15,10 +16,13 @@ use crate::authority_store::storage;
     clippy::disallowed_methods,
     reason = "the transient in-memory schema oracle is non-authoritative and intentionally has no durable state path"
 )]
-pub(crate) async fn verify_schema(
-    pool: &SqlitePool,
+pub(crate) async fn verify_schema<'e, E>(
+    executor: E,
     migrator: &Migrator,
-) -> Result<(), AuthBusAuthorityError> {
+) -> Result<(), AuthBusAuthorityError>
+where
+    E: Executor<'e, Database = Sqlite>,
+{
     let reference = SqlitePoolOptions::new()
         .max_connections(1)
         .connect("sqlite::memory:")
@@ -34,7 +38,7 @@ pub(crate) async fn verify_schema(
             .await
             .map_err(storage)?;
         let actual = sqlx::query_as::<_, (String, String, String, String)>(query)
-            .fetch_all(pool)
+            .fetch_all(executor)
             .await
             .map_err(storage)?;
         if actual != expected {

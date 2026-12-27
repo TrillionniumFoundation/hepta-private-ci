@@ -744,3 +744,6 @@ async fn owner_operation_seal_adopts_existing_and_survives_checkpoint_reopen() -
     );
     Ok(())
 }
+
+#[path = "owner_settlement_identity_tests.rs"]
+mod settlement_identity;

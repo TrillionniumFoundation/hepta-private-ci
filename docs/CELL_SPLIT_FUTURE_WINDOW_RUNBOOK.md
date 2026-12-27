@@ -351,3 +351,6 @@ artifacts are externally retained and reproducible:
 Full production acceptance requires that externally retained packet. Repository
 tests and the source-simulation harness qualify their source boundaries and
 regression paths; they do not supply the deployment-owned observations.
+Until that packet exists, the strict external evidence result remains **0/8**.
+Historical command examples describe scope, not a record of execution. Restoring
+these source boundaries does not run the suites or inherit their results.
