@@ -1,0 +1,201 @@
+{
+  "branch": "375a46bbd6332b49cc388a52b2f849fddd6d64f1",
+  "base": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "main": "66837aac10f5fd6a76637a49de41470673195461",
+  "stages": [
+    {
+      "name": "first",
+      "archive_bytes": 49063,
+      "archive_sha256": "c35e18bf3c8ab3f4209f6052356ea420b0e7c15566aa9cdae95cb1d9e6512421",
+      "final_patch_sha256": "2bde46b70aee751db7b935f021ac0f0038827303e200b08489acd7afcf4adcce",
+      "final_patch_bytes": 75456,
+      "exit": 101,
+      "cases": 0,
+      "errors": [
+        "objective_prompt_registry_tests.rs:5 undeclared pretty_assertions E0432",
+        "prompt_runtime_registry_tests.rs:22 undeclared pretty_assertions E0432"
+      ],
+      "test.stderr.log": "0b07999aec2945015fb45c19107dc1c8c3b9ad70163344889bbdc52bacd05b6f",
+      "test.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "second",
+      "archive_bytes": 43837,
+      "archive_sha256": "c4835ba5d4b1461ede484ff070145f4e4280a142282607923e39b2e83c97a9b9",
+      "final_patch_sha256": "d523b8362962bda8476a76d9c3bdb32d08f6a06c8c5afd3df6e0cbdc994f1062",
+      "final_patch_bytes": 75344,
+      "exit": 101,
+      "cases": 0,
+      "errors": [
+        "prompt_runtime_registry_tests.rs:229 AuthorityPosture required by retained assertion E0433"
+      ],
+      "test.stderr.log": "0304b14fc21d3354823d092593f3e83618bcc70aa520514fd83477ec1885f4a6",
+      "test.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "compatibility": {
+    "differing": [
+      "codex-rs/hepta-agentd/src/objective_prompt_registry_tests.rs",
+      "codex-rs/hepta-agentd/src/prompt_runtime_registry_tests.rs"
+    ],
+    "expectedFiles": {
+      "codex-rs/hepta-agentd/src/intelligence_ingress.rs": "eb499c35359e52bf54ca6641f0319c46c32c2c065a958cd03eef81460bb86293",
+      "codex-rs/hepta-agentd/src/intelligence_product.rs": "9783473a7723b014b40687f714300e41daea671f4d94ad5e139522d8073b0bae",
+      "codex-rs/hepta-agentd/src/intelligence_product_runner.rs": "b5e42ca63c56c539ea51225825e854d3c298d5f46a171f7c32dc01403a23fc5f",
+      "codex-rs/hepta-agentd/src/intelligence_product_tests.rs": "c11898c0d2f465769e288fc95cabee15f1cf6eb8569e119bf332644ed0f0f2e4",
+      "codex-rs/hepta-agentd/src/lib.rs": "cb2e5add7f1db58131d994f51f59b555826ef4459114483d790f8cb0e3ced417",
+      "codex-rs/hepta-agentd/src/objective_canonical_input.rs": "62a8a7d00021f010421d3c18a647205ca95a5c51f33387ee4faa9e8e9d020c69",
+      "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs": "0e51580849b03fdb75480c194dff949990776832e057b093cb2499496314a95a",
+      "codex-rs/hepta-agentd/src/objective_deadline.rs": "25e716c61705b084c006d989bd1b6b57d0acd7caddcacd9113f3c0a62fbc7a4f",
+      "codex-rs/hepta-agentd/src/objective_deadline_tests.rs": "9a2cb1b8b75865a5c873b33038a392d2fe85ce137f6c6936eaffe857a2ff3ae1",
+      "codex-rs/hepta-agentd/src/objective_input_tests.rs": "3bfc54828d1cf7fbe6ad16dbf508679bdd1770e2ac7be64397ddc7abd997969d",
+      "codex-rs/hepta-agentd/src/objective_prompt_registry_tests.rs": "d01e07185a415426b43e10687a751d1050561b1485fd7eb3d4b44fd919afac46",
+      "codex-rs/hepta-agentd/src/objective_runtime.rs": "5298d60331482bf81c34c45f2bfa2b8f70f4ee7835f7855da9718f274a56d8e9",
+      "codex-rs/hepta-agentd/src/prompt_runtime.rs": "1e1f2c33ff47a914830e91e91c8f5ced8c3572932bd3a72a94e17807773d1cc3",
+      "codex-rs/hepta-agentd/src/prompt_runtime_registry.rs": "7fd777e23d280d199fc170cf583ea7bc8d20525f42fe6823b9a8aae0eb3d0e07",
+      "codex-rs/hepta-agentd/src/prompt_runtime_registry_tests.rs": "d19e25ef4f0ca51e1814d8c066138e4b532fd481de9c5e9c30267b80a478f39c",
+      "codex-rs/hepta-agentd/src/state.rs": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+      "codex-rs/hepta-agentd/src/state_isolation_tests.rs": "6885354bf27fd90ff8ef7b8997d4059a1ddd7897d6339161be32e372f55a7bbb"
+    },
+    "total": 30,
+    "blocked": 12,
+    "rows": [
+      {
+        "file": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+        "fresh": false,
+        "changed": true,
+        "unique": 2,
+        "missed": 1,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "fresh": false,
+        "changed": true,
+        "unique": 1,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+        "fresh": false,
+        "changed": true,
+        "unique": 2,
+        "missed": 6,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "fresh": false,
+        "changed": true,
+        "unique": 0,
+        "missed": 3,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/lib.rs",
+        "fresh": false,
+        "changed": true,
+        "unique": 2,
+        "missed": 1,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_canonical_input.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_deadline.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_deadline_tests.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+        "fresh": false,
+        "changed": false,
+        "unique": 1,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_prompt_registry_tests.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+        "fresh": false,
+        "changed": false,
+        "unique": 2,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+        "fresh": false,
+        "changed": false,
+        "unique": 1,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/prompt_runtime_registry.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/prompt_runtime_registry_tests.rs",
+        "fresh": true,
+        "changed": false,
+        "unique": 0,
+        "missed": 0,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/state.rs",
+        "fresh": false,
+        "changed": true,
+        "unique": 5,
+        "missed": 1,
+        "ambiguous": 0
+      },
+      {
+        "file": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+        "fresh": false,
+        "changed": false,
+        "unique": 2,
+        "missed": 0,
+        "ambiguous": 0
+      }
+    ]
+  }
+}
