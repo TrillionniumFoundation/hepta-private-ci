@@ -1,0 +1,319 @@
+{
+  "absolute_error_maxima": {
+    "actual_missing_trace_scores": 0.0,
+    "actual_pixel_quality": 1.1102230246251565e-16,
+    "actual_summary_mean_macs": 0.0,
+    "actual_summary_mean_quality": 1.1102230246251565e-16,
+    "actual_summary_mean_utility": 1.1102230246251565e-16,
+    "actual_unused_child_score": 0.0,
+    "actual_utility_fee": 2.220446049250313e-16,
+    "bootstrap_all_draws_columns": 2.1649348980190553e-15,
+    "contrast_mean": 1.8431436932253575e-17,
+    "contrast_per_seed": 1.1102230246251565e-16,
+    "contrast_percentiles": 4.0332320816460765e-16,
+    "law_mass_sum": 5.551115123125783e-16,
+    "law_moment_ce": 0.0,
+    "law_route_MAC": 3.637978807091713e-12,
+    "law_summary_global_ce": 1.1102230246251565e-16,
+    "law_summary_mean_conditional_ce": 1.1102230246251565e-16,
+    "law_summary_mean_macs": 1.8189894035458565e-12,
+    "law_summary_mean_net_utility": 2.220446049250313e-16,
+    "law_summary_mean_quality": 1.1102230246251565e-16,
+    "law_summary_route_mass": 1.27675647831893e-15,
+    "law_utility_fee": 5.551115123125783e-16,
+    "static_route_mass": 5.551115123125783e-16,
+    "static_scores_absent": 0.0
+  },
+  "actual_MACs": 450579396,
+  "actual_rollouts": 50196,
+  "bootstrap": {
+    "contrast_order": [
+      "risk_deployed_minus_eta_static",
+      "risk_dynamic_minus_original_RN_dynamic",
+      "risk_deployed_minus_original_RN_deployed"
+    ],
+    "independent_draws_recomputed": 2000,
+    "order_metadata_matches_source_and_NPZ": true,
+    "row_coupling": "same row multiplicities for every seed and strategy",
+    "secondary_columns_identical_this_run": "All risk and RN deployments are dynamic; source order distinguishes the identical secondary columns.",
+    "sort_keys_effect": "JSON object key order changes; NPZ column order and ARRAY_AXES list do not."
+  },
+  "check_counts": {
+    "actual_array": 84,
+    "actual_axis_metadata": 1,
+    "actual_hard_budget": 6,
+    "actual_pixel_profile": 6,
+    "actual_route_bounds": 6,
+    "actual_token_bounds": 6,
+    "all_actual_MACs": 1,
+    "all_actual_count": 1,
+    "archive_identity": 2,
+    "bootstrap_axis_metadata": 1,
+    "bootstrap_source_name_order": 1,
+    "candidate_array_count": 1,
+    "candidate_count": 3,
+    "candidate_order": 27,
+    "candidate_shape_finite": 162,
+    "checkpoint_binding": 3,
+    "conditional_Jensen": 6,
+    "critic_split": 1,
+    "dataset_execution_totals": 2,
+    "dataset_sizes": 1,
+    "dataset_unique_ids": 2,
+    "exact": 570,
+    "execution_backend": 1,
+    "execution_bounded": 1,
+    "execution_complete": 1,
+    "file_identity": 31,
+    "finite": 800,
+    "global_Jensen": 54,
+    "historical_scope": 2,
+    "law_array": 30,
+    "law_axis_metadata": 1,
+    "law_mass_bounds": 6,
+    "law_mass_shape": 6,
+    "law_moment_positive": 6,
+    "numeric": 800,
+    "old_deployment_boolean": 3,
+    "old_policy_binding": 3,
+    "old_static_route": 3,
+    "original_archive_binding": 1,
+    "original_data_union": 1,
+    "output_must_be_new": 1,
+    "qualification_equality_receipt": 27,
+    "qualification_groups": 3,
+    "qualification_moment_receipt": 27,
+    "qualification_totals": 1,
+    "restore_receipt_identity": 1,
+    "restored_member_identity": 19,
+    "restored_member_set": 1,
+    "seal_self_reported_order": 1,
+    "seed_execution_totals": 6,
+    "selected_hyperparameters": 3,
+    "selected_policy_profile": 3,
+    "selection_seal_identity": 4,
+    "shape": 800,
+    "source_preflight": 8,
+    "source_preregistration": 1,
+    "source_zip_identity": 9,
+    "source_zip_members": 1,
+    "static_qualification_leaf_count": 9,
+    "summary_scope": 1,
+    "top_level_contrasts": 2,
+    "train_val_test_disjoint": 1,
+    "validation_argmax": 3,
+    "validation_deployment_rule": 3,
+    "validation_static_argmax": 3
+  },
+  "checker_sha256": "d578a7ff875db519ce511867ffd8f28668185ff81636c5cff6e5ac51f20156ee",
+  "execution_receipt": {
+    "address_space_limit_bytes": 2147483648,
+    "backend": "local CPU fallback, not Colab/Kaggle",
+    "blas_threads": 1,
+    "complete": true,
+    "cpu_limits_seconds": [
+      540,
+      550
+    ],
+    "last_status": {
+      "complete": true,
+      "stage": "complete"
+    },
+    "returncode": 0,
+    "timed_out": false,
+    "wall_limit_seconds": 600,
+    "wall_seconds": 100.59162381399983
+  },
+  "issues_found": [],
+  "limitations": [
+    "The verifier reads saved laws and outputs. It does not independently regenerate every law moment from every model leaf.",
+    "Selected coefficients match the saved candidate arrays; trace actions match recorded scores. Scores are not recomputed from latent features here.",
+    "Source/seal identity and reviewed program order support within-run train/validation separation, not proof of absence of earlier unrecorded exploration.",
+    "The output execution function receives no targets. The encompassing offline process has already computed target-dependent law rewards.",
+    "Historical image-row bootstrap is descriptive; it does not establish fresh-holdout, writer-cluster, retraining, or population uncertainty.",
+    "Child/root train halves separate critic fitting; the frozen generator was trained on both halves.",
+    "Digit-token plus 64-pixel frozen-generator control; no raw-language/audio/video training or global-optimality result.",
+    "New risk heads lose to the original RN dynamic controller on both historical populations; this negative result is retained."
+  ],
+  "maximum_path_MACs": 14220,
+  "preflight_review_sha256": "e4914b83ef9ce424b2f6b669ae970ab600199b1a3c4fae16698054eafb4e3497",
+  "qualification_receipts": {
+    "forced_rollouts": 4527,
+    "max_moment_absolute_difference": 5.551115123125783e-17,
+    "model_MACs": 52100604,
+    "scope": "Receipts/source reviewed; no independent generator rerun. Three fixed train rows per checkpoint, not universal equality proof.",
+    "static_forced_rollouts": 2880
+  },
+  "results": {
+    "historical_confirmation3823": {
+      "actual_MACs": 411131296,
+      "actual_count": 45876,
+      "contrasts": {
+        "risk_deployed_minus_eta_static": {
+          "mean_fixed_seed_contrast": 0.0026362064613405325,
+          "paired_row_bootstrap_percentile95": [
+            0.0018497038906493276,
+            0.00342280375282682
+          ],
+          "per_fixed_seed": [
+            0.005428970284737267,
+            0.0009231901291200106,
+            0.0015564589701643206
+          ]
+        },
+        "risk_deployed_minus_original_RN_deployed": {
+          "mean_fixed_seed_contrast": -0.0007558314975645297,
+          "paired_row_bootstrap_percentile95": [
+            -0.0012813553169333386,
+            -0.0002433403127069185
+          ],
+          "per_fixed_seed": [
+            -0.00028399846250881655,
+            -0.001104096636900198,
+            -0.0008793993932845745
+          ]
+        },
+        "risk_dynamic_minus_original_RN_dynamic": {
+          "mean_fixed_seed_contrast": -0.0007558314975645297,
+          "paired_row_bootstrap_percentile95": [
+            -0.0012813553169332484,
+            -0.00024334031270695276
+          ],
+          "per_fixed_seed": [
+            -0.00028399846250881655,
+            -0.001104096636900198,
+            -0.0008793993932845745
+          ]
+        }
+      },
+      "fixed_seed_means": {
+        "global_ce": {
+          "original_RN_deployed": 0.37860230744263096,
+          "risk_deployed": 0.37784647594506643,
+          "static_T": 0.3752102694837259
+        },
+        "mean_macs": {
+          "original_RN_deployed": 8821.055602011687,
+          "risk_deployed": 9011.88364950439,
+          "static_T": 8992.0
+        },
+        "mean_net_utility": {
+          "original_RN_deployed": 0.5962738696844834,
+          "risk_deployed": 0.595234890792265,
+          "static_T": 0.5891432371601609
+        },
+        "mean_quality": {
+          "original_RN_deployed": 0.6403791476945417,
+          "risk_deployed": 0.640294309039787,
+          "static_T": 0.634103237160161
+        }
+      },
+      "maximum_actual_path_MACs": 14220,
+      "rows": 3823
+    },
+    "historical_test360": {
+      "actual_MACs": 39448100,
+      "actual_count": 4320,
+      "contrasts": {
+        "risk_deployed_minus_eta_static": {
+          "mean_fixed_seed_contrast": 0.0017503243165667426,
+          "paired_row_bootstrap_percentile95": [
+            -0.00059729945679533,
+            0.00430835976014969
+          ],
+          "per_fixed_seed": [
+            0.0035845532909725697,
+            0.00044418476359237014,
+            0.001222234895135288
+          ]
+        },
+        "risk_deployed_minus_original_RN_deployed": {
+          "mean_fixed_seed_contrast": -0.0015035318182628488,
+          "paired_row_bootstrap_percentile95": [
+            -0.003249588526859239,
+            -3.513588976486826e-05
+          ],
+          "per_fixed_seed": [
+            -0.0022438174578407466,
+            -0.0006755591345563583,
+            -0.0015912188623914414
+          ]
+        },
+        "risk_dynamic_minus_original_RN_dynamic": {
+          "mean_fixed_seed_contrast": -0.0015035318182628488,
+          "paired_row_bootstrap_percentile95": [
+            -0.0032495885268593473,
+            -3.51358897648863e-05
+          ],
+          "per_fixed_seed": [
+            -0.0022438174578407466,
+            -0.0006755591345563583,
+            -0.0015912188623914414
+          ]
+        }
+      },
+      "fixed_seed_means": {
+        "global_ce": {
+          "original_RN_deployed": 0.37273246317009834,
+          "risk_deployed": 0.3712289313518355,
+          "static_T": 0.36947860703526875
+        },
+        "mean_macs": {
+          "original_RN_deployed": 8925.817647437894,
+          "risk_deployed": 9155.032245515671,
+          "static_T": 8992.0
+        },
+        "mean_net_utility": {
+          "original_RN_deployed": 0.5908436877617417,
+          "risk_deployed": 0.5892078767323897,
+          "static_T": 0.5836725151901254
+        },
+        "mean_quality": {
+          "original_RN_deployed": 0.6354727759989313,
+          "risk_deployed": 0.6349830379599681,
+          "static_T": 0.6286325151901254
+        }
+      },
+      "maximum_actual_path_MACs": 14220,
+      "rows": 360
+    }
+  },
+  "run_file_manifest_sha256": "571a25d7fc0c81b1135bdd277bdaa0411456a8ab05228bccbd40b8b30c01fefc",
+  "schema": "hepta.ndu.frozen-digits-independent-artifact-review.v1",
+  "selection": {
+    "1103": {
+      "candidate_index": 2,
+      "eta_static_route": "T",
+      "margin": 0.02,
+      "original_RN_deployed_dynamic": true,
+      "ridge": 0.0001,
+      "risk_deployed_dynamic": true
+    },
+    "2207": {
+      "candidate_index": 2,
+      "eta_static_route": "T",
+      "margin": 0.02,
+      "original_RN_deployed_dynamic": true,
+      "ridge": 0.0001,
+      "risk_deployed_dynamic": true
+    },
+    "3301": {
+      "candidate_index": 5,
+      "eta_static_route": "T",
+      "margin": 0.02,
+      "original_RN_deployed_dynamic": true,
+      "ridge": 0.01,
+      "risk_deployed_dynamic": true
+    }
+  },
+  "source_hashes_match_preregistration_and_preflight": true,
+  "source_manifest_sha256": "610eb77e410b75f66e535357d1ad0abb62bf83a59aa5004a27e5f73f4b05c43c",
+  "verdict": "PASS",
+  "verified_output_files": 31,
+  "verified_restored_members": 19,
+  "verifier_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "wall_seconds": 0.7158739430001333
+  }
+}

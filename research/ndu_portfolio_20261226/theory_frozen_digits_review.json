@@ -1,0 +1,130 @@
+{
+  "F32_review": {
+    "F64_normalized_PMF_for_sampling": true,
+    "operation_shapes": "single-input draft, single-vector refiner and feature@head match pinned original NumPy rollout",
+    "qualification_code": "Forces 320 static leaves; exact PMF/pixel equality, integer path MACs, scalar fsum moment. Dynamic enumeration breaks after one leaf when no T is executed, avoiding double counting.",
+    "qualification_scope": "3 predeclared train rows per each of 3 checkpoints; selected policies checked at those same points, not universal numerical equivalence.",
+    "raw_F32_probabilities_in_features": true,
+    "runtime_qualification_not_yet_observed_by_reviewer": true,
+    "static_qualification_expected": 2880
+  },
+  "array_bootstrap_review": {
+    "actual": "strategy,row; image adds 64 pixels; traces add decision and score axes",
+    "actual_expected_count": 50196,
+    "actual_pairing": "Reset SeedSequence per strategy, matched streams, not independent replicates.",
+    "aggregation": "Per fixed seed global CE=-log(mean moments)/eta, then mean paired seed contrasts.",
+    "draws": 1000,
+    "eta_static_index": "Each seed indexes its own selected route among first five strategy positions.",
+    "law": "strategy,row; route_mass adds route",
+    "moment_stack": "fixed_seed,strategy,row = 3,9,N",
+    "same_rows_resampled_for_all_seeds_and_strategies": true
+  },
+  "feature_review": {
+    "actual_interface_has_no_labels_or_clean_targets": true,
+    "after_I": "updated image_i[i], initial token i and original p0",
+    "after_T": "context0[new token j] concatenated with raw F32 pT[initial token i]; TI image=image_i[j]",
+    "components": [
+      16,
+      10,
+      64,
+      10
+    ],
+    "policy_inputs_target_blind": true,
+    "root_targets_use_frozen_observable_child_not_hidden_target_max": true,
+    "scope": "The offline process computes finite-law rewards before actual rollout. Target blindness is an explicit execution-function/dataflow boundary, not a claim that the process cannot read labels.",
+    "training_outcomes_only_supervised_responses": true,
+    "width": 100
+  },
+  "interpretation": {
+    "bootstrap": "descriptive historical paired image-row resampling; not writer-cluster or retraining uncertainty",
+    "fresh_unseen_holdout_claim": false,
+    "generator_weights_updated": false,
+    "global_optimality_claim": false,
+    "historical_reanalysis": true,
+    "new_learning": "continuation ridge heads",
+    "outputs": "digit-class token and 64 image pixels; no language/audio/video"
+  },
+  "issues_found": [],
+  "moment_review": {
+    "CE_label_averaging_used": false,
+    "M": "E[exp(-eta*(quality-fee*MACs))]",
+    "child_after_I": "exp(-eta*qI_i)-exp(eta*fee*TEXT)*sum_j pIT_ij*exp(-eta*qIT_ij)",
+    "child_after_T": "exp(-eta*q0_j)-exp(-eta*(qTI_ij-fee*IMAGE))",
+    "child_controller_MACs": 100,
+    "child_controller_charged_even_if_STOP": true,
+    "common_cost": "Base and root-controller costs omitted from local root target comparison, restored in full policy law.",
+    "hard_budget": 18000,
+    "margin_units": "exponential-moment difference, not CE",
+    "max_dynamic_MACs": 14220,
+    "max_static_MACs": 13920,
+    "response": "D_a=M_STOP-M_a, positive is better",
+    "root_I": "exp(eta*fee*(IMAGE+100))*M_frozen_child_i",
+    "root_T": "exp(eta*fee*(TEXT+100))*sum_j pT_ij*M_frozen_child_ij",
+    "root_controller_MACs": 200
+  },
+  "pre_registration_sha256": "3471510d661af1de0bfa0c4d29d83cf8acf01db66afb919753d31e134bdfc67f",
+  "protocol_sha256": "eae63621fbbe9288aa2a4006e65d93200649623f855b9abd80ef7eee19018a78",
+  "remaining_checks": [
+    "Match executed SOURCE_MANIFEST and preregistration to reviewed hashes.",
+    "Inspect completion, qualification and output shapes/counts.",
+    "Recompute reported contrasts from saved law arrays."
+  ],
+  "resource_review": {
+    "AS_bytes": 2147483648,
+    "BLAS_threads": 1,
+    "CPU_soft_hard_seconds": [
+      540,
+      550
+    ],
+    "failures_retain_artifacts": true,
+    "fresh_output_directory": true,
+    "source_and_input_archives_before_run": true,
+    "wall_seconds": 600
+  },
+  "restored_inputs": {
+    "child": 539,
+    "child_root_disjoint_exact_train_union": true,
+    "historical_confirmation": 3823,
+    "historical_test": 360,
+    "member_hashes_verified": 19,
+    "mismatches": 0,
+    "original_RN_fallback_dynamic": {
+      "1103": true,
+      "2207": true,
+      "3301": true
+    },
+    "original_RN_static_route": "T for all three seeds",
+    "root": 539,
+    "train": 1078,
+    "train_val_test_pairwise_disjoint": true,
+    "validation": 359
+  },
+  "review_stage": "pre-execution source and restored-data review",
+  "reviewed_source_sha256": {
+    "canonical_generator.py": "0702503d7f6b86715f133b93dc4d706d28cbe04f3d629ad490b72c9b8d876a67",
+    "evaluate.py": "92db4d4a4b24a882090abbe2646fce5168d5c1804daa340cd528691e2f1aaf39",
+    "experiment_io.py": "b5312ca926824a07835c04915cee426ade89cdee4d3fbad0c363ac79d6da60a8",
+    "launch.py": "0e7a2211f5d7d6c64fca2b63831a00081fc7af80bc86e0c6d3b45c6cee0c94ae",
+    "moment_critic.py": "8e9487c17ed3150ef06f6babbdcefc1d1f22a7495141530f488ab773cc6b4baa",
+    "qualification.py": "17c7aa0dc5c7dcd312136541da6ee14006cfd4b7ee38ea3f30f38ccde0467f8b",
+    "run.py": "469222ac414fb78f8925e20748d522cd87f25675027c713487f053c00624c5a1",
+    "selection.py": "8c2c5dcd50337e80bb1b9f97b40e986ee354556a73748c39c71db183f773f448"
+  },
+  "reviewed_unix_ns": 1798339996517168671,
+  "reviewer": "hia_runtime",
+  "schema": "hepta.ndu.frozen-digits-independent-source-review.v1",
+  "selection_review": {
+    "all_three_seeds_sealed_before_test_array_load": true,
+    "candidate_menu": "3 ridges x 3 margins, fixed ordering",
+    "confirmation_load_after_test_evaluation": true,
+    "deployment": "Use dynamic only above selected eta-static CE + 1e-12; otherwise fixed route.",
+    "fit_only_train_halves": true,
+    "integrity_bytes": "verify_inputs hashes compressed historical bytes before selection but does not parse test/confirmation arrays.",
+    "original_fallback_boolean": "True means original width100 dynamic is deployed, verified against pinned original runner.",
+    "selection": "Maximum validation global CE over 359 rows, first fixed candidate wins ties.",
+    "static_baseline": "Per-seed validation maximum over five schedules.",
+    "statistical_independence_limit": "Child/root 539/539 separation is critic-fitting separation, not independence of the whole model: the frozen generator was trained on all 1078 train rows. It does not justify an exogenous-generator confidence-sequence/generalization claim."
+  },
+  "source_AST_valid_count": 8,
+  "verdict": "No blocking mathematical or integration issue found in the reviewed sources; bounded frozen attempt may proceed."
+}
