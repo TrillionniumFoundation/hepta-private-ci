@@ -52,6 +52,12 @@ class Student:
         self.min_pivot = 1e300
         self.edits = 0
 
+    def _added_coefficient(self,k,d,pivot):
+        return (d-k@self.c)/pivot
+
+    def _removed_coefficient(self,mask,j,b,r):
+        return self.c[mask]-np.outer(b,self.c[j])/r
+
     def add(self,bit,key,x,label):
         require(type(bit) is int and bit in BITS and type(key) is int and key>=0)
         require(type(label) is int and 0<=label<self.parent.shape[1])
@@ -78,7 +84,7 @@ class Student:
             t = self.inv@k
             pivot = float(1+diag-k@t)
             require(pivot>=1-1e-8)
-            v = (d-k@self.c)/pivot
+            v = self._added_coefficient(k,d,pivot)
             c = extend(self.c-np.outer(t,v),v)
             self.inv = border(self.inv+np.outer(t,t)/pivot,-t/pivot,1/pivot)
             self.min_pivot = min(pivot,self.min_pivot)
@@ -106,7 +112,7 @@ class Student:
         if self.mode=="schur":
             b,r = self.inv[mask,j],float(self.inv[j,j])
             require(r>0)
-            c = self.c[mask]-np.outer(b,self.c[j])/r
+            c = self._removed_coefficient(mask,j,b,r)
             self.inv = self.inv[mask][:,mask]-np.outer(b,b)/r
         else:
             c = p.fit(gram,target,self.mode) if len(gram) else target.copy()
