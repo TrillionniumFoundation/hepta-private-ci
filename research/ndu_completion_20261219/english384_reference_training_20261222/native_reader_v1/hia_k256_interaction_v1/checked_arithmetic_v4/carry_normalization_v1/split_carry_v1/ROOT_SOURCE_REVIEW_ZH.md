@@ -1,0 +1,9 @@
+# HIA split-carry 等价正规化：Root 源审查
+
+Root 已完整审阅匹配器、正规化、独立引理、材料化与双模式 bootstrap。候选只折叠已证明对任意位向量成立的完整高段进位/窄加法比较析取；没有添加路径假设。原两个模型的全部终端构造完毕后才改写，全部174 cell和前三个结构查询继续求解，前四个义务公式保持原样。
+
+13个审查包成员、12个执行包成员、4份实际材料的原字节与pin均已独立核对。Core补丁正反精确重建；review Core/引理与执行材料逐字相同。新freeze的55个继承源pin与上一真实失败运行保留的source_before独立接合。完整新freeze含58个Python文件及一份freeze。
+
+材料化固定读写上界分别4179354/982088字节，保持原4MiB/1MiB上限。新引理只运行4个固定新查询及28项检查；完整artifact仍须181查询、60000ms共享时间和全部365文件。新的实际记录另行验收，SOURCE_REVIEW_BUNDLE和EXECUTION_COMPANION内actual=null是形成这些原件时的状态。
+
+全部旧失败、原Core/object/ELF、原始SMT与真实求解SMT保留。此次源码审查不代替实际引理和完整artifact证明，不修改已安装共享运行时。
