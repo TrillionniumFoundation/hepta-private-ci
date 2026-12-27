@@ -686,3 +686,297 @@ def input_config():
          "Root_approved_fixed_admission_request")
     return cfg, pin(raw)
 
+
+def main():
+    record = {"schema": "hepta.minilm.warm-target-admission-result.v1", "complete": False,
+              "first_error": None, "cleanup_errors": [], "source_before": {}, "source_after": {},
+              "prior_before": {}, "prior_after": {}, "passes": [], "written": {},
+              "content_passes_required": 2, "Owner_calls": 0, "compiler_calls": 0,
+              "model_calls": 0, "old_target_path_unchanged": str(TARGET)}
+    state, second = empty_inventory(), None
+    created, cfg, meter_module, helper_module = False, None, None, None
+    try:
+        cfg, record["request_pin"] = input_config()
+        record["source_publication"] = cfg["source_publication"]
+        need(ROOT.resolve(strict=True) == ROOT and not os.path.lexists(OUTPUT),
+             "new_warm_admission_output_only")
+        record["source_before"], kept = source_snapshot(WORK)
+        record["prior_before"] = failed_inputs(cfg["accepted_closed_build"], WORK)
+        cache_plan, pairs = decode(kept["CACHE_PLAN.json"]), decode(kept["CACHE_LINK_PAIRS.json"])
+        helper_module, meter_module, meter_class = load_meter(cfg["payloads"], kept["byte_inputs.py"])
+        record["disk_before"] = whole_root_sample(meter_module, WORK, 128 << 20)
+        forbid_cache_controls()
+        for root in (TARGET, CACHE):
+            need(root.resolve(strict=True) == root and stat.S_ISDIR(root.lstat().st_mode),
+                 "original_warm_roots_exist")
+        OUTPUT.mkdir(mode=0o700)
+        created = True
+        sync_directory(ROOT, WORK)
+        start = time.monotonic_ns()
+        full_content_pass(state, meter_class, cache_plan, pairs, WORK)
+        record["passes"].append(summarize_pass(state, start))
+        second, start = empty_inventory(), time.monotonic_ns()
+        full_content_pass(second, meter_class, cache_plan, pairs, WORK, expected=state)
+        record["passes"].append(summarize_pass(second, start))
+        compare_content(state, second)
+        record["complete_content_passes"] = 2
+        state["common_second_pass_metadata"] = {
+            key: value["common_after"] for key, value in second["roots"].items()}
+        second = None
+        record["content_bytes_twice"] = 2 * state["logical_bytes"]
+        record["separate_future_preCargo_content_bytes"] = state["logical_bytes"]
+        record["three_pass_content_bytes_across_two_H"] = 3 * state["logical_bytes"]
+    except BaseException as exc:
+        record["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        state["first_error"] = record["first_error"]
+        # Completed files retain all pins/stamps; incomplete grouping is not certified.
+        if "inode_groups" in state:
+            state["uncertified_inode_group_count"] = len(state.pop("inode_groups"))
+        if "directory_identities" in state:
+            state["uncertified_directory_inode_count"] = len(state.pop("directory_identities"))
+        if second is not None:
+            state["second_pass_failed_prefix"] = {
+                "complete": False, "files_completed": second["files_completed"],
+                "entries_started": second["entries"], "directories": second["directories"],
+                "logical_bytes_of_matching_files": second["logical_bytes"],
+                "last_started_path": second["last_started_path"],
+                "mismatch": second.get("mismatch"),
+                "completed_file_hashes_matched_first_pass_inline": True}
+    finally:
+        if cfg is not None:
+            for key, action in (
+                ("source_after", lambda: source_snapshot(FINAL)[0]),
+                ("prior_after", lambda: failed_inputs(cfg["accepted_closed_build"], FINAL))):
+                try:
+                    record[key] = action()
+                except BaseException as exc:
+                    record["cleanup_errors"].append({"scope": key, "type": type(exc).__name__,
+                                                      "message": str(exc)})
+        try:
+            need(record["source_before"] and record["source_before"] == record["source_after"] and
+                 record["prior_before"] and record["prior_before"] == record["prior_after"],
+                 "immutable_old_sources_and_failed_outputs_before_after")
+            need(not IO["cleanup_errors"] and IO["opens"] == IO["closes"] and
+                 IO["walk_dir_live"] == 0 and IO["walk_dir_opens"] == IO["walk_dir_closes"] and
+                 IO["walk_scandir_opens"] == IO["walk_scandir_closes"],
+                 "all_admission_read_descriptors_closed")
+            if helper_module is not None:
+                need(not helper_module.CLEANUP and helper_module.IO == {
+                    "read_bytes": 0, "read_calls": 0, "write_bytes": 0, "write_calls": 0},
+                    "unchanged_original_8GiB_Reader_not_used_for_warm_content")
+        except BaseException as exc:
+            record["cleanup_errors"].append({"scope": "final_joins", "type": type(exc).__name__,
+                                              "message": str(exc)})
+        if created:
+            try:
+                state["original_source_freeze"] = FREEZE_PIN
+                state["prior_outputs"] = record["prior_before"]
+                state["source_inputs"] = record["source_before"]
+                state["accepted_closed_build"] = cfg["accepted_closed_build"]
+                state["producer_passes"] = record["passes"]
+                state["producer_content_passes"] = record.get("complete_content_passes", 0)
+                state["complete"] = (record["first_error"] is None and not record["cleanup_errors"] and
+                                     state["producer_content_passes"] == 2)
+                compressed, decoded_pin = compress_manifest(state)
+                row = put("TARGET_MANIFEST.json.gz", compressed, 65 << 20, FINAL, record["written"])
+                record["target_manifest_gzip"], record["target_manifest_decoded"] = row, decoded_pin
+                del compressed
+                record["disk_after"] = whole_root_sample(meter_module, FINAL, 2 << 20)
+                record["python_payload_compiles"] = DECLARATIONS["compiled"]
+                record["pure_module_definition_execs"] = DECLARATIONS["definition_execs"]
+                record["io_before_result"] = decode(encode(IO))
+                record["elapsed_before_result"] = time.monotonic() - START
+                record["complete"] = state["complete"]
+                saved = put("RESULT.json", encode(record), 1 << 20, FINAL, record["written"])
+                members = {"TARGET_MANIFEST.json.gz": row, "RESULT.json": saved}
+                manifest_saved = put("MANIFEST.json", encode(members), 65536, FINAL, record["written"])
+                for name, item in members.items():
+                    _, again = read_file(OUTPUT / name, FINAL, 65 << 20, item["pin"])
+                    need(again == item, "output_manifest_final_full_readback")
+                _, again = read_file(OUTPUT / "MANIFEST.json", FINAL, 65536, manifest_saved["pin"])
+                need(again == manifest_saved, "final_manifest_full_readback")
+                need(IO["opens"] == IO["closes"] and IO["walk_dir_live"] == 0 and
+                     IO["walk_dir_opens"] == IO["walk_dir_closes"] and not IO["cleanup_errors"],
+                     "late_close_rejects_H0")
+            except BaseException as exc:
+                record["complete"] = False
+                record["cleanup_errors"].append({"scope": "retention", "type": type(exc).__name__,
+                                                  "message": str(exc)})
+                try:
+                    put("FAILURE.json", encode({"complete": False,
+                        "first_error": record["first_error"], "cleanup_errors": record["cleanup_errors"],
+                        "io": IO, "written": record["written"]}), 1 << 20, FINAL, record["written"])
+                except BaseException:
+                    pass
+        summary = {"complete": record["complete"], "first_error": record["first_error"],
+                   "cleanup_errors": record["cleanup_errors"], "output_root": str(OUTPUT),
+                   "files_completed_in_first_pass": state["files_completed"],
+                   "full_content_passes": record.get("complete_content_passes", 0), "io": IO,
+                   "Owner_calls": 0, "compiler_calls": 0, "model_calls": 0,
+                   "elapsed_seconds": time.monotonic() - START}
+        raw = encode(summary)
+        need(len(raw) <= 128 << 10, "bounded_admission_stdout")
+        need(sys.stdout.buffer.write(raw) == len(raw), "complete_admission_stdout")
+        sys.stdout.buffer.flush()
+    return 0 if record["complete"] else 1
+
+
+def accepted_input_snapshot(accepted, deadline):
+    paths = {"manifest": (OUTPUT / "MANIFEST.json", accepted["manifest_pin"], 65536),
+             "result": (OUTPUT / "RESULT.json", accepted["result_pin"], 1 << 20),
+             "target_manifest": (OUTPUT / "TARGET_MANIFEST.json.gz",
+                                 accepted["target_manifest_pin"], 65 << 20)}
+    rows, raw = {}, {}
+    for key, (path, expected, cap) in paths.items():
+        raw[key], rows[key] = read_file(path, deadline, cap, expected, True)
+    manifest, result = decode(raw["manifest"]), decode(raw["result"])
+    need(set(manifest) == {"TARGET_MANIFEST.json.gz", "RESULT.json"} and
+         manifest["TARGET_MANIFEST.json.gz"] == rows["target_manifest"] and
+         manifest["RESULT.json"] == rows["result"], "accepted_warm_output_manifest_full_join")
+    import zlib
+    decompressor = zlib.decompressobj(31)
+    decoded = decompressor.decompress(raw["target_manifest"], (64 << 20) + 1)
+    need(len(decoded) <= 64 << 20 and decompressor.eof and not decompressor.unused_data and
+         not decompressor.unconsumed_tail and pin(decoded) == accepted["decoded_manifest_pin"],
+         "bounded_single_gzip_complete_original_manifest")
+    inventory = decode(decoded)
+    need(result["schema"] == "hepta.minilm.warm-target-admission-result.v1" and
+         result["complete"] is True and result["first_error"] is None and
+         result["cleanup_errors"] == [] and result["complete_content_passes"] == 2 and
+         result["content_passes_required"] == 2 and
+         result["python_payload_compiles"] == result["pure_module_definition_execs"] == 2 and
+         result["Owner_calls"] == result["compiler_calls"] == result["model_calls"] == 0 and
+         result["source_publication"] == accepted["source_publication"] and
+         result["target_manifest_gzip"] == rows["target_manifest"] and
+         result["target_manifest_decoded"] == accepted["decoded_manifest_pin"] and
+         inventory["schema"] == "hepta.minilm.warm-target-content.v1" and
+         inventory["complete"] is True and inventory["first_error"] is None and
+         inventory["producer_content_passes"] == 2 and
+         inventory["original_source_freeze"] == FREEZE_PIN and
+         inventory["accepted_closed_build"] == accepted["original_closed_build"] and
+         result["prior_before"] == result["prior_after"] == inventory["prior_outputs"] and
+         result["source_before"] == result["source_after"] == inventory["source_inputs"],
+         "same_complete_two_pass_producer_and_original_H1")
+    need(set(inventory["roots"]) == {"warm_target", "warm_cache"} and
+         inventory["roots"]["warm_target"]["path"] == str(TARGET) and
+         inventory["roots"]["warm_cache"]["path"] == str(CACHE) and
+         0 < inventory["entries"] <= 100000 and 0 < inventory["directories"] <= 30000 and
+         0 <= inventory["logical_bytes"] <= 12 << 30,
+         "fixed_warm_inventory_dimensions")
+    need(result["content_bytes_twice"] == 2 * inventory["logical_bytes"] and
+         result["separate_future_preCargo_content_bytes"] == inventory["logical_bytes"] and
+         result["three_pass_content_bytes_across_two_H"] == 3 * inventory["logical_bytes"],
+         "explicit_three_pass_content_accounting")
+    return rows, result, inventory
+
+
+def admit_for_build(accepted, deadline, record, meter_module, frozen_source_pin):
+    # Called once, before the second actual Cargo child. This never calls Owner or writes.
+    global READ_CAP, FINAL
+    need(IO["opens"] == IO["read_calls"] == IO["written_bytes"] == 0,
+         "one_fresh_independent_warm_reader")
+    READ_CAP, FINAL = 16 << 30, deadline
+    record.update(schema="hepta.minilm.preCargo-warm-admission.v1", admitted=False,
+                  first_error=None, cleanup_errors=[], expected_stage_attempt_ordinal=3,
+                  expected_actual_Cargo_attempt_ordinal=2, inputs_before={}, inputs_after={})
+    selected = {"schema", "accepted_by_Root", "source_host", "H", "source_publication",
+                "actual_publication", "source_pin", "output_root", "manifest_pin", "result_pin",
+                "target_manifest_pin", "decoded_manifest_pin", "original_closed_build"}
+    started, current = time.monotonic_ns(), empty_inventory()
+    before, expected = None, None
+    try:
+        need(type(accepted) is dict and set(accepted) == selected and
+             accepted["schema"] == "hepta.minilm.accepted-warm-target.v1" and
+             accepted["accepted_by_Root"] is True and accepted["source_host"] == "desktop" and
+             accepted["source_pin"] == frozen_source_pin and accepted["output_root"] == str(OUTPUT),
+             "Root_selected_complete_warm_admission")
+        for key in ("source_publication", "actual_publication"):
+            need(type(accepted[key]) is str and len(accepted[key]) == 40 and
+                 all(x in "0123456789abcdef" for x in accepted[key]) and accepted[key] != "0"*40,
+                 "accepted_warm_normal_publication")
+        for key, cap in (("manifest_pin", 65536), ("result_pin", 1 << 20),
+                         ("target_manifest_pin", 65 << 20), ("decoded_manifest_pin", 64 << 20)):
+            validate_pin(accepted[key], cap)
+        h = accepted["H"]
+        need(type(h) is dict and h.get("host") == "desktop" and
+             type(h.get("job_id")) is str and bool(h["job_id"]) and
+             type(h.get("request_digest")) is str and len(h["request_digest"]) == 64 and
+             all(x in "0123456789abcdef" for x in h["request_digest"]) and
+             type(h.get("exit_code")) is int and h["exit_code"] == 0 and
+             all(h.get(key) is True for key in
+                 ("complete", "durable", "terminal_confirmed", "stdout_eof", "stderr_eof")) and
+             h.get("timed_out") is False and h.get("cancelled") is False,
+             "Root_accepted_new_H0_not_old_H1")
+        before, result, expected = accepted_input_snapshot(accepted, deadline)
+        record["inputs_before"] = before
+        record["source_before"], kept = source_snapshot(deadline)
+        record["prior_before"] = failed_inputs(accepted["original_closed_build"], deadline)
+        need(record["source_before"] == expected["source_inputs"] and
+             record["prior_before"] == expected["prior_outputs"],
+             "same_original_source_and_all_seven_failed_outputs")
+        klass = warm_meter_class(meter_module)
+        full_content_pass(current, klass, decode(kept["CACHE_PLAN.json"]),
+                          decode(kept["CACHE_LINK_PAIRS.json"]), deadline, expected=expected)
+        compare_content(expected, current)
+        record["full_content_pass"] = summarize_pass(current, started)
+        record["original_cache"] = current["original_cache"]
+        record["target_path"] = str(TARGET)
+        record["cargo_home"] = str(CACHE)
+        record["capture_content_bytes"] = 2 * current["logical_bytes"]
+        record["preCargo_content_bytes"] = current["logical_bytes"]
+        record["total_content_bytes_all_three_passes"] = 3 * current["logical_bytes"]
+        record["declared_independent_read_cap"] = READ_CAP
+        record["admitted"] = True
+    except BaseException as exc:
+        record["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        record["admitted"] = False
+        record["failed_prefix"] = {"files_completed": current["files_completed"],
+            "last_started_path": current["last_started_path"], "mismatch": current.get("mismatch"),
+            "completed_file_hashes_matched_accepted_inventory_inline": expected is not None}
+        raise
+    finally:
+        if before is not None:
+            try:
+                # Full immutable transport and original-output rereads; no target-only mtime gate.
+                rows, _, again = accepted_input_snapshot(accepted, deadline)
+                record["inputs_after"] = rows
+                need(before == rows and expected == again, "accepted_warm_transport_before_after")
+                record["source_after"] = source_snapshot(deadline)[0]
+                record["prior_after"] = failed_inputs(accepted["original_closed_build"], deadline)
+                need(record["source_before"] == record["source_after"] and
+                     record["prior_before"] == record["prior_after"],
+                     "all_original_inputs_before_after_preCargo")
+            except BaseException as exc:
+                record["admitted"] = False
+                record["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+        record["io"] = decode(encode(IO))
+        record["wall_ns"] = time.monotonic_ns() - started
+        if (IO["opens"] != IO["closes"] or IO["walk_dir_live"] != 0 or
+                IO["walk_dir_opens"] != IO["walk_dir_closes"] or
+                IO["walk_scandir_opens"] != IO["walk_scandir_closes"] or IO["cleanup_errors"]):
+            record["admitted"] = False
+            record["cleanup_errors"].append({"type": "RuntimeError",
+                                             "message": "warm_reader_close_failure"})
+        need(record["admitted"] is True and not record["cleanup_errors"] and
+             IO["write_calls"] == IO["written_bytes"] == IO["fsyncs"] == 0,
+             "complete_read_only_warm_gate_before_Cargo")
+
+
+def immutable_after_Cargo(accepted, deadline, record):
+    try:
+        rows, _, inventory = accepted_input_snapshot(accepted, deadline)
+        old = failed_inputs(accepted["original_closed_build"], deadline)
+        source = source_snapshot(deadline)[0]
+        need(rows == record["inputs_before"] and old == record["prior_before"] and
+             source == record["source_before"], "old_warm_transport_and_failed_outputs_after_Cargo")
+        record["after_Cargo_immutable_inputs"] = {"transport": rows, "prior": old, "source": source}
+        # TARGET and expanded CACHE are intentionally mutable during this new Cargo child.
+        record["target_content_not_required_to_equal_after_Cargo"] = True
+    finally:
+        record["io_including_after_Cargo"] = decode(encode(IO))
+        need(IO["opens"] == IO["closes"] and IO["walk_dir_live"] == 0 and
+             not IO["cleanup_errors"], "warm_after_Cargo_reader_closed")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
