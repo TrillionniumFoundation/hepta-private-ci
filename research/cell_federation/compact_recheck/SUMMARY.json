@@ -1,0 +1,51 @@
+{
+  "checkpoint_bytes_unchanged_by_comparison": true,
+  "compact_field_median_ratio_to_analytic": 0.7320450170294684,
+  "compact_step_median_ratio_to_analytic": 1.1069407017901622,
+  "comparison_report_sha256": "9fd2a83309b93a78dec9cbc49cbe3753948518a8f22568670bee494b27691726",
+  "frozen_protocol_sha256": "9406ee0e325036659968e3c0d42a93e39a2ffb9626d47b0386f7f45fb750539b",
+  "gradient_steps": 0,
+  "historical_artifacts_recovered": false,
+  "historical_gap_still_open": "Missing original historical checkpoints and timing log were not recovered; this is a separately identified new experiment.",
+  "implementation_results": [
+    {
+      "all_measured_error_gates_passed": true,
+      "field_passed_cases": 1694,
+      "field_total_cases": 1694,
+      "label": "analytic",
+      "stored_parameter_count": null,
+      "trajectory_passed": 56,
+      "trajectory_total": 56
+    },
+    {
+      "all_measured_error_gates_passed": true,
+      "field_passed_cases": 1694,
+      "field_total_cases": 1694,
+      "label": "compact",
+      "stored_parameter_count": 1438,
+      "trajectory_passed": 56,
+      "trajectory_total": 56
+    },
+    {
+      "all_measured_error_gates_passed": false,
+      "field_passed_cases": 300,
+      "field_total_cases": 1694,
+      "label": "smoke",
+      "stored_parameter_count": 62633,
+      "trajectory_passed": 8,
+      "trajectory_total": 56
+    }
+  ],
+  "large_models_constructed": false,
+  "measured_field_winner": "compact",
+  "measured_step_winner": "analytic",
+  "new_experiment": true,
+  "optimizer_steps": 0,
+  "production_qualification": false,
+  "runtime_sources_and_protocol_unchanged": true,
+  "schema": "hepta.compact-recheck-summary.v1",
+  "semantic_generalization_measured": false,
+  "source_files_match_requested_revision": true,
+  "source_revision": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
+  "timing_scope": "Sequential fixed-order CPU comparison in one process; warmed checkpoint verification and field warmups; no isolated CPU, GPU, energy or universal latency conclusion."
+}

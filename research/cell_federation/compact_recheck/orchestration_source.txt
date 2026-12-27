@@ -1,0 +1,171 @@
+"""Run an explicitly new bounded comparison through unchanged repository CLIs."""
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path('/dev/shm/f83-research/hepta-private-ci').resolve(strict=True)
+REVISION = 'c185339f0bdc1cfcd72ea3b63c2d217d32781984'
+DESTINATION = ROOT / 'research/cell_federation/compact_recheck'
+if DESTINATION.exists():
+    raise FileExistsError(DESTINATION)
+RUN = Path(tempfile.mkdtemp(prefix='compact-recheck-', dir='/dev/shm/f83-research'))
+(RUN / 'logs').mkdir()
+(RUN / 'checkpoints').mkdir()
+(RUN / 'results').mkdir()
+os.chdir(ROOT)
+sys.path.insert(0, str(ROOT))
+import numpy as np
+import scipy
+from tools.hcsn.foundation_20261227 import compare_implementations, compact, program
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def save(path, value):
+    with path.open('w', encoding='utf-8') as stream:
+        json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write('\n')
+
+def git(*args):
+    return subprocess.check_output(['git', '--no-replace-objects', *args], cwd=ROOT)
+
+def environment():
+    return dict(python=sys.version, executable=sys.executable,
+                numpy=np.__version__, scipy=scipy.__version__, platform=platform.platform(),
+                machine=platform.machine(), logical_cpu_count=os.cpu_count(),
+                affinity_cpu_count=len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None,
+                load_average=list(os.getloadavg()) if hasattr(os, 'getloadavg') else None,
+                selected_environment={key:os.environ.get(key) for key in
+                    ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS',
+                     'VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','PYTHONHASHSEED',
+                     'PYTHONDONTWRITEBYTECODE')},
+                isolated_or_reserved_cpu=False,
+                child_usage_scope='exact owned child from wait4, Linux ru_maxrss is KiB')
+
+paths=set()
+for module in tuple(sys.modules.values()):
+    filename=getattr(module, '__file__', None)
+    if filename:
+        path=Path(filename).resolve()
+        if path.is_relative_to(ROOT) and path.suffix=='.py':
+            paths.add(path.relative_to(ROOT).as_posix())
+paths.update(('research/hcsn_foundation_20261227/independent_benchmark_protocol.json',
+              'research/hcsn_foundation_20261227/COMPACT_CANDIDATE.md'))
+sources={path:dict(sha256=digest(ROOT/path),
+                  git_blob=git('rev-parse', REVISION+':'+path).decode().strip(),
+                  matches_requested_revision=git('show', REVISION+':'+path)==(ROOT/path).read_bytes())
+         for path in sorted(paths)}
+assert all(item['matches_requested_revision'] for item in sources.values())
+assert compact.compact_specification()['stored_parameter_count']==1438
+assert program.specification('smoke')['stored_parameter_count']==62633
+assert program.GRIDS['smoke']==(5,5,5,5)
+missing_paths=['research/hcsn_foundation_20261227/compact_checkpoint',
+               'research/hcsn_foundation_20261227/results/compact_smoke_comparison.json']
+historical=git('ls-tree','-r','--name-only',REVISION,'--',*missing_paths).decode().splitlines()
+assert not historical
+protocol=ROOT/'research/hcsn_foundation_20261227/independent_benchmark_protocol.json'
+commands=[
+    dict(name='01_construct_compact', argv=[sys.executable,'-B','-m',
+         'tools.hcsn.foundation_20261227.compact','--output',str(RUN/'checkpoints/compact')]),
+    dict(name='02_construct_smoke', argv=[sys.executable,'-B','-m',
+         'tools.hcsn.foundation_20261227.program','--scale','smoke','--output',
+         str(RUN/'checkpoints/smoke')]),
+    dict(name='03_compare_frozen_workload', argv=[sys.executable,'-B','-m',
+         'tools.hcsn.foundation_20261227.compare_implementations','--compact',
+         str(RUN/'checkpoints/compact'),'--model',str(RUN/'checkpoints/smoke'),
+         '--field-repeats','3','--output',str(RUN/'results/new_compact_smoke_comparison.json')]),
+]
+plan=dict(schema='hepta.compact-recheck-plan.v1', experiment_kind='new bounded reconstruction and evaluation',
+          historical_original_results_recovered=False, source_revision=REVISION,
+          observed_head=git('rev-parse','HEAD').decode().strip(),
+          preexisting_worktree_status=git('status','--short').decode(),
+          historical_missing_paths=missing_paths, historical_tree_matches=historical,
+          run_directory=str(RUN), retained_directory=str(DESTINATION),
+          plan_written_utc=datetime.now(timezone.utc).isoformat(),
+          protocol_sha256=digest(protocol), sources=sources, environment=environment(),
+          commands=commands, scales_requested=['compact','smoke'],
+          large_scale_checkpoints_requested=False, tolerance_or_source_changes_permitted=False,
+          expected_parameters={'compact':1438,'smoke':62633},
+          timing_scope='unchanged original CLI timing plus outer owned-process wall/CPU/RSS observations')
+save(RUN/'PLAN.json',plan)
+shutil.copyfile(Path(__file__), RUN/'orchestration_source.txt')
+state=dict(schema='hepta.compact-recheck-run.v1', plan_sha256=digest(RUN/'PLAN.json'),
+           started_utc=datetime.now(timezone.utc).isoformat(), commands=[], completed=False,
+           historical_original_results_recovered=False, runtime_sources_modified=False)
+started=time.perf_counter()
+def checkpoint_inventory():
+    return {path.relative_to(RUN).as_posix():dict(bytes=path.stat().st_size,sha256=digest(path))
+            for path in sorted((RUN/'checkpoints').rglob('*')) if path.is_file()}
+try:
+    for command in commands:
+        if command['name']=='03_compare_frozen_workload':
+            state['checkpoint_files_before_comparison']=checkpoint_inventory()
+        stdout_path=RUN/'logs'/(command['name']+'.stdout.txt')
+        stderr_path=RUN/'logs'/(command['name']+'.stderr.txt')
+        timestamp=datetime.now(timezone.utc).isoformat()
+        begin=time.perf_counter()
+        with stdout_path.open('xb') as stdout, stderr_path.open('xb') as stderr:
+            process=subprocess.Popen(command['argv'],cwd=ROOT,
+                env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'},stdout=stdout,stderr=stderr)
+            waited,status,usage=os.wait4(process.pid,0)
+            assert waited==process.pid
+            process.returncode=os.waitstatus_to_exitcode(status)
+        observed=dict(command, cwd=str(ROOT), started_utc=timestamp,
+                      finished_utc=datetime.now(timezone.utc).isoformat(),
+                      wall_seconds=time.perf_counter()-begin, exit_code=process.returncode,
+                      owned_child_user_cpu_seconds=usage.ru_utime,
+                      owned_child_system_cpu_seconds=usage.ru_stime,
+                      owned_child_peak_rss_kib=usage.ru_maxrss,
+                      stdout_file=stdout_path.relative_to(RUN).as_posix(),
+                      stderr_file=stderr_path.relative_to(RUN).as_posix(),
+                      stdout_sha256=digest(stdout_path),stderr_sha256=digest(stderr_path))
+        state['commands'].append(observed)
+        save(RUN/'RUN.json',state)
+        if process.returncode:
+            raise RuntimeError(command['name']+' exited '+str(process.returncode))
+    state['checkpoint_files_after_comparison']=checkpoint_inventory()
+    state['checkpoint_files_unchanged_during_comparison']=(
+        state['checkpoint_files_after_comparison']==state['checkpoint_files_before_comparison'])
+    assert state['checkpoint_files_unchanged_during_comparison']
+    report=json.loads((RUN/'results/new_compact_smoke_comparison.json').read_bytes())
+    assert report['benchmark_protocol']==json.loads(protocol.read_bytes())
+    state['comparison_report_sha256']=digest(RUN/'results/new_compact_smoke_comparison.json')
+    state['comparison_summary']=[dict(label=row['label'],
+        stored_parameter_count=row['stored_parameter_count'],
+        all_measured_error_gates_passed=row['all_measured_error_gates_passed'],
+        field_passed_cases=row['fields']['passed_cases'],field_total_cases=row['fields']['sample_count'],
+        trajectory_passed=row['trajectories']['passed_trajectories'],
+        trajectory_total=row['trajectories']['trajectory_count']) for row in report['implementations']]
+    state['completed']=True
+except Exception as error:
+    state['error']=dict(type=type(error).__name__,message=str(error))
+finally:
+    state['source_sha256_after']={path:digest(ROOT/path) for path in sources}
+    state['source_hashes_unchanged']=all(state['source_sha256_after'][path]==row['sha256']
+                                         for path,row in sources.items())
+    state['protocol_unchanged']=digest(protocol)==plan['protocol_sha256']
+    state['finished_utc']=datetime.now(timezone.utc).isoformat()
+    state['outer_total_wall_seconds']=time.perf_counter()-started
+    state['environment_after']=environment()
+    save(RUN/'RUN.json',state)
+    shutil.copytree(RUN,DESTINATION)
+    copied={path.relative_to(RUN).as_posix():digest(path) for path in RUN.rglob('*') if path.is_file()}
+    assert all(digest(DESTINATION/name)==sha for name,sha in copied.items())
+    save(DESTINATION/'COPY_RECEIPT.json',dict(schema='hepta.compact-recheck-copy.v1',
+         original_execution_directory=str(RUN),retained_directory=str(DESTINATION),
+         all_original_files_byte_identical=True,files=copied,
+         new_experiment_not_historical_recovery=True))
+    print(json.dumps(dict(retained_directory=str(DESTINATION),run_directory=str(RUN),
+                          completed=state['completed'],source_hashes_unchanged=state['source_hashes_unchanged'],
+                          summary=state.get('comparison_summary'),error=state.get('error')),
+                     indent=2,sort_keys=True))
+if not state['completed'] or not state['source_hashes_unchanged']:
+    raise SystemExit(1)

@@ -1,0 +1,174 @@
+{
+  "execution_class": "Previously executed local observations; packaging does not claim a new test run.",
+  "overall_scope": "22 original HCSN tests, 14 transport tests and 16 synthetic seeds. No repository-wide passing claim, historical native re-execution, independent-user validation or foundation-model validation.",
+  "packaged_utc": "2026-12-27T17:11:40.778095+00:00",
+  "packaging_checks": {
+    "archive_members_match_original_bytes": true,
+    "original_hcsn_source_receipt_unchanged": true,
+    "original_qualification_source_hashes_match_at_packaging": {
+      "tools/cell_learning/README.md": true,
+      "tools/cell_learning/qualify_transport.py": true,
+      "tools/cell_learning/test_transport.py": true,
+      "tools/cell_learning/transport.py": true
+    }
+  },
+  "runs": [
+    {
+      "command": "python3 -m unittest test_editing test_artifacts -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "id": "original-main-hcsn-editor-and-artifact-tests",
+      "original_tested_source": {
+        "commit": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "execution_directory": "/dev/shm/hepta-audit-f83-foundation",
+        "path_prefix": "tools/hcsn/foundation_20261227/",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "source_materialization": "Four exact source files copied from the stated commit; not the current branch or transport overlay.",
+        "source_sha256": {
+          "artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+          "editor.py": "e95ee46d4472e557387a790bffbf476fc3f738c2669208e99a8561d750a5cf8a",
+          "test_artifacts.py": "3fa606248b8c9dbd12022e68eae635a286a3b88fa434b02b5ccfe531f7c4fcc7",
+          "test_editing.py": "79f70ae13b0c29b65459d7ba8a91989be98a21e9681b61ba79a6590282295caf"
+        }
+      },
+      "process_wall_seconds": null,
+      "receipt": "hepta_foundation_audit_test_receipt.json",
+      "receipt_sha256": "ac97e28fdfd84c12df575ff25ae2eb76c255908b5f7937dd1338622c4c7d24de",
+      "reported_unittest_seconds": 0.099,
+      "reproduce_from_original_commit": "At the exact source commit, cd tools/hcsn/foundation_20261227 and run python3 -m unittest test_editing test_artifacts -v",
+      "scope": "Editor and artifact tests only; no model efficacy, whole-runtime test, or large-scale model creation. Previous same test run passed; its workspace receipt write failed ENOSPC.",
+      "skips": 0,
+      "tests_run": 22
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tools/cell_learning -p test_transport.py -v",
+      "command_argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/cell_learning",
+        "-p",
+        "test_transport.py",
+        "-v"
+      ],
+      "errors": 0,
+      "excluded_claims": [
+        "Native integration",
+        "Authenticating source independence",
+        "Semantic adapter learning",
+        "Model quality or complete-training speed"
+      ],
+      "exit_code": 0,
+      "failures": 0,
+      "id": "transport-unit-tests-v1",
+      "original_tested_source": {
+        "base_commit": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "revision_state": "uncommitted tools/cell_learning overlay at execution",
+        "source_sha256": {
+          "tools/cell_learning/README.md": "7ac72fe822dbb9951074abb04f26778885455223df0831ef03b3e1ffecbba958",
+          "tools/cell_learning/qualify_transport.py": "3466bc4f8f6e2cb62fa9d2a6f0421baabfa94ff6d94086fc512178b4346a2304",
+          "tools/cell_learning/test_transport.py": "3a87c6c07c15484e412a16aab43cbfa6536154057fe1397e60c904a1f4a1eaca",
+          "tools/cell_learning/transport.py": "4c629ab0ab9dee21eb104d79a957e68a4fb69ab26f34d10012c3014f67e37e73"
+        }
+      },
+      "receipt": "transport_tests_v1.json",
+      "receipt_sha256": "3dcba62fe4908c313087ba7cb2ac44524d59fc08a8fec9179c1ca37aefefb609",
+      "reported_unittest_seconds": 0.621,
+      "scope": [
+        "Typed immutable feature/moment interfaces; exact raw-row Fraction oracle and canonical pooling",
+        "One global prior, nonorthogonal prior-metric control, rank/capacity/contract/duplicate refusals",
+        "Real numeric finite inputs, condition and residual refusal",
+        "Toward-zero Q24 oracle, noncommutation counterexample, mathematical rounding bounds"
+      ],
+      "skips": 0,
+      "subprocess_wall_seconds": 0.8817271440002514,
+      "tests_run": 14,
+      "working_directory": "repository root"
+    },
+    {
+      "all_checks_passed": true,
+      "clients_per_seed": 2,
+      "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 tools/cell_learning/qualify_transport.py --output /dev/shm/f83-research/transport_qualification_v1",
+      "compute_and_seed_write_seconds": 0.19769758000074944,
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "numpy": "2.3.5",
+        "python": "3.12.16"
+      },
+      "exit_code": 0,
+      "foundation_model_capability_measured": false,
+      "id": "transport-synthetic-qualification-v1",
+      "independent_user_trajectories": 0,
+      "maximum_errors": {
+        "centralized_weight_max": 4.0245584642661925e-16,
+        "gram_frobenius": 9.681026458423618e-07,
+        "rhs_frobenius": 3.124030587707035e-07,
+        "weight_frobenius": 9.456840379113365e-08
+      },
+      "native_executions": 0,
+      "original_tested_source": {
+        "base_commit": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "revision_state": "uncommitted tools/cell_learning overlay at execution",
+        "source_sha256": {
+          "tools/cell_learning/README.md": "7ac72fe822dbb9951074abb04f26778885455223df0831ef03b3e1ffecbba958",
+          "tools/cell_learning/qualify_transport.py": "3466bc4f8f6e2cb62fa9d2a6f0421baabfa94ff6d94086fc512178b4346a2304",
+          "tools/cell_learning/test_transport.py": "3a87c6c07c15484e412a16aab43cbfa6536154057fe1397e60c904a1f4a1eaca",
+          "tools/cell_learning/transport.py": "4c629ab0ab9dee21eb104d79a957e68a4fb69ab26f34d10012c3014f67e37e73"
+        }
+      },
+      "output_directory_must_not_exist": true,
+      "raw_archive": "transport_qualification_v1/raw_runs.tar.gz",
+      "raw_archive_format": "Deterministic gzip/USTAR, 18 original JSON files byte-for-byte, no caches.",
+      "raw_archive_member_sha256": {
+        "SOURCE_MANIFEST.json": "fafb54ea43433f1050e5ef919deb93d27331dd6ea304a600215ac8dd0a6029ec",
+        "SUMMARY.json": "faba2524f46283d2c6deb7ee43e48ee38da0e892f77a971c8f6ad0d4bce4a47c",
+        "seed_00.json": "016aa947f9f892119856ace7b0e8bafcb73d7226ba4ca76b2e8f54fe8bb16458",
+        "seed_01.json": "2ccc574ec5fde54a46a7053bcb3d3a4d39bbf194dd99fce671eaa19ff14e920d",
+        "seed_02.json": "0f5836e23b38d3d357b0ebc064885dc8f1e2fc3ce19dd389ae84b75dbcc78a8d",
+        "seed_03.json": "1df9701d0bd5d945ea2c8a624581cb04ecef1828c7d40bac4944a60398fbdb1e",
+        "seed_04.json": "fe72396ec84d4a9d1d45a5e62ae7db848fd1db3d186f12b3aa733302a413f335",
+        "seed_05.json": "05e03af71654bd836aa5a5701c166f281e8c6a68cafde12f67f94c145f459ce8",
+        "seed_06.json": "f3b716e56808acf7aa8976bbd6a13e7f6d1751a479c716e061d34eb405ea4654",
+        "seed_07.json": "eab4c225d5be23e314b15185561bac4315764fa55e49698b06578932867e21c0",
+        "seed_08.json": "9034a7442b876b18393e8d4888fcb4c37dc234633e642329ae6912cc44a44baa",
+        "seed_09.json": "b7f4ab1e557b4140b007c8dfa0c215c67e87eb9ce8559fb93f9e2929c91c9030",
+        "seed_10.json": "2ffcfe987378bb59da2d1e6d78eab13f0d5e56867cbf7ffb637394bdc71f5148",
+        "seed_11.json": "bbfde75d064d67a2f7ac20c27cf2d9939bc8ab956623e6a719dc64690b04cc8a",
+        "seed_12.json": "573ad309087e3d15c66679cfdaeae77f37adb092fb971f5a983082906cd29b1b",
+        "seed_13.json": "29dafe0ddf63c3969159842a71193c5cea356cbf6503223d7f049064ecbb3da1",
+        "seed_14.json": "deae09304f412c5ed09f0a26d7f2c6906684a69a3e1414ba325ed1e0672881ff",
+        "seed_15.json": "9d4ed6bf74fb83a0fdb47a7f53fb8589ae348b95b7c248f532c1fac8e0ed18ae"
+      },
+      "raw_archive_sha256": "26733a413b940fcd8853be744a797f45d36826cc856613e1e374da8c07267a2e",
+      "reproduction_command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 tools/cell_learning/qualify_transport.py --output /tmp/transport-qualification-new",
+      "rows_per_seed": 48,
+      "scope": "Synthetic known-adapter moment transport, independent Fraction row oracle, centralized solve and Q24 rounding bounds. Timings exclude any BP comparison; mathematical bounds exclude floating solver and bound-evaluation roundoff.",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_manifest": "transport_qualification_v1/SOURCE_MANIFEST.json",
+      "started_utc": "2026-12-27T17:05:54.075436+00:00",
+      "summary": "transport_qualification_v1/SUMMARY.json"
+    }
+  ],
+  "schema": "hepta.cell-federation.validation.v1"
+}

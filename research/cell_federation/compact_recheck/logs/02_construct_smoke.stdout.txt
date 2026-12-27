@@ -1,0 +1,98 @@
+{
+  "output": "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/smoke",
+  "specification": {
+    "schema": "hepta.hcsn.structured-parameter-field-stem.v1",
+    "label": "smoke",
+    "grid": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "coordinate_order": [
+      "signal",
+      "target",
+      "uncertainty",
+      "budget"
+    ],
+    "coordinate_bounds": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "channel_order": [
+      "drive",
+      "boundary_logit",
+      "belief_score",
+      "innovation",
+      "forecast",
+      "running_utility",
+      "uncertainty",
+      "budget_gate",
+      "continuation",
+      "verify_margin",
+      "learn_gate",
+      "act_score",
+      "communication",
+      "abstain_score"
+    ],
+    "families": [
+      "PERC",
+      "MEM",
+      "PRED",
+      "CTRL",
+      "VERIFY",
+      "ACT",
+      "LEARN"
+    ],
+    "roles": {
+      "Representation": "PERC",
+      "MemoryRead": "MEM",
+      "Predictor": "PRED",
+      "Value": "CTRL",
+      "Decision": "CTRL",
+      "Planner": "CTRL",
+      "Router": "CTRL",
+      "Evaluator": "VERIFY",
+      "ActionProposal": "ACT",
+      "Plasticity": "LEARN",
+      "Communication": "CTRL"
+    },
+    "stored_parameter_count": 62633,
+    "field_parameter_count": 61250,
+    "head_parameter_count": 1372,
+    "profile_parameter_count": 2,
+    "rectifier_parameter_count": 9,
+    "maximum_coefficients_read_per_single_family_event": 1103,
+    "interpolation": "local cubic signal/target; physical-linear uncertainty/budget",
+    "budget_axis": "square of a uniform [0,1] grid",
+    "crease_basis": "two explicitly weighted ReLU units for abs(target-signal)",
+    "state_scalars_per_family": 3,
+    "weight_origin": "declared analytic rules evaluated at tensor-product lattice vertices",
+    "gradient_steps": 0,
+    "optimizer_steps": 0,
+    "labeled_fit_examples": 0,
+    "generated_training_examples": 0,
+    "random_weight_values": 0,
+    "independent_semantic_knowledge_does_not_scale_with_lattice_size": true,
+    "dense_checkpoint_is_lossy_discretization_of_compact_rule_program": true,
+    "general_language_vision_audio_capability": "not established",
+    "production_cell_owner_integration": "not implemented by this research model",
+    "hcsn_profile": "fixed-H moving endpoint implicit Euler; reset-corrected Risk field",
+    "reset_semantics": "no hard reset event in the phase state"
+  },
+  "manifest_schema": "hepta.hcsn.foundation.chunked-parameters.v2"
+}

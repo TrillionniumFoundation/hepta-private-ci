@@ -1,0 +1,202 @@
+# Hepta 去中心化轨迹学习、Cell Circuit 与权重编辑
+
+审计日期：2026-12-27。本文绑定源版本，不改变生产准入或发布状态。覆盖记录见 `SOURCE_SNAPSHOT.json`，本轮执行记录见 `VALIDATION.json`。
+
+## 1. 结论
+
+可以建立这样的系统：用户继续使用自己的 Agent，Hepta 在获准的可见交互边界收集任务、动作和实际结果，由本地 Cell 学习，再通过验证后的稀疏组合向其他参与者提供能力。现有仓库已经有可复用的运行、版本、局部学习及回读组件。
+
+目前尚未建立完整因果链：普通用户请求进入学习、产生下一代参数、由真实 owner 采用、改善后续独立任务、获得一次且仅一次有用工作记账，并在增长的异构节点上持续成立。用户增加能够增加数据和计算供给，但不自动保证独立信息、任务覆盖、净收益或通用能力增加。
+
+建议架构为**共享或缓慢变化的 HCSN 表征与状态算子、可独立编辑的 Cell、小规模稀疏 Circuit、经过评估的跨 Cell 整合**。局部闭式学习可以成为快速更新路径；是否在通用表征学习和长程信用分配上全面替代 BP，仍须实际证明。
+
+发布前重新检查，Hepta main 又推进了七个提交，现有 **1,438 参数的持久化紧凑数值 stem**，并保留 0.1B、0.5B、1B 四维格点参数场。两种表示承载同一组已知结构化规则；增加格点数量提高离散精度和可寻址存储容量，不等于增加语义知识。紧凑实现已有真实参数读取、局部编辑、冷加载和状态回放，尚未建立通用语言、图像、音频能力或生产 Cell owner 接入。
+
+## 2. 版本与覆盖
+
+完整枚举两个仓库远端分支、所选主线/候选树的全部路径；语义审阅集中于直接相关的 Cell、表示、轨迹、学习、Circuit、HCSN 和 PoN 组件。未声称逐行审查全部历史分支，也未把路径数量作为完成度。
+
+| 来源 | 固定身份 | 实际含义 |
+|---|---|---|
+| Hepta 初始 main | `52232ed6968dfb1ab94af122ea11f635ae7b2725` | 21,817 路径；初次审计与22项原始测试的基线 |
+| Hepta 发布前 main | `c185339f0bdc1cfcd72ea3b63c2d217d32781984` | 21,858 路径；新增七提交、42个变更文件；本轮分支已快进到此版本 |
+| Hepta 远端 native 研究分支 | `5bea41b8d28afd51d25f4b23acca6108fb9d12d5` | PR #8817；闭式读出、轨迹和原生 Circuit 研究 |
+| Hepta 本地 native 候选 | `8dc6df7b96685a56e9d7d95039458ccce7897680` | 另有 typed exact patch；读取时不能当作已推送 |
+| Chain main | `660e56ddb933c9a30740599d86ea932d07dc6f5e` | 41,872 路径；主线停在12月24日 |
+| Chain 远端 paired readback | `7036395693dc3d8512d6fe15b41281c0254c8afe` | PR #1119，基于整合候选 |
+| Chain 本地 native evaluation | `6e783177b8915b060792d0016b2c1d700b6d6bdc` | 42,531 路径；V13 与真实 head 求值 |
+
+初始远端盘点为 Hepta 5,922、Chain 435 个 branch heads。这是盘点时的快照。有关候选另有 HCSN stem PR #8819、Cell system PR #8815、共享 Encoder PR #8822，以及 HIA 分支；不能将它们累加成已经组合验证的能力。
+
+七个新增提交都位于 HCSN foundation 研究目录；未修改 production provider、轨迹 exporter 或 Circuit owner 接线。本轮新增的 Chain 来源聚合模块已经发布到 `feature/chain-native-cluster-review-20261227-f83`，精确 HEAD 为 `3a0fdcfcd6db255b7673aa4eede3fbf05effde34`；Mac 管理员通道普通推送与 GitHub connector 回读身份一致，见 `chain_publication_receipt.json`。
+
+## 3. 仓库实际进度
+
+| 能力 | 来源 | 审计判断 |
+|---|---|---|
+| Cell 生命周期与候选受理 | `codex-rs/hepta-neuron/src/cell_types.rs`、`cell_update.rs` | 有来源、generation、预算和可训练掩码；候选本身不采用 live 参数 |
+| 固定表征统计合并 | `head_learning_contract.rs` | Q48 整数 Gram/RHS、去重、契约与动作置换；主线原本没有跨表示 transport |
+| 原生条件执行 | `codex-rs/hepta-intelligence/src/cell_circuit_route.rs` | 真实 router 求值和未选 child 省略，要求兼容 encoder/generation/width |
+| 持久 Circuit | `codex-rs/hepta-automation/src/circuit_v2.rs` | 有界节点、边、轮次、激活和持久决策；不等于拓扑已学会 |
+| 普通请求学习 | `hepta-agentd/src/state.rs`、`intelligence_invocation.rs` | 定义与测试存在；当前主线扫描未发现完整生产调用链 |
+| 用户侧轨迹 | `hepta-memory/src/h7_trajectory_store.rs` | 明确 qualification-only；不能当作已部署 exporter |
+| HCSN 参数场和编辑 | `tools/hcsn/foundation_20261227/` | 紧凑持久化数值模型、格点场、真实受保护编辑及冷加载；未建立通用表示学习 |
+| HIA 实际子算子 | `hia_field_operator.py` 与保留的 HIA/Core/ELF | Q24插值已真实执行，Call/Risk查表有有限样本误差验证；完整phase与学习链仍在host运行 |
+| 原生候选评估 | Chain `scripts/dev_native_head_evaluation.py` | 三个真实冷进程、Q24复算、未来/保持/后续使用及CPU成本 |
+| PoUW与共识 | Chain 开发计划及 consensus-mainline 配置 | 可复用候选与回读组件；runtime、工作原语、公测与release未全部成立 |
+
+主线 `submit_parameter_plasticity_v1` 的扫描范围内只有定义和生命周期测试；`AgentdIntelligenceInvocationProviderV1` 有 trait、Option 和配置入口，未见生产实现。七类家族、十一种角色、底层内核和已训练能力应分别核查。`CellDefinitionV1` 仍绑定 `SparseConfig`，角色清单不能证明对应内核已经训练和执行。
+
+发布前的增量复核实际运行了 compact、admission、benchmark 13项测试，以及HIA子算子4项测试，均通过。13项测试覆盖小型checkpoint重建、真实drive编辑、冷加载、撤回、非法patch拒绝和坏候选检测；HIA测试运行189个合法整数输入及1,000个场坐标，最大Call/Risk误差分别为 `1.11456e-4`、`2.45516e-5`。这些是有限样本观察，完整大网格重建和远端7个trap未在本轮重跑。
+
+增量审阅还发现 `COMPACT_CANDIDATE.md` 指向的历史 `compact_checkpoint/` 和 `results/compact_smoke_comparison.json` 不在固定Git树。文档中的历史延迟不能替代原始比较工件；本轮新的比较使用新目录、新回执，单独记录，不能回填成历史原始数据。
+
+本轮已按现有源码实际重建两个小型checkpoint，并运行冻结比较，完整原始数据保存在 [compact_recheck/README.md](compact_recheck/README.md)。15份实际输入源码/协议与 `c185339` 一致，容差未改变。结果如下：
+
+| 实现 | 参数数 | 场输入通过 | 轨迹通过 | 场最大误差 | 状态最大误差 | 场中位微秒 | 完整step中位微秒 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 直接analytic | 源码规则 | 1694/1694 | 56/56 | 4.44e-16 | 1.11e-16 | 54.024 | **686.530** |
+| 持久化compact | 1,438 | 1694/1694 | 56/56 | 5.3644e-8 | 9.5677e-8 | **39.548** | 759.948 |
+| 5×5×5×5 smoke格点 | 62,633 | **300/1694** | **8/56** | 0.0343671 | 0.0219516 | 2275.602 | 2876.137 |
+
+compact 的场计算较快，但完整step中位时间为analytic的 **1.10694倍**；本轮不支持其完整step加速。小网格的1,394个场失败、48条轨迹失败原样保留，不能据此推断未重建的三档大网格结果。每种实现进行5,082次场计时和2,688次状态更新；比较函数计时34.604秒，CLI墙钟35.970秒。实现按固定顺序执行，进行了预热，没有清空缓存或独占CPU，因此这是该环境的一次可复现观察，尚不构成跨设备性能排序。
+
+### 保存的实验与负结果
+
+远端 native 报告记录了合作 Agent 的8个 smoke、64个训练工具请求，以及七组比较中的208次实际后续调用。这是受控方法开发，不是独立用户群。原 Codex CLI 两次捕获启动失败保留在记录中，最终 producer 是合作 Agent 选动作加独立 subprocess collector。教师推理总成本未知。
+
+V1/V2 的若干候选提高新任务却损害保持任务，因此返回 NoUpdate。V4直接补丁在受控工具语法中后续执行32/32，但简单词法对照也满分。这证明有限语法和精确补丁运行，不能外推开放语言优势。
+
+Circuit 在 MASSIVE 派生面板上真正省略80%的 child 调用；learned router 正确数512/2318，低于 pooled 的530/2318，因此未采用。2,318个翻译实例对应232个原始来源，不应计为2,318个独立任务。276次 driver 调用与慢结果保留；内部 router 复用的改善也没有自动转化为稳健端到端加速。
+
+## 4. 在线训练与新的基座
+
+```mermaid
+flowchart TD
+    A["用户可见Agent交互"] --> B["本地来源、动作与实际结果受理"]
+    B --> C["版本化表征和局部Cell学习"]
+    C --> D["冻结候选与独立任务评估"]
+    D --> E["owner采用与真实后续执行"]
+    D --> F["NoUpdate保留原状态"]
+    E --> G["增量收益与完整成本记账"]
+    E --> B
+    G --> H["Circuit调整及共享基座整合"]
+    H --> C
+```
+
+记录应包含 episode、原始任务簇、教师/工具/环境版本、可见输入、动作及参数、工具结果、outcome、时间、授权用途、撤回谱系和成本。不要假定能读取教师内部推理。不同 tokenizer 的 logits、不同架构的权重不能直接混合。教师自述成功也不足以构成正确标签。
+
+更新分三种速度：快速更新固定表征上的 action/value 读出、关联和局部参数；中速修复状态缺失、表示别名、adapter与路由；慢速将多 Cell 已验证的互补行为整合进公共 stem。慢路径需要跨任务表示学习、长时信用分配、遗忘控制和独立泛化评测，不能用局部 head 通过代替。
+
+异构教师的长处通过任务条件下的选择与行为蒸馏汇集。相同输入表示对应冲突动作时，确定性读出不可能同时精确满足两个目标，应补充缺失上下文、保留不确定性或拆分专长。无条件平均教师会稀释强教师。
+
+仅观看教师轨迹还存在分布问题：Hepta开始独立行动后会访问教师日志没有覆盖的状态。需要受控执行、后续纠错与结果反馈，把这些状态加入学习；[DAgger（AISTATS 2011）](https://proceedings.mlr.press/v15/ross11a.html)处理的正是动作改变后续观察分布这一模仿学习困难。不同架构的教师则适合在共同任务上的输出与结果层面整合；[FedDF（NeurIPS 2020）](https://proceedings.neurips.cc/paper/2020/hash/18df51b97ccd68128e994804f3eccc87-Abstract.html)给出了异构模型经集成蒸馏融合的既有路线，但其分类实验并不证明本项目的长程Agent或新foundation能力。
+
+一个有很多节点的工具网络，与一个能够迁移到新任务的新 foundation model，之间还差共同表示、可组合状态、跨模态接口和能力整合。新架构可以采用事件驱动的连续状态与专用输出模块，是否必须自回归应由输出任务决定；换掉输出形式不自动解决表示学习。
+
+
+## 5. 无 BP 局部学习与跨表示运输
+
+固定表征矩阵为 $X$，动作或价值目标为 $Y$，读出为 $W$。二次目标的解满足
+
+$$
+(G+\Lambda)W=H+\eta,\qquad
+G=X^\top X,\quad H=X^\top Y,\quad\eta=\Lambda M,
+$$
+
+其中 $M$ 是先验中心、$\Lambda\succ0$。这一步能够通过线性求解完成，无须向固定表征反向传播。保证范围是该二次目标；新表征、非线性状态和长程行为的学习仍需另行解决。
+
+本轮 `tools/cell_learning/transport.py` 增加声明式仿射映射，使用附加常数坐标表示 $Z=XT$。数据矩运输为
+
+$$
+G_c=T^\top GT,\qquad H_c=T^\top H.
+$$
+
+接口要求源契约匹配，且 objective、action 轴、target units、generation 相同；这些检查绑定声明，不能鉴定两个编码器的语义等价。运输后的数据矩先去重合并，再加一次 global prior。局部先验改写到 canonical 坐标时必须使用 $\Lambda_c=T^\top\Lambda T,\ \eta_c=T^\top\eta$。非正交映射下，两边直接保留同一 $\lambda I$ 会改变问题。完整可逆坐标等价要求方阵可逆；降维映射只代表受限模型族。
+
+实际ridge求解与量化界接口只接受 `squared-error`；其他目标标签可以参加纯数据矩运输，但不能被误解释为该二次目标的解。独立复核发现的迭代器预消费与混合bool类型提升问题已修复，回归测试在原V1产生预期失败；V1与修复后的V2证据分别保留。V2的17项测试和16个固定seed均通过；48行、两个已知坐标客户端的集中式系数最大差为 `4.02456e-16`。这是数值正确性结果，不是基础模型质量或全流程训练速度比较。
+
+**数值语义明确分开。**Q24 源特征与 Q24 映射相乘后，保留未舍入 Q48 特征，对应 Q96 Gram、Q72 RHS，使用独立 rational moments 命名空间。整数运输可与同语义逐行 replay 精确比较；之后的 Cholesky 求解仍使用浮点数。它不能冒充原 Rust V1 Q48 统计或已落地原生跨表示训练。
+
+回到原生 Q24 行的对照路径采用**向零截断**，并检查范围。量化与运输不交换：局部整数行 `[0,3,3]`、`[1,1,4]` 有相同计数、一阶和二阶矩，经乘以 $1/2$ 再向零截断后，平方和分别为2和4。因此不能从原矩恢复任意逐行截断后的矩。
+
+对于 $d$ 个非偏置特征，逐行截断误差上界 $\epsilon=\sqrt d/2^{24}$。若行范数上界为 $M_z,M_y$，样本数为 $n$，则
+
+$$
+\|\Delta G\|_F\le n(2M_z\epsilon+\epsilon^2),\qquad
+\|\Delta H\|_F\le n\epsilon M_y.
+$$
+
+给定真实 prior 下界 $\Lambda\succeq\alpha I$，精确解满足 $\|\Delta W\|_F\le(\|\Delta H\|_F+\|\Delta G\|_F\|W\|_F)/\alpha$。实现返回条件数、求解残差及量化界；该界**不包含浮点求解舍入，也未实现区间算术的机器严格保证**。
+
+### 可以严格说明的训练优势与容量条件
+
+固定 $d$ 维特征（包含偏置坐标）、$q$ 个输出，接收一行样本更新 $G,H$ 需要 $O(d^2+dq)$ 次算术，统计内存为 $O(d^2+dq)$；一次稠密求解约为 $O(d^3+d^2q)$。这些量不直接随整个系统名义参数总数增长。端侧因此可以只维护被激活的少数head，并批量发送统计。这里的通信压缩只针对矩阵数值负载；本实现还保留去重sample ID，身份谱系的存储与传输会随样本数增加，编码器和教师成本也另计。
+
+可行性来自三个可核查条件。第一，$\Lambda\succ0$ 使二次目标严格凸，正规方程有唯一解。第二，样本集互不重叠且目标与坐标一致时，各客户端的未正则化 $G,H$ 相加，恰好等于集中数据的矩；把同一先验计入每个客户端会把先验强度乘以客户端数。第三，$W_l=TW_c$ 代入局部数据项和先验二次型，直接给出上述数据矩、先验精度和自然参数的运输式。无需凭经验平均不同坐标下的权重。
+
+局部编辑的容量也有明确边界。将输出×输入布局写作 $U=W^\top\in\mathbb R^{q\times d}$。若保护键组成 $A\in\mathbb R^{d\times k}$，要求 $\Delta U A=0$，当 $\operatorname{rank}(A)=d$ 时只有 $\Delta U=0$；固定有限表示不能同时承诺任意新增知识与所有旧方向严格不变。对于新键 $K$、目标残差 $R$ 和 $A^\top$ 零空间的正交基 $N$，写入存在的条件是 $R=R(N^\top K)^\dagger(N^\top K)$，此时一个解为 $\Delta U=R(N^\top K)^\dagger N^\top$。因此冲突或缺失状态必须显式拒绝、增容或补充表征。该条件说明直接编辑为何适合局部可解问题，也指出基座升级不能无限停留在同一个head。
+
+## 6. 高效 Circuit、放置与并发更新
+
+Circuit 应由明确类型的状态接口连接：编码器、坐标及单位、动作轴、generation、数值格式、effects 和资源预算一致后，才允许传递数据。增加一条边须在独立任务中证明增量收益；共激活、相似名称或共同教师只能产生候选边。
+
+路由先采用有界 top-k、deadline、激活次数与消息字节预算，并保留可用回退。频繁交换状态的 Cell 应尽量放在同机或同一低时延域，跨网络发送有界状态或事件，避免逐 token 远程扇出。拓扑优化比较独立专家、固定路由、学习路由和 oracle，并记录省略调用是否改善真实端到端时延与成功率；现有 router 低于 pooled 的负结果继续作为基线。
+
+参数采用应绑定 parent generation，以 CAS 防止两个候选覆盖同一代。parent 已变化的候选需要重算或重评；只有相同坐标、目标和数据去重规则下的充分统计才可按明确规则重合并，不能直接相加任意旧版 delta。
+
+拓扑的优化目标可以写成期望任务收益减去被激活Cell的计算、边上传输、排队、失败恢复与训练验证成本。每条候选边的边际收益应在同一冻结任务面板上与删去该边的Circuit比较；共同激活不足以识别因果贡献。删除负净收益边、合并高度重复的功能、拆分冲突上下文，可以构成组织生长规则，但尚需真实长期负载验证。若各用户任务高度重复，新增用户主要增加成本与重复样本，节点数本身不提供单调收益保证。
+
+组织形成的可测目标是稳定分工、互补调用、故障恢复和正的净收益。节点增长本身不算组织形成。[DDOME（NeurIPS 2025）](https://proceedings.neurips.cc/paper_files/paper/2025/hash/03bb44eceb94537ee2e2f00a8dca60b1-Abstract-Conference.html)支持联合学习 router 与专家的专门化方向，但其分类任务结果不能代替 Hepta 的长程 Agent 验证。
+
+广域网训练方面，[Decoupled DiLoCo（Google DeepMind，2026-04-23）](https://deepmind.google/blog/decoupled-diloco/)已有跨地域、低通信和故障恢复的实际训练证据。它支持将同步成本高的训练过程按计算域解耦；这些数据中心实验并未解决开放用户的身份、轨迹质量、PoUW激励或本项目的无BP表征学习。
+
+## 7. PoUW：同源闭包与重复收益复核
+
+Chain 新增 `scripts/dev_native_head_cluster_review.py`，在既有真实 native archive 回读之上生成独立的同源汇总。它按声明的 cluster、source event、outcome receipt 建立**传递连通分量**：A与B共享事件、B与C共享结果时，三者进入同一分量。分量跨 future/retention 即拒绝，避免通过改 cluster 名字掩盖重叠。
+
+同一分量内，以事件、结果和 feature digest 的组合识别唯一 observation；别名不得带来额外权重，相同 observation 的目标或配对结果冲突则拒绝。先平均各分量内的唯一 observation 增益，再等权平均分量，用有理数保存增益。相同 features 但不同来源的记录不会仅因数值相同被合并。
+
+保留的反例是给获胜行复制31个别名：V1 的计数规则能够从 `NoUpdate` 变成 `Selection`，新汇总的 future 等簇增益仍为 **0/1**，并报告31条重复记录。新脚本保留原 `V1 Selection`，不修改采用或奖励规则，也不把汇总升级为生产授权。
+
+计划由输入身份和分组规则确定，不按观察到的分数分组；回读仍要求原 admission、冻结 plan 和原 native 记录一致。来源真实性、真实独立用户、计划确实事前冻结、风险预算及净有用性仍未建立。前后文件盘点一致也不是原子快照保证。成本目前沿用原冷进程总 CPU，未分配到每个簇，更未覆盖教师、通信和验证服务。
+
+下一步应把**更新正确性、独立任务净增益、去重后的记账和网络采用**连成一条可回读链。任务来源相互独立、评测未被反复调参污染和收益覆盖成本，需要各自证据。
+
+## 8. 最新权重编辑研究的适用范围
+
+检索截止2026-12-27。下表使用正式论文或作者主源；局部更新公式、训练阶段和评测范围分别判断。
+
+| 方法与主源 | 对本项目的结论 |
+|---|---|
+| [ROME/MEMIT/EMMET统一框架，EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.903/) | 可复用关联写入与保持约束；依赖已建立的表示及目标，不能证明从零生成通用基座。 |
+| [MEND，ICLR 2022](https://openreview.net/forum?id=0DcZxeWfOPt)；[MALMEN，ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/f074097f6f186947726ef28819d589e7-Abstract-Conference.html) | 学习编辑器或聚合梯度产生的变化，不能归类为全流程无梯度。 |
+| [WISE，NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html)；[AlphaEdit，ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html) | 分离公共/可编辑记忆、保护指定表示；保护有限锚点不等于所有行为保持不变。 |
+| [M-ORE，ICML 2026全文](https://arxiv.org/html/2605.20273v1) | Eq.12为 $\Delta B=-\eta GP$，其中G是编辑梯度。附录E的额外开销明确排除 forward/backward；恒定历史开销不能解释为无BP。 |
+| [StableEdit，ICML 2026](https://proceedings.mlr.press/v306/ma26f.html)；[Labyrinth and Thread，ICML 2026](https://proceedings.mlr.press/v306/wang26ki.html) | 支持研究归一化、累积约束和顺序编辑稳定性，不能消除表征漂移或有限子空间容量。 |
+| [ChronoExpert，EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1823/) | 用上下文/时间路由保留不同有效期知识，提示相互冲突的目标需要可区分状态。 |
+| [ALTER，2026年12月作者项目](https://lzrbit.github.io/ALTER/) | 先由gradient LoRA学习新任务，再无梯度修复遗忘。36秒针对130模块的CPU编辑，不含前置训练、统计采集和rollout；作者也保留机械选择规则表现相近的结果。 |
+
+本项目最有依据的加速方向是让**局部可解问题**使用闭式或递推求解，并对真实能力学习保留必要的其他优化路径。声称替代 BP 前，需要统计完整更新链中的反向步骤，包括目标构造、编辑器预训练和表征训练。
+
+## 9. HIA 的具体作用与成本口径
+
+HIA 已有实际归一化Q24插值子算子和Call/Risk查表封装；本轮也加载保留的精确ELF重跑了有限输入检查。该实现没有替代完整HCSN隐式求根、模型调度和学习路径，已有原生构建回执也未宣称净优化收益或完整独立语义精化证明。
+
+下一步适合承载有界 Cell 接口、事件调度、Q24及更宽整数矩运算、显式状态更新、版本检查、候选应用和可复现 native replay。将这些契约落实为可验证程序，有助于控制异构设备上的执行差异。HIA 不能自行产生语义表示、独立数据或任务收益。
+
+原生运输应先实现明确的乘加宽度、溢出规则、分母尺度和向零截断，再与当前 rational oracle 对照。性能比较必须包含教师调用、采集与脱敏、编码、统计、求解、候选序列化、传输、独立评测、采用与后续执行；分别报告CPU/GPU时间、墙钟、内存、字节和质量。只比较一次矩阵求解与完整BP训练，会漏掉两条路径不同的前置工作。可报告摊销收益，但要说明共享成本如何分配。
+
+## 10. 剩余 blocker 与完成条件
+
+| Blocker | 可核对的完成条件 |
+|---|---|
+| 生产 trajectory exporter | 普通用户交互真实触发受控采集；来源、授权用途、任务簇、结果、撤回和成本可回读；失败轨迹保留。 |
+| Provider与owner接线 | 请求→provider→学习候选→parent CAS→采用→真实后续动作完整运行；重试、并发过代和NoUpdate均保持状态正确。 |
+| 原生跨表示更新 | 本轮显式映射在native端按同一尺度执行；prior、截断和溢出对照通过；未知或学习得到的映射另有配对锚点与泛化证据。 |
+| Circuit组织与净收益 | 学习拓扑在独立任务中优于固定及pooled对照，计入放置、通信、失败和评测成本；节点增长时仍成立。 |
+| 独立用户与PoUW | 去重且可验证的不同参与者贡献，经独立任务评估、采用和后续使用产生净增益；同源闭包不能替代来源真实性。 |
+| Foundation的新表示 | 0.1B/0.5B/1B规模分别通过未参与设计的语言、多模态、长程任务及保留评测；证明新增可迁移表示，而非只扩大数值格点。 |
+| BP总体替代 | 在相同数据、任务覆盖、能力、遗忘与完整成本口径下，包含表征获得和信用分配的非BP路径表现更好，并跨任务与规模复现。 |
+
+本轮推进的是受限跨表示矩运输和同源收益复核这两个具体环节。生产学习闭环、开放参与及通用能力仍按上述完成条件判断；受控测试和负结果继续保留，避免把可运行的研究组件当作已完成的总体系统。

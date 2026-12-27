@@ -1,0 +1,174 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.foundation_20261227.compact",
+        "--output",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/compact"
+      ],
+      "name": "01_construct_compact"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.foundation_20261227.program",
+        "--scale",
+        "smoke",
+        "--output",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/smoke"
+      ],
+      "name": "02_construct_smoke"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.foundation_20261227.compare_implementations",
+        "--compact",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/compact",
+        "--model",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/smoke",
+        "--field-repeats",
+        "3",
+        "--output",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/results/new_compact_smoke_comparison.json"
+      ],
+      "name": "03_compare_frozen_workload"
+    }
+  ],
+  "environment": {
+    "affinity_cpu_count": 9,
+    "child_usage_scope": "exact owned child from wait4, Linux ru_maxrss is KiB",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "isolated_or_reserved_cpu": false,
+    "load_average": [
+      3.5166015625,
+      3.94677734375,
+      3.94873046875
+    ],
+    "logical_cpu_count": 9,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "scipy": "1.17.0",
+    "selected_environment": {
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    }
+  },
+  "expected_parameters": {
+    "compact": 1438,
+    "smoke": 62633
+  },
+  "experiment_kind": "new bounded reconstruction and evaluation",
+  "historical_missing_paths": [
+    "research/hcsn_foundation_20261227/compact_checkpoint",
+    "research/hcsn_foundation_20261227/results/compact_smoke_comparison.json"
+  ],
+  "historical_original_results_recovered": false,
+  "historical_tree_matches": [],
+  "large_scale_checkpoints_requested": false,
+  "observed_head": "5c2a7bce1effee564c94d452e0eb8c68920acff4",
+  "plan_written_utc": "2026-12-27T17:19:56.675618+00:00",
+  "preexisting_worktree_status": " M tools/hcsn/foundation_20261227/test_benchmarks.py\n?? research/cell_federation/\n?? tools/cell_learning/README.md\n?? tools/cell_learning/qualify_transport.py\n",
+  "protocol_sha256": "9406ee0e325036659968e3c0d42a93e39a2ffb9626d47b0386f7f45fb750539b",
+  "retained_directory": "/dev/shm/f83-research/hepta-private-ci/research/cell_federation/compact_recheck",
+  "run_directory": "/dev/shm/f83-research/compact-recheck-ilt9bm92",
+  "scales_requested": [
+    "compact",
+    "smoke"
+  ],
+  "schema": "hepta.compact-recheck-plan.v1",
+  "source_revision": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
+  "sources": {
+    "research/hcsn_foundation_20261227/COMPACT_CANDIDATE.md": {
+      "git_blob": "37a9774ec2287206e1ce7959ae9672cce3575445",
+      "matches_requested_revision": true,
+      "sha256": "ed806c0922fa162eca916a4b9f0f34207b534dae12de58ac16a372e7b9468cf6"
+    },
+    "research/hcsn_foundation_20261227/independent_benchmark_protocol.json": {
+      "git_blob": "cab625698443be79a5a3cb3e3549aa9c197d4a33",
+      "matches_requested_revision": true,
+      "sha256": "9406ee0e325036659968e3c0d42a93e39a2ffb9626d47b0386f7f45fb750539b"
+    },
+    "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": {
+      "git_blob": "5bf7710aacd8a42a5ee3d44dfb6fcbd3dcc8c67f",
+      "matches_requested_revision": true,
+      "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    "tools/hcsn/fixed_upper_geometry_20261222/geometry.py": {
+      "git_blob": "25103b9f5cacbc840e00b5059f603c4b72bdf20a",
+      "matches_requested_revision": true,
+      "sha256": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682"
+    },
+    "tools/hcsn/fixed_upper_moving_implicit_edit_20261222/implicit.py": {
+      "git_blob": "ff8710810f6fc36f5a41f2a73c1ff7c774d7be47",
+      "matches_requested_revision": true,
+      "sha256": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13"
+    },
+    "tools/hcsn/fixed_upper_moving_phase_20261222/moving.py": {
+      "git_blob": "998932354afa5e83b1f611103c22bb0092def1d1",
+      "matches_requested_revision": true,
+      "sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095"
+    },
+    "tools/hcsn/foundation_20261227/__init__.py": {
+      "git_blob": "9a3b7067ea6d20a28976e237d4e28cf52ea2bd6e",
+      "matches_requested_revision": true,
+      "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8"
+    },
+    "tools/hcsn/foundation_20261227/artifacts.py": {
+      "git_blob": "e654088f3b7709cf71b32df1aafd714835a860b4",
+      "matches_requested_revision": true,
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+    },
+    "tools/hcsn/foundation_20261227/benchmark_reference.py": {
+      "git_blob": "68a5b881c25523c4ec916fd2e68445ef77ccc606",
+      "matches_requested_revision": true,
+      "sha256": "d6ec1af3b08ed8673ce48b3c52c6786a34c2934d101fbb086222b95d0d947365"
+    },
+    "tools/hcsn/foundation_20261227/benchmarks.py": {
+      "git_blob": "94eb1e9ab0eae85d857b94a251366b10c5deb4f3",
+      "matches_requested_revision": true,
+      "sha256": "81f803c9a8855614f98eb8b28dc0ed2f24721416efffa4a87e7a86aa2dd1f79c"
+    },
+    "tools/hcsn/foundation_20261227/compact.py": {
+      "git_blob": "486db31d4b9b7c753c06802f3dc7102e22dada55",
+      "matches_requested_revision": true,
+      "sha256": "4fd485899506d38ce8f35cd2080a186d55eeb1c179dcf06212a255327f87a5fa"
+    },
+    "tools/hcsn/foundation_20261227/compare_implementations.py": {
+      "git_blob": "25beef9eeb899169849fcda5aac13b4a22943882",
+      "matches_requested_revision": true,
+      "sha256": "0e6d023203dcf5bd2d3bc9a388c38b56cd787a8d31369579636e9e318a81b58d"
+    },
+    "tools/hcsn/foundation_20261227/hcsn_adapter.py": {
+      "git_blob": "122ac77a0a66aa5a1f8846166b8e11b1110d8518",
+      "matches_requested_revision": true,
+      "sha256": "acf21ea1c4a4a24e0b2e9a7f745bd991567d0a57711fcfe2484edc764748fccd"
+    },
+    "tools/hcsn/foundation_20261227/model.py": {
+      "git_blob": "9d322a0bc27388fe8adb9066a7665277905bdbb1",
+      "matches_requested_revision": true,
+      "sha256": "cd2572443d641e6f25f21bed336b62f7092391b8de53906c6587036fdcb0159a"
+    },
+    "tools/hcsn/foundation_20261227/program.py": {
+      "git_blob": "e7edc920da5abf70c2334e33e4b13a0c3551e510",
+      "matches_requested_revision": true,
+      "sha256": "d27c7b6571ca36094a1cfaab5feb14cf2f239966c021a359c893332893785d3c"
+    }
+  },
+  "timing_scope": "unchanged original CLI timing plus outer owned-process wall/CPU/RSS observations",
+  "tolerance_or_source_changes_permitted": false
+}

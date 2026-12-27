@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.cell-learning.transport-independent-review.v1",
+  "reviewer": "learning_literature (independent of transport implementation author)",
+  "reviewed_at_utc": "2026-12-27T17:11:18.080767+00:00",
+  "source_directory": "/workspace/scratch/f83a9e002a71/hepta-private-ci/tools/cell_learning",
+  "source_sha256": {
+    "transport.py": "4c629ab0ab9dee21eb104d79a957e68a4fb69ab26f34d10012c3014f67e37e73",
+    "test_transport.py": "3a87c6c07c15484e412a16aab43cbfa6536154057fe1397e60c904a1f4a1eaca",
+    "qualify_transport.py": "3466bc4f8f6e2cb62fa9d2a6f0421baabfa94ff6d94086fc512178b4346a2304",
+    "README.md": "7ac72fe822dbb9951074abb04f26778885455223df0831ef03b3e1ffecbba958"
+  },
+  "source_unchanged_during_review": true,
+  "source_files_modified": false,
+  "conclusion": "NUMERICAL_CORE_PASSES_WITH_TWO_REPRODUCED_API_FINDINGS",
+  "blocking_numerical_findings": [],
+  "approval_scope": "Read-only review of a research numerical module; not production admission, user independence, or semantic-map authentication.",
+  "findings": [
+    {
+      "id": "TR-01",
+      "priority": "P2",
+      "symbol": "transport.py:pool",
+      "line": 172,
+      "title": "Pool eagerly consumes an unbounded iterable before applying row and duplicate limits",
+      "observed": "parts = tuple(parts) runs before the first element/type/duplicate/capacity check. A finite generator with duplicate source on element 2 was consumed through element 4 and then surfaced its later RuntimeError instead of rejecting the duplicate.",
+      "impact": "A large or nonterminating iterable can exhaust memory or never return despite the public MAX_ROWS limit. This is a resource-admission issue, not an error in summing already-bounded tuples.",
+      "reproduction": {
+        "part_count_consumed": 4,
+        "earliest_duplicate_part": 2,
+        "actual_exception": "RuntimeError: iterator read beyond already invalid duplicate"
+      },
+      "suggested_fix": "Consume incrementally with an explicit part-count bound; every valid source is nonempty, so at most MAX_ROWS parts can be admissible. Validate type, contract, overlap and cumulative row count as each part arrives.",
+      "required_before": "Accepting arbitrary or untrusted streamed part iterables; current finite qualification callers are unaffected."
+    },
+    {
+      "id": "TR-02",
+      "priority": "P2",
+      "symbol": "transport.py:_real_array",
+      "line": 196,
+      "title": "Mixed Python boolean/numeric arrays bypass the stated boolean-coercion refusal",
+      "observed": "np.asarray promotes booleans mixed with floats before dtype.kind is checked. fit accepts precision [[True,0.0],[0.0,1.0]] and natural [[False],[0.0]]. The existing test only covers a homogeneous dtype=bool array.",
+      "impact": "Invalid boolean fields in JSON-like numeric matrices are silently treated as 1 and 0. This contradicts the explicit no-bool coercion check and permits a malformed prior to be accepted. It does not change the algebra once those coerced numbers are assumed.",
+      "reproduction": {
+        "accepted": true,
+        "returned_weights": [
+          [
+            0.3333333333333332
+          ],
+          [
+            0.3333333333333335
+          ]
+        ],
+        "relative_residual": 8.545947607821936e-17
+      },
+      "suggested_fix": "Reject boolean scalar entries in raw Python sequences before NumPy dtype promotion, while keeping the existing array-kind and shape/finite checks. Add one behavioral mixed-container regression case.",
+      "required_before": "Claiming strict boolean rejection for raw numeric array inputs."
+    }
+  ],
+  "contract_observations": [
+    {
+      "topic": "Objective identity versus solver family",
+      "observed": "FeatureContract permits any nonempty objective string; fit always solves the same quadratic normal equations. A cross-entropy-labeled contract was accepted and produced the ridge result.",
+      "classification": "Integration ambiguity, not a defect in the documented quadratic formula; all checked qualification callers use squared-error.",
+      "recommendation": "Before wiring external objectives, define whether objective is an opaque identifier for a quadratic target or an executable loss family. For the latter, reject unsupported families or add an explicit supported quadratic solver-family field."
+    },
+    {
+      "topic": "Prior lower bound and supplied weights",
+      "observed": "quantization_bound checks that minimum_precision is finite and positive, but cannot establish that it is a lower eigenvalue bound for the actual prior or that the supplied weights are the ideal solution. README and docstring explicitly state the required prior assumption and exclude solver/bound-evaluation roundoff.",
+      "classification": "Documented conditional mathematical bound; not an unconditional machine guarantee.",
+      "recommendation": "Any admission integration should bind prior, fitted weights and statistics, or carry conditions_verified=false until independently checked."
+    },
+    {
+      "topic": "Sample identity and forged in-process state",
+      "observed": "Duplicate declared sample IDs are rejected locally and during pool; different IDs for identical content are accepted, as documented. Factory-only construction and frozen Python objects are not an authentication boundary against code running inside the process, also explicitly documented.",
+      "classification": "No new defect identified in the stated local research API scope.",
+      "recommendation": "Keep semantic provenance/content deduplication and trusted deserialization outside this numerical object API."
+    }
+  ],
+  "verified_properties": [
+    "Q24 source rows plus Q24 affine coefficients produce exact Q96 Gram and Q72 RHS numerators with no row re-quantization.",
+    "The final affine bias column is preserved exactly; counts bind to the exact Gram bias entry.",
+    "Source contracts match exactly and adapters preserve objective identity, target units, ordered actions and generation.",
+    "Data-only pooling adds no priors; fit adds one explicit global SPD precision/natural parameter pair.",
+    "Prior transport T.T Lambda T and T.T h has the correct orientation for W_local=T W_canonical.",
+    "Exact rational full-column-rank elimination precedes numerical SPD checking for transported priors; rectangular restriction is documented.",
+    "Native row oracle truncates toward zero and refuses out-of-range transformed rows without clipping.",
+    "Given valid actual row-norm bounds and Lambda>=alpha I, the documented exact-real Gram/RHS/weight perturbation inequalities have the correct denominator and scaling.",
+    "Finite/condition/residual checks refuse numerical solve failures; integer-source cancellation remains exact before conversion to binary64."
+  ],
+  "executed_checks": {
+    "existing_unit_tests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tools/cell_learning -p test_transport.py -v",
+      "tests_run": 14,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds": 0.938
+    },
+    "qualification_function_calls": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "all_checks_passed": true,
+      "native_executions": 0,
+      "independent_user_trajectories": 0,
+      "maximum_errors": {
+        "gram_frobenius": 9.681026458423618e-07,
+        "rhs_frobenius": 3.124030587707035e-07,
+        "weight_frobenius": 9.456840379113365e-08,
+        "centralized_weight_max": 4.0245584642661925e-16
+      }
+    },
+    "extreme_adapter_cancellation": {
+      "matrix_q24": [
+        [
+          "2^63-1",
+          0
+        ],
+        [
+          "2^63-2",
+          "2^24"
+        ]
+      ],
+      "source_feature_q24": "-2^24",
+      "exact_gram": "1/281474976710656",
+      "exact_rhs": "-1/16777216",
+      "native_q24_feature": -1,
+      "passed": true
+    },
+    "new_regression_files_added": false
+  },
+  "limitations": [
+    "No HIA execution was performed by this review.",
+    "No timing comparison against BP or foundation-model capability was evaluated.",
+    "Floating-point residual checks are not interval-arithmetic guarantees.",
+    "Only the four hashed source files and their direct public API behavior were reviewed."
+  ]
+}
