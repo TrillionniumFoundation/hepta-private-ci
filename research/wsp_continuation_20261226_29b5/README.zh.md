@@ -1,6 +1,8 @@
 # Hepta WSP：2026-12-26 新增研究
 
-**当前更新至第十批，纽约时间 2026-12-27。** [第十批报告](TENTH_BATCH_FINDINGS.zh.md)及[完整 32,768 OOD 结果](root_terminal_32768/ROOT_TERMINAL_RESULTS.zh.md)已保存原始证据并完成两路独立复核。BallDirect、BallAdam、FullMLP 三个带公开范围和初始终端保护的新计算图通过本轮条件模型质量门；B17 失败。原九臂 216 项质量门仍全部未通过，新图结论不改变旧门，也不包含直接编辑对 Adam 的统计优胜结论。
+**最新工程增量：完整共享前向复放已完成。** [实际结果与成本](shared_root_forward/SHARED_FORWARD_RESULTS.zh.md)报告32,768个已保存世界的126,264组完整预测、6,313,200个F64字全部一致，整进程CPU57.615649秒。解析表示调用从对应未共享路径的126,264次降至32,768次，encoder降至56,142次。同任务固定ABBA的四候选CPU时间比为1.4464，B17单候选0.8443的减速也完整保留；该测量不是普遍速度定理，也未新增质量样本。新HIA初始终端控制核另行验证，尚未混入本冻结复放。
+
+**第十批质量研究，纽约时间 2026-12-27。** [第十批报告](TENTH_BATCH_FINDINGS.zh.md)及[完整 32,768 OOD 结果](root_terminal_32768/ROOT_TERMINAL_RESULTS.zh.md)已保存原始证据并完成两路独立复核。BallDirect、BallAdam、FullMLP 三个带公开范围和初始终端保护的新计算图通过本轮条件模型质量门；B17 失败。原九臂 216 项质量门仍全部未通过，新图结论不改变旧门，也不包含直接编辑对 Adam 的统计优胜结论。
 
 本批新增的 [Laya 末层可行性检查](laya_last_layer_feasibility/FEASIBILITY_ZH.md)绑定真实基础末层和 LoRA 源码，指出冻结偏置、F32 因子可表示性及 PRICE→ACT 值依赖。完整成本、共享计算位置与控制开销边界见[成本报告](root_terminal_32768/AUXILIARY_COST.zh.md)。下方保留各批当时的结果与明确范围。
 
