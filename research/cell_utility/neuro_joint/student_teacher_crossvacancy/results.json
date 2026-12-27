@@ -1,0 +1,593 @@
+{
+  "candidates": {
+    "counters": {
+      "covered": 49,
+      "lower": 25,
+      "strict_loss": 24,
+      "tied_best": 25
+    },
+    "table": {
+      "missing+missing": {
+        "action": true,
+        "bytes": {
+          "empty": 85,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "missing+new": {
+        "action": true,
+        "bytes": {
+          "empty": 85,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "missing+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "missing+retained": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "missing+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "missing+still_empty": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "missing+withdraw": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "new+missing": {
+        "action": true,
+        "bytes": {
+          "empty": 85,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "new+new": {
+        "action": true,
+        "bytes": {
+          "empty": 85,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "new+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "new+retained": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "new+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "new+still_empty": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "new+withdraw": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "replace+missing": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "replace+new": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "replace+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 99,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "replace+retained": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "replace+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 99,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "replace+still_empty": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "replace+withdraw": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "retained+missing": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "retained+new": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "retained+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "retained+retained": {
+        "action": true,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 85
+        }
+      },
+      "retained+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "retained+still_empty": {
+        "action": true,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 50
+        }
+      },
+      "retained+withdraw": {
+        "action": true,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 50
+        }
+      },
+      "skip+missing": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "skip+new": {
+        "action": false,
+        "bytes": {
+          "empty": 92,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "skip+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 99,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "skip+retained": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 85
+        }
+      },
+      "skip+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 99,
+          "have": 90,
+          "pull": 99,
+          "push": 85
+        }
+      },
+      "skip+still_empty": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "skip+withdraw": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "still_empty+missing": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "still_empty+new": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "still_empty+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "still_empty+retained": {
+        "action": true,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 50
+        }
+      },
+      "still_empty+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "still_empty+still_empty": {
+        "action": false,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 15
+        }
+      },
+      "still_empty+withdraw": {
+        "action": false,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 15
+        }
+      },
+      "withdraw+missing": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "withdraw+new": {
+        "action": true,
+        "bytes": {
+          "empty": 50,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "withdraw+replace": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "withdraw+retained": {
+        "action": true,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 50
+        }
+      },
+      "withdraw+skip": {
+        "action": false,
+        "bytes": {
+          "empty": 57,
+          "have": 55,
+          "pull": 57,
+          "push": 50
+        }
+      },
+      "withdraw+still_empty": {
+        "action": false,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 15
+        }
+      },
+      "withdraw+withdraw": {
+        "action": false,
+        "bytes": {
+          "empty": 15,
+          "have": 20,
+          "pull": 15,
+          "push": 15
+        }
+      }
+    }
+  },
+  "files": {
+    "PLAN.md": "5e1cc5ba6d3cc02fe633693cef905464a3b5b5d44a72c92cca8609f9794bd233",
+    "cases.py": "6a3694f4d1997b756b2577e2ae8fe9d1a01209ff0e35c22e02bab7150100bd7c",
+    "driver.py": "aedcf459eba3432d53a575fdd0d2c7c72a19ded7632650c965ae301874dda7f2",
+    "node.py": "bc7ccbb2b6344ccabb4bcb0b0542178cbb66a4d4727759be3f9ea187570c30d7"
+  },
+  "results": {
+    "decisions": "465f89ac3f8c8910c021e4309a5ed5c4875d03149b5941c7640df068849f7533",
+    "steps": [
+      {
+        "commands": 8424,
+        "data": 16848,
+        "data_applied": 16848,
+        "keys": 407160,
+        "local_bytes": 378945,
+        "local_late": 16842,
+        "open": 2808,
+        "queries": 3764592,
+        "replies": 25272,
+        "rx": 673920,
+        "tx": 42120,
+        "yes": 195547
+      },
+      {
+        "commands": 8424,
+        "keys": 407160,
+        "open": 2808,
+        "queries": 3764592,
+        "replies": 8424,
+        "rx": 84240,
+        "tx": 42120,
+        "yes": 195547
+      },
+      {
+        "blocked": 2808,
+        "commands": 8424,
+        "dropped": 2808,
+        "keys": 407160,
+        "local_bytes": 379080,
+        "local_late": 16848,
+        "lost_bytes": 28080,
+        "replies": 8424,
+        "rx": 84240,
+        "tx": 42120,
+        "unsafe_keys": 46146,
+        "unsafe_queries": 68393,
+        "withdrawn_at_catalog": 5616,
+        "withheld": 3764592
+      },
+      {
+        "commands": 8424,
+        "keys": 407160,
+        "open": 2808,
+        "queries": 3764592,
+        "replies": 8424,
+        "rx": 84240,
+        "tx": 42120,
+        "withdrawn_at_catalog": 8424,
+        "yes": 146768
+      },
+      {
+        "blocked": 2808,
+        "commands": 8424,
+        "data": 8424,
+        "data_applied": 5616,
+        "dropped": 2808,
+        "keys": 407160,
+        "local_bytes": 84240,
+        "local_late": 8424,
+        "lost_bytes": 98280,
+        "replies": 16848,
+        "rx": 379080,
+        "tx": 42120,
+        "unsafe_keys": 46962,
+        "unsafe_queries": 39276,
+        "withheld": 3764592
+      },
+      {
+        "commands": 8424,
+        "data": 2808,
+        "data_applied": 2808,
+        "keys": 407160,
+        "local_bytes": 98280,
+        "local_repeat": 2808,
+        "open": 2808,
+        "queries": 3764592,
+        "replies": 11232,
+        "rx": 182520,
+        "tx": 42120,
+        "yes": 195547
+      },
+      {
+        "checkpoint": 53352,
+        "commands": 8424,
+        "data": 16848,
+        "data_applied": 16848,
+        "keys": 407160,
+        "local_bytes": 84240,
+        "local_late": 8424,
+        "open": 2808,
+        "queries": 3764592,
+        "replies": 25272,
+        "rx": 673920,
+        "tx": 42120,
+        "yes": 195547
+      },
+      {
+        "commands": 8424,
+        "keys": 407160,
+        "open": 2808,
+        "queries": 3764592,
+        "replies": 8424,
+        "rx": 84240,
+        "tx": 42120,
+        "yes": 0
+      }
+    ],
+    "wire": "94f22d92fa086ee75473d35480e7f07fc946d83dff2ec384d80d20fd60d463d5",
+    "writers": [
+      {
+        "commands": 22464,
+        "replies": 37440,
+        "rx": 112320,
+        "tx": 748800
+      },
+      {
+        "commands": 22464,
+        "replies": 37440,
+        "rx": 112320,
+        "tx": 748800
+      },
+      {
+        "commands": 22464,
+        "replies": 37440,
+        "rx": 112320,
+        "tx": 748800
+      }
+    ]
+  },
+  "snapshot": "f00e715709151408cfd9cb3b9bdce7ff9ccf4121f5bd1f4df2b4f4213ebe0805"
+}
