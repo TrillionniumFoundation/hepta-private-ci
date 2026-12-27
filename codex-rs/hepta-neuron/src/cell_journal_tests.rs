@@ -28,6 +28,8 @@ mod queue_cost;
 mod readback;
 #[path = "cell_representation_journal_tests.rs"]
 mod representation;
+#[path = "cell_role_journal_tests.rs"]
+mod roles;
 #[path = "cell_journal_transition_tests.rs"]
 mod transition;
 

@@ -457,3 +457,37 @@ mod memory;
 
 #[path = "cell_shared_temporal_tests.rs"]
 mod paired;
+
+#[test]
+fn role_bound_trace_retains_the_real_typed_checkpoint_across_reopen() {
+    let fixture = Fixture::new();
+    let base = temporal_definition();
+    let (desc, metrics) = super::roles::describe(&base, codex_hepta_types::CellRoleV1::Predictor);
+    let config = checked(base.bind_role(CellFamilyV1::Prediction, &scope("run1"), desc, metrics));
+    let encoder = TraceEncoder(Cell::new(/*value*/ 0));
+    let adapter = CellRoleEncoderV1(&encoder);
+    let mut model = RecordedModel::default();
+    let mut previous = Digest32::ZERO;
+    for (operation, time, observation) in [("first", 10, 4), ("next", 20, 0)] {
+        let mut journal = checked(CellOwnerJournalV1::open(
+            fixture.file("typed"),
+            fixture.witness(),
+            vec![CellJournalPartitionV1 {
+                scope: scope("run1"),
+                definition: config.clone(),
+                source_frontier: d("frontier"),
+                writer_epoch: 1,
+            }],
+            /*max_records*/ 64,
+        ));
+        let step = request(operation, time, observation);
+        let prepared = checked(prepare_cell_step(&config, &journal, &adapter, step, time));
+        let inferred = checked(infer_cell(prepared, &mut journal, &mut model, time + 1));
+        let proposal = checked(decide_cell(inferred, time + 2));
+        let committed = checked(commit_cell_step(&mut journal, proposal, time + 3));
+        assert_eq!(committed.checkpoint_before, previous);
+        previous = committed.checkpoint_after;
+    }
+    assert_eq!(model.features, vec![vec![4 * Q, 0], vec![0, 4 * Q]]);
+    assert_eq!((model.calls, model.reads, encoder.0.get()), (2, 0, 2));
+}

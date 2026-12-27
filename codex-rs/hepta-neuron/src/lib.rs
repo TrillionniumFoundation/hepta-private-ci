@@ -46,6 +46,7 @@ mod cell_mem_result;
 mod cell_mem_tests;
 mod cell_owner;
 mod cell_population;
+mod cell_role;
 #[cfg(test)]
 mod cell_test_support;
 mod cell_types;
@@ -209,6 +210,9 @@ pub use cell_population::CellDispatchTimingV1;
 pub use cell_population::CellPendingDispatchV1;
 pub use cell_population::CellPopulationRunV1;
 pub use cell_population::CellPreparedDispatchV1;
+pub use cell_role::CellFamilyV1;
+pub use cell_role::CellRoleEncoderV1;
+pub use cell_role::CellRoleKernelV1;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
 pub use cell_types::CellCandidateV1;

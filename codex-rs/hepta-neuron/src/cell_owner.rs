@@ -53,6 +53,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         writer_epoch: u64,
     ) -> Result<(), CellExecutionError> {
         let definition_digest = definition.semantic_digest()?;
+        if let Some(seal) = definition.native.role_seal() {
+            seal.check_scope(&scope)?;
+        }
         if scope.cell_id != definition.cell_id
             || scope.principal_digest.is_zero()
             || source_frontier.is_zero()

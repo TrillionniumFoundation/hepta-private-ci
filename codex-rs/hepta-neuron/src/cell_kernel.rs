@@ -19,7 +19,11 @@ pub type CellKernelTickV1 = SparseTick;
 
 pub(crate) mod sealed {
     /// Marker limiting the owner to audited built-in transition implementations.
-    pub trait Kernel {}
+    pub trait Kernel {
+        fn role_seal(&self) -> Option<&crate::cell_role::RoleSeal> {
+            None
+        }
+    }
     /// Marker limiting checkpoint creation to those transition implementations.
     pub trait Checkpoint {}
 }
