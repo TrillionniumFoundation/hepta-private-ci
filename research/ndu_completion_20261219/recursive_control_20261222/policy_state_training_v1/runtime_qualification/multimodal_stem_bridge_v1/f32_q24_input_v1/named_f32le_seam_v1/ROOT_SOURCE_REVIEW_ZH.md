@@ -1,0 +1,13 @@
+# 按名称绑定的 F32LE→Q24→stem→shared Encoder 接口：Root 审阅
+
+源码候选基于PR8822的4521eb5a534b5b944390c6f3637d484d5866d57e。原始完整包6a60a59c25a745298edded30c6abb10fbcf8af8d为407196B，SHA256 ae04a9a37c9d6aced6b23bc593bcc556e9c696864449d86b285daf60214bea02。全部25 payload和独立MANIFEST已读取，48项Root来源/差分/请求接合通过。
+
+已审阅完整生产API、15个常规测试、一个显式ignored的真实数据测试、两项Python准备器及原始数值接口。新增模块346行，lib +8行；原F32 primitive、stem、shared-owner算术及262144权重上限不变。源模型、tensor contract、目标Encoder、generation、完整stem manifest与名称/shape都必须一致。F32LE输入逐word RNE之后仍使用原stem向零截断。
+
+本轮授权执行保留的prepare→test→fix→fmt常规资格，逐阶段接合原H及源码，结果另行保留。候选封存时没有执行结果。常规预期347个通过，另有1个明确ignored外部数据case；实际数必须来自日志。测试在fix/fmt前完成，不作格式化后的重复测试。
+
+真实E64私有ZIP当前路径和派生fixture SHA仍未知，不派私有提取或ignored case。源码准备中只对提取器作语法编译，不读取媒体或encoder文件。已有unit的选择、E64/MP1模态顺序差异已经从原worker核对；实际49152 words仍须真正取回后验证。
+
+调用计数勘误：未来ignored case包含49152次直接F32原语参考核对，加project侧49152次，合计98304次；真实raw负例另最多768次，总上界99072。BUDGET.json中的converted_word_calls=49152指project侧，不能解释成全部原语调用。本轮ignored case不执行，实际该部分调用为0。
+
+固定768→2探针及CaptureDriver仅验证接口。没有新增learned权重、真实shared模型推理或输出decoder。保存样本和模型端收益继续作为独立未完成项。

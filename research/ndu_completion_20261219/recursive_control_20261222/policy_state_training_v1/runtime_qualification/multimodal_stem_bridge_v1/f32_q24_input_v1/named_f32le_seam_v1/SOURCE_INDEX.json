@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.e64-f32-neuron-delivery-index.v1",
+  "base_head": "4521eb5a534b5b944390c6f3637d484d5866d57e",
+  "bundle": {
+    "blob": "6a60a59c25a745298edded30c6abb10fbcf8af8d",
+    "bytes": 407196,
+    "sha256": "ae04a9a37c9d6aced6b23bc593bcc556e9c696864449d86b285daf60214bea02",
+    "full_equal": true
+  },
+  "manifest": {
+    "blob": "9df9dff7e5404056e522284e996a1db22ded4b62",
+    "bytes": 4451,
+    "sha256": "3d93e147a388e246d8b3959c3b2fed2d074403796712864c14f55c474114fd2c",
+    "full_equal": true
+  },
+  "reconstruction": "Read EXECUTION_BUNDLE; all 25 payloads have their exact UTF8 content plus bytes/SHA. INDEX plus bundle reconstruct the whole candidate; MANIFEST independently lists every pin.",
+  "entrypoints": {
+    "prepare": "prepare_e64_f32_neuron.py",
+    "public_api": "candidate/codex-rs/hepta-neuron/src/multimodal_f32_input.rs",
+    "ordinary_tests": "candidate/codex-rs/hepta-neuron/src/multimodal_f32_input_tests.rs",
+    "private_saved_sample": "candidate/codex-rs/hepta-neuron/src/multimodal_f32_e64_tests.rs",
+    "private_extractor": "prepare_e64_private_fixture.py",
+    "requests": "REQUESTS.json",
+    "contract": "CONTRACT.json",
+    "scope": "REVIEW_ZH.md"
+  },
+  "read_order": [
+    "REVIEW_ZH.md",
+    "CONTRACT.json",
+    "candidate/codex-rs/hepta-neuron/src/multimodal_f32_input.rs",
+    "candidate/codex-rs/hepta-neuron/src/multimodal_f32_input_tests.rs",
+    "candidate/codex-rs/hepta-neuron/src/multimodal_f32_e64_tests.rs",
+    "prepare_e64_private_fixture.py",
+    "prepare_e64_f32_neuron.py",
+    "LIB_DELTA.patch",
+    "PREPARE_DELTA.patch",
+    "REQUESTS.json",
+    "STATIC_JOINS.json"
+  ],
+  "scientific_limits": {
+    "original_projector_cap": 262144,
+    "original_F32_and_stem_and_shared_sources_unchanged": true,
+    "new_model_forwards": 0,
+    "new_learned_weights": 0,
+    "real_E64_archive_read": false,
+    "all_new_H_actuals": null,
+    "ordinary_unit_tests_are_not_real_bank_acceptance": true
+  },
+  "scope_counts": {
+    "new_production_Rust_module_lines": 346,
+    "new_unit_tests": 15,
+    "ignored_private_actual_test": 1,
+    "rust_candidate_files": 4,
+    "lib_delta_added_lines": 8,
+    "prepare_lines": 228,
+    "private_extractor_lines": 283,
+    "static_joins": 32,
+    "payloads": 25
+  },
+  "blocker": "The exact original private E64 ZIP/current path remains unavailable. Only the public complete worker and original aggregate/audit reports were read; archive path and derived fixture SHA stay null.",
+  "normal_ref_updates": 0,
+  "new_execution_actuals": null
+}
