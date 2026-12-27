@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ndu.grid16.functional-qualification.v1",
+  "cases": 282,
+  "valid_covariance_cases": 227,
+  "invalid_covariance_cases": 55,
+  "actual_native_matches_fraction_oracle": true,
+  "baseline_equals_candidate": true,
+  "runs": {
+    "baseline": {
+      "correct_cases": 282,
+      "median_elapsed_ns": 3043.5,
+      "mean_elapsed_ns": 3051.223404255319,
+      "total_native_ns": "860445",
+      "warmup": 0,
+      "repetitions": 1,
+      "timing_scope": "ctypes scalar call including FFI overhead"
+    },
+    "candidate": {
+      "correct_cases": 282,
+      "median_elapsed_ns": 3115.5,
+      "mean_elapsed_ns": 3193.0141843971633,
+      "total_native_ns": "900430",
+      "warmup": 0,
+      "repetitions": 1,
+      "timing_scope": "ctypes scalar call including FFI overhead"
+    }
+  },
+  "planned_workload_complete": true,
+  "report_complete": true,
+  "termination_confirmed": true,
+  "native_artifact_sha256": "1d851dca544e31ec92718a64cbf8dfe7820cc6fab511f6de0eb56d7502aa30ba",
+  "source_sha256": "9e148712bc2006cb2ec587360e5e3cf19036f6d48e969cf3e9624cadad405c94",
+  "core_sha256": "52fb596e2bbf0238a18829e5dace791770654eb6b6b12f3e51ff9e0603252428",
+  "performance_improvement_claimed": false
+}
