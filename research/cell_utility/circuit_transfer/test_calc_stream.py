@@ -52,6 +52,12 @@ class Replay(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.stream(["4 and 5"]*8,s.Cell(-1),lambda *a:None,lambda b,out:out.clear())
 
+    def test_end_of_stream(self):
+        report = json.loads((p.HERE/"calc_stream.json").read_bytes())
+        self.assertEqual(sum(x["ok"] for x in report["accepted"]),455)
+        self.assertEqual(sum(report["rounds"][-1]["before"]),396)
+        self.assertEqual([r["shared"][3]-r["local"][3] for r in report["receivers"]],[5,7,4,6])
+
     def test_merge(self):
         cells = [s.Cell(k) for k in range(4)]
         feat = p.features("four green apples and five pears")
