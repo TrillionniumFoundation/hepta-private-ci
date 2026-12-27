@@ -254,3 +254,483 @@
 +  "source": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1",
    "files": {
      "minilm_start.py": {
+-      "bytes": 36323,
+-      "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
++      "bytes": 38725,
++      "sha256": "d3f20f44880cbc3ab4478304fee8410e2648412ec656b831821651383b8259dd"
+     },
+     "minilm_epoch.py": {
+       "bytes": 5451,
+@@ -46,14 +46,6 @@
+       "bytes": 4714,
+       "sha256": "9b71e446c2b52322a81e45ca922774c38178c7db178d7bbcf508437e50af33a3"
+     },
+-    "conditioned_operator_cases.py": {
+-      "bytes": 7759,
+-      "sha256": "d31d75bfefcf8a5daba5ebbfbc10f554b5141cb4f40e57493bf6529822a0afae"
+-    },
+-    "refit_saved_critic.py": {
+-      "bytes": 11813,
+-      "sha256": "54d2638d76d57bb06d44e747afd6364bec2aec4cc39d185466317770a33e43cf"
+-    },
+     "NUMERIC_BINDING.json": {
+       "bytes": 47926,
+       "sha256": "10ad19597036d648b8cfca414bda258329c6842c55dfd26fb2f6ef91d1e3d47c"
+@@ -87,12 +79,32 @@
+       "sha256": "33a6573e04f97f0725e74312ad63e09a3fc60d10ccdeb46922df5cb17a680c98"
+     },
+     "SAVED_INPUTS.json": {
+-      "bytes": 93381,
+-      "sha256": "f3c1c613e1102e0a545a3b579391c5e173f713099ea75678a63aab93bdd24c5d"
++      "bytes": 94148,
++      "sha256": "84bcd8117ec3f64d7c6a8f2a658c47f8ee5926b16a9061156eaf93d20624e9cb"
+     },
++    "refit_recursive_critic.py": {
++      "bytes": 25187,
++      "sha256": "4a532c95991e1dfa10854349afb26288be8f05408dfc1ed6c3fe3278e7700daf"
++    },
++    "recursive_runtime.py": {
++      "bytes": 9980,
++      "sha256": "7ee854fb903f2b3cbaf624bd38fb05fe78a68edb8604fe75b52ca3417312fc4c"
++    },
++    "english_pair_recursive.py": {
++      "bytes": 19787,
++      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa"
++    },
++    "english_recursive_saved_bridge.py": {
++      "bytes": 16206,
++      "sha256": "e94aa33b4fe90e07ca7fd2d9a98579b455b1f49449e8da9200b2be597fe4881b"
++    },
++    "RECURSIVE_OBJECTIVE.json": {
++      "bytes": 1782,
++      "sha256": "c2b5028c6c0ee7b1c3dc5086d92a6c426937485a15fa01d40aeb9fdab13989d4"
++    },
+     "AUTH.template.json": {
+-      "bytes": 4364,
+-      "sha256": "c061fbdcd750aead238bb2bddd8697c27c9775c5187f9566ae2993c5a5b2143d"
++      "bytes": 8664,
++      "sha256": "6de4c37c5a14683ba135474aa22ff6015111ff24c5b93589c60b945953a230ab"
+     }
+   }
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.english384.conditioned-resource-contract.v1",
++  "schema": "hepta.english384.recursive-resource-contract.v1",
+   "outer": {
+     "H_seconds": 600,
+     "work_seconds": 540,
+@@ -14,7 +14,7 @@
+     "encoder_forwards": 0,
+     "task_fits": 0,
+     "preference_fits": 0,
+-    "teacher_rebuilds": 0,
++    "teacher_rebuilds": 1,
+     "calibration_or_test_evaluation": 0
+   },
+   "fit": {
+@@ -46,35 +46,9 @@
+     "teacher_conversion_values": 896,
+     "quantized_coefficients_checked": 3204
+   },
+-  "operator_cases": {
+-    "cases": 12,
+-    "named_checks": 60,
+-    "model_calls": 0,
+-    "fits": 0,
+-    "public_calls": {
+-      "l1_projection_exact_direct": 4,
+-      "project_l1": 3,
+-      "project_l2": 3,
+-      "project_bias": 5,
+-      "lipschitz_bounds": 1,
+-      "column_objective": 3,
+-      "zero_objective": 1,
+-      "descent_gate": 2,
+-      "selected_gap": 3,
+-      "local_regret_upper": 2,
+-      "controls": 2,
+-      "nominal_budget": 2
+-    },
+-    "exact_l1_including_wrappers": 7,
+-    "objective_dot_terms": 3,
+-    "objective_rows": 3,
+-    "objective_ridge_square_terms": 3,
+-    "expected_rejected_selected_mask_calls": 1,
+-    "qualification_counters_separate_from_fit": true
+-  },
+-  "total_new_exact_objective_calls": 803,
+-  "total_new_exact_objective_dot_terms": 143360003,
+-  "counter_scope": "AUTH matrix_multiply/exact_objective fields are critic-phase counters. The separate operator phase has three one-term objective calls, hence H-level totals 803 and 143360003. Operator tests are not fits or model forwards.",
++  "total_new_exact_objective_calls": 800,
++  "total_new_exact_objective_dot_terms": 143360000,
++  "counter_scope": "Exactly one new 200-update stable critic phase. No old operator qualification is rerun. Recursive teacher, exact target/design joins, integer readout and audit are additional measured work below.",
+   "io": {
+     "main_read_requested_bytes": 1073741824,
+     "main_write_bytes": 268435456,
+@@ -84,7 +58,7 @@
+     "main_fsync_calls": 8196,
+     "per_output_file_bytes": 16777216,
+     "output_file_cap": 4096,
+-    "normal_output_file_count": 34,
++    "normal_output_file_count": 40,
+     "epoch_read_requested_bytes": 2147483648,
+     "epoch_read_calls": 16384,
+     "epoch_explicit_opens": 4100,
+@@ -93,15 +67,23 @@
+     "epoch_files_per_reader": 512
+   },
+   "known_minimum_reads": {
+-    "selected_original_members": 268,
+-    "selected_original_bytes": 3372731,
+-    "selected_two_pass_returned_bytes": 6745462,
++    "selected_original_members": 270,
++    "selected_original_bytes": 3385870,
++    "selected_two_pass_returned_bytes": 6771740,
+     "old_MF_and_RESULT_each_pass_bytes": 2187231,
+     "old_MF_and_RESULT_two_pass_returned_bytes": 4374462,
+-    "native_source_members": 24,
+-    "native_source_bytes": 557156,
++    "native_source_members": 27,
++    "native_source_bytes": 618433,
+     "original_runtime_catalog_files": 182,
+-    "original_runtime_catalog_bytes": 104570698
++    "original_runtime_catalog_bytes": 104570698,
++    "approved_extension_files_cap": 32,
++    "approved_extension_bytes_cap": 67108864,
++    "extension_evidence_members": 3,
++    "extension_evidence_bytes_cap": 10518528,
++    "approved_extension_actual_files": 10,
++    "approved_extension_actual_bytes": 281398,
++    "extension_evidence_actual_bytes": 594228,
++    "extension_evidence_two_pass_bytes": 1188456
+   },
+   "headroom": {
+     "filesystem": "/dev/shm",
+@@ -118,5 +100,90 @@
+     "library_import_IO": "Application counters exclude import internals. The inherited epoch hashes the allowed catalog and loaded set before/after; imports may involve additional OS I/O.",
+     "runtime_first_use": "Before/after library, alias, module and mapping equality is mandatory; lazy new files/modules fail the epoch and are not automatically admitted.",
+     "wall_time": "No claim each high-level BLAS or OS operation returns before its next Python clock check. H600 is the external finite execution bound; a deadline failure retains the available prefix."
++  },
++  "prior_qualifications": {
++    "stable_12_cases_60_checks": "previous accepted actual; no replay",
++    "nonzero_8_cases_37_checks": "previous accepted actual; no replay",
++    "source_reuse_does_not_admit_new_runtime": true
++  },
++  "teacher": {
++    "calls": 1,
++    "fit_rows": 64,
++    "groups_cap": 320,
++    "terminal_atoms": 320,
++    "refine_atoms": 256,
++    "phi_calls": 256,
++    "feature_words": 98304,
++    "target_slots": 896,
++    "risk_atoms": 1152,
++    "rational_ops_cap": 200000,
++    "guards_cap": 200000,
++    "rational_bits_cap": 8192,
++    "input_identity_bytes_cap": 16777216
++  },
++  "prepare": {
++    "calls": 1,
++    "feature_words": 256000,
++    "target_slots": 896,
++    "risk_atoms": 640,
++    "nodes_cap": 320,
++    "guards_cap": 100000,
++    "rational_results_cap": 20000,
++    "rational_bits_cap": 8192,
++    "fit_calls": 0,
++    "model_calls": 0
++  },
++  "target_join": {
++    "unscaled_qstar_slots": 896,
++    "exact_div64_comparisons": 896,
++    "integer_string_parses": 3584,
++    "F64_feature_word_comparisons": 256000,
++    "F64_target_mask_comparisons": 1280
++  },
++  "post_export_readout": {
++    "rows": 320,
++    "head_attempts": 2560,
++    "head_returns": 2560,
++    "projection_multiplies": 3932160,
++    "attention_pairs": 2560,
++    "control_multiplies": 40960,
++    "control_returns": 1280,
++    "clip_decisions": 1280,
++    "selected_actions": 320,
++    "task_reader_calls": 0,
++    "P_step_calls": 0,
++    "encoder_forwards": 0
++  },
++  "actor_audit": {
++    "calls": 1,
++    "score_words": 1280,
++    "evaluated_nodes_cap": 640,
++    "policy_evaluations": 2,
++    "rational_results_cap": 20000,
++    "guards_cap": 100000,
++    "rational_bits_cap": 8192,
++    "phi_calls_cap_each_policy": 256,
++    "total_teacher_plus_two_policy_phi_cap": 768,
++    "new_fits": 0,
++    "adoption": false
++  },
++  "runtime_extension": {
++    "observer_run_separate": true,
++    "observation_H": {
++      "job_id": "1a2b4ac040b-d253-360c5",
++      "request_digest": "364c343789f3bc92713f55b579861c747433309bb3925f9e55b96587d20d5e03",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal": true,
++      "stdout_eof": true,
++      "stderr_eof": true
++    },
++    "extra_files": "The exact 10 Root-approved observed files,281398 bytes; all182 unchanged",
++    "current_preflight_all_files_before_fraction_import": true,
++    "fresh_full_loaded_epoch_required": true,
++    "observational_H0_is_not_numeric_qualification": true,
++    "observation_publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
++    "new_scientific_epoch": null
+   }
+ }
+--- a/OUTPUT_CONTRACT.json
++++ b/OUTPUT_CONTRACT.json
+@@ -1,9 +1,8 @@
+ {
+-  "schema": "hepta.english384.conditioned-output-contract.v1",
+-  "output": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1",
++  "schema": "hepta.english384.recursive-output-contract.v1",
++  "output": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/run_v1",
+   "normal_files": [
+     "EPOCH_BEFORE.json",
+-    "OPERATOR_CHECKS.json",
+     "TRAIN_CRITIC.json",
+     "CRITIC_emit_left_MASTER.json",
+     "CRITIC_emit_left_HEAD.json",
+@@ -32,15 +31,22 @@
+     "CRITIC_Q24.json",
+     "CRITIC_QUANTIZATION_CERTIFICATE.json",
+     "TEACHER_F64_ROUNDING.json",
++    "RECURSIVE_TEACHER.json",
++    "RECURSIVE_FIT_PROBLEM.json",
++    "RECURSIVE_TARGETS.json",
++    "RECURSIVE_TRAINED_BUNDLE.json",
++    "QUANTIZED_FIT_SCORES.json",
++    "RECURSIVE_ACTOR_AUDIT.json",
++    "RECURSIVE_WORK.json",
+     "SCIENCE_STATE.json",
+     "EPOCH_OBSERVATIONS.json",
+     "RESULT.json",
+     "OUTPUT_MANIFEST.json"
+   ],
+-  "normal_file_count": 34,
+-  "result_schema": "hepta.english384.conditioned-fit-run.v1",
+-  "summary_schema": "hepta.english384.conditioned-summary.v1",
+-  "manifest_schema": "hepta.english384.conditioned-outputs.v1",
++  "normal_file_count": 40,
++  "result_schema": "hepta.english384.recursive-fit-run.v1",
++  "summary_schema": "hepta.english384.recursive-summary.v1",
++  "manifest_schema": "hepta.english384.recursive-outputs.v1",
+   "success": {
+     "H_exit": 0,
+     "full_output_durable_terminal": true,
+@@ -49,8 +55,6 @@
+     "summary_first_error": null,
+     "summary_late_output_error": null,
+     "cleanup_errors": [],
+-    "operator_cases": 12,
+-    "operator_checks": 60,
+     "critic_fit_attempts": 1,
+     "critic_fit_returns": 1,
+     "critic_completed_updates": 200,
+@@ -63,15 +67,22 @@
+     "calibration_rows_consumed": 0,
+     "test_rows_consumed": 0,
+     "source_before_after": "full pins and metadata equal",
+-    "saved_inputs_before_after": "all268 full pins and original nine-field metadata",
++    "saved_inputs_before_after": "all270 exact full pins and original nine-field metadata",
+     "new_epoch": "complete before+after file/module/map/alias equality",
+     "old_evidence": "original MF/RESULT unchanged; RESULT never parsed",
+-    "full_manifest": "33 other files with full pins, incomplete/unobserved empty; manifest separately read and pinned"
++    "full_manifest": "39 other normal files with full pins, incomplete/unobserved empty; manifest separately read and pinned",
++    "old_operator_qualification_replayed": false,
++    "recursive_teacher_attempts": 1,
++    "recursive_teacher_returns": 1,
++    "fit_outcome_rows": 64,
++    "quantized_readout_rows": 320,
++    "fit_actor_audit_complete": true,
++    "fractions_extension": "explicit Root-approved actual plus all182 and exact extras preflighted; three original evidence files unchanged"
+   },
+   "receipt_semantics": {
+     "persist": "{name,bytes,sha256}; original input pin map remains bare {bytes,sha256}",
+     "critic_fit_return": "Counts parent critic_fit pipeline including typed exports. Inspect science.fits.critic.completed_updates and trace.complete separately to identify a fit completed before later export failure.",
+-    "phase": "operator, fit, typed_export are separate. Immediately before entering critic_fit, typed_export becomes coupled_with_fit_pending, which makes no zero-export claim. On failure inspect actual CREATED HEAD/MASTER/EXPORT prefixes; even eight HEADs alone do not prove all exports. Only complete pipeline return and all terminal gates yield completed."
++    "phase": "Outer records pipeline; nested science phases record input/teacher/fit/typed_export/readout/audit. typed_export becomes coupled_with_fit_pending before critic_fit; actual CREATED complete/partial prefixes are authoritative. Audit arithmetic quality=false is retained, not a technical failure."
+   },
+   "failure_retention": {
+     "first_error": "Never replaced by later errors.",
+@@ -85,13 +96,26 @@
+     "test_quality_measured": false,
+     "natural_distribution_guarantee": false,
+     "original13": false,
+-    "Rust_or_Cell": false
++    "Rust_or_Cell": false,
++    "fit_table_quality_only": true,
++    "original_cheap_baseline_quality": null,
++    "nonzero_continuous_solver": false
+   },
+   "future_actual": {
+     "H": null,
++    "runtime_extension": null,
+     "result": null,
+     "manifest": null,
+-    "operator_result": null,
++    "teacher": null,
++    "fit": null,
++    "actor_audit": null,
+     "root_review": null
++  },
++  "observed_fractions_input": {
++    "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
++    "files": 10,
++    "bytes": 281398,
++    "original_pages": 9,
++    "current_scientific_epoch": null
+   }
+ }
+--- a/SOURCE_TARGET_MAP.json
++++ b/SOURCE_TARGET_MAP.json
+@@ -1,197 +1,327 @@
+ {
+-  "schema": "hepta.english384.conditioned-source-target-map.v1",
+-  "root": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1",
+-  "source": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1",
+-  "output_must_be_absent": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1",
+-  "authority": {
+-    "path": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/transport_v1/AUTH.critic.json",
+-    "template": {
+-      "name": "AUTH.template.json",
+-      "blob_sha": "6d0eea932106633d95176e5f266b0ed75c759c09",
+-      "bytes": 4364,
+-      "sha256": "c061fbdcd750aead238bb2bddd8697c27c9775c5187f9566ae2993c5a5b2143d"
+-    },
+-    "allowed_Root_changes": [
+-      "approved",
+-      "source_publication",
+-      "source_freeze",
+-      "expires_at_ms"
+-    ],
+-    "future_approved_sha256": null
+-  },
++  "schema": "hepta.english384.recursive-source-target-map.v1",
++  "root": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1",
++  "source": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1",
+   "files": [
+     {
+       "relative": "minilm_start.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/minilm_start.py",
+-      "blob_sha": "8b6369e80ac6698449dad6fa0bc7efe8d665ea74",
+-      "bytes": 36323,
+-      "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/minilm_start.py",
++      "name": "minilm_start.py",
++      "blob_sha": "8a0358dfd6f41c6092b334456caa5591521efec3",
++      "bytes": 38725,
++      "sha256": "d3f20f44880cbc3ab4478304fee8410e2648412ec656b831821651383b8259dd"
+     },
+     {
+       "relative": "minilm_epoch.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/minilm_epoch.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/minilm_epoch.py",
++      "name": "minilm_epoch.py",
+       "blob_sha": "a5f122db50c4e1baf02d6020aebe4deb3429b7d0",
+       "bytes": 5451,
+       "sha256": "f3c4e3953d5d52ee9d6f7a17b366992190770785d96393d97e266e2947c1a817"
+     },
+     {
+       "relative": "recovered_runtime.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/recovered_runtime.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/recovered_runtime.py",
++      "name": "recovered_runtime.py",
+       "blob_sha": "14bc62ea36985ae392dfb1c02967837b8a44ed7e",
+       "bytes": 11678,
+       "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6"
+     },
+     {
+       "relative": "rescore_runtime.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/rescore_runtime.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/rescore_runtime.py",
++      "name": "rescore_runtime.py",
+       "blob_sha": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+       "bytes": 17066,
+       "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab"
+     },
+     {
+       "relative": "bootstrap.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/bootstrap.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/bootstrap.py",
++      "name": "bootstrap.py",
+       "blob_sha": "a2ae85711a815b0424674cd4eb661dd214a79173",
+       "bytes": 3560,
+       "sha256": "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b"
+     },
+     {
+       "relative": "english_pair_math.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/english_pair_math.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/english_pair_math.py",
++      "name": "english_pair_math.py",
+       "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+       "bytes": 7124,
+       "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c"
+     },
+     {
+       "relative": "english_pair_fit.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/english_pair_fit.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/english_pair_fit.py",
++      "name": "english_pair_fit.py",
+       "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+       "bytes": 10797,
+       "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4"
+     },
+     {
+       "relative": "english384_head_export.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/english384_head_export.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/english384_head_export.py",
++      "name": "english384_head_export.py",
+       "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+       "bytes": 5609,
+       "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2"
+     },
+     {
+       "relative": "english_pair_reference.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/english_pair_reference.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/english_pair_reference.py",
++      "name": "english_pair_reference.py",
+       "blob_sha": "a9ff8ae53ab5f0810d46d86fa5069b03a964a2df",
+       "bytes": 22467,
+       "sha256": "26f0547bfcde1e753eaedac0296bc41064e480233918f0049734b923ee04810b"
+     },
+     {
+       "relative": "english_critic_conditioned.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/english_critic_conditioned.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/english_critic_conditioned.py",
++      "name": "english_critic_conditioned.py",
+       "blob_sha": "88fea676f01da443eaa4f05d80158474e028b721",
+       "bytes": 17566,
+       "sha256": "3079df6ee7e377b24decb72d1171482cf003c49161632e2e0e2104c3bad0f897"
+     },
+     {
+       "relative": "english_critic_certificates.py",
+-      "target": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/english_critic_certificates.py",
++      "path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/english_critic_certificates.py",
++      "name": "english_critic_certificates.py",
+       "blob_sha": "38cabc3b01a09a63b7ddb1f730f31d1e479de2db",
+       "bytes": 4714,
+       "sha256": "9b71e446c2b52322a81e45ca922774c38178c7db178d7bbcf508437e50af33a3"
