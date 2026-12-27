@@ -1,0 +1,33 @@
+{
+  "checks": 1527,
+  "constraints": 744,
+  "maximum_margin_change": "21955217284848748065/40564819207303340847894502572032",
+  "minimum_margin_after": "876962392142609/9007199254740992",
+  "minimum_margin_before": "493685937811665630333934507651/5070602400912917605986812821504",
+  "new_actual_T_owner_output_and_NDU_still_required": true,
+  "new_model_solver_codec_score_native_target_calls": 0,
+  "only_changed_indices": [
+    4531,
+    5891
+  ],
+  "original_failed_science_unchanged": true,
+  "passed": true,
+  "projected_parameter_words": 6392,
+  "schema": "ndu.root.complete-Direct-projection-review.v1",
+  "source_pins": {
+    "proposed/tb2_box_projection.py": {
+      "bytes": 2319,
+      "sha256": "d136e3d2d5da1afaec48e78620a3dc5d9eed61487a6a1f27cdf083d96054a4a8"
+    },
+    "proposed/tb2_training.py": {
+      "bytes": 7934,
+      "sha256": "c56e1f939f67b225c0ac1b448c0a3c280c218e08eba69982037826dfc1247e34"
+    },
+    "verify_saved_projection.py": {
+      "bytes": 12733,
+      "sha256": "c2c0a30ab8e3015bbfb29c674fc27578e8b0632ef6d6877b5d122bfb3c323e76"
+    }
+  },
+  "source_review": "Projection only changes outside-box parameters, retains raw gamma/return, applies to both candidates; owner uses projected_x; exact margins precede separate actual payload and objective gates.",
+  "unchanged_constraints": 556
+}

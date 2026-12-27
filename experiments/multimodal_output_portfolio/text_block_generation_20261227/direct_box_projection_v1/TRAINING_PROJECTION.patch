@@ -1,0 +1,42 @@
+--- original/tb2_training.py
++++ proposed/tb2_training.py
+@@ -11,6 +11,7 @@
+ import text_block as block
+ from tb2_alignment import propose
+ from tb2_contract import BETA,LP_METHOD,LP_OPTIONS
++from tb2_box_projection import project_parameters
+ 
+ VARIABLES=6393
+ 
+@@ -93,9 +94,11 @@
+     x=returned.get('x')
+     if (returned.get('status')!=0 or returned.get('success') is not True
+         or type(x) is not np.ndarray or x.dtype.str!='<f8' or x.shape!=(VARIABLES,)
+-        or not np.isfinite(x).all() or np.any(np.abs(x[:6392])>4)
++        or not np.isfinite(x).all()
+         or not 0<float(x[-1])<=4):return report
+-    values=[];v=x[:6392].reshape(4,94,17)
++    projected,projection=project_parameters(x)
++    report.update(projected_x=projected,parameter_projection=projection)
++    values=[];v=projected[:6392].reshape(4,94,17)
+     for sample_id,slot,offset,t,c in m['constraint_labels']:
+         s=samples[sample_id];f=tuple(F.from_float(float(z)) for z in s['feature_words'])+(F(1),)
+         difference=sum(((F.from_float(float(v[slot,t,j]))-F.from_float(float(v[slot,c,j])))*f[j]
+@@ -105,7 +108,7 @@
+     minimum=min(values)
+     report.update(exact_margin_values=tuple(values),minimum_exact_margin=minimum,
+         saved_solver_gamma=float(x[-1]),supported=minimum>0,
+-        reason='positive exact margins of returned F64 words' if minimum>0 else 'nonpositive exact returned-word margin')
++        reason='positive exact margins of projected F64 words' if minimum>0 else 'nonpositive exact projected-word margin')
+     # This proves only the real affine stored-word expression, not the later
+     # scalar-F64 implementation or hard payload; those are separately executed.
+     return report
+@@ -117,7 +120,7 @@
+     returned=meter.call('bounded_T_LP',lambda data:_solve(data,meter),m)
+     check=meter.call('exact_T_margin_check',inspect_return,samples,m,returned)
+     if check['supported']:
+-        vectors=returned['x'][:6392].reshape(4,94,17)
++        vectors=check['projected_x'][:6392].reshape(4,94,17)
+         w=owned(vectors[:,:,:16]);b=owned(vectors[:,:,16])
+     else:w=zero.weight;b=zero.bias
+     owner=meter.call('new_T_candidate_owner',block.make_owner,old_owner,w,b,

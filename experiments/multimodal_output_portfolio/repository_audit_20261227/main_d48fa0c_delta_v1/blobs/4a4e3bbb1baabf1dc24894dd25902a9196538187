@@ -1,0 +1,85 @@
+{
+  "GPU_payloads_copied_or_downloaded": 0,
+  "all_hook_returns": null,
+  "current_actual_model_calls": 0,
+  "current_preflight": {
+    "bytes": 2562,
+    "sha256": "e45122510d80f6e1190f75528bcf9056cc8d0a792d857322ee5e1dc5110734a5"
+  },
+  "current_reasons": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "forward_profile": "FP32 frozen eval no-grad; ACT pairs retain historical batch/order but historical grad-enabled first pass is not claimed bitwise identical.",
+  "historical_release": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+  "input_qualification": {
+    "bytes": 477,
+    "sha256": "5308a46112e2b73c00332c33c46f621c76508ec14675fe98e9b925feb427c29f"
+  },
+  "layer_inputs": {
+    "act_head.2": {
+      "edit_support": "2 output rows, first64input columns, rank1 LoRA",
+      "last_dimension": 256,
+      "retained_input": "complete256; separately declare64editable columns"
+    },
+    "scorer.1": {
+      "edit_support": "4 original selected output rows, rank2 LoRA",
+      "last_dimension": 768
+    },
+    "scorer.3": {
+      "edit_support": "1 output row, rank1 LoRA",
+      "last_dimension": 768
+    }
+  },
+  "model_calls": {
+    "ACT_ordered_pairs_per_arm": 20,
+    "PRICE_single_rows_per_arm": 32,
+    "arms": [
+      "parent",
+      "candidate"
+    ],
+    "total_actual_target_pre_hooks": 312,
+    "total_complete_model_calls": 104
+  },
+  "new_holdout_rows": 0,
+  "new_optimizer_or_backward_calls": 0,
+  "on_disk_unit_release": "5662989b3ad20f9f05f3d9aa5995286d64c4b416a55ebb3638fcf772e52b3743",
+  "planned_execution_caps": {
+    "CPUQuota_percent": 150,
+    "automatic_retries": 0,
+    "cgroup_MemoryMax_bytes": 6442450944,
+    "worker_timeout_seconds": 600
+  },
+  "qualification_gate": "All 64 historical PRICE probability vectors (32 per model arm) must match every saved float word; retain failed outcome and do not relax tolerance.",
+  "request_identity": {
+    "bytes": 4441,
+    "sha256": "058bfc75d6522a6276c694a4a03ac619f703e49f85eae714fe7dc22fb76b95ba"
+  },
+  "resource_policy": {
+    "gate_source_sha256": "2eb29494f25e7c94c7d9b109e36479e01044c5d5e846aee252634f97ebea1cc7",
+    "max_full_PSI_avg10": 1.0,
+    "max_full_PSI_avg60": 0.1,
+    "max_shared_heavy_workers": 1,
+    "minimum_MemAvailable_bytes": 8589934592
+  },
+  "running_and_on_disk_unit_release_are_distinct_observations": true,
+  "same_seen_TRAIN_only": true,
+  "schema": "hepta.wsp.laya-activation-capture-prepared-protocol.v1",
+  "scope_limits": [
+    "Current live quote readiness, future market data and efficacy are not inferred from replay.",
+    "F32 no-grad ACT observation is not a claimed reproduction of historical gradient-enabled first-pass dispatch.",
+    "The source-bound GPU/hook/word-identity paths remain unexecuted until admission passes.",
+    "Base-file existence and expected manifest hash do not equal a fresh full model-byte hash."
+  ],
+  "source_pins": {
+    "capture_core.py": {
+      "bytes": 15146,
+      "sha256": "25976ede7cfa2c2201181d56fdcbf27e6d8ba90fdb0a67a7e28a3a001c8f12a5"
+    },
+    "supervise_capture.py": {
+      "bytes": 16048,
+      "sha256": "3792f75dc752fa811755734812a0e5d3c3f3d5c02f751e65bf0475e743797bd3"
+    }
+  },
+  "status": "PREPARED_AND_INPUT_QUALIFIED; GPU_CAPTURE_NOT_EXECUTED"
+}
