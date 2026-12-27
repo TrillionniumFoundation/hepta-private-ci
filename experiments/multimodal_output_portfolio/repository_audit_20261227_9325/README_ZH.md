@@ -18,9 +18,14 @@
 - [实际 MM4 原生反向与可携带完整梯度导出](../mm4_native_reverse_20261227_9325/COMPACT_EXPORT_ZH.md)。
 - [固定 SSE／文字概率监督 terminal](../supervised_sse_terminal_20261227_9325/)。
 - [真实 B2 一次联合更新与独立完整读回](../supervised_joint_once_20261227_9325/README_ZH.md)。
+- [同起点独立 Direct 训练与完整原档独读回](../supervised_direct_once_20261227_9325/README_ZH.md)。
+- [保存硬输出表的精确费用支配与路由收益上界](../routing_ceiling_20261227_9325/README_ZH.md)。
+- [连续生成速率、预算影子价格和启动决策的精确配置器](../continuous_budget_portfolio_20261227_9325/README_ZH.md)。
 - [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照；[CPU28 完整实际成功与独立读回](../cpu28_actual_20261227_9325/STATUS_ZH.md) 单独保留。
 
 联合更新的真实硬 CE 从 0.8021760375 增为 0.8044550327；同权重最佳静态为 0.8176315271，差距仍为负。96 对变化 payload 全为 numeric，硬文本未变。这是已见开发数据上的有限一步，尚未建立动态方案优于静态、端到端语义训练或通用 foundation 能力。
+
+独立 Direct 的固定 static15 硬 CE 从 0.8158459994 增为 0.8171203397，最佳静态诊断为0.8176203162。保存表的有理数计算证明当前 paid 分支净值全部低于 Stop；精确的逐行 oracle 增益 (1/2000,0) 又证明额外 critic 费不能由固定16菜单选择收益覆盖。新的连续速率配置器解决明确的对角QP局部问题，未修改两种训练候选或 N7 协议。
 
 ## 完整结构证据
 
