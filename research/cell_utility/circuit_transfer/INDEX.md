@@ -2,10 +2,13 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE172.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f1275b2f37bca47af339f44ae5adbd4b24ba556/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_MENU.md) · [架构与论文](DESIGN_REVIEW.md) · [数值终态与计价](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE190.md) · [主干合并反例](UPDATE195.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
+| 来源退出能否准确撤回 | [两架构](MENU_RETRACT.md)各核对 864 次事件，每次 2,320 个实例，选择与独立批解一致 | 只撤回受控小头上的动作监督，最后一个支持者退出才减少训练行 |
+| 固定表示上直接编辑比反传快多少 | [训练目标](MENU_OBJECTIVE.md)与[两机实测](MENU_COST.md)显示三源 E5 直接解比线性两步拟合快，正确数 413 对 425 | 线性两步在四种语言上退步。整体没有无条件替换证据 |
+| 多个有用编辑能否相加 | [E6 组合反例](UPDATE195.md)和[整任务路由界](MENU_MIX.md) | 合并后均值下降。互斥执行的费用上限很低 |
 | 有独立结果时能不能从别的 Cell 学 | [新题库](CALC_REPLICATE.md)三端在线对 402、364、455/1,491，冻结旧头 339，最强固定动作 336 | 要靠新题结果学习。原有程序直接跨库只有 24/1,000 |
 | 合计增益能否保证各户不亏 | [跨库独立复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f1275b2f37bca47af339f44ae5adbd4b24ba556/qualification/trajectory-useful-learning/circuit_transfer/CALC_POOL.md)在 24 条路径上给出固定补偿反例 | 只有事后条件界，未结算 |
 | 能否独立复现 | [联合命令](CALC_REPRODUCE.md)从五份原始文件重建 [14 项结果](calc_reproduced.json) | 13 项逐字节一致，计时项核对得分、选择及误差 |
@@ -348,6 +351,14 @@
 [03:42 UTC 两仓更新](UPDATE172.md)核对 16 个移动分支和 178 个 Markdown 对象。相同合成权重遇到信号反转仍会退步，原有成功身份和总成功数需要分开验收。
 
 [CogComp Aggregate 迁移](CALC_REPLICATE.md)中，固定三端在线学习对 402、364、455 题，冻结旧读出对 339 题，最强固定动作 336 题。原补偿在新题库上使一个接收端最坏净亏 11.88533 分。
+
+## 多语言与稀疏回路
+
+[双源分步](MENU.md) · [核验预算](MENU_BUDGET.md) · [历史价值](MENU_VALUE.md) · [开发标签](MENU_LABEL.md) · [三源与冻结表示](MENU_THREE.md) · [退出与重放](MENU_RETRACT.md) · [独立核对](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/MENU_CHECK.md)
+
+[四端自选连接](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/MENU_GRAPH.md)答对 1,028/2,320，比同边数固定图多 8 条，全连接还多 15 条。另见[固定算术图](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/CALC_GRAPH.md)、[在线试探](CALC_PEER.md)和[随机对照](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/CALC_CHOICE.md)。
+
+[两仓联合复现](MENU_REPLAY.md) · [最新摘要校验](verify_joint.py) · [核验输出与时间范围](joint_heads.json) · [增量审计](UPDATE182.md) · [全部可见分支](UPDATE190.md) · [主干更新](UPDATE195.md)
 
 ## 阻碍真实部署的证据缺口
 
