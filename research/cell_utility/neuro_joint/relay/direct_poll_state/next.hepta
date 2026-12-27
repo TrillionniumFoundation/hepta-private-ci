@@ -1,0 +1,98 @@
+hia-asm.v1 hepta.hia.program.v8 poll_state
+fn choose(frame:readbuf,reply:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,reply:mutbuf)
+  n:usize = buffer.len(frame)
+  m:usize = buffer.len(reply)
+  width:usize = const() {"value":3}
+  a:bool = compare.eq(n,width)
+  b:bool = compare.eq(m,width)
+  shape:bool = bool.and(a,b)
+  branch shape load(frame,reply) invalid()
+block load(x:readbuf,y:mutbuf)
+  c0:u32 = const() {"value":0}
+  c1:u32 = const() {"value":1}
+  c2:u32 = const() {"value":2}
+  c4:u32 = const() {"value":4}
+  c5:u32 = const() {"value":5}
+  c7:u32 = const() {"value":7}
+  c8:u32 = const() {"value":8}
+  c15:u32 = const() {"value":15}
+  c16:u32 = const() {"value":16}
+  c19:u32 = const() {"value":19}
+  c30:u32 = const() {"value":30}
+  c32:u32 = const() {"value":32}
+  c201:u32 = const() {"value":201}
+  c256:u32 = const() {"value":256}
+  c309:u32 = const() {"value":309}
+  off0:usize = const() {"value":0}
+  r0:u8 = buffer.load(x,off0)
+  u0:u32 = int.cast(r0) {"mode":"wrap"}
+  off1:usize = const() {"value":1}
+  r1:u8 = buffer.load(x,off1)
+  u1:u32 = int.cast(r1) {"mode":"wrap"}
+  off2:usize = const() {"value":2}
+  r2:u8 = buffer.load(x,off2)
+  u2:u32 = int.cast(r2) {"mode":"wrap"}
+  sbits:u32 = bit.and(u2,c7)
+  supper:u32 = int.mul.wrap(sbits,c256)
+  s:u32 = int.add.wrap(u0,supper)
+  ibits:u32 = bit.and(u2,c8)
+  iupper:u32 = int.mul.wrap(ibits,c32)
+  i:u32 = int.add.wrap(u1,iupper)
+  mode:u32 = bit.and(u2,c16)
+  long:bool = compare.ne(mode,c0)
+  horizon:u32 = select(long,c309,c201)
+  tag:u32 = int.shr.checked(u2,c5)
+  cap:u32 = int.mul.wrap(i,c4)
+  lenok:bool = compare.lt(i,horizon)
+  stateok:bool = compare.le(s,cap)
+  tagok:bool = compare.le(tag,c2)
+  valid0:bool = bool.and(lenok,stateok)
+  valid:bool = bool.and(valid0,tagok)
+  next:u32 = int.add.wrap(i,c1)
+  sx:u32 = int.mul.wrap(s,c15)
+  lhs:u32 = int.add.wrap(sx,c30)
+  rhs:u32 = int.mul.wrap(next,c19)
+  strong:bool = compare.lt(lhs,rhs)
+  up:u32 = select(strong,c1,c0)
+  rare:bool = compare.eq(tag,c1)
+  stop:bool = compare.eq(tag,c2)
+  inc:u32 = select(rare,c4,up)
+  actual:u32 = select(stop,c0,inc)
+  new:u32 = int.add.wrap(s,actual)
+  newx:u32 = int.mul.wrap(new,c15)
+  lhs1:u32 = int.add.wrap(newx,c30)
+  rhs1:u32 = int.add.wrap(rhs,c19)
+  strong1:bool = compare.lt(lhs1,rhs1)
+  newaction:u32 = select(strong1,c1,c0)
+  endflag:bool = compare.eq(next,horizon)
+  three:u32 = const() {"value":3}
+  doneaction:u32 = select(endflag,three,newaction)
+  answer:u32 = select(stop,c2,doneaction)
+  sb:u32 = int.shr.checked(new,c8)
+  ib:u32 = int.shr.checked(next,c8)
+  ip:u32 = int.mul.wrap(ib,c8)
+  mid:u32 = int.add.wrap(ip,sb)
+  code:u32 = int.mul.wrap(answer,c32)
+  top:u32 = int.add.wrap(code,mode)
+  high:u32 = int.add.wrap(mid,top)
+  loS:u8 = int.cast(new) {"mode":"wrap"}
+  loI:u8 = int.cast(next) {"mode":"wrap"}
+  hi:u8 = int.cast(high) {"mode":"wrap"}
+  branch valid store(y,loS,loI,hi) bad()
+block store(out:mutbuf,ys:u8,yi:u8,yk:u8)
+  pos0:usize = const() {"value":0}
+  _ = buffer.store(out,pos0,ys)
+  pos1:usize = const() {"value":1}
+  _ = buffer.store(out,pos1,yi)
+  pos2:usize = const() {"value":2}
+  _ = buffer.store(out,pos2,yk)
+  rc:u32 = const() {"value":0}
+  ret(rc)
+block invalid()
+  c100:u32 = const() {"value":100}
+  ret(c100)
+block bad()
+  c101:u32 = const() {"value":101}
+  ret(c101)
+end
