@@ -48,5 +48,34 @@ class Port(unittest.TestCase):
         self.assertEqual(sum(z["masks"]["15"]["extra"]),45)
 
 
+    def test_result(self):
+        out = json.loads(Path(__file__).with_name("calc_replicate.json").read_bytes())
+        self.assertEqual(out["n"]+sum(out["excluded"].values()),out["rows"])
+        self.assertEqual([out[k] for k in ("n","missing_answer","insufficient","out_of_range")],[1491,0,0,15])
+        self.assertEqual(r.evaluate(out["panels"],r.EVENTS,out["n"]),out["primary"])
+        self.assertEqual(r.evaluate(out["panels"],r.FOUR,out["n"]),out["four"])
+        self.assertEqual(out["primary"]["after"][2],-1188533)
+        self.assertEqual(out["primary"]["worst_vs_best_constant"],28)
+        self.assertFalse(out["passed"] or out["production"] or out["settlement"])
+        for name,hits in zip(r.TAGS,[402,364,455]):
+            panel = out["panels"][name]
+            self.assertEqual(panel["masks"]["11"]["hits"],hits)
+            for k,v in panel["masks"].items():
+                self.assertEqual(sum(v["owners"]),v["hits"])
+                self.assertEqual(v["hits"]-302,v["new"]-v["lost"])
+                self.assertEqual(sum(v["net"]),100000*(v["hits"]-302)-500*sum(v["extra"]))
+
+    @unittest.skipUnless(os.getenv("COSEAL175"),"public decision logs")
+    def test_seals(self):
+        out = json.loads(Path(__file__).with_name("calc_replicate.json").read_bytes())
+        for name,v in out["panels"].items():
+            seen = []
+            for b,h in enumerate(v["seals"]):
+                path = Path(os.environ["COSEAL175"])/(name+str(b)+".json")
+                self.assertEqual(r.sha256(path.read_bytes()).hexdigest(),h)
+                seen.extend(j for j,z,w in json.loads(path.read_bytes()))
+            self.assertEqual(sorted(seen),list(range(1491)))
+
+
 if __name__=="__main__":
     unittest.main()
