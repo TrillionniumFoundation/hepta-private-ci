@@ -1,0 +1,83 @@
+{
+  "G0": "original eight nonhold slots for E rule1/F rule5",
+  "G1": {
+    "capacity_nonhold": 8,
+    "deduplicate": "exact per-delay A predicted vectors; retain original initial slot even if hold-equivalent, exclude other hold equivalents; first index for duplicates",
+    "greedy": "maximize minimum distance to retained set, equal-weight mean squared prediction difference over valid A origins separately for each delay; exact rational arithmetic; ties smaller original index",
+    "quality": "A loss no worse than max(initial A loss, hold A loss)",
+    "retain": 0
+  },
+  "S0": "same Q32-floor two-part comparison and strict replacement; hold first; mode0 for both legacy selected rules",
+  "S1": "four chronological B blocks for each delay via k*n//4; equal mean block score + sample SD(block scores)/2; heuristic not confidence interval; ties hold then fewer logical generating gradient steps then index",
+  "cohorts": {
+    "E": [
+      "a10",
+      "goog200",
+      "hyndsight",
+      "ldeaths",
+      "maxtemp",
+      "wmurders"
+    ],
+    "F": [
+      "elecequip",
+      "gtemp_both",
+      "jcars",
+      "livestock",
+      "qgas",
+      "woolyrnq"
+    ]
+  },
+  "comparisons": "all four arms against G0S0,old_parent,reset,fixed_rule3,hold,full_union_s0; report every source and both starts",
+  "controls": [
+    "old_parent",
+    "reset",
+    "fixed_rule3",
+    "original_rule0",
+    "hold",
+    "full_union_s0"
+  ],
+  "cost": "record full shared candidate-pool generation, extra A/B statistics, all selectors, all C controls, process startup, actual CPU/wall/RSS; never label shared work free or claim unmeasured standalone equal wall time",
+  "data_ref": "1dcc2bf5f955cc1224a3e1307256e1fe86b68dae",
+  "delays": [
+    1,
+    4
+  ],
+  "failures": "preserve every nonzero exit/stdout/stderr/partial artifact; do not change methods after C results within v1",
+  "frozen_at_utc": "2026-12-27T08:29:01.782727+00:00",
+  "frozen_historical_improvers": {
+    "E_old_parent": 0,
+    "E_selected": 1,
+    "F_old_parent": 1,
+    "F_reset": 2,
+    "F_selected": 5
+  },
+  "full_union_s0": "all original 22 nonhold models plus hold; original two-part mode0 selector",
+  "generation_pool": "original start + seven full-credit iterates + seven broadcast iterates + seven fixed diagonal anchors; hold separately",
+  "historical_gate": "mean loss difference<0, at least4 of6 strict source wins, worst increase<=.01, both starts; descriptive only for this exposed-C followup",
+  "hold_definition": "last observed value, zero readout; no model change, still consumes current observation; not literally no sensor reading",
+  "id": "hepta-temporal-coverage-stability-retrospective-T2-v1",
+  "independent_evaluation_custody": false,
+  "native_hia": false,
+  "new_data": false,
+  "per_stage_timeout_seconds": 90,
+  "pre_C_gate": "parameter/readout signature difference is only a necessary upper bound; compute before new C scoring; exposed-C diagnostic scoring still reported when gate is impossible",
+  "purpose": "test the earlier E shortlist-coverage and F validation-selection diagnostics without changing candidate family or inventing RSI gains",
+  "scaling": "original A extrema, Q24 nearest rule and clip [-4Q,4Q]; no retrospective clipping repair",
+  "scope": "fixed development experiment on already exposed historical E/F C, never fresh confirmation",
+  "source_ref": "bd497bb73495cca2bd716884d01e79e4ad24eb3f",
+  "splits": "chronological A=floor(.4*n), B end=floor(.7*n), C remainder; both origin and delayed target within scored interval",
+  "starts": [
+    [
+      384,
+      128,
+      96,
+      736
+    ],
+    [
+      704,
+      128,
+      128,
+      384
+    ]
+  ]
+}
