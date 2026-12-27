@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.strict-normalized-hard-law-projection.v1",
+  "frozen_before_first_run": true,
+  "purpose": "Outward rational interval verification of saved shared-head candidate and per-leaf TV envelope; no optimizer, encoder, native invocation, or study rerun.",
+  "scope_value": "Exact real expressions of retained finite binary64 words, not an IEEE execution error bound.",
+  "risk_semantics": "Saved positive risk words are exact rational constants; no scorer/utility coefficient or fee changes.",
+  "primary_baseline_law": "Exact normalization of each saved 16-entry q array by its Fraction sum.",
+  "target_law": "Exact normalization of each saved product_q array by its Fraction sum; this rounded-array law need not be exactly product.",
+  "projected_law": "Exact real product of four sigmoids of saved projected head parameter words and fixed saved feature words.",
+  "secondary_baseline": "The same exact-real head map with saved baseline parameter words and features.",
+  "policy": "Fixed normalized exponentials of 4*sigmoid(old actor affine expression) at saved root features.",
+  "fee_semantics": "Original rational fees first converted by original float(Fraction), then interpreted as exact binary64 words. Locations unchanged.",
+  "normalization_audit": "Retain raw sums, normalized laws and TV drift to exact product of saved marginal words.",
+  "eta": 4,
+  "terminal_nodes": 18,
+  "support_per_node": 16,
+  "contexts": 2,
+  "graphs": [
+    "normalized_saved_baseline",
+    "normalized_saved_target",
+    "projected_shared_head",
+    "TV_lower_envelope",
+    "baseline_exact_shared_head"
+  ],
+  "common_child_box": [
+    "-7/20",
+    "1"
+  ],
+  "common_box_width": "27/20",
+  "round_bits": 192,
+  "series_terms": 64,
+  "c0_bisections_per_target": 192,
+  "exp_argument_bound": 64,
+  "required_gap_width": "1/1000000000000000000000000000000",
+  "acceptance": "TV envelope lower endpoint exceeds both baseline upper endpoints; preserve failure if either comparison fails.",
+  "limits": {
+    "cpu_seconds_soft": 120,
+    "cpu_seconds_hard": 130,
+    "address_space_bytes": 1073741824,
+    "retained_jsonl_bytes": 67108864,
+    "max_exp_point_calls": 4096,
+    "max_log_point_calls": 2048,
+    "max_strict_c0_calls": 80
+  },
+  "why_worth_running": "Prior numerical TV propagation margin +1.5268e-5 is much larger than fixed 192-bit arithmetic resolution; no adaptive precision needed.",
+  "input_files": {
+    "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/recursive_hard_law_control_20261227/RESULT.json": {
+      "bytes": 133795,
+      "sha256": "f556d50ce5695c0ccf5ecd48705fdbf8125dd5f87c7b67e75801f0b57af9f5e8"
+    },
+    "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/recursive_hard_law_control_20261227/PROTOCOL.json": {
+      "bytes": 659,
+      "sha256": "783c1bc4f6b00cfb9d4072bab6f030b376721a4c9212a60011da708ab5a9b0b2"
+    },
+    "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/hard_output_gradient_20261227/RESULT.json": {
+      "bytes": 33761,
+      "sha256": "e74c629923c0fb6f220a9dec5f2c1e2145bedd5cbd19a7bdf7fd3be7077f000d"
+    },
+    "/workspace/scratch/93254713cb3c/hepta-private-ci/experiments/multimodal_output_portfolio/hard_output_gradient_20261227/fixture.json": {
+      "bytes": 13989,
+      "sha256": "53a98f363db04bbc94899bb24bdd52e991cdfbec67f44e270f018ce72f6b7d49"
+    }
+  }
+}
