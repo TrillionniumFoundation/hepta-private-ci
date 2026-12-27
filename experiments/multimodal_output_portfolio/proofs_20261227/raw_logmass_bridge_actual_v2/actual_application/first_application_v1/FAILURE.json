@@ -1,0 +1,5 @@
+{
+  "message": "original request line SHA",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_logmass_actual_application_v1/source/apply_saved.py\", line 376, in main\n    result = apply()\n             ^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_logmass_actual_application_v1/source/apply_saved.py\", line 268, in apply\n    req, fields = line(saved[\"native_request\"][\"original\"], \"request\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_logmass_actual_application_v1/source/apply_saved.py\", line 133, in line\n    check(\"original \" + kind + \" line SHA\", hashlib.sha256(raw).hexdigest() == obj[kind + \"_sha256\"])\n  File \"/workspace/scratch/29c21622cfa1/repo_audit_logmass_actual_application_v1/source/apply_saved.py\", line 42, in check\n    raise ValueError(label)\nValueError: original request line SHA\n",
+  "type": "ValueError"
+}

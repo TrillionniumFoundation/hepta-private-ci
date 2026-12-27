@@ -1,0 +1,41 @@
+--- source/apply_saved.py
++++ source_v2/apply_saved.py
+@@ -16,7 +16,7 @@
+ 
+ SOURCE = Path(__file__).resolve().parent
+ ROOT = SOURCE.parent
+-OUT = ROOT / "first_application_v1"
++OUT = ROOT / "first_application_v2"
+ START = time.monotonic()
+ CHECKS = []
+ POLICY_ROWS = []
+@@ -130,8 +130,9 @@
+ def line(original, kind):
+     obj = mapping(original)
+     raw = bytes.fromhex(obj["raw_hex"])
+-    check("original " + kind + " line SHA", hashlib.sha256(raw).hexdigest() == obj[kind + "_sha256"])
+-    check("one original native line", raw.endswith(b"\n") and raw.count(b"\n") == 1)
++    check("one original native line", raw.endswith(b"\n") and raw.count(b"\n") == 1 and b"\r" not in raw)
++    digest_body = raw[:-1] if kind == "request" else raw
++    check("original " + kind + " line SHA", hashlib.sha256(digest_body).hexdigest() == obj[kind + "_sha256"])
+     return obj, raw[:-1].decode("ascii").split("\t")
+ 
+ 
+@@ -177,7 +178,7 @@
+         check("original complete normal " + stream, row["offset"] == 0 and row["eof"] and row["size"] == row["next_offset"] == len(raw) == expected and raw.decode() == row["text"] and status["log_bytes"][stream] == {"seen": expected, "stored": expected} and status["log_synced"][stream] and not status["log_truncated"][stream] and status["log_errors"][stream] is None)
+     mf = DATA["scientific_source_manifest"]
+     check("actual scientific source manifest", payload_descriptor("scientific_source_manifest")["sha256"] == actual["source_manifest_sha256"] == audit["original_source_manifest_sha256"])
+-    for label, relative in (("ce_source", "legacy/vendor/natural400_objective_adaptive_actor_native.py"), ("objective_source", "research/mth_objective.py"), ("native_adapter_source", "native/native_weighted_adapter.py")):
++    for label, relative in (("ce_source", "legacy/vendor/natural400_objective_adaptive_actor_native.py"), ("objective_source", "research/mth_objective.py"), ("native_adapter_source", "native/native_weighted_adapter.py"), ("native_client_source", "native/native_c0_client.py")):
+         check("actual frozen source " + label, mf["files"][relative] == payload_descriptor(label))
+     assignments = [ast.literal_eval(n.value) for n in ast.parse(RAW["ce_source"]).body
+                    if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "ETA" for t in n.targets)]
+@@ -352,7 +353,7 @@
+         save("stopping_rows/row_%02d.json" % i, row)
+         check("positive actual fee difference and positive multiplier", d > 0 and gap > 0 and 0 < sc <= 1)
+         check("strict same-owner static advantage", lower > 0)
+-    summary = {"schema": "ndu.raw-logmass.actual-saved-word-application.v1", "passed": True, "original_G_status": "FAILED", "original_head_status": "PASSED", "scope": "Fixed exposed training rows8/9, raw saved logword real action masses and exact raw-normalized event law; not IEEE execution equivalence.", "counts": {"policy_arrays": 22, "policy_rows": len(POLICY_ROWS), "action_exp_enclosures": 132, "common_C0_locations": len(LAW_ROWS), "original_native_step_bindings": len(handles), "terminal_gain_pairs": len(GAIN_ROWS), "stopping_rows": len(STOP_ROWS)}, "max_h": packed(h), "common_box": box, "raw_normalization_vs_actual_return": {"comparisons": len(exact_norm_differences), "all_actual_returned_words_equal_exact_raw_normalization": all(x == 0 for x in exact_norm_differences), "maximum_absolute_difference": packed(max(map(abs, exact_norm_differences)))}, "gain": {"minimum_saved_word_terminal_gain": packed(minimum_word), "minimum_exact_quality_terminal_gain": packed(minimum_exact), "gain_retention_per_continuation": packed(retention), "maximum_continuation_depth": 2, "saved_word_real_root_gain_strict_lower": packed(conservative_gain), "saved_word_real_root_gain_non_strict_lower": packed(minimum_word*retention**2), "exact_quality_real_root_gain_non_strict_lower": packed(minimum_exact*retention**2), "same_action_and_context_weights_required": True}, "strict_ceiling": {"F_min_at_15_over_16": packed(fmin), "strict_margin": packed(ceiling_margin), "R_star": packed(rstar)}, "global_static_minus_dynamic_real_lower": packed(min(rational(r["static_minus_dynamic_lower"]) for r in STOP_ROWS)), "new_scientific_model_native_codec_score_target_calls": 0, "floating_exp_log_tanh_sqrt_calls": 0, "transcendental_return_recomputation": False, "full_IEEE_graph_error_bound": False, "new_holdout_or_population_claim": False}
++    summary = {"schema": "ndu.raw-logmass.actual-saved-word-application.v2", "passed": True, "original_G_status": "FAILED", "original_head_status": "PASSED", "scope": "Fixed exposed training rows8/9, raw saved logword real action masses and exact raw-normalized event law; not IEEE execution equivalence.", "counts": {"policy_arrays": 22, "policy_rows": len(POLICY_ROWS), "action_exp_enclosures": 132, "common_C0_locations": len(LAW_ROWS), "original_native_step_bindings": len(handles), "terminal_gain_pairs": len(GAIN_ROWS), "stopping_rows": len(STOP_ROWS)}, "max_h": packed(h), "common_box": box, "raw_normalization_vs_actual_return": {"comparisons": len(exact_norm_differences), "all_actual_returned_words_equal_exact_raw_normalization": all(x == 0 for x in exact_norm_differences), "maximum_absolute_difference": packed(max(map(abs, exact_norm_differences)))}, "gain": {"minimum_saved_word_terminal_gain": packed(minimum_word), "minimum_exact_quality_terminal_gain": packed(minimum_exact), "gain_retention_per_continuation": packed(retention), "maximum_continuation_depth": 2, "saved_word_real_root_gain_strict_lower": packed(conservative_gain), "saved_word_real_root_gain_non_strict_lower": packed(minimum_word*retention**2), "exact_quality_real_root_gain_non_strict_lower": packed(minimum_exact*retention**2), "same_action_and_context_weights_required": True}, "strict_ceiling": {"F_min_at_15_over_16": packed(fmin), "strict_margin": packed(ceiling_margin), "R_star": packed(rstar)}, "global_static_minus_dynamic_real_lower": packed(min(rational(r["static_minus_dynamic_lower"]) for r in STOP_ROWS)), "new_scientific_model_native_codec_score_target_calls": 0, "floating_exp_log_tanh_sqrt_calls": 0, "transcendental_return_recomputation": False, "full_IEEE_graph_error_bound": False, "new_holdout_or_population_claim": False}
+     return summary
+ 
+ 

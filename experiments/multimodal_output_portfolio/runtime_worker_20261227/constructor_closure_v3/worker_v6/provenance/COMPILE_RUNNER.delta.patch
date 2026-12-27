@@ -1,0 +1,169 @@
+--- runtime_hia_main_real_types_compile_v1/new_source/run_compile.py
++++ compile/run_worker_contracts.py
+@@ -19,7 +19,7 @@
+ import zipfile
+ 
+ 
+-ROOT = Path('/home/qian-qi/work/ndu-main-real-types-compile-29c21622-20261226-v1')
++ROOT = Path('/home/qian-qi/work/ndu-bounded-numeric-worker-interface-29c21622-20261226-v1')
+ TOOLBIN = Path('/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin')
+ CACHE = Path('/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f')
+ TOOLS = {
+@@ -107,7 +107,7 @@
+     raw = archive.read_bytes()
+     with zipfile.ZipFile(io.BytesIO(raw)) as z:
+         names = z.namelist()
+-        if len(names) != len(set(names)) or len(names) > 96:
++        if len(names) != len(set(names)) or len(names) > 256:
+             raise ValueError('Source archive cardinality')
+         manifest = json.loads(z.read('SOURCE_MANIFEST.json'))
+         if set(names) != {'SOURCE_MANIFEST.json'} | {r['path'] for r in manifest['members']}:
+@@ -119,7 +119,7 @@
+             if len(data) > 1024 * 1024:
+                 raise ValueError('Bounded source member')
+             put(safe_path(source, name), data, durable=False)
+-    own = identity(source / 'new_source/run_compile.py')
++    own = identity(source / 'compile/run_worker_contracts.py')
+     if own['sha256'] != identity(Path(__file__))['sha256']:
+         raise ValueError('Executed runner is not the frozen runner')
+     rows = source_rows(source, manifest)
+@@ -227,6 +227,10 @@
+         if (got['bytes'], got['sha256']) != expected:
+             raise ValueError('Tool identity changed: ' + name)
+     save(run, 'TOOL_IDENTITIES.json', tools)
++    python = identity(Path('/usr/bin/python3.14'))
++    save(run, 'PYTHON_IDENTITY.original.json', python)
++    if (python['bytes'], python['sha256']) != (7477160, '52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'):
++        raise ValueError('Original fixed ROG Python identity')
+     free = shutil.disk_usage(ROOT).free
+     save(run, 'RESOURCE_ADMISSION.json', {'free_bytes': free,
+          'required_free_bytes': 768 * 1024**2, 'one_cargo_job': True})
+@@ -240,13 +244,9 @@
+     workspace = run / 'build'
+     workspace.mkdir(exist_ok=False)
+     shutil.copytree(source / 'pinned_main/codex-rs/hepta-types', workspace / 'hepta-types')
+-    bridge = workspace / 'bridge'; bridge.mkdir()
+-    for name in ('runtime_envelope.rs', 'research_contract.rs'):
+-        put(bridge / name, (source / 'proposal' / name).read_bytes(), durable=False)
+-    put(bridge / 'Cargo.toml', (source / 'new_source/BRIDGE_Cargo.toml').read_bytes(), durable=False)
+-    put(bridge / 'tests/interface_contract.rs',
+-        (source / 'new_source/interface_contract.rs').read_bytes(), durable=False)
+-    put(workspace / 'Cargo.toml', (source / 'new_source/WORKSPACE_Cargo.toml').read_bytes(), durable=False)
++    worker = workspace / 'worker'
++    shutil.copytree(source / 'rust', worker)
++    put(workspace / 'Cargo.toml', (source / 'compile/WORKSPACE_Cargo.toml').read_bytes(), durable=False)
+     put(workspace / 'Cargo.lock', original_lock, durable=False)
+     cargo_home = run / 'cargo_home'; cargo_home.mkdir()
+     config = ('[net]\noffline = true\n[source.crates-io]\nreplace-with = "pinned-local"\n'
+@@ -256,11 +256,11 @@
+         raise ValueError('Unplanned root Cargo configuration')
+     save(run, 'WORKSPACE_TRANSFORMATION.json', {
+         'hepta_types_complete_crate_unchanged': True,
+-        'proposal_two_rust_files_unchanged': True,
++        'two_prior_rust_contracts_unchanged': True,
+         'original_full_workspace_not_built': True,
+-        'wrapper_members': ['hepta-types', 'bridge'],
++        'wrapper_members': ['hepta-types', 'worker'],
+         'package_lints_sha2_and_dev_profile_from_original': True,
+-        'bridge_manifest_difference': 'Removed standalone [workspace]; added explicit single contract-test target.',
++        'new_worker_crate': 'Real NativeExecutionAdapter, CAS body decoder, subprocess, complete artifacts and receipts; libc uses the fixed main lock.',
+         'full_main_lock_seed': {'bytes': len(original_lock), 'sha256': sha(original_lock)},
+         'cwd_is_root_to_exclude_ancestor_cargo_configs': True,
+         'cargo_home_is_new_owned_directory': str(cargo_home),
+@@ -269,7 +269,10 @@
+     env = {'PATH': str(TOOLBIN) + ':/usr/bin:/bin', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8',
+            'CARGO_HOME': str(cargo_home), 'CARGO_TARGET_DIR': str(run / 'target'),
+            'CARGO_NET_OFFLINE': 'true', 'CARGO_BUILD_JOBS': '1', 'CARGO_INCREMENTAL': '0',
+-           'RUSTC': str(TOOLBIN / 'rustc'), 'RUST_BACKTRACE': '0'}
++           'RUSTC': str(TOOLBIN / 'rustc'), 'RUST_BACKTRACE': '0',
++           'WORKER_TEST_ROOT': str(run / 'worker_test_runs'), 'WORKER_SOURCES': str(source / 'python'),
++           'WORKER_PYTHON': '/usr/bin/python3.14'}
++    (run / 'worker_test_runs').mkdir(exist_ok=False)
+     common = [str(TOOLBIN / 'cargo'), '--color', 'never']
+     metadata = command(run, 'CARGO_METADATA', common + [
+         'metadata', '--offline', '--format-version', '1',
+@@ -278,7 +281,7 @@
+     package_paths = {p['name']: p['manifest_path'] for p in meta['packages'] if p['source'] is None}
+     if package_paths != {
+         'codex-hepta-types': str(workspace / 'hepta-types/Cargo.toml'),
+-        'codex-hepta-ndu-research-bridge-proposal': str(bridge / 'Cargo.toml'),
++        'codex-hepta-bounded-numeric-worker-proposal': str(worker / 'Cargo.toml'),
+     }:
+         raise ValueError('Real local package path binding')
+     resolved_bytes = (workspace / 'Cargo.lock').read_bytes()
+@@ -306,12 +309,12 @@
+     result = command(run, 'CARGO_TEST', common + [
+         'test', '--offline', '--locked', '--jobs', '1', '--message-format=json-render-diagnostics',
+         '--manifest-path', str(workspace / 'Cargo.toml'),
+-        '--package', 'codex-hepta-ndu-research-bridge-proposal',
+-        '--test', 'interface_contract', '--', '--test-threads=1', '--nocapture'], env, 150)
++        '--package', 'codex-hepta-bounded-numeric-worker-proposal',
++        '--test', 'worker_integration', '--', '--test-threads=1', '--nocapture'], env, 150)
+     # Actual test output is preserved above before parsing it.
+     stdout = (run / 'CARGO_TEST.stdout.original').read_bytes()
+-    if b'test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' not in stdout:
+-        raise ValueError('Exact ten contract tests did not report success')
++    if b'test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' not in stdout:
++        raise ValueError('Exact sixteen worker integration tests did not report success')
+     executable_rows = []
+     for line in stdout.splitlines():
+         if not line.startswith(b'{'):
+@@ -321,14 +324,14 @@
+             path = Path(item['executable'])
+             if not path.is_relative_to(run / 'target'):
+                 raise ValueError('Compiled test artifact escaped owned target')
+-            if item['target']['name'] == 'interface_contract':
++            if item['target']['name'] == 'worker_integration':
+                 got = identity(path)
+                 copy = put(run / 'retained_binary' / path.name, path.read_bytes())
+                 if (copy['bytes'], copy['sha256']) != (got['bytes'], got['sha256']):
+                     raise ValueError('Retained test executable differs')
+                 executable_rows.append({'source_path': str(path), 'identity': got, 'retained': copy})
+     if len(executable_rows) != 1:
+-        raise ValueError('Exactly one actual contract-test executable required')
++        raise ValueError('Exactly one actual worker-test executable required')
+     save(run, 'COMPILED_ARTIFACTS.json', {'test_executables': executable_rows})
+     if (workspace / 'Cargo.lock').read_bytes() != resolved_bytes:
+         raise ValueError('Locked compile changed lockfile')
+@@ -338,19 +341,21 @@
+             got = identity(workspace / 'hepta-types' / row['path'][len(prefix):])
+             if (got['bytes'], got['sha256']) != (row['bytes'], row['sha256']):
+                 raise ValueError('Compiled real hepta-types source changed')
+-    for name in ('runtime_envelope.rs', 'research_contract.rs'):
+-        if (bridge / name).read_bytes() != (source / 'proposal' / name).read_bytes():
+-            raise ValueError('Original proposal changed during build')
+-    return {'metadata': metadata, 'cargo_test': result, 'tests_passed': 10,
++    for original in (source / 'rust').rglob('*'):
++        if original.is_file():
++            built = worker / original.relative_to(source / 'rust')
++            if built.read_bytes() != original.read_bytes():
++                raise ValueError('Compiled worker source changed')
++    return {'metadata': metadata, 'cargo_test': result, 'tests_passed': 16,
+             'compiled_real_types': True, 'stub_types': False,
+             'research_calls': 0, 'target_reads': 0, 'main_edits': 0, 'git_invocations': 0,
+-            'registered_worker': False, 'runtime_dispatch_calls': 0,
++            'registered_in_main': False, 'actual_test_process_dispatch': True, 'scientific_backend_dispatches': 0,
+             'full_main_ci_claimed': False, 'scientific_qualification_claimed': False}
+ 
+ 
+ def archive_evidence(source, run):
+     # Preserve all authored/pinned source and every control/stream plus the
+-    # actual contract-test executable. Cargo intermediates and vendored cache
++    # actual worker-test executable. Cargo intermediates and vendored cache
+     # expansion remain on disk, with original archive/file hashes in controls.
+     selected = []
+     for path in source.rglob('*'):
+@@ -406,11 +411,11 @@
+                 save(run, 'SOURCE_AFTER.json', {'members': source_rows(source, manifest), 'unchanged': True})
+             except BaseException as exc:
+                 finalize_errors.append({'stage': 'source_after', 'type': type(exc).__name__, 'message': str(exc)})
+-        report = {'schema': 'hepta.real-types.interface-compile.actual.v1',
++        report = {'schema': 'hepta.bounded-worker.contract-integration.actual.v1',
+             'passed': error is None and not finalize_errors, 'error': error,
+             'finalization_errors': finalize_errors, 'result': answer,
+             'wall_seconds': time.monotonic() - start,
+-            'scope': 'isolated real-type compile and ten synthetic descriptor/receipt contract tests'}
++            'scope': 'real main types, actual artifact inspection/process integration, sixteen tests; zero scientific backend calls'}
+         save(run, 'RESULT.json', report)
+         try:
+             if source is not None:

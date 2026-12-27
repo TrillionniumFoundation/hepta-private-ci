@@ -1,0 +1,21 @@
+{
+  "args": [
+    "-c",
+    "import pathlib,json,hashlib,ast,sys,runpy\np=pathlib.Path(sys.argv[1]);raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==sys.argv[2]\na=json.loads(raw);root=pathlib.Path(a['workspace']);root.mkdir(exist_ok=False);s=root/'source';s.mkdir()\nfor n,t in a['files'].items():\n assert pathlib.Path(n).name==n;v=t.encode();f=s/n;f.open('xb').write(v);assert f.read_bytes()==v\n if n.endswith('.py'):compile(ast.parse(t),str(f),'exec')\nassert {'bytes':(s/'SOURCE_MANIFEST.json').stat().st_size,'sha256':hashlib.sha256((s/'SOURCE_MANIFEST.json').read_bytes()).hexdigest()}==a['source_manifest']\nsys.argv=[str(s/'run_projection.py')];runpy.run_path(sys.argv[0],run_name='__main__')\n",
+    "/home/qian-qi/work/ndu-missing-text-raw-law-projection-29c21622-20261227-v1.SOURCE_PACKET.json",
+    "57567b04a3b39f3009d5640114645249f6feb16b4b64f220a29bbaa0ffbe3c91"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.14",
+  "host": "rog",
+  "idempotency_key": "ndu-missing-text-raw-law-projection-first-29c21622-20261227-v1",
+  "memory_max_bytes": 2147483648,
+  "nice": 15,
+  "timeout_seconds": 180
+}
