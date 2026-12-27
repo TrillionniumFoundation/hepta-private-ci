@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "affinity": [
+      0,
+      1
+    ],
+    "blas": [
+      {
+        "getter": "openblas_get_num_threads",
+        "library_basename": "libblas.so.3",
+        "threads": 1
+      },
+      {
+        "getter": "openblas_get_num_threads",
+        "library_basename": "liblapack.so.3",
+        "threads": 1
+      },
+      {
+        "getter": "openblas_get_num_threads",
+        "library_basename": "libopenblasp-r0.3.32.so",
+        "threads": 1
+      }
+    ],
+    "boot_sha256": "96e9c0b90f5fd06d0d972deb72ee27ea664335cc7e4834924e5d1183e49da6a7",
+    "exclusive_host": false,
+    "host_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+    "loadavg": [
+      12.56005859375,
+      10.17724609375,
+      9.19091796875
+    ],
+    "numpy": "2.3.5",
+    "pid": 3639615,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "raw_results_identity": {
+    "bytes": 10038,
+    "sha256": "b3508a9c60a7398ad044c6b28e640949b4b512e9b83027d9753fe92c34e85153"
+  },
+  "resources_after": {
+    "cpu_max_raw": "200000 100000",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 1073741824,
+    "memory_max_raw": "1073741824",
+    "period_us": 100000,
+    "quota_us": 200000,
+    "scope": "Actual current process cgroup files; before/after observations, not continuous monitoring."
+  },
+  "resources_before": {
+    "cpu_max_raw": "200000 100000",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 1073741824,
+    "memory_max_raw": "1073741824",
+    "period_us": 100000,
+    "quota_us": 200000,
+    "scope": "Actual current process cgroup files; before/after observations, not continuous monitoring."
+  }
+}

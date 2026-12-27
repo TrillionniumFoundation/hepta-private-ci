@@ -1,12 +1,12 @@
 # 输入—输出边界、参数场与 Hepta 去中心化训练：研究审计及本轮结果
 
-日期：2026-12-27。本轮科学源码冻结在 `0cf32885d130afd83b7c44281ce7eda3e595da3f`，研究基线为 `9c6a95edc220021af828db888ba555263b9cc29f`。
+日期：2026-12-27。研究基线为 `9c6a95edc220021af828db888ba555263b9cc29f`；首轮科学源码冻结于 `0cf32885d130afd83b7c44281ce7eda3e595da3f`。后续单线程诊断和跨宿主协议分别独立冻结，保持原始结果与各自计量范围。
 
 ## 一、结论与审计范围
 
 **已知输入和答案，可以构造参数学习的终端目标，并在结构明确的参数块中直接求解或迭代求解满足边界的权重。一般大模型的全部历史权重，无法仅由一对文本端点唯一反推出。** Hepta Neuron、NDU 和 HIA 可以分别承担状态与局部计算、未来效用评价、数值实现与工件执行；高效去中心化训练还需要共同参数语义、可计算算子、真实任务收益和完整成本证据。
 
-本轮发现并筛选了 37 个仓库条目，聚焦读取 PFT 当前论文、相关研究分支、Neuron/NDU/Cell、运行时、HIA 和训练代码。这是来源固定的专题审计，不代表对所有仓库逐行复核。已完成两项实质推进：一是非线性 tanh 参数块的有效区域与局部边界求解；二是此前只有协议的词表参数分片方案，实际完成双 peer 各自持有并更新参数的固定 200 步训练。下文分别记录数学范围、实际执行和剩余目标。
+本轮发现并筛选了 37 个仓库条目，聚焦读取 PFT 当前论文、相关研究分支、Neuron/NDU/Cell、运行时、HIA 和训练代码。这是来源固定的专题审计，不代表对所有仓库逐行复核。已完成非线性 tanh 参数块的有效区域与局部边界求解，补充矩阵自由求解和非线性保护的全局化条件；此前只有协议的词表参数分片方案已分别完成同机和真实两宿主的固定 200 步训练。下文记录数学范围、实际执行及剩余目标。
 
 ## 二、PFT 的边界究竟是什么
 
@@ -60,6 +60,12 @@ a_*=(\sum_iK_i^TW_iK_i+\lambda R)^{-1}
 
 完整 tail 相对旧均值字段改善了样本尾部，但平均 NLL 高于父模型，尾部也劣于 bias；冻结主门 `primary_success=false`。不同特征参数化下同一系数正则不等于同一函数正则，不能据此证明全部上下文特征无用。这批队列已曝光，后续须使用独立新队列；它与更早测试集的绝对 NLL 不能横向替换。[阶段 B 完整核对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/continuation_20261222/shared_field_generalization_0bf8_v1/task_tail_fresh_validation_v1/RESULT_REVIEW_ZH.md)
 
+### 协方差加权头的已有构造与待补验证
+
+继续审读到同一研究分支的 AQ 构造结果：对原八个端点和 32 个保护约束不作改动，使用原 64 行训练 hidden 的未中心化协方差，直接求出加权最小改动输出头。F64 缓存 logit 扰动风险从 **0.6198376660** 降为 **0.3131409573**，降低约 **49.48%**；F32 原生八 token 输出和保护门仍通过，18 项构造/原生检查合格。代价是 Frobenius 扰动增大，且该二次风险不是语言 NLL，也不是新任务效用。[已提交构造结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/continuation_20261222/shared_field_generalization_0bf8_v1/covariance_head_fixed_endpoint_v1/RESULTS_CONSTRUCT_ZH.md)
+
+本轮已从固定 Git 对象恢复实际 50304×128 F32 权重，核验完整数组 SHA 和九个绑定工件；没有重构候选或重新拟合。原先冻结的八篇新文章评估尚待执行，当前 `primary_success=null`。本轮发布 [BINDING.json](aq_fresh_evaluation/BINDING.json) 和 [归档回读](aq_fresh_evaluation/ARCHIVE_READBACK.json)，作为任何 validation 文件访问之前的身份门。验证会读取原 validation parquet、重现并排除旧 32 个任务，再评估固定种子的八个新任务；不是只读取八篇原始文本。原执行目录已清理，必要模型及依赖的恢复成本另记。
+
 ## 五、本轮推进一：非线性参数块的有效区域与边界求解
 
 针对原稿真实使用的 \(a_\theta(z)=V\tanh(Uz)+b\)，本轮允许两个因子同时变化。设参数球半径为 \(R\)、\(V_R=\|V_0\|_{op}+R\)、\(Z=\|z\|\)，得到整个球上有效的交叉熵 Hessian 界
@@ -94,6 +100,14 @@ a_*=(\sum_iK_i^TW_iK_i+\lambda R)^{-1}
 
 一次线性解留下的非线性误差真实存在，后续重算消除了它。全词表与分组损失最大差 4.44e−16，独立方向差分最大误差 4.76e−11，分布式算子差不超过 1.98e−17；陈旧 snapshot、秩不足和超有效域的情形被拒绝。浮点结果为数值核验；同三例的跨环境重放仍只计三个冻结算例。[实际结果与源码身份](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0cf32885d130afd83b7c44281ce7eda3e595da3f/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/nonlinear/NONLINEAR_RESULTS.json)
 
+### 新增：矩阵自由求解、非线性保护与全局化
+
+本轮进一步推导了完整可微训练映射的 JVP/VJP 组合界，以及真实非线性保护的法向校正。若保护 Jacobian 最小奇异值至少为 γ，且梯度 Lipschitz 常数为 L_C，切向步满足 ‖s‖≤γ/(4L_C)，固定法向迭代的收缩系数至多 5/16，实际校正大小不超过 (L_C/γ)‖s‖²。这样才能把线性零空间保护推进到真实有限步；仅有 DC(a)s=0 并不能保持非线性边界。
+
+对真实固定目标、统一正定搜索度量和可复核的投影残差，带回缩 Armijo 在明确的紧次水平集及有效域条件下收敛到一阶驻点。只有额外采用纯边界目标，并在迭代区域持续满足 **JPJᵀ≥σ²I**，才可推出真实目标残差趋零。该条件衡量保护后剩余的可用控制方向；加 ridge 使线性系统可逆并不能替代它。证明同时给出了有限精度误差、预算耗尽、驻点未解和非一致 owner 的拒绝条件。[完整新推导与算法](theory/MATRIX_FREE_PROTECTED_GLOBALIZATION_ZH.md)
+
+矩阵自由节省的是完整 Jacobian 存储，仍需模型导数和真实回放。不同数据的行分片通常每次算子作用要聚合参数维向量；参数列分片可归约较小的 field 向量，但全模型激活与伴随通信仍存在。上述新增文件是数学与算法成果，没有把三例低维实验或已有 HCSN 收据改记为全模型训练验证。[具体通信与成本](DISTRIBUTED_COST_MODEL_ZH.md)
+
 ## 六、本轮推进二：两个参数 owner 的真实固定步训练
 
 原 Dec22 方案现已执行。输入是原冻结的 17,810,025 字节训练/保护缓存，没有读取新 held-out。50304×9 的共享读出参数按词表分成两块，各 peer 常驻、计算并更新自己的 25152×9 参数；中央启动器在 peer 臂中没有代写参数。训练 64 行、保护 32 行，固定 \(\mu=.1\)、\(\alpha=10/11\)，从零开始，200 次更新后再作第 201 次梯度评价。固定目标及精确梯度下，输入合同给 \(L\le1.1025020005<1.11\)、收缩系数 \(10/11\)、\(\|B_*\|<29\)，支持预先确定的 200 步预算。[冻结实现](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0cf32885d130afd83b7c44281ce7eda3e595da3f/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/peer_owned)
@@ -120,6 +134,31 @@ a_*=(\sum_iK_i^TW_iK_i+\lambda R)^{-1}
 
 因此，两线程中央并非最强已测单进程配置；加入单线程基线后，原双 peer 的优势仍存在于这些记录中。三次顺序观测来自非独占宿主，既没有随机交错重复，也没有隔离宿主负载、缓存和实现差异，不能把差值归因于去中心化本身。此诊断 driver 的 **11.960664145 秒**只到最终收据写出之前，口径不同于原 `measure.py` 的完整生命周期，不能混为同一种总成本。原始结果、单线程结果和各自限制均保留。
 
+### 真实两宿主 TCP 参数持有训练
+
+冻结 TCP 扩展 `b452cc5667a82501dd8273c396fa8b78f8b3a29a` 后，ROG 和 ai395 各完成唯一一次训练。两端 host/boot 摘要不同；各自实际 cgroup 为 CPUQuota100%、MemoryMax 1 GiB，affinity 两个逻辑 CPU，OpenBLAS getter 全部为 1。源代码、输入、固定 200 次更新和 201 次评价均保持原合同，没有重连、额外拟合或参数搜索。独立 qualifier 的 **20 项协议门、6 项数值门全部通过**。[公开结果](peer_owned/tcp_execution/PUBLIC_RESULTS.json)
+
+六个固定检查点的拼接参数和完整 logits 相对原中央均为零差，独立目标仍为 **4.42134168618327**，梯度 L2 为 **4.5343825809e−10**。根端另外逐项复核公开文件 hash、全部 1,606 个发送/接收配对和两端状态链；两端合计 402 条 TRACE 的参数状态、梯度摘要、normalizer、目标和梯度范数，与首次同机 peer 记录全部一致。[根端独立回读](peer_owned/tcp_execution/INDEPENDENT_READBACK.json)
+
+| 本次计量范围 | owner 0 | owner 1 |
+|---|---:|---:|
+| 核心函数调用 wall，秒 | 5.221941687 | 5.208471378 |
+| 建连/等待 wall，秒 | 4.333188921 | 0.000528741 |
+| 进程入口至最终收据前 wall，秒 | 9.878835895 | 5.667721686 |
+
+单一 ROG 单调时钟记录的 controller 窗口为 **54.793680568 秒**，包含派发、READY 读回、终态轮询及控制器延迟，不是训练内核时间。两台异构非独占机器的本次核心耗时，也不能与前表的完整臂耗时直接相除得到加速比。固定 qualifier 自身在最终收据前另用 1.879875776 秒。[完整成本和执行状态](peer_owned/tcp_execution/README_ZH.md)
+
+| 跨宿主负载类别 | 逻辑应用字节 |
+|---|---:|
+| owner 1 输入块与新 manifest | 21,138,037 |
+| 803 次训练交换、1,606 个发送帧 | 816,544 |
+| owner 1 完整输出树回收 | 26,698,515 |
+| 上述三项合计 | **48,653,096** |
+
+接收观测不重复累计，SSH/TCP/IP、重传、Git、控制器及后续归档开销未由应用日志推算。输入分发和输出回收的 SCP 调用分别为 0.208936912 与 0.218755382 秒，不能据此填写实际链路 wire 字节。19 个完整数组共 57,956,754 字节保留在远端并按身份校验，公开的是完整日志、资源、数值核验与数组身份。[传输分类收据](peer_owned/tcp_execution/CONTROLLER_AND_TRANSFERS.selected.json)
+
+该实验已经闭合此固定读出场的真实多宿主参数持有与等价更新。所有 96 行样本仍在各词表 owner 共享，backbone 未训练；不同私有数据上的联邦学习、WAN 扩展、故障后恢复和稳定速度提升仍需独立验收。
+
 ## 七、Hepta Neuron、NDU 与 Cell 的实际位置
 
 当前实现值得复用，不能沿用旧审计的“只有测试调用者”判断。main 提交 `52232ed6968dfb1ab94af122ea11f635ae7b2725` 已有可配置的 Agentd shared-terminal owner 调用链：读取真实 ledger，冻结数据，训练候选，发布工件，再由 current registry 加载消费。其默认 bootstrap 仍为空，需要产品显式配置；源码存在和本轮实测线上启用是两类证据。[实际 owner 调用路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs)
@@ -132,9 +171,41 @@ NDU 可以评价候选干预的未来收益、成本与继续训练价值。现�
 
 动态 Cell Split owner 尚未装入 canonical Agentd startup，状态迁移、shadow child、独立选择和路由切换仍有真实 adapter 与目标机资格要求。当前证据登记也保留 systemLearning=`L0_STATIC`、ndu=`D0_SPECIFIED_ONLY`、neuron=`N0_METAPHORICAL`。这些等级限定现有证据，没有抹去上述实现；本轮同机双 peer 成功也没有自动提升整个产品等级。[Cell Split 接线状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md)；[能力证据登记](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/docs/evidence/CLAIMS.json)
 
+### HCSN 已有更直接的结构性反解入口
+
+审计期间又发现 `48de20776b0e0cd863f6112b2c2295774f020d38` 的 HCSN 新进展。最新研究选择固定物理上壁、移动边界的三状态隐式单元，状态为 \((x,v,b)\)，保留 Call/Risk 双场。给定可达的目标 \(x_*,b_*\)，在当前状态和物理系数已知时，可以直接反算边界目标与驱动：
+
+\[
+t_*=(b_*-qb)/(1-q),\qquad
+v_*=(v+h\epsilon x_*)/(1+h\epsilon\gamma),
+\]
+\[
+u_*=(x_*-x)/h+\kappa x_*+Ac(x_*;b_*)+BP(x_*;b_*)+v_*.
+\]
+
+边界 logit 还要求 \(b_-<t_*<b_+\)；恢复变量 \(v_*\) 由动力学决定。这是“从目标状态直接求控制”的真实结构入口。再把多个状态/任务的控制目标写成同一共享参数问题 \(X\Theta=D\)，并在保留约束的零空间中求增量，才能从单次状态反解进入共享权重。已有代码采用增广最小二乘和实际自由回放，能力与本轮非线性有效域推导可以组合，但不能跳过可达性、表示条件和新轨迹验证。[HCSN 架构与已有反解审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48de20776b0e0cd863f6112b2c2295774f020d38/research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md)
+
+本轮直接读取的新 `program.py` 把七个角色的 14 通道解析数值规则写入四维 \((signal,target,uncertainty,budget)\) 格点；`model.py` 实际读取局部格点、角色矩阵并推进隐式 HCSN 状态。三个大规模标签对应更密的同一组规则采样，源码明确登记零梯度、零 optimizer、零标签拟合，并提供紧凑 `AnalyticStem` 作对照。其信息来源是显式规则，网格增大提升的是数值表示分辨率，独立语义知识量不会随格点数自动增长。这项实现是真实可消费的数值 stem，当前输入合同也明确没有 tokenizer。[权重生成程序](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48de20776b0e0cd863f6112b2c2295774f020d38/tools/hcsn/foundation_20261227/program.py)；[实际参数消费者](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/48de20776b0e0cd863f6112b2c2295774f020d38/tools/hcsn/foundation_20261227/model.py)
+
+九个已审计的 Agentd、Neuron、NDU、Cell 与能力登记文件，已再次从更新后的 main `c0f2ddbc9fc412f910709ca9ee6585d26336e1d5` 读取，Git blob 均与上文初始 main 一致。HCSN 新线的数学、数值与原生化进展应纳入发展路线，同时不能把它们当成这些产品 owner 已自动接通的证明。[主线复核记录](MAIN_SOURCE_REFRESH.json)
+
+同一 c0f 版本还包含三档四维规则场的实际写入和执行收据，参数分别为 **99,550,567 / 498,550,119 / 998,191,653**，不能再描述成仅有虚拟规模。然而同一任务下 **1,438 参数 compact** 的场中位延迟 11.950 μs、完整 step 241.065 μs，明显低于三档网格的场 587–671 μs、step 854–913 μs，且误差更小。数据来自固定归档的同协议比较，未控制 OS cache，不是普遍性能排名。新 dense event stem 是另一套架构，当前可见新增构造资格仅覆盖 37,212 参数，不能继承旧三规模场的执行记录。[最新 HCSN 追加审计及 16 项来源](HCSN_LATEST_ADDENDUM_ZH.md)
+
+真实编辑、保护、冷加载与回滚已经执行；任务效用仍需改善。最新 1,762 参数预算控制器平均成本 0.168090670，零动作基线 0.168976286，平均约改善 0.52%；但仅 4 胜、12 负，中位成本差 +0.030611846，反转、切换和斜坡任务全负。当前 Rust PFT V1 又限定 2–16 个 owner、每 owner 恰一片、每片最多 64 MiB，完整 F32 容量最多 268,435,456 参数；研究 V2 多 chunk 格式仍需实际 native admission/decoder 才能承接完整 0.5B/1B。这些是明确的收益与集成缺口。
+
+### PoN 的实际学习交接
+
+补充读取 Trillionnium-Chain main `660e56ddb933c9a30740599d86ea932d07dc6f5e` 的现行交接文档、历史真实模型采纳报告及阶段核对代码。其产品分工把大规模训练与推理放在链外，链侧承接精确工件、任务接受、发布与结算事实；学习、选择、真实加载和下一任务仍由既有 Hepta owner 承担。[现行 Hepta 交接](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/docs/protocol/pon-nakamoto-v1/details/HEPTA_HANDOFF.md)
+
+2026-11-08 的归档报告记录两次真实的 10 步训练及原生生命周期：一例采纳新候选，一例回归后保留完整父模型，均有后续加载与冷恢复。采纳候选在四道已曝光题上由 1/4 提高为 2/4，方式是全部回答 no；下一任务也回答 no 并答错。因此，不能把现有链路描述成“完全没有真实训练”，也不能由此次采纳推出持续学习有效。该结果属于研究 owner 范围，未成为普通产品全链路的三代有效改进。本轮只复核归档报告及其来源身份，没有重跑这些历史训练。[实际模型采纳及保留父模型报告](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/evidence/hepta-real-native-adoption-20261108/README.md)
+
+对本研究而言，PoN 可以承接可核对的参数场候选与评价事实；“网络确认某个工件”不等于“该工件改善了模型”。本轮分片求解可以为前者供应真实参数，后者仍需要与已安装父模型比较的实际训练、评价、加载及未来任务结果。这也解释了为何全量目标的关键出口是有效学习和下一代消费，而不只是增加账本或消息节点。
+
 ## 八、HIA 有用之处与实现边界
 
 HIA 已经有直接构造权重的原生实例：Q48 READ-bias 构造器求可行区间中的最小绝对值整数；Q53 maximum-margin 实例直接优化受限整数权重，并送入实际 affine159 kernel。后者保留 32 次 optimizer 调用和 8 次 affine 调用的精确比较记录，范围是八个归档状态、一个可编辑坐标。这是可复用的真实有限子问题成果，主机仍负责提供并绑定比较包络、参数域与舍入条件。[原生权重构造](https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/examples/hia_maxmargin_q53/README.md)
+
+最新 HCSN 还增加了一个完整、有界的单 cell HIA moving-implicit phase：边界松弛、Call/Risk 表格读取、32 次二分、recovery 与输出都在原生代码中执行。归档 7×256=**1,792 步**，相对独立演化浮点参考的最大 x 差 **8.982329e−4**、真实物理方程残差 **4.965885e−5**；禁用 Python oracle 后仍能调用。它实证了 HIA 可承载真实求解内核。现有 baseline/candidate 是同一 ELF，没有速度提升证据；`full_foundation_model_native=false`、`runtime_slot_changed=false`，全输入统一误差界和整个模型原生化仍待完成。[原生轨迹资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c0f2ddbc9fc412f910709ca9ee6585d26336e1d5/research/hcsn_foundation_20261227/hia_phase/LOCAL_TRAJECTORY_QUALIFICATION.json)
 
 因此，HIA 最直接的下一步是实现本轮已明确的数值算子：局部矩与 JVP/VJP、共享归约、稳定线性求解、约束与残差检查、确定布局的权重输出，以及独立 reference replay。语言层可以减少执行和调度成本，保持坐标、溢出、舍入及版本语义；它不增加输入输出中不存在的识别信息。原生化应在同精度、同任务质量、同完整成本口径下评价。
 
@@ -148,11 +219,11 @@ Runtime 已有独立 safetensors 候选编辑、恢复和有界 F32 linear forwa
 
 **第二，解决未见任务收益。** 冻结真实模型、输入信息、候选、预算和强基线后，在从未参与拟合或选择的新队列评价平均、尾部、保留能力及实际任务效用。已有八 token、tail 和共享场的成功与失败全部进入比较；新方案应解释它修复了哪类失败，而不是重复使用已曝光文章。NDU 还需独立未来结果和支持条件，训练目标下降不足以完成这一步。
 
-**第三，完成独立宿主和故障闭环。** 在两个真实宿主上保持原参数 owner 语义与同一目标，实测网络发送、等待、初始化、加载、核验及退出；按共同质量报告整体资源。当前 PREPARED/COMMITTED 只覆盖固定无故障同步轮次，进程在局部提交后崩溃仍可能造成不同版本，需要独立的恢复或失败处置资格。同机单轮数据不能填补这项记录。
+**第三，扩展多宿主结果并完成故障闭环。** 本轮已完成两个真实宿主、相同目标与实际参数 owner 的等价训练，成本按网络发送、等待、初始化、核验和回收分别保留。下一步是有代表性的网络与工作量，以及同质量的稳定资源比较。当前 PREPARED/COMMITTED 只覆盖无故障同步轮次，进程在局部提交后崩溃仍可能造成不同版本，需要独立的恢复或失败处置资格。
 
 **第四，连接产品 owner 与下一代工件。** 为共享读出建立可消费 profile，进入已有数据冻结、候选生成、独立选择、下一 generation 加载与恢复链。同步更新 PFT 工程引用的实际理论对象；当前 NDU spec 仍引用旧 ICLR R26/R29，需逐条核对条件后接入本轮 JMLR 版本，而非只替换链接。
 
-**第五，验证原生化的完整净收益。** 先选已验证的小算子部署 HIA，保留独立数值参考，再逐步增加真实数据与多节点工作量。把表示提取、导数、求解、通信、候选检查、工件加载与故障成本一起计入。当前已取得局部数学闭合和真实同机参数持有实验；广域高效训练、完整 foundation model 泛化与全部原目标 blocker 仍需上述证据。
+**第五，验证原生化的完整净收益。** 复用已经实现的 HIA 有界求解内核，保留独立数值参考，再逐步增加真实数据与多节点工作量。把表示提取、导数、求解、通信、候选检查、工件加载与故障成本一起计入。当前已取得局部数学闭合、真实同机和两宿主参数持有实验；广域高效训练、完整 foundation model 泛化与全部原目标 blocker 仍需上述证据。
 
 ## 十、相关已发表研究与必要比较
 

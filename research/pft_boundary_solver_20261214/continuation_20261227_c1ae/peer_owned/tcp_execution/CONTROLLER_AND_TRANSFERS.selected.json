@@ -1,0 +1,130 @@
+{
+  "clock_event_monotonic_ns": {
+    "evidence_recovery_completed": "1920676479784683",
+    "evidence_recovery_started": "1920676219676454",
+    "owner_dispatch_started": "1920621405057537",
+    "owners_terminal_observed": "1920676198738105",
+    "source_preparation_completed": "1920563963186501",
+    "source_preparation_started": "1920389419052762",
+    "staging_completed": "1920621387665800",
+    "staging_started": "1920563984648594"
+  },
+  "controller_clock_source_identity": {
+    "bytes": 918,
+    "sha256": "baaa295c2fa1c7d349a3c8c85f2e700e3e76e5a1b7c5d3bd5c754151d9962bd1"
+  },
+  "controller_elapsed_seconds": 54.793680568,
+  "elapsed_scope": "One ROG external-controller monotonic clock from before owner0 runtime dispatch through authoritative terminal polling of both owners and terminal-event dispatch. Includes controller tool latency, READY readback, owner1 dispatch, listener waiting and polling. Excludes source preparation, staging and full output recovery, which are separately recorded. Not pure training or a randomized speed comparison.",
+  "includes_dispatch_and_polling": true,
+  "logical_staging_plus_training_plus_recovery_bytes": 48653096,
+  "logical_sum_scope": "Sum of separately defined logical payload categories, counted once per transfer; not a measured network wire total. Training receive observations are not double-counted.",
+  "node_exit_codes": {
+    "0": 0,
+    "1": 0
+  },
+  "node_runtime_job_ids": {
+    "0": "1a2b8a14b7d-49c7-66f",
+    "1": "1a2b8a15c19-49c7-672"
+  },
+  "phase_elapsed_seconds": {
+    "evidence_recovery": 0.260108229,
+    "owner_dispatch_and_polling": 54.793680568,
+    "source_preparation": 174.544133739,
+    "staging": 57.403017206
+  },
+  "raw_controller_receipt_identity": {
+    "bytes": 6020,
+    "sha256": "bd4a4e7f25b5188bce132cb078fbe1cb14a3afa3312fbc5c844b28ff1f21b364"
+  },
+  "recovery_verification": {
+    "recovered_file_count_including_manifest": 17,
+    "recovered_manifest": {
+      "bytes": 1954,
+      "sha256": "7ee783fb756cc10db1c9d07a33ed1c8f986d6f2e2729cd803c6825801bedf8e1"
+    },
+    "scp_exit_code": 0,
+    "status": "ALL_OWNER1_FILES_RECOVERED_AND_VERIFIED"
+  },
+  "remote_received_verification": {
+    "logical_received_payload_bytes": 21138037,
+    "received_files": {
+      "MANIFEST.json": {
+        "bytes": 415,
+        "sha256": "4b8ce6be8c1649baaa545bc390201e38f23b5be419a0c42272988310d6d083b3"
+      },
+      "block_1.npz": {
+        "bytes": 21137622,
+        "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+      }
+    },
+    "status": "AI_STAGE_VERIFIED_PUBLISHED"
+  },
+  "schema": "pft-tcp-controller-receipt-v1",
+  "source_commit": "b452cc5667a82501dd8273c396fa8b78f8b3a29a",
+  "staging_verification": {
+    "local_block_copy_seconds": 0.003751087,
+    "local_stage_files": {
+      "MANIFEST.json": {
+        "bytes": 415,
+        "sha256": "4b8ce6be8c1649baaa545bc390201e38f23b5be419a0c42272988310d6d083b3"
+      },
+      "block_0.npz": {
+        "bytes": 21137622,
+        "sha256": "969f2ea886a239e3487463501786250e3dfbfad0be5cbeb4e84418a228452025"
+      }
+    },
+    "original_stage_manifest": {
+      "bytes": 415,
+      "sha256": "7c10ec3e4985de024e045f3eb03e128d667f99970a556e16e060c0aff35e48cc"
+    },
+    "original_stage_manifest_after": {
+      "bytes": 415,
+      "sha256": "7c10ec3e4985de024e045f3eb03e128d667f99970a556e16e060c0aff35e48cc"
+    },
+    "original_staged_files": {
+      "block_0.npz": {
+        "bytes": 21137622,
+        "sha256": "969f2ea886a239e3487463501786250e3dfbfad0be5cbeb4e84418a228452025"
+      },
+      "block_1.npz": {
+        "bytes": 21137622,
+        "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+      },
+      "teacher.npz": {
+        "bytes": 25757150,
+        "sha256": "1dfa484a2c5c5f8b47913fefde31aadd6da71fe4743a74c94c768d24b1783a3a"
+      }
+    },
+    "scp_exit_code": 0,
+    "status": "ROG_STAGE_PUBLISHED_AI_TRANSFER_COMPLETED",
+    "transferred_files": {
+      "MANIFEST.json": {
+        "bytes": 415,
+        "sha256": "4b8ce6be8c1649baaa545bc390201e38f23b5be419a0c42272988310d6d083b3"
+      },
+      "block_1.npz": {
+        "bytes": 21137622,
+        "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+      }
+    }
+  },
+  "tcp_protocol_sha256": "672805a6f5017517532a4bdd36a5d6e51b11755365fe09af3e80eb9ddac6a81e",
+  "tcp_run_id": "1f033436637026c322093153a936d0e0817161f7b221dc35f4d66677254c0195",
+  "transfer_accounting": {
+    "recovery_file_count": 17,
+    "recovery_logical_payload_bytes": 26698515,
+    "recovery_receipt": {
+      "bytes": 4837,
+      "sha256": "dd2ebcc23d930536fb942dc7d4858e52377c79df5f679d5688ad9a0a32375be8"
+    },
+    "recovery_scp_seconds": 0.218755382,
+    "scope": "Logical SSH file payloads separately measured: block1 plus new stage manifest outward, full peer1 output tree including its manifest returned. Training application bytes are separately audited; wire totals exclude TCP/IP, retransmissions, SSH transport, control, Git, receipt/hash and local writes. SSH wire bytes were not measured.",
+    "ssh_wire_bytes": null,
+    "stage_transfer_receipt": {
+      "bytes": 3329,
+      "sha256": "c275c1327cb72017d163eba943c8097bd774b00349c9ac1b2e4af73838ce2a58"
+    },
+    "staging_logical_payload_bytes": 21138037,
+    "staging_scp_seconds": 0.208936912
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "connection_attempts": 1,
+  "connection_wall_seconds": 0.0005287410167511553,
+  "core_call_wall_seconds": 5.208471377991373,
+  "cost_before_final_receipt": {
+    "peak_rss_kib": 188980,
+    "process_entry_wall_seconds": 5.667721685982542,
+    "scope": "One process entry through startup, connect, original train.main and unwind; final receipt/manifest writes are outside this timer.",
+    "system_seconds": 0.166456,
+    "user_seconds": 2.683363
+  },
+  "environment": {
+    "affinity": [
+      0,
+      1
+    ],
+    "blas": [
+      {
+        "getter": "scipy_openblas_get_num_threads64_",
+        "library_basename": "libscipy_openblas64_-fdde5778.so",
+        "threads": 1
+      },
+      {
+        "getter": "scipy_openblas_get_num_threads",
+        "library_basename": "libscipy_openblas-b75cc656.so",
+        "threads": 1
+      }
+    ],
+    "boot_sha256": "57e921244e4c4e35e0fd2cc884d2b7f94566b99652aaec45d50c8bdd08e4bdf7",
+    "exclusive_host": false,
+    "host_sha256": "ba3b2c3b06de45112c8b5c8411ec5349e70237fc6b4705ddee7ce106a43802ab",
+    "loadavg": [
+      6.38623046875,
+      5.681640625,
+      4.60986328125
+    ],
+    "numpy": "2.3.5",
+    "pid": 98415,
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "exit_code": 0,
+  "peer": 1,
+  "pid": 98415,
+  "publication_scope": "Endpoints and argv omitted; actual resource contents retained with path fields omitted; BLAS library basenames retained.",
+  "raw_private_wrapper_identity": {
+    "bytes": 4232,
+    "sha256": "61e505f8ee6aee370773db9278f92bcc33e08d831ed81600cecb924da8f4fb5d"
+  },
+  "resources_after": {
+    "cpu_max_raw": "100000 100000",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "memory_max_raw": "1073741824",
+    "period_us": 100000,
+    "quota_us": 100000,
+    "scope": "Actual current process cgroup files; before/after observations, not continuous monitoring."
+  },
+  "resources_before": {
+    "cpu_max_raw": "100000 100000",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "memory_max_raw": "1073741824",
+    "period_us": 100000,
+    "quota_us": 100000,
+    "scope": "Actual current process cgroup files; before/after observations, not continuous monitoring."
+  },
+  "schema": "pft-tcp-owner-receipt-v1",
+  "source_commit": "b452cc5667a82501dd8273c396fa8b78f8b3a29a",
+  "staging": {
+    "manifest": {
+      "bytes": 415,
+      "sha256": "4b8ce6be8c1649baaa545bc390201e38f23b5be419a0c42272988310d6d083b3"
+    },
+    "owned_file": "block_1.npz",
+    "owned_file_identity": {
+      "bytes": 21137622,
+      "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+    },
+    "scope": "Global identity manifest; this owner needs only its own block file."
+  },
+  "startup_wall_seconds": 0.4585486529977061,
+  "status": "completed",
+  "tcp_nodelay": 1,
+  "tcp_protocol_sha256": "672805a6f5017517532a4bdd36a5d6e51b11755365fe09af3e80eb9ddac6a81e",
+  "tcp_run_id": "1f033436637026c322093153a936d0e0817161f7b221dc35f4d66677254c0195",
+  "training_invocations": 1
+}
