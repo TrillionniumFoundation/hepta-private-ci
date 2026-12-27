@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.cell-system.audit-blockers.v1",
+  "date_local": "2026-12-26",
+  "timezone": "America/New_York",
+  "frozen_main": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "incremental_main_reviewed": "d2760e51a39fd20a5e80d8f9bf9ef291d8ec3bf4",
+  "overall_goal_closed": false,
+  "continuous_twenty_hours_claimed": false,
+  "recurring_automation_created": false,
+  "closed_bounded_items": [
+    {
+      "id": "taxonomy",
+      "description": "Seven source-defined responsibilities and their distinct granularity from main roles",
+      "evidence": "SOURCE_AUDIT.zh-CN.md",
+      "scope": "Source ambiguity resolved; runtime binding remains open.",
+      "status": "closed_with_stated_scope"
+    },
+    {
+      "id": "scale-input-validation",
+      "description": "Strict finite/type/count validation",
+      "evidence": "evidence/qa_validation.json",
+      "scope": "12 tests passed; no task-quality claim.",
+      "status": "closed_with_stated_scope"
+    },
+    {
+      "id": "q32-native-primitive",
+      "description": "Sequential signed Q32 arithmetic",
+      "evidence": "../../tools/cells/hia_plasticity_q32_20261226/evidence/native_qualification.json",
+      "scope": "337 frozen returns, 126 traps, 10000 additional returns; scalar arithmetic only.",
+      "status": "closed_with_stated_scope"
+    },
+    {
+      "id": "historical-failure-diagnosis",
+      "description": "Recomputed historical records and reachability",
+      "evidence": "retrospective/results.json",
+      "scope": "Retrospective diagnosis, not new confirmatory task data.",
+      "status": "closed_with_stated_scope"
+    }
+  ],
+  "open_items": [
+    {
+      "id": "execution-binding",
+      "description": "Bind responsibilities to live role/program/state/effect identities",
+      "acceptance": "Worker execution, recovery and adoption consume one versioned binding.",
+      "status": "open"
+    },
+    {
+      "id": "canonical-provider",
+      "description": "Real owner inputs, invocation provider and active evaluation trust",
+      "acceptance": "Host-owned MEM/PRED vertical slice reaches canonical execution without fixtures or weakened guards.",
+      "status": "open"
+    },
+    {
+      "id": "predictive-model",
+      "description": "Relevant representation, memory and calibrated future prediction",
+      "acceptance": "Independent complete task streams improve prediction and utility at matched budget.",
+      "status": "open"
+    },
+    {
+      "id": "credit-feedback",
+      "description": "Grounded NDU modulation, eligibility and behavior propensity",
+      "acceptance": "Trace real feedback; compare reference and local updates under valid data support.",
+      "status": "open"
+    },
+    {
+      "id": "native-generator-integration",
+      "description": "Native candidate construction and adoption",
+      "acceptance": "Compare complete deltas, ordering, identity, rejection and recovery with the frozen generator.",
+      "status": "open"
+    },
+    {
+      "id": "independent-machine-refinement",
+      "description": "Final-ELF refinement for the signed two-function program",
+      "acceptance": "Applicable checker supports and proves the property for the retained artifact.",
+      "status": "open"
+    },
+    {
+      "id": "future-net-benefit",
+      "description": "Complete costs and untouched assessment",
+      "acceptance": "Run predeclared T0/T1/T2 with all sources, failures, costs and independent assessment units.",
+      "status": "open"
+    },
+    {
+      "id": "recursive-improver",
+      "description": "Multi-generation improvement of the improver",
+      "acceptance": "Compare inherited, reset and fixed improvers at matched lifetime budget on new task families.",
+      "status": "open"
+    },
+    {
+      "id": "unread-scope",
+      "description": "Unexamined content/history outside the stated scope",
+      "acceptance": "Read outstanding research contents and relevant branches before claiming exhaustive content coverage.",
+      "status": "open"
+    }
+  ]
+}
