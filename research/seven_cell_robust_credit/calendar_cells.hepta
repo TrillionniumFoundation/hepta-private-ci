@@ -1,0 +1,61 @@
+hia-asm.v1 hepta.hia.program.v8 calendar
+exports(adjust,admit)
+fn adjust(source:u64,encoded:u64,gain:u64) -> (u64) effects(trap) entry(entry)
+block entry(source:u64,encoded:u64,gain:u64)
+  bound:u64 = const() {"value":4096000000}
+  cap:u64 = const() {"value":4294967296000000}
+  top:u64 = const() {"value":8}
+  a:bool = compare.le(source,bound)
+  b:bool = compare.le(encoded,cap)
+  c:bool = compare.le(gain,top)
+  pair:bool = bool.and(a,b)
+  valid:bool = bool.and(pair,c)
+  branch valid apply(source,encoded,gain,bound) invalid()
+block apply(point:u64,delta:u64,n:u64,limit:u64)
+  denom:u64 = const() {"value":524288}
+  half:u64 = const() {"value":262144}
+  base:u64 = int.mul.checked(point,denom)
+  amount:u64 = int.mul.checked(delta,n)
+  scaled:u64 = int.add.checked(base,amount)
+  rounded:u64 = int.add.checked(scaled,half)
+  gross:u64 = int.div.checked(rounded,denom)
+  cost:u64 = int.mul.checked(n,limit)
+  up:bool = compare.ge(gross,cost)
+  clamped:u64 = select(up,gross,cost)
+  net:u64 = int.sub.checked(clamped,cost)
+  small:bool = compare.le(net,limit)
+  result:u64 = select(small,net,limit)
+  ret(result)
+block invalid()
+  fail:u64 = const() {"value":18446744073709551615}
+  ret(fail)
+end
+fn admit(oldfirst:u64,first:u64,oldlast:u64,last:u64,wins:u64) -> (u64) effects(trap) entry(entry)
+block entry(oldfirst:u64,first:u64,oldlast:u64,last:u64,wins:u64)
+  bound:u64 = const() {"value":18000000000}
+  limit:u64 = const() {"value":10}
+  a:bool = compare.le(oldfirst,bound)
+  b:bool = compare.le(first,bound)
+  c:bool = compare.le(oldlast,bound)
+  d:bool = compare.le(last,bound)
+  e:bool = compare.le(wins,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,e)
+  branch valid review(oldfirst,first,oldlast,last,wins) invalid()
+block review(left:u64,x:u64,right:u64,y:u64,count:u64)
+  quota:u64 = const() {"value":5}
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  early:bool = compare.lt(x,left)
+  late:bool = compare.lt(y,right)
+  both:bool = bool.and(early,late)
+  enough:bool = compare.ge(count,quota)
+  pass:bool = bool.and(both,enough)
+  decision:u64 = select(pass,yes,no)
+  ret(decision)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
