@@ -52,6 +52,7 @@ Direct dependencies:
 - `cognitive.read`
 - `learning.ledger`
 - `learning.artifacts`
+- `learning.operator`
 
 Authoritative write domains:
 

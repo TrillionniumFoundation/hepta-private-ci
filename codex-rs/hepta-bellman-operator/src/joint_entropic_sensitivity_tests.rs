@@ -29,7 +29,7 @@ fn two_point_laws_attain_the_modulus() {
         for low_count in 1..8 {
             let rows = (0..8)
                 .map(|sample| WorldModelSampleV1 {
-                    sample_id: id(&format!("sample-{sample}")),
+                    sample_id: StableId::new(format!("sample-{sample}")).unwrap(),
                     state_id: id("state"),
                     action_id: id("action"),
                     next_state_id: id("terminal"),

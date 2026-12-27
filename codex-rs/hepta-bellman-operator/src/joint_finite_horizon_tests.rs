@@ -162,6 +162,50 @@ fn risk_changes_the_optimal_action_and_nonuniform_mass_matches_path_moments() {
 }
 
 #[test]
+fn stochastic_continuation_matches_flattened_joint_path_moments() {
+    let first = model("branching-first", &[
+        ("root", "quick", "spent", 0.25),
+        ("root", "probe", "left", -0.25),
+        ("root", "probe", "left", -0.25),
+        ("root", "probe", "right", 0.125),
+    ]);
+    let second = model("branching-second", &[
+        ("left", "text", "done", 0.75),
+        ("left", "text", "done", 0.75),
+        ("left", "text", "done", -0.125),
+        ("left", "image", "done", 0.25),
+        ("right", "text", "done", 0.25),
+        ("right", "image", "done", 0.875),
+        ("spent", "text", "done", 0.0),
+        ("spent", "image", "done", 0.0),
+    ]);
+    let models = [first, second];
+    let mut plan = recourse_plan(&models);
+    plan.stages[0].states[0].actions[1] = id("probe");
+    let receipt = run(&plan).unwrap();
+    let actual = &receipt.stages[0].states[0];
+    assert_eq!(actual.selected_action_id, id("probe"));
+    // Optimal total rewards are .5, -.375, 1 with exact masses 4/9, 2/9, 1/3.
+    let expected = -(4.0 / 9.0 * (-0.5_f64).exp()
+        + 2.0 / 9.0 * 0.375_f64.exp()
+        + 1.0 / 3.0 * (-1.0_f64).exp()).ln();
+    close(actual.value_f64, expected);
+    let mut exhaustive_best = f64::NEG_INFINITY;
+    for root_action in 0..2 {
+        for left in 0..2 {
+            for right in 0..2 {
+                for spent in 0..2 {
+                    let policy = [vec![root_action], vec![left, right, spent]];
+                    let value = -exponential_moment(&plan, 0, &id("root"), &policy).ln();
+                    exhaustive_best = exhaustive_best.max(value);
+                }
+            }
+        }
+    }
+    close(actual.value_f64, exhaustive_best);
+}
+
+#[test]
 fn whole_plan_budget_rejects_even_when_each_table_fits_and_input_is_unchanged() {
     let models = recourse_models();
     let before = models.clone();
@@ -212,9 +256,9 @@ fn missing_next_layer_support_and_unsupported_actions_reject_all_results() {
     }));
     // Presence in the terminal layer cannot excuse skipping the next layer.
     let skipping = model("skip-layer", &[("root", "skip", "done", 0.0)]);
-    plan = recourse_plan(&models);
-    plan.stages[0] = JointFiniteHorizonStageV1 { model: &skipping, states: vec![state("root", &["skip"])] };
-    assert_eq!(run(&plan), Err(JointFiniteHorizonError::MissingSuccessor {
+    let mut skipped_plan = recourse_plan(&models);
+    skipped_plan.stages[0] = JointFiniteHorizonStageV1 { model: &skipping, states: vec![state("root", &["skip"])] };
+    assert_eq!(run(&skipped_plan), Err(JointFiniteHorizonError::MissingSuccessor {
         stage: 0, state: "root".into(), action: "skip".into(), successor: "done".into(),
     }));
 }

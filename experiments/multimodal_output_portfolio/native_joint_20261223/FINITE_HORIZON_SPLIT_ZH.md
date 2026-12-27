@@ -2,6 +2,8 @@
 
 本附录接续 [THEORY_ZH.md](THEORY_ZH.md) 的有限模型误差讨论。结论针对给定有限模型、固定正 η、无隐式折扣的精确表格回扫；不证明自然生成任务效果，也不推广到一般 NDU driver。
 
+2026-12-27 源码状态补记：本轮 main 基线为 `4da5a690c24b92d3ff7d073cd14516bea6ac1036`，MP1 研究接缝首次移植自已发布 `6e802aa9b714ecb400f4489b619693816728859d`；候选 `a9bf6194d5a67be7b83416626e12a821c8b2c992` 已新增原生有限时域回扫实现。第 1–6 节仍是具有独立采样与真实总体界前提的数学结果，第 7 节说明源码对应范围。本次文档更新时，当前候选 Rust 编译/测试待实际回执；源码存在不视为当前候选测试通过，也不启用总体保证。
+
 ## 1. 模型、停止与确定性范围
 
 设决策阶段 \(t=0,\ldots,H-1\)，\(H\ge1\)，状态集 \(\mathcal S_t\) 和非空合法动作集 \(\mathcal A_t(s)\) 均有限、预先确定。联合核 \(P_t(dr,s'\mid s,a)\) 固定，后继属于完整的 \(\mathcal S_{t+1}\)。
@@ -158,3 +160,23 @@ e^{-2}=0.135335283236613,\quad
 已知 STOP 的残差恒为零，因此另行采用“仅需统计估计的单元数”的计数约定时可以得到较紧分配；必须明确声明该约定，不能在同一 K 定义下混用两个数字。
 仅做了上述局部 CPU 算术，没有据此运行或声称自然模型训练收益。模型/预算状态映射、独立采样与终端误差前提均需另行核实。
 本结果不写入未满足资格条件的原生 population_error_bound；其 None 语义保持不变，也不产生 production 数值误差界。它不覆盖一般 NDU、连续状态 HJB、未建模 reset、共享参数全局训练最优性或真实生成接通。
+
+## 7. 原生回扫已实现的范围与尚未认证的前提
+
+[joint_finite_horizon.rs](../../../codex-rs/hepta-bellman-operator/src/joint_finite_horizon.rs) 的 `solve_joint_finite_horizon_controlled_v1` 复用不可变 `JointWorldModelV1`、完整动作表 `evaluate_joint_action_table_controlled_v1` 和 `FrozenJointEntropicTargetV1`，新增以下源码行为：
+
+- 输入每层显式模型与 state→有序合法 action 集、terminal values、同一正 eta 和 NET reward contract。中间 continuation 不由调用者外填，而由下一层全部状态的最佳 F64 值冻结后倒序回扫。
+- 对所有声明状态和动作求值，包括从某个初始状态不可达的已声明状态。每个 successor 必须存在于紧邻下一层；不补零、不静默删除 unsupported action。精确 F64 平局按 caller action 顺序选择。
+- 支持 1..=64 层、每层及 terminal 1..=1024 状态、每状态 1..=64 动作；拒绝 H=0、重复项、非法 eta、缺支持及数值失败。停止通过显式吸收状态及零后续 reward 表达，终端收益不重复计入。
+- 在任何数值 backup 前预检全计划 `3 × Σatoms`，使用同一个绝对 deadline/cancellation，并跨层累计 completed structural work。任何失败返回整体 `Err`，不返回 partial policy，不改变来源模型。
+- 返回逐层 policy/value、当前模型与实际计算的 continuation digest、计划输入/输出 digest；`authority=DENY_ALL`，`numerical_error_bound=None`、`population_error_bound=None`。
+
+这实现了给定有限经验核与完整合法集合上的多步规划；数学上同一 eta 的条件期望 tower 性和单调性给出对应最优性。实现使用 F64 point 值，未给出浮点选错动作的误差证书，因此不能把精确实数定理未经额外误差分析直接作为返回值的数值保证。
+
+该 API 没有接收或核验本附录统计结果所需的总体 payoff 界、alpha、预定每单元 N、terminal 误差或阶段采样独立性，也不负责将 terminal 裁剪到真实总体范围。它允许复用冻结模型；这一实现选择不能证明复用数据满足分阶段独立。经验模型的回扫可以成立，而第 3–4 节对真实核的误差界仍没有获得适用证据。
+
+[joint_finite_horizon_tests.rs](../../../codex-rs/hepta-bellman-operator/src/joint_finite_horizon_tests.rs) 已编写 10 项待执行测试。其中一项两步 recourse 的预期值为 0.75，myopic 与最佳固定 schedule 均为 0.25；另一项随机 continuation 的完整路径总奖励为 `(0.5, -0.375, 1)`，精确质量为 `(4/9, 2/9, 1/3)`，eta=1 时手算 CE 为 `0.33473582192420537`。两项均用不调用 Bellman/max backup 的全路径指数矩 oracle 枚举全部 16 个确定性 Markov 策略。其余测试覆盖风险翻转、全计划预算、取消/超时、支持缺失、非法输入、数值失败、绑定和平局、64 层吸收。这些数字是测试预期及手算值，不是当前候选已经运行通过的报告。
+
+在 `a9bf…` 后新增的 C1b 跨 crate 测试 `planned_continuations_drive_actual_mp1_forwards_and_match_independent_paths`，已将 planner 下一层值表接入 `JointPortfolioValuatorV1::choose_joint_emit`，然后实际执行 selected forward 并提交 acknowledgement。3 层模型显式支持即时 Emit、零后续 reward 吸收与零 terminal continuation；Q32 终端质量和每次 refinement 的净费用各计一次。原独立全树 reference 保留为比较基准，不向新轨迹提供中间 target；4 个 condition × 4 条实际噪声路径的净收益指数矩另行复核根值。动作身份只在独立 oracle 的最佳 gap 大于 `1e-9` 或唯一合法动作时比较，MP1 的 `1e-12` tie 容差未修改。
+
+上述新增测试源码仍待实际 Rust 执行回执；关闭的是有限合成 profile 的分层值表接线缺口。新 planner 不认证输出完成，也不自动安装生产策略。自然四模态训练与独立质量评价、总体误差前提和完整估值/执行延迟仍需完成，见 [INTEGRATION_ZH.md](INTEGRATION_ZH.md) 与 [BLOCKERS_ZH.md](BLOCKERS_ZH.md)。

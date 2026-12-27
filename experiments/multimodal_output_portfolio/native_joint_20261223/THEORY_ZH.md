@@ -277,11 +277,16 @@ Y_{\mathrm{root}}^\pi=-\eta^{-1}\log\mathbb E_C[e^{-\eta V^\pi(C)}].
 
 ## 9. 训练与推理的实现顺序
 
-1. 固定任务、跨模态一致性评价、必需输出和可计量成本。保留 frozen generator 与最强 validation-selected 固定 schedule。
+1. 固定任务、跨模态一致性评价、必需输出和可计量成本。保留 frozen generator、最强 validation-selected 固定 schedule 与既有最强动态控制器；仅胜过固定路线不足以替换一个更强的现有动态策略。
 2. 收集实际 `(state, action, outcome, successor, duration, resource)` 联合轨迹，明确 episode、模型版本与数据拆分。训练世界模型和 continuation，并分别检验校准与递归误差。
 3. 先做生成器内部的有预算反馈控制：观察当前 latent，计算合法动作值，执行一个真实 refinement，读取真实后继，再决定下一步或停止。
 4. 联合训练 encoder、Hepta 动力学和 decoder 时，重新处理动力学改变、目标版本、梯度路径与独立评价。固定一轮模型版本后才运行对应推理资格检查。
 5. 比较质量、联合一致性、完整交付、diversity、实际延迟、能耗和训练成本。控制器、评价器、decoder 与失败重试必须计入总成本。
+
+[配对指数矩检验与历史复核](guard_reanalysis_20261227/ENTROPIC_GUARD_ZH.md)
+给出针对冻结 incumbent 的同时比较条件。三个 checkpoint、各九个候选合计
+27 个比较；完整保留历史验证中弱于旧动态控制器的结果。新规则在已反复使用的
+验证集上的复核不产生新的独立 holdout 或总体改善保证。
 
 HIA 的直接机器码能力适合经过资格验证的控制内核。当前观测到的 direct Linux x86-64 profile 以整数、布尔和受检查字节缓冲为主；这不等于已具备浮点 tensor、GPU、autodiff 或完整训练 runtime。要采用定点 entropic 近似，需要单独的数值误差、范围和排序分析。
 
