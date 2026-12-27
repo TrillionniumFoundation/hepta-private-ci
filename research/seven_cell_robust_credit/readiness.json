@@ -1,0 +1,70 @@
+{
+  "added": [
+    [
+      "codex-hepta-agentd",
+      "plasticity_runtime::lifetime_tests::admission_tests::plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes"
+    ]
+  ],
+  "blobs": 10474,
+  "candidate": "7653c424c867e326151e7575d75d034e5c644b6c",
+  "cli": "4f5a548d9456c2bf9d1eee73fcce82704e0e75c52fdfc596521160b0dd30c4aa",
+  "diff": [
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+    "codex-rs/hepta-agentd/src/state.rs",
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs"
+  ],
+  "junit": {
+    "bytes": 93969,
+    "cases": 433,
+    "errors": 0,
+    "failures": 0,
+    "sha256": "47f5ed073f9cff3ece514e09f0599d4cf46c50a8dc639304241ad6218bd5a140"
+  },
+  "logs": {
+    "ready19CLI": {
+      "bytes": 54005,
+      "count": 0,
+      "sha256": "a78b988976dbc422c9f07a94b81e669446a61d2917cea989d74bf2346eee976f",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 76
+    },
+    "ready19Full": {
+      "bytes": 123957,
+      "count": 433,
+      "sha256": "fbf9a5789b92efc8fa5dc312fd23eb385e43f673344cac65b8209bc2d3469ff5",
+      "summary": [
+        "Summary [  32.283s] 433 tests run: 433 passed, 13 skipped"
+      ],
+      "test_sha256": "600bf28f7cc8f18134d34f014b6291508882a0393922447ef4adcadef25864ae",
+      "warning_lines": 103
+    }
+  },
+  "paths": 10603,
+  "removed": [],
+  "before": "a3fa60217ddb233f076b7e675553e06f0e3b24c1",
+  "formatted": "e7520c07e0d62cceda616de8c285275a9600c418",
+  "tested_sha256": {
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": "d35241b62efb3369022eb15c96784bb908158a4e64d9a351187184aada7c6d39",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45",
+    "codex-rs/hepta-agentd/src/state.rs": "df667e88b89d3839e5223dad970e42353ba105f1c28792fe64248a4edca161f6",
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": "0517e872088ace79df036b017d9346400c6ebd2fb249a8baff3dbdd2c96f74b9"
+  },
+  "published_sha256": {
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45",
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": "3fbec7321673e8d7d0307ac82e4a800cacbc087a3f30ba0a2bddefd86de7179c",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": "87c6674b75213bbbab72c2e696344f65b3a2c04073896def0a849d147fd08b14",
+    "codex-rs/hepta-agentd/src/state.rs": "df667e88b89d3839e5223dad970e42353ba105f1c28792fe64248a4edca161f6"
+  },
+  "undo_test_format": {
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": [
+      "pub(crate) fn close_runtime_prerequisite(state: &AgentdState, missing: MissingRuntimePrerequisite) {\n",
+      "pub(crate) fn close_runtime_prerequisite(\n    state: &AgentdState,\n    missing: MissingRuntimePrerequisite,\n) {\n"
+    ],
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": [
+      "        let owner =\n            crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))\n                .expect(\"compose actual producer and owner\");\n",
+      "        let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))\n            .expect(\"compose actual producer and owner\");\n"
+    ]
+  }
+}
