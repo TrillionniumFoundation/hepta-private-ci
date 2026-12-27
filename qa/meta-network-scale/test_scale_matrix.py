@@ -11,6 +11,17 @@ spec.loader.exec_module(scale_matrix)
 
 
 class ScaleMatrixTests(unittest.TestCase):
+    def complete_result(self):
+        return {
+            "schema": "hepta.cell-execution-scale-result.v1",
+            "size": 8,
+            "arm": "shared_encoder",
+            "authority": "qualification_only",
+            "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
+            "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
+            "topology_lifecycle": list(scale_matrix.LIFECYCLE),
+        }
+
     def test_plan_contains_requested_sizes_arms_and_lifecycle(self):
         plan = scale_matrix.build_plan()
         self.assertEqual(plan["sizes"], [1, 8, 64, 256, 1024, 4096])
@@ -56,6 +67,86 @@ class ScaleMatrixTests(unittest.TestCase):
         self.assertIn(
             "evidence.stale_generation_rejection must be true",
             scale_matrix.validate_result(result),
+        )
+
+    def test_non_object_result_is_rejected(self):
+        for value in [None, True, 1, "result", []]:
+            with self.subTest(value=value):
+                self.assertEqual(
+                    scale_matrix.validate_result(value), ["result must be an object"]
+                )
+
+    def test_size_requires_an_integer_cell_count(self):
+        for value in [True, False, 1.0, "8", [], None]:
+            with self.subTest(value=value):
+                result = self.complete_result()
+                result["size"] = value
+                self.assertEqual(
+                    scale_matrix.validate_result(result),
+                    ["size must be one of 1, 8, 64, 256, 1024, 4096"],
+                )
+
+    def test_metrics_reject_non_numeric_values_and_booleans(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            for value in [None, True, False, "0", [], {}]:
+                with self.subTest(key=key, value=value):
+                    result = self.complete_result()
+                    result["metrics"][key] = value
+                    self.assertEqual(
+                        scale_matrix.validate_result(result),
+                        [f"metrics.{key} must be a finite number"],
+                    )
+
+    def test_metrics_reject_non_finite_json_numbers(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            for token in ["NaN", "Infinity", "-Infinity", "1e309"]:
+                with self.subTest(key=key, token=token):
+                    result = self.complete_result()
+                    result["metrics"][key] = json.loads(token)
+                    self.assertEqual(
+                        scale_matrix.validate_result(result),
+                        [f"metrics.{key} must be a finite number"],
+                    )
+
+    def test_resource_metrics_reject_negative_values(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            if key == "task_utility":
+                continue
+            with self.subTest(key=key):
+                result = self.complete_result()
+                result["metrics"][key] = -1
+                self.assertEqual(
+                    scale_matrix.validate_result(result),
+                    [f"metrics.{key} must be nonnegative"],
+                )
+
+    def test_count_metrics_require_integers(self):
+        for key in ["rss_bytes", "starvation_count"]:
+            for value in [0.5, 1.0]:
+                with self.subTest(key=key, value=value):
+                    result = self.complete_result()
+                    result["metrics"][key] = value
+                    self.assertEqual(
+                        scale_matrix.validate_result(result),
+                        [f"metrics.{key} must be an integer"],
+                    )
+
+    def test_signed_utility_fractional_measurements_and_large_counts_are_valid(self):
+        result = self.complete_result()
+        result["metrics"].update(
+            task_utility=-0.25,
+            p99_ms=0.125,
+            throughput_per_host=10.5,
+            queue_age_ms=0.25,
+            rss_bytes=2**64,
+        )
+        self.assertEqual(scale_matrix.validate_result(result), [])
+
+    def test_missing_metric_does_not_become_zero(self):
+        result = self.complete_result()
+        del result["metrics"]["rss_bytes"]
+        self.assertEqual(
+            scale_matrix.validate_result(result), ["metrics.rss_bytes is required"]
         )
 
 
