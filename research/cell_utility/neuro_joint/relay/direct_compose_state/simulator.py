@@ -37,6 +37,8 @@ class Quiet:
     def debug(self,*args):
         pass
 
+    info = warning = debug
+
 
 def pinned(base,key):
     expected = PINS[key]
@@ -82,6 +84,9 @@ def env(archive,domain):
         tree.body = nodes
         exec(compile(tree,path,"exec",dont_inherit=True),scope)
     check(declared==allow,"simulator write inventory")
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Attribute) and isinstance(node.value,ast.Name) and node.value.id=="logger":
+            check(callable(getattr(scope["logger"],node.attr,None)),"unhandled logging call")
     cls = scope["FlightDB" if domain=="airline" else "RetailDB"]
     model = cls.model_validate(json.loads(files[f"data/tau2/domains/{domain}/db.json"]))
     check(all(isinstance(t,dict) for t in vars(model).values()),"table layout")

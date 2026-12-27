@@ -9,7 +9,7 @@ from .simulator import env,PINS,COMMIT
 
 
 HERE = Path(__file__).resolve().parent
-FILES = ("__init__.py","PLAN.md","PROOF.md","run.py","test_state.py","simulator.py","replay.py",
+FILES = ("__init__.py","PILOT.md","pilot.json","PLAN.md","PROOF.md","run.py","test_state.py","simulator.py","replay.py",
          "../../../inputs.json","../../../prefix.py","../direct_repeated/study.py","../direct_compose_parts/parts.py")
 
 

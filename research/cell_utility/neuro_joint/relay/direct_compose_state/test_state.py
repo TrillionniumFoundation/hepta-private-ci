@@ -1,5 +1,5 @@
 import unittest
-from .simulator import Action,BaseModel,DB,Engine,Overlay
+from .simulator import Action,Quiet,BaseModel,DB,Engine,Overlay
 from .replay import collect
 
 
@@ -63,6 +63,10 @@ class Check(unittest.TestCase):
         self.assertIn("response_pair",parse().problems)
         calls[1]["name"] = "missing"
         self.assertIn("unknown",parse().problems)
+
+    def test_logging_surface(self):
+        for fn in (Quiet().debug,Quiet().info,Quiet().warning):
+            self.assertIsNone(fn("mock"))
 
     def test_scope(self):
         task = {"initial_state":{"history":["example"]},"evaluation_criteria":{"env_assertions":[1]}}
