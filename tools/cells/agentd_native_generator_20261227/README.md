@@ -129,9 +129,14 @@ they do not establish a deployed live owner-to-adoption chain.
 | Complete raw archive SHA256 | `aa1ed21187484a3e4b8ef49bfd237c5de2f0924dfc31ddf9d1ac6bcf8b94e35b` |
 
 The test itself identified `/proc/self/exe`; the driver independently hashed the
-same file. The approximately 978 MB debug ELF remains on the owned host rather
-than being embedded in Git. These receipts do not claim reproducible builds.
-The final ten source file hashes equal both the actual build manifest and the
+same file during qualification. The approximately 978 MB debug ELF was not
+embedded in Git or independently retained before the later combined build reused
+its Cargo cache path. The original execution/hash receipts remain. The exact
+merged commit subsequently passed 288 default library tests; the later ELF
+inventory and failed full-copy attempt are recorded separately in
+[combined_fd2ebca/README.md](combined_fd2ebca/README.md). These receipts do not
+claim reproducible builds or preservation of missing binary bytes. The final ten
+source file hashes equal both the original actual build manifest and the
 service report's source pins.
 
 ### Preserved failures

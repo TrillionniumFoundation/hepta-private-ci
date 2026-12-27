@@ -1,0 +1,484 @@
+{
+  "actual_codex_tree": "f85d6821230e21b472caf6b7526f41850c2b320b",
+  "automatic_retries": 0,
+  "cargo_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "commands": [
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "rev-parse",
+        "HEAD"
+      ],
+      "child_system_seconds": 0.0009699999999999999,
+      "child_user_seconds": 0.0,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "prior-head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "4f4b1e6dd1aeb0e4d6d0e079a22ccdc9600363b8461588ba1698d777021f647f",
+      "wall_ns": "1629388"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "child_system_seconds": 0.025128,
+      "child_user_seconds": 0.011056,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "prior-status",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 562,
+      "stdout_sha256": "7e5694c88af49084382c486a0674dc561152808377660b9b487d0bd3c68cfbb5",
+      "wall_ns": "31679119"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "fetch",
+        "--depth",
+        "1",
+        "--filter=blob:none",
+        "origin",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a"
+      ],
+      "child_system_seconds": 0.021363999999999998,
+      "child_user_seconds": 0.040785,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "fetch-merged-head",
+      "stderr_bytes": 203,
+      "stderr_sha256": "4a94b2c52672317c94e27a8f1019b0ba33c0a5c602d53e058874b557e9c699d5",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "7060071376"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/lib.rs"
+      ],
+      "child_system_seconds": 0.014817999999999998,
+      "child_user_seconds": 0.025897000000000003,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 16797,
+      "stdout_sha256": "aaea8b3a84de196084baacf10655efe62c2cecaff3f744c7176b32e9fbf03733",
+      "wall_ns": "2932810394"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator.rs"
+      ],
+      "child_system_seconds": 0.016960999999999997,
+      "child_user_seconds": 0.019840999999999998,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-1",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 8091,
+      "stdout_sha256": "c3ffff8e483a1d9b99b43b154082c64d3c7bb4438216d731c1dfef9e90707c53",
+      "wall_ns": "3032141237"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator_owner_tests.rs"
+      ],
+      "child_system_seconds": 0.013201000000000004,
+      "child_user_seconds": 0.02704899999999999,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-2",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4482,
+      "stdout_sha256": "f0bca540b65b32e08740ab0b24943913ff2039bdc4d6d13c353204989babcdb7",
+      "wall_ns": "3535989572"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator_storage.rs"
+      ],
+      "child_system_seconds": 0.015353999999999993,
+      "child_user_seconds": 0.028584,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-3",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5111,
+      "stdout_sha256": "6257708834139322924dc15ccb2ecdf75d4f9ea3bf15c6c136acab30eb9db847",
+      "wall_ns": "3235480841"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator_storage_tests.rs"
+      ],
+      "child_system_seconds": 0.014685000000000004,
+      "child_user_seconds": 0.029375000000000012,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3287,
+      "stdout_sha256": "239341b554c81da7de9fe00e3d358d01a707d0e3a3d367c4a78f951e70ed5d16",
+      "wall_ns": "4774314523"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator_tests.rs"
+      ],
+      "child_system_seconds": 0.017087000000000005,
+      "child_user_seconds": 0.026277999999999996,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-5",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4083,
+      "stdout_sha256": "f50550a8ce497d0570d750d0d63b99ba18cf4a9f8a6bb208a9d2185250039f63",
+      "wall_ns": "4874030778"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator_transport.rs"
+      ],
+      "child_system_seconds": 0.022785,
+      "child_user_seconds": 0.019570000000000004,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-6",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 14625,
+      "stdout_sha256": "21e348adc718d779867ffe9019ed28b3534beb123a8cfe973647ab898bd5b33f",
+      "wall_ns": "3771780325"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/native_generator_transport_tests.rs"
+      ],
+      "child_system_seconds": 0.013626,
+      "child_user_seconds": 0.031887,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-7",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 8609,
+      "stdout_sha256": "f2d84f858cac5d8d764415ae9ea03fd91609d45cec6e485c763caec08c704e80",
+      "wall_ns": "3922261637"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/plasticity_runtime.rs"
+      ],
+      "child_system_seconds": 0.01658699999999999,
+      "child_user_seconds": 0.02770699999999998,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-8",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 16640,
+      "stdout_sha256": "e65d85bb2647c65e08e873fe242b03205595a14d00e73a6a94a13a2875004646",
+      "wall_ns": "3721443017"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "show",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs"
+      ],
+      "child_system_seconds": 0.024786000000000002,
+      "child_user_seconds": 0.018606999999999985,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "merged-source-9",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 39420,
+      "stdout_sha256": "c034b2b083fe964a46c270c96253caf17584a72ec52492596fac694cd2743eb7",
+      "wall_ns": "3069905875"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "restore",
+        "--source=HEAD",
+        "--",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs"
+      ],
+      "child_system_seconds": 0.0029810000000000114,
+      "child_user_seconds": 0.002980000000000038,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "restore-three-base-files",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "7898769"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "checkout",
+        "--detach",
+        "fd2ebca193ca6d7ae431ce64ae2882b0e013789a"
+      ],
+      "child_system_seconds": 0.03803799999999996,
+      "child_user_seconds": 0.04877799999999999,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "checkout-merged-head",
+      "stderr_bytes": 424,
+      "stderr_sha256": "a6759a7bf679c75c1224af29ccc031a34c645ea4ebb1168177a91d55665b669c",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "4471816641"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "rev-parse",
+        "HEAD"
+      ],
+      "child_system_seconds": 0.0,
+      "child_user_seconds": 0.0005850000000000022,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "actual-head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "9f8d68581e1856e63f79aaa791985885357f5a752b81f14553a4f36efd25128e",
+      "wall_ns": "1489633"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "rev-parse",
+        "HEAD:codex-rs"
+      ],
+      "child_system_seconds": 0.0006020000000000469,
+      "child_user_seconds": 0.0,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "actual-codex-tree",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "99259847b38044e6afd5bd6eb42a23d5524047db1b7ee853f2ba54052b70786b",
+      "wall_ns": "1218814"
+    },
+    {
+      "aggregate_child_maxrss_kib": 22056,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "child_system_seconds": 0.029496999999999995,
+      "child_user_seconds": 0.007807999999999982,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "clean-before",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "31569507"
+    },
+    {
+      "aggregate_child_maxrss_kib": 5333876,
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "child_system_seconds": 9.945952,
+      "child_user_seconds": 184.20456900000002,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "tests",
+      "stderr_bytes": 88051,
+      "stderr_sha256": "9c4b1562f52263486619980c2e889e4ed182640099187253e9af916e6ce0bba9",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "151985924222"
+    },
+    {
+      "aggregate_child_maxrss_kib": 5333876,
+      "argv": [
+        "git",
+        "-C",
+        "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "child_system_seconds": 0.02400800000000025,
+      "child_user_seconds": 0.012003999999990356,
+      "cwd": "/home/qq/hepta-native-generator-3aaa-20261227/repo-v2/codex-rs",
+      "exit_code": 0,
+      "name": "clean-after",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": "31779387"
+    }
+  ],
+  "elapsed_ns": "200531398613",
+  "failed_cases": [],
+  "junit_sha256": "cf7640efaec211f28c0c75c13162410aa5225f5e3c6991f70e36d901322cf68a",
+  "passed": true,
+  "requested_head": "fd2ebca193ca6d7ae431ce64ae2882b0e013789a",
+  "schema": "hepta.native-generator.combined-build.v1",
+  "service_invoked": false,
+  "source_pins": [
+    {
+      "bytes": 16797,
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "aaea8b3a84de196084baacf10655efe62c2cecaff3f744c7176b32e9fbf03733"
+    },
+    {
+      "bytes": 8091,
+      "path": "codex-rs/hepta-agentd/src/native_generator.rs",
+      "sha256": "c3ffff8e483a1d9b99b43b154082c64d3c7bb4438216d731c1dfef9e90707c53"
+    },
+    {
+      "bytes": 4482,
+      "path": "codex-rs/hepta-agentd/src/native_generator_owner_tests.rs",
+      "sha256": "f0bca540b65b32e08740ab0b24943913ff2039bdc4d6d13c353204989babcdb7"
+    },
+    {
+      "bytes": 5111,
+      "path": "codex-rs/hepta-agentd/src/native_generator_storage.rs",
+      "sha256": "6257708834139322924dc15ccb2ecdf75d4f9ea3bf15c6c136acab30eb9db847"
+    },
+    {
+      "bytes": 3287,
+      "path": "codex-rs/hepta-agentd/src/native_generator_storage_tests.rs",
+      "sha256": "239341b554c81da7de9fe00e3d358d01a707d0e3a3d367c4a78f951e70ed5d16"
+    },
+    {
+      "bytes": 4083,
+      "path": "codex-rs/hepta-agentd/src/native_generator_tests.rs",
+      "sha256": "f50550a8ce497d0570d750d0d63b99ba18cf4a9f8a6bb208a9d2185250039f63"
+    },
+    {
+      "bytes": 14625,
+      "path": "codex-rs/hepta-agentd/src/native_generator_transport.rs",
+      "sha256": "21e348adc718d779867ffe9019ed28b3534beb123a8cfe973647ab898bd5b33f"
+    },
+    {
+      "bytes": 8609,
+      "path": "codex-rs/hepta-agentd/src/native_generator_transport_tests.rs",
+      "sha256": "f2d84f858cac5d8d764415ae9ea03fd91609d45cec6e485c763caec08c704e80"
+    },
+    {
+      "bytes": 16640,
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "sha256": "e65d85bb2647c65e08e873fe242b03205595a14d00e73a6a94a13a2875004646"
+    },
+    {
+      "bytes": 39420,
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "sha256": "c034b2b083fe964a46c270c96253caf17584a72ec52492596fac694cd2743eb7"
+    }
+  ],
+  "test_cases": 288
+}
