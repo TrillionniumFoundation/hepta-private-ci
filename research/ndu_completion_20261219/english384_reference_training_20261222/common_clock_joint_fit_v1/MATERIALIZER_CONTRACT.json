@@ -35,3 +35,74 @@
     "mechanism": "full SHA+9metadata read of three fixed accepted parent transport files, create-only copy, full after re-read; no reserialization or new observation",
     "from": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/transport_v1",
     "files": {
+      "FRACTIONS_OBSERVATION.json": {
+        "bytes": 143816,
+        "sha256": "b7edec22c63761cdc3a192ded5b5ecc67100a17a6c85f418c77ed77633fc2d34"
+      },
+      "FRACTIONS_H_STATUS.json": {
+        "bytes": 737,
+        "sha256": "80e58592ec36eeb859030f6fd39a35e58b1816e825d9317f2f5b011f8a3c00a8"
+      },
+      "FRACTIONS_H_READ.json": {
+        "bytes": 449675,
+        "sha256": "9feb7639f877dcf5753bfcf975ff8a8ec9c7106fe462a7d30aa8c66aa13d073b"
+      }
+    },
+    "bytes": 594228,
+    "assumed_present": false,
+    "missing_or_changed": "fail, no fallback/no re-observation"
+  },
+  "writes": {
+    "directories": [
+      "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1",
+      "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/source_v1",
+      "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/transport_v1"
+    ],
+    "files": "36 source including freeze + AUTH + three sidecars + one unique receipt =41",
+    "O_EXCL": true,
+    "O_NOFOLLOW": true,
+    "modes": {
+      "directory": "0700",
+      "file": "0600"
+    },
+    "overwrite": false,
+    "cleanup": false,
+    "compile_all_before_any_creation": true,
+    "two_full_readbacks": "40 payload files; receipt independently twice; exact sets/mode/owner/link/metadata",
+    "late_error": "first error retained; receipt is immutable even if late close fails; require final H0+summary too"
+  },
+  "limits": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "stdin_bytes": 1048576,
+    "read_requested_bytes": 8388608,
+    "write_bytes": 2097152,
+    "read_calls": 1024,
+    "write_calls": 1024,
+    "explicit_opens": 256,
+    "fsync_calls": 128,
+    "receipt_bytes": 65536,
+    "max_concurrent_owned_FDs": 4,
+    "initial_available_required": 2418016256,
+    "final_available_required": 2415919104
+  },
+  "does_not_do": {
+    "candidate_import": 0,
+    "candidate_execute": 0,
+    "model": 0,
+    "fit": 0,
+    "network": 0,
+    "subprocess": 0,
+    "old_H_replay": 0
+  },
+  "acceptance": "Root verifies H0, full terminal stdout/dual EOF, passed/no first or late/cleanup, source+AUTH+sidecars pins/two scans, receipt2 reads and run absence; science must still pass its own fresh epoch/free gates.",
+  "actual": {
+    "source_publication": null,
+    "AUTH": null,
+    "H": null,
+    "receipt": null
+  }
+}
