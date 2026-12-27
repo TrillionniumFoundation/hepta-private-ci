@@ -1,0 +1,60 @@
+--- a/f32_q24_reference_to_module.rs
++++ b/f32_q24_reference_to_module.rs
+@@ -1,19 +1,42 @@
++//! Exact binary32-word input conversion to signed Q24.
+-//! Reference for the proposed binary32-word to signed-Q24 input profile.
+ //!
++//! The input word denotes a binary32 value, independent of host byte order.
++//! Byte callers must first apply their declared wire endianness. This module
++//! does not choose a model, modality layout, projection, or normalization.
++
++use std::error::Error as StdError;
++use std::fmt;
+-//! Source-only: this file is not wired into a crate or qualified by execution.
+-//! Input bits denote one IEEE binary32 value. Byte callers must first use
+-//! u32::from_le_bytes for the separately declared little-endian wire profile.
+ 
++/// A rejected input word; no Q24 value is returned for either category.
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub enum F32Q24InputError {
++    /// Any signed infinity or NaN payload.
+     NonFinite,
++    /// A finite value whose magnitude exceeds eight, checked before rounding.
+     OutOfRange,
+ }
+ 
++impl fmt::Display for F32Q24InputError {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++
++impl StdError for F32Q24InputError {}
++
++/// Convert one binary32 word to Q24 with nearest, ties-to-even rounding.
++///
++/// Accepted finite values are in [-8, 8]; Q24 has scale 2^24. Both signed
++/// zeros become integer zero. No floating-point arithmetic, clipping,
++/// rescaling, allocation, or normalization occurs.
++/// The output scale and rounding match
++/// [`codex_hepta_types::NumericProfileV1::SignedQ24NearestTiesEven`].
++/// This word primitive does not register a production numeric profile.
++///
++/// # Errors
+-/// Convert a finite value in [-8, 8] with nearest, ties-to-even rounding.
+ ///
++/// Returns NonFinite for every infinity or NaN, before the finite range test.
++/// Returns OutOfRange when a finite input is outside [-8, 8].
+-/// This function canonicalizes both signed zeros to integer zero. It performs
+-/// no floating-point arithmetic, clipping, rescaling, or normalization.
+ pub fn f32_word_to_q24_v1(bits: u32) -> Result<i64, F32Q24InputError> {
+     let magnitude = bits & 0x7fff_ffff;
+     let exponent = magnitude >> 23;
+@@ -44,3 +67,7 @@
+     let value = i64::from(magnitude_q24);
+     Ok(if bits >> 31 == 0 { value } else { -value })
+ }
++
++#[cfg(test)]
++#[path = "f32_q24_input_tests.rs"]
++mod tests;
