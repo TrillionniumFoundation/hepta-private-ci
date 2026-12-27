@@ -3,6 +3,13 @@
 Audit date: 2026-12-27, America/New_York. Source snapshot:
 `hepta-private-ci@beab161a409ec0c621d016065c632a7af905cae3`.
 
+Latest-branch supplement: the unmerged RSI stem at
+`143a05e75e0c2bc3bb2b7d23196316dff5968eb0` already implements three full-size
+event stems, complete shared latent and typed research runtimes. The absence of
+these files on the pinned default branch is not repository-wide absence. See
+[BRANCH_FOLLOWUP.md](BRANCH_FOLLOWUP.md) for corrected architecture priority,
+actual artifact identities, quality controls and remaining integration gaps.
+
 This review directly read the current execution types, shared encoder and Stem
 binding, Agentd composition, plasticity façade, PFT publication types, normative
 learning specifications and latest engineering update. Historical experiments

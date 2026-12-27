@@ -4,7 +4,9 @@
 
 ## 1. 架构决策
 
-**当前最适合作为直接写权重研究底座的是固定物理上壁、移动边界的三状态隐式 HCSN，配合分块关联记忆、固定语义特征、可检查的局部编辑与独立的 Cell 角色读出。** 这是根据可逆控制接口、实际源码和已有数值验证作出的工程选择。仓库没有覆盖全部候选、参数规模和真实任务的比较，因而没有依据宣称全局最优架构。
+**分支补审修订：** 后续在 `research/hcsn-rsi-stem-20261227-49878@143a05e75e0c2bc3bb2b7d23196316dff5968eb0` 找到更完整的事件 / 潜变量 HCSNStem、三档实际工件及共享运行接口。完整干细胞骨干的选择据此更新；本节固定上壁移动隐式核的推荐限定为可直接控制、可独立验证的数值组件。该分支的输入条件化两状态 renewal 与本节 x/v/b 方程不同，已有数据驱动训练也不同于用户要求的纯直接赋权。详见本目录最新分支补审与 ARCHITECTURE 第0节。
+
+**直接可控数值组件采用固定物理上壁、移动边界的三状态隐式 HCSN；三个稠密大模型规模则采用补审发现的原有两状态 HCSNStem，并重新进行纯解析赋权。** 两者是不同模型，分别保留方程和证据。前者适合可逆目标控制与原生 HIA 数值研究；后者已经具备完整输入投影、逐层四个稠密矩阵、关联扫描与多头消费者。仓库没有覆盖全部候选、参数规模和真实任务的比较，因而没有依据宣称全局最优架构。[S6,S18]
 
 选择保留真实状态 `x/v/b`、Call／Risk 双场、边界松弛和隐式相位更新。大参数容量应主要位于可分块读取的知识／技能参数中；逐次激活的 HCSN 状态和求解规模另行设限。若每个参数都成为需要特殊函数和求根的活动神经元，训练节省的成本会转移到推理。
 
@@ -18,7 +20,8 @@
 | HCSNPD01 Pen phase | 24 cells、8 原始坐标点、双表通道、10 分类；解析击中及 reset 后余时推进 | 小型真实输入与原生消费接口 | 绑定 PenDigits；不同于 QVI 及下列平滑场的状态律。[S3] |
 | HX/debt wire | 保存的不同 HX／债损失算子；16+16 cells、1,786 参数；Rust／C++ 反向、Adam、多模态研究 | 原生整网和真实任务对照先例 | 动力学不同，正负结果混合，质量数字不能迁移到 QVI。[S4] |
 | 固定 H 的 RK4 phase | Call／Risk、恢复变量、移动 b、离散 VJP、接触导数、静态容量构造 | 连续自由边界语义和明确数值控制 | 稳定性依赖实际步长与配置；一个自治标量不能持续振荡。[S5] |
-| **移动边界隐式 phase** | 三状态 endpoint implicit Euler；充分唯一根条件；margin／Risk 可逆坐标；目标控制反解 | **最适合本次直接构造：目标状态能转为实际 drive／logit，状态规模小** | 目标必须物理可达，共享权重必须可实现全部控制；通用表征与长期质量未完成。[S6] |
+| **移动边界隐式 phase** | 三状态 endpoint implicit Euler；充分唯一根条件；margin／Risk 可逆坐标；目标控制反解 | **解析目标控制组件：目标状态能转为实际 drive／logit，状态规模小** | 目标必须物理可达，共享权重必须可实现全部控制；通用表征与长期质量未完成。[S6] |
+| **输入条件化 HCSNStem** | 原有事件／潜变量输入；四个 D×D 矩阵／层；两状态 renewal；精确仿射顺序／并行 scan；原有 Torch 消费者 | **本次三档稠密骨干：完整参数布局，解析正交赋权，角色数值头及可证明的输入盒状态界** | 输入条件化限制不同于三状态核；直接写入的关联矩阵不是独立学得知识；角色坐标探针不等于语义能力。[S18] |
 | 顺序保留编辑器 | null(K) 中的正则最小二乘、版本检查、真实自由回放、进程内原子接受 | 局部参数块增加技能并保留已检验行为 | K 满列秩没有严格非零编辑方向；特征变化和未见轨迹另测。[S7] |
 
 已保存的 20261227 全仓清单是旧基线 `c56c787...` 的 21,103 路径、20,106 不同 blob、5,914 heads、五类后缀 11,648 个全文扫描文件、580 个 HCSN 命中。20261221 分支审计比较 261 个选中 tip 的完整树，并对 15 个 tip 作具体语义审阅。这些是继承清单，不能表述为本次逐行审阅所有分支。它们已经发现多个先于主线的实现，本次继续核实原有成果和最新接口。[S1,S4]
@@ -124,6 +127,8 @@ HIA 的作用是固定数值 ABI、权重块读写、状态推进、Typed Cell I
 
 本次已编写并实际编译、执行 Q24 HIA 插值子算子，HIA assembly 与 Core JSON 导入得到相同 canonical Core；13,712 字节的原生共享库完成冻结 workload 与本地 189 个有效输入的整数精确比对。另有显式选择的 `HIAFieldTable`，在真实 Call/reset-corrected Risk 表格上每次查询调用 6 次原生插值。最终 1,000 点测试的最大 Call/Risk 误差分别为 `1.11456e-4` / `2.45516e-5`。详细源文件、原生记录、能力边界及 4 项通过测试见 [HIA 子算子说明](hia/README.md)。该子算子没有改变原隐式求解器，也不代表完整 foundation model 已原生执行。
 
+后续已推进到独立的原生 Q24 移动隐式完整单步：真实 Call/Risk 表读取、边界松弛、32 次求根迭代、恢复变量与 typed 输出都在原生核执行，Python 数值 oracle 不进入其路径。7×256 条完整轨迹对独立浮点参考的最大 x/v/b 误差为 `8.98233e-4 / 2.90014e-4 / 2.32737e-7`，真实浮点方程最大残差为 `4.96589e-5`；四项测试通过。该配置明确限定 B=A=1、步长 0.1、输入和状态域及 129×15 表格；HIA 服务执行及固定字节证据见 [原生 phase 说明](hia_phase/README.md)。这仍然不是两状态 HCSNStem 稠密矩阵骨干的完整 HIA 实现。
+
 ## 7. 新增实现与真实运行
 
 新增 `tools/hcsn/foundation_20261227/hcsn_adapter.py` 提供 `HCSNCell`、有类型状态／输出、直接目标控制与 `AnalyticHCSNBank`；`test_hcsn_adapter.py` 以独立标量 oracle 检查真实方程、接触点、非法输入、不可达边界和无隐式硬 reset。
@@ -171,3 +176,4 @@ HIA 的作用是固定数值 ABI、权重块读写、状态推进、Typed Cell I
 - **S15** [原生 Q24 求解](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/NATIVE_SOLVER.zh-CN.md)。
 - **S16** [边界可达性](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/CONTROL_REACHABILITY.zh-CN.md)。
 - **S17** [PFT 候选接口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/beab161a409ec0c621d016065c632a7af905cae3/codex-rs/hepta-learning-artifacts/src/pft_boundary_candidate.rs)及[参数分片](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/beab161a409ec0c621d016065c632a7af905cae3/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs)。
+- **S18** [补审的 HCSNStem 完整骨干](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/model.py)及[精确配置](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/config.py)。本次纯直接赋权的来源、证明、数值接口与模型差异见 [设计与来源](direct_stem/DESIGN_AND_PROVENANCE.md)，本次构造测试见 `direct_stem/CONSTRUCTION_QUALIFICATION.json`。原分支已有的数据驱动训练记录不能转称纯解析赋权成果。
