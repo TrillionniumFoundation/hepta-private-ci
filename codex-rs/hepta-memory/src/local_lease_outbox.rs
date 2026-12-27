@@ -5938,6 +5938,27 @@ fn journal_row_id(kind: &str, lease_id: &str, sequence: u64) -> String {
 }
 
 fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Sha256Digest {
+    const STACK_FRAME_CAPACITY: usize = 1024;
+    let framed_len = domain.len().checked_add(8).and_then(|initial| {
+        parts.iter().try_fold(initial, |total, part| {
+            total.checked_add(8)?.checked_add(part.len())
+        })
+    });
+
+    // Batch the original length-prefixed bytes into one standard SHA-256 update.
+    // Larger records retain the original streaming path without a heap buffer.
+    if framed_len.is_some_and(|len| len <= STACK_FRAME_CAPACITY) {
+        let mut bytes = [0_u8; STACK_FRAME_CAPACITY];
+        let mut cursor = 0;
+        for part in std::iter::once(domain).chain(parts.iter().copied()) {
+            bytes[cursor..cursor + 8].copy_from_slice(&(part.len() as u64).to_be_bytes());
+            cursor += 8;
+            bytes[cursor..cursor + part.len()].copy_from_slice(part);
+            cursor += part.len();
+        }
+        return Sha256Digest::for_bytes(&bytes[..cursor]);
+    }
+
     let mut hasher = Sha256::new();
     frame_part(&mut hasher, domain);
     for part in parts {
@@ -6139,6 +6160,10 @@ pub(crate) async fn verify_local_lease_outbox(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "local_lease_outbox_digest_tests.rs"]
+mod digest_tests;
 
 #[cfg(test)]
 #[path = "local_lease_capacity_tests.rs"]

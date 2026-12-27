@@ -366,3 +366,54 @@ async fn socket_write_without_authoritative_ack_preserves_resolution_across_rest
     assert_eq!(reopened.read_control_events(/*after_cursor*/ 0, /*limit*/ 16).await?.batch.events.iter().filter(|event| matches!(&event.kind, codex_hepta_matrix_protocol::MatrixdEventKind::ApprovalResolved { approval_key } if approval_key == "approval-1")).count(), 1);
     Ok(())
 }
+
+#[cfg(unix)]
+#[tokio::test]
+async fn retained_server_drop_cannot_remove_a_replacement_socket_or_file() -> anyhow::Result<()> {
+    use std::os::unix::fs::MetadataExt;
+
+    for replacement_socket in [false, true] {
+        let fixture = Fixture::new().await?;
+        let server = MatrixdControlServer::bind(
+            fixture.socket.clone(),
+            fixture.state.clone(),
+            CancellationToken::new(),
+        )
+        .await?;
+        let retained_path = fixture.socket.with_extension("retained");
+        tokio::fs::rename(&fixture.socket, &retained_path).await?;
+        let replacement = if replacement_socket {
+            Some(OwnerLocalListener::bind(&fixture.socket).await?)
+        } else {
+            tokio::fs::write(&fixture.socket, b"replacement-owner").await?;
+            None
+        };
+        let before = tokio::fs::symlink_metadata(&fixture.socket).await?;
+        drop(server);
+        let after = tokio::fs::symlink_metadata(&fixture.socket).await?;
+        assert_eq!((after.dev(), after.ino()), (before.dev(), before.ino()));
+        if replacement_socket {
+            assert!(matches!(
+                prepare_socket(&fixture.socket).await,
+                Err(MatrixdControlError::Io(error)) if error.kind() == ErrorKind::AddrInUse
+            ));
+            drop(replacement);
+            prepare_socket(&fixture.socket).await?;
+            assert!(!fixture.socket.exists());
+        } else {
+            assert_eq!(
+                tokio::fs::read(&fixture.socket).await?,
+                b"replacement-owner"
+            );
+            // Unix kernels may reject a regular rendezvous file at connect
+            // or at the stale-path check; neither branch may unlink it.
+            assert!(prepare_socket(&fixture.socket).await.is_err());
+            assert_eq!(
+                tokio::fs::read(&fixture.socket).await?,
+                b"replacement-owner"
+            );
+        }
+        fixture.state.store.close().await;
+    }
+    Ok(())
+}

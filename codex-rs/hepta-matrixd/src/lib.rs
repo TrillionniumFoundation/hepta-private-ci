@@ -67,8 +67,10 @@ use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
 use codex_app_server_protocol::ThreadTurnsListParams;
 use codex_app_server_protocol::ThreadTurnsListResponse;
+use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnInterruptParams;
 use codex_app_server_protocol::TurnInterruptResponse;
+use codex_app_server_protocol::TurnItemsView;
 use codex_app_server_protocol::UserInput;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::SessionTransport;
@@ -121,6 +123,7 @@ pub use runtime::MatrixRuntimeRecovery;
 const BRIDGE_SCHEMA: &str = "hepta.matrix.bridge.v1";
 const BRIDGE_THREAD_SOURCE: &str = "hepta.matrix";
 const DEFAULT_PAGE_SIZE: u32 = 100;
+const PERSISTED_TURN_PAGE_SIZE: u32 = 100;
 const DEFAULT_COMMAND_CAPACITY: usize = 64;
 const DEFAULT_EVENT_CAPACITY: usize = 512;
 const MAX_RECONCILIATION_PAGES: usize = 1_024;
@@ -166,6 +169,21 @@ pub trait MatrixAppServerTransport: Send + Sync {
         &self,
         request: BridgeQueueReconcile,
     ) -> BridgeFuture<'_, BridgeQueueReconcileResponse>;
+
+    /// Compatibility read of one original full-items page. This does not
+    /// authorize runtime completion, which requires canonical history checks.
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> BridgeFuture<'a, BridgePage<Turn>> {
+        let _ = (thread_id, cursor);
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "transport does not support persisted Matrix turn recovery".to_string(),
+            ))
+        })
+    }
 
     /// Read-only canonical history. These calls never authorize queue admission.
     fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread>;
@@ -971,6 +989,38 @@ impl RemoteMatrixAppServerEvents {
 }
 
 impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> BridgeFuture<'a, BridgePage<Turn>> {
+        Box::pin(async move {
+            let response: ThreadTurnsListResponse = tokio::time::timeout(
+                Duration::from_secs(/*secs*/ 5),
+                self.request(ClientRequest::ThreadTurnsList {
+                    request_id: self.request_id(),
+                    params: ThreadTurnsListParams {
+                        thread_id: thread_id.to_string(),
+                        cursor: cursor.map(str::to_owned),
+                        limit: Some(PERSISTED_TURN_PAGE_SIZE),
+                        sort_direction: Some(SortDirection::Desc),
+                        items_view: Some(TurnItemsView::Full),
+                    },
+                }),
+            )
+            .await
+            .map_err(|_| {
+                MatrixBridgeError::AppServer(
+                    "persisted Matrix turn observation timed out".to_string(),
+                )
+            })??;
+            Ok(BridgePage {
+                data: response.data,
+                next_cursor: response.next_cursor,
+            })
+        })
+    }
+
     fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
         Box::pin(async move {
             let response: ThreadReadResponse = self

@@ -211,6 +211,7 @@ async fn current_observation_refuses_busy_active_and_retained_admission_owners()
                 None,
                 None,
                 "retained-owner".to_owned(),
+                None,
             ));
         assert!(!thread.terminal_observation_is_current(None));
         owner.complete();

@@ -179,7 +179,7 @@ async fn bounded_history_cursor_survives_restart_and_reaches_turn_older_than_160
         )
         .await?
         .ok_or_else(|| anyhow::anyhow!("current attempt for cursor inspection"))?;
-    let cursor = format!("history:{}", 2 * crate::MAX_RECONCILIATION_PAGES);
+    let cursor = format!("history:{}", 2 * crate::runtime::TURN_PAGE_BUDGET);
     assert_eq!(
         runtime
             .store()
@@ -230,13 +230,29 @@ async fn bounded_history_cursor_survives_restart_and_reaches_turn_older_than_160
     let store = MatrixDurableStore::open(&fixture.layout, MatrixDurableConfig::default()).await?;
     let restarted = MatrixRuntime::new(store, bridge.clone());
     assert!(matches!(
-        tokio::time::timeout(
-            Duration::from_secs(/*secs*/ 20),
-            restarted.process_event(&fixture.id, after_recovery + 1),
-        )
+        tokio::time::timeout(Duration::from_secs(/*secs*/ 20), async {
+            let started = tokio::time::Instant::now();
+            for _ in 0..=crate::MAX_RECONCILIATION_PAGES / crate::runtime::TURN_PAGE_BUDGET {
+                let now_ms = after_recovery
+                    + 1
+                    + u64::try_from(started.elapsed().as_millis())
+                        .map_err(|error| MatrixRuntimeError::Protocol(error.to_string()))?;
+                let before = bridge.requests().len();
+                let outcome = restarted.process_event(&fixture.id, now_ms).await?;
+                assert!(bridge.requests().len() - before <= crate::runtime::TURN_PAGE_BUDGET);
+                if matches!(outcome, MatrixDispatchOutcome::Completed { .. }) {
+                    return Ok::<_, MatrixRuntimeError>(outcome);
+                }
+                assert!(matches!(outcome, MatrixDispatchOutcome::Admitted { .. }));
+            }
+            Err(MatrixRuntimeError::Protocol(
+                "bounded history did not reach the retained terminal".to_string(),
+            ))
+        },)
         .await??,
         MatrixDispatchOutcome::Completed { .. }
     ));
+    let cursor = format!("history:{}", 2 * crate::MAX_RECONCILIATION_PAGES);
     let requests = bridge.requests();
     assert_eq!(requests.len(), crate::MAX_RECONCILIATION_PAGES + 2);
     assert_eq!(
@@ -290,13 +306,141 @@ async fn shared_page_budget_does_not_starve_a_second_known_terminal_turn() -> an
         first,
         MatrixDispatchOutcome::Admitted { dispatch } if dispatch.event_id == fixture.id
     ));
-    assert_eq!(bridge.requests().len(), crate::MAX_RECONCILIATION_PAGES);
+    assert_eq!(bridge.requests().len(), crate::runtime::TURN_PAGE_BUDGET);
     let (second, _) = next_recovery(&runtime, after_recovery).await?;
     assert!(matches!(
         second,
         MatrixDispatchOutcome::Completed { dispatch } if dispatch.event_id == second_id
     ));
-    assert_eq!(bridge.requests().len(), crate::MAX_RECONCILIATION_PAGES + 2);
+    assert_eq!(
+        bridge.requests().len(),
+        crate::runtime::TURN_PAGE_BUDGET + 2
+    );
+    assert_eq!(
+        runtime
+            .store()
+            .inbox(&fixture.id)
+            .await?
+            .ok_or_else(|| anyhow::anyhow!("first inbox"))?
+            .state,
+        InboxState::Pending
+    );
+    assert_eq!(
+        runtime
+            .store()
+            .inbox(&second_id)
+            .await?
+            .ok_or_else(|| anyhow::anyhow!("second inbox"))?
+            .state,
+        InboxState::Processed
+    );
+    assert_eq!(fixture.bridge.inner.admissions(), 2);
+    assert_eq!(
+        runtime
+            .store()
+            .pending_outbox(/*limit*/ 10)
+            .await?
+            .iter()
+            .map(|row| (row.kind, row.payload.clone(), row.logical_txn_count))
+            .collect::<Vec<_>>(),
+        vec![
+            (OutboxKind::Final, b"second final".to_vec(), 1),
+            (OutboxKind::Terminal, b"completed".to_vec(), 1),
+        ]
+    );
+    runtime.store().close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn one_scheduled_pass_shares_the_original_page_budget_between_distinct_inboxes()
+-> anyhow::Result<()> {
+    let fixture = Fixture::new().await?;
+    let second_id = event_id("$reachable-terminal");
+    fixture
+        .runtime
+        .store()
+        .ingest_inbox(&text_inbox(
+            second_id.clone(),
+            br#"{"msgtype":"m.text","body":"recover exactly"}"#,
+        ))
+        .await?;
+    let admissions = MatrixRuntime::new(
+        fixture.runtime.store().clone(),
+        fixture.bridge.inner.clone(),
+    );
+    admissions.process_event(&second_id, /*now_ms*/ 50).await?;
+    let second_client = client_user_message_id(&agent_id(), &room_id(), &second_id);
+    fixture.bridge.inner.admit(&second_client, "turn-2");
+    admissions.process_event(&second_id, /*now_ms*/ 60).await?;
+    let mut terminal = fixture.terminal("second final");
+    terminal.id = "turn-2".to_string();
+    if let ThreadItem::UserMessage { client_id, .. } = &mut terminal.items[0] {
+        *client_id = Some(second_client);
+    }
+    let mut turns = vec![terminal];
+    turns.extend(unrelated_history(&fixture));
+    let bridge = HistoryBridge::new(
+        fixture.bridge.inner.clone(),
+        turns,
+        AbsolutePathBuf::from_absolute_path(fixture._temp.path())?,
+    )?;
+    let runtime = MatrixRuntime::new(fixture.runtime.store().clone(), bridge.clone());
+    let (first, after_recovery) = tokio::time::timeout(Duration::from_secs(/*secs*/ 20), async {
+        let started = tokio::time::Instant::now();
+        loop {
+            let at = 5_000 + u64::try_from(started.elapsed().as_millis())?;
+            let before = bridge.requests().len();
+            let report = runtime.recover_pending(/*limit*/ 2, at).await?;
+            assert!(bridge.requests().len() - before <= crate::runtime::TURN_PAGE_BUDGET);
+            assert_eq!(report.deferred, 0);
+            assert_eq!(report.quarantined, 0);
+            if !report.outcomes.is_empty() {
+                assert!(report.budget_exhausted);
+                assert_eq!(report.outcomes.len(), 1);
+                let first = report
+                    .outcomes
+                    .into_iter()
+                    .next()
+                    .ok_or_else(|| anyhow::anyhow!("one bounded recovery outcome"))?;
+                let after = 5_001 + u64::try_from(started.elapsed().as_millis())?;
+                return Ok::<_, anyhow::Error>((first, after));
+            }
+            assert!(report.budget_exhausted);
+            tokio::task::yield_now().await;
+        }
+    })
+    .await??;
+    assert!(
+        runtime
+            .store()
+            .pending_outbox(/*limit*/ 10)
+            .await?
+            .is_empty()
+    );
+    assert_eq!(
+        runtime
+            .store()
+            .inbox(&second_id)
+            .await?
+            .expect("second inbox")
+            .state,
+        InboxState::Pending
+    );
+    assert!(matches!(
+        first,
+        MatrixDispatchOutcome::Admitted { dispatch } if dispatch.event_id == fixture.id
+    ));
+    assert_eq!(bridge.requests().len(), crate::runtime::TURN_PAGE_BUDGET);
+    let (second, _) = next_recovery(&runtime, after_recovery).await?;
+    assert!(matches!(
+        second,
+        MatrixDispatchOutcome::Completed { dispatch } if dispatch.event_id == second_id
+    ));
+    assert_eq!(
+        bridge.requests().len(),
+        crate::runtime::TURN_PAGE_BUDGET + 2
+    );
     assert_eq!(
         runtime
             .store()

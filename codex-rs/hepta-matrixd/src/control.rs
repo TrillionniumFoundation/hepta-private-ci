@@ -342,8 +342,6 @@ impl MatrixdControlState {
 
 pub(crate) struct MatrixdControlServer {
     listener: OwnerLocalListener,
-    #[cfg(unix)]
-    socket_path: PathBuf,
     state: Arc<MatrixdControlState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -363,8 +361,6 @@ impl MatrixdControlServer {
         set_owner_only(&socket_path).await?;
         Ok(Self {
             listener,
-            #[cfg(unix)]
-            socket_path,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
@@ -412,19 +408,8 @@ impl MatrixdControlServer {
     }
 }
 
-#[cfg(unix)]
-impl Drop for MatrixdControlServer {
-    fn drop(&mut self) {
-        if let Err(error) = std::fs::remove_file(&self.socket_path)
-            && error.kind() != ErrorKind::NotFound
-        {
-            eprintln!(
-                "failed to remove matrixd control socket {}: {error}",
-                self.socket_path.display()
-            );
-        }
-    }
-}
+// The path can be replaced while the listener is retained. Do not unlink it
+// from Drop; the next bind uses the existing liveness and stale-socket checks.
 
 async fn serve_connection(
     stream: OwnerLocalIncoming,
@@ -487,16 +472,25 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), MatrixdControlError> {
         Err(error) => return Err(error.into()),
     }
     if codex_uds::is_stale_socket_path(socket_path).await? {
-        tokio::fs::remove_file(socket_path).await?;
-        Ok(())
+        match tokio::fs::remove_file(socket_path).await {
+            Ok(()) => Ok(()),
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+        }
     } else {
-        Err(MatrixdControlError::Io(std::io::Error::new(
-            ErrorKind::AlreadyExists,
-            format!(
-                "matrixd control socket path is not stale: {}",
-                socket_path.display()
-            ),
-        )))
+        // A vanished entry leaves the subsequent bind to decide ownership.
+        // Inspect the entry itself so a dangling link is not treated as absent.
+        match tokio::fs::symlink_metadata(socket_path).await {
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+            Ok(_) => Err(MatrixdControlError::Io(std::io::Error::new(
+                ErrorKind::AlreadyExists,
+                format!(
+                    "matrixd control socket path is not stale: {}",
+                    socket_path.display()
+                ),
+            ))),
+        }
     }
 }
 
@@ -1073,6 +1067,70 @@ mod tests {
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Fenced);
         cancel.cancel();
         task.await??;
+        Ok(())
+    }
+
+    #[cfg(windows)]
+    #[tokio::test]
+    async fn windows_control_socket_refuses_unverified_peer_identity() -> TestResult {
+        use codex_uds::UnixListener;
+        use codex_uds::UnixStream;
+
+        let temp = TempDir::new()?;
+        let fake = Arc::new(FakeTransport::default());
+        let (state, connections) = state(&temp, Arc::clone(&fake)).await?;
+        let snapshot = state.store.control_snapshot().await?;
+        connections.set_agentd_connected(/*connected*/ false);
+        connections.set_matrix_sync_connected(/*connected*/ false);
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Degraded);
+        let socket = temp.path().join("unverified-matrixd-peer");
+        let mut listener = UnixListener::bind(&socket).await?;
+
+        // Exercise an actual connected UDS stream. A Windows connection must
+        // be rejected before any request bytes are parsed or mutations run,
+        // not silently accepted in place of missing OS peer credentials.
+        let mut client = UnixStream::connect(&socket).await?;
+        let accepted = listener.accept().await?;
+        // Raw Windows AF_UNIX cannot construct authenticated OwnerLocalIncoming.
+        // Exercise its actual peer-identity gate; the production server accepts
+        // only the separately verified owner-local named-pipe transport.
+        let error = accepted
+            .ensure_current_user_peer()
+            .map_err(MatrixdControlError::Io)
+            .expect_err("unverified Windows peer must fail closed");
+        assert!(matches!(
+            error,
+            MatrixdControlError::Io(ref io_error)
+                if io_error.kind() == ErrorKind::Unsupported
+        ));
+        drop(accepted);
+        let mut response = Vec::new();
+        let received = tokio::time::timeout(
+            Duration::from_secs(/*secs*/ 1),
+            client.read_to_end(&mut response),
+        )
+        .await?;
+        assert!(
+            matches!(received, Ok(0))
+                || matches!(received, Err(ref error) if matches!(
+                    error.kind(), ErrorKind::ConnectionReset | ErrorKind::BrokenPipe
+                )),
+            "an unverified peer must be disconnected: {received:?}"
+        );
+        assert!(
+            response.is_empty(),
+            "no authority-bearing reply may be sent"
+        );
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Degraded);
+        connections.set_agentd_connected(/*connected*/ true);
+        connections.set_matrix_sync_connected(/*connected*/ true);
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Ready);
+        connections.set_fenced();
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Fenced);
+        assert_eq!(state.store.control_snapshot().await?, snapshot);
+        assert!(fake.cancellations.lock().await.is_empty());
+        assert!(fake.resolutions.lock().await.is_empty());
+        state.store.close().await;
         Ok(())
     }
 }

@@ -843,3 +843,31 @@ mod window_tests;
 
 #[path = "persisted_turn_recovery_regression_tests.rs"]
 mod recovery_regression_tests;
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn scheduled_recovery_retains_original_gate_through_history_and_finish() -> anyhow::Result<()>
+{
+    let fixture = Fixture::new().await?;
+    fixture
+        .bridge
+        .set_history(fixture.terminal("retained history owner"));
+    let recovery = fixture.blocked_recovery().await?;
+    let report = fixture
+        .runtime
+        .recover_pending(/*limit*/ 1, /*now_ms*/ 5_001)
+        .await?;
+    assert!(report.budget_exhausted);
+    assert!(report.outcomes.is_empty());
+    assert_eq!(report.deferred, 0);
+    assert_eq!(report.quarantined, 0);
+    fixture.assert_pending_without_output().await?;
+    fixture.bridge.release.notify_one();
+    assert!(matches!(
+        tokio::time::timeout(Duration::from_secs(/*secs*/ 20), recovery).await???,
+        MatrixDispatchOutcome::Completed { .. }
+    ));
+    assert!(fixture.runtime.recovery_attempt.try_acquire().is_ok());
+    assert_eq!(fixture.bridge.inner.admissions(), 1);
+    fixture.runtime.store().close().await;
+    Ok(())
+}

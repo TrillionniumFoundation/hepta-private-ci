@@ -13,6 +13,7 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         processed: ProcessedInbox,
         attempt: u64,
         now_ms: u64,
+        remaining_pages: &mut usize,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
         let Some(context) = processed.catch_up else {
             return Ok(processed.outcome);
@@ -31,7 +32,12 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
                 .await?;
             let observation = self
                 .bridge
-                .read_persisted_turn_window(&context.binding, turn_id, cursor.as_deref())
+                .read_persisted_turn_window_with_budget(
+                    &context.binding,
+                    turn_id,
+                    cursor.as_deref(),
+                    remaining_pages,
+                )
                 .await?;
             Ok::<_, MatrixRuntimeError>((cursor, observation))
         }
@@ -187,7 +193,10 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
     }
 }
 
-fn same_dispatch_identity(expected: &InboxDispatchRecord, actual: &InboxDispatchRecord) -> bool {
+pub(super) fn same_dispatch_identity(
+    expected: &InboxDispatchRecord,
+    actual: &InboxDispatchRecord,
+) -> bool {
     expected.event_id == actual.event_id
         && expected.client_user_message_id == actual.client_user_message_id
         && expected.room_id == actual.room_id

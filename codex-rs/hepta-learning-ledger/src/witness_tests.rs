@@ -138,6 +138,8 @@ fn witness_rejects_skips_and_binding_mismatch() {
 }
 
 impl LedgerWitnessStore {
+    // This method exists only in the cfg(test) module. It changes no File or
+    // lock and cannot replace the real ledger append/sync being exercised.
     pub(crate) fn fail_next_advance_write_for_test(&mut self) {
         self.fail_next_advance_write = true;
     }
@@ -163,9 +165,9 @@ fn complete_unconfirmed_witness_frame_requires_successful_recovery_sync() {
         .unwrap();
     drop(store);
 
-    let sync_attempted = std::cell::Cell::new(false);
+    let sync_attempted = std::cell::Cell::new(/*value*/ false);
     let recovered = LedgerWitnessStore::recover_with_sync(fixture.file(), binding(), |file| {
-        sync_attempted.set(true);
+        sync_attempted.set(/*val*/ true);
         assert_eq!(file.metadata().unwrap().len(), (HEADER + FRAME) as u64);
         Err(std::io::Error::other("injected recovery sync failure"))
     });

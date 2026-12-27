@@ -27,6 +27,7 @@ use codex_hepta_matrix_store::OutboxKind;
 use codex_hepta_matrix_store::RoomThreadBindingDraft;
 use tokio::sync::Semaphore;
 
+use crate::BridgePage;
 use crate::MatrixAdmissionMode;
 use crate::MatrixAppServerBridge;
 use crate::MatrixAppServerTransport;
@@ -46,6 +47,8 @@ pub use recovery::MatrixRecoveryPolicy;
 use telemetry::GateKind;
 use telemetry::RuntimeTelemetry;
 
+const TURN_PAGE_BUDGET: usize = 16;
+
 pub type MatrixRuntimeFuture<'a, T> =
     Pin<Box<dyn Future<Output = Result<T, MatrixBridgeError>> + Send + 'a>>;
 
@@ -60,6 +63,42 @@ pub enum MatrixPersistedTurnWindow {
 
 /// Narrow seam between the durable runtime and Codex App Server admission.
 pub trait MatrixRuntimeBridge: Send + Sync {
+    /// Original bounded readonly page access; canonical completion is separate.
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        let _ = (thread_id, cursor);
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "runtime bridge does not support persisted Matrix turn recovery".to_string(),
+            ))
+        })
+    }
+
+    /// Charge bounded history work to the caller's recovery pass. Atomic
+    /// complete-observation implementations consume one slot. A paginated
+    /// implementation must override this method and charge each actual page.
+    fn read_persisted_turn_window_with_budget<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+        cursor: Option<&'a str>,
+        remaining_pages: &'a mut usize,
+    ) -> MatrixRuntimeFuture<'a, MatrixPersistedTurnWindow> {
+        Box::pin(async move {
+            if *remaining_pages == 0 {
+                return Ok(MatrixPersistedTurnWindow::Pending {
+                    next_cursor: cursor.map(str::to_owned),
+                });
+            }
+            *remaining_pages -= 1;
+            self.read_persisted_turn_window(binding, turn_id, cursor)
+                .await
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -110,6 +149,27 @@ impl<T> MatrixRuntimeBridge for MatrixAppServerBridge<T>
 where
     T: MatrixAppServerTransport,
 {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        self.transport.list_persisted_turns(thread_id, cursor)
+    }
+
+    fn read_persisted_turn_window_with_budget<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+        cursor: Option<&'a str>,
+        remaining_pages: &'a mut usize,
+    ) -> MatrixRuntimeFuture<'a, MatrixPersistedTurnWindow> {
+        Box::pin(async move {
+            self.read_persisted_turn_window_with_budget(binding, turn_id, cursor, remaining_pages)
+                .await
+        })
+    }
+
     fn read_persisted_turn<'a>(
         &'a self,
         binding: &'a RoomThreadBinding,
@@ -195,6 +255,7 @@ pub struct MatrixRuntime<B> {
     bridge: B,
     operation: Semaphore,
     projection: Semaphore,
+    recovery_attempt: Semaphore,
     recovery_policy: MatrixRecoveryPolicy,
     telemetry: RuntimeTelemetry,
 }
@@ -230,6 +291,7 @@ where
             bridge,
             operation: Semaphore::new(1),
             projection: Semaphore::new(1),
+            recovery_attempt: Semaphore::new(/*permits*/ 1),
             recovery_policy: MatrixRecoveryPolicy::default(),
             telemetry: RuntimeTelemetry::default(),
         }
@@ -248,6 +310,9 @@ where
         event_id: &MatrixEventId,
         now_ms: u64,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
+        // Retain the scheduling owner through history and durable finish.
+        // Live projection never acquires this gate.
+        let _recovery_attempt = self.acquire_recovery_attempt().await?;
         let operation = self
             .telemetry
             .acquire(&self.operation, GateKind::Admission)
@@ -258,21 +323,10 @@ where
             .await
             .store_operation("load inbox event")?;
         let Some(inbox) = inbox else {
-            if let Some(dispatch) = self.store.inbox_dispatch(event_id).await?
-                && self
-                    .store
-                    .is_scope_quarantined(
-                        &dispatch.room_id,
-                        dispatch.binding_revision,
-                        dispatch.generation,
-                    )
-                    .await?
-            {
-                return Ok(MatrixDispatchOutcome::Quarantined {
-                    event_id: event_id.clone(),
-                });
-            }
-            return Err(MatrixRuntimeError::MissingInbox);
+            return self
+                .quarantined_dispatch_outcome(event_id)
+                .await?
+                .ok_or(MatrixRuntimeError::MissingInbox);
         };
         if inbox.state == InboxState::Processed {
             return self
@@ -284,7 +338,9 @@ where
             .await?;
         drop(operation);
         let attempt = attempt.ok_or(MatrixRuntimeError::RecoveryDeferred)?;
-        self.recover_after_admission(attempt, now_ms).await
+        let mut remaining_pages = TURN_PAGE_BUDGET;
+        self.recover_after_admission(attempt, now_ms, &mut remaining_pages)
+            .await
     }
 
     /// A cooperative budget bounds a pass, not an in-flight external effect.
@@ -391,6 +447,30 @@ where
         }
     }
 
+    async fn quarantined_dispatch_outcome(
+        &self,
+        event_id: &MatrixEventId,
+    ) -> Result<Option<MatrixDispatchOutcome>, MatrixRuntimeError> {
+        let Some(dispatch) = self.store.inbox_dispatch(event_id).await? else {
+            return Ok(None);
+        };
+        if self
+            .store
+            .is_scope_quarantined(
+                &dispatch.room_id,
+                dispatch.binding_revision,
+                dispatch.generation,
+            )
+            .await?
+        {
+            Ok(Some(MatrixDispatchOutcome::Quarantined {
+                event_id: event_id.clone(),
+            }))
+        } else {
+            Ok(None)
+        }
+    }
+
     async fn process_inbox_locked(
         &self,
         inbox: &InboxRecord,
@@ -408,6 +488,16 @@ where
         purpose: MatrixRecoveryPurpose,
         now_ms: u64,
     ) -> Result<ProcessedInbox, MatrixRuntimeError> {
+        if self
+            .store
+            .is_scope_quarantined(&inbox.room_id, inbox.binding_revision, inbox.generation)
+            .await?
+        {
+            return Ok(MatrixDispatchOutcome::Quarantined {
+                event_id: inbox.event_id.clone(),
+            }
+            .into());
+        }
         if inbox.state == InboxState::Processed {
             return match self
                 .store

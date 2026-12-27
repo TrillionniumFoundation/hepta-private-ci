@@ -29,6 +29,8 @@ use crate::MatrixBridgeConfig;
 #[derive(Clone)]
 struct HistoryTransport {
     turns: Arc<Vec<Turn>>,
+    summary_shell: bool,
+    repeat_cursor: bool,
     workspace_root: AbsolutePathBuf,
     requests: Arc<StdMutex<Vec<(String, Option<String>)>>>,
 }
@@ -102,14 +104,22 @@ impl MatrixAppServerTransport for HistoryTransport {
                 .cloned()
                 .map(|mut turn| {
                     turn.items.clear();
-                    turn.items_view = TurnItemsView::NotLoaded;
+                    turn.items_view = if self.summary_shell {
+                        TurnItemsView::Summary
+                    } else {
+                        TurnItemsView::NotLoaded
+                    };
                     turn
                 })
                 .collect::<Vec<_>>();
             let next = offset + data.len();
             Ok(ThreadTurnsListResponse {
                 data,
-                next_cursor: (next < self.turns.len()).then(|| format!("history:{next}")),
+                next_cursor: if self.repeat_cursor {
+                    Some("history:0".to_string())
+                } else {
+                    (next < self.turns.len()).then(|| format!("history:{next}"))
+                },
                 backwards_cursor: None,
             })
         })
@@ -155,6 +165,8 @@ pub(super) struct HistoryBridge {
     inner: FakeRuntimeBridge,
     history: Arc<MatrixAppServerBridge<HistoryTransport>>,
     requests: Arc<StdMutex<Vec<(String, Option<String>)>>>,
+    admission_modes: Arc<StdMutex<Vec<MatrixAdmissionMode>>>,
+    lose_core_after_first: bool,
 }
 
 impl HistoryBridge {
@@ -166,6 +178,8 @@ impl HistoryBridge {
         let requests = Arc::new(StdMutex::new(Vec::new()));
         let transport = HistoryTransport {
             turns: Arc::new(turns),
+            summary_shell: false,
+            repeat_cursor: false,
             workspace_root: workspace_root.clone(),
             requests: requests.clone(),
         };
@@ -181,6 +195,8 @@ impl HistoryBridge {
             inner,
             history: Arc::new(history),
             requests,
+            admission_modes: Arc::new(StdMutex::new(Vec::new())),
+            lose_core_after_first: false,
         })
     }
 
@@ -193,6 +209,20 @@ impl HistoryBridge {
 }
 
 impl MatrixRuntimeBridge for HistoryBridge {
+    fn read_persisted_turn_window_with_budget<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+        cursor: Option<&'a str>,
+        remaining_pages: &'a mut usize,
+    ) -> MatrixRuntimeFuture<'a, MatrixPersistedTurnWindow> {
+        Box::pin(async move {
+            self.history
+                .read_persisted_turn_window_with_budget(binding, turn_id, cursor, remaining_pages)
+                .await
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room: &'a MatrixRoomId,
@@ -209,8 +239,25 @@ impl MatrixRuntimeBridge for HistoryBridge {
         binding: &'a RoomThreadBinding,
         mode: MatrixAdmissionMode,
     ) -> MatrixRuntimeFuture<'a, MatrixSubmission> {
-        self.inner
-            .submit_matrix_event_on_binding(room, event, input, binding, mode)
+        Box::pin(async move {
+            let first = {
+                let mut modes = self
+                    .admission_modes
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                modes.push(mode);
+                modes.len() == 1
+            };
+            let submission = self
+                .inner
+                .submit_matrix_event_on_binding(room, event, input, binding, mode)
+                .await?;
+            if first && self.lose_core_after_first {
+                self.inner
+                    .lose_core_record(&submission.client_user_message_id);
+            }
+            Ok(submission)
+        })
     }
 
     fn read_persisted_turn<'a>(
@@ -234,3 +281,6 @@ impl MatrixRuntimeBridge for HistoryBridge {
         })
     }
 }
+
+#[path = "persisted_turn_original_contract_tests.rs"]
+mod original_contract_tests;

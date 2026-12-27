@@ -94,6 +94,12 @@ fn signed_decision_requires_current_distribution_without_writes_after_expiry()
             assert_eq!(writer.witness_frontier()?.anchor.sequence, 1);
         } else {
             assert!(matches!(
+                writer.ensure_current_trust(now),
+                Err(ProductionLedgerError::Binding(
+                    "learning trust is not current"
+                ))
+            ));
+            assert!(matches!(
                 result,
                 Err(ProductionLedgerError::Evidence(
                     SignedEvidenceError::ValidityWindow
