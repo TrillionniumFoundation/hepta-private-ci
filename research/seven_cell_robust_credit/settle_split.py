@@ -90,12 +90,12 @@ class Remote:
         return hit,"new"
 
 
-def experiment(root,binary,worker=Remote,*,prepaid=False,observed=False):
+def experiment(root,binary,worker=Remote,*,prepaid=False,observed=False,assemble=combined):
     require(not (prepaid and observed),"conflicting settlement")
     info = json.loads((root/"assignment").read_bytes())
     require(set(info["pins"])==set("AC") and not (root/"B").exists(),"AC only")
     mode = info["mode"]
-    ids = combined(root,(root/"public").read_bytes())
+    ids = assemble(root,(root/"public").read_bytes())
     image = token(binary.read_bytes())
     logs = []
     transcript = sha256()

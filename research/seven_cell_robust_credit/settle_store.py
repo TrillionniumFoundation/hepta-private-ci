@@ -39,11 +39,11 @@ def prepare(archive,native,mode,root):
     install(root,mode,rows,"ABC")
 
 
-def install(root,mode,rows,phases):
+def install(root,mode,rows,phases,*,identify=ref):
     require(phases in ("ABC","AC","B") and len(rows)==8 and all(len(r)==9 for r in rows),"layout")
     keep = {seq//2 for phase in phases for seq in STEPS[phase]}
     require(all((t is not None)==(i in keep) for block in rows for i,t in enumerate(block)),"period")
-    ids = [[ref(t) if t is not None else None for t in block] for block in rows]
+    ids = [[identify(t) if t is not None else None for t in block] for block in rows]
     require(len({seq[i] for seq in ids for i in keep})==8*len(keep),"ids")
     root.mkdir()
     pins = {}
