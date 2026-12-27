@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from typing import Any
 
@@ -70,11 +71,13 @@ def build_plan() -> dict[str, Any]:
     }
 
 
-def validate_result(result: dict[str, Any]) -> list[str]:
+def validate_result(result: Any) -> list[str]:
+    if not isinstance(result, dict):
+        return ["result must be an object"]
     errors: list[str] = []
     if result.get("schema") != "hepta.cell-execution-scale-result.v1":
         errors.append("schema must be hepta.cell-execution-scale-result.v1")
-    if result.get("size") not in SIZES:
+    if type(result.get("size")) is not int or result["size"] not in SIZES:
         errors.append("size must be one of 1, 8, 64, 256, 1024, 4096")
     if result.get("arm") not in ARMS:
         errors.append("arm is not in the registered comparison arms")
@@ -94,6 +97,16 @@ def validate_result(result: dict[str, Any]) -> list[str]:
         for key in REQUIRED_METRICS:
             if key not in metrics:
                 errors.append(f"metrics.{key} is required")
+                continue
+            value = metrics[key]
+            if type(value) not in (int, float) or (
+                isinstance(value, float) and not math.isfinite(value)
+            ):
+                errors.append(f"metrics.{key} must be a finite number")
+            elif key != "task_utility" and value < 0:
+                errors.append(f"metrics.{key} must be nonnegative")
+            elif key in ("rss_bytes", "starvation_count") and type(value) is not int:
+                errors.append(f"metrics.{key} must be an integer")
     lifecycle = result.get("topology_lifecycle")
     if lifecycle != list(LIFECYCLE):
         errors.append("topology_lifecycle must contain the complete ordered lifecycle")
@@ -111,7 +124,11 @@ def main(argv: list[str]) -> int:
         json.dump(build_plan(), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0
-    result = json.load(args.result)
+    try:
+        result = json.load(args.result)
+    except ValueError as error:
+        print(f"invalid JSON: {error}", file=sys.stderr)
+        return 1
     errors = validate_result(result)
     if errors:
         for error in errors:
