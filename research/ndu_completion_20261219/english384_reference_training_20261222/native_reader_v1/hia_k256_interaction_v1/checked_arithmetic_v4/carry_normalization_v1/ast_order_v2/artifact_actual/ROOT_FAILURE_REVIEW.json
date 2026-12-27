@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.root.hia-carry-v2-artifact-failure-review.v1",
+  "complete": true,
+  "proof_passed": false,
+  "root_retained_byte_checks": 549,
+  "original_queries": 171,
+  "required_queries": 181,
+  "results": {
+    "sat": 1,
+    "unsat": 169,
+    "unknown": 1
+  },
+  "unexecuted_terminal_cells": [
+    "terminal_pair_05_19",
+    "terminal_pair_05_20",
+    "terminal_pair_05_21",
+    "terminal_pair_05_22",
+    "terminal_pair_05_23",
+    "terminal_pair_05_24",
+    "terminal_pair_05_25",
+    "terminal_pair_05_26",
+    "terminal_pair_05_27",
+    "terminal_pair_05_28"
+  ],
+  "output_files": 345,
+  "output_bytes": 1243936,
+  "source_identity": "57 sources, 3 runtime, solver and parent freeze joined to accepted carry-v2 lemma and unchanged",
+  "original_subjects_unchanged": 3,
+  "slowest": [
+    {
+      "name": "terminal_pair_05_04",
+      "result": "unsat",
+      "elapsed_seconds": 33.18950976198539,
+      "solver_timeout_ms": 43708
+    },
+    {
+      "name": "terminal_pair_05_18",
+      "result": "unknown",
+      "elapsed_seconds": 5.156032326980494,
+      "solver_timeout_ms": 4888
+    },
+    {
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "result": "unsat",
+      "elapsed_seconds": 3.6049980350071564,
+      "solver_timeout_ms": 59754
+    }
+  ],
+  "failure": {
+    "message": "E_HIA_SAFE_CORE: validation deadline expired; no completed proof",
+    "type": "SafeCoreRejected"
+  },
+  "late_errors": [],
+  "total_validation_seconds": 60.2750655580312,
+  "scope": {
+    "new_solver_replays": 0,
+    "new_target_execution": 0,
+    "claims_waived": 0
+  },
+  "next": "Prove equivalent machine-side guard simplification after all terminal rows exist; retain all 181 obligations and the shared 60000 ms budget."
+}
