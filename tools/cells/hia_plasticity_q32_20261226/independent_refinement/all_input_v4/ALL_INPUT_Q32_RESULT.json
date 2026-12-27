@@ -1,0 +1,113 @@
+{
+  "aggregate_source_sha256": "c70880a7584b38236d10e2d655729ab5dc12167ef1467655ede7b996c3e5400a",
+  "all_four_partitions_passed": true,
+  "binding": {
+    "entry_offset": 3628,
+    "export": "q32_mul",
+    "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "loader_layout_sha256": "5977ce4a571c3bf4cef2026242b740e15102b064623236907ac5f8f4e73961c2",
+    "object_bytes_supplied": false,
+    "profile": "hepta.q32.fixed-loader-layout.v1",
+    "text_file_offset": 4128,
+    "text_sha256": "c173a2167e72d9dcfc60db500bc4a632b12d94e65ef23e713cca04aa4fc2ea26",
+    "text_vaddr": 4128
+  },
+  "checker_soundness_formally_proved": false,
+  "execution_authorized": false,
+  "export": "q32_mul",
+  "external_contract": [
+    "A SysV AMD64 caller supplies a live, initialized, private writable stack with 16 KiB below RSP, correct alignment and a conforming return address.",
+    "The fixed ELF layout is mapped by a conforming loader with the reviewed segment permissions, immediate abort binding and immutable code; the stack is disjoint from that image.",
+    "The resolved libc abort is nonreturning; hostile interposition, concurrency, signals, page-map failure and hardware faults are outside this model.",
+    "The independently encoded Core/x86/layout models, their reviewed mapping and Z3 are trusted implementations, not proof-kernel-verified ISA semantics.",
+    "The native fault obligation checks modeled memory bounds and DIV exceptions; it does not establish valid operating-system mappings or absence of every hardware exception.",
+    "Native traps are compared only as nonreturning abort, not as distinct HIA trap codes; the result grants no execution or adoption authority."
+  ],
+  "input_bits": 128,
+  "input_words": 2,
+  "partition_coverage": {
+    "claim": "disjoint exhaustive sign cases and exact MSB/low63 reconstruction for two unrestricted 64-bit words",
+    "query_sha256": "89ecf39cafbe183700d4a7c9167716195f1c17ca2951999c21708d82f62c4fdd",
+    "result": "unsat",
+    "seconds": 0.0010872339917114004,
+    "timeout_ms": 1000
+  },
+  "partitions": [
+    {
+      "final_query_seconds": 1.5375305230118101,
+      "fixed_sign_bits": "00",
+      "front_four_passed": true,
+      "method": "direct stronger violation-only formula",
+      "prepared_sha256": "7f7b822d4a044d752f49acbfbcd4ab935083b5716d00e1d0304db6e9dbbe4573",
+      "refinement_passed": true,
+      "refinement_query_sha256": "71c87c0cb2b4de8ef2b59c78314f7471bb48125d1b3b8e4de0950758c60c0492",
+      "remaining_input_bits": 126,
+      "result_record": "partitions_v3/00/sign_pruned_default_30s.json",
+      "result_sha256": "33d7f7ba436a6dbb2913e29b45afb55195a519c0fe006147a32fd4aab5ba356e",
+      "sign_lemmas_passed": true
+    },
+    {
+      "final_query_seconds": 0.7159848360024625,
+      "fixed_sign_bits": "01",
+      "front_four_passed": true,
+      "method": "proved limb rewrites and stronger universal product abstraction",
+      "prepared_sha256": "84ac6e3f47028631dce95fda161fa6668208691f5d9376385bc8b2adebc9a6c6",
+      "refinement_passed": true,
+      "refinement_query_sha256": "3f0d9de7a6ff7811e89e24c7d5f4eccb35cf404e0df1443b7a64985fa0a1871e",
+      "remaining_input_bits": 126,
+      "required_checks": 12,
+      "result_record": "limb_abstraction_v2/01/RESULT.json",
+      "result_sha256": "8470b42f12c2db2bf9bdf4b6a2ae19fb24560608d9227edd697acf54300e1575",
+      "sign_lemmas_passed": true
+    },
+    {
+      "final_query_seconds": 0.4288418630021624,
+      "fixed_sign_bits": "10",
+      "front_four_passed": true,
+      "method": "proved limb rewrites and stronger universal product abstraction",
+      "prepared_sha256": "c161f0aa398e24f5dfd42cd33dfdcfb0db3446c6c0c33aa932927225fccdae60",
+      "refinement_passed": true,
+      "refinement_query_sha256": "34788e4e7e2f242e78e2a9421924d3e7a8c69995872a84b64a3f05de039788f4",
+      "remaining_input_bits": 126,
+      "required_checks": 12,
+      "result_record": "limb_abstraction_v2/10/RESULT.json",
+      "result_sha256": "316fefbd9f5a6d2e34d1bff3dba6b98e05293e162b51bc1a03c5e5bf1ae4a933",
+      "sign_lemmas_passed": true
+    },
+    {
+      "final_query_seconds": 8.951429231994553,
+      "fixed_sign_bits": "11",
+      "front_four_passed": true,
+      "method": "direct stronger violation-only formula",
+      "prepared_sha256": "09fb8d6432319349c5d2162385e12d1e96859812a4401f5249f5159a82e5abaa",
+      "refinement_passed": true,
+      "refinement_query_sha256": "ebba8a52b428f986b2d2dd13e6ed12fd048ee2ecfb7416cac24155e43606be8a",
+      "remaining_input_bits": 126,
+      "result_record": "partitions_v3/11/sign_pruned_default_30s.json",
+      "result_sha256": "a49a30f5ffd9280c66ebdeddff0300d2f0640eda16da85caaa9704fb53f75cdc",
+      "sign_lemmas_passed": true
+    }
+  ],
+  "plasticity_delta_384bit_refinement": false,
+  "q32_export_128bit_return_or_abort_refinement": true,
+  "retained_failures": [
+    "Original v2 monolithic queries timed out; missing old RAM runs are not evidence.",
+    "Sign-pruned 01 and 10 direct 30-second queries returned unknown(timeout).",
+    "Limb abstraction v1 canonicalization returned unknown(timeout).",
+    "Unrestricted product abstraction on 00 and 11 returned SAT; these stronger formulas are not used to establish those partitions."
+  ],
+  "schema": "hepta.q32.frozen-elf.all-input-refinement.v4",
+  "solver_version": "4.15.4",
+  "source_sha256": {
+    "abstract_products_v2.py": "67b489196a8281e1115b24d7941b2507b4de3594184aaa54ab9928f7d3ae8f48",
+    "binding.py": "d5f83e118be4f8b2c548afe7f8a32f60c8922b12a5c73f21f4acb0af5fd6aff8",
+    "core_model.py": "5a11f1d666fd9a552bea88fbab2970a858f60a8e37237eceba682c9cdceb73fc",
+    "model_x64.py": "6944922a449bb9bc2409638118896b7b1613c0c0b1f6e75dae0cd78f24345701",
+    "native/program.core.json": "735b77d8b9fb143c9866c34520674eedab8b6e2f6fd17bc23ad8c9f4f77d976b",
+    "prepare_partition.py": "2adf85cfac77991a99f5419fc414907ebae6450c259afab979f7fb6f85a8fa80",
+    "program.so": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "qualify.py": "ad95961062a40fecfbaa6ed259a16ebde5bdb8c59e4d3a8ac806261881ecd2d9",
+    "solve_query.py": "55a7c9ac19bd4efc3e16263810fb1e89c04215a412ff8118178412c87ece391f"
+  },
+  "whole_elf_all_exports_qualified": false
+}
