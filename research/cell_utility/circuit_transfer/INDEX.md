@@ -334,6 +334,8 @@
 
 [四进程精确路由](CALC_WIRE.md)将 3,459 次全查询减到 2,527 次，实际应用字节减少 16.25%，1,318 个程序选择保持不变。词项仍含敏感信息。[贡献与复算成本](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cb6cc9d3ea6e2d3a5e503b9c8901e5bbc650112/qualification/trajectory-useful-learning/circuit_transfer/CALC_CREDIT.md)已按每个接收者复算。
 
+[算术选择器](CALC_EDIT.md)在只反馈所选程序时，直接块更新、线性反传、残差反传分别对 62、60、61 题，均低于按相似度的 67 题。候选全知上限只有 114/1,318。
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。
