@@ -72,6 +72,14 @@ async fn signed_objective_provider_timeout_keeps_publication_and_never_admits_la
     // The owner authenticates this new expiry through the original signed wire.
     test.request.expires_at_ms = now_ms().expect("clock") + 2_000;
     sign_request(&test._fixture, &mut test.request);
+    // The signed submission and transport read each retain their original
+    // two-second bound. Start transport later so the owner can report its
+    // authenticated deadline before the independent client read expires.
+    tokio::time::sleep(Duration::from_millis(250)).await;
+    assert!(
+        now_ms().expect("clock") < test.request.expires_at_ms,
+        "the signed submission remains valid before the provider starts"
+    );
     let host_thread = std::thread::current().id();
     {
         let start = test.client.objective_start(test.request.clone());
