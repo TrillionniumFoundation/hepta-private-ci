@@ -2,10 +2,13 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE172.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8ef61879d3e185b20a9899e7a649929c802c5732/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE172.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f1275b2f37bca47af339f44ae5adbd4b24ba556/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
+| 有独立结果时能不能从别的 Cell 学 | [新题库](CALC_REPLICATE.md)三端在线对 402、364、455/1,491，冻结旧头 339，最强固定动作 336 | 要靠新题结果学习。原有程序直接跨库只有 24/1,000 |
+| 合计增益能否保证各户不亏 | [跨库独立复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f1275b2f37bca47af339f44ae5adbd4b24ba556/qualification/trajectory-useful-learning/circuit_transfer/CALC_POOL.md)在 24 条路径上给出固定补偿反例 | 只有事后条件界，未结算 |
+| 能否独立复现 | [联合命令](CALC_REPRODUCE.md)从五份原始文件重建 [14 项结果](calc_reproduced.json) | 13 项逐字节一致，计时项核对得分、选择及误差 |
 | 其他智能体工作时能否同时学习 | [四个进程、51,493 次训练回调](TEACHERS.md) | 公开模拟宿主可先预测后见标签，学习和影子建议分权。现实产品仍缺独立同意和使用回执 |
 | 来源越多越好吗 | [多源合并](TEACHERS.md)、[状态](HISTORY.md)、[动作代价](COST.md)、[共享来源撤回](UNION.md) | 不能按示范次数付费。去重后仍有 4/24 个加入顺序中途退步 |
 | 会否自发长出高效回路 | [自解码](README.md)、[固定图上界](FRONTIER.md)、[逐请求路由](REQUEST.md) | 稀疏图 27.21%，联合岭 39.50%。预设专家图不足以证明涌现 |
@@ -321,6 +324,8 @@
 [抽查用提议长度](ORDER_LENGTHS.md)覆盖停止反馈的 72 组轨迹。发布聚合计数用于独立计算抽查功效，未公开逐请求记录。
 
 [02:55 两仓主干复查](UPDATE159.md)核对新增五臂时钟门。固定按比例混合不能保住原版平均回报。按各组等权重算，门控 Adam 的分布外占比临界值为 4.23% 和 5.15%。
+
+## 独立终态、工具调用与跨题库迁移
 
 [独立数值终态](CALC.md)让四个模拟接收者只看各自过去的计算器示范。本机答对 13/1,318，四端共用 35，人工库 61，组合 67。四端未超过人工对照。
 
