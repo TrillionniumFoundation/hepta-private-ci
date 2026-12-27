@@ -32,6 +32,9 @@ mod retrieval_dataset_lineage_tests;
 #[path = "dataset_ledger_binding_tests.rs"]
 mod dataset_ledger_binding_tests;
 
+#[path = "production_current_tests.rs"]
+mod current_tests;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {

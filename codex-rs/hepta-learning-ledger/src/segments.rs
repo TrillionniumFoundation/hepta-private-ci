@@ -11,6 +11,7 @@
 use std::fs::File;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -226,8 +227,7 @@ impl SegmentedLedger {
         if self.active.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.active
-            .write_all(&frame)
+        crate::durable_io::write_all(&mut self.active, &frame)
             .and_then(|()| self.active.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         let receipt = self
@@ -257,8 +257,7 @@ impl SegmentedLedger {
         if self.active.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.active
-            .write_all(&footer)
+        crate::durable_io::write_all(&mut self.active, &footer)
             .and_then(|()| self.active.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += footer.len() as u64;

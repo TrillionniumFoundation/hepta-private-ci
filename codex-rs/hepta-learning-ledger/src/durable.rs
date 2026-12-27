@@ -5,9 +5,11 @@ use std::fmt;
 use std::fs::File;
 use std::fs::TryLockError;
 use std::io;
+#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -133,7 +135,7 @@ impl DurableLedger {
             header
         };
         file.seek(SeekFrom::Start(0))?;
-        file.write_all(&header)
+        crate::durable_io::write_all(&mut file, &header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
@@ -216,8 +218,7 @@ impl DurableLedger {
         if self.file.seek(SeekFrom::End(0))? != self.durable_length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.file
-            .write_all(&frame)
+        crate::durable_io::write_all(&mut self.file, &frame)
             .and_then(|()| self.file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         let receipt = self
@@ -344,7 +345,7 @@ fn replay_frames(
     }
     file.seek(SeekFrom::Start(0))?;
     let mut header = [0; HEADER];
-    file.read_exact(&mut header)?;
+    crate::durable_io::read_exact(file, &mut header)?;
     #[cfg(feature = "hia-native")]
     crate::durable_codec::validate_header_v1(binding, &header)?;
     #[cfg(not(feature = "hia-native"))]
@@ -363,7 +364,7 @@ fn replay_frames(
             break;
         }
         let mut prefix = [0; 8];
-        file.read_exact(&mut prefix)?;
+        crate::durable_io::read_exact(file, &mut prefix)?;
         #[cfg(feature = "hia-native")]
         let size = crate::durable_codec::frame_size(&prefix, false)?;
         #[cfg(not(feature = "hia-native"))]
@@ -392,7 +393,7 @@ fn replay_frames(
         }
         let mut frame = vec![0; total];
         frame[..8].copy_from_slice(&prefix);
-        file.read_exact(&mut frame[8..])?;
+        crate::durable_io::read_exact(file, &mut frame[8..])?;
         #[cfg(feature = "hia-native")]
         let checksum_matches = crate::durable_codec::checksum_matches(&frame)?;
         #[cfg(not(feature = "hia-native"))]
@@ -457,3 +458,10 @@ mod tests;
 #[cfg(test)]
 #[path = "inspection_tests.rs"]
 mod inspection_tests;
+
+#[path = "durable_current.rs"]
+mod current;
+
+#[cfg(test)]
+#[path = "durable_current_tests.rs"]
+mod current_tests;
