@@ -28,6 +28,8 @@ use codex_hepta_neuron::SparseConfig;
 
 #[path = "cell_sequence_bridge_behavior_tests.rs"]
 mod behavior;
+#[path = "cell_sequence_next_use_tests.rs"]
+mod next_use;
 
 fn table(reader: &CellSequenceReaderV1<'_>) -> Vec<CellJournalPartitionV1> {
     ["cell", "other-cell"]

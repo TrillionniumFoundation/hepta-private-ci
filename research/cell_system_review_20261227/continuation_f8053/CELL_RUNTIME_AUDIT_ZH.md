@@ -84,7 +84,7 @@
 
 已发现并准备修复条目数界限以外的真实内存缺口：调用者可以交入长度很短但保留极大容量的 allocations Vec 或 StableId String。独立 `credit-prequeue-capacity-v1.patch` 在原界限检查后、入队前深复制合法 payload，收紧 allocations 容量并释放原 String 容量，保持所有签名字段字节等价。新增回归直接经过真实 mpsc 队列，覆盖两种请求、Vec 容量 8192 及七个各保留 1 MiB 的短身份，检查整个 payload、签名字节和保留分配。该追加片的标准门尚在执行队列中，不能计入上述已通过 12 文件结论。
 
-N1 的实际默认 CLI 缺少 Cell/feature owner composition，具体缺失 constructor 输入已记于 `N1_ORDINARY_ENTRY_GAP_ZH.md`。本次没有填造真实输入，而是为已有可执行 bridge 加了两个集成回归：同一 run 的三次真实数值请求、原文件冷重开和精确无写回读，以及旧 preparation 的竞争拒绝。第一次完整 worker-host 门编译成功，187 项通过，新增两项因 fixture 只提供三次而实际调用链取五次时钟样本失败。现按 admission、dispatch、readback、decision、commit 五个真实阶段明确提供时间并断言精确消费次数，`same-run-next-use-v3.patch` 等待重跑；没有修改生产逻辑。默认 CLI、canonical scoring 和跨 run MEM 不因此宣称闭合。
+N1 的实际默认 CLI 缺少 Cell/feature owner composition，具体缺失 constructor 输入已记于 `N1_ORDINARY_ENTRY_GAP_ZH.md`。本次没有填造真实输入，而是为已有可执行 bridge 加了两个集成回归：同一 run 的三次真实数值请求、原文件冷重开和精确无写回读，以及旧 preparation 的竞争拒绝。第一次完整 worker-host 门编译成功，187 项通过，新增两项因 fixture 只提供三次而实际调用链取五次时钟样本失败。现按 admission、dispatch、readback、decision、commit 五个真实阶段明确提供时间并断言精确消费次数，`same-run-next-use-v3.patch` 的两个新增回归随后实际通过；完整门 188 pass / 1 个既有 CLI 构建产物缺失失败，正在同 source/lock 补齐后完整重跑；没有修改生产逻辑。默认 CLI、canonical scoring 和跨 run MEM 不因此宣称闭合。
 
 ## 5. 这个切片完成后仍有哪些真实阻塞
 
@@ -92,7 +92,8 @@ N1 的实际默认 CLI 缺少 Cell/feature owner composition，具体缺失 cons
 2. plasticity bootstrap 仍可能持有独立 ledger，而 SharedTerminal 使用产品 intuition 的 writer；下一切片应从同 owner 锁下取当前 frontier 和 trust，禁止把裸 digest 或 startup clone 视为当前权威事实。
 3. 参数 delta 到实际 Parameters/Model/Policy payload 的类型、support digest 和 lineage 尚不能互相替代。不能通过改 kind 标签接通采用。
 4. 真实 Cell 输出进入持久状态和真实评分、异构 kernel/state ABI、完整 HIA forward/credit/training 仍需各自接入。
-5. 同预算强基线、独立未来任务、多代保持和改进器交叉交换实验仍缺。T8 减少有限模型回溯开销没有证明通用任务收益、全系统 RSI 或全面超越现存 agent。
+5. Plasticity 原队列保留 caller now 的缺口已经另行实现 `plasticity-host-clock-v2.patch`：真实宿主在 dequeue + 完整 readiness 后取当前毫秒，保留请求全部原始时间和签名字节，时钟失败返回既有 Unavailable。五项真实 owner 回归和独立审查已备，标准门待执行；采样后的 owner 锁及完整事务当前性仍开放。
+6. 同预算强基线、独立未来任务、多代保持和改进器交叉交换实验仍缺。T8 减少有限模型回溯开销没有证明通用任务收益、全系统 RSI 或全面超越现存 agent。
 
 最近主线记录的 T8 是一次冻结 72-fit、2,680 次真实 native 调用；原回溯与 guard 的 24 组终点/接受路径相同，guard 降低该有限目录内的调用与 fit 成本，固定门仍更便宜。这些具体结果是读取已有报告，本分工没有重新训练或重新执行该实验。根任务可以据此设计下一项真实任务验证，但不应重复同目录实验来增加所谓能力证据。
 

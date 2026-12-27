@@ -53,6 +53,6 @@
 - `N1_CANDIDATE_MANIFEST.json`：base/preimage/postimage、两个测试名与实际静态 apply 结果。
 - `N1_SOURCE_INDEX.json`：额外九个精确主线文件的 Git blob 与 SHA-256。
 
-本地静态 apply-check 已实际 exit 0。首次标准 Linux Rust 门实际编译并运行 189 项：187 项通过，新增两项失败，原因是测试时钟只有三次样本，而真实 bridge 在 admission、native dispatch、readback、decision、commit 共五阶段取样。失败日志保留在 ROG `evidence-n1-v1`。v3 仅按这五个真实阶段提供递增时刻并断言五次样本精确用完，没有更改生产逻辑或增加任意 fallback；完整重跑待回填。
+本地静态 apply-check 已实际 exit 0。首次标准 Linux Rust 门实际编译并运行 189 项：187 项通过，新增两项失败，原因是测试时钟只有三次样本，而真实 bridge 在 admission、native dispatch、readback、decision、commit 共五阶段取样。失败日志保留在 ROG `evidence-n1-v1`。v3 仅按这五个真实阶段提供递增时刻并断言五次样本精确用完，没有更改生产逻辑或增加任意 fallback。恢复精确基线源后实际重跑：两个新增回归通过，全门 188 项通过、1 个既有真实 CLI 用例因缺少 target/dev-small/codex 失败；正在同 source/lock 下重建 CLI 后完整重跑，不跳过该项。源文件缺失事件、原字节恢复与未知原因记录在 N1_SOURCE_LOSS_REVIEW.json。
 
 若这两个回归通过，它们关闭的是“现有 bridge 能否在真实数值与真实持久文件条件下保留并消费同 run 前态”的验证缺口。默认 CLI 的 owner composition、canonical scoring 的实际消费者、跨 RunStart MEM、参数训练/采用仍然开放。没有 abrupt process kill、断电或真实用户质量评测证据。
