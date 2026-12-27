@@ -1,0 +1,110 @@
+{
+  "anchor": "4cdcd3458f53de6e7f2ecbfc1d4f1415cff9a3999f9f9c46b8b82b4d56e1fa24",
+  "untraced_seconds": {
+    "equal": [
+      0.24,
+      0.22
+    ],
+    "legacy": [
+      0.23,
+      0.23
+    ]
+  },
+  "tests": [
+    "learning_runtime_qualified",
+    "learning_runtime_no_update"
+  ],
+  "traced_first_equal": "TimeoutExpired during first test after 160 s",
+  "ledger": [
+    {
+      "counts": {
+        "A": [
+          48,
+          24,
+          24,
+          1270
+        ],
+        "C": [
+          8,
+          8,
+          2,
+          49
+        ],
+        "B": [
+          80,
+          52,
+          20,
+          1828
+        ]
+      },
+      "channel": "1e247b3cf1c48a2c5416dd5ffd2cdc5f7f44bbb707b27209b3dde8880eec9427",
+      "panels": 4,
+      "slots": 8,
+      "ac_ns": 71622689823,
+      "b_ns": 71807635316,
+      "paid": 4,
+      "success": true,
+      "trace_outcome": "counter_expectation_8_failed"
+    },
+    {
+      "counts": {
+        "A": [
+          48,
+          24,
+          24,
+          1270
+        ],
+        "C": [
+          8,
+          8,
+          2,
+          49
+        ],
+        "B": [
+          80,
+          52,
+          20,
+          1828
+        ]
+      },
+      "channel": "831144c9bbc65fcce32484d3d0f77c2866688c93304af17ea067e6e6228f52d5",
+      "panels": 4,
+      "slots": 8,
+      "ac_ns": 73314928817,
+      "b_ns": 73504169757,
+      "paid": 4,
+      "success": true,
+      "trace_outcome": "post_settlement_child_wait_exceeded_120s"
+    },
+    {
+      "counts": {
+        "A": [
+          48,
+          24,
+          24,
+          1270
+        ],
+        "C": [
+          8,
+          8,
+          2,
+          49
+        ],
+        "B": [
+          80,
+          52,
+          20,
+          1828
+        ]
+      },
+      "channel": "c3c5da6f3cfecb16d03f3622b20880eaca611de9e1c6f35f8fb301bda126992f",
+      "panels": 4,
+      "slots": 8,
+      "ac_ns": 82891983799,
+      "b_ns": 83091471782,
+      "paid": 4,
+      "success": true,
+      "trace_outcome": "complete"
+    }
+  ]
+}
