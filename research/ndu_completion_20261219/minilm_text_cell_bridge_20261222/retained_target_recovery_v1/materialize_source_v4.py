@@ -673,3 +673,181 @@ def check_root_delta(before, after, complete):
         need(now[name] == metadata, "old_root_entry_metadata_preserved:"+name)
     if complete:
         need(set(now)-set(old) == additions, "exact_three_new_root_entries")
+
+def main():
+    root_fd = source_fd = output_fd = None
+    cfg = expected = None
+    old_root = None
+    primary = None
+    made_output = False
+    try:
+        need(__debug__ and sys.flags.optimize == 0 and sys.flags.isolated == 1
+             and sys.flags.no_site == 1 and sys.flags.dont_write_bytecode == 1
+             and sys.byteorder == "little" and os.getpriority(os.PRIO_PROCESS,0) == 10,
+             "fixed_isolated_controller_flags")
+        cfg = read_config()
+        need(ROOT.resolve(strict=True) == ROOT and ROOT.is_dir()
+             and not any(p.is_symlink() for p in (ROOT,*ROOT.parents))
+             and ROOT.lstat().st_uid == os.getuid(), "same_canonical_owned_existing_root")
+        need(all(not os.path.lexists(p) for p in (SOURCE,NEW_BINDING,OUTPUT,
+                 ROOT/"build_run_v3",ROOT/"integration_run_v1")),
+             "new_outputs_absent_and_no_new_qualification_started")
+        old_root = inventory(ROOT,256)
+        REPORT["old_root_before"] = old_root
+        REPORT["old_inventory_before"] = old_source_inventory()
+        payload, expected = prepare_payloads(cfg)
+        free = os.statvfs(ROOT)
+        REPORT["free_before"] = free.f_bavail*free.f_frsize
+        need(REPORT["free_before"] >= FREE_FLOOR+WRITE_CAP,
+             "unchanged12GiB_floor_plus_materialization_write_headroom")
+        os.umask(0o077)
+        root_fd = opened(ROOT, os.O_RDONLY|os.O_DIRECTORY)
+        need(stamp(os.fstat(root_fd))==old_root["directory"], "opened_original_root_identity")
+        os.mkdir(OUTPUT.name,0o700,dir_fd=root_fd)
+        made_output = True
+        output_fd = opened(OUTPUT.name,os.O_RDONLY|os.O_DIRECTORY,dir_fd=root_fd)
+        os.mkdir(SOURCE.name,0o700,dir_fd=root_fd)
+        source_fd = opened(SOURCE.name,os.O_RDONLY|os.O_DIRECTORY,dir_fd=root_fd)
+        for fd,path in ((source_fd,SOURCE),(output_fd,OUTPUT)):
+            st = os.fstat(fd)
+            need(stamp(st)==stamp(path.lstat()), "created_directory_open_path_identity")
+            need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700
+                 and st.st_uid==os.getuid(), "fresh_owned700_directories")
+        for relative in sorted(payload):
+            if relative.startswith("source_v4/"):
+                write_new(source_fd,SOURCE,Path(relative).name,payload[relative],WORK)
+            else:
+                need(relative == NEW_BINDING.name,"only_new_binding_sidecar")
+                write_new(root_fd,ROOT,relative,payload[relative],WORK)
+        for fd in (source_fd,output_fd,root_fd):
+            fsynced(fd)
+        REPORT["new_scan1"] = scan_new(expected,WORK)
+        for relative,row in REPORT["new_scan1"].items():
+            need(CREATED[relative]["write_metadata"]==row["metadata"],
+                 "written_payload_readback_identity:"+relative)
+        need(len(REPORT["new_scan1"])==27 and len(CREATED)==27
+             and all(r["complete"] for r in CREATED.values()), "first_whole27_payload_scan")
+    except BaseException as exc:
+        primary = exc
+        note(exc)
+    finally:
+        for relative, first in REPORT["old_inputs_before"].items():
+            try:
+                _, last = read_regular(ROOT/relative,first["pin"],FINAL)
+                REPORT["old_inputs_after"][relative] = last
+                need(first==last,"old_parent_input_unchanged:"+relative)
+            except BaseException as exc:
+                note(exc)
+        if REPORT["old_inventory_before"] is not None:
+            try:
+                REPORT["old_inventory_after"] = old_source_inventory()
+                need(REPORT["old_inventory_before"] == REPORT["old_inventory_after"],
+                     "old_source_v3_inventory_preserved")
+            except BaseException as exc:
+                note(exc)
+        if len(REPORT["new_scan1"])==27:
+            try:
+                REPORT["new_scan2"] = scan_new(expected,FINAL)
+                need(REPORT["new_scan1"]==REPORT["new_scan2"], "second_whole27_payload_scan")
+            except BaseException as exc:
+                note(exc)
+        if old_root is not None:
+            try:
+                REPORT["old_root_after"] = inventory(ROOT,256)
+                check_root_delta(old_root,REPORT["old_root_after"],False)
+            except BaseException as exc:
+                note(exc)
+        for fd in (source_fd,output_fd,root_fd):
+            primary = closed(fd,primary)
+        if primary is not None and REPORT["first_error"] is None:
+            note(primary)
+    success = (REPORT["first_error"] is None and not CLEANUP and expected is not None
+        and len(REPORT["old_inputs_before"])==len(REPORT["old_inputs_after"])==26
+        and REPORT["old_inputs_before"]==REPORT["old_inputs_after"]
+        and REPORT["new_scan1"]==REPORT["new_scan2"] and len(REPORT["new_scan2"])==27
+        and IO["opens"]==IO["closes"])
+    receipt_pin = None
+
+
+    REPORT["pre_receipt_checks_passed"] = success
+    REPORT["old_source_preserved"] = (REPORT["old_inventory_before"] is not None
+        and REPORT["old_inventory_before"]==REPORT["old_inventory_after"]
+        and len(REPORT["old_inputs_before"])==len(REPORT["old_inputs_after"])==26
+        and REPORT["old_inputs_before"]==REPORT["old_inputs_after"])
+    REPORT["created_prefix"] = {name:dict(row) for name,row in CREATED.items()}
+    REPORT["io_before_receipt"] = dict(IO)
+    REPORT["elapsed_before_receipt"] = time.monotonic()-START
+    REPORT["receipt_scope"] = "immutable snapshot before receipt write/readback/close; terminal summary and H exit also required"
+    REPORT["old_freeze_pin"],REPORT["new_freeze_pin"] = OLD_FREEZE_PIN,NEW_FREEZE_PIN
+    REPORT["old_binding_pin"],REPORT["new_binding_pin"] = OLD_BINDING_PIN,NEW_BINDING_PIN
+    final_fd = None
+    if made_output:
+        try:
+            clock(FINAL)
+            need(OUTPUT.resolve(strict=True)==OUTPUT and not OUTPUT.is_symlink(),
+                 "same_created_receipt_directory")
+            st = OUTPUT.lstat()
+            need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700
+                 and st.st_uid==os.getuid(), "receipt_directory_owned700")
+            body = canonical(REPORT)
+            need(len(body)<=RECEIPT_CAP,"bounded_immutable_receipt")
+            final_fd = opened(OUTPUT,os.O_RDONLY|os.O_DIRECTORY)
+            need(stamp(os.fstat(final_fd))==stamp(st),"receipt_directory_open_identity")
+            write_new(final_fd,OUTPUT,RECEIPT,body,FINAL)
+            fsynced(final_fd)
+            receipt_pin = pin(body)
+            _,first = read_regular(OUTPUT/RECEIPT,receipt_pin,FINAL,True)
+            _,last = read_regular(OUTPUT/RECEIPT,receipt_pin,FINAL,True)
+            need(first==last and first["metadata"]==CREATED[str((OUTPUT/RECEIPT).relative_to(ROOT))]["write_metadata"],
+                 "receipt_two_full_reads_and_metadata")
+            if success:
+                source_set()
+                receipt_set = inventory(OUTPUT,4)
+                need(set(receipt_set["entries"])=={RECEIPT},"exact_one_receipt_output")
+                check_root_delta(old_root,inventory(ROOT,256),True)
+                need(all(not os.path.lexists(p) for p in (
+                    ROOT/"build_run_v3",ROOT/"integration_run_v1")),
+                    "new_original13_attempt_still_not_started")
+                free = os.statvfs(ROOT)
+                REPORT["free_after"] = free.f_bavail*free.f_frsize
+                need(REPORT["free_after"]>=FREE_FLOOR,"unchanged12GiB_final_floor")
+        except BaseException as exc:
+            success = False
+            note(exc,True)
+        finally:
+            last_error = closed(final_fd,None)
+            if last_error is not None:
+                success = False
+                note(last_error,True)
+    else:
+        success = False
+
+    try:
+        clock(FINAL)
+        need(not CLEANUP and IO["opens"]==IO["closes"]
+             and IO["directory_scans"]==IO["directory_closes"],"all_explicit_FDs_and_iterators_closed_without_error")
+    except BaseException as exc:
+        success = False
+        note(exc,True)
+    summary = {"schema":"hepta.minilm.warm-target-source-v4-terminal.v1",
+        "passed":success and REPORT["first_error"] is None,
+        "host":REPORT.get("host"),"source":str(SOURCE),"new_binding":str(NEW_BINDING),
+        "receipt_path":str(OUTPUT/RECEIPT),"receipt_pin":receipt_pin,
+        "payload_count":27,"payload_bytes":2263799,
+        "created_complete":sum(int(row["complete"]) for row in CREATED.values()),
+        "Python_compile_only":len(REPORT["compile_only"]),
+        "old_source_preserved":REPORT["old_source_preserved"],
+        "first_error":REPORT["first_error"],"late_error":REPORT["late_error"],
+        "cleanup_errors":len(CLEANUP),"io":dict(IO),
+        "free_before":REPORT.get("free_before"),"free_after":REPORT.get("free_after"),
+        "elapsed_seconds":time.monotonic()-START,
+        "Owner_calls":0,"compiler_calls":0,"model_calls":0,"science_calls":0,
+        "network":0,"subprocess":0}
+    raw = canonical(summary)
+    need(len(raw)<=8192,"bounded_terminal_stdout")
+    sys.stdout.buffer.write(raw)
+    sys.stdout.buffer.flush()
+    return 0 if summary["passed"] else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
