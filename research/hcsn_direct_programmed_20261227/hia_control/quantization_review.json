@@ -1,0 +1,440 @@
+{
+  "arithmetic": {
+    "U_max": 10836235279,
+    "U_min": 2239910999,
+    "alpha_max": {
+      "approx": 1.5230076349625685,
+      "denominator": "1125899906842624",
+      "numerator": "1714754154324961"
+    },
+    "alpha_min": {
+      "approx": -0.4784800803280182,
+      "denominator": "18014398509481984",
+      "numerator": "-8619530845877871"
+    },
+    "max_score": "11635319033766608896",
+    "max_score_plus_rounding": "11635319034303479808",
+    "packed_output_exactly_representable_as_binary64": true,
+    "packed_upper_bound_inclusive": "1387038115839",
+    "score_exceeds_signed_i64_max": true,
+    "u64_no_overflow": true,
+    "unsigned_score_comparison_required": true
+  },
+  "bounds": {
+    "arbitrary_p_policy_regret_strict_upper": {
+      "approx": 6.694356014379046e-10,
+      "denominator": "38685626227668133590597632",
+      "numerator": "25897535460720993"
+    },
+    "arbitrary_p_returned_value_error_strict_lower": {
+      "approx": -1.143435776805246e-09,
+      "denominator": "38685626227668133590597632",
+      "numerator": "-44234529076831111"
+    },
+    "arbitrary_p_returned_value_error_upper": {
+      "approx": 9.106051331513764e-10,
+      "denominator": "38685626227668133590597632",
+      "numerator": "35227329822090119"
+    },
+    "coefficient_error_epsilon": {
+      "approx": 2.3283064365386963e-10,
+      "denominator": "4294967296",
+      "numerator": "1"
+    },
+    "grid_policy_regret_strict_upper": {
+      "approx": 2.3283064365386963e-10,
+      "denominator": "4294967296",
+      "numerator": "1"
+    },
+    "grid_returned_value_error_strict_lower": {
+      "approx": -3.4924596548080444e-10,
+      "denominator": "8589934592",
+      "numerator": "-3"
+    },
+    "grid_returned_value_error_upper": {
+      "approx": 1.1641532182693481e-10,
+      "denominator": "8589934592",
+      "numerator": "1"
+    },
+    "host_nearest_Q30_error": {
+      "approx": 4.656612873077393e-10,
+      "denominator": "2147483648",
+      "numerator": "1"
+    },
+    "maximum_absolute_policy_slope_L": {
+      "approx": 1.7055096332274435,
+      "denominator": "18014398509481984",
+      "numerator": "30723730194719623"
+    },
+    "observed_coefficient_error_max": {
+      "approx": 2.3255697367829953e-10,
+      "denominator": "9007199254740992",
+      "numerator": "2094687"
+    },
+    "observed_coefficient_error_min": {
+      "approx": 5.466738173254271e-13,
+      "denominator": "2251799813685248",
+      "numerator": "1231"
+    },
+    "policy_slope_range_D": {
+      "approx": 0.9376020074769453,
+      "denominator": "18014398509481984",
+      "numerator": "16890336205980001"
+    }
+  },
+  "certificate_method": "Every competitor-minus-winner difference is affine. Strictly positive winner gaps at both integer interval endpoints prove a unique winner throughout that interval. Contiguous intervals cover all 2^30+1 inputs. Continuous envelope endpoints are also checked against all 127 competitors.",
+  "coverage_limits": {
+    "HIA_tools_called": false,
+    "all_grid_inputs_enumerated": false,
+    "native_code_or_weights_artifacts_consumed": false,
+    "native_machine_executed_by_this_review": false,
+    "note": "This independently derives the mathematical integer specification from frozen alpha_3. It does not certify generated weights, compiler lowering, runtime u64 semantics, or a whole-grid native execution.",
+    "weights_json_reference_json_or_native_source_modified": false,
+    "whole_grid_native_machine_verification_performed": false,
+    "whole_grid_source_and_integer_specification_proved": true
+  },
+  "exact_binary64_coefficient_envelope": {
+    "all_integer_inputs_covered": 1073741825,
+    "boundaries": [
+      {
+        "R_coordinate": {
+          "approx": 55658493.45791611,
+          "denominator": "1936931871189581",
+          "numerator": "107806709881034502045696"
+        },
+        "earliest_exact_boundary_policy": 9,
+        "p": {
+          "approx": 0.0518360114264452,
+          "denominator": "1936931871189581",
+          "numerator": "100402822607229"
+        },
+        "tied_policies": [
+          9,
+          13
+        ]
+      },
+      {
+        "R_coordinate": {
+          "approx": 899875192.795681,
+          "denominator": "12885134202631769",
+          "numerator": "11595012624791486951587840"
+        },
+        "earliest_exact_boundary_policy": 13,
+        "p": {
+          "approx": 0.8380740813870737,
+          "denominator": "12885134202631769",
+          "numerator": "10798697010419785"
+        },
+        "tied_policies": [
+          13,
+          77
+        ]
+      }
+    ],
+    "continuous_endpoint_inequalities_checked": 762,
+    "intervals": [
+      {
+        "R_max": 55658493,
+        "R_min": 0,
+        "endpoint_certificates": [
+          {
+            "R": 0,
+            "minimum_gap": {
+              "approx": 0.008360214404692562,
+              "denominator": "36028797018963968",
+              "numerator": "301208467821687"
+            },
+            "nearest_competitor": 13
+          },
+          {
+            "R": 55658493,
+            "minimum_gap": {
+              "approx": 6.878153925164412e-11,
+              "denominator": "38685626227668133590597632",
+              "numerator": "2660856918852789"
+            },
+            "nearest_competitor": 13
+          }
+        ],
+        "policy_index": 9
+      },
+      {
+        "R_max": 899875192,
+        "R_min": 55658494,
+        "endpoint_certificates": [
+          {
+            "R": 55658494,
+            "minimum_gap": {
+              "approx": 8.142400684373835e-11,
+              "denominator": "19342813113834066795298816",
+              "numerator": "1574969347357977"
+            },
+            "nearest_competitor": 9
+          },
+          {
+            "R": 899875192,
+            "minimum_gap": {
+              "approx": 2.650197997849803e-10,
+              "denominator": "4835703278458516698824704",
+              "numerator": "1281557114676649"
+            },
+            "nearest_competitor": 77
+          }
+        ],
+        "policy_index": 13
+      },
+      {
+        "R_max": 1073741824,
+        "R_min": 899875193,
+        "endpoint_certificates": [
+          {
+            "R": 899875193,
+            "minimum_gap": {
+              "approx": 6.805311279504826e-11,
+              "denominator": "38685626227668133590597632",
+              "numerator": "2632677285218577"
+            },
+            "nearest_competitor": 13
+          },
+          {
+            "R": 1073741824,
+            "minimum_gap": {
+              "approx": 0.02831272964465148,
+              "denominator": "2251799813685248",
+              "numerator": "63754599338747"
+            },
+            "nearest_competitor": 45
+          }
+        ],
+        "policy_index": 77
+      }
+    ],
+    "minimum_top_two_gap": {
+      "approx": 6.805311279504826e-11,
+      "denominator": "38685626227668133590597632",
+      "numerator": "2632677285218577"
+    },
+    "no_top_tie_on_integer_grid": true,
+    "strict_integer_endpoint_inequalities_checked": 762
+  },
+  "fp64_reference": {
+    "assumptions": "Ordinary correctly rounded binary64 two-term dot, no overflow/underflow; both Q30 belief components are exactly representable. Bound uses gamma_3 * max_abs_alpha for each dot.",
+    "observed_numpy_dot_inputs": [
+      55658493,
+      899875193
+    ],
+    "two_standard_dot_error_bound": {
+      "approx": 1.0145268858092099e-15,
+      "denominator": "5070602400912915917136952557568",
+      "numerator": "5144262462974883"
+    },
+    "whole_grid_equivalence_under_standard_binary64_dot_error_model": true,
+    "whole_grid_fp64_execution_performed": false
+  },
+  "integer_specification_envelope": {
+    "all_integer_inputs_covered": 1073741825,
+    "boundaries": [
+      {
+        "R_coordinate": {
+          "approx": 55658492.736942925,
+          "denominator": "692700817",
+          "numerator": "38554683391868928"
+        },
+        "earliest_exact_boundary_policy": 9,
+        "p": {
+          "approx": 0.051836010754986596,
+          "denominator": "692700817",
+          "numerator": "35906847"
+        },
+        "tied_policies": [
+          9,
+          13
+        ]
+      },
+      {
+        "R_coordinate": {
+          "approx": 899875193.0514205,
+          "denominator": "20757131",
+          "numerator": "18678827265818624"
+        },
+        "earliest_exact_boundary_policy": 13,
+        "p": {
+          "approx": 0.8380740816252497,
+          "denominator": "41514262",
+          "numerator": "34792027"
+        },
+        "tied_policies": [
+          13,
+          77
+        ]
+      }
+    ],
+    "continuous_endpoint_inequalities_checked": 762,
+    "intervals": [
+      {
+        "R_max": 55658492,
+        "R_min": 0,
+        "endpoint_certificates": [
+          {
+            "R": 0,
+            "minimum_gap": {
+              "approx": 0.008360214298591018,
+              "denominator": "4294967296",
+              "numerator": "35906847"
+            },
+            "nearest_competitor": 13
+          },
+          {
+            "R": 55658492,
+            "minimum_gap": {
+              "approx": 1.1069291403625892e-10,
+              "denominator": "1152921504606846976",
+              "numerator": "127620241"
+            },
+            "nearest_competitor": 13
+          }
+        ],
+        "policy_index": 9
+      },
+      {
+        "R_max": 899875193,
+        "R_min": 55658493,
+        "endpoint_certificates": [
+          {
+            "R": 55658493,
+            "minimum_gap": {
+              "approx": 3.951263209851785e-11,
+              "denominator": "4611686018427387904",
+              "numerator": "182219853"
+            },
+            "nearest_competitor": 9
+          },
+          {
+            "R": 899875193,
+            "minimum_gap": {
+              "approx": 1.7126758778546192e-11,
+              "denominator": "2305843009213693952",
+              "numerator": "39491617"
+            },
+            "nearest_competitor": 77
+          }
+        ],
+        "policy_index": 13
+      },
+      {
+        "R_max": 1073741824,
+        "R_min": 899875194,
+        "endpoint_certificates": [
+          {
+            "R": 899875194,
+            "minimum_gap": {
+              "approx": 3.1594615378799373e-10,
+              "denominator": "1152921504606846976",
+              "numerator": "364261115"
+            },
+            "nearest_competitor": 13
+          },
+          {
+            "R": 1073741824,
+            "minimum_gap": {
+              "approx": 0.02831272967159748,
+              "denominator": "536870912",
+              "numerator": "15200281"
+            },
+            "nearest_competitor": 45
+          }
+        ],
+        "policy_index": 77
+      }
+    ],
+    "minimum_top_two_gap": {
+      "approx": 1.7126758778546192e-11,
+      "denominator": "2305843009213693952",
+      "numerator": "39491617"
+    },
+    "no_top_tie_on_integer_grid": true,
+    "strict_integer_endpoint_inequalities_checked": 762
+  },
+  "mismatch_grid_point_count": 2,
+  "mismatches": [
+    {
+      "R": 55658493,
+      "action_changes": false,
+      "decoded_utility": {
+        "approx": 0.30866971821524203,
+        "denominator": "4294967296",
+        "numerator": "1325726345"
+      },
+      "exact_action": 0,
+      "exact_policy": 9,
+      "fp64_observed_policy": 9,
+      "integer_action": 0,
+      "integer_best_score": "6035173842213940000",
+      "integer_policy": 13,
+      "p": {
+        "approx": 0.05183601099997759,
+        "denominator": "1073741824",
+        "numerator": "55658493"
+      },
+      "packed_output": "719448786061",
+      "true_utility_regret": {
+        "approx": 6.878153925164412e-11,
+        "denominator": "38685626227668133590597632",
+        "numerator": "2660856918852789"
+      }
+    },
+    {
+      "R": 899875193,
+      "action_changes": true,
+      "decoded_utility": {
+        "approx": 1.267604518448934,
+        "denominator": "4294967296",
+        "numerator": "5444319951"
+      },
+      "exact_action": 1,
+      "exact_policy": 77,
+      "fp64_observed_policy": 77,
+      "integer_action": 0,
+      "integer_best_score": "10457480053182551200",
+      "integer_policy": 13,
+      "p": {
+        "approx": 0.8380740815773606,
+        "denominator": "1073741824",
+        "numerator": "899875193"
+      },
+      "packed_output": "1246628767629",
+      "true_utility_regret": {
+        "approx": 6.805311279504826e-11,
+        "denominator": "38685626227668133590597632",
+        "numerator": "2632677285218577"
+      }
+    }
+  ],
+  "representation": {
+    "belief_scale": 1073741824,
+    "coefficient_rule": "floor(T * (exact_binary64_alpha + 1))",
+    "coefficient_scale": 4294967296,
+    "common_offset": 1,
+    "decode_rule": "index=P&127; utility=(P>>7)/2^32-1",
+    "input_requirement": "integer R in [0,2^30]; host p finite in [0,1]",
+    "packed_rule": "(((best_score + 2^29) >> 30) << 7) | best_index",
+    "score_rule": "U[i,0]*(S-R) + U[i,1]*R",
+    "selection_rule": "first maximum of exact unsigned u64 scores"
+  },
+  "review_script_sha256": "41a99d84bea0d4c4f453dd8c5ddeb04338de13e0f81c401d83670c58cb1efcc4",
+  "schema": "hcsn.h3.q32-q30.quantization-review.v1",
+  "source": {
+    "action_codes": {
+      "0": "hold",
+      "1": "emit"
+    },
+    "alpha_3_little_endian_f64_sha256": "9549dcb7900ecc3c51bf4171dc0a9c2edab869f5b4ec7a98b82f1eb6c4de3e08",
+    "dtype": "float64",
+    "file": "research/hcsn_direct_programmed_20261227/finite_control_qualification/base/parameters.npz",
+    "file_sha256": "2808c0a439479d3efa7e38216c2f7b8e1bb243f8d63474b655f0c690715e554e",
+    "shape": [
+      128,
+      2
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_h3_compact_q30_q32_v1
+exports(choose_h3)
+fn choose_h3(ready:u64) -> (u64) effects(trap) entry(entry)
+block entry(ready:u64)
+  limit:u64 = const() {"value":1073741824}
+  valid:bool = compare.le(ready,limit)
+  branch valid route(ready) invalid()
+block route(p:u64)
+  cut0:u64 = const() {"value":55658492}
+  first:bool = compare.le(p,cut0)
+  branch first policy9(p) next(p)
+block next(q:u64)
+  cut1:u64 = const() {"value":899875193}
+  second:bool = compare.le(q,cut1)
+  branch second policy13(q) policy77(q)
+block policy9(p9:u64)
+  scale9:u64 = const() {"value":1073741824}
+  n9:u64 = int.sub.checked(scale9,p9)
+  a9:u64 = const() {"value":5385065095}
+  b9:u64 = const() {"value":9930718614}
+  i9:u64 = const() {"value":9}
+  l9:u64 = int.mul.checked(a9,n9)
+  r9:u64 = int.mul.checked(b9,p9)
+  score9:u64 = int.add.checked(l9,r9)
+  half9:u64 = const() {"value":536870912}
+  shift9:u64 = const() {"value":30}
+  bits9:u64 = const() {"value":7}
+  rounded9:u64 = int.add.checked(score9,half9)
+  value9:u64 = int.shr.checked(rounded9,shift9)
+  high9:u64 = int.shl.checked(value9,bits9)
+  packed9:u64 = bit.or(high9,i9)
+  ret(packed9)
+block policy13(p13:u64)
+  scale13:u64 = const() {"value":1073741824}
+  n13:u64 = int.sub.checked(scale13,p13)
+  a13:u64 = const() {"value":5349158248}
+  b13:u64 = const() {"value":10587512584}
+  i13:u64 = const() {"value":13}
+  l13:u64 = int.mul.checked(a13,n13)
+  r13:u64 = int.mul.checked(b13,p13)
+  score13:u64 = int.add.checked(l13,r13)
+  half13:u64 = const() {"value":536870912}
+  shift13:u64 = const() {"value":30}
+  bits13:u64 = const() {"value":7}
+  rounded13:u64 = int.add.checked(score13,half13)
+  value13:u64 = int.shr.checked(rounded13,shift13)
+  high13:u64 = int.shl.checked(value13,bits13)
+  packed13:u64 = bit.or(high13,i13)
+  ret(packed13)
+block policy77(p77:u64)
+  scale77:u64 = const() {"value":1073741824}
+  n77:u64 = int.sub.checked(scale77,p77)
+  a77:u64 = const() {"value":4061853249}
+  b77:u64 = const() {"value":10836235279}
+  i77:u64 = const() {"value":77}
+  l77:u64 = int.mul.checked(a77,n77)
+  r77:u64 = int.mul.checked(b77,p77)
+  score77:u64 = int.add.checked(l77,r77)
+  half77:u64 = const() {"value":536870912}
+  shift77:u64 = const() {"value":30}
+  bits77:u64 = const() {"value":7}
+  rounded77:u64 = int.add.checked(score77,half77)
+  value77:u64 = int.shr.checked(rounded77,shift77)
+  high77:u64 = int.shl.checked(value77,bits77)
+  packed77:u64 = bit.or(high77,i77)
+  ret(packed77)
+block invalid()
+  trap bounds
+end

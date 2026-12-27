@@ -1,0 +1,48 @@
+{
+  "schema": "hcsn.hia.native-loader-snapshot-regression.v1",
+  "passed": true,
+  "cases": 1,
+  "native_calls": 1,
+  "mutation_point": "after final file snapshot and before weights parse / native ELF load",
+  "each_artifact_read_once": true,
+  "reads": [
+    {
+      "name": "binding.json",
+      "limit": 16384
+    },
+    {
+      "name": "selector.hiaasm",
+      "limit": 65536
+    },
+    {
+      "name": "weights.json",
+      "limit": 65536
+    },
+    {
+      "name": "artifacts/selector.so",
+      "limit": 65536
+    }
+  ],
+  "sealed_fd_write_rejected_errno": 1,
+  "verified_snapshot_loaded": true,
+  "required_seals_present": true,
+  "mutable_path_replacement_ignored": true,
+  "native_result": {
+    "schema": "hcsn.hia.h3-advisory.v1",
+    "policy_index": 13,
+    "action": "hold",
+    "expected_utility": 1.267604518448934,
+    "packed_native_result": 1246628767629,
+    "ready_q30": 899875193,
+    "horizon_decisions": 3,
+    "generation_numeric_digest": "5bfbd0e9444cfc920fdeacb0acb60975ef40769f688c32141c47275ce63a07cd",
+    "native_binding_identity": "a4603b39c2fabd7c0887a50557efa673bf722471b786a5e6e31183de073da1d8",
+    "value_abs_error_bound": 3.4924596548080444e-10,
+    "effect_authority": "none",
+    "advisory": true,
+    "production_adoption": false
+  },
+  "adapter_sha256": "788d3ae8bbf5aaea5eaa1e789857cdf603e1ae436ec052974cd09f4db0e2d6aa",
+  "native_elf_sha256": "a9e7bf27200855c30ce64b959223c9b9ca5be02ffd3c8e5cf0472f6c0d7d9d33",
+  "scope": "integrity and read/use consistency; not an authorization or sandbox claim"
+}
