@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.colab.provision-census-source-review.v1",
+  "scope": "Known original account provisioning directory metadata only; no JSON body reads or cloud calls. Opens existing lock without creation; two bounded nonrecursive censuses; rejects symlinks, hardlinks and nonprivate JSON metadata.",
+  "source": {
+    "bytes": 4401,
+    "sha256": "ad7eed61c2ac19eea15b2a118f270fc5d2212324566485a7fcf0d974f9858d5f"
+  },
+  "budget": {
+    "entries_per_pass": 8192,
+    "passes": 2,
+    "metadata_bytes_per_pass": 4194304,
+    "deadline_seconds": 15,
+    "H_seconds": 30,
+    "memory_bytes": 268435456
+  },
+  "mutation_scope": "No file or directory mutation; shared nonblocking lock on the existing lock inode only.",
+  "does_not_admit_bind_or_negative_index": true,
+  "first_actual": null
+}
