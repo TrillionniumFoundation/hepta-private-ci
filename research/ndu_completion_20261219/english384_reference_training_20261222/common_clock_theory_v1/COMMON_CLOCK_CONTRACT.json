@@ -160,3 +160,125 @@
     "semigroup": "F_E1 composed F_E2 = F_(E1*E2)",
     "derivative": "16*E/(4+(1-E)*y)^2",
     "secant": "16*E/((4+(1-E)*x)*(4+(1-E)*y))",
+    "scalar_time_varying": "same vector field a(t)*y*(y+4): integrated exposure suffices only with the stated information timing",
+    "general_Riccati": "different vector fields need time ordering and closed-box/no-pole proof",
+    "numeric_successor": {
+      "arithmetic": "exact rational interval; no F64 equality claim",
+      "exposure_range": [
+        "0",
+        "1/4"
+      ],
+      "N": 32,
+      "exp_lower": "sum_(k=0)^32 x^k/k!, x=4A",
+      "exp_upper": "lower + (x^33/33!)/(1-x/34)",
+      "flow_interval": "[F_Ehi(ylo), F_Elo(yhi)]",
+      "missing_conditions": "reject rather than assume a physical delay or joint law"
+    }
+  },
+  "risk": {
+    "per_output": true,
+    "common_root_law": true,
+    "fixed_mu_capital": "C_j(t)=E_mu[e_j|F_t] gives necessity; bounded cadlag supermartingale with C_terminal>=e_j gives sufficiency.",
+    "initial_information": "If F0 nontrivial, C0 is random and root E[C0]<=b is not equivalent to pointwise C0<=fixed b.",
+    "finite_catalogue": "bar_mu=(sum_k mu_k)/K, L^k=Ebar[dmu_k/dbar_mu|F_t]; terminal C_j^k>=L^k*e_j, shared policy across k.",
+    "ambiguity": "Do not choose an independent worst law at each node; infinite convex-U recursive value requires its full inf or another proved bound."
+  },
+  "verification": {
+    "prerequisites": [
+      "regular filtration and bounded or UI martingale terms",
+      "same driver/clock/law and correct stopped information",
+      "closed continuation box",
+      "Markov/belief closure if using HJB",
+      "joint Brownian covariance, disjoint jump marks and explicit orthogonal martingale if needed",
+      "legal resources and risk capital on every branch",
+      "bounded number of boundary actions or proved nonexplosion",
+      "executable measurable selector in the original policy class"
+    ],
+    "claim": "Smooth supersolution with H<=0, v>=option operator and v>=all terminal payoffs bounds every legal recursive policy value. A feasible policy attaining equalities is optimal only within that stated class.",
+    "positive_head": "success J(v) and failure/deadline G are disjoint terminal branches inside the full stopped operator",
+    "nontranslation": "No automatic V-cost impulse; fees in exact ledger or an explicitly derived monotone recursive jump aggregator."
+  },
+  "artifacts": {
+    "proof_pin": {
+      "bytes": 21087,
+      "sha256": "769b75080d3c6c0195397ba4897e393b775f82cf132ab8ad595577142fa0bd4e",
+      "lines": 212
+    },
+    "previous_secant_proof_blob": "989961cc4008c2804659d23031d2b8f64ed030c7",
+    "saved_secant_peer_index": "9a0102438b794b6c2aa86eefafc1019a387c26a3"
+  },
+  "implementation_owner": "runtime_hia phase-expanded successor specification; no separate competing implementation in this package",
+  "actual": {
+    "new_clock_profile": null,
+    "physical_delay": null,
+    "cheap_nonzero_value": null,
+    "failure_law_validation": null,
+    "adoption": false
+  },
+  "execution": {
+    "new_model": 0,
+    "new_fit": 0,
+    "new_teacher": 0,
+    "new_rollout": 0,
+    "new_H": 0,
+    "host": 0,
+    "normal_ref": 0
+  },
+  "source_bindings": [
+    {
+      "name": "NDU_FBSDE_SPEC.md",
+      "blob_sha": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "lines": 374,
+      "scope": "subject preference P distinct from task/neuron X,H and backward utility"
+    },
+    {
+      "name": "english_pair_recursive.py",
+      "blob_sha": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+      "bytes": 19787,
+      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa",
+      "lines": 384,
+      "scope": "original atomic parent-P Phi per child before expectation; preserved"
+    },
+    {
+      "name": "english_recursive_saved_bridge.py",
+      "blob_sha": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+      "bytes": 16206,
+      "sha256": "e94aa33b4fe90e07ca7fd2d9a98579b455b1f49449e8da9200b2be597fe4881b",
+      "lines": 311,
+      "scope": "original saved 320x800 state/target bridge; no duration or phase extension claimed"
+    },
+    {
+      "name": "CONTINUOUS_NDU_V2.md",
+      "blob_sha": "e6d37b013e1ab35a06231101e5a2eb99ed0a485f",
+      "bytes": 48979,
+      "sha256": "9a1acdbbacfb5fba5c38d1d2ae54743e7bce78dba7b20427b34f778c00af28b9",
+      "lines": 491,
+      "scope": "regularity, comparison, random initial capital and nontranslation boundary predecessor"
+    }
+  ],
+  "primary_sources": [
+    {
+      "title": "Stochastic Differential Utility",
+      "authors": "Duffie and Epstein",
+      "year": 1992,
+      "url": "https://people.bu.edu/lepstein/files-research/SDU1992.pdf",
+      "reviewed_scope": "section 1 and section 6 Proposition 9; section 7.1 not borrowed as a general jump theorem"
+    },
+    {
+      "title": "Adapted solution of a backward stochastic differential equation",
+      "authors": "Pardoux and Peng",
+      "year": 1990,
+      "url": "https://www.i2m.univ-amu.fr/perso/etienne.pardoux/_media/papeng1.pdf",
+      "reviewed_scope": "Brownian/Lipschitz setup and Proposition 2.2; current y-only arbitrary-regular-filtration proof is explicit here"
+    },
+    {
+      "title": "Viscosity Property for Stochastic Target Problems",
+      "authors": "Soner and Touzi",
+      "year": 2002,
+      "url": "https://soner.princeton.edu/sites/g/files/toruqf4216/files/47-soner-siam-02.pdf",
+      "reviewed_scope": "model assumptions and Theorem 3.1 dynamic programming; no general PDE uniqueness imported"
+    }
+  ]
+}
