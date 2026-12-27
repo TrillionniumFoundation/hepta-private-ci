@@ -24,7 +24,12 @@ block header(hs:readbuf,ho:mutbuf)
   v341:bool = compare.eq(v10,v339)
   v342:bool = bool.and(v340,v341)
   v343:bool = bool.or(v15,v342)
-  branch v343 operation(hs,ho,v10) invalid()
+  v367:u64 = const() {"value":3}
+  v368:bool = compare.eq(v8,v367)
+  v369:bool = compare.eq(v10,v367)
+  v370:bool = bool.and(v368,v369)
+  v371:bool = bool.or(v343,v370)
+  branch v371 operation(hs,ho,v10) invalid()
 block operation(os:readbuf,oo:mutbuf,op:u64)
   v16:u64 = const() {"value":0}
   v17:bool = compare.eq(op,v16)
@@ -50,8 +55,17 @@ block start(startsrc:readbuf,startout:mutbuf)
   v27:u32 = call(startsrc,startout) {"function":"start_decision"}
   ret(v27)
 block cancel(cancelsrc:readbuf,cancelout:mutbuf)
-  v28:u32 = call(cancelsrc,cancelout) {"function":"cancel_decision"}
+  v372:usize = const() {"value":8}
+  v373:u64 = buffer.load.u64.le(cancelsrc,v372)
+  v374:u64 = const() {"value":3}
+  v375:bool = compare.eq(v373,v374)
+  branch v375 indeterminate(cancelsrc,cancelout) cancellation(cancelsrc,cancelout)
+block cancellation(cancellationsrc:readbuf,cancellationout:mutbuf)
+  v28:u32 = call(cancellationsrc,cancellationout) {"function":"cancel_decision"}
   ret(v28)
+block indeterminate(isrc:readbuf,iout:mutbuf)
+  v376:u32 = call(isrc,iout) {"function":"indeterminate_decision"}
+  ret(v376)
 block invalid()
   v29:u32 = const() {"value":4294967295}
   ret(v29)
@@ -450,6 +464,42 @@ block unchanged(us:readbuf,uo:mutbuf,status:u64,disposition:u64)
   v290:u64 = const() {"value":0}
   v291:u32 = call(us,uo,status,v287,v289,v290,v290,v290,disposition) {"function":"emit"}
   ret(v291)
+end
+fn indeterminate_decision(source:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf)
+  v377:usize = const() {"value":16}
+  v378:u64 = buffer.load.u64.le(source,v377)
+  v379:u64 = const() {"value":2}
+  v380:bool = compare.eq(v378,v379)
+  v381:u64 = const() {"value":3}
+  v382:bool = compare.eq(v378,v381)
+  v383:bool = bool.or(v380,v382)
+  branch v383 changed(source,output) unchanged(source,output,v378)
+block changed(cs:readbuf,co:mutbuf)
+  v384:usize = const() {"value":72}
+  v385:u64 = buffer.load.u64.le(cs,v384)
+  v386:u64 = const() {"value":0}
+  v387:bool = compare.eq(v385,v386)
+  branch v387 requested(cs,co) preserve(cs,co)
+block requested(rs:readbuf,ro:mutbuf)
+  v388:u64 = const() {"value":1}
+  jump apply(rs,ro,v388)
+block preserve(ps:readbuf,po:mutbuf)
+  v389:u64 = const() {"value":0}
+  jump apply(ps,po,v389)
+block apply(asrc:readbuf,aout:mutbuf,reason:u64)
+  v390:u64 = const() {"value":7}
+  v391:u64 = const() {"value":1}
+  v392:u64 = const() {"value":0}
+  v393:u32 = call(asrc,aout,v390,reason,v391,v392,v392,v391) {"function":"advance"}
+  ret(v393)
+block unchanged(us:readbuf,uo:mutbuf,phase:u64)
+  v394:usize = const() {"value":24}
+  v395:u64 = buffer.load.u64.le(us,v394)
+  v396:u64 = const() {"value":1}
+  v397:u64 = const() {"value":0}
+  v398:u32 = call(us,uo,v396,phase,v395,v397,v397,v397,v397) {"function":"emit"}
+  ret(v398)
 end
 fn dispatch_cancel(source:readbuf,output:mutbuf,reason:u64) -> (u32) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf,reason:u64)

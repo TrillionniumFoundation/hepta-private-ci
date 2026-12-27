@@ -100,6 +100,7 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
     if "agent_run_start_cancel" in data["domain_abi_modules"]:
         reports["agent-run-drain-abi"] = "native_calls"
+        reports["agent-run-indeterminate-abi"] = "native_calls"
     if "objective_timestamp" in data["domain_abi_modules"]:
         reports["objective-timestamp-receipt"] = "checks"
     if set(data["domain_abi_modules"]) & {"ndu_aggregation", "ndu_preference"}:

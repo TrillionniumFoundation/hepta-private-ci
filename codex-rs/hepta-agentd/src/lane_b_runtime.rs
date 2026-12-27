@@ -626,13 +626,22 @@ impl AgentRunCoordinator {
         validate_cancel_reason(reason)?;
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
-            if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
-                record.phase = RunPhase::Indeterminate;
-                record.cancel_ack_deadline_ms = None;
-                if record.cancel_reason.is_none() {
-                    record.cancel_reason = Some(reason.to_string());
-                }
-                advance_revision(record)?;
+            #[cfg(feature = "hia-native")]
+            let record_changed = drain_native::mark_indeterminate(record, reason)?;
+            #[cfg(not(feature = "hia-native"))]
+            let record_changed =
+                if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
+                    record.phase = RunPhase::Indeterminate;
+                    record.cancel_ack_deadline_ms = None;
+                    if record.cancel_reason.is_none() {
+                        record.cancel_reason = Some(reason.to_string());
+                    }
+                    advance_revision(record)?;
+                    true
+                } else {
+                    false
+                };
+            if record_changed {
                 changed = changed
                     .checked_add(1)
                     .ok_or(AgentRunError::ArithmeticOverflow)?;

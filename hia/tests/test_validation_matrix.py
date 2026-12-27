@@ -197,7 +197,8 @@ class MatrixTests(unittest.TestCase):
     def test_agent_run_drain_is_required_only_with_its_selected_module(self):
         self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
         selected = {**self.data, "domain_abi_modules": ["agent_run_start_cancel"]}
-        gates = {"agent_run_start_cancel-abi": "native_calls", "agent-run-drain-abi": "native_calls"}
+        gates = {"agent_run_start_cancel-abi": "native_calls", "agent-run-drain-abi": "native_calls",
+                 "agent-run-indeterminate-abi": "native_calls"}
         for mode in ("all", *matrix.MODES):
             for complete in (False, True):
                 with self.subTest(mode=mode, complete=complete):
@@ -234,10 +235,38 @@ class MatrixTests(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 self.admit()
 
+    def test_agent_run_indeterminate_pair_rejects_missing_duplicate_or_uncounted_gate(self):
+        self.data["domain_abi_modules"] = ["agent_run_start_cancel"]
+        self.write_pair()
+        gate = "agent-run-indeterminate-abi"
+        self.assertIn(gate, self.summaries[0]["plan"]["stages"])
+        self.assertEqual(self.admit()["status"], "passed")
+        original = copy.deepcopy(self.summaries)
+        for mutation in ("missing", "duplicate", "renamed", "zero", "boolean", "wrong-counter", "old-plan"):
+            self.summaries = copy.deepcopy(original)
+            row = self.row(gate)
+            if mutation == "missing":
+                self.summaries[0]["stages"].remove(row)
+            elif mutation == "duplicate":
+                self.summaries[0]["stages"].append(copy.deepcopy(row))
+            elif mutation == "renamed":
+                row["name"] = "agent_run_indeterminate-abi"
+            elif mutation == "wrong-counter":
+                row["result"]["checks"] = row["result"].pop("native_calls")
+            elif mutation == "old-plan":
+                self.summaries[0]["stages"].remove(row)
+                self.summaries[0]["plan"]["stages"].remove(gate)
+                del self.summaries[0]["plan"]["reports"][gate]
+            else:
+                row["result"]["native_calls"] = 0 if mutation == "zero" else True
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.admit()
+
     def test_agent_run_drain_routes_current_profile_and_compiler_with_its_original_gate(self):
         self.data["domain_abi_modules"] = ["agent_run_start_cancel"]
         gates = {"agent_run_start_cancel-abi": "test_agent_run_start_cancel_abi.py",
-                 "agent-run-drain-abi": "test_agent_run_drain_abi.py"}
+                 "agent-run-drain-abi": "test_agent_run_drain_abi.py",
+                 "agent-run-indeterminate-abi": "test_agent_run_indeterminate_abi.py"}
         scripts = self.repo / "hia/tests"
         scripts.mkdir()
         # Execute only the argument/report fixtures, never claim a native ABI run.
