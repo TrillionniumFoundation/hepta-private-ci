@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.english384.saved-secant-materializer-static.v1",
+  "source_only": true,
+  "parent": {
+    "blob_sha": "7c6efb400fc89ee9ca50fa86bf437c7087799ca7",
+    "bytes": 25360,
+    "sha256": "3b4b4537c2b964791e8cab6d0c02deade33239d62aeb6adec0ff417a853f34ad"
+  },
+  "source": {
+    "bytes": 25249,
+    "sha256": "cdadc1132a0692e4042d8f6205831ee98d4b0b847a57e0e785463d0e54a0b43c"
+  },
+  "delta": {
+    "bytes": 10466,
+    "sha256": "06a8305a62f501a5d577eb5ef95fdcb1945dbd6dfdbbeaa2075eb0ef338c626c",
+    "hunks": 5,
+    "added": 52,
+    "removed": 55,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "source_files": 16,
+  "source_bytes": 202561,
+  "freeze_members_excluding_self": 15,
+  "Python_files": 7,
+  "payload_and_authority_each_scan": 17,
+  "normal_owned_files_after_receipt": 18,
+  "bundle_exact_all_members": true,
+  "original_analysis_sources_unchanged": true,
+  "exact_embedded_config_and_request": true,
+  "source_first_write_after_all_content_AUTH_and7_compile": true,
+  "only_four_AUTH_slots_allowed": true,
+  "fractions_extension_cannot_change": true,
+  "exact_source_names": [
+    "AUTH.template.json",
+    "NUMERIC_BINDING.json",
+    "OBSERVER_ROOT_REVIEW.json",
+    "ORIGINAL_H_READ.json",
+    "ORIGINAL_H_STATUS.json",
+    "ORIGINAL_OUTPUT_MANIFEST.json",
+    "ORIGINAL_SUMMARY.json",
+    "SAVED_INPUTS.json",
+    "SOURCE_FREEZE.json",
+    "bootstrap.py",
+    "minilm_epoch.py",
+    "minilm_start.py",
+    "recovered_runtime.py",
+    "recursive_runtime.py",
+    "rescore_runtime.py",
+    "saved_secant_analysis.py"
+  ],
+  "authority_serializer": "ASCII sorted compact JSON + LF",
+  "stale_old_source_count_guards": [],
+  "helper_delta": {
+    "unchanged": [
+      "need",
+      "clock",
+      "err",
+      "unique",
+      "decode",
+      "canonical",
+      "same",
+      "pin",
+      "hexval",
+      "stamp",
+      "stated",
+      "absent",
+      "opened",
+      "closed",
+      "synced",
+      "listed",
+      "ordinary_directory",
+      "ordinary_file",
+      "read_bytes",
+      "stdin_bytes",
+      "validate_extension_authority",
+      "open_parent",
+      "new_directory",
+      "prepare_directories",
+      "write_file",
+      "read_file",
+      "close_others"
+    ],
+    "changed": [
+      "validate",
+      "scan",
+      "main"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "failure_scope": [
+    "Bad bundle/AUTH/compile fails before any mkdir/write.",
+    "First failure retained; created prefix never removed.",
+    "Both complete17-file passes compare bytes/SHA/mode/metadata and fullsets.",
+    "Receipt can precede late descriptor close; fullH/finalsummary required.",
+    "run_v1 absence checked beforewrites, in both scans and afterreceipt."
+  ],
+  "limits": {
+    "no_claim_whole_system_IO_meter": true,
+    "no_execution_of_candidate": true,
+    "no_runtime_materialization_success_prefilled": true
+  },
+  "performed": {
+    "candidate_compile": 0,
+    "host": 0,
+    "model": 0,
+    "fit": 0,
+    "normal_refs": 0,
+    "Git_requests_after_single_parent_read": 0
+  }
+}
