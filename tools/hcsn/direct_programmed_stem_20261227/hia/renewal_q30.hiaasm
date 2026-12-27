@@ -1,0 +1,63 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_direct_programmed_renewal_q30_20261227
+exports(boundary_step_q30,ready_step_q30)
+fn boundary_step_q30(b:u64,a:u64,db:u64,g:u64,rb:u64) -> (u64) effects(trap) entry(entry)
+block entry(b:u64,a:u64,db:u64,g:u64,rb:u64)
+  scale:u64 = const() {"value":1073741824}
+  valid_b:bool = compare.le(b,scale)
+  valid_a:bool = compare.le(a,scale)
+  valid_db:bool = compare.le(db,scale)
+  valid_g:bool = compare.le(g,scale)
+  valid_rb:bool = compare.le(rb,scale)
+  valid_state:bool = bool.and(valid_b,valid_a)
+  valid_pair:bool = bool.and(valid_db,valid_g)
+  valid_coefficients:bool = bool.and(valid_pair,valid_rb)
+  valid_all:bool = bool.and(valid_state,valid_coefficients)
+  branch valid_all row_check(b,a,db,g,rb) invalid()
+block row_check(rb_state:u64,ra_state:u64,rdb:u64,rg:u64,rrb:u64)
+  row_scale:u64 = const() {"value":1073741824}
+  row_pair:u64 = int.add.checked(rdb,rg)
+  row_sum:u64 = int.add.checked(row_pair,rrb)
+  valid_row:bool = compare.le(row_sum,row_scale)
+  branch valid_row compute(rb_state,ra_state,rdb,rg,rrb) invalid()
+block compute(cb:u64,ca:u64,cdb:u64,cg:u64,crb:u64)
+  output_scale:u64 = const() {"value":1073741824}
+  half:u64 = const() {"value":536870912}
+  shift:u64 = const() {"value":30}
+  weighted_b:u64 = int.mul.checked(cdb,cb)
+  weighted_a:u64 = int.mul.checked(cg,ca)
+  constant_term:u64 = int.mul.checked(crb,output_scale)
+  state_sum:u64 = int.add.checked(weighted_b,weighted_a)
+  affine_sum:u64 = int.add.checked(state_sum,constant_term)
+  rounded_sum:u64 = int.add.checked(affine_sum,half)
+  answer:u64 = int.shr.checked(rounded_sum,shift)
+  ret(answer)
+block invalid()
+  trap bounds
+end
+fn ready_step_q30(a:u64,da:u64,ra:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,da:u64,ra:u64)
+  scale:u64 = const() {"value":1073741824}
+  valid_a:bool = compare.le(a,scale)
+  valid_da:bool = compare.le(da,scale)
+  valid_ra:bool = compare.le(ra,scale)
+  valid_pair:bool = bool.and(valid_a,valid_da)
+  valid_all:bool = bool.and(valid_pair,valid_ra)
+  branch valid_all row_check(a,da,ra) invalid()
+block row_check(ra_state:u64,rda:u64,rra:u64)
+  row_scale:u64 = const() {"value":1073741824}
+  row_sum:u64 = int.add.checked(rda,rra)
+  valid_row:bool = compare.le(row_sum,row_scale)
+  branch valid_row compute(ra_state,rda,rra) invalid()
+block compute(ca:u64,cda:u64,cra:u64)
+  output_scale:u64 = const() {"value":1073741824}
+  half:u64 = const() {"value":536870912}
+  shift:u64 = const() {"value":30}
+  weighted_a:u64 = int.mul.checked(cda,ca)
+  constant_term:u64 = int.mul.checked(cra,output_scale)
+  affine_sum:u64 = int.add.checked(weighted_a,constant_term)
+  rounded_sum:u64 = int.add.checked(affine_sum,half)
+  answer:u64 = int.shr.checked(rounded_sum,shift)
+  ret(answer)
+block invalid()
+  trap bounds
+end

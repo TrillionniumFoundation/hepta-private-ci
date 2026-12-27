@@ -1,0 +1,49 @@
+{
+  "schema": "hcsn.direct-programmed.hia-native-summary.v1",
+  "source_sha256": "08593671658b43453092471a46594f56ef879b52e676017afb27ba5193a532ef",
+  "core_sha256": "2174f53cdd6086398f6e9c6ab2503dcbe276dedb34db870486cf8238a5ca4925",
+  "native_sha256": "0b56a2672b3a5a919820c863baeb8d9193416ab4a68b9951c127c56740ce1999",
+  "workload_sha256": "af6b2177b5d0880750f29403de85a7977767e16722ebfe08e1adb76794755a3e",
+  "evaluation_receipt": {
+    "id": "a-f689ae579b1e4944b733bbabe364bdeb",
+    "sha256": "24110ad474cee7ad3b860d7f8f8fc65fbfb55575adeea12c19fe3dcd0650ec6b",
+    "uri": "hia://artifacts/2f19bafe28f142e3a94e2baf4111a3c2"
+  },
+  "outcome": "unchanged",
+  "planned_workload_complete": true,
+  "report_complete": true,
+  "termination_confirmed": true,
+  "adopted": false,
+  "checks": [
+    {
+      "claim": "encoding_check",
+      "status": "proved",
+      "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim"
+    },
+    {
+      "claim": "lowering_refinement",
+      "status": "unsupported",
+      "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions."
+    }
+  ],
+  "runs": {
+    "baseline": {
+      "returned_cases": 400,
+      "planned_returned_cases": 400,
+      "mismatches": 0,
+      "trap_cases": 13,
+      "all_traps_sigabrt": true,
+      "all_termination_confirmed": true,
+      "scalar_call_total_ns": "881463"
+    },
+    "candidate": {
+      "returned_cases": 400,
+      "planned_returned_cases": 400,
+      "mismatches": 0,
+      "trap_cases": 13,
+      "all_traps_sigabrt": true,
+      "all_termination_confirmed": true,
+      "scalar_call_total_ns": "859627"
+    }
+  }
+}
