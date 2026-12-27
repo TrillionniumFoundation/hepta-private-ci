@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.recursive-hard-law-proximal.v1",
+  "parent_profile": "../hard_output_gradient_20261227/fixture.json",
+  "tau": 1.0,
+  "eta": 4.0,
+  "ridge": 1e-8,
+  "coordinate_order": [0, 1, 2, 3],
+  "terminal_nodes": 18,
+  "support_per_node": 16,
+  "numerical_tolerance": 1e-12,
+  "c0_child_box": [-0.35, 1.0],
+  "candidates": ["joint_kl_proximal", "product_coordinate_sweep", "shared_head_projection", "wrong_risk_posterior_target"],
+  "adaptive_step_search": false,
+  "fixed_original_fees": true,
+  "new_sampler_hardware_tariff_calibrated": false,
+  "unconditional_shared_projection_improvement_claim": false,
+  "natural_multimodal_holdout": false
+}
