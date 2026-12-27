@@ -90,7 +90,8 @@ class Remote:
         return hit,"new"
 
 
-def experiment(root,binary,worker=Remote,*,prepaid=False):
+def experiment(root,binary,worker=Remote,*,prepaid=False,observed=False):
+    require(not (prepaid and observed),"conflicting settlement")
     info = json.loads((root/"assignment").read_bytes())
     require(set(info["pins"])==set("AC") and not (root/"B").exists(),"AC only")
     mode = info["mode"]
@@ -120,6 +121,9 @@ def experiment(root,binary,worker=Remote,*,prepaid=False):
             env = dict(os.environ,TMPDIR=folder,RUST_MIN_STACK="8388608",HEPTA_TEST_CACHE_SOCKET=addr,
                        HEPTA_TEST_CACHE_SLOT=str(slot),HEPTA_TEST_CACHE_DEFERRED="1")
             env.pop("HEPTA_TEST_CACHE_PREPAID",None)
+            env.pop("HEPTA_TEST_CACHE_OBSERVED",None)
+            if observed:
+                env["HEPTA_TEST_CACHE_OBSERVED"] = "1"
             if prepaid:
                 env["HEPTA_TEST_CACHE_PREPAID"] = "1"
             proc = subprocess.Popen([binary,"--ignored","--exact",TEST,"--test-threads=1"],env=env,
@@ -128,8 +132,8 @@ def experiment(root,binary,worker=Remote,*,prepaid=False):
                 conn,_ = listener.accept()
                 with conn,conn.makefile("rwb") as stream:
                     conn.settimeout(110)
-                    wire = remote.wire(stream,slot) if prepaid else stream
-                    logs.append(session(wire,slot,ids,scorers,False,transcript))
+                    wire = remote.wire(stream,slot) if prepaid or observed else stream
+                    logs.append(session(wire,slot,ids,scorers,False,transcript,observed=observed))
                 out,err = proc.communicate(timeout=30)
                 require(proc.returncode==0 and b"1 passed" in out and TEST.encode() in out,"Rust result")
             except Exception:
@@ -153,7 +157,7 @@ def experiment(root,binary,worker=Remote,*,prepaid=False):
                 raise
             elapsed.append(now()-start)
     require(len(remote.times)==80 and image==token(binary.read_bytes()),"completion")
-    extra = remote.summary() if prepaid else {}
+    extra = remote.summary() if prepaid or observed else {}
     record(root,dict(mode=mode,role="AC",channel=remote.channel.hexdigest(),roundtrip_ns=remote.times,**extra,
                      elapsed_ns=elapsed,binary=image,assignment=token(encoded(ids)),
                      transcript=transcript.hexdigest(),logs=logs))

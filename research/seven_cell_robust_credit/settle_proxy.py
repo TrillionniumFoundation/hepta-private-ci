@@ -56,7 +56,7 @@ class Scorer:
         return hit,status
 
 
-def session(stream,slot,ids,scorers,fault,transcript):
+def session(stream,slot,ids,scorers,fault,transcript,*,observed=False):
     def receive():
         data = stream.readline(256)
         require(data.endswith(b"\n") and len(data)<256,"line")
@@ -85,7 +85,7 @@ def session(stream,slot,ids,scorers,fault,transcript):
     footer = receive()
     parts = footer.split(" ")
     require(len(parts)==6 and parts[3] in ("6","7"),"receipt count")
-    require(footer==f"R {slot} {word} {parts[3]} 34 {hit}","cold observation")
+    require(footer==f"R {slot} {word} {parts[3]} {54 if observed else 34} {hit}","cold observation")
     send(["recorded"])
     require(stream.read(1)==b"","trailing input")
     return dict(steps=record,receipts=int(parts[3]))

@@ -169,9 +169,11 @@ pub(super) async fn invoke(
         .up_to_n_times(1)
         .mount(server)
         .await;
+    let censored = matches!(&mode, observer::ObserverMode::Censored);
     let expected = match &mode {
         observer::ObserverMode::ExactMatch(truth) => Some(*truth == commitment),
         observer::ObserverMode::DeferredMatch { expected, .. } if *expected == commitment => None,
+        observer::ObserverMode::Censored if name.starts_with("observe-") => None,
         _ => return Err("inconsistent observation".into()),
     };
     let observer = observer::Observer::new(Arc::clone(&host.signing), mode);
@@ -187,6 +189,22 @@ pub(super) async fn invoke(
     };
     let actual = answered.lock().map_err(|_| "response lock")?;
     assert_eq!(actual.as_slice(), [commitment]);
+    if censored {
+        let observation = &capture.binding.observation;
+        assert_eq!(observation.run_id, fixture::id(&format!("{name}.episode")));
+        assert_eq!(
+            observation.output_digest,
+            Digest32::of_bytes(commitment.as_bytes())
+        );
+        let outcome = &capture.intent.outcome;
+        assert_eq!(outcome.value, None);
+        assert_eq!(outcome.observed_at, None);
+        assert_eq!(
+            outcome.watermark.terminality,
+            codex_hepta_learning_ledger::OutcomeTerminalityV1::Censored
+        );
+        return Ok(*capture);
+    }
     let value = capture
         .intent
         .outcome

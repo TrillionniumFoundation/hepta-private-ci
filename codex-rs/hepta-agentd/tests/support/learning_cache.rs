@@ -181,6 +181,12 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
         |a| format!("c-use-{}", a.tasks[8]),
     );
     let use_id = fixture::id(&format!("{use_name}.episode"));
+    let prepaid = std::env::var_os("HEPTA_TEST_CACHE_PREPAID").is_some();
+    let observe = std::env::var_os("HEPTA_TEST_CACHE_OBSERVED").is_some();
+    if observe && (prepaid || assignment.is_none()) {
+        return Err("observed mode requires separate deferred scoring".into());
+    }
+    let turns = if observe { 27 } else { 17 };
     let request = request_for_panel(Panel::evaluation_profile(&plan)?);
     let setup::Trained {
         server,
@@ -190,12 +196,47 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
         binding,
         mut ports,
     } = if let Some(a) = &assignment {
-        setup::train_scored(request, 17, 3, |j, action| a.after(j, "train", action)).await?
+        setup::train_scored(request, turns, 3, |j, action| a.after(j, "train", action)).await?
     } else {
         setup::train_questions(request, 17, &labels.ok_or("missing labels")?).await?
     };
     let dir = ports.storage.path().to_path_buf();
     let payload = std::fs::read(dir.join("candidate"))?;
+    let (challenger, incumbent) = inference::Head::pair(&ports, &binding)?;
+    challenger.negative_controls()?;
+    if observe {
+        let proposed = ports.read_candidate()?;
+        // Record actual terminal outputs without a label. The evaluation suffix
+        // starts only after all ten acknowledgements have been submitted.
+        let mut seen = std::collections::BTreeSet::new();
+        for (j, task) in tasks.iter().enumerate() {
+            let i = j + 3;
+            for (role, word, model) in [
+                ("candidate", proposed, &challenger),
+                ("parent", "abstain", &incumbent),
+            ] {
+                let name = format!("observe-{role}-{task}");
+                let sample = inference::invoke(
+                    &mut host,
+                    &mut control,
+                    &server,
+                    &name,
+                    word,
+                    observer::ObserverMode::Censored,
+                    model.clone(),
+                )
+                .await?;
+                let receipt = sample.append.event_digest;
+                if receipt == Digest32::ZERO || !seen.insert(receipt.to_string()) {
+                    return Err("repeated observation".into());
+                }
+                let message = format!("O {slot} {i} {task} {role} {word} {receipt}");
+                panel_exchange(peer, message, "observed").await?;
+            }
+        }
+        assert_eq!(seen.len(), 10);
+        assert_eq!(host.records().await?.len(), 32);
+    }
     let window = Panel::open_models(
         &ports.handle,
         ports.pending.as_ref().ok_or("no evaluation reservation")?,
@@ -212,9 +253,6 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     let action = key(proposal.as_str())?;
     assert_eq!(action, ports.read_candidate()?);
     assert_eq!(parent.as_str(), "abstain");
-    let (challenger, incumbent) = inference::Head::pair(&ports, &binding)?;
-    challenger.negative_controls()?;
-    let prepaid = std::env::var_os("HEPTA_TEST_CACHE_PREPAID").is_some();
     if prepaid {
         let a = assignment
             .as_ref()
@@ -259,8 +297,8 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
         .await?;
         pairs.push([left, right]);
     }
-    if prepaid {
-        let a = assignment.as_ref().ok_or("missing prepaid assignment")?;
+    if prepaid || observe {
+        let a = assignment.as_ref().ok_or("missing panel assignment")?;
         let question = format!("V {slot} {} {} {action} abstain", a.tasks[3], a.tasks[7]);
         panel_exchange(peer, question, "verified").await?;
     }
@@ -381,7 +419,8 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     };
     assert_eq!(done.receipts.len(), if update { 7 } else { 6 });
     assert_eq!(ports.dispatched.len(), done.receipts.len());
-    assert_eq!(host.records().await?.len(), 34);
+    let records = usize::from(turns) * 2;
+    assert_eq!(host.records().await?.len(), records);
     // Keep the original terminal ledger and its separate witness after shutdown.
     let retained_root = std::mem::replace(&mut host.root, tempfile::tempdir()?);
     host.shutdown().await;
@@ -402,7 +441,7 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     assert!(status.success());
     assert_eq!(std::fs::read(dir.join("observed-score"))?, observed_bit);
     assert_eq!(std::fs::read(dir.join("cache-action"))?, chosen.as_bytes());
-    let mut message = format!("R {slot} {chosen} {} 34", done.receipts.len());
+    let mut message = format!("R {slot} {chosen} {} {records}", done.receipts.len());
     if assignment.is_some() {
         message.push_str(&format!(" {}", observed_bit[0]));
     }
