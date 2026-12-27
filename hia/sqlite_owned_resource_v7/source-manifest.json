@@ -1,0 +1,127 @@
+{
+  "schema": "codex.hia.sqlite-owned-resource-sources.v7",
+  "files": {
+    "native/sqlite_owned_v7.h": {
+      "bytes": 8440,
+      "sha256": "c09d9e2413dacc9c9c6d9d1d8f1ae217d877e4426b93a9a5f93e8592e171a6ea"
+    },
+    "native/sqlite_owned_v7_commit_gate.c": {
+      "bytes": 1671,
+      "sha256": "9c77ef23693b24f3b0be7f12124c9bcb73de12779c03b506056d9a53ec398498"
+    },
+    "native/sqlite_owned_v7_effects.c": {
+      "bytes": 5759,
+      "sha256": "f16b778e139675530ce999fc7df44920ab31a9c1cff42cd4e6e059c33f68bfc1"
+    },
+    "native/sqlite_owned_v7_file_session.c": {
+      "bytes": 4280,
+      "sha256": "36200440ece9b4c0a20e5878da77894d5e61d0513bba3e2599e1cdc1ddd8f5cd"
+    },
+    "native/sqlite_owned_v7_files.c": {
+      "bytes": 17188,
+      "sha256": "78471363f4e35f8b724308c572ace675f226624f8ba455d20b56b000d62d62b9"
+    },
+    "native/sqlite_owned_v7_files.h": {
+      "bytes": 2128,
+      "sha256": "adb5a3495cb435202dabccbe3df8c95e1d7512f5ae7c2f5e855e7d5343a30d52"
+    },
+    "native/sqlite_owned_v7_files_owned.c": {
+      "bytes": 4360,
+      "sha256": "60fd36fa4c26ebcbf70d34a34a0a4406cc2c05f24b0588b6c581971d91995bfb"
+    },
+    "native/sqlite_owned_v7_internal.h": {
+      "bytes": 2449,
+      "sha256": "f6a5caaed0687c56308bad8f7a90f376a6c7b8094e21adb6c56a9ddb4487834b"
+    },
+    "native/sqlite_owned_v7_policy.c": {
+      "bytes": 11284,
+      "sha256": "71566762c53abb67bdca84976ad7b4782fbe31282a84912387dedd047569ce3e"
+    },
+    "native/sqlite_owned_v7_profile.c": {
+      "bytes": 3063,
+      "sha256": "9054150375be23ed269b4950253a67895fc7faa23f90d6901bc9586fc0ab3156"
+    },
+    "native/sqlite_owned_v7_queries.c": {
+      "bytes": 5567,
+      "sha256": "9c0c46d5728512f7aed8b0c8cb6acb40d94d580c9a18de798c1512c35cba0b28"
+    },
+    "native/sqlite_owned_v7_rows.c": {
+      "bytes": 3749,
+      "sha256": "35dbca2ef560e3be3486502bcd8a2268afb69a4a3abeaed86fb925e7f6e74f24"
+    },
+    "native/sqlite_owned_v7_session.c": {
+      "bytes": 1811,
+      "sha256": "b5fd3753f7dee00b4ab5edd44559f732e0e3a00f0f2f7e3471bb7721ec31e453"
+    },
+    "native/sqlite_owned_v7_sql.c": {
+      "bytes": 3238,
+      "sha256": "2e0aa96c74430ba5c8654855c3d9df08816daf95e0a24a3dd471a443eb86b8d1"
+    },
+    "policy/author_policy.py": {
+      "bytes": 20617,
+      "sha256": "36d2aa50aab43239851e56a7ed53c4aceb553ff4c9bff4df25ca5e5016918c89"
+    },
+    "policy/source.json": {
+      "bytes": 816,
+      "sha256": "e1b52e41148da32692bf7be245470b1a817f2253db66510a9302d62f1045a93c"
+    },
+    "policy/sqlite_owned_settlement_v7.hepta": {
+      "bytes": 43593,
+      "sha256": "7cdf93d0f4174a2e5cd08659fef70f30617a0c13a31627aa03e08a6ed646b8ea"
+    }
+  },
+  "policy": "policy/sqlite_owned_settlement_v7.hepta",
+  "policy_record": "policy/source.json",
+  "header": "native/sqlite_owned_v7.h",
+  "c_sources": [
+    "native/sqlite_owned_v7_commit_gate.c",
+    "native/sqlite_owned_v7_effects.c",
+    "native/sqlite_owned_v7_file_session.c",
+    "native/sqlite_owned_v7_policy.c",
+    "native/sqlite_owned_v7_profile.c",
+    "native/sqlite_owned_v7_queries.c",
+    "native/sqlite_owned_v7_rows.c",
+    "native/sqlite_owned_v7_session.c",
+    "native/sqlite_owned_v7_sql.c"
+  ],
+  "sqlite_extensions": [
+    "native/sqlite_owned_v7_files.c",
+    "native/sqlite_owned_v7_files_owned.c"
+  ],
+  "public_exports": [
+    "hso7_abi_probe",
+    "hso7_acknowledge",
+    "hso7_begin",
+    "hso7_cancel_create",
+    "hso7_cancel_release",
+    "hso7_cancel_request",
+    "hso7_cancel_retain",
+    "hso7_close",
+    "hso7_create",
+    "hso7_create_bound_guarded",
+    "hso7_create_guarded",
+    "hso7_destroy",
+    "hso7_effect_error",
+    "hso7_effect_files",
+    "hso7_effect_read",
+    "hso7_effect_release",
+    "hso7_effect_transition",
+    "hso7_expected_now",
+    "hso7_files_abi_probe",
+    "hso7_files_bind",
+    "hso7_files_destroy",
+    "hso7_files_open_owned",
+    "hso7_finalize",
+    "hso7_finish",
+    "hso7_observe",
+    "hso7_open",
+    "hso7_prepare",
+    "hso7_profile_abi_probe",
+    "hso7_profile_query",
+    "hso7_row_cell",
+    "hso7_row_columns",
+    "hso7_row_release",
+    "hso7_sqlite_version",
+    "hso7_step"
+  ]
+}
