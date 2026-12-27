@@ -120,7 +120,7 @@ python3 -B innovation_e6/check.py
 | 电路 | 实测范围 | 结果与限制 |
 |---|---|---|
 | [迷宫搜索](looped/README.zh.md) | 完整测试 1,000 题 | 原始 FP64 全对，单独量化权重为 BF16 后全错。平移位置原点后全恢复。给予相同几何约束的梯度优化也全恢复。[HIA 事务](https://github.com/TrillionniumFoundation/hepta-runtime/tree/02dec8c3c5e5157253c07d8a461b9f91b0d98457/experiments/weight/wsp-3331bda-20261226/origin)仅改 118 个 BF16 存储字 |
-| [实际低精度执行](loop_native_precision/README.zh.md) | 同一个迷宫网络，3 道训练题，四头 3,600 个查询 | 平移不足以让 BF16 算子恢复。用[比例 36 的共同权重](loop_precision/README.zh.md)，真实 PyTorch CPU 的 BF16 与 FP16，在两种缩放顺序下均通过全部查询和逐轮状态核验。没有再跑完整测试 |
+| [实际低精度执行](loop_native_precision/README.zh.md) | 同一个迷宫网络，3 道训练题，四头 3,600 个查询 | 平移不足以让 BF16 算子恢复。用[比例 36 的共同权重](loop_precision/README.zh.md)，真实 PyTorch CPU 的 BF16 与 FP16，在两种缩放顺序下均通过全部查询和逐轮状态核验。[另做的 BF16 全测试](maze_full/README.zh.md)中，平移 0/1,000，共同方案与同目标梯度均为 1,000/1,000，二者最终权重相同 |
 | [图距离与赋值链](loop_graph/README.zh.md) | 702 个图提示，228 个链提示 | 原运行器全部正确。对已知坐标的人工损伤，直接逆和 256 步梯度训练都能修复任务结果 |
 | [汉诺塔、跳棋与奇偶性](loop_sequence/README.zh.md) | 原始及压缩执行分开核查 | 前两项可用固定空间的历史统计替代全扫描。奇偶性转 FP32 后有 690 个前驱地址不可靠，改 4 个参数可修复。改接线并逐轮修改查询常数，4,095 轮可降到 12 轮。轮次不能直接换算成吞吐 |
 | [布尔、括号、谎言与物品交换](loop_logic/README.zh.md) | BBH 两个完整任务，BBEH 两个预定前缀 | 逐字严格匹配分别为 250/250、250/250、16/16 和 8/8。还有 376 个 BBEH 输入只做过静态检查 |
@@ -136,3 +136,5 @@ python3 -B innovation_e6/check.py
 在[对应 Runtime 版本](https://github.com/TrillionniumFoundation/hepta-runtime/tree/66bbe32f5a43b00922d2f82f11ea76d85c126a36/experiments/weight/wsp-3331bda-20261226)中，匿名快照对应、重构、稀疏策略改写已完成原生 HIA 和 REA 事务测试。要求可信参照、结构先验和完整保护数据。位置对应、功能恢复及真实收益应分别验收。
 
 [公开 Qwen3.5 两组判分复核](patch_transfer/README.md)将截断和正常完成分开计算。对 IFEval 的 1,082 个配对回答，两次运行分别取底模最好和编辑后最差，p50c 仍净增 222 个正确。这是相同问题下的已发布记录，没有重新独立生成语言模型答案。
+
+[固定参数替代临时写入](policy_memory/README.zh.md)证明，固定旧隐藏层及共同半径 5/8 时，单一读出即使允许全部 196 个参数也无法实现选定提前提交规则。预存 127 个词、总计 1,232 字节的候选表在后续 12,208 个叶上全部符合目标。中间条件的独立律 ΔJ 为 +0.025018，准确率下降 0.000147。未经验证的状态仍有拒绝路径。

@@ -38,6 +38,15 @@ class Maze(unittest.TestCase):
             with self.assertRaises(FileExistsError):write(f,sample)
             f.write_text(f.read_text().replace('18','19'))
             with self.assertRaises(AssertionError):read(f)
+    def test_testset_digests(self):
+        rows=load_data(self.root())
+        r=json.loads((HERE/'results.json').read_bytes())
+        direct=r['runs']['direct']
+        expected=[seal(''.join(y for _,y in rows[i:i+4]).encode()) for i in range(0,len(rows),4)]
+        self.assertEqual(direct['answers'],seal(pack(expected)))
+        steps=[2*y.count('o')+4 for _,y in rows]
+        self.assertEqual(direct['steps_hash'],seal(pack(steps)))
+        self.assertEqual(sum(steps),direct['steps'])
     def test_orthogonal(self):
         if not (HERE/'results.json').exists():self.skipTest('requires completed report')
         r=json.loads((HERE/'results.json').read_bytes())
