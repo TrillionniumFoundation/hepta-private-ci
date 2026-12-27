@@ -8,6 +8,8 @@
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 
+use crate::pft_vocabulary_features::PftProducedVocabularyFeaturesV1;
+
 pub const PFT_VOCABULARY_V1: usize = 50_304;
 pub const PFT_FEATURES_V1: usize = 9;
 pub const PFT_OWNER_ROWS_V1: usize = 25_152;
@@ -141,6 +143,25 @@ pub struct PftVocabularyLogitsV1 {
 }
 
 impl PftVocabularyCorrectionV1 {
+    /// Accept only features actually computed by the typed producer and bound
+    /// to this correction's admitted feature document and base checkpoint.
+    pub fn forward_produced(
+        &self,
+        base_logits: &[f64],
+        features: &PftProducedVocabularyFeaturesV1,
+    ) -> Result<PftVocabularyLogitsV1, PftVocabularyCorrectionErrorV1> {
+        if features.feature_contract_digest() != self.pin.feature_contract_digest
+            || features.base_checkpoint_digest() != self.pin.base_checkpoint_digest
+        {
+            return Err(PftVocabularyCorrectionErrorV1::Binding);
+        }
+        self.forward(
+            self.pin.input_binding_digest(),
+            base_logits,
+            features.values(),
+        )
+    }
+
     /// Decode raw tensor payloads after the caller's shard/registry admission.
     /// NPY/NPZ containers, swapped owners, F32 data and nonfinite F64 values fail.
     /// Temporary caller buffers and output allocation are outside this 3.62 MB

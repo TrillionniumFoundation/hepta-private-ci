@@ -1,0 +1,283 @@
+{
+  "acceptance": {
+    "all_outputs_finite": true,
+    "authority": "DENY_ALL",
+    "features": 9,
+    "fixture_phi_max_abs_error": 1e-12,
+    "full_logit_max_abs_error": 1e-08,
+    "full_logits_compared": 4829184,
+    "hidden_width": 128,
+    "numpy_phi_max_abs_error": 1e-12,
+    "old_negative_cases": 16,
+    "owner_concatenation_equals_original_central": true,
+    "owner_raw_bytes_exact": true,
+    "phi_max_abs_error": 1e-12,
+    "positive_normalization_fixtures": 3,
+    "producer_negative_cases": 19,
+    "rows": 96,
+    "vocabulary": 50304
+  },
+  "arithmetic": {
+    "bitwise_feature_equivalence_required": false,
+    "native": "F32->F64; per column left-to-right separate multiply/add over 128; left-to-right 8-square sum; sqrt; max with 1; divide projected by norm divisor; construct leading 1; divide each by computed sqrt(2)",
+    "new_dependencies": false,
+    "original_basis_regenerated": false,
+    "original_numpy_version": "2.4.6",
+    "qualification_numpy_version_expected": "2.3.5"
+  },
+  "basis_raw_sha256": "8a27a1a4a757964fa5efec23d46ef635f02895e145ffe6fc56d9208a3dd78f04",
+  "binding_rejection_stages": {
+    "forward_produced": "computed feature-document identity and declared base checkpoint vs admitted correction pin",
+    "load": "actual feature-document checkpoint vs independent correction pin before shard decode"
+  },
+  "build_scope": "A four-real-crate slice compiles actual hepta-types, learning-artifacts, infer-core, and neuron sources plus the exact Agentd adapter. It does not compile or start the complete Agentd actor dependency graph.",
+  "compiler": {
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "cargo_encoded_rustflags": "",
+    "repo_declared_toolchain_separately_tested": false,
+    "rustc_verbose": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+    "rustflags": "",
+    "toolchain": "stable-x86_64-unknown-linux-gnu"
+  },
+  "correction_training": {
+    "evaluations": 201,
+    "method": "fixed-step gradient descent, not a local-constraint linear-solver handoff",
+    "protocol_sha256": "672805a6f5017517532a4bdd36a5d6e51b11755365fe09af3e80eb9ddac6a81e",
+    "run_id": "1f033436637026c322093153a936d0e0817161f7b221dc35f4d66677254c0195",
+    "source_commit": "b452cc5667a82501dd8273c396fa8b78f8b3a29a",
+    "train_py_sha256": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d",
+    "updates": 200
+  },
+  "execution": {
+    "backbone_calls": 0,
+    "blas_threads": 1,
+    "cpu_quota_percent": 200,
+    "held_out_access": false,
+    "memory_max_bytes": 1073741824,
+    "new_independent_samples": 0,
+    "no_retry_after_scientific_failure": true,
+    "production_activation": false,
+    "registry_writes": false,
+    "retraining": false,
+    "runs": 1,
+    "timeout_seconds": 300
+  },
+  "feature_contract_sha256": "c3f3f4cd290405f38bc0dff92518d0c09377fbcf580302a1e04dd1cbb5283f09",
+  "inputs": {
+    "cached_phi_raw": {
+      "bytes": 6912,
+      "sha256": "1f6e37312971a4436a02e4c81ad4906c16d7b30a1874cf5c5c06701e22c3e791"
+    },
+    "central": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 3622016,
+        "sha256": "b22fe26b867dd50563caeb81dbb3d09abb079fd53f3fca7d7556588e3214018d"
+      },
+      "original_source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+      "shape": [
+        50304,
+        9
+      ]
+    },
+    "fit": {
+      "file": {
+        "bytes": 17810025,
+        "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+      },
+      "members_read": [
+        "train_z",
+        "train_phi",
+        "protection_z",
+        "protection_phi"
+      ],
+      "rows": {
+        "protection": 32,
+        "train": 64
+      },
+      "source_commit": "9c6a95edc220021af828db888ba555263b9cc29f"
+    },
+    "hidden": {
+      "dtype": "<f4",
+      "file": {
+        "bytes": 49152,
+        "sha256": "ea00908df0e261a8984f653f495ea9a623a93ead0db2d6dabc096eabd0b684c2"
+      },
+      "members_read": [
+        "train_hidden.npy",
+        "protection_hidden.npy"
+      ],
+      "order": "C",
+      "original_archive": {
+        "bytes": 135503,
+        "sha256": "0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed"
+      },
+      "shape": [
+        96,
+        128
+      ],
+      "source_blob": "ab1749eaf2d7b00bc8dd9a0c14ea83f589613924",
+      "source_commit": "9c6a95edc220021af828db888ba555263b9cc29f"
+    },
+    "peer_0": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 1811072,
+        "sha256": "3a9f1244473bb30efd94780ed3e1b31d758550a858eee45d214dd2d3a5cfc7b7"
+      },
+      "raw": {
+        "bytes": 1810944,
+        "sha256": "31ee857c0676ec6a66d233a7660ca2b03c754e9b641e9ff14ad5b97a1c6b04fc"
+      },
+      "shape": [
+        25152,
+        9
+      ],
+      "token_range": [
+        0,
+        25152
+      ]
+    },
+    "peer_1": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 1811072,
+        "sha256": "dc68c3dc9648f0e62ef5acc28b085319174f6ec130f7d20ed6ab01c522f3b708"
+      },
+      "raw": {
+        "bytes": 1810944,
+        "sha256": "1352c0185d13f3267b288f107ad9c61678f31645f3da40162079b16940f26652"
+      },
+      "shape": [
+        25152,
+        9
+      ],
+      "token_range": [
+        25152,
+        50304
+      ]
+    },
+    "reference_logits": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 38633472,
+        "sha256": "63ba3cad8d1ac8e897a447559417dd8ab6908287d8038832c1fc92d2eaef6df6"
+      },
+      "meaning": "Frozen NumPy base + cached_phi @ original_central_B200.T; prior successful qualification",
+      "qualification_job_id": "1a2b8c86ab6-49c7-975",
+      "qualification_source_commit": "bc2c16c9cfe96243f9ced3a86713308428c833cb",
+      "shape": [
+        96,
+        50304
+      ]
+    }
+  },
+  "native_producer_schema_sha256": "f66546a7b28816c5ffdd2b41b96618b7cc63f24203f1bd924bc837cb728e1a4b",
+  "negative_cases": [
+    "swapped_owners",
+    "wrong_retention_receipt",
+    "wrong_layout",
+    "altered_manifest",
+    "short_tensor",
+    "f32_size_tensor",
+    "tampered_payload",
+    "nan_tensor_after_byte_verification",
+    "infinite_tensor_after_byte_verification",
+    "wrong_input_binding",
+    "short_base_logits",
+    "nan_base_logits",
+    "infinite_phi",
+    "phi_norm_violation",
+    "wrong_constant_feature",
+    "finite_input_arithmetic_overflow"
+  ],
+  "normalization_fixtures": {
+    "expected_raw_projected_norm_branches": [
+      "zero",
+      "less_than_1",
+      "greater_than_1"
+    ],
+    "hidden_rows": "all zero except first coordinate [0.0, 2**-10, 1000000.0] exactly representable F32; original basis unchanged",
+    "reference": "original objective.features operation order in NumPy F64",
+    "scope": "boundary fixtures, not new dataset rows"
+  },
+  "preserved_old_rejections_source": {
+    "bytes": 7689,
+    "sha256": "421e47b056cca99b992c8c77ef5ed4c81b685992cb1aef94505e68a97197e603"
+  },
+  "producer_negative_cases": [
+    "feature_document_digest_mismatch",
+    "oversized_feature_document",
+    "malformed_feature_document_verified_bytes",
+    "unsupported_feature_schema",
+    "changed_feature_formula",
+    "wrong_hidden_declared_dtype",
+    "wrong_basis_declared_shape",
+    "short_basis",
+    "basis_digest_mismatch",
+    "nan_basis_with_matching_digest",
+    "infinite_basis_with_matching_digest",
+    "short_hidden",
+    "long_hidden",
+    "nan_hidden",
+    "infinite_hidden",
+    "finite_hidden_projection_overflow",
+    "produced_feature_binding_mismatch",
+    "produced_checkpoint_binding_mismatch",
+    "load_checkpoint_binding_mismatch"
+  ],
+  "production_sources": {
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 16812,
+      "sha256": "18dae01fa54f133f6e0311522a506aaacf114a1afe7ddfc9cd860cd504a14a29"
+    },
+    "codex-rs/hepta-agentd/src/pft_vocabulary_feature_adapter.rs": {
+      "bytes": 4404,
+      "sha256": "b07ba71fe424f31ce13b450e8ae5e807ea061f362ab10a980be338ce17d3488b"
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 19712,
+      "sha256": "2546e7bf2c193673cb31f7fdb87ebb3a56e77854ca241bbe5c1932a8c3800841"
+    },
+    "codex-rs/hepta-neuron/src/pft_vocabulary_correction.rs": {
+      "bytes": 9513,
+      "sha256": "92142fe7d72364b921af9f5922ded498d4c1b0fd96eade335b3b4098594323d6"
+    },
+    "codex-rs/hepta-neuron/src/pft_vocabulary_features.rs": {
+      "bytes": 8301,
+      "sha256": "518dc044472c16989d33fa9f35d579d9cc4a727b0c3750343d1c3b2a67c0a1de"
+    }
+  },
+  "qualification_sources": {
+    "build_slice.py": {
+      "bytes": 6539,
+      "sha256": "199da77726c66ffb9970d22590a1d51552fa480858f688c3c006d691268039d5"
+    },
+    "qualify_hidden_forward.py": {
+      "bytes": 13912,
+      "sha256": "d32f3c9311f7412ead4fdcd8719233f5bfb4cdd39cded8c059af3864794cb846"
+    },
+    "run_fixed_qualification.py": {
+      "bytes": 7317,
+      "sha256": "5fc688efa615e4ced50affbcc3d31b5b574e98b235f6443032fad6b786fc8d93"
+    },
+    "typed-consumer-qualification/src/feature_rejections.rs": {
+      "bytes": 7725,
+      "sha256": "01e85a8b033920002777a5596625dfa48351b86dd9411c58d507257faa11de1d"
+    },
+    "typed-consumer-qualification/src/main.rs": {
+      "bytes": 10931,
+      "sha256": "7bba19ab22ff2b0af4deed8980d13d247967725e6c1b921c1fd586273cf2083e"
+    },
+    "typed-consumer-qualification/src/rejections.rs": {
+      "bytes": 7689,
+      "sha256": "421e47b056cca99b992c8c77ef5ed4c81b685992cb1aef94505e68a97197e603"
+    }
+  },
+  "reference": "Compare actual returned native features to original 96-row phi bytes and frozen native logits to the archived full 4,829,184-element v1 NumPy reference. Separately recompute original feature law in NumPy with original hidden and basis, preserving F64 cast, row norm, division, constant stacking, final division by sqrt(2). No new full-model outputs.",
+  "schema": "pft.typed-hidden.cached-forward-protocol.v1",
+  "scope": "Original supplied F32 hidden -> exact admitted F64 basis and typed producer -> actual authorized shard loader -> base+B phi. No tokenizer/backbone reexecution or online hidden provenance attestation; no actor activation.",
+  "source_base_commit": "bc2c16c9cfe96243f9ced3a86713308428c833cb",
+  "source_comparison_commit": "a26a5fafe0f63b1bcc783fdf2ee72533194ae29b",
+  "vocabulary_contract_sha256": "91a703d2e4a4ee042d7aab3664ec2726f856aef6b7381ef975b62efbe5374dd5"
+}
