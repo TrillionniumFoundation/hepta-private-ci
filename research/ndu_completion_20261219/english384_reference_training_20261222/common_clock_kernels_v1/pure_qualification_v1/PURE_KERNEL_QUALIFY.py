@@ -712,3 +712,212 @@ def audit(event, arguments):
         FORBIDDEN_ATTEMPTS[event] = FORBIDDEN_ATTEMPTS.get(event, 0) + 1
         raise RuntimeError("pure qualification forbids " + event)
     if event == "compile":
+        raw, filename = arguments
+        name = ALLOWED_FILENAMES.get(filename)
+        if name is None:
+            raise RuntimeError("unregistered compile")
+        raw = raw if isinstance(raw, bytes) else raw.encode("utf-8")
+        expected_bytes, expected_sha = SOURCE_PINS[name]
+        if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_sha:
+            raise RuntimeError("compile source pin mismatch")
+        AUDIT_COUNTS["compile"] += 1
+    elif event == "exec":
+        code = arguments[0]
+        if id(code) not in COMPILED_IDS or code.co_filename not in ALLOWED_FILENAMES:
+            raise RuntimeError("unregistered exec")
+        AUDIT_COUNTS["exec"] += 1
+
+def first_failure(case_id, status, error):
+    global FIRST_FAILURE
+    if FIRST_FAILURE is None:
+        FIRST_FAILURE = {"case_id": case_id, "status": status,
+                         "exception": type(error).__name__, "message": str(error)[:512]}
+        if OBS and not OBS[-1]["pass"]:
+            FIRST_FAILURE["observation"] = OBS[-1]
+
+def bootstrap():
+    global INPUTS, P_TABLE, clock, affine, CURRENT_ID, OBS, BOOTSTRAP_COMPLETE, BOOTSTRAP_OBS
+    CURRENT_ID, OBS = "bootstrap", []
+    check("Python target", tuple(sys.version_info[:2]), (3, 12))
+    check("isolated/no-site/no-bytecode flags",
+          (sys.flags.isolated, sys.flags.no_site, sys.flags.dont_write_bytecode), (1, 1, 1))
+    raw = sys.stdin.buffer.read(262145)
+    check("fixed stdin byte length", len(raw), INPUT_BYTES)
+    check("fixed stdin SHA256", hashlib.sha256(raw).hexdigest(), INPUT_SHA256)
+    INPUTS = json.loads(raw.decode("utf-8"))
+    check("input schema", INPUTS["schema"], "hepta.pure-kernel-qualification.inputs.v1")
+    check("fixed case count", len(INPUTS["cases"]), INPUTS["planned_case_count"])
+    check("case ids unique", len(set(c["id"] for c in INPUTS["cases"])), len(INPUTS["cases"]))
+    check("all twelve groups", sorted(set(c["group"] for c in INPUTS["cases"])),
+          sorted("R" + str(i) for i in range(1, 13)))
+    check("bounded fixed case list", len(INPUTS["cases"]) <= 256, True)
+    check("exact two kernel names", sorted(s["name"] for s in INPUTS["kernel_sources"]), sorted(SOURCE_PINS))
+    P_TABLE = {tuple(item["history"]): tuple(item["p"]) for item in INPUTS["p_table"]}
+    sys.addaudithook(audit)
+    for item in INPUTS["kernel_sources"]:
+        name, text = item["name"], item["utf8"]
+        raw_source = text.encode("utf-8")
+        expected_bytes, expected_sha = SOURCE_PINS[name]
+        check("kernel bytes " + name, len(raw_source), expected_bytes)
+        check("kernel SHA256 " + name, hashlib.sha256(raw_source).hexdigest(), expected_sha)
+        check("input source declaration " + name, (item["bytes"], item["sha256"]), (expected_bytes, expected_sha))
+        receipt = {"name": name, "bytes": expected_bytes, "sha256": expected_sha,
+                   "status": "pin_verified", "source_compiled": False, "definitions_loaded": False}
+        LOADS.append(receipt)
+        filename = "<pure-kernel:" + name + ">"
+        code = compile(text, filename, "exec", dont_inherit=True, optimize=0)
+        COMPILED_IDS.add(id(code))
+        receipt["source_compiled"] = True
+        module = types.ModuleType("qualification_" + name[:-3])
+        module.__file__ = filename
+        exec(code, module.__dict__)
+        receipt["definitions_loaded"] = True
+        receipt["status"] = "definitions_loaded"
+        if name == "common_clock_reference.py":
+            clock = module
+        else:
+            affine = module
+    check("definition loading only twice", AUDIT_COUNTS, {"compile": 2, "exec": 2})
+    BOOTSTRAP_OBS = list(OBS)
+    BOOTSTRAP_COMPLETE = True
+
+def execute_cases():
+    global CURRENT_ID, OBS, STOPPED
+    for case in INPUTS["cases"]:
+        CURRENT_ID, OBS = case["id"], []
+        first_meter = len(METERS)
+        started = time.monotonic()
+        status, error_record = "pass", None
+        try:
+            budget()
+            DISPATCH[case["kind"]](case)
+        except (WorkDeadline, ReceiptLimit) as error:
+            status = "budget_stopped"
+            error_record = {"type": type(error).__name__, "message": str(error)[:512]}
+            first_failure(CURRENT_ID, status, error)
+            STOPPED = error_record
+        except Exception as error:
+            status = "fail"
+            error_record = {"type": type(error).__name__, "message": str(error)[:512]}
+            first_failure(CURRENT_ID, status, error)
+        RESULTS.append({
+            "id": CURRENT_ID, "group": case["group"], "kind": case["kind"], "status": status,
+            "boundary_fixture": bool(case.get("boundary_fixture", False)),
+            "observations": OBS, "error": error_record,
+            "wall_seconds": time.monotonic() - started,
+            "kernel_work": work_summary(METERS[first_meter:]),
+        })
+        if status == "budget_stopped":
+            break
+
+def finalize():
+    global PHASE
+    PHASE = "finalize"
+    remaining = FINAL_SECONDS - (time.monotonic() - START)
+    if remaining <= 0:
+        raise WorkDeadline("55-second finalization deadline")
+    signal.setitimer(signal.ITIMER_REAL, remaining)
+    planned = INPUTS["planned_case_count"] if INPUTS else None
+    passed = sum(r["status"] == "pass" for r in RESULTS)
+    failed = sum(r["status"] == "fail" for r in RESULTS)
+    stopped = sum(r["status"] == "budget_stopped" for r in RESULTS)
+    all_finished = bool(BOOTSTRAP_COMPLETE and planned is not None and len(RESULTS) == planned and not stopped)
+    qualified = bool(all_finished and not failed and FIRST_FAILURE is None and not FORBIDDEN_ATTEMPTS)
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    report = {
+        "schema": "hepta.pure-kernel-qualification.receipt.v1",
+        "qualified": qualified,
+        "all_planned_cases_finished": all_finished,
+        "scope": "once-only tiny pure-kernel qualification; no scientific fit or adoption",
+        "inputs": {"bytes": INPUT_BYTES, "sha256": INPUT_SHA256},
+        "environment": {"python": sys.version.split()[0], "platform": sys.platform,
+                        "isolated": sys.flags.isolated, "no_site": sys.flags.no_site,
+                        "dont_write_bytecode": sys.flags.dont_write_bytecode},
+        "limits": {"work_seconds": WORK_SECONDS, "final_seconds": FINAL_SECONDS,
+                   "H_timeout_seconds": 60, "requested_memory_bytes": MEMORY_BYTES,
+                   "resource_limits": RESOURCE_LIMITS, "stdout_limit_bytes": OUTPUT_BYTES},
+        "bootstrap_complete": BOOTSTRAP_COMPLETE,
+        "bootstrap_observations": BOOTSTRAP_OBS if BOOTSTRAP_COMPLETE else OBS,
+        "source_loads": LOADS,
+        "definition_load_audit": AUDIT_COUNTS,
+        "counts": {"planned_cases": planned, "attempted_cases": len(RESULTS),
+                   "finished_cases": passed + failed, "passed_cases": passed,
+                   "failed_cases": failed, "budget_stopped_cases": stopped,
+                   "unattempted_cases": planned - len(RESULTS) if planned is not None else None,
+                   "recorded_observations": sum(len(r["observations"]) for r in RESULTS),
+                   "passed_observations": sum(o["pass"] for r in RESULTS for o in r["observations"])},
+        "group_counts": {
+            group: {
+                "planned": sum(c["group"] == group for c in INPUTS["cases"]),
+                "attempted": sum(r["group"] == group for r in RESULTS),
+                "passed": sum(r["group"] == group and r["status"] == "pass" for r in RESULTS),
+                "failed": sum(r["group"] == group and r["status"] == "fail" for r in RESULTS),
+            }
+            for group in sorted(set(c["group"] for c in INPUTS["cases"]))
+        } if INPUTS else {},
+        "coverage": {
+            "successful_leaf_cases_passed": sum(r["group"] == "R4" and r["status"] == "pass" for r in RESULTS),
+            "fault_cases_passed": sum(r["kind"] == "fault" and r["status"] == "pass" for r in RESULTS),
+            "offline_mask_cases_passed": sum(r["kind"] == "offline_mask" and r["status"] == "pass" for r in RESULTS),
+        },
+        "first_failure": FIRST_FAILURE,
+        "stop_reason": STOPPED,
+        "state_columns": INPUTS["state_columns"] if INPUTS else None,
+        "results": RESULTS,
+        "kernel_work_totals": work_summary(METERS),
+        "instrumented_top_level_calls": CALLS,
+        "completed_affine_work_from_returned_receipts": PRODUCTS,
+        "work_count_scope": "kernel meters and returned completed-product receipts; no all-ancillary-operation claim",
+        "kernel_meter_complete_scope": "kernel complete flags are retained as returned; suite qualification is separate",
+        "forbidden_effect_attempts": FORBIDDEN_ATTEMPTS,
+        "scientific_fit_updates": 0, "model_calls": 0, "exports": 0,
+        "FIT_CAL_TEST_reads": 0, "files_created_by_runner": 0,
+        "network_calls_by_runner": 0, "Owner_run_calls": 0,
+        "resource_usage": {"wall_seconds_before_serialization": time.monotonic() - START,
+                           "user_cpu_seconds": usage.ru_utime, "system_cpu_seconds": usage.ru_stime,
+                           "ru_maxrss_platform_units": usage.ru_maxrss},
+    }
+    output = json.dumps(report, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+    if len(output.encode("utf-8")) + 1 > OUTPUT_BYTES:
+        report = {"schema": report["schema"], "qualified": False,
+                  "all_planned_cases_finished": False,
+                  "complete_receipt_retained": False,
+                  "first_failure": FIRST_FAILURE or {"case_id": "finalize", "status": "receipt_overflow"},
+                  "inputs": report["inputs"], "source_loads": LOADS,
+                  "counts": report["counts"], "required_receipt_bytes": len(output.encode("utf-8")) + 1,
+                  "error": "full receipt exceeds frozen output ceiling; no qualification is certified"}
+        output = json.dumps(report, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+        qualified = False
+    sys.stdout.write(output + "\n")
+    sys.stdout.flush()
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    return 0 if qualified else 1
+
+EXIT_CODE = 1
+try:
+    signal.signal(signal.SIGALRM, alarm_handler)
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, WORK_SECONDS - (time.monotonic() - START)))
+    current_soft, current_hard = resource.getrlimit(resource.RLIMIT_AS)
+    memory_cap = min(MEMORY_BYTES, current_hard) if current_hard != resource.RLIM_INFINITY else MEMORY_BYTES
+    resource.setrlimit(resource.RLIMIT_AS, (memory_cap, memory_cap))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    RESOURCE_LIMITS = {"address_space_bytes": memory_cap, "core_bytes": 0}
+    bootstrap()
+    execute_cases()
+except BaseException as error:
+    first_failure(CURRENT_ID or "bootstrap", "stopped", error)
+    STOPPED = {"type": type(error).__name__, "message": str(error)[:512]}
+finally:
+    try:
+        EXIT_CODE = finalize()
+    except BaseException as error:
+        minimal = {"schema": "hepta.pure-kernel-qualification.receipt.v1",
+                   "qualified": False, "all_planned_cases_finished": False,
+                   "complete_receipt_retained": False,
+                   "first_failure": FIRST_FAILURE,
+                   "finalization_error": {"type": type(error).__name__, "message": str(error)[:512]},
+                   "attempted_cases": len(RESULTS), "source_loads": LOADS}
+        sys.stdout.write(json.dumps(minimal, separators=(",", ":")) + "\n")
+        sys.stdout.flush()
+        EXIT_CODE = 1
+raise SystemExit(EXIT_CODE)
