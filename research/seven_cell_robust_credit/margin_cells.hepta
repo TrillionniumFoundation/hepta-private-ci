@@ -1,0 +1,45 @@
+hia-asm.v1 hepta.hia.program.v8 margin
+exports(term,prefer)
+fn term(signal:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(signal:u64,weight:u64)
+  hi:u64 = const() {"value":254}
+  cap:u64 = const() {"value":8}
+  a:bool = compare.le(signal,hi)
+  b:bool = compare.le(weight,cap)
+  ok:bool = bool.and(a,b)
+  branch ok calc(signal,weight) invalid()
+block calc(x:u64,w:u64)
+  z:u64 = const() {"value":1016}
+  p:u64 = const() {"value":127}
+  q:u64 = const() {"value":4}
+  wx:u64 = int.mul.checked(x,w)
+  xp:u64 = int.mul.checked(x,q)
+  wq:u64 = int.mul.checked(w,p)
+  up:u64 = int.add.checked(wx,z)
+  down:u64 = int.add.checked(xp,wq)
+  v:u64 = int.sub.checked(up,down)
+  ret(v)
+block invalid()
+  sentinel:u64 = const() {"value":18446744073709551615}
+  ret(sentinel)
+end
+fn prefer(total:u64,gap:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,gap:u64)
+  hi:u64 = const() {"value":6096}
+  cap:u64 = const() {"value":8000000}
+  valid:bool = compare.le(total,hi)
+  plausible:bool = compare.le(gap,cap)
+  ok:bool = bool.and(valid,plausible)
+  branch ok decide(total,gap) invalid()
+block decide(s:u64,d:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  offset:u64 = const() {"value":3048}
+  price:u64 = int.add.checked(d,offset)
+  better:bool = compare.gt(s,price)
+  result:u64 = select(better,one,zero)
+  ret(result)
+block invalid()
+  sentinel:u64 = const() {"value":18446744073709551615}
+  ret(sentinel)
+end
