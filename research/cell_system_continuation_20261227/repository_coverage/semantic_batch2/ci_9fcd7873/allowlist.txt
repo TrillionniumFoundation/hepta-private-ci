@@ -1,0 +1,35 @@
+# Paths are matched exactly, relative to the repository root.
+# Keep this list short and limited to intentional large checked-in assets.
+
+.github/codex-cli-splash.png
+MODULE.bazel.lock
+codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.schemas.json
+codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.v2.schemas.json
+codex-rs/tui/tests/fixtures/oss-story.jsonl
+codex-rs/tui_app_server/tests/fixtures/oss-story.jsonl
+codex-rs/tui/src/app.rs
+
+# Immutable original CI artifact, required to retain the selected native ELF.
+# SHA256 1f71716ad17bcb2aa1357fde7466d8c96421e5ce011d05fd183a8432dee1f649
+qualification/dense-calibrated-router-results-20261201/ci-development-46567461580-1.zip
+
+# Complete one-attempt final evidence, including every retained prediction.
+# SHA256 87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d
+qualification/dense-calibrated-router-results-20261201/calibrated-final-e6dac557-20261201-fadf.tar.gz
+
+# Immutable original Cell Circuit experiment archives, retained for replay provenance.
+# SHA256 4019ca48c29f74b0dd4bb092ad349d56b402244b9a457816b25ae7b5a0b79f24
+qualification/cell_circuit_route_20261208/native/NATIVE_CIRCUIT_EVIDENCE_V1.tar.xz
+# SHA256 5a11a7adb965efaa9478e6569d61d288cd2cc4c0e60118d505f5bb7539a49dac
+qualification/cell_circuit_route_20261208/native/SEMANTIC_ROUTER_DEVELOPMENT_V1.tar.xz
+
+# Complete original T3 Colab evidence, including every native update and assessment input.
+# SHA256 15cc4f88227ecaab006ce8c186a1f9206712beced29f6e9c640df1b2dd66d1d8; 1625434 bytes.
+research/cell_system_continuation_20261227/t3/cloud/hepta_t3_artifacts.tar.gz
+
+# Complete original T4 local execution evidence, including every native intent and return.
+# SHA256 5e410e3a400945ed8b103cc3b51ca15035a141dc93a7efce0cae549453c0972b; 1056481 bytes.
+research/cell_system_continuation_20261227/t4/v2_local/hepta_t4_artifacts.tar.gz
+
+# Original T5 Colab artifact: 2289259 bytes; SHA256 f8b085a707c4c9d790f168fd095fdda8ae9a37ba0ec7986a8cc8866a4039b8c3.
+research/cell_system_continuation_20261227/t5/cloud/hepta_t5_artifacts.tar.gz

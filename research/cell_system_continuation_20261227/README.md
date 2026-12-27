@@ -58,8 +58,8 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 | 谱系 | 本轮推进或已有基础 | 仍需验收 |
 |---|---|---|
 | PERC | 输入、source 与数值 runtime tuple 绑定 | 共享多模态表示的任务价值 |
-| MEM | 持久状态、sequence reader 和恢复骨架 | 长期记忆净收益及遗忘控制 |
-| PRED | 预测缺口及 T1/T2 结果已定位 | 训练、校准的未来预测替换零值通道 |
+| MEM | 实际 MemoryCell 数值后端、SGD lab、来源绑定与持久恢复 | 快慢巩固、顺序保留和再次可学性 |
+| PRED | 已有非零双 Q24 affine head；观测轨迹 T6 源码已冻结 | 可证伪未来预测、校准和下游控制净效用 |
 | CTRL | NDU 数值契约与递归信用推导 | 实际模型估计、约束控制和 feedback |
 | VERIFY | Rust 全对象重算、固定机器码证明、身份负控 | 独立评价、数据隔离及生产注册 |
 | ACT | FinalUse、实际 worker 执行、双 WAL 及真实 neuron owner journal/witness | 冷 owner 恢复、独立评价及生产入口 |
@@ -77,6 +77,10 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 
 新 HCSN 记录将物理可行目标、双通道实际下降和共同曲率度量分开验证。其共同曲率固定实例在八步内将 Margin SSE 从约 3.89475 降至 3.44239，Risk 从约 0.0404244 降至 0.0301668；全部混合系数为零，实际选择预条件 Risk 端点。原总误差下降但 Risk 恶化的结果也保留。这仍是解析导数优化和固定模型证据，详见 [当前 HCSN 审计](../hcsn_audit_20261227/README.md)。
 
-审计代理在截至 bf0c17 的三个固定快照补齐了原缺失的 2,129 个 research blob，并读取核验 20,321 个唯一 blob。新增 0de78184 增量另行补录。完整字节覆盖、结构扫描、语义审阅与私有非 Git 证据分别记录。[完整覆盖交付](repository_coverage/AUDIT.zh-CN.md) 记录三个快照的 342,466,195 bytes、30 条本批语义来源与另列的 0de78184 增量。7,867 个 research 路径没有本批新增语义审阅记录，继续按机制、论证和结果逐项补审；不把字节读取或 AST 扫描视为语义完成。
+审计代理在截至 bf0c17 的三个固定快照补齐了原缺失的 2,129 个 research blob，并读取核验 20,321 个唯一 blob。新增 0de78184 增量另行补录。完整字节覆盖、结构扫描、语义审阅与私有非 Git 证据分别记录。[完整覆盖交付](repository_coverage/AUDIT.zh-CN.md) 记录三个快照的 342,466,195 bytes、30 条本批语义来源与另列的 0de78184 增量。第二批对原 7,867 条完成文件类型分类，新增 39 条语义来源（37 全文、2 明确行段），其中 9 条属于原剩余清单；该清单尚余 7,858 条。MEM 已有 SGD、PRED 已有非零预测 head、迭代协调 core 也已实现；相应学习与采用验收仍需继续。[第二批完整审阅](repository_coverage/semantic_batch2/SEMANTIC_REVIEW.zh-CN.md)。分类、字节读取和 AST 扫描不计为语义完成。
 
-完成项已推到 research/cell-system-20261226-3aaa，进入 [PR #8815](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8815)。最新所读 architecture、blocking CI、canary 尚 pending/queued；推送与合入受保护 main 分别报告。
+完成项已推到 research/cell-system-20261226-3aaa，进入 [PR #8815](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8815)。9fcd7873 的原 blob checker 已实际通过；当时没有返回新的独立 status 或 workflow run，当前后续提交仍需按实际 CI 回执验收。推送与合入受保护 main 分别报告。
+
+## T6：从完整行为轨迹学习 PRED
+
+[T6 冻结协议](t6/PROTOCOL.json) 与全部源码已于 `56f0be69d616d8dc24ac4f5d2399172fa8b4d39a` 推送，随后才计划云执行。24 个新任务族，四个共享观察前缀，observed unconstrained／observed guarded／显式 oracle 三臂，统一实际步长与候选次数。目标保留 786,432 条完整轨迹、288 fits 和 9,216 次真实 native；这些是冻结目标，尚未写成执行结果。区间 gate 同时计入模型误差与实际整数步长，forward、gradient 和向外区间计算仍在宿主执行。source lock `6f71d53068c26e6b7a2aceed80639fb4a1257a345984dafb84b7b7542bbf09da`；入口 SHA-256 `a3a5c652e1980d92d260b18cf51f979ed79faf09b48b572d65b83ff5f37ea6bb`。
