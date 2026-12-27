@@ -1,0 +1,77 @@
+{
+  "schema": "hcsn_operator_theory_review_resolution.v1",
+  "reviewer": "stem_data",
+  "reviewed_at": "2026-12-27T09:17:04.075778-05:00",
+  "status": "all_three_documentation_conditions_resolved",
+  "original_document_sha256": "2c5b89ae961c0f86695c78b3ff13ce7dbfc3a916767efe6d55164d623f477e9d",
+  "revised_document": {
+    "path": "research/hcsn_rsi_stem_20261227/OPERATOR_AND_EDITING_THEORY_ZH.md",
+    "sha256": "b6cc80a5fd8a007a7985bd210c944d028e3493d817e8c1821c7e8eff0e467c80",
+    "bytes": 11192
+  },
+  "original_reviews": [
+    {
+      "path": "research/hcsn_rsi_stem_20261227/operator_theory_review/REVIEW_V1.json",
+      "sha256": "b33db14ddc06d50e4cc9e2c1662a175d073ee9d7e2fafb2397adc48a5d5380fb",
+      "bytes": 4080,
+      "preserved_exact": true
+    },
+    {
+      "path": "research/hcsn_rsi_stem_20261227/operator_theory_review/REVIEW_ZH.md",
+      "sha256": "f54b6d1ea5d52b3389324d516cbf2a6c7149fd77c29faa662463f745d8788c00",
+      "bytes": 3063,
+      "preserved_exact": true
+    }
+  ],
+  "resolutions": [
+    {
+      "id": "parameter_and_state_profile",
+      "sections": [
+        4
+      ],
+      "change": "Explicit bias=True parameter accounting; current BF16/FP32 profile uses FP32 dual states at 8LD bytes; FP64 diagnostics double state bytes."
+    },
+    {
+      "id": "exact_arithmetic_and_floating_implementation",
+      "sections": [
+        3,
+        5
+      ],
+      "change": "Distinguish affine associativity, contraction, and centralized/distributed ridge equality in exact arithmetic from floating reduction, truncation, and solver behavior; same dtype does not imply bitwise equality."
+    },
+    {
+      "id": "projected_ridge_objective_and_dimensions",
+      "sections": [
+        6
+      ],
+      "change": "State constrained squared-loss plus positive ridge objective, DeltaW/H0/H1/R and U/V dimensions, identity dimension, and zero-rank case."
+    }
+  ],
+  "source_identity": {
+    "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+  },
+  "validation": {
+    "bias_true_explicit": true,
+    "fp32_state_profile": true,
+    "floating_scan_scope": true,
+    "floating_ridge_scope": true,
+    "projected_objective": true,
+    "positive_lambda": true,
+    "matrix_dimensions": true,
+    "basis_dimensions_and_zero_rank": true,
+    "original_reviews_preserved": true,
+    "math_display_delimiters_balanced": true
+  },
+  "scope": {
+    "existing_closed_form_equations_changed": false,
+    "explicit_projected_objective_added": true,
+    "model_or_runner_changed": false,
+    "real_data_read": false,
+    "remote_call": false,
+    "gpu": false,
+    "quality_experiment": false,
+    "synthetic_qualification_rerun": false
+  },
+  "review_relation": "Original review files remain bound to the original document SHA. This addendum reviews only the three explicit clarifications and binds the revised document SHA."
+}
