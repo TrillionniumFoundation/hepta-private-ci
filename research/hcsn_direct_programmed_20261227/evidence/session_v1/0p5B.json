@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "all_rejections_observed": true,
+    "cold_restore_bit_exact": true,
+    "invalid_calls_do_not_advance": true,
+    "known_rules": true,
+    "no_parameter_gradient": true,
+    "separate_sessions_independent": true,
+    "streaming_consistent": true
+  },
+  "device": "cuda",
+  "effect_authority": "none",
+  "elapsed_seconds": 0.9431667680037208,
+  "errors": {
+    "chunk_hidden": 1.1920928955078125e-7,
+    "restore_hidden": 0,
+    "restore_rules": 0,
+    "scalar_rule_reference": 0.000020742416381835938,
+    "separate_session_initial_hidden": 0
+  },
+  "execution_scope": "single-caller isolated research sessions",
+  "feature_sha256": "d36204219d41b74b311e6f01a855f8873b2e5de05d88061b11286dd3679368ae",
+  "harness_sha256": "64c1d51a956bacedeb82a2f46920cda0a86de13f4f3ca9def9f998877d6a5e37",
+  "model_identity": "4b267ed532b8222d17e3d68c6d83790b61ae15932ceb9176ddc813ddc481f63d",
+  "optimizer_steps": 0,
+  "parameters": 503654412,
+  "passed": true,
+  "preset": "0.5B",
+  "production_cell_owner_integration": false,
+  "rejected_cases": {
+    "nonfinite_input": true,
+    "overwrite_snapshot": true,
+    "restore_over_live_session": true,
+    "stale_revision": true,
+    "state_hash_mismatch": true,
+    "wrong_generation": true,
+    "wrong_owner_scope": true
+  },
+  "runtime_sha256": "2d9ec4abfe7312108ef4347a82b647f3c70eeedd5139be50722b7cd53a078049",
+  "schema": "hepta.hcsn.direct-session-qualification.v1",
+  "snapshot_identity": "331dc1f08812347b3e7938485358ec17be82d5f3b658e7f2bfb5b17131f34afd",
+  "source_authenticated_semantic_encoder": false,
+  "training_examples": 0
+}

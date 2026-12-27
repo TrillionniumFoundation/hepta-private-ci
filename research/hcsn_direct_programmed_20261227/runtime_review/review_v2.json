@@ -1,0 +1,30 @@
+{
+  "schema": "hcsn.runtime.targeted-contract-review.v2",
+  "date": "2026-12-27",
+  "runtime_sha256": "f71a83f5652c8f44ca300deee3ddf84d405d2db791e20c9fcc9bd83d3fe22fe2",
+  "previous_runtime_sha256": "2d9ec4abfe7312108ef4347a82b647f3c70eeedd5139be50722b7cd53a078049",
+  "scope": "Three actual session-contract regressions; numerical stand-ins, no Torch/model/GPU qualification.",
+  "runtime_source_unchanged_during_review": true,
+  "all_three_defects_closed": true,
+  "checks": {
+    "mixed_boolean_features": {
+      "rejected": true,
+      "reason": "boolean coordinates are not numeric measurements",
+      "model_calls": 0,
+      "session_unchanged": true
+    },
+    "boolean_generation": {
+      "rejected": true,
+      "reason": "Snapshot scope, generation or profile differs",
+      "session_unchanged": true
+    },
+    "checksum_decode_byte_binding": {
+      "decoder_received_bytes_buffer": true,
+      "in_place_overwrite_executed": true,
+      "restored_boundary": 0.25,
+      "disk_boundary_after_overwrite": 0.875,
+      "disk_digest_changed": true,
+      "restored_checked_bytes": true
+    }
+  }
+}
