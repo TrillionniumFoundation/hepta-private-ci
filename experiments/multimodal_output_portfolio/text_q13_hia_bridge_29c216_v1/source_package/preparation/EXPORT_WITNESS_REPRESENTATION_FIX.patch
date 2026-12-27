@@ -1,0 +1,14 @@
+--- build_core_json.py
++++ build_core_json_v2.py
+@@ -23,7 +23,10 @@
+     return save(rel, (json.dumps(x, sort_keys=True, indent=2) + '\n').encode())
+ 
+ def main():
+-    witness = (UPSTREAM / 'test_hia_safe_core_calls.github.original.py').read_bytes()
++    returned = json.loads((UPSTREAM / 'SCALAR_CALL_TEST_SOURCE_GITHUB.original.json').read_bytes())['response']['structuredContent']
++    if returned['encoding'] != 'utf-8' or returned['sha'] != '4866c6ae5c44f92da3b24ecc9a486ca6bea429c4':
++        raise ValueError('actual upstream response encoding/identity')
++    witness = returned['content'].encode()
+     blob = hashlib.sha1(b'blob ' + str(len(witness)).encode() + b'\0' + witness).hexdigest()
+     if blob != '4866c6ae5c44f92da3b24ecc9a486ca6bea429c4':
+         raise ValueError('exact upstream export-schema witness')

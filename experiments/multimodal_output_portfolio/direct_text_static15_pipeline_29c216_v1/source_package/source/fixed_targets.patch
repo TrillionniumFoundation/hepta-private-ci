@@ -1,0 +1,103 @@
+--- unchanged/vendor_direct/direct_target_cache.py
++++ new/fixed_targets.py
+@@ -1,4 +1,4 @@
+-"""Only reuse verified joint-development exports for two closed Direct tables.
++"""Only reuse the identical exposed exports for one new closed static15 pair.
+ 
+ The returned cache is a live callback, never a typed-retention payload.
+ All other returned fields are plain values. No original target source, model,
+@@ -9,6 +9,7 @@
+ import supervised_terminal as terminal
+ from mm4_inputs import file_read
+ from mm4_target_cache import _immutable_targets
++from modal_recording import cost
+ 
+ JOINT_ARCHIVE={"bytes":287466778,"sha256":"694eef8f238212e8aebf9f01ffce19d0bcf838c51f36e9a6d1d83db3691cf75a"}
+ JOINT_SOURCE="307410482f8a8c8e68383bef110cfd0fd4884e57f74b0d8a898afb0665180a7a"
+@@ -52,7 +53,7 @@
+     _immutable_targets(result)
+     return result
+ 
+-class DirectTargetCache:
++class Static15TargetCache:
+     def __init__(self,value,binding,old_seals,*,retain):
+         self._value=value;self._binding=dict(binding);self._old_seals=tuple(old_seals)
+         self._binding_digest=digest(binding);self._target_digest=digest(value)
+@@ -71,12 +72,12 @@
+         self._check()
+         fields={"cohort_identity","observation_identities","generation_identity","generation_receipt",
+                 "source_manifest_sha256","kind","binding_identity"}
+-        if (self._failed or len(self._attempts)>=2 or type(request) is not dict or set(request)!=fields
+-            or request["kind"]!="direct" or request["binding_identity"]!=self.binding_identity
++        if (self._failed or len(self._attempts)>=1 or type(request) is not dict or set(request)!=fields
++            or request["kind"]!="fixed_static15" or request["binding_identity"]!=self.binding_identity
+             or type(request["generation_receipt"]) is not dict or request["generation_receipt"].get("durable") is not True
+             or any(request[k]!=self._binding[k] for k in
+                    ("cohort_identity","observation_identities","source_manifest_sha256"))):
+-            raise ValueError("Exactly two independently closed Direct endpoints using the fixed development law")
++            raise ValueError("Exactly one independently closed fixed-static15 pair using the original law")
+         identity=request["generation_identity"];terminal.require_digest(identity,"Direct generation")
+         if identity in self._old_seals or any(x["generation_identity"]==identity for x in self._attempts):
+             raise ValueError("No old joint closure or repeated Direct closure")
+@@ -84,7 +85,7 @@
+         try:
+             emit(self._retain,"Direct.cache.reuse_request",{"request":request,
+                 "ordinal":len(self._attempts),"original_target_return_digest":self._target_digest,
+-                "caller_must_use_original_mm4_direct_verify_closed_128":True})
++                "caller_must_use_new_fixed_static15_verify_closed_8":True})
+             emit(self._retain,"Direct.cache.complete_return",self._value)
+             return self._value
+         except BaseException:
+@@ -99,7 +100,7 @@
+             "historically_exposed_development":True,"prospective_or_unseen":False,
+             "original_joint_source_reads_not_erased":self._value["new_scientific_source_reads"]}
+ 
+-def load_exports(frozen_dependencies,public,owner_source_sha,*,retain):
++def _load_exports(frozen_dependencies,public,owner_source_sha,*,retain,recorder):
+     if type(frozen_dependencies) is not dict or set(frozen_dependencies)!=set(DEPENDENCIES):
+         raise ValueError("Exact three frozen joint export dependencies")
+     values={};pins={}
+@@ -109,9 +110,9 @@
+             raise ValueError("Exact path/bytes/SHA export pin")
+         terminal.require_digest(pin["sha256"],"export")
+         emit(retain,"Direct.export.request",{"name":name,"pin":pin,"byte_cap":2<<20})
+-        raw=file_read(pin,2<<20)
++        raw=recorder.call('fixed.exposed_export.read',cost(),file_read,pin,2<<20)
+         emit(retain,"Direct.export.raw_return",{"name":name,"pin":pin,"bytes":raw})
+-        value=json.loads(raw)
++        value=recorder.call('fixed.exposed_export.parse',cost(),json.loads,raw)
+         emit(retain,"Direct.export.parsed_return",{"name":name,"value":value})
+         values[name]=value;pins[name]={k:pin[k] for k in ("bytes","sha256")}
+     readback=values["joint_readback_result"]
+@@ -176,7 +177,7 @@
+     if type(old_seals) is not list or len(old_seals)!=2 or len(set(old_seals))!=2:
+         raise ValueError("Two actual earlier joint closure identities")
+     for seal in old_seals:terminal.require_digest(seal,"earlier joint closure")
+-    cache=DirectTargetCache(value,binding,old_seals,retain=retain)
++    cache=Static15TargetCache(value,binding,old_seals,retain=retain)
+     evidence={"schema":"ndu.Direct.fixed-joint-target-export-admission.v1",
+         "dependency_pins":pins,"original_joint_archive":JOINT_ARCHIVE,
+         "original_joint_source_manifest_sha256":JOINT_SOURCE,
+@@ -190,3 +191,22 @@
+         "binding_values":tuple(binding_values),"expected_terminal_identity":terminal_id,"evidence":evidence})
+     return {"cache":cache,"binding_values":tuple(binding_values),
+             "expected_terminal_identity":terminal_id,"evidence":evidence}
++
++
++def load_after_seal(frozen_dependencies, public, owner_source_sha, *, rows, closed, store, recorder):
++    """New explicit8-payload port; original128 gate is never relaxed or called.
++
++    All export validation below remains the original development-law parser.
++    The two old Joint seals are historical lineage, not this new generation.
++    """
++    from fixed_static15 import verify_closed
++    proof = verify_closed(rows, closed, store)
++    store.snapshot("fixed.exports.original8payload_admission", proof)
++    if recorder.rows:
++        raise ValueError('Fresh six-call original-export file/JSON ledger')
++    result = _load_exports(frozen_dependencies, public, owner_source_sha,
++                           retain=store.snapshot, recorder=recorder)
++    if len(recorder.rows) != 6 or recorder.failed:
++        raise ValueError('Exactly three complete raw and three JSON export returns')
++    store.snapshot("fixed.exports.complete_admission", {k:v for k,v in result.items() if k != "cache"})
++    return result

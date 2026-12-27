@@ -1,0 +1,681 @@
+{
+  "schema": "ndu.text-q13.ssa-operation-plan.v1",
+  "status": "DESIGN_DATA_NOT_HIA_ADMITTED_CORE",
+  "functions": [
+    {
+      "name": "sum4",
+      "params": [
+        {
+          "name": "word",
+          "type": "u64"
+        },
+        {
+          "name": "codes",
+          "type": "u64"
+        }
+      ],
+      "result_type": "u64",
+      "effects": [],
+      "blocks": 1,
+      "ops": [
+        {
+          "index": 1,
+          "name": "mask",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 65535
+        },
+        {
+          "index": 2,
+          "name": "modulus",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 65536
+        },
+        {
+          "index": 3,
+          "name": "zero",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 0
+        },
+        {
+          "index": 4,
+          "name": "offset",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 131072
+        },
+        {
+          "index": 5,
+          "name": "b1",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 1
+        },
+        {
+          "index": 6,
+          "name": "b2",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 2
+        },
+        {
+          "index": 7,
+          "name": "b4",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 4
+        },
+        {
+          "index": 8,
+          "name": "b8",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 8
+        },
+        {
+          "index": 9,
+          "name": "s16",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 16
+        },
+        {
+          "index": 10,
+          "name": "s32",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 32
+        },
+        {
+          "index": 11,
+          "name": "s48",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 48
+        },
+        {
+          "index": 12,
+          "name": "raw0",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "word",
+            "mask"
+          ]
+        },
+        {
+          "index": 13,
+          "name": "lane1",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "word",
+            "s16"
+          ]
+        },
+        {
+          "index": 14,
+          "name": "raw1",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "lane1",
+            "mask"
+          ]
+        },
+        {
+          "index": 15,
+          "name": "lane2",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "word",
+            "s32"
+          ]
+        },
+        {
+          "index": 16,
+          "name": "raw2",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "lane2",
+            "mask"
+          ]
+        },
+        {
+          "index": 17,
+          "name": "raw3",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "word",
+            "s48"
+          ]
+        },
+        {
+          "index": 18,
+          "name": "neg0",
+          "op": "int.sub.wrap",
+          "out_type": "u64",
+          "args": [
+            "modulus",
+            "raw0"
+          ]
+        },
+        {
+          "index": 19,
+          "name": "neg1",
+          "op": "int.sub.wrap",
+          "out_type": "u64",
+          "args": [
+            "modulus",
+            "raw1"
+          ]
+        },
+        {
+          "index": 20,
+          "name": "neg2",
+          "op": "int.sub.wrap",
+          "out_type": "u64",
+          "args": [
+            "modulus",
+            "raw2"
+          ]
+        },
+        {
+          "index": 21,
+          "name": "neg3",
+          "op": "int.sub.wrap",
+          "out_type": "u64",
+          "args": [
+            "modulus",
+            "raw3"
+          ]
+        },
+        {
+          "index": 22,
+          "name": "flag0",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "b1"
+          ]
+        },
+        {
+          "index": 23,
+          "name": "flag1",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "b2"
+          ]
+        },
+        {
+          "index": 24,
+          "name": "flag2",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "b4"
+          ]
+        },
+        {
+          "index": 25,
+          "name": "flag3",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "b8"
+          ]
+        },
+        {
+          "index": 26,
+          "name": "isneg0",
+          "op": "compare.ne",
+          "out_type": "bool",
+          "args": [
+            "flag0",
+            "zero"
+          ]
+        },
+        {
+          "index": 27,
+          "name": "isneg1",
+          "op": "compare.ne",
+          "out_type": "bool",
+          "args": [
+            "flag1",
+            "zero"
+          ]
+        },
+        {
+          "index": 28,
+          "name": "isneg2",
+          "op": "compare.ne",
+          "out_type": "bool",
+          "args": [
+            "flag2",
+            "zero"
+          ]
+        },
+        {
+          "index": 29,
+          "name": "isneg3",
+          "op": "compare.ne",
+          "out_type": "bool",
+          "args": [
+            "flag3",
+            "zero"
+          ]
+        },
+        {
+          "index": 30,
+          "name": "v0",
+          "op": "select",
+          "out_type": "u64",
+          "args": [
+            "isneg0",
+            "neg0",
+            "raw0"
+          ]
+        },
+        {
+          "index": 31,
+          "name": "v1",
+          "op": "select",
+          "out_type": "u64",
+          "args": [
+            "isneg1",
+            "neg1",
+            "raw1"
+          ]
+        },
+        {
+          "index": 32,
+          "name": "v2",
+          "op": "select",
+          "out_type": "u64",
+          "args": [
+            "isneg2",
+            "neg2",
+            "raw2"
+          ]
+        },
+        {
+          "index": 33,
+          "name": "v3",
+          "op": "select",
+          "out_type": "u64",
+          "args": [
+            "isneg3",
+            "neg3",
+            "raw3"
+          ]
+        },
+        {
+          "index": 34,
+          "name": "sum01",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "v0",
+            "v1"
+          ]
+        },
+        {
+          "index": 35,
+          "name": "sum23",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "v2",
+            "v3"
+          ]
+        },
+        {
+          "index": 36,
+          "name": "sum4",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "sum01",
+            "sum23"
+          ]
+        },
+        {
+          "index": 37,
+          "name": "centered",
+          "op": "int.sub.wrap",
+          "out_type": "u64",
+          "args": [
+            "sum4",
+            "offset"
+          ]
+        }
+      ],
+      "term": {
+        "op": "ret",
+        "value": "centered"
+      },
+      "exported_intent": false
+    },
+    {
+      "name": "main",
+      "params": [
+        {
+          "name": "word0",
+          "type": "u64"
+        },
+        {
+          "name": "word1",
+          "type": "u64"
+        },
+        {
+          "name": "word2",
+          "type": "u64"
+        },
+        {
+          "name": "word3",
+          "type": "u64"
+        },
+        {
+          "name": "codes",
+          "type": "u64"
+        },
+        {
+          "name": "meta",
+          "type": "u64"
+        }
+      ],
+      "result_type": "u64",
+      "effects": [],
+      "blocks": 1,
+      "ops": [
+        {
+          "index": 1,
+          "name": "s4",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 4
+        },
+        {
+          "index": 2,
+          "name": "s8",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 8
+        },
+        {
+          "index": 3,
+          "name": "s12",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 12
+        },
+        {
+          "index": 4,
+          "name": "s16",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 16
+        },
+        {
+          "index": 5,
+          "name": "mask16",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 65535
+        },
+        {
+          "index": 6,
+          "name": "mask20",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 1048575
+        },
+        {
+          "index": 7,
+          "name": "sign20",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 524288
+        },
+        {
+          "index": 8,
+          "name": "scale",
+          "op": "const",
+          "out_type": "u64",
+          "args": [],
+          "literal": 8192
+        },
+        {
+          "index": 9,
+          "name": "code1",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "s4"
+          ]
+        },
+        {
+          "index": 10,
+          "name": "code2",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "s8"
+          ]
+        },
+        {
+          "index": 11,
+          "name": "code3",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "codes",
+            "s12"
+          ]
+        },
+        {
+          "index": 12,
+          "name": "t0",
+          "op": "call",
+          "out_type": "u64",
+          "args": [
+            "word0",
+            "codes"
+          ],
+          "callee": "sum4"
+        },
+        {
+          "index": 13,
+          "name": "t1",
+          "op": "call",
+          "out_type": "u64",
+          "args": [
+            "word1",
+            "code1"
+          ],
+          "callee": "sum4"
+        },
+        {
+          "index": 14,
+          "name": "t2",
+          "op": "call",
+          "out_type": "u64",
+          "args": [
+            "word2",
+            "code2"
+          ],
+          "callee": "sum4"
+        },
+        {
+          "index": 15,
+          "name": "t3",
+          "op": "call",
+          "out_type": "u64",
+          "args": [
+            "word3",
+            "code3"
+          ],
+          "callee": "sum4"
+        },
+        {
+          "index": 16,
+          "name": "sum01",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "t0",
+            "t1"
+          ]
+        },
+        {
+          "index": 17,
+          "name": "sum23",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "t2",
+            "t3"
+          ]
+        },
+        {
+          "index": 18,
+          "name": "total",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "sum01",
+            "sum23"
+          ]
+        },
+        {
+          "index": 19,
+          "name": "alpha",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "meta",
+            "mask16"
+          ]
+        },
+        {
+          "index": 20,
+          "name": "base_shifted",
+          "op": "int.shr.checked",
+          "out_type": "u64",
+          "args": [
+            "meta",
+            "s16"
+          ]
+        },
+        {
+          "index": 21,
+          "name": "base_raw",
+          "op": "bit.and",
+          "out_type": "u64",
+          "args": [
+            "base_shifted",
+            "mask20"
+          ]
+        },
+        {
+          "index": 22,
+          "name": "base_biased",
+          "op": "bit.xor",
+          "out_type": "u64",
+          "args": [
+            "base_raw",
+            "sign20"
+          ]
+        },
+        {
+          "index": 23,
+          "name": "base_signed",
+          "op": "int.sub.wrap",
+          "out_type": "u64",
+          "args": [
+            "base_biased",
+            "sign20"
+          ]
+        },
+        {
+          "index": 24,
+          "name": "product",
+          "op": "int.mul.wrap",
+          "out_type": "u64",
+          "args": [
+            "total",
+            "alpha"
+          ]
+        },
+        {
+          "index": 25,
+          "name": "base_q26",
+          "op": "int.mul.wrap",
+          "out_type": "u64",
+          "args": [
+            "base_signed",
+            "scale"
+          ]
+        },
+        {
+          "index": 26,
+          "name": "result",
+          "op": "int.add.wrap",
+          "out_type": "u64",
+          "args": [
+            "product",
+            "base_q26"
+          ]
+        }
+      ],
+      "term": {
+        "op": "ret",
+        "value": "result"
+      },
+      "exported_intent": true
+    }
+  ],
+  "select_order": "condition, true_value, false_value",
+  "all_add_sub_mul": "u64 wrap modulo2^64",
+  "all_shifts": "unsigned logical; fixed amount less than64",
+  "counts": {
+    "helper": 37,
+    "main": 26,
+    "source_total": 63,
+    "calls": 4,
+    "expanded_including_call_nodes_upper": 174,
+    "expanded_if_calls_replaced": 170
+  },
+  "formal_syntax_and_opcode_admission_pending": true,
+  "candidate_execution": 0
+}
