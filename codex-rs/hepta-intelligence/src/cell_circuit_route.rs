@@ -34,6 +34,14 @@ pub struct CellCircuitRoutePolicyV1 {
     policy_digest: Digest32,
 }
 
+/// An immutable owned group whose complete routers were compared at creation.
+/// Reuse avoids repeating that validation, not per-batch native evaluation or
+/// per-policy decision binding. Policy changes require a newly validated group.
+#[derive(Debug)]
+pub struct CellCircuitRouterGroupV1 {
+    policies: Box<[CellCircuitRoutePolicyV1]>,
+}
+
 /// Only this module can construct a decision; public accessors are read-only.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellCircuitDecisionV1 {
@@ -205,22 +213,8 @@ impl CellCircuitRoutePolicyV1 {
         policies: &[Self],
         batch: &SharedFeatureBatchV1,
     ) -> Result<Vec<CellCircuitDecisionV1>, CellCircuitRouteErrorV1> {
-        if !(1..=32).contains(&policies.len()) {
-            return Err(CellCircuitRouteErrorV1::BranchCount);
-        }
-        let first = &policies[0];
-        if policies.iter().any(|policy| policy.router != first.router) {
-            return Err(CellCircuitRouteErrorV1::DecisionBinding);
-        }
-        let output = first
-            .router
-            .evaluate(batch)
-            .map_err(CellCircuitRouteErrorV1::Head)?;
-        let roster_digest = batch_roster_digest(batch);
-        policies
-            .iter()
-            .map(|policy| policy.decision_from_router_output(batch, output.clone(), roster_digest))
-            .collect()
+        validate_shared_router(policies)?;
+        evaluate_validated_router_policies(policies, batch)
     }
 
     fn decision_from_router_output(
@@ -293,6 +287,75 @@ impl CellCircuitRoutePolicyV1 {
             })
             .transpose()
     }
+}
+
+impl CellCircuitRouterGroupV1 {
+    /// Consume 1..=32 policies and compare their complete router values once.
+    /// No mutable policy access or deserialization path can bypass this check.
+    pub fn new(policies: Vec<CellCircuitRoutePolicyV1>) -> Result<Self, CellCircuitRouteErrorV1> {
+        validate_shared_router(&policies)?;
+        Ok(Self {
+            policies: policies.into_boxed_slice(),
+        })
+    }
+
+    #[must_use]
+    pub fn policy_count(&self) -> usize {
+        self.policies.len()
+    }
+
+    /// Evaluate the native router for this batch and retain every original
+    /// policy decision. This does not evaluate children or cache prior outputs.
+    pub fn evaluate(
+        &self,
+        batch: &SharedFeatureBatchV1,
+    ) -> Result<Vec<CellCircuitDecisionV1>, CellCircuitRouteErrorV1> {
+        evaluate_validated_router_policies(&self.policies, batch)
+    }
+
+    /// Dispatch the selected child through the indexed policy's existing
+    /// binding checks. The host still owns durable ordering and authorization.
+    pub fn evaluate_selected(
+        &self,
+        policy_index: usize,
+        decision: &CellCircuitDecisionV1,
+        batch: &SharedFeatureBatchV1,
+    ) -> Result<Option<CellHeadOutputV1>, CellCircuitRouteErrorV1> {
+        self.policies
+            .get(policy_index)
+            .ok_or(CellCircuitRouteErrorV1::DecisionBinding)?
+            .evaluate_selected(decision, batch)
+    }
+}
+
+fn validate_shared_router(
+    policies: &[CellCircuitRoutePolicyV1],
+) -> Result<(), CellCircuitRouteErrorV1> {
+    if !(1..=32).contains(&policies.len()) {
+        return Err(CellCircuitRouteErrorV1::BranchCount);
+    }
+    let first = &policies[0];
+    if policies.iter().any(|policy| policy.router != first.router) {
+        return Err(CellCircuitRouteErrorV1::DecisionBinding);
+    }
+    Ok(())
+}
+
+// Both callers establish nonempty equal-router policies. A group's private
+// owned slice and immutable methods preserve this invariant across requests.
+fn evaluate_validated_router_policies(
+    policies: &[CellCircuitRoutePolicyV1],
+    batch: &SharedFeatureBatchV1,
+) -> Result<Vec<CellCircuitDecisionV1>, CellCircuitRouteErrorV1> {
+    let output = policies[0]
+        .router
+        .evaluate(batch)
+        .map_err(CellCircuitRouteErrorV1::Head)?;
+    let roster_digest = batch_roster_digest(batch);
+    policies
+        .iter()
+        .map(|policy| policy.decision_from_router_output(batch, output.clone(), roster_digest))
+        .collect()
 }
 
 impl CellCircuitDecisionV1 {

@@ -57,6 +57,7 @@ pub use cell_circuit_route::CellCircuitBranchV1;
 pub use cell_circuit_route::CellCircuitDecisionV1;
 pub use cell_circuit_route::CellCircuitRouteErrorV1;
 pub use cell_circuit_route::CellCircuitRoutePolicyV1;
+pub use cell_circuit_route::CellCircuitRouterGroupV1;
 pub use evaluated_shadow::EvaluatedShadowError;
 pub use evaluated_shadow::EvaluatedShadowReceiptV1;
 pub use evaluated_shadow::EvaluatedShadowRequestV1;
