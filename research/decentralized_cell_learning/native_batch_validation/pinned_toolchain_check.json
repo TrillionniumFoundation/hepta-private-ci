@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.pinned-toolchain-check.v1",
+  "host_alias": "ai395",
+  "repository_pin": "1.96.0",
+  "preinstalled_inventory": {
+    "schema": "hepta.pinned-toolchain-inventory.v1",
+    "toolchain_list_exit_code": 0,
+    "stdout": "stable-x86_64-unknown-linux-gnu (active, default)\n1.95-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n",
+    "stderr": "",
+    "toolchain_directories": [
+      "1.95-x86_64-unknown-linux-gnu",
+      "1.95.0-x86_64-unknown-linux-gnu",
+      "1.96.0-x86_64-unknown-linux-gnu",
+      "1.99.0-x86_64-unknown-linux-gnu",
+      "stable-x86_64-unknown-linux-gnu"
+    ],
+    "repository_pin": "[toolchain]\nchannel = \"1.96.0\"\ncomponents = [\"clippy\", \"rustfmt\", \"rust-src\"]\n"
+  },
+  "inventory_job": {
+    "job_id": "1a2b70b1e94-d253-3cda5",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true
+  },
+  "build": {
+    "schema": "hepta.pinned-toolchain-build.v1",
+    "host_alias": "ai395",
+    "pinned_toolchain": "1.96.0",
+    "toolchain_preinstalled": true,
+    "toolchain_installed_by_this_task": false,
+    "default_toolchain_changed": false,
+    "versions": {
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    },
+    "command": [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.96.0",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "codex-hepta-neuron",
+      "--lib",
+      "--example",
+      "head_ridge_fit",
+      "--example",
+      "head_ridge_batch"
+    ],
+    "exit_code": 0,
+    "elapsed_ns": 12185250508,
+    "isolated_target_directory": "/QUALIFICATION_WORKSPACE/target-pinned-196-final-20261227",
+    "before_source_sha256": {
+      "codex-rs/hepta-neuron/examples/support/head_ridge.rs": "4be53389b0a11d45979bd61e8a0e2292d8f6213b48b7351ed1e28b4d47c7c57d",
+      "codex-rs/hepta-neuron/examples/head_ridge_fit.rs": "17a8897294b4ed10a20474a617e403604d2c09fa42d325d6e70135a2e14687df",
+      "codex-rs/hepta-neuron/examples/head_ridge_batch.rs": "44a349c0fc227eced71f03f938a3baf689538f9c87a04d143ac21bb95785e9e3",
+      "codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs": "8973c3fd9d79ca880da98eb8a98c0bc2e35f40714ba7b1648bfa82cd88101bfc",
+      "codex-rs/hepta-neuron/BUILD.bazel": "25ab591f6677a4b3e4291e4d0aa471ab3801ffd1dc2b97989e1b77c033c39a7c",
+      "codex-rs/hepta-neuron/src/head_ridge.rs": "1ba585a5cbecacaa66fcd288ce8c6e8e59f3f9141c945465ff037da3b1a57f34",
+      "codex-rs/hepta-neuron/src/head_ridge_tests.rs": "4fadd634bbee0560ee34f50c0d242ae6280a171abcae02cb044512fc388a7b59",
+      "codex-rs/hepta-neuron/src/lib.rs": "b12a29fee3c4d6ddbff4808a948d13602b23a8b3ed572e2b14b9db09918d0b52",
+      "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    "after_source_sha256": {
+      "codex-rs/hepta-neuron/examples/support/head_ridge.rs": "4be53389b0a11d45979bd61e8a0e2292d8f6213b48b7351ed1e28b4d47c7c57d",
+      "codex-rs/hepta-neuron/examples/head_ridge_fit.rs": "17a8897294b4ed10a20474a617e403604d2c09fa42d325d6e70135a2e14687df",
+      "codex-rs/hepta-neuron/examples/head_ridge_batch.rs": "44a349c0fc227eced71f03f938a3baf689538f9c87a04d143ac21bb95785e9e3",
+      "codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs": "8973c3fd9d79ca880da98eb8a98c0bc2e35f40714ba7b1648bfa82cd88101bfc",
+      "codex-rs/hepta-neuron/BUILD.bazel": "25ab591f6677a4b3e4291e4d0aa471ab3801ffd1dc2b97989e1b77c033c39a7c",
+      "codex-rs/hepta-neuron/src/head_ridge.rs": "1ba585a5cbecacaa66fcd288ce8c6e8e59f3f9141c945465ff037da3b1a57f34",
+      "codex-rs/hepta-neuron/src/head_ridge_tests.rs": "4fadd634bbee0560ee34f50c0d242ae6280a171abcae02cb044512fc388a7b59",
+      "codex-rs/hepta-neuron/src/lib.rs": "b12a29fee3c4d6ddbff4808a948d13602b23a8b3ed572e2b14b9db09918d0b52",
+      "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    "sources_and_dependency_metadata_unchanged": true,
+    "all_eight_native_sources_match_manifest": true,
+    "working_tree_status_before": " M codex-rs/hepta-neuron/BUILD.bazel\n M codex-rs/hepta-neuron/src/lib.rs\n M docs/learning/NEURAL_BIOMIMICRY_SPEC.md\n?? codex-rs/hepta-neuron/HEAD_RIDGE.md\n?? codex-rs/hepta-neuron/examples/head_ridge_batch.rs\n?? codex-rs/hepta-neuron/examples/head_ridge_fit.rs\n?? codex-rs/hepta-neuron/examples/support/\n?? codex-rs/hepta-neuron/src/head_ridge.rs\n?? codex-rs/hepta-neuron/src/head_ridge_tests.rs\n?? codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs\n",
+    "working_tree_status_after": " M codex-rs/hepta-neuron/BUILD.bazel\n M codex-rs/hepta-neuron/src/lib.rs\n M docs/learning/NEURAL_BIOMIMICRY_SPEC.md\n?? codex-rs/hepta-neuron/HEAD_RIDGE.md\n?? codex-rs/hepta-neuron/examples/head_ridge_batch.rs\n?? codex-rs/hepta-neuron/examples/head_ridge_fit.rs\n?? codex-rs/hepta-neuron/examples/support/\n?? codex-rs/hepta-neuron/src/head_ridge.rs\n?? codex-rs/hepta-neuron/src/head_ridge_tests.rs\n?? codex-rs/hepta-neuron/tests/head_ridge_batch_tests.rs\n",
+    "working_tree_status_unchanged": true,
+    "binaries": [
+      {
+        "name": "head_ridge_fit",
+        "bytes": 2814552,
+        "sha256": "f0242655802c864da691f5783adb7281699926361f605c2638f305396008b03c"
+      },
+      {
+        "name": "head_ridge_batch",
+        "bytes": 2798920,
+        "sha256": "f0a4be28f465d56069b9612b6edb53a7e849535f3eae9ce2c48f6d0425bf59d1"
+      }
+    ],
+    "tests_run": false,
+    "clippy_run": false,
+    "inference_experiments_run": false,
+    "logs": [
+      {
+        "name": "build.stdout.log.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "build.stderr.log.txt",
+        "bytes": 1511,
+        "sha256": "1bf89a6201684fca1a46620bd8b60f6578314df94f5c1ada40a952c47839d4cb"
+      }
+    ]
+  },
+  "build_job": {
+    "job_id": "1a2b70bf246-d253-3cdc6",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "logs_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "remote_build_receipt_sha256": "1d6317789038f49405efec9f1092e8ad9420f77a34697e2d1d32861eabb1d5a2",
+  "published_logs": [
+    {
+      "path": "logs/pinned_toolchain_build.stderr.log.txt",
+      "raw_sha256": "1bf89a6201684fca1a46620bd8b60f6578314df94f5c1ada40a952c47839d4cb",
+      "raw_bytes": 1511,
+      "published_sha256": "e5f331a989b8745a8ed7d7f73750026a33e38901b1cb44b34e20578802d74b61",
+      "published_bytes": 1507
+    }
+  ],
+  "log_redaction": "Only the absolute qualification workspace prefix was replaced with /QUALIFICATION_WORKSPACE.",
+  "scope": "Compile compatibility only: real repository-pinned Rust 1.96.0, locked release library and both examples in an isolated target. Existing Rust 1.99 tests and inference receipts remain unchanged. No tests, Clippy, inference experiments, toolchain installation, default-toolchain changes or dependency updates were performed."
+}

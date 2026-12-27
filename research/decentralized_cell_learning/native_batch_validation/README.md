@@ -53,3 +53,16 @@ The first-stage results and validation manifest are unchanged. The
 byte-for-byte, matching the first-stage source hash. Complete raw statuses,
 source snapshots and logs are retained separately in the operator workspace.
 Published logs replace only its absolute path, retaining both log hashes.
+
+## Repository-pinned compiler compatibility
+
+The tests and measured binaries above used Rust/Cargo 1.99.0. A final separate
+[compatibility build](pinned_toolchain_check.json) used the already-installed
+repository pin, Rust/Cargo 1.96.0, in a new isolated target. The locked release
+build of the library and both examples exited zero in 12.185 seconds. All eight
+native source hashes still match the manifest, and source/dependency metadata
+and the remote working-tree state were unchanged. The
+[build log](logs/pinned_toolchain_build.stderr.log.txt) retains the existing
+unused-patch warning. No tools were installed, no defaults changed, and no tests,
+Clippy or inference experiments were rerun. This establishes compilation with
+the pinned toolchain without relabeling the original validation or timing runs.
