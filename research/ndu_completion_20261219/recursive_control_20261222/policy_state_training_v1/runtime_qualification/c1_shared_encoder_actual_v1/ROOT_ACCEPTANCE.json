@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.root.c1-shared-encoder-rust-acceptance.v1",
+  "joins": 39,
+  "counts": {
+    "c1": 13,
+    "bridge": 326
+  },
+  "changed": 3,
+  "hunks": 15,
+  "files": [
+    {
+      "target": "c1",
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "before": "2f8923d69a6bff85b847146b0074494fb32bbeb637f6a440c6ef437dc1d38444",
+      "after": "8f62f77b51ca6fb733825865eb5a8e12c286d6eb56356bff06514910d76b16dd",
+      "changed": true
+    },
+    {
+      "target": "c1",
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_joint_adapter_tests.rs",
+      "before": "b459396f1292b9cf7b3282d991c5212b5d69fa112aa56fc44cbc39d6e870cd2b",
+      "after": "ba7f793efa281e8f4c613f648f9d8d88a8615e6cc7d7bc6fed26aeb2abe0922e",
+      "changed": true
+    },
+    {
+      "target": "bridge",
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "before": "ab737669cb45fd17c288fedd47a69fa947ce485cddd017328d7d01d0b1e1d0c9",
+      "after": "ab737669cb45fd17c288fedd47a69fa947ce485cddd017328d7d01d0b1e1d0c9",
+      "changed": false
+    },
+    {
+      "target": "bridge",
+      "path": "codex-rs/hepta-neuron/src/multimodal_shared_encoder.rs",
+      "before": "85a98b9e271323078fbe69788719583af842608ee48e4406b1b51fd16af6257d",
+      "after": "85a98b9e271323078fbe69788719583af842608ee48e4406b1b51fd16af6257d",
+      "changed": false
+    },
+    {
+      "target": "bridge",
+      "path": "codex-rs/hepta-neuron/src/multimodal_shared_encoder_tests.rs",
+      "before": "5a67d2b62faa81fdd750f5b63a58ad634331e1dcc11936b892bb7daa2cf1c100",
+      "after": "e328645c2b730e4185c2eafd3c922d5ec4769d4585e5cb2690ca9c54ddb0ec75",
+      "changed": true
+    }
+  ],
+  "tested_heads": {
+    "c1": "2ad6769662b496934d3e4195762a2d82278e2abd",
+    "bridge": "4840389aac7761332e76deed788116148dd393a2"
+  },
+  "tests_after_fix_or_fmt": 0,
+  "format_only_diff_reviewed": true,
+  "original_bundle": {
+    "blob": "035a5ac7441b56fbb7aefb4bcafe2d75b50a0808",
+    "bytes": 431086,
+    "sha256": "1ebfd965bc59442fc55ca0d2c691feb6fd7cb84400180e0ff63115676e850101"
+  },
+  "published_after_format": {
+    "C1": "9080a4b31ec3562b7a9815f6cd9701e42b4cb178",
+    "bridge": "5b454df88fe96c1f7d47d3f05983ee71260512dc"
+  },
+  "research_format_commit": "f16879ed523e270f5c152996ad59785b261aa2fc",
+  "scope": "Actual tests apply to the two exact PR inputs; fix changed none of the five sources, followed by reviewed formatting only. Research has additional existing owner changes and is not relabeled as that tested PR.",
+  "CI_or_merge_claimed": false
+}
