@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.minilm.split-transfer-tools.v1",
+  "execution_by_author": false,
+  "available_capabilities_read_from_registry_only": true,
+  "sources": [
+    {
+      "tool": "mcp__codex_apps__h_binary_read",
+      "meaning": "Version-bound full bytes in <=65536-byte responses; per-chunk SHA and next_offset/eof."
+    },
+    {
+      "tool": "mcp__codex_apps__h_binary_upload",
+      "meaning": "Existing chunk/commit protocol with upload_id+offset binding and whole-size/SHA verification; no new route or credentials."
+    }
+  ],
+  "unavailable_or_not_observed": [
+    "No operator-to-operator copy/sync action in the current tool registry.",
+    "directory_create/file_move are controller-local and are not silently repurposed for desktop/ROG."
+  ],
+  "destinations": {
+    "material_bundle": "/home/qian-qi/.cache/ndu-mm384-split-preparation-282018-v2.bundle.json",
+    "desktop_parts": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_material_parts_v1",
+    "rog_build_parts": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_build_parts_v1",
+    "inputs": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_inputs_v1",
+    "rog_workspace_parts": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_material_parts_v1"
+  },
+  "original_read_template": {
+    "host": null,
+    "path": null,
+    "offset": 0,
+    "limit": 65536,
+    "expected_version": null
+  },
+  "new_upload_chunk_template": {
+    "action": "chunk",
+    "host": null,
+    "path": null,
+    "upload_id": null,
+    "offset": 0,
+    "data_base64": null
+  },
+  "commit_template": {
+    "action": "commit",
+    "host": null,
+    "path": null,
+    "upload_id": null,
+    "size": null,
+    "sha256": null
+  },
+  "exact_sequence": [
+    "Root accepts the original producer H0 plus complete PACK/RESULT/MF. Select the complete PACK member list; do not omit warnings or duplicate originals.",
+    "For each fixed new destination, establish that it is absent in the already-created private staging directory. Existing files are not replacement targets.",
+    "Read the first source chunk; retain its version. Every later chunk must bind that same version and its expected contiguous offset; verify chunk SHA.",
+    "Send the exact received bytes under one stable upload_id and exact offsets; record successful prefix. Commit with the fixed whole compressed length and SHA from PACK.",
+    "Retain the original tool receipts. An uncertain upload is resolved under its same id; an unknown process under its same H. Do not silently switch to another id or route.",
+    "The receiving source code independently reads/decompresses/hashes the complete parts before any scientific destination writes, then O_EXCL copies and rechecks all destination originals."
+  ],
+  "byte_upper": {
+    "material_pack": {
+      "raw": 454337778,
+      "parts": 14,
+      "compressed_upper": 455255282,
+      "total_write_upper": 513975538,
+      "write_cap": 536870912
+    },
+    "install_desktop": {
+      "material": 454337778,
+      "common": 2391450,
+      "profile": 1048576,
+      "total_write_upper": 499720844,
+      "write_cap": 536870912
+    },
+    "install_rog": {
+      "material": 110829486,
+      "common": 2391450,
+      "profile_and_binding": 2097152,
+      "total_write_upper": 157261128,
+      "write_cap": 536870912
+    },
+    "build_pack": {
+      "manifest_before_RESULT": 1073741824,
+      "RESULT": 16777216,
+      "MANIFEST": 1048576,
+      "raw": 1091567616,
+      "parts": 33,
+      "compressed_upper": 1093730304,
+      "total_write_upper": 1152450560,
+      "write_cap": 1342177280
+    },
+    "build_receive": {
+      "raw": 1091567616,
+      "observed_receipt": 65536,
+      "total_write_upper": 1133576192,
+      "write_cap": 1342177280
+    },
+    "material_pack_read_worst_model": {
+      "base_passes": 5,
+      "base": 2271688890,
+      "alias_five": 386553950,
+      "compressed_two": 910510564,
+      "metadata_and_bootstrap_allowance": 167772160,
+      "total": 3736525564,
+      "read_cap": 4294967296,
+      "alias_one": 77310790
+    },
+    "copy_history": {
+      "previous_combined_ROG_raw_upper": 669097228,
+      "previous512": 536870912,
+      "new_plan": "Workspace and complete build-evidence/ELF transfer use independent bounded stages; no claim that both fit one512MiB writer.",
+      "current_combined_ROG_raw_upper": 669097288
+    },
+    "workspace_return_pack": {
+      "raw": 110829486,
+      "parts": 4,
+      "compressed_upper": 111091630,
+      "total_write_upper": 169811886,
+      "write_cap": 536870912,
+      "conditional": "Only exact missing ROG workspace subset after accepted desktop installation."
+    },
+    "preparation_retained_storage": {
+      "source_bundle_per_host_cap": 8388608,
+      "source_payload_per_host_actual": 5001681,
+      "received_material_parts_upper": 455255282,
+      "received_workspace_parts_upper": 111091630,
+      "received_build_parts_upper": 1093730304,
+      "all_outputs_retained": true,
+      "statement": "Old preparation logs, received parts, packed duplicates and copied evidence remain in the original owned-root/aggregate disk accounting; no cleanup assumed. ROG and desktop must satisfy the unchanged scientific disk/free gates with all this retained overhead present."
+    }
+  },
+  "compressed_storage_on_two_hosts": "At most two retained copies of the selected compressed export: producer and receiver. In-flight chunk staging and controller copies must be counted from actual tool receipts; do not claim these are zero or hidden within science output caps.",
+  "application_roundtrip_bound": {
+    "chunk_size": 65536,
+    "material_parts_at_derived_max": 14,
+    "material_part_read_calls_upper": 7182,
+    "build_parts_at_derived_max": 33,
+    "build_part_read_calls_upper": 16929,
+    "upload_calls_for_parts_if_same_64KiB_chunks": "One chunk call per read chunk, plus one commit per part; PACK/result/manifest and local install inputs are additional separately bounded files.",
+    "not_a_promise_of_fast_large_relay": true,
+    "workspace_return_parts_at_derived_max": 4,
+    "workspace_return_part_read_calls_upper": 2052
+  },
+  "concurrency": "The tool explicitly does not lock out noncooperating writers. A new private receiver namespace, stable id/offset, whole-SHA commit, and independent receiver first/last checks are the evidence used; no global exclusive-writer claim is made.",
+  "prerequisites_not_guessed": {
+    "existing_local_Git_directory": null,
+    "local_material_matches": null,
+    "transport_actual_H": null,
+    "actual_compression_ratio": null
+  },
+  "source_bundle": {
+    "bytes": 5529375,
+    "sha256": "9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74"
+  },
+  "version": "common-cache-v2-owner-import-p1",
+  "selected_root_capacity": {
+    "commit": "bbb92c82a9aea88f94b160703ffbcb886f79bbfc",
+    "prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_build_capacity_observation_v1/actual/",
+    "filesystem_parent": "/home/qian-qi/.cache",
+    "desktop_free_bytes": 18629439488,
+    "rog_free_bytes": 40268005376,
+    "writable_both": true,
+    "reported_by_Root": true,
+    "raw_fetched_by_this_author": false,
+    "not_a_reservation": true,
+    "fresh_before_materialization_and_build_required": true
+  },
+  "fresh_capacity_required": true,
+  "supersedes_original": {
+    "path": "TRANSFER_TOOLS.json",
+    "blob": "0e8e2a54c2747d9f94eb9e8df54b7e1d6e7dc7e8",
+    "bytes": 7282,
+    "sha256": "04716457d8680887b8fbb2e2badf908bf5cd420ccdb0ae11b00c953add31acd0",
+    "reason": "Original inherited descriptive document retained pre-P1 bundle/payload identifiers; operational pointers now match the accepted P1 native bundle. No caps or original scientific commands changed."
+  }
+}
