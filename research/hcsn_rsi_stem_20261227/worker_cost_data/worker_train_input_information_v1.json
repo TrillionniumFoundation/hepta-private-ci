@@ -1,0 +1,1385 @@
+{
+  "schema_version": "worker-train-input-information-v1",
+  "source_dataset_path": "/home/alex/hcsn_stem49878/rsi_worker_cost/hepta_worker_cost_v1.npz",
+  "source_dataset_sha256": "cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+  "script_sha256": "4cdd9a402327dee953dc3e1c22ba9175269e63136478493ce72cf2f44e78b8a5",
+  "train_indices_sha256": "dfb16bda5a28f2e7756a00888addee1bc80594c82cdd2388957cdcabad0b4d60",
+  "split": "TRAIN only",
+  "training_rows": 39974,
+  "training_nonzero_exit_count": 2301,
+  "training_nonzero_exit_rate": 0.05756241557012058,
+  "development_or_test_indices_opened": false,
+  "development_or_test_label_values_deserialized_or_used": false,
+  "aggregate_only_output": true,
+  "data_access": [
+    {
+      "member": "train_indices.npy",
+      "rows_decoded": 39974,
+      "scope": "all entries designate TRAIN rows only"
+    },
+    {
+      "member": "features_raw.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "features_fixed.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "feature_mask.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "split_id.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "duration_mask.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "exit_nonzero_mask.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "duration_ms.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    },
+    {
+      "member": "exit_nonzero.npy",
+      "rows_decoded": 39974,
+      "scope": "TRAIN indices only"
+    }
+  ],
+  "target_contract": {
+    "elapsed": "log1p(supervisor elapsed milliseconds / 1000); authoritative uncensored observations only",
+    "binary": "nonzero exit conditional on authoritative, durable, uncensored completion; not task utility"
+  },
+  "raw_input": {
+    "input_dtype": "float64",
+    "input_width": 16,
+    "training_rows": 39974,
+    "unique_input_vectors": 1869,
+    "rows_above_one_per_input_vector": 38105,
+    "duplicate_excess_fraction": 0.9532446089958473,
+    "singleton_input_vectors": 822,
+    "repeated_input_vectors": 1047,
+    "rows_in_repeated_input_vectors": 39152,
+    "max_input_group_rows": 3966,
+    "largest_group_row_counts_only": [
+      3966,
+      2069,
+      2001,
+      1639,
+      1475,
+      1438,
+      1233,
+      1117,
+      1095,
+      942
+    ],
+    "group_size_histogram": [
+      {
+        "rows_per_group": 1,
+        "input_groups": 822,
+        "total_rows": 822
+      },
+      {
+        "rows_per_group": 2,
+        "input_groups": 290,
+        "total_rows": 580
+      },
+      {
+        "rows_per_group": 3,
+        "input_groups": 164,
+        "total_rows": 492
+      },
+      {
+        "rows_per_group": 4,
+        "input_groups": 111,
+        "total_rows": 444
+      },
+      {
+        "rows_per_group": 5,
+        "input_groups": 81,
+        "total_rows": 405
+      },
+      {
+        "rows_per_group": 6,
+        "input_groups": 47,
+        "total_rows": 282
+      },
+      {
+        "rows_per_group": 7,
+        "input_groups": 42,
+        "total_rows": 294
+      },
+      {
+        "rows_per_group": 8,
+        "input_groups": 23,
+        "total_rows": 184
+      },
+      {
+        "rows_per_group": 9,
+        "input_groups": 27,
+        "total_rows": 243
+      },
+      {
+        "rows_per_group": 10,
+        "input_groups": 20,
+        "total_rows": 200
+      },
+      {
+        "rows_per_group": 11,
+        "input_groups": 19,
+        "total_rows": 209
+      },
+      {
+        "rows_per_group": 12,
+        "input_groups": 18,
+        "total_rows": 216
+      },
+      {
+        "rows_per_group": 13,
+        "input_groups": 17,
+        "total_rows": 221
+      },
+      {
+        "rows_per_group": 14,
+        "input_groups": 5,
+        "total_rows": 70
+      },
+      {
+        "rows_per_group": 15,
+        "input_groups": 9,
+        "total_rows": 135
+      },
+      {
+        "rows_per_group": 16,
+        "input_groups": 10,
+        "total_rows": 160
+      },
+      {
+        "rows_per_group": 17,
+        "input_groups": 6,
+        "total_rows": 102
+      },
+      {
+        "rows_per_group": 18,
+        "input_groups": 10,
+        "total_rows": 180
+      },
+      {
+        "rows_per_group": 19,
+        "input_groups": 7,
+        "total_rows": 133
+      },
+      {
+        "rows_per_group": 20,
+        "input_groups": 4,
+        "total_rows": 80
+      },
+      {
+        "rows_per_group": 21,
+        "input_groups": 5,
+        "total_rows": 105
+      },
+      {
+        "rows_per_group": 22,
+        "input_groups": 6,
+        "total_rows": 132
+      },
+      {
+        "rows_per_group": 23,
+        "input_groups": 3,
+        "total_rows": 69
+      },
+      {
+        "rows_per_group": 24,
+        "input_groups": 1,
+        "total_rows": 24
+      },
+      {
+        "rows_per_group": 25,
+        "input_groups": 5,
+        "total_rows": 125
+      },
+      {
+        "rows_per_group": 26,
+        "input_groups": 3,
+        "total_rows": 78
+      },
+      {
+        "rows_per_group": 27,
+        "input_groups": 2,
+        "total_rows": 54
+      },
+      {
+        "rows_per_group": 28,
+        "input_groups": 4,
+        "total_rows": 112
+      },
+      {
+        "rows_per_group": 29,
+        "input_groups": 2,
+        "total_rows": 58
+      },
+      {
+        "rows_per_group": 31,
+        "input_groups": 3,
+        "total_rows": 93
+      },
+      {
+        "rows_per_group": 32,
+        "input_groups": 3,
+        "total_rows": 96
+      },
+      {
+        "rows_per_group": 33,
+        "input_groups": 1,
+        "total_rows": 33
+      },
+      {
+        "rows_per_group": 34,
+        "input_groups": 3,
+        "total_rows": 102
+      },
+      {
+        "rows_per_group": 35,
+        "input_groups": 2,
+        "total_rows": 70
+      },
+      {
+        "rows_per_group": 36,
+        "input_groups": 1,
+        "total_rows": 36
+      },
+      {
+        "rows_per_group": 37,
+        "input_groups": 2,
+        "total_rows": 74
+      },
+      {
+        "rows_per_group": 38,
+        "input_groups": 3,
+        "total_rows": 114
+      },
+      {
+        "rows_per_group": 40,
+        "input_groups": 2,
+        "total_rows": 80
+      },
+      {
+        "rows_per_group": 41,
+        "input_groups": 1,
+        "total_rows": 41
+      },
+      {
+        "rows_per_group": 42,
+        "input_groups": 1,
+        "total_rows": 42
+      },
+      {
+        "rows_per_group": 43,
+        "input_groups": 1,
+        "total_rows": 43
+      },
+      {
+        "rows_per_group": 44,
+        "input_groups": 1,
+        "total_rows": 44
+      },
+      {
+        "rows_per_group": 45,
+        "input_groups": 1,
+        "total_rows": 45
+      },
+      {
+        "rows_per_group": 46,
+        "input_groups": 3,
+        "total_rows": 138
+      },
+      {
+        "rows_per_group": 48,
+        "input_groups": 2,
+        "total_rows": 96
+      },
+      {
+        "rows_per_group": 52,
+        "input_groups": 1,
+        "total_rows": 52
+      },
+      {
+        "rows_per_group": 55,
+        "input_groups": 3,
+        "total_rows": 165
+      },
+      {
+        "rows_per_group": 56,
+        "input_groups": 2,
+        "total_rows": 112
+      },
+      {
+        "rows_per_group": 59,
+        "input_groups": 1,
+        "total_rows": 59
+      },
+      {
+        "rows_per_group": 61,
+        "input_groups": 1,
+        "total_rows": 61
+      },
+      {
+        "rows_per_group": 62,
+        "input_groups": 1,
+        "total_rows": 62
+      },
+      {
+        "rows_per_group": 63,
+        "input_groups": 1,
+        "total_rows": 63
+      },
+      {
+        "rows_per_group": 66,
+        "input_groups": 1,
+        "total_rows": 66
+      },
+      {
+        "rows_per_group": 71,
+        "input_groups": 2,
+        "total_rows": 142
+      },
+      {
+        "rows_per_group": 72,
+        "input_groups": 1,
+        "total_rows": 72
+      },
+      {
+        "rows_per_group": 78,
+        "input_groups": 1,
+        "total_rows": 78
+      },
+      {
+        "rows_per_group": 80,
+        "input_groups": 1,
+        "total_rows": 80
+      },
+      {
+        "rows_per_group": 87,
+        "input_groups": 1,
+        "total_rows": 87
+      },
+      {
+        "rows_per_group": 91,
+        "input_groups": 1,
+        "total_rows": 91
+      },
+      {
+        "rows_per_group": 95,
+        "input_groups": 1,
+        "total_rows": 95
+      },
+      {
+        "rows_per_group": 96,
+        "input_groups": 1,
+        "total_rows": 96
+      },
+      {
+        "rows_per_group": 102,
+        "input_groups": 1,
+        "total_rows": 102
+      },
+      {
+        "rows_per_group": 103,
+        "input_groups": 1,
+        "total_rows": 103
+      },
+      {
+        "rows_per_group": 106,
+        "input_groups": 1,
+        "total_rows": 106
+      },
+      {
+        "rows_per_group": 107,
+        "input_groups": 1,
+        "total_rows": 107
+      },
+      {
+        "rows_per_group": 112,
+        "input_groups": 2,
+        "total_rows": 224
+      },
+      {
+        "rows_per_group": 118,
+        "input_groups": 1,
+        "total_rows": 118
+      },
+      {
+        "rows_per_group": 121,
+        "input_groups": 2,
+        "total_rows": 242
+      },
+      {
+        "rows_per_group": 124,
+        "input_groups": 1,
+        "total_rows": 124
+      },
+      {
+        "rows_per_group": 128,
+        "input_groups": 1,
+        "total_rows": 128
+      },
+      {
+        "rows_per_group": 130,
+        "input_groups": 1,
+        "total_rows": 130
+      },
+      {
+        "rows_per_group": 133,
+        "input_groups": 2,
+        "total_rows": 266
+      },
+      {
+        "rows_per_group": 134,
+        "input_groups": 1,
+        "total_rows": 134
+      },
+      {
+        "rows_per_group": 154,
+        "input_groups": 1,
+        "total_rows": 154
+      },
+      {
+        "rows_per_group": 157,
+        "input_groups": 1,
+        "total_rows": 157
+      },
+      {
+        "rows_per_group": 169,
+        "input_groups": 1,
+        "total_rows": 169
+      },
+      {
+        "rows_per_group": 186,
+        "input_groups": 1,
+        "total_rows": 186
+      },
+      {
+        "rows_per_group": 189,
+        "input_groups": 1,
+        "total_rows": 189
+      },
+      {
+        "rows_per_group": 192,
+        "input_groups": 1,
+        "total_rows": 192
+      },
+      {
+        "rows_per_group": 200,
+        "input_groups": 1,
+        "total_rows": 200
+      },
+      {
+        "rows_per_group": 237,
+        "input_groups": 1,
+        "total_rows": 237
+      },
+      {
+        "rows_per_group": 268,
+        "input_groups": 1,
+        "total_rows": 268
+      },
+      {
+        "rows_per_group": 276,
+        "input_groups": 1,
+        "total_rows": 276
+      },
+      {
+        "rows_per_group": 279,
+        "input_groups": 1,
+        "total_rows": 279
+      },
+      {
+        "rows_per_group": 283,
+        "input_groups": 1,
+        "total_rows": 283
+      },
+      {
+        "rows_per_group": 307,
+        "input_groups": 1,
+        "total_rows": 307
+      },
+      {
+        "rows_per_group": 308,
+        "input_groups": 1,
+        "total_rows": 308
+      },
+      {
+        "rows_per_group": 339,
+        "input_groups": 1,
+        "total_rows": 339
+      },
+      {
+        "rows_per_group": 360,
+        "input_groups": 1,
+        "total_rows": 360
+      },
+      {
+        "rows_per_group": 361,
+        "input_groups": 1,
+        "total_rows": 361
+      },
+      {
+        "rows_per_group": 366,
+        "input_groups": 1,
+        "total_rows": 366
+      },
+      {
+        "rows_per_group": 406,
+        "input_groups": 1,
+        "total_rows": 406
+      },
+      {
+        "rows_per_group": 449,
+        "input_groups": 1,
+        "total_rows": 449
+      },
+      {
+        "rows_per_group": 520,
+        "input_groups": 1,
+        "total_rows": 520
+      },
+      {
+        "rows_per_group": 535,
+        "input_groups": 1,
+        "total_rows": 535
+      },
+      {
+        "rows_per_group": 552,
+        "input_groups": 2,
+        "total_rows": 1104
+      },
+      {
+        "rows_per_group": 566,
+        "input_groups": 1,
+        "total_rows": 566
+      },
+      {
+        "rows_per_group": 614,
+        "input_groups": 1,
+        "total_rows": 614
+      },
+      {
+        "rows_per_group": 635,
+        "input_groups": 1,
+        "total_rows": 635
+      },
+      {
+        "rows_per_group": 697,
+        "input_groups": 1,
+        "total_rows": 697
+      },
+      {
+        "rows_per_group": 756,
+        "input_groups": 1,
+        "total_rows": 756
+      },
+      {
+        "rows_per_group": 763,
+        "input_groups": 1,
+        "total_rows": 763
+      },
+      {
+        "rows_per_group": 802,
+        "input_groups": 1,
+        "total_rows": 802
+      },
+      {
+        "rows_per_group": 942,
+        "input_groups": 1,
+        "total_rows": 942
+      },
+      {
+        "rows_per_group": 1095,
+        "input_groups": 1,
+        "total_rows": 1095
+      },
+      {
+        "rows_per_group": 1117,
+        "input_groups": 1,
+        "total_rows": 1117
+      },
+      {
+        "rows_per_group": 1233,
+        "input_groups": 1,
+        "total_rows": 1233
+      },
+      {
+        "rows_per_group": 1438,
+        "input_groups": 1,
+        "total_rows": 1438
+      },
+      {
+        "rows_per_group": 1475,
+        "input_groups": 1,
+        "total_rows": 1475
+      },
+      {
+        "rows_per_group": 1639,
+        "input_groups": 1,
+        "total_rows": 1639
+      },
+      {
+        "rows_per_group": 2001,
+        "input_groups": 1,
+        "total_rows": 2001
+      },
+      {
+        "rows_per_group": 2069,
+        "input_groups": 1,
+        "total_rows": 2069
+      },
+      {
+        "rows_per_group": 3966,
+        "input_groups": 1,
+        "total_rows": 3966
+      }
+    ],
+    "group_size_bins": [
+      {
+        "size_min": 1,
+        "size_max": 1,
+        "groups": 822,
+        "rows": 822
+      },
+      {
+        "size_min": 2,
+        "size_max": 5,
+        "groups": 646,
+        "rows": 1921
+      },
+      {
+        "size_min": 6,
+        "size_max": 10,
+        "groups": 159,
+        "rows": 1203
+      },
+      {
+        "size_min": 11,
+        "size_max": 100,
+        "groups": 186,
+        "rows": 4791
+      },
+      {
+        "size_min": 101,
+        "size_max": 1000,
+        "groups": 47,
+        "rows": 15204
+      },
+      {
+        "size_min": 1001,
+        "size_max": 39974,
+        "groups": 9,
+        "rows": 16033
+      }
+    ],
+    "elapsed_log1p_seconds": {
+      "training_empirical_minimum_sse": 38885.83915161362,
+      "training_empirical_minimum_mse": 0.9727782846753794,
+      "training_empirical_minimum_rmse": 0.9862952320047884,
+      "optimum": "mean log1p(duration_ms / 1000) within exact same-input group"
+    },
+    "exit_nonzero_brier": {
+      "training_empirical_minimum_sum": 1878.7981919872573,
+      "training_empirical_minimum_mean": 0.04700050512801464,
+      "optimum": "empirical nonzero-exit fraction in exact same-input group"
+    },
+    "exit_nonzero_cross_entropy_nats": {
+      "training_empirical_minimum_sum": 7354.245612186122,
+      "training_empirical_minimum_mean": 0.18397572452559469,
+      "probability_domain": "[0, 1], with 0*log(0)=0 convention; pure groups may require infinite sigmoid logits"
+    },
+    "failure_group_mixture": {
+      "all_zero_exit_groups": 1385,
+      "all_nonzero_exit_groups": 88,
+      "mixed_groups": 396,
+      "rows_in_mixed_groups": 35824
+    }
+  },
+  "fixed_input": {
+    "input_dtype": "float32",
+    "input_width": 16,
+    "training_rows": 39974,
+    "unique_input_vectors": 1869,
+    "rows_above_one_per_input_vector": 38105,
+    "duplicate_excess_fraction": 0.9532446089958473,
+    "singleton_input_vectors": 822,
+    "repeated_input_vectors": 1047,
+    "rows_in_repeated_input_vectors": 39152,
+    "max_input_group_rows": 3966,
+    "largest_group_row_counts_only": [
+      3966,
+      2069,
+      2001,
+      1639,
+      1475,
+      1438,
+      1233,
+      1117,
+      1095,
+      942
+    ],
+    "group_size_histogram": [
+      {
+        "rows_per_group": 1,
+        "input_groups": 822,
+        "total_rows": 822
+      },
+      {
+        "rows_per_group": 2,
+        "input_groups": 290,
+        "total_rows": 580
+      },
+      {
+        "rows_per_group": 3,
+        "input_groups": 164,
+        "total_rows": 492
+      },
+      {
+        "rows_per_group": 4,
+        "input_groups": 111,
+        "total_rows": 444
+      },
+      {
+        "rows_per_group": 5,
+        "input_groups": 81,
+        "total_rows": 405
+      },
+      {
+        "rows_per_group": 6,
+        "input_groups": 47,
+        "total_rows": 282
+      },
+      {
+        "rows_per_group": 7,
+        "input_groups": 42,
+        "total_rows": 294
+      },
+      {
+        "rows_per_group": 8,
+        "input_groups": 23,
+        "total_rows": 184
+      },
+      {
+        "rows_per_group": 9,
+        "input_groups": 27,
+        "total_rows": 243
+      },
+      {
+        "rows_per_group": 10,
+        "input_groups": 20,
+        "total_rows": 200
+      },
+      {
+        "rows_per_group": 11,
+        "input_groups": 19,
+        "total_rows": 209
+      },
+      {
+        "rows_per_group": 12,
+        "input_groups": 18,
+        "total_rows": 216
+      },
+      {
+        "rows_per_group": 13,
+        "input_groups": 17,
+        "total_rows": 221
+      },
+      {
+        "rows_per_group": 14,
+        "input_groups": 5,
+        "total_rows": 70
+      },
+      {
+        "rows_per_group": 15,
+        "input_groups": 9,
+        "total_rows": 135
+      },
+      {
+        "rows_per_group": 16,
+        "input_groups": 10,
+        "total_rows": 160
+      },
+      {
+        "rows_per_group": 17,
+        "input_groups": 6,
+        "total_rows": 102
+      },
+      {
+        "rows_per_group": 18,
+        "input_groups": 10,
+        "total_rows": 180
+      },
+      {
+        "rows_per_group": 19,
+        "input_groups": 7,
+        "total_rows": 133
+      },
+      {
+        "rows_per_group": 20,
+        "input_groups": 4,
+        "total_rows": 80
+      },
+      {
+        "rows_per_group": 21,
+        "input_groups": 5,
+        "total_rows": 105
+      },
+      {
+        "rows_per_group": 22,
+        "input_groups": 6,
+        "total_rows": 132
+      },
+      {
+        "rows_per_group": 23,
+        "input_groups": 3,
+        "total_rows": 69
+      },
+      {
+        "rows_per_group": 24,
+        "input_groups": 1,
+        "total_rows": 24
+      },
+      {
+        "rows_per_group": 25,
+        "input_groups": 5,
+        "total_rows": 125
+      },
+      {
+        "rows_per_group": 26,
+        "input_groups": 3,
+        "total_rows": 78
+      },
+      {
+        "rows_per_group": 27,
+        "input_groups": 2,
+        "total_rows": 54
+      },
+      {
+        "rows_per_group": 28,
+        "input_groups": 4,
+        "total_rows": 112
+      },
+      {
+        "rows_per_group": 29,
+        "input_groups": 2,
+        "total_rows": 58
+      },
+      {
+        "rows_per_group": 31,
+        "input_groups": 3,
+        "total_rows": 93
+      },
+      {
+        "rows_per_group": 32,
+        "input_groups": 3,
+        "total_rows": 96
+      },
+      {
+        "rows_per_group": 33,
+        "input_groups": 1,
+        "total_rows": 33
+      },
+      {
+        "rows_per_group": 34,
+        "input_groups": 3,
+        "total_rows": 102
+      },
+      {
+        "rows_per_group": 35,
+        "input_groups": 2,
+        "total_rows": 70
+      },
+      {
+        "rows_per_group": 36,
+        "input_groups": 1,
+        "total_rows": 36
+      },
+      {
+        "rows_per_group": 37,
+        "input_groups": 2,
+        "total_rows": 74
+      },
+      {
+        "rows_per_group": 38,
+        "input_groups": 3,
+        "total_rows": 114
+      },
+      {
+        "rows_per_group": 40,
+        "input_groups": 2,
+        "total_rows": 80
+      },
+      {
+        "rows_per_group": 41,
+        "input_groups": 1,
+        "total_rows": 41
+      },
+      {
+        "rows_per_group": 42,
+        "input_groups": 1,
+        "total_rows": 42
+      },
+      {
+        "rows_per_group": 43,
+        "input_groups": 1,
+        "total_rows": 43
+      },
+      {
+        "rows_per_group": 44,
+        "input_groups": 1,
+        "total_rows": 44
+      },
+      {
+        "rows_per_group": 45,
+        "input_groups": 1,
+        "total_rows": 45
+      },
+      {
+        "rows_per_group": 46,
+        "input_groups": 3,
+        "total_rows": 138
+      },
+      {
+        "rows_per_group": 48,
+        "input_groups": 2,
+        "total_rows": 96
+      },
+      {
+        "rows_per_group": 52,
+        "input_groups": 1,
+        "total_rows": 52
+      },
+      {
+        "rows_per_group": 55,
+        "input_groups": 3,
+        "total_rows": 165
+      },
+      {
+        "rows_per_group": 56,
+        "input_groups": 2,
+        "total_rows": 112
+      },
+      {
+        "rows_per_group": 59,
+        "input_groups": 1,
+        "total_rows": 59
+      },
+      {
+        "rows_per_group": 61,
+        "input_groups": 1,
+        "total_rows": 61
+      },
+      {
+        "rows_per_group": 62,
+        "input_groups": 1,
+        "total_rows": 62
+      },
+      {
+        "rows_per_group": 63,
+        "input_groups": 1,
+        "total_rows": 63
+      },
+      {
+        "rows_per_group": 66,
+        "input_groups": 1,
+        "total_rows": 66
+      },
+      {
+        "rows_per_group": 71,
+        "input_groups": 2,
+        "total_rows": 142
+      },
+      {
+        "rows_per_group": 72,
+        "input_groups": 1,
+        "total_rows": 72
+      },
+      {
+        "rows_per_group": 78,
+        "input_groups": 1,
+        "total_rows": 78
+      },
+      {
+        "rows_per_group": 80,
+        "input_groups": 1,
+        "total_rows": 80
+      },
+      {
+        "rows_per_group": 87,
+        "input_groups": 1,
+        "total_rows": 87
+      },
+      {
+        "rows_per_group": 91,
+        "input_groups": 1,
+        "total_rows": 91
+      },
+      {
+        "rows_per_group": 95,
+        "input_groups": 1,
+        "total_rows": 95
+      },
+      {
+        "rows_per_group": 96,
+        "input_groups": 1,
+        "total_rows": 96
+      },
+      {
+        "rows_per_group": 102,
+        "input_groups": 1,
+        "total_rows": 102
+      },
+      {
+        "rows_per_group": 103,
+        "input_groups": 1,
+        "total_rows": 103
+      },
+      {
+        "rows_per_group": 106,
+        "input_groups": 1,
+        "total_rows": 106
+      },
+      {
+        "rows_per_group": 107,
+        "input_groups": 1,
+        "total_rows": 107
+      },
+      {
+        "rows_per_group": 112,
+        "input_groups": 2,
+        "total_rows": 224
+      },
+      {
+        "rows_per_group": 118,
+        "input_groups": 1,
+        "total_rows": 118
+      },
+      {
+        "rows_per_group": 121,
+        "input_groups": 2,
+        "total_rows": 242
+      },
+      {
+        "rows_per_group": 124,
+        "input_groups": 1,
+        "total_rows": 124
+      },
+      {
+        "rows_per_group": 128,
+        "input_groups": 1,
+        "total_rows": 128
+      },
+      {
+        "rows_per_group": 130,
+        "input_groups": 1,
+        "total_rows": 130
+      },
+      {
+        "rows_per_group": 133,
+        "input_groups": 2,
+        "total_rows": 266
+      },
+      {
+        "rows_per_group": 134,
+        "input_groups": 1,
+        "total_rows": 134
+      },
+      {
+        "rows_per_group": 154,
+        "input_groups": 1,
+        "total_rows": 154
+      },
+      {
+        "rows_per_group": 157,
+        "input_groups": 1,
+        "total_rows": 157
+      },
+      {
+        "rows_per_group": 169,
+        "input_groups": 1,
+        "total_rows": 169
+      },
+      {
+        "rows_per_group": 186,
+        "input_groups": 1,
+        "total_rows": 186
+      },
+      {
+        "rows_per_group": 189,
+        "input_groups": 1,
+        "total_rows": 189
+      },
+      {
+        "rows_per_group": 192,
+        "input_groups": 1,
+        "total_rows": 192
+      },
+      {
+        "rows_per_group": 200,
+        "input_groups": 1,
+        "total_rows": 200
+      },
+      {
+        "rows_per_group": 237,
+        "input_groups": 1,
+        "total_rows": 237
+      },
+      {
+        "rows_per_group": 268,
+        "input_groups": 1,
+        "total_rows": 268
+      },
+      {
+        "rows_per_group": 276,
+        "input_groups": 1,
+        "total_rows": 276
+      },
+      {
+        "rows_per_group": 279,
+        "input_groups": 1,
+        "total_rows": 279
+      },
+      {
+        "rows_per_group": 283,
+        "input_groups": 1,
+        "total_rows": 283
+      },
+      {
+        "rows_per_group": 307,
+        "input_groups": 1,
+        "total_rows": 307
+      },
+      {
+        "rows_per_group": 308,
+        "input_groups": 1,
+        "total_rows": 308
+      },
+      {
+        "rows_per_group": 339,
+        "input_groups": 1,
+        "total_rows": 339
+      },
+      {
+        "rows_per_group": 360,
+        "input_groups": 1,
+        "total_rows": 360
+      },
+      {
+        "rows_per_group": 361,
+        "input_groups": 1,
+        "total_rows": 361
+      },
+      {
+        "rows_per_group": 366,
+        "input_groups": 1,
+        "total_rows": 366
+      },
+      {
+        "rows_per_group": 406,
+        "input_groups": 1,
+        "total_rows": 406
+      },
+      {
+        "rows_per_group": 449,
+        "input_groups": 1,
+        "total_rows": 449
+      },
+      {
+        "rows_per_group": 520,
+        "input_groups": 1,
+        "total_rows": 520
+      },
+      {
+        "rows_per_group": 535,
+        "input_groups": 1,
+        "total_rows": 535
+      },
+      {
+        "rows_per_group": 552,
+        "input_groups": 2,
+        "total_rows": 1104
+      },
+      {
+        "rows_per_group": 566,
+        "input_groups": 1,
+        "total_rows": 566
+      },
+      {
+        "rows_per_group": 614,
+        "input_groups": 1,
+        "total_rows": 614
+      },
+      {
+        "rows_per_group": 635,
+        "input_groups": 1,
+        "total_rows": 635
+      },
+      {
+        "rows_per_group": 697,
+        "input_groups": 1,
+        "total_rows": 697
+      },
+      {
+        "rows_per_group": 756,
+        "input_groups": 1,
+        "total_rows": 756
+      },
+      {
+        "rows_per_group": 763,
+        "input_groups": 1,
+        "total_rows": 763
+      },
+      {
+        "rows_per_group": 802,
+        "input_groups": 1,
+        "total_rows": 802
+      },
+      {
+        "rows_per_group": 942,
+        "input_groups": 1,
+        "total_rows": 942
+      },
+      {
+        "rows_per_group": 1095,
+        "input_groups": 1,
+        "total_rows": 1095
+      },
+      {
+        "rows_per_group": 1117,
+        "input_groups": 1,
+        "total_rows": 1117
+      },
+      {
+        "rows_per_group": 1233,
+        "input_groups": 1,
+        "total_rows": 1233
+      },
+      {
+        "rows_per_group": 1438,
+        "input_groups": 1,
+        "total_rows": 1438
+      },
+      {
+        "rows_per_group": 1475,
+        "input_groups": 1,
+        "total_rows": 1475
+      },
+      {
+        "rows_per_group": 1639,
+        "input_groups": 1,
+        "total_rows": 1639
+      },
+      {
+        "rows_per_group": 2001,
+        "input_groups": 1,
+        "total_rows": 2001
+      },
+      {
+        "rows_per_group": 2069,
+        "input_groups": 1,
+        "total_rows": 2069
+      },
+      {
+        "rows_per_group": 3966,
+        "input_groups": 1,
+        "total_rows": 3966
+      }
+    ],
+    "group_size_bins": [
+      {
+        "size_min": 1,
+        "size_max": 1,
+        "groups": 822,
+        "rows": 822
+      },
+      {
+        "size_min": 2,
+        "size_max": 5,
+        "groups": 646,
+        "rows": 1921
+      },
+      {
+        "size_min": 6,
+        "size_max": 10,
+        "groups": 159,
+        "rows": 1203
+      },
+      {
+        "size_min": 11,
+        "size_max": 100,
+        "groups": 186,
+        "rows": 4791
+      },
+      {
+        "size_min": 101,
+        "size_max": 1000,
+        "groups": 47,
+        "rows": 15204
+      },
+      {
+        "size_min": 1001,
+        "size_max": 39974,
+        "groups": 9,
+        "rows": 16033
+      }
+    ],
+    "elapsed_log1p_seconds": {
+      "training_empirical_minimum_sse": 38885.83915161362,
+      "training_empirical_minimum_mse": 0.9727782846753794,
+      "training_empirical_minimum_rmse": 0.9862952320047884,
+      "optimum": "mean log1p(duration_ms / 1000) within exact same-input group"
+    },
+    "exit_nonzero_brier": {
+      "training_empirical_minimum_sum": 1878.7981919872573,
+      "training_empirical_minimum_mean": 0.04700050512801464,
+      "optimum": "empirical nonzero-exit fraction in exact same-input group"
+    },
+    "exit_nonzero_cross_entropy_nats": {
+      "training_empirical_minimum_sum": 7354.245612186122,
+      "training_empirical_minimum_mean": 0.18397572452559469,
+      "probability_domain": "[0, 1], with 0*log(0)=0 convention; pure groups may require infinite sigmoid logits"
+    },
+    "failure_group_mixture": {
+      "all_zero_exit_groups": 1385,
+      "all_nonzero_exit_groups": 88,
+      "mixed_groups": 396,
+      "rows_in_mixed_groups": 35824
+    }
+  },
+  "raw_and_fixed_have_identical_training_group_partition": true,
+  "feature_mask_is_encoded_in_presence_columns": true,
+  "constant_training_predictor": {
+    "log_target_mean": 1.2791453968240718,
+    "log_duration_sse": 88723.03554921341,
+    "log_duration_mse": 2.2195185758046083,
+    "exit_probability": 0.05756241557012058,
+    "exit_brier_mean": 0.05424898388385333,
+    "exit_cross_entropy_nats_mean": 0.22020706539851545
+  },
+  "fixed_input_empirical_reducible_fraction_vs_constant": {
+    "squared_log_duration": 0.5617165383160927,
+    "brier": 0.13361501427119138,
+    "cross_entropy_nats": 0.16453305350285563
+  },
+  "interpretation": "Finite TRAIN-sample optimum over arbitrary deterministic T=1 functions of these exact 16 inputs only. Not Bayes noise, not a population/generalization lower bound, not a trained-model result.",
+  "presence_field_correction": "Presence means the archived request field contains a valid value. In particular nice can be defaulted to 0 by the producer, so presence does not prove the user explicitly supplied it.",
+  "group_weighting_contract": "Each physical TRAIN execution retains weight one. Equal-input means must carry group counts in squared-error training; equal weight per unique input changes the empirical objective. Binary cross-entropy can aggregate binomial positive and negative counts."
+}

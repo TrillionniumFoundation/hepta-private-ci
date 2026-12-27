@@ -68,9 +68,9 @@
 | 9 | cpu_quota_percent | 百分比 |
 | 10 | memory_max_bytes | bytes |
 | 11 | nice | nice adjustment |
-| 12–15 | 四项资源配置是否显式设置 | Boolean |
+| 12–15 | 四项资源字段是否有有效归档值 | Boolean |
 
-host 仅作为数据来源元信息，目前只有 Pocket4。executable 只映射已知类别，不保留实际路径。资源项是 **requested configuration**，没有将 CPUQuota/MemoryMax 当作实测利用率或峰值用量。None 使用 0 占位、feature_mask=false 和 presence=0 同时表示，不能解释成观测到“0 资源”。
+host 仅作为数据来源元信息，目前只有 Pocket4。executable 只映射已知类别，不保留实际路径。资源项是 **requested configuration**，没有将 CPUQuota/MemoryMax 当作实测利用率或峰值用量。presence 表示归档 request 中存在有效值；特别是 nice 可由上游默认填为 0，不能把 presence 当作用户亲自显式设置的证据。None 使用 0 占位、feature_mask=false 和 presence=0 同时表示，不能解释成观测到“0 资源”。
 
 NPZ 同时提供 `features_raw[N,16]`（float64）与 `features_fixed[N,16]`（float32）。fixed 只做预先指定的单位变换：timeout 使用 log1p(seconds)，CPUQuota /100，memory 使用 log1p(MiB)，nice /19，类别与 presence 不变。**没有 fit 全数据均值/方差**；后续任何拟合标准化都只能取 train_indices。
 
