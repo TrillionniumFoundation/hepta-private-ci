@@ -1,0 +1,36 @@
+--- audit_v2.py
++++ audit_v3.py
+@@ -4,10 +4,10 @@
+ from fractions import Fraction
+ t0=time.monotonic()
+ root=Path("/home/qian-qi/work/ndu-learned8-native-real-tree-29c21622-20261226-v1")
+-p=root/"first_qualification_v1";s=p/"science";o=root/"independent_readonly_review_v2"
++p=root/"first_qualification_v1";s=p/"science";o=root/"independent_readonly_review_v3"
+ o.mkdir(mode=0o700,exist_ok=False)
+ cfg=json.loads(Path(sys.argv[1]).read_bytes());checks=[];stages=[]
+-report={"passed":False,"schema":"ndu.learned22.readonly-audit.v2","new_model_native_FD_VJP_calls":0,"candidate_imports":0,"target_reads":0}
++report={"passed":False,"schema":"ndu.learned22.readonly-audit.v3","new_model_native_FD_VJP_calls":0,"candidate_imports":0,"target_reads":0}
+ def plain(v):
+     if type(v) is Fraction:return {"numerator":str(v.numerator),"denominator":str(v.denominator)}
+     if isinstance(v,Path):return str(v)
+@@ -112,7 +112,10 @@
+             memo[i]=np.load(io.BytesIO(cap["array_bytes"][x["array"]["content"]]),allow_pickle=False);memo[i].setflags(write=False)
+         elif "dict_items" in x:
+             memo[i]=d={}
+-            for k,v in x["dict_items"]:d[rec(k)]=rec(v)
++            for k,v in x["dict_items"]:
++                key=rec(k)
++                value=rec(v)
++                d[key]=value
+         elif "class" in x:
+             memo[i]=d={"__saved_class__":x["class"]}
+             for k,v in x["fields"]:d[k]=rec(v)
+@@ -396,7 +399,7 @@
+     put("CHECKS.json",checks);put("STAGES.json",stages);put("RESULT.json",report)
+     mf={str(q.relative_to(o)):fh(q) for q in sorted(o.rglob("*")) if q.is_file()}
+     put("FILE_MANIFEST.json",{"files":mf,"original_producer_modified":False})
+-    zpath=root/"independent_readonly_review_v2.zip"
++    zpath=root/"independent_readonly_review_v3.zip"
+     with zipfile.ZipFile(zpath,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+         for q in sorted(o.rglob("*")):
+             if q.is_file():z.write(q,str(q.relative_to(o)))

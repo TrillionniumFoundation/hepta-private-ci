@@ -1,0 +1,52 @@
+{
+  "COMPLETE_REVIEW_v1_exact_restored": {
+    "bytes": 8430,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v3_actual/COMPLETE_REVIEW.json",
+    "sha256": "3d5c490766ada58b0fce7b1ba7189dfbaaae1fbe1f285b59d93da78c821e590f"
+  },
+  "Chinese_v1_exact_restored": {
+    "bytes": 5532,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v3_actual/RESULTS_REVIEW_ZH.md",
+    "sha256": "4c799334ddd894724ad7b9fa93a3bdf3518dc64111bf8f49e93cb5a5afeb54fc"
+  },
+  "all_68_public_members_restored_exact": true,
+  "cause": "Execution workspace replaced after first handoff and before Git publication; host scientific/audit original outputs unchanged",
+  "metadata_index_first_attempt_failure": {
+    "cause": "The local reconstruction initially compared normal.log_bytes[stream] to a scalar; actual schema is the exact seen/stored map",
+    "correction": "Require the exact map {seen:size,stored:size}, plus sync/truncation/errors and complete byte cursor gates",
+    "exception": "AssertionError",
+    "files_written_before_error": 0,
+    "scientific_calls": 0
+  },
+  "new_arithmetic_check_count": 1935,
+  "new_arithmetic_distinct_identity": {
+    "bytes": 238977,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v3_actual/EXACT_ARITHMETIC_REVIEW_V2.json",
+    "sha256": "577bb9059a1fabe23970b0bf9edcf3f84533883e4b0f59cab77bd7afc1204c5b"
+  },
+  "new_scientific_execution": false,
+  "old_v1_93_file_index_not_falsely_claimed_restored": true,
+  "public_original_packet_exact": {
+    "bytes": 6066907,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_generation_v3_actual/READONLY_HANDOFF_PACKET.original.json",
+    "sha256": "479a91edf519aabe3bea88a4e0052705a98878cc0931cfb8e507791a933b3028"
+  },
+  "schema": "natural400.genv3.workspace-loss-and-derived-reconstruction.v2",
+  "science_actual_launch_and_normal_originals_restored_from_remote_packet": true,
+  "scientific_source_or_target_changed": false,
+  "second_audit_normal_control_scope": "Fresh read-only terminal observation of the same original finished audit job; original returned stream bytes preserved; not new audit/model execution",
+  "second_audit_request_start_local_copies_not_claimed_recreated": true,
+  "unavailable_original_local_only_artifacts": [
+    {
+      "bytes": 157780,
+      "name": "EXACT_ARITHMETIC_REVIEW.json",
+      "sha256": "ac09849daa21ff6f604f969cc31edf1e583117d07c120e08c3bfc54fb8de0930"
+    },
+    {
+      "bytes": 29977,
+      "name": "PUBLICATION_INDEX.json",
+      "sha256": "526f79d67a71a797ca7638d53fac2f976f10059d4462f38ae1ac6ec3fa8d6bce"
+    }
+  ],
+  "v1_report_references_to_lost_local_artifacts_are_historical": true
+}

@@ -1,0 +1,24 @@
+--- learned22/executor/execute_learned_tree.py
++++ isolated/executor/execute_learned_tree.py
+@@ -38,10 +38,10 @@
+         ef=sources(executor,"EXECUTOR_MANIFEST.json",args.executor_manifest)
+         plan=json.loads((executor/"EXECUTION_PLAN.json").read_bytes())
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes());policy=protocol["resources"]
+-        if (plan.get("schema")!="ndu.learned8-native-real-tree.execution.v1"
++        if (plan.get("schema")!="ndu.isolated-readout-native.execution.v1"
+             or plan.get("source_manifest_sha256")!=args.source_manifest
+             or plan.get("resources")!=policy
+-            or protocol.get("schema")!="ndu.learned8-native-real-tree.protocol.v1"
++            or protocol.get("schema")!="ndu.isolated-readout-native.protocol.v1"
+             or plan.get("science_entry")!="research/run_learned_tree.py"):
+             raise ValueError("Same new profile, complete plan and resource identity")
+         raw=args.publication.read_bytes()
+@@ -55,7 +55,7 @@
+         if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=args.input_binding_sha256:
+             raise ValueError("Actual root input binding")
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="ndu.learned8-native-real-tree.input.v1"
++        if (binding.get("schema")!="ndu.isolated-readout-native.input.v1"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
