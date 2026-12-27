@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.cost-share-v2.1-prefix-fixed-request.v1",
+  "status": "source_only_pending_Root_review",
+  "source_order": [
+    "COST_SHARE_LINE_SEARCH_V2_1.js",
+    "COST_SHARE_PREFIX_CHECKS.js"
+  ],
+  "source_pins": [
+    {
+      "filename": "COST_SHARE_LINE_SEARCH_V2_1.js",
+      "bytes": 12398,
+      "sha256": "20c42c09802f500e6398d796a1fd47d8d8ab1391bd3bbba7570ae0155bfa3ee9"
+    },
+    {
+      "filename": "COST_SHARE_PREFIX_CHECKS.js",
+      "bytes": 18725,
+      "sha256": "7ba1610549f9c2828bf3b9f90c28ab127d3afa2bb498750eaa504f438932f48c"
+    }
+  ],
+  "archive_not_to_be_evaluated": "parent/COST_SHARE_LINE_SEARCH_V2.js",
+  "invocation": "runCostShareV21PrefixChecks(solveCostShareLineSearch)",
+  "invocation_count": 1,
+  "planned_solve_calls": 5,
+  "old_21_case_calls": 0,
+  "case_order": [
+    "operations_179",
+    "operations_180",
+    "operations_2000",
+    "normal",
+    "history_bytes_1"
+  ],
+  "arithmetic_change": false,
+  "budgets_increased": false,
+  "aggregate_core_operations_cap": 2002359,
+  "aggregate_core_gcd_steps_cap": 25000000,
+  "checker_caps": {
+    "rational": 30000,
+    "comparisons": 30000,
+    "gcd_steps": 1000000,
+    "reduced_bits": 4096,
+    "intermediate_bits": 8193,
+    "solve_calls": 5,
+    "assertions": 1000
+  },
+  "result_canonical_json_bytes_cap": 8388608,
+  "backend": "pure JavaScript in current functions.exec V8",
+  "H_calls": 0,
+  "model_calls": 0,
+  "RNG_calls": 0,
+  "network_calls_from_entry": 0,
+  "automatic_retries": 0,
+  "full_failure_prefix_retained": true,
+  "wall_time_hard_limit": null,
+  "wall_time_observation_only": true,
+  "actual_start": null,
+  "actual_end": null,
+  "actual_result": null
+}

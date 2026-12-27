@@ -1,0 +1,22 @@
+--- a/COST_SHARE_LINE_SEARCH.js
++++ b/COST_SHARE_LINE_SEARCH.js
+@@ -66,7 +66,7 @@
+   const dot=(a,b)=>sum(a.map((v,i)=>mul(v,b[i])));
+   const vector=xs=>xs.map(text);
+   const finish=(status,reason=null)=>({
+-    schema:"hepta.fixed-batch-cost-share-line-search.v2",status,reason,
++    schema:"hepta.fixed-batch-cost-share-line-search.v2.1",status,reason,
+     solved:status==="optimal_within_tolerance",domain_validated:domainValidated,
+     limits,work:{...work},last_complete:checkpoint,history,pending_step:pendingStep,
+     model_calls:0,random_draws:0,external_solver_calls:0});
+@@ -163,7 +163,10 @@
+           sum(B.map((x,i)=>div(mul(x,direction[i]),sq(point[i])))),
+           div(mul(D,deltaH),sq(H))));
+         const out={gamma,point,H,value,derivative};
++        pendingStep.last_returned_trial={
++          gamma:text(gamma),point:vector(point),H:text(H),
++          value:text(value),derivative:text(derivative)};
+         work.trial_returns++;return out;
+       }
+       let low={gamma:Z,point:r.point,H:r.H,value:r.value,derivative:sub(Z,r.G)};
+       let high=trial(O),kind;
