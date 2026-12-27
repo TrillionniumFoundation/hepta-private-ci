@@ -318,3 +318,14 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 - [另一份 Hepta 计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1bd9d281a58f63d292d2f8ace0e16336d52a3fc2/research/cell_utility/neuro_joint/relay/direct_poll_sequence/PLAN.md)研究多轮运行的取证价格。它没有在这次观察中带来生产验收。[Chain 的 434 个分支头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/819c8d3e4cb8850936d25b21436a94df89492656/qualification/trajectory-useful-learning/public_fit_heads_434o.json)包含 432 个不同提交及 430 棵树，按不同路径与未见对象去重后候选上限仍为 32。该次元数据盘点没有核实独立文件。三个官方证据入口在全部分支上各自只有一个版本。
 
 本分支的[学到的方向](LEARNED_LINK.md)交由 Chain 做[最坏情景上界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/ab45d3cad81cc0306371cc565050c49c2773a339/qualification/cell-routing-20261226/ROBUST_EDGE.md)。[16 个原生 Cell](NATIVE_FOUR.md)和[固定选择](CIRCUIT_CHOICE.md)扩展到四个设备。[工具协方差](TOOL_COVARIANCE.md)与[联合重算](NATIVE_RIDGE.md)分开统计。开放权重实验另记录[小模型的空轨迹](OPEN_POSITION_S.md)，不把人工示范来源等同于两位真实模型。
+
+## 12 月 27 日 01:34 UTC 更新
+
+[六项候选](checks47.json)仍未合并。Hepta 主线仍是 26eb2d63，Chain 仍是 660e56dd。Hepta #8811 和 #8795 分别有 5 项和 4 项失败。#8806 前进到 1e5f5ab2，9 项排队。#8809 前进到 37a92859，两项成功、85 项排队。Chain #1107 仍有 33 项失败，#1118 有 9 项失败、107 项排队。此处按检查数，不能与工作流数相加。对应旧头的补丁检验保留原范围。
+
+- [#8809 相对旧基线](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f83159b4eebcf5ecf23a969fc4481e7ae3976226...37a9285970c64df555c3e93b701c1e8943928428)有 6 个新提交、228 个文件。与[格式修正分支](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b85b77869be476cd04ffe79562946142256a0acd)相交的是 hepta-agentd/src/state.rs 和 hepta-supervisor/src/daemon.rs。第一项包含旧格式修正和新增修改，第二项的比较结果没有给出完整补丁。其余 41 个路径以及 [7 项容量与依赖输入](candidate_8809.py)未出现在这次差异中。没有直接覆盖新分支。
+- [#8806 第 444 轮](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1e5f5ab2039fd42b43124a0441edeb4f876d7b7d/experiments/multimodal_output_portfolio/PROGRESS_444_ZH.md)给出有理数重算及受限示例中的值误差条件。生成 V3 通过源码审查，未报告实际硬质量增益。与上次记录头比较时文件列表已到 300 项边界，仅读取了两个阶段说明与阻塞清单核对新增结论，不据此声称覆盖所有变更。
+- 另一条 [Hepta 邻居选择](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8f931bb665502ffcb6b1a5591210e8cbdf6136d6/research/cell_utility/circuit_transfer/ORDER_NEIGHBOR.md)在 756 条记录上从本地的 123 变为 121，新增 9、失去 11。按历史反馈选择单一来源，作决定只用到 125 组查询，更新仍需 1,641 组。仅观察选中的反馈则为 69。[Chain 对历史共享的独立界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9399429b3f1fd72d3edb7680f656e0980d797115/qualification/trajectory-useful-learning/circuit_transfer/FEEDBACK_CREDIT.md)在另一项比较里，由已知同根历史再引入其他历史，完整路径重复组净减 13 条，至少失去 25 条，最多 87 条。两项的分母和干预不同。
+- [Chain 434p](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/be2b6f81f9a1627c140aedfd04ec389d35b84211/qualification/trajectory-useful-learning/public_fit_heads_434p.json)返回 434 个头、432 个提交、430 棵树，按新路径及未见对象去重后上限仍为 32，实际核实新增独立文件仍为零。三项官方清单各只有一个版本。没有取得结算或生产采用资格。
+
+本分支新增两份[真实模型](OPEN_TEACHERS.md)和[四机接收结果](OPEN_NATIVE.md)、[真实末层编辑](LAST_EDIT.md)、[同请求双版本](LEXICAL_ROUTE.md)以及[正反提问](BALLOT.md)。均为公开权重、本地受限运行、合成请求。对第三个权重版本的[新流](THREE_TEACHERS_PLAN.md)仍需实际结果。
