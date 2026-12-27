@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.ndu.multimodal-clock-architecture-contract.v1",
+  "status": "source_only_interface_design_no_new_implemented_runtime",
+  "base_index": "d734f060be0c828fc67393967f9b772ea5ff14ea",
+  "proof_pin": {
+    "bytes": 28709,
+    "sha256": "2ad400912975e315bbe70047c47bb3d1800bbb648b500a9e8b02dd7127556c99",
+    "lines": 222
+  },
+  "objective": {
+    "subject": "one registered System/Domain/Agent/Episode subject",
+    "utility": "one fixed scalar recursive U and joint terminal J",
+    "separate": "q joint law; w allocation/control; P preference; C conditional risk capital",
+    "unit_and_scale": "fixed before training/selection, raw J units in all evaluation interfaces"
+  },
+  "initial_state": {
+    "fields": [
+      "task_epoch",
+      "model_epoch",
+      "encoder_input_identity",
+      "returned_encoder_context",
+      "encoder_layout_and_dtype",
+      "encoder_receipt",
+      "initial_true_P_contract",
+      "initial_observation_history",
+      "root_law_id",
+      "clock",
+      "exact_execution_state"
+    ],
+    "rule": "encoder output alone is not a Markov/sufficient-state witness"
+  },
+  "observed_state": {
+    "compressible_only_with_defect_bound": [
+      "context",
+      "generated_prefix",
+      "latent",
+      "neuron_state",
+      "history_summary_or_belief"
+    ],
+    "exact": [
+      "clock",
+      "service_phase",
+      "pending_operation",
+      "input_cursor",
+      "active_mask",
+      "paid_mask",
+      "completed_mask",
+      "delivered_mask",
+      "returned_output_identity",
+      "balance",
+      "held",
+      "spent",
+      "deadline",
+      "reset_count",
+      "registered_resource_axis_order"
+    ],
+    "preference": [
+      "true_P_value_or_identified_dynamics",
+      "P_hat",
+      "estimate_version",
+      "estimate_age"
+    ],
+    "risk": [
+      "law_ids",
+      "likelihood_state",
+      "per_output_capital"
+    ],
+    "admissibility": "legal program access and paid computation, not sigma-algebra adaptation alone"
+  },
+  "segment_record": {
+    "fields": [
+      "parent_state_identity",
+      "action_identity",
+      "legal_mask",
+      "start_time",
+      "return_or_failure_time",
+      "all_observation_events_with_times",
+      "true_P_path_or_registered_schedule",
+      "resource_before_and_after",
+      "paid_and_completed_before_and_after",
+      "reset_events",
+      "joint_child_state_and_output",
+      "failure_outcome",
+      "terminal_or_jump_epoch"
+    ],
+    "joint_law": "all outputs, time, information events, resource consumption and failure share the same root world/law",
+    "unknown_interior_filtration": "reject the simple endpoint backup; use an explicitly bound stopped operator",
+    "filtered_law": "Same canonical registered observation filtration with usual augmentation and nonanticipative driver; no additional unrecorded early signals. Endpoint/duration joint law is insufficient."
+  },
+  "recursive_target": {
+    "profiles": [
+      "legacy_atomic_parent_P_Phi_before_E",
+      "new_fixed_duration_late_reveal_Riccati_after_E",
+      "explicit_general_stopped_NDU"
+    ],
+    "incompatible_profiles_must_not_be_mixed": true,
+    "absolute_continuation": "reconstruct absolute V in raw J units before every backup",
+    "suffix_identity": "frozen suffix source/weights/routing/target-law identity before parent target creation",
+    "representation": "complete history or proved sufficient belief; latent approximation incurs its own uniform defect",
+    "hidden_preference": "a(P) must be adapted to the declared utility filtration; replacing a hidden driver by its conditional mean changes the objective unless a separation theorem proves equality"
+  },
+  "proposed_functions": [
+    {
+      "name": "encode_initialize",
+      "implemented_here": false,
+      "returns": "initial state plus full paid encoder receipt"
+    },
+    {
+      "name": "execute_registered_segment",
+      "implemented_here": false,
+      "returns": "complete event/paid/resource prefix and child or fixed failure outcome"
+    },
+    {
+      "name": "update_belief",
+      "implemented_here": false,
+      "returns": "same-root conditional joint law; ordinary posterior alone is not a nonlinear-NDU separation proof"
+    },
+    {
+      "name": "evaluate_stopped_continuation",
+      "implemented_here": false,
+      "returns": "absolute utility enclosure and explicit representation/law/clock/numerical defects"
+    },
+    {
+      "name": "actor_propose",
+      "implemented_here": false,
+      "returns": "legal proposal, actual scores, selector alpha and controller work"
+    },
+    {
+      "name": "compare_complete_programs",
+      "implemented_here": false,
+      "returns": "per-same-mu gain bound, separate each-output risk bound and physical/clock feasibility"
+    }
+  ],
+  "first_passage": {
+    "mathematical_boundary": "registered stopping time of g(S)>=0, with failure/deadline minimum",
+    "native_binding": "machine remainder/F32 stepping does not by itself prove ODE/SDE hitting-time equivalence",
+    "required": [
+      "overshoot rule",
+      "simultaneous-event joint mark or fixed priority",
+      "resource settlement",
+      "utility jump map",
+      "nonexplosion bound",
+      "event timing and observation visibility"
+    ]
+  },
+  "noise_extension": {
+    "verified_scope": "bounded scalar y-only profile under base assumptions",
+    "vector_forward_noise": "full joint Sigma, including cross-modality/P/capital covariances",
+    "Z": "martingale representation coefficient, not parameter backpropagation",
+    "new_z_jump_driver": "separate extension with existence, Lipschitz, positive jump secants, integrability/UI and representation/orthogonality assumptions",
+    "multidimensional_utility": "not covered by scalar comparison",
+    "invariant_box": "New z/jump driver must separately establish an invariant bounded range; original Riccati endpoints do not transfer automatically."
+  },
+  "portfolio_QP": {
