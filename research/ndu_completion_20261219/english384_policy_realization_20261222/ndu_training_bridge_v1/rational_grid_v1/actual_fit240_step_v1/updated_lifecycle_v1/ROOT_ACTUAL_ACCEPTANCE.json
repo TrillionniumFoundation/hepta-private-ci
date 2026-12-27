@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.updated-actor-lifecycle.root-acceptance.v1",
+  "complete": true,
+  "source_commits": [
+    "44e3d3ca0ecef9beac9e2b4518ede4c50edb3b57",
+    "309db3833342524e24efa6c7d4fc9d9b453da9d6"
+  ],
+  "evaluation_is_valid": true,
+  "candidate_policy_accepted": false,
+  "production_adopted": false,
+  "decision": "reject updated candidate; retain accepted incumbent",
+  "original_H": {
+    "job_id": "1a2b9add658-49c7-1835",
+    "request_digest": "465850a9b89f1b23af4bdc5337501de5addd9e07b7c0d7d0a0e5e83efb6f0af9",
+    "exit_code": 0,
+    "full_durable_dual_EOF": true
+  },
+  "actual_worlds": 64,
+  "actual_nodes": 342,
+  "actual_queries": 84,
+  "actual_task_heads": 128,
+  "actual_total_heads": 800,
+  "actual_projection_multiplies": 1228800,
+  "actual_control_multiplies": 10752,
+  "changed_choice_nodes": 18,
+  "changed_world_choice_visits": 36,
+  "task_error_worlds": [
+    "fit-00/07",
+    "fit-05/07"
+  ],
+  "baseline_episode": {
+    "mean_terminal_utility": [
+      "-853",
+      "8192"
+    ],
+    "risk": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "value": [
+      [
+        "-26542718995022976219458904749",
+        "158456325028528675187087900672"
+      ],
+      [
+        "-53085437990045952438917809455",
+        "316912650057057350374175801344"
+      ]
+    ]
+  },
+  "candidate_episode": {
+    "mean_terminal_utility": [
+      "-4877",
+      "32768"
+    ],
+    "risk": [
+      [
+        "1",
+        "32"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "value": [
+      [
+        "-292548541177932844016526434941",
+        "1267650600228229401496703205376"
+      ],
+      [
+        "-146274270588966422008263217393",
+        "633825300114114700748351602688"
+      ]
+    ]
+  },
+  "candidate_minus_baseline": [
+    [
+      "-80206789217749034260855197121",
+      "1267650600228229401496703205376"
+    ],
+    [
+      "-40103394608874517130427598397",
+      "633825300114114700748351602688"
+    ]
+  ],
+  "zero_risk_constraint_passed": false,
+  "global_NDU_non_decrease_passed": false,
+  "complete_outputs": 8,
+  "full_runtime_source_inputs_unchanged": true,
+  "checks": [
+    "all original8 output bytes read in full and manifest-pinned",
+    "all342 original constructor states and complete event/support identities verified",
+    "all actual updated Reader queries joined to new240 immutable scores",
+    "every world followed original transitions to a paid settled terminal under deadline",
+    "exact2 of64 first-risk failures and zero second-risk failures",
+    "same original runtime/source/input full content and metadata before-after",
+    "all actual reached nodes evaluated by original NDU functions",
+    "exact rational comparison strictly below accepted baseline upper/lower interval"
+  ],
+  "new_encoder_calls": 0,
+  "new_parameter_updates": 0,
+  "natural_multimodal_claimed": false
+}
