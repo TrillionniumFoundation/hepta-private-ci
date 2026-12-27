@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.english384.fit-cost-retention.v1",
+  "names": [
+    "EPOCH_BEFORE.json",
+    "AUDIT_START.json",
+    "FIT_COMPLETE_PROGRAM_OUTPUTS.json",
+    "SCIENCE_STATE.json",
+    "EPOCH_OBSERVATIONS.json",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "root": "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/run_v1",
+  "source": "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/source_v1",
+  "authority": "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/transport_v1/AUTH.audit.json",
+  "receipt": "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/transport_v1/MATERIALIZATION_RECEIPT.json",
+  "retain_all_failed_prefixes": true,
+  "do_not_delete_tmpfs_until_Root_full_retention": true,
+  "full_science_required": "Projected RESULT is not substitute for SCIENCE_STATE.",
+  "declared_output_envelope_bytes": 97517568,
+  "old_roots_read_only": [
+    "/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1",
+    "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1"
+  ],
+  "transport": "This package creates no archive/network upload. Root retains original complete artifacts and H; any later gzip transport is separately bounded and reviewed.",
+  "actual_pins": null
+}

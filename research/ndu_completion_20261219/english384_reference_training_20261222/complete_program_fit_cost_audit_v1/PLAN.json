@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.english384.fit-cost-plan.v1",
+  "status": "source_only",
+  "stages": [
+    {
+      "stage": "Root_review_publish_authorize",
+      "actions": [
+        "Review frozen core and thin deltas; Root alone publishes source normally.",
+        "Fill four declared AUTH slots, preserving fixed original actuals."
+      ]
+    },
+    {
+      "stage": "create_only_materialize",
+      "actions": [
+        "One original H with source in -c and filled CONFIG stdin.",
+        "11 compile-only before writing;26sources688129B+AUTH27 two whole passes; final receipt/H0.",
+        "Keep run_v1 absent."
+      ]
+    },
+    {
+      "stage": "audit",
+      "calls": 1,
+      "actions": [
+        "Full source/AUTH/old actual inputs and current epoch.",
+        "269 early original+4stable+spec; AUDIT_START before one frozen call.",
+        "Commit all128 programs before late fit.outcomes; no CAL/TEST content.",
+        "Read only previously opened inputs again; persist full returned prefix and final epoch/source/evidence/MF."
+      ]
+    },
+    {
+      "stage": "Root_actual_acceptance",
+      "actions": [
+        "Receive all outputs and original H/streams; check closure plus exact conditional identity.",
+        "Preserve false finite-fit gate; no adopted policy/newfit/qualification implied."
+      ]
+    }
+  ],
+  "parents": {
+    "science": "3020b38e477e4493ccb9675a5a9ea9949f105923",
+    "diagnostic": "2b320d1099f4daca6e7382d85b88e586539f016c",
+    "stable_actual": "07df16632c2399d004f030a4ebc9b99d1bf658e9"
+  },
+  "new_fit": false,
+  "old_f0_negative_retained": true,
+  "actuals": {
+    "source_publication": null,
+    "authority": null,
+    "materialization": null,
+    "H": null,
+    "outputs": null,
+    "fit_gate": null
+  }
+}

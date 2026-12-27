@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.english384.fit-cost-output-contract.v1",
+  "root": "/dev/shm/ndu-english384-fit-cost-audit-282018167c22-v1/run_v1",
+  "normal_names": [
+    "EPOCH_BEFORE.json",
+    "AUDIT_START.json",
+    "FIT_COMPLETE_PROGRAM_OUTPUTS.json",
+    "SCIENCE_STATE.json",
+    "EPOCH_OBSERVATIONS.json",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "normal_count": 7,
+  "acceptance": {
+    "requires": [
+      "Original H terminal exit0/complete/durable/full dual EOF, no timeout/cancel/automatic retry.",
+      "Final stdout passed/reference_complete true, no first_error/late_output_error/cleanup, seven completed files.",
+      "Original MF exact six other names, no incomplete/unobserved; Root receives every whole byte and SHA including MF.",
+      "RESULT source/AUTH/original270/stable4/evidence/runtime beforeafter complete/equal; one audit attempt/return; one output commit and successful late-label read.",
+      "Full SCIENCE_STATE complete/first_error null;320states896labels896pairgaps,4final objective equalities/support bounds,128programs,64risk/gain comparison and exact same-law identity.",
+      "Fresh182+local loaded epoch; no constructor/model/fit/newteacher/CAL/TEST/old13."
+    ],
+    "does_not_require_quality_gate_true": true,
+    "reason": "A complete negative finite fit gate is a valid scientific negative result; it is neither runtime failure nor production adoption."
+  },
+  "full_science": {
+    "file": "SCIENCE_STATE.json",
+    "schema": "hepta.english384.fit-gap-audit.v1",
+    "complete_cap": 16777216,
+    "returned_prefix_capture_cap": 67108864
+  },
+  "result_projection": {
+    "file": "RESULT.json",
+    "science_is_projection": true,
+    "omitted": [
+      "states",
+      "programs",
+      "program_state",
+      "complete_program_connection.rows"
+    ],
+    "full_science_state": "Exact name/bytes/SHA of SCIENCE_STATE.json",
+    "cap": 4194304
+  },
+  "barrier": {
+    "file": "FIT_COMPLETE_PROGRAM_OUTPUTS.json",
+    "schema": "hepta.english384.fit-program-output.v1",
+    "all128_before_first_fit_outcome_read": true,
+    "original_labels": "fit.outcomes.jsonl only",
+    "episodes": 64,
+    "labels_each": 2,
+    "fsync_and_full_readback_before_callback_return": true
+  },
+  "interpretation": {
+    "same_uniform_fit64": true,
+    "generalization": false,
+    "production_adoption": false,
+    "physical_cost": null,
+    "new_actual_H": null,
+    "fit_gate": null
+  },
+  "failure": {
+    "core_exception": "Returned prefix saved up to64MiB; missing rows not refilled.",
+    "external_kill": "No inner clock. H/memory termination may leave only EPOCH_BEFORE/AUDIT_START or completed commit. Do not fabricate SCIENCE_STATE or zero work. No retry.",
+    "late_IO": "RESULT can precede a later failure; only final stdout/H completes acceptance.",
+    "old_inputs": "All originals read only and all prior failures retained."
+  }
+}
