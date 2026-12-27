@@ -6,6 +6,8 @@ use std::io::ErrorKind;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
@@ -46,10 +48,26 @@ impl FleetSnapshot {
     }
 }
 
+const MAX_CACHED_MANIFEST_BYTES: usize = 4096;
+
+struct DecodedManifest {
+    source: Box<str>,
+    value: AgentManifest,
+}
+
 /// Durable registry for one supervisor. Agents never write this control model.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct FleetRegistry {
     layout: HeptaFleetLayout,
+    decoded: Arc<Mutex<Option<DecodedManifest>>>,
+}
+
+impl std::fmt::Debug for FleetRegistry {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("FleetRegistry")
+            .field("layout", &self.layout)
+            .finish()
+    }
 }
 
 impl FleetRegistry {
@@ -66,12 +84,16 @@ impl FleetRegistry {
             validate_physical_directory(directory)?;
         }
         sync_directory(layout.fleet_root().as_path())?;
-        Ok(Self { layout })
+        Ok(Self {
+            layout,
+            decoded: Arc::default(),
+        })
     }
 
     pub fn open_existing(fleet_root: HeptaFleetRoot) -> Result<Self, FleetRegistryError> {
         let registry = Self {
             layout: fleet_root.layout(),
+            decoded: Arc::default(),
         };
         for directory in [
             registry.layout.fleet_root().as_path(),
@@ -270,10 +292,21 @@ impl FleetRegistry {
         }
         validate_private_directory(layout.matrix_root())?;
         validate_private_directory(layout.matrix_secrets_root())?;
-        let manifest: AgentManifest = toml::from_str(&read_regular_file(layout.agent_config())?)
-            .map_err(|error| {
+        // Always read the control file. Only decoding is a pure function of its bytes.
+        // Contention or poisoning falls back to parsing without delaying admission.
+        let source = read_regular_file(layout.agent_config())?;
+        let decoded = self.decoded.try_lock().ok().and_then(|slot| {
+            slot.as_ref()
+                .filter(|entry| entry.source.as_ref() == source.as_str())
+                .map(|entry| entry.value.clone())
+        });
+        let remember = decoded.is_none() && source.len() <= MAX_CACHED_MANIFEST_BYTES;
+        let manifest = match decoded {
+            Some(manifest) => manifest,
+            None => toml::from_str(&source).map_err(|error| {
                 FleetRegistryError::Corrupt(format!("invalid agent manifest: {error}"))
-            })?;
+            })?,
+        };
         manifest.validate(self.layout.fleet_root())?;
         if &manifest.agent_id != agent_id {
             return Err(FleetRegistryError::Corrupt(format!(
@@ -283,6 +316,12 @@ impl FleetRegistry {
         }
         let lifecycle = load_lifecycle(layout.run_root(), agent_id)?;
         let release_state = load_release_state(layout.releases_root(), agent_id)?;
+        if remember && let Ok(mut slot) = self.decoded.try_lock() {
+            *slot = Some(DecodedManifest {
+                source: source.into_boxed_str(),
+                value: manifest.clone(),
+            });
+        }
         Ok(AgentRecord {
             manifest,
             lifecycle,
