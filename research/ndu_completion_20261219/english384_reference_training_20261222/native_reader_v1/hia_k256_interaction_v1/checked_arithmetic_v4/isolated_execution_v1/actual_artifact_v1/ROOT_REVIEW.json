@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.hia.isolated-v4.failed-proof-root-review.v1",
+  "proof_accepted": false,
+  "all_original_files_full_read_and_pinned": true,
+  "original_file_count": 13,
+  "complete_original_H": true,
+  "previous_targeted_acceptance": "fdb10984b52f6d61d37ae0d15f519d2a7deae6ef",
+  "unchanged_source_runtime_originals": true,
+  "model_counts": {
+    "core_terminal_paths": 6,
+    "decoded_instructions": 205,
+    "machine_terminal_paths": 29,
+    "maximum_observed_stack_bytes": 448,
+    "symbolic_machine_steps": 688
+  },
+  "obligations": [
+    {
+      "elapsed_seconds": 0.004369118018075824,
+      "expected": "sat",
+      "name": "caller_contract_nonvacuous",
+      "query_file": "00-caller_contract_nonvacuous.smt2",
+      "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+      "reason_unknown": null,
+      "result": "sat",
+      "solver_timeout_ms": 59773
+    },
+    {
+      "elapsed_seconds": 0.00016259506810456514,
+      "expected": "unsat",
+      "name": "machine_memory_access_bounds",
+      "query_file": "01-machine_memory_access_bounds.smt2",
+      "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59767
+    },
+    {
+      "elapsed_seconds": 0.0009728700388222933,
+      "expected": "unsat",
+      "name": "sysv_stack_alignment_and_preservation",
+      "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+      "query_sha256": "087da2ef87ade870271b65af2c382c0fc5c749ee7bdc78954e6eff6074ad2083",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59765
+    },
+    {
+      "elapsed_seconds": 1.8631158219650388,
+      "expected": "unsat",
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "query_sha256": "b9c6420bf9fd83d2af5723c55d804356b6a45290d021c6cde07f9b65290038e3",
+      "reason_unknown": null,
+      "result": "unsat",
+      "solver_timeout_ms": 59749
+    },
+    {
+      "elapsed_seconds": 58.06712764292024,
+      "expected": "unsat",
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "query_sha256": "af3b25c5ed18360a0b56f173a216a229d3c3587f83edda8304e75c83adb1c2e9",
+      "reason_unknown": "timeout",
+      "result": "unknown",
+      "solver_timeout_ms": 57868
+    }
+  ],
+  "first_error": {
+    "message": "E_HIA_SAFE_CORE: validation deadline expired; no completed proof",
+    "type": "SafeCoreRejected"
+  },
+  "late_errors": [],
+  "remaining": "Same universal final-image refinement obligation; no failed obligation waived.",
+  "next_method_candidate": "existing terminal-cross-product.v1, subject to full coverage and all-cell results under original shared deadline"
+}
