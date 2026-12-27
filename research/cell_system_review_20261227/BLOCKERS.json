@@ -21,7 +21,7 @@
       "id": "empty_signal_policy_binding",
       "status": "closed",
       "result_or_exit": "Six production guard lines; original three regressions fail; fixed86 pass.",
-      "scope": "Exact-source isolated target crate; whole workspace dependency gate separate.",
+      "scope": "Regression reproduced on original code;fixed exact-source isolated and later standard-workspace target-crate suites both pass;not all repository suites.",
       "evidence": "validation/generator_context/FINAL_VALIDATION.json"
     },
     {
@@ -131,10 +131,11 @@
     },
     {
       "id": "T5_broadcast_cycle_mechanism",
-      "status": "T6_protocol_prepared_before_execution",
-      "result_or_exit": "Separately frozen training-only interval Armijo backtracking;three old-cycle regressions and24newfamilies;max4896nativecalls.",
-      "scope": "Only accepted-state cycling and finite known-model training progress;future task outcomes and all costs remain to be observed.",
-      "evidence": "t6/PROTOCOL.json"
+      "status": "closed_for_three_saved_regressions",
+      "result_or_exit": "T6 frozen before execution;3120 native calls;three old regressions make strict training progress without accepted cycles;independent80digit review passed;24 fresh pairs tie and one assessment case worsens.",
+      "scope": "Training acceptance mechanism for three disclosed old finite-model regressions;not global stationarity,fresh-task superiority,production adoption or RSI.",
+      "evidence": "t6/local/independent/hepta-cell-222d-t6-results-review.json"
     }
-  ]
+  ],
+  "T6_preexecution_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4"
 }
