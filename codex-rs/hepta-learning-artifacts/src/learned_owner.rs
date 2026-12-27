@@ -4,6 +4,12 @@
 //! Evaluator. It persists the bytes produced by a role runtime through the
 //! signed `StateCheckpointOwnerV1`; it does not invoke a model, choose an
 //! artifact, activate a route, or manufacture host/observer evidence.
+//!
+//! The host must retain its exclusive writer lease and protected state directory
+//! across construction, persistence and recovery. An indeterminate persistence
+//! result stops this handle's writes until an authenticated, synchronized reopen.
+//! Clones are staging snapshots, not independent writer leases. Historical reads
+//! do not authorize a current operation.
 
 use std::error::Error;
 use std::fmt;
@@ -64,9 +70,43 @@ pub struct DurableLearnedRoleOwnerV1 {
     definition: CellDefinitionV2,
     owner_id: StableId,
     state: StateCheckpointOwnerV1,
+    durability_recovery_required: bool,
 }
 
 impl DurableLearnedRoleOwnerV1 {
+    /// Whether this handle needs an explicit, authenticated file reopen.
+    /// Clones are staging snapshots, not independent host writer leases.
+    #[must_use]
+    pub fn durability_recovery_required(&self) -> bool {
+        self.durability_recovery_required
+    }
+
+    fn require_durable_ready(&self) -> Result<(), DurableLearnedRoleOwnerErrorV1> {
+        if self.durability_recovery_required {
+            return Err(DurableStateError::RecoveryRequired.into());
+        }
+        Ok(())
+    }
+
+    fn persist_candidate(
+        &mut self,
+        path: impl AsRef<std::path::Path>,
+        mut candidate: Self,
+        expected_digest: Option<Digest32>,
+    ) -> Result<(), DurableLearnedRoleOwnerErrorV1> {
+        self.require_durable_ready()?;
+        match candidate.persist_if_digest(path, expected_digest) {
+            Ok(_) => {
+                *self = candidate;
+                Ok(())
+            }
+            Err(error) => {
+                self.durability_recovery_required |= candidate.durability_recovery_required;
+                Err(error)
+            }
+        }
+    }
+
     pub fn new(
         definition: CellDefinitionV2,
         owner_id: StableId,
@@ -85,6 +125,7 @@ impl DurableLearnedRoleOwnerV1 {
             definition,
             owner_id,
             state,
+            durability_recovery_required: false,
         })
     }
 
@@ -108,6 +149,7 @@ impl DurableLearnedRoleOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableLearnedRoleOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.validate_step(step, &state_bytes)?;
         Ok(self.state.commit(
             operation_id,
@@ -151,7 +193,9 @@ impl DurableLearnedRoleOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableLearnedRoleOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         let mut candidate = self.clone();
         let receipt = candidate.commit_step(
             operation_id,
@@ -160,8 +204,7 @@ impl DurableLearnedRoleOwnerV1 {
             host_evidence_digest,
             observer_evidence_digest,
         )?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -194,6 +237,7 @@ impl DurableLearnedRoleOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableLearnedRoleOwnerErrorV1> {
+        self.require_durable_ready()?;
         if state_bytes.is_empty() {
             return Err(DurableLearnedRoleOwnerErrorV1::Binding("initial state"));
         }
@@ -217,7 +261,9 @@ impl DurableLearnedRoleOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableLearnedRoleOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         if expected_snapshot.is_some() {
             return Err(DurableLearnedRoleOwnerErrorV1::Binding(
                 "initial checkpoint exists",
@@ -230,8 +276,7 @@ impl DurableLearnedRoleOwnerV1 {
             host_evidence_digest,
             observer_evidence_digest,
         )?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -251,22 +296,29 @@ impl DurableLearnedRoleOwnerV1 {
     }
 
     pub fn persist(
-        &self,
+        &mut self,
         path: impl AsRef<Path>,
     ) -> Result<Digest32, DurableLearnedRoleOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist(path, &self.state.snapshot())?)
+        self.require_durable_ready()?;
+        let result = DurableStateOwnerV1::persist(path, &self.state.snapshot());
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn persist_if_digest(
-        &self,
+        &mut self,
         path: impl AsRef<Path>,
         expected_digest: Option<Digest32>,
     ) -> Result<Digest32, DurableLearnedRoleOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist_if_digest(
-            path,
-            &self.state.snapshot(),
-            expected_digest,
-        )?)
+        self.require_durable_ready()?;
+        let result =
+            DurableStateOwnerV1::persist_if_digest(path, &self.state.snapshot(), expected_digest);
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn reopen(
@@ -287,17 +339,20 @@ impl DurableLearnedRoleOwnerV1 {
             .find(|(cell_id, _)| *cell_id == owner.definition.cell_id)
             .map(|(_, digest)| *digest)
             .ok_or(DurableLearnedRoleOwnerErrorV1::Binding("active state head"))?;
+        let active_generation = snapshot
+            .entries
+            .iter()
+            .filter(|(receipt, _)| {
+                receipt.cell_id == owner.definition.cell_id && receipt.state_digest == active_head
+            })
+            .map(|(receipt, _)| receipt.generation)
+            .max();
         if snapshot.active_heads.len() != 1
             || snapshot.entries.iter().any(|(receipt, _)| {
                 receipt.cell_id != owner.definition.cell_id
                     || receipt.state_schema_digest != owner.definition.state_schema_digest
             })
-            || !snapshot.entries.iter().rev().any(|(receipt, _)| {
-                receipt.cell_id == owner.definition.cell_id
-                    && receipt.state_digest == active_head
-                    && receipt.generation == owner.definition.generation
-                    && receipt.state_schema_digest == owner.definition.state_schema_digest
-            })
+            || active_generation != Some(owner.definition.generation)
         {
             return Err(DurableLearnedRoleOwnerErrorV1::Binding(
                 "checkpoint definition",
@@ -315,6 +370,7 @@ impl DurableLearnedRoleOwnerV1 {
         &mut self,
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, DurableLearnedRoleOwnerErrorV1> {
+        self.require_durable_ready()?;
         if receipt.cell_id != self.definition.cell_id
             || receipt.generation != self.definition.generation
             || receipt.state_schema_digest != self.definition.state_schema_digest
@@ -331,11 +387,12 @@ impl DurableLearnedRoleOwnerV1 {
         path: impl AsRef<Path>,
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, DurableLearnedRoleOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         let mut candidate = self.clone();
         let bytes = candidate.rollback(receipt)?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(bytes)
     }
 
@@ -343,6 +400,7 @@ impl DurableLearnedRoleOwnerV1 {
         &mut self,
         reason_digest: Digest32,
     ) -> Result<StateTombstoneReceiptV1, DurableLearnedRoleOwnerErrorV1> {
+        self.require_durable_ready()?;
         Ok(self.state.tombstone(
             self.definition.cell_id.clone(),
             self.definition.generation,
@@ -355,11 +413,12 @@ impl DurableLearnedRoleOwnerV1 {
         path: impl AsRef<Path>,
         reason_digest: Digest32,
     ) -> Result<StateTombstoneReceiptV1, DurableLearnedRoleOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         let mut candidate = self.clone();
         let receipt = candidate.tombstone(reason_digest)?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -390,7 +449,7 @@ impl DurableLearnedRoleOwnerV1 {
     }
 }
 
-#[cfg(all(test, unix))]
+#[cfg(all(test, any(unix, windows)))]
 mod tests {
     use super::*;
     use crate::test_support::FixtureValue;
@@ -400,15 +459,16 @@ mod tests {
     use codex_hepta_types::CellStepStatusV1;
     use codex_hepta_types::CellUpdateModeV1;
     use codex_hepta_types::Generation;
+    use pretty_assertions::assert_eq;
 
     fn d(seed: u8) -> Digest32 {
         Digest32::from_array([seed; 32])
     }
-    fn id(value: &str) -> StableId {
+    pub(super) fn id(value: &str) -> StableId {
         StableId::new(value).fixture("id")
     }
 
-    fn definition() -> CellDefinitionV2 {
+    pub(super) fn definition() -> CellDefinitionV2 {
         let role = CellRoleV1::Representation;
         let capability_profile = CellCapabilityProfileV1 {
             role,
@@ -539,3 +599,7 @@ mod tests {
         let _ = std::fs::remove_file(path);
     }
 }
+
+#[cfg(all(test, any(unix, windows)))]
+#[path = "learned_owner_recovery_tests.rs"]
+mod recovery_tests;

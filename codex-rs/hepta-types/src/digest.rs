@@ -102,10 +102,8 @@ impl fmt::Debug for Digest32 {
 
 impl fmt::Display for Digest32 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for byte in self.0 {
-            write!(formatter, "{byte:02x}")?;
-        }
-        Ok(())
+        let output = sha2::digest::Output::<Sha256>::from(self.0);
+        write!(formatter, "{output:x}")
     }
 }
 

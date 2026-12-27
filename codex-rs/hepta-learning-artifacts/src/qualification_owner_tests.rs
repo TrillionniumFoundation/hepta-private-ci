@@ -13,6 +13,8 @@ use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Generation;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).fixture("stable id")
@@ -124,12 +126,21 @@ impl RoleQualificationStepExecutorV1 for FixtureExecutor {
 
 fn setup() -> (
     ProductionRoleQualificationOwnerV1<FixtureExecutor>,
-    std::path::PathBuf,
+    tempfile::TempDir,
 ) {
-    let root = crate::test_support::artifact_test_dir().keep();
+    setup_for_definition(definition())
+}
+
+fn setup_for_definition(
+    mut definition: CellDefinitionV2,
+) -> (
+    ProductionRoleQualificationOwnerV1<FixtureExecutor>,
+    tempfile::TempDir,
+) {
+    let fixture = crate::test_support::artifact_test_dir();
+    let root = fixture.path().to_path_buf();
     let artifact_relative = std::path::PathBuf::from("representation.bundle");
     let bytes = b"representation-parameter-bundle-v1";
-    let mut definition = definition();
     definition.parameter_bundle_digest = Digest32::of_bytes(bytes);
     let manifest = parameter_manifest(&definition, bytes);
 
@@ -229,7 +240,7 @@ fn setup() -> (
         /*observer_evidence_digest*/ None,
     )
     .fixture("qualification owner");
-    (owner, root)
+    (owner, fixture)
 }
 
 #[test]
@@ -252,7 +263,7 @@ fn qualification_owner_reloads_cas_commits_runtime_state_and_restarts() {
         .expect("restart");
     assert!(restart.recovered);
     assert!(!restart.no_resurrection_verified);
-    std::fs::remove_dir_all(root).expect("cleanup");
+    root.close().expect("cleanup");
 }
 
 #[test]
@@ -273,5 +284,105 @@ fn qualification_owner_rollback_uses_checkpoint_owner_and_rejects_unsupported_fa
         owner.exercise_fault(RoleQualificationFaultKindV1::PowerLossRecovery),
         Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
     );
-    std::fs::remove_dir_all(root).expect("cleanup");
+    root.close().expect("cleanup");
+}
+
+#[test]
+fn real_qualification_steps_keep_equal_inputs_in_distinct_cell_namespaces() {
+    let (mut first, first_root) = setup_for_definition(definition());
+    let mut second_definition = definition();
+    second_definition.cell_id = id("cell.qualification.rep.second");
+    let (mut second, second_root) = setup_for_definition(second_definition);
+    let frontier = digest(/*seed*/ 70);
+    let first_step = first.step(frontier).expect("first actual step");
+    let second_step = second.step(frontier).expect("second actual step");
+    assert_eq!(
+        first_step.state_successor_digest,
+        second_step.state_successor_digest
+    );
+    assert_ne!(
+        first.current_state.operation_id,
+        second.current_state.operation_id
+    );
+    for owner in [&first, &second] {
+        let persisted = crate::DurableStateOwnerV1::load(&owner.state_path)
+            .expect("actual persisted checkpoint");
+        let receipt = &persisted.entries.last().expect("committed step").0;
+        assert_eq!(receipt, &owner.current_state);
+        assert_eq!(receipt.cell_id, owner.definition.cell_id);
+        let reopened = DurableLearnedRoleOwnerV1::reopen(
+            &owner.state_path,
+            owner.definition.clone(),
+            id("state.owner.rep"),
+            SigningKey::from_bytes(&[41; 32]),
+        )
+        .expect("actual authenticated cold reopen");
+        assert_eq!(
+            Digest32::of_bytes(&reopened.reload(receipt).expect("actual state bytes")),
+            receipt.state_digest
+        );
+    }
+    first_root.close().expect("first cleanup");
+    second_root.close().expect("second cleanup");
+}
+
+#[test]
+fn uncertain_qualification_owner_cannot_be_reconstructed_as_ready() {
+    let (mut owner, root) = setup();
+    let confirmed = std::fs::read(&owner.state_path).expect("confirmed checkpoint");
+    let digest = Digest32::of_bytes(&confirmed);
+    let temporary = owner
+        .state_path
+        .with_extension(format!("tmp-{}-{digest}", std::process::id()));
+    let retained = b"pre-existing staging bytes";
+    std::fs::write(&temporary, retained).expect("retained stage");
+    assert!(matches!(
+        owner.persist_state(),
+        Err(ProductionRoleQualificationOwnerErrorV1::State(
+            DurableLearnedRoleOwnerErrorV1::Durable(
+                crate::DurableStateError::Indeterminate {
+                    snapshot_digest: Some(observed),
+                    ..
+                }
+            )
+        )) if observed == digest
+    ));
+    assert!(owner.state_owner.durability_recovery_required());
+    let refused = ProductionRoleQualificationOwnerV1::new(
+        owner.definition.clone(),
+        owner.artifact.clone(),
+        owner.artifact_receipt.clone(),
+        owner.artifact_owner.clone(),
+        owner.artifact_write.clone(),
+        owner.registry.clone(),
+        &owner.artifact_root,
+        &owner.artifact_relative,
+        owner.state_owner.clone(),
+        &owner.state_path,
+        owner.initial_state.clone(),
+        FixtureExecutor,
+        /*host_evidence_digest*/ None,
+        /*observer_evidence_digest*/ None,
+    );
+    assert!(matches!(
+        refused,
+        Err(ProductionRoleQualificationOwnerErrorV1::Durable(
+            crate::DurableStateError::RecoveryRequired
+        ))
+    ));
+    let state_before = owner.current_state.clone();
+    assert_eq!(
+        owner.step(Digest32::of_bytes(b"blocked qualification input")),
+        Err(RoleQualificationOwnerErrorV1::StateUnavailable)
+    );
+    assert_eq!(owner.current_state, state_before);
+    assert_eq!(
+        std::fs::read(&owner.state_path).expect("checkpoint remains exact"),
+        confirmed
+    );
+    assert_eq!(
+        std::fs::read(&temporary).expect("stage remains exact"),
+        retained
+    );
+    root.close().expect("cleanup");
 }

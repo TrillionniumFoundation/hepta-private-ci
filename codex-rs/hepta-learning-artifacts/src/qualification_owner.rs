@@ -81,13 +81,11 @@ impl Error for RoleQualificationExecutorErrorV1 {}
 
 /// Executor for one real typed learned-role runtime output.
 ///
-/// The caller supplies the concrete adapter input, the adapter context, and
-/// the exact bytes produced by its state owner.  This is the production bridge
-/// for Representation, Predictor, Value, Decision and Evaluator: it invokes
-/// the role adapter, verifies every definition/frontier binding, and only then
-/// hands the state-fenced step to [`ProductionRoleQualificationOwnerV1`].
-/// There is deliberately no fallback that hashes an input frontier into state
-/// bytes.
+/// The caller supplies the already produced typed input, adapter context and
+/// exact state bytes. The adapter checks definition/frontier/state bindings
+/// before handing the step to the existing qualification owner. No model or
+/// product dispatch is performed and no evidence or capability is fabricated.
+/// Consumption is per instance; a clone is not a globally unique capability.
 #[derive(Clone, Debug)]
 pub struct AdapterRoleQualificationExecutorV1 {
     input: LearnedRoleRuntimeInputV1,
@@ -127,6 +125,9 @@ impl RoleQualificationStepExecutorV1 for AdapterRoleQualificationExecutorV1 {
         if self.consumed {
             return Err(RoleQualificationExecutorErrorV1::Unavailable);
         }
+        definition
+            .validate()
+            .map_err(|_| RoleQualificationExecutorErrorV1::Binding("definition"))?;
         let capability_digest = definition
             .capability_digest()
             .map_err(|_| RoleQualificationExecutorErrorV1::Binding("capability"))?;
@@ -249,7 +250,7 @@ where
         registry: ArtifactRegistry,
         artifact_root: impl AsRef<Path>,
         artifact_relative: impl AsRef<Path>,
-        state_owner: DurableLearnedRoleOwnerV1,
+        mut state_owner: DurableLearnedRoleOwnerV1,
         state_path: impl AsRef<Path>,
         initial_state: StateCommitReceiptV1,
         executor: E,
@@ -312,7 +313,7 @@ where
         validate_relative_path(&artifact_relative)?;
         let artifact_root = artifact_root.as_ref().to_path_buf();
         let state_path = state_path.as_ref().to_path_buf();
-        ensure_state_snapshot(&state_owner, &state_path)?;
+        ensure_state_snapshot(&mut state_owner, &state_path)?;
         Ok(Self {
             definition,
             artifact,
@@ -355,7 +356,7 @@ where
 
     /// Persist the current state owner snapshot.  The caller can use the
     /// returned digest as the external restart witness.
-    pub fn persist_state(&self) -> Result<Digest32, ProductionRoleQualificationOwnerErrorV1> {
+    pub fn persist_state(&mut self) -> Result<Digest32, ProductionRoleQualificationOwnerErrorV1> {
         Ok(self.state_owner.persist(&self.state_path)?)
     }
 
@@ -382,9 +383,9 @@ where
         digest: Digest32,
     ) -> Result<StableId, ProductionRoleQualificationOwnerErrorV1> {
         StableId::new(format!(
-            "{domain}.{}.{}",
-            self.definition.generation.get(),
-            digest
+            "{domain}.{}.{}.{digest}",
+            self.definition.cell_id,
+            self.definition.generation.get()
         ))
         .map_err(|_| ProductionRoleQualificationOwnerErrorV1::EmptyId("operation"))
     }
@@ -643,9 +644,12 @@ fn validate_relative_path(path: &Path) -> Result<(), ProductionRoleQualification
 }
 
 fn ensure_state_snapshot(
-    owner: &DurableLearnedRoleOwnerV1,
+    owner: &mut DurableLearnedRoleOwnerV1,
     path: &Path,
 ) -> Result<(), ProductionRoleQualificationOwnerErrorV1> {
+    if owner.durability_recovery_required() {
+        return Err(crate::DurableStateError::RecoveryRequired.into());
+    }
     match crate::DurableStateOwnerV1::snapshot_digest(path)? {
         Some(_) => {
             let persisted = crate::DurableStateOwnerV1::load(path)?;
@@ -662,6 +666,6 @@ fn ensure_state_snapshot(
     Ok(())
 }
 
-#[cfg(all(test, unix))]
+#[cfg(all(test, any(unix, windows)))]
 #[path = "qualification_owner_tests.rs"]
 mod tests;

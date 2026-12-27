@@ -93,8 +93,8 @@ fn move_to_timestamp(
     moved_path
 }
 
-async fn indexed_store(home: &Path) -> LocalThreadStore {
-    let mut config = test_config(home);
+async fn indexed_store(home: &Path) -> std::io::Result<LocalThreadStore> {
+    let mut config = test_config(home)?;
     let mut rollout_config = RolloutConfig {
         codex_home: config.codex_home.clone(),
         sqlite: config.sqlite.clone(),
@@ -106,7 +106,7 @@ async fn indexed_store(home: &Path) -> LocalThreadStore {
         .await
         .expect("backfill legacy thread metadata");
     config.sqlite = rollout_config.sqlite;
-    LocalThreadStore::new(config, Some(state_db))
+    Ok(LocalThreadStore::new(config, Some(state_db)))
 }
 
 #[tokio::test]
@@ -114,7 +114,9 @@ async fn records_and_advances_checked_thread() {
     let home = TempDir::new().expect("create Codex home");
     let legacy_thread_id = ThreadId::new();
     let legacy_path = write_rollout(home.path(), legacy_thread_id, ThreadHistoryMode::Legacy);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts_on_startup()
@@ -174,7 +176,9 @@ async fn checks_rollouts_within_the_cursor_lookback() {
         "2025/01/03",
         "2025-01-03T12-00-00",
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     let cursor = super::thread_creation_cursor(&newer_path).expect("newer rollout cursor");
     store
         .state_db()
@@ -204,7 +208,9 @@ async fn recovers_pending_migrations_behind_the_checked_thread() {
     let home = TempDir::new().expect("create Codex home");
     let thread_id = ThreadId::new();
     let path = write_rollout(home.path(), thread_id, ThreadHistoryMode::Legacy);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts_on_startup()
@@ -245,7 +251,9 @@ async fn waits_for_a_live_writer_before_migrating() {
     let home = TempDir::new().expect("create Codex home");
     let thread_id = ThreadId::new();
     let path = write_rollout(home.path(), thread_id, ThreadHistoryMode::Legacy);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     let live_writer_guard = store.live_writer_locks.lock(thread_id).await;
     let migration_store = store.clone();
     let mut migration = tokio::spawn(async move {
@@ -287,7 +295,9 @@ async fn rechecks_changed_empty_rollouts() {
     );
     let restored_contents = fs::read(&empty_path).expect("read rollout before emptying");
     fs::write(&empty_path, []).expect("empty rollout");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts_on_startup()

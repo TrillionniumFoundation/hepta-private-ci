@@ -160,7 +160,11 @@ impl crate::AnchorWitnessStore for RevokeAfterWitness {
     ) -> Result<(), WitnessStoreError> {
         self.witness.compare_and_swap(before, next)?;
         if self.at.load(Ordering::SeqCst) == next.sequence {
-            *self.current.0.lock().unwrap() = (None, None);
+            *self
+                .current
+                .0
+                .lock()
+                .map_err(|_| WitnessStoreError::Unavailable)? = (None, None);
         }
         Ok(())
     }

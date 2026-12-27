@@ -21,6 +21,7 @@ mod differentiation_types;
 mod durable_registry;
 mod generator_v3;
 mod legacy;
+mod live_registry_integrity;
 mod memory_budget;
 mod parameter_mutation_policy_v1;
 mod parameter_v2;
@@ -261,3 +262,7 @@ mod robustness_tests;
 
 #[cfg(test)]
 mod differentiation_test_support;
+
+#[cfg(test)]
+#[path = "live_registry_integrity_tests.rs"]
+mod live_registry_integrity_tests;

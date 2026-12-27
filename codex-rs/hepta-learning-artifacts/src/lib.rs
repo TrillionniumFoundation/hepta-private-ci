@@ -19,6 +19,7 @@ mod memory_read_qualification;
 mod plasticity_owner;
 mod production_owner;
 mod qualification_owner;
+mod snapshot_directory;
 mod typed_candidate_v5;
 mod typed_role;
 pub use cell_split::CellArtifactCasReceiptV1;
