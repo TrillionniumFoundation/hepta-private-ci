@@ -60,6 +60,19 @@ pub(super) fn product_for_prepared(
     snapshot: Digest32,
     directory: &Path,
 ) -> (AgentdIntuitionProductInvocationV1, Arc<IntuitionPolicyLearningSink>) {
+    sign_checkpoint_policy(
+        state, record, request, snapshot, directory, digest("fixture:feature-snapshot"),
+    )
+}
+
+pub(super) fn sign_checkpoint_policy(
+    state: &AgentdState,
+    record: &RunStartRecordV1,
+    request: &CalibratedDecisionRequestV1,
+    snapshot: Digest32,
+    directory: &Path,
+    feature_snapshot_digest: Digest32,
+) -> (AgentdIntuitionProductInvocationV1, Arc<IntuitionPolicyLearningSink>) {
     let now = crate::authbus_ingress::now_ms().expect("real owner clock");
     let expires_at = now.checked_add(60_000).unwrap().min(record.authentication.expires_at_ms);
     assert!(now < expires_at);
@@ -163,7 +176,7 @@ pub(super) fn product_for_prepared(
     };
     let scoring = ScoringCommitmentV2 {
         model_artifact_digest: profile.scorer.model_digest,
-        feature_snapshot_digest: digest("fixture:feature-snapshot"),
+        feature_snapshot_digest,
         feature_schema_digest: profile.scorer.feature_schema_digest,
         scorer_contract_digest: profile.scorer.scorer_contract_digest,
         candidate_identity_digest: canonical_candidate_identity_digest_v2(&request.candidates).unwrap(),

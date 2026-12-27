@@ -30,10 +30,19 @@ type OpenRun = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<AgentdCommit
     + Send
     + Sync;
 
+type OpenPublishedRun = dyn Fn(
+        &AgentdIdentity,
+        &RunStartRecordV1,
+        &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<AgentdCommittedRunV1, AgentdError>
+    + Send
+    + Sync;
+
 #[derive(Clone)]
 pub(crate) enum InvocationSource {
     Provider(Arc<dyn AgentdIntelligenceInvocationProviderV1>),
     Committed(Arc<OpenRun>),
+    PublishedCommitted(Arc<OpenPublishedRun>),
 }
 
 impl InvocationSource {
@@ -52,32 +61,46 @@ impl InvocationSource {
         record: &RunStartRecordV1,
         objective: Option<&crate::AgentdCanonicalObjectiveMaterialV1<'_>>,
     ) -> Result<(AgentdIntelligenceInvocationV1, RunPorts), AgentdError> {
-        match self {
-            Self::Provider(provider) => Ok((
-                match objective {
+        let run = match self {
+            Self::Provider(provider) => {
+                let invocation = match objective {
                     Some(objective) => provider.build_published(identity, record, objective)?,
                     None => provider.build(identity, record)?,
-                },
-                RunPorts::Provider(Arc::clone(provider)),
-            )),
-            Self::Committed(open) => {
-                let AgentdCommittedRunV1 {
-                    request,
-                    mut inputs,
-                    cell,
-                    evaluation,
-                } = open(identity, record)?;
-                inputs.signed_evaluation = None;
-                Ok((
-                    AgentdIntelligenceInvocationV1 {
-                        request,
-                        inputs,
-                        intuition_product: None,
-                    },
-                    RunPorts::Committed(cell, evaluation),
-                ))
+                };
+                return Ok((invocation, RunPorts::Provider(Arc::clone(provider))));
             }
-        }
+            Self::Committed(open) => open(identity, record)?,
+            Self::PublishedCommitted(open) => {
+                let material = objective.ok_or_else(|| {
+                    AgentdError::Invalid(
+                        "agentd.intelligence.published_material_required".to_string(),
+                    )
+                })?;
+                material.require_record(record)?;
+                let run = open(identity, record, material)?;
+                material.require_inputs(
+                    &run.inputs.objective_envelope,
+                    &run.inputs.objective_profile,
+                    &run.inputs.objective_context,
+                )?;
+                run
+            }
+        };
+        let AgentdCommittedRunV1 {
+            request,
+            mut inputs,
+            cell,
+            evaluation,
+        } = run;
+        inputs.signed_evaluation = None;
+        Ok((
+            AgentdIntelligenceInvocationV1 {
+                request,
+                inputs,
+                intuition_product: None,
+            },
+            RunPorts::Committed(cell, evaluation),
+        ))
     }
 }
 

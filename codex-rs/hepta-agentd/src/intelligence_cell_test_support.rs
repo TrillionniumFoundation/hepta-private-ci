@@ -78,7 +78,7 @@ impl CellInferenceReadbackPortV1 for Control {
 
 #[path = "intelligence_cell_scoring_test_fixture.rs"]
 mod scoring_fixture;
-pub(super) use scoring_fixture::Scorer;
+pub(in crate::intelligence_product::tests) use scoring_fixture::Scorer;
 pub(in crate::intelligence_product::tests) use scoring_fixture::definition;
 
 pub(in crate::intelligence_product::tests) fn stage(
@@ -106,6 +106,29 @@ pub(in crate::intelligence_product::tests) fn stage_for_agent(
     capture: Arc<Mutex<Vec<CellWitnessedCheckpointV1>>>,
     agent_id: &str,
 ) -> Box<dyn AgentdCellStageV1> {
+    let profile_rule = control
+        .lock()
+        .expect("control")
+        .risk_rule
+        .unwrap_or(CanonicalRiskRuleV1::HighOnlySlowPath);
+    stage_with_scorer(
+        path,
+        fixture,
+        observation,
+        control,
+        Scorer(capture, profile_rule),
+        agent_id,
+    )
+}
+
+pub(in crate::intelligence_product::tests) fn stage_with_scorer(
+    path: &Path,
+    fixture: &Fixture,
+    observation: u8,
+    control: Arc<Mutex<ControlState>>,
+    scorer: impl AgentdCellScoringPortV1 + Send + 'static,
+    agent_id: &str,
+) -> Box<dyn AgentdCellStageV1> {
     let (step, definition, file, witness) = components(path, fixture, observation, agent_id);
     let scope = step.scope.clone();
     let run = CellPopulationRunV1::open(
@@ -120,11 +143,6 @@ pub(in crate::intelligence_product::tests) fn stage_for_agent(
         /*max_records*/ 32,
     )
     .expect("population");
-    let profile_rule = control
-        .lock()
-        .expect("control")
-        .risk_rule
-        .unwrap_or(CanonicalRiskRuleV1::HighOnlySlowPath);
     let clock = Arc::clone(&control);
     Box::new(
         AgentdCellPopulationStageV1::new(
@@ -133,7 +151,7 @@ pub(in crate::intelligence_product::tests) fn stage_for_agent(
             Control(control),
             move || clock.lock().expect("clock").now_micros.unwrap_or(11),
             step,
-            Scorer(capture, profile_rule),
+            scorer,
         )
         .expect("stage"),
     )

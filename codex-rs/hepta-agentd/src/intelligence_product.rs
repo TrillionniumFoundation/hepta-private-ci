@@ -891,6 +891,8 @@ mod tests;
 pub(crate) use tests::unprepared_invocation_fixture;
 
 #[cfg(test)]
+pub(crate) use tests::published_committed;
+#[cfg(test)]
 pub(crate) use tests::PreparedPublishedFixture;
 #[cfg(test)]
 pub(crate) use tests::prepare_published_fixture;

@@ -377,3 +377,32 @@ fn configured_factory_error_never_uses_a_supplied_policy() {
         Err(AgentdError::Invalid(message)) if message == "owner not ready"
     ));
 }
+
+#[test]
+fn published_committed_owner_cannot_run_without_material_or_mix_sources() {
+    let (_temp, config) = fixture();
+    let selected = runner(&config);
+    let identity = config.identity().clone();
+    let record = crate::objective_runtime::test_run_start_record(
+        "run.unpublished",
+        /*sequence*/ 1,
+        codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled,
+    );
+    let paired = config
+        .with_published_committed_intelligence_v1(selected, |_, _, _| {
+            panic!("no authenticated publication")
+        })
+        .expect("install publication owner once");
+    let source = paired.intelligence_invocation_provider().expect("source");
+    assert!(matches!(
+        source.build(&identity, &record),
+        Err(AgentdError::Invalid(message))
+            if message == "agentd.intelligence.published_material_required"
+    ));
+    let provider = Arc::new(UnusedProvider(Arc::new(AtomicUsize::new(0))));
+    assert!(matches!(
+        paired.with_intelligence_invocation_provider(provider),
+        Err(AgentdError::Invalid(message))
+            if message == "intelligence invocation provider already configured"
+    ));
+}

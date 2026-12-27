@@ -621,6 +621,29 @@ impl AgentdConfig {
             )
     }
 
+    /// Bind a committed Cell and its evaluator to the authenticated publication.
+    /// The borrowed material is available only while opening the run. The factory
+    /// must return the admitted inputs unchanged and defer execution to the worker.
+    /// Each retry must reopen the same durable owners using the original run ID.
+    pub fn with_published_committed_intelligence_v1(
+        self,
+        runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
+        open: impl Fn(
+            &AgentdIdentity,
+            &codex_hepta_learning_ledger::RunStartRecordV1,
+            &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
+        ) -> Result<crate::AgentdCommittedRunV1, AgentdError>
+        + Send
+        + Sync
+        + 'static,
+    ) -> Result<Self, AgentdError> {
+        let source = crate::intelligence_run_binding::InvocationSource::PublishedCommitted(
+            std::sync::Arc::new(open),
+        );
+        self.with_intelligence_product_runner(runner)?
+            .with_invocation_source(source)
+    }
+
     fn with_invocation_source(
         mut self,
         provider: crate::intelligence_run_binding::InvocationSource,

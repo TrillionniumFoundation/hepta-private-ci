@@ -478,3 +478,6 @@ async fn expired_durable_window_precedes_owner_admission() {
     ));
     assert_eq!(runner.worker_slots.available_permits(), MAX_CANONICAL_OWNER_WORKERS);
 }
+
+#[path = "intelligence_published_committed_fixture.rs"]
+pub(crate) mod published_committed;

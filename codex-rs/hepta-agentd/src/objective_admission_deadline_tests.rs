@@ -110,3 +110,6 @@ async fn real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_p
     assert_eq!(after.records(), before.records());
     assert_eq!(owner.get(&id(&submission.body.run_id)).unwrap(), Some(durable));
 }
+
+#[path = "objective_published_commit_tests.rs"]
+mod published_commit;
