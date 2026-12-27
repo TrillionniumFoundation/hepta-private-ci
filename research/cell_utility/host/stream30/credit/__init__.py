@@ -1,0 +1,1 @@
+"""Bounded cross-entry substitution under explicit local synthetic approvals."""
