@@ -85,16 +85,36 @@ class Timed(Observed):
         return report
 
 
-def child(role,root,variant,binary=None):
+def execute(program,mode,variant,ac,b,binary):
+    with ExitStack() as stack:
+        def spawn(role,folder,*args):
+            return stack.enter_context(subprocess.Popen([sys.executable,"-B","-S",program,role,folder,
+                                     variant,*args],stdin=subprocess.PIPE,stdout=subprocess.PIPE))
+        scoring = spawn("B",b)
+        agent = spawn("AC",ac,binary)
+        try:
+            channel = relay(mode,agent.stdin,agent.stdout,scoring.stdin,scoring.stdout)
+            for proc in (agent,scoring):
+                require(proc.wait(timeout=35)==0 and not proc.stdout.read(1),"child")
+        finally:
+            for proc in (agent,scoring):
+                if proc.poll() is None:
+                    proc.terminate()
+                    proc.wait(timeout=20)
+    return channel
+
+
+def child(role,root,variant,binary=None,*,assemble=None):
     limits()
     info = json.loads((root/"assignment").read_bytes())
     pins = info["pins"]
     require(set(pins)==set(role),"separation")
+    assembly = {} if assemble is None else {"assemble":assemble}
     if variant=="serial":
         if role=="B":
             settle(root)
         else:
-            experiment(root,binary,Timed,observed=True)
+            experiment(root,binary,Timed,observed=True,**assembly)
         return
     with TemporaryDirectory(prefix="p-",dir="/tmp") as tmp,ExitStack() as stack:
         addresses = {key:stack.enter_context(launch(root/key,pin,str(Path(tmp)/key))) for key,pin in pins.items()}
@@ -105,7 +125,7 @@ def child(role,root,variant,binary=None):
                 def __init__(self,folder,pin):
                     super().__init__(folder,pin)
                     self.args = [sys.executable,"-B","-S",RESIDENT,"score",folder,pin,addresses[folder.name]]
-            experiment(root,binary,Timed,observed=True,scorer=Persistent)
+            experiment(root,binary,Timed,observed=True,scorer=Persistent,**assembly)
 
 
 def trial(binary,z,sensor,root,mode,variant):
@@ -122,21 +142,7 @@ def trial(binary,z,sensor,root,mode,variant):
     with (ac/"public").open("xb") as out:
         out.write((b/"public").read_bytes())
     marked = now()
-    with ExitStack() as stack:
-        def spawn(role,folder,*args):
-            return stack.enter_context(subprocess.Popen([sys.executable,"-B","-S",SELF,role,folder,
-                                     variant,*args],stdin=subprocess.PIPE,stdout=subprocess.PIPE))
-        scoring = spawn("B",b)
-        agent = spawn("AC",ac,binary)
-        try:
-            channel = relay(mode,agent.stdin,agent.stdout,scoring.stdin,scoring.stdout)
-            for proc in (agent,scoring):
-                require(proc.wait(timeout=35)==0 and not proc.stdout.read(1),"child")
-        finally:
-            for proc in (agent,scoring):
-                if proc.poll() is None:
-                    proc.terminate()
-                    proc.wait(timeout=20)
+    channel = execute(SELF,mode,variant,ac,b,binary)
     dispatched = now()
     after = usage()
     left,right = review(z,ac),review(z,b)

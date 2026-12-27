@@ -107,7 +107,14 @@ def actor(ids,table,blocks,obs,cases):
     check(tape.hexdigest()==obs["transcript"] and control.hexdigest()==obs["fences"] and len(markers)==80)
     return tables
 
-def verify(folder,year,root,role):
+def provenance(role,mode,timed):
+    names = ("fremont_live.py",)
+    if timed:
+        names += ("fremont_timing.py","settle_timing.py")
+    return wire([role,mode,*(digest((HERE/f).read_bytes()) for f in names)])
+
+
+def verify(folder,year,root,role,*,timed=False):
     mode = f"fremont{year}"
     ids,table,_ = source(folder,year,role)
     raw = (root/"observed").read_bytes()
@@ -116,7 +123,7 @@ def verify(folder,year,root,role):
     check(wire(obs)==raw and info["mode"]==obs["mode"]==mode and not (root/"failure").exists())
     check(info["ids"]==ids and obs["role"]==role and set(info["pins"])==set(role))
     check(all((root/k).exists()==(k in role) for k in "ABC"))
-    check((root/"started").read_bytes()==wire([role,mode,digest((HERE/"fremont_live.py").read_bytes())]))
+    check((root/"started").read_bytes()==provenance(role,mode,timed))
     public = (root/"public").read_bytes()
     check(digest(public)==recorded("fremont_b.json")["entries"][mode]["public"])
     check(mode==json.loads(public)[0])
