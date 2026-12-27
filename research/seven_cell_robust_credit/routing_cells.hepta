@@ -1,0 +1,71 @@
+hia-asm.v1 hepta.hia.program.v8 routing
+exports(routing_score,routing_decide)
+fn routing_score(x:u64,a:u64,b:u64,c:u64,d:u64,e:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,a:u64,b:u64,c:u64,d:u64,e:u64)
+  top:u64 = const() {"value":254}
+  xok:bool = compare.le(x,top)
+  aok:bool = compare.le(a,top)
+  bok:bool = compare.le(b,top)
+  cok:bool = compare.le(c,top)
+  dok:bool = compare.le(d,top)
+  eok:bool = compare.le(e,top)
+  xa:bool = bool.and(xok,aok)
+  bc:bool = bool.and(bok,cok)
+  de:bool = bool.and(dok,eok)
+  first:bool = bool.and(xa,bc)
+  ok:bool = bool.and(first,de)
+  branch ok choose(x,a,b,c,d,e) invalid()
+block choose(s:u64,t:u64,u:u64,v:u64,w:u64,r:u64)
+  shift:u64 = const() {"value":127}
+  low:bool = compare.lt(s,shift)
+  branch low left(s,t,u,v,r) right(s,t,u,v,w,r)
+block left(lx:u64,la:u64,lb:u64,lc:u64,le:u64)
+  bias:u64 = const() {"value":2540}
+  l2:u64 = const() {"value":2}
+  l4:u64 = const() {"value":4}
+  p:u64 = int.mul.checked(lx,l4)
+  q:u64 = int.mul.checked(lb,l2)
+  n:u64 = int.mul.checked(le,l2)
+  pos:u64 = int.add.checked(p,q)
+  pos2:u64 = int.add.checked(pos,la)
+  up:u64 = int.add.checked(pos2,bias)
+  neg:u64 = int.add.checked(n,lc)
+  vl:u64 = int.sub.checked(up,neg)
+  ret(vl)
+block right(rx:u64,ra:u64,rb:u64,rc:u64,rd:u64,re:u64)
+  off:u64 = const() {"value":1905}
+  r2:u64 = const() {"value":2}
+  r4:u64 = const() {"value":4}
+  f:u64 = int.add.checked(rx,rc)
+  g:u64 = int.mul.checked(f,r2)
+  h:u64 = int.mul.checked(ra,r4)
+  i:u64 = int.add.checked(rd,re)
+  j:u64 = int.add.checked(g,h)
+  k:u64 = int.add.checked(i,j)
+  plus:u64 = int.add.checked(k,off)
+  vr:u64 = int.sub.checked(plus,rb)
+  ret(vr)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn routing_decide(total:u64,gap:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,gap:u64)
+  hi:u64 = const() {"value":6096}
+  cap:u64 = const() {"value":8000000}
+  valid:bool = compare.le(total,hi)
+  plausible:bool = compare.le(gap,cap)
+  ok:bool = bool.and(valid,plausible)
+  branch ok decide(total,gap) invalid()
+block decide(s:u64,d:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  offset:u64 = const() {"value":3048}
+  price:u64 = int.add.checked(d,offset)
+  better:bool = compare.gt(s,price)
+  result:u64 = select(better,one,zero)
+  ret(result)
+block invalid()
+  sentinel:u64 = const() {"value":18446744073709551615}
+  ret(sentinel)
+end
