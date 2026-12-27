@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.fit64.four-corner-delivery-index.v1",
+  "task": "Four forbid-original-target table searches covering the original queried native family",
+  "source_only": true,
+  "actual_execution": null,
+  "root": "/dev/shm/ndu-fit64-risk-four-corner-282018167c22-v1",
+  "EXECUTION_BUNDLE": {
+    "bytes": 1504037,
+    "sha256": "9bc8fa2572cd408e6b6e337cd9ad822994b32c493c8293a175e5a3ba7bf7bbb0",
+    "blob_sha": "9600b2a024ec024a8bdd0c6fb1a08b060bb27a54"
+  },
+  "MANIFEST": {
+    "bytes": 6824,
+    "sha256": "07d5a5369932232461917cb8308ab130ca77429c51b29bbd119c04b25f50b838",
+    "blob_sha": "599aabc3e45778ebbdf64ec935a6c874900d5477"
+  },
+  "full_delivery_is_three_objects": true,
+  "native": {
+    "count": 12,
+    "bytes": 237527,
+    "Python": 7
+  },
+  "outputs": {
+    "normal_files": 12,
+    "manifest_members": 11,
+    "aggregate_write_cap": 33554432,
+    "sum_individual_caps": 32899072
+  },
+  "solver": {
+    "calls": 4,
+    "per_call_flow_cap": 4096,
+    "total_flow_cap": 16384,
+    "exp_terms_cap": 786432,
+    "seed_argument": null,
+    "internal_default_seed": "unchanged; counted within each solve"
+  },
+  "scope": {
+    "budget_error_mass": [
+      10,
+      11
+    ],
+    "original_uniform_worlds": 64,
+    "EP11": true,
+    "arbitrary_table_family_covered": false,
+    "original_queried_native_family_covered": true,
+    "native_upper": "max of valid branch uppers; infeasible complete branches omitted",
+    "no_table_lower_as_native_lower": true,
+    "no_new_head": true,
+    "no_new_model": true,
+    "no_old_baseline_replay": true
+  },
+  "source_pins": [
+    {
+      "name": "source/AUTH.template.json",
+      "role": "native",
+      "bytes": 8548,
+      "sha256": "42d821ec75c85b6661187ca3275351f702cded02446887ccd4893f631d1c2a86"
+    },
+    {
+      "name": "source/BRANCH_RESTRICTIONS.json",
+      "role": "native",
+      "bytes": 55676,
+      "sha256": "221aa9d36bdac246b64fe0706cb7689aaa06685417034d8b054d4adede5a77e5"
+    },
+    {
+      "name": "source/INPUTS.json",
+      "role": "native",
+      "bytes": 1425,
+      "sha256": "ed77432d5536b7c293985c4e905a9fcf5ba4be589e892d192be9b4e6150abd0b"
+    },
+    {
+      "name": "source/ORIGINAL_OUTPUT_MANIFEST.json",
+      "role": "native",
+      "bytes": 5378,
+      "sha256": "2647ecd5467b0e02ed6d1ad1a9fb2cbfdbcba54d5a052a378aa9f480ec544fec"
+    },
+    {
+      "name": "source/SOURCE_FREEZE.json",
+      "role": "native",
+      "bytes": 1717,
+      "sha256": "4f1501a70ced7162f243787e2d1917681c350f167c5f9cda4a3fc0a4381669e2"
+    },
+    {
+      "name": "source/common_clock_reference.py",
+      "role": "native",
+      "bytes": 18142,
+      "sha256": "7d846af8c44807b65ebc9185abc0c7034b2476107347d1daf61f13d9ceafeeed"
+    },
+    {
+      "name": "source/finite_risk_oracle.py",
+      "role": "native",
+      "bytes": 47205,
+      "sha256": "7cbeb5b74b49b41cb3f2c529205cef49ffe308997f789b74b823250bc5cadae5"
+    },
+    {
+      "name": "source/fit64_restricted_risk_adapter.py",
+      "role": "native",
+      "bytes": 25593,
+      "sha256": "23396770e41e1832262e63ab77e0c3b1118256339292ed6c16fac679859135c7"
+    },
+    {
+      "name": "source/fit64_risk_oracle_adapter.py",
+      "role": "native",
+      "bytes": 29744,
+      "sha256": "43dde12a766c8963badf9bb128b7d0775bd77d07eb81f6c9448fde1e07d572dc"
+    },
+    {
+      "name": "source/risk_entry.py",
+      "role": "native",
+      "bytes": 23202,
+      "sha256": "93045a239e5b796ca8c66b4ca8778c4d1b0f93f5f44c63a8bfce41773ed2830f"
+    },
+    {
+      "name": "source/risk_runtime.py",
+      "role": "native",
+      "bytes": 6115,
+      "sha256": "878b952385723f3c9c449a8501198a097cc77725577dbbad6e0983e43a4fda2a"
+    },
+    {
+      "name": "source/risk_start.py",
+      "role": "native",
+      "bytes": 14782,
+      "sha256": "adab0d1a0396b522a421fc818f12fd51cf357f95c2d7115dbbf78e06f80e3d58"
+    }
+  ],
+  "delta": {
+    "targets": 5,
+    "hunks": 29,
+    "added": 224,
+    "removed": 106,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "request_templates_inside_bundle": [
+    "MATERIALIZE_REQUEST.template.json",
+    "REQUEST.template.json"
+  ],
+  "Root_fill_only": [
+    "approved",
+    "source_publication",
+    "source_freeze",
+    "expires_at_ms"
+  ],
+  "old_positive_table_and_unrun_margin_package_retained": true,
+  "cover_evidence_publication": "5fccce685d6cde547448ee65e3eebad8084b59d8",
+  "read_order": [
+    "SCHEMA_FIX.patch",
+    "CONTRACT.md",
+    "source/fit64_restricted_risk_adapter.py",
+    "source/risk_entry.py",
+    "PARENT_DELTA.patch",
+    "BUDGET.json",
+    "SOURCE_MAP.json",
+    "MATERIALIZE_CONFIG.template.json",
+    "MATERIALIZE_REQUEST.template.json",
+    "REQUEST.template.json"
+  ],
+  "preservation": "New root only; original common-clock artifacts and both previous risk invocations remain immutable.",
+  "revision": 2,
+  "all_payloads_embedded_in_execution_bundle": 23,
+  "supersedes": {
+    "INDEX": {
+      "blob_sha": "9f957d9db27bd7e84d504584d0e1843f57cec852",
+      "bytes": 4813,
+      "sha256": "875adefdc7cdf55d608a0f429187c6e3973b20fe68d04f527a921263ac86376f"
+    },
+    "EXECUTION_BUNDLE": {
+      "blob_sha": "1ca32a23dc7ec9088c92df799368a3b23b6e11d5",
+      "bytes": 1498738,
+      "sha256": "a357677b88baa8dcb254ee1e4125d7e6609b9307aaabbcfaae902ae5c14f6fe2"
+    },
+    "MANIFEST": {
+      "blob_sha": "78280776b203e817ad2e7d78d00c9f5b57bd7a13",
+      "bytes": 5972,
+      "sha256": "6b65c673a776666c531748a75f825ea55a5e02483b49ee01af5a0f4e1b587fda"
+    },
+    "prior_package_dispatched": false
+  },
+  "correction": {
+    "only_entry_source_line_changed": true,
+    "exact_delta": {
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "INPUTS_unchanged": true,
+    "AUTH_template_unchanged": true,
+    "math_and_work_caps_unchanged": true,
+    "entry": {
+      "bytes": 23202,
+      "sha256": "93045a239e5b796ca8c66b4ca8778c4d1b0f93f5f44c63a8bfce41773ed2830f",
+      "blob_sha": "cc3c4563cc1a9f38e87b61bd36d777702f4d8aa2"
+    },
+    "source_freeze": {
+      "bytes": 1717,
+      "sha256": "4f1501a70ced7162f243787e2d1917681c350f167c5f9cda4a3fc0a4381669e2",
+      "blob_sha": "fd752b2f69d36cb5e083bcc2e937a3a9f184b86f"
+    },
+    "static_checks": 64,
+    "old_package_actual": null
+  }
+}
