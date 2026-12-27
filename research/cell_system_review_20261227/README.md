@@ -1,6 +1,6 @@
 # Hepta cell system：全仓审计与实际推进
 
-运行状态更新：已发布工件可从GitHub恢复；ROG继续标准验证。具体编译失败、缺失临时产物和推进记录见[RECOVERY_20261227.md](RECOVERY_20261227.md)。
+运行状态更新：已发布工件可从GitHub恢复；ROG隧道目前离线，T8与Objective候选已恢复到当前工作区。具体编译失败、缺失临时产物和推进记录见[RECOVERY_20261227.md](RECOVERY_20261227.md)。
 
 2026-12-27，America/New_York。审计主线 `0de78184cdf6892155b0ca6e9b15789409c3c99c`；生产修复进入 main 的提交 `5856de889c00228937033eb31539485e67934990`；T5 在新数据生成前发布协议/源码的提交 `90a03492417982213b6230476bd33c8f20499831`。
 
@@ -273,3 +273,16 @@ T4 源码在 t4/source；其原始 tar.gz 保留 source lock、输入、曲线�
 [绘图源值](figures/T7_SOURCE_VALUES.json)、[只读复现](REPRODUCE.md#independently-recheck-the-saved-t7-result)。
 T7 支持的是已知有限模型、一维绑定策略、三点 jitter 目录内的步长机制；
 它没有关闭真实任务质量、生产采用、七细胞分化、完整 HIA 训练或 RSI 的系统出口。
+
+
+## T8 在线停止规则：执行前冻结
+
+T8 在原回溯中加入经过严格曲率界验证的在线停止：仅当 `(1-alpha)^2 M^2/(2 mu) < 1e-12`、alpha=1/4 时提前结束；不能证明或恰好等于门槛时继续原规则。事前固定278001–278024、三臂72fits、12训练/32后生成评估世界，最多48候选；核心10文件及10依赖与原ROG准确一致，新固定预检0world/fit/native。原ROG14个文件仍离线缺失，新预检/封装单列，没有伪造原时间。本次提交科学执行次数0。下一步单次受限执行将检查Q32终点、接受路径、候选前缀和被省略的拒绝后缀，并计入曲率、guard、日志和收尾总成本。该catalog仍是构造有限模型，非新真实任务族。
+
+[协议](t8/PROTOCOL.json)、[方法](t8/METHOD.md)、[源码锁](t8/SOURCE_LOCK.json)、[恢复清单](t8/recovery/PRIMARY_PUBLICATION_MANIFEST.json)、[资源选择](t8/recovery/PRIMARY_RESOURCE_SELECTION.json)。
+
+## Objective/Prompt 候选的当前标准门
+
+第三轮c8实际编译并选择331项：296通过、35失败，另有6项原有默认ignored。失败观察为30个Unix socket路径过长、3个缺真实codex CLI、1个过期fixture在预期检查前被WAL拒绝、1个未确定原因的mock零请求。完整第三轮raw/JUnit仍在离线ROG，当前交付只保留其身份、缓存响应和解析观察。新3bb候选仅将过期fixture observed_at移到deadline前1ms，保留deadline、断言、真实AuthBus/WAL。完整17文件源码、patch、身份和驱动已保存，尚未Rust复验或激活生产。下一标准门仍用真实CLI build、短私有TMPDIR和原just test/fix/fmt，逐项核对9个必跑测试；不改依赖、sandbox/network条件或原aggregate门。
+
+[候选交付](validation/canonical_objective/recovered_candidate/README.md)、[来源与测试绑定](validation/canonical_objective/recovered_candidate/SOURCE_TEST_BINDING.json)。
