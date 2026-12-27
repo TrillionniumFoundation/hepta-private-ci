@@ -85,8 +85,11 @@
       "path": "MAIN.stdout"
     },
     {
-      "delivery_status": "byte_transfer_in_progress_original_remote_verified",
-      "local": null,
+      "delivery_status": "byte_verified_local_copy",
+      "local": {
+        "bytes": 8907539,
+        "sha256": "024376145ebb3b09fba5cc981101d6aabcf7f8b08a7bf5fb8a66253fd51283d0"
+      },
       "original": {
         "bytes": 8907539,
         "sha256": "024376145ebb3b09fba5cc981101d6aabcf7f8b08a7bf5fb8a66253fd51283d0"
@@ -129,6 +132,7 @@
   ],
   "note": "This delivery index is distinct from the preserved original run manifest. It does not create or modify scientific results.",
   "original_final_manifest_sha256": "bb61ec6fc1336941f43389898e678295c72953da6e9ae8453923901a2e40470d",
+  "raw_scores_transfer_receipt": "NATIVE_SCORES_TRANSFER.json",
   "schema": "pft.aq-fresh.delivery-index.v1",
   "scientific_evaluations": 1,
   "scientific_restarts": 0,

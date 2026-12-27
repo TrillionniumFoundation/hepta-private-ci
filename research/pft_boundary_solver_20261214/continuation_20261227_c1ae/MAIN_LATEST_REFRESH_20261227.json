@@ -1,0 +1,1632 @@
+{
+  "schema": "hepta.pft.latest-source-refresh.v1",
+  "client_date": "2026-12-27",
+  "client_timezone": "America/New_York",
+  "head_observation_window_utc": [
+    "2026-12-27T18:42:17.514Z",
+    "2026-12-27T18:42:28.952Z"
+  ],
+  "head_observation_window_client": [
+    "2026-12-27T13:42:17.514-05:00",
+    "2026-12-27T13:42:28.952-05:00"
+  ],
+  "review_completed_at_utc": "2026-12-27 18:49:33 UTC",
+  "scope": {
+    "refreshed_repository_count": 6,
+    "maximum_authorized_repository_count": 8,
+    "original_org_discovered_count": 37,
+    "selection": "Six explicitly requested repository/branch pairs from this round's pinned source indexes",
+    "whole_repository_line_by_line_audit": false,
+    "all_discovered_repositories_refreshed": false,
+    "identical_blob_full_text_reread": false,
+    "live_deployed_services_inspected": false,
+    "new_scientific_execution": false,
+    "remote_multi_gigabyte_artifact_download_or_hash": false,
+    "chain_scope": "Previously indexed learning/artifact handoff paths only; no cryptographic or consensus analysis",
+    "head_snapshot_atomic_across_repositories": false
+  },
+  "prior_indexes": [
+    "AUDIT_SCOPE.json",
+    "SOURCE_INDEX.json",
+    "MAIN_SOURCE_REFRESH.json",
+    "CHAIN_LEARNING_SOURCE_INDEX.json",
+    "HCSN_ADDENDUM_SOURCE_INDEX.json"
+  ],
+  "repositories": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "branch": "main",
+      "prior_audit_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+      "prior_refresh_sha": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+      "head": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "tree": "676c713ae14facacf6a364e2d0ad8cfb23341744",
+      "observed_at_utc": "2026-12-27T18:42:17.583Z",
+      "commit_time_utc": "2026-12-27T18:23:42Z",
+      "commit_subject": "docs(hcsn): consolidate direct-weight delivery and verified lifecycle scope",
+      "head_endpoint": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches/main",
+      "head_unchanged": false,
+      "commit_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0ee2e903989acacb471fdb183b163f6d6208fd88"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "branch": "journal/jmlr",
+      "prior_audit_sha": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+      "prior_refresh_sha": null,
+      "head": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+      "tree": "7ad99af60fa7f51a79a7b9f06bd959d31c18d688",
+      "observed_at_utc": "2026-12-27T18:42:28.952Z",
+      "commit_time_utc": "2026-12-26T22:12:30Z",
+      "commit_subject": "Extend NEO BMO sensitivities and verify the complete learning study",
+      "head_endpoint": "https://api.github.com/repos/TrillionniumFoundation/hepta-papers/git/ref/heads/journal/jmlr",
+      "head_unchanged": true,
+      "commit_url": "https://github.com/TrillionniumFoundation/hepta-papers/commit/da4625531ec6f317aaf05e4e8b8f50040b47a3b4"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "branch": "main",
+      "prior_audit_sha": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "prior_refresh_sha": null,
+      "head": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "tree": "02044ffc44b6f1910531a69c75cd36e0aa62c346",
+      "observed_at_utc": "2026-12-27T18:42:17.517Z",
+      "commit_time_utc": "2026-12-26T01:11:04Z",
+      "commit_subject": "fix(hia): integrate request-bound intake and canonical example sources",
+      "head_endpoint": "https://api.github.com/repos/TrillionniumFoundation/Hepta/branches/main",
+      "head_unchanged": true,
+      "commit_url": "https://github.com/TrillionniumFoundation/Hepta/commit/e8e4620c38ddad64a57a8fc54aed027fb85b82b7"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "branch": "main",
+      "prior_audit_sha": "ba4ff924efcf02d166394bf6da010631de2f4eac",
+      "prior_refresh_sha": null,
+      "head": "ba4ff924efcf02d166394bf6da010631de2f4eac",
+      "tree": "1ec2154a38ff2608e1c6d8587065c2e977f09a66",
+      "observed_at_utc": "2026-12-27T18:42:17.603Z",
+      "commit_time_utc": "2026-12-27T07:34:38Z",
+      "commit_subject": "feat(wsp): preflight E6 executable parameter dependencies",
+      "head_endpoint": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/branches/main",
+      "head_unchanged": true,
+      "commit_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/ba4ff924efcf02d166394bf6da010631de2f4eac"
+    },
+    {
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "branch": "main",
+      "prior_audit_sha": "5475867f9ca08c4a7a192796fdee896b0e489c32",
+      "prior_refresh_sha": null,
+      "head": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "tree": "9eaf20de9426cee352a09f51d0ef6758236bca34",
+      "observed_at_utc": "2026-12-27T18:42:17.823Z",
+      "commit_time_utc": "2026-12-27T18:32:17Z",
+      "commit_subject": "test(runtime): preserve failed original64 cold and all635 input product records",
+      "head_endpoint": "https://api.github.com/repos/TrillionniumFoundation/HeptaTorch/branches/main",
+      "head_unchanged": false,
+      "commit_url": "https://github.com/TrillionniumFoundation/HeptaTorch/commit/c5bfac80356b7307869aa8d2f92d890f2f1298a2"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "branch": "main",
+      "prior_audit_sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "prior_refresh_sha": null,
+      "head": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673",
+      "observed_at_utc": "2026-12-27T18:42:17.514Z",
+      "commit_time_utc": "2026-12-24T11:46:56Z",
+      "commit_subject": "privacy: record public evidence projection and held validation boundaries",
+      "head_endpoint": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/branches/main",
+      "head_unchanged": true,
+      "commit_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/660e56ddb933c9a30740599d86ea932d07dc6f5e"
+    }
+  ],
+  "comparison_metadata": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "base": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+      "head": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "status": "ahead",
+      "ahead_by": 39,
+      "behind_by": 0,
+      "total_commits": 39,
+      "changed_file_count": 246,
+      "too_large": null,
+      "compare_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/compare/52232ed6968dfb1ab94af122ea11f635ae7b2725...0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "changed_path_prefix_counts": {
+        "research/hcsn_foundation_20261227": 177,
+        "tools/hcsn": 69
+      },
+      "reviewed_changed_paths": [
+        {
+          "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/FINAL_DELIVERY.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/README.md",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/execution.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/hia_renewal/QUALIFICATION.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/hia_renewal/README.md",
+          "status": "added",
+          "previous_path": null
+        }
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "base": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+      "head": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "status": "ahead",
+      "ahead_by": 20,
+      "behind_by": 0,
+      "total_commits": 20,
+      "changed_file_count": 99,
+      "too_large": null,
+      "compare_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/compare/c0f2ddbc9fc412f910709ca9ee6585d26336e1d5...0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "changed_path_prefix_counts": {
+        "research/hcsn_foundation_20261227": 73,
+        "tools/hcsn": 26
+      },
+      "reviewed_changed_paths": [
+        {
+          "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+          "status": "modified",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/FINAL_DELIVERY.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/README.md",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/execution.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/hia_renewal/QUALIFICATION.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "research/hcsn_foundation_20261227/hia_renewal/README.md",
+          "status": "added",
+          "previous_path": null
+        }
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "base": "5475867f9ca08c4a7a192796fdee896b0e489c32",
+      "head": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "status": "ahead",
+      "ahead_by": 12,
+      "behind_by": 0,
+      "total_commits": 12,
+      "changed_file_count": 265,
+      "too_large": null,
+      "compare_url": "https://github.com/TrillionniumFoundation/HeptaTorch/compare/5475867f9ca08c4a7a192796fdee896b0e489c32...c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "changed_path_prefix_counts": {
+        "docs/ci": 17,
+        "docs/current-audit.md": 1,
+        "docs/recovery": 14,
+        "docs/source": 18,
+        "tools/ci": 9,
+        "tools/current_runtime": 105,
+        "validation/r47-c188-failed-original64-metadata-v1": 4,
+        "validation/r47-c188-local-source-v2": 37,
+        "validation/r47-c188-local-source-v3-controls": 27,
+        "validation/r47-c188-local-source-v3": 19,
+        "validation/r47-c192-original16MiB-link-diagnosis-v1": 7,
+        "validation/r47-capacity-v4-root-review.json": 1,
+        "validation/r47-ci-v4-bf16-control-review-v1": 4,
+        "validation/r47-original318-operator-interface-v2": 2
+      },
+      "reviewed_changed_paths": [
+        {
+          "path": "docs/current-audit.md",
+          "status": "modified",
+          "previous_path": null
+        },
+        {
+          "path": "tools/current_runtime/cumulative_original64_cold_r47_v1/README.md",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "validation/r47-c192-original16MiB-link-diagnosis-v1/DIAGNOSIS.json",
+          "status": "added",
+          "previous_path": null
+        },
+        {
+          "path": "validation/r47-c192-original16MiB-link-diagnosis-v1/FAILED_BUILD.json",
+          "status": "added",
+          "previous_path": null
+        }
+      ]
+    }
+  ],
+  "root_tree_comparisons": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "prior_root": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+      "current_root": "676c713ae14facacf6a364e2d0ad8cfb23341744",
+      "truncated_prior": false,
+      "truncated_current": false,
+      "entries": [
+        {
+          "path": "codex-rs",
+          "type": "tree",
+          "prior_sha": "783ff0acc9bbb8b7323cf9403fda3ee2b4754878",
+          "current_sha": "783ff0acc9bbb8b7323cf9403fda3ee2b4754878",
+          "unchanged": true
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "prior_sha": "4addc77c1d211d578e337d5519413cb85a6ca4d2",
+          "current_sha": "4addc77c1d211d578e337d5519413cb85a6ca4d2",
+          "unchanged": true
+        },
+        {
+          "path": "evidence",
+          "type": "tree",
+          "prior_sha": "d809d9bfc4df9413dd15f81cf204f83ae9565d1a",
+          "current_sha": "d809d9bfc4df9413dd15f81cf204f83ae9565d1a",
+          "unchanged": true
+        },
+        {
+          "path": "research",
+          "type": "tree",
+          "prior_sha": "a9cdbaeea9b042ce5e53bf0cb01d8355aaffcf6b",
+          "current_sha": "8d1fa7fdac6431d14a3a4d04cede39b434253a72",
+          "unchanged": false
+        },
+        {
+          "path": "tools",
+          "type": "tree",
+          "prior_sha": "c72e0687e21e0d55fd8306f84f7b3a0bcfbc302a",
+          "current_sha": "3a6f9c0cb17737125c872433bab0260f3166532c",
+          "unchanged": false
+        }
+      ],
+      "total_root_entries": 56,
+      "all_other_root_entries_unchanged": true
+    },
+    {
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "prior_root": "5475867f9ca08c4a7a192796fdee896b0e489c32",
+      "current_root": "9eaf20de9426cee352a09f51d0ef6758236bca34",
+      "truncated_prior": false,
+      "truncated_current": false,
+      "entries": [
+        {
+          "path": ".github",
+          "type": "tree",
+          "prior_sha": "49f0de4c72b13de17de1765acc6cc8cb16b477dc",
+          "current_sha": "49f0de4c72b13de17de1765acc6cc8cb16b477dc",
+          "unchanged": true
+        },
+        {
+          "path": "bindings",
+          "type": "tree",
+          "prior_sha": "a480e52acd54bca50a1a6c1ecb1790026f107e8f",
+          "current_sha": "a480e52acd54bca50a1a6c1ecb1790026f107e8f",
+          "unchanged": true
+        },
+        {
+          "path": "compatibility",
+          "type": "tree",
+          "prior_sha": "150f595d2770060f59a62e119fcee65867933cd9",
+          "current_sha": "150f595d2770060f59a62e119fcee65867933cd9",
+          "unchanged": true
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "prior_sha": "0dea9c244e829cfca89428735421b9ece6804946",
+          "current_sha": "2666e4dcfd7149ab508f9fa4a8ecf3e7204be7dd",
+          "unchanged": false
+        },
+        {
+          "path": "hia",
+          "type": "tree",
+          "prior_sha": "824f8339beb2db9d65b5332320d86d985f821126",
+          "current_sha": "824f8339beb2db9d65b5332320d86d985f821126",
+          "unchanged": true
+        },
+        {
+          "path": "runtime",
+          "type": "tree",
+          "prior_sha": "64ebdf0d67f423e8f33701c73493f82033cf5dd4",
+          "current_sha": "64ebdf0d67f423e8f33701c73493f82033cf5dd4",
+          "unchanged": true
+        },
+        {
+          "path": "tests",
+          "type": "tree",
+          "prior_sha": "993f863bd0fa62b5a09c7127d4a67989dda78da0",
+          "current_sha": "993f863bd0fa62b5a09c7127d4a67989dda78da0",
+          "unchanged": true
+        },
+        {
+          "path": "tools",
+          "type": "tree",
+          "prior_sha": "ec57436a9da9dd98d78ccc7c8ba587086d9d39d6",
+          "current_sha": "f1474c0df9a90652ff5f7bb117a24560a11e83d9",
+          "unchanged": false
+        },
+        {
+          "path": "validation",
+          "type": "tree",
+          "prior_sha": "ef1a717a391fd5febbb8638616321b5a0a7eff73",
+          "current_sha": "576ce72b3a3203f2505f65cc519044da6d42a4aa",
+          "unchanged": false
+        }
+      ],
+      "total_root_entries": 22,
+      "all_other_root_entries_unchanged": true
+    }
+  ],
+  "previously_audited_key_file_identity": {
+    "owner_neuron_ndu_claims": [
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "cf41ee70b14473f8c590e3b593b0021642268709",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/codex-rs/hepta-agentd/src/shared_terminal_cell.rs"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "66563aa4ca9758d6f1d9491ece8eaef6d07f75c4",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/codex-rs/hepta-bellman-operator/src/owner_terminal.rs"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "codex-rs/hepta-neuron/EXECUTION.md",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "becfb068fb3556d0d44036fb05585faefb1c486d",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/codex-rs/hepta-neuron/EXECUTION.md"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "7bcf8d6c5982da82db202d13e71ab753ced918e2",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "docs/modules/utility.ndu/STATUS.md",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "87ff3023dfbe5b89491284e4c9a491d5394b095b",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/docs/modules/utility.ndu/STATUS.md"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "docs/learning/NDU_FBSDE_SPEC.md",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/docs/learning/NDU_FBSDE_SPEC.md"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "1c4f3c7c663ef8a68660d4f6618d72d956a91be2",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "path": "docs/evidence/CLAIMS.json",
+        "prior_sha": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+        "current_sha": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "git_blob_sha": "71de883e954a81a4a3e4d606b35e755801f2b85f",
+        "unchanged": true,
+        "basis": "Containing root subtree is byte-identical at original and current commits; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/docs/evidence/CLAIMS.json"
+      }
+    ],
+    "pft_paper": [
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "44cc5dfa22b178ae24c20e8a6b139612effe04c6",
+        "path": "papers/LLM_theory/Makefile",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/Makefile"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "bedd9665a436c4bad94294ad6d226c30091e6f90",
+        "path": "papers/LLM_theory/REPRODUCE.md",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/REPRODUCE.md"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "b1bb0bda0a9c2feba209e2589adce0508fd7a362",
+        "path": "papers/LLM_theory/WORKSPACE.md",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/WORKSPACE.md"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "5a15f7b0cabe1bf97e8c7628677f6da544598b23",
+        "path": "papers/LLM_theory/source/main.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/main.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "3c015f2b4511d16ec2c7b095cbe2481735e684db",
+        "path": "papers/LLM_theory/source/sections/02_framework.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/sections/02_framework.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "77b99207cddc0194951b3e1ce2d24bd516b24232",
+        "path": "papers/LLM_theory/source/sections/03_analysis.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/sections/03_analysis.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "c952d61f7c9bacc26e73f7d037de6c395a39e495",
+        "path": "papers/LLM_theory/source/sections/05_feedback_control.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/sections/05_feedback_control.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "8d43de7bbc2868b8cc349e81d0c073c2f085beac",
+        "path": "papers/LLM_theory/review/remaining_scientific_gaps.txt",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/review/remaining_scientific_gaps.txt"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "9ff66957400be724abd7475ca34e7f3e02924978",
+        "path": "papers/LLM_theory/source/JMLR.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/JMLR.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "4322a88711a53556fa48dc924c0eac10e5f134e8",
+        "path": "papers/LLM_theory/source/sections/05_observation_estimation.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/sections/05_observation_estimation.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "6d3dd87f2ac12c6aa41662524e6fc91fcb4751e6",
+        "path": "papers/LLM_theory/source/appendix/08_field_estimation_geometry.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/appendix/08_field_estimation_geometry.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "bfb74ef426da795091908a49c2fc67b638cd57b6",
+        "path": "papers/LLM_theory/source/appendix/02_inherited_theory.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/appendix/02_inherited_theory.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "1627f14956c595dbc31fc86e3ff0e56381d9049a",
+        "path": "papers/LLM_theory/source/sections/07_conclusion.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/sections/07_conclusion.tex"
+      },
+      {
+        "commit": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "git_blob_sha": "550cefc519125fdcc4b4ba2fdb97ca7b95694d15",
+        "path": "papers/LLM_theory/source/sections/06_experiments.tex",
+        "repository": "TrillionniumFoundation/hepta-papers",
+        "current_ref": "da4625531ec6f317aaf05e4e8b8f50040b47a3b4",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again",
+        "url": "https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/source/sections/06_experiments.tex"
+      }
+    ],
+    "chain_learning": [
+      {
+        "path": "docs/protocol/pon-nakamoto-v1/details/HEPTA_HANDOFF.md",
+        "git_blob": "9319672af20c814af2ef17f9c95e0697c352621f",
+        "bytes": 32559,
+        "sha256": "ff526d77c7b6b506eabd9f1da0cd80e4d56e20d455606ffcd11d7a5140c88626",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/docs/protocol/pon-nakamoto-v1/details/HEPTA_HANDOFF.md",
+        "repository": "TrillionniumFoundation/Trillionnium-Chain",
+        "current_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again"
+      },
+      {
+        "path": "evidence/hepta-real-native-adoption-20261108/README.md",
+        "git_blob": "61126ff2c759aa67b813c47b98e0cf98563a06a5",
+        "bytes": 11350,
+        "sha256": "236b04277ca24aae10113e8e347f231b6e0d7c73e7e27a953f6c8e98273ce857",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/evidence/hepta-real-native-adoption-20261108/README.md",
+        "repository": "TrillionniumFoundation/Trillionnium-Chain",
+        "current_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again"
+      },
+      {
+        "path": "scripts/ci/chain_hepta_qualification.py",
+        "git_blob": "8e79c681ada6ef2c8a40b7679c07e0be32729f02",
+        "bytes": 46184,
+        "sha256": "c3deaf1ceb9aad96e8af9db8864baf31434dbf27bd7b954ad18c1ac199d01ff1",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/660e56ddb933c9a30740599d86ea932d07dc6f5e/scripts/ci/chain_hepta_qualification.py",
+        "repository": "TrillionniumFoundation/Trillionnium-Chain",
+        "current_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+        "unchanged": true,
+        "basis": "Branch HEAD equals prior audited commit; file not fetched again"
+      }
+    ],
+    "hcsn_previous_addendum": [
+      {
+        "path": "research/hcsn_foundation_20261227/RESULTS.md",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "e42813a15a89a7efe92a98cb6355031d408f4003",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "e42813a15a89a7efe92a98cb6355031d408f4003",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/results/build_report.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "f76bc5427171c0dd08b4eaeb15d177a8c0026f8c",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "f76bc5427171c0dd08b4eaeb15d177a8c0026f8c",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/results/qualification_summary.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "061bfa86768f2845542fab3eb4fa133a18c2e3af",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "061bfa86768f2845542fab3eb4fa133a18c2e3af",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/results/implementation_comparison.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "ad4d54a5eda1e7840da4ed6969b6e73651f0e3d9",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "ad4d54a5eda1e7840da4ed6969b6e73651f0e3d9",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/results/1B/edit_qualification.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "95691f0d22c3c6216ea70580be8342c5813efd2b",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "95691f0d22c3c6216ea70580be8342c5813efd2b",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/results/cell_task_1B.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "acb79887b62ed6793c1b750fe671d43ef6acce0e",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "acb79887b62ed6793c1b750fe671d43ef6acce0e",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/BUDGET_CONTROLLER_RESULTS.md",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "12bfcd68f6e21f668e769394b0ab20aa663f4d5a",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "12bfcd68f6e21f668e769394b0ab20aa663f4d5a",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/results/budget_controller_result.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "ac8e7d7df5c1214249dad8a98fed753f717be4b1",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "ac8e7d7df5c1214249dad8a98fed753f717be4b1",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "8bc6b5585a35c9e06f6f2109b421bdae647e2daf",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "8bc6b5585a35c9e06f6f2109b421bdae647e2daf",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "dd95e3f2467f44e4a4634f823b048958d80bb721",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "dd95e3f2467f44e4a4634f823b048958d80bb721",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/hia/README.md",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "674dd3c694d93e40f3f2c06cc3438e73359fda63",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "674dd3c694d93e40f3f2c06cc3438e73359fda63",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/hia_phase/README.md",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "a47cf7528ed9945776830a7cd9eac1faf5864efa",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "a47cf7528ed9945776830a7cd9eac1faf5864efa",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/hia_phase/NATIVE_SUMMARY.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "ddf85bd73b0b9ff594cce46f68e472ae649c282f",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "ddf85bd73b0b9ff594cce46f68e472ae649c282f",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/hia_phase/LOCAL_TRAJECTORY_QUALIFICATION.json",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "59b414a166eb6dc3f7201719cd19f0b493ff9621",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "59b414a166eb6dc3f7201719cd19f0b493ff9621",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/CELL_REQUIREMENTS.md",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "1c6560a78bc0a13e2ee73ff7b1ba99b5f66499c5",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": true,
+        "change_status": "modified",
+        "current_blob": null,
+        "basis": "Changed path recorded by fixed-commit compare; current content reviewed only if listed among new_read_sources"
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs",
+        "prior_ref": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+        "prior_blob": "0d85e9f710ca1d6f7f1244eb573aebee4f4b9c1c",
+        "current_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+        "changed": false,
+        "change_status": null,
+        "current_blob": "0d85e9f710ca1d6f7f1244eb573aebee4f4b9c1c",
+        "basis": "No path change in bounded fixed-commit comparison; same content not reread"
+      }
+    ]
+  },
+  "new_read_sources": [
+    {
+      "id": "N1",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/README.md",
+      "git_blob_sha": "60880a9858792da58ed010537e75d294f293a61b",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/README.md",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N2",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/FINAL_DELIVERY.json",
+      "git_blob_sha": "3a46cc6f0705a83ed9be9bddf4663be7c4f59390",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/FINAL_DELIVERY.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N3",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+      "git_blob_sha": "40e49d663b5a80d398a42af2e0c891849b4b8cfb",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/ARCHITECTURE.md",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N4",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+      "git_blob_sha": "09a45f333c12afbca9c89d3299d68d5f68e9ac6e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N5",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+      "git_blob_sha": "42969aea6f6ece445b8c36304d9f227396d36561",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N6",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+      "git_blob_sha": "7b139482a7603d18def3ec071a77160a7245bf17",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N7",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+      "git_blob_sha": "5183fa65a5914822ecf935264d8874daa2d1b895",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N8",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+      "git_blob_sha": "358f2c81af8bac7c847a82866263cdbe9f628480",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N9",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+      "git_blob_sha": "08f8490c9b5232fb2883c2cc0d712e60cd7b0e53",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N10",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+      "git_blob_sha": "39e349d6b79c369ffa180a86a735c30bdb3e3305",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N11",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/execution.json",
+      "git_blob_sha": "e64802e2ce0f57349a236a515b5ecf63b8560fea",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/execution.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N12",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/hia_renewal/README.md",
+      "git_blob_sha": "34aa6a431e871f85a606edbbb8d22aa6a849c49b",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/hia_renewal/README.md",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N13",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+      "path": "research/hcsn_foundation_20261227/hia_renewal/QUALIFICATION.json",
+      "git_blob_sha": "dc7794ed8a5736a0ae9a453015739a2c90b65f03",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/hia_renewal/QUALIFICATION.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N14",
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "ref": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "path": "docs/current-audit.md",
+      "git_blob_sha": "156798f2911693c8c04dc5e029428c66c45c3eeb",
+      "url": "https://github.com/TrillionniumFoundation/HeptaTorch/blob/c5bfac80356b7307869aa8d2f92d890f2f1298a2/docs/current-audit.md",
+      "read_scope": "Full file retrieved; only latest entries in first 90 lines reviewed, not the historical body"
+    },
+    {
+      "id": "N15",
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "ref": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "path": "tools/current_runtime/cumulative_original64_cold_r47_v1/README.md",
+      "git_blob_sha": "5efbf3bbad203caf9696a6ff5c3616bee23716a6",
+      "url": "https://github.com/TrillionniumFoundation/HeptaTorch/blob/c5bfac80356b7307869aa8d2f92d890f2f1298a2/tools/current_runtime/cumulative_original64_cold_r47_v1/README.md",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    },
+    {
+      "id": "N16",
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "ref": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "path": "validation/r47-c192-original16MiB-link-diagnosis-v1/FAILED_BUILD.json",
+      "git_blob_sha": "6e853303637ca162b29c7e6977436ea8f5df1add",
+      "url": "https://github.com/TrillionniumFoundation/HeptaTorch/blob/c5bfac80356b7307869aa8d2f92d890f2f1298a2/validation/r47-c192-original16MiB-link-diagnosis-v1/FAILED_BUILD.json",
+      "read_scope": "Parsed full JSON; focused status, original limits and per-process outcomes reviewed"
+    },
+    {
+      "id": "N17",
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "ref": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+      "path": "validation/r47-c192-original16MiB-link-diagnosis-v1/DIAGNOSIS.json",
+      "git_blob_sha": "817447775422245b0dfb77ca43a51fabdbf2ea46",
+      "url": "https://github.com/TrillionniumFoundation/HeptaTorch/blob/c5bfac80356b7307869aa8d2f92d890f2f1298a2/validation/r47-c192-original16MiB-link-diagnosis-v1/DIAGNOSIS.json",
+      "read_scope": "Full text or parsed JSON reviewed; this is not independent replay of the archived execution"
+    }
+  ],
+  "hcsn_new_evidence": {
+    "observed_ref": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+    "full_scale_execution_source_commit": "9f30703313a5e8f9f50860792524c18e8f3fc642",
+    "architecture": {
+      "kind": "input-conditioned two-state event HCSNStem",
+      "input_width": 32,
+      "head_families": [
+        "PERC",
+        "MEM",
+        "PRED",
+        "CTRL",
+        "VERIFY",
+        "ACT",
+        "LEARN"
+      ],
+      "outputs_per_head": 4,
+      "head_semantics": "numeric coordinate probes",
+      "state": "boundary and readiness per layer and hidden coordinate",
+      "full_hia_forward": false,
+      "general_foundation_quality_qualified": false,
+      "production_cell_adoption_qualified": false
+    },
+    "qualifications": [
+      {
+        "preset": "0.1B",
+        "source_path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+        "git_blob_sha": "5183fa65a5914822ecf935264d8874daa2d1b895",
+        "status": "completed",
+        "passed": true,
+        "checks": {
+          "independent_small_block": true,
+          "actual_parameter_inventory": true,
+          "proved_actual_hidden_bound": true,
+          "bound_declaration": true,
+          "all_parameter_sites_consumed": true,
+          "invalid_numeric_ports_rejected": true,
+          "cpu_protected_head_candidate": true,
+          "parallel_vs_sequential": true,
+          "streamed_vs_sequential": true,
+          "future_cannot_change_prefix": true,
+          "causal_history_reaches_hidden": true,
+          "finite_state_and_hidden_ranges": true,
+          "declared_numeric_probe_meaning": true,
+          "cold_reload_exact_same_profile": true,
+          "edited_full_consumer": true,
+          "rollback_exact": true,
+          "no_gradient_or_optimizer": true,
+          "base_checkpoint_unchanged": true
+        },
+        "check_count": 18,
+        "counts": {
+          "buffer_scalars": 0,
+          "chunks": 208,
+          "materialized_scalars": 100824092,
+          "nonzero_buffer_scalars": 0,
+          "nonzero_parameter_scalars": 100798464,
+          "parameter_scalars": 100824092,
+          "physical_bytes": 403322992
+        },
+        "parameter_tensors": 208,
+        "assigned_scalars": 100824092,
+        "unassigned_parameters": 0,
+        "manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+        "artifact_all_bytes_verified_by_original_loader": true,
+        "bytes_independently_reverified_by_this_refresh": false,
+        "source_pins": {
+          "program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+          "consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+          "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+          "upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+          "qualify.py": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+          "qualification_helpers.py": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+          "qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+          "head_patch.py": "e5a2b7780538f700fa44dbefd08b778d5030b1bf5f94ed8da3e2a69d2063ab3d",
+          "qualification_protocol.json": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+          "../foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+        },
+        "protocol_sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+        "input_freeze_sha256": "7de5ae82126ab92ca59bcf25a739422692e50ef41a55b3d063d36047206f80ca",
+        "input_sha256": "20a14aaf86a01af189ae195e897af5b894a0785ff31fbf7600b821486c33383f",
+        "input_shape": [
+          4,
+          6,
+          32
+        ],
+        "profile": {
+          "device": "cuda",
+          "dtype": "float32",
+          "state_dtype": "float32",
+          "cpu_threads": 2,
+          "python": "3.14.4",
+          "numpy": "2.4.1",
+          "torch": "2.13.0+rocm7.14.0",
+          "chunk": 1,
+          "tf32": false,
+          "cross_profile_bitwise_equality_claim": false,
+          "device_name": "AMD Radeon 890M Graphics",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392
+        },
+        "construction_wall_seconds": 8.817627832002472,
+        "construction_scope": "Original CPU construction receipt's own window; not asserted to cover entire process",
+        "qualification_child_wall_seconds": 10.672394453999004,
+        "qualification_child_cpu_seconds": 75.29504800000001,
+        "qualification_child_exit_code": 0,
+        "gpu_peak_allocated_bytes": 449538560,
+        "cpu_gpu_diagnostic_separate_from_v1_18_gates": {
+          "passed": true,
+          "maximum_absolute_difference": 7.450580596923828e-7
+        },
+        "finite_anchor_edit": {
+          "passed": true,
+          "anchor_max_difference": 1.4551915228366852e-11,
+          "new_key_shift": 0.03125125169754028,
+          "requested_shift": 0.03125,
+          "head": "ACT",
+          "assignment_device": "cpu"
+        },
+        "cpu_edit": {
+          "accepted": true,
+          "reason": "accepted within frozen F32 tolerance",
+          "actual_anchor_shifts": [
+            4.178717600081001e-12,
+            3.508848897310242e-9
+          ],
+          "actual_new_shift": 0.031250001026483676,
+          "requested_delta": 0.03125,
+          "denominator": 157.5334132948245,
+          "update_l2": 0.002489795585163686,
+          "rank": 2,
+          "arithmetic": "CPU NumPy float64 solve, stored float32; finite anchors only",
+          "passed": true
+        },
+        "semantic_quality_claim": false,
+        "NDU_quality_claim": false,
+        "calibration_claim": false,
+        "production_admission": false,
+        "gradient_steps": 0,
+        "optimizer_steps": 0
+      },
+      {
+        "preset": "0.5B",
+        "source_path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+        "git_blob_sha": "358f2c81af8bac7c847a82866263cdbe9f628480",
+        "status": "completed",
+        "passed": true,
+        "checks": {
+          "independent_small_block": true,
+          "actual_parameter_inventory": true,
+          "proved_actual_hidden_bound": true,
+          "bound_declaration": true,
+          "all_parameter_sites_consumed": true,
+          "invalid_numeric_ports_rejected": true,
+          "cpu_protected_head_candidate": true,
+          "parallel_vs_sequential": true,
+          "streamed_vs_sequential": true,
+          "future_cannot_change_prefix": true,
+          "causal_history_reaches_hidden": true,
+          "finite_state_and_hidden_ranges": true,
+          "declared_numeric_probe_meaning": true,
+          "cold_reload_exact_same_profile": true,
+          "edited_full_consumer": true,
+          "rollback_exact": true,
+          "no_gradient_or_optimizer": true,
+          "base_checkpoint_unchanged": true
+        },
+        "check_count": 18,
+        "counts": {
+          "buffer_scalars": 0,
+          "chunks": 496,
+          "materialized_scalars": 503687196,
+          "nonzero_buffer_scalars": 0,
+          "nonzero_parameter_scalars": 503623680,
+          "parameter_scalars": 503687196,
+          "physical_bytes": 2014812272
+        },
+        "parameter_tensors": 256,
+        "assigned_scalars": 503687196,
+        "unassigned_parameters": 0,
+        "manifest_sha256": "9e48b7a60f8d9eac98f5240f4d80238af743a3bd3c931d153becc04c102a0b19",
+        "artifact_all_bytes_verified_by_original_loader": true,
+        "bytes_independently_reverified_by_this_refresh": false,
+        "source_pins": {
+          "program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+          "consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+          "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+          "upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+          "qualify.py": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+          "qualification_helpers.py": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+          "qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+          "head_patch.py": "e5a2b7780538f700fa44dbefd08b778d5030b1bf5f94ed8da3e2a69d2063ab3d",
+          "qualification_protocol.json": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+          "../foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+        },
+        "protocol_sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+        "input_freeze_sha256": "7de5ae82126ab92ca59bcf25a739422692e50ef41a55b3d063d36047206f80ca",
+        "input_sha256": "20a14aaf86a01af189ae195e897af5b894a0785ff31fbf7600b821486c33383f",
+        "input_shape": [
+          4,
+          6,
+          32
+        ],
+        "profile": {
+          "device": "cuda",
+          "dtype": "float32",
+          "state_dtype": "float32",
+          "cpu_threads": 2,
+          "python": "3.14.4",
+          "numpy": "2.4.1",
+          "torch": "2.13.0+rocm7.14.0",
+          "chunk": 1,
+          "tf32": false,
+          "cross_profile_bitwise_equality_claim": false,
+          "device_name": "AMD Radeon 890M Graphics",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392
+        },
+        "construction_wall_seconds": 28.13602519700362,
+        "construction_scope": "Original CPU construction receipt's own window; not asserted to cover entire process",
+        "qualification_child_wall_seconds": 26.106991115004348,
+        "qualification_child_cpu_seconds": 166.489143,
+        "qualification_child_exit_code": 0,
+        "gpu_peak_allocated_bytes": 2078784000,
+        "cpu_gpu_diagnostic_separate_from_v1_18_gates": {
+          "passed": true,
+          "maximum_absolute_difference": 0.0000010132789611816406
+        },
+        "finite_anchor_edit": {
+          "passed": true,
+          "anchor_max_difference": 2.9103830456733704e-11,
+          "new_key_shift": 0.031249165534973145,
+          "requested_shift": 0.03125,
+          "head": "ACT",
+          "assignment_device": "cpu"
+        },
+        "cpu_edit": {
+          "accepted": true,
+          "reason": "accepted within frozen F32 tolerance",
+          "actual_anchor_shifts": [
+            -4.578148859141982e-12,
+            -8.168129239389393e-10
+          ],
+          "actual_new_shift": 0.03125000019025821,
+          "requested_delta": 0.03125,
+          "denominator": 315.0719777116325,
+          "update_l2": 0.0017605369129688152,
+          "rank": 2,
+          "arithmetic": "CPU NumPy float64 solve, stored float32; finite anchors only",
+          "passed": true
+        },
+        "semantic_quality_claim": false,
+        "NDU_quality_claim": false,
+        "calibration_claim": false,
+        "production_admission": false,
+        "gradient_steps": 0,
+        "optimizer_steps": 0
+      },
+      {
+        "preset": "1B",
+        "source_path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+        "git_blob_sha": "08f8490c9b5232fb2883c2cc0d712e60cd7b0e53",
+        "status": "completed",
+        "passed": true,
+        "checks": {
+          "independent_small_block": true,
+          "actual_parameter_inventory": true,
+          "proved_actual_hidden_bound": true,
+          "bound_declaration": true,
+          "all_parameter_sites_consumed": true,
+          "invalid_numeric_ports_rejected": true,
+          "cpu_protected_head_candidate": true,
+          "parallel_vs_sequential": true,
+          "streamed_vs_sequential": true,
+          "future_cannot_change_prefix": true,
+          "causal_history_reaches_hidden": true,
+          "finite_state_and_hidden_ranges": true,
+          "declared_numeric_probe_meaning": true,
+          "cold_reload_exact_same_profile": true,
+          "edited_full_consumer": true,
+          "rollback_exact": true,
+          "no_gradient_or_optimizer": true,
+          "base_checkpoint_unchanged": true
+        },
+        "check_count": 18,
+        "counts": {
+          "buffer_scalars": 0,
+          "chunks": 776,
+          "materialized_scalars": 996692508,
+          "nonzero_buffer_scalars": 0,
+          "nonzero_parameter_scalars": 996436992,
+          "parameter_scalars": 996692508,
+          "physical_bytes": 3986869360
+        },
+        "parameter_tensors": 320,
+        "assigned_scalars": 996692508,
+        "unassigned_parameters": 0,
+        "manifest_sha256": "cddaf10db9f1777ae98ad6207e9f95698c7668cbbedad9695ce529e28135631b",
+        "artifact_all_bytes_verified_by_original_loader": true,
+        "bytes_independently_reverified_by_this_refresh": false,
+        "source_pins": {
+          "program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+          "consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+          "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+          "upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+          "qualify.py": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+          "qualification_helpers.py": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+          "qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+          "head_patch.py": "e5a2b7780538f700fa44dbefd08b778d5030b1bf5f94ed8da3e2a69d2063ab3d",
+          "qualification_protocol.json": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+          "../foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+        },
+        "protocol_sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+        "input_freeze_sha256": "7de5ae82126ab92ca59bcf25a739422692e50ef41a55b3d063d36047206f80ca",
+        "input_sha256": "20a14aaf86a01af189ae195e897af5b894a0785ff31fbf7600b821486c33383f",
+        "input_shape": [
+          4,
+          6,
+          32
+        ],
+        "profile": {
+          "device": "cuda",
+          "dtype": "float32",
+          "state_dtype": "float32",
+          "cpu_threads": 2,
+          "python": "3.14.4",
+          "numpy": "2.4.1",
+          "torch": "2.13.0+rocm7.14.0",
+          "chunk": 1,
+          "tf32": false,
+          "cross_profile_bitwise_equality_claim": false,
+          "device_name": "AMD Radeon 890M Graphics",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392
+        },
+        "construction_wall_seconds": 57.14258308999706,
+        "construction_scope": "Original CPU construction receipt's own window; not asserted to cover entire process",
+        "qualification_child_wall_seconds": 52.57665713800088,
+        "qualification_child_cpu_seconds": 282.31443399999995,
+        "qualification_child_exit_code": 0,
+        "gpu_peak_allocated_bytes": 4226327040,
+        "cpu_gpu_diagnostic_separate_from_v1_18_gates": {
+          "passed": true,
+          "maximum_absolute_difference": 0.000002384185791015625
+        },
+        "finite_anchor_edit": {
+          "passed": true,
+          "anchor_max_difference": 1.1920928955078125e-7,
+          "new_key_shift": 0.03125041723251343,
+          "requested_shift": 0.03125,
+          "head": "ACT",
+          "assignment_device": "cpu"
+        },
+        "cpu_edit": {
+          "accepted": true,
+          "reason": "accepted within frozen F32 tolerance",
+          "actual_anchor_shifts": [
+            3.5567201819104634e-12,
+            -1.4297497842770401e-9
+          ],
+          "actual_new_shift": 0.031249998896797526,
+          "requested_delta": 0.03125,
+          "denominator": 393.8391425403585,
+          "update_l2": 0.0015746736797885314,
+          "rank": 2,
+          "arithmetic": "CPU NumPy float64 solve, stored float32; finite anchors only",
+          "passed": true
+        },
+        "semantic_quality_claim": false,
+        "NDU_quality_claim": false,
+        "calibration_claim": false,
+        "production_admission": false,
+        "gradient_steps": 0,
+        "optimizer_steps": 0
+      }
+    ],
+    "reporting_v2": {
+      "integration_report": "direct_stem/reporting_v2/integration_result.json",
+      "normal_cpu_smoke_passed": true,
+      "actual_forward_then_failure_recorded": true,
+      "fault_injection_tests": 12,
+      "full_scale_gpu_v1_rerun": false,
+      "qualifier_sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b"
+    },
+    "execution_identity_note": "The full-scale GPU evidence is the frozen v1 execution, not a reporting-v2 rerun. This refresh only reads archived source/results.",
+    "v1_errata": [
+      "CPU/GPU diagnostic is outside v1's top-level 18-check aggregation; it separately passed for all three reported runs.",
+      "v1 serialized raw output arrays only on the successful path; later reporting-v2 preservation controls are not retroactive.",
+      "Small reference fixture briefly initialized then zeroed CPU random Linear weights; actual full-scale construction is analytic and loader reports RNG unchanged.",
+      "Default-initial-state cold reload and rollback do not by themselves establish continuing-state session replay."
+    ],
+    "local_session": {
+      "scope": "research-local same-profile CPU continuation; no owner/fencing authority",
+      "source_stack_commit": "20be00585afe3f97c1dcabce32d63e714f314b15",
+      "passed": true,
+      "distinct_process_count": 3,
+      "identity_rejection_count": 10,
+      "exact_byte_output_classes": 10,
+      "snapshot_bytes": 198326,
+      "snapshot_sha256": "3330ae933d365cef64f71ce1388385b93017e3f8f596d08c4cb2e37d4463a54e",
+      "orchestration_wall_seconds": 11.948370514997805,
+      "child_cpu_seconds": 36.665761,
+      "head_edit": null,
+      "numerical_profile": {
+        "allow_tf32": false,
+        "deterministic_algorithms": true,
+        "device": "cpu",
+        "device_name": "x86_64:cpu",
+        "dtype": "float32",
+        "matmul_precision": "highest",
+        "mkldnn_enabled": true,
+        "numpy": "2.4.1",
+        "python": "3.14.4",
+        "scan_mode": "sequential",
+        "torch": "2.13.0+rocm7.14.0",
+        "torch_num_interop_threads": 2,
+        "torch_num_threads": 2
+      }
+    },
+    "native_hia": {
+      "schema": "hepta.hcsn.native-affine-renewal.qualification.v2",
+      "passed": true,
+      "complete_trajectories": 12,
+      "steps_per_trajectory": 512,
+      "state_steps": 6144,
+      "native_calls": 12852,
+      "native_integer_max_word_error": 0,
+      "maximum_state_errors": [
+        0.0000013383468335792514,
+        0.000001274517831273414
+      ],
+      "uniform_analytic_state_error_bound": 0.000008692344029744458,
+      "independent_rk4_affine_max_error": 2.6225910332300373e-11,
+      "native_sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+      "native_scope": "affine transition only",
+      "runtime_slot_changed": false,
+      "independent_native_refinement_proved": false,
+      "upstream_consumer_comparison": {
+        "source_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+        "torch_version": "2.13.0+rocm7.14.0",
+        "device": "cpu",
+        "cpu_rng_unchanged": true,
+        "results": {
+          "torch.float64": {
+            "points": 77,
+            "coefficient_max_error": 1.1102230246251565e-16,
+            "native_upstream_sequential_state_max_error": 3.8596588486372596e-7,
+            "raw_coefficient_budget_overshoot": 0,
+            "raw_coefficient_overbox_rows": 0,
+            "explicit_preparation_roundoff_budget": 0,
+            "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained"
+          },
+          "torch.float32": {
+            "points": 77,
+            "coefficient_max_error": 6.267209673449514e-8,
+            "native_upstream_sequential_state_max_error": 2.980232238769531e-7,
+            "raw_coefficient_budget_overshoot": 2.9802322387695312e-8,
+            "raw_coefficient_overbox_rows": 1,
+            "explicit_preparation_roundoff_budget": 1.1920928955078125e-7,
+            "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained"
+          }
+        },
+        "scope": "pinned coefficient preparation and sequential scan; no dense-network native claim"
+      },
+      "scope_caveat": "Native component computes only the two-state affine recurrence with bounded quantization; full model matrix/channel/normalization/gate/head execution remains outside."
+    },
+    "open_requirements": [
+      "Semantic input representation and actual seven-family Cell task quality",
+      "Independent future tasks, calibration, retention and full-cost global NDU benefit",
+      "Canonical PFT owner/chunk admission for full 0.5B and 1B models",
+      "Production ownership, fencing, route cutover and accepted next-use",
+      "Full HIA matrix, normalization, channel, gate and head execution",
+      "Broad foundation generalization and multi-generation RSI"
+    ],
+    "all_original_blockers_closed": false
+  },
+  "heptatorch_new_evidence": {
+    "observed_ref": "c5bfac80356b7307869aa8d2f92d890f2f1298a2",
+    "status": "FAIL",
+    "error": "native tool refused: link",
+    "units_planned": 64,
+    "successful_compiler_processes": 64,
+    "last_process": {
+      "elapsed_seconds": 0.010815897985594347,
+      "exit_code": 2,
+      "input_bytes": 20744228,
+      "input_sha256": "b92d49ff804e7b028a248ef782e23d52ae352723a3f09bf0df6d9bbdf38dbaa8",
+      "name": "link",
+      "started": true,
+      "stderr_EOF": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_EOF": true,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "functions": 4453,
+    "blocks": 45604,
+    "instructions": 214957,
+    "original_limits": {
+      "blocks": 2560,
+      "blocks_per_function": 256,
+      "functions": 256,
+      "image_bytes": 16777216,
+      "instructions": 8192,
+      "link_bytes": 33554432,
+      "object_bytes": 1048576,
+      "objects": 64,
+      "parameters": 16,
+      "results": 3,
+      "source_bytes": 1048576,
+      "stack_bytes": 8388608,
+      "stack_path_bytes": 8384512,
+      "stack_reserve_bytes": 4096
+    },
+    "runtime_qualified": false,
+    "full_pytorch_rewrite_complete": false,
+    "diagnosis": {
+      "schema": "r47.original16MiB-linker-capacity-diagnosis.v1",
+      "status": "CONFIRMED_IMAGE_CAPACITY_EXCEEDED",
+      "actual_failed_build": {
+        "bytes": 85984,
+        "sha256": "4f14b345dd6e75039c9265bd6246b1036b0d3a70b8e8aca86038789b137f9da7"
+      },
+      "actual_object_diagnosis": {
+        "bytes": 290574,
+        "sha256": "59393731e9029f38f1a25cb6d49efe86d31b98e361f2c30da7aea88b95a7b8ee"
+      },
+      "original_linker": {
+        "binary_sha256": "63ccc847f9e0ae61f2642922d8023e3e75d71ae5a37d66d7a994ee009947fc68",
+        "source_git_blob": "bcd4670df2d8f0ba82e4b60140349fb5f3fade51",
+        "source_bytes": 307129,
+        "source_sha256": "cf0678cdd1799aeb9d4cbd79814b654dc77b911228ce119067df33c698e2870c"
+      },
+      "current_text_bytes": 16829750,
+      "layout_bytes": 16834560,
+      "image_limit": 16777216,
+      "excess_bytes": 57344,
+      "old_81e_native_formula_exact": true,
+      "duplicate_globals": [],
+      "unresolved_globals": [],
+      "actual_compiler_successes": 64,
+      "actual_link_exit": 2,
+      "no_native_produced": true,
+      "original_limits_changed": false
+    },
+    "remaining_requirement": "New cold native image and both 318-case workloads are not established by this failed build; six source-stage gate improvements are not full runtime qualification."
+  },
+  "conclusion_updates": [
+    {
+      "id": "C1",
+      "changed": true,
+      "claim": "Three actual dense direct-stem scales are CPU constructed and full-scale GPU numerically qualified in archived frozen-v1 runs; the earlier c0f 'direct-stem smoke only' status is superseded for this separate model family.",
+      "not_established": "Language quality, semantic Cell functions, inverse identification from prompt/answer, efficient training relative to a matched learned/analytic baseline."
+    },
+    {
+      "id": "C2",
+      "changed": true,
+      "claim": "Actual finite-anchor ACT-head edits, exact same-profile cold reload/rollback and separate real 0.1B CPU session continuation are now reported.",
+      "not_established": "Unseen-task retention, ongoing-session edits, cross-device or distributed owner state migration, production ownership/fencing."
+    },
+    {
+      "id": "C3",
+      "changed": true,
+      "claim": "HIA now has a qualified two-state fixed-point affine recurrence component with archived native calls and numeric bounds.",
+      "not_established": "Full HIA model forward execution or general NDU speed/quality benefit."
+    },
+    {
+      "id": "C4",
+      "changed": true,
+      "claim": "HeptaTorch's new cumulative source pipeline compiles 64 objects but the actual original-capacity cold link fails; the precise size excess is retained.",
+      "not_established": "Completed replacement runtime or new full native 318+318 qualification."
+    },
+    {
+      "id": "C5",
+      "changed": false,
+      "claim": "Four requested HEADs and the private-ci production owner/Neuron/NDU/claims-containing trees are unchanged. Existing PFT interpretation and lack of new production-owner evidence remain.",
+      "not_established": "Equality of a Git tree does not establish the status of a separately deployed service."
+    }
+  ],
+  "read_routing_note": "journal/jmlr was resolved by git/ref/heads/journal/jmlr after the connector rejected an encoded-slash branch endpoint; the final commit/tree was read successfully."
+}

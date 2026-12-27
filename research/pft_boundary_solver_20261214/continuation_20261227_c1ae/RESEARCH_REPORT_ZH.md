@@ -6,7 +6,7 @@
 
 **已知输入和答案，可以构造参数学习的终端目标，并在结构明确的参数块中直接求解或迭代求解满足边界的权重。一般大模型的全部历史权重，无法仅由一对文本端点唯一反推出。** Hepta Neuron、NDU 和 HIA 可以分别承担状态与局部计算、未来效用评价、数值实现与工件执行；高效去中心化训练还需要共同参数语义、可计算算子、真实任务收益和完整成本证据。
 
-本轮发现并筛选了 37 个仓库条目，聚焦读取 PFT 当前论文、相关研究分支、Neuron/NDU/Cell、运行时、HIA 和训练代码。这是来源固定的专题审计，不代表对所有仓库逐行复核。已完成非线性 tanh 参数块的有效区域与局部边界求解，补充矩阵自由求解和非线性保护的全局化条件；此前只有协议的词表参数分片方案已分别完成同机和真实两宿主的固定 200 步训练。下文记录数学范围、实际执行及剩余目标。
+本轮发现并筛选了 37 个仓库条目，聚焦读取 PFT 当前论文、相关研究分支、Neuron/NDU/Cell、运行时、HIA 和训练代码。这是来源固定的专题审计，不代表对所有仓库逐行复核。已完成非线性 tanh 参数块的有效区域与局部边界求解，补充矩阵自由求解和非线性保护的全局化条件；此前只有协议的词表参数分片方案已分别完成同机和真实两宿主的固定 200 步训练。下文记录数学范围、实际执行及剩余目标。最新一次六仓 HEAD 复核窗口为纽约时间 2026-12-27 13:42:17–13:42:28；新增 HCSN 三尺度稠密事件骨干执行与 HeptaTorch 冷链接失败已纳入，具体版本和读取范围见 [最新来源附录](MAIN_LATEST_REFRESH_20261227_ZH.md)。
 
 ## 二、PFT 的边界究竟是什么
 
@@ -245,7 +245,7 @@ NDU 可以评价候选干预的未来收益、成本与继续训练价值。现�
 
 ### HCSN 已有更直接的结构性反解入口
 
-审计期间又发现 `48de20776b0e0cd863f6112b2c2295774f020d38` 的 HCSN 新进展。最新研究选择固定物理上壁、移动边界的三状态隐式单元，状态为 \((x,v,b)\)，保留 Call/Risk 双场。给定可达的目标 \(x_*,b_*\)，在当前状态和物理系数已知时，可以直接反算边界目标与驱动：
+审计期间读取了 `48de20776b0e0cd863f6112b2c2295774f020d38` 的 HCSN 三状态路线。该版本选择固定物理上壁、移动边界的隐式单元，状态为 \((x,v,b)\)，保留 Call/Risk 双场。给定可达的目标 \(x_*,b_*\)，在当前状态和物理系数已知时，可以直接反算边界目标与驱动：
 
 \[
 t_*=(b_*-qb)/(1-q),\qquad
@@ -261,9 +261,13 @@ u_*=(x_*-x)/h+\kappa x_*+Ac(x_*;b_*)+BP(x_*;b_*)+v_*.
 
 九个已审计的 Agentd、Neuron、NDU、Cell 与能力登记文件，已再次从更新后的 main `c0f2ddbc9fc412f910709ca9ee6585d26336e1d5` 读取，Git blob 均与上文初始 main 一致。HCSN 新线的数学、数值与原生化进展应纳入发展路线，同时不能把它们当成这些产品 owner 已自动接通的证明。[主线复核记录](MAIN_SOURCE_REFRESH.json)
 
-同一 c0f 版本还包含三档四维规则场的实际写入和执行收据，参数分别为 **99,550,567 / 498,550,119 / 998,191,653**，不能再描述成仅有虚拟规模。然而同一任务下 **1,438 参数 compact** 的场中位延迟 11.950 μs、完整 step 241.065 μs，明显低于三档网格的场 587–671 μs、step 854–913 μs，且误差更小。数据来自固定归档的同协议比较，未控制 OS cache，不是普遍性能排名。新 dense event stem 是另一套架构，当前可见新增构造资格仅覆盖 37,212 参数，不能继承旧三规模场的执行记录。[最新 HCSN 追加审计及 16 项来源](HCSN_LATEST_ADDENDUM_ZH.md)
+同一 c0f 版本还包含三档四维规则场的实际写入和执行收据，参数分别为 **99,550,567 / 498,550,119 / 998,191,653**，不能再描述成仅有虚拟规模。然而同一任务下 **1,438 参数 compact** 的场中位延迟 11.950 μs、完整 step 241.065 μs，明显低于三档网格的场 587–671 μs、step 854–913 μs，且误差更小。数据来自固定归档的同协议比较，未控制 OS cache，不是普遍性能排名。该快照中新 dense event stem 的构造资格只有 37,212 参数；这个旧快照范围已被下一段的新独立执行记录推进。两套架构的参数计数、输入语义和执行记录分别保留。[c0f HCSN 追加审计及 16 项来源](HCSN_LATEST_ADDENDUM_ZH.md)
 
-真实编辑、保护、冷加载与回滚已经执行；任务效用仍需改善。最新 1,762 参数预算控制器平均成本 0.168090670，零动作基线 0.168976286，平均约改善 0.52%；但仅 4 胜、12 负，中位成本差 +0.030611846，反转、切换和斜坡任务全负。当前 Rust PFT V1 又限定 2–16 个 owner、每 owner 恰一片、每片最多 64 MiB，完整 F32 容量最多 268,435,456 参数；研究 V2 多 chunk 格式仍需实际 native admission/decoder 才能承接完整 0.5B/1B。这些是明确的收益与集成缺口。
+**最新 main `0ee2e903989acacb471fdb183b163f6d6208fd88` 已归档三个实际稠密 direct-stem 的 CPU 构造和 AMD Radeon 890M GPU 功能核对。** 三档参数分别为 **100,824,092 / 503,687,196 / 996,692,508**，每档原有 18 门全部通过，独立列出的 CPU/GPU 数值诊断也通过；完整资格子进程分别为 10.672394、26.106991、52.576657 秒。执行源码属于冻结 v1 `9f30703313a5e8f9f50860792524c18e8f3fc642`，后续 reporting v2 没有重跑三尺度资格。三档都执行了 ACT head 有限锚点编辑、完整 consumer、冷加载和回滚。它们是 32 维数值事件输入的两状态骨干，七个 head 仍是坐标探针，`semantic_quality_claim`、`NDU_quality_claim`、`production_admission` 均为 false。没有匹配的已训练或紧凑解析基线速度比较，不能从十亿个直接写入的参数推导十亿参数语言模型的知识能力。[新三尺度原始记录与范围](MAIN_LATEST_REFRESH_20261227_ZH.md)
+
+同一新版还有 0.1B local-session v1.2：三个实际进程完成同配置 CPU 的 baseline/prefix/resume，十类输出逐字节一致，十种身份变化被拒绝；198,326 字节 snapshot，编排 wall 11.948370515 秒。其范围是研究本地续算，没有 production owner/fencing authority，没有 head edit。private-ci 的 `codex-rs`、`docs`、`evidence` 根子树仍与初始审计相同，因此新研究执行并未自动改变产品接线。[最新树身份与来源清单](MAIN_LATEST_REFRESH_20261227.json)
+
+真实编辑、保护、冷加载与回滚已经执行；任务效用仍需改善。三状态路线的 1,762 参数预算控制器平均成本 0.168090670，零动作基线 0.168976286，平均约改善 0.52%；但仅 4 胜、12 负，中位成本差 +0.030611846，反转、切换和斜坡任务全负。这个任务结果不自动移植为新 direct-stem 的质量结论。当前 Rust PFT V1 又限定 2–16 个 owner、每 owner 恰一片、每片最多 64 MiB，完整 F32 容量最多 268,435,456 参数；研究 V2 多 chunk 格式仍需实际 native admission/decoder 才能承接完整 0.5B/1B。这些是明确的收益与集成缺口。
 
 ### PoN 的实际学习交接
 
@@ -277,11 +281,15 @@ u_*=(x_*-x)/h+\kappa x_*+Ac(x_*;b_*)+BP(x_*;b_*)+v_*.
 
 HIA 已经有直接构造权重的原生实例：Q48 READ-bias 构造器求可行区间中的最小绝对值整数；Q53 maximum-margin 实例直接优化受限整数权重，并送入实际 affine159 kernel。后者保留 32 次 optimizer 调用和 8 次 affine 调用的精确比较记录，范围是八个归档状态、一个可编辑坐标。这是可复用的真实有限子问题成果，主机仍负责提供并绑定比较包络、参数域与舍入条件。[原生权重构造](https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/examples/hia_maxmargin_q53/README.md)
 
-最新 HCSN 还增加了一个完整、有界的单 cell HIA moving-implicit phase：边界松弛、Call/Risk 表格读取、32 次二分、recovery 与输出都在原生代码中执行。归档 7×256=**1,792 步**，相对独立演化浮点参考的最大 x 差 **8.982329e−4**、真实物理方程残差 **4.965885e−5**；禁用 Python oracle 后仍能调用。它实证了 HIA 可承载真实求解内核。现有 baseline/candidate 是同一 ELF，没有速度提升证据；`full_foundation_model_native=false`、`runtime_slot_changed=false`，全输入统一误差界和整个模型原生化仍待完成。[原生轨迹资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c0f2ddbc9fc412f910709ca9ee6585d26336e1d5/research/hcsn_foundation_20261227/hia_phase/LOCAL_TRAJECTORY_QUALIFICATION.json)
+c0f HCSN 版本增加了完整、有界的单 cell HIA moving-implicit phase：边界松弛、Call/Risk 表格读取、32 次二分、recovery 与输出都在原生代码中执行。归档 7×256=**1,792 步**，相对独立演化浮点参考的最大 x 差 **8.982329e−4**、真实物理方程残差 **4.965885e−5**；禁用 Python oracle 后仍能调用。它实证了 HIA 可承载真实求解内核。现有 baseline/candidate 是同一 ELF，没有速度提升证据；`full_foundation_model_native=false`、`runtime_slot_changed=false`，全输入统一误差界和整个模型原生化仍待完成。[原生轨迹资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c0f2ddbc9fc412f910709ca9ee6585d26336e1d5/research/hcsn_foundation_20261227/hia_phase/LOCAL_TRAJECTORY_QUALIFICATION.json)
+
+最新 0ee2e903 另有两状态仿射 renewal Q24 原生核：12 条各 512 步轨迹，共 **6,144 状态步、12,852 次 native 调用**，与整数参考的 word 差为零，相对 F64 两状态最大误差约 **1.33835e−6 / 1.27452e−6**。固定实系数的统一量化误差界为 **8.69234e−6**，不覆盖未计入的上游系数制备误差。该核只计算两状态递推，矩阵、通道、归一化、gate 和 head 仍在外部，运行时 slot 未切换。新的有界核扩大了 HIA 的可用算子范围，完整模型和全成本 NDU 资格仍开放。[两状态原始资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0ee2e903989acacb471fdb183b163f6d6208fd88/research/hcsn_foundation_20261227/hia_renewal/QUALIFICATION.json)
 
 因此，HIA 最直接的下一步是实现本轮已明确的数值算子：局部矩与 JVP/VJP、共享归约、稳定线性求解、约束与残差检查、确定布局的权重输出，以及独立 reference replay。语言层可以减少执行和调度成本，保持坐标、溢出、舍入及版本语义；它不增加输入输出中不存在的识别信息。原生化应在同精度、同任务质量、同完整成本口径下评价。
 
 Runtime 已有独立 safetensors 候选编辑、恢复和有界 F32 linear forward，可支撑确切字节的发布与回滚；它们尚不是整个 Transformer 训练器。HeptaTorch 当前验收 ledger 为 HOLD，完整 PyTorch 重写未完成，accelerator、distributed 和最终集成仍开放。本轮宽词表 200 步由 NumPy/SciPy CPU 实现，不能登记为 HIA 训练吞吐资格。[工件运行时](https://github.com/TrillionniumFoundation/hepta-runtime/blob/ba4ff924efcf02d166394bf6da010631de2f4eac/docs/weight-runtime/NATIVE_ARTIFACTS.md)；[HeptaTorch 验收状态](https://github.com/TrillionniumFoundation/HeptaTorch/blob/5475867f9ca08c4a7a192796fdee896b0e489c32/compatibility/full-acceptance.json)
+
+最新 HeptaTorch `c5bfac80356b7307869aa8d2f92d890f2f1298a2` 的实际冷构建记录进一步明确：64 个 compiler 子进程均成功，原 16 MiB 上限下 linker exit 2；需要 16,834,560 字节，超出 57,344 字节，没有生成新的 native image，两个 318 用例 workload 没有启动。这是实际链接容量瓶颈，不能用六阶段源级门的通过替代运行资格。[实际诊断](https://github.com/TrillionniumFoundation/HeptaTorch/blob/c5bfac80356b7307869aa8d2f92d890f2f1298a2/validation/r47-c192-original16MiB-link-diagnosis-v1/DIAGNOSIS.json)
 
 当前 PFT 论文也保留了效率异质性：校准后的 myopic-minus-rolling 目标均值，14M 为 +7.947818，70M 为 −1.046675，指定计算价格下的 70M 结果仍为负。论文的有限数值等价和本轮同机耗时进展应保留，同时需要更广泛的任务与成本验证。[论文科学缺口与保留结果](https://github.com/TrillionniumFoundation/hepta-papers/blob/da4625531ec6f317aaf05e4e8b8f50040b47a3b4/papers/LLM_theory/review/remaining_scientific_gaps.txt)
 
