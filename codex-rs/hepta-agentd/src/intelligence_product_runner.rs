@@ -1,6 +1,9 @@
 //! Bounded execution of the existing canonical owner composition.
 
 use super::*;
+use crate::objective_deadline::PreparationDeadline;
+#[cfg(test)]
+use crate::objective_deadline::require_live_objective_deadline;
 
 /// Canonical preparation only. This is not authenticated RunStart admission,
 /// V3 Intuition admission or an effect grant. The consuming host must still
@@ -24,8 +27,6 @@ struct CellRunWindowV1 {
     stage: crate::AgentdCanonicalCellStageV3,
     expected_scopes: crate::AgentdCanonicalCellScopesV1,
     selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
-    deadline: Instant,
-    deadline_ms: u64,
 }
 
 impl AgentdIntelligenceProductRunnerV1 {
@@ -67,6 +68,7 @@ impl AgentdIntelligenceProductRunnerV1 {
     // The permit belongs to the worker, not the request future. Aborting a
     // running spawn_blocking task cannot stop its computation; releasing its
     // permit on request timeout would allow unbounded abandoned work.
+    #[cfg(test)]
     pub(super) fn spawn_owner_work<F, T>(
         &self,
         work: F,
@@ -109,23 +111,60 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
-            .await
+        let budget = AgentdInvocationBudgetV1::reserve_preparation(
+            self,
+            request.budget.total_micros,
+            PreparationDeadline::BudgetOnly,
+        )?;
+        self.prepare_with_run_fence(
+            request,
+            inputs,
+            generation,
+            fence,
+            budget,
+        )
+        .await
     }
 
     /// The signed ObjectiveStart path supplies the previously revalidated durable
     /// RunStart. Its Running epoch may differ from the daemon's process spawn.
+    #[cfg(test)]
     pub(crate) async fn prepare_for_run_start(
         &self,
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let deadline_ms = require_live_objective_deadline(record, wall_clock_ms()?)
+            .map_err(|_| AgentdIntelligenceProductError::TimedOut)?;
+        let budget = AgentdInvocationBudgetV1::reserve_preparation(
+            self,
+            request.budget.total_micros,
+            PreparationDeadline::DurableObjective { deadline_ms },
+        )?;
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            budget,
+        )
+        .await
+    }
+
+    pub(crate) async fn prepare_published_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        budget: AgentdInvocationBudgetV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_with_run_fence(
+            request,
+            inputs,
+            record.snapshot.generation,
+            record.snapshot.fence_digest.to_string(),
+            budget,
         )
         .await
     }
@@ -188,6 +227,22 @@ impl AgentdIntelligenceProductRunnerV1 {
         cell: crate::AgentdCanonicalCellStageV3,
         selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
+        let budget = AgentdInvocationBudgetV1::reserve_published(self, record)?;
+        self.prepare_published_cell(
+            record, request, inputs, (expected_scopes, cell), selected_evaluation, budget,
+        ).await
+    }
+
+    pub(crate) async fn prepare_published_cell(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        binding: (crate::AgentdCanonicalCellScopesV1, crate::AgentdCanonicalCellStageV3),
+        selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
+        budget: AgentdInvocationBudgetV1,
+    ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
+        let (expected_scopes, cell) = binding;
         let snapshot = &record.snapshot;
         let expected_scope = expected_scopes.primary();
         let mut scope_bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
@@ -221,7 +276,6 @@ impl AgentdIntelligenceProductRunnerV1 {
         {
             return Err(AgentdIntelligenceProductError::CellRunBindingMismatch);
         }
-        let (deadline, deadline_ms) = super::deadline::run_start_window(record)?;
         let (outcome, policy) = self
             .prepare_with_cell(
                 request,
@@ -232,9 +286,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                     stage: cell,
                     expected_scopes,
                     selected_evaluation,
-                    deadline,
-                    deadline_ms,
                 }),
+                budget,
             )
             .await?;
         Ok(AgentdPreparedCellRunV1 {
@@ -249,8 +302,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        budget: AgentdInvocationBudgetV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
-        self.prepare_with_cell(request, inputs, generation, fence_digest, None)
+        self.prepare_with_cell(request, inputs, generation, fence_digest, None, budget)
             .await
             .map(|(outcome, _)| outcome)
     }
@@ -262,6 +316,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         generation: u64,
         fence_digest: String,
         mut cell: Option<CellRunWindowV1>,
+        mut budget: AgentdInvocationBudgetV1,
     ) -> Result<
         (
             AgentdIntelligenceProductOutcomeV1,
@@ -269,13 +324,8 @@ impl AgentdIntelligenceProductRunnerV1 {
         ),
         AgentdIntelligenceProductError,
     > {
-        // Includes freshness reads and queue time. Resume never resets this clock.
-        let overall_deadline = Instant::now()
-            .checked_add(Duration::from_micros(request.budget.total_micros))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
-        let overall_deadline = cell
-            .as_ref()
-            .map_or(overall_deadline, |cell| overall_deadline.min(cell.deadline));
+        budget.cap_total(request.budget.total_micros)?;
+        let overall_deadline = budget.deadline().into_std();
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -293,25 +343,18 @@ impl AgentdIntelligenceProductRunnerV1 {
         }
 
         let snapshot = request.snapshot.clone();
-        let timeout_micros = request.budget.total_micros;
-        let started_ms = wall_clock_ms()?;
-        let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
-        let deadline_ms = started_ms
-            .checked_add(timeout_ms.max(1))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
-        let deadline_ms = cell
-            .as_ref()
-            .map_or(deadline_ms, |cell| deadline_ms.min(cell.deadline_ms));
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
+        let evaluation_trust = self.evaluation_trust.clone();
+        let ((outcome, policy), budget) = budget
+            .run(move || {
         let selected_evaluation = cell
             .as_mut()
             .and_then(|cell| cell.selected_evaluation.take());
         let evaluation_source = match (selected_evaluation, inputs.signed_evaluation.take()) {
             (None, None) => None,
             (port, signed) => {
-                let trust = self
-                    .evaluation_trust
+                let trust = evaluation_trust
                     .as_ref()
                     .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
                 let mut oracle = FileBackedFreshnessOracleV1::new(
@@ -337,7 +380,6 @@ impl AgentdIntelligenceProductRunnerV1 {
                 })
             }
         };
-        let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_source);
             ports.cell_execution = Some((tokio::runtime::Handle::current(), overall_deadline));
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
@@ -350,33 +392,34 @@ impl AgentdIntelligenceProductRunnerV1 {
                     &mut ports,
                     &mut oracle,
                     overall_deadline,
-                )?
-                .resume()?
+                ).map_err(AgentdIntelligenceProductError::Canonical)?
+                .resume().map_err(AgentdIntelligenceProductError::Canonical)?
             } else {
-                prepare_intelligence_run(request, &mut ports, &mut oracle)?
+                prepare_intelligence_run(request, &mut ports, &mut oracle).map_err(AgentdIntelligenceProductError::Canonical)?
             };
-            Ok::<_, CanonicalIntelligenceError>((outcome, ports.cell_policy))
-        })?;
-        let (outcome, policy) = timeout(
-            overall_deadline.saturating_duration_since(Instant::now()),
-            &mut worker,
-        )
-        .await
-        .map_err(|_| {
-            worker.abort();
-            AgentdIntelligenceProductError::TimedOut
-        })?
-        .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
-        .map_err(AgentdIntelligenceProductError::Canonical)?;
+
+                Ok((outcome, ports.cell_policy))
+            })
+            .await?;
+        budget.require_live()?;
 
         let outcome = match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    self.authority_file.clone(),
-                    self.authority_verifier.clone(),
-                );
-                validate_current_snapshot(&snapshot, &mut oracle)
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
+                let authority_file = self.authority_file.clone();
+                let authority_verifier = self.authority_verifier.clone();
+                let freshness_snapshot = snapshot.clone();
+                let ((), budget) = budget
+                    .run(move || {
+                        let mut oracle = FileBackedFreshnessOracleV1::new(
+                            authority_file,
+                            authority_verifier,
+                        );
+                        validate_current_snapshot(&freshness_snapshot, &mut oracle)
+                            .map_err(AgentdIntelligenceProductError::Canonical)
+                    })
+                    .await?;
+                let deadline_ms = budget.runtime_deadline_ms()?;
+                let preparation_deadline = budget.deadline();
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
@@ -409,6 +452,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     context_digest: envelope.context_receipt_digest.to_string(),
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
+                budget.require_live()?;
                 AgentdIntelligenceProductOutcomeV1::Ready(PreparedAgentdIntelligenceRunV1 {
                     envelope,
                     dispatch_proposal_digest,
@@ -416,6 +460,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     candidate_ids,
                     run_snapshot,
                     context_attachment,
+                    preparation_deadline,
                 })
             }
             CanonicalRunOutcomeV1::Abstained(_) => AgentdIntelligenceProductOutcomeV1::Abstained,
@@ -437,9 +482,11 @@ impl AgentdIntelligenceProductRunnerV1 {
         match self.prepare(coordinator, request, inputs).await? {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
                 let snapshot = prepared.run_snapshot();
+                prepared.require_live_budget()?;
+                let start_now_ms = wall_clock_ms()?;
                 let admitted = coordinator
                     .start_run(
-                        wall_clock_ms()?,
+                        start_now_ms,
                         crate::RunSnapshot {
                             run_id: snapshot.run_id,
                             request_digest: snapshot.request_digest,
@@ -453,26 +500,38 @@ impl AgentdIntelligenceProductRunnerV1 {
                         },
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
-                let attachment = prepared.context_attachment();
+                let attached = (|| {
+                    let attachment = prepared.context_attachment();
+                    prepared.require_live_budget()?;
+                    coordinator
+                        .attach_context(
+                            wall_clock_ms()?,
+                            admitted.revision,
+                            crate::ContextAttachment {
+                                run_id: attachment.run_id,
+                                request_digest: attachment.request_digest,
+                                objective_digest: attachment.objective_digest,
+                                body_digest: attachment.body_digest,
+                                artifact_set_digest: attachment.artifact_set_digest,
+                                authority_epoch: attachment.authority_epoch,
+                                generation: attachment.generation,
+                                fence_digest: attachment.fence_digest,
+                                deadline_ms: attachment.deadline_ms,
+                                context_digest: attachment.context_digest,
+                                compilation_receipt_digest: attachment.compilation_receipt_digest,
+                            },
+                        )
+                        .map_err(AgentdIntelligenceProductError::Run)
+                })();
                 let run_receipt = coordinator
-                    .attach_context(
-                        wall_clock_ms()?,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
+                    .complete_context_admission(start_now_ms, &admitted, attached)
+                    .map_err(|failure| match failure.cleanup {
+                        None => failure.source,
+                        Some(cleanup) => AgentdIntelligenceProductError::AdmissionCleanupFailed {
+                            source: Box::new(failure.source),
+                            cleanup,
                         },
-                    )
-                    .map_err(AgentdIntelligenceProductError::Run)?;
+                    })?;
                 Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,

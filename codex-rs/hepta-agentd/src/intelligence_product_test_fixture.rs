@@ -100,6 +100,34 @@ pub(crate) fn fixture_for_objective(
     envelope: ObjectiveSourceEnvelopeV1,
     objective_context: ObjectiveAdmissionContextV1,
 ) -> Fixture {
+    fixture_for_publication(owners, ObjectiveFixture {
+        profile,
+        envelope,
+        objective_context,
+        run_id: id("run:agentd-intelligence"),
+        authority_epoch: 11,
+        body_generation: 7,
+    })
+}
+
+pub(super) struct ObjectiveFixture {
+    pub(super) profile: ObjectiveAdmissionProfileV1,
+    pub(super) envelope: ObjectiveSourceEnvelopeV1,
+    pub(super) objective_context: ObjectiveAdmissionContextV1,
+    pub(super) run_id: StableId,
+    pub(super) authority_epoch: u64,
+    pub(super) body_generation: u64,
+}
+
+pub(super) fn fixture_for_publication(owners: Vec<OwnerBindingV1>, binding: ObjectiveFixture) -> Fixture {
+    let ObjectiveFixture {
+        profile,
+        envelope,
+        objective_context,
+        run_id,
+        authority_epoch,
+        body_generation,
+    } = binding;
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -119,12 +147,12 @@ pub(crate) fn fixture_for_objective(
     };
     let mut utility_contributions = ContributionSet {
         objective_digest,
-        generation: generation(7),
+        generation: generation(body_generation),
         contributions: vec![UtilityContribution {
             candidate_id: id("action.read"),
             organ_id: id("planner"),
             objective_digest,
-            generation: generation(7),
+            generation: generation(body_generation),
             feasibility: FeasibilityPosture::Feasible,
             utility: vec![AxisValue {
                 axis: id("quality.ratio"),
@@ -179,7 +207,7 @@ pub(crate) fn fixture_for_objective(
     let neural_config = SparseConfig {
         model_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(7),
+        generation: generation(body_generation),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -242,12 +270,12 @@ pub(crate) fn fixture_for_objective(
     let policy_digest = digest("intuition-policy");
     let objective_class_digest = digest("objective-class");
     let intuition_request = CalibratedDecisionRequestV1 {
-        decision_id: id("run:agentd-intelligence"),
+        decision_id: run_id.clone(),
         objective_digest,
         objective_class_digest,
         state_digest: neural_receipt.checkpoint_after,
         policy_digest,
-        policy_generation: 7,
+        policy_generation: body_generation,
         sequence: 1,
         minimum_confidence: probability(ProbabilityQ32::ONE.raw() / 2),
         maximum_ece_ppm: 50_000,
@@ -268,7 +296,7 @@ pub(crate) fn fixture_for_objective(
             artifact_digest: digest("calibration-artifact"),
             policy_digest,
             objective_class_digest,
-            generation: 7,
+            generation: body_generation,
             valid_from_sequence: 1,
             expires_after_sequence: 10,
             measured_ece_ppm: 1_000,
@@ -279,7 +307,7 @@ pub(crate) fn fixture_for_objective(
             policy_digest,
             detector_digest: digest("ood-detector"),
             support_digest: digest("ood-support"),
-            generation: 7,
+            generation: body_generation,
             valid_from_sequence: 1,
             expires_after_sequence: 10,
             maximum_in_domain_score: probability(ProbabilityQ32::ONE.raw() / 4),
@@ -291,8 +319,8 @@ pub(crate) fn fixture_for_objective(
 
     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest,
-        authority_epoch: 11,
-        body_generation: generation(7),
+        authority_epoch,
+        body_generation: generation(body_generation),
         configuration_digest: digest("agentd-intelligence-config"),
         revocation_frontier_digest: digest("revocation-frontier"),
         owner_bindings: owners.clone(),
@@ -334,7 +362,7 @@ pub(crate) fn fixture_for_objective(
 
     Fixture {
         request: CanonicalIntelligenceRunRequestV1 {
-            run_id: id("run:agentd-intelligence"),
+            run_id,
             snapshot,
             legal_candidates: LegalActionCandidateSetRequestV1 {
                 candidate_set_id: id("candidate-set.agentd"),

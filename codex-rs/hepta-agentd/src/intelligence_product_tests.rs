@@ -444,3 +444,37 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
 
 #[path = "intelligence_host_path_tests.rs"]
 mod host_path;
+
+#[path = "intelligence_published_fixture_tests.rs"]
+mod published_fixture;
+pub(crate) use published_fixture::PreparedPublishedFixture;
+pub(crate) use published_fixture::prepare_published_fixture;
+
+pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
+    let fixture = fixture();
+    crate::AgentdIntelligenceInvocationV1 {
+        request: fixture.request,
+        inputs: fixture.inputs,
+        intuition_product: None,
+    }
+}
+
+#[tokio::test]
+async fn expired_durable_window_precedes_owner_admission() {
+    let root = tempfile::tempdir().expect("private authority");
+    let runner = AgentdIntelligenceProductRunnerV1::new(
+        root.path().join("unused.json"), authority_verifier(),
+    ).expect("runner");
+    let value = fixture();
+    let mut record = run_record(&value, "agent.expired");
+    record.admission.deadline_unix_micros = 1;
+    assert!(matches!(
+        runner.prepare_for_run_start(&record, value.request, value.inputs).await,
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
+    assert!(matches!(
+        AgentdInvocationBudgetV1::reserve_published(&runner, &record),
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
+    assert_eq!(runner.worker_slots.available_permits(), MAX_CANONICAL_OWNER_WORKERS);
+}

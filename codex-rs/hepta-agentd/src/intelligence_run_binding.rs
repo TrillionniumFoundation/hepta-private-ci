@@ -37,15 +37,28 @@ pub(crate) enum InvocationSource {
 }
 
 impl InvocationSource {
+    #[cfg(test)]
     pub(crate) fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-    ) -> Result<(AgentdIntelligenceInvocationV1, RunPorts<'_>), AgentdError> {
+    ) -> Result<(AgentdIntelligenceInvocationV1, RunPorts), AgentdError> {
+        self.open(identity, record, None)
+    }
+
+    pub(crate) fn open(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        objective: Option<&crate::AgentdCanonicalObjectiveMaterialV1<'_>>,
+    ) -> Result<(AgentdIntelligenceInvocationV1, RunPorts), AgentdError> {
         match self {
             Self::Provider(provider) => Ok((
-                provider.build(identity, record)?,
-                RunPorts::Provider(provider.as_ref()),
+                match objective {
+                    Some(objective) => provider.build_published(identity, record, objective)?,
+                    None => provider.build(identity, record)?,
+                },
+                RunPorts::Provider(Arc::clone(provider)),
             )),
             Self::Committed(open) => {
                 let AgentdCommittedRunV1 {
@@ -68,15 +81,54 @@ impl InvocationSource {
     }
 }
 
-pub(crate) enum RunPorts<'a> {
-    Provider(&'a dyn AgentdIntelligenceInvocationProviderV1),
+pub(crate) enum RunPorts {
+    Provider(Arc<dyn AgentdIntelligenceInvocationProviderV1>),
     Committed(
         AgentdCanonicalCellStageV3,
         Box<dyn AgentdSelectedEvaluationPortV1>,
     ),
 }
 
-impl<'a> RunPorts<'a> {
+type OpenedCell = (
+    crate::AgentdCanonicalCellScopesV1,
+    AgentdCanonicalCellStageV3,
+    Box<dyn AgentdSelectedEvaluationPortV1>,
+);
+
+impl RunPorts {
+    pub(crate) fn resolve(
+        self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        principal: codex_hepta_types::Digest32,
+        has_supplied_policy: bool,
+    ) -> Result<Option<OpenedCell>, AgentdError> {
+        if self.run_start_policy_source() == AgentdRunStartPolicySourceV1::Supplied {
+            return Ok(None);
+        }
+        if has_supplied_policy {
+            return Err(AgentdError::Invalid(
+                "agentd.intelligence.ambiguous_policy_source".to_string(),
+            ));
+        }
+        let (cell, evaluator) = self.open_stage(identity, record)?;
+        let scopes = cell.scopes();
+        let agent_id = identity.agent_id.to_string();
+        if !scopes.compatible()
+            || scopes.members().any(|scope| {
+                scope.agent_id.as_str() != agent_id
+                    || scope.run_id != record.snapshot.run_id
+                    || scope.principal_digest != principal
+            })
+        {
+            return Err(AgentdError::Invalid(
+                "agentd.intelligence.cell_scope_mismatch".to_string(),
+            ));
+        }
+        let evaluation = evaluator.selected_evaluation(identity, record)?;
+        Ok(Some((scopes, cell, evaluation)))
+    }
+
     pub(crate) fn run_start_policy_source(&self) -> AgentdRunStartPolicySourceV1 {
         match self {
             Self::Provider(provider) => provider.run_start_policy_source(),
@@ -88,7 +140,7 @@ impl<'a> RunPorts<'a> {
         self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-    ) -> Result<(AgentdCanonicalCellStageV3, EvaluationPort<'a>), AgentdError> {
+    ) -> Result<(AgentdCanonicalCellStageV3, EvaluationPort), AgentdError> {
         match self {
             Self::Provider(provider) => Ok((
                 provider.canonical_cell_stage_v3(identity, record)?,
@@ -100,12 +152,12 @@ impl<'a> RunPorts<'a> {
 }
 
 // Preserve lazy opening for existing providers until all scopes match.
-pub(crate) enum EvaluationPort<'a> {
-    Provider(&'a dyn AgentdIntelligenceInvocationProviderV1),
+pub(crate) enum EvaluationPort {
+    Provider(Arc<dyn AgentdIntelligenceInvocationProviderV1>),
     Committed(Box<dyn AgentdSelectedEvaluationPortV1>),
 }
 
-impl EvaluationPort<'_> {
+impl EvaluationPort {
     pub(crate) fn selected_evaluation(
         self,
         identity: &AgentdIdentity,

@@ -1319,3 +1319,10 @@ fn host_error(error: AgentdPromptRuntimeError) -> PromptRuntimeHostError {
 #[cfg(test)]
 #[path = "prompt_runtime_tests.rs"]
 mod tests;
+
+#[path = "prompt_runtime_registry.rs"]
+mod registry_read;
+pub use registry_read::PromptRegistryCurrentV1;
+
+#[cfg(test)]
+pub(crate) use registry_read::RegisteredPromptFixture;

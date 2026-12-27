@@ -292,9 +292,16 @@ async fn exercise_source(mode: Mode, source: Source<'_>) {
         assert!(invocation.inputs.signed_evaluation.is_none());
         assert!(invocation.intuition_product.is_none());
     }
+    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record)
+        .expect("one reservation for both owner stages");
+    let held = Arc::clone(&runner.worker_slots)
+        .try_acquire_many_owned(3)
+        .expect("occupy the other worker permits");
     let result = invocation
-        .prepare_for_host(&identity, &record, ports, &runner)
+        .prepare_for_host(&identity, &record, ports, &runner, budget)
         .await;
+    drop(held);
+    assert_eq!(runner.worker_slots.available_permits(), MAX_CANONICAL_OWNER_WORKERS);
     let expected = match mode {
         Mode::Missing => Some("missing cell"),
         Mode::Foreign => Some("agentd.intelligence.cell_scope_mismatch"),
@@ -354,6 +361,16 @@ async fn exercise_source(mode: Mode, source: Source<'_>) {
     assert_eq!(prepared.context_attachment().generation, running);
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
+    let cap = (record.admission.deadline_unix_micros / 1000).min(record.authentication.expires_at_ms);
+    assert!(prepared.run_snapshot().deadline_ms <= cap);
+    assert_eq!(prepared.context_attachment().deadline_ms, prepared.run_snapshot().deadline_ms);
+    prepared.require_live_budget().expect("owner work within original budget");
+    let mut exhausted = prepared;
+    exhausted.preparation_deadline = tokio::time::Instant::now();
+    assert!(matches!(
+        exhausted.require_live_budget(),
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

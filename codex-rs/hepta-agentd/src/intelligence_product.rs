@@ -43,6 +43,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
 use std::str::FromStr;
+#[cfg(test)]
 use std::time::Duration;
 use std::time::Instant;
 use std::time::SystemTime;
@@ -101,6 +102,7 @@ use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(test)]
 use tokio::time::timeout;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -673,9 +675,19 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    preparation_deadline: tokio::time::Instant,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    pub(crate) fn require_live_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
+        if tokio::time::Instant::now() >= self.preparation_deadline
+            || wall_clock_ms()? >= self.run_snapshot.deadline_ms
+        {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        Ok(())
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -718,6 +730,10 @@ pub enum AgentdIntelligenceProductError {
     MissingCellPolicy,
     CellRunBindingMismatch,
     Run(crate::AgentRunError),
+    AdmissionCleanupFailed {
+        source: Box<AgentdIntelligenceProductError>,
+        cleanup: crate::AgentRunError,
+    },
 }
 
 impl fmt::Display for AgentdIntelligenceProductError {
@@ -725,7 +741,23 @@ impl fmt::Display for AgentdIntelligenceProductError {
         write!(formatter, "{self:?}")
     }
 }
-impl StdError for AgentdIntelligenceProductError {}
+impl StdError for AgentdIntelligenceProductError {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::AdmissionCleanupFailed { source, .. } => Some(source.as_ref()),
+            Self::Canonical(_)
+            | Self::WorkerCrashed
+            | Self::Busy
+            | Self::TimedOut
+            | Self::CandidateSetMismatch
+            | Self::Clock
+            | Self::InvalidAuthorityVerifier
+            | Self::MissingCellPolicy
+            | Self::CellRunBindingMismatch
+            | Self::Run(_) => None,
+        }
+    }
+}
 
 const MAX_CANONICAL_OWNER_WORKERS: usize = 4;
 
@@ -742,6 +774,10 @@ pub use runner::AgentdPreparedCellRunV1;
 
 #[path = "intelligence_deadline.rs"]
 mod deadline;
+
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,
@@ -850,6 +886,14 @@ impl StdError for AgentdIntelligenceLedgerError {}
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+pub(crate) use tests::unprepared_invocation_fixture;
+
+#[cfg(test)]
+pub(crate) use tests::PreparedPublishedFixture;
+#[cfg(test)]
+pub(crate) use tests::prepare_published_fixture;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]

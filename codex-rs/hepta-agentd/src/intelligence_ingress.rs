@@ -3,8 +3,8 @@
 //! The daemon wire carries the authenticated objective. It never carries the
 //! seven owners' internal profiles, model state, current artifacts, trust
 //! material, policy evidence, or ledger predecessor. A composition owner derives
-//! those inputs from the already-durable RunStart record and the current owner
-//! generation.
+//! those inputs from the already-durable RunStart, its host-admitted objective
+//! material and the current owner generation.
 
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
@@ -15,6 +15,7 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 
+use crate::AgentdCanonicalObjectiveMaterialV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
@@ -141,8 +142,9 @@ impl AgentdIntelligenceInvocationV1 {
         self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-        provider: crate::intelligence_run_binding::RunPorts<'_>,
+        provider: crate::intelligence_run_binding::RunPorts,
         runner: &crate::AgentdIntelligenceProductRunnerV1,
+        mut budget: crate::intelligence_product::AgentdInvocationBudgetV1,
     ) -> Result<PreparedInvocation, AgentdError> {
         self.validate(identity, record)?;
         let Self {
@@ -155,11 +157,24 @@ impl AgentdIntelligenceInvocationV1 {
                 "canonical intelligence preparation failed: {error}"
             ))
         };
-        match provider.run_start_policy_source() {
-            AgentdRunStartPolicySourceV1::Supplied => {
+        budget.cap_total(request.budget.total_micros).map_err(protocol)?;
+        let principal = inputs.objective_profile.principal_scope_digest;
+        let has_supplied_policy = intuition_product.is_some();
+        let target = identity.clone();
+        let durable = record.clone();
+        // Opening a stage or evaluator is synchronous host work. The original
+        // permit stays with that work even if the awaiting future is dropped.
+        let (opened, budget) = budget
+            .run(move || {
+                Ok(provider.resolve(&target, &durable, principal, has_supplied_policy))
+            })
+            .await
+            .map_err(protocol)?;
+        match opened? {
+            None => {
                 let intuition_request = inputs.intuition_request.clone();
                 let outcome = runner
-                    .prepare_for_run_start(record, request, inputs)
+                    .prepare_published_for_run_start(record, request, inputs, budget)
                     .await
                     .map_err(protocol)?;
                 Ok(PreparedInvocation {
@@ -168,36 +183,15 @@ impl AgentdIntelligenceInvocationV1 {
                     intuition_request,
                 })
             }
-            AgentdRunStartPolicySourceV1::CommittedCell => {
-                if intuition_product.is_some() {
-                    return Err(AgentdError::Invalid(
-                        "agentd.intelligence.ambiguous_policy_source".to_string(),
-                    ));
-                }
-                let (cell, evaluator) = provider.open_stage(identity, record)?;
-                let scopes = cell.scopes();
-                let agent_id = identity.agent_id.to_string();
-                if !scopes.compatible()
-                    || scopes.members().any(|scope| {
-                        scope.agent_id.as_str() != agent_id
-                            || scope.run_id != record.snapshot.run_id
-                            || scope.principal_digest
-                                != inputs.objective_profile.principal_scope_digest
-                    })
-                {
-                    return Err(AgentdError::Invalid(
-                        "agentd.intelligence.cell_scope_mismatch".to_string(),
-                    ));
-                }
-                let evaluation = evaluator.selected_evaluation(identity, record)?;
+            Some((scopes, cell, evaluation)) => {
                 let prepared = runner
-                    .prepare_canonical_cell_v3_for_run_start(
+                    .prepare_published_cell(
                         record,
                         request,
                         inputs,
-                        scopes,
-                        cell,
+                        (scopes, cell),
                         Some(evaluation),
+                        budget,
                     )
                     .await
                     .map_err(protocol)?;
@@ -217,12 +211,31 @@ impl AgentdIntelligenceInvocationV1 {
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// The borrowed objective is supplied only by the real authenticated publication
+/// path; implementations must preserve its three objective inputs exactly.
+/// Build runs on a bounded blocking worker and may finish after caller timeout;
+/// a late value is discarded. Building inputs grants no run or dispatch authority.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.published_material_required".to_string(),
+        ))
+    }
+
+    /// A host may consume the authenticated inputs directly. A legacy host's
+    /// independently derived inputs must pass the identical equality check.
+    fn build_published(
+        &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+        _objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(identity, record)
+    }
 
     /// Choose the policy construction path for this host. Existing providers
     /// retain their own inputs. A committed host never retries with those inputs.
