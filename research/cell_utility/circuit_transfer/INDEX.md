@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE130.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9399429b3f1fd72d3edb7680f656e0980d797115/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE133.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9399429b3f1fd72d3edb7680f656e0980d797115/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -283,6 +283,8 @@
 [01:17 两仓增量复核](UPDATE130.md) 核对 70 篇变动文档与 16 个数据对象。1,004 段留出会话中解析方案少误发，但整段准确和拟合速度均落后普通八遍反传。
 
 [逐事件核对](ORDER_JOINT.md) 在已有同根历史的 467 个重复请求上，加入异根记录新对 22 条、原对变错 35 条，与独立汇总界相符。
+
+[01:25 更新](UPDATE133.md) 复算后续分块实现。三个种子的解析拟合均快过两组 BP，整段命中仍落后，调整统一或两阶段阈值也未追平。
 
 ## 阻碍真实部署的证据缺口
 
