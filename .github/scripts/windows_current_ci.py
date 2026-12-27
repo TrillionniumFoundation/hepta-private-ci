@@ -90,7 +90,7 @@ def load_scope(root: Path, scope: str, shard: str | None = None) -> tuple:
         raise ValueError("the original refusal scope cannot use a current-CI shard")
     manifest = json.loads((root / scope).read_text())
     if scope == DEFAULT_SCOPE:
-        return manifest, selected_groups(manifest, shard), "1.96.0"
+        return manifest, selected_groups(manifest, shard), "1.99.0"
     if scope_digest(manifest) != LEGACY_REFUSAL_SCOPE_DIGEST:
         raise ValueError("the original refusal scope and explicit successors changed")
     return manifest, manifest["groups"], "1.99.0"

@@ -334,7 +334,7 @@ def validate_shards(
         compiler_text = compiler.decode("utf-8").replace("\r\n", "\n")
         require(
             sha256(compiler) == receipt.get("compilerSha256")
-            and compiler_text.startswith("rustc 1.96.0 ")
+            and compiler_text.startswith("rustc 1.99.0 ")
             and "\nhost: x86_64-pc-windows-msvc\n" in compiler_text,
             "wrong native compiler evidence",
         )

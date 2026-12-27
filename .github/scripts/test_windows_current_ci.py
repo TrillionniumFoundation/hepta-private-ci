@@ -569,7 +569,7 @@ class DeclaredLegacyRefusalScopeTests(unittest.TestCase):
         manifest, groups, compiler = load_scope(self.fixture_root(), DEFAULT_SCOPE)
         self.assertEqual(len(groups), 19)
         self.assertEqual(sum(group["expectedTestCount"] for group in groups), 175)
-        self.assertEqual(compiler, "1.96.0")
+        self.assertEqual(compiler, "1.99.0")
         self.assertIs(groups, manifest["groups"])
 
     def test_all_fifteen_declared_cases_and_nonqualification_are_preserved(self):

@@ -41,7 +41,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RUSTUP_TOOLCHAIN: 1.96.0
+  RUSTUP_TOOLCHAIN: 1.99.0
   CARGO_BUILD_JOBS: "1"
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
@@ -70,11 +70,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install the pinned native compiler
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f
       - name: Install repository test runners
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
       - name: Verify strict private artifact receipt rejection controls
         shell: pwsh
         run: |
@@ -115,11 +115,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install the pinned native compiler
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f
       - name: Install repository test runners
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
       - name: Verify strict receipt rejection controls
         shell: pwsh
         run: |
@@ -131,6 +131,130 @@ jobs:
           $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP "hepta-windows-current-target"
           python .github/scripts/windows_current_ci.py --expected-head "${{ github.event.pull_request.head.sha || github.sha }}" --shard "${{ matrix.shard }}" --output "$env:RUNNER_TEMP/hepta-windows-current-ci"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run the restored native sandbox library and command-runner controls
+        if: ${{ !cancelled() && matrix.shard == 'process' }}
+        shell: pwsh
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP "hepta-windows-current-target"
+          @'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+          
+          root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          sys.path.insert(0, str(root / ".github/scripts"))
+          from windows_current_ci import original_command, source, valid_source
+          from windows_private_artifacts import assess_exact
+          
+          groups = json.loads("[{\"id\":\"restored-sandbox-library-controls\",\"target\":\"lib\",\"cargo_package\":\"codex-windows-sandbox\",\"binary\":\"codex_windows_sandbox\",\"requiredTests\":[\"elevated::runner_client::process::owner::capture_cancellation_tests::capture_cancellation_requires_the_control_frame_and_the_same_native_exit\",\"elevated::runner_client::process::owner::capture_cancellation_tests::capture_cancellation_without_exit_does_not_reset_the_original_budget\",\"elevated::runner_client::process::capture_control::tests::capture_control_sends_one_original_frame_on_the_same_real_pipe\",\"elevated::runner_client::process::capture_control::tests::capture_control_full_pipe_expires_without_replaying_or_extending_the_budget\",\"elevated::runner_client::pipe_ownership_tests::second_pipe_creation_failure_closes_the_first_server_handle\",\"elevated::runner_client::pipe_ownership_tests::first_pipe_creation_failure_does_not_create_the_second_server\",\"elevated::runner_client::pipe_ownership_tests::successful_pipe_pair_transfers_each_owner_to_file_until_drop\",\"desktop::tests::legacy_refuses_before_workspace_desktop_mechanism_fixture\",\"unified_exec::tests::elevated_tty_job_terminates_and_preserves_descendants\"],\"expectedTestCount\":9},{\"id\":\"restored-command-runner-output-controls\",\"target\":\"bin\",\"cargo_package\":\"codex-windows-sandbox\",\"binary\":\"codex-command-runner\",\"requiredTests\":[\"win::output::tests::drains_queued_output_without_waiting_for_inherited_writer_to_close\",\"win::output::tests::idle_live_reader_observes_root_exit_and_preserves_final_bytes\"],\"expectedTestCount\":2}]")
+          prior = Path(os.environ["RUNNER_TEMP"]) / "hepta-windows-current-ci"
+          output = prior / "restored-controls"
+          output.mkdir(exist_ok=False)
+          record = {"schema": "hepta.windows-restored-controls.v1", "expectedHead": os.environ["EXPECTED_HEAD"],
+                    "requiredTestCount": 11, "groups": [], "testRetries": 0, "testThreads": 1,
+                    "productionAuthorityGranted": False, "finalProductQualification": False, "passed": False}
+          before = None
+          helpers = []
+          def helper_bytes_unchanged():
+              return bool(helpers) and all(
+                  not Path(item[key]).is_symlink() and Path(item[key]).is_file()
+                  and hashlib.sha256(Path(item[key]).read_bytes()).hexdigest() == item["sha256"]
+                  for item in helpers for key in ("source", "testSibling")
+              )
+          try:
+              if sys.platform != "win32":
+                  raise RuntimeError("these original cases require native Windows")
+              before = source(root)
+              record["sourceBefore"] = before
+              if before["head"] != record["expectedHead"] or before["trackedChanges"]:
+                  raise RuntimeError("source differs from the requested clean head")
+              previous = json.loads((prior / "receipt.json").read_text(encoding="utf-8"))
+              preparation = previous["sandboxHelperPreparation"]
+              if previous["sourceBefore"] != before or previous["sourceAfter"] != before or not preparation["passed"] or preparation["exitCode"] != 0:
+                  raise RuntimeError("the original native helper producer or source binding failed")
+              helpers = preparation["artifacts"]
+              record["originalHelperArtifacts"] = helpers
+              if not helper_bytes_unchanged():
+                  raise RuntimeError("the original helper bytes changed before execution")
+              compiler = subprocess.check_output(["rustc", "--version", "--verbose"], text=True)
+              record["compiler"] = compiler
+              if not compiler.startswith("rustc 1.99.0 ") or "host: x86_64-pc-windows-msvc" not in compiler:
+                  raise RuntimeError("native Rust 1.99.0 MSVC is required")
+              os.environ["TEMP"] = os.environ["TMP"] = str(
+                  (Path(os.environ["RUNNER_TEMP"]) / "hepta-original-case-temp").resolve(strict=True)
+              )
+              inventory_command = ["cargo", "nextest", "list", "--locked", "-p", "codex-windows-sandbox",
+                                   "--lib", "--bin", "codex-command-runner", "--cargo-profile", "dev-small",
+                                   "--message-format=json", "-E",
+                                   " | ".join("test(=" + name + ")" for group in groups for name in group["requiredTests"])]
+              with (output / "compiled-list.json").open("xb") as stream, (output / "compiled-list.stderr").open("xb") as errors:
+                  listed = subprocess.run(inventory_command, cwd=root / "codex-rs", stdout=stream, stderr=errors)
+              record["compiledListCommand"] = inventory_command
+              record["compiledListExitCode"] = listed.returncode
+              if listed.returncode:
+                  raise RuntimeError("the original test inventory did not compile")
+              inventory = json.loads((output / "compiled-list.json").read_text(encoding="utf-8"))
+              selected = set()
+              binaries = {}
+              for binary_id, suite in inventory["rust-suites"].items():
+                  if binary_id != suite["binary-id"] or suite["package-name"] != "codex-windows-sandbox":
+                      raise RuntimeError("test inventory has an unexpected binary identity")
+                  binaries[(suite["kind"], suite["binary-name"])] = binary_id
+                  for name, case in suite["testcases"].items():
+                      if case["filter-match"]["status"] == "matches":
+                          if case["ignored"]:
+                              raise RuntimeError("an original required test is ignored")
+                          selected.add((suite["kind"], suite["binary-name"], name))
+              required = {(group["target"], group["binary"], name) for group in groups for name in group["requiredTests"]}
+              if selected != required or len(selected) != 11:
+                  raise RuntimeError("compiled inventory differs from the eleven original selectors")
+              record["compiledListSha256"] = hashlib.sha256((output / "compiled-list.json").read_bytes()).hexdigest()
+              record["compiledBinaryIds"] = {group["id"]: binaries[(group["target"], group["binary"])] for group in groups}
+              for group in groups:
+                  group = dict(group, package=binaries[(group["target"], group["binary"])])
+                  command = original_command({"package": group["cargo_package"],
+                                              "filter": " | ".join("test(=" + name + ")" for name in group["requiredTests"])})
+                  if group["target"] == "bin":
+                      position = command.index("--lib")
+                      command[position:position + 1] = ["--bin", group["binary"]]
+                  log = output / (group["id"] + ".log")
+                  started = time.monotonic()
+                  with log.open("xb") as stream:
+                      completed = subprocess.run(command, cwd=root / "codex-rs", stdout=stream, stderr=subprocess.STDOUT)
+                  data = log.read_bytes()
+                  result = assess_exact(group, completed.returncode, data.decode("utf-8", errors="replace"))
+                  result.update(command=command, durationSeconds=time.monotonic() - started,
+                                logSha256=hashlib.sha256(data).hexdigest(), logFile=log.name)
+                  record["groups"].append(result)
+                  (output / "receipt.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+                  sys.stdout.buffer.write(data)
+                  sys.stdout.buffer.flush()
+          except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as error:
+              record["error"] = str(error)
+          finally:
+              try:
+                  after = source(root)
+                  record["sourceAfter"] = after
+                  record["sourceUnchanged"] = before is not None and valid_source(record["expectedHead"], before, after)
+                  record["originalHelperBytesUnchanged"] = helper_bytes_unchanged()
+                  record["passed"] = (
+                      "error" not in record and record["sourceUnchanged"] and record["originalHelperBytesUnchanged"]
+                      and len(record["groups"]) == 2 and sum(row["expectedTestCount"] for row in record["groups"]) == 11
+                      and all(row["passed"] for row in record["groups"])
+                  )
+              except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as error:
+                  record["afterObservationError"] = str(error)
+              (output / "receipt.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+              print(json.dumps(record), flush=True)
+          sys.exit(0 if record["passed"] else 1)
+          '@ | python -
+          exit $LASTEXITCODE
       - name: Retain every result with exact source identity
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -134,7 +134,7 @@ class OriginalWindowsShardControls(unittest.TestCase):
                     "artifacts": artifacts,
                 }
                 self.write_json(directory / "sandbox-helper-preparation.json", helpers)
-            compiler = b"rustc 1.96.0 (unit-fixture)\nhost: x86_64-pc-windows-msvc\n"
+            compiler = b"rustc 1.99.0 (unit-fixture)\nhost: x86_64-pc-windows-msvc\n"
             (directory / "compiler.txt").write_bytes(compiler)
             receipt = {
                 "schema": "hepta.windows-current-ci-shard-receipt.v1",
@@ -516,23 +516,23 @@ class OriginalWindowsShardControls(unittest.TestCase):
             ),
             (
                 "sandbox-original-failures",
-                "unified_exec::tests::acl_setup_tests::legacy_capture_refuses_before_unwritable_dacl_setup",
+                "unified_exec::source16d_tests::acl_setup_tests::legacy_capture_refuses_before_unwritable_dacl_setup",
             ),
             (
                 "sandbox-original-failures",
-                "unified_exec::tests::acl_setup_tests::legacy_session_refuses_before_unwritable_dacl_setup",
+                "unified_exec::source16d_tests::acl_setup_tests::legacy_session_refuses_before_unwritable_dacl_setup",
             ),
             (
                 "sandbox-original-failures",
-                "unified_exec::tests::legacy_non_tty_refuses_before_elevated_cmd_emits_output",
+                "unified_exec::source16d_tests::legacy_non_tty_refuses_before_elevated_cmd_emits_output",
             ),
             (
                 "sandbox-original-failures",
-                "unified_exec::tests::legacy_non_tty_refuses_before_deny_read_setup",
+                "unified_exec::source16d_tests::legacy_non_tty_refuses_before_deny_read_setup",
             ),
             (
                 "sandbox-original-failures",
-                "unified_exec::tests::legacy_refuses_before_elevated_delete_is_limited_to_writable_roots",
+                "unified_exec::source16d_tests::legacy_refuses_before_elevated_delete_is_limited_to_writable_roots",
             ),
             (
                 "sandbox-legacy-delete-admission",
@@ -540,7 +540,7 @@ class OriginalWindowsShardControls(unittest.TestCase):
             ),
             (
                 "sandbox-legacy-delete-admission",
-                "unified_exec::tests::delete_permission_tests::legacy_refuses_before_elevated_four_cell_delete_boundary",
+                "unified_exec::source16d_tests::delete_permission_tests::legacy_refuses_before_elevated_four_cell_delete_boundary",
             ),
         )
         original = copy.deepcopy(self.receipts["process"])

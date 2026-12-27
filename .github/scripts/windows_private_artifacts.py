@@ -120,11 +120,11 @@ def main():
         }
         receipt["toolVersions"] = versions
         if not (
-            compiler.startswith("rustc 1.96.0 ")
+            compiler.startswith("rustc 1.99.0 ")
             and "host: x86_64-pc-windows-msvc" in compiler
-            and versions["cargo"].startswith("cargo 1.96.0 ")
+            and versions["cargo"].startswith("cargo 1.99.0 ")
             and versions["just"].strip() == "just 1.51.0"
-            and versions["nextest"].startswith("cargo-nextest 0.9.103")
+            and versions["nextest"].startswith("cargo-nextest 0.9.146")
         ):
             raise RuntimeError(
                 "native compiler or original test runner differs from its pin"
@@ -132,7 +132,7 @@ def main():
         tool_files = {
             name: Path(
                 subprocess.check_output(
-                    ["rustup", "which", "--toolchain", "1.96.0", name], text=True
+                    ["rustup", "which", "--toolchain", "1.99.0", name], text=True
                 ).strip()
             ).resolve(strict=True)
             for name in ("rustc", "cargo")
