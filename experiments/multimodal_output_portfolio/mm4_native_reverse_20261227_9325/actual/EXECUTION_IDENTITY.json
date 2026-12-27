@@ -1,0 +1,41 @@
+{
+  "automatic_retry": false,
+  "job": {
+    "created_unix_ms": 1798391392380,
+    "host": "rog",
+    "id": "1a2b87ae87c-49c7-309",
+    "idempotency_key": "ndu-mm4-live-vector-93254713-20261227-actual-v1",
+    "launch_state": "launched",
+    "request_digest": "6cc162c90cc73c133eb33ca562bf0d7bb1c2728e354bd190c4f61694f7fb4a5d"
+  },
+  "request": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/work/ndu-mm4-live-vector-93254713-20261227-v1/source/run_vector_qualification.py",
+      "--output",
+      "/home/qian-qi/work/ndu-mm4-live-vector-93254713-20261227-v1/actual_v1",
+      "--parent-source",
+      "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r2/source",
+      "--new-manifest",
+      "6d940c959e8ef5ca7e84003d173aebc57979ad2396f434b861d2554c92d913ba",
+      "--input-binding",
+      "/home/qian-qi/work/ndu-four-modal-generation-training-29c21622-20261226-v2r1/ROOT_PUBLIC_INPUT_BINDING.json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-mm4-live-vector-93254713-20261227-v1",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-mm4-live-vector-93254713-20261227-actual-v1",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 1260
+  }
+}
