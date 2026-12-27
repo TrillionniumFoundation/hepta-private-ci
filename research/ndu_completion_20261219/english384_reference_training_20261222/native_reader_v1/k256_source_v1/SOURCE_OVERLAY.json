@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.sequence-reader.critic4-k256-source-overlay.v1",
+  "primary_parent": {
+    "blob_sha": "8783b439f13b46aa2f6ed012fe0f2cf00feba983",
+    "bytes": 112368,
+    "sha256": "a6890a61159854ef590c00a355a76c6cfb2b308f8d7ffc67153a5e21eb86995b"
+  },
+  "primary_apply_contract": "In a new isolated source copy, check all three additive-parent source pins. Replace only the two critic modules by their exact successors; preserve the already registered provider file.",
+  "parent_sources": [
+    {
+      "name": "model_worker_critic4_v1.rs",
+      "bytes": 10598,
+      "sha256": "7a7a3139bb246030dd8122e3e5557238ffcf3ad9cfc2c8b95af48bad8409179b",
+      "git_blob_sha_expected": "132a6cc0b379ae6f2ba5bd6298cd449ddaa3bbda"
+    },
+    {
+      "name": "model_worker_critic4_native_tests.rs",
+      "bytes": 19615,
+      "sha256": "0a8a4fbd5a907e9056fb60ffe724b4a78b95fcdb670e0fb0828597c2837b8ad8",
+      "git_blob_sha_expected": "c6752fc64677a5f8272d2acc48e52ce45e37a2ef"
+    },
+    {
+      "name": "sequence_reader_provider_v1.rs",
+      "bytes": 13128,
+      "sha256": "4fd0e6d878c47a99244acac2ff17cec9d51b878ef5d9486c655ea99cb14c828f",
+      "git_blob_sha_expected": "769962602e840af52ce1ae0db99bad72c33a84b7"
+    }
+  ],
+  "operations": [
+    {
+      "name": "model_worker_critic4_v1.rs",
+      "bytes": 14672,
+      "sha256": "f37a5eabf0dfdfcc0f508efa175ad5565fd8040c18f0be7cc4a6d7420ff18748",
+      "git_blob_sha_expected": "f4ed66783d19d193e4af171407c147cf8741cd3a",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_critic4_v1.rs",
+      "mode": "100644",
+      "lines": 343,
+      "operation": "exact_parent_successor"
+    },
+    {
+      "name": "model_worker_critic4_native_tests.rs",
+      "bytes": 22329,
+      "sha256": "8496d2c3a825da9dc60a818b2cd230e951f0c812afc204d7abef3f98ca6d3387",
+      "git_blob_sha_expected": "d2d763e3e768508ab6bbcdac36722b68167fbef3",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_critic4_native_tests.rs",
+      "mode": "100644",
+      "lines": 417,
+      "operation": "exact_parent_successor"
+    },
+    {
+      "name": "sequence_reader_provider_v1.rs",
+      "bytes": 13128,
+      "sha256": "4fd0e6d878c47a99244acac2ff17cec9d51b878ef5d9486c655ea99cb14c828f",
+      "git_blob_sha_expected": "769962602e840af52ce1ae0db99bad72c33a84b7",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "mode": "100644",
+      "lines": 319,
+      "operation": "unchanged_registered_parent"
+    }
+  ],
+  "imported_original_source_pins": [
+    {
+      "name": "model_worker_sequence_v3.rs",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "blob_sha": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "bytes": 16517,
+      "sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b",
+      "git_id_equal": true,
+      "prior_SHA256_given": false
+    },
+    {
+      "name": "sequence_reader_artifact_v1.rs",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+      "blob_sha": "e43151b177892914b9c1c00534ba3678431ac7ba",
+      "bytes": 5774,
+      "sha256": "ce21efd02e2cd96afbddb334ef9db9ab43a797a7240178c0330b99df5df9b8af",
+      "git_id_equal": true,
+      "prior_SHA256_given": false
+    }
+  ],
+  "optional_original_tree_application": {
+    "scope": "Only if Root explicitly selects the original checked worker-host tree instead of the additive parent.",
+    "original_source_index": "d2ba7ca595e143605427d93fb938d57a76fbd632",
+    "provider_before": {
+      "name": "sequence_reader_provider_v1.rs",
+      "blob_sha": "3dab490e026f046627c2b018b61c9e134d073449",
+      "bytes": 12877,
+      "sha256": "1e55c2077a84e699a3ad0efae4e45c77d4429eece84531d0b28ab2d2df4dc2b2",
+      "git_id_equal": true,
+      "prior_SHA256_given": false
+    },
+    "provider_after": {
+      "name": "sequence_reader_provider_v1.rs",
+      "bytes": 13128,
+      "sha256": "4fd0e6d878c47a99244acac2ff17cec9d51b878ef5d9486c655ea99cb14c828f",
+      "git_blob_sha_expected": "769962602e840af52ce1ae0db99bad72c33a84b7",
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "mode": "100644",
+      "lines": 319
+    },
+    "two_module_paths_must_be_absent": true,
+    "registration_delta": "--- a/codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs\n+++ b/codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs\n@@ -306,6 +306,14 @@\n pub use cell_reader::GenerationCellErrorV1;\n pub use cell_reader::GenerationCellObservationV1;\n \n+// Bounded numeric actor aggregation; the original scalar Cell route remains unchanged.\n+#[path = \"model_worker_critic4_v1.rs\"]\n+pub(crate) mod critic4;\n+\n+#[cfg(all(test, unix))]\n+#[path = \"model_worker_critic4_native_tests.rs\"]\n+mod critic_native_tests;\n+\n #[cfg(test)]\n #[path = \"sequence_reader_provider_v1_tests.rs\"]\n mod tests;\n",
+    "registration_hunks": 1,
+    "registration_added": 8,
+    "registration_removed": 0,
+    "registration_forward_equal": true,
+    "registration_reverse_equal": true,
+    "note": "Reuses the exact existing additive-parent registration, not an additional K256 delta, binary or framework."
+  },
+  "delta": {
+    "file": "PARENT_DELTA.patch",
+    "files": 2,
+    "hunks": 18,
+    "added": 159,
+    "removed": 24
+  },
+  "no_Cargo_or_lib_changes": true,
+  "no_original13_or_Cell_scalar_changes": true,
+  "full_actual_tree_must_be_frozen_by_existing_build_pipeline": true,
+  "fixture_binding": {
+    "file": "ACTUAL_INPUTS.json",
+    "fixture": {
+      "publication": "993d4125ac9d6a07903980597e603ff946c31649",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/native_reader_v1/actual_k256_fixture_v1/FIXED88_K256.json",
+      "blob_sha": "d8eb9f77e9967d230325a4baee9d118884acb1dd",
+      "bytes": 552838,
+      "sha256": "0a957ce9220a4b69a9a98fb6f4e37505fe4c25d1389a043753ea0d63737646ba",
+      "manifest": {
+        "blob_sha": "581f421ccf249af2fb7faf3a960179cb4561c81c",
+        "bytes": 2485,
+        "sha256": "1ec07d49dfc26aaf9fa03fd2a91d6b4309190ef8f54ed2424669c3c2e2aa4edd",
+        "locally_fetched": false
+      },
+      "whole_bytes_locally_verified": true,
+      "scope": {
+        "principal_id": "hepta-fixed88-k256-kernel-test",
+        "purpose_id": "exact-eight-head-k256-cross-equivalence",
+        "scope_id": "accepted-k256-reader-fit64-public88",
+        "generation": 1,
+        "authority_epoch": 1,
+        "expires_at_ms": 1798452687413
+      },
+      "identity": {
+        "encoder_digest": "8c9ab4a8c2402315d9720099f7e72559da6af12ea1440b030029ef3cd9ab75d2",
+        "tokenizer_digest": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "normalizer_digest": "b8c2650a1205aacdbcb4306f3e810bad06c4edfd967925406c1c5332d5213786",
+        "quantization_digest": "3b4a7c2bf8341a66cb5b9929b63f674ed5b00342a10c9791a0511e2e47429adf",
+        "preprocessing_digest": "92fc0e971f990c54cf671a021dc6d66d3eac257ec8bc11948e984e73479288fd",
+        "adapter_digest": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0",
+        "preprocessor_digest": "8b4442722f476f972cb8473e781702e769aeeaafb17a7b30e4b1fda0b0a04873"
+      },
+      "expected_J_source": "same accepted original Python row.cross.correction_q24; assertion only"
+    }
+  },
+  "future": {
+    "source_publication": null,
+    "build": null,
+    "native_H": null,
+    "acceptance": null
+  }
+}
