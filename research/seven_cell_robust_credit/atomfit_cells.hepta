@@ -1,0 +1,202 @@
+hia-asm.v1 hepta.hia.program.v8 atomfit
+exports(atom_sensor,atom_memory,atom_fit)
+fn atom_sensor(left:u64,right:u64) -> (u64) effects(trap) entry(entry)
+block entry(left:u64,right:u64)
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":274877906944}
+  a:bool = compare.ge(left,one)
+  b:bool = compare.ge(right,one)
+  c:bool = compare.le(left,cap)
+  d:bool = compare.le(right,cap)
+  e:bool = bool.and(a,b)
+  f:bool = bool.and(c,d)
+  valid:bool = bool.and(e,f)
+  branch valid read(left,right) bad()
+block read(l:u64,r:u64)
+  factor:u64 = const() {"value":4096}
+  two:u64 = const() {"value":2}
+  sum:u64 = int.add.checked(l,r)
+  top:u64 = int.mul.checked(factor,l)
+  half:u64 = int.div.checked(sum,two)
+  rounded:u64 = int.add.checked(top,half)
+  pos:u64 = int.div.checked(rounded,sum)
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  near:u64 = int.add.checked(pos,four)
+  center:u64 = int.div.checked(near,eight)
+  origin:u64 = const() {"value":256}
+  ge:bool = compare.ge(center,origin)
+  hi:u64 = select(ge,center,origin)
+  lo:u64 = select(ge,origin,center)
+  mag:u64 = int.sub.checked(hi,lo)
+  m1:u64 = const() {"value":9}
+  m2:u64 = const() {"value":27}
+  m3:u64 = const() {"value":53}
+  ok1:bool = compare.eq(mag,m1)
+  ok2:bool = compare.eq(mag,m2)
+  diff:u64 = select(ok1,m3,mag)
+  found:u64 = select(ok2,m3,diff)
+  known:bool = compare.eq(found,m3)
+  base:u64 = int.mul.checked(eight,center)
+  ahead:bool = compare.ge(pos,base)
+  large:u64 = select(ahead,pos,base)
+  small:u64 = select(ahead,base,pos)
+  width:u64 = int.sub.checked(large,small)
+  unit:u64 = const() {"value":1}
+  inside:bool = compare.le(width,unit)
+  usable:bool = bool.and(known,inside)
+  branch usable accepted(pos) bad()
+block accepted(answer:u64)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn atom_memory(center:u64,state:u64,word:u64) -> (u64) effects(trap) entry(entry)
+block entry(center:u64,state:u64,word:u64)
+  top:u64 = const() {"value":309}
+  low:u64 = const() {"value":203}
+  maxword:u64 = const() {"value":2473}
+  biggest:u64 = const() {"value":6110}
+  cl:bool = compare.ge(center,low)
+  cr:bool = compare.le(center,top)
+  st:bool = compare.le(state,biggest)
+  ob:bool = compare.le(word,maxword)
+  known:bool = bool.and(cl,cr)
+  fits:bool = bool.and(st,ob)
+  safe:bool = bool.and(known,fits)
+  none0:u64 = const() {"value":0}
+  c203:u64 = const() {"value":203}
+  yes203:bool = compare.eq(center,c203)
+  v203:u64 = select(yes203,c203,none0)
+  c229:u64 = const() {"value":229}
+  yes229:bool = compare.eq(center,c229)
+  v229:u64 = select(yes229,c229,v203)
+  c247:u64 = const() {"value":247}
+  yes247:bool = compare.eq(center,c247)
+  v247:u64 = select(yes247,c247,v229)
+  c265:u64 = const() {"value":265}
+  yes265:bool = compare.eq(center,c265)
+  v265:u64 = select(yes265,c265,v247)
+  c283:u64 = const() {"value":283}
+  yes283:bool = compare.eq(center,c283)
+  v283:u64 = select(yes283,c283,v265)
+  c309:u64 = const() {"value":309}
+  yes309:bool = compare.eq(center,c309)
+  v309:u64 = select(yes309,c309,v283)
+  domain:bool = compare.gt(v309,none0)
+  accept:bool = bool.and(domain,safe)
+  branch accept add(center,state,word) bad()
+block add(index:u64,packed:u64,obs:u64)
+  radix:u64 = const() {"value":128}
+  n:u64 = int.div.checked(packed,radix)
+  off:u64 = int.mul.checked(n,radix)
+  total:u64 = int.sub.checked(packed,off)
+  limit:u64 = int.add.checked(n,n)
+  ok:bool = compare.le(total,limit)
+  scale:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  base:u64 = int.mul.checked(index,scale)
+  plus:u64 = int.add.checked(base,one)
+  val:u64 = int.add.checked(obs,one)
+  l:bool = compare.ge(val,base)
+  r:bool = compare.le(obs,plus)
+  match:bool = bool.and(l,r)
+  usable:bool = bool.and(match,ok)
+  branch usable next(packed,val,base,radix) bad()
+block next(old:u64,value:u64,prior:u64,step:u64)
+  digit:u64 = int.sub.checked(value,prior)
+  increased:u64 = int.add.checked(old,step)
+  reply:u64 = int.add.checked(increased,digit)
+  ret(reply)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn atom_fit(center:u64,state:u64) -> (u64) effects(trap) entry(entry)
+block entry(center:u64,state:u64)
+  a:u64 = const() {"value":203}
+  b:u64 = const() {"value":309}
+  c:u64 = const() {"value":6240}
+  range0:bool = compare.ge(center,a)
+  range1:bool = compare.le(center,b)
+  range2:bool = compare.le(state,c)
+  both:bool = bool.and(range0,range1)
+  safe:bool = bool.and(both,range2)
+  none0:u64 = const() {"value":0}
+  c203:u64 = const() {"value":203}
+  yes203:bool = compare.eq(center,c203)
+  v203:u64 = select(yes203,c203,none0)
+  c229:u64 = const() {"value":229}
+  yes229:bool = compare.eq(center,c229)
+  v229:u64 = select(yes229,c229,v203)
+  c247:u64 = const() {"value":247}
+  yes247:bool = compare.eq(center,c247)
+  v247:u64 = select(yes247,c247,v229)
+  c265:u64 = const() {"value":265}
+  yes265:bool = compare.eq(center,c265)
+  v265:u64 = select(yes265,c265,v247)
+  c283:u64 = const() {"value":283}
+  yes283:bool = compare.eq(center,c283)
+  v283:u64 = select(yes283,c283,v265)
+  c309:u64 = const() {"value":309}
+  yes309:bool = compare.eq(center,c309)
+  v309:u64 = select(yes309,c309,v283)
+  domain:bool = compare.gt(v309,none0)
+  accept:bool = bool.and(domain,safe)
+  branch accept prepare(center,state) bad()
+block prepare(base:u64,data:u64)
+  radix:u64 = const() {"value":128}
+  n:u64 = int.div.checked(data,radix)
+  off:u64 = int.mul.checked(n,radix)
+  total:u64 = int.sub.checked(data,off)
+  limit:u64 = int.add.checked(n,n)
+  ok:bool = compare.le(total,limit)
+  zero:u64 = const() {"value":0}
+  n1:u64 = const() {"value":1}
+  k1:u64 = const() {"value":8796093022208}
+  test1:bool = compare.eq(n,n1)
+  w1:u64 = select(test1,k1,zero)
+  n3:u64 = const() {"value":3}
+  k3:u64 = const() {"value":3717666348019}
+  test3:bool = compare.eq(n,n3)
+  w3:u64 = select(test3,k3,w1)
+  n6:u64 = const() {"value":6}
+  k6:u64 = const() {"value":2082041233252}
+  test6:bool = compare.eq(n,n6)
+  w6:u64 = select(test6,k6,w3)
+  n12:u64 = const() {"value":12}
+  k12:u64 = const() {"value":1137614488202}
+  test12:bool = compare.eq(n,n12)
+  w12:u64 = select(test12,k12,w6)
+  n24:u64 = const() {"value":24}
+  k24:u64 = const() {"value":608747656754}
+  test24:bool = compare.eq(n,n24)
+  w24:u64 = select(test24,k24,w12)
+  n48:u64 = const() {"value":48}
+  k48:u64 = const() {"value":320276015049}
+  test48:bool = compare.eq(n,n48)
+  w48:u64 = select(test48,k48,w24)
+  active:bool = compare.gt(w48,zero)
+  allow:bool = bool.and(ok,active)
+  branch allow choose(base,n,total,w48) bad()
+block choose(r:u64,age:u64,count:u64,weight:u64)
+  quantum:u64 = const() {"value":4194304}
+  half:u64 = const() {"value":2097152}
+  tick:u64 = const() {"value":33554432}
+  prior:u64 = int.mul.checked(r,tick)
+  pos:bool = compare.ge(count,age)
+  upper:u64 = select(pos,count,age)
+  lower:u64 = select(pos,age,count)
+  width:u64 = int.sub.checked(upper,lower)
+  product:u64 = int.mul.checked(width,weight)
+  rounded:u64 = int.add.checked(product,half)
+  offset:u64 = int.div.checked(rounded,quantum)
+  x:u64 = int.add.checked(prior,offset)
+  y:u64 = int.sub.checked(prior,offset)
+  decision:u64 = select(pos,x,y)
+  ret(decision)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
