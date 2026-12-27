@@ -233,6 +233,8 @@ $$M_g=M_{g-1}(1+\eta_g Z_g)$$
 
 `just test --release -p codex-hepta-neuron --locked` 实际执行 7 个 binaries 中的 329 项测试，329 通过、0 跳过，包含新增 7 项 ridge 测试。`just fmt` 与 scoped `just fix` 也执行；后者对 4 处既有代码提出自动 lint 修改，经基线字节匹配后恢复，未混入本次功能。没有把这称为整个工作区 strict Clippy 已通过。
 
+实际 native 构建、包级测试和后续 owner qualification 使用 ai395 上明确指定的 Rust／Cargo 1.99.0；仓库工具链 pin 为 1.96.0，差异已保留在执行记录中。本次没有在 1.96.0 下另跑整套测试，也没有运行整个 Rust workspace、Bazel 测试或全部平台发布门。最终 `just fmt` 再次成功且未改变任何文件，八个 native 源文件在本地、远端和测试 manifest 间身份一致。源代码进入正常 PR 后，受保护 CI 的结果仍须独立读取。
+
 ### 6.2 不能只报告求解内核加速
 
 原始参考轮与带 native qualification 的第二轮均保留。共同成本包括本次载入并核验缓存、量化、构造精确矩，仍不包括过去的教师与 encoder 成本。
