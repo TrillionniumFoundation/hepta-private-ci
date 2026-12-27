@@ -1,0 +1,297 @@
+{"method": "forward_gn", "repetition": 0, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 4494976763, "training_cpu_ns": 975769386}
+{"method": "reverse_jacobian_gn", "repetition": 0, "status": "quality_met", "final_loss": 0.6296943986207288, "training_ns": 5556557600, "training_cpu_ns": 986579817}
+{"method": "reverse_jacobian_gn", "repetition": 1, "status": "quality_met", "final_loss": 0.6296943986207288, "training_ns": 4900240426, "training_cpu_ns": 1062101598}
+{"method": "forward_gn", "repetition": 1, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 5761652602, "training_cpu_ns": 1259329448}
+{"method": "forward_gn", "repetition": 2, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 5785923104, "training_cpu_ns": 1260004183}
+{"method": "reverse_jacobian_gn", "repetition": 2, "status": "quality_met", "final_loss": 0.6296943986207288, "training_ns": 5453536229, "training_cpu_ns": 1345054637}
+{"method": "reverse_jacobian_gn", "repetition": 3, "status": "quality_met", "final_loss": 0.6296943986207288, "training_ns": 3610783452, "training_cpu_ns": 1007914253}
+{"method": "forward_gn", "repetition": 3, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 2358240310, "training_cpu_ns": 674627652}
+{"method": "forward_gn", "repetition": 4, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 3078787232, "training_cpu_ns": 803500161}
+{"method": "reverse_jacobian_gn", "repetition": 4, "status": "quality_met", "final_loss": 0.6296943986207288, "training_ns": 2676405395, "training_cpu_ns": 782453769}
+{
+  "protocol_valid": true,
+  "summaries": {
+    "forward_gn": {
+      "repetitions": 5,
+      "successful_quality_runs": 5,
+      "validation_failures": 0,
+      "final_losses": [
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286
+      ],
+      "accepted_updates": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "stopping_reasons": [
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold"
+      ],
+      "training_ns": {
+        "values": [
+          4494976763,
+          5761652602,
+          5785923104,
+          2358240310,
+          3078787232
+        ],
+        "median": 4494976763,
+        "minimum": 2358240310,
+        "maximum": 5785923104
+      },
+      "training_cpu_ns": {
+        "values": [
+          975769386,
+          1259329448,
+          1260004183,
+          674627652,
+          803500161
+        ],
+        "median": 975769386,
+        "minimum": 674627652,
+        "maximum": 1260004183
+      },
+      "setup_training_and_required_replays_ns": {
+        "values": [
+          4999928653,
+          6721883044,
+          6531469439,
+          2658448802,
+          3844357589
+        ],
+        "median": 4999928653,
+        "minimum": 2658448802,
+        "maximum": 6721883044
+      },
+      "training_rollouts": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tangent_columns": [
+        1920,
+        1920,
+        1920,
+        1920,
+        1920
+      ],
+      "successful_step_root_evaluations": [
+        7456,
+        7456,
+        7456,
+        7456,
+        7456
+      ],
+      "svd_calls": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "least_squares_solves": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "local_jacobians": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "linearization_extras": [
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        }
+      ]
+    },
+    "reverse_jacobian_gn": {
+      "repetitions": 5,
+      "successful_quality_runs": 5,
+      "validation_failures": 0,
+      "final_losses": [
+        0.6296943986207288,
+        0.6296943986207288,
+        0.6296943986207288,
+        0.6296943986207288,
+        0.6296943986207288
+      ],
+      "accepted_updates": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "stopping_reasons": [
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold"
+      ],
+      "training_ns": {
+        "values": [
+          5556557600,
+          4900240426,
+          5453536229,
+          3610783452,
+          2676405395
+        ],
+        "median": 4900240426,
+        "minimum": 2676405395,
+        "maximum": 5556557600
+      },
+      "training_cpu_ns": {
+        "values": [
+          986579817,
+          1062101598,
+          1345054637,
+          1007914253,
+          782453769
+        ],
+        "median": 1007914253,
+        "minimum": 782453769,
+        "maximum": 1345054637
+      },
+      "setup_training_and_required_replays_ns": {
+        "values": [
+          6064246856,
+          5320029228,
+          6188872414,
+          4094238639,
+          3067948216
+        ],
+        "median": 5320029228,
+        "minimum": 3067948216,
+        "maximum": 6188872414
+      },
+      "training_rollouts": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tangent_columns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "successful_step_root_evaluations": [
+        7471,
+        7471,
+        7471,
+        7471,
+        7471
+      ],
+      "svd_calls": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "least_squares_solves": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "local_jacobians": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "linearization_extras": [
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        }
+      ]
+    }
+  }
+}
