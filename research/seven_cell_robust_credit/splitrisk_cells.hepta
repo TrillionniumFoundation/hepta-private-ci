@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v8 splitrisk
+exports(downside_rank)
+fn downside_rank(up:u64,down:u64,k:u64) -> (u64) effects(trap) entry(entry)
+block entry(up:u64,down:u64,k:u64)
+  maximum:u64 = const() {"value":4194304}
+  kmax:u64 = const() {"value":4}
+  checku:bool = compare.le(up,maximum)
+  checkd:bool = compare.le(down,maximum)
+  checkk:bool = compare.le(k,kmax)
+  checkboth:bool = bool.and(checku,checkd)
+  valid:bool = bool.and(checkboth,checkk)
+  branch valid score(up,down,k) bad()
+block score(a:u64,b:u64,c:u64)
+  extra:u64 = int.mul.checked(c,b)
+  cost:u64 = int.add.checked(b,extra)
+  take:bool = compare.gt(a,cost)
+  branch take subtract(a,cost) hold()
+block subtract(x:u64,y:u64)
+  gain:u64 = int.sub.checked(x,y)
+  ret(gain)
+block hold()
+  zero:u64 = const() {"value":0}
+  ret(zero)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
