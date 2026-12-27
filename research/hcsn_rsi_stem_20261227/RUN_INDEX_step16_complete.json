@@ -1,0 +1,548 @@
+{
+  "schema": "hcsn.run-index.v1",
+  "rows": [
+    {
+      "run": "0p1b_all_seed49878_v1",
+      "actual_parameters": 100780041,
+      "training": {
+        "arm": "all",
+        "attempted_steps": 16,
+        "accepted_steps": 14,
+        "rejected_steps": 2,
+        "invocation_start_step": 0,
+        "unique_episodes": 32,
+        "unique_terminal_episodes": 16,
+        "unique_training_records": 32,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 32,
+        "event_presentations": 768,
+        "terminal_fraction": 0.5,
+        "seconds_total": 8.786829128006502,
+        "source_kind_presentations": {
+          "observation_request": 16,
+          "terminal_episode": 16
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/last.pt",
+        "bytes": 202082913,
+        "sha256": "6eb5757d27fb55ccf7bae8c2c7db18d02f20ee3df70ba9a3a894d187551b81de"
+      },
+      "net_changed_elements": 15039683,
+      "net_changed_fraction": 0.1492327533385306,
+      "net_groups": {
+        "body": {
+          "elements": 100761600,
+          "changed_elements": 15029763,
+          "tensors": 192,
+          "changed_tensors": 176
+        },
+        "input": {
+          "elements": 9216,
+          "changed_elements": 1345,
+          "tensors": 2,
+          "changed_tensors": 2
+        },
+        "heads": {
+          "elements": 9225,
+          "changed_elements": 8575,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 99337,
+          "changed_elements": 74966,
+          "tensors": 100,
+          "changed_tensors": 92
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.24088833880570903,
+              "mae": 0.34645088021084736,
+              "bias": 0.08702456832504622,
+              "raw_mse": 0.5977669393302885,
+              "raw_mae": 0.519469865293136,
+              "raw_bias": 0.10721928318222788,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.23183375693431044,
+              "mae": 0.30079456611498295,
+              "bias": 0.052647959448712284,
+              "raw_mse": 0.519090526001666,
+              "raw_mae": 0.467260835766578,
+              "raw_bias": 0.15588560606607207,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.07964878512030754,
+              "mae": 0.2209699551264445,
+              "bias": 0.028739187452528212,
+              "raw_mse": 204.7178320237351,
+              "raw_mae": 11.202668538562412,
+              "raw_bias": 1.4570107095059799,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.0808408820640638,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 2.2404527779981436,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.11829255204832599,
+              "mae": 0.24147888869403777,
+              "bias": 0.059386781669416924,
+              "raw_mse": 0.2877480747936699,
+              "raw_mae": 0.36095150509464596,
+              "raw_bias": 0.07411359720058944,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.1800116161709088,
+              "mae": 0.25500547772226273,
+              "bias": 0.0328330322469882,
+              "raw_mse": 0.37221106435339096,
+              "raw_mae": 0.3905523676946445,
+              "raw_bias": 0.11781857097556032,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.17113895238739454,
+              "mae": 0.36630253659354317,
+              "bias": -0.2686512205335829,
+              "raw_mse": 439.87105709950043,
+              "raw_mae": 18.570696183306595,
+              "raw_bias": -13.619999037406634,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.08578940729431449,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 2.2664500389983004,
+          "training_updates": 0
+        },
+        "best_step": 0,
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": false,
+            "current_observation_persistence": false,
+            "no_change_initial_model": false
+          }
+        }
+      },
+      "peak": {
+        "allocated_bytes": 331769344,
+        "reserved_bytes": 390070272
+      },
+      "report_sha256": "c92dc8c8298dbe79d566acc58e36eba8e92468e6ff719f9e9dccada16e933625",
+      "seconds": 20.47966671500035
+    },
+    {
+      "run": "0p5b_all_seed49878_v1",
+      "actual_parameters": 503599113,
+      "training": {
+        "arm": "all",
+        "attempted_steps": 16,
+        "accepted_steps": 16,
+        "rejected_steps": 0,
+        "invocation_start_step": 0,
+        "unique_episodes": 32,
+        "unique_terminal_episodes": 16,
+        "unique_training_records": 32,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 32,
+        "event_presentations": 768,
+        "terminal_fraction": 0.5,
+        "seconds_total": 23.255737561994465,
+        "source_kind_presentations": {
+          "observation_request": 16,
+          "terminal_episode": 16
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/last.pt",
+        "bytes": 1008246081,
+        "sha256": "f35ace96f4d1fdd1d894eb27be786260f02d833dea0f5273d3cfff0b3b0cc3c7"
+      },
+      "net_changed_elements": 52746446,
+      "net_changed_fraction": 0.10473895731424769,
+      "net_groups": {
+        "body": {
+          "elements": 503562240,
+          "changed_elements": 52725816,
+          "tensors": 240,
+          "changed_tensors": 240
+        },
+        "input": {
+          "elements": 18432,
+          "changed_elements": 3083,
+          "tensors": 2,
+          "changed_tensors": 2
+        },
+        "heads": {
+          "elements": 18441,
+          "changed_elements": 17547,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 247817,
+          "changed_elements": 236705,
+          "tensors": 124,
+          "changed_tensors": 124
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.2187691438160584,
+              "mae": 0.2662253230008822,
+              "bias": -0.10491625628884872,
+              "raw_mse": 0.35908316684360025,
+              "raw_mae": 0.39339167182932727,
+              "raw_bias": -0.13221203217072694,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.28859084458006223,
+              "mae": 0.34026059428692124,
+              "bias": -0.09498841651627137,
+              "raw_mse": 0.5669150348266079,
+              "raw_mae": 0.5163147040551279,
+              "raw_bias": -0.138680144906263,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.2779855895785549,
+              "mae": 0.45747866564326817,
+              "bias": 0.21805667877197266,
+              "raw_mse": 714.4943535096301,
+              "raw_mae": 23.19311623941233,
+              "raw_bias": 11.054972127338978,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.13939344319326186,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 6.651690589002101,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.0603710529565682,
+              "mae": 0.13573957319994978,
+              "bias": -0.0527557401904311,
+              "raw_mse": 0.09496796575747865,
+              "raw_mae": 0.19969795666816995,
+              "raw_bias": -0.06687128876827468,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.19801690571496677,
+              "mae": 0.251224166535981,
+              "bias": -0.08593050988991209,
+              "raw_mse": 0.3075509801392127,
+              "raw_mae": 0.3699531981007729,
+              "raw_bias": -0.10648029353229943,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.5211961144965942,
+              "mae": 0.6548517379495833,
+              "bias": -0.06593312157524957,
+              "raw_mse": 1339.6078604058089,
+              "raw_mae": 33.199477087067436,
+              "raw_bias": -3.342657630977922,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.16936480887326658,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 10.47656881399962,
+          "training_updates": 0
+        },
+        "best_step": 0,
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": false,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": false,
+            "current_observation_persistence": false,
+            "no_change_initial_model": false
+          }
+        }
+      },
+      "peak": {
+        "allocated_bytes": 1334113792,
+        "reserved_bytes": 1505755136
+      },
+      "report_sha256": "669ad5156780e6e20e859ee0e3ec48965aa686397f7cadd9935332eec5250fed",
+      "seconds": 183.63031465099994
+    },
+    {
+      "run": "1b_all_seed49878_v1",
+      "actual_parameters": 996582409,
+      "training": {
+        "arm": "all",
+        "attempted_steps": 16,
+        "accepted_steps": 11,
+        "rejected_steps": 5,
+        "invocation_start_step": 0,
+        "unique_episodes": 32,
+        "unique_terminal_episodes": 16,
+        "unique_training_records": 32,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 32,
+        "event_presentations": 768,
+        "terminal_fraction": 0.5,
+        "seconds_total": 39.38657422298638,
+        "source_kind_presentations": {
+          "observation_request": 16,
+          "terminal_episode": 16
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/last.pt",
+        "bytes": 1994145793,
+        "sha256": "9d3eaab927338d75219877787b7439b74e52a051888a9a4993be4599bab27019"
+      },
+      "net_changed_elements": 38718396,
+      "net_changed_fraction": 0.038851173420621755,
+      "net_groups": {
+        "body": {
+          "elements": 996536320,
+          "changed_elements": 38700081,
+          "tensors": 304,
+          "changed_tensors": 176
+        },
+        "input": {
+          "elements": 23040,
+          "changed_elements": 3683,
+          "tensors": 2,
+          "changed_tensors": 2
+        },
+        "heads": {
+          "elements": 23049,
+          "changed_elements": 14632,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 391689,
+          "changed_elements": 205438,
+          "tensors": 156,
+          "changed_tensors": 92
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.21635701664555967,
+              "mae": 0.28570017957433635,
+              "bias": -0.046147503749617264,
+              "raw_mse": 0.4293853633554681,
+              "raw_mae": 0.4190548686812862,
+              "raw_bias": -0.08540358310712332,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.22240139861765645,
+              "mae": 0.30089830372126075,
+              "bias": 0.004886748865453921,
+              "raw_mse": 0.4280867588669827,
+              "raw_mae": 0.44752938917526514,
+              "raw_bias": 0.030281581855703794,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.0876732509150408,
+              "mae": 0.24259742432170445,
+              "bias": 0.04698869917127821,
+              "raw_mse": 225.34276984500983,
+              "raw_mae": 12.299131487943129,
+              "raw_bias": 2.3822189834488285,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.07965772140221657,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 22.660262158999103,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.12008817573034317,
+              "mae": 0.21050022737975346,
+              "bias": -0.033943953939771385,
+              "raw_mse": 0.23216954652884197,
+              "raw_mae": 0.308318553186827,
+              "raw_bias": -0.059853959193244176,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.19336607481345328,
+              "mae": 0.2667596831055474,
+              "bias": -0.00714600301994331,
+              "raw_mse": 0.34325193009789057,
+              "raw_mae": 0.3927481330879623,
+              "raw_bias": 0.016927568068096234,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.08120687576331084,
+              "mae": 0.20655211475160387,
+              "bias": -0.042441368103027344,
+              "raw_mse": 208.7225251028613,
+              "raw_mae": 10.471717189684156,
+              "raw_bias": -2.1516797562332064,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.06804329696193387,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 10.939494980997551,
+          "training_updates": 0
+        },
+        "best_step": 16,
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": false,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": true,
+            "current_observation_persistence": true,
+            "no_change_initial_model": true
+          }
+        }
+      },
+      "peak": {
+        "allocated_bytes": 2378751488,
+        "reserved_bytes": 2929721344
+      },
+      "report_sha256": "673f9b1582802683932ea069f64c81a9beebf9a091bc57b1677f33ed581eb1c9",
+      "seconds": 300.7070667290027
+    }
+  ]
+}

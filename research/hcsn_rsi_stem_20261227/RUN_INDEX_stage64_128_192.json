@@ -1,0 +1,2331 @@
+{
+  "schema": "hepta.hcsn.completed-campaign-index.v2",
+  "rows": [
+    {
+      "run": "0p1b_all_seed49878_v1",
+      "scale": "0.1B",
+      "status": "completed",
+      "actual_parameters": 100780041,
+      "target_scale": true,
+      "config": {
+        "width": 1024,
+        "layers": 24,
+        "input_dim": 8,
+        "heads": {
+          "drive": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "prediction": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "value": {
+            "dim": 1,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      },
+      "training": {
+        "arm": "all",
+        "attempted_steps": 64,
+        "accepted_steps": 46,
+        "rejected_steps": 18,
+        "invocation_start_step": 16,
+        "unique_episodes": 128,
+        "unique_terminal_episodes": 64,
+        "unique_training_records": 128,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 128,
+        "event_presentations": 3072,
+        "terminal_fraction": 0.5,
+        "seconds_total": 76.8432812980027,
+        "source_kind_presentations": {
+          "observation_request": 64,
+          "terminal_episode": 64
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/last.pt",
+        "bytes": 202477857,
+        "sha256": "dd205c966124e7262e07ac11529d6969df2bf59f2a5c02edc64e6563b70507fa"
+      },
+      "net_changed_elements": 42867251,
+      "net_changed_fraction": 0.42535456995894655,
+      "net_groups": {
+        "body": {
+          "elements": 100761600,
+          "changed_elements": 42856433,
+          "tensors": 192,
+          "changed_tensors": 192
+        },
+        "input": {
+          "elements": 9216,
+          "changed_elements": 1894,
+          "tensors": 2,
+          "changed_tensors": 2
+        },
+        "heads": {
+          "elements": 9225,
+          "changed_elements": 8924,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 99337,
+          "changed_elements": 91467,
+          "tensors": 100,
+          "changed_tensors": 100
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.24088833880570903,
+              "mae": 0.34645088021084736,
+              "bias": 0.08702456832504622,
+              "raw_mse": 0.5977669393302885,
+              "raw_mae": 0.519469865293136,
+              "raw_bias": 0.10721928318222788,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.23183375693431044,
+              "mae": 0.30079456611498295,
+              "bias": 0.052647959448712284,
+              "raw_mse": 0.519090526001666,
+              "raw_mae": 0.467260835766578,
+              "raw_bias": 0.15588560606607207,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.07964878512030754,
+              "mae": 0.2209699551264445,
+              "bias": 0.028739187452528212,
+              "raw_mse": 204.7178320237351,
+              "raw_mae": 11.202668538562412,
+              "raw_bias": 1.4570107095059799,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.0808408820640638,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 2.2404527779981436,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.03219193706115491,
+              "mae": 0.12470320536909348,
+              "bias": 0.027256707070073053,
+              "raw_mse": 0.07599114147793685,
+              "raw_mae": 0.18661650831804685,
+              "raw_bias": 0.03521157697225436,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.12315922244227696,
+              "mae": 0.18680628933958338,
+              "bias": 0.024943072930089537,
+              "raw_mse": 0.18840997292571784,
+              "raw_mae": 0.2690765598189654,
+              "raw_bias": 0.10217030814130347,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.08863669870961448,
+              "mae": 0.22297733359866673,
+              "bias": 0.021197954813639324,
+              "raw_mse": 227.81907809598002,
+              "raw_mae": 11.304438010538288,
+              "raw_bias": 1.074687558029039,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.05037783993280574,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 5.716324924000219,
+          "training_updates": 0
+        },
+        "baselines": {
+          "train_mean": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.1871294781085077,
+                "mae": 0.24837666191341518,
+                "bias": -0.009157796435421481,
+                "raw_mse": 0.3755080851488522,
+                "raw_mae": 0.37120983488239573,
+                "raw_bias": 0.0020135904717235547,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.190719140787561,
+                "mae": 0.2558583269656206,
+                "bias": -0.008502549683945553,
+                "raw_mse": 0.39015699687942157,
+                "raw_mae": 0.3853072438371453,
+                "raw_bias": 0.002741131385564495,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290521095967,
+                "mae": 0.24598148430639885,
+                "bias": 0.0052474329448058375,
+                "raw_mse": 245.77542290230986,
+                "raw_mae": 12.470695546511413,
+                "raw_bias": 0.2660327822637871,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.07311894598018531
+          },
+          "current_observation_persistence": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.0,
+                "mae": 0.0,
+                "bias": 0.0,
+                "raw_mse": 0.0,
+                "raw_mae": 0.0,
+                "raw_bias": 0.0,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.014598457890788426,
+                "mae": 0.069185809646361,
+                "bias": 0.0013452871931083545,
+                "raw_mse": 0.034267030955030045,
+                "raw_mae": 0.102982860709471,
+                "raw_bias": 0.0019485072990465793,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290518136077,
+                "mae": 0.24598148336629025,
+                "bias": 0.0052474301244801085,
+                "raw_mse": 245.775422826233,
+                "raw_mae": 12.47069549885007,
+                "raw_bias": 0.26603263927975895,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.025632875133057953
+          },
+          "no_change_initial_model": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.24088833880570903,
+                "mae": 0.34645088021084736,
+                "bias": 0.08702456832504622,
+                "raw_mse": 0.5977669393302885,
+                "raw_mae": 0.519469865293136,
+                "raw_bias": 0.10721928318222788,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.23183375693431044,
+                "mae": 0.30079456611498295,
+                "bias": 0.052647959448712284,
+                "raw_mse": 0.519090526001666,
+                "raw_mae": 0.467260835766578,
+                "raw_bias": 0.15588560606607207,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.07964878512030754,
+                "mae": 0.2209699551264445,
+                "bias": 0.028739187452528212,
+                "raw_mse": 204.7178320237351,
+                "raw_mae": 11.202668538562412,
+                "raw_bias": 1.4570107095059799,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.0808408820640638,
+            "partition": "development",
+            "episodes": 135,
+            "seconds": 2.2404527779981436,
+            "training_updates": 0
+          }
+        },
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": true,
+            "current_observation_persistence": true,
+            "no_change_initial_model": false
+          }
+        },
+        "best_step": 64,
+        "best_score": 0.05037783993280574,
+        "history": [
+          {
+            "step": 0,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.24088833880570903,
+                  "mae": 0.34645088021084736,
+                  "bias": 0.08702456832504622,
+                  "raw_mse": 0.5977669393302885,
+                  "raw_mae": 0.519469865293136,
+                  "raw_bias": 0.10721928318222788,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.23183375693431044,
+                  "mae": 0.30079456611498295,
+                  "bias": 0.052647959448712284,
+                  "raw_mse": 0.519090526001666,
+                  "raw_mae": 0.467260835766578,
+                  "raw_bias": 0.15588560606607207,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.07964878512030754,
+                  "mae": 0.2209699551264445,
+                  "bias": 0.028739187452528212,
+                  "raw_mse": 204.7178320237351,
+                  "raw_mae": 11.202668538562412,
+                  "raw_bias": 1.4570107095059799,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.0808408820640638,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 2.2404527779981436,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 16,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.11829255204832599,
+                  "mae": 0.24147888869403777,
+                  "bias": 0.059386781669416924,
+                  "raw_mse": 0.2877480747936699,
+                  "raw_mae": 0.36095150509464596,
+                  "raw_bias": 0.07411359720058944,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.1800116161709088,
+                  "mae": 0.25500547772226273,
+                  "bias": 0.0328330322469882,
+                  "raw_mse": 0.37221106435339096,
+                  "raw_mae": 0.3905523676946445,
+                  "raw_bias": 0.11781857097556032,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.17113895238739454,
+                  "mae": 0.36630253659354317,
+                  "bias": -0.2686512205335829,
+                  "raw_mse": 439.87105709950043,
+                  "raw_mae": 18.570696183306595,
+                  "raw_bias": -13.619999037406634,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.08578940729431449,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 2.2664500389983004,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 32,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.06880816061037177,
+                  "mae": 0.18343073925457754,
+                  "bias": 0.0434652065676346,
+                  "raw_mse": 0.1646646266202921,
+                  "raw_mae": 0.2740436493707331,
+                  "raw_bias": 0.05520860131065054,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.14619101867059978,
+                  "mae": 0.21401775970123052,
+                  "bias": 0.011720331060560833,
+                  "raw_mse": 0.25327874934419925,
+                  "raw_mae": 0.31617952927842063,
+                  "raw_bias": 0.07963570363033051,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.704340384610794,
+                  "mae": 0.7261961135599349,
+                  "bias": 0.5641938315497504,
+                  "raw_mse": 1810.3356670976018,
+                  "raw_mae": 36.81647285283168,
+                  "raw_bias": 28.603329727503617,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.20019828543556967,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 4.561693887000729,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 64,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.03219193706115491,
+                  "mae": 0.12470320536909348,
+                  "bias": 0.027256707070073053,
+                  "raw_mse": 0.07599114147793685,
+                  "raw_mae": 0.18661650831804685,
+                  "raw_bias": 0.03521157697225436,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.12315922244227696,
+                  "mae": 0.18680628933958338,
+                  "bias": 0.024943072930089537,
+                  "raw_mse": 0.18840997292571784,
+                  "raw_mae": 0.2690765598189654,
+                  "raw_bias": 0.10217030814130347,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.08863669870961448,
+                  "mae": 0.22297733359866673,
+                  "bias": 0.021197954813639324,
+                  "raw_mse": 227.81907809598002,
+                  "raw_mae": 11.304438010538288,
+                  "raw_bias": 1.074687558029039,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.05037783993280574,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 5.716324924000219,
+              "training_updates": 0
+            }
+          }
+        ]
+      },
+      "test_history": [],
+      "peak": {
+        "allocated_bytes": 331769344,
+        "reserved_bytes": 390070272
+      },
+      "invocation_wall_seconds": 136.8011382190016,
+      "report_sha256": "b244d1bc4fd94803b7a4b4ed66f8dfbf4d0b4eb93200bd99916d0cf23bf56641",
+      "claims": {
+        "general_foundation_quality_established": false,
+        "all_eleven_roles_trained": false,
+        "live_trade_or_publication": false,
+        "domain_representation_only": true,
+        "value_scope": "IB PAPER observed selected-behavior terminal USD; no action policy or counterfactual labels",
+        "abi_status": "four-coordinate domain readouts; Q24 range violations reported; production owner admission not installed"
+      },
+      "best_checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/best.pt",
+        "bytes": 202437985,
+        "sha256": "8c99dbeab0fc35124d0d1f592c484f526757f190a68385c42d28245ad0e11c81",
+        "development_selected_step": 64,
+        "selection_metric": "weighted_training_style_objective on retrospective development"
+      }
+    },
+    {
+      "run": "0p5b_all_seed49878_v1",
+      "scale": "0.5B",
+      "status": "completed",
+      "actual_parameters": 503599113,
+      "target_scale": true,
+      "config": {
+        "width": 2048,
+        "layers": 30,
+        "input_dim": 8,
+        "heads": {
+          "drive": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "prediction": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "value": {
+            "dim": 1,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      },
+      "training": {
+        "arm": "all",
+        "attempted_steps": 128,
+        "accepted_steps": 110,
+        "rejected_steps": 18,
+        "invocation_start_step": 16,
+        "unique_episodes": 256,
+        "unique_terminal_episodes": 128,
+        "unique_training_records": 256,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 256,
+        "event_presentations": 6144,
+        "terminal_fraction": 0.5,
+        "seconds_total": 239.44511658800548,
+        "source_kind_presentations": {
+          "observation_request": 128,
+          "terminal_episode": 128
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/last.pt",
+        "bytes": 1009452417,
+        "sha256": "f2fa0439a11bd3ece55bc21898f10181f7171159dffd2850d4b4f0b360a6c3ef"
+      },
+      "net_changed_elements": 314457142,
+      "net_changed_fraction": 0.6244195708104832,
+      "net_groups": {
+        "body": {
+          "elements": 503562240,
+          "changed_elements": 314432400,
+          "tensors": 240,
+          "changed_tensors": 240
+        },
+        "input": {
+          "elements": 18432,
+          "changed_elements": 6560,
+          "tensors": 2,
+          "changed_tensors": 2
+        },
+        "heads": {
+          "elements": 18441,
+          "changed_elements": 18182,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 247817,
+          "changed_elements": 243555,
+          "tensors": 124,
+          "changed_tensors": 124
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.2187691438160584,
+              "mae": 0.2662253230008822,
+              "bias": -0.10491625628884872,
+              "raw_mse": 0.35908316684360025,
+              "raw_mae": 0.39339167182932727,
+              "raw_bias": -0.13221203217072694,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.28859084458006223,
+              "mae": 0.34026059428692124,
+              "bias": -0.09498841651627137,
+              "raw_mse": 0.5669150348266079,
+              "raw_mae": 0.5163147040551279,
+              "raw_bias": -0.138680144906263,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.2779855895785549,
+              "mae": 0.45747866564326817,
+              "bias": 0.21805667877197266,
+              "raw_mse": 714.4943535096301,
+              "raw_mae": 23.19311623941233,
+              "raw_bias": 11.054972127338978,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.13939344319326186,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 6.651690589002101,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.0035201791153797856,
+              "mae": 0.025884113690933,
+              "bias": -0.005104593107166749,
+              "raw_mse": 0.008732259210576463,
+              "raw_mae": 0.03856274289978905,
+              "raw_bias": -0.006345512105930289,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.11180296384079706,
+              "mae": 0.14306741002183643,
+              "bias": -0.02541834531406195,
+              "raw_mse": 0.0909659411730305,
+              "raw_mae": 0.18088129161803435,
+              "raw_bias": 0.011648536380510138,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.23047352037066066,
+              "mae": 0.36177555388874477,
+              "bias": -0.28555117713080513,
+              "raw_mse": 592.3761342736426,
+              "raw_mae": 18.341188571320878,
+              "raw_bias": -14.476787970392731,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.07972197932064296,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 13.15207480800018,
+          "training_updates": 0
+        },
+        "baselines": {
+          "train_mean": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.1871294781085077,
+                "mae": 0.24837666191341518,
+                "bias": -0.009157796435421481,
+                "raw_mse": 0.3755080851488522,
+                "raw_mae": 0.37120983488239573,
+                "raw_bias": 0.0020135904717235547,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.190719140787561,
+                "mae": 0.2558583269656206,
+                "bias": -0.008502549683945553,
+                "raw_mse": 0.39015699687942157,
+                "raw_mae": 0.3853072438371453,
+                "raw_bias": 0.002741131385564495,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290521095967,
+                "mae": 0.24598148430639885,
+                "bias": 0.0052474329448058375,
+                "raw_mse": 245.77542290230986,
+                "raw_mae": 12.470695546511413,
+                "raw_bias": 0.2660327822637871,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.07311894598018531
+          },
+          "current_observation_persistence": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.0,
+                "mae": 0.0,
+                "bias": 0.0,
+                "raw_mse": 0.0,
+                "raw_mae": 0.0,
+                "raw_bias": 0.0,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.014598457890788426,
+                "mae": 0.069185809646361,
+                "bias": 0.0013452871931083545,
+                "raw_mse": 0.034267030955030045,
+                "raw_mae": 0.102982860709471,
+                "raw_bias": 0.0019485072990465793,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290518136077,
+                "mae": 0.24598148336629025,
+                "bias": 0.0052474301244801085,
+                "raw_mse": 245.775422826233,
+                "raw_mae": 12.47069549885007,
+                "raw_bias": 0.26603263927975895,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.025632875133057953
+          },
+          "no_change_initial_model": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.2187691438160584,
+                "mae": 0.2662253230008822,
+                "bias": -0.10491625628884872,
+                "raw_mse": 0.35908316684360025,
+                "raw_mae": 0.39339167182932727,
+                "raw_bias": -0.13221203217072694,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.28859084458006223,
+                "mae": 0.34026059428692124,
+                "bias": -0.09498841651627137,
+                "raw_mse": 0.5669150348266079,
+                "raw_mae": 0.5163147040551279,
+                "raw_bias": -0.138680144906263,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.2779855895785549,
+                "mae": 0.45747866564326817,
+                "bias": 0.21805667877197266,
+                "raw_mse": 714.4943535096301,
+                "raw_mae": 23.19311623941233,
+                "raw_bias": 11.054972127338978,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.13939344319326186,
+            "partition": "development",
+            "episodes": 135,
+            "seconds": 6.651690589002101,
+            "training_updates": 0
+          }
+        },
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": false,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          }
+        },
+        "best_step": 64,
+        "best_score": 0.05807209033937896,
+        "history": [
+          {
+            "step": 0,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.2187691438160584,
+                  "mae": 0.2662253230008822,
+                  "bias": -0.10491625628884872,
+                  "raw_mse": 0.35908316684360025,
+                  "raw_mae": 0.39339167182932727,
+                  "raw_bias": -0.13221203217072694,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.28859084458006223,
+                  "mae": 0.34026059428692124,
+                  "bias": -0.09498841651627137,
+                  "raw_mse": 0.5669150348266079,
+                  "raw_mae": 0.5163147040551279,
+                  "raw_bias": -0.138680144906263,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.2779855895785549,
+                  "mae": 0.45747866564326817,
+                  "bias": 0.21805667877197266,
+                  "raw_mse": 714.4943535096301,
+                  "raw_mae": 23.19311623941233,
+                  "raw_bias": 11.054972127338978,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.13939344319326186,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 6.651690589002101,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 16,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.0603710529565682,
+                  "mae": 0.13573957319994978,
+                  "bias": -0.0527557401904311,
+                  "raw_mse": 0.09496796575747865,
+                  "raw_mae": 0.19969795666816995,
+                  "raw_bias": -0.06687128876827468,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.19801690571496677,
+                  "mae": 0.251224166535981,
+                  "bias": -0.08593050988991209,
+                  "raw_mse": 0.3075509801392127,
+                  "raw_mae": 0.3699531981007729,
+                  "raw_bias": -0.10648029353229943,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.5211961144965942,
+                  "mae": 0.6548517379495833,
+                  "bias": -0.06593312157524957,
+                  "raw_mse": 1339.6078604058089,
+                  "raw_mae": 33.199477087067436,
+                  "raw_bias": -3.342657630977922,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.16936480887326658,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 10.47656881399962,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 64,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.006992427291809419,
+                  "mae": 0.03910690947729709,
+                  "bias": -0.012755491901672356,
+                  "raw_mse": 0.013963054737946413,
+                  "raw_mae": 0.05784166318279247,
+                  "raw_bias": -0.016157057319659888,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.1215638416166838,
+                  "mae": 0.1501388895886865,
+                  "bias": -0.04122299073798182,
+                  "raw_mse": 0.10717051147084118,
+                  "raw_mae": 0.1935660821860407,
+                  "raw_bias": -0.01701706195403703,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.1270972827488743,
+                  "mae": 0.2812270124753316,
+                  "bias": -0.06675370534261067,
+                  "raw_mse": 326.67265597530496,
+                  "raw_mae": 14.257562767067157,
+                  "raw_bias": -3.3842593408058987,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.05807209033937896,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 11.702580342000147,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 128,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.0035201791153797856,
+                  "mae": 0.025884113690933,
+                  "bias": -0.005104593107166749,
+                  "raw_mse": 0.008732259210576463,
+                  "raw_mae": 0.03856274289978905,
+                  "raw_bias": -0.006345512105930289,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.11180296384079706,
+                  "mae": 0.14306741002183643,
+                  "bias": -0.02541834531406195,
+                  "raw_mse": 0.0909659411730305,
+                  "raw_mae": 0.18088129161803435,
+                  "raw_bias": 0.011648536380510138,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.23047352037066066,
+                  "mae": 0.36177555388874477,
+                  "bias": -0.28555117713080513,
+                  "raw_mse": 592.3761342736426,
+                  "raw_mae": 18.341188571320878,
+                  "raw_bias": -14.476787970392731,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.07972197932064296,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 13.15207480800018,
+              "training_updates": 0
+            }
+          }
+        ]
+      },
+      "test_history": [],
+      "peak": {
+        "allocated_bytes": 1334965760,
+        "reserved_bytes": 1524629504
+      },
+      "invocation_wall_seconds": 402.9589908579983,
+      "report_sha256": "f4e96c2cb387f94d46dae194684738dbf0e616600090b2546b1010c8856cd547",
+      "claims": {
+        "general_foundation_quality_established": false,
+        "all_eleven_roles_trained": false,
+        "live_trade_or_publication": false,
+        "domain_representation_only": true,
+        "value_scope": "IB PAPER observed selected-behavior terminal USD; no action policy or counterfactual labels",
+        "abi_status": "four-coordinate domain readouts; Q24 range violations reported; production owner admission not installed"
+      },
+      "best_checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/best.pt",
+        "bytes": 1008803969,
+        "sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8",
+        "development_selected_step": 64,
+        "selection_metric": "weighted_training_style_objective on retrospective development"
+      }
+    },
+    {
+      "run": "1b_all_seed49878_v1",
+      "scale": "1B",
+      "status": "completed",
+      "actual_parameters": 996582409,
+      "target_scale": true,
+      "config": {
+        "width": 2560,
+        "layers": 38,
+        "input_dim": 8,
+        "heads": {
+          "drive": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "prediction": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "value": {
+            "dim": 1,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      },
+      "training": {
+        "arm": "all",
+        "attempted_steps": 192,
+        "accepted_steps": 156,
+        "rejected_steps": 36,
+        "invocation_start_step": 16,
+        "unique_episodes": 384,
+        "unique_terminal_episodes": 192,
+        "unique_training_records": 384,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 384,
+        "event_presentations": 9216,
+        "terminal_fraction": 0.5,
+        "seconds_total": 610.0857905049961,
+        "source_kind_presentations": {
+          "terminal_episode": 192,
+          "observation_request": 192
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/last.pt",
+        "bytes": 1996646273,
+        "sha256": "03244d2f46e801ec92fe8461d9d8f8985610d8ded3b2e77324dd11b357be409d"
+      },
+      "net_changed_elements": 500835016,
+      "net_changed_fraction": 0.502552535020714,
+      "net_groups": {
+        "body": {
+          "elements": 996536320,
+          "changed_elements": 500805446,
+          "tensors": 304,
+          "changed_tensors": 304
+        },
+        "input": {
+          "elements": 23040,
+          "changed_elements": 7019,
+          "tensors": 2,
+          "changed_tensors": 2
+        },
+        "heads": {
+          "elements": 23049,
+          "changed_elements": 22551,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 391689,
+          "changed_elements": 384357,
+          "tensors": 156,
+          "changed_tensors": 156
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.21635701664555967,
+              "mae": 0.28570017957433635,
+              "bias": -0.046147503749617264,
+              "raw_mse": 0.4293853633554681,
+              "raw_mae": 0.4190548686812862,
+              "raw_bias": -0.08540358310712332,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.22240139861765645,
+              "mae": 0.30089830372126075,
+              "bias": 0.004886748865453921,
+              "raw_mse": 0.4280867588669827,
+              "raw_mae": 0.44752938917526514,
+              "raw_bias": 0.030281581855703794,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.0876732509150408,
+              "mae": 0.24259742432170445,
+              "bias": 0.04698869917127821,
+              "raw_mse": 225.34276984500983,
+              "raw_mae": 12.299131487943129,
+              "raw_bias": 2.3822189834488285,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.07965772140221657,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 22.660262158999103,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.0024963432978776954,
+              "mae": 0.021370081282208204,
+              "bias": 0.002725808124873934,
+              "raw_mse": 0.007617331096147804,
+              "raw_mae": 0.03450604913556933,
+              "raw_bias": 0.007400089629245339,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.11069050728175417,
+              "mae": 0.14029975102893538,
+              "bias": -0.03580276602147587,
+              "raw_mse": 0.09059151383159028,
+              "raw_mae": 0.17580723143632002,
+              "raw_bias": -0.006076412738185068,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.3714109214292463,
+              "mae": 0.5118239124615988,
+              "bias": -0.46085770924886066,
+              "raw_mse": 954.6214485266155,
+              "raw_mae": 25.94829526999023,
+              "raw_bias": -23.364425979096804,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.11220369307108886,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 10.498997294998844,
+          "training_updates": 0
+        },
+        "baselines": {
+          "train_mean": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.1871294781085077,
+                "mae": 0.24837666191341518,
+                "bias": -0.009157796435421481,
+                "raw_mse": 0.3755080851488522,
+                "raw_mae": 0.37120983488239573,
+                "raw_bias": 0.0020135904717235547,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.190719140787561,
+                "mae": 0.2558583269656206,
+                "bias": -0.008502549683945553,
+                "raw_mse": 0.39015699687942157,
+                "raw_mae": 0.3853072438371453,
+                "raw_bias": 0.002741131385564495,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290521095967,
+                "mae": 0.24598148430639885,
+                "bias": 0.0052474329448058375,
+                "raw_mse": 245.77542290230986,
+                "raw_mae": 12.470695546511413,
+                "raw_bias": 0.2660327822637871,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.07311894598018531
+          },
+          "current_observation_persistence": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.0,
+                "mae": 0.0,
+                "bias": 0.0,
+                "raw_mse": 0.0,
+                "raw_mae": 0.0,
+                "raw_bias": 0.0,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.014598457890788426,
+                "mae": 0.069185809646361,
+                "bias": 0.0013452871931083545,
+                "raw_mse": 0.034267030955030045,
+                "raw_mae": 0.102982860709471,
+                "raw_bias": 0.0019485072990465793,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290518136077,
+                "mae": 0.24598148336629025,
+                "bias": 0.0052474301244801085,
+                "raw_mse": 245.775422826233,
+                "raw_mae": 12.47069549885007,
+                "raw_bias": 0.26603263927975895,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.025632875133057953
+          },
+          "no_change_initial_model": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.21635701664555967,
+                "mae": 0.28570017957433635,
+                "bias": -0.046147503749617264,
+                "raw_mse": 0.4293853633554681,
+                "raw_mae": 0.4190548686812862,
+                "raw_bias": -0.08540358310712332,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.22240139861765645,
+                "mae": 0.30089830372126075,
+                "bias": 0.004886748865453921,
+                "raw_mse": 0.4280867588669827,
+                "raw_mae": 0.44752938917526514,
+                "raw_bias": 0.030281581855703794,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.0876732509150408,
+                "mae": 0.24259742432170445,
+                "bias": 0.04698869917127821,
+                "raw_mse": 225.34276984500983,
+                "raw_mae": 12.299131487943129,
+                "raw_bias": 2.3822189834488285,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.07965772140221657,
+            "partition": "development",
+            "episodes": 135,
+            "seconds": 22.660262158999103,
+            "training_updates": 0
+          }
+        },
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": false,
+            "current_observation_persistence": false,
+            "no_change_initial_model": false
+          }
+        },
+        "best_step": 64,
+        "best_score": 0.049126624352616804,
+        "history": [
+          {
+            "step": 0,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.21635701664555967,
+                  "mae": 0.28570017957433635,
+                  "bias": -0.046147503749617264,
+                  "raw_mse": 0.4293853633554681,
+                  "raw_mae": 0.4190548686812862,
+                  "raw_bias": -0.08540358310712332,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.22240139861765645,
+                  "mae": 0.30089830372126075,
+                  "bias": 0.004886748865453921,
+                  "raw_mse": 0.4280867588669827,
+                  "raw_mae": 0.44752938917526514,
+                  "raw_bias": 0.030281581855703794,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.0876732509150408,
+                  "mae": 0.24259742432170445,
+                  "bias": 0.04698869917127821,
+                  "raw_mse": 225.34276984500983,
+                  "raw_mae": 12.299131487943129,
+                  "raw_bias": 2.3822189834488285,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.07965772140221657,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 22.660262158999103,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 16,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.12008817573034317,
+                  "mae": 0.21050022737975346,
+                  "bias": -0.033943953939771385,
+                  "raw_mse": 0.23216954652884197,
+                  "raw_mae": 0.308318553186827,
+                  "raw_bias": -0.059853959193244176,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.19336607481345328,
+                  "mae": 0.2667596831055474,
+                  "bias": -0.00714600301994331,
+                  "raw_mse": 0.34325193009789057,
+                  "raw_mae": 0.3927481330879623,
+                  "raw_bias": 0.016927568068096234,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.08120687576331084,
+                  "mae": 0.20655211475160387,
+                  "bias": -0.042441368103027344,
+                  "raw_mse": 208.7225251028613,
+                  "raw_mae": 10.471717189684156,
+                  "raw_bias": -2.1516797562332064,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.06804329696193387,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 10.939494980997551,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 64,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.010687818561980107,
+                  "mae": 0.05719758776269126,
+                  "bias": -0.005031372192626557,
+                  "raw_mse": 0.02135885557481344,
+                  "raw_mae": 0.0851036910282123,
+                  "raw_bias": -0.00458690640921545,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.12193598330087509,
+                  "mae": 0.16314385124121253,
+                  "bias": -0.014020187351975445,
+                  "raw_mse": 0.13235411197957042,
+                  "raw_mae": 0.2181518386319038,
+                  "raw_bias": 0.02443667659830897,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.08770532863108017,
+                  "mae": 0.2282338175508711,
+                  "bias": -0.04266516367594401,
+                  "raw_mse": 225.42521781297233,
+                  "raw_mae": 11.57092965806169,
+                  "raw_bias": -2.1630256770953826,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.049126624352616804,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 26.770097112999792,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 128,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.003680089004490732,
+                  "mae": 0.027972705567923566,
+                  "bias": 0.0017683527204491929,
+                  "raw_mse": 0.010009982856904234,
+                  "raw_mae": 0.04388936639231206,
+                  "raw_bias": 0.006760591218286725,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.11738825944219061,
+                  "mae": 0.1525065644695613,
+                  "bias": -0.02745447493133067,
+                  "raw_mse": 0.10774559962166551,
+                  "raw_mae": 0.19732012977937685,
+                  "raw_bias": 0.005977321558633756,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.41341054834286517,
+                  "mae": 0.5650465687115988,
+                  "bias": -0.49962181515163845,
+                  "raw_mse": 1062.571275439538,
+                  "raw_mae": 28.64656154048577,
+                  "raw_bias": -25.329676998739068,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.123569958403658,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 14.827108850000513,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 192,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.0024963432978776954,
+                  "mae": 0.021370081282208204,
+                  "bias": 0.002725808124873934,
+                  "raw_mse": 0.007617331096147804,
+                  "raw_mae": 0.03450604913556933,
+                  "raw_bias": 0.007400089629245339,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.11069050728175417,
+                  "mae": 0.14029975102893538,
+                  "bias": -0.03580276602147587,
+                  "raw_mse": 0.09059151383159028,
+                  "raw_mae": 0.17580723143632002,
+                  "raw_bias": -0.006076412738185068,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.3714109214292463,
+                  "mae": 0.5118239124615988,
+                  "bias": -0.46085770924886066,
+                  "raw_mse": 954.6214485266155,
+                  "raw_mae": 25.94829526999023,
+                  "raw_bias": -23.364425979096804,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.11220369307108886,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 10.498997294998844,
+              "training_updates": 0
+            }
+          }
+        ]
+      },
+      "test_history": [],
+      "peak": {
+        "allocated_bytes": 2379292160,
+        "reserved_bytes": 2866806784
+      },
+      "invocation_wall_seconds": 909.9530215759987,
+      "report_sha256": "bbdf7bae8283068bca6cce0208a9ce0f1a308eface6ff1b410b06eeb97569df8",
+      "claims": {
+        "general_foundation_quality_established": false,
+        "all_eleven_roles_trained": false,
+        "live_trade_or_publication": false,
+        "domain_representation_only": true,
+        "value_scope": "IB PAPER observed selected-behavior terminal USD; no action policy or counterfactual labels",
+        "abi_status": "four-coordinate domain readouts; Q24 range violations reported; production owner admission not installed"
+      },
+      "best_checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/best.pt",
+        "bytes": 1995173121,
+        "sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01",
+        "development_selected_step": 64,
+        "selection_metric": "weighted_training_style_objective on retrospective development"
+      }
+    },
+    {
+      "run": "0p1b_head_seed49878_v1",
+      "scale": "0.1B",
+      "status": "completed",
+      "actual_parameters": 100780041,
+      "target_scale": true,
+      "config": {
+        "width": 1024,
+        "layers": 24,
+        "input_dim": 8,
+        "heads": {
+          "drive": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "prediction": {
+            "dim": 4,
+            "kind": "mse"
+          },
+          "value": {
+            "dim": 1,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "source_hashes": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+        "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+        "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+        "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+        "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+      },
+      "training": {
+        "arm": "head",
+        "attempted_steps": 64,
+        "accepted_steps": 55,
+        "rejected_steps": 9,
+        "invocation_start_step": 0,
+        "unique_episodes": 128,
+        "unique_terminal_episodes": 64,
+        "unique_training_records": 128,
+        "record_semantics": "request windows; terminal subset are completed behavior episodes; repeated histories are not independent",
+        "episode_presentations": 128,
+        "event_presentations": 3072,
+        "terminal_fraction": 0.5,
+        "seconds_total": 64.298844785033,
+        "source_kind_presentations": {
+          "terminal_episode": 64,
+          "observation_request": 64
+        },
+        "no_global_backprop": true,
+        "explicit_local_readout_derivatives": true,
+        "fit_targets": "observed reconstruction, next observation, selected-behavior terminal value"
+      },
+      "checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_head_seed49878_v1/last.pt",
+        "bytes": 201732257,
+        "sha256": "fa9736e89ec09ed2e09d183f5d1c16f6892b0bf319b56d7e161497e91666977e"
+      },
+      "net_changed_elements": 8982,
+      "net_changed_fraction": 8.912479009608659e-05,
+      "net_groups": {
+        "body": {
+          "elements": 100761600,
+          "changed_elements": 0,
+          "tensors": 192,
+          "changed_tensors": 0
+        },
+        "input": {
+          "elements": 9216,
+          "changed_elements": 0,
+          "tensors": 2,
+          "changed_tensors": 0
+        },
+        "heads": {
+          "elements": 9225,
+          "changed_elements": 8982,
+          "tensors": 6,
+          "changed_tensors": 6
+        },
+        "bias": {
+          "elements": 99337,
+          "changed_elements": 9,
+          "tensors": 100,
+          "changed_tensors": 3
+        }
+      },
+      "development": {
+        "initial": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.24088833880570903,
+              "mae": 0.34645088021084736,
+              "bias": 0.08702456832504622,
+              "raw_mse": 0.5977669393302885,
+              "raw_mae": 0.519469865293136,
+              "raw_bias": 0.10721928318222788,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.23183375693431044,
+              "mae": 0.30079456611498295,
+              "bias": 0.052647959448712284,
+              "raw_mse": 0.519090526001666,
+              "raw_mae": 0.467260835766578,
+              "raw_bias": 0.15588560606607207,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.07964878512030754,
+              "mae": 0.2209699551264445,
+              "bias": 0.028739187452528212,
+              "raw_mse": 204.7178320237351,
+              "raw_mae": 11.202668538562412,
+              "raw_bias": 1.4570107095059799,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.0808408820640638,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 5.797296210999775,
+          "training_updates": 0
+        },
+        "final": {
+          "heads": {
+            "drive": {
+              "count": 12960,
+              "rows": 3240,
+              "mse": 0.013190774596456458,
+              "mae": 0.07841783006527148,
+              "bias": 0.014258568660551208,
+              "raw_mse": 0.030529158000622284,
+              "raw_mae": 0.11721032148995227,
+              "raw_bias": 0.018049724491328446,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "prediction": {
+              "count": 12420,
+              "rows": 3105,
+              "mse": 0.10905450701632034,
+              "mae": 0.16837924393558001,
+              "bias": 0.01592834279141835,
+              "raw_mse": 0.143657861653637,
+              "raw_mae": 0.23640108799371778,
+              "raw_bias": 0.08391696940880489,
+              "raw_units": "basis_points",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            },
+            "value": {
+              "count": 9,
+              "rows": 9,
+              "mse": 0.08006504252080976,
+              "mae": 0.22041385703616673,
+              "bias": 0.02660973866780599,
+              "raw_mse": 205.78772044031217,
+              "raw_mae": 11.174475644298823,
+              "raw_bias": 1.3490525534234625,
+              "raw_units": "USD",
+              "output_q24_range_violations": 0,
+              "supported_by_observed_targets": true
+            }
+          },
+          "weighted_training_style_objective": 0.044441433889906644,
+          "partition": "development",
+          "episodes": 135,
+          "seconds": 3.8574369580019265,
+          "training_updates": 0
+        },
+        "baselines": {
+          "train_mean": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.1871294781085077,
+                "mae": 0.24837666191341518,
+                "bias": -0.009157796435421481,
+                "raw_mse": 0.3755080851488522,
+                "raw_mae": 0.37120983488239573,
+                "raw_bias": 0.0020135904717235547,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.190719140787561,
+                "mae": 0.2558583269656206,
+                "bias": -0.008502549683945553,
+                "raw_mse": 0.39015699687942157,
+                "raw_mae": 0.3853072438371453,
+                "raw_bias": 0.002741131385564495,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290521095967,
+                "mae": 0.24598148430639885,
+                "bias": 0.0052474329448058375,
+                "raw_mse": 245.77542290230986,
+                "raw_mae": 12.470695546511413,
+                "raw_bias": 0.2660327822637871,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.07311894598018531
+          },
+          "current_observation_persistence": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.0,
+                "mae": 0.0,
+                "bias": 0.0,
+                "raw_mse": 0.0,
+                "raw_mae": 0.0,
+                "raw_bias": 0.0,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.014598457890788426,
+                "mae": 0.069185809646361,
+                "bias": 0.0013452871931083545,
+                "raw_mse": 0.034267030955030045,
+                "raw_mae": 0.102982860709471,
+                "raw_bias": 0.0019485072990465793,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.09562290518136077,
+                "mae": 0.24598148336629025,
+                "bias": 0.0052474301244801085,
+                "raw_mse": 245.775422826233,
+                "raw_mae": 12.47069549885007,
+                "raw_bias": 0.26603263927975895,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.025632875133057953
+          },
+          "no_change_initial_model": {
+            "heads": {
+              "drive": {
+                "count": 12960,
+                "rows": 3240,
+                "mse": 0.24088833880570903,
+                "mae": 0.34645088021084736,
+                "bias": 0.08702456832504622,
+                "raw_mse": 0.5977669393302885,
+                "raw_mae": 0.519469865293136,
+                "raw_bias": 0.10721928318222788,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "prediction": {
+                "count": 12420,
+                "rows": 3105,
+                "mse": 0.23183375693431044,
+                "mae": 0.30079456611498295,
+                "bias": 0.052647959448712284,
+                "raw_mse": 0.519090526001666,
+                "raw_mae": 0.467260835766578,
+                "raw_bias": 0.15588560606607207,
+                "raw_units": "basis_points",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              },
+              "value": {
+                "count": 9,
+                "rows": 9,
+                "mse": 0.07964878512030754,
+                "mae": 0.2209699551264445,
+                "bias": 0.028739187452528212,
+                "raw_mse": 204.7178320237351,
+                "raw_mae": 11.202668538562412,
+                "raw_bias": 1.4570107095059799,
+                "raw_units": "USD",
+                "output_q24_range_violations": 0,
+                "supported_by_observed_targets": true
+              }
+            },
+            "weighted_training_style_objective": 0.0808408820640638,
+            "partition": "development",
+            "episodes": 135,
+            "seconds": 5.797296210999775,
+            "training_updates": 0
+          }
+        },
+        "beats_baselines": {
+          "drive": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "prediction": {
+            "train_mean": true,
+            "current_observation_persistence": false,
+            "no_change_initial_model": true
+          },
+          "value": {
+            "train_mean": true,
+            "current_observation_persistence": true,
+            "no_change_initial_model": false
+          }
+        },
+        "best_step": 64,
+        "best_score": 0.044441433889906644,
+        "history": [
+          {
+            "step": 0,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.24088833880570903,
+                  "mae": 0.34645088021084736,
+                  "bias": 0.08702456832504622,
+                  "raw_mse": 0.5977669393302885,
+                  "raw_mae": 0.519469865293136,
+                  "raw_bias": 0.10721928318222788,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.23183375693431044,
+                  "mae": 0.30079456611498295,
+                  "bias": 0.052647959448712284,
+                  "raw_mse": 0.519090526001666,
+                  "raw_mae": 0.467260835766578,
+                  "raw_bias": 0.15588560606607207,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.07964878512030754,
+                  "mae": 0.2209699551264445,
+                  "bias": 0.028739187452528212,
+                  "raw_mse": 204.7178320237351,
+                  "raw_mae": 11.202668538562412,
+                  "raw_bias": 1.4570107095059799,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.0808408820640638,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 5.797296210999775,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 32,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.053659577706419166,
+                  "mae": 0.16189368157842474,
+                  "bias": 0.0373207942941165,
+                  "raw_mse": 0.1282301029066606,
+                  "raw_mae": 0.24203393217175556,
+                  "raw_bias": 0.047259677508315154,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.13990463298295117,
+                  "mae": 0.20529122384151743,
+                  "bias": 0.008996719445238579,
+                  "raw_mse": 0.2287703720388554,
+                  "raw_mae": 0.30054287033882315,
+                  "raw_bias": 0.07385629406187928,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.07992677353610429,
+                  "mae": 0.21115007665422228,
+                  "bias": -0.057469579908582896,
+                  "raw_mse": 205.4323336413513,
+                  "raw_mae": 10.704823283761502,
+                  "raw_bias": -2.9135755329174713,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.0529954286453531,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 4.6099335010003415,
+              "training_updates": 0
+            }
+          },
+          {
+            "step": 64,
+            "metrics": {
+              "heads": {
+                "drive": {
+                  "count": 12960,
+                  "rows": 3240,
+                  "mse": 0.013190774596456458,
+                  "mae": 0.07841783006527148,
+                  "bias": 0.014258568660551208,
+                  "raw_mse": 0.030529158000622284,
+                  "raw_mae": 0.11721032148995227,
+                  "raw_bias": 0.018049724491328446,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "prediction": {
+                  "count": 12420,
+                  "rows": 3105,
+                  "mse": 0.10905450701632034,
+                  "mae": 0.16837924393558001,
+                  "bias": 0.01592834279141835,
+                  "raw_mse": 0.143657861653637,
+                  "raw_mae": 0.23640108799371778,
+                  "raw_bias": 0.08391696940880489,
+                  "raw_units": "basis_points",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                },
+                "value": {
+                  "count": 9,
+                  "rows": 9,
+                  "mse": 0.08006504252080976,
+                  "mae": 0.22041385703616673,
+                  "bias": 0.02660973866780599,
+                  "raw_mse": 205.78772044031217,
+                  "raw_mae": 11.174475644298823,
+                  "raw_bias": 1.3490525534234625,
+                  "raw_units": "USD",
+                  "output_q24_range_violations": 0,
+                  "supported_by_observed_targets": true
+                }
+              },
+              "weighted_training_style_objective": 0.044441433889906644,
+              "partition": "development",
+              "episodes": 135,
+              "seconds": 3.8574369580019265,
+              "training_updates": 0
+            }
+          }
+        ]
+      },
+      "test_history": [],
+      "peak": {
+        "allocated_bytes": 331769344,
+        "reserved_bytes": 369098752
+      },
+      "invocation_wall_seconds": 131.7666474739999,
+      "report_sha256": "45d9c1a5211c3277a9e8ae86e957ee98b1e6185ce4b9be11168f74cab2ab919d",
+      "claims": {
+        "general_foundation_quality_established": false,
+        "all_eleven_roles_trained": false,
+        "live_trade_or_publication": false,
+        "domain_representation_only": true,
+        "value_scope": "IB PAPER observed selected-behavior terminal USD; no action policy or counterfactual labels",
+        "abi_status": "four-coordinate domain readouts; Q24 range violations reported; production owner admission not installed"
+      },
+      "best_checkpoint": {
+        "path": "/home/alex/hcsn_stem49878/runs/0p1b_head_seed49878_v1/best.pt",
+        "bytes": 201692833,
+        "sha256": "8e3f87f22df207be7981a134e0ce704830e2c041326600ebd8c245a4effa1217",
+        "development_selected_step": 64,
+        "selection_metric": "weighted_training_style_objective on retrospective development"
+      }
+    }
+  ],
+  "scientific_scope": "retrospective domain training; not general foundation qualification",
+  "includes_private_training_examples": false
+}
