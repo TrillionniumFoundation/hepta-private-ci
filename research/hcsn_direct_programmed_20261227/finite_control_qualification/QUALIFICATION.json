@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.hcsn.finite-control-qualification.v1",
+  "all_checks_passed": true,
+  "client_date": "2026-12-27",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "qualification_sha256": "8979b577c2aade2dfcc8b60be094d19bc057dad06e8704918172f391d57b6d42",
+  "independent_method": "SciPy matrix exponential and exhaustive action/observation Bayes recursion",
+  "beliefs_per_model": 46,
+  "value_comparisons": 598,
+  "separated_root_action_comparisons": 460,
+  "near_tie_records": [],
+  "maximum_value_error": 4.440892098500626e-16,
+  "maximum_transition_expm_error": 5.551115123125783e-17,
+  "all_128_tree_state_values_max_error": 4.440892098500626e-16,
+  "analytic_cost_edit_occupancy_max_error": 4.0939474033052647e-16,
+  "policy_counts_h0_to_h4": [
+    1,
+    2,
+    8,
+    128,
+    32768
+  ],
+  "protected_tensor_bytes_identical": {
+    "rates": true,
+    "duration": true,
+    "generator": true,
+    "transition": true,
+    "emission": true,
+    "gross_utility": true
+  },
+  "rollback_all_numeric_bytes_identical": true,
+  "all_generation_readback_identical": true,
+  "nonfinite_derived_utility_rejected": true,
+  "loader_action_label_mismatch_rejected": true,
+  "loader_invalid_policy_index_rejected": true,
+  "impossible_observation_rejected": true,
+  "zero_likelihood_branches_skipped_by_oracle": true,
+  "deterministic_exact_tie_policy_index": 0,
+  "memoryless_history_cases": [
+    {
+      "actions": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "observations": [
+        "quiet",
+        "quiet",
+        "active"
+      ],
+      "posterior_ready": 0.6655105399138791,
+      "optimal_action": "hold",
+      "optimal_value": 1.0571374964739169,
+      "memoryless_action": "emit",
+      "memoryless_value": 0.9954228522354992,
+      "utility_gap": 0.06171464423841766,
+      "posterior_error": 0.0
+    },
+    {
+      "actions": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "observations": [
+        "quiet",
+        "active",
+        "active"
+      ],
+      "posterior_ready": 0.9473205292091819,
+      "optimal_action": "emit",
+      "optimal_value": 1.4399171628616092,
+      "memoryless_action": "emit",
+      "memoryless_value": 1.439917162861609,
+      "utility_gap": 2.220446049250313e-16,
+      "posterior_error": 0.0
+    }
+  ],
+  "generations": [
+    {
+      "generation": "base",
+      "digest": "5bfbd0e9444cfc920fdeacb0acb60975ef40769f688c32141c47275ce63a07cd",
+      "floats": 317,
+      "integers": 417
+    },
+    {
+      "generation": "cost_edit",
+      "digest": "0c836e22179cb68b9023c456eabe1df206d27c7741e00b98e8f245e6514be386",
+      "floats": 317,
+      "integers": 417
+    },
+    {
+      "generation": "discount_edit",
+      "digest": "9d265a7b4cc1346f4637eb81d4c20098221faff7c8c9d3d1213ccea3974c4508",
+      "floats": 317,
+      "integers": 417
+    }
+  ],
+  "example_plan": {
+    "decision": {
+      "action": "emit",
+      "expected_utility": 1.4441434485407851,
+      "utility_unit": "utility",
+      "horizon_decisions": 3,
+      "policy_index": 77,
+      "generation": "base",
+      "effect_authority": "none",
+      "advisory": true
+    },
+    "tree": {
+      "action": "emit",
+      "after_observation": {
+        "quiet": {
+          "action": "hold",
+          "after_observation": {
+            "quiet": {
+              "action": "hold",
+              "after_observation": {
+                "quiet": {
+                  "terminal_utility": 0.0
+                },
+                "active": {
+                  "terminal_utility": 0.0
+                }
+              }
+            },
+            "active": {
+              "action": "emit",
+              "after_observation": {
+                "quiet": {
+                  "terminal_utility": 0.0
+                },
+                "active": {
+                  "terminal_utility": 0.0
+                }
+              }
+            }
+          }
+        },
+        "active": {
+          "action": "emit",
+          "after_observation": {
+            "quiet": {
+              "action": "hold",
+              "after_observation": {
+                "quiet": {
+                  "terminal_utility": 0.0
+                },
+                "active": {
+                  "terminal_utility": 0.0
+                }
+              }
+            },
+            "active": {
+              "action": "emit",
+              "after_observation": {
+                "quiet": {
+                  "terminal_utility": 0.0
+                },
+                "active": {
+                  "terminal_utility": 0.0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "restrictions": {
+    "effect_authority": "none",
+    "production_adoption": false,
+    "integrated_into_dense_stem": false,
+    "optimizer_steps": 0,
+    "gpu_calls": 0,
+    "advantage_over_exact_finite_model_solver_claim": false,
+    "foundation_or_scaling_claim": false
+  }
+}

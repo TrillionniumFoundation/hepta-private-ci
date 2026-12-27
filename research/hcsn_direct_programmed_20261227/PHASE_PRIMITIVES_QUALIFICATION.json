@@ -1,0 +1,385 @@
+{
+  "schema": "hepta.hcsn.direct-phase-qualification.v1",
+  "review_date": "2026-12-27",
+  "source_sha256": "b1bf9e6d91a212cae3b857b26822ecfc5987ec272f8651291285d741172a48af",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cpu_only": true,
+  "torch_imported": false,
+  "optimizer_steps": 0,
+  "gpu_weight_updates": 0,
+  "cases": 252,
+  "reference_methods": [
+    "scipy.linalg.expm transient and renewal generators",
+    "independent augmented generator Markov reward expectation",
+    "scipy.integrate.quad of instantaneous event rate",
+    "80-digit Decimal exponential references for tiny CDF and long survival tails",
+    "probability and Markov reward semigroup identities"
+  ],
+  "maximum_errors": {
+    "survival_expm": 1.7742727542073284e-13,
+    "cdf_expm": 1.773026170326375e-13,
+    "transient_expm": 1.7742727542073284e-13,
+    "renewal_endpoint_expm": 2.2737367544323206e-13,
+    "renewal_count_augmented_expm": 4.536559572443366e-09,
+    "renewal_count_quad": 4.773959005888173e-15,
+    "first_hit_semigroup": 1.1102230246251565e-16,
+    "renewal_semigroup": 1.4143240959317415e-16,
+    "count_semigroup": 1.1368683772161603e-13,
+    "small_cdf_decimal_relative": 1.2533333376694444e-16,
+    "tail_survival_decimal_relative": 7.049048866064185e-17
+  },
+  "absolute_acceptance_thresholds_except_declared_relative": {
+    "survival_expm": 2e-11,
+    "cdf_expm": 2e-11,
+    "transient_expm": 2e-11,
+    "renewal_endpoint_expm": 2e-11,
+    "renewal_count_augmented_expm": 2e-07,
+    "renewal_count_quad": 2e-11,
+    "first_hit_semigroup": 2e-11,
+    "renewal_semigroup": 2e-11,
+    "count_semigroup": 2e-11,
+    "small_cdf_decimal_relative": 2e-13,
+    "tail_survival_decimal_relative": 2e-13
+  },
+  "invalid_cases_rejected": {
+    "negative_rate": true,
+    "negative_time": true,
+    "nan": true,
+    "infinite": true,
+    "ready_above_one": true,
+    "bool": true,
+    "bound_exceeded": true,
+    "unreachable_fast_mean": true,
+    "unreachable_slow_mean": true,
+    "non_hitting_mass": true,
+    "infinite_moment_underdetermined": true,
+    "zero_upper_hit": true
+  },
+  "moment_inversions": [
+    {
+      "schema": "hepta.hcsn.direct-phase-primitives.v1",
+      "target_mean": 6.0,
+      "alpha": 0.5,
+      "initial_ready": 0.0,
+      "hit": 0.25,
+      "hit_bounds": [
+        0.0,
+        1.0
+      ],
+      "reachable_mean_minimum": 3.0,
+      "reachable_mean_maximum": null,
+      "forward_mean": 6.0,
+      "absolute_residual": 0.0,
+      "identified_parameters": [
+        "hit"
+      ],
+      "fixed_parameters": [
+        "alpha",
+        "initial_ready"
+      ],
+      "cpu_only": true,
+      "optimizer_steps": 0,
+      "production_adoption": false
+    },
+    {
+      "schema": "hepta.hcsn.direct-phase-primitives.v1",
+      "target_mean": 2.4,
+      "alpha": 0.5,
+      "initial_ready": 0.3,
+      "hit": 1.0,
+      "hit_bounds": [
+        0.1,
+        1.0
+      ],
+      "reachable_mean_minimum": 2.4,
+      "reachable_mean_maximum": 11.4,
+      "forward_mean": 2.4,
+      "absolute_residual": 0.0,
+      "identified_parameters": [
+        "hit"
+      ],
+      "fixed_parameters": [
+        "alpha",
+        "initial_ready"
+      ],
+      "cpu_only": true,
+      "optimizer_steps": 0,
+      "production_adoption": false
+    },
+    {
+      "schema": "hepta.hcsn.direct-phase-primitives.v1",
+      "target_mean": 10.0,
+      "alpha": 0.5,
+      "initial_ready": 1.0,
+      "hit": 0.1,
+      "hit_bounds": [
+        0.1,
+        1.0
+      ],
+      "reachable_mean_minimum": 1.0,
+      "reachable_mean_maximum": 10.0,
+      "forward_mean": 10.0,
+      "absolute_residual": 0.0,
+      "identified_parameters": [
+        "hit"
+      ],
+      "fixed_parameters": [
+        "alpha",
+        "initial_ready"
+      ],
+      "cpu_only": true,
+      "optimizer_steps": 0,
+      "production_adoption": false
+    },
+    {
+      "schema": "hepta.hcsn.direct-phase-primitives.v1",
+      "target_mean": 2.0,
+      "alpha": 0.0,
+      "initial_ready": 1.0,
+      "hit": 0.5,
+      "hit_bounds": [
+        0.0,
+        1.0
+      ],
+      "reachable_mean_minimum": 1.0,
+      "reachable_mean_maximum": null,
+      "forward_mean": 2.0,
+      "absolute_residual": 0.0,
+      "identified_parameters": [
+        "hit"
+      ],
+      "fixed_parameters": [
+        "alpha",
+        "initial_ready"
+      ],
+      "cpu_only": true,
+      "optimizer_steps": 0,
+      "production_adoption": false
+    }
+  ],
+  "distinct_semantics_example": {
+    "survival": 0.0004993992273873334,
+    "first_hit_cdf": 0.9995006007726127,
+    "endpoint_ready": 0.4999999989694232,
+    "expected_renewal_count": 4.750000000515288
+  },
+  "parameter_bank": {
+    "schema": "hepta.hcsn.direct-phase-primitives.v1",
+    "profiles": [
+      [
+        0.5,
+        0.25,
+        0.0
+      ],
+      [
+        0.5,
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        1.0,
+        0.5
+      ],
+      [
+        0.0,
+        0.0,
+        0.25
+      ],
+      [
+        0.5,
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "first_hit_generators": [
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.25
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.5
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -1.0
+        ]
+      ],
+      [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0
+        ]
+      ]
+    ],
+    "renewal_generators": [
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.25,
+          -0.25
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          1.0,
+          -1.0
+        ]
+      ],
+      [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          1.0,
+          -1.0
+        ]
+      ]
+    ],
+    "initial_probabilities": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "metadata": {
+      "profile_columns": [
+        "alpha",
+        "hit",
+        "initial_ready"
+      ],
+      "units": {
+        "alpha": "inverse_internal_time",
+        "hit": "inverse_internal_time",
+        "time": "internal_time",
+        "expected_renewal_count": "count"
+      },
+      "state_order": [
+        "not_ready",
+        "ready"
+      ],
+      "state_convention": "row_probability",
+      "construction": "literal_cpu_parameter_program",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/model.py",
+      "source_scope": "ready-state recovery rate 0.5; chosen hit channels in [0,1]",
+      "formulas_scope": "homogeneous two-state renewal and absorbing first-event models",
+      "optimizer_steps": 0,
+      "training_examples": 0,
+      "gpu_weight_updates": 0,
+      "advisory": true,
+      "production_adoption": false,
+      "effect_authority": "none",
+      "boundary_mean_identifies_all_rates": false,
+      "general_qvi_claim": false,
+      "raw_language_or_foundation_capability_claim": false
+    }
+  },
+  "passed": true,
+  "scope": "Exact fixed-rate two-phase temporal primitive qualification; not full HCSN dynamic-task advantage or general QVI proof."
+}
