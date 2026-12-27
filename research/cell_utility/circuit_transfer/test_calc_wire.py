@@ -60,5 +60,25 @@ class Bound(unittest.TestCase):
             self.assertEqual(w.s.predict(student,f.values)[-1],"5")
 
 
+    def test_receipts(self):
+        result = json.loads((w.p.HERE/"calc_wire.json").read_bytes())
+        self.assertTrue(result["passed"])
+        self.assertFalse(result["private"] or result["production"])
+        for mode,d in result["modes"].items():
+            x = d["traffic"]
+            self.assertEqual(d["actual"],sum(x.get(z,0) for z in ("offer_tx","offer_rx","catalog_rx","catalog_tx")))
+            self.assertEqual(d["short"],d["actual"]-x["offer_tx"]+x["short_tx"])
+            self.assertEqual(d["deflated"],d["actual"]-x["offer_tx"]+x["deflated_tx"])
+            self.assertEqual((d["primary"],d["withdrawal"],d["cold"]),(1318,3954,165))
+            self.assertEqual(d["queries"],sum(map(sum,d["edges"])))
+            self.assertEqual(d["queries"],sum(i*n for i,n in enumerate(d["fanout"])))
+            self.assertEqual(sum(d["fanout"]),1318)
+            self.assertEqual(x.get("catalog_count",0),0 if mode=="all" else 84)
+            if mode.isdigit():
+                self.assertEqual(x["catalog_rx"],84*3+396*3*(5+int(mode)//8))
+        self.assertEqual(result["modes"]["1024"]["actual"],1838228)
+        self.assertEqual(result["modes"]["all"]["queries"],3*(1318-165))
+
+
 if __name__=="__main__":
     unittest.main()

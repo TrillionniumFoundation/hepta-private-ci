@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE161.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0309c4a69d9c5fb7cef32d6f187766f5bbc48bbb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE161.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cb6cc9d3ea6e2d3a5e503b9c8901e5bbc650112/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -331,6 +331,8 @@
 [03:03 UTC 分支增量](UPDATE161.md)覆盖 14 个移动分支，复核 161 份文档的对象及八份量化收据。31 维等长投影完整合并为 199/512。跨版本迁移按边界保存检查点四次快于重扫，三次快于先求和。
 
 [接手后的缺失示范](CALC_HANDOFF.md)按 192 条独立维护的历史回放。主规则在原顺序接手八题，失去一道正确。放开门限后四端单独从全反馈 35 题降到 17 题。
+
+[四进程精确路由](CALC_WIRE.md)将 3,459 次全查询减到 2,527 次，实际应用字节减少 16.25%，1,318 个程序选择保持不变。词项仍含敏感信息。[贡献与复算成本](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cb6cc9d3ea6e2d3a5e503b9c8901e5bbc650112/qualification/trajectory-useful-learning/circuit_transfer/CALC_CREDIT.md)已按每个接收者复算。
 
 ## 阻碍真实部署的证据缺口
 
