@@ -1,0 +1,249 @@
+{
+  "schema": "hepta.minilm.split-preparation-budget.v1",
+  "units": "logical application bytes unless explicitly named",
+  "modes": {
+    "locate": {
+      "wall": 900,
+      "work": 810,
+      "final": 870,
+      "memory": 536870912,
+      "read": 3221225472,
+      "write": 0
+    },
+    "pack": {
+      "wall": 900,
+      "work": 810,
+      "final": 870,
+      "memory": 1073741824,
+      "read": 4294967296,
+      "write": 536870912
+    },
+    "install": {
+      "wall": 1200,
+      "work": 1110,
+      "final": 1170,
+      "memory": 2147483648,
+      "read": 4294967296,
+      "write": 536870912
+    },
+    "git_export": {
+      "wall": 900,
+      "work": 810,
+      "final": 870,
+      "memory": 2147483648,
+      "read": 2147483648,
+      "write": 268435456
+    },
+    "pack_build": {
+      "wall": 1200,
+      "work": 1110,
+      "final": 1170,
+      "memory": 3221225472,
+      "read": 6442450944,
+      "write": 1342177280
+    },
+    "receive_build": {
+      "wall": 1200,
+      "work": 1110,
+      "final": 1170,
+      "memory": 2147483648,
+      "read": 6442450944,
+      "write": 1342177280
+    }
+  },
+  "common_limits": {
+    "IO_returned_caps_exclude_bootstrap": true,
+    "bootstrap_requested_cap": 16777216,
+    "config_stdin_cap": 131072,
+    "IO_requested_cap": 8589934592,
+    "read_calls": 250000,
+    "write_calls": 250000,
+    "explicit_opens": 2000000,
+    "named_stat_calls": 2000000,
+    "new_files": 14000,
+    "free_observations": 20000,
+    "minimum_free_floor": 12884901888,
+    "free_requirement": "12GiB plus entire remaining selected write cap; observation is not a reservation.",
+    "part_raw_cap": 33554432,
+    "part_count_cap": 40,
+    "part_compressed_extra_cap": 65536,
+    "PACK_JSON_cap": 16777216,
+    "RESULT_cap": 33554432,
+    "OUTPUT_MANIFEST_cap": 8388608,
+    "output_stdout_cap": 33554432
+  },
+  "budgets": {
+    "material_pack": {
+      "raw": 454337778,
+      "parts": 14,
+      "compressed_upper": 455255282,
+      "total_write_upper": 513975538,
+      "write_cap": 536870912
+    },
+    "install_desktop": {
+      "material": 454337778,
+      "common": 2391450,
+      "profile": 1048576,
+      "total_write_upper": 499720844,
+      "write_cap": 536870912
+    },
+    "install_rog": {
+      "material": 110829486,
+      "common": 2391450,
+      "profile_and_binding": 2097152,
+      "total_write_upper": 157261128,
+      "write_cap": 536870912
+    },
+    "build_pack": {
+      "manifest_before_RESULT": 1073741824,
+      "RESULT": 16777216,
+      "MANIFEST": 1048576,
+      "raw": 1091567616,
+      "parts": 33,
+      "compressed_upper": 1093730304,
+      "total_write_upper": 1152450560,
+      "write_cap": 1342177280
+    },
+    "build_receive": {
+      "raw": 1091567616,
+      "observed_receipt": 65536,
+      "total_write_upper": 1133576192,
+      "write_cap": 1342177280
+    },
+    "material_pack_read_worst_model": {
+      "base_passes": 5,
+      "base": 2271688890,
+      "alias_five": 386553950,
+      "compressed_two": 910510564,
+      "metadata_and_bootstrap_allowance": 167772160,
+      "total": 3736525564,
+      "read_cap": 4294967296,
+      "alias_one": 77310790
+    },
+    "copy_history": {
+      "previous_combined_ROG_raw_upper": 669097228,
+      "previous512": 536870912,
+      "new_plan": "Workspace and complete build-evidence/ELF transfer use independent bounded stages; no claim that both fit one512MiB writer.",
+      "current_combined_ROG_raw_upper": 669097288
+    },
+    "workspace_return_pack": {
+      "raw": 110829486,
+      "parts": 4,
+      "compressed_upper": 111091630,
+      "total_write_upper": 169811886,
+      "write_cap": 536870912,
+      "conditional": "Only exact missing ROG workspace subset after accepted desktop installation."
+    },
+    "preparation_retained_storage": {
+      "source_bundle_per_host_cap": 8388608,
+      "source_payload_per_host_actual": 5001681,
+      "received_material_parts_upper": 455255282,
+      "received_workspace_parts_upper": 111091630,
+      "received_build_parts_upper": 1093730304,
+      "all_outputs_retained": true,
+      "statement": "Old preparation logs, received parts, packed duplicates and copied evidence remain in the original owned-root/aggregate disk accounting; no cleanup assumed. ROG and desktop must satisfy the unchanged scientific disk/free gates with all this retained overhead present."
+    }
+  },
+  "Git_readonly_stage": {
+    "original_Owner_blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "Owner_calls_max": 1,
+    "source_blob_requests": 10505,
+    "stdin_bytes": 430705,
+    "stdout_cap": 134217728,
+    "stderr_cap": 8388608,
+    "argv_receipt_allowance": 2097152,
+    "external_write_upper": 145134193,
+    "Owner_returned_stdout_read_separate_cap": 134217728,
+    "actual_compiler_full_bytes": null,
+    "actual_runtime15_bytes": null,
+    "raw_profile_and_descriptors_rechecked": true,
+    "root_inventory_per_sample_entries": 25000,
+    "root_inventory_samples": 128,
+    "owned_root_cap": 12884901888,
+    "remote_fetch": 0,
+    "Git_internal_pack_reads": "Not syscall-metered by this Python Reader; separate original Owner wall/memory/stream/disk controls apply. No full physical IO bound is claimed.",
+    "additional_network_commands": 0,
+    "owner_import_fix": {
+      "code": "PREP-P1-OWNER-IMPORT",
+      "helper_container": {
+        "bytes": 2288240,
+        "sha256": "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"
+      },
+      "helper": {
+        "bytes": 9429,
+        "sha256": "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6"
+      },
+      "new_explicit_full_container_passes": 2,
+      "additional_returned_bytes": 4576480,
+      "additional_normal_requested_bytes_with_EOF": 4576482,
+      "additional_normal_read_calls_at_1MiB": 8,
+      "explicit_definition_compiles": 2,
+      "explicit_definition_execs": 2,
+      "Owner_run_calls_added": 0,
+      "spec_loader_second_unmetered_source_read_removed": true,
+      "existing_auxiliary_Git_read_cap_unchanged": 2147483648,
+      "actual_full_profile_bytes_remain_required": true,
+      "budget_statement": "Both new full bundle reads and changed preparation source bytes consume the existing logical read caps. No automatic cap growth; runtime full-profile totals are still actual inputs, and exhaustion fails with the observed prefix. Stdlib module import IO/RSS are not claimed zero."
+    }
+  },
+  "materializer": {
+    "source_files": 13,
+    "with_freeze": 14,
+    "explicit_Python_compile_only": 8,
+    "compile_exec": 0,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "H_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "source_bundle_cap": 8388608,
+    "read_requested_and_returned_cap": 67108864,
+    "write_cap": 16777216,
+    "opens": 1024,
+    "named_stats": 1024,
+    "read_calls": 4096,
+    "write_calls": 4096,
+    "fsync_calls": 128,
+    "free_calls": 128,
+    "control_parser_is_not_scientific_execution": true,
+    "flat_bundle_staging_outside_owned_root": "One <=8MiB new file per host is separately retained. The source is never deleted.",
+    "source_bundle_exact": {
+      "bytes": 5529375,
+      "sha256": "9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74"
+    },
+    "source_payload_exact_bytes": 5001681,
+    "new_common_root_absent_before_first_write": true,
+    "bounded_normal_read_returned_upper": 27705599,
+    "bounded_normal_write_upper": 6115793,
+    "read_formula": "3 full bundle reads + 2 full source readbacks + one receipt readback <=1MiB + one manifest readback <=64KiB. EOF probes and control stdin are separately bounded by existing requested-byte/bootstrap caps.",
+    "delta_payload_bytes": 3174,
+    "delta_bundle_bytes": 3350,
+    "delta_selected_raw_read_upper": 16398
+  },
+  "original_science": {
+    "qualification_parent_index": "f1e3580856d5645fa0786a67840d723d06bbb0cb",
+    "unchanged": true,
+    "build_Owner_commands": 11,
+    "integration_Owner_commands": 2,
+    "pure_Rust": 8,
+    "ORT_forward": 4,
+    "Cell": 1,
+    "memory_each_stage": 8589934592,
+    "owned_root_cap": 12884901888,
+    "aggregate_two_root_cap": 21474836480,
+    "minimum_free_floor": 12884901888,
+    "unchanged_scope": "Owner/defaultfeatures/lock/8+4+1 and all numeric caps; fixed root and five whole source identities explicitly change."
+  },
+  "physical_limits": "Read requests/returned bytes, payload writes, scans, and named metadata counters are application accounting. Directory fsyncs, gzip memory, Git internal reads, OS import/loader/page-cache activity, allocator overhead and host filesystems are not assigned zero physical cost. Resource limits are bounded requested maxima, not proofs of peak sufficiency. All actual elapsed/RSS/physical price/available RAM remain unmeasured here.",
+  "no_automatic_retry_or_cap_growth": true,
+  "author_execution": false,
+  "version": "common-cache-v2-owner-import-p1",
+  "historical_tmpfs_observation": {
+    "source": "Parent Root message; original full output has not been re-fetched by this author.",
+    "host": "desktop",
+    "H": {
+      "job_id": "1a2b503fe2c-d253-37353",
+      "request_digest": "7c2472849bd64727e6a81abda1a56b416ab8c247d9933129e3e1dc5cef94f3e8",
+      "exit_code": 0
+    },
+    "dev_shm_available_before": 9609818112,
+    "dev_shm_available_after": 7613665280,

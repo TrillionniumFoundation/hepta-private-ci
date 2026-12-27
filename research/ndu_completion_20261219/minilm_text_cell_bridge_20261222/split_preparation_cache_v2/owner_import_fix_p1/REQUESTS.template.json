@@ -104,3 +104,234 @@
         "stdin": "Exact raw approved configuration; at most131072 bytes."
       }
     },
+    {
+      "stage": "rog_pack_materials",
+      "config_key": "rog_pack_materials",
+      "required_actuals_pending": true,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+          null
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "LC_ALL": "C"
+        },
+        "idempotency_key": "ndu-minilm13-split-prep-rog-pack-materials-282018-v2-p1",
+        "timeout_seconds": 900,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 200,
+        "nice": 10,
+        "stdin": null
+      },
+      "fill": {
+        "argv_position_4": "exact preparation freeze SHA256",
+        "argv_position_5": "SHA256 of entire approved CONFIG raw UTF-8 stdin",
+        "stdin": "Exact raw approved configuration; at most131072 bytes."
+      }
+    },
+    {
+      "stage": "desktop_install",
+      "config_key": "desktop_install",
+      "required_actuals_pending": true,
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3.12",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+          null
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "LC_ALL": "C"
+        },
+        "idempotency_key": "ndu-minilm13-split-prep-desktop-install-282018-v2-p1",
+        "timeout_seconds": 1200,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 10,
+        "stdin": null
+      },
+      "fill": {
+        "argv_position_4": "exact preparation freeze SHA256",
+        "argv_position_5": "SHA256 of entire approved CONFIG raw UTF-8 stdin",
+        "stdin": "Exact raw approved configuration; at most131072 bytes."
+      }
+    },
+    {
+      "stage": "rog_install",
+      "config_key": "rog_install",
+      "required_actuals_pending": true,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+          null
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "LC_ALL": "C"
+        },
+        "idempotency_key": "ndu-minilm13-split-prep-rog-install-282018-v2-p1",
+        "timeout_seconds": 1200,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 10,
+        "stdin": null
+      },
+      "fill": {
+        "argv_position_4": "exact preparation freeze SHA256",
+        "argv_position_5": "SHA256 of entire approved CONFIG raw UTF-8 stdin",
+        "stdin": "Exact raw approved configuration; at most131072 bytes."
+      }
+    },
+    {
+      "stage": "desktop_pack_build",
+      "config_key": "desktop_pack_build",
+      "required_actuals_pending": true,
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3.12",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+          null
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "LC_ALL": "C"
+        },
+        "idempotency_key": "ndu-minilm13-split-prep-desktop-pack-build-282018-v2-p1",
+        "timeout_seconds": 1200,
+        "memory_max_bytes": 3221225472,
+        "cpu_quota_percent": 200,
+        "nice": 10,
+        "stdin": null
+      },
+      "fill": {
+        "argv_position_4": "exact preparation freeze SHA256",
+        "argv_position_5": "SHA256 of entire approved CONFIG raw UTF-8 stdin",
+        "stdin": "Exact raw approved configuration; at most131072 bytes."
+      }
+    },
+    {
+      "stage": "rog_receive_build",
+      "config_key": "rog_receive_build",
+      "required_actuals_pending": true,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+          null
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "LC_ALL": "C"
+        },
+        "idempotency_key": "ndu-minilm13-split-prep-rog-receive-build-282018-v2-p1",
+        "timeout_seconds": 1200,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 10,
+        "stdin": null
+      },
+      "fill": {
+        "argv_position_4": "exact preparation freeze SHA256",
+        "argv_position_5": "SHA256 of entire approved CONFIG raw UTF-8 stdin",
+        "stdin": "Exact raw approved configuration; at most131072 bytes."
+      }
+    },
+    {
+      "stage": "desktop_pack_workspace",
+      "config_key": "desktop_pack_workspace",
+      "required_actuals_pending": true,
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3.12",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/prepare_source_v1/run_split_prepare.py",
+          "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b",
+          null
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "LC_ALL": "C"
+        },
+        "idempotency_key": "ndu-minilm13-split-prep-desktop-pack-workspace-282018-v2-p1",
+        "timeout_seconds": 900,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 200,
+        "nice": 10,
+        "stdin": null
+      },
+      "fill": {
+        "argv_position_4": "exact preparation freeze SHA256",
+        "argv_position_5": "SHA256 of entire approved CONFIG raw UTF-8 stdin",
+        "stdin": "Exact raw approved configuration; at most131072 bytes."
+      }
+    }
+  ],
+  "number_of_science_calls": 0,
+  "maximum_preparation_H_calls_including_two_materializers": 11,
+  "optional": {
+    "desktop_git_export": "Only when Root has an explicit already-existing local Git directory and accepted current15/97 evidence; otherwise omit, do not guess directories.",
+    "rog_pack_materials": "Only if accepted desktop locate has nonempty missing set; no repetitive candidate searching or remote fetching.",
+    "desktop_pack_workspace": "Only if accepted ROG workspace locate has missing fixed source and the full desktop install has an accepted H0. Export exactly those missing workspace paths from the accepted new desktop checkout; no cache or target."
+  },
+  "sequence": [
+    "Root materializes preparation source on desktop and ROG with the dedicated fixed materializer.",
+    "If an existing desktop Git directory is already known, execute the one local cat-file batch before desktop locate; this is optional and separate from13 scientific commands.",
+    "One desktop locate and one ROG workspace locate, retaining raw original stdout; no filesystem output from these two locate stages.",
+    "If desktop has missing fixed bytes, one ROG pack stage for that exact missing set, controlled binary transport, then desktop install.",
+    "If ROG workspace locate has missing fixed source, one desktop pack_workspace after accepted desktop install exports exactly that missing source set. Transfer these parts, then ROG install; no desktop cache or target is copied. If no ROG source is missing, omit this stage.",
+    "Only Root later executes original desktop11 scientific commands; these requests do not launch them.",
+    "Only after accepted build H0: one desktop pack_build, controlled binary transport, one ROG receive_build.",
+    "Root accepts new receiver H0 and creates final TRANSFER_RECEIPT.json and integration AUTH; original2 ROG scientific commands remain separate."
+  ],
+  "failure_rule": "A source-only package or RESULT.complete is not final acceptance. Require the original H0/full durable terminal/dual EOF, final OUTPUT_MANIFEST, all whole hashes, and no first/cleanup/late error. Unknown H is observed using its original identity; do not start a new key.",
+  "version": "common-cache-v2-owner-import-p1",
+  "source_freeze": {
+    "bytes": 2000,
+    "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+  },
+  "isolated_definition_regression": "OWNER_IMPORT_REGRESSION_REQUEST.json is a separate source-only request, not an original13 or preparation Owner call.",
+  "old_source_package_preserved": "14f1547179929af6cba72893d378390300edeb43; no original unknown/running H is replayed or superseded by this request template."
+}
