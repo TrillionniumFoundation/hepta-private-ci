@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.hcsn.stem.prediction-residual.v1",
+  "arm": "all",
+  "selected": "ridge:1",
+  "selection_sha256": "a0a7fe8c52e5108dab458b8b3af649ec365b1f1dc7ad75ccc55ce879b3dadd99",
+  "patch_sha256": "9617c625390cfa36f23f19eefeb0d307dc5daf78ac6c643c73e5df6f33bb58b1",
+  "external_development": {
+    "metrics": {
+      "selected_fp32_readout": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.014059841571719214,
+        "per_coordinate_mse": [
+          0.012891719845111602,
+          0.012324011696907416,
+          0.01218385897239739,
+          0.01883977577246045
+        ],
+        "mae": 0.07090377954609038,
+        "bias": 0.0006276209315248219,
+        "raw_mse": 0.034022210444274247,
+        "raw_per_coordinate_mse": [
+          0.04464539503864187,
+          0.04260367004324914,
+          0.04188584389642828,
+          0.006953932798777716
+        ],
+        "raw_units": "basis_points"
+      },
+      "zero_residual_persistence": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.014598458049742752,
+        "per_coordinate_mse": [
+          0.012947659588455817,
+          0.012344975845548,
+          0.012166339423668342,
+          0.020934857341298848
+        ],
+        "mae": 0.06918580961174339,
+        "bias": 0.001345287218589258,
+        "raw_mse": 0.03426703102428195,
+        "raw_per_coordinate_mse": [
+          0.044839120311139916,
+          0.04267614235935747,
+          0.04182561494229615,
+          0.007727246484334246
+        ],
+        "raw_units": "basis_points"
+      },
+      "training_mean_residual": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.014598096593175203,
+        "per_coordinate_mse": [
+          0.012946871785602583,
+          0.012343650347968645,
+          0.012165228393316766,
+          0.020936635845812814
+        ],
+        "mae": 0.06944424004606667,
+        "bias": 0.000995352867482618,
+        "raw_mse": 0.034264412650110106,
+        "raw_per_coordinate_mse": [
+          0.044836392066187516,
+          0.04267156016137658,
+          0.04182179542633034,
+          0.007727902946545995
+        ],
+        "raw_units": "basis_points"
+      },
+      "parent_level_head": {
+        "transition_rows": 3105,
+        "components": 12420,
+        "mse": 0.12156384398506387,
+        "per_coordinate_mse": [
+          0.02471598487509508,
+          0.03195888737807082,
+          0.02412912126222252,
+          0.405451382424867
+        ],
+        "mae": 0.15013889015421428,
+        "bias": -0.04122299126923089,
+        "raw_mse": 0.10717051291021178,
+        "raw_per_coordinate_mse": [
+          0.08559408067932342,
+          0.11048073681610995,
+          0.08295143671944308,
+          0.14965579742597057
+        ],
+        "raw_units": "basis_points"
+      }
+    },
+    "max_fp32_matmul_vs_fp64_reconstruction_abs": 6.062511748172739e-08,
+    "unique_timestamp_pairs": 1629
+  },
+  "training": {
+    "metrics": {
+      "selected_fp32_readout": {
+        "transition_rows": 121187,
+        "components": 484748,
+        "mse": 0.09772622102779144,
+        "per_coordinate_mse": [
+          0.11578732587491891,
+          0.11570871303489921,
+          0.11531268578773186,
+          0.044096159413615776
+        ],
+        "mae": 0.11756900589473775,
+        "bias": -9.234055281708965e-10,
+        "raw_mse": 0.3034211498879816,
+        "raw_per_coordinate_mse": [
+          0.40098380714609483,
+          0.4000009049411145,
+          0.3964235934710953,
+          0.01627629399362148
+        ],
+        "raw_units": "basis_points"
+      },
+      "zero_residual_persistence": {
+        "transition_rows": 121187,
+        "components": 484748,
+        "mse": 0.09835515689284116,
+        "per_coordinate_mse": [
+          0.11591506058461555,
+          0.11582923384955006,
+          0.11537852710197238,
+          0.04629780603522668
+        ],
+        "mae": 0.11632373389629251,
+        "bias": 0.00034993433956461025,
+        "raw_mse": 0.30389564815299164,
+        "raw_per_coordinate_mse": [
+          0.4014261660123337,
+          0.4004175411101646,
+          0.39664994367889583,
+          0.01708894181057258
+        ],
+        "raw_units": "basis_points"
+      },
+      "training_mean_residual": {
+        "transition_rows": 121187,
+        "components": 484748,
+        "mse": 0.09835481973637197,
+        "per_coordinate_mse": [
+          0.11591458732675176,
+          0.11582893976809033,
+          0.11537814621142681,
+          0.04629760563921902
+        ],
+        "mae": 0.11649730915348828,
+        "bias": -1.1542030039243418e-11,
+        "raw_mse": 0.3038946384104104,
+        "raw_per_coordinate_mse": [
+          0.40142452707008724,
+          0.40041652448101944,
+          0.39664863424795366,
+          0.01708886784258128
+        ],
+        "raw_units": "basis_points"
+      },
+      "parent_level_head": {
+        "transition_rows": 121187,
+        "components": 484748,
+        "mse": 0.6370899958463037,
+        "per_coordinate_mse": [
+          0.5081382138834185,
+          0.5311571337724561,
+          0.49351867795188353,
+          1.0155459577774564
+        ],
+        "mae": 0.22754255614475463,
+        "bias": -0.012743527176506807,
+        "raw_mse": 1.416850180266172,
+        "raw_per_coordinate_mse": [
+          1.7597366034646966,
+          1.8361913169912227,
+          1.6966255396993304,
+          0.3748472609094376
+        ],
+        "raw_units": "basis_points"
+      }
+    },
+    "max_fp32_matmul_vs_fp64_reconstruction_abs": 4.056366065263717e-07,
+    "unique_timestamp_pairs": 56417
+  },
+  "external_development_used_for_selection": false,
+  "external_test_used": false,
+  "base_checkpoint": {
+    "path": "/home/alex/hcsn_stem49878/prediction_residual_results/paired_0p5b_selected64_v1/bases/all.pt",
+    "sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8",
+    "bytes": 1008803969
+  },
+  "feature_seconds": 289.2552942040056,
+  "elapsed_fit_and_evaluate_seconds": 27.891764090003562,
+  "body_information_gain_established": false,
+  "retrospective_conditional_readout_experiment": true
+}
