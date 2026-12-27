@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.fit64.exact-parameter-contract.v1",
+  "candidate": {
+    "bytes": 40150,
+    "sha256": "0e2b8e7910009592521d3fd8b37a57393b4c214571a9443ceebb149e0bb52531"
+  },
+  "candidate_blob": "1ea97bd2889e5f18b8a64e9ce3f63709508aee70",
+  "branch": {
+    "bytes": 1720766,
+    "sha256": "ed91ff8a551d900af2660f6580a2df2cec8a5bb278420f81f3c95347831d3184"
+  },
+  "branch_blob": "fabad6caa1195645fe4591099d5397bb7515ef85",
+  "expected_primary_keys": 88,
+  "source_branch": "forbid_233_2",
+  "weight_shape": [
+    800,
+    4
+  ],
+  "bias_shape": [
+    4
+  ],
+  "Q24": 16777216,
+  "master": {
+    "definition": "exact integer code / 2^24",
+    "zero": "positive F64 zero",
+    "finite_conversion_error": "0",
+    "parameter_words": 3204
+  },
+  "constraints": {
+    "side_l2_squared_codes_max": 4397912294400,
+    "control_l1_codes_max": 8388480,
+    "bias_abs_code_max": 2097120,
+    "per_action_side_blocks": [
+      [
+        0,
+        384
+      ],
+      [
+        384,
+        768
+      ]
+    ],
+    "control_block": [
+      768,
+      800
+    ],
+    "original_inner_factor": "65535/65536",
+    "tested_with_exact_integer_arithmetic": true,
+    "projection_calls": 0
+  },
+  "fits": 0,
+  "teacher_calls": 0,
+  "encoder_calls": 0,
+  "oracle_solves": 0,
+  "flow_calls": 0,
+  "policy_rollouts": 0,
+  "old_P_estimator_steps": 0,
+  "NumPy_imports": 0,
+  "new_hyperparameter_selection": 0,
+  "CALTEST_rows": 0,
+  "original_numeric_sources": {
+    "english_pair_math.py": {
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c"
+    },
+    "english_pair_fit.py": {
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4"
+    },
+    "english_critic_conditioned.py": {
+      "bytes": 17566,
+      "sha256": "3079df6ee7e377b24decb72d1171482cf003c49161632e2e0e2104c3bad0f897"
+    },
+    "english_critic_certificates.py": {
+      "bytes": 4714,
+      "sha256": "9b71e446c2b52322a81e45ca922774c38178c7db178d7bbcf508437e50af33a3"
+    },
+    "english384_head_export.py": {
+      "bytes": 5609,
+      "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2"
+    }
+  },
+  "typed_exports": {
+    "count": 8,
+    "files_per_export": [
+      "MASTER.json",
+      "HEAD.json",
+      "EXPORT.json"
+    ],
+    "roles": [
+      "critic-emit-left",
+      "critic-emit-right",
+      "critic-left-left",
+      "critic-left-right",
+      "critic-right-left",
+      "critic-right-right",
+      "critic-abstain-left",
+      "critic-abstain-right"
+    ],
+    "slot0_meaning": {
+      "root": "charged_compiled_LR",
+      "later": "EmitPair"
+    },
+    "side_head": "query=key=0; value=local=exact original384 coefficients; bias=0",
+    "control_and_four_biases": "retained in ADAPTER_RESULT.critic_q24 and executed by original critic_scores",
+    "head_Cells_not_new_NDU_subjects": true
+  },
+  "reader": {
+    "implementation": "unchanged original Python integer Sequence Reader functions, not new Rust/Cell execution",
+    "three_RNE": "one per side value/local dot result and one whole control+bias dot; original internal query/key/attention loops retained",
+    "clip_q24": [
+      -1048576,
+      1048576
+    ],
+    "utility_scale": 64,
+    "score_Q32_lattice_quantum": 16384,
+    "selector": "unique legal maximum else native slot3, even if3 was not in the tied maxima",
+    "physical_calls": {
+      "head_attempts": 704,
+      "head_returns": 704,
+      "attention_pairs": 704,
+      "projection_multiplies": 1081344,
+      "control_multiplies": 11264,
+      "control_returns": 352,
+      "score_words": 352
+    },
+    "negative_result": "all returned mismatch rows retained; no fitting or retry"
+  },
+  "admission": {
+    "original_branch_registry_count": 238,
+    "full_public_key": "original canonical800 Q24 words plus physical legal4; source audit ids never become features",
+    "primary_set": "positive-mass choice keys in original selected-edge closure, joined to saved witness",
+    "off_path_default_keys_not_required_to_match": true,
+    "original_root_world_mass": 64,
+    "source_before_after": true,
+    "parameter_before_after": true,
+    "loaded_stdlib_and_maps_before_after": true
+  },
+  "provenance": {
+    "training_field_names_are_legacy_schema": true,
+    "training_source_sha256": "this acceptance source freeze",
+    "training_result_sha256": "whole fixed direct-candidate artifact",
+    "dataset_manifest_sha256": "original common-clock44-output manifest",
+    "objective_sha256": "this parameter acceptance contract; no fitted loss",
+    "normalization_sha256": "this exact Q24/C/clip/readout contract",
+    "numeric_epoch_sha256": "whole current RUNTIME_BEFORE observation, not prior MiniLM numerical catalog"
+  },
+  "scope": {
+    "only_after_complete_original_reader_match_and_final_H_acceptance": "same nominal cached graph operational transitions/path/clock/cost/frozenP/task assessment/risk/NDU",
+    "raw_scores_or_raw_trace_identity": false,
+    "critic_value_calibration": false,
+    "new_environment_epoch_observed_not_a_model_qualification": true,
+    "population_generalization": false,
+    "live_Rust_or_Cell_execution": false,
+    "production_adopted": false,
+    "old_negative_results_preserved": true
+  },
+  "actual": {
+    "H": null,
+    "typed_export": null,
+    "integer_readout": null,
+    "Root_acceptance": null
+  }
+}
