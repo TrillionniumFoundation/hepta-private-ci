@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE110.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE110.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/f008314ab5511b2a3538014df3917f98f4899f84/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -255,6 +255,8 @@
 [零点复查](UPDATE110.md)核对 51,584 个公开判分的分组计数。IFEval 同题两组记录的最保守净增为 222，由原模型均零命中子集的 +232 与其余题的 −10 组成。
 
 [IFEval 原始公开判分](ANSWER.md)核对 4,328 个位置。p50c 在可直接观察的 100 条首回答中，空转非空的子集净增 41，双方非空的子集净减 3。完整面板上后者增益仍不能确定为正。
+
+[有依赖的工具](SDK_ORDER.md) 在本地 SDK 跑完 219 个偏序。重复同一偏好仍放弃 85 项，按环追问 45 次后全部完成。仅凭训练证据不能排除四项任务改变规则。
 
 ## 阻碍真实部署的证据缺口
 
