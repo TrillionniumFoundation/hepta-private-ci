@@ -210,17 +210,32 @@ fn column<T: Serialize>(value: Result<T, ColumnFailure>) -> Value {
 #[tokio::test]
 async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
     let library = library();
+    // Static SQL retains expression evaluation in SQLite, including invalid UTF-8.
     let cases = [
         None,
-        Some("NULL, NULL"),
-        Some("-9223372036854775808, 'negative'"),
-        Some("9223372036854775807, 'maximum'"),
-        Some("0, 'a' || char(0) || 'b'"),
-        Some("'wrong integer', CAST(x'61FF' AS TEXT)"),
-        Some("x'FF', 17"),
-        Some("1.5, x'FF'"),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', NULL, NULL)",
+        ),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', -9223372036854775808, 'negative')",
+        ),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', 9223372036854775807, 'maximum')",
+        ),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', 0, 'a' || char(0) || 'b')",
+        ),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', 'wrong integer', CAST(x'61FF' AS TEXT))",
+        ),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', x'FF', 17)",
+        ),
+        Some(
+            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', 1.5, x'FF')",
+        ),
     ];
-    for values in cases {
+    for insert in cases {
         let file = tempfile::NamedTempFile::new().expect("fresh scalar fixture");
         let path = file.path().canonicalize().expect("absolute fixture");
         let mut reference = connect(&path).await;
@@ -228,10 +243,11 @@ async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
             .execute(&mut reference)
             .await
             .expect("schema");
-        if let Some(values) = values {
-            sqlx::query(&format!(
-                "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', {values})"
-            )).execute(&mut reference).await.expect("fixed fixture values");
+        if let Some(insert) = insert {
+            sqlx::query(insert)
+                .execute(&mut reference)
+                .await
+                .expect("fixed fixture values");
         }
         let expected_sequence = original(
             sqlx::query_scalar::<_, Option<i64>>(SQL8)
@@ -245,7 +261,7 @@ async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
                 .fetch_optional(&mut reference)
                 .await,
         );
-        let missing = if values.is_none() {
+        let missing = if insert.is_none() {
             Some(original(
                 sqlx::query_scalar::<_, Option<i64>>(SQL9)
                     .bind("lease")
@@ -279,7 +295,7 @@ async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
                 .as_ref()
                 .expect("result")
                 .sqlite_rc,
-            if values.is_none() { 101 } else { 100 },
+            if insert.is_none() { 101 } else { 100 },
         );
         if let Some(missing) = missing {
             // This is an actual empty SQL9 result exercising the shared
@@ -290,7 +306,7 @@ async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
         assert_eq!(
             (actual(sequence.value), actual(head.value)),
             (expected_sequence, expected_head),
-            "fixed scalar fixture {values:?}",
+            "fixed scalar fixture {insert:?}",
         );
     }
     library.verify_artifacts().expect("unchanged native inputs");
@@ -299,11 +315,11 @@ async fn actual_scalar_cardinality_and_values_match_original_sqlx() {
 #[tokio::test]
 async fn actual_scalar_columns_match_original_numeric_named_and_missing_errors() {
     let library = library();
-    for values in [
-        "NULL, NULL",
-        "42, 'text'",
-        "'bad', CAST(x'FF' AS TEXT)",
-        "x'FF', 2.5",
+    for insert in [
+        "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', NULL, NULL)",
+        "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', 42, 'text')",
+        "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', 'bad', CAST(x'FF' AS TEXT))",
+        "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', x'FF', 2.5)",
     ] {
         let file = tempfile::NamedTempFile::new().expect("fresh row fixture");
         let path = file.path().canonicalize().expect("absolute fixture");
@@ -312,9 +328,10 @@ async fn actual_scalar_columns_match_original_numeric_named_and_missing_errors()
             .execute(&mut reference)
             .await
             .expect("schema");
-        sqlx::query(&format!(
-            "INSERT INTO cognitive_local_events (lease_id, event_sequence, event_sha256) VALUES ('lease', {values})"
-        )).execute(&mut reference).await.expect("fixed values");
+        sqlx::query(insert)
+            .execute(&mut reference)
+            .await
+            .expect("fixed values");
         let originals = [
             sqlx::query(SQL8)
                 .bind("lease")
