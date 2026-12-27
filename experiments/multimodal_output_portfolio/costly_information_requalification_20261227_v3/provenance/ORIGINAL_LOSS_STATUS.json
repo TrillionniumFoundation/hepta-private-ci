@@ -1,0 +1,81 @@
+{
+  "schema": "ndu.costly-information.original-loss-status.v1",
+  "state": "LOST_AFTER_EXECUTOR_RESTART_NOT_RECOVERED",
+  "original_runs_not_reclassified": true,
+  "original_runs_reexecuted": 0,
+  "old_files_modified": 0,
+  "missing_locations": [
+    {
+      "workspace_link": "/workspace/scratch/29c21622cfa1/ndu_costly_information_control_v1/actual_v1",
+      "symlink_target": "/tmp/ndu-costly-information-29c21622-v1",
+      "target_exists_at_last_successful_read": false,
+      "archive": {
+        "name": "ORIGINALS.zip",
+        "bytes": 115053,
+        "sha256": "0112f766af5a5777e78445901d219d7ea9afc4d947f5351bc4c87327af49df09"
+      },
+      "archive_report": {
+        "bytes": 4929,
+        "sha256": "ffa2b330eae5f8b4589b8df0e1608a06d871d4e494e8c70632df5e5a9c7bd491"
+      },
+      "result": {
+        "bytes": 7604,
+        "sha256": "2ecb5c0c16058b01c3a327464ae3bff4a45fec831dea11489669dd35d68c436c"
+      }
+    },
+    {
+      "workspace_link": "/workspace/scratch/29c21622cfa1/ndu_costly_information_remaining_v2/actual_v1",
+      "symlink_target": "/tmp/ndu-costly-information-remaining-29c21622-v2",
+      "target_exists_at_last_successful_read": false,
+      "archive": {
+        "name": "ORIGINALS.zip",
+        "bytes": 23230,
+        "sha256": "070d8d2bacb2b33e7b3fcac6df17c53b26fafd53af8fdbf0c5d2b8c1ccadfdd2"
+      },
+      "archive_report": {
+        "bytes": 4758,
+        "sha256": "5709878ca158cea23ad17c36018c1ae4409ec6ff7fb244a7c7e9444ba3d26841"
+      },
+      "result": {
+        "bytes": 7961,
+        "sha256": "c36a1f5a3882a4435c8db0bbc64ca428e4a7dee42ba7685ebb2bfed9749a19c1"
+      }
+    }
+  ],
+  "surviving_at_last_successful_read": [
+    "ndu_costly_information_control_v1 source/protocol/manifest/theory",
+    "ndu_costly_information_remaining_v2 source/protocol/manifest/correction",
+    "ndu_costly_information_handoff_v1/HANDOFF.json",
+    "ndu_costly_information_handoff_v1/PUBLICATION_FILES.json",
+    "ndu_costly_information_handoff_v1/COMPOSED_EVIDENCE.json",
+    "root_costly_information_review_v1/ROOT_REVIEW.json",
+    "root_costly_information_review_v1/EXECUTION.original.tool.json"
+  ],
+  "search_facts": {
+    "explicit_cache_keys_probed": 1456,
+    "cache_hits": 0,
+    "cache_API_does_not_list_unknown_keys": true,
+    "literal_original_archive_SHA_search_only_found_identity_indices_and_summaries": true,
+    "first_duplicate_inventory_output_failed": "ENOSPC",
+    "failed_output_path": "/workspace/scratch/29c21622cfa1/ndu_costly_information_recovery_v1/RECOVERY_INVENTORY.json",
+    "failed_output_actual_bytes": 0,
+    "final_inventory_process_not_created": "executor key changed during session recovery",
+    "no_complete_duplicate_inventory_claim": true,
+    "no_bytes_reconstructed_from_summary": true
+  },
+  "execution_failures": [
+    {
+      "chunk_id": "2ded4e",
+      "exit_code": 1,
+      "wall_time_seconds": 0.311977347,
+      "error": "OSError: [Errno 28] No space left on device"
+    },
+    {
+      "stage": "final_readonly_inventory_create_process",
+      "error": "exec-server transport disconnected; failed to resume exec-server session: exec-server protocol error: executor key changed during session recovery"
+    }
+  ],
+  "recovery_conclusion": "No exact original ZIP or execution body recovered from the explicitly checked locations. Existing source and summaries do not replace lost execution evidence. This is not an exhaustive claim about unknown caches.",
+  "authorized_next_profile": "Independent requalification V3, ten fixed cases with only prior V2 tanh enclosure correction. Preserve old failure and loss status; new historical top-level attempts become 21 if all ten new cases are attempted. No original-run recovery claim.",
+  "new_profile_not_executed": true
+}

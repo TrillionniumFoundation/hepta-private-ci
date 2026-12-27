@@ -1,0 +1,94 @@
+{
+  "schema": "repo-audit.n7-cpu-port-source-peer.v2",
+  "decision": "NO_DEFINITE_SOURCE_BLOCKER_AFTER_EXPLICIT_V2_JSON_FIX",
+  "candidate": "/workspace/scratch/29c21622cfa1/root_n7_cpu_port_v1/candidate_v2",
+  "source_manifest_sha256": "d7047ebaa01349efbad659246ab19c67ad6830119765cb5173af2a6ec52c6b0a",
+  "executor_manifest_sha256": "1c156c943149982d9993ebcd9e45b5c04e21b593f470d634bdff9055d27d6505",
+  "CPU_manifest_sha256": "9279fbd4994e70a142cbbf3f79d42a672355d1223e0d7f396717ec707cae4825",
+  "identity_checks": {
+    "V1": "IDENTITY_CHECKS.json",
+    "V1_checks": 418,
+    "V1_source_AST": 121,
+    "V1_executor_AST": 2,
+    "V2": "V2_DELTA_IDENTITY.json",
+    "V2_exact_members": 165,
+    "V2_changes": [
+      "source/n7_upstream.py",
+      "SOURCE_MANIFEST.json"
+    ]
+  },
+  "preserved_blocker": {
+    "id": "N7CPU-B01",
+    "original_manifest": "2b7c9988a75de88cb50331afc4d21c5a347abebee293865093252ae8c86af7fc",
+    "original_state": "SOURCE_ONLY_HOLD",
+    "location": "source/n7_upstream.py:100-101",
+    "cause": "pe_public.preparation_plan constructs tuple-valued episodes/participants; ordinary JSON input contains lists. Direct Python equality rejects every valid persisted plan.",
+    "revision": "V2 adds canonical import and compares parse(canonical(plan)) to the complete parsed binding plan. Original plan identity and all fields remain checked.",
+    "fixed": true,
+    "original_executed": false
+  },
+  "full_semantic_read": [
+    "source/n7_encoder_lock.py",
+    "source/n7_upstream.py",
+    "source/prepare_public_plan.py",
+    "source/n7_contract.py",
+    "CPU_ADMISSION_PORT.json",
+    "DEPENDENCIES_PINNED.json",
+    "PLAN.json",
+    "PROTOCOL_ZH.md",
+    "source/run_n7.py",
+    "source/n7_admission.py",
+    "source/n7_bootstrap.py",
+    "source/bridge/pe_public.py",
+    "dependencies/window/source/pp_readback.py",
+    "dependencies/cpu/admit_encoder.py",
+    "dependencies/cpu/cpu_lock.py",
+    "dependencies/cpu/cpu_normal.py",
+    "dependencies/cpu/cpu_environment.py",
+    "vendor_b2/runner/mm4_environment.py",
+    "execution/execute_n7.py",
+    "execution/n7_supervise.py"
+  ],
+  "additional_read_scope": [
+    "pe_contract constants/digest/preparation API",
+    "pp_io parse/canonical/external/source/file identity",
+    "cpu_readback initial complete-readback loop/imports and erp_words inert decoder",
+    "Window run_prospective_windows/pp_admission/pp_contract/pp_selection complete blocks from preceding source-only interface review",
+    "Four phase normal/binding/publication templates: select, head, window_00 and collect",
+    "All unchanged CPU thirty-member source closure independently matched to completed CPU peer; no re-execution",
+    "All 123 inherited N7 source files, 47 removed GPU members and three executor members byte-matched to published evaluator_v2r1 checkout"
+  ],
+  "findings": [
+    "CPU preselection lock checks its exact policy and actual metadata qualification; lock keeps preparation_plan_identity=null, while the plan points one-way to the complete lock.",
+    "load_port hashes all CPU members/manifest, checks already-loaded named module bytes, then enforces the declared admission entry path. Five shared B2/CPU helper implementations are identical.",
+    "CPU read-only consumer preserves original normal/request/lock/binding, checks two full archives, source-before/after, all retained tensor words and 28 F32 pairs. No Torch/Transformers import or model execution occurs in that consumer.",
+    "N7 separately checks actual returned CPU schema/backend, exact lock bytes, plan identity, model freeze, and both complete public manifests.",
+    "Embeddings are selected explicitly by text/image/audio/video names and checked against modes 0/1/2/3, public input SHA, raw/unit F32 SHA and 6144-byte file identity. Dictionary order is not treated as modal identity.",
+    "Unchanged window producer accepts extra top-level publication fields but does not semantically interpret the CPU lock. N7 checks prospective_plan_identity and prospective_encoder_lock in the exact publication named by the actual selector request SHA.",
+    "CPU prefix/schema is distinct; GPU_INPUT_MANIFEST remains only the preexisting public-file ABI name.",
+    "ROG Python3.14, G/R/T/S executor, four-arm mathematical bridge, scoring and post-G/R target gates are byte-identical. The CPU port does not train or select arms on the seven new windows."
+  ],
+  "required_actual_binding_conditions": [
+    "On any host running prepare_public_plan or N7 actual_lock, four plan-pin files must exist at their declared absolute paths with exact bytes. The frozen lock also dereferences environment_actual.normal four originals and environment_actual.originals five originals; these nine public metadata files must be mirrored unchanged to those absolute paths. Copying only the lock and later CPU archives is insufficient.",
+    "N7 relocates only the CPU reader_source_root invocation field. Original metadata/encoder normal, request, lock, binding and output originals must not be rewritten. An alternative original-path relocation would require an explicit reviewed revision.",
+    "cpu_actual requires the CPU consumer schema/backend, actual job/normal4/profile_receipt and both archive descriptors; environment-ready alone cannot authorize G.",
+    "Desktop collect public archive/control/normal and public transport must be complete before ROG G; 28 observed plus 28 F32 files retain original identities.",
+    "N7 checkpoint admission uses the original ROG checkpoint export; the desktop staged export is separately bound for window preparation.",
+    "Keep the codec venv/source/annotations/HEAD/window semantics unchanged. CPU encoder has its own fixed environment.",
+    "No actual CPU28 or N7 success is claimed by this source peer. Root publication, real installations and complete actual inputs remain required."
+  ],
+  "reviewer_check_correction": {
+    "original_tool_error": "ValueError: AST only declared count",
+    "cause": "Reviewer initially compared 121 source-only Python files with source plus 2 executor files. Corrected review scope only; actual source count121 matches author. Original error tool record preserved.",
+    "candidate_changed": false
+  },
+  "excluded": [
+    "No candidate imports or functions executed",
+    "No window/CSV/media/target reads",
+    "No model/codec/native/scoring/LP/DP execution",
+    "No remote START or Git/ref write",
+    "No repeat acceptance of previous full scientific archives"
+  ],
+  "scientific_calls": 0
+}
+

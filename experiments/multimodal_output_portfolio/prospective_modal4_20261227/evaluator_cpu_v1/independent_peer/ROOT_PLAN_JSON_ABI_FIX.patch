@@ -1,0 +1,21 @@
+--- candidate_v1/n7_upstream.py
++++ candidate_v2/n7_upstream.py
+@@ -3,7 +3,7 @@
+ import importlib
+ import sys
+ from pp_io import (external,read,parse,pin,normal,require_archive,verify_archive,
+-    verify_expanded,source,file_pin,save,relative)
++    verify_expanded,source,file_pin,save,relative,canonical)
+ from pe_contract import EPISODES,PARTICIPANTS,PROFILE,digest
+ from pe_public import preparation_plan,admit
+ from n7_artifacts import argument
+@@ -98,7 +98,8 @@
+     if type(binding) is not dict or set(binding)!=required:raise ValueError('Complete public-source and encoder admission')
+     output=Path(output);output.mkdir(parents=False,exist_ok=False)
+     pins=binding['plan_pins'];plan=preparation_plan(freeze,**pins)
+-    if plan!=binding['preparation_plan']:raise ValueError('Same predeclared window/encoder plan')
++    if parse(canonical(plan))!=binding['preparation_plan']:
++        raise ValueError('Same complete predeclared window/encoder plan in JSON representation')
+     for value in pins.values():external(value,4<<20)
+     public,gpu,window=window_collect(binding['window_collect'],freeze,
+         dependency_root=Path(source_root)/'dependencies/window')
