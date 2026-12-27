@@ -1,0 +1,291 @@
+{
+  "schema": "hepta.ndu.root-moment.frozen-generator.protocol.v2",
+  "client_date": "2026-12-27",
+  "scope": "Direct control-head optimization on the actual frozen joint-digits generator; two outputs: a digit-class token and an 8x8 grayscale image.",
+  "natural_four_modality_generation": false,
+  "generator_weights_updated": false,
+  "source_commit": "6e802aa9b714ecb400f4489b619693816728859d",
+  "source_directory": "research/ndu_portfolio_20261226/frozen_digits_entropic",
+  "required_input_artifacts": {
+    "RESTORED_INPUTS.zip": {
+      "bytes": 1666288,
+      "sha256": "8a442f04a64c857d8fc73f288a0a9c4b812ac18ce0f09dc58d453db4ff9cab78"
+    },
+    "SOURCE.zip": {
+      "bytes": 18438,
+      "sha256": "154df6603c724a17dbf5844c08784d3c2468ac3ea2f9f91897728416eb91be33"
+    }
+  },
+  "frozen_checkpoint_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "checkpoint_sha256": {
+    "1103": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+    "2207": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+    "3301": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+  },
+  "source_sha256": {
+    "source/numpy_model.py": "fa688d20e359122d236275f44f74b67e4ad4d9846a65c66287c9fcda5ce4c921",
+    "source/fit_policy.py": "4bbbabf3e97983bdae624cbda18b99cb8aa8200c5aed49ef767a649340d26905",
+    "old_bundle/src/data.py": "9c949c117fd3a860b5baef521c9dd9e520acc10b5c2366d4628dcfec7b5d53db"
+  },
+  "data_roles": {
+    "original_training": {
+      "path": "old_bundle/data/train.npz",
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+      "rows": 1078,
+      "role": "All rows may fit both new control-head configurations and select their hard training-moment iterates.",
+      "allocation_change": "The original RN continuation used disjoint child/root halves of 539 rows. R2 uses the same total available 1078 training rows jointly, not the same per-head data allocation."
+    },
+    "original_validation": {
+      "rows": 359,
+      "role": "Historical replay only; no new candidate or hyperparameter selection."
+    },
+    "original_test": {
+      "rows": 360,
+      "role": "Historical replay only; previously used in development."
+    },
+    "original_confirmation": {
+      "rows": 3823,
+      "role": "Historical official OptDigits tra replay; previously evaluated and published."
+    },
+    "new_mnist_test": {
+      "rows": 10000,
+      "role": "First complete cross-dataset evaluation after all method/candidate freeze gates. This is distribution shift, not a fresh same-distribution OptDigits holdout.",
+      "future_reuse": "After this first evaluation, this population is historical for every subsequent method revision.",
+      "writer_independence_claimed": false
+    }
+  },
+  "objective": {
+    "eta": 2.0,
+    "fee_per_linear_mac": 5e-06,
+    "quality": "1[token == label] * (1 - sum_j (1+3*clean_j)*(image_j-clean_j)^2 / sum_j (1+3*clean_j))",
+    "net_output": "quality - fee_per_linear_mac * actual_selected_path_linear_macs",
+    "root_moment": "E_input E_actual_terminal_law exp(-eta * net_output)",
+    "global_ce": "-log(root_moment)/eta",
+    "aggregation": "Log follows averaging over input rows and their complete terminal law. Mean conditional CE is reported separately."
+  },
+  "fitting": {
+    "entry_point": "method.fit_direct_moment",
+    "initial_policy": "Original frozen risk-neutral width100 policy; retained unchanged as candidate zero.",
+    "old_policy_sha256": "a1ccf6576e3d567011dc6e548fb4a6363bbba66de840072103fa2c5b12416b8b",
+    "policy_family": "Token-conditioned dense 100-feature heads: root 2 outputs, after_t and after_i 1 output each.",
+    "temperature_schedule": [
+      0.05,
+      0.01
+    ],
+    "maxiter_per_temperature": 50,
+    "l2_anchor": 0.0,
+    "configurations": {
+      "direct_root_only": {
+        "trainable": [
+          "root"
+        ],
+        "frozen_child_law": "Original hard child decisions retained during root soft optimization; child coefficients and hard execution law are fixed."
+      },
+      "direct_all_heads": {
+        "trainable": [
+          "root",
+          "after_t",
+          "after_i"
+        ]
+      }
+    },
+    "hard_candidate_monitor": "Literal canonical.score(tree, rewards, policy=p) on original training only, using original rollout-compatible one-vector head operation shapes.",
+    "selection_rule": "For each configuration retain the minimum hard training-moment candidate among the unchanged incumbent and optimizer iterates; deterministic tie handling is bound by the frozen method source.",
+    "no_new_data_selection": true,
+    "both_configurations_reported": true,
+    "additional_method_parameters": "All optimizer options and tie rules must be frozen in the method source before training; no unreported parameter search.",
+    "optimizer": {
+      "name": "L-BFGS-B",
+      "maxcor": 10,
+      "maxls": 20,
+      "ftol": 1e-12,
+      "gtol": 1e-08,
+      "maxfun_per_temperature": 1250,
+      "hard_improvement_threshold": 1e-12
+    },
+    "matched_training_baseline": {
+      "name": "matched_RN_joint_train",
+      "algorithm": "Byte-pinned source/fit_policy.py fit_candidates with child_tree == root_tree == all1078 canonical training states, same rewards, token_conditioned=True, width100. One registered ridge/margin per checkpoint; no validation selection.",
+      "ridge_by_seed": {
+        "1103": 0.01,
+        "2207": 0.0001,
+        "3301": 0.01
+      },
+      "margin": 0.02,
+      "same_linear_controller_cost": true,
+      "purpose": "Separates a change in training-data allocation from a change in objective/optimization."
+    },
+    "method_sha256": "d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586"
+  },
+  "comparators": {
+    "primary": [
+      "original_RN_dynamic",
+      "matched_RN_joint_train"
+    ],
+    "fixed_routes": [
+      "",
+      "T",
+      "TI",
+      "I",
+      "IT"
+    ],
+    "old_deployment": "Preserve the archived per-checkpoint fallback flag and fixed route. A no-head fixed fallback is evaluated at its actual lower controller cost, never treated as nested in the same-cost dense family.",
+    "new_deployment_winner": "None selected using evaluation results. Both predeclared optimized policies remain separately named."
+  },
+  "new_dataset": {
+    "name": "MNIST official t10k",
+    "primary_base_url": "https://storage.googleapis.com/cvdf-datasets/mnist/",
+    "fallback_base_url": "https://ossci-datasets.s3.amazonaws.com/mnist/",
+    "metadata_sources": [
+      "https://github.com/cvdfoundation/mnist/blob/master/README.md",
+      "https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py"
+    ],
+    "files": {
+      "t10k-images-idx3-ubyte.gz": {
+        "expected_md5": "9fb629c4189551a2d022fa330f9573f3",
+        "idx_magic": 2051,
+        "shape": [
+          10000,
+          28,
+          28
+        ]
+      },
+      "t10k-labels-idx1-ubyte.gz": {
+        "expected_md5": "ec29112dd5afa0611ce80d1b7f02629c",
+        "idx_magic": 2049,
+        "shape": [
+          10000
+        ]
+      }
+    },
+    "content_identity": "Verify registered MD5, then record full compressed/decompressed SHA256 and byte counts before parsing. Parse IDX magic/shape/length exactly and reject trailing or missing bytes.",
+    "license_observation": "CVDF's primary hosting README records permission from Yann LeCun to host images and annotations. The inspected primary pages do not provide an explicit dataset SPDX license; do not infer a dataset license from the repository code or a website footer. Attribute Yann LeCun, Corinna Cortes and Christopher J. C. Burges. Raw dataset redistribution is not part of this protocol.",
+    "row_selection": "All official test rows in source order 0..9999, with no label-based filtering or sample-size adaptation.",
+    "preprocessing": {
+      "normalization": "Convert uint8 to binary64 and divide by 255.",
+      "resize": "Exact area average 28 to 8 on both axes. A[i,j] = length([3.5*i,3.5*(i+1)] intersection [j,j+1])/3.5; clean8 = A @ clean28 @ A.T, then cast to float32 and flatten row-major.",
+      "cropping_or_centering": "None beyond the source MNIST preparation.",
+      "corruption_seed_sequence": "[2026122701, official_test_row_id]",
+      "corruption_rng": "numpy.random.default_rng (PCG64)",
+      "noise_sigma_choices": [
+        0.05,
+        0.2,
+        0.4
+      ],
+      "mask_probability": 0.3,
+      "operation_order": "Draw uniform integer sigma index; draw 64 Gaussian samples and add to float32 clean target in binary64; clip to [0,1]; draw 64 uniform visibility values >=0.3; mask; store float32 64 observed pixels followed by 64 visibility bits.",
+      "shared_across_policies_and_checkpoints": true
+    },
+    "duplicate_checks": "Count exact duplicate original 28x28 byte rows and resized 8x8 float32 rows within MNIST. Compare resized clean pixel hashes with all old OptDigits clean rows after the candidate freeze. Report intersections; never infer writer independence from a zero exact-duplicate count. Do not remove rows based on this audit."
+  },
+  "inference_contract": {
+    "inputs": "Only corrupted observed pixels, visibility bits, frozen weights, frozen policy, and preregistered RNG stream. IDs only seed the random stream and do not enter features.",
+    "forbidden_policy_inputs": [
+      "true label",
+      "clean target",
+      "oracle terminal quality",
+      "evaluation aggregate"
+    ],
+    "actual_sampling_seed_sequence": "[2026122702, dataset_code, checkpoint_seed, original_row_id]",
+    "dataset_codes": {
+      "mnist_test": 10,
+      "historical_validation": 20,
+      "historical_test": 21,
+      "historical_confirmation": 22
+    },
+    "paired_sampling": "Reset the same row/checkpoint stream for every policy or fixed route. This pairs random streams without asserting that different conditional PMFs yield identical sampled tokens.",
+    "route_names": [
+      "",
+      "T",
+      "TI",
+      "I",
+      "IT"
+    ],
+    "maximum_refinements": 2,
+    "hard_budget_linear_macs": 18000,
+    "base_linear_macs": 5792,
+    "text_refiner_linear_macs": 3200,
+    "image_refiner_linear_macs": 4928,
+    "dynamic_root_head_linear_macs": 200,
+    "dynamic_child_head_linear_macs": 100,
+    "controller_charge": "Root always billed. Each selected first refinement reserves and pays the child head, including child STOP. Fixed schedules pay no learned controller head.",
+    "cost_scope": "Linear-layer MACs only. Separately record full wall time, source/environment, offline enumeration and optimization work. Activations, sampling, memory and I/O are not folded into MAC estimates."
+  },
+  "qualification": {
+    "rows": "Sorted original training IDs at positions 0,539,1077.",
+    "checks": "For all five fixed routes and each frozen dynamic policy, force all reachable terminal token paths. Compare actual pixel arrays and normalized sampling PMFs bitwise with canonical enumeration, compare billed MACs, and compare an independent math.fsum scalar exponential moment to within 1e-12.",
+    "failure_rule": "Stop evaluation on mismatch; preserve the failed evidence, repair and re-freeze implementation before reading new data. No post-evaluation numerical-semantic repair is silently substituted."
+  },
+  "freeze_gates": [
+    "Publish this protocol and the exact method/adapter/runner source before new evaluation data access.",
+    "Train all two configurations for all three checkpoints using only original training arrays; save all histories and unchanged incumbents.",
+    "Complete actual-path qualification; seal candidate coefficients, training identities and source/environment digests, and publish the candidate seal before downloading or parsing MNIST arrays.",
+    "Only then download/verify/prepare MNIST, evaluate every predeclared checkpoint and candidate, and retain every outcome, including failures and negative comparisons.",
+    "Any additional generator-weight-training study needs its own source and candidate freeze before the shared new-data gate opens."
+  ],
+  "execution": {
+    "preference": [
+      "HeptaRuntime Colab",
+      "HeptaRuntime Kaggle"
+    ],
+    "dependencies": [
+      "Python 3",
+      "NumPy",
+      "SciPy"
+    ],
+    "tree_batch_rows": 32,
+    "tasks": "Three predetermined checkpoint training tasks and three predetermined evaluation tasks; evaluation may use predetermined contiguous 1000-row shards if required by the runtime budget. Complete all 10000 rows for each checkpoint. No result-dependent addition, removal, stopping or shard selection.",
+    "shard_boundaries": [
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000
+    ],
+    "no_overwrite": true
+  },
+  "reporting": {
+    "per_input_exact": [
+      "moment",
+      "conditional_ce",
+      "utility",
+      "quality",
+      "expected_macs",
+      "route_mass"
+    ],
+    "per_input_actual": [
+      "token",
+      "64 float32 pixels",
+      "route",
+      "macs",
+      "forced_stop",
+      "controller trace",
+      "realized_quality",
+      "realized_net_utility"
+    ],
+    "per_checkpoint_per_policy": [
+      "global_ce",
+      "mean_conditional_ce",
+      "mean_net_utility",
+      "mean_quality",
+      "mean_macs",
+      "route proportions",
+      "actual execution counts and wall time"
+    ],
+    "primary_comparisons": "Both direct configurations versus both original_RN_dynamic and matched_RN_joint_train for each of three fixed checkpoints (12 fixed comparisons); also report the arithmetic mean of checkpoint-specific CE differences for each of the four pairs.",
+    "uncertainty": "1000 paired image-row bootstrap draws, shared across the three checkpoints, seed sequence [2026122703,dataset_code]. Report percentile95 intervals as descriptive row-resampling uncertainty; no writer-cluster, retraining or distribution-free guarantee is implied.",
+    "finite_sample_bound": "Optional conditional sensitivity analysis only: one-sided Hoeffding paired-moment bounds under an additional IID image-row assumption, which MNIST writer dependence does not establish. The entire 10000-row benchmark has an exact conditional generator-law mean. Combined R2/R3 family alpha and comparison count are bound by the preregistered publication manifest; never treat separate alpha=0.05 families as combined 95% coverage.",
+    "candidate_selection_after_evaluation": false,
+    "failures": "Record and retain numerical, resource, identity and protocol failures. Resume only the same frozen task/shard identity, or register a transparent implementation revision and its consequences for evaluation status."
+  }
+}
