@@ -1,6 +1,6 @@
 # Hepta 的细胞架构、学习证据与下一阶段研究路线
 
-研究截止：2026-12-27，America/New_York。本文综合固定源码审计、最新一手研究与本轮已经完成的原生数值实验；HCSN 增量核对至 main `16ec62b…`，并独立读取未合并研究分支 `143a05e…` 的模型、配置与原始评价。Rust 集成门的最终执行数字、交付分支和最终 Git 提交由执行封面给出；本文不预填这些结果。
+研究截止：2026-12-27，America/New_York。本文综合固定源码审计、最新一手研究与本轮已经完成的原生数值实验；全树元数据固定于 main `16ec62b…`，HCSN 增量核对至 `19483cd…`，并独立读取未合并研究分支 `143a05e…` 的模型、配置与原始评价。Rust 集成门的最终执行数字、交付分支和最终 Git 提交由执行封面给出；本文不预填这些结果。
 
 ## 一、先回答三个根本问题
 
@@ -27,6 +27,8 @@
 同样，同 run 的 next-use 验证切片针对已有 bridge，检查前态消费、冷重开、原历史回读和 stale preparation 拒绝。它没有替默认 CLI 选择真实 feature source、CellPopulation owner、原 witness、Assigned feature request 和最终使用授权。把测试 fixture 中的 signer 或特征直接移入生产入口，会改变原有权限边界，不能用来填补接线缺口。[E6，S4、S5]
 
 因此可以把当前进度分成四层：数值内核已出现可严格核对的新闭环；持久 owner 与信用通路已有可复用基础及具体候选；普通产品调用链仍需真正连接；跨任务学习和递归改进的科学效果尚待证明。这样分层，才能让每个实现产生明确进展，而不是把不同层的成功互相替代。
+
+后续又固定审阅 `19483cdcabd83d29644c86a4ff642085303072c8`：相对上述全树快照新增 8 次提交，涉及 46 条路径，均在 HCSN 研究与工具范围内，没有 Rust 生产源码变化。第 5.4 节及 `HCSN_DIRECT_STEM_SOURCE_MANIFEST.json` 独立覆盖这次增量；21,938 文件的全树数字仍只指 `16ec62b…`，不将增量审阅冒充另一次全树清点。[S15–S16]
 
 ## 三、怎样选择 stem、内核和分化数量
 
@@ -108,6 +110,16 @@ HIA 也已超出 Q24 插值小核：已有 **bounded moving-implicit phase step*
 预算感知持久化读出也有真实独立模拟环境结果。新候选的平均总成本 **0.168090670**，低于原紧凑读出的 **0.197174313**，但零动作是 **0.168976286**：相对零动作均值仅改善约 0.52%，16 场景中 **4 胜、12 负**，配对中位差反而为 **+0.030611846**。四个胜例均为常量目标，反转、两次切换和斜坡全部失败。报告还保存完整动作预算与成本核对，不能把平均微小改善写成稳健控制优势。[S13]
 
 这组增量改变了开发起点：应复用已有事件骨干和已验证子算子，针对真实失败设计新的预测与控制机制。它没有消除语义知识、长期记忆、跨任务保持、完整生产采用与递归改进的独立证据要求。[S6、S9–S13]
+
+### 5.4 新主线已具备三档直接赋权事件骨干与真实 GPU 资格
+
+固定 main `19483cdcabd83d29644c86a4ff642085303072c8` 已把 `143a05e…` 的事件 HCSNStem 架构复用为三档可物化模型：实际参数分别为 **100,824,092、503,687,196、996,692,508** 个 Float32，包含每层四个稠密矩阵、输入投影及七个四维读出。它保留每坐标的 `(b,ready)` 更新状态；32 维输入和七族名称对应显式数值探针。参数由解析正交基与更新动力学契约直接赋值，构造不用标签、梯度、随机权值或 GPU；这新增了真实矩阵骨干，参数量不表示已学到同等数量的知识。[S15]
+
+构造器逐片写入完整张量；消费者核对源、清单、全部载荷字节、类型、形状及计数，在 CPU 上完整覆盖空存储后才返回模型。它没有重新推导每个权值公式，元数据也不能单独证明历史执行过程。三个小规模构造测试通过，其中 37,212 参数实物检查点完成往返与分块一致性，Float32 输入投影和读出的逆关系最大误差约 **3.11×10⁻⁸**；这与后续全尺寸执行是不同层次的证据。[S15]
+
+进一步逐项读取三份实际 GPU 结果，而非只看进程汇总：三档均在 **AMD Radeon 890M** 上完成只读验证，冻结输入形状为 **[4,6,32]**；全部 **104、128、160** 个线性站点被调用。顺序、并行和逐步执行、因果前缀保持、有限历史影响、冷加载、受保护的局部 ACT 读出编辑及回滚均通过相应检查。CPU/GPU 输出最大绝对差约 **2.38×10⁻⁶**。外部资格子进程墙钟分别为 **10.67、26.11、52.58 秒**，包含加载、校验、编辑、传输及多次前向，不能当作单次推理速度。[S16]
+
+这关闭了“三档真实参数能否完整构造、装载并进入数值计算”的缺口。对限定输入和初态，由实际 Float32 系数行范数独立算出的实数域隐藏态上界约 **6.191、6.534、6.774**，均低于 8；它不自动涵盖任意长浮点累积误差。数值探针不是语义预测器，有限锚点编辑与非零历史影响也不等于新知识泛化或长期有效记忆。新结果明确没有任务质量、校准、NDU 效用或生产准入主张，因此不能沿用旧训练分支的质量分数；完整事件骨干的 HIA 执行、七族真实任务收益、学习保持与 RSI 交叉评估仍须分别完成。[S15–S16]
 
 ## 六、本轮全 HIA 数值路径究竟证明了什么
 
@@ -308,6 +320,9 @@ J_\tau(L_j(P_i;B))-J_\tau(P_i)\right].
 - **S13**：[预算感知控制读出的全部正负结果，固定 16ec62b](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/16ec62b46dc8b85fab129f9babb329b6b8ca4494/research/hcsn_foundation_20261227/BUDGET_CONTROLLER_RESULTS.md)；[独立模拟环境与评价合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/16ec62b46dc8b85fab129f9babb329b6b8ca4494/research/hcsn_foundation_20261227/CELL_TASK_BENCHMARK.md)。
 
 - **S14**：[全局开发方案中既有的 Cell/organ、Circuit、NDU 与分层验收目标](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/docs/DEVELOPMENT.md)。本报告给出该方案下的审计与具体实现建议，不建立第二套全局开发权威。
+
+- **S15**：[直接赋权事件骨干的设计、构造及证据边界，固定 19483cd](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md)；[构造资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json)；[解析赋值构造器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/tools/hcsn/direct_stem_20261227/program.py)；[严格装载消费者](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/tools/hcsn/direct_stem_20261227/consumer.py)。
+- **S16**：[全尺寸外部资格进程成本，固定 19483cd](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json)；[0.1B 实际 GPU 资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json)；[0.5B 实际 GPU 资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json)；[1B 实际 GPU 资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19483cdcabd83d29644c86a4ff642085303072c8/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json)。三档为同一冻结有限输入合同的数值资格，并非独立任务效果样本。
 
 ### 一手研究来源
 
