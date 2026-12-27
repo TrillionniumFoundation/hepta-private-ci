@@ -18,3 +18,63 @@
     "sha256": "97043e8ab037867e178574165a9445b5821962de1b32c7501d9e499cc74ce488"
   },
   "source_files": 16,
+  "source_bytes": 202561,
+  "Python_compile_only_files": [
+    "bootstrap.py",
+    "minilm_epoch.py",
+    "minilm_start.py",
+    "recovered_runtime.py",
+    "recursive_runtime.py",
+    "rescore_runtime.py",
+    "saved_secant_analysis.py"
+  ],
+  "authority_template": {
+    "bytes": 6876,
+    "sha256": "09db507808997fe7fa0f185b3fb5f30d37a837896fd9648965ae24285dd4c315"
+  },
+  "authority_path": "/dev/shm/ndu-english384-saved-secant-282018167c22-v1/transport_v1/AUTH.analysis.json",
+  "authority_allowed_slots": [
+    "approved",
+    "source_publication",
+    "source_freeze",
+    "expires_at_ms"
+  ],
+  "authority_input_limit": 16384,
+  "steps": [
+    "Root reads and reviews every frozen file; freezes normal publication then fills only the four declared AUTH slots.",
+    "Parse bundle/AUTH with duplicate-key and nonfinite JSON rejection; verify exact bundle hash, all16 complete bytes/SHA, unique flat safe names, exact15-member SOURCE_FREEZE plus itself, and exact authority other fields.",
+    "Compile all7 .py source strings with builtin compile-only before the first payload write. Do not execute/import any candidate. Release code objects.",
+    "Fresh root/source_v1/transport_v1 only; source/output/authority destinations must not already exist; directories0700, files0600, O_EXCL|O_NOFOLLOW. Do not create run_v1 or pycache.",
+    "Write exact16 source bytes and approvedAUTH once, close/fsync/readback, then independently reread full17file set, pins,mode,metadata, directory membership. Preserve written prefix on any error; no cleanup deletion.",
+    "Record one final materialization receipt in transport_v1; stdout/H closure and late-close errors remain part of acceptance."
+  ],
+  "limits": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_bytes": 268435456,
+    "stdin_cap": 1048576,
+    "source_payload_bytes": 202561,
+    "authority_cap": 16384,
+    "whole_payload_cap": 218945,
+    "receipt_cap": 65536,
+    "explicit_write_cap": 284481,
+    "explicit_full_two_pass_read_cap": 437890,
+    "compile_only": 7,
+    "model_or_fit_or_science": 0,
+    "receipt_full_readback_cap": 65536,
+    "input_plus_payload_and_receipt_read_cap": 1552002,
+    "read_scope": "Conservative protocol caps; no materializer execution has occurred. Source entry self-read or tool transport reads must be accounted by the concrete Root materializer."
+  },
+  "existing_readonly_requirements": {
+    "original_run": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/run_v1",
+    "Fraction_sidecars": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/transport_v1",
+    "numeric_interpreter": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python"
+  },
+  "implementation": "This contract describes Root's existing reviewed create-only file/materializer path; it is not a new delegated host executor. A separate concrete materializer, if Root needs one, must be frozen before its H.",
+  "actual": {
+    "materialized": false,
+    "receipt": null,
+    "H": null
+  }
+}
