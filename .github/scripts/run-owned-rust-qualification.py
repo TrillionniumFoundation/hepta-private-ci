@@ -13,7 +13,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE = ROOT / "codex-rs"
-CAPACITY_TEST = "notes_document_floor_history_cap_refuses_without_ignoring_later_commits"
+CAPACITY_TEST = (
+    "notes_document_floor_history_cap_refuses_without_ignoring_later_commits"
+)
 SOURCE_PINS = {
     "codex-rs/.config/nextest.toml": "073cda56fb83e112290978ad1a2a55dace1aa952146d12eb31b2fe01be5ae846",
     "codex-rs/hepta-memory/src/production_notes_read_fence_tests.rs": "91f7240adf9244eca0ea6d24b1ff6a8fa10d786ac9ee6743ffd1d5e7a3843bf8",
@@ -47,7 +49,13 @@ LANES = {
         {
             "name": "memory-original-capacity",
             "packages": ["codex-hepta-memory"],
-            "arguments": ["--lib", "--run-ignored", "only", "-E", f"test({CAPACITY_TEST})"],
+            "arguments": [
+                "--lib",
+                "--run-ignored",
+                "only",
+                "-E",
+                f"test({CAPACITY_TEST})",
+            ],
             "minimum_tests": 1,
             "exact_tests": 1,
         }
@@ -56,7 +64,11 @@ LANES = {
         {
             "name": "memory-framing-equivalence",
             "packages": ["codex-hepta-memory"],
-            "arguments": ["--lib", "-E", "test(batched_digest_parts_preserves_original_framing_across_buffer_boundary)"],
+            "arguments": [
+                "--lib",
+                "-E",
+                "test(batched_digest_parts_preserves_original_framing_across_buffer_boundary)",
+            ],
             "minimum_tests": 1,
             "exact_tests": 1,
         },
@@ -76,7 +88,11 @@ LANES = {
         {
             "name": "agentd-explicit-cognitive-qualification",
             "packages": ["codex-hepta-agentd"],
-            "arguments": ["--features", "qualification-cognitive-write", "--all-targets"],
+            "arguments": [
+                "--features",
+                "qualification-cognitive-write",
+                "--all-targets",
+            ],
         },
         {
             "name": "supervisor-default-all-targets",
@@ -86,7 +102,11 @@ LANES = {
         {
             "name": "supervisor-explicit-authority-and-port",
             "packages": ["codex-hepta-supervisor"],
-            "arguments": ["--features", "qualification,production-authority,cell-split-supervisor-port", "--all-targets"],
+            "arguments": [
+                "--features",
+                "qualification,production-authority,cell-split-supervisor-port",
+                "--all-targets",
+            ],
         },
     ],
 }
@@ -94,197 +114,316 @@ LANES["capacity"][0]["required_tests"] = [CAPACITY_TEST]
 LANES["memory"][0]["required_tests"] = [
     "batched_digest_parts_preserves_original_framing_across_buffer_boundary"
 ]
-LANES["owners"].insert(2, {
-    "name": "agentd-explicit-legacy-learning-qualification",
-    "packages": ["codex-hepta-agentd"],
-    "arguments": ["--features", "qualification-legacy-learning-write", "--all-targets"],
-    "provenance": "restored current Agentd feature; separate from cognitive qualification",
-})
+LANES["owners"].insert(
+    2,
+    {
+        "name": "agentd-explicit-legacy-learning-qualification",
+        "packages": ["codex-hepta-agentd"],
+        "arguments": [
+            "--features",
+            "qualification-legacy-learning-write",
+            "--all-targets",
+        ],
+        "provenance": "restored current Agentd feature; separate from cognitive qualification",
+    },
+)
 LANES.update(
-{'learning': [{'name': 'six-owner-eval-plugin-packages-default',
-               'packages': ['codex-hepta-learning-ledger',
-                            'codex-hepta-learning-artifacts',
-                            'codex-hepta-automation',
-                            'codex-hepta-intelligence-eval',
-                            'codex-core-plugins',
-                            'codex-utils-yaml'],
-               'arguments': ['--all-targets'],
-               'required_tests': [],
-               'original_receipt': {'exit': 0,
-                                    'ran': 2265,
-                                    'passed': 2265,
-                                    'required_passed': 0,
-                                    'log_sha256': 'aff9edf8bfadfce49b194252d60f80097ec7137091f51cfab8be11f821ce093d'},
-               'minimum_tests': 2265},
-              {'name': 'automation-original-structural-feature',
-               'packages': ['codex-hepta-automation'],
-               'arguments': ['--features', 'taskflow-structural-qualification', '--all-targets'],
-               'required_tests': [],
-               'original_receipt': {'exit': 0,
-                                    'ran': 321,
-                                    'passed': 321,
-                                    'required_passed': 0,
-                                    'log_sha256': 'c437dcc41ecd7041bcf38c90b627f1a42623c0080ddd58af896955305a07dbf8'},
-               'minimum_tests': 321},
-              {'name': 'ledger-original-legacy-write-feature',
-               'packages': ['codex-hepta-learning-ledger'],
-               'arguments': ['--features', 'qualification-legacy-write', '--all-targets'],
-               'required_tests': [],
-               'original_receipt': {'exit': 0,
-                                    'ran': 319,
-                                    'passed': 319,
-                                    'required_passed': 1,
-                                    'log_sha256': '1d0589f4afebdf784b963fa42dac7f748003422d4bc6e0f859ebb9d4c7cffcb5'},
-               'minimum_tests': 319},
-              {'name': 'eval-original-owned-file-observation',
-               'packages': ['codex-hepta-intelligence-eval'],
-               'arguments': ['--features',
-                             'qualification-owned-file-read,qualification-file-observation',
-                             '--all-targets'],
-               'required_tests': [],
-               'original_receipt': {'exit': 0,
-                                    'ran': 592,
-                                    'passed': 592,
-                                    'required_passed': 2,
-                                    'log_sha256': 'c4a046c2c160b38aa58708fe524734ad1e5e1afe95a85ec184ca7c0ba4ee5766'},
-               'minimum_tests': 592}],
- 'components': [{'name': 'execution-core-original-current-all-targets',
-                 'packages': ['codex-execution-core'],
-                 'arguments': ['--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 0,
-                                      'ran': 31,
-                                      'passed': 31,
-                                      'required_passed': 0,
-                                      'log_sha256': 'dd2f45796f00c5d2f990b058a45d065560dbc215fe740aa5d877afc86dc8bdf8'},
-                 'minimum_tests': 31},
-                {'name': 'compact-context-objective-prompt-ndu',
-                 'packages': ['codex-hepta-compact-engine',
-                              'codex-hepta-context-compiler',
-                              'codex-hepta-objective',
-                              'codex-hepta-prompt-optimizer',
-                              'codex-hepta-prompt-registry',
-                              'codex-hepta-ndu'],
-                 'arguments': ['--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 101,
-                                      'log_sha256': 'bde688b0ef14d3bed9441c6f4a303ed8fb64c769c61354a6a99017f8a27e9d88'}},
-                {'name': 'memory-extension-fleet-bao-bellman-cell',
-                 'packages': ['codex-hepta-memory-extension',
-                              'codex-hepta-fleet',
-                              'codex-hepta-bao-adapter',
-                              'codex-hepta-bellman-operator',
-                              'codex-hepta-cell-roles'],
-                 'arguments': ['--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 0,
-                                      'ran': 440,
-                                      'passed': 440,
-                                      'required_passed': 0,
-                                      'log_sha256': '31f7d9f226198cfaf48a35e44397ea45c636da0c0098ed85bdcc85c1f8b29c63'},
-                 'minimum_tests': 440},
-                {'name': 'evidence-control-plane-acceptance',
-                 'packages': ['codex-hepta-evidence',
-                              'codex-hepta-control-plane',
-                              'codex-hepta-operator-acceptance'],
-                 'arguments': ['--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 0,
-                                      'ran': 774,
-                                      'passed': 774,
-                                      'required_passed': 0,
-                                      'log_sha256': 'eb18b627f0e387803e54c0d9bcabcbe467cb41011f0948207280fdeae4cc9942'},
-                 'minimum_tests': 774},
-                {'name': 'prompt-extension-shadow-qualification',
-                 'packages': ['codex-hepta-prompt-extension', 'codex-hepta-shadow-qualification'],
-                 'arguments': ['--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 0,
-                                      'ran': 56,
-                                      'passed': 56,
-                                      'required_passed': 0,
-                                      'log_sha256': 'c08c34a7e792dd23bb0dc3dcea41943182e3325adafb54411e16ecc95da8e673'},
-                 'minimum_tests': 56},
-                {'name': 'agent-loop-default',
-                 'packages': ['codex-hepta-agent-loop'],
-                 'arguments': ['--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 0,
-                                      'ran': 35,
-                                      'passed': 35,
-                                      'required_passed': 0,
-                                      'log_sha256': '0b5c580d1a37c303b741314b6ab104f25648ad977ad9f24380a837f18be3de35'},
-                 'minimum_tests': 35},
-                {'name': 'agent-loop-original-current-features',
-                 'packages': ['codex-hepta-agent-loop'],
-                 'arguments': ['--features',
-                               'context-v2,taskflow-owner,automation-effects,managed-responses',
-                               '--all-targets'],
-                 'required_tests': [],
-                 'original_receipt': {'exit': 0,
-                                      'ran': 129,
-                                      'passed': 129,
-                                      'required_passed': 0,
-                                      'log_sha256': 'ded79794f75bbaa4465c604f8751ab160d511ca8fbe0cff340d3681cfba88724'},
-                 'minimum_tests': 129}],
- 'neuron': [{'name': 'arg0-original-current-all-targets',
-             'packages': ['codex-arg0'],
-             'arguments': ['--all-targets'],
-             'required_tests': [],
-             'original_receipt': {'exit': 0,
-                                  'ran': 12,
-                                  'passed': 12,
-                                  'required_passed': 0,
-                                  'log_sha256': '4d7b0baa166ff4a8f21fe732c67bbfe05cff32f436ba2e6bbf58bea5d0e71d52'},
-             'minimum_tests': 12},
-            {'name': 'neuron-original-current-all-targets',
-             'packages': ['codex-hepta-neuron'],
-             'arguments': ['--all-targets'],
-             'required_tests': [],
-             'original_receipt': {'exit': 0,
-                                  'ran': 929,
-                                  'passed': 929,
-                                  'required_passed': 0,
-                                  'log_sha256': '75f75d7ef74fe27a31fd1fdb8ec670f15f51ffddde9d7958302666376b653d9c'},
-             'minimum_tests': 929},
-            {'name': 'neuron-original-owned-file-read',
-             'packages': ['codex-hepta-neuron'],
-             'arguments': ['--features', 'qualification-owned-file-read', '--all-targets'],
-             'required_tests': [],
-             'original_receipt': {'exit': 0,
-                                  'ran': 930,
-                                  'passed': 930,
-                                  'required_passed': 0,
-                                  'log_sha256': 'e42a8ee6525464b08c2aee0bc1ebb4acc733f945420ef8cc55f2f9dec50e81a2'},
-             'minimum_tests': 930}],
- 'contracts': [{'name': 'changed-contracts-operations-intelligence-all-targets',
-                'packages': ['codex-hepta-contracts',
-                             'codex-hepta-operations',
-                             'codex-hepta-intelligence'],
-                'arguments': ['--all-targets'],
-                'required_tests': [],
-                'provenance': 'additional current package targets; not one of the 17 recorded a0 '
-                              'commands'},
-               {'name': 'contracts-current-authbus-local-qualification',
-                'packages': ['codex-hepta-contracts'],
-                'arguments': ['--features', 'authbus-local-qualification', '--all-targets'],
-                'required_tests': [],
-                'provenance': 'additional existing Cargo feature; not one of the 17 recorded a0 '
-                              'commands'}]}
+    {
+        "learning": [
+            {
+                "name": "six-owner-eval-plugin-packages-default",
+                "packages": [
+                    "codex-hepta-learning-ledger",
+                    "codex-hepta-learning-artifacts",
+                    "codex-hepta-automation",
+                    "codex-hepta-intelligence-eval",
+                    "codex-core-plugins",
+                    "codex-utils-yaml",
+                ],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 2265,
+                    "passed": 2265,
+                    "required_passed": 0,
+                    "log_sha256": "aff9edf8bfadfce49b194252d60f80097ec7137091f51cfab8be11f821ce093d",
+                },
+                "minimum_tests": 2265,
+            },
+            {
+                "name": "automation-original-structural-feature",
+                "packages": ["codex-hepta-automation"],
+                "arguments": [
+                    "--features",
+                    "taskflow-structural-qualification",
+                    "--all-targets",
+                ],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 321,
+                    "passed": 321,
+                    "required_passed": 0,
+                    "log_sha256": "c437dcc41ecd7041bcf38c90b627f1a42623c0080ddd58af896955305a07dbf8",
+                },
+                "minimum_tests": 321,
+            },
+            {
+                "name": "ledger-original-legacy-write-feature",
+                "packages": ["codex-hepta-learning-ledger"],
+                "arguments": [
+                    "--features",
+                    "qualification-legacy-write",
+                    "--all-targets",
+                ],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 319,
+                    "passed": 319,
+                    "required_passed": 1,
+                    "log_sha256": "1d0589f4afebdf784b963fa42dac7f748003422d4bc6e0f859ebb9d4c7cffcb5",
+                },
+                "minimum_tests": 319,
+            },
+            {
+                "name": "eval-original-owned-file-observation",
+                "packages": ["codex-hepta-intelligence-eval"],
+                "arguments": [
+                    "--features",
+                    "qualification-owned-file-read,qualification-file-observation",
+                    "--all-targets",
+                ],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 592,
+                    "passed": 592,
+                    "required_passed": 2,
+                    "log_sha256": "c4a046c2c160b38aa58708fe524734ad1e5e1afe95a85ec184ca7c0ba4ee5766",
+                },
+                "minimum_tests": 592,
+            },
+        ],
+        "components": [
+            {
+                "name": "execution-core-original-current-all-targets",
+                "packages": ["codex-execution-core"],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 31,
+                    "passed": 31,
+                    "required_passed": 0,
+                    "log_sha256": "dd2f45796f00c5d2f990b058a45d065560dbc215fe740aa5d877afc86dc8bdf8",
+                },
+                "minimum_tests": 31,
+            },
+            {
+                "name": "compact-context-objective-prompt-ndu",
+                "packages": [
+                    "codex-hepta-compact-engine",
+                    "codex-hepta-context-compiler",
+                    "codex-hepta-objective",
+                    "codex-hepta-prompt-optimizer",
+                    "codex-hepta-prompt-registry",
+                    "codex-hepta-ndu",
+                ],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 101,
+                    "log_sha256": "bde688b0ef14d3bed9441c6f4a303ed8fb64c769c61354a6a99017f8a27e9d88",
+                },
+            },
+            {
+                "name": "memory-extension-fleet-bao-bellman-cell",
+                "packages": [
+                    "codex-hepta-memory-extension",
+                    "codex-hepta-fleet",
+                    "codex-hepta-bao-adapter",
+                    "codex-hepta-bellman-operator",
+                    "codex-hepta-cell-roles",
+                ],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 440,
+                    "passed": 440,
+                    "required_passed": 0,
+                    "log_sha256": "31f7d9f226198cfaf48a35e44397ea45c636da0c0098ed85bdcc85c1f8b29c63",
+                },
+                "minimum_tests": 440,
+            },
+            {
+                "name": "evidence-control-plane-acceptance",
+                "packages": [
+                    "codex-hepta-evidence",
+                    "codex-hepta-control-plane",
+                    "codex-hepta-operator-acceptance",
+                ],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 774,
+                    "passed": 774,
+                    "required_passed": 0,
+                    "log_sha256": "eb18b627f0e387803e54c0d9bcabcbe467cb41011f0948207280fdeae4cc9942",
+                },
+                "minimum_tests": 774,
+            },
+            {
+                "name": "prompt-extension-shadow-qualification",
+                "packages": [
+                    "codex-hepta-prompt-extension",
+                    "codex-hepta-shadow-qualification",
+                ],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 56,
+                    "passed": 56,
+                    "required_passed": 0,
+                    "log_sha256": "c08c34a7e792dd23bb0dc3dcea41943182e3325adafb54411e16ecc95da8e673",
+                },
+                "minimum_tests": 56,
+            },
+            {
+                "name": "agent-loop-default",
+                "packages": ["codex-hepta-agent-loop"],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 35,
+                    "passed": 35,
+                    "required_passed": 0,
+                    "log_sha256": "0b5c580d1a37c303b741314b6ab104f25648ad977ad9f24380a837f18be3de35",
+                },
+                "minimum_tests": 35,
+            },
+            {
+                "name": "agent-loop-original-current-features",
+                "packages": ["codex-hepta-agent-loop"],
+                "arguments": [
+                    "--features",
+                    "context-v2,taskflow-owner,automation-effects,managed-responses",
+                    "--all-targets",
+                ],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 129,
+                    "passed": 129,
+                    "required_passed": 0,
+                    "log_sha256": "ded79794f75bbaa4465c604f8751ab160d511ca8fbe0cff340d3681cfba88724",
+                },
+                "minimum_tests": 129,
+            },
+        ],
+        "neuron": [
+            {
+                "name": "arg0-original-current-all-targets",
+                "packages": ["codex-arg0"],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 12,
+                    "passed": 12,
+                    "required_passed": 0,
+                    "log_sha256": "4d7b0baa166ff4a8f21fe732c67bbfe05cff32f436ba2e6bbf58bea5d0e71d52",
+                },
+                "minimum_tests": 12,
+            },
+            {
+                "name": "neuron-original-current-all-targets",
+                "packages": ["codex-hepta-neuron"],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 929,
+                    "passed": 929,
+                    "required_passed": 0,
+                    "log_sha256": "75f75d7ef74fe27a31fd1fdb8ec670f15f51ffddde9d7958302666376b653d9c",
+                },
+                "minimum_tests": 929,
+            },
+            {
+                "name": "neuron-original-owned-file-read",
+                "packages": ["codex-hepta-neuron"],
+                "arguments": [
+                    "--features",
+                    "qualification-owned-file-read",
+                    "--all-targets",
+                ],
+                "required_tests": [],
+                "original_receipt": {
+                    "exit": 0,
+                    "ran": 930,
+                    "passed": 930,
+                    "required_passed": 0,
+                    "log_sha256": "e42a8ee6525464b08c2aee0bc1ebb4acc733f945420ef8cc55f2f9dec50e81a2",
+                },
+                "minimum_tests": 930,
+            },
+        ],
+        "contracts": [
+            {
+                "name": "changed-contracts-operations-intelligence-all-targets",
+                "packages": [
+                    "codex-hepta-contracts",
+                    "codex-hepta-operations",
+                    "codex-hepta-intelligence",
+                ],
+                "arguments": ["--all-targets"],
+                "required_tests": [],
+                "provenance": "additional current package targets; not one of the 17 recorded a0 "
+                "commands",
+            },
+            {
+                "name": "contracts-current-authbus-local-qualification",
+                "packages": ["codex-hepta-contracts"],
+                "arguments": [
+                    "--features",
+                    "authbus-local-qualification",
+                    "--all-targets",
+                ],
+                "required_tests": [],
+                "provenance": "additional existing Cargo feature; not one of the 17 recorded a0 "
+                "commands",
+            },
+        ],
+    }
 )
 
 
 def source_state():
     """Bind every phase to the event commit and unchanged tracked source."""
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
     if head != os.environ["GITHUB_SHA"]:
         raise ValueError("native checkout differs from the event commit")
-    if subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"], cwd=ROOT):
+    if subprocess.check_output(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"], cwd=ROOT
+    ):
         raise ValueError("native execution requires an unchanged source checkout")
     return {
         "sha": head,
-        "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip(),
-        "guarded_files": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in GUARDED_FILES},
+        "tree": subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True
+        ).strip(),
+        "guarded_files": {
+            path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+            for path in GUARDED_FILES
+        },
     }
 
 
@@ -313,8 +452,12 @@ def run_lane(lane, output):
             if initial["guarded_files"][path] != expected:
                 raise ValueError(f"reviewed native input changed: {path}")
         if os.environ.get("RUSTUP_TOOLCHAIN") != "1.99.0":
-            raise ValueError("native qualification requires the reviewed Rust 1.99.0 toolchain")
-        actual_rust = subprocess.check_output(["rustc", "--version", "--verbose"], cwd=WORKSPACE, text=True)
+            raise ValueError(
+                "native qualification requires the reviewed Rust 1.99.0 toolchain"
+            )
+        actual_rust = subprocess.check_output(
+            ["rustc", "--version", "--verbose"], cwd=WORKSPACE, text=True
+        )
         if not actual_rust.startswith("rustc 1.99.0 "):
             raise ValueError("installed compiler is not the reviewed Rust 1.99.0")
         receipt["host"] = {
@@ -327,7 +470,16 @@ def run_lane(lane, output):
         }
         receipt["environment"] = {
             key: os.environ.get(key)
-            for key in ("RUSTUP_TOOLCHAIN", "CARGO_BUILD_JOBS", "CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG", "CARGO_INCREMENTAL", "CARGO_TARGET_DIR", "HEPTA_NEXTTEST_FULL_METADATA", "TMPDIR")
+            for key in (
+                "RUSTUP_TOOLCHAIN",
+                "CARGO_BUILD_JOBS",
+                "CARGO_PROFILE_DEV_DEBUG",
+                "CARGO_PROFILE_TEST_DEBUG",
+                "CARGO_INCREMENTAL",
+                "CARGO_TARGET_DIR",
+                "HEPTA_NEXTTEST_FULL_METADATA",
+                "TMPDIR",
+            )
         }
         # The actual just recipe supplies NEXTEST_PROFILE=local and its 8 MiB stack.
         # Do not set an alternate Cargo profile or a nextest timeout override.
@@ -335,30 +487,54 @@ def run_lane(lane, output):
         environment["SOURCE_SHA"] = initial["sha"]
         environment["TESTED_SHA"] = initial["sha"]
         artifacts = []
-        helper_packages = HELPER_PACKAGES if lane == "owners" else (
-            ("codex-hepta-neuron", "codex-arg0") if lane == "neuron" else ()
+        helper_packages = (
+            HELPER_PACKAGES
+            if lane == "owners"
+            else (("codex-hepta-neuron", "codex-arg0") if lane == "neuron" else ())
         )
         if helper_packages:
             sys.dont_write_bytecode = True
             sys.path.insert(0, str(ROOT / "scripts"))
-            from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+            from hepta_ci_runtime_binaries import (
+                binary_plan,
+                build_binaries,
+                test_environment,
+            )
 
             plan = binary_plan(helper_packages)
-            expected_helpers = EXPECTED_HELPERS if lane == "owners" else {
-                "hepta-joint-propose", "test_arg0_preflight"
-            }
-            if {name for entry in plan for name in entry["binaries"]} != expected_helpers:
-                raise ValueError("current-source helper graph differs from the reviewed lane")
+            expected_helpers = (
+                EXPECTED_HELPERS
+                if lane == "owners"
+                else {"hepta-joint-propose", "test_arg0_preflight"}
+            )
+            if {
+                name for entry in plan for name in entry["binaries"]
+            } != expected_helpers:
+                raise ValueError(
+                    "current-source helper graph differs from the reviewed lane"
+                )
             receipt["helper_plan"] = plan
             artifacts = build_binaries(WORKSPACE, plan)
             receipt["helper_artifacts"] = artifacts
-            if len(artifacts) != len(expected_helpers) or {item["target"] for item in artifacts} != expected_helpers:
-                raise ValueError("helper producer did not return every current-source lane executable")
+            if (
+                len(artifacts) != len(expected_helpers)
+                or {item["target"] for item in artifacts} != expected_helpers
+            ):
+                raise ValueError(
+                    "helper producer did not return every current-source lane executable"
+                )
             if source_state() != initial:
                 raise ValueError("source changed during real helper construction")
         for step in LANES[lane]:
             packages = step["packages"]
-            command = ["just", "test", "--locked", *[arg for package in packages for arg in ("-p", package)], *step["arguments"], *COMMON]
+            command = [
+                "just",
+                "test",
+                "--locked",
+                *[arg for package in packages for arg in ("-p", package)],
+                *step["arguments"],
+                *COMMON,
+            ]
             if artifacts:
                 # The existing producer rechecks all artifact paths and SHA values here.
                 environment = test_environment(artifacts, helper_packages, environment)
@@ -366,31 +542,52 @@ def run_lane(lane, output):
             print(json.dumps({"name": step["name"], "command": command}), flush=True)
             started = time.monotonic()
             with path.open("wb") as log:
-                process = subprocess.Popen(command, cwd=WORKSPACE, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                process = subprocess.Popen(
+                    command,
+                    cwd=WORKSPACE,
+                    env=environment,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                )
                 for line in iter(process.stdout.readline, b""):
                     log.write(line)
                     sys.stdout.buffer.write(line)
                     sys.stdout.buffer.flush()
                 code = process.wait()
             data = path.read_bytes()
-            plain = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", data.decode("utf-8", errors="replace"))
-            summaries = re.findall(r"Summary\s+\[[^\]]+\]\s+(\d+) tests? run:\s+(\d+) passed[^\n]*", plain)
+            plain = re.sub(
+                r"\x1b\[[0-?]*[ -/]*[@-~]", "", data.decode("utf-8", errors="replace")
+            )
+            summaries = re.findall(
+                r"Summary\s+\[[^\]]+\]\s+(\d+) tests? run:\s+(\d+) passed[^\n]*", plain
+            )
             counts = tuple(map(int, summaries[-1])) if summaries else None
             pass_records = re.findall(
                 r"^\s*PASS\s+\[[^\]]+\]\s+(\S+)\s+(\S+)\s*$", plain, flags=re.MULTILINE
             )
             missing_required = [
-                name for name in step.get("required_tests", [])
-                if not any(test == name or ("::" not in name and test.endswith("::" + name)) for _, test in pass_records)
+                name
+                for name in step.get("required_tests", [])
+                if not any(
+                    test == name or ("::" not in name and test.endswith("::" + name))
+                    for _, test in pass_records
+                )
             ]
-            passed = code == 0 and counts is not None and counts[0] == counts[1] and counts[0] > 0
+            passed = (
+                code == 0
+                and counts is not None
+                and counts[0] == counts[1]
+                and counts[0] > 0
+            )
             if "minimum_tests" in step:
                 passed = passed and counts[0] >= step["minimum_tests"]
             if "exact_tests" in step:
                 passed = passed and counts[0] == step["exact_tests"]
             passed = passed and not missing_required
             named_output = output / f"{step['name']}.passed-tests.json"
-            named_output.write_text(json.dumps(pass_records, indent=2) + "\n", encoding="utf-8")
+            named_output.write_text(
+                json.dumps(pass_records, indent=2) + "\n", encoding="utf-8"
+            )
             result = {
                 "name": step["name"],
                 "command": command,
@@ -401,27 +598,41 @@ def run_lane(lane, output):
                 "passed": passed,
                 "required_tests": step.get("required_tests", []),
                 "missing_required_tests": missing_required,
-                "required_name_coverage": "supplied names checked" if step.get("required_tests", []) else "historical names unavailable",
+                "required_name_coverage": "supplied names checked"
+                if step.get("required_tests", [])
+                else "historical names unavailable",
                 "original_receipt": step.get("original_receipt"),
                 "provenance": step.get("provenance", "reviewed current owner lane"),
-                "passed_tests_sha256": hashlib.sha256(named_output.read_bytes()).hexdigest(),
+                "passed_tests_sha256": hashlib.sha256(
+                    named_output.read_bytes()
+                ).hexdigest(),
             }
             receipt["steps"].append(result)
             if source_state() != initial:
-                raise ValueError("source or a guarded input changed during native execution")
-            (output / "result.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        receipt["status"] = "passed" if all(step["passed"] for step in receipt["steps"]) else "failed"
+                raise ValueError(
+                    "source or a guarded input changed during native execution"
+                )
+            (output / "result.json").write_text(
+                json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+            )
+        receipt["status"] = (
+            "passed" if all(step["passed"] for step in receipt["steps"]) else "failed"
+        )
     except BaseException as error:
         receipt["status"] = "failed"
         receipt["error"] = {"type": type(error).__name__, "message": str(error)}
         raise
     finally:
-        (output / "result.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        (output / "result.json").write_text(
+            json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+        )
     return 0 if receipt["status"] == "passed" else 1
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("usage: run-owned-rust-qualification.py capacity|memory|owners|learning|components|neuron|contracts")
+        raise SystemExit(
+            "usage: run-owned-rust-qualification.py capacity|memory|owners|learning|components|neuron|contracts"
+        )
     destination = Path(os.environ["RUNNER_TEMP"]) / "integration-native" / sys.argv[1]
     raise SystemExit(run_lane(sys.argv[1], destination))
