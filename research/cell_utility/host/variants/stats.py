@@ -6,17 +6,21 @@ from statistics import mean
 def summary(cases, scores):
     grouped, rows = {}, {}
     for name, outcomes in scores.items():
-        win, wrong, jobs, orders, products, offers, partial = map(sum, zip(*outcomes.values()))
+        win, wrong, jobs, orders, products, offers, partial = [sum(v[i] for v in outcomes.values()) for i in range(7)]
         n = len(outcomes)
         values = {}
         for key, account in cases:
-            a, b, positive, d, e, _, _ = outcomes[key]
+            a, b, positive, d, e, _, _ = outcomes[key][:7]
             values.setdefault(account, []).append(100*(a-b)-d-e)
+        valid = [v for v in outcomes.values() if len(v) == 7 or v[7]]
         grouped[name] = [mean(v)/100 for v in values.values()]
         rows[name] = dict(full=win, wrong=wrong, replacements=jobs,
                           refused=sum(v[5] == 0 for v in outcomes.values()),
                           correct_empty=sum(v[5] == v[2] == 0 for v in outcomes.values()),
                           order_reads=orders, inventory_reads=products, offers=offers, correct_pairs=partial,
+                          nonconflict=dict(n=len(valid), full=sum(v[0] for v in valid),
+                                           wrong=sum(v[1] for v in valid),
+                                           score=mean((v[0]-v[1])-(v[3]+v[4])/100 for v in valid)),
                           score=(100*(win-wrong)-orders-products)/(100*n),
                           marginal=(100*(win-wrong)-products)/(100*n),
                           account=mean(grouped[name]))

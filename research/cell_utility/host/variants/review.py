@@ -164,10 +164,10 @@ def trained(corpus, hold):
     return predict
 
 
-def audit_one(visible, truth, method, cap, score):
+def audit_one(visible, truth, method, cap, score, legal=True):
     _, reads, rows, _, items, mapping = visible
     if method == "N":
-        return [[], [], [], [], [0, 0, int(bool(truth)), 0, 0, 0, 0], digest([[], []])]
+        return [[], [], [], [], [0, 0, int(bool(truth)), 0, 0, 0, 0, int(legal)], digest([[], []])]
     old, new = method[0], method[-1]
     first = [score(old, 0, f) for _, f in rows]
     priority = {}
@@ -194,24 +194,26 @@ def audit_one(visible, truth, method, cap, score):
             if issue:
                 selected.append([i, j])
                 proposed.append(mapping[i][j])
-    correct = sorted(proposed) == sorted(truth)
+    correct = legal and sorted(proposed) == sorted(truth)
     hits = sum(min(proposed.count(z), truth.count(z)) for z in set(proposed))
     result = [int(bool(truth) and correct), int(bool(proposed) and not correct), int(bool(truth)),
-              reads, len(query), len(proposed), hits]
+              reads, len(query), len(proposed), hits, int(legal)]
     return [first, query, ranks, selected, result, digest([rows, options])]
 
 
 def oracle(visible, truth, log, db, calls):
     if not truth:
-        return
+        return True
     log["replacement"] += 1
     _, _, rows, items, _, mapping = visible
     needed = set()
     possible = True
     for call in calls:
         if call["name"] in ALTER:
-            require(db["orders"][call["arguments"]["order_id"]]["status"] == ALTER[call["name"]],
-                    "reference status")
+            if db["orders"][call["arguments"]["order_id"]]["status"] != ALTER[call["name"]]:
+                possible = False
+    status_valid = possible
+    log["status_conflicts"] += int(not status_valid)
     by_item = Counter(items)
     for t in truth:
         if t[:2] not in by_item or by_item[t[:2]] <= 0:
@@ -226,6 +228,7 @@ def oracle(visible, truth, log, db, calls):
             needed.add(rows[i][0])
     for k in BUDGETS:
         log["feasible"+str(k)] += int(possible and (not k or len(needed) <= k))
+    return status_valid
 
 
 def review(root, sources, trace, gate, grants):
@@ -261,12 +264,12 @@ def review(root, sources, trace, gate, grants):
             ep = min(sims["O"][identifier], key=lambda v: v["trial"])
             view = evidence(ep["messages"], db, who)
             truth = actions(calls)
-            oracle(view, truth, log, db, calls)
+            valid = oracle(view, truth, log, db, calls)
             log.update(cases=1, no_cut=int(view[0] == len(ep["messages"])),
                        no_eligible=int(not view[2]), reference_pairs=len(truth))
             for method in (METHODS if len(sources) == 2 else ("G",)):
                 for cap in BUDGETS:
-                    v = audit_one(view, truth, method, cap, predict)
+                    v = audit_one(view, truth, method, cap, predict, valid)
                     require(v == expected[method+str(cap)], "independent mismatch")
                     log.update(comparisons=1, old_scores=len(v[0]), new_scores=sum(map(len, v[2])))
     gate.check(grants, REVIEW)

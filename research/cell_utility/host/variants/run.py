@@ -13,7 +13,7 @@ from time import perf_counter_ns as now, process_time_ns as cpu
 from prefix import encoded
 from stream_owner import require
 from .access import Gate, PRESENT, REVIEW, SUPPORT
-from .contract import BUDGETS, METHODS
+from .contract import ALTER, BUDGETS, METHODS
 from .model import add, total, zero
 from .source import Session, inputs, target
 from .stats import summary
@@ -132,10 +132,12 @@ def batch(root, path, gate, permissions, keys, first):
                         spend[name].update(record, elapsed_ns=now()-tick)
                         # Only the trusted evaluator and only after final approval.
                         truth = target(labels[key])
-                        winner = int(bool(truth) and decision == truth)
-                        false = int(bool(decision) and decision != truth)
+                        lawful = all(db["orders"][c["arguments"]["order_id"]]["status"] == ALTER[c["name"]]
+                                     for c in labels[key] if c["name"] in ALTER)
+                        winner = int(bool(truth) and lawful and decision == truth)
+                        false = int(bool(decision) and not winner)
                         measure = [winner, false, int(bool(truth)), record["orders"], record["products"],
-                                   sum(decision.values()), sum((truth & decision).values())]
+                                   sum(decision.values()), sum((truth & decision).values()), int(lawful)]
                         outputs[name] = [row, indexes, ranks, chosen, measure, sha256(encoded([fields, options])).hexdigest()]
                         responses[name][key] = measure
                 trace.append(outputs)
