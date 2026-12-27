@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE139.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0349269b0bb2b8aa439cf75049d9e2b9b72f2be4/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE145.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/322b85ecd087e6d9a6fb22f1feda22e0422ae5b1/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -299,6 +299,8 @@
 [拼接与概率表](ORDER_NOVEL.md) 在全体未见的 213 条中可沿既有边拼出 88 条。共享加票只对 2 条，本机加票对 3 条。
 
 [正确路径的精确排名](ORDER_RANK.md) 在全体未见的 213 条中只有 43 条具有正概率。四种模型各自的前十六名都只覆盖 32 条，均是历史有整段的请求。
+
+[01:59 两仓增量复核](UPDATE145.md) 中 Qwen 完整模型的三种编辑首步均少对一题。Chain 路由胜自身三名专家，仍低于更大候选池中的最佳单模型。
 
 ## 阻碍真实部署的证据缺口
 
