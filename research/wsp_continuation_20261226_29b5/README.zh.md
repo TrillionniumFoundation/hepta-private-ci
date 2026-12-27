@@ -1,5 +1,9 @@
 # Hepta WSP：2026-12-26 新增研究
 
+**第九批结构增补。** [Belief、STOP 与风险公共偏移](belief_stop_structure/BELIEF_STOP_AND_RISK_OFFSET.zh.md)定位原反对称终端头的弃权限制：原完整三臂 5,620 条保存前向记录中 STOP 为零；冻结 Belief 仅编辑 Continuation Q 不能使这些状态选择 STOP0。报告给出精确实数仿射编辑的适用边界，以及固定全局 CVaR 阈值下的解析公共风险偏移和相对价值接口，已获独立复核。一步 J 改善例会牺牲均值，明确不计为分量质量门成功。没有新增模型、世界或权重修改，也不改正在执行的 32,768 OOD 冻结方案。
+
+E6 的 raw→physical→generator→tables 数值依赖检查已在 Runtime [ba4ff924efcf02d166394bf6da010631de2f4eac](https://github.com/TrillionniumFoundation/hepta-runtime/commit/ba4ff924efcf02d166394bf6da010631de2f4eac) 推送并读回。元数据单改、继承不变 core 与实际完整重建的角色分别记录。
+
 **当前更新至第八批。** [第八批报告](EIGHTH_BATCH_FINDINGS.zh.md)汇总全世界校准的实际 E6 状态图接入、尾部保护与旧样本开发结果、环境律歧义的严格数值例、Laya 配对评估准备及第六次资源预检。Runtime 已推送可调用研究 CLI、原生正逆写和独立回执关联核验。旧九臂 216 项严格质量条件仍全部未通过；新的 32,768 OOD 固定末点研究另行冻结和报告，不能追溯改变旧门。此前各批保留当时证据与范围。
 
 **当前更新至第七批，纽约时间 2026-12-27。** 九臂新留出完成 68,515 次完整 Actor 前向、18,432 个条件分布，216 项严格质量条件全部未通过。新精确软目标上界说明，求解该目标近乎最优仍不能保证动作保持。最新结果、真实 Laya 捕获准入与工作区重置后的证据状态见[第七批报告](SEVENTH_BATCH_FINDINGS.zh.md)和[六模块清单](SIX_MODULE_STATUS_20261227_ZH.md)。下方各批次保留当时的记录。
