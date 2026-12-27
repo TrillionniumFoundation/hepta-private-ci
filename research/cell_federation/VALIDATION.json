@@ -9,7 +9,32 @@
     "original_payload_unchanged": true,
     "payload_files": 16
   },
-  "chain_publication_receipt": "chain_publication_receipt.json",
+  "chain_publication_receipt": "chain_v15/publication/ROOT_PUBLICATION.json",
+  "chain_v15": {
+    "actual_source_checkpoint_tests": {
+      "completion": 23,
+      "v15": 18
+    },
+    "all_remote_ci_passed": false,
+    "independent_checks": 14,
+    "independent_review": "chain_v15/INDEPENDENT_REVIEW.json",
+    "manifest": "chain_v15/INTEGRATION_MANIFEST.json",
+    "manifest_sha256": "3be989cecb67c943e8e5c87e2c6c8f8afd3b00aa3c454b68650ba23d04d6895c",
+    "matching_precommit_candidate_tests": {
+      "boundary": 59,
+      "source_integrity": 43,
+      "tested_source_commit": null
+    },
+    "new_native_model_execution": false,
+    "production_activation": false,
+    "published_head": "1abac952215f75b797f7310232481ec464a22efd",
+    "remote_ci_counts": {
+      "queued": 48,
+      "skipped": 1
+    },
+    "remote_ci_snapshot": "chain_v15/publication/REMOTE_CI.json",
+    "source_checkpoint": "5d012b7f031e842dae9b8aab8b69414db271b92c"
+  },
   "chain_validation_manifest": "CHAIN_VALIDATION.json",
   "compact_recheck_independent_review": {
     "blocking_findings": 0,
@@ -19,6 +44,7 @@
     "sha256": "0c5da7c005411defb3b2c69550e9d4e7e3fd10bf4602aaacbb7460b109624f83"
   },
   "execution_class": "Previously executed local observations; packaging does not claim a new test run.",
+  "final_followup_packaged_utc": "2026-12-27T20:00:15.258230+00:00",
   "final_main_review": {
     "head": "0ee2e903989acacb471fdb183b163f6d6208fd88",
     "new_tests_executed": 0,
@@ -60,6 +86,7 @@
     "reviewed_v1_source_archive_sha256": "8a0bcd7e545ea5c6dfab2d3d41cd28c7e55617fd8fd593e4e189045a70fb5eb2",
     "verification": "Author tests and old-source negative controls retained. Independent V2 follow-up confirmed both P2 fixes and objective restriction with 17 directed checks and 17 existing tests; no new blocking finding."
   },
+  "last_main_fixed_point": "chain_v15/MAIN_FIXED_POINT.json",
   "overall_scope": "Source-pinned targeted validation and exact conditional analyses. Original tests and independent reviews remain separately identified; new fixed-mode gain tests and saved synthetic expert-selection data do not establish real-user provenance, production adoption, general representation learning or whole-system BP replacement.",
   "packaged_utc": "2026-12-27T17:16:47.294619+00:00",
   "packaging_checks": {
@@ -85,6 +112,7 @@
     "status": "theory_only"
   },
   "previous_validation": "VALIDATION.v1.json",
+  "prior_chain_publication_receipt": "chain_publication_receipt.json",
   "prior_final_main_review": {
     "head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
     "new_tests_executed": 0,

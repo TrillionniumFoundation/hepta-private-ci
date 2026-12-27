@@ -1,6 +1,6 @@
 # Hepta 去中心化轨迹学习、Cell Circuit 与权重编辑
 
-审计日期：2026-12-27。本文绑定源版本，不改变生产准入或发布状态。覆盖记录见 `SOURCE_SNAPSHOT.json`，本轮执行记录见 `VALIDATION.json`。
+审计日期：2026-12-27。本文绑定源码版本；研究分支的Git发布与生产准入分别记录。覆盖记录见 `SOURCE_SNAPSHOT.json`，本轮执行记录见 `VALIDATION.json`。
 
 ## 1. 结论
 
@@ -27,11 +27,12 @@
 | Hepta 本地 native 候选 | `8dc6df7b96685a56e9d7d95039458ccce7897680` | 另有 typed exact patch；读取时不能当作已推送 |
 | Chain main | `660e56ddb933c9a30740599d86ea932d07dc6f5e` | 41,872 路径；主线停在12月24日 |
 | Chain 远端 paired readback | `7036395693dc3d8512d6fe15b41281c0254c8afe` | PR #1119，基于整合候选 |
-| Chain 本地 native evaluation | `6e783177b8915b060792d0016b2c1d700b6d6bdc` | 42,531 路径；V13 与真实 head 求值 |
+| Chain 初次读取的 native evaluation | `6e783177b8915b060792d0016b2c1d700b6d6bdc` | 42,531 路径；V13 与真实 head 求值 |
+| Chain 本轮已发布修复 | `1abac952215f75b797f7310232481ec464a22efd` | PR #1120；原生同源聚合、公开脱敏回读与V15发布约束修复；远端CI单独记录 |
 
 初始远端盘点为 Hepta 5,922、Chain 435 个 branch heads。这是盘点时的快照。有关候选另有 HCSN stem PR #8819、Cell system PR #8815、共享 Encoder PR #8822，以及 HIA 分支；不能将它们累加成已经组合验证的能力。
 
-首批七个新增提交都位于 HCSN foundation 研究目录。后续至 `f28e1197` 的十提交也只修改 HCSN 研究与工具路径，没有修改 production provider、owner、journal、生产 CAS 或启动组装代码。完整增量审阅和104项路径保存在 [main 增量报告](main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.md)。本轮新增的 Chain 来源聚合模块已经发布到 `feature/chain-native-cluster-review-20261227-f83`，精确 HEAD 为 `3a0fdcfcd6db255b7673aa4eede3fbf05effde34`；Mac 管理员通道普通推送与 GitHub connector 回读身份一致，见 `chain_publication_receipt.json`。
+首批七个新增提交都位于 HCSN foundation 研究目录。后续至 `f28e1197` 的十提交也只修改 HCSN 研究与工具路径，没有修改 production provider、owner、journal、生产 CAS 或启动组装代码。完整增量审阅和104项路径保存在 [main 增量报告](main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.md)。本轮新增的 Chain 来源聚合模块已经发布到 `feature/chain-native-cluster-review-20261227-f83`，原V14发布为 `3a0fdcfcd6db255b7673aa4eede3fbf05effde34`，历史回执保留在 `chain_publication_receipt.json`。当前已普通快进发布到 `1abac952215f75b797f7310232481ec464a22efd`，Mac与GitHub回读一致，见 [V15发布记录](chain_v15/README.md)。两个main的最后固定点检查于2026-12-27 14:51:18 America/New_York确认仍为上表的主线身份。
 
 ## 3. 仓库实际进度
 
@@ -311,6 +312,18 @@ Chain 新增 `scripts/dev_native_head_cluster_review.py`，在既有真实 nativ
 
 下一步应把**更新正确性、独立任务净增益、去重后的记账和网络采用**连成一条可回读链。任务来源相互独立、评测未被反复调参污染和收益覆盖成本，需要各自证据。
 
+### 远端 CI 失败的实际修复与 V15 发布
+
+已发布 V14 head `3a0fdcfcd6db255b7673aa4eede3fbf05effde34` 的远端读回有三个真实失败：一个 detailed-contract 作业拒绝非空根 README，两个 completion 作业在 setUpClass 因“original native stdout changed”停止，实际运行测试数为0。这些问题存在于其继承的基线，仍然属于本分支必须面对的失败；原始远端状态和本地重现分开保留。
+
+仓库唯一开发计划和历史提交说明根 README 按 owner 指令保持为空；后续非空文本没有对应的撤销记录。本轮恢复精确零字节 blob，原 detailed-contract checker 保持原样。对已公开脱敏的 completion 日志，增加明确独立的 redacted-view-v1 reader：冻结整份公开日志及 manifest 身份，核对10个原始 export 片段的字节与偏移，保留私有原件 validator 和资格空间。原13项控制与新增10项一起运行，收集器精确要求23，原禁止跳过和错误计数的解析器不变。
+
+源码检查点 S=`5d012b7f031e842dae9b8aab8b69414db271b92c` 精确改变12个路径，元数据直接子提交 C=`1abac952215f75b797f7310232481ec464a22efd` 只增加 V15 manifest/review。来源覆盖662→669，native/config inventory1691→1692；52个旧V2–V14文件和57个唯一冻结输入的身份保持一致。独立复核重新构建全部1692项 inventory，并完成14项固定源码与发布约束检查。
+
+实际 S 上18项 V15和23项 completion控制通过；59项 boundary和43项 source-integrity控制在后来原样提交的候选字节上通过，其 receipt 仍保留 tested_source_commit=null。原 detailed-contract checker通过，报告18个module、39个typed operation和12个wire tag；26包/26成员的Cargo离线无依赖元数据读取通过，但没有完成依赖构建或全部target验证。只有源码没有元数据的发布被正确拒绝。最终 staged、push和 structure-only 检查通过，结构结果明确为 PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO。
+
+缺失的固定 Git blob 和祖先历史经正常来源恢复，原失败记录保留。根代理再执行发布预检，以 ProfHepta 正常快进推送C，并从Git及PR #1120分别核对远端身份。完整说明、独立复核及新旧状态见 [chain_v15/README.md](chain_v15/README.md)。所有生产、私有原件、历史语义和整体资格仍保持 false；新提交的远端CI结果单独记录，不由上述本地通过结果代替。
+
 ## 8. 最新权重编辑研究的适用范围
 
 检索截止2026-12-27。下表使用正式论文或作者主源；局部更新公式、训练阶段和评测范围分别判断。
@@ -358,8 +371,9 @@ HIA适合承载typed Cell接口、事件调度、明确数值语义、状态更�
 | Provider与owner接线 | 请求→provider→学习候选→parent CAS→采用→真实后续动作完整运行；重试、并发过代和NoUpdate均保持状态正确。 |
 | 原生跨表示更新 | 本轮显式映射在native端按同一尺度执行；prior、截断和溢出对照通过；未知或学习得到的映射另有配对锚点与泛化证据。 |
 | Circuit组织与净收益 | 学习拓扑在独立任务中优于固定及pooled对照，计入放置、通信、失败和评测成本；节点增长时仍成立。 |
+| 可识别的部分反馈 | 日志完整记录真实分配概率与实际结果，在目标上下文中具有条件覆盖；非随机自主选择与反馈缺失的偏差单独处理。 |
 | 独立用户与PoUW | 去重且可验证的不同参与者贡献，经独立任务评估、采用和后续使用产生净增益；同源闭包不能替代来源真实性。 |
 | Foundation的新表示 | 0.1B/0.5B/1B规模分别通过未参与设计的语言、多模态、长程任务及保留评测；证明新增可迁移表示，而非只扩大数值格点。 |
 | BP总体替代 | 在相同数据、任务覆盖、能力、遗忘与完整成本口径下，包含表征获得和信用分配的非BP路径表现更好，并跨任务与规模复现。 |
 
-本轮已推进受限跨表示矩运输、同源收益复核、多教师选择条件、固定映射Circuit稳定性，以及固定Q24仿射行的HIA原生实现，并保留真实数值对照、原始损失数据及负结果。生产学习闭环、开放参与及通用能力仍按上述完成条件判断；受控结果与失败记录均保留，后续工作以这些版本和完成条件为基础。
+本轮已推进受限跨表示矩运输、同源收益复核、全信息与部分反馈下的多教师选择条件、固定与持续更新Circuit的稳定性、精确仿射编辑准入和Chain真实CI失败修复，以及固定Q24仿射行的HIA原生实现，并保留真实数值对照、原始损失数据及负结果。生产学习闭环、开放参与及通用能力仍按上述完成条件判断；受控结果与失败记录均保留，后续工作以这些版本和完成条件为基础。
