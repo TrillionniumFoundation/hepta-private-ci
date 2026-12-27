@@ -1,0 +1,272 @@
+--- v2/PROTOCOL.json
++++ v3/PROTOCOL.json
+@@ -28,6 +28,10 @@
+   "normal_seconds": 180,
+   "original_vendor_decoder_modified": false,
+   "prior_failed_readonly_job": "1a2b5db79b1-d253-39c12",
++  "prior_failed_readonly_jobs": [
++    "1a2b5db79b1-d253-39c12",
++    "1a2b5e22d16-d253-39da7"
++  ],
+   "reads": [
+     "all177 outer and64 inner original archive members/SHA/CRC",
+     "all2353 typed captures,167native callbacks,1063call pairs,full2355-frame ACK",
+@@ -36,6 +40,11 @@
+     "original pretarget966-frame checkpoint and release sequence",
+     "all saved exact modality/joint/fee/net fields and5complete objectives"
+   ],
+-  "schema": "ndu.missing-text-hard-head.independent-readback.plan.v2",
++  "schema": "ndu.missing-text-hard-head.independent-readback.plan.v3",
++  "v3_exact_ABI_corrections": [
++    "Keep Tree.nodes exact original DFS order, distinct from head PATHS; retain actual types and individual domain checks.",
++    "Memory.visible_count is an original property len(values)-len(missing), not a sixth field; derive only from preserved five fields and retain types.",
++    "Public count JSON uses original actor72_io.plain tuple/list and mapping projection; keep original typed report separately."
++  ],
+   "work_seconds": 120
+ }
+--- v2/README_ZH.md
++++ v3/README_ZH.md
+@@ -11,3 +11,7 @@
+ V1 在完整 generation_seal 请求 call_000507_request（第963个捕获）触发继承解码器2M访问限制，原52成员失败归档保留。V2不更改任何科学源或六份 vendor 原字；另设只能恢复 inert 值的解码适配，并先计全部描述符访问数，在4M/256深度内展开每个完整请求与返回。所有2353图都会读、计数和展开，不跳过大型请求。数组仍受原16MiB及原格式检查约束。
+ 
+ 审计派生 fingerprint 使用内容 Merkle 哈希，容器/数组只哈希一次，重复别名不会导致重复递归膨胀；它不是原模型seal，原模型seal仍按原公式独立核对。120秒工作、180秒normal、2GiB不变，保持V1 failed和科学作业原success分离。
++
++## V3 审计器 ABI 更正
++
++V2完整2353图已展开，但审计器错误要求原DFS节点插入顺序等于head分层PATHS，故仍FAILED。V3保存原类型与原次序、逐项检查完整域及原DFS。Memory.visible_count原是property，不补造字段，仅读保存values/missing长度按原公式导出。公开JSON计数使用原plain投影，另留typed原件。两次失败与完整归档/正常流严格保留，4M/256/16MiB/2GiB/120s不变；原科学不改、不重放。
+--- v2/SOURCE_MANIFEST.json
++++ v3/SOURCE_MANIFEST.json
+@@ -5,24 +5,24 @@
+       "sha256": "c37d17ed71b97dfcb948303d507a0b21dd6724473d2c8d26418158e22cc571ea"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 1887,
+-      "sha256": "41c10eb85005d2db39dc2680cdc50a36d5f7b79d06dac740cee9d13943102eae"
++      "bytes": 2430,
++      "sha256": "698b5ed2d837e476e0988b265b30bae362c7006b8c8b32eb1bdcb5810df3a391"
+     },
+     "README_ZH.md": {
+-      "bytes": 1830,
+-      "sha256": "e4e1d25a7875d79e52fc851bb87051f7329afa666490288437f252fc2f7c9404"
++      "bytes": 2319,
++      "sha256": "70ece7f5bfaafe80439008a788dc6c5f59aa1d2985a80198bd5ec5327e76378d"
+     },
+     "mta_admission.py": {
+-      "bytes": 12017,
+-      "sha256": "d82abfc7d100218127ea0c1ed365dba5036943c109f3fc5eed7ce928ae0cf8ea"
++      "bytes": 14841,
++      "sha256": "7496329f300741f491fa924786b98445d4d55c29cef18b151cbf1a0af2f7de6a"
+     },
+     "mta_content.py": {
+-      "bytes": 29189,
+-      "sha256": "bc21cdbca13bc031a7679444e7bfd4d9f01efc156b76657a17761011888bd3b2"
++      "bytes": 34111,
++      "sha256": "115378076d796034fca1939c8e7b43612b13f074b6cecf30665bcdd6e5b252c6"
+     },
+     "mta_contract.py": {
+       "bytes": 1640,
+-      "sha256": "66756e38e889ac55d689816e6e609bb0af941df76277babefc2adeec7d5504ab"
++      "sha256": "a703b567a3d49cf7d977db2745655c9c691955fc8f875769fd6cb746c0a89161"
+     },
+     "mta_frames.py": {
+       "bytes": 12129,
+@@ -38,7 +38,7 @@
+     },
+     "run_missing_text_readonly.py": {
+       "bytes": 8484,
+-      "sha256": "e5d59bd0b9dc355e3fe665c9a5e4aaf5c495484662f1afdb3c01f40ecd8cd5c4"
++      "sha256": "7dcf6454a7a7c5c0eb7fa5b43660efca95fd3aee8996371fbe371acb931e6f79"
+     },
+     "vendor/a72g_typed.py": {
+       "bytes": 5793,
+@@ -65,5 +65,5 @@
+       "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+     }
+   },
+-  "schema": "ndu.missing-text-hard-head.readonly-source.v2"
++  "schema": "ndu.missing-text-hard-head.readonly-source.v3"
+ }
+--- v2/mta_admission.py
++++ v3/mta_admission.py
+@@ -32,6 +32,24 @@
+     check('first audit exact completed frontier',oldchecks['passed'] is False and len(oldchecks['checks'])==3661 and all(x['passed'] is True for x in oldchecks['checks']) and oldchecks['checks'][-1]['check']=='returned and durable indexed:call_000486_return')
+     check('prior reader and source retained',manifest(v1root/'source','SOURCE_MANIFEST.json','1286b528417817025e9ae9ce8ba1689a02b93ab15d315cb0f45e8ae47117da77')==json.loads(read(v1out/'SOURCE_AFTER.json',65536))['files'])
+     save(out/'PRIOR_READONLY_FAILURE_REVIEW.json',{'prior_failed_job_id':v1status['job_id'],'original_failed_archive':oldverified,'completed_checks':3661,'next_saved_request':'call_000507_request','next_capture_sequence':963,'next_manifest_sha256':'cf42debcfadae38db95406feb74dde59870b95ae0f8a58cf5c3a617a1e0eef02','new_scientific_calls':0,'original_failure_relabelled':False})
++    # Preserve the failed V2 that completed all2353 graphs; no relabeling.
++    v2root=Path('/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2');v2out=v2root/'first_readback_v2'
++    s2=tool(input_raw('V2_ACTUAL_START.tool.json'));t2=tool(input_raw('V2_ACTUAL_STATUS_01.tool.json'));l2=tool(input_raw('V2_ACTUAL_LOGS_01.tool.json'))
++    check('second read-only failure remains failed',s2['job']['id']==t2['job_id']==l2['job_id']=='1a2b5e22d16-d253-39da7' and s2['reused'] is False and t2['state']=='failed' and t2['exit_code']==1 and t2['output_complete'] is True and t2['output_durable'] is True and t2['timed_out'] is False and t2['automatic_retry'] is False)
++    for stream,n in (('stdout',2677),('stderr',0)):
++        v=l2[stream];b=bytes.fromhex(v['bytes_hex'])
++        check('second read-only full stream:'+stream,v['offset']==0 and v['next_offset']==v['size']==len(b)==n and v['eof'] is True and v['text'].encode()==b and t2['log_bytes'][stream]=={'seen':n,'stored':n} and t2['log_synced'][stream] is True)
++    r2=json.loads(l2['stdout']['text']);p2={'bytes':7833272,'sha256':'d4ba82fc5fd00d5f5b3fed75b06211e7ea5232f116bb4dae94ad00975663f29c'}
++    a2=verify_archive(v2out,v2out.with_name(v2out.name+'.original.zip'),p2,LIMITS['file_cap'])
++    check('complete second failed audit archive',a2['members']==64 and r2['passed'] is False and r2['finalization_errors']==[] and r2['new_scientific_calls']==0 and r2['error']['type']=='ValueError' and r2['error']['message']=='Read-only check failed: original reference domain' and r2['archive']['verification']==a2)
++    for name in ('PROCESS.json','FAILURE.json','FILE_MANIFEST.json'):
++        check('exact second audit original:'+name,input_raw('V2_'+name)==read(v2out/name,1<<20))
++    c2=json.loads(read(v2out/'CHECKS.json',1<<20))
++    check('second audit complete typed frontier',c2['passed'] is False and len(c2['checks'])==8712 and all(x['passed'] is True for x in c2['checks'][:-1]) and c2['checks'][-1]=={'check':'original reference domain','passed':False})
++    g2=json.loads(read(v2out/'COMPLETE_GRAPH_VISITS.json',1<<20))
++    check('second audit complete graph counts',g2['all2353_complete_graphs_decoded'] is True and len(g2['graphs'])==2353 and g2['fixed_visit_cap']==4_000_000 and g2['fixed_depth_cap']==256 and g2['max_actual_visits']<=4_000_000)
++    check('second reader/source unchanged',manifest(v2root/'source','SOURCE_MANIFEST.json','ee46505bbc1f8d5ea0bc831182af0b083ba8f7489406bd85592cd3176a80ecb9')==json.loads(read(v2out/'SOURCE_AFTER.json',65536))['files'])
++    save(out/'SECOND_READONLY_FAILURE_REVIEW.json',{'failed_job_id':t2['job_id'],'archive':a2,'completed_checks':8711,'failed_check':'original reference domain','complete_graphs':2353,'max_actual_visits':g2['max_actual_visits'],'failure_relabelled':False,'new_scientific_calls':0})
+     req=json.loads(input_raw('NORMAL_REQUEST.original.json'))
+     start=tool(input_raw('START_TOOL.original.json'));status=tool(input_raw('STATUS_TOOL.original.json'));logs=tool(input_raw('LOGS_TOOL.original.json'))
+     check('exact original normal job',start['job']['id']==status['job_id']==logs['job_id']==JOB and start['reused'] is False and start['launch']['ok'] is True and start['job']['launch_error'] is None)
+--- v2/mta_content.py
++++ v3/mta_content.py
+@@ -16,6 +16,19 @@
+     return {'dtype':a.dtype.str,'shape':list(a.shape),'words':a.size,'raw_bytes':a.nbytes,
+             'raw_sha256':hashlib.sha256(a.tobytes()).hexdigest()}
+ 
++def memory_visible(mem):
++    # Original Memory.visible_count is a property, not a retained field.
++    # Derive its exact integer formula from the five preserved fields only.
++    wanted={'__retained_class__','mode','raw','values','missing','sha256'}
++    if (type(mem) is not dict or set(mem)!=wanted or mem['__retained_class__']!='memory_codec.Memory'
++            or type(mem['values']) is not tuple or type(mem['missing']) is not tuple
++            or type(mem['raw']) is not bytes or type(mem['mode']) is not int
++            or not 0<=mem['mode']<4 or hashlib.sha256(mem['raw']).hexdigest()!=mem['sha256']
++            or len(set(mem['missing']))!=len(mem['missing'])
++            or any(type(j) is not int or not 0<=j<len(mem['values']) for j in mem['missing'])):
++        raise ValueError('Exact original five Memory fields; no synthesized property field')
++    return len(mem['values'])-len(mem['missing'])
++
+ def fixed_identity(o):
+     pref='ndu.text-only.fixed.v1:'+':'.join((o['input_weights']['identity'],o['initial_weights']['identity'],o['initial_weights']['mode'],o['readout_weights']['identity']))
+     seq=[(k,o[k]) for k in ('body','adapter','driver_raw','actor_w','actor_b','actor_mass')]
+@@ -25,7 +38,58 @@
+ def audit_owners(admitted,ret,out,check,gate,profiles):
+     sel=ret['selected'];ref=only(sel['reference_admission'])['value']
+     dynamic,static=ref['dynamic_tree'],ref['static_tree']
+-    check('original reference domain',ref['original_G_status']=='FAILED' and ref['already_exposed_training_rows']==(8,9) and ref['new_bank_target_reads']==0 and dynamic['static'] is False and static['static'] is True and tuple(dynamic['nodes'])==PATHS and tuple(static['nodes'])==((),))
++    # core.visit inserts nodes in DFS preorder; PATHS is the different
++    # breadth/depth-sorted head evaluation order. Keep both original orders.
++    dfs=[]
++    def visit_path(p):
++        dfs.append(p)
++        if len(p)<2:
++            for a in (1,2):
++                for s in (-1,1):visit_path(p+((a,s),))
++    visit_path(())
++    flags={
++        'original_G_status':ref['original_G_status']=='FAILED',
++        'rows_exact_tuple':type(ref['already_exposed_training_rows']) is tuple and ref['already_exposed_training_rows']==(8,9),
++        'zero_new_bank_reads':type(ref['new_bank_target_reads']) is int and ref['new_bank_target_reads']==0,
++        'dynamic_flag_exact_bool':type(dynamic['static']) is bool and dynamic['static'] is False,
++        'static_flag_exact_bool':type(static['static']) is bool and static['static'] is True,
++        'dynamic_node_map_exact_dict':type(dynamic['nodes']) is dict,
++        'static_node_map_exact_dict':type(static['nodes']) is dict,
++        'complete21_path_set':len(dynamic['nodes'])==21 and set(dynamic['nodes'])==set(PATHS),
++        'original_DFS_node_order':tuple(dynamic['nodes'])==tuple(dfs),
++        'one_static_root_in_order':tuple(static['nodes'])==((),),
++    }
++    save(out/'REFERENCE_DOMAIN_ORIGINAL_TYPES.json',{
++        'derived_inert_inspection':True,'new_scientific_calls':0,
++        'capture':{k:only(sel['reference_admission'])[k] for k in ('id','name','frame')},
++        'reference_type':type(ref).__name__,
++        'rows_type':type(ref['already_exposed_training_rows']).__name__,
++        'rows_typed':words(ref['already_exposed_training_rows']),
++        'original_G_status':ref['original_G_status'],
++        'new_bank_reads_type':type(ref['new_bank_target_reads']).__name__,
++        'new_bank_reads':ref['new_bank_target_reads'],
++        'dynamic_retained_class':dynamic['__retained_class__'],
++        'static_retained_class':static['__retained_class__'],
++        'dynamic_flag_type':type(dynamic['static']).__name__,'dynamic_flag':dynamic['static'],
++        'static_flag_type':type(static['static']).__name__,'static_flag':static['static'],
++        'dynamic_nodes_type':type(dynamic['nodes']).__name__,
++        'static_nodes_type':type(static['nodes']).__name__,
++        'original_dynamic_key_order':words(tuple(dynamic['nodes'])),
++        'original_static_key_order':words(tuple(static['nodes'])),
++        'original_path_types':[{'path':words(k),'type':type(k).__name__,'item_types':[type(x).__name__ for x in k]} for k in dynamic['nodes']],
++        'expected_source_DFS_order':words(tuple(dfs)),'head_evaluation_PATHS':words(PATHS),
++        'old_V2_components':{**flags,'incorrect_BFS_required':tuple(dynamic['nodes'])==PATHS},
++        'root_features':{k:descriptor(t['nodes'][()]['head_tape']['features']) for k,t in (('dynamic',dynamic),('static',static))},
++        'original_core_source':admitted['source_files']['legacy/vendor/natural400_adaptive_actor_core.py'],
++        'original_reference_source':admitted['source_files']['research/mth_reference.py']})
++    for name,condition in flags.items():check('original reference domain:'+name,condition)
++    save(out/'MEMORY_PROPERTY_REVIEW.json',{'formula':'len(values)-len(missing)',
++        'source':admitted['source_files']['legacy/vendor/memory_codec.py'],
++        'no_field_synthesized':True,'rows':[{'row':i,'mode':m,'retained_class':v['__retained_class__'],
++            'field_names':list(v),'values_type':type(v['values']).__name__,
++            'missing_type':type(v['missing']).__name__,'values_length':len(v['values']),
++            'missing_length':len(v['missing']),'derived_visible_count':memory_visible(v)}
++            for i,p in enumerate(dynamic['packets']) for m,v in enumerate(p['memories'])]})
+     old=dynamic['owner'];old_arrays=owner_identity(old,profiles,check,'baseline')
+     check('same physical original owner/input/law',same(old,static['owner']) and same(dynamic['kernel'],static['kernel']) and same(dynamic['input_tape'],static['input_tape']) and same(dynamic['packets'],static['packets']) and same(dynamic['qualification_initial_fee'],static['qualification_initial_fee']) and same(dynamic['nodes'][()]['head_tape']['features'],static['nodes'][()]['head_tape']['features']))
+     summaries={};owners={};npzpins=admitted['rows']['OWNER_ARCHIVE_IDENTITIES.json'];final=ret['final']
+@@ -91,7 +155,7 @@
+                 check(name+':actual selected text realized:'+str((p,i)),output['payloads'][0]==proposed and output['decoded'][0]==(True,tuple(proposed),'ok'))
+                 for m,raw in enumerate(output['payloads']):
+                     pin=identity(raw);dec=output['decoded'][m];visible=output['visible'][m];mem=packet['memories'][m]
+-                    check(name+':saved codec original:'+str((p,i,m)),dec[0] is True and dec[2]=='ok' and visible['mode']==m and visible['output_bytes']==len(raw) and visible['sha256']==pin['sha256'] and visible['visible_sample_count']==mem['visible_count'] and visible['missing_sample_count']==len(mem['missing']))
++                    check(name+':saved codec original:'+str((p,i,m)),dec[0] is True and dec[2]=='ok' and visible['mode']==m and visible['output_bytes']==len(raw) and visible['sha256']==pin['sha256'] and visible['visible_sample_count']==memory_visible(mem) and visible['missing_sample_count']==len(mem['missing']))
+                     seen=ret['decoded_payloads'].get(pin['sha256'],[])
+                     check(name+':actual decode return bytes binding:'+str((p,i,m)),bool(seen) and all(x['mode']==m and x['returned_inert_digest']==digest(dec) for x in seen))
+                     originals.append((m,pin['sha256'],digest(dec[1])))
+@@ -130,7 +194,7 @@
+         check(label+':complete score domain',tuple(scored['exact_hard_scores'])==tuple(scored['gross_quality_f64'])==tuple(scored['singleton_target_external_moments'])==paths and scored['c0_backup_performed'] is False and scored['physical_path_probabilities_applied'] is False)
+         for p in paths:
+             for i,row in enumerate(scored['exact_hard_scores'][p]):
+-                gate();packet=tree['packets'][i];e=emitted[p][i];q=row['quality']['per_modality'];joint=sum(q,F())/8+min(q)/2;fee=row['fees'];units=15 if mode=='static' else 16+18*len(p);samples=sum(m['visible_count'] for m in packet['memories']);observed=sum(len(m['raw']) for m in packet['memories']);cost=F(units,2000)+F(1,1024)+F(samples,1<<24)
++                gate();packet=tree['packets'][i];e=emitted[p][i];q=row['quality']['per_modality'];joint=sum(q,F())/8+min(q)/2;fee=row['fees'];units=15 if mode=='static' else 16+18*len(p);samples=sum(memory_visible(m) for m in packet['memories']);observed=sum(len(m['raw']) for m in packet['memories']);cost=F(units,2000)+F(1,1024)+F(samples,1<<24)
+                 h=hashlib.sha256(('natural400.emission.v1:'+packet['identity']).encode())
+                 for raw in e['payloads']:h.update(len(raw).to_bytes(8,'big'));h.update(raw)
+                 check(label+':exact joint/fee/net:'+str((p,i)),type(q) is tuple and len(q)==4 and all(type(x) is F and 0<=x<=1 for x in q) and row['quality']['joint']==row['gross_quality']==joint and row['external_net_reward']==joint-cost and fee['external_total_fee']==cost and fee['operation_fee']==F(units,2000) and fee['setup_fee']==F(1,1024) and fee['copy_fee']==F(samples,1<<24) and fee['abstract_path_units']==units and fee['visible_sample_count']==samples and fee['observed_payload_bytes']==observed and fee['mode']==mode and fee['depth']==len(p) and row['target_identity']==target_ids[i] and row['observation_identity']==packet['identity'] and row['emission_identity']==h.hexdigest() and row['hard_codec_gradient_claimed'] is False and row['proposal_identity'] is None and same(float(joint),float(scored['gross_quality_f64'][p][i])))
+@@ -162,7 +226,7 @@
+         check(name+':complete actually returned objective',same(o,row['value']) and any(same(o,v) for n,v in ret['snapshots'].items() if n.endswith('_complete_hard_objective')) and o['old_factors_reused']==0 and o['new_native_forward_scalars']==(0 if o['static'] else 20) and o['hard_decoder_derivative'] is False and o['Gaussian_or_continuous_leaf_fixture'] is False and o['outward_interval_or_real_gain_certificate'] is False and tuple(o['values'])==tuple(reversed(paths)))
+         check(name+':exact fixed physical source and extra root fee',o['original_control_tree']==tree['identity'] and same(o['extra_root_fee'],tree['qualification_initial_fee']) and same(o['row_fixed_fee'],o['base_setup_copy_fee']+o['extra_root_fee']) and same(o['context_values'],o['values'][()]-o['row_fixed_fee']))
+         for i,packet in enumerate(tree['packets']):
+-            base=F(6 if o['static'] else 7,2000)+F(1,1024)+F(sum(m['visible_count'] for m in packet['memories']),1<<24)
++            base=F(6 if o['static'] else 7,2000)+F(1,1024)+F(sum(memory_visible(m) for m in packet['memories']),1<<24)
+             check(name+':once-only nominal root fee:'+str(i),same(float(o['base_setup_copy_fee'][i]),float(base)))
+         check(name+':emit/refine F64 words',same(o['emit_fee_f64'],9*.0005) and same(o['refine_fee_f64'],18*.0005))
+         for p in paths:
+@@ -197,6 +261,14 @@
+     objectives=audit_objectives(admitted,ret,ref,out,check,gate)
+     final=ret['final'];result=admitted['result']
+     check('complete public seal/hard-score/fee projection',equal_json(human(final['generation_seal']),result['complete_generation_seal']) and equal_json(human(final['fee_contract']),result['fee_contract']) and all(equal_json(human(final['hard_scores'][k]['exact_hard_scores']),result['hard_scores'][k]) for k in ENDPOINTS))
+-    check('actual counts and planned counts kept distinct',same(final['actual_named_counts'],result['actual_named_counts']) and final['planned_semantic_counts']==result['planned_semantic_counts'])
++    # Public JSON has the producer's explicit tuple-to-list/sorted-key
++    # projection; it never asserted preservation of those original types.
++    save(out/'COUNT_REPORT_TYPED_TO_JSON_REVIEW.json',{
++        'actual_original_typed':words(final['actual_named_counts']),
++        'planned_original_typed':words(final['planned_semantic_counts']),
++        'actual_public_JSON':result['actual_named_counts'],
++        'planned_public_JSON':result['planned_semantic_counts'],
++        'conversion_source':admitted['source_files']['legacy/runner/actor72_io.py']})
++    check('actual counts and planned counts kept distinct',equal_json(human(final['actual_named_counts']),result['actual_named_counts']) and equal_json(human(final['planned_semantic_counts']),result['planned_semantic_counts']))
+     save(out/'COMPLETE_STUDY_RETURN.words.json',{'original_capture':admitted['rows']['CAPTURE_LOCATORS.json']['complete_result'],'derived_exact_word_projection':True,'complete_value':words(final)})
+     return {'original_capture':admitted['rows']['CAPTURE_LOCATORS.json']['complete_result'],'captures':2353,'events':2,'frames':2355,'groups':ret['groups'],'actual_named_calls':1063,'native_callbacks':167,'native_linearize':40,'native_VJP':0,'new_hard_bundles':46,'new_hard_payloads':184,'complete_owner_archives':2,'changed_words_each':9714,'source_target_reads':0,'objectives':objectives,'same_owner_static_exact_paths':len(dominance),'owner_reports':owner_report}
+--- v2/mta_contract.py
++++ v3/mta_contract.py
+@@ -1,7 +1,7 @@
+ """Fixed read-only admission of the completed hard-head experiment."""
+ from pathlib import Path
+-ROOT=Path('/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v2')
+-OUTPUT=ROOT/'first_readback_v2'
++ROOT=Path('/home/qian-qi/work/ndu-missing-text-readonly-29c21622-20261227-v3')
++OUTPUT=ROOT/'first_readback_v3'
+ ORIGINAL=Path('/home/qian-qi/work/ndu-missing-text-hard-head-29c21622-20261226-v2')
+ SCIENCE_OUTPUT=ORIGINAL/'first_hard_text_q1'
+ JOB='1a2b5c3c86d-d253-39824'
+--- v2/run_missing_text_readonly.py
++++ v3/run_missing_text_readonly.py
+@@ -74,7 +74,7 @@
+           'native_weighted_adapter','hard_ndu_actor','mth_study','mth_objective','natural400_adaptive_actor_core',
+           'natural400_objective','memory_codec','neural_media_codecs'))]
+         check('no scientific module imported',not forbidden)
+-        result={'schema':'ndu.missing-text-hard-head.independent-readback.v2','passed':True,
++        result={'schema':'ndu.missing-text-hard-head.independent-readback.v3','passed':True,
+              'original_job_id':JOB,'original_status':'succeeded','original_exit_code':0,
+              'original_G_status':'FAILED','original_G_relabelled':False,
+              'original_source_commit':COMMIT,'original_source_manifest_sha256':SOURCE_SHA,
+@@ -111,7 +111,7 @@
+         try:archive=preserve(out,out.with_name(out.name+'.original.zip'),LIMITS['archive_cap'])
+         except BaseException as e:error_row(errors,'archive',e);archive={'preservation_passed':False}
+         passed=result is not None and error is None and not errors and archive['preservation_passed']
+-        receipt={'schema':'ndu.missing-text-hard-head.independent-readback.receipt.v2','passed':passed,
++        receipt={'schema':'ndu.missing-text-hard-head.independent-readback.receipt.v3','passed':passed,
+              'error':error,'finalization_errors':list(errors),'archive':archive,'new_scientific_calls':0,
+              'normal_complete_durable_exit0_separately_required':True,'total_wall_seconds':time.monotonic()-ENTERED}
+         try:save(out.with_name(out.name+'.RECEIPT.json'),receipt)

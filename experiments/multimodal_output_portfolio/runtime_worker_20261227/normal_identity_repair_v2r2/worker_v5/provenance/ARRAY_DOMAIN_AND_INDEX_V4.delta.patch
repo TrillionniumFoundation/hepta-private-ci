@@ -1,0 +1,214 @@
+--- v3/compile/run_worker_contracts.py
++++ v4/compile/run_worker_contracts.py
+@@ -313,8 +313,8 @@
+         '--test', 'worker_integration', '--', '--test-threads=1', '--nocapture'], env, 150)
+     # Actual test output is preserved above before parsing it.
+     stdout = (run / 'CARGO_TEST.stdout.original').read_bytes()
+-    if b'test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' not in stdout:
+-        raise ValueError('Exact sixteen worker integration tests did not report success')
++    if b'test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' not in stdout:
++        raise ValueError('Exact seventeen worker integration tests did not report success')
+     executable_rows = []
+     for line in stdout.splitlines():
+         if not line.startswith(b'{'):
+@@ -346,7 +346,7 @@
+             built = worker / original.relative_to(source / 'rust')
+             if built.read_bytes() != original.read_bytes():
+                 raise ValueError('Compiled worker source changed')
+-    return {'metadata': metadata, 'cargo_test': result, 'tests_passed': 16,
++    return {'metadata': metadata, 'cargo_test': result, 'tests_passed': 17,
+             'compiled_real_types': True, 'stub_types': False,
+             'research_calls': 0, 'target_reads': 0, 'main_edits': 0, 'git_invocations': 0,
+             'registered_in_main': False, 'actual_test_process_dispatch': True, 'scientific_backend_dispatches': 0,
+@@ -429,7 +429,7 @@
+             'passed': error is None and not finalize_errors, 'error': error,
+             'finalization_errors': finalize_errors, 'result': answer,
+             'wall_seconds': time.monotonic() - start,
+-            'scope': 'real main types, actual artifact inspection/process integration, sixteen tests; zero scientific backend calls'}
++            'scope': 'real main types, actual artifact inspection/process integration, seventeen tests; zero scientific backend calls'}
+         save(run, 'RESULT.json', report)
+         try:
+             if source is not None:
+--- v3/pure/qualify_array_domains.py
++++ v4/pure/qualify_array_domains.py
+@@ -0,0 +1,47 @@
++"""Seven fixed stdlib-only packing checks; no numerical candidate import."""
++import argparse
++from pathlib import Path
++import struct
++import sys
++sys.dont_write_bytecode=True
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'python'))
++from artifact_wire import array_domain,canonical,put,descriptor
++
++def main():
++    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)
++    root=parser.parse_args().output;root.mkdir(mode=0o700,exist_ok=False)
++    pack=lambda values:struct.pack('<%dd'%len(values),*values)
++    cases=(
++      ('D01_finite','finite',pack([0.,-1.,1.]),None,False),
++      ('D02_forced_emit_log','log_policy',pack([0.,-float('inf'),-float('inf')]),pack([1.,0.,0.]),False),
++      ('D03_nan_log','log_policy',pack([float('nan'),-float('inf'),-float('inf')]),pack([1.,0.,0.]),True),
++      ('D04_posinf_log','log_policy',pack([float('inf'),-float('inf'),-float('inf')]),pack([1.,0.,0.]),True),
++      ('D05_nonzero_policy_neginf','log_policy',pack([0.,-float('inf'),-float('inf')]),pack([1.,.25,0.]),True),
++      ('D06_zero_policy_finite_log','log_policy',pack([0.,-1.,-float('inf')]),pack([1.,0.,0.]),True),
++      ('D07_finite_domain_neginf','finite',pack([0.,-float('inf'),0.]),None,True),
++    )
++    records=[]
++    for name,domain,raw,policy,reject in cases:
++        request={'name':name,'shape':[3],'domain':domain,'raw_hex':raw.hex(),
++                 'policy_hex':None if policy is None else policy.hex(),'expect_rejection':reject}
++        put(root/(name+'.REQUEST.json'),canonical(request))
++        result=None;error=None
++        try:result=array_domain(raw,[3],domain=domain,policy_raw=policy)
++        except ValueError as exc:error={'type':type(exc).__name__,'message':str(exc)}
++        original={'request':request,'result':result,'error':error,'original_words':descriptor(raw)}
++        # The complete observed return/error is retained before inspection.
++        put(root/(name+'.RETURN.json'),canonical(original));records.append(original)
++        if (error is not None)!=reject:raise AssertionError('Fixed packing-domain outcome: '+name)
++        if not reject:
++            if not result['raw_words_unchanged']:raise AssertionError('Original bytes retained')
++            if domain=='log_policy' and (result['negative_infinity_words']!=2
++                or result['paired_policy']!=descriptor(policy)):
++                raise AssertionError('Exact original policy-mask binding')
++    if any(n in sys.modules for n in ('numpy','worker_ndu','qvi_batch','native_c0_client')):
++        raise AssertionError('Packing-only test must not import candidate')
++    report={'passed':True,'cases':len(records),'returns':2,'expected_rejections':5,
++            'records':records,'candidate_imports':0,'model_or_native_calls':0}
++    put(root/'RESULT.json',canonical(report))
++    print('packing_domain_cases=7 passed=7 returned=2 rejected=5 candidate_imports=0',flush=True)
++    return 0
++if __name__=='__main__':raise SystemExit(main())
+--- v3/python/artifact_wire.py
++++ v4/python/artifact_wire.py
+@@ -46,6 +46,39 @@
+     if token(a)!=token(b) or len(raw)!=a.st_size:raise ValueError('File changed')
+     return raw
+ def descriptor(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
++def array_domain(raw,shape,*,domain='finite',policy_raw=None):
++    """Validate saved F64 words without changing any byte or recomputing log.
++
++    The sole nonfinite result domain is log_policy: -inf iff the paired actual
++    policy word equals zero. NaN, +inf and every other array's inf are refused.
++    This is a domain/paired-mask check, not a new numerical log evaluation.
++    """
++    if (type(raw) is not bytes or type(shape) not in (tuple,list)
++        or any(type(n) is not int or n<0 for n in shape)
++        or len(raw)!=8*math.prod(shape)):
++        raise ValueError('Exact F64 array words and shape')
++    result={'domain':domain,'nonfinite_words':0,'raw_words_unchanged':True}
++    if domain=='finite':
++        if policy_raw is not None:raise ValueError('Finite domain has no policy pair')
++        if any(not math.isfinite(x) for (x,) in struct.iter_unpack('<d',raw)):
++            raise ValueError('Finite result array required')
++    elif domain=='log_policy':
++        if type(policy_raw) is not bytes or len(policy_raw)!=len(raw):
++            raise ValueError('Actual same-shape policy words required')
++        zeros=0
++        for (x,),(p,) in zip(struct.iter_unpack('<d',raw),struct.iter_unpack('<d',policy_raw)):
++            if not math.isfinite(p) or not 0<=p<=1:
++                raise ValueError('Finite probability policy word required')
++            if math.isnan(x) or x==math.inf:
++                raise ValueError('NaN/+inf log_policy is invalid')
++            if (x==-math.inf)!=(p==0):
++                raise ValueError('Log-policy -inf must match exactly the zero-policy mask')
++            zeros+=int(p==0)
++        result.update(nonfinite_words=zeros,negative_infinity_words=zeros,
++            policy_zero_words=zeros,paired_policy=descriptor(policy_raw),
++            paired_policy_shape=list(shape),logarithm_recomputed=False)
++    else:raise ValueError('Explicit result-array domain required')
++    return result
+ def checked(path,ref,cap):
+     if type(ref) is not dict or set(ref)!={'bytes','sha256'} or type(ref['bytes']) is not int:raise ValueError('Exact artifact reference')
+     raw=stable(path,cap)
+--- v3/python/worker_driver.py
++++ v4/python/worker_driver.py
+@@ -62,7 +62,7 @@
+     resources=request['resources'];out=no_symlink(args.output)
+     if out.exists():raise ValueError('Create-only owned output')
+     out.mkdir(mode=0o700,parents=False,exist_ok=False)
+-    failures=[];body=None;before=None;passed=False;exit_code=1
++    failures=[];body=None;before=None;passed=False;exit_code=1;complete_result_index=None
+     deadline=START+min(args.wall_millis,resources['wall_millis'])/1000
+     def gate():
+         if time.monotonic()>=deadline or time.time_ns()//1_000_000>=request['deadline_ms']:
+@@ -181,13 +181,14 @@
+                 'transport_outcome_is_not_scientific_qualification':True})
+             index=return_index(request,args.mode,files)
+             if sum(x['bytes'] for x in files.values())+len(index)>resources['retained_bytes']:raise ValueError('Final aggregate output cap')
+-            put(out/'RETURN_INDEX.bin',index);exit_code=0
++            complete_result_index=put(out/'RETURN_INDEX.bin',index);exit_code=0
+     except BaseException as e:
+         failures.append({'stage':'archive_or_final_gate','type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()})
+     if exit_code:
+         try:save('FINAL_FAILURE.json',{'errors':failures,'complete_result_index_is_authority':False})
+         except BaseException:pass
+     print(json.dumps({'mode':args.mode,'exit_code':exit_code,'request_sha256':request['request_sha256'],
++        'complete_result_index':complete_result_index,
+         'scientific_qualification_claimed':False,'failures':failures},sort_keys=True,allow_nan=False),flush=True)
+     return exit_code
+ if __name__=='__main__':raise SystemExit(main())
+--- v3/python/worker_ndu.py
++++ v4/python/worker_ndu.py
+@@ -8,7 +8,7 @@
+ import hashlib
+ from pathlib import Path
+ import struct
+-from artifact_wire import checked,put,canonical,descriptor
++from artifact_wire import checked,put,canonical,descriptor,array_domain
+ from worker_sources import scientific_paths
+ 
+ EXTRA_OPERATIONS=('worker_owner','worker_kernel','visible_admit','input_missing',
+@@ -109,11 +109,18 @@
+                     or not merge['passed'] or sum(x.size for x in flat.values())!=829263):
+                     raise ValueError('Complete 21-node chain and unique root/input return')
+                 arrays={};packed=bytearray()
+-                def add(name,a):
+-                    if type(a) is not np.ndarray or a.dtype!=np.dtype('<f8') or not np.isfinite(a).all():raise ValueError('Actual complete F64 result array')
+-                    raw=a.tobytes(order='C');offset=len(packed);packed.extend(raw)
++                def add(name,a,*,domain='finite',policy=None):
++                    if type(a) is not np.ndarray or a.dtype!=np.dtype('<f8'):raise ValueError('Actual complete F64 result array')
++                    if domain=='log_policy' and (not name.endswith('/log_policy') or type(policy) is not np.ndarray
++                        or policy.dtype!=np.dtype('<f8') or policy.shape!=a.shape):
++                        raise ValueError('Only original log_policy with its actual same-shape policy')
++                    raw=a.tobytes(order='C')
++                    value_domain=array_domain(raw,list(a.shape),domain=domain,
++                        policy_raw=None if policy is None else policy.tobytes(order='C'))
++                    offset=len(packed);packed.extend(raw)
+                     if len(packed)>64<<20:raise ValueError('Complete numeric array pack bound')
+-                    arrays[name]={'dtype':'<f8','shape':list(a.shape),'offset':offset,**descriptor(raw)}
++                    arrays[name]={'dtype':'<f8','shape':list(a.shape),'offset':offset,
++                        'value_domain':value_domain,**descriptor(raw)}
+                 for name,a in flat.items():add('gradient/'+name,a)
+                 for name,a in upstream.items():add('upstream/'+name,a)
+                 add('input/encoded',tree.input_tape.output);add('fees/qualification_initial',fee)
+@@ -123,7 +130,8 @@
+                     add(prefix+'readout',node.readout_tape.output)
+                     for m,(raw,out,bar) in enumerate(zip(node.head_tape.raws,node.head_tape.outputs,bars['head_bars'][path])):
+                         add(prefix+'head_%d_raw'%m,raw);add(prefix+'head_%d_output'%m,out);add(prefix+'head_%d_bar'%m,bar)
+-                    for name in ('actor_logits','policy','log_policy','log_reach'):add(prefix+name,getattr(node,name))
++                    for name in ('actor_logits','policy','log_reach'):add(prefix+name,getattr(node,name))
++                    add(prefix+'log_policy',node.log_policy,domain='log_policy',policy=node.policy)
+                     for name in ('gross','moments','values','action_values','action_posteriors'):add(prefix+name,getattr(obj,name)[path])
+                     for name,a in bars['state_bars'][path].items():add(prefix+'local_state_bar/'+name,a)
+                     add(prefix+'actor_logit_bar',bars['actor_logit_bars'][path])
+--- v3/rust/tests/worker_integration.rs
++++ v4/rust/tests/worker_integration.rs
+@@ -148,3 +148,17 @@
+         let mut c=f.config.clone();c.input_boundary=input_boundary;
+         assert!(matches!(BoundedNumericWorker::new(c),Err(RuntimeExecutionError::Rejected)));
+     }assert_eq!(fs::read_dir(&f.config.owned_runs).unwrap().count(),0);}
++
++#[test]fn actual_packing_domains_preserve_forced_emit_and_reject_mismatches(){
++    let base=PathBuf::from(std::env::var("WORKER_TEST_ROOT").unwrap());
++    let source=PathBuf::from(std::env::var("WORKER_SOURCES").unwrap());
++    let result=std::process::Command::new(std::env::var("WORKER_PYTHON").unwrap())
++        .args(["-I","-B"]).arg(source.parent().unwrap().join("pure/qualify_array_domains.py"))
++        .arg("--output").arg(base.join("packing_domains"))
++        .output().expect("fixed stdlib packing helper process");
++    fs::write(base.join("packing_domains.stdout.original"),&result.stdout).unwrap();
++    fs::write(base.join("packing_domains.stderr.original"),&result.stderr).unwrap();
++    assert!(result.status.success(),"{}",String::from_utf8_lossy(&result.stderr));
++    assert!(String::from_utf8_lossy(&result.stdout).contains("packing_domain_cases=7 passed=7 returned=2 rejected=5 candidate_imports=0"));
++    assert!(base.join("packing_domains/RESULT.json").is_file());
++}

@@ -1,0 +1,787 @@
+{
+  "actual_counts": {
+    "before_compute_entered": 20,
+    "before_compute_returned": 20,
+    "capture_callbacks_entered": 49,
+    "capture_callbacks_returned": 49,
+    "captures_durable": 49,
+    "captures_recorded": 49,
+    "case_or_final_flushes_returned": 9,
+    "complete_qualifier_counts": {
+      "attempted": 20,
+      "expected_rejections": 4,
+      "returned": 16
+    },
+    "confirmed_call_outcomes": 20,
+    "events_durable": 0,
+    "events_recorded": 0,
+    "exception_callbacks_observed": 4,
+    "frontier": {
+      "append_bytes": 415613,
+      "closed": true,
+      "completed_frames": 49,
+      "durable_bytes": 415613,
+      "durable_frames": 49,
+      "groups_acknowledged": 9,
+      "last_durable_frame_sha256": "4884490f8ad9be2a779ee92df88880669462f94d2ee5dadfd25a8910b3985d3d",
+      "open_frame": null,
+      "pending_complete_frames": [],
+      "poisoned": false,
+      "schema": "hepta.pure-group-frontier.v4"
+    },
+    "normal_return_callbacks_observed": 16,
+    "null_or_unknown_is_not_zero": true,
+    "observed_callbacks": [
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000001_common_state_request",
+        "sequence": 1
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000002_common_state_returned",
+        "sequence": 2
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000003_zero_owner_request",
+        "sequence": 3
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000004_zero_owner_returned",
+        "sequence": 4
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000005_old_zero_request",
+        "sequence": 5
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000006_old_zero_returned",
+        "sequence": 6
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000007_new_zero_request",
+        "sequence": 7
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000008_new_zero_returned",
+        "sequence": 8
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000009_old_zero_vjp_request",
+        "sequence": 9
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000010_old_zero_vjp_returned",
+        "sequence": 10
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000011_new_zero_vjp_request",
+        "sequence": 11
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000012_new_zero_vjp_returned",
+        "sequence": 12
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000013_R01_zero_endpoint_report_before_assert",
+        "sequence": 13
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000014_null_state_request",
+        "sequence": 14
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000015_null_state_returned",
+        "sequence": 15
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000016_null_owner_request",
+        "sequence": 16
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000017_null_owner_returned",
+        "sequence": 17
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000018_old_null_request",
+        "sequence": 18
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000019_old_null_returned",
+        "sequence": 19
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000020_learned_null_request",
+        "sequence": 20
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000021_learned_null_returned",
+        "sequence": 21
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000022_R02_old_moment_null_report_before_assert",
+        "sequence": 22
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000023_mixed_owner_request",
+        "sequence": 23
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000024_mixed_owner_returned",
+        "sequence": 24
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000025_mixed_forward_request",
+        "sequence": 25
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000026_mixed_forward_returned",
+        "sequence": 26
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000027_mixed_vjp_request",
+        "sequence": 27
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000028_mixed_vjp_returned",
+        "sequence": 28
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000029_fraction_reference_request",
+        "sequence": 29
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000030_fraction_reference_returned",
+        "sequence": 30
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000031_R03_fraction_forward_vjp_report_before_assert",
+        "sequence": 31
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000032_signed_state_request",
+        "sequence": 32
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000033_signed_state_returned",
+        "sequence": 33
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000034_signed_forward_request",
+        "sequence": 34
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000035_signed_forward_returned",
+        "sequence": 35
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000036_R04_signed_mass_words_report_before_assert",
+        "sequence": 36
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000037_reject_mix_request",
+        "sequence": 37
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000038_reject_mix_exception",
+        "sequence": 38
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000039_R05_mixture_reject_report_before_assert",
+        "sequence": 39
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000040_reject_phi_request",
+        "sequence": 40
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000041_reject_phi_exception",
+        "sequence": 41
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000042_R06_potential_reject_report_before_assert",
+        "sequence": 42
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000043_reject_l1_request",
+        "sequence": 43
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000044_reject_l1_exception",
+        "sequence": 44
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000045_R07_l1_helper_reject_report_before_assert",
+        "sequence": 45
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000046_reject_tape_request",
+        "sequence": 46
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000047_reject_tape_exception",
+        "sequence": 47
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000048_R08_tape_reject_report_before_assert",
+        "sequence": 48
+      },
+      {
+        "callback_returned": true,
+        "capture_returned": true,
+        "fingerprint_returned": true,
+        "name": "readout_000049_complete_result",
+        "sequence": 49
+      }
+    ],
+    "pending_callback": null,
+    "request_callback_refused_before_call": [],
+    "request_callbacks_observed": 20,
+    "request_returned_but_computation_outcome_unknown": [],
+    "typed_readbacks_returned": 49
+  },
+  "all_49_typed_originals_verified": true,
+  "bank_or_target_reads": 0,
+  "candidate_result": {
+    "cases": [
+      {
+        "actual_counts": {
+          "attempted": 6,
+          "expected_rejections": 0,
+          "returned": 6
+        },
+        "checks": {
+          "mix_gradient_retained": true,
+          "output_words": true,
+          "potential_gradient_zero": true,
+          "state_vjp_words": true
+        },
+        "details": {
+          "scope": "Common admitted domain; the mix endpoint has its one-sided derivative."
+        },
+        "name": "R01_zero_endpoint",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 10,
+          "expected_rejections": 0,
+          "returned": 10
+        },
+        "checks": {
+          "actual_old_rounding_allowance": true,
+          "new_exact_dyadic_difference": true,
+          "real_mass_null": true,
+          "real_moment_null": true
+        },
+        "details": {
+          "epsilon": {
+            "fraction_denominator_decimal": "256",
+            "fraction_numerator_decimal": "1"
+          },
+          "no_future_unobservability_claim": true
+        },
+        "name": "R02_old_moment_null",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 14,
+          "expected_rejections": 0,
+          "returned": 14
+        },
+        "checks": {
+          "boundary_bar": true,
+          "learned": true,
+          "mass_bar": true,
+          "mix_bar": true,
+          "output": true,
+          "potentials_bar": true
+        },
+        "details": {
+          "boundary_bar": {
+            "coordinates": 16,
+            "maximum_allowed": {
+              "fraction_denominator_decimal": "990352031428304274894880768",
+              "fraction_numerator_decimal": "6980579422424269"
+            },
+            "maximum_error": {
+              "fraction_denominator_decimal": "57646075230342352",
+              "fraction_numerator_decimal": "3"
+            },
+            "passed": true
+          },
+          "learned": {
+            "coordinates": 16,
+            "maximum_allowed": {
+              "fraction_denominator_decimal": "562949953421312",
+              "fraction_numerator_decimal": "2083"
+            },
+            "maximum_error": {
+              "fraction_denominator_decimal": "1",
+              "fraction_numerator_decimal": "0"
+            },
+            "passed": true
+          },
+          "mass_bar": {
+            "coordinates": 784,
+            "maximum_allowed": {
+              "fraction_denominator_decimal": "2251799813685248",
+              "fraction_numerator_decimal": "11265"
+            },
+            "maximum_error": {
+              "fraction_denominator_decimal": "36028797018963968",
+              "fraction_numerator_decimal": "1"
+            },
+            "passed": true
+          },
+          "mix_bar": {
+            "coordinates": 8,
+            "maximum_allowed": {
+              "fraction_denominator_decimal": "10141204801825835211973625643008",
+              "fraction_numerator_decimal": "39228604554210705407"
+            },
+            "maximum_error": {
+              "fraction_denominator_decimal": "36893488147419103232",
+              "fraction_numerator_decimal": "1"
+            },
+            "passed": true
+          },
+          "output": {
+            "coordinates": 32,
+            "maximum_allowed": {
+              "fraction_denominator_decimal": "2535301200456458802993406410752",
+              "fraction_numerator_decimal": "11529215046068469759"
+            },
+            "maximum_error": {
+              "fraction_denominator_decimal": "9223372036854775808",
+              "fraction_numerator_decimal": "1"
+            },
+            "passed": true
+          },
+          "potentials_bar": {
+            "coordinates": 3136,
+            "maximum_allowed": {
+              "fraction_denominator_decimal": "70368744177664",
+              "fraction_numerator_decimal": "257"
+            },
+            "maximum_error": {
+              "fraction_denominator_decimal": "1",
+              "fraction_numerator_decimal": "0"
+            },
+            "passed": true
+          }
+        },
+        "name": "R03_fraction_forward_vjp",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 16,
+          "expected_rejections": 0,
+          "returned": 16
+        },
+        "checks": {
+          "actual_feature_bound": true,
+          "negative_mass_preserved": true,
+          "negative_zero_preserved": true,
+          "original_unchanged": true
+        },
+        "details": {
+          "mass_l1_units": [
+            [
+              {
+                "integer_decimal": "202402253307312056507003236571643490493709280983929012738484511872688527008644608753366827709142186163005657124604980872300847708532654747185163915273718452700962540069561383507614306665975426758996577647225700693225624163470843403823562095352211347645694383130256076356418891305616422110153835346376444946158344734886592512"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              },
+              {
+                "integer_decimal": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+              }
+            ]
+          ],
+          "no_clipping": true
+        },
+        "name": "R04_signed_mass_words",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 17,
+          "expected_rejections": 1,
+          "returned": 16
+        },
+        "checks": {
+          "rejected": true
+        },
+        "details": {
+          "outside": "[0,1]"
+        },
+        "name": "R05_mixture_reject",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 18,
+          "expected_rejections": 2,
+          "returned": 16
+        },
+        "checks": {
+          "rejected": true
+        },
+        "details": {
+          "outside": "[-1,1]"
+        },
+        "name": "R06_potential_reject",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 19,
+          "expected_rejections": 3,
+          "returned": 16
+        },
+        "checks": {
+          "rejected": true
+        },
+        "details": {
+          "scope": "Isolated L1 helper, not an admitted State."
+        },
+        "name": "R07_l1_helper_reject",
+        "passed": true
+      },
+      {
+        "actual_counts": {
+          "attempted": 20,
+          "expected_rejections": 4,
+          "returned": 16
+        },
+        "checks": {
+          "rejected": true
+        },
+        "details": {
+          "identity_recomputed": false
+        },
+        "name": "R08_tape_reject",
+        "passed": true
+      }
+    ],
+    "counts": {
+      "attempted": 20,
+      "expected_rejections": 4,
+      "returned": 16
+    },
+    "head_matmuls": 0,
+    "models": 0,
+    "native_C0_calls": 0,
+    "passed": true,
+    "physical_rollouts": 0,
+    "records_before_final": 48,
+    "records_expected_on_normal_completion": 49,
+    "schema": "natural400.learned-readout.pure-cases.v1",
+    "scope": "Only the small local readout. Full-tree VJP/fee checks are separate.",
+    "target_reads": 0
+  },
+  "class_snapshot_counts": {
+    "learned_mass_readout.Owner": 14,
+    "learned_mass_readout.Tape": 7,
+    "natural400_readout.StateWords": 19,
+    "natural400_readout.Tape": 10
+  },
+  "foundation_calls": 0,
+  "full_tree_calls": 0,
+  "head_calls": 0,
+  "input_binding": {
+    "bytes": 560,
+    "sha256": "f40ccc1e067036929d1c3f236dd4c20d0b4eb141a2b100d967855716bc0da4e1"
+  },
+  "native_C0_calls": 0,
+  "new_storage_qualification_calls": 0,
+  "numerical_scope": "Only the unchanged fixed local readout cases; no NDU, tariff, head or global VJP claim.",
+  "old_per_call_durable_semantics_inherited": false,
+  "passed": true,
+  "prior_storage": {
+    "actual_normal_process_child_archives_and_matching_close_required": true,
+    "archives": {
+      "outer": {
+        "bytes": 75521809,
+        "sha256": "4c2c49f7ba1a49cb7e10cf7090fd78c3579eab54c6881e1dff24a1e27b006aaf"
+      },
+      "science": {
+        "bytes": 37615108,
+        "sha256": "f9f2d494952472433ada9db71736381d1d9a5ad4713d765809799dc94f6b8c76"
+      }
+    },
+    "binding": {
+      "bytes": 5547,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-group-storage-29c21622-20261226-v2/ACTUAL_SUCCESS_BINDING.json",
+      "sha256": "e1c0706e3a03c2839e4d8f3263ff831e689835f81d79df74f1f55f5efb106c32"
+    },
+    "new_model_calls": 0,
+    "new_pure_case_calls": 0,
+    "new_qualification_or_model_calls": 0,
+    "normal_job_id": "1a2b4a130bf-d253-35e89",
+    "normal_log_consistency": {
+      "actual_normal_log_cursors_hex_and_status_counts_match": true,
+      "job_id": "1a2b4a130bf-d253-35e89",
+      "passed": true,
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "eof": true,
+          "offset": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 747,
+          "eof": true,
+          "offset": 0,
+          "sha256": "a9a565a6b151534b5b1d7fb1ee524d72872757f3ddcf11e0cc50f59172404aca"
+        }
+      }
+    },
+    "passed": true,
+    "published_commit": "0ce0523d416052508f9d851ff70ba8428f61874d",
+    "revalidation": {
+      "PROCESS": {
+        "bytes": 1053,
+        "sha256": "1dacdbd8273691c48e38b58cd15afb043ff2042d10e037ae7c2283a30dbcd71b"
+      },
+      "RESULT": {
+        "bytes": 161105,
+        "sha256": "0da1d3ee49d4793bcfde38965a59581eddfa939c97c4309836f72352abfcdaec"
+      },
+      "actual_count_totals": {
+        "actual_returned_calls": 12,
+        "captures_attempted": 26,
+        "captures_durable": 18,
+        "captures_recorded": 25,
+        "durable_return_calls": 8,
+        "events_recorded": 39,
+        "frame_sequences_attempted": 65,
+        "frames_completed": 64,
+        "frames_durable": 57,
+        "group_fsync_attempted": 15,
+        "group_fsync_returned": 14,
+        "recorded_return_calls": 11
+      },
+      "case_reports_verified": 10,
+      "cases": [
+        "G01_pending_reuse_and_tick",
+        "F01_partial_tail",
+        "F02_sync_failure",
+        "F03_readback_failure",
+        "B01_frame_count",
+        "B02_byte_boundary",
+        "B03_oversized_singleton",
+        "B04_deadline_finalize",
+        "F04_close_metadata_write",
+        "F05_close_directory_sync"
+      ],
+      "expected_failed_closes": 5,
+      "new_model_calls": 0,
+      "outer_normal_success_and_complete_archives_separately_required": true,
+      "passed": true,
+      "published_commit": "0ce0523d416052508f9d851ff70ba8428f61874d",
+      "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162"
+    },
+    "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162"
+  },
+  "published_commit": "b8758836dab231abfa06e37bed7311afe63be901",
+  "readback_file": {
+    "bytes": 94398,
+    "sha256": "eaf4b02508f63e70e7883a9920a52cebf0518f616ea9342d7e49a8d6739bffc8"
+  },
+  "recording_profile": "pure_research_group_commit_v4",
+  "schema": "natural400.readout-pure-qualification.v1",
+  "source_manifest_sha256": "23314733bbc814c8be48c416b35ae9bfddbee0e09739c406dacf0a82e443eb5c",
+  "training_updates": 0,
+  "typed_registry": {
+    "learned_mass_readout.Owner": [
+      "potentials",
+      "mix",
+      "identity"
+    ],
+    "learned_mass_readout.Tape": [
+      "owner",
+      "legacy_tape",
+      "masses",
+      "learned",
+      "output",
+      "exact_cell_mass_l1_units",
+      "identity"
+    ],
+    "natural400_readout.StateWords": [
+      "boundary",
+      "active",
+      "age",
+      "escape",
+      "identity"
+    ],
+    "natural400_readout.Tape": [
+      "state",
+      "output",
+      "mass_error",
+      "identity"
+    ]
+  },
+  "work_wall_seconds": 22.712010019000445
+}

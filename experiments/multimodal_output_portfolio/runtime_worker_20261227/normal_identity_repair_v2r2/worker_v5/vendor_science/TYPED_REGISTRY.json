@@ -1,0 +1,444 @@
+{
+  "Fraction": "Canonical signed numerator and positive denominator,4096bit.",
+  "Popen_or_live_native_session_retained": false,
+  "classes": {
+    "builtins.function": [],
+    "hcsn_weighted_adapter.StatePullback": [
+      "owner",
+      "full_state",
+      "children",
+      "probability_plus",
+      "current_fee",
+      "features",
+      "profile",
+      "layout"
+    ],
+    "hcsn_weighted_adapter.StateStep": [
+      "owner",
+      "full_state_words",
+      "features",
+      "steps",
+      "current_fees",
+      "values",
+      "profile",
+      "layout"
+    ],
+    "initial_walsh_field.Owner": [
+      "gain",
+      "bias",
+      "mix",
+      "mode",
+      "identity"
+    ],
+    "initial_walsh_field.Tape": [
+      "owner",
+      "source_manifest_sha256",
+      "body",
+      "encoded",
+      "adapter",
+      "embedding",
+      "missing",
+      "z",
+      "old_raw",
+      "projected",
+      "projected_boundary",
+      "mass_logits",
+      "probability",
+      "cold_mass",
+      "deposition_derivative",
+      "raw",
+      "state",
+      "identity"
+    ],
+    "learned_mass_readout.Owner": [
+      "potentials",
+      "mix",
+      "identity"
+    ],
+    "learned_mass_readout.Tape": [
+      "owner",
+      "legacy_tape",
+      "masses",
+      "learned",
+      "output",
+      "exact_cell_mass_l1_units",
+      "identity"
+    ],
+    "memory_codec.Memory": [
+      "mode",
+      "raw",
+      "values",
+      "missing",
+      "sha256"
+    ],
+    "native_weighted_adapter.NativeScalarStep": [
+      "value",
+      "mean",
+      "z",
+      "denominator",
+      "g_z",
+      "residual",
+      "weights",
+      "coefficient_derivatives",
+      "feature_derivatives",
+      "monotonicity_margin",
+      "probability_plus",
+      "complement",
+      "increments",
+      "increment_probability_derivatives",
+      "coefficients",
+      "native_primal",
+      "conditioning_digest",
+      "profile"
+    ],
+    "native_weighted_adapter.NativeWeightedAdapter": [
+      "q",
+      "driver",
+      "native_binding",
+      "forward",
+      "pullback"
+    ],
+    "natural400_core.Owner": [
+      "input_weights",
+      "head_owner",
+      "body",
+      "adapter",
+      "driver_raw",
+      "actor_w",
+      "actor_b",
+      "identity"
+    ],
+    "natural400_heads.HeadOwner": [
+      "weights",
+      "biases",
+      "identity"
+    ],
+    "natural400_heads.HeadTape": [
+      "owner_identity",
+      "features",
+      "raws",
+      "outputs",
+      "identity"
+    ],
+    "natural400_input.Tape": [
+      "owner",
+      "embedding",
+      "missing",
+      "stem_raw",
+      "stem",
+      "joined",
+      "fusion_raw",
+      "output",
+      "identity"
+    ],
+    "natural400_input.Weights": [
+      "stem_w",
+      "stem_b",
+      "fusion_w",
+      "fusion_b",
+      "identity"
+    ],
+    "natural400_kernel.FrozenInnovationKernel": [
+      "weight",
+      "bias",
+      "source_id"
+    ],
+    "natural400_kernel.SignalStep": [
+      "owner",
+      "action",
+      "raw",
+      "probability_plus"
+    ],
+    "natural400_learned_composed.Tape": [
+      "owner_identity",
+      "readout_owner_identity",
+      "readout_tape",
+      "head_tape",
+      "identity"
+    ],
+    "natural400_media.ObservedPacket": [
+      "memories",
+      "identity"
+    ],
+    "natural400_objective_walsh_readout_native.Objective": [
+      "tree",
+      "adapter",
+      "scope",
+      "binding",
+      "paths",
+      "gross",
+      "moments",
+      "values",
+      "action_values",
+      "action_posteriors",
+      "implicit_steps",
+      "row_fixed_fees",
+      "context_values",
+      "context_posterior",
+      "external_path_posterior",
+      "physical_path_mass",
+      "recursive_ndu",
+      "external_ce",
+      "proposal_bars",
+      "metrics",
+      "identity"
+    ],
+    "natural400_readout.StateWords": [
+      "boundary",
+      "active",
+      "age",
+      "escape",
+      "identity"
+    ],
+    "natural400_readout.Tape": [
+      "state",
+      "output",
+      "mass_error",
+      "identity"
+    ],
+    "natural400_walsh_core.Owner": [
+      "input_weights",
+      "head_owner",
+      "initial_weights",
+      "body",
+      "adapter",
+      "driver_raw",
+      "actor_w",
+      "actor_b",
+      "identity"
+    ],
+    "natural400_walsh_readout_core.Node": [
+      "path",
+      "state",
+      "readout_tape",
+      "head_tape",
+      "actor_features",
+      "actor_logits",
+      "soft_policy",
+      "policy",
+      "log_policy",
+      "log_reach",
+      "state_identity",
+      "signals",
+      "segments",
+      "segment_identities",
+      "segment_inputs",
+      "identity"
+    ],
+    "natural400_walsh_readout_core.Owner": [
+      "input_weights",
+      "head_owner",
+      "initial_weights",
+      "readout_weights",
+      "body",
+      "adapter",
+      "driver_raw",
+      "actor_w",
+      "actor_b",
+      "identity"
+    ],
+    "natural400_walsh_readout_core.Tree": [
+      "owner",
+      "input_tape",
+      "initial_tape",
+      "packets",
+      "kernel",
+      "static",
+      "nodes",
+      "ledger",
+      "qualification_initial_fee",
+      "profile",
+      "offsets",
+      "identity"
+    ],
+    "ndu_weighted_driver.Coefficients": [
+      "rho",
+      "cubic",
+      "amplitude",
+      "raw"
+    ],
+    "ndu_weighted_driver.ContinuationBox": [
+      "lower",
+      "upper"
+    ],
+    "qvi_batch.Rollout": [
+      "parameters",
+      "inputs",
+      "initial",
+      "steps"
+    ],
+    "qvi_batch.State": [
+      "boundary",
+      "active",
+      "age",
+      "escape"
+    ],
+    "qvi_batch.Step": [
+      "state",
+      "observations",
+      "drive",
+      "target",
+      "velocity",
+      "events"
+    ]
+  },
+  "maximum_integer_bits": 4096,
+  "origins": {
+    "builtins.function": {
+      "scope": "Empty frozen request/Patch callable attribute; reader never recreates executable code."
+    },
+    "hcsn_weighted_adapter.StatePullback": {
+      "bytes": 6659,
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d",
+      "source": "prior427/vendor_c0/legacy/hcsn_weighted_adapter.py"
+    },
+    "hcsn_weighted_adapter.StateStep": {
+      "bytes": 6659,
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d",
+      "source": "prior427/vendor_c0/legacy/hcsn_weighted_adapter.py"
+    },
+    "initial_walsh_field.Owner": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069",
+      "source": "prior427/research/initial_walsh_field.py"
+    },
+    "initial_walsh_field.Tape": {
+      "bytes": 12659,
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069",
+      "source": "prior427/research/initial_walsh_field.py"
+    },
+    "learned_mass_readout.Owner": {
+      "bytes": 9223,
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c",
+      "source": "candidate/learned_mass_readout.py"
+    },
+    "learned_mass_readout.Tape": {
+      "bytes": 9223,
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c",
+      "source": "candidate/learned_mass_readout.py"
+    },
+    "memory_codec.Memory": {
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3",
+      "source": "prior427/vendor_c0/legacy/memory_codec.py"
+    },
+    "native_weighted_adapter.NativeScalarStep": {
+      "bytes": 11039,
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6",
+      "source": "prior427/vendor_c0/research/native_weighted_adapter.py"
+    },
+    "native_weighted_adapter.NativeWeightedAdapter": {
+      "bytes": 11039,
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6",
+      "source": "prior427/vendor_c0/research/native_weighted_adapter.py"
+    },
+    "natural400_core.Owner": {
+      "bytes": 17327,
+      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327",
+      "source": "prior427/vendor_c0/legacy/natural400_core.py"
+    },
+    "natural400_heads.HeadOwner": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb",
+      "source": "prior427/vendor_c0/legacy/natural400_heads.py"
+    },
+    "natural400_heads.HeadTape": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb",
+      "source": "prior427/vendor_c0/legacy/natural400_heads.py"
+    },
+    "natural400_input.Tape": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff",
+      "source": "prior427/vendor_c0/legacy/natural400_input.py"
+    },
+    "natural400_input.Weights": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff",
+      "source": "prior427/vendor_c0/legacy/natural400_input.py"
+    },
+    "natural400_kernel.FrozenInnovationKernel": {
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422",
+      "source": "prior427/vendor_c0/legacy/natural400_kernel.py"
+    },
+    "natural400_kernel.SignalStep": {
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422",
+      "source": "prior427/vendor_c0/legacy/natural400_kernel.py"
+    },
+    "natural400_learned_composed.Tape": {
+      "bytes": 4360,
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32",
+      "source": "candidate/natural400_learned_composed.py"
+    },
+    "natural400_media.ObservedPacket": {
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe",
+      "source": "prior427/vendor_c0/legacy/natural400_media.py"
+    },
+    "natural400_objective_walsh_readout_native.Objective": {
+      "bytes": 24357,
+      "sha256": "b851f1e8655e663e40a6555b4e6e36762c2847b53c9c3e77bf528449afc5684c",
+      "source": "candidate/natural400_objective_walsh_readout_native.py"
+    },
+    "natural400_readout.StateWords": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a",
+      "source": "prior427/vendor_c0/legacy/natural400_readout.py"
+    },
+    "natural400_readout.Tape": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a",
+      "source": "prior427/vendor_c0/legacy/natural400_readout.py"
+    },
+    "natural400_walsh_core.Owner": {
+      "bytes": 20455,
+      "sha256": "3745f73868183b58ec07fdd76467518a0171c197cf2896e437356d3957590f52",
+      "source": "prior427/research/natural400_walsh_core.py"
+    },
+    "natural400_walsh_readout_core.Node": {
+      "bytes": 21657,
+      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58",
+      "source": "candidate/natural400_walsh_readout_core.py"
+    },
+    "natural400_walsh_readout_core.Owner": {
+      "bytes": 21657,
+      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58",
+      "source": "candidate/natural400_walsh_readout_core.py"
+    },
+    "natural400_walsh_readout_core.Tree": {
+      "bytes": 21657,
+      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58",
+      "source": "candidate/natural400_walsh_readout_core.py"
+    },
+    "ndu_weighted_driver.Coefficients": {
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+      "source": "prior427/vendor_c0/legacy/ndu_weighted_driver.py"
+    },
+    "ndu_weighted_driver.ContinuationBox": {
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+      "source": "prior427/vendor_c0/legacy/ndu_weighted_driver.py"
+    },
+    "qvi_batch.Rollout": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+      "source": "prior427/vendor_c0/legacy/qvi_batch.py"
+    },
+    "qvi_batch.State": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+      "source": "prior427/vendor_c0/legacy/qvi_batch.py"
+    },
+    "qvi_batch.Step": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+      "source": "prior427/vendor_c0/legacy/qvi_batch.py"
+    }
+  },
+  "readback_instantiates_classes": false,
+  "schema": "ndu.learned8.typed-registry.v1",
+  "unknown_class_rejected": true
+}
