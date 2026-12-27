@@ -12,6 +12,10 @@ mod deadline_native;
 mod transition_native;
 
 #[cfg(feature = "hia-native")]
+#[path = "lane_b_remove_closed_native.rs"]
+mod remove_closed_native;
+
+#[cfg(feature = "hia-native")]
 #[path = "lane_b_start_cancel_native.rs"]
 mod start_cancel_native;
 
@@ -656,14 +660,21 @@ impl AgentRunCoordinator {
         expected_revision: u64,
     ) -> Result<RunReceipt, AgentRunError> {
         validate_identity(run_id, "run")?;
-        let record = self.runs.get(run_id).ok_or(AgentRunError::RunNotFound)?;
-        require_revision(record, expected_revision)?;
-        if !record.phase.closed() {
-            return Err(AgentRunError::InvalidTransition);
+        #[cfg(feature = "hia-native")]
+        {
+            remove_closed_native::remove_closed_run(&mut self.runs, run_id, expected_revision)
         }
-        let receipt = receipt(record, /*idempotent*/ false);
-        self.runs.remove(run_id);
-        Ok(receipt)
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let record = self.runs.get(run_id).ok_or(AgentRunError::RunNotFound)?;
+            require_revision(record, expected_revision)?;
+            if !record.phase.closed() {
+                return Err(AgentRunError::InvalidTransition);
+            }
+            let receipt = receipt(record, /*idempotent*/ false);
+            self.runs.remove(run_id);
+            Ok(receipt)
+        }
     }
 
     pub fn run(&self, run_id: &str) -> Option<RunReceipt> {

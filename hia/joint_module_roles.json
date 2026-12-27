@@ -1922,7 +1922,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "AgentRunCoordinator::mark_dispatched and observe_terminal are called by AgentdState state_control request routes run_mark_dispatched and run_observe_terminal. The coordinator retains run-map lookup, identity validation, ownership and receipt construction; HIA decides the state transition and preserves original partial overflow mutations.",
+      "production_entry": "AgentRunCoordinator::mark_dispatched, observe_terminal and remove_closed_run retain public identity validation, the owned run map and receipt construction. HIA decides dispatch/terminal transitions and partial overflow mutations, and independently admits removal after run presence, revision and closed-phase checks. Rust validates the full reply before constructing the removal receipt or deleting a record; persistent state ownership is unchanged.",
       "consumer_packages": [
         {
           "package": "codex-hepta-agentd",
@@ -1931,9 +1931,10 @@
       ],
       "raw_abi_gate": "test_agent_run_transition_abi.py",
       "source_revision": null,
-      "source_origin": "new HIA implementation; exact original owner methods retained in fixtures/agent_run_transition using the existing full b976 deadline source fixture",
-      "source_git_blob": "16bb40414234c4ec2a4d0deadf353b9cf9a8a2d9",
-      "source_sha256": "9e5696c876e3303a241f3afa4795c4e1b6fe2dc6452481d6200d8d851c95ed42"
+      "source_origin": "new HIA implementation; exact original dispatch/terminal methods retained from b976 and remove_closed_run from the existing full 8c9f4b0f start/cancel fixture",
+      "source_git_blob": "3071dac9aacb0aab7e67684730f8ce24cf1b5331",
+      "source_sha256": "0a9b7b88f1b9c2f61580734b958106293428d32dbe8742a6d83b2c41f345198f",
+      "abi_contract": "hia/agent_run_transition.buffer_contract.json"
     },
     {
       "module": "learning_ledger_retrieval",

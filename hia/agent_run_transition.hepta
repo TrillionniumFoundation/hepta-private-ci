@@ -8,7 +8,78 @@ block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
   v4:usize = const() {"value":0}
   v5:bool = compare.eq(v3,v4)
   v6:bool = bool.and(v2,v5)
-  branch v6 header(source,output) invalid()
+  branch v6 route(source,output) invalid()
+block route(rm_s:readbuf,rm_o:mutbuf)
+  rm_v_offset:usize = const() {"value":0}
+  rm_v:u64 = buffer.load.u64.le(rm_s,rm_v_offset)
+  rm_op_offset:usize = const() {"value":8}
+  rm_op:u64 = buffer.load.u64.le(rm_s,rm_op_offset)
+  rm_two:u64 = const() {"value":2}
+  rm_version:bool = compare.eq(rm_v,rm_two)
+  rm_operation:bool = compare.eq(rm_op,rm_two)
+  rm_selected:bool = bool.and(rm_version,rm_operation)
+  branch rm_selected remove_header(rm_s,rm_o) header(rm_s,rm_o)
+block remove_header(rh_s:readbuf,rh_o:mutbuf)
+  rh_phase_offset:usize = const() {"value":16}
+  rh_phase:u64 = buffer.load.u64.le(rh_s,rh_phase_offset)
+  rh_revision_offset:usize = const() {"value":24}
+  rh_revision:u64 = buffer.load.u64.le(rh_s,rh_revision_offset)
+  rh_present_offset:usize = const() {"value":40}
+  rh_present:u64 = buffer.load.u64.le(rh_s,rh_present_offset)
+  rh_seven:u64 = const() {"value":7}
+  rh_one:u64 = const() {"value":1}
+  rh_zero:u64 = const() {"value":0}
+  rh_phase_valid:bool = compare.le(rh_phase,rh_seven)
+  rh_presence_valid:bool = compare.le(rh_present,rh_one)
+  rh_fields_valid:bool = bool.and(rh_phase_valid,rh_presence_valid)
+  rh_exists:bool = compare.eq(rh_present,rh_one)
+  rh_empty_phase:bool = compare.eq(rh_phase,rh_zero)
+  rh_empty_revision:bool = compare.eq(rh_revision,rh_zero)
+  rh_empty:bool = bool.and(rh_empty_phase,rh_empty_revision)
+  rh_canonical:bool = bool.or(rh_exists,rh_empty)
+  rh_valid_5:bool = bool.and(rh_fields_valid,rh_canonical)
+  rh_offset_6:usize = const() {"value":48}
+  rh_word_6:u64 = buffer.load.u64.le(rh_s,rh_offset_6)
+  rh_zero_6:bool = compare.eq(rh_word_6,rh_zero)
+  rh_valid_6:bool = bool.and(rh_valid_5,rh_zero_6)
+  rh_offset_7:usize = const() {"value":56}
+  rh_word_7:u64 = buffer.load.u64.le(rh_s,rh_offset_7)
+  rh_zero_7:bool = compare.eq(rh_word_7,rh_zero)
+  rh_valid_7:bool = bool.and(rh_valid_6,rh_zero_7)
+  rh_offset_8:usize = const() {"value":64}
+  rh_word_8:u64 = buffer.load.u64.le(rh_s,rh_offset_8)
+  rh_zero_8:bool = compare.eq(rh_word_8,rh_zero)
+  rh_valid_8:bool = bool.and(rh_valid_7,rh_zero_8)
+  rh_offset_9:usize = const() {"value":72}
+  rh_word_9:u64 = buffer.load.u64.le(rh_s,rh_offset_9)
+  rh_zero_9:bool = compare.eq(rh_word_9,rh_zero)
+  rh_valid_9:bool = bool.and(rh_valid_8,rh_zero_9)
+  rh_offset_10:usize = const() {"value":80}
+  rh_word_10:u64 = buffer.load.u64.le(rh_s,rh_offset_10)
+  rh_zero_10:bool = compare.eq(rh_word_10,rh_zero)
+  rh_valid_10:bool = bool.and(rh_valid_9,rh_zero_10)
+  rh_offset_11:usize = const() {"value":88}
+  rh_word_11:u64 = buffer.load.u64.le(rh_s,rh_offset_11)
+  rh_zero_11:bool = compare.eq(rh_word_11,rh_zero)
+  rh_valid_11:bool = bool.and(rh_valid_10,rh_zero_11)
+  branch rh_valid_11 remove_capacity(rh_s,rh_o) invalid()
+block remove_capacity(rc_s:readbuf,rc_o:mutbuf)
+  rc_length:usize = buffer.len(rc_o)
+  rc_required:usize = const() {"value":160}
+  rc_enough:bool = compare.ge(rc_length,rc_required)
+  branch rc_enough remove_evaluate(rc_s,rc_o) short()
+block remove_evaluate(re_s:readbuf,re_o:mutbuf)
+  re_p_offset:usize = const() {"value":16}
+  re_p:u64 = buffer.load.u64.le(re_s,re_p_offset)
+  re_r_offset:usize = const() {"value":24}
+  re_r:u64 = buffer.load.u64.le(re_s,re_r_offset)
+  re_e_offset:usize = const() {"value":32}
+  re_e:u64 = buffer.load.u64.le(re_s,re_e_offset)
+  re_x_offset:usize = const() {"value":40}
+  re_x:u64 = buffer.load.u64.le(re_s,re_x_offset)
+  _ = call(re_o,re_p,re_r,re_e,re_x) {"function":"remove_decision"}
+  re_zero:usize = const() {"value":0}
+  jump echo(re_s,re_o,re_zero)
 block header(b2_s:readbuf,b2_o:mutbuf)
   v7:usize = const() {"value":0}
   v8:u64 = buffer.load.u64.le(b2_s,v7)
@@ -272,5 +343,63 @@ block entry(output:mutbuf,status:u64,phase:u64,revision:u64,ack:u64)
   _ = buffer.store.u64.le(output,v169,v162)
   v170:usize = const() {"value":56}
   _ = buffer.store.u64.le(output,v170,v162)
+  ret()
+end
+fn remove_decision(output:mutbuf,phase:u64,revision:u64,expected:u64,present:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,phase:u64,revision:u64,expected:u64,present:u64)
+  rd_one:u64 = const() {"value":1}
+  rd_exists:bool = compare.eq(present,rd_one)
+  branch rd_exists revision(output,phase,revision,expected) missing(output,phase,revision)
+block missing(m_o:mutbuf,m_p:u64,m_r:u64)
+  m_status:u64 = const() {"value":8}
+  m_remove:u64 = const() {"value":0}
+  _ = call(m_o,m_status,m_p,m_r,m_remove) {"function":"remove_emit"}
+  ret()
+block revision(r_o:mutbuf,r_p:u64,r_r:u64,r_e:u64)
+  r_current:bool = compare.eq(r_r,r_e)
+  branch r_current closed(r_o,r_p,r_r) stale(r_o,r_p,r_r)
+block stale(s_o:mutbuf,s_p:u64,s_r:u64)
+  s_status:u64 = const() {"value":2}
+  s_remove:u64 = const() {"value":0}
+  _ = call(s_o,s_status,s_p,s_r,s_remove) {"function":"remove_emit"}
+  ret()
+block closed(c_o:mutbuf,c_p:u64,c_r:u64)
+  c_first:u64 = const() {"value":4}
+  c_last:u64 = const() {"value":6}
+  c_lower:bool = compare.ge(c_p,c_first)
+  c_upper:bool = compare.le(c_p,c_last)
+  c_closed:bool = bool.and(c_lower,c_upper)
+  branch c_closed remove(c_o,c_p,c_r) invalid_transition(c_o,c_p,c_r)
+block invalid_transition(i_o:mutbuf,i_p:u64,i_r:u64)
+  i_status:u64 = const() {"value":4}
+  i_remove:u64 = const() {"value":0}
+  _ = call(i_o,i_status,i_p,i_r,i_remove) {"function":"remove_emit"}
+  ret()
+block remove(d_o:mutbuf,d_p:u64,d_r:u64)
+  d_status:u64 = const() {"value":0}
+  d_remove:u64 = const() {"value":1}
+  _ = call(d_o,d_status,d_p,d_r,d_remove) {"function":"remove_emit"}
+  ret()
+end
+fn remove_emit(output:mutbuf,status:u64,phase:u64,revision:u64,remove:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,status:u64,phase:u64,revision:u64,remove:u64)
+  er_version:u64 = const() {"value":2}
+  er_zero:u64 = const() {"value":0}
+  er_offset_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,er_offset_0,er_version)
+  er_offset_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,er_offset_1,status)
+  er_offset_2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,er_offset_2,phase)
+  er_offset_3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,er_offset_3,revision)
+  er_offset_4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,er_offset_4,remove)
+  er_offset_5:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,er_offset_5,er_zero)
+  er_offset_6:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,er_offset_6,er_zero)
+  er_offset_7:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,er_offset_7,er_zero)
   ret()
 end

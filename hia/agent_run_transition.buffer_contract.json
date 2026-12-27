@@ -109,5 +109,121 @@
   "semantics": "Idempotent success precedes revision/deadline validation. Dispatch checks revision, deadline, Indeterminate, then context. Terminal checks revision, unresolved source, then observation. Both mutate phase before checked revision; terminal clears ack before overflow.",
   "mutation": "Only output prefix160; input, workspace and output suffix remain unchanged. Typed owner applies admitted domain replies including partial overflow, and rejects ABI errors without changing its record.",
   "owner": "Existing coordinator remains sole run-map writer; no persistent writer or external side effect is added.",
-  "platform": "Locked Linux x86-64 borrowed-buffer component; no other platform acceptance implied."
+  "platform": "Locked Linux x86-64 borrowed-buffer component; no other platform acceptance implied.",
+  "remove_closed_run": {
+    "version": 2,
+    "operation": 2,
+    "source_sha256": "0a9b7b88f1b9c2f61580734b958106293428d32dbe8742a6d83b2c41f345198f",
+    "source_words": [
+      "version=2",
+      "operation=2 remove_closed_run",
+      "phase 0..7;0 when missing",
+      "revision;0 when missing",
+      "expected_revision",
+      "present 0..1",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "reply_words": [
+      "version=2",
+      "status:0 removed;2 stale revision;4 invalid transition;8 run not found",
+      "unchanged phase",
+      "unchanged revision",
+      "delete:1 only for status0;0 otherwise",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "exact twelve-word input echo"
+    ],
+    "semantics": "Host identity validation precedes HIA entry. Missing run precedes stale revision, which precedes closed-phase admission. Only Cancelled, Succeeded and Failed permit deletion. Revision never advances, including u64::MAX. Host constructs the unchanged original receipt before removal. Every ABI error or malformed reply leaves the complete run map unchanged.",
+    "compatibility": "v1 remains exactly operations0/1. v2 accepts only operation2; v2/op0 and v2/op1 and v1/op2 remain invalid. Same96-byte input,160-byte output and zero workspace.",
+    "original_reference": "hia/tests/fixtures/agent_run_start_cancel/remove_manifest.json",
+    "typed_adapter": "codex-rs/hepta-agentd/src/lane_b_remove_closed_native.rs",
+    "raw_abi_gate": "hia/tests/test_agent_run_remove_closed_abi.py",
+    "scope": "Pure removal admission and delete patch only. BTreeMap, receipt allocation, identity validation and all durable state remain host-owned."
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lane_b_remove_closed_native.rs",
+      "bytes": 3421,
+      "sha256": "4716011ab536aeef11616d1675bc3fc287156c80e34e5755832e579bc11f939e",
+      "git_blob": "4e6a65c293fd879961c8b2c78f06c210d7d993e6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lane_b_remove_closed_native_tests.rs",
+      "bytes": 9743,
+      "sha256": "7a71254af67080022808cea0bfaddbe571c192e8f9ae90ea83e91e68422dbe50",
+      "git_blob": "831fa0fa55616de161057e0f71d3308d182b45eb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+      "bytes": 31589,
+      "sha256": "4a2d4b80ab2f80baa6d58c3d4c4c8aabd6a0df07916764ce16e3d9e09c80150d",
+      "git_blob": "9cb8c1600b17557a448cfe941adc3a46b75d9b37"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 14084,
+      "sha256": "1c40f1f12a48f09747b25d280432008f91c6e7d5d1517165185078eb1f471d07",
+      "git_blob": "486daa3b2d9bc12ec5e345e48173b74b732d2c2d"
+    },
+    {
+      "path": "hia/agent_run_transition.hepta",
+      "bytes": 17268,
+      "sha256": "0a9b7b88f1b9c2f61580734b958106293428d32dbe8742a6d83b2c41f345198f",
+      "git_blob": "3071dac9aacb0aab7e67684730f8ce24cf1b5331"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 200380,
+      "sha256": "7d2cd9e594117612fcf279194ecc35b47040228807678f290059f2eab12f3d87",
+      "git_blob": "0932c6d6273e36c3ce0a87c6006ebc52fb5f4783"
+    },
+    {
+      "path": "hia/tests/fixtures/agent_run_start_cancel/original_remove_methods.rs",
+      "bytes": 651,
+      "sha256": "ac2d53aa5c6600ff34067166e9cc66f83bed24d2bcebac36b38100b81b7be329",
+      "git_blob": "1359f65477cfca9f89063d3c26bd83af736007a1"
+    },
+    {
+      "path": "hia/tests/fixtures/agent_run_start_cancel/remove_manifest.json",
+      "bytes": 922,
+      "sha256": "1e31569a588773357393a9ccfa6f77a9b88bdc50d2f87a58d5b3af829c753b29",
+      "git_blob": "5d44ba017846558fbb32d7c13f1be0126e3dfa93"
+    },
+    {
+      "path": "hia/tests/fixtures/agent_run_start_cancel/remove_observer.rs",
+      "bytes": 3582,
+      "sha256": "0bde2918c4f398309ce14ad02ec358dc007e84b4cc15d2e340e6ea483bdbf1d4",
+      "git_blob": "bda680453759e0a146b080ed7dad494f83202fdd"
+    },
+    {
+      "path": "hia/tests/test_agent_run_remove_closed_abi.py",
+      "bytes": 10807,
+      "sha256": "55bd9fefd416bc3572baf9278c05858073144894bc9319aec9b3540c37f683fc",
+      "git_blob": "1383281598d4d90be75254cd87cf0273c4f9f7b2"
+    },
+    {
+      "path": "hia/tests/test_validation_matrix.py",
+      "bytes": 91839,
+      "sha256": "81277483858d7941cbb151e876462b3176f56d18289dcd29e8711548c28d511e",
+      "git_blob": "f299757f26722b79c3284c3b74fe77ec43204e7f"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 91560,
+      "sha256": "0620ce157fb859fa75a25afe17f1bdf61723dfb59916f7d986fd159aafcf9cc1",
+      "git_blob": "bed969c3924dd4b537b67fab78aca45dc768f7c1"
+    },
+    {
+      "path": "hia/validation_matrix.py",
+      "bytes": 41789,
+      "sha256": "097a32ad2de4513c224f97f98034da240bb1193c02ffa24c966d8a2dd07cb046",
+      "git_blob": "ee6ed21d243e0068400265ac894c83041f7fe86b"
+    }
+  ]
 }

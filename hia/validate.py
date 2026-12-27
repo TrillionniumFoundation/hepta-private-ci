@@ -1103,6 +1103,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             checks.append(("agent-run-indeterminate-abi", "test_agent_run_indeterminate_abi.py",
                            ["--library-dir", native, "--build-profile", "current-locked"],
                            "native_calls"))
+        if "agent_run_transition" in domain_modules:
+            checks.append(("agent-run-remove-closed-abi", "test_agent_run_remove_closed_abi.py",
+                           ["--library-dir", native, "--build-profile", "current-locked"],
+                           "native_calls"))
         if "objective_timestamp" in data["domain_abi_modules"]:
             checks.append(("objective-timestamp-receipt", "test_build_receipt.py",
                            ["--artifacts", native, "--mutation-module", "objective_timestamp"],
@@ -1145,6 +1149,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_intuition_distribution_abi.py",
                           "test_intuition_request_admission_abi.py",
                           "test_agent_run_transition_abi.py",
+                          "test_agent_run_remove_closed_abi.py",
                           "test_agent_run_context_abi.py",
                           "test_agent_run_start_cancel_abi.py",
                           "test_agent_run_drain_abi.py",
