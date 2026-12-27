@@ -80,6 +80,8 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 
 审计代理在截至 bf0c17 的三个固定快照补齐了原缺失的 2,129 个 research blob，并读取核验 20,321 个唯一 blob。新增 0de78184 增量另行补录。完整字节覆盖、结构扫描、语义审阅与私有非 Git 证据分别记录。[完整覆盖交付](repository_coverage/AUDIT.zh-CN.md) 记录三个快照的 342,466,195 bytes、30 条本批语义来源与另列的 0de78184 增量。第二批对原 7,867 条完成文件类型分类，新增 39 条语义来源（37 全文、2 明确行段），其中 9 条属于原剩余清单；该清单尚余 7,858 条。MEM 已有 SGD、PRED 已有非零预测 head、迭代协调 core 也已实现；相应学习与采用验收仍需继续。[第二批完整审阅](repository_coverage/semantic_batch2/SEMANTIC_REVIEW.zh-CN.md)。分类、字节读取和 AST 扫描不计为语义完成。
 
+第三批新增32条固定来源（31全文、1选定字段），其中31条为原剩余清单首次触及。原7,867清单累计尚有7,827条未新触及；若要求逐路径全文语义完成，仍至少7,828条未达该级别。第三批保留局部正更新组合后平均收益退化的反例，也记录后续三个保护计算图已通过条件模型质量门；两者适用范围不同。[第三批完整审阅](repository_coverage/semantic_batch3/SEMANTIC_REVIEW.zh-CN.md)。根核对交付所有16文件及Git subtree，未重跑原模型/native或独立重读全部32来源。
+
 完成项已推到 research/cell-system-20261226-3aaa，进入 [PR #8815](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8815)。9fcd7873 的原 blob checker 已实际通过；当时没有返回新的独立 status 或 workflow run，当前后续提交仍需按实际 CI 回执验收。推送与合入受保护 main 分别报告。
 
 ## T6：从完整行为轨迹学习 PRED
