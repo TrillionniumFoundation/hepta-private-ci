@@ -1,0 +1,13 @@
+{
+  "source_sha256_before_safeguard": "de45a29527e21024b23ed028d1131bc74cf81cc365d2edcfa12618e7b5c8d53f",
+  "case": {
+    "dt": 1,
+    "c": 0,
+    "rho": 0,
+    "gamma": 1e+300,
+    "q": 1e+300
+  },
+  "result": "ArithmeticError: Implicit root failed the declared F64 step/bracket termination profile",
+  "cause": "Newton steps from small initial y remain near lower endpoint; fixed256 iterations insufficient despite a narrow logarithmic root bracket. No result was accepted.",
+  "scope": "Small engineering check, not complete qualification"
+}

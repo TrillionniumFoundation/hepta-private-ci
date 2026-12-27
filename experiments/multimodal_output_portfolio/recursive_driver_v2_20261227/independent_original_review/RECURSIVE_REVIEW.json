@@ -1,0 +1,307 @@
+{
+  "driver_cases": [
+    {
+      "actual": {
+        "d_value_d_c": 2.0,
+        "d_value_d_continuation_ce": 2e-308,
+        "d_value_d_gamma": -1.928055160151634,
+        "d_value_d_rho": "-inf",
+        "equation_residual_f64": 0.0,
+        "iterations": 1,
+        "minimum_real_equation_slope": 5e+307,
+        "numerics": "F64 point solution; the reported residual is not a directed-rounding error bound",
+        "value": 2.0
+      },
+      "driver": {
+        "c": 0,
+        "dt": 1e+308,
+        "gamma": 0,
+        "rho": 0.5
+      },
+      "name": "representable_rho_derivative_overflow",
+      "q": 1e+308,
+      "reference": {
+        "d_value_d_c": "2.0",
+        "d_value_d_continuation_ce": "1.99999999999999997804187274111908940626983016505821192252830073464459206336701214190872292e-308",
+        "d_value_d_gamma": "-1.9280551601516337678928274482018463005100599524818695520965264348262158926352204051189497",
+        "d_value_d_rho": "-4.0",
+        "value": "2.0"
+      },
+      "root_absolute_error": 4e-308
+    },
+    {
+      "actual": {
+        "d_value_d_c": 0.0,
+        "d_value_d_continuation_ce": 0.0,
+        "d_value_d_gamma": -0.0,
+        "d_value_d_rho": -0.0,
+        "equation_residual_f64": 0.0,
+        "iterations": 1,
+        "minimum_real_equation_slope": 1e+308,
+        "numerics": "F64 point solution; the reported residual is not a directed-rounding error bound",
+        "value": 0.0
+      },
+      "driver": {
+        "c": 0,
+        "dt": 1,
+        "gamma": 1e+308,
+        "rho": 1e+308
+      },
+      "name": "inverse_derivative_denominator_overflow",
+      "q": 0.0,
+      "reference": {
+        "d_value_d_c": "4.9999999999999999451046818527977235156745754126455298063207518366114801584175303547718073e-309",
+        "d_value_d_continuation_ce": "4.9999999999999999451046818527977235156745754126455298063207518366114801584175303547718073e-309",
+        "d_value_d_gamma": "0.0",
+        "d_value_d_rho": "0.0",
+        "value": "0.0"
+      },
+      "root_absolute_error": 0.0
+    },
+    {
+      "actual": {
+        "d_value_d_c": 1.0,
+        "d_value_d_continuation_ce": 1.0,
+        "d_value_d_gamma": -1.0,
+        "d_value_d_rho": -35.52713678800501,
+        "equation_residual_f64": 35.52713678800501,
+        "iterations": 49,
+        "minimum_real_equation_slope": 1.0,
+        "numerics": "F64 point solution; the reported residual is not a directed-rounding error bound",
+        "value": 35.52713678800501
+      },
+      "driver": {
+        "c": 0,
+        "dt": 1,
+        "gamma": 1e+16,
+        "rho": 0
+      },
+      "name": "large_b_residual_scaling",
+      "q": 1e+16,
+      "reference": {
+        "d_value_d_c": "0.0280257662128053280979259747308713838316706207102724019767017140145165425673048733023322663",
+        "d_value_d_continuation_ce": "0.0280257662128053280979259747308713838316706207102724019767017140145165425673048733023322663",
+        "d_value_d_gamma": "-0.0280257662128052794992142853710956518821837394062862346326362143385384778364570828239811411",
+        "d_value_d_rho": "-0.485987116893597757319494868813039861673440654996759780647308477904783511251249663551153911",
+        "value": "17.3407254311407221657935998530636887138028650126098366389642004426523348640400639371368564"
+      },
+      "root_absolute_error": 18.186411356864287
+    }
+  ],
+  "entropic_small_eta_cases": [
+    {
+      "actual": {
+        "d_value_d_logit": [
+          -0.25002222514558525,
+          0.249966713994354
+        ],
+        "d_value_d_payoff": [
+          0.50000000000025,
+          0.49999999999975003
+        ],
+        "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable",
+        "value": 0.499999999999875
+      },
+      "computed_logit_gradient_sum": -5.551115123125783e-05,
+      "counts": [
+        1,
+        1
+      ],
+      "eta": 1e-12,
+      "logit_gradient_max_error": 3.3286005646004924e-05,
+      "payoffs": [
+        0.0,
+        1.0
+      ],
+      "reference_logit_gradient": [
+        "-0.249999999999999999999999979166666666666667504723017531016017936403361513984135752115317183",
+        "0.249999999999999999999999979166666666666667504723017531016017936403361513984135752115317183"
+      ],
+      "reference_value": "0.499999999999875000000000000002514169051551381412426727580796011859978237075361316526629521",
+      "value_absolute_error": 1.1112572792628966e-17
+    },
+    {
+      "actual": {
+        "d_value_d_logit": [
+          0.0,
+          0.5551115123125783
+        ],
+        "d_value_d_payoff": [
+          0.5,
+          0.49999999999999994
+        ],
+        "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable",
+        "value": 0.5
+      },
+      "computed_logit_gradient_sum": 0.5551115123125783,
+      "counts": [
+        1,
+        1
+      ],
+      "eta": 1e-16,
+      "logit_gradient_max_error": 0.30511151231257827,
+      "payoffs": [
+        0.0,
+        1.0
+      ],
+      "reference_logit_gradient": [
+        "-0.249999999999999999999999999999999791666666666666675375922198318915299878177142575494458726",
+        "0.249999999999999999999999999999999791666666666666675375922198318915299878177142575494458726"
+      ],
+      "reference_value": "0.499999999999999987500000000000000261277665949567460685319396572748801281978929800729841412",
+      "value_absolute_error": 1.25e-17
+    },
+    {
+      "actual": {
+        "d_value_d_logit": [
+          0.0,
+          0.0
+        ],
+        "d_value_d_payoff": [
+          0.5,
+          0.5
+        ],
+        "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable",
+        "value": 0.5
+      },
+      "computed_logit_gradient_sum": 0.0,
+      "counts": [
+        1,
+        1
+      ],
+      "eta": 1e-18,
+      "logit_gradient_max_error": 0.25,
+      "payoffs": [
+        0.0,
+        1.0
+      ],
+      "reference_logit_gradient": [
+        "-0.24999999999999999999999999999999999997916666666666666368573233105741970551511350039182783",
+        "0.24999999999999999999999999999999999997916666666666666368573233105741970551511350039182783"
+      ],
+      "reference_value": "0.499999999999999999874999999999999991057196993172259436439201310217927368679854154161596812",
+      "value_absolute_error": 1.25e-19
+    },
+    {
+      "actual": {
+        "d_value_d_logit": [
+          0.0,
+          0.0
+        ],
+        "d_value_d_payoff": [
+          0.5,
+          0.5
+        ],
+        "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable",
+        "value": 0.0
+      },
+      "computed_logit_gradient_sum": 0.0,
+      "counts": [
+        1,
+        1
+      ],
+      "eta": 5e-324,
+      "logit_gradient_max_error": 0.25,
+      "payoffs": [
+        0.0,
+        1.0
+      ],
+      "reference_logit_gradient": [
+        "-0.25",
+        "0.25"
+      ],
+      "reference_value": "0.5",
+      "value_absolute_error": 0.5
+    }
+  ],
+  "existing_qualification_source_match": {
+    "qualify_recursive_driver.py": true,
+    "recursive_driver.py": true
+  },
+  "reference_decimal_precision": 420,
+  "review_script_sha256": "9905a472c1b2de086c8ed9d4dfcfc67582920c8731a0fadb05ef8012bb6c1a11",
+  "schema": "hepta.ndu.recursive-domain-review.v1",
+  "scope": "Seven small original-source synthetic cases and one two-action policy; no real data, no HIA, no full-qualification rerun. Original source and qualification preserved.",
+  "source_sha256": {
+    "QUALIFICATION.json": "3daadf60fbf27f320fb19b7a9153c0453eef5b1a3f3d78dae964a4b7877495c7",
+    "THEORY_ZH.md": "9bcb9af9c8a4bae75af0ef55ba7101e81da392d5a01d19ac035c2324b418936a",
+    "qualify_recursive_driver.py": "55bec3292ffb696656139702504646a2d1e503f44bca1585ec1efc10f55e8293",
+    "recursive_driver.py": "01ecf9c7b80d47b944d8606fdebe6b1b851c35f8b4f0e5f587da89deea21a92a"
+  },
+  "two_action_policy": {
+    "actual": {
+      "declared_joint_outcomes": 3,
+      "eta": 5e-324,
+      "policy": [
+        [
+          1
+        ]
+      ],
+      "scope": "Exact finite-model recursion evaluated in ordinary F64; no estimated-law, population, HIA or continuous-time optimality claim",
+      "values": [
+        {
+          "all_actions": [
+            [
+              {
+                "action": "uncertain_0_or_1",
+                "continuation": {
+                  "d_value_d_logit": [
+                    0.0,
+                    0.0
+                  ],
+                  "d_value_d_payoff": [
+                    0.5,
+                    0.5
+                  ],
+                  "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable",
+                  "value": 0.0
+                },
+                "implicit": {
+                  "d_value_d_c": 0.0,
+                  "d_value_d_continuation_ce": 1.0,
+                  "d_value_d_gamma": 0.0,
+                  "d_value_d_rho": 0.0,
+                  "equation_residual_f64": 0.0,
+                  "iterations": 1,
+                  "minimum_real_equation_slope": 1.0,
+                  "numerics": "F64 point solution; the reported residual is not a directed-rounding error bound",
+                  "value": 0.0
+                }
+              },
+              {
+                "action": "sure_quarter",
+                "continuation": {
+                  "d_value_d_logit": [
+                    0.0
+                  ],
+                  "d_value_d_payoff": [
+                    1.0
+                  ],
+                  "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable",
+                  "value": 0.25
+                },
+                "implicit": {
+                  "d_value_d_c": 0.0,
+                  "d_value_d_continuation_ce": 1.0,
+                  "d_value_d_gamma": 0.0,
+                  "d_value_d_rho": 0.0,
+                  "equation_residual_f64": 0.0,
+                  "iterations": 1,
+                  "minimum_real_equation_slope": 1.0,
+                  "numerics": "F64 point solution; the reported residual is not a directed-rounding error bound",
+                  "value": 0.25
+                }
+              }
+            ]
+          ],
+          "values": [
+            0.25
+          ]
+        }
+      ]
+    },
+    "chosen_action_true_value": ".25",
+    "reference_optimal_action": 0,
+    "reference_root_value": "0.5"
+  }
+}
