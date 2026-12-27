@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.cell.T8.independent-saved-review.plan.v1",
+  "stage": "before_any_T8_scientific_data",
+  "accepted_attempts": 1,
+  "dependency_sha256": "6364cc51fe5c4614947cd69b2853919cc0c3db9cb1f79566f216ee145b69c8b7",
+  "study_protocol_sha256": "fad3db99d3256a61810450fac320c6f0ee062a12d8e5c262d66c65e203ae2229",
+  "inputs": {
+    "core": "Exact independent T7 80-digit action-expanded AD and integer oracle; no original main",
+    "study_root": "Root-frozen read-only source containing t8,t7,t6,t4",
+    "binding": "One root-supplied ATTEMPT_BINDING.json with explicit external SHA256; root freeze commit, new recovered source lock, original archive and external records",
+    "source_lock": "SHA256/bytes of this plan, checker and independent core",
+    "artifact": "Bounded saved archive, read without extraction",
+    "overrides": "--input KEY=PATH relocates binding records while preserving exact SHA256/bytes"
+  },
+  "cli": [
+    "--plan",
+    "--source-lock",
+    "--core",
+    "--study-root",
+    "--output",
+    "--preflight",
+    "--binding",
+    "--binding-sha256",
+    "--artifact",
+    "--input KEY=PATH"
+  ],
+  "limits": {
+    "cpu_seconds": 180,
+    "wall_seconds": 300,
+    "internal_cpu_seconds": 165,
+    "internal_wall_seconds": 280,
+    "address_space_bytes": 1073741824,
+    "file_bytes": 33554432,
+    "compressed_artifact_bytes": 67108864,
+    "decoded_artifact_bytes": 134217728,
+    "archive_members": 96,
+    "individual_artifact_member_bytes": 33554432,
+    "native_calls": 6912,
+    "candidate_rows": 3456,
+    "guard_rows": 1152,
+    "world_proofs": 72,
+    "curvature_layers": 720,
+    "unique_model_world_evaluations": 11000,
+    "assessment_score_references": 3072
+  },
+  "preflight_limits": {
+    "cpu_seconds": 30,
+    "wall_seconds": 60,
+    "fixed_scalar_cases": 12,
+    "strict_floor_cases": 6,
+    "new_worlds": 0,
+    "training_runs": 0,
+    "native_calls": 0,
+    "new_random_draws": 0
+  },
+  "checks": [
+    "Every actual binary64 coefficient from saved catalog/jitter, without RNG replay.",
+    "Independent action-expanded directed dual AD for every saved utility and both partials; reconstruct tied G from their sum.",
+    "Exact binary64 gate and Q32 integer oracle; strict int-not-bool fields and explicit boolean decisions.",
+    "Exact Fraction local containment of every full-box second-AD trace, kappa-product lower bound, all 12 real multiplicities and directed mean.",
+    "Every strict 9/16 * maxabs(G)^2/(2*mu) < 1/10^12 decision; equality continues; missing positive proof falls back.",
+    "All guarded candidates are a bitwise-float baseline prefix; full accepted sequences/endpoints equal and all omitted baseline suffix accepts counted.",
+    "Complete ordered native pairs/ranges, rotated fits, guard-before-diagnostics records, same-state cache, 72-fit persistence barrier and every assessment score.",
+    "Nested CPU/wall/log costs, arm aggregates and saved full-lifecycle observations without double counting.",
+    "Source/artifact identity before and after; negative outcomes and incomplete evidence explicitly retained."
+  ],
+  "forbidden": [
+    "Study fit/evaluator/guard imports or execution",
+    "New worlds or random draws",
+    "Fitting/training/native/cloud calls",
+    "Editing study sources/production gate",
+    "Retrying/replacing a scientific attempt",
+    "Expanding limits after timeout"
+  ],
+  "outputs": [
+    "PREFLIGHT_RESULT.json",
+    "REVIEW_RESULT.json",
+    "REVIEW.md",
+    "EXECUTION.json",
+    "PUBLICATION_MANIFEST.json"
+  ],
+  "limitations": [
+    "Only same catalog fresh draws; no new task families.",
+    "Saved jitter construction checked, no independent PRNG replay.",
+    "Saved barriers and frozen flow support assessment order, not independent data custody.",
+    "Saved costs are reconciled, not remeasured.",
+    "Behavior equivalence is not quality improvement; no general RSI or production claim.",
+    "Missing lifecycle/finalization evidence remains an explicit gap."
+  ]
+}

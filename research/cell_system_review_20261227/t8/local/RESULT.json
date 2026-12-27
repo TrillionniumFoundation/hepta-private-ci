@@ -1,0 +1,2821 @@
+{
+  "RSI_claimed": false,
+  "additional_assessment_world_scores": 3072,
+  "all_fits_completed_before_assessment_generation": true,
+  "arms": {
+    "armijo_a_guarded_backtracking": {
+      "accepted_objective_decreases": 0,
+      "accepted_proposals": 203,
+      "accepted_two_cycles": 0,
+      "candidate_objective_decreases": 46,
+      "candidate_proposals": 265,
+      "certified_accepted_steps": 203,
+      "complete_fits_cost": {
+        "cpu_seconds": 7.172923936999996,
+        "wall_seconds": 23.46794114000022
+      },
+      "equal_families": 0,
+      "guard_final_close_cost": {
+        "cpu_seconds": 0.0001889799999972297,
+        "wall_seconds": 0.00037003499983256916
+      },
+      "improved_families": 24,
+      "logical_counts": {
+        "candidate_world_scores": 3180,
+        "gradient_world_evaluations": 3180,
+        "initial_and_final_world_scores": 576,
+        "interval_world_evaluations": 3468,
+        "native_scalar_calls": 530,
+        "reference_world_evaluations": 3180
+      },
+      "mean_assessment_gain": 9.237132292070119e-07,
+      "mean_assessment_ndu": -7.997595584678217e-12,
+      "measured_arm_cost_including_guard_close": {
+        "cpu_seconds": 7.173112916999993,
+        "wall_seconds": 23.468311175000053
+      },
+      "native_calls": 530,
+      "rejected_proposals": 62,
+      "repeated_accepted_states": 0,
+      "stop_reasons": {
+        "armijo_a_global_remainder_below_floor": 24
+      },
+      "training_cpu_seconds_including_all_diagnostics": 7.084477971999997,
+      "training_wall_seconds_including_all_diagnostics": 22.53865914599919,
+      "unused_candidate_budget": 887,
+      "worsened_families": 0,
+      "worst_assessment_gain": 2.2350776759871405e-08,
+      "zero_actual_updates": 0
+    },
+    "fixed_monotone_gate": {
+      "accepted_objective_decreases": 0,
+      "accepted_proposals": 176,
+      "accepted_two_cycles": 0,
+      "candidate_objective_decreases": 24,
+      "candidate_proposals": 200,
+      "certified_accepted_steps": 176,
+      "complete_fits_cost": {
+        "cpu_seconds": 5.023135563000006,
+        "wall_seconds": 16.756364632999976
+      },
+      "equal_families": 0,
+      "guard_final_close_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 0.0
+      },
+      "improved_families": 24,
+      "logical_counts": {
+        "candidate_world_scores": 2400,
+        "gradient_world_evaluations": 2400,
+        "initial_and_final_world_scores": 576,
+        "interval_world_evaluations": 2688,
+        "native_scalar_calls": 400,
+        "reference_world_evaluations": 2400
+      },
+      "mean_assessment_gain": 9.229470383368292e-07,
+      "mean_assessment_ndu": -7.741884657674026e-10,
+      "measured_arm_cost_including_guard_close": {
+        "cpu_seconds": 5.023135563000006,
+        "wall_seconds": 16.756364632999976
+      },
+      "native_calls": 400,
+      "rejected_proposals": 24,
+      "repeated_accepted_states": 0,
+      "stop_reasons": {
+        "unchanged_fixed_proposal_rejected": 24
+      },
+      "training_cpu_seconds_including_all_diagnostics": 4.93084111500001,
+      "training_wall_seconds_including_all_diagnostics": 15.673330192999401,
+      "unused_candidate_budget": 952,
+      "worsened_families": 0,
+      "worst_assessment_gain": 2.2091985219063226e-08,
+      "zero_actual_updates": 0
+    },
+    "monotone_backtracking": {
+      "accepted_objective_decreases": 0,
+      "accepted_proposals": 203,
+      "accepted_two_cycles": 0,
+      "candidate_objective_decreases": 138,
+      "candidate_proposals": 875,
+      "certified_accepted_steps": 203,
+      "complete_fits_cost": {
+        "cpu_seconds": 21.825731018,
+        "wall_seconds": 65.53521315499938
+      },
+      "equal_families": 0,
+      "guard_final_close_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 0.0
+      },
+      "improved_families": 24,
+      "logical_counts": {
+        "candidate_world_scores": 10500,
+        "gradient_world_evaluations": 10500,
+        "initial_and_final_world_scores": 576,
+        "interval_world_evaluations": 10788,
+        "native_scalar_calls": 1750,
+        "reference_world_evaluations": 10500
+      },
+      "mean_assessment_gain": 9.237132292070119e-07,
+      "mean_assessment_ndu": -7.997595584678217e-12,
+      "measured_arm_cost_including_guard_close": {
+        "cpu_seconds": 21.825731018,
+        "wall_seconds": 65.53521315499938
+      },
+      "native_calls": 1750,
+      "rejected_proposals": 672,
+      "repeated_accepted_states": 0,
+      "stop_reasons": {
+        "minimum_step_rejected": 24
+      },
+      "training_cpu_seconds_including_all_diagnostics": 21.58201536099999,
+      "training_wall_seconds_including_all_diagnostics": 64.34248176300116,
+      "unused_candidate_budget": 277,
+      "worsened_families": 0,
+      "worst_assessment_gain": 2.2350776759871405e-08,
+      "zero_actual_updates": 0
+    }
+  },
+  "child_cost_before_result_persistence": {
+    "cpu_seconds": 34.531931746,
+    "wall_seconds": 106.45000780400005
+  },
+  "common_costs": {
+    "assessment_generation_and_persistence": {
+      "cpu_seconds": 0.12605305700000002,
+      "wall_seconds": 0.13506945399967663
+    },
+    "assessment_scoring_and_summary_construction_before_save": {
+      "cpu_seconds": 0.1528924790000019,
+      "wall_seconds": 0.15942977299982886
+    },
+    "environment_and_binary64_checks": {
+      "cpu_seconds": 0.015908164999999974,
+      "wall_seconds": 0.05518283099991095
+    },
+    "final_fit_cost_and_receipt_files": {
+      "cpu_seconds": 0.03180459299999683,
+      "wall_seconds": 0.05503937900039091
+    },
+    "guard_final_close_attributed_to_guard": {
+      "cpu_seconds": 0.0001889799999972297,
+      "wall_seconds": 0.00037003499983256916
+    },
+    "native_initialization": {
+      "cpu_seconds": 0.0016892340000000394,
+      "wall_seconds": 0.0020870590001322853
+    },
+    "postfit_path_comparison_and_persistence": {
+      "cpu_seconds": 0.10876436000000211,
+      "wall_seconds": 0.12505758599991168
+    },
+    "preassessment_barrier": {
+      "cpu_seconds": 0.02915306999999956,
+      "wall_seconds": 0.0440497590002451
+    },
+    "training_generation_and_persistence": {
+      "cpu_seconds": 0.04361899899999999,
+      "wall_seconds": 0.11184884399972361
+    }
+  },
+  "complete_process_cost_source": "External supervisor through child exit; includes this report and subsequent IO.",
+  "families": [
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 2.2350776759871405e-08,
+          "assessment_ndu": -2.8546638515038782e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.11064727899999993,
+            "wall_seconds": 0.5982183599999189
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 2.2091985219063226e-08,
+          "assessment_ndu": -2.6164620465968277e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.05116485599999998,
+            "wall_seconds": 0.2422935800000232
+          },
+          "final_q32": [
+            -268435456,
+            -268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 2.2350776759871405e-08,
+          "assessment_ndu": -2.8546638515038782e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.96126204,
+            "wall_seconds": 3.788389357000142
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.8506147610000001,
+        "wall_seconds": -3.190170997000223
+      },
+      "guard_minus_fixed_gate_assessment": 2.587915408081789e-10,
+      "initial_assessment_ndu": -2.235363142372291e-08,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278001,
+        "true_guard_stop": true
+      },
+      "seed": 278001
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 2.6885724525562495e-08,
+          "assessment_ndu": -3.914960300406647e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.0803019690000002,
+            "wall_seconds": 0.40541252799994254
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 2.6567353749089868e-08,
+          "assessment_ndu": -3.2228573677303363e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.051505122999999875,
+            "wall_seconds": 0.20043693400020857
+          },
+          "final_q32": [
+            -268435456,
+            -268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 2.6885724525562495e-08,
+          "assessment_ndu": -3.914960300406647e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.8787243429999998,
+            "wall_seconds": 3.5319970159998775
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.7984223739999996,
+        "wall_seconds": -3.126584487999935
+      },
+      "guard_minus_fixed_gate_assessment": 3.18370776472627e-10,
+      "initial_assessment_ndu": -2.68896394858629e-08,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278002,
+        "true_guard_stop": true
+      },
+      "seed": 278002
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 8.962303567491755e-08,
+          "assessment_ndu": -8.156210435201836e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.16390328099999962,
+            "wall_seconds": 0.3533982730000389
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 8.855319862779852e-08,
+          "assessment_ndu": -1.0779932575542353e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.05556914500000021,
+            "wall_seconds": 0.22303666500010877
+          },
+          "final_q32": [
+            -268435456,
+            -268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 8.962303567491755e-08,
+          "assessment_ndu": -8.156210435201836e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7440766820000002,
+            "wall_seconds": 1.7025534930003232
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.5801734010000006,
+        "wall_seconds": -1.3491552200002843
+      },
+      "guard_minus_fixed_gate_assessment": 1.0698370471190335e-09,
+      "initial_assessment_ndu": -8.963119188535275e-08,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278003,
+        "true_guard_stop": true
+      },
+      "seed": 278003
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 1.0843922224828593e-07,
+          "assessment_ndu": -1.3702188855971227e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.20661307799999928,
+            "wall_seconds": 0.6240729749997627
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 1.0705112527079925e-07,
+          "assessment_ndu": -1.4017991663426487e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.2482308470000003,
+            "wall_seconds": 0.8849592330002451
+          },
+          "final_q32": [
+            -268435456,
+            -268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 1.0843922224828593e-07,
+          "assessment_ndu": -1.3702188855971227e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.1460580939999998,
+            "wall_seconds": 1.9528275610000492
+          },
+          "final_q32": [
+            -301989888,
+            -301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.9394450160000005,
+        "wall_seconds": -1.3287545860002865
+      },
+      "guard_minus_fixed_gate_assessment": 1.3880969774866775e-09,
+      "initial_assessment_ndu": -1.084529244371419e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278004,
+        "true_guard_stop": true
+      },
+      "seed": 278004
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 2.2534308932812726e-08,
+          "assessment_ndu": -2.99057779165449e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.3455467040000002,
+            "wall_seconds": 0.8386630529998911
+          },
+          "final_q32": [
+            301989888,
+            301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 2.226023049580079e-08,
+          "assessment_ndu": -2.77069014803589e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.14075234099999978,
+            "wall_seconds": 0.40016818799995235
+          },
+          "final_q32": [
+            268435456,
+            268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 2.2534308932812726e-08,
+          "assessment_ndu": -2.99057779165449e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.6356188789999999,
+            "wall_seconds": 1.504556925000088
+          },
+          "final_q32": [
+            301989888,
+            301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.2900721749999997,
+        "wall_seconds": -0.665893872000197
+      },
+      "guard_minus_fixed_gate_assessment": 2.740784370119345e-10,
+      "initial_assessment_ndu": -2.253729951060438e-08,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278005,
+        "true_guard_stop": true
+      },
+      "seed": 278005
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 2.692912345733122e-08,
+          "assessment_ndu": -4.078046218590808e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.12042766199999999,
+            "wall_seconds": 0.3541005049996784
+          },
+          "final_q32": [
+            301989888,
+            301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 2.661327387345088e-08,
+          "assessment_ndu": -3.1992763009892846e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.09616311300000024,
+            "wall_seconds": 0.19484292400011327
+          },
+          "final_q32": [
+            268435456,
+            268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 2.692912345733122e-08,
+          "assessment_ndu": -4.078046218590808e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7388239749999999,
+            "wall_seconds": 1.9753047969998079
+          },
+          "final_q32": [
+            301989888,
+            301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.6183963129999999,
+        "wall_seconds": -1.6212042920001295
+      },
+      "guard_minus_fixed_gate_assessment": 3.1584958388033764e-10,
+      "initial_assessment_ndu": -2.693320150354981e-08,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278006,
+        "true_guard_stop": true
+      },
+      "seed": 278006
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 10,
+          "assessment_gain": 9.04665815591776e-08,
+          "assessment_ndu": -1.0331116164881014e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.15341345599999912,
+            "wall_seconds": 0.8988598589999128
+          },
+          "final_q32": [
+            301989888,
+            301989888
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 8.934403064333501e-08,
+          "assessment_ndu": -1.1328820320074828e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.1701938320000007,
+            "wall_seconds": 0.7966208049997476
+          },
+          "final_q32": [
+            268435456,
+            268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 62,
+          "assessment_gain": 9.04665815591776e-08,
+          "assessment_ndu": -1.0331116164881014e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.1524278820000005,
+            "wall_seconds": 2.7167264589998013
+          },
+          "final_q32": [
+            301989888,
+            301989888
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.9990144260000013,
+        "wall_seconds": -1.8178665999998884
+      },
+      "guard_minus_fixed_gate_assessment": 1.1225509158426018e-09,
+      "initial_assessment_ndu": -9.047691267534249e-08,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278007,
+        "true_guard_stop": true
+      },
+      "seed": 278007
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 1.085992600214127e-07,
+          "assessment_ndu": -1.9575557990800213e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.3899953319999998,
+            "wall_seconds": 2.1564633230000254
+          },
+          "final_q32": [
+            299892736,
+            299892736
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 6,
+          "assessment_gain": 1.0725800693664197e-07,
+          "assessment_ndu": -1.3608286427615386e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.06174726599999936,
+            "wall_seconds": 0.25454506100004437
+          },
+          "final_q32": [
+            268435456,
+            268435456
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 64,
+          "assessment_gain": 1.085992600214127e-07,
+          "assessment_ndu": -1.9575557990800213e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7680763380000002,
+            "wall_seconds": 2.2039803739999115
+          },
+          "final_q32": [
+            299892736,
+            299892736
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.3780810060000004,
+        "wall_seconds": -0.04751705099988612
+      },
+      "guard_minus_fixed_gate_assessment": 1.3412530847707385e-09,
+      "initial_assessment_ndu": -1.086188355794035e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 44,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 32,
+        "baseline_native_calls": 64,
+        "baseline_parameters_q32": [
+          299892736,
+          299892736
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          299892736,
+          299892736
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278008,
+        "true_guard_stop": true
+      },
+      "seed": 278008
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 2.0214502777557964e-07,
+          "assessment_ndu": -2.3109099612389598e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.30561635900000006,
+            "wall_seconds": 1.2829796710002483
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 2.0186007284911594e-07,
+          "assessment_ndu": -2.872658364249243e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.18562773900000096,
+            "wall_seconds": 0.8489621749999969
+          },
+          "final_q32": [
+            -939524096,
+            -939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 2.0214502777557964e-07,
+          "assessment_ndu": -2.3109099612389598e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.4201774609999998,
+            "wall_seconds": 4.0252822400002515
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -1.1145611019999997,
+        "wall_seconds": -2.742302569000003
+      },
+      "guard_minus_fixed_gate_assessment": 2.8495492646368534e-10,
+      "initial_assessment_ndu": -2.0214733868554087e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278009,
+        "true_guard_stop": true
+      },
+      "seed": 278009
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 2.415825833617778e-07,
+          "assessment_ndu": -3.751863080007162e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.2583650069999983,
+            "wall_seconds": 1.0553980129998308
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 2.4120930281889566e-07,
+          "assessment_ndu": -3.7703240596213606e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.16353251100000143,
+            "wall_seconds": 0.6754990160002308
+          },
+          "final_q32": [
+            -939524096,
+            -939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 2.415825833617778e-07,
+          "assessment_ndu": -3.751863080007162e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.9361827510000005,
+            "wall_seconds": 3.321747086999949
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.6778177440000022,
+        "wall_seconds": -2.266349074000118
+      },
+      "guard_minus_fixed_gate_assessment": 3.732805428821289e-10,
+      "initial_assessment_ndu": -2.415863352248578e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278010,
+        "true_guard_stop": true
+      },
+      "seed": 278010
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 8.077062452697804e-07,
+          "assessment_ndu": -1.1962264236724653e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.22135932199999964,
+            "wall_seconds": 0.9380618119998871
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 8.066272076541153e-07,
+          "assessment_ndu": -1.0909998799018279e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.1074139909999996,
+            "wall_seconds": 0.4799704179999935
+          },
+          "final_q32": [
+            -939524096,
+            -939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 8.077062452697804e-07,
+          "assessment_ndu": -1.1962264236724653e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.5684232609999995,
+            "wall_seconds": 2.1163902260000214
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.3470639389999999,
+        "wall_seconds": -1.1783284140001342
+      },
+      "guard_minus_fixed_gate_assessment": 1.0790376156651033e-09,
+      "initial_assessment_ndu": -8.077182075340171e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278011,
+        "true_guard_stop": true
+      },
+      "seed": 278011
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 9.644238251192256e-07,
+          "assessment_ndu": -1.3702505027138279e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.2195435529999994,
+            "wall_seconds": 0.93834955300008
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 9.629931453109366e-07,
+          "assessment_ndu": -1.4443823133161605e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.23159536900000077,
+            "wall_seconds": 0.818164151000019
+          },
+          "final_q32": [
+            -939524096,
+            -939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 9.644238251192256e-07,
+          "assessment_ndu": -1.3702505027138279e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7434713110000004,
+            "wall_seconds": 2.8557836409995616
+          },
+          "final_q32": [
+            -905969664,
+            -905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.523927758000001,
+        "wall_seconds": -1.9174340879994816
+      },
+      "guard_minus_fixed_gate_assessment": 1.4306798082890222e-09,
+      "initial_assessment_ndu": -9.644375276242528e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278012,
+        "true_guard_stop": true
+      },
+      "seed": 278012
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 2.031717430126132e-07,
+          "assessment_ndu": -2.8546324463350286e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.2626870679999982,
+            "wall_seconds": 1.0265019580001535
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 2.028781579962906e-07,
+          "assessment_ndu": -2.964396487689375e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.20472452899999993,
+            "wall_seconds": 0.764622820999648
+          },
+          "final_q32": [
+            939524096,
+            939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 2.031717430126132e-07,
+          "assessment_ndu": -2.8546324463350286e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.6773952780000005,
+            "wall_seconds": 2.7727389550000225
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.41470821000000235,
+        "wall_seconds": -1.746236996999869
+      },
+      "guard_minus_fixed_gate_assessment": 2.935850163226025e-10,
+      "initial_assessment_ndu": -2.0317459764505954e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278013,
+        "true_guard_stop": true
+      },
+      "seed": 278013
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 2.443835463230668e-07,
+          "assessment_ndu": -3.099327307632886e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.32681858700000177,
+            "wall_seconds": 1.4289509559998805
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 2.4404690926538874e-07,
+          "assessment_ndu": -3.397363849856699e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.20336783100000133,
+            "wall_seconds": 0.8793913930003328
+          },
+          "final_q32": [
+            939524096,
+            939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 2.443835463230668e-07,
+          "assessment_ndu": -3.099327307632886e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.8540392679999975,
+            "wall_seconds": 3.5159107459999177
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.5272206809999957,
+        "wall_seconds": -2.086959790000037
+      },
+      "guard_minus_fixed_gate_assessment": 3.3663705767803704e-10,
+      "initial_assessment_ndu": -2.4438664565037444e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278014,
+        "true_guard_stop": true
+      },
+      "seed": 278014
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 8.185503408862496e-07,
+          "assessment_ndu": -1.2506178760960245e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.18176528800000114,
+            "wall_seconds": 0.8078263880001941
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 8.17497900576832e-07,
+          "assessment_ndu": -1.0649464881785442e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.13539577399999914,
+            "wall_seconds": 0.6740908970000419
+          },
+          "final_q32": [
+            939524096,
+            939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 8.185503408862496e-07,
+          "assessment_ndu": -1.2506178760960245e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.6132978680000001,
+            "wall_seconds": 2.836941700999887
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.43153257999999894,
+        "wall_seconds": -2.029115312999693
+      },
+      "guard_minus_fixed_gate_assessment": 1.0524403094175839e-09,
+      "initial_assessment_ndu": -8.185628470650105e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278015,
+        "true_guard_stop": true
+      },
+      "seed": 278015
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 20,
+          "assessment_gain": 9.826389165595955e-07,
+          "assessment_ndu": -1.5659863685816043e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.40582455100000203,
+            "wall_seconds": 1.5883343129999048
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 16,
+          "assessment_gain": 9.813447408399125e-07,
+          "assessment_ndu": -1.309835583368839e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.12949579999999727,
+            "wall_seconds": 0.7126447069999813
+          },
+          "final_q32": [
+            939524096,
+            939524096
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 72,
+          "assessment_gain": 9.826389165595955e-07,
+          "assessment_ndu": -1.5659863685816043e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7502607220000002,
+            "wall_seconds": 3.2357902779999677
+          },
+          "final_q32": [
+            905969664,
+            905969664
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.3444361709999981,
+        "wall_seconds": -1.6474559650000629
+      },
+      "guard_minus_fixed_gate_assessment": 1.294175719683023e-09,
+      "initial_assessment_ndu": -9.826545764232813e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278016,
+        "true_guard_stop": true
+      },
+      "seed": 278016
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 32,
+          "assessment_gain": 7.772607882312163e-07,
+          "assessment_ndu": -2.7187106544174007e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.4135053339999999,
+            "wall_seconds": 1.5993846789997406
+          },
+          "final_q32": [
+            -1778384896,
+            -1778384896
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 7.769824253134049e-07,
+          "assessment_ndu": -2.8108162846581643e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.21479228800000172,
+            "wall_seconds": 0.9834262399999716
+          },
+          "final_q32": [
+            -1744830464,
+            -1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 84,
+          "assessment_gain": 7.772607882312163e-07,
+          "assessment_ndu": -2.7187106544174007e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.4021023230000011,
+            "wall_seconds": 5.764501228999961
+          },
+          "final_q32": [
+            -1778384896,
+            -1778384896
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.9885969890000013,
+        "wall_seconds": -4.165116550000221
+      },
+      "guard_minus_fixed_gate_assessment": 2.7836291781139905e-10,
+      "initial_assessment_ndu": -7.772635069418707e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278017,
+        "true_guard_stop": true
+      },
+      "seed": 278017
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 32,
+          "assessment_gain": 9.307591839365624e-07,
+          "assessment_ndu": -3.5887149971644754e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.4511835039999994,
+            "wall_seconds": 0.8351230790003683
+          },
+          "final_q32": [
+            -1778384896,
+            -1778384896
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 9.304408130246233e-07,
+          "assessment_ndu": -3.219596269363092e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.4546670389999967,
+            "wall_seconds": 1.5067164029997002
+          },
+          "final_q32": [
+            -1744830464,
+            -1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 84,
+          "assessment_gain": 9.307591839365624e-07,
+          "assessment_ndu": -3.5887149971644754e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.3296744050000022,
+            "wall_seconds": 3.797481145999882
+          },
+          "final_q32": [
+            -1778384896,
+            -1778384896
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.8784909010000028,
+        "wall_seconds": -2.9623580669995135
+      },
+      "guard_minus_fixed_gate_assessment": 3.183709119391447e-10,
+      "initial_assessment_ndu": -9.307627726515596e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278018,
+        "true_guard_stop": true
+      },
+      "seed": 278018
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 32,
+          "assessment_gain": 3.0911561534940877e-06,
+          "assessment_ndu": -7.612358498015285e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.3035046389999998,
+            "wall_seconds": 0.6919848950001324
+          },
+          "final_q32": [
+            -1778384896,
+            -1778384896
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 3.090025438022167e-06,
+          "assessment_ndu": -1.1383278304183263e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.41079456599999986,
+            "wall_seconds": 0.7904184199996962
+          },
+          "final_q32": [
+            -1744830464,
+            -1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 84,
+          "assessment_gain": 3.0911561534940877e-06,
+          "assessment_ndu": -7.612358498015285e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.0392423619999995,
+            "wall_seconds": 2.2559431380000206
+          },
+          "final_q32": [
+            -1778384896,
+            -1778384896
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.7357377229999997,
+        "wall_seconds": -1.5639582429998882
+      },
+      "guard_minus_fixed_gate_assessment": 1.130715471920311e-09,
+      "initial_assessment_ndu": -3.0911637658525856e-06,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278019,
+        "true_guard_stop": true
+      },
+      "seed": 278019
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 44,
+          "assessment_gain": 3.6993522761957626e-06,
+          "assessment_ndu": -1.3050127346029428e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.5561566569999989,
+            "wall_seconds": 1.307183360000181
+          },
+          "final_q32": [
+            -1779433472,
+            -1779433472
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 3.6980176604643173e-06,
+          "assessment_ndu": -1.3476658587911522e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.30468831000000307,
+            "wall_seconds": 0.6526782770001773
+          },
+          "final_q32": [
+            -1744830464,
+            -1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 86,
+          "assessment_gain": 3.6993522761957626e-06,
+          "assessment_ndu": -1.3050127346029428e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7279734629999979,
+            "wall_seconds": 1.4489902190002795
+          },
+          "final_q32": [
+            -1779433472,
+            -1779433472
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.17181680599999893,
+        "wall_seconds": -0.14180685900009848
+      },
+      "guard_minus_fixed_gate_assessment": 1.3346157314451227e-09,
+      "initial_assessment_ndu": -3.6993653263231087e-06,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 42,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 43,
+        "baseline_native_calls": 86,
+        "baseline_parameters_q32": [
+          -1779433472,
+          -1779433472
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 22,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 44,
+        "guard_parameters_q32": [
+          -1779433472,
+          -1779433472
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278020,
+        "true_guard_stop": true
+      },
+      "seed": 278020
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 32,
+          "assessment_gain": 7.86242345248105e-07,
+          "assessment_ndu": -2.854636400766623e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.3648971180000018,
+            "wall_seconds": 0.7096464090000154
+          },
+          "final_q32": [
+            1778384896,
+            1778384896
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 7.859747928930093e-07,
+          "assessment_ndu": -2.704069914965553e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.628083538000002,
+            "wall_seconds": 1.8767046949997166
+          },
+          "final_q32": [
+            1744830464,
+            1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 84,
+          "assessment_gain": 7.86242345248105e-07,
+          "assessment_ndu": -2.854636400766623e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 1.215557657999998,
+            "wall_seconds": 3.0272216500002287
+          },
+          "final_q32": [
+            1778384896,
+            1778384896
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.8506605399999962,
+        "wall_seconds": -2.3175752410002133
+      },
+      "guard_minus_fixed_gate_assessment": 2.6755235509578867e-10,
+      "initial_assessment_ndu": -7.862451998845058e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278021,
+        "true_guard_stop": true
+      },
+      "seed": 278021
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 32,
+          "assessment_gain": 9.45351385740551e-07,
+          "assessment_ndu": -3.2624527979487364e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.3834787809999973,
+            "wall_seconds": 0.8890930630000184
+          },
+          "final_q32": [
+            1778384896,
+            1778384896
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 9.450172629654075e-07,
+          "assessment_ndu": -3.373852279414173e-10,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.2928506930000019,
+            "wall_seconds": 0.8734838179998405
+          },
+          "final_q32": [
+            1744830464,
+            1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 84,
+          "assessment_gain": 9.45351385740551e-07,
+          "assessment_ndu": -3.2624527979487364e-12,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.9672174140000003,
+            "wall_seconds": 1.8900202639997588
+          },
+          "final_q32": [
+            1778384896,
+            1778384896
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.583738633000003,
+        "wall_seconds": -1.0009272009997403
+      },
+      "guard_minus_fixed_gate_assessment": 3.3412277514346857e-10,
+      "initial_assessment_ndu": -9.453546481933489e-07,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278022,
+        "true_guard_stop": true
+      },
+      "seed": 278022
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 44,
+          "assessment_gain": 3.166762921894945e-06,
+          "assessment_ndu": -1.3049544581804594e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.45970721199999787,
+            "wall_seconds": 0.9137970910001059
+          },
+          "final_q32": [
+            1779433472,
+            1779433472
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 3.1656501599531206e-06,
+          "assessment_ndu": -1.1258114864059713e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.19516857300000012,
+            "wall_seconds": 0.3456714869998905
+          },
+          "final_q32": [
+            1744830464,
+            1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 86,
+          "assessment_gain": 3.166762921894945e-06,
+          "assessment_ndu": -1.3049544581804594e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7631836920000019,
+            "wall_seconds": 1.4650793010000598
+          },
+          "final_q32": [
+            1779433472,
+            1779433472
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.30347648000000405,
+        "wall_seconds": -0.5512822099999539
+      },
+      "guard_minus_fixed_gate_assessment": 1.1127619418241667e-09,
+      "initial_assessment_ndu": -3.1667759714395268e-06,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 42,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 43,
+        "baseline_native_calls": 86,
+        "baseline_parameters_q32": [
+          1779433472,
+          1779433472
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 22,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 44,
+        "guard_parameters_q32": [
+          1779433472,
+          1779433472
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278023,
+        "true_guard_stop": true
+      },
+      "seed": 278023
+    },
+    {
+      "arms": {
+        "armijo_a_guarded_backtracking": {
+          "actual_native_calls": 32,
+          "assessment_gain": 3.8118021847397956e-06,
+          "assessment_ndu": -1.4354882641267304e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.48766219600000227,
+            "wall_seconds": 1.2261370240003089
+          },
+          "final_q32": [
+            1778384896,
+            1778384896
+          ]
+        },
+        "fixed_monotone_gate": {
+          "actual_native_calls": 28,
+          "assessment_gain": 3.810423725320383e-06,
+          "assessment_ndu": -1.3928143020539364e-09,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.28561048899999975,
+            "wall_seconds": 0.6770163250002952
+          },
+          "final_q32": [
+            1744830464,
+            1744830464
+          ]
+        },
+        "monotone_backtracking": {
+          "actual_native_calls": 84,
+          "assessment_gain": 3.8118021847397956e-06,
+          "assessment_ndu": -1.4354882641267304e-11,
+          "complete_fit_cost": {
+            "cpu_seconds": 0.7924635480000006,
+            "wall_seconds": 1.8290553519996138
+          },
+          "final_q32": [
+            1778384896,
+            1778384896
+          ]
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "guard_minus_baseline_assessment": 0.0,
+      "guard_minus_baseline_cost": {
+        "cpu_seconds": -0.30480135199999836,
+        "wall_seconds": -0.6029183279993049
+      },
+      "guard_minus_fixed_gate_assessment": 1.378459419412669e-09,
+      "initial_assessment_ndu": -3.8118165396224367e-06,
+      "primary_behavior": {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278024,
+        "true_guard_stop": true
+      },
+      "seed": 278024
+    }
+  ],
+  "full_lifecycle_net_benefit_claimed": false,
+  "general_agent_quality_improvement_claimed": false,
+  "independent_data_custody": false,
+  "maximum_native_calls": 6912,
+  "native": {
+    "calls": 2680,
+    "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "journal": {
+      "all_intents_completed": true,
+      "bytes": 705718,
+      "durability": "flush and fsync before invocation and after validated return",
+      "intent_sequences": 2680,
+      "schema": "hepta.cell.native-call-journal.v1",
+      "sha256": "47864f3fb9c92f22dfbfe0cb873ed044d66d6f7ebe411adfa067fbcd4dc1c310",
+      "unresolved_intent_means": "native call may or may not have executed; do not retry or count as zero",
+      "validated_return_sequences": 2680
+    },
+    "loading": "sealed memfd; RTLD_LOCAL|RTLD_NOW; bounded research child",
+    "mismatches": 0,
+    "production_owner_or_adoption_authority": false,
+    "trace_sha256": "67b2e92216d2911e0245b266723755b9ab2632e8b759347342ea829b6608e913"
+  },
+  "native_forward_or_gradient": false,
+  "new_agentd_acknowledgements": 0,
+  "posterior_savings_reported_as_measured": false,
+  "primary_comparison": {
+    "actual_native_calls_avoided": 1220,
+    "all_families_retained": true,
+    "comparison_fields": [
+      "candidate_index",
+      "step_q32",
+      "next_step_q32",
+      "parameters_q32",
+      "candidate_parameters_q32",
+      "next_parameters_q32",
+      "raw_gradient",
+      "normalization_scale",
+      "normalized_direction",
+      "reference_gradient",
+      "gradient_dot_reference",
+      "reference_dot_actual_candidate",
+      "native_wrapper_input",
+      "native_delta_q32",
+      "training_before",
+      "training_candidate",
+      "observed_candidate_change",
+      "accepted",
+      "decision_reason",
+      "accepted_state_change",
+      "current_interval",
+      "candidate_interval",
+      "acceptance"
+    ],
+    "families": [
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278001,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278002,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278003,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          -301989888,
+          -301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278004,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278005,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278006,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 31,
+        "baseline_native_calls": 62,
+        "baseline_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 5,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 10,
+        "guard_parameters_q32": [
+          301989888,
+          301989888
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278007,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 44,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 32,
+        "baseline_native_calls": 64,
+        "baseline_parameters_q32": [
+          299892736,
+          299892736
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          299892736,
+          299892736
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278008,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278009,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278010,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278011,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          -905969664,
+          -905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278012,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278013,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278014,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278015,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 36,
+        "baseline_native_calls": 72,
+        "baseline_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 10,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 20,
+        "guard_parameters_q32": [
+          905969664,
+          905969664
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278016,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278017,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278018,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          -1778384896,
+          -1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278019,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 42,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 43,
+        "baseline_native_calls": 86,
+        "baseline_parameters_q32": [
+          -1779433472,
+          -1779433472
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 22,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 44,
+        "guard_parameters_q32": [
+          -1779433472,
+          -1779433472
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278020,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278021,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278022,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 42,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 43,
+        "baseline_native_calls": 86,
+        "baseline_parameters_q32": [
+          1779433472,
+          1779433472
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 22,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 44,
+        "guard_parameters_q32": [
+          1779433472,
+          1779433472
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278023,
+        "true_guard_stop": true
+      },
+      {
+        "actual_native_calls_avoided": 52,
+        "all_primary_behavior_checks_pass": true,
+        "baseline_candidate_proposals": 42,
+        "baseline_native_calls": 84,
+        "baseline_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "baseline_stop_reason": "minimum_step_rejected",
+        "baseline_suffix_accepted": 0,
+        "baseline_suffix_same_guard_endpoint": true,
+        "guard_candidate_proposals": 16,
+        "guard_candidates_identical_baseline_prefix": true,
+        "guard_native_calls": 32,
+        "guard_parameters_q32": [
+          1778384896,
+          1778384896
+        ],
+        "guard_stop_reason": "armijo_a_global_remainder_below_floor",
+        "same_accepted_state_sequence": true,
+        "same_final_q32": true,
+        "seed": 278024,
+        "true_guard_stop": true
+      }
+    ],
+    "primary_behavior_passed_families": 24,
+    "true_guard_stop_families": 24
+  },
+  "production_nonlinear_ndu_registered": false,
+  "proof_budget_actual": {
+    "guard_checks": 289,
+    "world_propagations": 72
+  },
+  "protocol": "cells-ndu-T8-online-armijo-A-guard-20261227-v1",
+  "same_catalog_fresh_draws": true,
+  "schema": "hepta.cell.ndu-T8-results.v1",
+  "scope": "Fresh draws in the same 24 artificial interior families and same three-point support; known finite tied model; online guard cost and path equivalence.",
+  "status": "completed_all_primary_behavior_checks",
+  "true_model_known": true
+}

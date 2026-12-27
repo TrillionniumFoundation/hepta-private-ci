@@ -1,8 +1,10 @@
 # Hepta cell system：全仓审计与实际推进
 
-运行状态更新：已发布工件可从GitHub恢复；ROG隧道目前离线，T8与Objective候选已恢复到当前工作区。具体编译失败、缺失临时产物和推进记录见[RECOVERY_20261227.md](RECOVERY_20261227.md)。
+运行状态更新：已发布工件可从GitHub恢复；ROG隧道目前离线，T8已完成单次实际运行和独立数值复核；Objective候选仍待新的标准Rust门。具体编译失败、缺失临时产物和推进记录见[RECOVERY_20261227.md](RECOVERY_20261227.md)。
 
 2026-12-27，America/New_York。审计主线 `0de78184cdf6892155b0ca6e9b15789409c3c99c`；生产修复进入 main 的提交 `5856de889c00228937033eb31539485e67934990`；T5 在新数据生成前发布协议/源码的提交 `90a03492417982213b6230476bd33c8f20499831`。
+
+最新工程候选与串行标准门见 [ENGINEERING_STATUS.zh-CN.md](validation/ENGINEERING_STATUS.zh-CN.md)。T8 结果已推送并读回 main `45e7328`；v5 准入清理与 ordinary-learning 宿主审计已交付；新增 Rust 标准门仍待实际执行。
 
 ## 判断与交付
 
@@ -286,3 +288,22 @@ T8 在原回溯中加入经过严格曲率界验证的在线停止：仅当 `(1-
 第三轮c8实际编译并选择331项：296通过、35失败，另有6项原有默认ignored。失败观察为30个Unix socket路径过长、3个缺真实codex CLI、1个过期fixture在预期检查前被WAL拒绝、1个未确定原因的mock零请求。完整第三轮raw/JUnit仍在离线ROG，当前交付只保留其身份、缓存响应和解析观察。新3bb候选仅将过期fixture observed_at移到deadline前1ms，保留deadline、断言、真实AuthBus/WAL。完整17文件源码、patch、身份和驱动已保存，尚未Rust复验或激活生产。下一标准门仍用真实CLI build、短私有TMPDIR和原just test/fix/fmt，逐项核对9个必跑测试；不改依赖、sandbox/network条件或原aggregate门。
 
 [候选交付](validation/canonical_objective/recovered_candidate/README.md)、[来源与测试绑定](validation/canonical_objective/recovered_candidate/SOURCE_TEST_BINDING.json)。
+
+
+## T8 已执行：原回溯成本下降且接受路径保持
+
+执行前freeze为60366fd8c451991e185c54c8b2bdc4eb9c125439。一轮受限child完成72fits、1,340候选、2,680次真实native，0oracle不符、0源码变化；全部24组Q32终点和完整接受序列与原回溯一致，独立核验逐位验证候选前缀与被略拒绝后缀。
+
+|方法|Native调用|完整fit CPU秒|完整fit wall秒|
+|---|---:|---:|---:|
+|原回溯|1,750|21.825731|65.535213|
+|在线guard回溯|530|7.173113|23.468311|
+|固定门|400|5.023136|16.756365|
+
+计入曲率证明、首次helper导入、逐guard、所有fit内持久化和最终guard关闭后，guard比原回溯native/CPU/wall分别降低69.71%/67.13%/64.19%，24组逐组成本都下降。独立核验包括720层曲率、289次guard、1,056个world系数、2,680次整数返回和3,072个评估评分引用，异常0。
+
+固定门仍便宜：guard平均评估增益仅比它多约7.662e-10，同时多42.80%CPU。原回溯与guard评估逐组相同。实验仍是同一构造有限模型目录；没有新增真实任务族、Agentd生产采用或RSI结论。
+
+[完整T8结果与证明入口](t8/RESULTS.zh-CN.md)、[独立详报](t8/local/independent/REVIEW.md)、[原始归档和清单](t8/local/MANIFEST.json)、[无重复计费的成本边界](t8/local/FINALIZATION.json)。原科学attempt仅一次，独立复核没有新增fit/native；归档和发布尾部未测窗口单列。
+
+![T8 measured native and complete-fit costs](t8/figures/t8_online_guard_cost.png)
