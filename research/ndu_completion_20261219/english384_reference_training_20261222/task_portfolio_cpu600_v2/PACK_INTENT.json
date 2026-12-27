@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.FIT64.task-cpu600-v2-pack-intent.v1",
+  "source_publication": "e621ee34caac618aa63b6a2160933d7be370bb4d",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      {
+        "file": "research/ndu_completion_20261219/english384_reference_training_20261222/task_portfolio_cpu600_v2/materialize_and_pack.py",
+        "bytes": 3947,
+        "sha256": "c7ea4df011be2c588b0ed24e69c486b4c2d706bfd7ff5c321c62ee009aa2e9db"
+      }
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "stdin": {
+      "bytes": 945107,
+      "sha256": "175750f7ea17d86ed3445babec025b93ea50215337c303b5f0f73866b8c65a96",
+      "root": "/home/qian-qi/.cache/ndu-colab-task272-pack-282018-v2",
+      "expected_python": {
+        "path": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "files": [
+        {
+          "name": "pack_task_cpu600.py",
+          "pin": {
+            "bytes": 15299,
+            "sha256": "056a5e381fc767629198a1970baaf995aacf5f477bb77e753513e77915e32f7a"
+          }
+        },
+        {
+          "name": "BUILD_PACKAGE.json",
+          "pin": {
+            "bytes": 853977,
+            "sha256": "24a9ffe70c930b9e870e289c86e8c55143d3fd0656db646a4402b3cf2b0cbfed"
+          }
+        }
+      ]
+    },
+    "timeout_seconds": 650,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-colab-task272-pack-v2-rog-282018"
+  },
+  "preparation_before_allocation": true,
+  "normal_execute_control_timeout_seconds": 2400,
+  "scientific_child_wall_seconds": 600,
+  "actual_pack": null,
+  "actual_runtime": null,
+  "actual_science": null
+}
