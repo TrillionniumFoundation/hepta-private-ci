@@ -795,3 +795,113 @@ fn owned_descriptor_replay_sync_does_not_reopen_its_diagnostic_path() {
         Err(Error::WriterUnavailable)
     ));
 }
+
+#[test]
+fn feature_intent_rejections_preserve_pending_cancelled_and_invalid_binding_bytes() {
+    let fixture = Fixture::new();
+    let req = request("rejected-intent");
+    let mut control = fixture.open();
+    checked(control.submit(
+        /*now_ms*/ 10,
+        InferenceRequest {
+            request_id: req.request_id.to_string(),
+            principal_id: "principal".into(),
+            model_digest: runtime().model_manifest_digest.to_string(),
+            payload_digest: checked(neuron_feature_request_digest_v1(&req)).to_string(),
+            maximum_tokens: 1,
+            deadline_ms: 100,
+            semantic_digest: d(req.request_id.as_str()).to_string(),
+        },
+    ));
+    let pending = control.get(req.request_id.as_str()).cloned();
+    let bytes = owned_journal_bytes(&mut control);
+    assert_eq!(
+        control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(control.get(req.request_id.as_str()).cloned(), pending);
+    assert_eq!(owned_journal_bytes(&mut control), bytes);
+
+    // The existing helper repeats the same idempotent Submit, then reserves
+    // and assigns this exact request through the real journal owner.
+    checked(assign(&mut control, &req));
+    let assigned = control.get(req.request_id.as_str()).cloned();
+    let bytes = owned_journal_bytes(&mut control);
+    let mut invalid = req.clone();
+    invalid.head_digest = Digest32::ZERO;
+    assert_eq!(
+        control.begin_neuron_feature(/*now_ms*/ 10, invalid, runtime()),
+        Err(Error::InvalidDigest("neuron request"))
+    );
+    assert_eq!(control.get(req.request_id.as_str()).cloned(), assigned);
+    assert_eq!(checked(control.neuron_feature_record(&req)), None);
+    assert_eq!(owned_journal_bytes(&mut control), bytes);
+
+    let revision = control
+        .get(req.request_id.as_str())
+        .expect("assigned")
+        .revision;
+    checked(control.cancel(req.request_id.as_str(), revision));
+    let cancelling = control.get(req.request_id.as_str()).cloned();
+    let bytes = owned_journal_bytes(&mut control);
+    assert_eq!(
+        control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(control.get(req.request_id.as_str()).cloned(), cancelling);
+    assert_eq!(checked(control.neuron_feature_record(&req)), None);
+    assert_eq!(owned_journal_bytes(&mut control), bytes);
+    drop(control);
+    let mut reopened = fixture.open();
+    assert_eq!(reopened.get(req.request_id.as_str()).cloned(), cancelling);
+    assert_eq!(checked(reopened.neuron_feature_record(&req)), None);
+    assert_eq!(owned_journal_bytes(&mut reopened), bytes);
+}
+
+#[test]
+fn unresolved_feature_intent_preserves_legacy_indeterminate_settlement_on_reopen() {
+    let fixture = Fixture::new();
+    let req = request("unknown-observation");
+    let mut control = fixture.open();
+    checked(assign(&mut control, &req));
+    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+    let pending = checked(control.neuron_feature_record(&req))
+        .expect("persisted feature intent")
+        .clone();
+    assert_eq!(pending.receipt, None);
+    let revision = control
+        .get(req.request_id.as_str())
+        .expect("assigned")
+        .revision;
+    let settled = checked(control.settle(
+        req.request_id.as_str(),
+        revision,
+        d("unknown-terminal-observation").to_string(),
+        super::super::TerminalObservation {
+            request_id: req.request_id.to_string(),
+            reservation_id: format!("reservation:{}", req.request_id),
+            worker_id: "worker".into(),
+            worker_generation: 1,
+            model_digest: runtime().model_manifest_digest.to_string(),
+            payload_digest: checked(neuron_feature_request_digest_v1(&req)).to_string(),
+            terminal_observed: false,
+            terminal_status: None,
+            output_digest: None,
+            consumed_tokens: 1,
+            usage_units: 1,
+        },
+    ));
+    assert_eq!(settled.state, RequestState::Indeterminate);
+    assert!(!settled.terminal_observed);
+    assert_eq!(checked(control.neuron_feature_record(&req)), Some(&pending));
+    let owner = control.get(req.request_id.as_str()).cloned();
+    let bytes = owned_journal_bytes(&mut control);
+    drop(control);
+    let mut reopened = fixture.open();
+    assert_eq!(reopened.get(req.request_id.as_str()).cloned(), owner);
+    assert_eq!(
+        checked(reopened.neuron_feature_record(&req)),
+        Some(&pending)
+    );
+    assert_eq!(owned_journal_bytes(&mut reopened), bytes);
+}

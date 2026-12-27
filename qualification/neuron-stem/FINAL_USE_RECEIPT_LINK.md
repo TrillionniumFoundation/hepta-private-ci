@@ -1,7 +1,7 @@
 # Shared Stem FinalUse and Worker receipt content link (research V1)
 
-**Scope: an additive adapter and content witness; returned authority stays
-DENY_ALL.** This preserves the V1 intent from ordinary head
+**Scope: a content witness with a test-only legacy execution adapter; returned
+authority stays DENY_ALL.** This preserves the V1 intent from ordinary head
 `000f2c8459fab7f90875d79072cc1dea0f66a50e` while composing it with the
 current Worker lifecycle fence and aggregate memory accounting.
 
@@ -32,6 +32,12 @@ Other loaded models, the input allocation, the selected model and transient
 outputs remain inside the original memory grant. Unknown driver effects,
 missing terminality, over-reported memory and invalid outputs preserve the
 existing permanent Worker fence. No lifecycle state is reset.
+
+Both non-WAL execution methods are crate-private under `cfg(test)`. Public
+evidence structs, the content validator and the unsigned proposal method remain
+available. Actual durable dispatch uses the separate V2 owner described in
+`DURABLE_STEM_DISPATCH.md`; this is an explicit execution-surface restriction,
+not an assertion that the two APIs or receipt layouts are interchangeable.
 
 ## Evidence and its limits
 

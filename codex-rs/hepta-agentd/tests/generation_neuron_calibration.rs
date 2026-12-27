@@ -5,11 +5,19 @@
 use anyhow::Context;
 use anyhow::Result;
 
+use std::collections::BTreeSet;
 use std::fs::OpenOptions;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
 use std::time::Duration;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
+
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseGrant;
+use codex_hepta_contracts::FinalUseRevocations;
+use codex_hepta_contracts::SignedFinalUseGrant;
 
 use codex_hepta_infer_core::GenerationModelPinsV1;
 use codex_hepta_infer_core::GenerationRequestV1;
@@ -24,7 +32,11 @@ use codex_hepta_infer_core::durable_control::RequestState;
 use codex_hepta_infer_core::durable_control::Reservation;
 use codex_hepta_infer_core::durable_control::TerminalObservation;
 use codex_hepta_infer_core::generation_json_digest;
+use codex_hepta_infer_core::microbatch::MicrobatchKeyV1;
+use codex_hepta_infer_core::microbatch::MicrobatchLimitsV1;
 use codex_hepta_infer_core::verify_neuron_feature_receipt_v1;
+use codex_hepta_infer_worker_host::batched_neuron::AuthenticatedNeuronMicrobatchWorkerV1;
+use codex_hepta_infer_worker_host::batched_neuron::neuron_batch_final_use_binding_v1;
 use codex_hepta_infer_worker_host::generation_driver::GenerationDriver;
 use codex_hepta_infer_worker_host::generation_driver::GenerationRegistrationV1;
 use codex_hepta_infer_worker_host::generation_driver::neuron::GenerationNeuronBindingV1;
@@ -56,6 +68,8 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
 use serde::Deserialize;
 use serde_json::Value;
 
@@ -92,7 +106,10 @@ fn u32_field(value: &Value, key: &str) -> Result<u32> {
 
 struct OwnerPort {
     control: DurableInferenceControl,
-    worker: InferenceWorker<GenerationDriver>,
+    worker: AuthenticatedNeuronMicrobatchWorkerV1<GenerationDriver>,
+    worker_id: String,
+    key: MicrobatchKeyV1,
+    signed: SignedFinalUseGrant,
     expected: NeuronFeatureRequestV1,
     prepared: NeuronFeatureRequest,
     manifest: ModelManifest,
@@ -158,7 +175,7 @@ impl NeuronInferenceControlPort for OwnerPort {
                 &auth.request_id,
                 reserved.revision,
                 Assignment {
-                    worker_id: self.worker.worker_id().into(),
+                    worker_id: self.worker_id.clone(),
                     worker_generation: 1,
                     assignment_digest: Digest32::of_bytes(b"explicit-test-feature-assignment")
                         .to_string(),
@@ -178,14 +195,29 @@ impl NeuronInferenceControlPort for OwnerPort {
                 .reservation_id,
             auth.reservation_id
         );
-        let receipt = self
-            .worker
-            .run_neuron_features_receipt(
+        self.worker
+            .enqueue(
                 /*now_ms*/ 100,
-                &self.manifest.model_id,
+                self.manifest.model_id.clone(),
                 self.prepared.clone(),
+                self.key.clone(),
+                self.signed.clone(),
             )
             .map_err(|_| NeuronModelError::Rejected)?;
+        let polled = self
+            .worker
+            .poll_and_execute(/*now_ms*/ 100)
+            .map_err(|_| NeuronModelError::Rejected)?;
+        assert!(polled.expired.is_empty());
+        assert_eq!(polled.pending, 0);
+        assert_eq!(polled.outcomes.len(), 1);
+        let outcome = polled
+            .outcomes
+            .into_iter()
+            .next()
+            .ok_or(NeuronModelError::Rejected)?;
+        assert_eq!(outcome.request_id, request.request_id);
+        let receipt = outcome.result.map_err(|_| NeuronModelError::Rejected)?;
         verify_neuron_feature_receipt_v1(request, &receipt)
             .map_err(|_| NeuronModelError::Rejected)?;
         let status = match receipt.status {
@@ -197,7 +229,7 @@ impl NeuronInferenceControlPort for OwnerPort {
         let observation = TerminalObservation {
             request_id: auth.request_id.clone(),
             reservation_id: auth.reservation_id.clone(),
-            worker_id: self.worker.worker_id().into(),
+            worker_id: self.worker_id.clone(),
             worker_generation: 1,
             model_digest: auth.model_digest.clone(),
             payload_digest: auth.payload_digest.clone(),
@@ -445,6 +477,80 @@ fn actual_generation_feature_owner_preserves_calibration_rejection() -> Result<(
     worker
         .load_model(/*now_ms*/ 100, manifest.clone())
         .context("load")?;
+    let worker_id = worker.worker_id().to_owned();
+    let key = MicrobatchKeyV1 {
+        scope_id: id("qualification.host")?,
+        model_digest: digest(&manifest.model_digest)?,
+        generation: Generation::new(/*value*/ 1).context("feature generation")?,
+        route_fence: 1,
+        authority_epoch: 1,
+    };
+    let binding = neuron_batch_final_use_binding_v1(&worker_id, &key, &prepared)
+        .map_err(|error| anyhow::anyhow!("exact qualification final-use binding: {error:?}"))?;
+    // This isolated qualification issuer is not a production trust composition.
+    // Execute through the existing signature/nonce owner; never expose the raw
+    // managed worker entry just to make this integration fixture callable.
+    let signer = SigningKey::from_bytes(/*secret_key*/ &[73; 32]);
+    let now = u64::try_from(
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .context("qualification final-use clock")?
+            .as_millis(),
+    )
+    .context("qualification final-use clock range")?;
+    let grant = FinalUseGrant {
+        schema_version: 1,
+        signer_id: "qualification.feature-owner".into(),
+        authority_epoch: 1,
+        grant_id: "qualification.feature-grant".into(),
+        nonce: [73; 32],
+        binding,
+        not_before_unix_ms: now.saturating_sub(/*rhs*/ 1_000),
+        expires_at_unix_ms: now
+            .checked_add(/*rhs*/ 90_000)
+            .context("qualification grant expiry")?,
+    };
+    let signature = signer
+        .sign(
+            &grant
+                .signing_bytes()
+                .context("qualification signing input")?,
+        )
+        .to_bytes()
+        .to_vec();
+    let signed = SignedFinalUseGrant { grant, signature };
+    let authority_directory = output.join("final-use");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        std::fs::DirBuilder::new()
+            .mode(/*mode*/ 0o700)
+            .create(&authority_directory)
+            .context("private qualification final-use directory")?;
+    }
+    // On Windows the existing owner creates its private leaf at this absent path.
+    let authority = FinalUseAuthority::open_state_dir(
+        &authority_directory,
+        signed.grant.signer_id.clone(),
+        signer.verifying_key().to_bytes(),
+        FinalUseRevocations {
+            authority_epoch: 1,
+            revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+        },
+    )
+    .context("qualification final-use nonce owner")?;
+    let worker = AuthenticatedNeuronMicrobatchWorkerV1::new(
+        worker,
+        authority,
+        MicrobatchLimitsV1 {
+            max_pending: 1,
+            max_batch_size: 1,
+            max_lanes_per_poll: 1,
+            max_wait_ms: 1,
+        },
+    )
+    .map_err(|error| anyhow::anyhow!("qualification feature owner: {error:?}"))?;
     let generation = Generation::new(/*value*/ 1).context("generation")?;
     let expected = NeuronFeatureRequestV1 {
         request_id: tick.tick_id.clone(),
@@ -476,6 +582,9 @@ fn actual_generation_feature_owner_preserves_calibration_rejection() -> Result<(
         )
         .context("inference owner")?,
         worker,
+        worker_id,
+        key,
+        signed,
         expected: expected.clone(),
         prepared,
         manifest: manifest.clone(),

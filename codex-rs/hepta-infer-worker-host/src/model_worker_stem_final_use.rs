@@ -3,6 +3,8 @@
 //! The request binding includes the selected Worker identity while dispatching
 //! through the current worker's aggregate memory checks and lifecycle fence.
 //! A caller must independently select the protected authority and model loader.
+//! The two non-WAL execution methods are test-only; production dispatch uses
+//! the separate durable V2 owner. Public proposal and content checks remain.
 
 use super::Error;
 use super::InferenceWorker;
@@ -15,8 +17,10 @@ use super::canonical_neuron_feature_payload_digest;
 use super::parse_digest32;
 use super::validate_neuron_feature_request;
 use super::validate_request;
+#[cfg(test)]
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
+#[cfg(test)]
 use codex_hepta_contracts::VerifiedUseToken;
 use codex_hepta_infer_core::BoundStemNeuronRequestV1;
 use codex_hepta_infer_core::NeuronFeatureReceiptV1;
@@ -130,6 +134,7 @@ fn scoped_stem_worker_input_digest_v1(bound: &BoundStemNeuronRequestV1) -> Diges
     ])
 }
 
+#[cfg(test)]
 impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
     /// Dispatch a previously authorized and still-current shared Stem feature
     /// through the real loaded Head driver and typed Neuron receipt boundary.
@@ -369,7 +374,8 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
     /// (same authority instance), the exact binding, current revocation and
     /// expiry, and holds an active effect fence across the Worker call.
     /// No signing key or grant issuance exists in this Worker.
-    pub fn run_verified_stem_feature_receipt_v1(
+    #[cfg(test)]
+    pub(crate) fn run_verified_stem_feature_receipt_v1(
         &mut self,
         authority: &FinalUseAuthority,
         verified_use: VerifiedUseToken,

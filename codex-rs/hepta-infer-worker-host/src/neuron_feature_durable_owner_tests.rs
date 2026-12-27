@@ -633,3 +633,86 @@ fn observed_usage_above_either_reservation_bound_never_settles_or_replays() -> F
     }
     Ok(())
 }
+
+#[test]
+fn durable_stem_worker_rejects_mismatched_assignment_before_wal_append() -> FixtureResult<()> {
+    #[derive(Clone, Copy)]
+    enum Rejection {
+        Principal,
+        StaleRevision,
+    }
+    for rejection in [Rejection::Principal, Rejection::StaleRevision] {
+        let fixture = Fixture::new()?;
+        let authority = fixture.authority()?;
+        let mut control = fixture.control()?;
+        let principal_id = match rejection {
+            Rejection::Principal => "other-subject",
+            Rejection::StaleRevision => "subject",
+        };
+        let submitted = control.submit(
+            fixture.now,
+            InferenceRequest {
+                request_id: "request".into(),
+                principal_id: principal_id.into(),
+                model_digest: fixture.plan.runtime().model_manifest_digest.to_string(),
+                payload_digest: neuron_feature_request_digest_v1(fixture.plan.request())
+                    .map_err(|error| format!("fixture request digest: {error}"))?
+                    .to_string(),
+                maximum_tokens: 4,
+                deadline_ms: fixture.now + 60_000,
+                semantic_digest: fixture.plan.digest().to_string(),
+            },
+        )?;
+        let reserved = control.reserve(
+            fixture.now,
+            "request",
+            submitted.revision,
+            Reservation {
+                reservation_id: "reservation".into(),
+                quota_units: 4,
+                maximum_tokens: 4,
+                authority_epoch: 1,
+                valid_until_ms: fixture.now + 60_000,
+            },
+        )?;
+        let (revision, expected) = match rejection {
+            Rejection::Principal => (reserved.revision, StemDurableErrorV2::BindingMismatch),
+            Rejection::StaleRevision => (
+                reserved
+                    .revision
+                    .checked_add(/*rhs*/ 1)
+                    .ok_or("fixture revision overflow")?,
+                StemDurableErrorV2::StaleRevision,
+            ),
+        };
+        let original = control.get("request").cloned();
+        drop(control);
+        let bytes = fs::read(fixture.root.path().join("control"))?;
+        let mut control = fixture.control()?;
+        let mut worker = fixture.worker(&authority)?;
+        let signed = fixture.signed("test.rejected")?;
+        let mut backend = fixture.backend();
+        assert_eq!(
+            fixture
+                .run(&mut control, &mut worker, revision, &mut backend, &signed)
+                .err(),
+            Some(expected)
+        );
+        assert_eq!(control.get("request").cloned(), original);
+        assert_eq!(control.neuron_feature_record(fixture.plan.request())?, None);
+        assert_eq!(backend.calls, 0);
+        assert!(!backend.saw_assignment_before_effect);
+        assert_eq!(worker.metrics.recorded_sequence(), 0);
+        drop(worker);
+        drop(control);
+        let reopened = fixture.control()?;
+        assert_eq!(reopened.get("request").cloned(), original);
+        assert_eq!(
+            reopened.neuron_feature_record(fixture.plan.request())?,
+            None
+        );
+        drop(reopened);
+        assert_eq!(fs::read(fixture.root.path().join("control"))?, bytes);
+    }
+    Ok(())
+}
