@@ -1,0 +1,308 @@
+{
+  "all_checks_passed": true,
+  "archive_member_bytes_verified": [
+    {
+      "bytes": 13297,
+      "path": "affine_admission.py",
+      "sha256": "6c6db5e367939692becc91626d12e9a89f4d4895137f6e1832575449c0029d98"
+    },
+    {
+      "bytes": 24009,
+      "path": "qualify.py",
+      "sha256": "cfe1929606a8d34c7eddfda29d23faffe0ab4fa288dda32d86d5884b93212361"
+    },
+    {
+      "bytes": 15212,
+      "path": "README.md",
+      "sha256": "8974881ca3393728186fdb69f2ab4db9ec7f0279e78e7a87e75085376259db42"
+    },
+    {
+      "bytes": 6749,
+      "path": "PROCESS_RECEIPTS.json",
+      "sha256": "830bac92463e8ee95f48c94ff3076921caf78d0971fe2f45e136234a4bd96915"
+    },
+    {
+      "bytes": 5814,
+      "path": "package_delivery.py",
+      "sha256": "ae057018cb6f03a4883369db1eb87ea9cd282a9902a1dbdedba8a6e366455482"
+    },
+    {
+      "bytes": 1294,
+      "path": "PACKAGE_REVIEW.json",
+      "sha256": "57d40770e13827b1beaa57cbbdf82103073793374494b7d10b741ce4dc708955"
+    },
+    {
+      "bytes": 1480,
+      "path": "results_mac_v1/PLAN.json",
+      "sha256": "d397792fa1f6fc68ece41175127cb32445bb9245cea61b7abcc439605bac5ec6"
+    },
+    {
+      "bytes": 104162,
+      "path": "results_mac_v1/RESULTS.json",
+      "sha256": "bcb5c43e533315a4636c80b1f280d1e8aa8dc008e5c1477e36517ae5e453e389"
+    },
+    {
+      "bytes": 1184,
+      "path": "results_mac_v1/RUN.json",
+      "sha256": "39ca928b616735ef44d112822311770b655a00ef26527719011354d35569d70a"
+    },
+    {
+      "bytes": 553,
+      "path": "results_mac_v1/ARTIFACT_INVENTORY.json",
+      "sha256": "1e1c4dee38e15f385dec0a9acc7dc945fe76e86baf02e0927b6428578e762831"
+    },
+    {
+      "bytes": 1792,
+      "path": "DELIVERY_INVENTORY.json",
+      "sha256": "94c55ee9d46f74acb2f5a6acc372d060b5c0b22d9d59562505d1b0e17767f03f"
+    }
+  ],
+  "blocking_findings": [],
+  "cases": [
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/0/result",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "257/1024",
+      "path": "records/1/result",
+      "rejection_codes": [
+        "drift_budget_exceeded"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/2/result/P0",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/2/result/P2",
+      "rejection_codes": [
+        "drift_budget_exceeded"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "0",
+      "path": "records/3/result",
+      "rejection_codes": [
+        "infeasible_error_budget"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "0",
+      "path": "records/4/result/noop",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1/1024",
+      "path": "records/4/result/positive",
+      "rejection_codes": [
+        "drift_budget_exceeded"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "7/48",
+      "path": "records/5/result/D7_and_D0/0",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "7/48",
+      "path": "records/5/result/D7_and_D0/1",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1",
+      "path": "records/6/result/candidate_bad",
+      "rejection_codes": [
+        "candidate_gain_exceeds_common_upper"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1",
+      "path": "records/6/result/source_bad",
+      "rejection_codes": [
+        "source_gain_exceeds_common_upper"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "0",
+      "path": "records/7/result",
+      "rejection_codes": [
+        "common_upper_not_contractive"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "2",
+      "path": "records/8/result/candidate_bad",
+      "rejection_codes": [
+        "candidate_not_box_invariant",
+        "candidate_physical_error_not_box_invariant"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "2",
+      "path": "records/8/result/source_bad",
+      "rejection_codes": [
+        "source_not_box_invariant",
+        "source_physical_error_not_box_invariant"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1/10",
+      "path": "records/9/result/verdict",
+      "rejection_codes": [
+        "candidate_physical_error_not_box_invariant",
+        "source_physical_error_not_box_invariant"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/10/result",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 2,
+      "nu_pair": "5/8",
+      "path": "records/11/result/verdict",
+      "rejection_codes": [],
+      "vertices": 4
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1/2",
+      "path": "records/12/result/aggregate_same_clock_step",
+      "rejection_codes": [
+        "drift_budget_exceeded"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/12/result/first",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/12/result/second",
+      "rejection_codes": [],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/20/result/skipped_generation",
+      "rejection_codes": [
+        "generation_not_successor"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": false,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/20/result/wrong_parent",
+      "rejection_codes": [
+        "parent_identity_mismatch"
+      ],
+      "vertices": 2
+    },
+    {
+      "accepted": true,
+      "dimension": 1,
+      "nu_pair": "1/4",
+      "path": "records/21/result/before_tampering_verdict",
+      "rejection_codes": [],
+      "vertices": 2
+    }
+  ],
+  "limits": [
+    "Original malformed-input and 64-dimensional checks were read, not rerun by root.",
+    "The author test plan was not rerun; no new trajectories, models, native calls or training.",
+    "The checker is advisory and does not enforce runtime adoption, task quality, semantic alignment or scheduling.",
+    "Stored verdict recomputations and vertices are arithmetic checks, not independent scientific samples."
+  ],
+  "method": "Enumerate every box vertex for each stored 1D/2D verdict; independently evaluate both affine maps, difference supremum, robust domain margins, full data identities and direct tracking-floor policy.",
+  "original_author_failures": 0,
+  "original_author_groups": 22,
+  "prior_review_scope": "Preceding stored-verdict pass retained; its runtime optimization flag was not recorded. This controlled replay supplies the final arithmetic validation.",
+  "prior_review_sha256": "d75a5c909c657f711c08e2b3b6aee30f71be284cf380dd8181666aac2eb6dc88",
+  "proof_review": [
+    "Weighted-box difference formula is exact.",
+    "Common gain and actual physical-error invariance are checked for both maps.",
+    "Budget inversion has a positive denominator, rejects negative numerator and handles alpha=0.",
+    "A same-clock aggregate change must be tested as one endpoint change.",
+    "Uniform sequence bound requires the same full contract, real current parent, and externally enforced H/D/P/error/history assumptions.",
+    "P times nu is a comparison error, not an additional physical perturbation for domain checks."
+  ],
+  "python_optimize": 0,
+  "python_version": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "qualifier_sha256": "cfe1929606a8d34c7eddfda29d23faffe0ab4fa288dda32d86d5884b93212361",
+  "raw_results_bytes": 104162,
+  "raw_results_sha256": "bcb5c43e533315a4636c80b1f280d1e8aa8dc008e5c1477e36517ae5e453e389",
+  "reviewed_utc": "2026-12-27T19:35:21.430768+00:00",
+  "reviewer": "root; distinct from the implementation author",
+  "saved_verdicts_recomputed": 23,
+  "schema": "hepta.affine-admission.independent-saved-verdict-review.v1",
+  "source_archive_sha256": "f9af708467dfd2b147811a35460a31b671a76f025c11e8d629391c2bdfc0fe60",
+  "source_sha256": "6c6db5e367939692becc91626d12e9a89f4d4895137f6e1832575449c0029d98",
+  "total_vertex_sets_evaluated": 48,
+  "verifier_source_sha256": "476b28c386d479e3ec99157888f877476a1924fa38047fe6a7b66c9e2b530047"
+}
