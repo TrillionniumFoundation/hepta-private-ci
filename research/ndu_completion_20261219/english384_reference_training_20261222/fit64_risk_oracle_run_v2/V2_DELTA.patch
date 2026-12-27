@@ -1,0 +1,107 @@
+--- v1/risk_start.py
++++ v2/risk_start.py
+@@ -11,8 +11,9 @@
+ import struct
+ import sys
+ import time
++import warnings
+ 
++ROOT = Path("/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2")
+-ROOT = Path("/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1")
+ ORIGINAL = Path("/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/run_v1")
+ SOURCE, OUTPUT, AUTH = ROOT / "source_v1", ROOT / "run_v1", ROOT / "transport_v1/AUTH.risk.json"
+ PYTHON = "/usr/bin/python3.14"
+--- v1/AUTH.template.json
++++ v2/AUTH.template.json
+@@ -1,9 +1,9 @@
+ {
+   "schema": "hepta.fit64.risk-run-authority.v1",
+   "approved": false,
++  "root": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2",
++  "source": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/source_v1",
++  "output": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/run_v1",
+-  "root": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1",
+-  "source": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1/source_v1",
+-  "output": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1/run_v1",
+   "source_publication": null,
+   "source_freeze": null,
+   "expires_at_ms": null,
+--- v1/SOURCE_FREEZE.json
++++ v2/SOURCE_FREEZE.json
+@@ -1,10 +1,10 @@
+ {
+   "schema": "hepta.fit64.risk-run-source-freeze.v1",
++  "source": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/source_v1",
+-  "source": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1/source_v1",
+   "files": {
+     "risk_start.py": {
++      "bytes": 14648,
++      "sha256": "12cb48537601961157e5e00ecdb6ff3e5ce9ce2600ef137adc5f148237de8d72"
+-      "bytes": 14632,
+-      "sha256": "e7121a687a151ad7ad7d4d294872d9931c6810e075d9b0b9c52b0c35f86cffc8"
+     },
+     "risk_entry.py": {
+       "bytes": 19843,
+@@ -36,7 +36,7 @@
+     },
+     "AUTH.template.json": {
+       "bytes": 6108,
++      "sha256": "fdcc052842bc41484303c58e43500c71ba080360ad5f8d59dba3443a33d0ce5a"
+-      "sha256": "480e5c6503f77902c82270d356121716e8186fb36b7b942c1c1ce208d28e871b"
+     }
+   }
+ }
+--- v1/materialize_risk_run.py
++++ v2/materialize_risk_run.py
+@@ -7,12 +7,12 @@
+ import sys
+ import time
+ 
++ROOT = Path("/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2")
+-ROOT = Path("/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1")
+ SOURCE, TRANSPORT = ROOT / "source_v1", ROOT / "transport_v1"
+ AUTH_NAME, RECEIPT = "AUTH.risk.json", "MATERIALIZATION_RECEIPT.json"
++BUNDLE_PIN = {"bytes":159782,"sha256":"159ecac904f7bcd8531305d427dcf958524b773340be4ca7d5a406ef92d262d1"}
++FREEZE_PIN = {"bytes":1416,"sha256":"ceb692f91f3e5f1d48a6beefff61ebb3ffc26eb2bdbd4956924855cb18a799f2"}
++NATIVE_COUNT, NATIVE_BYTES, PYTHON_COUNT = 10, 150024, 6
+-BUNDLE_PIN = {"bytes":159765,"sha256":"bd8a6f28c9a3ae948427cf8ff273301d43f19f0f98b2d1cec6d5f64034de2626"}
+-FREEZE_PIN = {"bytes":1416,"sha256":"c8ce755972c485d4bad7ced3c18332905a70baa0283a900da3ac9ee8cebf9c9f"}
+-NATIVE_COUNT, NATIVE_BYTES, PYTHON_COUNT = 10, 150008, 6
+ STDIN_CAP, READ_CAP, WRITE_CAP, RECEIPT_CAP = 1 << 20, 8 << 20, 2 << 20, 65536
+ START = time.monotonic()
+ WORK, FINAL = START + 90, START + 110
+--- v1/REQUEST.template.json
++++ v2/REQUEST.template.json
+@@ -9,25 +9,25 @@
+       "-S",
+       "-B",
+       "-X",
++      "pycache_prefix=/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/run_v1/pycache",
++      "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/source_v1/risk_start.py",
+-      "pycache_prefix=/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1/run_v1/pycache",
+-      "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1/source_v1/risk_start.py",
+       "--source-freeze-sha",
++      "ceb692f91f3e5f1d48a6beefff61ebb3ffc26eb2bdbd4956924855cb18a799f2",
+-      "c8ce755972c485d4bad7ced3c18332905a70baa0283a900da3ac9ee8cebf9c9f",
+       "--authority-sha",
+       null
+     ],
++    "cwd": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2",
+-    "cwd": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1",
+     "env": {},
+     "timeout_seconds": 120,
+     "memory_max_bytes": 536870912,
+     "cpu_quota_percent": 100,
+     "nice": 10,
++    "idempotency_key": "ndu-fit64-risk-oracle-saved-282018167c22-v2"
+-    "idempotency_key": "ndu-fit64-risk-oracle-saved-282018167c22-v1"
+   },
++  "authority_path": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v2/transport_v1/AUTH.risk.json",
+-  "authority_path": "/dev/shm/ndu-fit64-risk-oracle-run-282018167c22-v1/transport_v1/AUTH.risk.json",
+   "source_freeze": {
+     "bytes": 1416,
++    "sha256": "ceb692f91f3e5f1d48a6beefff61ebb3ffc26eb2bdbd4956924855cb18a799f2"
+-    "sha256": "c8ce755972c485d4bad7ced3c18332905a70baa0283a900da3ac9ee8cebf9c9f"
+   },
+   "required_authority_slot": "args[9] is the SHA256 of the exact create-only materialized AUTH.risk.json bytes; use materialization receipt.",
+   "prerequisites": [
