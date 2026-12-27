@@ -24,7 +24,7 @@
 
 Root 完整回读八份原件，共 1,844,623 字节，并完成 48 类、3,602 项检查。检查包括 H 完整终态和双流 EOF、原始文件 SHA、原源码与输入前后身份、同一运行时、单次调用、240 键动作合法性、485 节点的原图邻接闭包、逐节点整数风险守恒、同一 64 世界的终端一次覆盖，以及根部条件值的精确仿射汇总。服务 flow 的数值包络依赖已合格且未修改的内核；Root 没有重跑 2,438 次 flow。
 
-88 个可达动作中，50 次选择 `charged_compiled_LR`、9 次选择 `RefineLeft`、23 次选择 `RefineRight`、6 次选择 `Abstain`。同一查询后策略中 slot0 已计查询费，不能冒充免费 cheap 基线。
+88 个可达动作中，50 次选择 `EmitPair`、9 次选择 `RefineLeft`、23 次选择 `RefineRight`、6 次选择 `Abstain`。slot0 的语义依赖节点：32 个初始 choice 的 action_map[0] 是 `charged_compiled_LR`，56 个后续 choice 的 action_map[0] 是 `EmitPair`；返回策略的 50 次 slot0 全部属于后者。原始数值、slot 编号和策略未改变。整个 queried 程序中的查询费用已计入，不能冒充免费 cheap 基线。
 
 ## 下一项实际阻断
 
