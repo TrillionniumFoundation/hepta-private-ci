@@ -1,0 +1,53 @@
+--- source_v1/minilm_start.py
++++ source_v2/minilm_start.py
+@@ -9,7 +9,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT/"source_v1"
++SOURCE = ROOT/"source_v2"
+ OBS = {"opens": 0, "requested_bytes": 0, "returned_bytes": 0, "files": {}}
+ 
+ 
+--- source_v1/byte_inputs.py
++++ source_v2/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT / "source_v1"
++SOURCE = ROOT / "source_v2"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- source_v1/run_minilm.py
++++ source_v2/run_minilm.py
+@@ -297,7 +297,7 @@
+         and summary["constructor_attempts"] == summary["constructor_returns"] == 1
+         and summary["forward_attempts"] == summary["forward_returns"] == 0,
+         "actual_observer_child_terminal_summary")
+-    binding, row = read_json(ROOT/"NUMERIC_BINDING.actual.json", deadline,
++    binding, row = read_json(ROOT/"NUMERIC_BINDING.source_v2.actual.json", deadline,
+                              auth["numeric_binding"], 4 << 20)
+     observed["inputs"]["numeric_binding"] = row
+     expected = decode(raw["numeric/NUMERIC_BINDING.candidate.json"])
+--- source_v1/minilm_numeric.py
++++ source_v2/minilm_numeric.py
+@@ -88,7 +88,7 @@
+                 "approved_fixed_integration")
+         OUTPUT.mkdir(mode=0o700)
+         made = True
+-        binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.actual.json", work,
++        binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.source_v2.actual.json", work,
+                                          auth["numeric_binding"], 4 << 20)
+         binding_pin = binding_row["pin"]
+         require(binding["schema"] == "hepta.minilm.inputs-and-current-epoch.v1"
+@@ -159,7 +159,7 @@
+             try:
+                 model_snapshot(binding, final, record["model_after"])
+                 require(record["model_before"] == record["model_after"], "same_model_before_after")
+-                actual, _, _ = bio.read_file(ROOT/"NUMERIC_BINDING.actual.json", final, 4 << 20)
++                actual, _, _ = bio.read_file(ROOT/"NUMERIC_BINDING.source_v2.actual.json", final, 4 << 20)
+                 require(actual == binding_pin, "same_numeric_input_binding_after")
+             except BaseException as exc:
+                 record_error(record, exc)
