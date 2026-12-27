@@ -31,6 +31,10 @@
 
 新的17字Belief候选已通过完整Actor与128个TRAIN联合分布检查；46字候选也已精确实现固定世界的受约束全局最优分布。真实Laya的原历史源码、父子同输入校准与实际LoRA增量已经重放核对。HIA参数正写、数值拒绝、逆写与宿主持久恢复已连接并推送运行时仓库。详见[第五批研究报告](FIFTH_BATCH_FINDINGS.zh.md)。这些新增事实不改变先前三轮总体质量门未通过的结果。
 
+## 第六批：匹配训练比较与组合反例
+
+球约束直接编辑、末层 Adam 与新增全 MLP Adam 均已通过原完整 Actor 测量，保留代理拟合改善但策略退化的负面结果。Q46 与 Belief17 的直接组合也出现额外决策交互。详见[第六批研究报告](SIXTH_BATCH_FINDINGS.zh.md)。新留出候选仍在冻结准备，未据新留出调整权重。
+
 ## 阅读入口
 
 - [Pocket4 当前 checkpoint 去敏诊断](CHECKPOINT_AUDIT.public.json)
