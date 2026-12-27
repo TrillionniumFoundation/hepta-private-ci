@@ -18,6 +18,8 @@
 
 完整模型在 Pocket4 的 `/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models/{0p1B,0p5B,1B}`；父权重不覆盖，补丁在同级 `patches`。仓库保存可重建源码、每个张量的路径/形状/散列和完整评价。索引见 [CONSTRUCTION.json](evidence/campaign_v1/CONSTRUCTION.json) 与 [REMOTE_EVIDENCE_INDEX.json](REMOTE_EVIDENCE_INDEX.json)。
 
+本轮还完成了两项实际执行优化：三档 `fft_dense_out` 模式通过完整 latent 与编辑验证，在固定 GPU 负载上分别取得约 **1.18／1.58／1.57 倍**的中位耗时改善；HIA 有限决策头经全网格整数分析压缩为三个有效策略，真实 ELF 减少约 **70.49%**。两项分别衡量推理负载与编译工件尺寸，均未被计作基础智能或知识量增长。原始失败与修正过程见第 5、8 节。
+
 ## 2. 全仓审计覆盖和主要研究结果
 
 当前连接可见 41 个仓库：TrillionniumFoundation 37 个、ProfHepta 4 个。已核对全部当前默认头，为 41/41 默认头建立完整路径树依据：4 个变化头重新枚举，37 个提交未变的仓库继承前次同一提交的完整树记录。分仓执行 41 次 HCSN 检索，224 个命中中有 165 个上下文候选、59 个编码负载偶然子串。
@@ -79,9 +81,28 @@
 
 本轮 runtime 接受显式 32 维 features，返回完整 hidden 和 12 个命名读出。会话私有状态绑定模型、scope、generation、revision 和散列。它是实际可调用的研究接口；正式 `NeuronModelPort / SharedEncoderDriver / CellOwner` 的生产采用仍需独立集成。调用者自报 scope 不是系统权限认证，原始多模态语义前端亦未由此获得。
 
+审计快照中的原生 PFT V1 profile 还有具体容量约束：2..16 个 logical owners、每个 owner 一个 shard、每 shard 最大 64MiB。因此聚合上限为 268,435,456 个 F32 标量，原始 0.5B／1B 稠密工件超过这一上限。执行压缩降低引用 payload，仍需要单独验证 shard 布局、算子 ABI、owner 生命周期和发布事务，不能仅按总字节数推断已经可以生产采用。[当前 profile 来源](audit/MAIN_REFRESH_48de207.md)
+
 ## 4. 选择的架构：共同状态主体，加可分化的类型化算子
 
 基座以事件和状态转换为中心。已知数值任务默认使用新增主线的紧凑程序；共享合同保留不同动态 profile、输入坐标及编辑边界，每个 neuron/cell 保存私有状态，角色通过适配器、读出、技能表和记忆分区分化。长期事实进入有来源、版本和撤销语义的存储；短期相位状态承担连续演化。这样可以复用主体而分别评价角色，不必把事实、动力学、权限和任务效用混成同一组匿名数值。
+
+下面是选定的集成结构。已验证的数值原语、有限技能与研究会话分别支撑其中部分节点；正式 owner、语义前端和跨角色采用仍按第 10 节的验收条件推进。
+
+```mermaid
+flowchart TD
+    I["带来源的输入、时间与单位"] --> C["紧凑 HCSN 私有状态核"]
+    M["有版本的长期事实与技能记忆"] <--> C
+    C --> S["Belief、Value 与 Planner 算子"]
+    S --> R["七族角色适配器"]
+    R --> O["CellOwner 与执行回执"]
+    O --> I
+    C --> L["LEARN 受约束参数编辑"]
+    L --> V["VERIFY 保留能力与任务收益"]
+    V --> C
+```
+
+基础干细胞不必在内部复刻聊天解码器。若上游提供经过验证的类型化坐标，语义前端可作为独立模块；共同基座仍须证明能在真实多角色任务中复用状态、知识和技能。当前十二条规则与有限二状态规划，距离这种跨任务复用还有明确的实证缺口。
 
 HCSN 的直接优势是状态结构清楚：每通道的边界与 ready 状态可流式更新，状态存储随层数和宽度线性增长；冻结步内速率时可用精确仿射流，首次命中、重置和等待时间又能形成独立的可检验算子。代价同样具体：当前稠密矩阵计算随宽度平方增长；内部步长需要明确映射才能代表真实时间；冻结速率的精确性与收缩界不能直接推广到任意反馈网络。这些取舍比“是否沿用自回归/BERT”更直接决定干细胞是否可用。
 
@@ -109,6 +130,34 @@ $$
 来源：[0.1B](evidence/evaluation_v2/0p1B.json)、[0.5B](evidence/evaluation_v2/0p5B.json)、[1B](evidence/evaluation_v2/1B.json)。改变初始状态确实改变 hidden，但规则继续满足误差门限。直接 CPU 仿射计算的误差约 1.78e-15，所测耗时 0.045–0.199 毫秒；应保留这个低成本基线。跨设备的单次耗时不能充当受控架构速度排名。
 
 随后在 CPU 把折扣 0.95 改为 0.975。continuation、指定 NDU 示例分数、Bellman residual 都采用“reward + gamma×next_value”的正号约定，因此三行的 next_value 系数均增加 **+0.025**。实际修改 head 标量数分别为 **3,072、6,144、7,680**；主体不变，GPU 只装载补丁进行测试。三档父权重均逐位恢复，回滚输出差均为 **0**。这是一次可复现的目标定义修改，而不是已经证明新折扣改善真实效用。[补丁编译](../../tools/hcsn/direct_programmed_stem_20261227/edit_rules.py)
+
+### 5.1 结构化压缩发现并保留了一个数值反例
+
+三组 drive/time/gate 矩阵具有可用 FFT 执行的已知 DCT 结构，输出矩阵则可在实数算术中写成秩为 32 的投影补空间。CPU 已为三档构造完整因子，并逐项核对原矩阵及偏置；因子分别保存 122,916、282,666、414,770 个 FP32 标量。它们是另一种存储表示，不能继续按原稠密参数量命名。
+
+但全因子化版本在第一档 GPU 验证中被拒绝：十二条规则、末端状态、流式输出和补丁均通过，完整 hidden 却相差 **0.00378109**，另一组初态下相差 **0.02618175**，超过原定 **2e-4** 门限。0.5B、1B 的这条全因子化路径没有继续宣称通过。该失败和当时的源代码、原始评价完整保留。
+
+原因定位区分了两种浮点实现：先把完整投影矩阵逐元素舍入到 FP32 后乘法，与用 FP32 因子执行低秩乘法和消去，并不是同一实际算子。最大 hidden 差异位于全零输入的第一步；接近语义子空间的残差很小，随后 RMS 归一化的局部放大上界可达 1000。逐层实验中，仅恢复原 dense out、保留 FFT 支路，hidden 差降为 **7.48783e-6**，另一初态降为 **3.14671e-6**；反过来保留低秩 out、恢复原 DCT 矩阵，较大偏差仍然存在。
+
+这个结果直接影响共同基座的验收：末端十二条读出通过，不能代替整个 latent 的保真。后续采用明确声明的执行模式保留原始 FP32 输出矩阵及其原 Linear 计算，不放宽既定 hidden 门限。[推导与存储范围](structured/DESIGN_ZH.md)、[失败评价](structured/evidence_v2/evaluation/0p1B.json)、[实际定位](structured/evidence_v2/DIAGNOSIS_0p1B.json)
+
+### 5.2 修正模式的三档正式 GPU 结果
+
+`fft_dense_out` 复用原始 out 权重文件，并对另外三个 DCT 支路使用 FFT。三档全部通过 12 项检查，包括完整 hidden、两种初态、完整 32 维语义、最终状态、流式执行、规则、已有 CPU 补丁与逐位回滚。相同 Radeon 890M、相同 16×16 输入、预热后的五轮交替计时如下：
+
+| 父代规模 | dense 中位 ms | 修正模式中位 ms | 耗时比 dense／修正 | 最大 hidden 差 | alternate hidden 差 |
+|---|---:|---:|---:|---:|---:|
+| 0.1B | 185.715 | 156.747 | 1.185 | 7.48783e-6 | 3.14671e-6 |
+| 0.5B | 814.238 | 514.190 | 1.584 | 2.04612e-5 | 4.70951e-5 |
+| 1B | 1,515.921 | 962.532 | 1.575 | 4.50157e-5 | 5.55627e-6 |
+
+这些是同轮受控比较，不能与第 5 节最初的单次整段耗时混算。两种初态下完整 32 维语义误差最大为 3.05176e-5；最终状态差最大 1.84774e-6，流式差均为 2.38419e-7，编辑后规则误差最大 4.56065e-5，回滚差均为零。
+
+修正模式的实际注册参数与 buffer 字节分别为 **101,253,168／504,692,784／998,195,248**，约为对应原模型的四分之一；这里没有把激活、FFT workspace 或总设备内存算进去。引用文件的净 payload 略高，分别为 101,253,264／504,692,904／998,195,400 字节，包含保留而不再执行的少量 out_gains 元数据。原始大权重继续完整保留，没有通过删除父代制造存储节省的说法。
+
+由于保留了 dense out，最终执行模式仍有随宽度平方增长的项；本轮改善的是实际常数、注册权重字节和测得耗时，没有宣称整个网络已降为 FFT 的渐近复杂度。
+
+基础因子在 Pocket4 的 `/home/alex/hcsn_direct_7ccdb09f/structured_v2/models/{0p1B,0p5B,1B}`；运行时同时引用原父目录的 out 文件。执行身份、所有父 out 摘要、全部原始计时和检查见 [0.1B](structured/hybrid_v1/0p1B.json)、[0.5B](structured/hybrid_v1/0p5B.json)、[1B](structured/hybrid_v1/1B.json)。这闭合了该冻结负载上的执行压缩问题，未证明未知输入上的全局浮点等价或更广泛的任务质量提升。
 
 ## 6. Parameter Field Theory 如何成为可执行约束
 
@@ -157,6 +206,22 @@ $$
 
 **HIA 实际执行。** 已安装 Core v8/hia-direct 把 Q30 状态更新编译为真实 x86-64 ELF。baseline、candidate 各完成 400 个正常返回与 13 个异常 SIGABRT；另有 256 步真正使用前一步原生返回值的反馈链，与整数 oracle 完全一致，与宿主 FP64 流最大差 5.37735e-9。两者使用同一工件，因此结果为 unchanged。指数和流系数仍由宿主计算；独立全输入 native refinement 为 unsupported，v11 源码不能继承本次资格。[完整 HIA 证据](hia/README_ZH.md)
 
+### 8.1 有限决策权重也已进入真实 HIA，并完成精确压缩
+
+H3 的 128 个两状态 alpha 向量已直接量化为 Q32 权重，输入信念采用 Q30。完整版本和紧凑版本都经过真实 Core admission、direct emit、ELF encoding check 与隔离执行。在同一个 208-case 工作负载下，两侧各得到 **204 次正常返回、4 次预期 SIGABRT、零整数 oracle 不匹配**；终止确认与报告均完整。
+
+独立有理数分析发现，合法 Q30 网格上只有策略 9、13、77 会成为赢家。逐区间端点验证仿射分数差，覆盖全部 **1,073,741,825** 个整数输入。紧凑程序因此只执行两个阈值分支和一个策略评分，执行源码中的 alpha 系数由 256 个变为 6 个，未增加新的量化误差。
+
+| 原生工件 | 完整 128 策略 | 紧凑 3 策略 |
+|---|---:|---:|
+| ELF 字节 | 46,488 | 13,720 |
+| 机器代码正文 | 36,602 | 1,721 |
+| 函数栈帧字节 | 9,360 | 528 |
+
+安装评估器在 `artifact_bytes` 目标上报告 improved，ELF 减少约 **70.49%**。这不是推理延迟收益或总优化净收益的证明。两版仍有两处与原 FP64 策略不同的临界输入，其中一处改变根动作，最大真实效用 regret 约 **6.8782e-11**；这些差异都在实际原生执行中观察并保留。另有 12 次原生决策参与宿主 Bayes 反馈，全部匹配整数 oracle。
+
+加载器已改为一次读取并核验不可变字节，通过 sealed memfd 加载已验证 ELF；实际文件替换回归通过。源码的全网格算术证明与机器执行记录分开保存：安装工具对全输入 native refinement 仍返回 unsupported，Bayes 更新和物理参数计算仍由宿主完成。此处没有把一个小型决策头的验证扩称为整个十亿参数网络的 HIA 证明。[完整 HIA 决策证据](hia_control/README_ZH.md)
+
 ## 9. 会话运行、恢复及覆盖补充
 
 新增 runtime v2 的三档实际 GPU 会话全部通过：冷恢复后的 hidden/规则差为零，不同 cell 的状态隔离差为零，流式误差不超过 2.38419e-7。九类非法请求被拒绝，包含混合布尔输入及把 False 冒充 generation；独立的原位张量写入回归检查通过。此前审查发现的三项实现问题已修复。这闭合了有限研究会话的具体错误，不替代正式 owner/provider 采用。[0.1B](evidence/session_v2/0p1B.json)、[0.5B](evidence/session_v2/0p5B.json)、[1B](evidence/session_v2/1B.json)
@@ -189,5 +254,7 @@ runtime 研究分支的路径枚举也已补齐：固定到 9a799f…，git ls-t
 | 时间原语独立资格 | [qualify_phase.py](../../tools/hcsn/direct_programmed_stem_20261227/qualify_phase.py) |
 | 有限控制三代与参考递归 | [qualify_finite_control.py](qualify_finite_control.py) |
 | 原生 HIA 反馈链 | [native_runner.py](../../tools/hcsn/direct_programmed_stem_20261227/hia/native_runner.py) |
+| HIA 有限决策与精确压缩 | [HIA control 使用说明](../../tools/hcsn/direct_programmed_stem_20261227/hia_control/README.md) |
 | 会话、隔离与恢复 | [runtime.py](../../tools/hcsn/direct_programmed_stem_20261227/runtime.py)、[qualify_runtime.py](../../tools/hcsn/direct_programmed_stem_20261227/qualify_runtime.py) |
+| CPU 因子构造与三档执行优化 | [compile_structured.py](../../tools/hcsn/direct_programmed_stem_20261227/compile_structured.py)、[hybrid_model.py](../../tools/hcsn/direct_programmed_stem_20261227/hybrid_model.py)、[qualify_structured.py](../../tools/hcsn/direct_programmed_stem_20261227/qualify_structured.py) |
 

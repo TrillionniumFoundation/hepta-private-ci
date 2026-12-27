@@ -55,5 +55,122 @@
       "peak_gpu_allocated_bytes": 4887978496,
       "full_foundation_capability_demonstrated": false
     }
-  ]
+  ],
+  "additional_execution_profiles": {
+    "mode": "fft_dense_out",
+    "factor_root_on_pocket4": "/home/alex/hcsn_direct_7ccdb09f/structured_v2/models",
+    "parent_root_on_pocket4": "/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models",
+    "description": "References original out tensors; base factors alone are insufficient. Distinct execution identities, no duplicated parent files.",
+    "reports": [
+      {
+        "preset": "0.1B",
+        "execution_mode": "fft_dense_out",
+        "all_checks_passed": true,
+        "hidden_max_abs_difference": 7.487833499908447e-06,
+        "alternate_hidden_max_abs_difference": 3.146706148982048e-06,
+        "semantic_32_max_abs_error": 1.4781951904296875e-05,
+        "alternate_semantic_32_max_abs_error": 1.3828277587890625e-05,
+        "final_state_max_abs_difference": 7.152557373046875e-07,
+        "stream_max_abs_difference": 2.384185791015625e-07,
+        "rule_max_abs_error": 3.275871276997577e-05,
+        "edit_max_abs_error": 2.5913119316101074e-05,
+        "rollback_output_error": 0.0,
+        "median_seconds": {
+          "dense": 0.18571474400232546,
+          "structured": 0.1567468990033376
+        },
+        "dense_over_structured_median_ratio": 1.1848064949493582,
+        "candidate_execution_identity": "8acd1ca1801ab2a124178bbae1b7dcb155ec9206b400177139409ab5f589227b",
+        "registered_tensor_bytes": 101253168,
+        "referenced_payload_bytes": 101253264,
+        "checks": {
+          "full_hidden_equivalence": true,
+          "alternate_state_hidden_equivalence": true,
+          "all_final_states_equivalent": true,
+          "known_rules": true,
+          "known_rules_alternate_state": true,
+          "all_32_semantic_coordinates": true,
+          "all_32_semantic_coordinates_alternate_state": true,
+          "streaming_equivalence": true,
+          "state_region": true,
+          "existing_cpu_edit_valid": true,
+          "exact_edit_rollback": true,
+          "no_gradients": true
+        }
+      },
+      {
+        "preset": "0.5B",
+        "execution_mode": "fft_dense_out",
+        "all_checks_passed": true,
+        "hidden_max_abs_difference": 2.0461156964302063e-05,
+        "alternate_hidden_max_abs_difference": 4.709511995315552e-05,
+        "semantic_32_max_abs_error": 2.09808349609375e-05,
+        "alternate_semantic_32_max_abs_error": 2.193450927734375e-05,
+        "final_state_max_abs_difference": 1.8477439880371094e-06,
+        "stream_max_abs_difference": 2.384185791015625e-07,
+        "rule_max_abs_error": 3.368854522634024e-05,
+        "edit_max_abs_error": 3.193095326459172e-05,
+        "rollback_output_error": 0.0,
+        "median_seconds": {
+          "dense": 0.814237984995998,
+          "structured": 0.5141901739989407
+        },
+        "dense_over_structured_median_ratio": 1.583534704025043,
+        "candidate_execution_identity": "06722efee780769857542960588734625a264442259f6ec90739ae6073001bef",
+        "registered_tensor_bytes": 504692784,
+        "referenced_payload_bytes": 504692904,
+        "checks": {
+          "full_hidden_equivalence": true,
+          "alternate_state_hidden_equivalence": true,
+          "all_final_states_equivalent": true,
+          "known_rules": true,
+          "known_rules_alternate_state": true,
+          "all_32_semantic_coordinates": true,
+          "all_32_semantic_coordinates_alternate_state": true,
+          "streaming_equivalence": true,
+          "state_region": true,
+          "existing_cpu_edit_valid": true,
+          "exact_edit_rollback": true,
+          "no_gradients": true
+        }
+      },
+      {
+        "preset": "1B",
+        "execution_mode": "fft_dense_out",
+        "all_checks_passed": true,
+        "hidden_max_abs_difference": 4.501570947468281e-05,
+        "alternate_hidden_max_abs_difference": 5.556270480155945e-06,
+        "semantic_32_max_abs_error": 2.86102294921875e-05,
+        "alternate_semantic_32_max_abs_error": 3.0517578125e-05,
+        "final_state_max_abs_difference": 1.7285346984863281e-06,
+        "stream_max_abs_difference": 2.384185791015625e-07,
+        "rule_max_abs_error": 3.559589385915274e-05,
+        "edit_max_abs_error": 4.560649394846905e-05,
+        "rollback_output_error": 0.0,
+        "median_seconds": {
+          "dense": 1.5159212559956359,
+          "structured": 0.9625319670012686
+        },
+        "dense_over_structured_median_ratio": 1.5749308157716884,
+        "candidate_execution_identity": "e0d276b7a67e78413d59bc8ae636c23a07a940bed0719bf5b8309196d9787bd9",
+        "registered_tensor_bytes": 998195248,
+        "referenced_payload_bytes": 998195400,
+        "checks": {
+          "full_hidden_equivalence": true,
+          "alternate_state_hidden_equivalence": true,
+          "all_final_states_equivalent": true,
+          "known_rules": true,
+          "known_rules_alternate_state": true,
+          "all_32_semantic_coordinates": true,
+          "all_32_semantic_coordinates_alternate_state": true,
+          "streaming_equivalence": true,
+          "state_region": true,
+          "existing_cpu_edit_valid": true,
+          "exact_edit_rollback": true,
+          "no_gradients": true
+        }
+      }
+    ],
+    "scope": "Fixed numeric forward equivalence and execution cost, not a foundation quality claim"
+  }
 }

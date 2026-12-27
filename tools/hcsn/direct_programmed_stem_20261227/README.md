@@ -78,6 +78,10 @@ objects return no execution authority and do not adopt weights in live slots.
 - `hia/`: actually compiled Q30 two-state update and a Linux x86-64 native
   adapter. Coefficient exponentials remain host FP64; full dense HIA execution
   is not implemented by this primitive.
+- `hia_control/`: fixed H3 alpha weights compiled to Q32/Q30 native HIA,
+  with a three-winner interval compression of the 128-policy selector. Host
+  Bayesian updates remain explicit; two near-boundary FP64 differences are
+  retained. See that directory's README for source, native and arithmetic scope.
 
 Independent numerical references need SciPy and use fresh destinations:
 
@@ -91,3 +95,41 @@ python research/hcsn_direct_programmed_20261227/qualify_finite_control.py \
 Read the main research report and artifact index for exact tested sizes,
 scope, actual outcomes, known simple baselines, and outstanding foundation
 capability / production integration requirements.
+
+## Structured execution of the authored dense program
+
+`compile_structured.py` verifies every parent tensor against the fixed CPU
+construction before writing a separate factor bundle. `structured_model.py`
+executes its DCT sites through FFT and its protected projection through rank-32
+products. This reduces stored factors to 122,916 / 282,666 / 414,770 F32 scalars;
+those factor counts are not renamed billion-parameter models. Original dense
+parents remain intact. Reassociation changes FP32 rounding, so full hidden,
+state, rules, edit and streaming equivalence have a separate frozen protocol.
+
+```sh
+python tools/hcsn/direct_programmed_stem_20261227/compile_structured.py \
+  --parent /absolute/new-campaign/models/0p1B \
+  --output /absolute/new-structured/models/0p1B
+python tools/hcsn/direct_programmed_stem_20261227/qualify_structured.py \
+  --parent /absolute/new-campaign/models/0p1B \
+  --structured /absolute/new-structured/models/0p1B \
+  --patch /absolute/new-campaign/patches/0p1B \
+  --output /absolute/new-structured/evaluation/0p1B.json --device cuda \
+  --execution-mode fft_dense_out
+```
+
+Use the corresponding parent names for the other sizes. The fully_factored
+mode is retained for reproduction of its rejected hidden-equivalence result.
+The fft_dense_out mode keeps the original out.weight/out.bias bytes and Linear
+execution, while replacing the other three dense sites by FFT. Its dependency
+payload is approximately 101 MB / 505 MB / 998 MB, including the base factors
+and referenced parent out tensors. Active runtime tensors are counted separately.
+The original out files are referenced, not duplicated.
+
+For direct inference, hybrid_model.load_hybrid(parent_directory,
+factor_directory, device="cuda") returns the model, base factor manifest and
+explicit execution receipt. The model retains the upstream forward/state API;
+this does not register a new production CellOwner provider. Construction imports
+no Torch; GPU execution is inference only. See the research `structured/`
+directory for derivation, independent review, fixed protocols, actual outcomes
+and original unsuccessful execution attempts.

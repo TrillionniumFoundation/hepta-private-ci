@@ -69,6 +69,26 @@
       "scope": "Q30 state update; host FP64 coefficients"
     },
     {
+      "id": "native-hia-finite-h3",
+      "state": "closed_with_scope",
+      "evidence": [
+        "hia_control/README_ZH.md",
+        "hia_control/compact/isolated_summary.json",
+        "hia_control/quantization_review.json"
+      ],
+      "scope": "Frozen H3 Q32/Q30 integer model; all-grid source arithmetic equivalence and208 native fixtures, two FP64 boundary differences retained; whole-grid native refinement unsupported"
+    },
+    {
+      "id": "structured-three-scale-execution",
+      "state": "closed_with_scope",
+      "evidence": [
+        "structured/HYBRID_SUMMARY.json",
+        "structured/evidence_v2/evaluation/0p1B.json",
+        "structured/evidence_v2/DIAGNOSIS_0p1B.json"
+      ],
+      "scope": "Three FFT/dense-out execution modes pass fixed GPU hidden/state/semantic/edit gates; same-device five-trial performance only; fully-factored0.1B rejected, no generic skill or scale-quality gain"
+    },
+    {
       "id": "open-language-multimodal-encoding",
       "state": "open",
       "exit": "source-bound semantic frontends with independent real-task evaluation"
