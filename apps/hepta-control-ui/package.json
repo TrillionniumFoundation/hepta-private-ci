@@ -26,7 +26,8 @@
     "product": "python3 tools/run-product.py",
     "test:rust": "rustup run 1.96.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml --workspace --all-targets --retries 0",
     "test:tooling": "node --test test/*.test.mjs",
-    "test:python": "python3 -m unittest discover -s test -p 'test_*.py'"
+    "test:python": "python3 -m unittest discover -s test -p 'test_*.py'",
+    "test:robrix:rust": "rustup run 1.96.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml -p hepta-control-core -p hepta-robrix-ui --no-default-features --retries 0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

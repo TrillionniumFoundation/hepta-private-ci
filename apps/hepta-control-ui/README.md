@@ -59,8 +59,8 @@ UI stable checks use Rust 1.96.0 plus the WASM standard target. The owned packag
 requires exact `nightly-2026-10-02`, rust-src, and
 `rustc 1.101.0-nightly (c36f14571 2026-10-01)`. Hosted UI checks retain
 just1.58.0/nextest0.9.146. Select the UI toolchain explicitly. The gateway builder
-reads and verifies the canonical `codex-rs/rust-toolchain.toml` release pin, which
-is Rust 1.96.0 in the current integration. Its source receipt includes that manifest
+reads and verifies the canonical `codex-rs/rust-toolchain.toml` release pin.
+The standalone UI pin does not override that backend release. Its source receipt includes that manifest
 and the backend lock. The UI workflow does not rewrite either toolchain manifest.
 
 The required Linux Chromium projects use the hash-pinned official
@@ -258,3 +258,26 @@ honest missing-owner browser tests. It creates no SQL/HMAC fixture or owner.
   its own anchored reader. The new status view requires current source/merge
   browser captures. Physical IME/accessibility, native product closure, installed
   packaging and room caret/selection retention remain open.
+
+## Original route control and historical source records
+
+The incoming Page.Route control is preserved in
+`tools/hold-owner-route-response.mjs` and runs through
+`e2e/robrix-product-status-route.spec.mjs` with
+`playwright.product-route.config.mjs`. Its six original real gateway cases keep
+their response-object, exact-handler, bounded settlement, cancellation, console
+and pixel assertions. The live source/base workflow requires this entry as well
+as the unchanged six CDP cases and unchanged HTTP boundary driver. Results remain
+separate under `test-results/product-route-status`.
+
+The current pin owner requires `HEPTA_CHROMIUM_EXECUTABLE`; the historical
+`HEPTA_PRODUCT_BROWSER` setting is not a second launch policy. Both original and
+current pin regressions verify the actual current owner and same running-image
+checks. `test:robrix:rust` retains the explicit two-package/no-default selector,
+while `test:rust` keeps the current full workspace/all-targets gate.
+
+[CI_BOUNDARY.md](CI_BOUNDARY.md) describes active commands and dependencies. Exact
+incoming source records are archived under `history/814/`; inactive-workflow
+statements, old pins and old pass counts there are historical. All current
+compatibility, DOM, Objective and native interfaces remain in their owning
+modules. Source records do not establish new runtime qualification.

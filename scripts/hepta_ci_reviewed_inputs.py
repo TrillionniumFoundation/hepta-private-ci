@@ -55,6 +55,25 @@ REVIEWED_COMPILER_CONFIGURATION = {
     "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
 }
 
+
+# Preserve the original complete configuration and the two reviewed 1.99
+# compositions. A mixed profile is not a reviewed compiler configuration.
+# The additional env entries are literal typed-successor fixture paths, not
+# compiler overrides; the complete Starlark script remains the same --version
+# probe. Every configuration path is still an explicit input of its consumer.
+REVIEWED_COMPILER_CONFIGURATIONS = (
+    REVIEWED_COMPILER_CONFIGURATION,
+    {
+        **REVIEWED_COMPILER_CONFIGURATION,
+        "codex-rs/rust-toolchain.toml": "120057ceaec7d45c475e5b2b46c45d989bc608ace1b5d5f9a929ebf87f8aac6a",
+    },
+    {
+        **REVIEWED_COMPILER_CONFIGURATION,
+        "codex-rs/.cargo/config.toml": "46955247d8de413f645c77de56efb10018eb7dfa3c924072bf2979913b5a3eb2",
+        "codex-rs/rust-toolchain.toml": "120057ceaec7d45c475e5b2b46c45d989bc608ace1b5d5f9a929ebf87f8aac6a",
+    },
+)
+
 REPOSITORY_BUILD_INPUTS = frozenset(
     {
         "Cargo.toml",
@@ -84,14 +103,17 @@ def reviewed_build_script_inputs(path: str, body: bytes, tracked: set[str], read
     if contract is None or hashlib.sha256(body).hexdigest() != contract["sha256"]:
         return None
     if contract.get("requires_reviewed_compiler_configuration"):
-        if read is None or tracked & COMPILER_CONFIGURATION_CANDIDATES != set(
-            REVIEWED_COMPILER_CONFIGURATION
+        configuration_paths = tracked & COMPILER_CONFIGURATION_CANDIDATES
+        if read is None or not any(
+            configuration_paths == set(configuration)
+            for configuration in REVIEWED_COMPILER_CONFIGURATIONS
         ):
             return None
-        if any(
-            hashlib.sha256(read(config_path)).hexdigest() != expected
-            for config_path, expected in REVIEWED_COMPILER_CONFIGURATION.items()
-        ):
+        actual_configuration = {
+            config_path: hashlib.sha256(read(config_path)).hexdigest()
+            for config_path in configuration_paths
+        }
+        if actual_configuration not in REVIEWED_COMPILER_CONFIGURATIONS:
             return None
     return frozenset(
         {path}

@@ -73,6 +73,7 @@ on:
       - .github/workflows/ui-product-foundation.yml
       - .github/actions/hepta-synthetic-merge/**
       - scripts/test_ui_product_foundation_ci.py
+      - scripts/test_ui_product_foundation_ci_historical.py
       - scripts/fetch_ui_ci_history.py
 permissions:
   contents: read
@@ -131,6 +132,8 @@ jobs:
       - name: Verify immutable merge checkout regression
         run: |
           python3 -m unittest discover -s scripts -p test_ui_product_foundation_ci.py -v
+          python3 -m unittest discover -s scripts -p test_ui_product_foundation_ci_historical.py -v
+          python3 -m unittest discover -s scripts/tests -p test_hepta_ci_dependencies.py -v
           python3 -m unittest discover -s scripts -p test_hepta_ci_module_path_scopes.py -v
           python3 -m unittest discover -s apps/hepta-control-ui/test -p test_build_product_preview.py -v
       - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
@@ -275,6 +278,21 @@ jobs:
             ${{ runner.temp }}/product-gateway-target/debug/examples/ui_product_preview.hepta-build.json
             ${{ runner.temp }}/gateway-transport-${{ matrix.lane }}.json*
             ${{ runner.temp }}/gateway-boundary-*-${{ matrix.lane }}.json*
+          if-no-files-found: warn
+      - id: product_gateway_route_browser
+        name: Exercise original route-controlled gateway status and cancellation
+        working-directory: apps/hepta-control-ui
+        env:
+          HEPTA_GATEWAY_EXAMPLE: ${{ runner.temp }}/product-gateway-target/debug/examples/ui_product_preview
+        run: xvfb-run -a npx playwright test --config=playwright.product-route.config.mjs
+      - name: Preserve original route-controlled gateway evidence separately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: product-gateway-route-${{ matrix.lane }}-${{ env.SOURCE_SHA }}
+          path: |
+            apps/hepta-control-ui/test-results/product-route-status/
+            apps/hepta-control-ui/test-results/product-route-status-results.json
           if-no-files-found: warn
       - id: http_boundaries
         name: Require unchanged SDK stream limits and native completion on fixed Chromium

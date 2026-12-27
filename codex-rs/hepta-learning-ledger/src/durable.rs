@@ -382,6 +382,12 @@ fn replay_frames(
     recovery: LedgerRecovery,
 ) -> Result<(LearningLedger, u64, u64), DurableLedgerError> {
     let length = file.metadata()?.len();
+    if length < HEADER as u64 {
+        return Err(DurableLedgerError::MissingHeader);
+    }
+    if length > MAX_BYTES {
+        return Err(DurableLedgerError::Capacity);
+    }
     file.seek(SeekFrom::Start(0))?;
     replay_reader(file, binding, max_records, recovery, length)
 }

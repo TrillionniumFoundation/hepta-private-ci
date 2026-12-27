@@ -4,10 +4,15 @@
 use std::os::unix::fs::MetadataExt;
 use std::sync::Mutex;
 
+use crate::owner_service::DurableWithdrawalFloor;
+use crate::owner_service::WITHDRAWAL_FLOOR_RECORD_BYTES;
+
 use super::*;
 
 #[path = "owner_selection_files.rs"]
 mod selection_files;
+
+const DURABLE_WITHDRAWAL_FLOOR_DIRECTORY: &str = "writer/withdrawal-floor-v1";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 struct DirectoryPin {
@@ -21,6 +26,7 @@ struct DirectoryPin {
 struct ReadState {
     floor: SignedCurrentArtifactHeadV1,
     withdrawal: Option<(Digest32, DatasetWithdrawalRegistry)>,
+    withdrawal_floor_directory: Option<DirectoryPin>,
     observed_at: u64,
     fenced: bool,
 }
@@ -46,10 +52,16 @@ impl LearningArtifactReadViewV1 {
         if !root.is_absolute() || fs::canonicalize(&root)? != root {
             return Err(ArtifactOwnerHostError::PathBoundary);
         }
-        let directories = ["", "heads", "transactions", "registries"]
+        let directories = ["", "heads", "transactions", "registries", "writer"]
             .into_iter()
             .map(|relative| directory(&root, relative, consumer_uid))
             .collect::<Result<Vec<_>, _>>()?;
+        let withdrawal_floor_directory =
+            match directory(&root, DURABLE_WITHDRAWAL_FLOOR_DIRECTORY, consumer_uid) {
+                Ok(pin) => Some(pin),
+                Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => None,
+                Err(error) => return Err(error),
+            };
         let reader = Self {
             root,
             consumer_uid,
@@ -58,6 +70,7 @@ impl LearningArtifactReadViewV1 {
             state: Mutex::new(ReadState {
                 floor: retained_floor,
                 withdrawal: None,
+                withdrawal_floor_directory,
                 observed_at: now,
                 fenced: false,
             }),
@@ -157,8 +170,69 @@ impl LearningArtifactReadViewV1 {
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
         let current = withdrawal_frontier::read_original(&self.root, *binding)?;
         withdrawal_frontier::require_extension(floor, &current)?;
+        // The current owner uses an append-only floor. Compatibility stores
+        // may have none; an observed floor cannot later disappear or change
+        // identity and silently become compatibility mode.
+        let floor_directory = match directory(
+            &self.root,
+            DURABLE_WITHDRAWAL_FLOOR_DIRECTORY,
+            self.consumer_uid,
+        ) {
+            Ok(pin) => Some(pin),
+            Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => None,
+            Err(error) => return Err(error),
+        };
+        if let Some(retained) = &state.withdrawal_floor_directory
+            && floor_directory.as_ref() != Some(retained)
+        {
+            return Err(ArtifactOwnerHostError::PathBoundary);
+        }
+        if let Some(pin) = &floor_directory {
+            let expected = DurableWithdrawalFloor::new(
+                &self.root,
+                &self.verifier.trust.registry_id,
+                self.verifier.trust.withdrawal_scope_digest,
+                *binding,
+            )
+            .expected(&current)?;
+            let path = self.root.join(DURABLE_WITHDRAWAL_FLOOR_DIRECTORY);
+            let mut names = fs::read_dir(&path)?
+                .take(expected.len().saturating_add(/*rhs*/ 1))
+                .map(|entry| entry.map(|entry| entry.file_name()))
+                .collect::<std::io::Result<Vec<_>>>()?;
+            names.sort();
+            if names.len() != expected.len() {
+                return Err(ArtifactOwnerHostError::CurrentHeadRollback);
+            }
+            let limit = WITHDRAWAL_FLOOR_RECORD_BYTES
+                .try_into()
+                .map_err(|_| ArtifactOwnerHostError::Capacity)?;
+            for (sequence, (name, bytes)) in names.iter().zip(&expected).enumerate() {
+                if name != &std::ffi::OsString::from(format!("{sequence:04}.v1"))
+                    || read_small_record(&path.join(name), limit)?.as_slice() != bytes.as_slice()
+                {
+                    return Err(ArtifactOwnerHostError::CurrentHeadRollback);
+                }
+            }
+            if directory(
+                &self.root,
+                DURABLE_WITHDRAWAL_FLOOR_DIRECTORY,
+                self.consumer_uid,
+            )? != *pin
+            {
+                return Err(ArtifactOwnerHostError::PathBoundary);
+            }
+            // The writer fences before advancing the floor. Recheck its actual
+            // publication after reading the independent complete floor.
+            if withdrawal_frontier::read_original(&self.root, *binding)?.snapshot()
+                != current.snapshot()
+            {
+                return Err(ArtifactOwnerHostError::Indeterminate);
+            }
+        }
         self.require_directories()?;
         state.withdrawal = Some((*binding, current.clone()));
+        state.withdrawal_floor_directory = floor_directory;
         state.fenced = false;
         Ok(current)
     }

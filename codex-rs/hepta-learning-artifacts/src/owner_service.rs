@@ -94,6 +94,11 @@ mod controls;
 #[path = "owner_service_durable_withdrawals.rs"]
 mod durable_withdrawals;
 
+#[cfg(target_os = "linux")]
+pub(crate) use durable_withdrawals::DurableWithdrawalFloor;
+#[cfg(target_os = "linux")]
+pub(crate) use durable_withdrawals::MAX_RECORD_BYTES as WITHDRAWAL_FLOOR_RECORD_BYTES;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,

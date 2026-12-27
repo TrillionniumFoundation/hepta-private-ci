@@ -6,6 +6,11 @@ is historical. The existing JavaScript contracts and authenticated Rust/web
 application remain available as described in the [application guide](README.md);
 they are not overwritten by the Robrix bundle.
 
+The original restoration record also preserves the unpublished egui/semantic-DOM
+continuation as history. Both public chat namespaces refer to the same current
+presentation module; authenticated DOM and shared transport retain their existing
+owner boundaries separately from the Robrix renderer.
+
 ## Actual Robrix source reuse
 
 Hepta adapts Robrix `f2208f16184e1b2d8307dc9f98375e47b1fcd677`, using its

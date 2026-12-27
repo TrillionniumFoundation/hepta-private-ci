@@ -219,7 +219,7 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
         WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
         ResourceBudget::local_default(),
     )?)?;
-    let run_root = registry
+    let budget_run_root = registry
         .load()?
         .agent(&agent_id)
         .expect("registered agent")
@@ -266,11 +266,23 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
         assert_eq!(supervisor.tick(now), TickReport::default());
         let expected_attempt = u32::try_from(index + 1).expect("small attempt");
         assert_eq!(
-            persisted_restart_budget(&run_root)?,
+            persisted_restart_budget(&budget_run_root)?,
             RestartBudgetProjection {
                 attempts: expected_attempt,
                 pending: true,
             }
+        );
+        assert!(
+            supervisor
+                .snapshot(&agent_id)
+                .expect("snapshot")
+                .events
+                .iter()
+                .any(|event| matches!(
+                    &event.kind,
+                    SupervisorEventKind::AutomaticRestartQueued { attempt }
+                        if *attempt == expected_attempt
+                ))
         );
         let snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
         assert!(!snapshot.active);
@@ -308,7 +320,7 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
         control.healthy(&agent_id);
         assert_eq!(supervisor.tick(now), TickReport::default());
         assert_eq!(
-            persisted_restart_budget(&run_root)?,
+            persisted_restart_budget(&budget_run_root)?,
             RestartBudgetProjection {
                 attempts: expected_attempt,
                 pending: false,
@@ -319,8 +331,9 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
     now += Duration::from_millis(1);
     control.crash(&agent_id);
     let budget_fault = SupervisorError::RestartBudgetExhausted(agent_id.clone()).to_string();
+    let report = supervisor.tick(now);
     assert_eq!(
-        supervisor.tick(now),
+        report,
         TickReport {
             faults: vec![AgentFault {
                 agent_id: agent_id.clone(),
@@ -328,9 +341,19 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
             }],
         }
     );
+    assert_eq!(report.faults.len(), 1);
+    assert_eq!(report.faults[0].agent_id, agent_id);
+    assert_eq!(
+        report.faults[0].message,
+        SupervisorError::RestartBudgetExhausted(agent_id.clone()).to_string()
+    );
     assert_eq!(control.spawn_count(&agent_id), 4);
     let snapshot = supervisor.snapshot(&agent_id).expect("snapshot");
     assert!(!snapshot.active);
+    assert!(snapshot.events.iter().any(|event| matches!(
+        &event.kind,
+        SupervisorEventKind::AutomaticRestartBudgetExhausted { attempts: 3 }
+    )));
     assert!(snapshot.events.iter().any(|event| matches!(
         &event.kind, SupervisorEventKind::DriverFault(message) if message == &budget_fault
     )));
@@ -346,7 +369,7 @@ fn unexpected_agent_crashes_back_off_and_stop_after_three_restarts() -> Result<(
         1
     );
     assert_eq!(
-        persisted_restart_budget(&run_root)?,
+        persisted_restart_budget(&budget_run_root)?,
         RestartBudgetProjection {
             attempts: 3,
             pending: false,

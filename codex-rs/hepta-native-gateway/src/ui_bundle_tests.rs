@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::fs;
 use std::path::Path;
 use std::sync::atomic::AtomicU64;
@@ -219,9 +220,10 @@ fn nonregular_and_oversize_resources_fail_before_unbounded_read() -> Result<()> 
     let directory = reader::Directory::open(&fixture.0)?;
     assert!(directory.read("large.txt", 4).is_err());
     assert!(directory.read("large.txt", 0).is_err());
+    let fifo_path = fixture.0.join("pipe.txt");
     let output = std::process::Command::new("mkfifo")
         .args(["-m", "600"])
-        .arg(fixture.0.join("pipe.txt"))
+        .arg(&fifo_path)
         .output()?;
     anyhow::ensure!(
         output.status.success(),
@@ -229,6 +231,9 @@ fn nonregular_and_oversize_resources_fail_before_unbounded_read() -> Result<()> 
         String::from_utf8_lossy(&output.stdout).trim(),
         String::from_utf8_lossy(&output.stderr).trim()
     );
+    assert!(std::os::unix::fs::FileTypeExt::is_fifo(
+        &fs::symlink_metadata(&fifo_path)?.file_type()
+    ));
     assert!(directory.read("pipe.txt", 16).is_err());
     assert!(
         reader::Directory::open(Path::new("/dev"))?
@@ -437,6 +442,15 @@ async fn real_ui_socket_serves_selected_bytes_and_preserves_read_only_apis() -> 
                 .starts_with(&format!("HTTP/1.1 {expected}"))
         );
     }
+    let legacy = exchange(/*ui*/ None, |address| {
+        format!("GET / HTTP/1.1\r\nHost: {address}\r\n\r\n")
+    })
+    .await?;
+    let (headers, body) = http_parts(&legacy)?;
+    assert!(headers.starts_with("HTTP/1.1 200 OK"));
+    assert!(headers.contains("Content-Type: text/html; charset=utf-8\r\n"));
+    assert_eq!(body, crate::CONTROL_SHELL.as_bytes());
+
     let missing = exchange_with_runtime(/*ui*/ None, /*runtime*/ None, |address| {
         format!("GET / HTTP/1.1\r\nHost: {address}\r\n\r\n")
     })
@@ -527,6 +541,11 @@ async fn actual_entry_serves_verified_ui_and_not_attached_without_initializing_l
             assert_eq!(body, b"<canvas></canvas>");
         }
         if method == "GET" && path == "/api/hepta/owner-status" {
+            // Match the complete fixed producer response without parsing socket data.
+            assert_eq!(
+                body,
+                br#"{"schema":"hepta.owner-lease-observation.v1","observation":{"status":"not_attached"}}"#
+            );
             assert_eq!(
                 serde_json::from_slice::<serde_json::Value>(body)?,
                 serde_json::json!({

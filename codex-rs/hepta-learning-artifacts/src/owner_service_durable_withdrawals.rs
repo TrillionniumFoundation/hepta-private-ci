@@ -28,14 +28,14 @@ use crate::DatasetWithdrawalRegistry;
 use crate::MAX_DURABLE_ARTIFACT_RECORDS;
 
 #[cfg(unix)]
-const MAX_RECORD_BYTES: u64 = 4096;
+pub(crate) const MAX_RECORD_BYTES: u64 = 4096;
 
 fn invalid(message: &'static str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message)
 }
 
 #[derive(Debug)]
-pub(super) struct DurableWithdrawalFloor {
+pub(crate) struct DurableWithdrawalFloor {
     directory: PathBuf,
     registry_id: StableId,
     scope: Digest32,
@@ -43,7 +43,7 @@ pub(super) struct DurableWithdrawalFloor {
 }
 
 impl DurableWithdrawalFloor {
-    pub(super) fn new(
+    pub(crate) fn new(
         root: &Path,
         registry_id: &StableId,
         scope: Digest32,
@@ -65,7 +65,10 @@ impl DurableWithdrawalFloor {
         }
     }
 
-    fn expected(&self, frontier: &DatasetWithdrawalRegistry) -> io::Result<Vec<Vec<u8>>> {
+    pub(crate) fn expected(
+        &self,
+        frontier: &DatasetWithdrawalRegistry,
+    ) -> io::Result<Vec<Vec<u8>>> {
         let snapshot = frontier.snapshot();
         if snapshot.scope_digest() != Some(self.scope)
             || snapshot.records().len() > MAX_DURABLE_ARTIFACT_RECORDS

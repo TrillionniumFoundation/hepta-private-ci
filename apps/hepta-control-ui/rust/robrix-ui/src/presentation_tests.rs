@@ -637,3 +637,38 @@ fn parent_tail_redraw_deduplicates_layout_and_does_not_replace_user_intent() {
     assert!(!tracker.request_tail_redraw(true, 10.0, false, 60, f64::NAN, size));
     assert!(!tracker.request_tail_redraw(true, 10.0, false, 60, -140.0, [0.0, 0.0]));
 }
+
+#[test]
+fn explicit_tab_selection_closes_navigation_only_after_an_accepted_action() {
+    for tab in [WorkspaceTab::Conversations, WorkspaceTab::Console] {
+        let mut workspace = ChatWorkspace::default();
+        act(&mut workspace, PresentationCommand::SetNavigationOpen(true));
+        act(&mut workspace, PresentationCommand::SetComposing(true));
+        assert_eq!(
+            act(&mut workspace, PresentationCommand::SelectTab(tab)),
+            ActionResult::Ignored
+        );
+        assert!(project(&workspace, 1000, TimelineWindow::default()).navigation_open);
+        act(&mut workspace, PresentationCommand::SetComposing(false));
+
+        let mut stale = source(&workspace);
+        stale.epoch = stale.epoch.wrapping_add(1);
+        assert_eq!(
+            apply_action(
+                &mut workspace,
+                PresentationAction {
+                    source: stale,
+                    command: PresentationCommand::SelectTab(tab),
+                }
+            ),
+            ActionResult::Stale
+        );
+        assert!(project(&workspace, 1000, TimelineWindow::default()).navigation_open);
+        assert_eq!(
+            act(&mut workspace, PresentationCommand::SelectTab(tab)),
+            ActionResult::Applied
+        );
+        let view = project(&workspace, 1000, TimelineWindow::default());
+        assert_eq!((view.tab, view.navigation_open), (tab, false));
+    }
+}

@@ -4,6 +4,8 @@
 
 pub mod canonical;
 pub mod chat;
+// One module instance preserves both public presentation namespaces.
+pub use chat as robrix_chat;
 pub mod chat_owner;
 pub mod chat_timeline;
 #[path = "../../../../hepta-ui-shared/chat_transport.rs"]

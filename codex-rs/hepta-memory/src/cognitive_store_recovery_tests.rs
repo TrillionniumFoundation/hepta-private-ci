@@ -762,3 +762,7 @@ async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
     );
     reopened.close().await;
 }
+
+#[cfg(unix)]
+#[path = "cognitive_store_recovery_original_tests.rs"]
+mod original_publication;

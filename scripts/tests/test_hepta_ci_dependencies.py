@@ -593,6 +593,58 @@ class DocumentInputTests(unittest.TestCase):
                     ci.graph(self.root, self.commit()).opaque_input_consumers,
                 )
 
+    def test_reviewed_compiler_profiles_accept_only_complete_snapshots(self):
+        path = "codex-rs/third_party/starlark-0.14.2-blake3-backport/build.rs"
+        body = (SCRIPT.parents[1] / path).read_bytes()
+        current = {
+            config_path: (SCRIPT.parents[1] / config_path).read_bytes()
+            for config_path in (
+                ".cargo/config.toml",
+                "codex-rs/.cargo/config.toml",
+                "codex-rs/rust-toolchain.toml",
+            )
+        }
+        incoming = dict(current)
+        incoming["codex-rs/.cargo/config.toml"] = current[
+            "codex-rs/.cargo/config.toml"
+        ].split(b"# Original typed-successor fixtures;", 1)[0].rstrip() + b"\n"
+        prior = dict(incoming)
+        prior["codex-rs/rust-toolchain.toml"] = incoming[
+            "codex-rs/rust-toolchain.toml"
+        ].replace(b'channel = "1.99.0"', b'channel = "1.96.0"')
+        inputs = {path, *current, "codex-rs/Cargo.toml", "codex-rs/Cargo.lock"}
+        for name, configuration in (
+            ("prior", prior),
+            ("incoming", incoming),
+            ("current", current),
+        ):
+            with self.subTest(profile=name):
+                self.assertEqual(
+                    ci.reviewed_build_script_inputs(
+                        path, body, inputs, configuration.__getitem__
+                    ),
+                    frozenset(inputs),
+                )
+        mixed = dict(current)
+        mixed["codex-rs/rust-toolchain.toml"] = prior[
+            "codex-rs/rust-toolchain.toml"
+        ]
+        self.assertIsNone(
+            ci.reviewed_build_script_inputs(path, body, inputs, mixed.__getitem__)
+        )
+        changed = dict(current)
+        changed["codex-rs/.cargo/config.toml"] += (
+            b'\n[build]\nrustc = "unreviewed-driver"\n'
+        )
+        self.assertIsNone(
+            ci.reviewed_build_script_inputs(path, body, inputs, changed.__getitem__)
+        )
+        self.assertIsNone(
+            ci.reviewed_build_script_inputs(
+                path, body, inputs | {".cargo/config"}, current.__getitem__
+            )
+        )
+
     def test_reviewed_macro_keeps_all_inputs_and_rejects_changed_source_or_missing_input(
         self,
     ):
@@ -1029,7 +1081,12 @@ class RuntimeBinaryTests(unittest.TestCase):
     ):
         self.select("codex-hepta-agentd")
         with patch.dict(
-            "os.environ", {"HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex"}
+            "os.environ",
+            {
+                "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex",
+                "CARGO_BIN_EXE_hepta-joint-propose": "/unverified/joint",
+                "CARGO_BIN_EXE_hepta_joint_propose": "/unverified/joint",
+            },
         ):
             status, result = self.dispatch()
         self.assertEqual(status, 0)
@@ -1049,15 +1106,33 @@ class RuntimeBinaryTests(unittest.TestCase):
                     "--bin",
                     "codex",
                     "--message-format=json-render-diagnostics",
-                ]
+                ],
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-hepta-infer-worker-host",
+                    "--bin",
+                    "hepta-joint-propose",
+                    "--message-format=json-render-diagnostics",
+                ],
             ],
         )
-        (artifact,) = result["runtime_binary_artifacts"]
+        artifact, joint = result["runtime_binary_artifacts"]
         self.assertEqual(artifact["target"], "codex")
         self.assertEqual(
             self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]
         )
         self.assertEqual(self.test_environment["CARGO_BIN_EXE_codex"], artifact["path"])
+        self.assertEqual(joint["target"], "hepta-joint-propose")
+        self.assertEqual(joint["package"], "codex-hepta-infer-worker-host")
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_hepta-joint-propose"], joint["path"]
+        )
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_hepta_joint_propose"], joint["path"]
+        )
 
     def test_arg0_shard_builds_and_binds_only_its_normal_main_fixture(self):
         self.select("codex-arg0")

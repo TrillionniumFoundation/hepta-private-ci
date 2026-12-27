@@ -93,7 +93,13 @@ class DesktopStagingTests(unittest.TestCase):
         desktop = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(desktop)
         with tempfile.TemporaryDirectory() as temporary:
-            source = Path(temporary)
+            repository_root = Path(temporary)
+            source = repository_root / "apps/hepta-control-ui/rust"
+            source.mkdir(parents=True)
+            shared = repository_root / "apps/hepta-ui-shared"
+            shared.mkdir(parents=True)
+            for name in ("chat.rs", "chat_transport.rs"):
+                (shared / name).write_text("shared " + name)
             for name in ("core", "web", "robrix-ui"):
                 (source / name).mkdir()
                 (source / name / "Cargo.toml").write_text(name)
@@ -105,6 +111,9 @@ class DesktopStagingTests(unittest.TestCase):
                 (install / "font.otf").write_bytes(b"verified fixture")
             with desktop.staged_workspace(source, prepare) as first:
                 original = first / "robrix-ui/resources/fonts/font.otf"
+                for name in ("chat.rs", "chat_transport.rs"):
+                    self.assertEqual((first.parents[1] / "hepta-ui-shared" / name).read_bytes(),
+                                     (shared / name).read_bytes())
                 with desktop.staged_workspace(source, prepare) as second:
                     self.assertNotEqual(first, second)
                     self.assertEqual(original.read_bytes(), b"verified fixture")

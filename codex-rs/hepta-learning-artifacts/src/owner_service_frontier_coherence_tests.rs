@@ -317,3 +317,252 @@ fn failed_floor_write_fences_original_readers_until_the_same_frontier_is_retried
             .is_empty()
     );
 }
+
+#[test]
+fn independent_reader_checks_the_modern_floor_before_observing_an_extension() {
+    let mut fixture = Fixture::new();
+    let reader = fixture.reader();
+    let path = fixture.directory.path().join("withdrawal.CURRENT");
+    let before = fs::read(&path).fixture("original complete frontier");
+    let next = extension(fixture.service.withdrawal_registry());
+    fixture
+        .service
+        .install_withdrawal_frontier(next.clone())
+        .fixture("publish complete records and independent floor");
+    let complete = fs::read(&path).fixture("committed complete frontier");
+    let floor_path = fixture
+        .directory
+        .path()
+        .join("writer/withdrawal-floor-v1/0001.v1");
+    let floor = fs::read(&floor_path).fixture("independent modern floor");
+    fs::write(&path, &before).fixture("rollback before this reader observes the extension");
+    assert!(matches!(
+        reader.read_original_withdrawals(),
+        Err(ArtifactOwnerHostError::CurrentHeadRollback)
+    ));
+    assert_eq!(fs::read(&path).fixture("no frontier repair"), before);
+    assert_eq!(fs::read(&floor_path).fixture("no floor repair"), floor);
+    fs::write(&path, &complete).fixture("restore only the controlled mutation");
+    assert!(matches!(
+        reader.read_original_withdrawals(),
+        Err(ArtifactOwnerHostError::Indeterminate)
+    ));
+    assert_eq!(
+        fixture
+            .reader()
+            .read_original_withdrawals()
+            .fixture("fresh complete read")
+            .snapshot(),
+        next.snapshot()
+    );
+}
+
+#[test]
+fn independent_reader_checks_every_floor_record_with_read_only_file_access() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let mut fixture = Fixture::new();
+    let next = extension(fixture.service.withdrawal_registry());
+    fixture
+        .service
+        .install_withdrawal_frontier(next.clone())
+        .fixture("commit both floor records");
+    let reader = fixture.reader();
+    let floor = fixture.directory.path().join("writer/withdrawal-floor-v1");
+    let paths = [floor.join("0000.v1"), floor.join("0001.v1")];
+    let before: Vec<_> = paths
+        .iter()
+        .map(|path| fs::read(path).fixture("original floor bytes"))
+        .collect();
+    for path in &paths {
+        fs::set_permissions(path, fs::Permissions::from_mode(/*mode*/ 0o400))
+            .fixture("remove write access from the actual record");
+    }
+    assert_eq!(
+        reader
+            .read_original_withdrawals()
+            .fixture("read without write access or resync")
+            .snapshot(),
+        next.snapshot()
+    );
+    assert_eq!(
+        paths
+            .iter()
+            .map(|path| fs::read(path).fixture("unchanged floor bytes"))
+            .collect::<Vec<_>>(),
+        before
+    );
+    assert_eq!(
+        paths
+            .iter()
+            .map(|path| fs::metadata(path)
+                .fixture("floor mode")
+                .permissions()
+                .mode()
+                & 0o777)
+            .collect::<Vec<_>>(),
+        vec![0o400, 0o400]
+    );
+    fs::set_permissions(&paths[0], fs::Permissions::from_mode(/*mode*/ 0o600))
+        .fixture("permit only the controlled genesis mutation");
+    let mut corrupted = before[0].clone();
+    corrupted[0] ^= 1;
+    fs::write(&paths[0], &corrupted).fixture("mutate the prefix rather than the final record");
+    assert!(matches!(
+        reader.read_original_withdrawals(),
+        Err(ArtifactOwnerHostError::CurrentHeadRollback)
+    ));
+    assert_eq!(
+        fs::read(&paths[0]).fixture("corruption is not repaired"),
+        corrupted
+    );
+    assert_eq!(
+        fs::read(&paths[1]).fixture("last record is not changed"),
+        before[1]
+    );
+}
+
+#[test]
+fn independent_reader_adopts_an_enabled_floor_but_never_downgrades_after_removal() {
+    for replace in [false, true] {
+        let fixture = Fixture::with_floor(/*required*/ false);
+        let reader = fixture.reader();
+        let path = fixture.directory.path().join("writer/withdrawal-floor-v1");
+        assert!(!path.exists());
+        let compatibility = reader
+            .read_original_withdrawals()
+            .fixture("existing compatibility profile");
+        let Fixture {
+            directory,
+            service,
+            config,
+            published: _,
+        } = fixture;
+        drop(service);
+        let service = LearningArtifactOwnerService::open_with_durable_withdrawals(config)
+            .fixture("the same authenticated frontier enables a floor");
+        assert!(service.withdrawal_frontier_is_durable());
+        assert_eq!(
+            reader
+                .read_original_withdrawals()
+                .fixture("validate the newly enabled floor")
+                .snapshot(),
+            compatibility.snapshot()
+        );
+        let original = fs::read(path.join("0000.v1")).fixture("original modern genesis");
+        let retained = directory.path().join("retained-modern-floor");
+        fs::rename(&path, &retained).fixture("remove the floor while retaining all bytes");
+        if replace {
+            fs::create_dir(&path).fixture("create a distinct replacement floor directory");
+            fs::copy(retained.join("0000.v1"), path.join("0000.v1"))
+                .fixture("copy the exact complete original record");
+        }
+        assert!(matches!(
+            reader.read_original_withdrawals(),
+            Err(ArtifactOwnerHostError::PathBoundary)
+        ));
+        assert_eq!(path.exists(), replace);
+        assert_eq!(
+            fs::read(retained.join("0000.v1")).fixture("retained floor bytes"),
+            original
+        );
+        if replace {
+            assert_eq!(
+                fs::read(path.join("0000.v1")).fixture("replacement is not rewritten"),
+                original
+            );
+        }
+        assert!(matches!(
+            reader.read_original_withdrawals(),
+            Err(ArtifactOwnerHostError::Indeterminate)
+        ));
+    }
+}
+
+#[test]
+fn independent_reader_refuses_replacement_of_the_original_writer_directory() {
+    let fixture = Fixture::new();
+    let reader = fixture.reader();
+    let writer = fixture.directory.path().join("writer");
+    let retained = fixture.directory.path().join("retained-original-writer");
+    let before = fs::read(writer.join("withdrawal-floor-v1/0000.v1")).fixture("original floor");
+    fs::rename(&writer, &retained).fixture("retain the original directory");
+    fs::create_dir(&writer).fixture("create a distinct replacement directory");
+    assert!(matches!(
+        reader.read_original_registry(/*now*/ 21),
+        Err(ArtifactOwnerHostError::PathBoundary)
+    ));
+    assert!(matches!(
+        reader.read_original_withdrawals(),
+        Err(ArtifactOwnerHostError::Indeterminate)
+    ));
+    assert_eq!(
+        fs::read(retained.join("withdrawal-floor-v1/0000.v1")).fixture("original bytes retained"),
+        before
+    );
+    assert_eq!(
+        fs::read_dir(&writer)
+            .fixture("replacement untouched")
+            .count(),
+        0
+    );
+}
+
+#[test]
+fn independent_reader_refuses_missing_extra_and_oversized_floor_records_without_repair() {
+    #[derive(Clone, Copy, Eq, PartialEq)]
+    enum Damage {
+        Missing,
+        Extra,
+        Oversized,
+    }
+    for damage in [Damage::Missing, Damage::Extra, Damage::Oversized] {
+        let mut fixture = Fixture::new();
+        let next = extension(fixture.service.withdrawal_registry());
+        fixture
+            .service
+            .install_withdrawal_frontier(next)
+            .fixture("commit a complete two-record floor");
+        let reader = fixture.reader();
+        let floor = fixture.directory.path().join("writer/withdrawal-floor-v1");
+        let genesis = floor.join("0000.v1");
+        let last = floor.join("0001.v1");
+        let retained = fs::read(&last).fixture("retain the complete last record");
+        match damage {
+            Damage::Missing => fs::remove_file(&genesis).fixture("remove only the original prefix"),
+            Damage::Extra => fs::write(floor.join("unknown-entry"), b"unexpected")
+                .fixture("add an unknown entry"),
+            Damage::Oversized => fs::write(&genesis, vec![b'x'; 4097])
+                .fixture("exceed the original modern record bound"),
+        }
+        let result = reader.read_original_withdrawals();
+        if damage == Damage::Oversized {
+            assert!(matches!(result, Err(ArtifactOwnerHostError::Capacity)));
+            assert_eq!(
+                fs::read(&genesis).fixture("oversized bytes are not truncated"),
+                vec![b'x'; 4097]
+            );
+        } else {
+            assert!(matches!(
+                result,
+                Err(ArtifactOwnerHostError::CurrentHeadRollback)
+            ));
+            if damage == Damage::Missing {
+                assert!(!genesis.exists());
+            } else {
+                assert_eq!(
+                    fs::read(floor.join("unknown-entry")).fixture("unknown entry retained"),
+                    b"unexpected"
+                );
+            }
+        }
+        assert_eq!(
+            fs::read(&last).fixture("complete later record is unchanged"),
+            retained
+        );
+        assert!(matches!(
+            reader.read_original_withdrawals(),
+            Err(ArtifactOwnerHostError::Indeterminate)
+        ));
+    }
+}

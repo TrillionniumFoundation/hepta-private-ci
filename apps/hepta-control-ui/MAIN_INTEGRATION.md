@@ -97,3 +97,22 @@ directory durability, recovery handling and the headless EGL vendor path.
 Their reviewed current implementations are retained. Per-path identities and
 dispositions are recorded in the consolidation ledger; no blanket conflict side
 selection is used.
+
+## Preserved 814 record and current UI closure
+
+The complete earlier 85c source-selection record is retained byte-for-byte in
+[history/814/MAIN_INTEGRATION.md](history/814/MAIN_INTEGRATION.md). Its 1.95.0 pin,
+counts and old execution status describe that snapshot. The live recipe is the
+current `.github/workflows/ui-product-foundation.yml`. The exact 85c workflow
+remains a text fixture with its independent original regression module.
+
+The current CDP owner-response control and original Page.Route control have
+separate mandatory product entries. Both use the same actual pinned browser,
+source-bound gateway and original six width/scenario combinations. Neither is a
+fallback for the other. The shared `robrix_chat` export aliases the actual current
+chat module, preserving current Objective/native-presentation owners, the incoming
+public namespace and the original accepted-navigation regression.
+
+No new Rust build, browser capture, native-window result or hosted acceptance is
+claimed by this source merge. The combined source must pass the current standalone
+UI gates and the backend toolchain selected by the canonical manifest.

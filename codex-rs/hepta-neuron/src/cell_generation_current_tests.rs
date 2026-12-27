@@ -84,7 +84,10 @@ impl CellGenerationCurrentV1 for Current {
         &self,
         binding: &CellGenerationOwnerBindingV1,
     ) -> Result<CellGenerationOpenModeV1, CellGenerationErrorV2> {
-        let state = self.0.lock().unwrap();
+        let state = self
+            .0
+            .lock()
+            .map_err(|_| CellGenerationErrorV2::Unavailable)?;
         if state.0.as_ref() == Some(binding) {
             Ok(CellGenerationOpenModeV1::Active)
         } else if state.1.as_ref() == Some(binding) {

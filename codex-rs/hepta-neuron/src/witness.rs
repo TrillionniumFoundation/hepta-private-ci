@@ -32,7 +32,7 @@ mod observer;
 #[cfg(target_os = "linux")]
 pub use observer::read_original_file as observe_original_file_anchor_v1;
 #[cfg(target_os = "linux")]
-pub(crate) use observer::read_original_file;
+pub use observer::read_original_file;
 
 const MAGIC: &[u8; 8] = b"HPTNWA01";
 const HEADER: usize = 112;

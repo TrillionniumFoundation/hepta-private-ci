@@ -160,6 +160,10 @@ impl Fixture {
         let registry = FleetRegistry::initialize(root.clone()).context("registry")?;
         let instance = SingleInstanceLock::acquire(registry.layout().supervisor_lock())
             .context("fleet lock")?;
+        let runtime_modules = crate::DurableRuntimeModuleSupervisorV1::open(
+            registry.layout().runtime_module_supervisor_state(),
+        )
+        .context("runtime-module owner")?;
         let workspace = temporary.path().join("workspace");
         std::fs::create_dir(&workspace).context("workspace")?;
         let agent_id = AgentId::parse(AGENT_ID).context("AgentId")?;
@@ -277,6 +281,7 @@ impl Fixture {
         let state = Arc::new(DaemonState {
             registry,
             supervisor: Mutex::new(supervisor),
+            runtime_modules: tokio::sync::Mutex::new(runtime_modules),
             supervisor_epoch: SupervisorEpoch::parse(EPOCH)
                 .map_err(|error| anyhow::anyhow!("daemon epoch: {error}"))?,
             production_grant_verifier: Some(verifier),
