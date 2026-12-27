@@ -1,0 +1,45 @@
+hia-asm.v1 hepta.hia.program.v8 sampleguard
+exports(sampleguard)
+fn sampleguard(parent:u64,target:u64,cap:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,target:u64,cap:u64)
+  unit:u64 = const() {"value":4294967296}
+  one:u64 = const() {"value":1}
+  last:u64 = const() {"value":4294967295}
+  parentok:bool = compare.le(parent,unit)
+  left:bool = compare.le(one,target)
+  right:bool = compare.le(target,last)
+  bounded:bool = bool.and(left,right)
+  good:bool = bool.and(parentok,bounded)
+  branch good prepare(parent,target,cap,unit) reject()
+block prepare(p:u64,q:u64,budget:u64,top:u64)
+  up:bool = compare.le(p,q)
+  downp:u64 = int.sub.checked(top,p)
+  downq:u64 = int.sub.checked(top,q)
+  start:u64 = select(up,p,downp)
+  endpt:u64 = select(up,q,downq)
+  cost:u64 = int.mul.checked(start,start)
+  bit:u64 = const() {"value":2147483648}
+  jump seek(start,endpt,cost,budget,bit,p,q)
+block seek(x:u64,y:u64,initial:u64,limit:u64,step:u64,a:u64,b:u64)
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  probe:u64 = int.add.checked(x,step)
+  inrange:bool = compare.le(probe,y)
+  test:u64 = select(inrange,probe,y)
+  square:u64 = int.mul.checked(test,test)
+  change:u64 = int.sub.checked(square,initial)
+  safe:bool = compare.le(change,limit)
+  next:u64 = select(safe,test,x)
+  half:u64 = int.div.checked(step,two)
+  done:bool = compare.le(half,zero)
+  branch done finish(next,a,b) seek(next,y,initial,limit,half,a,b)
+block finish(z:u64,u:u64,v:u64)
+  base:u64 = const() {"value":4294967296}
+  inv:u64 = int.sub.checked(base,z)
+  forward:bool = compare.le(u,v)
+  output:u64 = select(forward,z,inv)
+  ret(output)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
