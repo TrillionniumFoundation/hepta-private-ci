@@ -222,7 +222,7 @@ impl Fixture {
             .validate_publication(publication, NOW + 500, NOW)
             .expect("signed preflight");
         let fence = raw.publication_fence(NOW);
-        let context = MutationFenceContextV1::new(
+        MutationFenceContextV1::new(
             raw.owner_id(),
             fence.root_key_digest,
             fence.manifest_digest,
@@ -233,7 +233,7 @@ impl Fixture {
         .expect("original fence");
         reserve_publication(
             &raw.metadata,
-            &context,
+            &fence,
             key,
             publication,
             NOW + 500,

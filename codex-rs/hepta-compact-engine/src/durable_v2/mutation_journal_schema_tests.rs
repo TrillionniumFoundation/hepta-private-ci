@@ -65,6 +65,7 @@ impl Fixture {
             manifest_digest: self.publication.registry_digest(),
             lease_token_digest: Digest32::of_bytes(b"lease:journal-schema"),
             lease_epoch: 1,
+            minimum_expiry_unix_seconds: NOW + 60,
             now_unix_seconds: NOW,
         }
     }

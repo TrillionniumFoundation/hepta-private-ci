@@ -170,6 +170,7 @@ pub struct MemoryCheckpointCoordinatorV2 {
     root_key_digest: Digest32,
     lease_token_digest: Digest32,
     lease_epoch: u64,
+    minimum_lease_expiry_unix_seconds: u64,
 }
 
 impl MemoryCheckpointCoordinatorV2 {
@@ -246,6 +247,7 @@ impl MemoryCheckpointCoordinatorV2 {
                 manifest_digest: inner.active_registry_digest(),
                 lease_token_digest,
                 lease_epoch,
+                minimum_expiry_unix_seconds: lease_expires_at_unix_seconds,
                 now_unix_seconds,
             },
         )
@@ -258,6 +260,7 @@ impl MemoryCheckpointCoordinatorV2 {
             root_key_digest,
             lease_token_digest,
             lease_epoch,
+            minimum_lease_expiry_unix_seconds: lease_expires_at_unix_seconds,
         };
         value.verify_fence(now_unix_seconds).await?;
         Ok(value)
@@ -368,7 +371,9 @@ impl MemoryCheckpointCoordinatorV2 {
         self.inner
             .validate_publication(publication, retain_source_until_unix_seconds, now)?;
         let fence = self.publication_fence(now);
-        let context = MutationFenceContextV1::new(
+        // Keep the original owner/epoch validation, then carry the complete
+        // opening fence through each reservation transaction.
+        MutationFenceContextV1::new(
             self.owner_id(),
             fence.root_key_digest,
             fence.manifest_digest,
@@ -379,7 +384,7 @@ impl MemoryCheckpointCoordinatorV2 {
         .map_err(|_| CompactionCoordinatorErrorV2::Invalid("invalid publication fence context"))?;
         let mutation = reserve_publication_with_clock(
             &self.metadata,
-            &context,
+            &fence,
             idempotency_key,
             publication,
             retain_source_until_unix_seconds,
@@ -429,7 +434,9 @@ impl MemoryCheckpointCoordinatorV2 {
             now_unix_seconds,
         )?;
         let fence = self.publication_fence(now_unix_seconds);
-        let context = MutationFenceContextV1::new(
+        // Keep the original owner/epoch validation, then carry the complete
+        // opening fence through each reservation transaction.
+        MutationFenceContextV1::new(
             self.owner_id(),
             fence.root_key_digest,
             fence.manifest_digest,
@@ -440,7 +447,7 @@ impl MemoryCheckpointCoordinatorV2 {
         .map_err(|_| CompactionCoordinatorErrorV2::Invalid("invalid publication fence context"))?;
         let mutation = reserve_publication(
             &self.metadata,
-            &context,
+            &fence,
             idempotency_key,
             publication,
             retain_source_until_unix_seconds,
@@ -922,6 +929,7 @@ impl MemoryCheckpointCoordinatorV2 {
             manifest_digest: self.active_registry_digest(),
             lease_token_digest: self.lease_token_digest,
             lease_epoch: self.lease_epoch,
+            minimum_expiry_unix_seconds: self.minimum_lease_expiry_unix_seconds,
             now_unix_seconds,
         }
     }
@@ -1204,7 +1212,7 @@ async fn acquire_fence_tx(
 
 async fn reserve_publication(
     pool: &SqlitePool,
-    fence: &MutationFenceContextV1,
+    fence: &PublicationFenceV2,
     idempotency_key: &str,
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
@@ -1221,7 +1229,7 @@ async fn reserve_publication(
         idempotency_key,
         publication,
         retain_source_until,
-        fence.execution_now_unix_seconds(),
+        fence.now_unix_seconds,
         coordinator,
     )
     .await?;
@@ -1231,7 +1239,7 @@ async fn reserve_publication(
 
 async fn reserve_publication_with_clock(
     pool: &SqlitePool,
-    fence: &MutationFenceContextV1,
+    fence: &PublicationFenceV2,
     idempotency_key: &str,
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
@@ -1244,15 +1252,12 @@ async fn reserve_publication_with_clock(
         .await
         .map_err(sql_error)?;
     let transaction_fence = PublicationFenceV2 {
-        root_key_digest: fence.root_key_digest(),
-        manifest_digest: fence.manifest_digest(),
-        lease_token_digest: fence.lease_token_digest(),
-        lease_epoch: fence.lease_epoch(),
         now_unix_seconds: clock.sample_seconds()?,
+        ..*fence
     };
     let temporal = verify_mutation_fence_with_clock(
         &mut connection,
-        fence.owner_id(),
+        coordinator.owner_id(),
         &transaction_fence,
         clock,
     )
@@ -1285,27 +1290,24 @@ async fn reserve_publication_with_clock(
 
 async fn reserve_publication_tx(
     connection: &mut SqliteConnection,
-    fence: &MutationFenceContextV1,
+    fence: &PublicationFenceV2,
     idempotency_key: &str,
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
     now: u64,
     coordinator: &CoreCoordinator,
 ) -> Result<MutationAttemptV4, CompactionCoordinatorErrorV2> {
-    let owner_id = fence.owner_id();
-    let root = fence.root_key_digest();
-    let manifest = fence.manifest_digest();
+    let owner_id = coordinator.owner_id();
+    let root = fence.root_key_digest;
+    let manifest = fence.manifest_digest;
 
     async {
         verify_publication_fence(
             connection,
             owner_id,
             &PublicationFenceV2 {
-                root_key_digest: root,
-                manifest_digest: manifest,
-                lease_token_digest: fence.lease_token_digest(),
-                lease_epoch: fence.lease_epoch(),
                 now_unix_seconds: now,
+                ..*fence
             },
         )
         .await?;
@@ -1328,11 +1330,8 @@ async fn reserve_publication_tx(
         let mut committed_publication = None;
         let mut prepared_new = None;
         let transaction_fence = PublicationFenceV2 {
-            root_key_digest: root,
-            manifest_digest: manifest,
-            lease_token_digest: fence.lease_token_digest(),
-            lease_epoch: fence.lease_epoch(),
             now_unix_seconds: now,
+            ..*fence
         };
         if let Some(row) = existing {
             let request: String = row.try_get("request_digest").map_err(sql_error)?;
@@ -1514,11 +1513,8 @@ async fn reserve_publication_tx(
             .prepare(
                 connection,
                 &PublicationFenceV2 {
-                    root_key_digest: root,
-                    manifest_digest: manifest,
-                    lease_token_digest: fence.lease_token_digest(),
-                    lease_epoch: fence.lease_epoch(),
                     now_unix_seconds: now,
+                    ..*fence
                 },
                 effect,
             )

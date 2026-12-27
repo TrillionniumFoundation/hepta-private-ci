@@ -353,6 +353,8 @@ pub(super) struct PublicationFenceV2 {
     pub manifest_digest: Digest32,
     pub lease_token_digest: Digest32,
     pub lease_epoch: u64,
+    /// Minimum expiry accepted when this coordinator was opened.
+    pub minimum_expiry_unix_seconds: u64,
     pub now_unix_seconds: u64,
 }
 
@@ -370,6 +372,7 @@ pub(super) async fn verify_publication_fence(
              AND m.root_key_digest = f.root_key_digest
             WHERE f.owner_id = ? AND f.root_key_digest = ? AND a.manifest_digest = ?
               AND f.lease_token_digest = ? AND f.lease_epoch = ?
+              AND f.lease_expires_at_unix_seconds >= ?
               AND f.lease_expires_at_unix_seconds > ?
          )",
     )
@@ -378,6 +381,10 @@ pub(super) async fn verify_publication_fence(
     .bind(fence.manifest_digest.to_string())
     .bind(fence.lease_token_digest.to_string())
     .bind(to_i64(fence.lease_epoch, "lease epoch")?)
+    .bind(to_i64(
+        fence.minimum_expiry_unix_seconds,
+        "minimum lease expiry",
+    )?)
     .bind(to_i64(fence.now_unix_seconds, "publication time")?)
     .fetch_one(&mut *connection)
     .await?;
@@ -1802,3 +1809,7 @@ fn corrupt(message: impl Into<String>) -> DurableCompactionError {
 #[cfg(test)]
 #[path = "durable_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "durable_fence_tests.rs"]
+mod fence_contract_tests;

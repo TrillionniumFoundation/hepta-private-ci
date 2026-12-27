@@ -2,7 +2,8 @@
 //!
 //! The same borrowed operation clock spans the whole public operation. The
 //! transaction pins the exact existing owner/root/manifest/token/epoch and its
-//! exclusive lease endpoint; no time source or authority is manufactured.
+//! exclusive lease endpoint and initial-open expiry floor; no time source or
+//! authority is manufactured.
 
 use sqlx::SqliteConnection;
 
@@ -49,13 +50,18 @@ pub(in crate::durable_v2) async fn verify_mutation_fence_with_clock(
            ON m.owner_id = a.owner_id AND m.manifest_digest = a.manifest_digest
           AND m.root_key_digest = f.root_key_digest
          WHERE f.owner_id = ? AND f.root_key_digest = ? AND a.manifest_digest = ?
-           AND f.lease_token_digest = ? AND f.lease_epoch = ?",
+           AND f.lease_token_digest = ? AND f.lease_epoch = ?
+           AND f.lease_expires_at_unix_seconds >= ?",
     )
     .bind(owner_id)
     .bind(fence.root_key_digest.to_string())
     .bind(fence.manifest_digest.to_string())
     .bind(fence.lease_token_digest.to_string())
     .bind(to_i64(fence.lease_epoch, "lease epoch")?)
+    .bind(to_i64(
+        fence.minimum_expiry_unix_seconds,
+        "minimum lease expiry",
+    )?)
     .fetch_optional(connection)
     .await?;
     let deadline = deadline

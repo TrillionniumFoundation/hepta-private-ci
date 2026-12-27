@@ -323,21 +323,21 @@ pub(crate) struct DurableOperationDispatchBinding {
     pub expected_predecessor_sha256: Option<Sha256Digest>,
 }
 
-struct DurableOperationRow {
-    operation_id: String,
-    semantic_sha256: String,
-    subject_id: String,
-    destination_id: String,
-    payload_sha256: String,
-    scope_sha256: String,
+struct DurableOperationRow<Text = String> {
+    operation_id: Text,
+    semantic_sha256: Text,
+    subject_id: Text,
+    destination_id: Text,
+    payload_sha256: Text,
+    scope_sha256: Text,
     policy_generation: u64,
-    expected_predecessor_sha256: Option<String>,
-    lease_id: String,
-    event_id: String,
-    outbox_id: String,
+    expected_predecessor_sha256: Option<Text>,
+    lease_id: Text,
+    event_id: Text,
+    outbox_id: Text,
     owner_agent_id: AgentId,
     generation: u64,
-    fencing_token: String,
+    fencing_token: Text,
     authority_epoch: u64,
     owner_epoch: u64,
 }
@@ -4294,74 +4294,70 @@ async fn verify_operation_ledger(
         ],
     );
     for row in &rows {
-        let stored = DurableOperationRow {
-            operation_id: row
-                .try_get(operation_id_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            semantic_sha256: row
-                .try_get(semantic_sha256_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            subject_id: row
-                .try_get(subject_id_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            destination_id: row
-                .try_get(destination_id_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            payload_sha256: row
-                .try_get(payload_sha256_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            scope_sha256: row
-                .try_get(scope_sha256_column)
-                .map_err(crate::cognitive_store::unavailable)?,
+        // Keep the original owned decoder on every borrowed-decode failure,
+        // including SQLx's original named-column error and Rust type label.
+        let text = |column| match row.try_get::<&str, _>(column) {
+            Ok(value) => Ok(std::borrow::Cow::Borrowed(value)),
+            Err(_) => row
+                .try_get::<String, _>(column)
+                .map(std::borrow::Cow::Owned)
+                .map_err(crate::cognitive_store::unavailable),
+        };
+        let stored = DurableOperationRow::<std::borrow::Cow<'_, str>> {
+            operation_id: text(operation_id_column)?,
+            semantic_sha256: text(semantic_sha256_column)?,
+            subject_id: text(subject_id_column)?,
+            destination_id: text(destination_id_column)?,
+            payload_sha256: text(payload_sha256_column)?,
+            scope_sha256: text(scope_sha256_column)?,
             policy_generation: read_u64(row, policy_generation_column)?,
-            expected_predecessor_sha256: row
-                .try_get(expected_predecessor_sha256_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            lease_id: row
-                .try_get(lease_id_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            event_id: row
-                .try_get(event_id_column)
-                .map_err(crate::cognitive_store::unavailable)?,
-            outbox_id: row
-                .try_get(outbox_id_column)
-                .map_err(crate::cognitive_store::unavailable)?,
+            expected_predecessor_sha256: match row
+                .try_get::<Option<&str>, _>(expected_predecessor_sha256_column)
+            {
+                Ok(value) => value.map(std::borrow::Cow::Borrowed),
+                Err(_) => row
+                    .try_get::<Option<String>, _>(expected_predecessor_sha256_column)
+                    .map_err(crate::cognitive_store::unavailable)?
+                    .map(std::borrow::Cow::Owned),
+            },
+            lease_id: text(lease_id_column)?,
+            event_id: text(event_id_column)?,
+            outbox_id: text(outbox_id_column)?,
             owner_agent_id: row_digest::agent_from_row_with_expected(
                 row,
                 owner_agent_id_column,
                 expected_owner,
             )?,
             generation: read_u64(row, generation_column)?,
-            fencing_token: row
-                .try_get(fencing_token_column)
-                .map_err(crate::cognitive_store::unavailable)?,
+            fencing_token: text(fencing_token_column)?,
             authority_epoch: read_u64(row, authority_epoch_column)?,
             owner_epoch: read_u64(row, owner_epoch_column)?,
         };
-        if stored.owner_agent_id != *expected_owner || stored.subject_id != expected_owner.as_str()
+        if stored.owner_agent_id != *expected_owner
+            || stored.subject_id.as_ref() != expected_owner.as_str()
         {
             return Err(corrupt("operation ledger contains a foreign owner"));
         }
         checked_operation_intent(&stored)?;
         let event = events_by_id
-            .get(stored.event_id.as_str())
+            .get(stored.event_id.as_ref())
             .copied()
             .ok_or_else(|| corrupt("operation ledger event reference is missing"))?;
         let outbox = outboxes_by_id
-            .get(stored.outbox_id.as_str())
+            .get(stored.outbox_id.as_ref())
             .copied()
             .ok_or_else(|| corrupt("operation ledger outbox reference is missing"))?;
         if event.event_id != outbox.event_id
-            || event.occurrence_key != stored.operation_id
-            || outbox.occurrence_key != stored.operation_id
+            || event.occurrence_key != stored.operation_id.as_ref()
+            || outbox.occurrence_key != stored.operation_id.as_ref()
             || event.owner_agent_id != stored.owner_agent_id
             || outbox.owner_agent_id != stored.owner_agent_id
             || event.generation != stored.generation
             || outbox.generation != stored.generation
-            || event.fencing_token != stored.fencing_token
-            || outbox.fencing_token != stored.fencing_token
-            || event.payload_sha256.as_str() != stored.payload_sha256
-            || outbox.payload_sha256.as_str() != stored.payload_sha256
+            || event.fencing_token != stored.fencing_token.as_ref()
+            || outbox.fencing_token != stored.fencing_token.as_ref()
+            || event.payload_sha256.as_str() != stored.payload_sha256.as_ref()
+            || outbox.payload_sha256.as_str() != stored.payload_sha256.as_ref()
         {
             return Err(corrupt(
                 "operation ledger is not bound to its immutable event/outbox pair",
@@ -4441,28 +4437,30 @@ async fn find_operation(
 }
 
 fn checked_operation_intent(
-    stored: &DurableOperationRow,
+    stored: &DurableOperationRow<impl AsRef<str>>,
 ) -> Result<OperationIntentV1, LocalLeaseOutboxError> {
     let payload_digest = stored
         .payload_sha256
+        .as_ref()
         .parse::<Digest32>()
         .map_err(|_| corrupt("durable operation payload digest is invalid"))?;
     let scope_digest = stored
         .scope_sha256
+        .as_ref()
         .parse::<Digest32>()
         .map_err(|_| corrupt("durable operation scope digest is invalid"))?;
     let expected_predecessor = stored
         .expected_predecessor_sha256
-        .as_deref()
-        .map(str::parse::<Digest32>)
+        .as_ref()
+        .map(|digest| digest.as_ref().parse::<Digest32>())
         .transpose()
         .map_err(|_| corrupt("durable operation predecessor digest is invalid"))?;
     let intent = OperationIntentV1::new(
-        StableId::new(stored.operation_id.clone())
+        StableId::new(stored.operation_id.as_ref())
             .map_err(|_| corrupt("durable operation id is invalid"))?,
-        StableId::new(stored.subject_id.clone())
+        StableId::new(stored.subject_id.as_ref())
             .map_err(|_| corrupt("durable operation subject is invalid"))?,
-        StableId::new(stored.destination_id.clone())
+        StableId::new(stored.destination_id.as_ref())
             .map_err(|_| corrupt("durable operation destination is invalid"))?,
         payload_digest,
         scope_digest,
@@ -4471,7 +4469,7 @@ fn checked_operation_intent(
         expected_predecessor,
     )
     .map_err(|_| corrupt("durable operation semantic fields are invalid"))?;
-    if intent.semantic_digest().to_string() != stored.semantic_sha256 {
+    if intent.semantic_digest().to_string() != stored.semantic_sha256.as_ref() {
         return Err(corrupt("durable operation semantic digest mismatch"));
     }
     Ok(intent)
@@ -4575,7 +4573,6 @@ async fn verify_event_chain(
     // after a terminal outcome and `current_outcome` would silently downgrade
     // the occurrence back to a non-terminal/quarantined state.
     let mut outcome_states = BTreeMap::new();
-    let mut seen_kinds = BTreeMap::new();
     let mut events = Vec::with_capacity(rows.len());
     let [
         event_sequence_column,
@@ -4673,7 +4670,7 @@ async fn verify_event_chain(
             ),
             "event digest mismatch",
         )?;
-        advance_outcome_state(&mut outcome_states, &mut seen_kinds, &occurrence_key, &kind)?;
+        advance_outcome_state(&mut outcome_states, &occurrence_key, &kind)?;
         previous = event_sha256.clone();
         events.push(EventRow {
             sequence,
@@ -4726,36 +4723,50 @@ pub(crate) async fn verify_event_chain_integrity(
     verify_event_outbox_pairing(&events, &outboxes)
 }
 
+/// Temporary state for one fresh event-chain replay, never retained across
+/// rows fetched by another query or across transactions.
+#[derive(Clone, Copy)]
+struct OccurrenceReplayState {
+    state: LocalOutcomeState,
+    seen_kinds: u8,
+}
+
 /// Apply one event kind to the per-occurrence outcome state while replaying
 /// the append-only event chain.  The SQL unique indexes protect the normal
 /// writer path, but a verifier must also reject a damaged/imported chain that
 /// contains a duplicate kind or a transition after a terminal outcome.
 fn advance_outcome_state(
-    states: &mut BTreeMap<String, LocalOutcomeState>,
-    seen_kinds: &mut BTreeMap<String, Vec<String>>,
+    states: &mut BTreeMap<String, OccurrenceReplayState>,
     occurrence_key: &str,
     kind: &str,
 ) -> Result<(), LocalLeaseOutboxError> {
-    let inserted = if let Some(kinds) = seen_kinds.get_mut(occurrence_key) {
-        if kinds.iter().any(|seen| seen == kind) {
-            false
-        } else {
-            kinds.push(kind.to_string());
-            true
-        }
-    } else {
-        let mut kinds = Vec::with_capacity(/*capacity*/ 4);
-        kinds.push(kind.to_string());
-        seen_kinds.insert(occurrence_key.to_string(), kinds);
-        true
+    // All accepted transition kinds below have a distinct bit. An unknown
+    // kind still reaches the original state-specific rejection. Callers stop
+    // at the first error, so an invalid kind cannot enter a later valid prefix.
+    let kind_bit: u8 = match kind {
+        "admitted" => 1,
+        "indeterminate" => 1 << 1,
+        "reconcile_committed" => 1 << 2,
+        "reconcile_rejected" => 1 << 3,
+        "notes_fence_excluded" => 1 << 4,
+        "reconcile_still_indeterminate" => 1 << 5,
+        "rolled_back" => 1 << 6,
+        retirement_ack::RETIREMENT_ACK_KIND => 1 << 7,
+        _ => 0,
     };
-    if !inserted {
+    let existing = states.get_mut(occurrence_key);
+    let current = existing.as_ref().map(|replay| replay.state);
+    let mut first = OccurrenceReplayState {
+        state: LocalOutcomeState::Queued,
+        seen_kinds: 0,
+    };
+    let replay = existing.unwrap_or(&mut first);
+    if replay.seen_kinds & kind_bit != 0 {
         return Err(corrupt(format!(
             "occurrence {occurrence_key} contains duplicate {kind} transition"
         )));
     }
 
-    let current = states.get(occurrence_key).copied();
     let next = match (current, kind) {
         (None, "admitted") => LocalOutcomeState::Queued,
         (None, _) => {
@@ -4814,10 +4825,10 @@ fn advance_outcome_state(
             )));
         }
     };
-    if let Some(state) = states.get_mut(occurrence_key) {
-        *state = next;
-    } else {
-        states.insert(occurrence_key.to_string(), next);
+    replay.state = next;
+    replay.seen_kinds |= kind_bit;
+    if current.is_none() {
+        states.insert(occurrence_key.to_string(), first);
     }
     Ok(())
 }
@@ -4851,25 +4862,19 @@ fn ensure_no_unresolved_outcomes_except(
     excluded_occurrence: Option<&str>,
 ) -> Result<(), LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
-    let mut seen_kinds = BTreeMap::new();
     let mut current_occurrences = BTreeSet::new();
     for event in events {
         // A successor outcome still depends on its predecessor admission.
         // Replay the complete verified history before selecting the current
         // generation's responsibilities; filtering first loses that admission.
-        advance_outcome_state(
-            &mut states,
-            &mut seen_kinds,
-            &event.occurrence_key,
-            &event.kind,
-        )?;
+        advance_outcome_state(&mut states, &event.occurrence_key, &event.kind)?;
         if event.generation == generation && event.fencing_token == fencing_token {
             current_occurrences.insert(event.occurrence_key.as_str());
         }
     }
     let unresolved = states
         .iter()
-        .filter_map(|(occurrence_key, state)| {
+        .filter_map(|(occurrence_key, replay)| {
             // Untouched predecessor outcomes retain the existing quarantine
             // boundary. An inherited occurrence touched by this fence must
             // still be terminal before ordinary release or rollback.
@@ -4880,7 +4885,7 @@ fn ensure_no_unresolved_outcomes_except(
                 return None;
             }
             matches!(
-                state,
+                replay.state,
                 LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate
             )
             .then_some(occurrence_key.as_str())
@@ -5563,17 +5568,16 @@ async fn current_outcome(
     .await
     .map_err(crate::cognitive_store::unavailable)?;
     let mut states = BTreeMap::new();
-    let mut seen_kinds = BTreeMap::new();
     for row in rows {
         let event = checked_event_row(lease_id, &row)?;
         if event.owner_agent_id != *owner {
             return Err(corrupt("occurrence event belongs to a foreign owner"));
         }
-        advance_outcome_state(&mut states, &mut seen_kinds, occurrence_key, &event.kind)?;
+        advance_outcome_state(&mut states, occurrence_key, &event.kind)?;
     }
     Ok(states
         .get(occurrence_key)
-        .copied()
+        .map(|replay| replay.state)
         .unwrap_or(LocalOutcomeState::Queued))
 }
 
@@ -6310,3 +6314,7 @@ mod capacity_tests;
 
 #[path = "local_retained_operation.rs"]
 mod retained_operation;
+
+#[cfg(test)]
+#[path = "local_outcome_replay_tests.rs"]
+mod outcome_replay_tests;

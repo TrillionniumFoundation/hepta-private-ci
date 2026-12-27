@@ -181,3 +181,6 @@ async fn run_fixture() -> TestResult<()> {
     host.shutdown().await;
     Ok(())
 }
+
+#[path = "support/native_terminal_capture_output_tests.rs"]
+mod process_status;

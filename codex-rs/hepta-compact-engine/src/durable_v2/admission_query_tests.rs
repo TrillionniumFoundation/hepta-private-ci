@@ -95,7 +95,7 @@ impl QueryFixture {
             .validate_publication(&self.publication, NOW + 500, NOW)
             .expect("same sealed-publication preflight");
         let fence = raw.publication_fence(NOW);
-        let context = MutationFenceContextV1::new(
+        MutationFenceContextV1::new(
             raw.owner_id(),
             fence.root_key_digest,
             fence.manifest_digest,
@@ -106,7 +106,7 @@ impl QueryFixture {
         .expect("real mutation fence");
         reserve_publication(
             &raw.metadata,
-            &context,
+            &fence,
             KEY,
             &self.publication,
             NOW + 500,

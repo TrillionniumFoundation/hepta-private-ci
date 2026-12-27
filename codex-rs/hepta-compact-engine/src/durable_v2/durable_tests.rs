@@ -140,6 +140,7 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
         manifest_digest: trust.registry.manifest_digest(),
         lease_token_digest: Digest32::of_bytes(b"outbox-test-lease"),
         lease_epoch: 1,
+        minimum_expiry_unix_seconds: now + 100,
         now_unix_seconds: time,
     };
     let reopened = DurableCompactionStoreV1::open(&url, "agent-owner")
@@ -235,12 +236,22 @@ async fn trust_revocation_is_one_way_and_epoch_scoped() {
     .expect("insert trust");
     let key_id = StableId::new("eval-key".to_string()).expect("key id");
     store
-        .revoke_trust(CompactionTrustRoleV1::Evaluator, &key_id, 7, 50)
+        .revoke_trust(
+            CompactionTrustRoleV1::Evaluator,
+            &key_id,
+            /*trust_epoch*/ 7,
+            /*revoked_at_unix_seconds*/ 50,
+        )
         .await
         .expect("revoke");
     assert!(matches!(
         store
-            .revoke_trust(CompactionTrustRoleV1::Evaluator, &key_id, 7, 51)
+            .revoke_trust(
+                CompactionTrustRoleV1::Evaluator,
+                &key_id,
+                /*trust_epoch*/ 7,
+                /*revoked_at_unix_seconds*/ 51
+            )
             .await,
         Err(DurableCompactionError::Conflict(_))
     ));

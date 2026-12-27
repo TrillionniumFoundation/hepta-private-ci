@@ -32,7 +32,10 @@ pub(crate) struct Frontier {
 }
 impl AuthorityFrontierStore<FinalUseFrontier> for Frontier {
     fn load(&self, _: &str) -> Result<FinalUseFrontier, AuthorityTrustError> {
-        Ok(*self.value.lock().unwrap())
+        Ok(*self
+            .value
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?)
     }
     fn compare_and_set(
         &self,
@@ -45,7 +48,7 @@ impl AuthorityFrontierStore<FinalUseFrontier> for Frontier {
         eprintln!(
             "fixture frontier CAS entered: wait={}, boottime_ns={}",
             self.wait.load(Ordering::Acquire),
-            boottime_ns().unwrap()
+            boottime_ns().map_err(|_| AuthorityTrustError::Unavailable)?
         );
         let bound = std::time::Instant::now() + Duration::from_secs(1);
         while self.wait.load(Ordering::Acquire) {
@@ -61,7 +64,10 @@ impl AuthorityFrontierStore<FinalUseFrontier> for Frontier {
         if self.fail.load(Ordering::Acquire) {
             return Err(AuthorityTrustError::Unavailable);
         }
-        let mut value = self.value.lock().unwrap();
+        let mut value = self
+            .value
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
         if *value != *expected {
             return Err(AuthorityTrustError::Conflict);
         }

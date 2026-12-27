@@ -117,7 +117,8 @@ fn synthetic_three_role_assignments_match_cartesian_oracle() {
                 });
                 let rows = synthetic_rows(&candidates);
                 assert_eq!(
-                    roles_have_distinct_authenticated_identities(&ROLES, &rows),
+                    roles_have_distinct_authenticated_identities(&ROLES, &rows)
+                        .expect("bounded synthetic assignment"),
                     cartesian_oracle(&candidates),
                     "candidate masks {masks:?}",
                 );
@@ -147,7 +148,8 @@ fn legal_assignments_are_independent_of_role_and_candidate_order_or_duplicates()
         for order in ROLE_ORDERS {
             let roles = order.map(|index| ROLES[index]);
             assert!(
-                roles_have_distinct_authenticated_identities(&roles, &rows),
+                roles_have_distinct_authenticated_identities(&roles, &rows)
+                    .expect("bounded synthetic assignment"),
                 "legal assignment for role order {order:?}",
             );
         }
@@ -175,10 +177,71 @@ fn signing_identity_collisions_preserve_reservations_and_legal_alternatives() {
         for order in ROLE_ORDERS {
             let roles = order.map(|index| ROLES[index]);
             assert_eq!(
-                roles_have_distinct_authenticated_identities(&roles, &rows),
+                roles_have_distinct_authenticated_identities(&roles, &rows)
+                    .expect("bounded synthetic assignment"),
                 expected,
                 "signing identity constraint for role order {order:?}",
             );
         }
     }
+}
+
+#[test]
+fn bounded_assignment_error_is_not_an_independence_verdict() {
+    let roles = [
+        EvidenceIssuerRoleV1::Generator,
+        EvidenceIssuerRoleV1::Evaluator,
+        EvidenceIssuerRoleV1::Reviewer,
+        EvidenceIssuerRoleV1::Architecture,
+        EvidenceIssuerRoleV1::Durability,
+        EvidenceIssuerRoleV1::Learning,
+        EvidenceIssuerRoleV1::Security,
+        EvidenceIssuerRoleV1::Operator,
+        EvidenceIssuerRoleV1::Documentation,
+        EvidenceIssuerRoleV1::TerminalObserver,
+        EvidenceIssuerRoleV1::ProductWriter,
+        EvidenceIssuerRoleV1::Selector,
+        EvidenceIssuerRoleV1::Loader,
+    ];
+    let template = synthetic_rows(&[
+        vec![("principal:template", "key:template")],
+        Vec::new(),
+        Vec::new(),
+    ])
+    .remove(/*index*/ 0);
+    let mut rows = Vec::new();
+    // Twelve roles compete for eleven identities. Two separate Loader
+    // identities keep the aggregate count sufficient, so the registered
+    // search budget, rather than the cheap aggregate check, stops the search.
+    for role in &roles[..12] {
+        for identity in 0..11 {
+            let mut row = template.clone();
+            row.envelope.issuer_role = *role;
+            row.issuer_principal_id = format!("principal:shared:{identity}");
+            row.issuer_signing_identity_sha256 =
+                Sha256Digest::for_bytes(format!("key:shared:{identity}").as_bytes());
+            rows.push(row);
+        }
+    }
+    for identity in 0..2 {
+        let mut row = template.clone();
+        row.envelope.issuer_role = EvidenceIssuerRoleV1::Loader;
+        row.issuer_principal_id = format!("principal:loader:{identity}");
+        row.issuer_signing_identity_sha256 =
+            Sha256Digest::for_bytes(format!("key:loader:{identity}").as_bytes());
+        rows.push(row);
+    }
+    assert!(rows.len() <= super::QUALIFICATION_EVIDENCE_MAX_QUERY_RESULTS);
+    assert!(matches!(
+        roles_have_distinct_authenticated_identities(&roles, &rows),
+        Err(super::EvidenceError::InvalidRecord(reason))
+            if reason == "qualification identity assignment exceeds the bounded search budget"
+    ));
+}
+
+#[test]
+fn empty_required_roles_keep_the_existing_qualification_semantics() {
+    assert!(
+        roles_have_distinct_authenticated_identities(&[], &[]).expect("empty required-role policy")
+    );
 }

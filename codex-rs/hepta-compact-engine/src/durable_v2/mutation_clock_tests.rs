@@ -44,6 +44,7 @@ async fn clocked_write_fence_rejects_each_exact_identity_component() {
         manifest_digest: fixture.publication.registry_digest(),
         lease_token_digest: Digest32::of_bytes(b"lease:mutation-clock"),
         lease_epoch: 1,
+        minimum_expiry_unix_seconds: LEASE_EXPIRES,
         now_unix_seconds: NOW,
     };
     let correct_owner = "agent:mutation-clock:owner";
@@ -632,6 +633,7 @@ async fn precommit_boundary(rollback: bool) {
         manifest_digest: fixture.publication.registry_digest(),
         lease_token_digest: Digest32::of_bytes(b"lease:mutation-clock"),
         lease_epoch: 1,
+        minimum_expiry_unix_seconds: LEASE_EXPIRES,
         now_unix_seconds: NOW,
     };
     let mut clock = ClaimOperationClockV3::authority(&fixture.clock);
@@ -773,3 +775,6 @@ async fn retention_release_rechecks_exact_manifest_after_real_writer_wait() {
 
 #[path = "terminal_replay_tests.rs"]
 mod terminal_replay;
+
+#[path = "lease_floor_tests.rs"]
+mod lease_floor;

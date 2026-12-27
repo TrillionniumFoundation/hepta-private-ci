@@ -263,7 +263,7 @@ impl Fixture {
         let ledger = DurableLedger::create(
             self.create_file("ledger")?,
             binding,
-            /*max_records*/ 64,
+            /*max_records*/ 1_024,
         )
         .map_err(|error| format!("{error:?}"))?;
         let witness = LedgerWitnessStore::create(self.create_file("witness")?, binding)

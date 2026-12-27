@@ -146,7 +146,7 @@ If that operation fails, children remain undispatchable and the controller is
 quarantined. A successful cutover advances generation and fences the cached
 parent route; parent dispatch is rejected even when a successor keeps a shadow
 organ. Child dispatch requires the exact admitted child route and the route
-predicate revision selected by the external router, and returns a bounded
+predicate revision selected by the external router.
 The fence record also carries the split's pre-evaluation subject digest, so a
 restart cannot reuse a tombstone with altered child routing metadata.
 `CellSplitRouteSelectionV1` carries the selected child scope, predicate

@@ -7,7 +7,6 @@ use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_contracts::AuthorityFrontierStore;
 use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_contracts::FinalUseAuthority;
-use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseControlError;
 use codex_hepta_contracts::FinalUseControlProfileV1;
 use codex_hepta_contracts::FinalUseError;
@@ -245,7 +244,7 @@ fn grant_expiry_feed_expiry_clock_failure_and_other_owner_refuse() {
             "authenticated revocation feed stale"
         ))
     ));
-    clock.0.store(0, Ordering::SeqCst);
+    clock.0.store(/*val*/ 0, Ordering::SeqCst);
     assert!(matches!(
         fixture.owner.revalidate_current_projection(&proof),
         Err(NduOwnerError::Authority(FinalUseError::Unavailable))
@@ -259,32 +258,41 @@ fn grant_expiry_feed_expiry_clock_failure_and_other_owner_refuse() {
     must(fixture.owner.revalidate_current_projection(&proof));
 }
 
-// Keep the current parent fixture unchanged: only the added read tests need
-// grants for a prepared observation rather than for a mutation.
-impl Fixture {
-    fn sign_binding(&mut self, binding: FinalUseBinding, grant_id: &str) -> SignedFinalUseGrant {
-        let now = must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis() as u64;
-        let mut nonce = [0_u8; 32];
-        nonce[0] = self.next_nonce;
-        let Some(next_nonce) = self.next_nonce.checked_add(1) else {
-            panic!("fixture exhausted unique grant nonces");
-        };
-        self.next_nonce = next_nonce;
-        let grant = FinalUseGrant {
-            schema_version: 1,
-            signer_id: "ndu-issuer".to_string(),
-            authority_epoch: 1,
-            grant_id: grant_id.to_string(),
-            nonce,
-            binding,
-            not_before_unix_ms: now.saturating_sub(1_000),
-            expires_at_unix_ms: now.saturating_add(60_000),
-        };
-        let signature = self.signing.sign(&must(grant.signing_bytes()));
-        SignedFinalUseGrant {
-            grant,
-            signature: signature.to_bytes().to_vec(),
-        }
+#[test]
+fn authenticated_current_read_revalidates_without_claiming_another_nonce() {
+    let (mut fixture, clock) = current_fixture();
+    let signed_feed = feed(
+        clock.0.load(Ordering::SeqCst),
+        /*epoch*/ 1,
+        /*revision*/ 2,
+        &[],
+    );
+    must(fixture.owner.apply_read_revocation_update(&signed_feed));
+    let requested = request("positive-current-read");
+    let binding = must(fixture.owner.current_projection_binding(&requested));
+    let signed = fixture.sign_binding(binding.clone(), "positive-current-read");
+    let before = must(fixture.authority.capacity());
+    let proof = must(fixture.owner.read_current_projection(&requested, &signed));
+    let after = codex_hepta_contracts::FinalUseCapacity {
+        used_nonces: before.used_nonces + 1,
+        ..before
+    };
+    assert_eq!(must(fixture.authority.capacity()), after);
+    assert_eq!(proof.request(), &requested);
+    assert_eq!(proof.projection_digest(), digest("first-projection"));
+    assert_eq!(proof.selection_sequence(), 3);
+    assert_eq!(proof.journal_sequence(), 3);
+    assert_eq!(proof.digest().as_array(), &binding.payload_sha256);
+
+    let frontier = must(fixture.authority.frontier());
+    for _ in 0..3 {
+        must(fixture.owner.revalidate_current_projection(&proof));
+        assert_eq!(must(fixture.authority.capacity()), after);
+        assert_eq!(must(fixture.authority.frontier()), frontier);
+        assert_eq!(
+            must(fixture.owner.current_projection_binding(&requested)),
+            binding
+        );
     }
 }
 
@@ -433,4 +441,34 @@ fn current_reads_never_downgrade_a_controlled_authority() {
     assert_eq!(must(fixture.authority.revocation_head()), head);
     assert_eq!(must(fixture.authority.frontier()), initial);
     assert_eq!(must(frontier.load("ndu-issuer")), initial);
+}
+
+#[test]
+fn authenticated_feed_updates_the_owner_context_and_scope_without_mutating_other_context() {
+    let (mut fixture, clock) = current_fixture();
+    let mutation = append_mutation("frontier-context");
+    let before_context = fixture.owner.context().clone();
+    let before_binding = must(fixture.owner.final_use_binding(&mutation));
+    let now = clock.0.load(Ordering::SeqCst);
+    let signed_feed = feed(now, /*epoch*/ 1, /*revision*/ 2, &[]);
+
+    must(fixture.owner.apply_read_revocation_update(&signed_feed));
+    let head_digest = Digest32::from_array(must(fixture.authority.revocation_head_sha256()));
+    let mut expected_context = before_context;
+    expected_context.revocation_frontier_digest = head_digest;
+    assert_eq!(fixture.owner.context(), &expected_context);
+    let after_binding = must(fixture.owner.final_use_binding(&mutation));
+    assert_ne!(after_binding.scope_sha256, before_binding.scope_sha256);
+    assert_eq!(after_binding.request_sha256, before_binding.request_sha256);
+    assert_eq!(after_binding.payload_sha256, before_binding.payload_sha256);
+
+    let retained_context = fixture.owner.context().clone();
+    let retained_head = must(fixture.authority.revocation_head());
+    let retained_frontier = must(fixture.authority.frontier());
+    let mut forged = feed(now, /*epoch*/ 1, /*revision*/ 3, &[]);
+    forged.signature[0] ^= 1;
+    assert!(fixture.owner.apply_read_revocation_update(&forged).is_err());
+    assert_eq!(fixture.owner.context(), &retained_context);
+    assert_eq!(must(fixture.authority.revocation_head()), retained_head);
+    assert_eq!(must(fixture.authority.frontier()), retained_frontier);
 }

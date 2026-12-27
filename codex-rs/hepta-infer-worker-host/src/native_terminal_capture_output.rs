@@ -53,6 +53,14 @@ fn receipt_status(value: &SharedTerminalRuntimeRecoveryV1) -> Value {
             "sequence":value.append.sequence.get(), "event_digest":value.append.event_digest.to_string(),
             "chain_digest":value.append.chain_digest.to_string(), "witness_sequence":value.witness.anchor.sequence,
         }),
+        SharedTerminalRuntimeRecoveryV1::HistoricalOutcomeCredit(value) => json!({
+            "state":"historical_outcome_credit",
+            "run_id":value.run_id.as_str(),
+            "episode_id":value.episode_id.as_str(),
+            // Keep partial/unknown history and each retained witness state distinct.
+            "historical_state":format!("{:?}", value.state),
+            "witness_sequence":value.observed_witness.anchor.sequence,
+        }),
         SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(_) => {
             json!({"state":"unexpected_publication_receipt"})
         }

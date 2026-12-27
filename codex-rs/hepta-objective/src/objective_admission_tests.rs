@@ -45,6 +45,7 @@ use crate::ValidatedAdmissionProfileV1;
 use crate::admit_validated_objective_v1;
 use crate::compile_validated_objective_v1;
 use crate::decode_objective_function_v1;
+use crate::encode_objective_function_v1;
 use crate::encode_proof_bearing_objective_function_v1;
 
 const OBSERVED_MICROS: u64 = 1_788_861_600_000_000;
@@ -620,6 +621,47 @@ fn measurement_ordinary_admission_compile_v1() {
                 "compilerContractDigest": key.compiler_contract_digest.to_string()
             },
             "dynamicAuthorizationCached": false
+        })
+    );
+}
+
+// Retain the original public admission and projection measurement independently
+// of the validated-profile phase measurement selected by the host driver.
+#[test]
+#[ignore = "run only on a named target host for the original public admission path"]
+fn measurement_public_admission_compile_v1() {
+    let profile = profile();
+    let envelope = envelope();
+    let context = context(&profile, &envelope);
+    let samples = measurement_sample_count(/*default*/ 1_000, /*maximum*/ 100_000);
+    let mut timings = Vec::with_capacity(samples);
+
+    for _ in 0..samples {
+        let started = Instant::now();
+        let admitted =
+            admit_objective_v1(&envelope, &profile, &context).expect("measurement admission");
+        let outcome =
+            compile_admitted_objective_v1(admitted).expect("measurement admitted compile");
+        let compiled = outcome
+            .compile_result
+            .as_ref()
+            .expect("measurement fixture must compile without conflict");
+        let protocol =
+            encode_objective_function_v1(compiled, &envelope, &profile, &outcome.receipt)
+                .expect("measurement canonical ObjectiveFunctionV1 projection");
+        timings.push(started.elapsed().as_nanos());
+        black_box(protocol);
+        black_box(outcome);
+    }
+
+    let (p50, p95, p99) = measured_percentiles(timings);
+    println!(
+        "OBJECTIVE_MEASUREMENT={}",
+        serde_json::json!({
+            "schema": "hepta.objective-target-measurement.v1",
+            "path": "ordinary_authenticated_admission_compile",
+            "samples": samples,
+            "latencyNanoseconds": {"p50": p50, "p95": p95, "p99": p99}
         })
     );
 }

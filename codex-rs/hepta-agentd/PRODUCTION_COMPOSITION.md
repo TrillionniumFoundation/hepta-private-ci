@@ -175,3 +175,33 @@ This entry point does not sign AuthBus Objective requests. Its returned sender
 reuses the original durable retain-before-send lifecycle; real authentication,
 independent current-cut service and original transport remain injected host
 responsibilities.
+
+## Notes as the sole primary target
+
+On Linux, `attach_production_notes_host` accepts
+`AgentdProductionNotesHostInputs` and obtains the primary target from the
+original Session offer. It needs no placeholder destination. The original
+issuer endpoint, protected time, external frontier, pinned keyring, revocation
+head, writer authority and independently retained current cut remain mandatory,
+as do the retained verifier, independent spawn/process binding and final atomic
+configuration checks. It does not install a new Root service or replace the
+existing Notes startup path and its mandatory `ControlRequired` and
+protected-checkpoint contracts.
+
+This Notes-only entry retains its exact nonzero lease-generation equality with
+the Agentd spawn generation, and returns the original `NotesTargetIdentity`
+after installation. Its input does not include the strict factory's additional
+`checkpoint` and `checkpoint_deadline`, and its return does not certify a
+post-recovery current-cut ACK. The strict
+`attach_production_operation_host` factory above continues to require that
+ACK and return the same-writer `original_sender`. Embeddings using the
+Notes-only entry retain their separate current-cut publication obligations.
+
+Both composition functions explicitly await close of their uninstalled
+original writer on a late error. The original error is preserved; a close
+failure is reported with it. This does not undo recovery or lease publication.
+An explicit host `close(self)` refuses shared owners or retained mutation
+capabilities, and cancellation of the close future is not a close barrier.
+
+See [Notes durable owner](NOTES_DURABLE_ORGAN.md) for observation, fairness,
+retirement and the finite test scope of this embedding API.

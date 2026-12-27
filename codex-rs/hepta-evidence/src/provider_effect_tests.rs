@@ -1857,3 +1857,6 @@ async fn reopen_rejects_illegal_ack_even_when_late_uncertainty_exists() {
     let reopen = HeptaEvidenceStore::open(&sqlite).await;
     assert!(matches!(reopen, Err(EvidenceError::Corrupt(_))));
 }
+
+#[path = "provider_operation_binding_tests.rs"]
+mod operation_binding_tests;

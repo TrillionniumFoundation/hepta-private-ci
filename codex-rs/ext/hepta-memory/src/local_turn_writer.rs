@@ -1187,7 +1187,13 @@ mod tests {
         let store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("store");
-        let fence = CompactFence::new(17, 19, 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let expires = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .expect("clock")
@@ -1319,7 +1325,11 @@ mod tests {
             .await;
         assert!(
             store
-                .reopen_local_lease(LEASE_ID, 1, input.lease.fencing_token().to_string())
+                .reopen_local_lease(
+                    LEASE_ID,
+                    /*generation*/ 1,
+                    input.lease.fencing_token().to_string()
+                )
                 .await
                 .is_err()
         );
@@ -1594,10 +1604,16 @@ mod tests {
             .await
             .expect("reopen store");
         let lease = reopened_store
-            .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+            .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen lease");
-        let fence = CompactFence::new(17, 19, 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let executor = reopened_store
             .open_local_compact_executor_bound("journal:writer-e26", fence, &lease)
             .await
@@ -1675,10 +1691,16 @@ mod tests {
             .await
             .expect("reopen store");
         let lease = reopened_store
-            .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+            .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen active lease");
-        let fence = CompactFence::new(17, 19, 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let executor = reopened_store
             .open_local_compact_executor_bound("journal:writer-e26", fence, &lease)
             .await
@@ -1736,7 +1758,7 @@ mod tests {
         );
         assert!(
             reopened_store
-                .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+                .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
                 .await
                 .is_err(),
             "replay must release the leftover active lease after terminal H7"
@@ -1831,11 +1853,11 @@ mod tests {
             .verify_memory_candidate(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 candidate.origin,
                 &verify_source,
                 content.to_string(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
                 &evidence,
                 &KgFactSetDraft::default(),
             )
@@ -1848,7 +1870,10 @@ mod tests {
         assert_eq!(verified.write.projection.relation_count, 0);
 
         let before_forget = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("withdrawn host", 200))
+            .retrieve_memory_candidates(
+                &access,
+                &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200),
+            )
             .await
             .expect("pre-forget retrieval");
         assert_eq!(before_forget.candidates.len(), 1);
@@ -1918,11 +1943,11 @@ mod tests {
             .tombstone_memory_candidate(
                 &access,
                 &candidate.candidate_id,
-                2,
+                /*expected_revision*/ 2,
                 candidate.origin,
                 &tombstone_source,
                 reason,
-                102,
+                /*valid_from_unix_seconds*/ 102,
             )
             .await
             .expect("host tombstone");
@@ -1937,7 +1962,10 @@ mod tests {
         ));
         assert!(
             store
-                .retrieve_memory_candidates(&access, &RetrievalRequest::new("withdrawn host", 200))
+                .retrieve_memory_candidates(
+                    &access,
+                    &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200)
+                )
                 .await
                 .expect("post-forget retrieval")
                 .candidates
@@ -1977,7 +2005,7 @@ mod tests {
             reopened_store
                 .retrieve_memory_candidates(
                     &reopened_access,
-                    &RetrievalRequest::new("withdrawn host", 200)
+                    &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200)
                 )
                 .await
                 .expect("reopened post-forget retrieval")
@@ -1986,7 +2014,7 @@ mod tests {
         );
 
         let reopened_lease = reopened_store
-            .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+            .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen active Saga lease");
         let replay = reopened_lease

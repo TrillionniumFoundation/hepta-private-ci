@@ -1,5 +1,7 @@
 use super::*;
 
+use pretty_assertions::assert_eq;
+
 use codex_hepta_types::PhaseMetricEventV1;
 use codex_hepta_types::PhaseMetricKindV1;
 use codex_hepta_types::PhaseMetricSinkErrorV1;
@@ -72,7 +74,10 @@ impl PhaseMetricSinkV1 for CapturedCnsMetrics {
         Ok(())
     }
     fn record(&self, event: PhaseMetricEventV1) -> Result<(), PhaseMetricSinkErrorV1> {
-        self.0.lock().unwrap().push(event);
+        self.0
+            .lock()
+            .map_err(|_| PhaseMetricSinkErrorV1::Unavailable)?
+            .push(event);
         Ok(())
     }
 }

@@ -101,7 +101,7 @@ impl Fixture {
             .validate_publication(&self.publication, RETAIN_UNTIL, NOW)
             .expect("sealed preflight");
         let fence = raw.publication_fence(NOW);
-        let context = MutationFenceContextV1::new(
+        MutationFenceContextV1::new(
             raw.owner_id(),
             fence.root_key_digest,
             fence.manifest_digest,
@@ -112,7 +112,7 @@ impl Fixture {
         .expect("real live mutation fence");
         reserve_publication(
             &raw.metadata,
-            &context,
+            &fence,
             KEY,
             &self.publication,
             RETAIN_UNTIL,
