@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.fit64.joint96-construction-budget.v1",
+  "invocation": {
+    "backend": "functions.exec V8",
+    "maximum_scientific_entry_calls": 1,
+    "cooperative_wall_ms": 120000,
+    "os_cpu_limit": null,
+    "os_memory_limit": null,
+    "os_limits_claimed": false,
+    "source_only": true,
+    "actual": null
+  },
+  "dimensions": {
+    "full_rows": 64,
+    "prefix_rows": 32,
+    "total_rows": 96,
+    "width": 384,
+    "bias": 0,
+    "M": 32,
+    "full_targets": [
+      -32,
+      32
+    ],
+    "prefix_targets": [
+      -16,
+      16
+    ],
+    "distinct_public_keys_required": 96
+  },
+  "arithmetic": {
+    "Gram_solves": 1,
+    "Gram_dots": 4656,
+    "Gram_dot_multiplies": 1787904,
+    "fraction_free_updates": 875520,
+    "fraction_free_multiplies": 1751040,
+    "fraction_free_subtractions": 875520,
+    "exact_divisions": 875520,
+    "remainder_checks": 875520,
+    "independent_Gram_residual_multiplies": 9216,
+    "right_inverse_multiplies": 36864,
+    "coefficient_RNE": 384,
+    "geometry_candidates": 22,
+    "original_integer_head_attempts": 192,
+    "original_integer_head_returns": 192,
+    "original_head_projection_multiplies": 294912,
+    "attention_pairs": 192,
+    "head_RNE": 1152,
+    "independent_dot_multiplies": 73728,
+    "independent_RNE": 192,
+    "per_parent_Gram_counter_hard_limit": 10000000,
+    "checked_matrix_and_predivision_bits": 8192,
+    "maximum_temporary_multiply_subtract_bits": 16385,
+    "per_original_head_counter_limit": 2000000
+  },
+  "storage": {
+    "fixed_admitted_text_bytes": 669549,
+    "matrix_A_BigInt_slots": 9312,
+    "matrix_G_BigInt_slots": 9216,
+    "feature_BigInt_slots": 36864,
+    "result_utf8_limit": 2097152,
+    "physical_host_reads": 0,
+    "physical_host_writes": 0
+  },
+  "no_automatic_followup": {
+    "second_fit": 0,
+    "rank_fallback": 0,
+    "threshold_search": 0,
+    "typed_exports": 0,
+    "Python_or_native_head_calls": 0,
+    "new_graphs": 0,
+    "flow_calls": 0,
+    "oracle_calls": 0,
+    "encoder_calls": 0,
+    "external_models": 0
+  },
+  "failure": {
+    "retain_first_error_and_attempt_counters": true,
+    "retain_completed_head_rows_before_checks": true,
+    "base_C_rejected_is_completed_negative_not_infeasibility": true,
+    "no_retry": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.fit64.joint96-single-V8-request.v1",
+  "status": "frozen_source_only_waiting_for_Root_execution",
+  "backend": "functions.exec V8",
+  "entry": {
+    "path": "source/run_joint96_once.js",
+    "bytes": 7432,
+    "sha256": "7c27ecbeef00cce204123eea68498377093af4c543887f8ab00b9560e9e150a7"
+  },
+  "caller": {
+    "path": "ROOT_CALLER.js",
+    "bytes": 2089,
+    "sha256": "4edd57f0fc914b84f91f6e8a52148388eb92215af2b2d289481e140c3bdb77c7"
+  },
+  "source_helper": {
+    "path": "support/VERIFY_TRANSPORT.js",
+    "bytes": 9536,
+    "sha256": "045d1f58cb0b0ac239377eee92516b2002f32217ca612c4ea96534beb2e30877"
+  },
+  "fixed_source_inputs": {
+    "task_packet_sets.js": {
+      "bytes": 1301,
+      "sha256": "f89a8b94b60b7b22501a2665beff80b1b0bb257ea286fbd9e4fdea8d3d65c2f4"
+    },
+    "task_supervision_admit.js": {
+      "bytes": 5874,
+      "sha256": "cc31a3dda10eaf569e292bc2c9276eb047aae66024fab5893bbb76b6b2f1351f"
+    },
+    "original_integer_head.js": {
+      "bytes": 6641,
+      "sha256": "f0e04e0684056b8828758c5c61ce7caf608f9395e398d3b1fed6cd643b8931c3"
+    },
+    "shared_task_exact_gram96.js": {
+      "bytes": 4513,
+      "sha256": "fbbf78b69bf5afb156916760cccf8525d85383bf24725787352d6c66565e2d04"
+    },
+    "shared_task_joint96_constructor.js": {
+      "bytes": 12562,
+      "sha256": "ffb0bef7a3cf3c30c6a259a3bd62a6a227a0ccbd479af73524cf3b0cd49ee516"
+    },
+    "shared_task_joint96_scale.js": {
+      "bytes": 4883,
+      "sha256": "b96d49bb0fd93963a78f6cd477b76edeb2064b3cafffa65238d2216e5e0ea48d"
+    },
+    "PUBLIC_PACKET_RANK.json": {
+      "bytes": 305799,
+      "sha256": "8db1c8a45270a0a0a7ce22c142b3b7d7a3790f054a7f7e23446444b24b0db777"
+    },
+    "PUBLIC_TASK_SUPERVISION.json": {
+      "bytes": 327976,
+      "sha256": "116f0e6fa9ecd83a350143ef4dae2f4d03f5a80e888521aa0a2a733905c25105"
+    }
+  },
+  "exact_call": "Function(ROOT_CALLER_UTF8 + '\\nreturn makeJoint96Runner;')()(FROZEN_BUNDLE)()",
+  "maximum_entry_invocations": 1,
+  "cooperative_work_ms": 120000,
+  "physical_IO": 0,
+  "host_processes": 0,
+  "os_cpu_rlimit": null,
+  "os_memory_rlimit": null,
+  "resource_claim": "Finite exact-arithmetic loop/counter/bit bounds plus a cooperative wall deadline; no OS hard CPU/RSS or H execution is asserted.",
+  "result_utf8_limit": 2097152,
+  "full_result_and_failure_prefix_must_be_preserved": true,
+  "reject_no_retry": [
+    "first nonpositive Gram pivot",
+    "8192-bit checked bound",
+    "counter cap",
+    "cooperative deadline",
+    "original C rejection",
+    "independent original-head discrepancy"
+  ],
+  "future_actuals": {
+    "invocation": null,
+    "complete": null,
+    "Gram_dimension_rank": null,
+    "selected_K": null,
+    "base_candidate_pin": null,
+    "selected_candidate_pin": null,
+    "typed_exports": null,
+    "actual_reader": null,
+    "new_graph_NDU": null
+  }
+}

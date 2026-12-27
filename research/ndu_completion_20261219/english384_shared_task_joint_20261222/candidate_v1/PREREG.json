@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.fit64.joint96-predeclared-protocol.v1",
+  "data_scope": "only the frozen PUBLIC_TASK_SUPERVISION and PUBLIC_PACKET_RANK from 3b8c1c03b6e95f40daf86f4c3f1d4298d0a899e2",
+  "rows": {
+    "order": "original full64, then original prefix32",
+    "full": 64,
+    "prefix": 32,
+    "features": 384,
+    "shared_weights": true,
+    "bias": 0
+  },
+  "target": {
+    "M": 32,
+    "formula": "M*(ones-zeros)/mass",
+    "full_ticks": [
+      -32,
+      32
+    ],
+    "prefix_ticks": [
+      -16,
+      16
+    ]
+  },
+  "fit": {
+    "algorithm": "unchanged fraction-free Gram right inverse, row cap64->96",
+    "calls": 1,
+    "positive_leading_pivots_required": 96,
+    "consistent_singular_fallback": false,
+    "fit_if_C_failed": false,
+    "alternative_scale_fit": false,
+    "checked_parent_bits": 8192,
+    "original_C_unchanged": true
+  },
+  "geometry": {
+    "registered_exponents": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "selection": "largest K passing original geometry only",
+    "reject_2_pow_21_proof": "nonzero integer p implies ||2^21 p||2>=2^21>2097120",
+    "score_or_label_dependent_selection": false,
+    "base_and_selected_readout_calls_each": 96
+  },
+  "tests": {
+    "new_fixtures": 0,
+    "old_science_replays": 0,
+    "retained_source_syntax_compile_only": true
+  },
+  "preserved_originals": [
+    "full-only M16 and K1024 sources and results",
+    "local two H controls",
+    "local25 logical outputs",
+    "old retained checker using >=0",
+    "original11897-check result"
+  ],
+  "actual": null
+}
