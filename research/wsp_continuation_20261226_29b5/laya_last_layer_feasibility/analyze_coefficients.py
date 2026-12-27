@@ -171,8 +171,8 @@ def main():
               'CPU_seconds': time.process_time() - start,
               'new_model_calls': 0, 'new_head_forward_calls': 0, 'new_GPU_calls': 0, 'Torch_imported': False,
               'checkpoint_or_candidate_written': False, 'quality_improvement_claimed': False}
-    (output / 'RESULT.public.json').write_text(json.dumps(result, sort_keys=True, indent=2) + '\n')
-    print(json.dumps({'completed': True, 'cases': len(rows), 'impossible_F32_products': sum(r['finite_F32_exact_product_proved_impossible'] for r in rows), 'known_exact_coefficient_controls': sum(r['known_exact_F32_coefficient_witness'] is not None for r in rows), 'CPU_seconds': result['CPU_seconds'], 'identity': identity((output / 'RESULT.public.json').read_bytes())}, sort_keys=True))
+    (output / 'RESULT.private.json').write_text(json.dumps(result, sort_keys=True, indent=2) + '\n')
+    print(json.dumps({'completed': True, 'cases': len(rows), 'impossible_F32_products': sum(r['finite_F32_exact_product_proved_impossible'] for r in rows), 'known_exact_coefficient_controls': sum(r['known_exact_F32_coefficient_witness'] is not None for r in rows), 'CPU_seconds': result['CPU_seconds'], 'identity': identity((output / 'RESULT.private.json').read_bytes())}, sort_keys=True))
 
 
 if __name__ == '__main__':
