@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.english384.recursive-request-template.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "8c9f2094c5b40839f105c0e0afbe3b0cc896ea988727db54a19e8e1d71f68294",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 3221225472,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-english384-recursive-critic-282018167c22-v1"
+  },
+  "authority_path": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/transport_v1/AUTH.critic.json",
+  "required_authority_slot": "request.args[9] is the whole UTF8 SHA256 of Root-approved AUTH.critic.json",
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "ff785acdd34e03c89647c51f2ca41404874352b1",
+    "bytes": 3886,
+    "sha256": "8c9f2094c5b40839f105c0e0afbe3b0cc896ea988727db54a19e8e1d71f68294"
+  },
+  "required_materialization": "27 source files and approved AUTH in new source_v1/transport_v1; three original fractions evidence sidecars in transport_v1, each create-only and full-readback verified. run_v1 absent.",
+  "existing_inputs": "270 exact original members, original MF/RESULT; all pins+metadata unchanged. Explicit approved fractions original report/status/read; no fallback.",
+  "actual_H": null,
+  "actual_fit_result": null,
+  "actual_root_acceptance": null,
+  "scientific_forwards": 0,
+  "task_fits": 0,
+  "preference_fits": 0,
+  "critic_fits": 1,
+  "old_13_replayed": false,
+  "actual_runtime_extension": {
+    "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
+    "H": {
+      "job_id": "1a2b4ac040b-d253-360c5",
+      "request_digest": "364c343789f3bc92713f55b579861c747433309bb3925f9e55b96587d20d5e03",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "source_closure_only": true,
+    "new_scientific_epoch": null
+  },
+  "new_recursive_teachers": 1,
+  "old_operator_replayed": false,
+  "old_nonzero_qualification_replayed": false
+}
