@@ -1,0 +1,236 @@
+--- a/source_v4/byte_inputs.py
++++ b/source_v5/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT / "source_v4"
++SOURCE = ROOT / "source_v5"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/source_v4/minilm_disk.py
++++ b/source_v5/minilm_disk.py
+@@ -22,6 +22,8 @@
+ class WorkerDisk:
+     aggregate_limit = AGGREGATE_LIMIT
+     minimum_free = MINIMUM_FREE
++    sample_cap = 200
++    free_probe_cap = 2400
+ 
+     def __init__(self, deadline):
+         self.assets, self.deadline = str(ROOT), deadline
+@@ -325,7 +327,7 @@
+         now = time.monotonic_ns()
+         if not force and self.free_last and now-self.free_last["at_ns"] < 1000000000:
+             return
+-        require(self.free_attempted < 2400, "bounded_free_space_observations")
++        require(self.free_attempted < self.free_probe_cap, "bounded_free_space_observations")
+         self.free_attempted += 1
+         current = os.statvfs(ROOT)
+         free = current.f_bavail * current.f_frsize
+@@ -334,7 +336,7 @@
+ 
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+-        require(Path(root) == ROOT and self.samples_attempted < 200,
++        require(Path(root) == ROOT and self.samples_attempted < self.sample_cap,
+                 "fixed_new_root_sample_bound")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+@@ -364,5 +366,6 @@
+             "peak_sum_bytes": self.peak, "last": self.last,
+             "license_identities": self.license_identities, "last_free": self.free_last,
+             "free_attempted": self.free_attempted, "sampled_not_atomic": True,
++            "sample_cap": self.sample_cap, "free_probe_cap": self.free_probe_cap,
+             "active_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+             "not_a_whole_host_scan": True}
+--- a/source_v4/minilm_guards.py
++++ b/source_v5/minilm_guards.py
+@@ -12,7 +12,7 @@
+ SOURCE = bio.SOURCE
+ TREE = ROOT / "checkout_v1"
+ CACHE = ROOT / "cargo_home"
+-BUILD = ROOT / "build_run_v3"
++BUILD = ROOT / "build_run_v4"
+ INTEGRATION = ROOT / "integration_run_v1"
+ TARGET = ROOT / "build_run_v2/target"
+ TOOLCHAIN = Path("/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu")
+--- a/source_v4/minilm_numeric.py
++++ b/source_v5/minilm_numeric.py
+@@ -88,7 +88,7 @@
+                 "approved_fixed_integration")
+         OUTPUT.mkdir(mode=0o700)
+         made = True
+-        binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.source_v4.actual.json", work,
++        binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.source_v5.actual.json", work,
+                                          auth["numeric_binding"], 4 << 20)
+         binding_pin = binding_row["pin"]
+         require(binding["schema"] == "hepta.minilm.inputs-and-current-epoch.v1"
+@@ -159,7 +159,7 @@
+             try:
+                 model_snapshot(binding, final, record["model_after"])
+                 require(record["model_before"] == record["model_after"], "same_model_before_after")
+-                actual, _, _ = bio.read_file(ROOT/"NUMERIC_BINDING.source_v4.actual.json", final, 4 << 20)
++                actual, _, _ = bio.read_file(ROOT/"NUMERIC_BINDING.source_v5.actual.json", final, 4 << 20)
+                 require(actual == binding_pin, "same_numeric_input_binding_after")
+             except BaseException as exc:
+                 record_error(record, exc)
+--- a/source_v4/minilm_start.py
++++ b/source_v5/minilm_start.py
+@@ -9,7 +9,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT/"source_v4"
++SOURCE = ROOT/"source_v5"
+ OBS = {"opens": 0, "requested_bytes": 0, "returned_bytes": 0, "files": {}}
+ 
+ 
+@@ -64,7 +64,7 @@
+         _, observed = read(SOURCE/name, 4 << 20)
+         need(observed == pin, "frozen_source_SHA:" + name)
+     stage = "integration" if mode == "numeric" else mode
+-    _, pin = read(ROOT/("AUTH_build_v3.json" if stage == "build" else "AUTH_integration_v1.json"), 65536)
++    _, pin = read(ROOT/("AUTH_build_v4.json" if stage == "build" else "AUTH_integration_v1.json"), 65536)
+     need(pin["sha256"] == auth_sha, "Root_selected_AUTH")
+     sys.path.insert(0, str(SOURCE))
+     module = importlib.import_module("minilm_numeric" if mode == "numeric" else "run_minilm")
+--- a/source_v4/run_minilm.py
++++ b/source_v5/run_minilm.py
+@@ -57,7 +57,7 @@
+         "--lib", "--locked", "--offline", "--no-run", "--profile", "ci-test",
+         "--target", "x86_64-unknown-linux-gnu", "-j1", "--message-format=json"]
+     streams, _ = checks.command(argv, TREE/"codex-rs", env, output/"commands",
+-        "cargo_worker_host_lib", deadline, 1500, 16 << 20, meter)
++        "cargo_worker_host_lib", deadline, split_host.BUILD_CARGO_SECONDS, 16 << 20, meter)
+     record["artifact"] = {}
+     retain_lib(streams["stdout"], deadline, record["artifact"])
+     exe = record["artifact"]["retained"]["path"]
+@@ -297,7 +297,7 @@
+         and summary["constructor_attempts"] == summary["constructor_returns"] == 1
+         and summary["forward_attempts"] == summary["forward_returns"] == 0,
+         "actual_observer_child_terminal_summary")
+-    binding, row = read_json(ROOT/"NUMERIC_BINDING.source_v4.actual.json", deadline,
++    binding, row = read_json(ROOT/"NUMERIC_BINDING.source_v5.actual.json", deadline,
+                              auth["numeric_binding"], 4 << 20)
+     observed["inputs"]["numeric_binding"] = row
+     expected = decode(raw["numeric/NUMERIC_BINDING.candidate.json"])
+@@ -393,7 +393,8 @@
+ 
+ def main(mode, freeze, freeze_pin, auth_sha, bootstrap):
+     started = time.monotonic()
+-    work_seconds, final_seconds = (1680, 1760) if mode == "build" else (540, 580)
++    work_seconds, final_seconds = ((split_host.BUILD_WORK_SECONDS, split_host.BUILD_FINAL_SECONDS)
++                                   if mode == "build" else (540, 580))
+     work, final = started+work_seconds, started+final_seconds
+     output = BUILD if mode == "build" else INTEGRATION
+     record = {"schema": "hepta.minilm.qualification-result.v1", "stage": mode, "passed": False,
+@@ -410,7 +411,7 @@
+     try:
+         require(mode in ("build", "integration") and not os.path.lexists(output),
+             "fresh_fixed_qualification_stage")
+-        auth, auth_row = read_json(ROOT/("AUTH_build_v3.json" if mode == "build" else "AUTH_integration_v1.json"), work)
++        auth, auth_row = read_json(ROOT/("AUTH_build_v4.json" if mode == "build" else "AUTH_integration_v1.json"), work)
+         auth_pin = auth_row["pin"]
+         require(auth_pin["sha256"] == auth_sha and auth["schema"] == "hepta.minilm.qualification-AUTH.v1"
+             and auth["approved"] is True and auth["source_review_complete"] is True
+@@ -501,7 +502,7 @@
+                 require(pin == row["pin"] and metadata == row["metadata"], "selected_packet_after")
+             require(not any((output/"tmp").iterdir()), "original_test_TMPDIR_closed_empty")
+             if auth_pin is not None:
+-                pin, _, _ = bio.read_file(ROOT/("AUTH_build_v3.json" if mode == "build" else "AUTH_integration_v1.json"), final, 65536)
++                pin, _, _ = bio.read_file(ROOT/("AUTH_build_v4.json" if mode == "build" else "AUTH_integration_v1.json"), final, 65536)
+                 require(pin == auth_pin, "AUTH_after")
+         except BaseException as exc:
+             record_error(record, exc)
+--- a/source_v4/split_host.py
++++ b/source_v5/split_host.py
+@@ -13,6 +13,18 @@
+ SPLIT_ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+ ORIGINAL_ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v2")
+ RECEIVED = SPLIT_ROOT / "received_build_v1"
++# One bounded fourth build stage / third actual Cargo attempt; original Owner stays unchanged.
++BUILD_CARGO_SECONDS = 3600
++BUILD_WORK_SECONDS = 4700
++BUILD_FINAL_SECONDS = 4780
++BUILD_H_SECONDS = 4820
++BUILD_COMMAND_CAP = 11
++# Owner polling starts a sample only >=10s after the same meter's completed sample.
++# Include the runner's initial and final strict sample, including failure attempts.
++BUILD_SAMPLE_CAP = (BUILD_WORK_SECONDS + 9) // 10 + 2
++# Non-forced probes are >=1s apart; add one initial and <=2 per Owner forced calls,
++# plus one endpoint allowance. No cleanup pulse bypasses the existing time checks.
++BUILD_FREE_PROBE_CAP = BUILD_WORK_SECONDS + 2 * BUILD_COMMAND_CAP + 2
+ OWNER_PIN = {"bytes": 18154,
+     "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"}
+ ROLE_NAMES = (
+@@ -229,6 +241,9 @@
+     def __init__(self, deadline, mode):
+         super().__init__(deadline)
+         need(mode in NAMES, "split_disk_stage")
++        if mode == "build":
++            self.sample_cap = BUILD_SAMPLE_CAP
++            self.free_probe_cap = BUILD_FREE_PROBE_CAP
+         self.remote_upper = NEW_ROOT_LIMIT if mode == "integration" else 0
+ 
+     def sample(self, root, deadline=None, strict=False):
+--- a/source_v4/warm_inventory.py
++++ b/source_v5/warm_inventory.py
+@@ -10,15 +10,16 @@
+ import types
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT / "source_v3"
+-PRIOR = ROOT / "build_run_v2"
+-TARGET = PRIOR / "target"
++SOURCE = ROOT / "source_v4"
++PRIOR = ROOT / "build_run_v3"
++# The latest failed output differs from the retained Cargo target directory.
++TARGET = ROOT / "build_run_v2/target"
+ CACHE = ROOT / "cargo_home"
+-OUTPUT = ROOT / "warm_target_admission_v1"
++OUTPUT = ROOT / "warm_target_admission_v2"
+ PYTHON = Path("/usr/bin/python3.12")
+-FREEZE_PIN = {"bytes":3388,"sha256":"a11a8e39bbf88c6ccd9d04e5921a180f70cdbb928ba1bcd8b62752c407d110c1"}
++FREEZE_PIN = {"bytes":3500,"sha256":"4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947"}
+ PYTHON_PIN = {"bytes":8014048,"sha256":"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"}
+-PAYLOAD_PINS = {"byte_inputs":{"bytes":9429,"sha256":"a1bc43c3ea8e66b30a7be4d191e67774215c1eba0ab1a6fd3c0ba955509d9f65"},"new_meter":{"bytes":18767,"sha256":"08e08469a24d36d6c17bb9890666acc5292059f71a17a5ea505ee9d7be3d27e9"}}
++PAYLOAD_PINS = {"byte_inputs":{"bytes":9429,"sha256":"46e3b7dcb9761369bc28a5579f330e160899c90512b57b8877d2b6ff36dbd164"},"new_meter":{"bytes":18767,"sha256":"08e08469a24d36d6c17bb9890666acc5292059f71a17a5ea505ee9d7be3d27e9"}}
+ PRIOR_NAMES = {
+     "RESULT.json", "commands/cargo_worker_host_lib.argv.json",
+     "commands/cargo_worker_host_lib.stdin.bin", "commands/cargo_worker_host_lib.stdout.bin",
+@@ -158,11 +159,11 @@
+ def source_snapshot(deadline):
+     raw, freeze = read_file(SOURCE / "SOURCE_FREEZE.json", deadline, 65536, FREEZE_PIN, True)
+     data = decode(raw)
+-    need(data["source_root"] == str(SOURCE) and len(data["files"]) == 24,
+-         "original_source_v3_freeze")
++    need(data["source_root"] == str(SOURCE) and len(data["files"]) == 25,
++         "original_source_v4_freeze")
+     names = list(SOURCE.iterdir())
+-    need(len(names) == 25 and {p.name for p in names} ==
+-         set(data["files"]) | {"SOURCE_FREEZE.json"}, "original_source_v3_exact_inventory")
++    need(len(names) == 26 and {p.name for p in names} ==
++         set(data["files"]) | {"SOURCE_FREEZE.json"}, "original_source_v4_exact_inventory")
+     rows, kept = {"SOURCE_FREEZE.json": freeze}, {}
+     for name, expected in sorted(data["files"].items()):
+         need(Path(name).name == name, "source_basename")
+@@ -871,14 +872,14 @@
+ 
+ 
+ def admit_for_build(accepted, deadline, record, meter_module, frozen_source_pin):
+-    # Called once, before the second actual Cargo child. This never calls Owner or writes.
++    # Called once, before the third actual Cargo child. This never calls Owner or writes.
+     global READ_CAP, FINAL
+     need(IO["opens"] == IO["read_calls"] == IO["written_bytes"] == 0,
+          "one_fresh_independent_warm_reader")
+     READ_CAP, FINAL = 16 << 30, deadline
+     record.update(schema="hepta.minilm.preCargo-warm-admission.v1", admitted=False,
+-                  first_error=None, cleanup_errors=[], expected_stage_attempt_ordinal=3,
+-                  expected_actual_Cargo_attempt_ordinal=2, inputs_before={}, inputs_after={})
++                  first_error=None, cleanup_errors=[], expected_stage_attempt_ordinal=4,
++                  expected_actual_Cargo_attempt_ordinal=3, inputs_before={}, inputs_after={})
+     selected = {"schema", "accepted_by_Root", "source_host", "H", "source_publication",
+                 "actual_publication", "source_pin", "output_root", "manifest_pin", "result_pin",
+                 "target_manifest_pin", "decoded_manifest_pin", "original_closed_build"}
