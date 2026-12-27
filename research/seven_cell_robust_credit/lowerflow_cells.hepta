@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 lowerflow
+exports(lower_mix)
+fn lower_mix(v0:u64,v1:u64,q:u64) -> (u64) effects(trap) entry(entry)
+block entry(v0:u64,v1:u64,q:u64)
+  vmax:u64 = const() {"value":35184372088832}
+  qmax:u64 = const() {"value":1024}
+  l:bool = compare.le(v0,vmax)
+  r:bool = compare.le(v1,vmax)
+  p:bool = compare.le(q,qmax)
+  values:bool = bool.and(l,r)
+  valid:bool = bool.and(values,p)
+  branch valid blend(v0,v1,q) bad()
+block blend(a:u64,b:u64,c:u64)
+  scale:u64 = const() {"value":1024}
+  other:u64 = int.sub.checked(scale,c)
+  first:u64 = int.mul.checked(a,c)
+  second:u64 = int.mul.checked(b,other)
+  mix:u64 = int.add.checked(first,second)
+  three:u64 = const() {"value":3}
+  seven:u64 = const() {"value":7}
+  fivebase:u64 = const() {"value":90071992547409920}
+  base:u64 = const() {"value":18014398509481984}
+  pos:u64 = int.mul.checked(three,mix)
+  neg:u64 = int.mul.checked(seven,mix)
+  upper:u64 = int.add.checked(pos,fivebase)
+  lower:u64 = int.add.checked(neg,base)
+  choose:bool = compare.le(upper,lower)
+  worst:u64 = select(choose,upper,lower)
+  denom:u64 = const() {"value":8192}
+  answer:u64 = int.div.checked(worst,denom)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
