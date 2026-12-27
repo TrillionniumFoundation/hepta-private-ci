@@ -593,6 +593,7 @@ mod neuron_generation_update_selection;
 mod neuron_ndu_read;
 mod neuron_production_bootstrap;
 mod neuron_runtime;
+mod neuron_selected_artifact;
 #[cfg(target_os = "linux")]
 mod neuron_v13_generation_bootstrap;
 #[cfg(target_os = "linux")]
@@ -1183,6 +1184,10 @@ pub use neuron_production_bootstrap::bootstrap_neuron_production_owner_v1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use neuron_runtime::PreparedAgentdNeuronTickV1;
 pub use neuron_runtime::neuron_ndu_final_use_binding_v1;
+pub use neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
+pub use neuron_selected_artifact::NeuronCandidateModelArtifactV1;
+pub use neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
+pub use neuron_selected_artifact::NeuronSelectedModelDescriptorV1;
 #[cfg(target_os = "linux")]
 pub use neuron_v13_generation_bootstrap::AgentdV13GenerationBootstrapConfigV1;
 #[cfg(target_os = "linux")]

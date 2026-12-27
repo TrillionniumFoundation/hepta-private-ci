@@ -171,7 +171,9 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
-        self.require_settled_revocations()?;
+        // Startup must retain pending revocations as recovery fences. Validate
+        // and resync only exact historical closures here; fresh closure and
+        // publication entrances still require settled revocations.
         self.validate_terminal_inventory()?;
         let mut closed = std::collections::BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {

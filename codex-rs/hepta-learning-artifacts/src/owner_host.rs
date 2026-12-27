@@ -746,15 +746,23 @@ impl LearningArtifactOwnerHost {
         self.require_current_writer(now)?;
         self.require_settled_revocations()?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
-        self.require_original_publication_checkpoint(
-            transaction,
-            ArtifactPublicationPhaseV1::Prepared,
-        )?;
+        let phase = transaction.phase();
+        self.require_original_publication_checkpoint(transaction, phase)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
             manifest.artifact_id, manifest.bytes_digest
         ));
+        if phase != ArtifactPublicationPhaseV1::Prepared {
+            // A persisted later phase still exposes metadata or content drift.
+            // Inspect its actual payload without recreating it or advancing the
+            // original transaction; only Prepared may enter the write below.
+            let path = self.root.join(&relative);
+            let file = open_owner_file(&path)?;
+            read_candidate_payload(file.try_clone()?, staged_registry, &manifest.artifact_id)?;
+            verify_owner_file(&file, &path)?;
+            return Err(ArtifactPublicationError::InvalidPhase.into());
+        }
         let (digest, length) = match write_candidate_payload_beneath(
             &self.root,
             &relative,

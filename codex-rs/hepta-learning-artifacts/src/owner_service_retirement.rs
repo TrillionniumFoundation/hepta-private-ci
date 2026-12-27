@@ -39,7 +39,6 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
-        self.host.require_settled_revocations()?;
         self.ensure_observation_guard()?;
         let previous_recovery = self.recovery_required.clone();
         match self.host.recover_publication(operation) {
@@ -54,6 +53,9 @@ impl LearningArtifactOwnerService {
                 return Err(error.into());
             }
         }
+        // Retain the actual operation fence before a full inventory scan can
+        // reject damaged checkpoints or a foreign terminal staging entry.
+        self.host.require_settled_revocations()?;
         // On any write/sync/readback failure the uncertainty fence stays set.
         // The Host method requires &mut self for the whole CURRENT-to-terminal
         // interval in addition to the original lifetime cross-process OS lock.

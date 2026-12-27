@@ -91,7 +91,11 @@ fn current_pending(
         .join("transactions")
         .join(format!("{digest}-3.checkpoint"));
     if phase == ArtifactPublicationPhaseV1::RegistryDurable {
-        fs::create_dir(&blocked).fixture("block only the next checkpoint");
+        fixture
+            .service
+            .host
+            .witness_checkpoint_obstruction
+            .store(/*val*/ true, std::sync::atomic::Ordering::Relaxed);
     }
     let result = fixture.service.host.ensure_witness_durable(
         &mut fixture.transaction,
