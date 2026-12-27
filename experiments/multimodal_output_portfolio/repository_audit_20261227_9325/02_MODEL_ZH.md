@@ -130,7 +130,7 @@ Z_k\Sigma_k=B_k.
 C(q)=-\frac1\eta\log\sum_jq_je^{-\eta G_j}.
 \]
 
-令 \(\rho_j=q_je^{-\eta G_j}/\sum_iq_ie^{-\eta G_i}\)，则在固定支持和可微参数化下
+令 \(\rho_j=q_je^{-\eta G_j}/\sum_iq_ie^{-\eta G_i}\)，则在固定支持、q_j>0 和可微参数化下
 
 \[
 \nabla_\theta C=
@@ -179,3 +179,37 @@ q^+=\arg\min_q\left\{\langle r,q\rangle+\tau^{-1}{\rm KL}(q\|q^0)\right\}
 并发研究已经在同一分支冻结此有限菜单 solver 的源码与独立证明，支持域为 1–5 动作、明确有理参数范围及全正 prior。本次补审读取了其两份完整推导；冻结源码不等于实际数值资格已成功，也不等于连续动作控制或本轮 MM4 硬输出已获全局最优。若行动分布会反过来改变条件值 Q、动力学或费用，必须求解这个耦合问题。
 
 来源：[有限菜单全局推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2cc1c113f050255121165c3106043125f2dbf79/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/source_release_v1/THEORY_ZH.md)、[独立数学复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d2cc1c113f050255121165c3106043125f2dbf79/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/source_release_v1/root_review/THEOREMS_ZH.md)。
+
+
+## 8. 多模态生成时钟：从资源份额到合法的前向动力学
+
+生成器内部的 flow/diffusion 时间不等于真实计算时间。一个精确的建模选择是给每个模态独立的进度变量 s_m，以 r_m≥0 控制进度速率：ds_m=r_m dt。若原过程在自身时间内是 dz_m=b_m ds_m+sigma_m dB^m_(s_m)，在适当的可预测时间变化和独立 Brownian 假设下，外部时间的局部表示为
+
+\[
+dz_m=r_m b_m\,dt+\sqrt{r_m}\,\sigma_m\,dW_t^m.
+\]
+
+噪声缩放是 sqrt(r_m)，其二次变差每单位 t 为 r_m sigma_m sigma_m^T；写成 r_m sigma_m 会错误地把二次变差变成 r_m²。r_m=0 时冻结该模态的生成时钟。原确定性 flow 则只保留漂移项。实际 GPU 的批处理、同步和启动成本不由这个数学时间变化自动给出，仍需单独测量。
+
+令预算满足 dB=−sum_m kappa_m r_m dt，并允许闲置、停止和明确的最大速率。将进度、语义状态、潜变量和预算都放入状态，单模态生成方向的 HJB 边际价值包含
+
+\[
+A_m=\partial_{s_m}V+b_m^\top\nabla_{z_m}V
++\tfrac12\operatorname{tr}(\sigma_m\sigma_m^\top D^2_{z_mz_m}V)
+-\kappa_m\partial_BV-c_m.
+\]
+
+这里 kappa 是资源消耗，partial_B V 是资源的机会价值；c_m 是另外明确收费的即时效用损失。若两项只是同一笔收费的不同表达，应选一个一致的经济解释，避免重复收费。
+
+对一个特殊的风险厌恶 entropic driver f=−delta V−eta||Z||²/2、独立模态噪声、固定 eta>0，风险项另外给 A_m 减去 eta||sigma_m^T grad_(z_m)V||²/2。若联合状态还有受 r_m 控制的共享漂移，应把相应方向导数也加入 A_m。这是一个明确的 NDU 特例，不是任意神经 driver 的通式。
+
+在固定此局部价值函数、无额外非线性控制项、并有正定二次配置成本 R 的情况下，资源配置再次化为
+
+\[
+\max_{r\in\mathcal R(X)} A^\top r-\tfrac12 r^\top Rr,
+\qquad r^*=\operatorname{Proj}_{\mathcal R(X)}^R(R^{-1}A).
+\]
+
+这把“给哪个输出继续算”具体连到进度价值、漂移改善、曲率、风险和预算影子价格。它更接近用户提出的动态 portfolio，而不是把四种成品输出做数值加权。若不同模态 Brownian 有相关项，生成元与风险会出现 sqrt(r_m r_n) 的交叉项；一般不再是上述线性加二次形式，须保留联合噪声和完整优化问题。部分观测下 V 还依赖可用信息或信念状态。
+
+当前 HIA phase profile 的 h 固定为 0.1，两状态事件 stem 的 duration 也只是模型时间。把它们变成实际资源配置接口需要新合同、实际成本和新的 forward/VJP 验证。本节给出下一实现的数学模型，没有把已有固定步长测试转述成自适应生成时钟已经完成。
