@@ -120,3 +120,483 @@
       "comment_lines": 0,
       "balanced": true,
       "no_tabs_or_CR": true,
+      "final_LF": true,
+      "not_a_Python_parser": true
+    }
+  ],
+  "lexical_method": "Character-level quoted-string/comment/bracket balance plus manual Python source review. This is explicitly not Python grammar execution or a dynamic test. Both materializers and preparation bootstrap require real builtin compile-only before future writes/imports as specified.",
+  "exact_patch": {
+    "pin": {
+      "bytes": 118624,
+      "sha256": "7b60a24467a436fce627a2e166716fa18d78a2193e2e8ee3c488e1461759533c"
+    },
+    "files": [
+      {
+        "name": "split_prepare_io.py",
+        "bytes": 16424,
+        "sha256": "181da1eb58d5e27582825b6778f6a401a1a47457345ea4c7c6d1ee7c9f6023c9",
+        "hunks": 1,
+        "added": 414,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "split_materials.py",
+        "bytes": 14099,
+        "sha256": "070e9a719e3b083fa89ed482b65e0aeacc333270347cfe053cc61df8c29b54f7",
+        "hunks": 1,
+        "added": 274,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "split_pack.py",
+        "bytes": 12922,
+        "sha256": "5e9f3bae94c39a0321ca9a08550b68b8962de483b11ddc2eb371d0c03fb67810",
+        "hunks": 1,
+        "added": 275,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "split_git_export.py",
+        "bytes": 12547,
+        "sha256": "aa889c88527f9284228f4a5a1333e7cbbf922456ffc8fc7466e90285dc545a59",
+        "hunks": 1,
+        "added": 228,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "split_install.py",
+        "bytes": 12641,
+        "sha256": "174407e9e2aa3f169b9c03dc966fb8d5a3927a5564e0d12dc9e8d9e7e906fd93",
+        "hunks": 1,
+        "added": 241,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "split_build_transfer.py",
+        "bytes": 8993,
+        "sha256": "4dc9193d7e41ac3f82d159d457a62d6844f61d01440cf5e5c1e7b9ebe362c86d",
+        "hunks": 1,
+        "added": 171,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "run_split_prepare.py",
+        "bytes": 17540,
+        "sha256": "dd4c53a2365a162ccff62daa3fccbec005242f8461e0179aafcd350ee8206eaf",
+        "hunks": 1,
+        "added": 354,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "materialize_split_prepare.py",
+        "bytes": 19627,
+        "sha256": "50a6105a8526a0e277bc29aa5a3c2ffb1797689c792c00a76d3b4a6d5f8e88a8",
+        "hunks": 1,
+        "added": 453,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "old_paths": "Eight preparation/materializer files are reproduced under the explicit P1 successor repository prefix. Parent originals remain immutable. The actual P1 parent-to-child delta is OWNER_IMPORT_FIX.patch.",
+    "hunks": 8,
+    "added": 2410,
+    "removed": 0
+  },
+  "material_join": {
+    "schema": "hepta.minilm.split-static-material-join.v1",
+    "tree_count": 10505,
+    "cache_count": 2268,
+    "null_lengths_filled": 985,
+    "cache_alias_pairs": 10,
+    "common_source_full_bytes_checked": 21,
+    "errors": [],
+    "all_exact": true,
+    "candidate_execution": false,
+    "aliases_are_additional_observed_source_paths": true,
+    "aliases_copied_to_initial_cache": 0,
+    "alias_bytes_one_pass": 77310790,
+    "alias_bytes_five_passes": 386553950,
+    "root_only_qualification_files": 5,
+    "qualification_source_added_bytes": 60
+  },
+  "material_inventory": {
+    "source": 10505,
+    "source_bytes": 110829486,
+    "cache": 2268,
+    "cache_bytes": 343508292,
+    "directories": 1990,
+    "zero_length_count": 6,
+    "symlinks": [
+      {
+        "path": "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE",
+        "bytes": 7,
+        "mode": "120000",
+        "git_blob": "d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91",
+        "sha256": null
+      }
+    ]
+  },
+  "original_scientific_case_names": {
+    "parent_index": "f1e3580856d5645fa0786a67840d723d06bbb0cb",
+    "count": 8,
+    "exact_order": true,
+    "names": [
+      "minilm_text_sequence_v1::tests::minilm_q24_exact_ties_signed_zero_and_subnormal",
+      "minilm_text_sequence_v1::tests::minilm_q24_nonfinite_range_and_noncanonical_words_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_preserves_full384_shared_allocation_and_raw_identity",
+      "minilm_text_sequence_v1::tests::minilm_packet_scope_epoch_request_and_runtime_cannot_be_rebound",
+      "minilm_text_sequence_v1::tests::minilm_packet_last_word_mismatch_and_dimension_truncation_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_token_masks_profile_and_unreturned_forward_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_external_pin_and_extra_field_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_raw_text_and_source_selection_are_independent_exact_inputs"
+    ],
+    "author_candidate_execution": false
+  },
+  "preparation_source": {
+    "files": 13,
+    "with_freeze": 14,
+    "source_payload_bytes": 5001681,
+    "source_freeze": {
+      "bytes": 2000,
+      "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+    },
+    "source_bundle": {
+      "bytes": 5529375,
+      "sha256": "9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74"
+    },
+    "compile_only_count": 8,
+    "Owner_source_unmodified": true
+  },
+  "interfaces_reviewed": [
+    {
+      "point": "Material selection",
+      "result": "Two explicitly selected fixed roots per namespace maximum; original seventeen embedded files first, optional exact accepted cat-file second; missing/unusable candidates never become copied inputs. Selected sources must remain whole-byte and metadata identical."
+    },
+    {
+      "point": "Cache hard links",
+      "result": "Only original ten primary/alias pairs can admit nlink2 at source. Alias paths are additional exact observed paths, not members silently added to the2268 initial cache. Each destination is nlink1 and parent initial snapshot requires exactly2268."
+    },
+    {
+      "point": "Empty files and part boundaries",
+      "result": "Six zero-length source members remain in offsets/hash inventory. Archive.scan advances them without bytes, and hashes whole members across part boundaries; preflight before CopySink. This was source reasoning, not an executed fixture."
+    },
+    {
+      "point": "Source/bootstrap",
+      "result": "All14 prepare members/full freeze checked; eight Python compile-only before imports. Install checks all local/archive inputs and eighteen qualification Python files before destination creation."
+    },
+    {
+      "point": "Original Owner",
+      "result": "Only optional local Git invokes the exact f63107c source once; expected15 runtime objects/current97 profile plus five manifests/seven fixed are full-read before/after. No Cargo, model or ELF call is present in this package. P1 corrects its install-before-byte_inputs import path: verified original helper definitions load from the unchanged bundle before the verified Owner code. Four helper bindings are compared by object identity; an existing module name is rejected. Full regression execution is pending."
+    },
+    {
+      "point": "Optional reverse workspace",
+      "result": "Only after accepted desktop install H0; exact ROG missing-source set is packed from the accepted new desktop checkout. It cannot export target or cache and is omitted when no source is missing."
+    },
+    {
+      "point": "Build transfer",
+      "result": "Original eight pure names/eleven completed commands/result/manifest/retained ELF join. All original manifest members plus MF itself are packed; ROG retains original source metadata separately and creates independent nlink1/mode0755 ELF."
+    },
+    {
+      "point": "Receipt acceptance",
+      "result": "Observed receipt writes accepted_by_Root=false. Root must accept actual receiver H0 and create the final true receipt under its different fixed filename; the preparer does not mint scientific AUTH."
+    },
+    {
+      "point": "Failure/late errors",
+      "result": "Opened descriptors tracked and closed; first errors survive cleanup; write prefixes/partial files retained. Full after checks, manifest/close/free/deadline can force H nonzero after an earlier complete-looking RESULT. H0+finalMF+full bytes are jointly required."
+    },
+    {
+      "point": "Existing paths",
+      "result": "Materializer requires the new common-cache root absent before first write. Later stages preserve fixed old top entries in that private root; every destination is independently create-only, with no symlink parent traversal, overwrite or delete."
+    }
+  ],
+  "budgets": {
+    "material_pack": {
+      "raw": 454337778,
+      "parts": 14,
+      "compressed_upper": 455255282,
+      "total_write_upper": 513975538,
+      "write_cap": 536870912
+    },
+    "install_desktop": {
+      "material": 454337778,
+      "common": 2391450,
+      "profile": 1048576,
+      "total_write_upper": 499720844,
+      "write_cap": 536870912
+    },
+    "install_rog": {
+      "material": 110829486,
+      "common": 2391450,
+      "profile_and_binding": 2097152,
+      "total_write_upper": 157261128,
+      "write_cap": 536870912
+    },
+    "build_pack": {
+      "manifest_before_RESULT": 1073741824,
+      "RESULT": 16777216,
+      "MANIFEST": 1048576,
+      "raw": 1091567616,
+      "parts": 33,
+      "compressed_upper": 1093730304,
+      "total_write_upper": 1152450560,
+      "write_cap": 1342177280
+    },
+    "build_receive": {
+      "raw": 1091567616,
+      "observed_receipt": 65536,
+      "total_write_upper": 1133576192,
+      "write_cap": 1342177280
+    },
+    "material_pack_read_worst_model": {
+      "base_passes": 5,
+      "base": 2271688890,
+      "alias_five": 386553950,
+      "compressed_two": 910510564,
+      "metadata_and_bootstrap_allowance": 167772160,
+      "total": 3736525564,
+      "read_cap": 4294967296,
+      "alias_one": 77310790
+    },
+    "copy_history": {
+      "previous_combined_ROG_raw_upper": 669097228,
+      "previous512": 536870912,
+      "new_plan": "Workspace and complete build-evidence/ELF transfer use independent bounded stages; no claim that both fit one512MiB writer.",
+      "current_combined_ROG_raw_upper": 669097288
+    },
+    "workspace_return_pack": {
+      "raw": 110829486,
+      "parts": 4,
+      "compressed_upper": 111091630,
+      "total_write_upper": 169811886,
+      "write_cap": 536870912,
+      "conditional": "Only exact missing ROG workspace subset after accepted desktop installation."
+    },
+    "preparation_retained_storage": {
+      "source_bundle_per_host_cap": 8388608,
+      "source_payload_per_host_actual": 5001681,
+      "received_material_parts_upper": 455255282,
+      "received_workspace_parts_upper": 111091630,
+      "received_build_parts_upper": 1093730304,
+      "all_outputs_retained": true,
+      "statement": "Old preparation logs, received parts, packed duplicates and copied evidence remain in the original owned-root/aggregate disk accounting; no cleanup assumed. ROG and desktop must satisfy the unchanged scientific disk/free gates with all this retained overhead present."
+    }
+  },
+  "manifest_bound": {
+    "material_rows": 12773,
+    "full_named_rows_JSON_upper_using_quoted_twenty_digit_stamps": 5063423,
+    "reserve_common_and_RESULT": 65536,
+    "total_upper": 5128959,
+    "cap": 8388608,
+    "actual_metadata_not_observed": true
+  },
+  "required_future_verification": [
+    "P1 isolated module-definition regression remains unexecuted. Only the actual new H0 and complete output can prove real definition loading; static lexical balance is not a Python parser or test.",
+    "Root must provide the actual published desktop observer raw JSON, full pins and H rather than inferred metadata. Source-only observation success does not satisfy fresh capacity.",
+    "Actual local Git directory is unknown; source existence/matches and accepted locate outputs remain unknown. No implicit network fetch or retry is allowed.",
+    "Real Python compile-only has not yet run for these preparation files. Actual create-only operations, gzip runtime, Owner extraction and scientific host operation remain pending.",
+    "Root-reported normal cache capacity exceeds the unchanged floor at that observation only. New-root absence and fresh capacity must pass at materialization and original build; no reservation or peak-RSS sufficiency is inferred.",
+    "Original13 qualification still has zero executed operations in this package. Cross-host ELF loading and scientific results cannot be inferred from transport byte equality."
+  ],
+  "actuals": null,
+  "version": "common-cache-v2-owner-import-p1",
+  "current_shared_qualification_source": {
+    "count": 21,
+    "bytes": 2129306,
+    "bundle_pin": {
+      "bytes": 2288240,
+      "sha256": "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"
+    },
+    "all_bytes_hash_match": true,
+    "three_future_descriptors_are_not_synthesized": true,
+    "qualification_Python_compile_only": 18,
+    "root_only_changed_files": [
+      {
+        "name": "byte_inputs.py",
+        "parent_blob": "42ba316e509643620ad52e282e35488e46a65a0b",
+        "parent_pin": {
+          "bytes": 9417,
+          "sha256": "55b48768093e59a931f4a8b11e2ed9517b00a5810356d34dabad8ff5dfb050d5"
+        },
+        "expected_blob": "3bd826793dac3344a432c0eeaebdd0453e919269",
+        "pin": {
+          "bytes": 9429,
+          "sha256": "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6"
+        },
+        "root_replacements": 1
+      },
+      {
+        "name": "minilm_start.py",
+        "parent_blob": "929f1e820be9b6e587bfc0667d949a5c84918b72",
+        "parent_pin": {
+          "bytes": 3176,
+          "sha256": "57d63af4aec305767aa95fdb08adb3ceae48c1c7e13ea73183930f0629ef7a26"
+        },
+        "expected_blob": "1c5c7afe2088d7fdaaf23dc458567c69be5e50d3",
+        "pin": {
+          "bytes": 3188,
+          "sha256": "df3cb75987d3907c48f67aa842ca8d0ae0d35e60742b6a43a906207ed28a19be"
+        },
+        "root_replacements": 1
+      },
+      {
+        "name": "split_host.py",
+        "parent_blob": "8df226e8b69bd8bf7d435a0b60e912b9b1d28b51",
+        "parent_pin": {
+          "bytes": 11427,
+          "sha256": "d2c2150cbe8595627ae93adb6337b05f635854a374935786d58e99fcbf9be6af"
+        },
+        "expected_blob": "7db73babf7d65d0ef287b792f7db4e06d1e89e5e",
+        "pin": {
+          "bytes": 11439,
+          "sha256": "7c134f3686f296f8175d352ca44a25054f9c16109211f37d1a498bf9349b7a4f"
+        },
+        "root_replacements": 1
+      },
+      {
+        "name": "TREE.json",
+        "parent_blob": "03950e3236a1c7cbf5b8869a2f521c0c0312a2dd",
+        "parent_pin": {
+          "bytes": 1559853,
+          "sha256": "952036295d55891a50a533772f0ce965c7c06b0ecd895aeaff69e9e4faec4ff1"
+        },
+        "expected_blob": "1699f1f8d0a8a254a4e73de393ee8f1ca515e6ba",
+        "pin": {
+          "bytes": 1559865,
+          "sha256": "4d23c44dbc10b20ef39a791c5da1b115bff197e484bd91bbc15acbf501f7b0e9"
+        },
+        "root_replacements": 1
+      },
+      {
+        "name": "CACHE_PLAN.json",
+        "parent_blob": "5f7cd1496b86e4d90446bfd382f2e45f3e1f00cc",
+        "parent_pin": {
+          "bytes": 377230,
+          "sha256": "8e37a692ffa24cc816b63dc7b1b2143d245c26779d644578d88d3b6b60388367"
+        },
+        "expected_blob": "4c65119e6fe0352ee3d2289dd9100f048e33c6de",
+        "pin": {
+          "bytes": 377242,
+          "sha256": "748e757be5fa030fd420640786645a004b994b90ff810600789cc1f2559500d1"
+        },
+        "root_replacements": 1
+      }
+    ]
+  },
+  "historical_shared_qualification_source": {
+    "count": 21,
+    "bytes": 2129246,
+    "bundle_pin": {
+      "bytes": 2288180,
+      "sha256": "38ca7461a57f9ce9ff38f790213d24e824f68a1350472961e2a78992dfcd175a"
+    },
+    "all_bytes_hash_match": true,
+    "three_future_descriptors_are_not_synthesized": true,
+    "qualification_Python_compile_only": 18
+  },
+  "qualification_relocation": {
+    "pin": {
+      "bytes": 54732,
+      "sha256": "2f73135b17b3ff263c3ef5529af10a2991479dcd1944ec8ecec293fccf25f24d"
+    },
+    "targets": 13,
+    "utf8_byte_splices": true,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "all_old_source_preserved": true
+  },
+  "root_reported_actual_sources": {
+    "observer": {
+      "commit": "85da016ff903017c8c109b4f09833c754162d5c8",
+      "root_acceptance_commit": "a00611df3d098b0849e5a2eac3a7151f5c39a9e7",
+      "prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/desktop_owner_compiler_observation_v1/actual/original_observation_v1/",
+      "reported_by_Root": true,
+      "raw_fetched_by_this_author": false
+    },
+    "capacity": {
+      "commit": "bbb92c82a9aea88f94b160703ffbcb886f79bbfc",
+      "prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_build_capacity_observation_v1/actual/",
+      "filesystem_parent": "/home/qian-qi/.cache",
+      "desktop_free_bytes": 18629439488,
+      "rog_free_bytes": 40268005376,
+      "writable_both": true,
+      "reported_by_Root": true,
+      "raw_fetched_by_this_author": false,
+      "not_a_reservation": true,
+      "fresh_before_materialization_and_build_required": true
+    },
+    "not_re_fetched_during_author_Git_pause": true
+  },
+  "P1_source_diff": {
+    "pin": {
+      "bytes": 5748,
+      "sha256": "bb3be93b12e061862065959ed431bf4a321ed96aedbf2dc63a947e3fae1838c0"
+    },
+    "targets": [
+      {
+        "name": "split_git_export.py",
+        "hunks": 3,
+        "added": 62,
+        "removed": 5
+      },
+      {
+        "name": "materialize_split_prepare.py",
+        "hunks": 1,
+        "added": 2,
+        "removed": 2
+      }
+    ],
+    "hunks": 4,
+    "added": 64,
+    "removed": 7,
+    "forward_reverse_exact": true
+  },
+  "P1_regression": {
+    "source": {
+      "bytes": 12196,
+      "sha256": "67f9f47fd777381f5106b18fb8be5b6c1e600d66bfd038df25da5ebb5246a48c"
+    },
+    "input": {
+      "bytes": 61554,
+      "sha256": "75b8232b36c6f123933e139367b0f99eefd0fa9d79fa80a1d8b003e3f91d39fa"
+    },
+    "request": {
+      "bytes": 81582,
+      "sha256": "907b76784bf5b24b355bf32da3bad0976d4ff287ea1a3e1f0052d3aa95a16f37"
+    },
+    "lexical": {
+      "lines": 246,
+      "bracket_pairs": 275,
+      "string_tokens": 218,
+      "comment_lines": 0,
+      "balanced": true,
+      "no_tabs_or_CR": true,
+      "final_LF": true,
+      "not_a_Python_parser": true
+    },
+    "executed": false,
+    "actual": null,
+    "scope": "Exact actual loader AST and original pure module definitions; zero Owner.run/Git/scientific calls. Not filesystem or process-owner qualification."
+  },
+  "parent_binding_checks_retained": {
+    "parent_index": "14f1547179929af6cba72893d378390300edeb43",
+    "checks": {
+      "checks": 94,
+      "passed": true,
+      "scope": "Static cached source/pin/path/budget joins only; no candidate execution."
+    },
+    "source_only": true,
