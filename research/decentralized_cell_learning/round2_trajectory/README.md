@@ -52,6 +52,14 @@ V2–V4的简单词法对照均为满分。任务语法由同一操作者生成�
 | V3新增局部表示 | [FEATURE_EXPANSION_PROTOCOL_V3.md](FEATURE_EXPANSION_PROTOCOL_V3.md) |
 | V4直接权重构造与对照 | [EXACT_PATCH_PROTOCOL_V4.md](EXACT_PATCH_PROTOCOL_V4.md) |
 | 2026最新原始研究核对 | [CURRENT_RESEARCH_20261227.md](CURRENT_RESEARCH_20261227.md) |
+| 独立推导复核、有限精度与逐版本适用范围 | [THEORY_REVIEW.md](THEORY_REVIEW.md) |
+| Circuit组织、并发采纳、跨表示传输与条件补丁 | [CIRCUIT_ORGANIZATION_THEORY.md](CIRCUIT_ORGANIZATION_THEORY.md) |
+
+独立复核的[原始代数检查](theory_formula_checks_review_v1.py)及其
+[执行记录](theory_formula_checks_review_v1.json)使用精确有理数和整数验证
+撤回、传输、补丁与截断恒等式；它们不是新增的Rust执行或用户实验。
+[绘图程序](plot_trajectory_results.py)直接读取RESULTS.json，分别显示各冻结
+比较的新任务准确率、保留任务退化与实际后续工具结果，不合并不同版本的任务总体。
 
 ## 精确补丁的形式
 
