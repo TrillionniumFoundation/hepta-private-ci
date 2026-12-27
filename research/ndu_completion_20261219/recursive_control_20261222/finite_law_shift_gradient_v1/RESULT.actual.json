@@ -1,0 +1,370 @@
+{
+  "schema": "finite-law-shift-ndu-gradient-fixed-v1",
+  "complete": true,
+  "first_error": null,
+  "fixtures": 1,
+  "limits": {
+    "bits": 128,
+    "arithmetic": 2048,
+    "gcd_steps": 16384,
+    "guards": 32768,
+    "assertions": 128
+  },
+  "work": {
+    "guards": 19902,
+    "arithmetic": 1728,
+    "gcd_steps": 1353,
+    "assertions": 57,
+    "max_bits": 112,
+    "flow_calls": 6,
+    "parameter_points": 3,
+    "trajectory_terms": 2
+  },
+  "checks": [
+    {
+      "name": "theta0:theta_domain",
+      "passed": true
+    },
+    {
+      "name": "theta0:normalized_positive_law",
+      "passed": true
+    },
+    {
+      "name": "theta0:risk_budget",
+      "passed": true
+    },
+    {
+      "name": "theta0:full_fee_bound",
+      "passed": true
+    },
+    {
+      "name": "theta0:terminal_box",
+      "passed": true
+    },
+    {
+      "name": "theta0:declared_E_domain",
+      "passed": true
+    },
+    {
+      "name": "theta0:mean_identity",
+      "passed": true
+    },
+    {
+      "name": "theta0:recursive_vs_closed",
+      "passed": true
+    },
+    {
+      "name": "theta0:value_box",
+      "passed": true
+    },
+    {
+      "name": "theta0_global_value",
+      "passed": true
+    },
+    {
+      "name": "inner_derivative",
+      "passed": true
+    },
+    {
+      "name": "flow_E_derivative",
+      "passed": true
+    },
+    {
+      "name": "prefix_derivative",
+      "passed": true
+    },
+    {
+      "name": "within_law_term",
+      "passed": true
+    },
+    {
+      "name": "nonzero_law_term",
+      "passed": true
+    },
+    {
+      "name": "likelihood_identity",
+      "passed": true
+    },
+    {
+      "name": "scores_centered",
+      "passed": true
+    },
+    {
+      "name": "full_mean_derivative",
+      "passed": true
+    },
+    {
+      "name": "full_gradient",
+      "passed": true
+    },
+    {
+      "name": "missing_score_wrong_gradient",
+      "passed": true
+    },
+    {
+      "name": "direction_flip",
+      "passed": true
+    },
+    {
+      "name": "all_components_equal_gradient",
+      "passed": true
+    },
+    {
+      "name": "complete_trajectory_chain_rule",
+      "passed": true
+    },
+    {
+      "name": "complete_trajectory_missing_score",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:theta_domain",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:normalized_positive_law",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:risk_budget",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:full_fee_bound",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:terminal_box",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:declared_E_domain",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:mean_identity",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:recursive_vs_closed",
+      "passed": true
+    },
+    {
+      "name": "theta_plus:value_box",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:theta_domain",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:normalized_positive_law",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:risk_budget",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:full_fee_bound",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:terminal_box",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:declared_E_domain",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:mean_identity",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:recursive_vs_closed",
+      "passed": true
+    },
+    {
+      "name": "theta_minus:value_box",
+      "passed": true
+    },
+    {
+      "name": "encoder_initial_derivative",
+      "passed": true
+    },
+    {
+      "name": "probability_derivative",
+      "passed": true
+    },
+    {
+      "name": "fee_derivative",
+      "passed": true
+    },
+    {
+      "name": "decoder_minus_fee_derivative0",
+      "passed": true
+    },
+    {
+      "name": "decoder_minus_fee_derivative1",
+      "passed": true
+    },
+    {
+      "name": "duration_via_E_derivative",
+      "passed": true
+    },
+    {
+      "name": "finite_difference_closed_identity",
+      "passed": true
+    },
+    {
+      "name": "finite_difference_strict_error_bound",
+      "passed": true
+    },
+    {
+      "name": "analytic_gradient_in_interval",
+      "passed": true
+    },
+    {
+      "name": "whole_interval_negative",
+      "passed": true
+    },
+    {
+      "name": "wrong_gradient_excluded",
+      "passed": true
+    },
+    {
+      "name": "declared_deadline_upper",
+      "passed": true
+    },
+    {
+      "name": "fixed_point_count",
+      "passed": true
+    },
+    {
+      "name": "fixed_flow_count",
+      "passed": true
+    },
+    {
+      "name": "two_complete_public_trajectories",
+      "passed": true
+    }
+  ],
+  "points": [
+    {
+      "name": "theta0",
+      "theta": "0/1",
+      "x": "0/1",
+      "p0": "1/2",
+      "p1": "1/2",
+      "cost": "1/8",
+      "g0": "-1/1",
+      "g1": "-3/1",
+      "mean": "-2/1",
+      "E": "2/1",
+      "inner": "-8/3",
+      "global": "-3/1",
+      "closed": "-3/1"
+    },
+    {
+      "name": "theta_plus",
+      "theta": "1/65536",
+      "x": "1/65536",
+      "p0": "32767/65536",
+      "p1": "32769/65536",
+      "cost": "32769/262144",
+      "g0": "-262141/262144",
+      "g1": "-786429/262144",
+      "mean": "-524293/262144",
+      "E": "262145/131072",
+      "inner": "-549763153940/206159609861",
+      "global": "-549763153940/183253336069",
+      "closed": "-549763153940/183253336069"
+    },
+    {
+      "name": "theta_minus",
+      "theta": "-1/65536",
+      "x": "-1/65536",
+      "p0": "32769/65536",
+      "p1": "32767/65536",
+      "cost": "32767/262144",
+      "g0": "-262147/262144",
+      "g1": "-786435/262144",
+      "mean": "-524283/262144",
+      "E": "262143/131072",
+      "inner": "-78535496268/29451035795",
+      "global": "-235606488804/78535945657",
+      "closed": "-235606488804/78535945657"
+    }
+  ],
+  "values": {
+    "gradient": {
+      "encoder_dot": "1/1",
+      "cost_dot": "1/4",
+      "terminal_dot": "3/4",
+      "p0_dot": "-1/1",
+      "p1_dot": "1/1",
+      "E_dot": "1/2",
+      "L_inner": "8/9",
+      "H_inner": "-4/9",
+      "L_prefix": "27/32",
+      "Gamma_terminal": "3/4",
+      "within_law_mean_dot": "3/4",
+      "law_mean_dot": "-2/1",
+      "full_mean_dot": "-5/4",
+      "score0": "-2/1",
+      "score1": "2/1",
+      "full": "-9/8",
+      "without_score": "3/8",
+      "components": {
+        "decoder": "3/4",
+        "fee": "-3/16",
+        "duration": "-3/16",
+        "law": "-3/2"
+      }
+    },
+    "trajectory_enumeration": {
+      "rows": [
+        {
+          "branch": 0,
+          "p": "1/2",
+          "score": "-2/1",
+          "without_score": "3/8",
+          "score_term": "3/2",
+          "total": "15/8"
+        },
+        {
+          "branch": 1,
+          "p": "1/2",
+          "score": "2/1",
+          "without_score": "3/8",
+          "score_term": "-9/2",
+          "total": "-33/8"
+        }
+      ],
+      "gradient": "-9/8",
+      "without_score": "3/8"
+    },
+    "finite_difference": {
+      "h": "1/65536",
+      "central": "-16190970798655638863872/14391974042978942002333",
+      "independent_closed_central": "-16190970798655638863872/14391974042978942002333",
+      "exact_error": "2434632889979/115135792343831536018664",
+      "radius": "1/34359738368",
+      "lower": "-556317520580127731533513629443229/494504462715803634533607925612544",
+      "upper": "-556317520551343783447555745438563/494504462715803634533607925612544",
+      "analytic_derivative": "-9/8",
+      "wrong_derivative": "3/8"
+    }
+  },
+  "scope": {
+    "mathematical_fixture": true,
+    "model_or_fit_calls": 0,
+    "scientific_data_reads": 0,
+    "H_calls": 0,
+    "exponent_or_log_calls": 0,
+    "root_law_and_assessment_fixed": true,
+    "full_parameter_law_shift": true,
+    "old_scientific_experiments_replayed": 0
+  }
+}

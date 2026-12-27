@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.ndu.law-shift-gradient.root-acceptance.v1",
+  "accepted": true,
+  "source_publication": "38dfbf85b79b65818bbcc9bb5ce09b648c202843",
+  "result": {
+    "bytes": 7883,
+    "sha256": "d2919234586a9f7ede3bd4caa2d9d45789b82c4f3f50895868c5fd3e0db6655c"
+  },
+  "invocations": 1,
+  "assertions_passed": 57,
+  "assertions_failed": 0,
+  "gradient": {
+    "full": "-9/8",
+    "score_omitted": "3/8"
+  },
+  "components": {
+    "decoder": "3/4",
+    "fee": "-3/16",
+    "duration": "-3/16",
+    "law": "-3/2"
+  },
+  "independent_checks": [
+    "Full source reviewed before one invocation.",
+    "Rational closed-form objective and analytic derivative checked separately before execution.",
+    "Recursive evaluation and independently coded rational objective agree at all three fixed points.",
+    "Both complete public trajectories reproduce the full chain-rule gradient.",
+    "Exact central difference excludes the score-omitting positive derivative within radius 2^-35.",
+    "All declared counters remain within the precommitted caps."
+  ],
+  "scientific_scope": "Exact mathematical counterexample and implementation-functional check; no learned encoder, population generalization, multimodal foundation training, or runtime performance result."
+}
