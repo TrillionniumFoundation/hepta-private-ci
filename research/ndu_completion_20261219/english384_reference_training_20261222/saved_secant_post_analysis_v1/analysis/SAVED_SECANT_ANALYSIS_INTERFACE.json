@@ -37,3 +37,145 @@
   ],
   "source_bindings": [
     {
+      "name": "english_pair_recursive.py",
+      "blob_sha": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+      "bytes": 19787,
+      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa",
+      "role": "original Phi-before-E operator; immutable"
+    },
+    {
+      "name": "english_recursive_saved_bridge.py",
+      "blob_sha": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+      "bytes": 16206,
+      "sha256": "e94aa33b4fe90e07ca7fd2d9a98579b455b1f49449e8da9200b2be597fe4881b",
+      "role": "saved joint kernel, original exact audit and bound; immutable"
+    }
+  ],
+  "numeric_profile": {
+    "rational": "canonical [signed_decimal_numerator,positive_decimal_denominator]",
+    "Q32": "4294967296",
+    "P_words_each": [
+      "-4294967296",
+      "4294967296"
+    ],
+    "a": "(4*Q32-P_left_word-P_right_word)/(256*Q32)",
+    "a_box": [
+      [
+        "1",
+        "128"
+      ],
+      [
+        "3",
+        "128"
+      ]
+    ],
+    "value_box": [
+      [
+        "-4",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "Phi": "y+a*y*(y+4)",
+    "order": "conditional expectation of per-child Phi(parent_P,value), preserving all original multiplicities",
+    "kappa": "1+a*(x+y+4)",
+    "kappa_box": [
+      [
+        "29",
+        "32"
+      ],
+      [
+        "35",
+        "32"
+      ]
+    ],
+    "L_state": "1+4*a",
+    "root_denominator": 64,
+    "max_nodes_from_parent": 320,
+    "history_menu": [
+      [],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "failure_does_not_mutate_input": true,
+    "F64_for_exact_fractions": false,
+    "extra_exp_or_log": 0
+  },
+  "required_admission": [
+    "whole input bytes/SHA and same-run original source/manifest provenance",
+    "complete true and first_error null for original problem/audit and baseline/candidate",
+    "exact objective/mode/program/source_scope/common_input_pin join",
+    "same full node identities, legal actions, complete q_star and saved policy",
+    "each structural child and multiplicity preserved; sums equal parent support",
+    "adjacent history step and no cycle; LR/RL remain distinct",
+    "root counts sum64; same original atom information partition",
+    "all saved values and terminal risks inside declared boxes",
+    "given q_star and given oracle child values satisfy original backup identities",
+    "given candidate/baseline values and risks satisfy original same-kernel identities",
+    "original exact scores/action observations remain the source of delta and alpha"
+  ],
+  "identities": {
+    "oracle_value": "Vstar_h=max_legal q_star_h",
+    "action_regret": "r_h=Vstar_h-q_star_h[pi_h]",
+    "exact_regret": "D_h=r_h+sum p*kappa(Vstar_child,Vpi_child)*D_child",
+    "coarse": "E_h=(2*delta_h+alpha_h)+L_h*sum p*E_child",
+    "slack": "E_h-D_h=(2*delta_h+alpha_h-r_h)+sum p*(L_h*(E_child-D_child)+(L_h-kappa(Vstar_child,Vpi_child))*D_child)",
+    "baseline_local": "ell_h=B_h^{pi_h}(Vbeta)-Vbeta_h",
+    "baseline_gain": "G_h=ell_h+sum p*kappa(Vpi_child,Vbeta_child)*G_child",
+    "risk_local": "b_hj=T_h^{pi_h}(Rbeta_j)-Rbeta_hj",
+    "risk_difference": "DeltaR_hj=b_hj+sum p*DeltaR_child_j",
+    "terminal_convention": "all child sums empty; same selected terminal value/risk",
+    "root_accumulation": "initialize root count/64; sum ALL incoming edge contributions",
+    "signed_bounds": "m*max(g,0)+M*min(g,0); never multiply negative gain by lower slope",
+    "effect_weights_are_probabilities": false,
+    "risk_uses_kappa": false
+  },
+  "output_required": [
+    "immutable input identity and original source bindings",
+    "all validated nodes/actions/child multiplicities and same-root law",
+    "per-node r,D,delta,alpha,e,E,slack and exact kappa",
+    "regret root transport and contribution sum",
+    "local bound slack and Lipschitz slack contributions",
+    "signed baseline gain transport distinct from oracle transport",
+    "separate two-output probability transport and root deltas",
+    "each exact identity comparison with the original saved root field",
+    "complete false until every requested equality and final serialization succeeds",
+    "first_error plus completed prefix, integer/rational/gcd/compare counts and pre-reduction bit bounds"
+  ],
+  "forbidden": [
+    "prepare",
+    "recursive_catalogue",
+    "critic_fit",
+    "rollout",
+    "encoder forward",
+    "new teacher",
+    "policy retuning or choice from new scores",
+    "CAL/TEST reads",
+    "new labels",
+    "claiming a finite-law decomposition certifies population or production failures",
+    "replacing the cheap baseline with the common-scored-paid baseline"
+  ],
+  "implementation_owner": "runtime_hia source-only kernel and bounded runner; Root alone authorizes execution",
+  "work_limits_and_runtime": "must be separately frozen in the implementation package before a single Root invocation",
+  "actual": {
+    "invocations": 0,
+    "passed": null,
+    "per_node_contributions": null,
+    "root_transport_check": null
+  }
+}
