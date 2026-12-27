@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.minilm.build-v4.original-dispatch.v1",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6/minilm_start.py",
+      "build",
+      "56dde08a49c37eb27acc34efd0972b2cd9e86df8fa55949196c08f48859b4976",
+      "1b5cd31f964b6f14765ff2f8ce7d193098f15c6ad5e2498227fbb3910c7d2f42"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6",
+    "env": {},
+    "stdin": "",
+    "timeout_seconds": 4820,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "nice": 10,
+    "idempotency_key": "ndu-mm384-original11-warm-build-v4-desktop-282018-v1"
+  },
+  "dispatch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6/minilm_start.py",
+        "build",
+        "56dde08a49c37eb27acc34efd0972b2cd9e86df8fa55949196c08f48859b4976",
+        "1b5cd31f964b6f14765ff2f8ce7d193098f15c6ad5e2498227fbb3910c7d2f42"
+      ],
+      "created_unix_ms": 1798376181219,
+      "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6",
+      "env_keys": [],
+      "executable": "/usr/bin/python3.12",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2b792cde3-d253-3dbae",
+      "idempotency_key": "ndu-mm384-original11-warm-build-v4-desktop-282018-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b792cde3-d253-3dbae",
+      "request_digest": "965f6c1588666197c945930979fb6f7a616f85dafc7adf3d4205f731c16ad710",
+      "request_fingerprint": 10835498068215226000,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b792cde3-d253-3dbae"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b792cde3-d253-3dbae"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "authorization_file": {
+    "mode": 384,
+    "sha256": "1b5cd31f964b6f14765ff2f8ce7d193098f15c6ad5e2498227fbb3910c7d2f42",
+    "size": 3219,
+    "version": "2050:54472282:3219:1798376171959223185:1798376171963742155",
+    "written": 3219
+  },
+  "authorization_readback": {
+    "eof": true,
+    "path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/AUTH_build_v4.json",
+    "sha256": "1b5cd31f964b6f14765ff2f8ce7d193098f15c6ad5e2498227fbb3910c7d2f42",
+    "size": 3219,
+    "text": "{\n  \"schema\": \"hepta.minilm.qualification-AUTH.v1\",\n  \"approved\": true,\n  \"source_review_complete\": true,\n  \"materialization_complete\": true,\n  \"stage\": \"build\",\n  \"source_freeze\": {\n    \"bytes\": 3500,\n    \"sha256\": \"56dde08a49c37eb27acc34efd0972b2cd9e86df8fa55949196c08f48859b4976\"\n  },\n  \"source_root\": \"/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6\",\n  \"output_root\": \"/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v4\",\n  \"workspace\": \"/home/qian-qi/.cache/ndu-mm384-split-282018-v2/checkout_v1\",\n  \"cargo_home\": \"/home/qian-qi/.cache/ndu-mm384-split-282018-v2/cargo_home\",\n  \"target\": \"/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v2/target\",\n  \"compiler_profile\": {\n    \"bytes\": 64485,\n    \"sha256\": \"3d14dca9e869940e1a2d2aea319d02315b8860e9c537501f5986cf295911a69b\"\n  },\n  \"accepted_warm\": {\n    \"schema\": \"hepta.minilm.accepted-warm-target.v1\",\n    \"accepted_by_Root\": true,\n    \"source_host\": \"desktop\",\n    \"H\": {\n      \"host\": \"desktop\",\n      \"job_id\": \"1a2b77d9b46-d253-3d9cd\",\n      \"request_digest\": \"55c736576446febe98fbb88a209ef2d8cd05570ab820ae61db6febee22d58f84\",\n      \"exit_code\": 0,\n      \"complete\": true,\n      \"durable\": true,\n      \"terminal_confirmed\": true,\n      \"stdout_eof\": true,\n      \"stderr_eof\": true,\n      \"timed_out\": false,\n      \"cancelled\": false\n    },\n    \"source_publication\": \"727efee4031720f11a949c5fa3d2b00d4416cb33\",\n    \"actual_publication\": \"b6bdadd21716a46d4606ba63adcdf4c0a3fff322\",\n    \"source_pin\": {\n      \"bytes\": 54235,\n      \"sha256\": \"a5e232e41db7f1c96213401586103451b98131781b1965c397ab4a582f9b20ff\"\n    },\n    \"output_root\": \"/home/qian-qi/.cache/ndu-mm384-split-282018-v2/warm_target_admission_v3\",\n    \"manifest_pin\": {\n      \"bytes\": 626,\n      \"sha256\": \"f7c89eb993de0aad31c6c465a01f498d8487c462dbe0de61a0c86b8f5d55459d\"\n    },\n    \"result_pin\": {\n      \"bytes\": 26967,\n      \"sha256\": \"63b700295b66c5f03186e118ebae22e00805516c67aeeec3cfaa701b8fa5540b\"\n    },\n    \"target_manifest_pin\": {\n      \"bytes\": 3924797,\n      \"sha256\": \"7b145711f1151d20b754b72b8c78f19976aeddb2e09c780252941e25471575c5\"\n    },\n    \"decoded_manifest_pin\": {\n      \"bytes\": 19420468,\n      \"sha256\": \"b0b616d0053d15a2d665bcaf1b05854811086636e075986f6da02f063261a5ad\"\n    },\n    \"original_closed_build\": {\n      \"accepted_by_Root\": true,\n      \"normal_publication\": \"ec622f4fbdb4b77c2445c76fa95d2153f788e562\",\n      \"H\": {\n        \"host\": \"desktop\",\n        \"job_id\": \"1a2b70b4503-d253-3cdb1\",\n        \"request_digest\": \"7bc10b46d619fac0cd3af042a58763f9bc61a8e495df1a67d527860bdbb556c6\",\n        \"exit_code\": 1,\n        \"complete\": true,\n        \"durable\": true,\n        \"terminal_confirmed\": true,\n        \"stdout_eof\": true,\n        \"stderr_eof\": true,\n        \"timed_out\": false,\n        \"cancelled\": false\n      },\n      \"manifest\": {\n        \"bytes\": 1376,\n        \"sha256\": \"9f79f25cfa8f20fb3a76c9700545bec87fee54ceff92f583c6c21f0e474dc196\"\n      },\n      \"result\": {\n        \"bytes\": 7846626,\n        \"sha256\": \"0b8828dc8c20ce268564c417ee6881fdcd9873997b9e743e4756783ec3848205\"\n      },\n      \"owner_receipt\": {\n        \"bytes\": 4885,\n        \"sha256\": \"ac25efe841ca90664826c8c2cdd34826c107e5552342c5bc6d73d4dd1a13e2bd\"\n      }\n    }\n  }\n}\n",
+    "version": "2050:54472282:3219:1798376171959223185:1798376171963742155"
+  },
+  "warm_acceptance_commit": "b6bdadd21716a46d4606ba63adcdf4c0a3fff322",
+  "status_at_publication": "running",
+  "result": null
+}
