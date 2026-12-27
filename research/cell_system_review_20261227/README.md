@@ -157,7 +157,7 @@ alpha L<2 且 ||s||2>r/(1−alpha L/2) 时可推出正改进。这是条件性�
 
 [SVG](figures/ndu_credit_comparison.svg)、[源值](figures/SOURCE_VALUES.json)、[绘图程序](plot_results.py)。左右面板使用不同任务族，不能把面板均值差当作单因素干预效果。
 
-T4 原始 tar.gz 含完整 sources/inputs/curves/native journal；T5 原始 tar.gz 含本轮全部输入/曲线/日志，源码在 t5 与 t4/source，受 SOURCE_LOCK 绑定。T5 可用 `python3 -B t5/run_bounded.py /tmp/new-owned-T5-attempt` 运行一次新尝试；输出目录必须不存在。复现属于新执行，原始记录须保留。
+T4 源码在 t4/source；其原始 tar.gz 保留 source lock、输入、曲线和 native journal。T5 原始 tar.gz 保留本轮全部输入、曲线和日志，源码在 t5 与 t4/source，受 SOURCE_LOCK 绑定。T5 可用 `python3 -B t5/run_bounded.py /tmp/new-owned-T5-attempt` 运行一次新尝试；输出目录必须不存在。复现属于新执行，原始记录须保留。
 
 ## HeptaRuntime / Colab 实际复算
 
@@ -180,3 +180,11 @@ T4 原始 tar.gz 含完整 sources/inputs/curves/native journal；T5 原始 tar.
 在 main@90a0349 的完整工作区，原生 `just test -p codex-hepta-plasticity --locked --retries 0` 新鲜执行 exit0，**86/86通过，0失败、0跳过**，耗时111.18秒（含依赖获取与编译）。Cargo正常取得5个锁定Git依赖，包括原阻塞的crossterm；289个清单、配置和相关源码文件前后完全一致。没有改清单、锁文件或网络安全控制。
 
 先前 isolated86通过、最初缺依赖失败和一次Git CLI证书诊断失败均保留；它们没有被当作本轮标准入口的成功证据。现在该目标crate的标准workspace门已闭合，仍不代表全仓所有测试套件通过。[最终记录](validation/generator_workspace/FINAL_VALIDATION.json)、[运行记录](validation/generator_workspace/WORKSPACE_RUN.json)、[JUnit](validation/generator_workspace/workspace.junit.xml)。
+
+## T6 预声明：训练内回溯消除接受状态二周期
+
+[T6 协议](t6/PROTOCOL.json)、[方法推导](t6/METHOD.md)和[源码锁](t6/SOURCE_LOCK.json)在新族数据生成前固定。两个 tied-policy 臂使用共同最多48候选预算：固定提议步长与区间Armijo回溯；拒绝保持原状态并将下一步永久减半，接受不重置步幅，零实际更新停止并保留unused预算。所有候选均计入native调用和评价成本。
+
+新24族276001–276024、每族12训练/32后生成评估世界；旧三个循环族仅用已保存训练数据做回归，比较原T5固定48步终点，不计成新任务。上限4896次native调用。向外区间运算验证真实训练改善大于精确十进制1e-12，并满足固定Armijo条件；接受路径因此不能返回旧参数，但不保证新任务评估占优。
+
+此节记录执行前方案，实际结果以随后独立保存的T6结果为准。[复核与复现](REPRODUCE.md)提供T4/T5原始目录布局与只读核验命令。
