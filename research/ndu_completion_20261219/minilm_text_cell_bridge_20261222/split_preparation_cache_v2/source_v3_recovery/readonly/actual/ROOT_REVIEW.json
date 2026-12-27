@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.root.desktop-owner-compiler-observation-acceptance.v1",
+  "accepted": true,
+  "check_categories": {
+    "original_H": 1,
+    "H0_terminal_complete": 1,
+    "complete_closed_logs": 1,
+    "full_stdout_pin": 1,
+    "observation_complete": 1,
+    "not_qualification": 1,
+    "zero_side_effects": 7,
+    "unchanged_files": 1,
+    "five_original_metadata_pins": 5,
+    "five_input_before_after": 5,
+    "two_complete_passes": 1,
+    "declared_counts": 1,
+    "all_aliases_same": 116,
+    "alias_has_observed_target": 116,
+    "all_objects_same": 116,
+    "whole_pin_regular_metadata": 116,
+    "all_owner_bytes_same": 15,
+    "all_owner_object_join": 15,
+    "all_full_hash_reads": 242,
+    "all_reads_closed": 1,
+    "io_caps": 1,
+    "elapsed_bound": 1,
+    "compiler_bytes_unchanged": 1,
+    "only_libc_metadata_changed": 1,
+    "only_libc_owner_gate": 1,
+    "fresh_profile_exact_raw": 1,
+    "fresh_profile_is_observation": 1,
+    "exact_libc_tuple": 1,
+    "two_seed_differences": 1,
+    "descriptors_exact_windows_target_additions": 1
+  },
+  "check_count": 773,
+  "original_H": {
+    "host": "desktop",
+    "id": "1a2b634dc13-d253-3af6b",
+    "request_digest": "8b460bc31bf5c4b1f3ea5545099a9b0edadbd27993012d13c271ae95cdbfd572",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "dual_EOF": true
+  },
+  "stdout": {
+    "bytes": 462654,
+    "sha256": "523f0e8d69bff8559ed3b973e522210f10aba381b40958e8b2c03c39d0d5e07a",
+    "pages": 29
+  },
+  "source_publication": "15565c3504a6773c324ef0a0c56438cf97555488",
+  "dispatch_publication": "e96e978259fd4f98639a8f85053042b4516ff699",
+  "named_paths": 116,
+  "owner_roles": 15,
+  "compiler_paths": 97,
+  "hash_passes": 2,
+  "opens": 242,
+  "closes": 242,
+  "full_bytes_read": 1311643906,
+  "elapsed_seconds": 79.79373272900011,
+  "unchanged_owner_and_compiler_content": true,
+  "changed_compiler_metadata_only_libc": true,
+  "new_profile_pin": {
+    "bytes": 64485,
+    "sha256": "3d14dca9e869940e1a2d2aea319d02315b8860e9c537501f5986cf295911a69b"
+  },
+  "descriptor_changes": [
+    {
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/components",
+      "old_pin": {
+        "bytes": 265,
+        "sha256": "ca24bccf5b95770485613c3daa7abf17d833d152647b8f3cdffdbc50aebf7edb"
+      },
+      "current_pin": {
+        "bytes": 296,
+        "sha256": "e41e17dbaaf4c12b33c1d44093a9969cbd4f706338f2d983cf8477cd5a0363f9"
+      },
+      "current_version": "2050:52559912:296:1798347604890384117:1798347604890384117",
+      "exact_removed_entry": "rust-std-x86_64-pc-windows-gnu\n",
+      "only_addition_proved": "rust-std x86_64-pc-windows-gnu",
+      "no_file_mutated": true
+    },
+    {
+      "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/multirust-config.toml",
+      "old_pin": {
+        "bytes": 735,
+        "sha256": "eb9db71024b6ccb707658b4ee02862ee44417a742f081333597efd14d00e6eed"
+      },
+      "current_pin": {
+        "bytes": 822,
+        "sha256": "9c649aba769f0d52548b358600fee06490f45c288a31aa7721659bd1068b95ca"
+      },
+      "current_version": "2050:58785488:822:1798347606140847539:1798347606140847539",
+      "exact_removed_entry": "[[components]]\npkg = \"rust-std\"\ntarget = \"x86_64-pc-windows-gnu\"\nis_extension = false\n\n",
+      "only_addition_proved": "rust-std x86_64-pc-windows-gnu",
+      "no_file_mutated": true
+    }
+  ],
+  "accepted_libc_metadata": [
+    2050,
+    36488508,
+    33261,
+    0,
+    0,
+    2,
+    2125328,
+    "1797868309000000000",
+    "1798346058557242893"
+  ],
+  "accepted_libc_pin": {
+    "bytes": 2125328,
+    "sha256": "18840a43bdeaf17ca5ff5d8f05c1faf72eba59697d0f272594fd35aa6d3a8e8a"
+  },
+  "scope": "Accept exact current diagnostic identity for a separately frozen source_v3/build_v2 successor; no original gate waived and no Owner/compiler/qualification operation executed.",
+  "permitted_successor_changes": [
+    "desktop-only libc fixed path/pin/uid/gid/mode/nlink/exact9-stamp special read",
+    "new immutable desktop compiler profile with only observed libc metadata change",
+    "desktop TOOL_PLAN two manifest pins for exact added Windows-target descriptor entries",
+    "HOST_EPOCHS cascade pins and distinct source/build/auth/binding paths"
+  ],
+  "production_single_default_changed": false,
+  "all_blockers_closed": false,
+  "new_Owner_calls": 0,
+  "new_models": 0
+}
