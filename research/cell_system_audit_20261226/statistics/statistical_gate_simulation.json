@@ -1,0 +1,65 @@
+{
+  "seed": 20261226,
+  "selection": {
+    "model": "independent N(0,1) candidate score errors; all true gains zero",
+    "candidates": 100,
+    "naive_per_candidate_5pct": {
+      "false_acceptances": 19899,
+      "replications": 20000,
+      "rate": 0.99495,
+      "binomial_95_interval": [
+        0.9938671276924441,
+        0.9958848655299091
+      ]
+    },
+    "bonferroni_5pct_family": {
+      "false_acceptances": 978,
+      "replications": 20000,
+      "rate": 0.0489,
+      "binomial_95_interval": [
+        0.04595193198518415,
+        0.05198006330819969
+      ]
+    },
+    "theoretical_naive_family_error": 0.994079470779666,
+    "theoretical_bonferroni_family_error": 0.04878246975766576,
+    "mean_selected_score_error_in_standard_errors": 2.5088838752718825
+  },
+  "sequential": {
+    "model": "one frozen candidate; iid fair paired differences D in {-1,+1}",
+    "first_look": 32,
+    "last_look": 2048,
+    "alpha": 0.05,
+    "betting_fraction_fixed_before_data": 0.1,
+    "results": {
+      "naive_exact_fixed_n_test_repeated": {
+        "false_acceptances": 3384,
+        "replications": 10000,
+        "rate": 0.3384,
+        "binomial_95_interval": [
+          0.32912429532332166,
+          0.34776990253452633
+        ]
+      },
+      "e_process": {
+        "false_acceptances": 498,
+        "replications": 10000,
+        "rate": 0.0498,
+        "binomial_95_interval": [
+          0.04561810360877032,
+          0.054246490747392996
+        ]
+      },
+      "telescoping_hoeffding": {
+        "false_acceptances": 0,
+        "replications": 10000,
+        "rate": 0.0,
+        "binomial_95_interval": [
+          0.0,
+          0.0003688199146187622
+        ]
+      }
+    },
+    "interpretation": "Null simulation only; error validity comes from stated independence/boundedness and martingale/union-bound arguments."
+  }
+}
