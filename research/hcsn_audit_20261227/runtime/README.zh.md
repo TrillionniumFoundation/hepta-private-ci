@@ -8,7 +8,7 @@
 
 同一请求最终为 `COLLECTED`，预期产物缺失数为零；本次创建的 Colab runtime 已由 collect 释放，`release.phase=released`，`release_submit_attempts=1`。没有接管他人的 runtime。
 
-当前 HIA 有真实整数原生后端和 Q30 边界子算子，没有已发布的 FP64/exp/log/CDF/矩阵数值 ABI。Q30 原生执行不能写成整个 HCSN 已由 HIA 原生训练。历史 Q30 公开包有五份脱敏回执与原 manifest 字节哈希不同；其中 build 回执已完成原始/公开版本全字段核对，只相差六个路径字符串。
+当前 HIA 有真实整数原生后端和 Q30 边界子算子，没有已发布的 FP64/exp/log/CDF/矩阵数值 ABI。Q30 原生执行不能写成整个 HCSN 已由 HIA 原生训练。历史 Q30 公开包有五份脱敏回执与原 manifest 字节哈希不同；build、capture metadata 与 task cost 三份已完成原始/公开版本全字段核对，分别只相差六个、一个、一个已观察路径字符串。
 
 ## 1. 范围与集成
 
@@ -53,7 +53,11 @@ HIA 可优先承接有误差预算的热点算子、边界松弛和受约束推�
 
 `Q30_RETAINED_BYTE_REVIEW.json` 和 `Q30_PUBLIC_PACKAGE_INDEX.json` 对照原 manifest。五份差异回执是 FORMAT_RECEIPT、BUILD_RECEIPT、CAPTURE_METADATA、COST_LEDGER_TASK、SUPPLEMENTAL_EXECUTION。
 
-`Q30_BUILD_PUBLIC_PROJECTION.json` 给出完整 build 字段核对：原始 8,336 字节，公开 7,942 字节；所有 keys、list lengths 及其余 leaf values 相同，六个精确 JSON pointer 被替换为 `/REDACTED_LOCAL_PATH`。按同样紧凑序列化可精确得到公开字节。未发布原私有路径；其他四份回执未声称完成原始字段等价证明。
+`Q30_BUILD_PUBLIC_PROJECTION.json` 给出完整 build 字段核对：原始 8,336 字节，公开 7,942 字节；所有 keys、list lengths 及其余 leaf values 相同，六个精确 JSON pointer 被替换为 `/REDACTED_LOCAL_PATH`。按同样紧凑序列化可精确得到公开字节。
+
+后续 [q30_remaining](q30_remaining/README.zh.md) 从实际保留目录取回 capture metadata 与 task cost 的完整原件，两者 SHA256 均精确匹配旧 manifest；分别只有一个路径字符串改变，其余 47 与 56 个叶值相同。比较器保留精确 JSON 数值 token，原 token 位置替换后与公开字节完全相同；七项功能检查含大整数差异、重复键和非法空白拒绝。底层完整成本 artifact 另读完九页、588,827 字节并命中原 SHA256，未将它当作包装回执。原私有路径和 payload 没有发布。
+
+FORMAT_RECEIPT 与 SUPPLEMENTAL_EXECUTION 的完整原件仍未取回；限定目录和文件名搜索零命中，历史进程清单接口另报实际分页源界限错误。已有成功日志不能替代整个原件的字节身份。两项保持未闭合，原清单未改写。
 
 原 `qualify_native.py` 会拒绝仅有公开脱敏 build 回执的原绑定，这是正确的身份行为。原 manifest/binding 未被改写；重现需取得原回执，或建立新的独立资格与绑定。
 
