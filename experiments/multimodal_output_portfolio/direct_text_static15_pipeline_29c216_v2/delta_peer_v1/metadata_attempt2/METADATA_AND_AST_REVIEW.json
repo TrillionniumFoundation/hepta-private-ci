@@ -1,0 +1,4719 @@
+{
+  "AST_source_files": [
+    "execute_once.py",
+    "fixed_admission.py",
+    "fixed_checkpoint.py",
+    "fixed_evidence.py",
+    "fixed_inputs.py",
+    "fixed_io.py",
+    "fixed_smooth.py",
+    "fixed_static15.py",
+    "fixed_targets.py",
+    "run_fixed.py",
+    "runtime_contract.py",
+    "vendor_direct/direct_live.py",
+    "vendor_direct/direct_support.py",
+    "vendor_direct/direct_target_cache.py",
+    "vendor_direct/once_support.py",
+    "vendor_direct/run_direct_once.py",
+    "vendor_direct/saved_checkpoint.py",
+    "vendor_direct/science_common.py",
+    "vendor_direct/supervised_terminal.py",
+    "vendor_direct/vector_retention.py",
+    "vendor_parent/core/modal_actuators.py",
+    "vendor_parent/core/modal_error_contract.py",
+    "vendor_parent/core/modal_execution.py",
+    "vendor_parent/core/modal_finite_objective.py",
+    "vendor_parent/core/modal_finite_table.py",
+    "vendor_parent/core/modal_native_adapter.py",
+    "vendor_parent/core/modal_path_budget.py",
+    "vendor_parent/core/modal_proposals.py",
+    "vendor_parent/core/modal_recording.py",
+    "vendor_parent/core/modal_study.py",
+    "vendor_parent/core/visible_modal_critic.py",
+    "vendor_parent/research/mm4_contract.py",
+    "vendor_parent/research/mm4_direct.py",
+    "vendor_parent/research/mm4_direction_math.py",
+    "vendor_parent/research/mm4_fees.py",
+    "vendor_parent/research/mm4_inputs.py",
+    "vendor_parent/research/mm4_phase_control.py",
+    "vendor_parent/research/mm4_restore.py",
+    "vendor_parent/research/mm4_result.py",
+    "vendor_parent/research/mm4_stage_a.py",
+    "vendor_parent/research/mm4_stage_b.py",
+    "vendor_parent/research/mm4_target_cache.py",
+    "vendor_parent/research/mm4_targets.py",
+    "vendor_parent/research/mm4_training.py",
+    "vendor_parent/runner/mm4_archive.py",
+    "vendor_parent/runner/mm4_artifacts.py",
+    "vendor_parent/runner/mm4_environment.py",
+    "vendor_parent/runner/mm4_public.py",
+    "vendor_parent/runner/mm4_readback.py",
+    "vendor_parent/runner/mm4_recording.py",
+    "vendor_parent/runner/mm4_recovery.py",
+    "vendor_parent/runner/mm4_resume.py",
+    "vendor_parent/runner/mm4_typed.py",
+    "vendor_parent/runner/run_modal4.py",
+    "vendor_parent/vendor/a72g_typed.py",
+    "vendor_parent/vendor/actor72_io.py",
+    "vendor_parent/vendor/actor72_support.py",
+    "vendor_parent/vendor/hcsn_weighted_adapter.py",
+    "vendor_parent/vendor/initial_walsh_field.py",
+    "vendor_parent/vendor/learned_mass_readout.py",
+    "vendor_parent/vendor/memory_codec.py",
+    "vendor_parent/vendor/n4_fraction.py",
+    "vendor_parent/vendor/n4_retention.py",
+    "vendor_parent/vendor/n4_return_pack.py",
+    "vendor_parent/vendor/n4_return_reader.py",
+    "vendor_parent/vendor/native_c0_client.py",
+    "vendor_parent/vendor/native_weighted_adapter.py",
+    "vendor_parent/vendor/natural400_adaptive_actor_core.py",
+    "vendor_parent/vendor/natural400_common.py",
+    "vendor_parent/vendor/natural400_heads.py",
+    "vendor_parent/vendor/natural400_input.py",
+    "vendor_parent/vendor/natural400_kernel.py",
+    "vendor_parent/vendor/natural400_learned_composed.py",
+    "vendor_parent/vendor/natural400_media.py",
+    "vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+    "vendor_parent/vendor/natural400_readout.py",
+    "vendor_parent/vendor/natural400_runtime.py",
+    "vendor_parent/vendor/natural400_terminal.py",
+    "vendor_parent/vendor/ndu_weighted_driver.py",
+    "vendor_parent/vendor/neural_media_codecs.py",
+    "vendor_parent/vendor/qvi_batch.py",
+    "vendor_parent/vendor/tb2_alignment.py",
+    "vendor_parent/vendor/text_block.py"
+  ],
+  "actual_Python314_compile_or_runtime_verified": false,
+  "archive": {
+    "bytes": 530268,
+    "sha256": "eb6f8ad47ff0e37ef9043471ad4307c267fbf0ccba801a4c1a2c99ad79f99b0a"
+  },
+  "candidate_functions_or_fixtures": 0,
+  "candidate_imports": 0,
+  "changed": {
+    "execute_once.py": {
+      "change": "last finally return moved immediately after same try",
+      "new": {
+        "bytes": 16912,
+        "sha256": "70a4f6c12b79cd751a9d2443aa5c4107f655be3e3581bfc559ce7b53ce597db3"
+      },
+      "old": {
+        "bytes": 16916,
+        "sha256": "dbef2a259bc1fa4b4da0e71b6cff8cb75047af941b056ea0bbd053322916253e"
+      }
+    },
+    "run_fixed.py": {
+      "change": "last finally return moved immediately after same try",
+      "new": {
+        "bytes": 19117,
+        "sha256": "51cf0a75b1d3c1858d655f8ff9dba6f0723a9f5970d53e4856a2d72c6bddd312"
+      },
+      "old": {
+        "bytes": 19121,
+        "sha256": "53b2a4cfd641b8e3e38364549538c92453d4425dacf74a56456330c417f0f417"
+      }
+    }
+  },
+  "check_count": 913,
+  "checks": [
+    {
+      "details": null,
+      "name": "old_manifest",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_manifest",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same148_names",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:COUNT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:COUNT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:DATA_BINDINGS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:DATA_BINDINGS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:PROTOCOL_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:PROTOCOL_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:REFERENCE_CONTROL_BINDING.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:REFERENCE_CONTROL_BINDING.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:RUNTIME_INPUT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:RUNTIME_INPUT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/T_bias.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/T_bias.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/T_weight.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/T_weight.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/after_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/after_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/after_npz.npz",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/after_npz.npz",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/hard_after.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/hard_after.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/old_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/old_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/old_reader_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/old_reader_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/old_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/old_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/parameters.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/parameters.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/payload_comparisons.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/payload_comparisons.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/public_binding.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/public_binding.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/raw_after_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/raw_after_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/raw_after_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/raw_after_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/readback_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/readback_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/readback_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/readback_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/readback_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/readback_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/readback_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/readback_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_0_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_0_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_0_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_0_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_1_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_1_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_1_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_1_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_2_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_2_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_2_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_2_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_3_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_3_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/ref_3_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/ref_3_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_process.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_process.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_request.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_request.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_root_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_root_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_source_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_source_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_control_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_control_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/reference_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/reference_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/training_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/training_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/training_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/training_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/training_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/training_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:data/training_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:data/training_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:execute_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:execute_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_admission.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_admission.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_evidence.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_evidence.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_smooth.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_smooth.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_static15.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_static15.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_targets.patch",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_targets.patch",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:fixed_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:fixed_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:run_fixed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:run_fixed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:runtime_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:runtime_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/DEPENDENCIES.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/DEPENDENCIES.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/direct_live.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/direct_live.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/direct_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/direct_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/direct_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/direct_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/once_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/once_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/run_direct_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/run_direct_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/science_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/science_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_direct/vector_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_direct/vector_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/REVISION.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/REVISION.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_identity:vendor_parent/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "new_identity:vendor_parent/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "details": [
+        "execute_once.py",
+        "run_fixed.py",
+        "runtime_contract.py"
+      ],
+      "name": "exactly_three_changed",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "145_payloads_identical",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "83_python_AST",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "execute_once.py:one_main_finally",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "execute_once.py:old_final_statement_return",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "execute_once.py:exact_AST_transposition",
+      "passed": true
+    },
+    {
+      "details": [],
+      "name": "execute_once.py:no_finally_escape",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "run_fixed.py:one_main_finally",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "run_fixed.py:old_final_statement_return",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "run_fixed.py:exact_AST_transposition",
+      "passed": true
+    },
+    {
+      "details": [],
+      "name": "run_fixed.py:no_finally_escape",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "only_four_runtime_identity_literals",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "all_four_runtime_identities_differ",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:count",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/DEPENDENCIES.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/direct_live.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/direct_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/direct_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/once_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/run_direct_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/science_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_direct/vector_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/REVISION.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "unchanged_inherited_files:vendor_parent/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:count",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/T_bias.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/T_weight.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/after_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/after_npz.npz",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/hard_after.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/old_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/old_reader_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/old_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/parameters.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/payload_comparisons.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/public_binding.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/raw_after_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/raw_after_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/readback_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/readback_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/readback_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/readback_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_0_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_0_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_1_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_1_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_2_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_2_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_3_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/ref_3_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/training_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/training_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/training_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/training_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_process.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_request.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_root_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_source_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "same_saved_input_payloads:data/reference_control_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet_namespace149",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:COUNT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:DATA_BINDINGS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:PROTOCOL_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:REFERENCE_CONTROL_BINDING.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:RUNTIME_INPUT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/T_bias.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/T_weight.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/after_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/after_npz.npz",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/hard_after.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/old_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/old_reader_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/old_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/parameters.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/payload_comparisons.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/public_binding.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/raw_after_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/raw_after_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/readback_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/readback_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/readback_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/readback_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_0_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_0_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_1_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_1_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_2_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_2_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_3_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/ref_3_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_process.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_request.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_root_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_source_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_control_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/reference_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/training_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/training_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/training_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:data/training_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:execute_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_admission.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_evidence.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_smooth.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_static15.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_targets.patch",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:fixed_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:run_fixed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:runtime_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/DEPENDENCIES.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/direct_live.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/direct_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/direct_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/once_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/run_direct_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/science_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_direct/vector_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/REVISION.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet:vendor_parent/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_whole_pin",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "ZIP149_unique_exact_namespace",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/COUNT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/COUNT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/DATA_BINDINGS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/DATA_BINDINGS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/PROTOCOL_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/PROTOCOL_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/REFERENCE_CONTROL_BINDING.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/REFERENCE_CONTROL_BINDING.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/RUNTIME_INPUT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/RUNTIME_INPUT_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/T_bias.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/T_bias.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/T_weight.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/T_weight.f64le",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/after_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/after_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/after_npz.npz",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/after_npz.npz",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/hard_after.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/hard_after.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/old_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/old_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/old_reader_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/old_reader_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/old_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/old_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/parameters.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/parameters.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/payload_comparisons.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/payload_comparisons.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/public_binding.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/public_binding.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/raw_after_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/raw_after_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/raw_after_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/raw_after_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/readback_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/readback_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/readback_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/readback_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/readback_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/readback_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/readback_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/readback_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_0_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_0_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_0_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_0_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_1_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_1_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_1_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_1_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_2_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_2_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_2_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_2_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_3_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_3_0.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/ref_3_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/ref_3_1.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_manifest.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_process.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_process.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_request.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_request.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_root_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_root_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_source_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_source_admission.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_control_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_control_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/reference_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/reference_result.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/training_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/training_logs.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/training_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/training_status.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/training_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/training_stderr.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/data/training_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/data/training_stdout.raw",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/execute_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/execute_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_admission.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_admission.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_evidence.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_evidence.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_smooth.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_smooth.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_static15.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_static15.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_targets.patch",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_targets.patch",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/fixed_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/fixed_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/run_fixed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/run_fixed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/runtime_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/runtime_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/DEPENDENCIES.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/DEPENDENCIES.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/direct_live.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/direct_live.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/direct_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/direct_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/direct_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/direct_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/once_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/once_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/run_direct_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/run_direct_once.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/science_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/science_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_direct/vector_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_direct/vector_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/INHERITANCE_PINS.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/REVISION.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/REVISION.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/THEORY_AND_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/EMBEDDING_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/ENVIRONMENT_LOCK.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/EXPOSURE_BINDING.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/NATIVE_ORIGIN.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/OBSERVED_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/ORIGINAL_T_FEE_CONTRACT.txt",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/PRIVATE_SOURCE_BINDING.metadata.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/RECOVERY_CONTRACT.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/RECOVERY_PRIOR_EXECUTOR_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/RECOVERY_PRIOR_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/bindings/ROOT_PUBLIC_INPUT_REVIEW.original.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_actuators.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_error_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_execution.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_finite_objective.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_finite_table.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_native_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_path_budget.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_proposals.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/modal_study.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/core/visible_modal_critic.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_contract.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_direct.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_direction_math.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_fees.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_inputs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_phase_control.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_restore.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_result.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_stage_a.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_stage_b.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_target_cache.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_targets.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/research/mm4_training.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/CLASS_REGISTRY.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_archive.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_artifacts.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_environment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_public.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_readback.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_recording.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_recovery.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_resume.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/mm4_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/runner/run_modal4.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/a72g_typed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/actor72_io.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/actor72_support.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/hcsn_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/initial_walsh_field.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/learned_mass_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/memory_codec.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/n4_fraction.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/n4_retention.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/n4_return_pack.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/n4_return_reader.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/native_c0_client.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/native_weighted_adapter.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_adaptive_actor_core.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_common.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_heads.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_input.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_kernel.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_learned_composed.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_media.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_objective_adaptive_actor_native.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_readout.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_runtime.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/natural400_terminal.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/ndu_weighted_driver.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/qvi_batch.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/tb2_alignment.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_plain:source/vendor_parent/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "zip_SHA_CRC_EOF:source/vendor_parent/vendor/text_block.py",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "wire_preparer_exact",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "gzip_exact_packet",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "normal_exact_wire",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "normal_exact_installer",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "normal_install_key",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "normal_install_resources",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "plan:preparer",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "plan:wire",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "plan:source_packet",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "plan:gzip",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "plan:source_manifest",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "packet_and_plan_root",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "installer_only_identity_delta",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "science_normal_root_key",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "science_normal_unchanged_caps",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "science_entry_manifest",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_peer_unchanged:HANDOFF.json",
+      "passed": true
+    },
+    {
+      "details": null,
+      "name": "old_peer_unchanged:REVIEW_ZH.md",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.4677559449992259,
+  "installer_AST": true,
+  "new_identities": {
+    "OPERATION_KEY": "ndu-direct-text-static15-first-29c21622-20261227-v2",
+    "OUTPUT_ROOT": "/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v2/first_pipeline_v2",
+    "PROFILE": "ndu.direct-text.fixed-static15-pipeline.v2",
+    "SOURCE_ROOT": "/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v2/source"
+  },
+  "new_manifest": {
+    "bytes": 22999,
+    "sha256": "833209d18a4bf208cf06927b6f628b3f45d599d7ec9fae65278ccec1d43d048c"
+  },
+  "old_identities": {
+    "OPERATION_KEY": "ndu-direct-text-static15-first-29c21622-20261227-v1",
+    "OUTPUT_ROOT": "/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v1/first_pipeline_v1",
+    "PROFILE": "ndu.direct-text.fixed-static15-pipeline.v1",
+    "SOURCE_ROOT": "/home/qian-qi/work/ndu-direct-text-static15-29c21622-20261227-v1/source"
+  },
+  "old_manifest": {
+    "bytes": 22999,
+    "sha256": "9f9734f3287a0662106cb2609be120c394e6358fcd448679ee22463a65bc11cc"
+  },
+  "packet": {
+    "bytes": 2852449,
+    "sha256": "0bf4394c4a9d3e5638d3dcdb21e668dcc97c09aedabd8c0ae9c629a940d9e7df"
+  },
+  "passed": true,
+  "schema": "repo-audit.static15.v2-delta.metadata.v1",
+  "scientific_calls": 0
+}
