@@ -1,0 +1,43 @@
+{
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/executor/execute_readout_pure.py",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/frozen_source",
+    "--executor",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/executor",
+    "--source-manifest",
+    "23314733bbc814c8be48c416b35ae9bfddbee0e09739c406dacf0a82e443eb5c",
+    "--executor-manifest",
+    "795737afaa0f9c6e67ef7189e3865bafad83902b7a2ca3b86539942b3f64bd30",
+    "--published-commit",
+    "ACTUAL_PUBLISHED_COMMIT",
+    "--publication",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "--publication-sha256",
+    "ACTUAL_PUBLICATION_SHA256",
+    "--input-binding",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/ROOT_INPUT_BINDING.json",
+    "--input-binding-sha256",
+    "ACTUAL_INPUT_SHA256",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1/first_qualification_v1"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-adaptive-readout-pure-29c21622-20261226-v1",
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.12",
+  "host": "desktop",
+  "idempotency_key": "ndu-adaptive-readout-pure-first-29c21622-20261226-v1",
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "timeout_seconds": 300
+}

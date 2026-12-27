@@ -1,0 +1,25 @@
+{
+  "each_stream": [
+    "offset == 0",
+    "eof is True",
+    "bytes_hex consists of lower-case complete bytes",
+    "decoded hex == UTF-8 text bytes",
+    "len(bytes) == next_offset == size <= 1048576",
+    "status.log_bytes[stream] == {seen: len, stored: len}",
+    "status.log_synced[stream] is True",
+    "status.log_truncated[stream] is False",
+    "status.log_errors[stream] is None"
+  ],
+  "job_id": "status.job_id == logs.job_id == original successful encoder job",
+  "note": "The same full-stream gate is also applied to the actual pure10 qualification normal. Raw file bytes, not a rewritten projection, provide status/logs pins.",
+  "status": {
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  }
+}

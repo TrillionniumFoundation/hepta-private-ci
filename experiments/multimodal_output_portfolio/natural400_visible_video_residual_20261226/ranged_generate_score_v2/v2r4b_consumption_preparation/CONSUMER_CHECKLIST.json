@@ -1,0 +1,158 @@
+{
+  "actual_scientific_success_observed": false,
+  "all_pending_actual_success_flags_remain_false": true,
+  "checklist_is_not_runtime_approval": true,
+  "consumption_scope": {
+    "consumed_public_files": 128,
+    "new_consumer_does_expand_all_upstream_typed_graphs": false,
+    "new_consumer_does_recheck_all_upstream_member_CRCS": false,
+    "new_consumer_does_stream_whole_ZIP_hashes": true,
+    "requires_original_actual_full_readback_and_root_acceptance": true
+  },
+  "gates": [
+    {
+      "consumer": "range_recovered_encoder.encoder",
+      "id": "C01",
+      "required": [
+        "published V2r4b commit and current MF",
+        "original publication/input admission/posthash all agree",
+        "exact source52 and inherited vendor30/shared5"
+      ],
+      "scope": "actual source and execution"
+    },
+    {
+      "consumer": "range_stage_common.normal",
+      "id": "C02",
+      "required": [
+        "same actual job",
+        "all status and both complete stream conditions in NORMAL_SUCCESS_CONTRACT.json"
+      ],
+      "scope": "successful normal"
+    },
+    {
+      "consumer": "range_recovered_encoder.encoder",
+      "id": "C03",
+      "required": [
+        "whole ZIP actual bytes/SHA",
+        "all original members SHA/CRC/EOF previously actually checked and accepted by root",
+        "PROCESS/RESULT/RECEIPT passed with empty finalization errors",
+        "no current FAILURE/FINALIZATION_FAILURE/STORAGE_FAILURE"
+      ],
+      "scope": "original archive and finalization"
+    },
+    {
+      "consumer": "range_recovered_prior.admit_prior; range_recovered_returns.check_returns",
+      "id": "C04",
+      "required": [
+        "old FAILED is unchanged",
+        "whole old archive/read-only audit identities unchanged",
+        "303 old frames/212 captures",
+        "29 original F32 pairs exact",
+        "old model89 => only new pool90",
+        "old thirtieth hook remains null"
+      ],
+      "scope": "old failed prefix retained"
+    },
+    {
+      "consumer": "range_recovered_returns.check_returns",
+      "id": "C05",
+      "required": [
+        "34 processors/34 forward/35 pooling actually returned and recorded/durable",
+        "103 new stage requests only",
+        "all IDs90..192; no open/attempted-without-return/log errors",
+        "combined actual64 processors/forward/pooling"
+      ],
+      "scope": "new scientific suffix"
+    },
+    {
+      "consumer": "range_recovered_returns.durable_close/check_returns",
+      "id": "C06",
+      "required": [
+        "118 old names +139 new names =257; exact manifests/frame identities",
+        "8 new auxiliary saved returns",
+        "250 capture/105 event/355 frame final ACK",
+        "all groups contiguous/bounded; no pending/poisoned/open tail",
+        "old30th hook gap is not filled from planned counts"
+      ],
+      "scope": "typed records and ACK"
+    },
+    {
+      "consumer": "range_recovered_encoder.encoder; inherited actual erp_storage_gate",
+      "id": "C07",
+      "required": [
+        "pure10 V2 actual successful source/input/normal/10 reports and5 expected failures",
+        "both complete archives",
+        "unchanged exact shared5 and observed79 checks",
+        "full original normal streams additionally matched"
+      ],
+      "scope": "actual group qualification"
+    },
+    {
+      "consumer": "range_recovered_encoder.encoder; range_stage_inputs.environment",
+      "id": "C08",
+      "required": [
+        "fixed interpreter/39 packages/10 transformer source identities",
+        "actual15 model assets pre/post hash",
+        "fixed LFS or Git identity",
+        "no target reads or model training/download in encoder"
+      ],
+      "scope": "model and environment"
+    },
+    {
+      "consumer": "range_recovered_encoder.encoder",
+      "id": "C09",
+      "required": [
+        "fixed selected8351B/7ac4267d and original input46136B/458e5156",
+        "all16 original episodes/order/participant/group/public split/commitment",
+        "64 observed original bytes copied exactly",
+        "64 F32 pairs6144B with raw/unit3072B hashes",
+        "old29 pairs identical"
+      ],
+      "scope": "original64 public inputs"
+    },
+    {
+      "consumer": "range_stage_inputs.owner",
+      "id": "C10",
+      "required": [
+        "exact668B original binding accepted by root",
+        "17 original F64 parameter blocks/825327 words",
+        "original export manifest/source owner seals",
+        "no reconstruction from edit codes"
+      ],
+      "scope": "owner"
+    },
+    {
+      "consumer": "range_generation_gate.close_readback; range_target_release.release_targets",
+      "id": "C11",
+      "required": [
+        "all48 bundles/192 hard payloads produced before any target body opens",
+        "generation close plus full frame/payload readback",
+        "GENERATION_CLOSED.json and unchanged public ready proof",
+        "then and only then16 target descriptors+64 target payload paths allowed",
+        "retain original target bytes before checking/scoring"
+      ],
+      "scope": "conditional target release"
+    },
+    {
+      "consumer": "execute_range_generate_score; run_range_generate_score",
+      "id": "C12",
+      "required": [
+        "root actual publication + complete input bytes SHA + original normal request read back",
+        "unique fixed key and unchanged300/330/450 budgets",
+        "child process/complete artifacts/full output ZIP and original normal all pass before reporting success",
+        "failure prefixes retained; no auto rerun"
+      ],
+      "scope": "actual generation outcome"
+    }
+  ],
+  "schema": "natural400.generation-v2r4b-consumer-checklist.v1",
+  "source_commit": "8fc6244e763113d21e8841114b7e8a694e8d6f90",
+  "source_manifest": {
+    "bytes": 8187,
+    "sha256": "b85b417b91cc11a8bf75e0357229fc1d86feb4bb88bee0f94d866872bb908d20"
+  },
+  "upstream_candidate_source_manifest": {
+    "bytes": 8535,
+    "sha256": "b4891e5ab4fb5e17437c80b4da0097908f69a894b4511614999b72b08fcbd3f1"
+  }
+}

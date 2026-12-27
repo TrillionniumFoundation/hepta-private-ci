@@ -1,0 +1,50 @@
+--- prior/execute_group_storage.py
++++ executor/execute_readout_pure.py
+@@ -1,4 +1,4 @@
+-"""Stdlib supervisor for exactly ten group storage cases under the revised harness; zero model calls."""
++"""Stdlib supervisor for eight unchanged readout cases; full typed readback and zero model calls."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -15,7 +15,7 @@
+ from checked_io import write_bytes,write_json,write_all,report_error
+ from outer_support import copy_members,preserve,record
+ from natural400_identity import sources,publication,hex_id
+-from group_storage_success import validate
++from arp_success import validate
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+@@ -37,11 +37,11 @@
+         ef=sources(executor,"EXECUTOR_MANIFEST.json",args.executor_manifest)
+         plan=json.loads((executor/"EXECUTION_PLAN.json").read_bytes())
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes());policy=protocol["resources"]
+-        if (plan.get("schema")!="hepta.initial-law.group-storage-execution.v2"
++        if (plan.get("schema")!="natural400.readout-pure-execution.v1"
+             or plan.get("source_manifest_sha256")!=args.source_manifest
+             or plan.get("resources")!=policy
+-            or protocol.get("schema")!="hepta.initial-law.group-storage-protocol.v2"
+-            or plan.get("science_entry")!="run_group_storage.py"):
++            or protocol.get("schema")!="natural400.readout-pure-protocol.v1"
++            or plan.get("science_entry")!="run_readout_pure.py"):
+             raise ValueError("Same new profile, complete plan and resource identity")
+         raw=args.publication.read_bytes()
+         write_bytes(out/"PUBLICATION.original.json",raw)
+@@ -54,7 +54,7 @@
+         if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=args.input_binding_sha256:
+             raise ValueError("Actual root input binding")
+         binding=json.loads(raw)
+-        if (binding.get("schema")!="hepta.initial-law.group-storage-input.v2"
++        if (binding.get("schema")!="natural400.readout-pure-input.v1"
+             or binding.get("source_manifest_sha256")!=args.source_manifest
+             or binding.get("source_commit")!=args.published_commit
+             or binding.get("execution_authorized") is not True):
+@@ -68,7 +68,7 @@
+         if python!=plan["python"]:raise ValueError("Fixed existing minimal environment interpreter")
+         frozen=copy_members(source,out/"source",sf,"SOURCE_MANIFEST.json")
+         copy_members(executor,out/"executor",ef,"EXECUTOR_MANIFEST.json")
+-        command=[python,"-I","-B",str(frozen/"run_group_storage.py"),
++        command=[python,"-I","-B",str(frozen/"run_readout_pure.py"),
+             "--source-manifest",args.source_manifest,"--published-commit",args.published_commit,
+             "--input-binding",str(out/"INPUT_BINDING.original.json"),
+             "--input-binding-sha256",args.input_binding_sha256,"--output",str(out/"science")]

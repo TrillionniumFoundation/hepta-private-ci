@@ -1,0 +1,56 @@
+{
+  "VJP_FD": 0,
+  "candidate_imports": 0,
+  "findings": [
+    "VJP keeps legacy mass term (1-lambda), added all-cell mass term and the parameter/mix terms with the same 1/8 scale.",
+    "Forward computes true learned endpoint at lambda0; copying old output does not erase one-sided mix derivative.",
+    "Exact per-cell L1 domain and actual returned feature margin are separate admissions; original words are not clipped or normalized.",
+    "Composed path owns actual readout and leaves old head generic entry unchanged; actual head arithmetic remains 16-wide.",
+    "Core binds readout owner into owner/tree/node provenance; actor/kernel boundary features unchanged.",
+    "Adjoint accumulates readout parameter bars per node and state bars into original carry; one aggregate root initial and one input bridge pullback remain."
+  ],
+  "git_ref_changes": 0,
+  "limitations": [
+    "Not a full10-module review: cases/reference/parameter entry/outer were not reviewed here.",
+    "Tape/owner seals are accidental-change provenance, not unforgeable authentication.",
+    "Exact lambda0 forward claim is on states admitted by the new additional domain, not equality of all old/new admissible sets.",
+    "No actual full-tree or hard-quality result; no production cost calibration.",
+    "The older straight-line planned counts in observability v1 are not asserted as this endpoint-branch implementation exact counts; work() treats scalar complements/copies separately."
+  ],
+  "model_calls": 0,
+  "packet": {
+    "bytes": 97452,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_adaptive_readout_v1/REVIEW_PACKET_V1.json",
+    "sha256": "53c1201d7c2ceaa19b1672cf0b07abf5de0cf4e41055f8f1db84bac91daa236d"
+  },
+  "qualification_runs": 0,
+  "reviewed": [
+    {
+      "bytes": 9223,
+      "path": "learned_mass_readout.py",
+      "scope": "full source",
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
+    },
+    {
+      "bytes": 4360,
+      "path": "natural400_learned_composed.py",
+      "scope": "full source",
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
+    },
+    {
+      "bytes": 5336,
+      "path": "natural400_walsh_readout_adjoint.py",
+      "scope": "full source",
+      "sha256": "5b71e7c2255bc76f3b5c379f9e19e7b4661060086dc4a6f4109e62dfe7508791"
+    },
+    {
+      "bytes": 21657,
+      "path": "natural400_walsh_readout_core.py",
+      "scope": "full exact diff from previously read 427 core",
+      "sha256": "7aabca45338eb21c605e66cabc6e648d279373ab9585f8e51d2038bed53c7b58"
+    }
+  ],
+  "schema": "ndu.learned-readout.narrow-source-review.v1",
+  "scope_blocker_found": false,
+  "source_edits": 0
+}
