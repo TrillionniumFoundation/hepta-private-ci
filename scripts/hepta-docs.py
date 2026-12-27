@@ -425,6 +425,11 @@ def canonical_exact_path(value, label, *, git_path=False):
     return normalized
 
 
+def canonical_git_path(value, label):
+    """Validate the original literal Git-path API with the current exact parser."""
+    return canonical_exact_path(value, label, git_path=True)
+
+
 def is_exact_path(value):
     return not value.endswith(("/**", "/*")) and not any(
         char in value for char in "*?[]{}!%"

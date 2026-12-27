@@ -6,7 +6,6 @@ attestation. Q24 observations are raw model signals, not calibrated correctness.
 
 import json
 import platform
-import resource
 from pathlib import Path
 import sys
 import time
@@ -14,6 +13,51 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_backend import HEAD, ENCODER, features, inspect, prompt, sha
 from native_tick_contract import validate_tick_binding
+
+
+def process_peak_rss_bytes():
+    """Read this worker's actual peak resident memory in bytes."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class ProcessMemoryCounters(ctypes.Structure):
+            _fields_ = [
+                ("cb", wintypes.DWORD),
+                ("PageFaultCount", wintypes.DWORD),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        psapi = ctypes.WinDLL("psapi", use_last_error=True)
+        current_process = kernel.GetCurrentProcess
+        current_process.argtypes = []
+        current_process.restype = wintypes.HANDLE
+        read_memory = psapi.GetProcessMemoryInfo
+        read_memory.argtypes = [
+            wintypes.HANDLE,
+            ctypes.POINTER(ProcessMemoryCounters),
+            wintypes.DWORD,
+        ]
+        read_memory.restype = wintypes.BOOL
+        counters = ProcessMemoryCounters()
+        counters.cb = ctypes.sizeof(counters)
+        if not read_memory(current_process(), ctypes.byref(counters), counters.cb):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return counters.PeakWorkingSetSize
+
+    import resource
+
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (
+        1 if platform.system() == "Darwin" else 1024
+    )
 
 
 def run(raw):
@@ -178,8 +222,7 @@ def run(raw):
         "resident_bytes": sum(
             p.numel() * p.element_size() for p in cell.reader.model.parameters()
         ),
-        "process_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        * (1 if platform.system() == "Darwin" else 1024),
+        "process_peak_rss_bytes": process_peak_rss_bytes(),
         "resident_measurement": "model_parameter_bytes_excludes_allocator",
         "feature_forward_calls": 1,
         "decoder_queries": 1,
