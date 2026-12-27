@@ -1,0 +1,399 @@
+{
+  "delay": [
+    3,
+    5,
+    12
+  ],
+  "group": "separate",
+  "measured": 19008,
+  "runners": 19014,
+  "stages": {
+    "start": {
+      "wall": 3165412,
+      "cpu": 3050396
+    },
+    "source_0": {
+      "wall": 284404771,
+      "cpu": 284361394
+    },
+    "tools_0": {
+      "wall": 36148414,
+      "cpu": 36151147
+    },
+    "oracle_separate0": {
+      "wall": 701655767,
+      "cpu": 690775666
+    },
+    "source_1": {
+      "wall": 455599447,
+      "cpu": 454347792
+    },
+    "tools_1": {
+      "wall": 37154937,
+      "cpu": 37157269
+    },
+    "oracle_separate1": {
+      "wall": 681485970,
+      "cpu": 680111181
+    },
+    "source_2": {
+      "wall": 185152802,
+      "cpu": 184924884
+    },
+    "tools_2": {
+      "wall": 34981283,
+      "cpu": 34984183
+    },
+    "oracle_separate2": {
+      "wall": 617280762,
+      "cpu": 608727738
+    },
+    "source_3": {
+      "wall": 291621275,
+      "cpu": 291428596
+    },
+    "tools_3": {
+      "wall": 34411787,
+      "cpu": 34414007
+    },
+    "oracle_separate3": {
+      "wall": 588711610,
+      "cpu": 588655548
+    },
+    "source_4": {
+      "wall": 73962620,
+      "cpu": 73943994
+    },
+    "tools_4": {
+      "wall": 36653564,
+      "cpu": 34330561
+    },
+    "oracle_separate4": {
+      "wall": 608303261,
+      "cpu": 604540774
+    },
+    "source_5": {
+      "wall": 118757390,
+      "cpu": 118053459
+    },
+    "tools_5": {
+      "wall": 31434117,
+      "cpu": 31436888
+    },
+    "oracle_separate5": {
+      "wall": 584260168,
+      "cpu": 584166608
+    },
+    "withdraw": {
+      "wall": 5469436206,
+      "cpu": 86863397
+    },
+    "stop": {
+      "wall": 85550,
+      "cpu": 24625
+    },
+    "total": {
+      "wall": 241739325981,
+      "cpu": 159591746156
+    }
+  },
+  "teacher": {
+    "wall": 160025046,
+    "cpu": 155371033,
+    "messages": {
+      "open": [
+        1,
+        68,
+        14,
+        236956
+      ],
+      "issue": [
+        6,
+        1003,
+        85,
+        509206
+      ],
+      "demand": [
+        6,
+        914,
+        81,
+        1139511
+      ],
+      "close": [
+        1,
+        16,
+        104,
+        70613
+      ]
+    },
+    "counts": {
+      "accepted": 6,
+      "direct": 6,
+      "direct_cpu": 441987,
+      "direct_ns": 458261,
+      "reads": 6,
+      "row_bytes": 196656
+    }
+  },
+  "sdk": "0.30.0",
+  "withdrawn": 7,
+  "control": {
+    "ordinary": [
+      {
+        "missing": {
+          "count": 6,
+          "wake": 2466580,
+          "ready": 4303468,
+          "receipt": 5903214,
+          "start": -478834572,
+          "dispatch": 1251940,
+          "transport": 483485846,
+          "resume": 498225,
+          "function": 485236011,
+          "tail": 9207,
+          "drain": 797678,
+          "after": 7208324,
+          "post": 0,
+          "early": 0,
+          "arrival": 0,
+          "before": 0
+        },
+        "busy": {
+          "count": 1,
+          "wake": 461074,
+          "ready": 739297,
+          "receipt": 980149,
+          "start": -79544945,
+          "dispatch": 213250,
+          "transport": 80311844,
+          "resume": 56606,
+          "function": 80581700,
+          "tail": 1774,
+          "drain": 155612,
+          "after": 1194141,
+          "post": 0,
+          "early": 0,
+          "arrival": -79740522,
+          "before": 0
+        }
+      },
+      {
+        "parked": 7,
+        "direct": 7,
+        "direct_ns": 783131,
+        "served": 7,
+        "claimed": 7,
+        "tables": 1,
+        "drain_ns": 6132,
+        "skipped": 1
+      }
+    ],
+    "match": {
+      "tables": 1,
+      "parked": 1,
+      "served": 1,
+      "declined": 1,
+      "claimed": 1,
+      "repeat": 1,
+      "drain_ns": 5741,
+      "vectors": 1,
+      "vector_ns": 101530,
+      "vector_cpu": 100448,
+      "vector_late": 0
+    },
+    "reuse": {
+      "parked": 1,
+      "direct": 1,
+      "direct_ns": 97373,
+      "served": 1,
+      "declined": 1,
+      "claimed": 1,
+      "repeat": 1
+    },
+    "late": {
+      "direct": 1,
+      "direct_ns": 95459,
+      "served": 1,
+      "tables": 1,
+      "declined": 1,
+      "claimed": 1,
+      "repeat": 1
+    },
+    "off": {
+      "tables": 1,
+      "parked": 1,
+      "denied": 1,
+      "declined": 2,
+      "drain_ns": 4659,
+      "skipped": 1
+    },
+    "withdraw": {
+      "tables": 1,
+      "parked": 1,
+      "direct": 1,
+      "direct_ns": 51497,
+      "served": 1,
+      "declined": 1,
+      "claimed": 1,
+      "repeat": 1,
+      "drain_ns": 4188,
+      "vectors": 1,
+      "vector_ns": 50876,
+      "vector_cpu": 50254,
+      "vector_late": 0
+    },
+    "gates": {
+      "T": {
+        "status": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "released": {
+          "staged": 9,
+          "stage_cpu": 141363,
+          "stage_ns": 170840,
+          "immediate": 8,
+          "redeemed": 2,
+          "immediate_wait": 10448,
+          "immediate_cpu": 187950,
+          "immediate_work": 214293,
+          "removed": 1,
+          "purged": 1
+        },
+        "cases": {
+          "missing": 7,
+          "taken": 3,
+          "invalid": 1
+        },
+        "counts": {
+          "parked": 11,
+          "direct": 8,
+          "direct_ns": 933403,
+          "served": 11,
+          "claimed": 11,
+          "tables": 4,
+          "drain_ns": 28233,
+          "vectors": 4,
+          "vector_ns": 304713,
+          "vector_cpu": 299099,
+          "vector_late": 0
+        }
+      },
+      "P": {
+        "status": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "released": {
+          "staged": 9,
+          "stage_cpu": 126535,
+          "stage_ns": 156923,
+          "immediate": 8,
+          "redeemed": 2,
+          "immediate_wait": 11041,
+          "immediate_cpu": 198090,
+          "immediate_work": 217720,
+          "removed": 1,
+          "purged": 1
+        },
+        "cases": {
+          "missing": 7,
+          "taken": 3,
+          "invalid": 1
+        },
+        "counts": {
+          "parked": 11,
+          "direct": 8,
+          "direct_ns": 858563,
+          "served": 11,
+          "claimed": 11,
+          "tables": 4,
+          "drain_ns": 21782,
+          "vectors": 4,
+          "vector_ns": 267613,
+          "vector_cpu": 232845,
+          "vector_late": 0
+        }
+      },
+      "omitted": {
+        "balances": [
+          1,
+          0,
+          0
+        ],
+        "counts": {
+          "parked": 9,
+          "direct": 7,
+          "direct_ns": 798649,
+          "served": 9,
+          "claimed": 9,
+          "tables": 2,
+          "drain_ns": 9067,
+          "vectors": 2,
+          "vector_ns": 158487,
+          "vector_cpu": 129672,
+          "vector_late": 0
+        },
+        "cases": {
+          "missing": 7,
+          "taken": 2
+        }
+      },
+      "stop": {
+        "tables": 1,
+        "parked": 1,
+        "denied": 1,
+        "declined": 1,
+        "drain_ns": 4198,
+        "skipped": 1
+      },
+      "scheduling": {
+        "suppressed": 3,
+        "released": {
+          "staged": 9,
+          "stage_cpu": 88087,
+          "stage_ns": 116841,
+          "immediate": 8,
+          "redeemed": 0,
+          "immediate_wait": 6902,
+          "immediate_cpu": 160130,
+          "immediate_work": 175088,
+          "removed": 1,
+          "purged": 1
+        },
+        "counts": {
+          "parked": 11,
+          "direct": 11,
+          "direct_ns": 1286434,
+          "served": 11,
+          "claimed": 11,
+          "tables": 1,
+          "drain_ns": 8105,
+          "skipped": 1
+        },
+        "cases": {
+          "missing": 10,
+          "busy": 1
+        }
+      }
+    }
+  }
+}
