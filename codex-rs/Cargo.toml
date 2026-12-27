@@ -643,6 +643,11 @@ ignored = [
 # across local dev builds.
 debug = "limited"
 
+# Exact tokenizer input checks retain full hashing at every boundary. Keep the
+# locked implementation optimized in dev and inherited test/CI profiles.
+[profile.dev.package."sha2:0.10.9"]
+opt-level = 3
+
 [profile.dev-small]
 inherits = "dev"
 opt-level = 0
