@@ -1,0 +1,87 @@
+{
+  "request": "cell-trace-gap-f6484b50-20261227-01",
+  "source": "29f74dc0f985034202dffb6982775e959158b983e1ea09bd88aef1d82c215260",
+  "provider": "colab",
+  "accelerator": "T4",
+  "allocated": "confirmed",
+  "bind": {
+    "at": "2026-12-27T19:42:54.510683+00:00",
+    "error_code": "TOO_MANY_PROVISIONING_RECORDS",
+    "status": "unknown"
+  },
+  "phase": "runtime_ready",
+  "kernel_attempts": 0,
+  "closure": {
+    "at": "2026-12-27T19:50:13.138280+00:00",
+    "status": "confirmed"
+  },
+  "outcome": {
+    "compute_succeeded": false,
+    "error_code": "TOO_MANY_PROVISIONING_RECORDS",
+    "provider_terminal_state": "never_dispatched",
+    "resource_released": true
+  },
+  "state": "CLEANED_NOT_EXECUTED",
+  "events": [
+    {
+      "at": "2026-12-27T19:41:01.051958+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-27T19:42:38.752234+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-27T19:42:42.583876+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-27T19:42:54.504663+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-27T19:42:54.510703+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-27T19:43:00.709015+00:00",
+      "error_code": "TOO_MANY_PROVISIONING_RECORDS",
+      "event": "effect_response_unconfirmed",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-27T19:43:00.714832+00:00",
+      "error_code": "TOO_MANY_PROVISIONING_RECORDS",
+      "event": "execution_needs_observation"
+    },
+    {
+      "at": "2026-12-27T19:43:05.786256+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T19:45:59.751809+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T19:50:13.131368+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T19:50:13.138316+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "close_unstarted"
+    },
+    {
+      "at": "2026-12-27T19:50:22.114051+00:00",
+      "event": "effect_response_received",
+      "stage": "close_unstarted"
+    },
+    {
+      "at": "2026-12-27T19:50:22.122741+00:00",
+      "event": "owned_resource_cleaned_without_execution"
+    }
+  ]
+}
