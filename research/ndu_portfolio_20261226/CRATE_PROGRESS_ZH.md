@@ -6,7 +6,7 @@
 
 本报告固定读取 `26eb2d635916be55600fdd1c47cc4d07d24e2805`，不把同一工作区正在进行的 Rust 接线、joint Emit 扩展或 HIA 实验回填为该基线已经拥有的能力。覆盖对象是全部 `codex-rs/hepta-*` 顶层 crate 的 Cargo、公开 lib/main 入口、相关 MODULES / IMPLEMENTATION_MAP，以及关键产品消费方。分组仅为本次审计方便：学习生成 13、运行治理 10、存储协议 17、产品集成 9。
 
-**49 是覆盖清单的完整性检查，不是功能通过率、成熟度分数或全仓逐行验证比例。** 本审计未新增运行这些 crate 的测试，也不把已有测试名称、注释或地图中的状态当成本次执行结果。逐 crate 的 Cargo 依赖、feature、公开入口、源码 blob、文档声明和人工语义判断保存在 [CRATE_PROGRESS.json](CRATE_PROGRESS.json)，可按固定基线复核。源码链接均固定到上述 commit。
+**49 是覆盖清单的完整性检查，不是功能通过率、成熟度分数或全仓逐行验证比例。** 本审计未新增运行这些 crate 的测试，也不把已有测试名称、注释或地图中的状态当成本次执行结果。逐 crate 的 Cargo 依赖、feature、公开入口、源码 blob、文档声明和人工语义判断保存在 [CRATE_PROGRESS.json.gz](CRATE_PROGRESS.json.gz)，可按固定基线复核。源码链接均固定到上述 commit。
 
 ## 判断依据与装配层次
 

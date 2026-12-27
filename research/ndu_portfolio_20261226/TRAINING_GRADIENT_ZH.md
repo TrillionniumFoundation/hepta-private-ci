@@ -6,7 +6,7 @@
 
 本例以一个可学习 encoder、四个标量 decoder 和完全可枚举的有限分布核对训练公式。四标量不代表自然文字、声音、图像或视频；本检查没有取代真实 checkpoint 与多步控制实验。
 
-源码和协议在执行前推入提交 [cfaca7ee58ef469704d4f6d6a7e3ea8dc4e06da9](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/cfaca7ee58ef469704d4f6d6a7e3ea8dc4e06da9)。协议 SHA-256：`ca280dd4aad83cba7df720e3b349eea1ece58cef9d39da5d66c5c2f1c36b263d`。运行器核对源码哈希和冻结时间并拒绝覆盖结果；全部初值和轨迹见 [training_gradient_results.json](training_gradient_results.json)。
+源码和协议在执行前推入提交 [cfaca7ee58ef469704d4f6d6a7e3ea8dc4e06da9](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/cfaca7ee58ef469704d4f6d6a7e3ea8dc4e06da9)。协议 SHA-256：`ca280dd4aad83cba7df720e3b349eea1ece58cef9d39da5d66c5c2f1c36b263d`。运行器核对源码哈希和冻结时间并拒绝覆盖结果；全部初值和轨迹见 [training_gradient_results.json.gz](training_gradient_results.json.gz)。
 
 ## 2. 完整导数
 
@@ -82,7 +82,9 @@ G=1-0.12\sum_m(y_m-t_m)^2-0.08\left[\sum_m(y_m-t_m)\right]^2.
 - [training_gradient.py](training_gradient.py)：明确模型、完整／遗漏项梯度与投影更新。
 - [training_gradient_experiment.py](training_gradient_experiment.py)：冻结核验、差分、反例与全部两臂运行。
 - [training_gradient_protocol.json](training_gradient_protocol.json)：运行前固定的源码身份与设置。
-- [training_gradient_results.json](training_gradient_results.json)：逐次训练和所有不利指标。
+- [training_gradient_results.json.gz](training_gradient_results.json.gz)：逐次训练和所有不利指标。
 - [training_gradient_independent_review.json](training_gradient_independent_review.json)及[verify_training_gradient_independent.py](verify_training_gradient_independent.py)：独立解析消去Bernoulli后重建全部4,800次更新，参数与CE最大差均4.44×10⁻¹⁶；144个复数步长导数的最大差2.78×10⁻¹⁶。复现脚本与原执行脚本分别记录SHA及两处路径／输出包装变更。
 
 复现时将源码与协议复制到独立目录，运行 `python3 training_gradient_experiment.py`；运行器会拒绝覆盖已有结果。本轮已保存结果的校验无需重新训练。与真实生成器接线及完整训练路线的关系见 [MODEL_AND_TRAINING_ZH.md](MODEL_AND_TRAINING_ZH.md)。
+
+完整结果采用无损gzip保存；运行 `python3 restore_evidence.py` 可按 [EVIDENCE_STORAGE.json](EVIDENCE_STORAGE.json) 恢复原始JSON，再运行独立复核。冻结源码、协议和原始结果字节不变。

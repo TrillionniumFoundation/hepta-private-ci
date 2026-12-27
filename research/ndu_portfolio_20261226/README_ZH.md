@@ -25,7 +25,7 @@ Merton 的启发在于动态随机控制。真实动力学、联合质量、相�
 | [ANYTIME_ENTROPIC_ZH.md](ANYTIME_ENTROPIC_ZH.md) | 自适应采样/停止的同时覆盖、误差与信息下界 |
 | [theory_anytime_results.json](theory_anytime_results.json) | 最初 384 轮与有限前缀枚举的全部结果 |
 | [theory_holdout_protocol.json](theory_holdout_protocol.json) | 留出执行前冻结的单候选协议 |
-| [theory_holdout_results.json](theory_holdout_results.json) | 1,152 个新 seed 决策轮和全部比较 |
+| [theory_holdout_results.json.gz](theory_holdout_results.json.gz) | 1,152 个新 seed 决策轮和全部比较 |
 | [hia/README.md](hia/README.md) | HIA 原生相关二次核、闭式优化与逐例证据 |
 | [hia/COEFFICIENT_BRIDGE_ZH.md](hia/COEFFICIENT_BRIDGE_ZH.md) | 从状态／critic／共享扩散导出系数并实际运行HIA |
 
@@ -85,8 +85,11 @@ Merton 的启发在于动态随机控制。真实动力学、联合质量、相�
 
 ## 6. 复现
 
+完整大JSON无损压缩以满足现有单blob限制；[EVIDENCE_STORAGE.json](EVIDENCE_STORAGE.json)保存压缩与原始字节的SHA。先恢复原文件，科学源码和归档数据的原SHA保持不变。重跑实验请使用独立复现目录，保留原结果与新计时的区别。
+
 ```bash
 cd research/ndu_portfolio_20261226
+python3 restore_evidence.py
 python3 -m unittest theory_anytime_tests.py -v
 python3 theory_anytime_experiment.py --seeds 64 --budget 2048 --enumeration-horizon 512 --output theory_anytime_results.json
 python3 theory_holdout.py

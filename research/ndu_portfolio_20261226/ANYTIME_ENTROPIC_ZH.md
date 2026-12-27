@@ -294,7 +294,7 @@ N_a\ge 1+\left\lfloor\frac{F(k)}K\right\rfloor.
 
 新 seed 固定为 `100000..100127`，共 128 个；三个有限模型与旧实验相同。新调度、uniform 和 widest 共用每动作的配对随机流、每轮 2048 总样本上限、同一跨三轮的 `alpha=0.05` 分配。协议预先登记：所有已分开排序的决策须正确；新调度在易例全部完成排序且平均样本少于 uniform；在稀有尾部例的平均 regret 不超过 uniform 加 0.01，且严格小于 widest。该阈值用于有限模型的研发验收，不变成自然任务质量门槛。
 
-另按 seed 配对，报告 2000 次预定 bootstrap 的描述性百分位区间。旧 64-seed 文件及全部 adverse 结果保持原样；新结果写入独立 `theory_holdout_results.json`，不会回写旧实验。
+另按 seed 配对，报告 2000 次预定 bootstrap 的描述性百分位区间。旧 64-seed 文件及全部 adverse 结果保持原样；新结果写入独立 `theory_holdout_results.json`，不会回写旧实验。 完整结果以 `.json.gz` 无损存储；运行 `python3 restore_evidence.py` 可按SHA恢复原JSON，见 [EVIDENCE_STORAGE.json](EVIDENCE_STORAGE.json)。
 
 复现新阶段：
 
