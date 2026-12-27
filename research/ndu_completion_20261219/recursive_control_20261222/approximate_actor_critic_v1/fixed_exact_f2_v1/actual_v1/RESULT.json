@@ -1,0 +1,403 @@
+{
+  "schema": "f2-plugin-bias-safe-step-math-v1",
+  "scope": "two exact mathematical fixtures; no model, fit, data, random sampling or H",
+  "intended_invocations": 1,
+  "complete": true,
+  "first_error": null,
+  "expected": {
+    "fixtures": 2,
+    "flow_attempts": 4,
+    "flow_returns": 4,
+    "assertions": 40
+  },
+  "caps": {
+    "bits": 128,
+    "integer_arithmetic": 4096,
+    "gcd_remainders": 8192,
+    "guards": 32768,
+    "comparisons": 2048,
+    "rational_calls": 4096,
+    "assertions": 64,
+    "flow_attempts": 4
+  },
+  "fixtures": [
+    {
+      "id": "A",
+      "status": "complete",
+      "atoms": 2
+    },
+    {
+      "id": "B",
+      "status": "complete",
+      "parameter_domain": [
+        "-1/8",
+        "1/8"
+      ]
+    }
+  ],
+  "flow_records": [
+    {
+      "input": "-4/1",
+      "E": "2/1",
+      "value": "-4/1",
+      "slope": "1/2",
+      "complete": true
+    },
+    {
+      "input": "0/1",
+      "E": "2/1",
+      "value": "0/1",
+      "slope": "2/1",
+      "complete": true
+    },
+    {
+      "input": "-2/1",
+      "E": "2/1",
+      "value": "-8/3",
+      "slope": "8/9",
+      "complete": true
+    },
+    {
+      "input": "-3/2",
+      "E": "2/1",
+      "value": "-24/11",
+      "slope": "128/121",
+      "complete": true
+    }
+  ],
+  "values": {
+    "mean": "-2/1",
+    "variance": "4/1",
+    "true_value": "-8/3",
+    "mean_score_term": "-4/1",
+    "true_gradient": "-32/9",
+    "closed_gradient": "-32/9",
+    "expected_flow": "-2/1",
+    "value_bias": "2/3",
+    "flow_then_score": "-4/1",
+    "same_sample_product": "-2/1",
+    "expected_plugin_slope": "5/4",
+    "independent_product": "-5/1",
+    "K2": "1/1",
+    "K3": "3/4",
+    "value_bias_upper": "2/1",
+    "independent_gradient_bias_upper": "6/1",
+    "flow_score_bias": "-4/9",
+    "same_sample_bias": "14/9",
+    "independent_bias": "-13/9",
+    "gradient_error": "1/18",
+    "delta": "55/16",
+    "untruncated_alpha_star": "55/128",
+    "chosen_alpha": "1/8",
+    "theta_new": "-1/8",
+    "probability_new": "3/8",
+    "hessian_maximum_on_domain": "8192/1331",
+    "new_true_value": "-24/11",
+    "true_gain": "16/33",
+    "conservative_gain_lower": "47/128",
+    "true_minus_lower": "497/4224",
+    "untruncated_formula_not_applicable": "3025/4096",
+    "overly_uncertain_delta": "-1/2"
+  },
+  "checks": [
+    {
+      "id": "A01_law_mass_one",
+      "passed": true,
+      "detail": {
+        "actual": "1/1",
+        "expected": "1/1"
+      }
+    },
+    {
+      "id": "A02_conditional_mean",
+      "passed": true,
+      "detail": {
+        "actual": "-2/1",
+        "expected": "-2/1"
+      }
+    },
+    {
+      "id": "A03_variance",
+      "passed": true,
+      "detail": {
+        "actual": "4/1",
+        "expected": "4/1"
+      }
+    },
+    {
+      "id": "A04_nonlinear_true_value",
+      "passed": true,
+      "detail": {
+        "actual": "-8/3",
+        "expected": "-8/3"
+      }
+    },
+    {
+      "id": "A05_exact_score_term",
+      "passed": true,
+      "detail": {
+        "actual": "-4/1",
+        "expected": "-4/1"
+      }
+    },
+    {
+      "id": "A06_true_gradient_flow",
+      "passed": true,
+      "detail": {
+        "actual": "-32/9",
+        "expected": "-32/9"
+      }
+    },
+    {
+      "id": "A07_true_gradient_closed",
+      "passed": true,
+      "detail": {
+        "actual": "-32/9",
+        "expected": "-32/9"
+      }
+    },
+    {
+      "id": "A08_expected_flow",
+      "passed": true,
+      "detail": {
+        "actual": "-2/1",
+        "expected": "-2/1"
+      }
+    },
+    {
+      "id": "A09_jensen_bias",
+      "passed": true,
+      "detail": {
+        "actual": "2/3",
+        "expected": "2/3"
+      }
+    },
+    {
+      "id": "A10_flow_score",
+      "passed": true,
+      "detail": {
+        "actual": "-4/1",
+        "expected": "-4/1"
+      }
+    },
+    {
+      "id": "A11_same_sample_product",
+      "passed": true,
+      "detail": {
+        "actual": "-2/1",
+        "expected": "-2/1"
+      }
+    },
+    {
+      "id": "A12_independent_product",
+      "passed": true,
+      "detail": {
+        "actual": "-5/1",
+        "expected": "-5/1"
+      }
+    },
+    {
+      "id": "A13_flow_score_bias",
+      "passed": true,
+      "detail": {
+        "actual": "-4/9",
+        "expected": "-4/9"
+      }
+    },
+    {
+      "id": "A14_same_sample_bias",
+      "passed": true,
+      "detail": {
+        "actual": "14/9",
+        "expected": "14/9"
+      }
+    },
+    {
+      "id": "A15_independent_bias",
+      "passed": true,
+      "detail": {
+        "actual": "-13/9",
+        "expected": "-13/9"
+      }
+    },
+    {
+      "id": "A16_plugin_slope",
+      "passed": true,
+      "detail": {
+        "actual": "5/4",
+        "expected": "5/4"
+      }
+    },
+    {
+      "id": "A17_K2",
+      "passed": true,
+      "detail": {
+        "actual": "1/1",
+        "expected": "1/1"
+      }
+    },
+    {
+      "id": "A18_K3",
+      "passed": true,
+      "detail": {
+        "actual": "3/4",
+        "expected": "3/4"
+      }
+    },
+    {
+      "id": "A19_value_bound",
+      "passed": true,
+      "detail": {
+        "actual": "2/1",
+        "expected": "2/1"
+      }
+    },
+    {
+      "id": "A20_value_bias_interval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "A21_gradient_bound",
+      "passed": true,
+      "detail": {
+        "actual": "6/1",
+        "expected": "6/1"
+      }
+    },
+    {
+      "id": "A22_gradient_bias_in_bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B01_actual_gradient_error",
+      "passed": true,
+      "detail": {
+        "actual": "1/18",
+        "expected": "1/18"
+      }
+    },
+    {
+      "id": "B02_gradient_error_within_bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B03_safe_direction_delta",
+      "passed": true,
+      "detail": {
+        "actual": "55/16",
+        "expected": "55/16"
+      }
+    },
+    {
+      "id": "B04_untruncated_alpha_star",
+      "passed": true,
+      "detail": {
+        "actual": "55/128",
+        "expected": "55/128"
+      }
+    },
+    {
+      "id": "B05_alpha_star_outside_legal_cap",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B06_chosen_alpha",
+      "passed": true,
+      "detail": {
+        "actual": "1/8",
+        "expected": "1/8"
+      }
+    },
+    {
+      "id": "B07_theta_new",
+      "passed": true,
+      "detail": {
+        "actual": "-1/8",
+        "expected": "-1/8"
+      }
+    },
+    {
+      "id": "B08_probability_interval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B09_uniform_hessian_maximum",
+      "passed": true,
+      "detail": {
+        "actual": "8192/1331",
+        "expected": "8192/1331"
+      }
+    },
+    {
+      "id": "B10_uniform_hessian_upper",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B11_new_true_value",
+      "passed": true,
+      "detail": {
+        "actual": "-24/11",
+        "expected": "-24/11"
+      }
+    },
+    {
+      "id": "B12_true_gain",
+      "passed": true,
+      "detail": {
+        "actual": "16/33",
+        "expected": "16/33"
+      }
+    },
+    {
+      "id": "B13_conservative_lower",
+      "passed": true,
+      "detail": {
+        "actual": "47/128",
+        "expected": "47/128"
+      }
+    },
+    {
+      "id": "B14_lower_strictly_positive",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B15_true_exceeds_lower",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B16_untruncated_claim_not_for_capped_step",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B17_uncertain_gradient_has_no_positive_guarantee",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "B18_exact_flow_count",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "work": {
+    "integer_arithmetic": 1038,
+    "gcd_remainders": 350,
+    "guards": 8574,
+    "comparisons": 60,
+    "rational_calls": 176,
+    "assertions": 40,
+    "flow_attempts": 4,
+    "flow_returns": 4,
+    "max_integer_bits": 17
+  },
+  "passed_assertions": 40
+}
