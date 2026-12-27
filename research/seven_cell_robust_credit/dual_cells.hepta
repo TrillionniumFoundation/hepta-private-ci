@@ -1,0 +1,34 @@
+hia-asm.v1 hepta.hia.program.v8 dual
+exports(prefer)
+fn prefer(oldloss:u64,oldmiss:u64,newloss:u64,newmiss:u64,penalty:u64) -> (u64) effects(trap) entry(entry)
+block entry(oldloss:u64,oldmiss:u64,newloss:u64,newmiss:u64,penalty:u64)
+  cost:u64 = const() {"value":30000000000}
+  count:u64 = const() {"value":1000000}
+  bound:u64 = const() {"value":65535}
+  a:bool = compare.le(oldloss,cost)
+  b:bool = compare.le(newloss,cost)
+  c:bool = compare.le(oldmiss,count)
+  d:bool = compare.le(newmiss,count)
+  e:bool = compare.le(penalty,bound)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  valid:bool = bool.and(ok,e)
+  branch valid rank(oldloss,oldmiss,newloss,newmiss,penalty) invalid()
+block rank(left:u64,x:u64,right:u64,y:u64,gain:u64)
+  scale:u64 = const() {"value":256}
+  positive:u64 = const() {"value":1}
+  negative:u64 = const() {"value":0}
+  leftcost:u64 = int.mul.checked(left,scale)
+  rightcost:u64 = int.mul.checked(right,scale)
+  leftfee:u64 = int.mul.checked(x,gain)
+  rightfee:u64 = int.mul.checked(y,gain)
+  before:u64 = int.add.checked(leftcost,leftfee)
+  after:u64 = int.add.checked(rightcost,rightfee)
+  better:bool = compare.lt(after,before)
+  take:u64 = select(better,positive,negative)
+  ret(take)
+block invalid()
+  fail:u64 = const() {"value":18446744073709551615}
+  ret(fail)
+end
