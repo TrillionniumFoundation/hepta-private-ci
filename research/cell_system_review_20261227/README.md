@@ -4,6 +4,8 @@
 
 2026-12-27，America/New_York。审计主线 `0de78184cdf6892155b0ca6e9b15789409c3c99c`；生产修复进入 main 的提交 `5856de889c00228937033eb31539485e67934990`；T5 在新数据生成前发布协议/源码的提交 `90a03492417982213b6230476bd33c8f20499831`。
 
+最新工程候选与串行标准门见 [ENGINEERING_STATUS.zh-CN.md](validation/ENGINEERING_STATUS.zh-CN.md)。T8 结果已推送并读回 main `45e7328`；预算/锁修复处于已源审、未通过新 Rust 门的阶段。
+
 ## 判断与交付
 
 **cell-based 可学习 agent system 是可行的研究方向，Hepta 已有重要运行基础。当前应以真实任务闭环检验分化、电路和递归改进；现有证据尚不支持已实现真正 RSI 或全面超越现有 agent。**
