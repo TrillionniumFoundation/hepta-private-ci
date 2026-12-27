@@ -1,0 +1,82 @@
+{
+  "abrupt_process_loss_without_checkpoint": "No durable frontier may be inferred from complete tail frames.",
+  "attestation_scope": "Actual writer source-bound sync/readback returns; file framing alone is not durability.",
+  "captures_durable": 72,
+  "captures_recorded": 72,
+  "error": null,
+  "events_durable": 2,
+  "events_recorded": 2,
+  "failed_frames_durable": 0,
+  "failed_frames_recorded": 0,
+  "file": {
+    "bytes": 7028361,
+    "name": "RETURNS.frames",
+    "sha256": "dad6342a754c5b0551e2b888ae60d5ba7da1045e8f55da4fbe08d3a71f02c98e"
+  },
+  "frontier": {
+    "append_bytes": 7028361,
+    "closed": true,
+    "completed_frames": 74,
+    "durable_bytes": 7028361,
+    "durable_frames": 74,
+    "groups_acknowledged": 4,
+    "last_durable_frame_sha256": "a82289133aa8a4999f7a77702bd5d9cd5effebd792a8cb3a2a5ce3aea4d95913",
+    "open_frame": null,
+    "pending_complete_frames": [],
+    "poisoned": false,
+    "schema": "hepta.pure-group-frontier.v4"
+  },
+  "groups": [
+    {
+      "bytes": 57010,
+      "first_frame": 1,
+      "frame_count": 32,
+      "group_sequence": 1,
+      "last_frame": 32,
+      "offset": 8,
+      "oversized_singleton": false,
+      "reason": "count_or_byte_boundary",
+      "sha256": "3f7532a6af379ade6fcb98f75ca232dc75a716eceec7cf0fa2b486c88d6970b0"
+    },
+    {
+      "bytes": 6856203,
+      "first_frame": 33,
+      "frame_count": 32,
+      "group_sequence": 2,
+      "last_frame": 64,
+      "offset": 57018,
+      "oversized_singleton": false,
+      "reason": "count_or_byte_boundary",
+      "sha256": "33ca47cfeb315ba147e8b7258ec585bb0be6dbe04f26db50efd4b7560c0eaa38"
+    },
+    {
+      "bytes": 105907,
+      "first_frame": 65,
+      "frame_count": 8,
+      "group_sequence": 3,
+      "last_frame": 72,
+      "offset": 6913221,
+      "oversized_singleton": false,
+      "reason": "consumer_before_actual_count_gate",
+      "sha256": "0316126047c71ef8e0f5575ed2c127c2c6b0bb1e0484e30b558f0b3e56c6855a"
+    },
+    {
+      "bytes": 9233,
+      "first_frame": 73,
+      "frame_count": 2,
+      "group_sequence": 4,
+      "last_frame": 74,
+      "offset": 7019128,
+      "oversized_singleton": false,
+      "reason": "final_complete_prefix",
+      "sha256": "e737af74fb9b38c52eff7e465b76e83d250254589706d2f6dc50743e9755e9bf"
+    }
+  ],
+  "pending_array_cache_entries": 0,
+  "pending_capture_names": [],
+  "pending_content_records": 0,
+  "pure_profile": "pure_research_group_commit_v4",
+  "schema": "hepta.pure-group-close.v4",
+  "status": "ACKNOWLEDGED_COMPLETE",
+  "storage_failed": false
+}

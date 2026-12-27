@@ -1,0 +1,17 @@
+[package]
+name = "codex-hepta-ndu-research-bridge-proposal"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+
+[lib]
+path = "runtime_envelope.rs"
+doctest = false
+
+[dependencies]
+codex-hepta-types = { path = "../hepta-types" }
+
+[[test]]
+name = "interface_contract"
+path = "tests/interface_contract.rs"
