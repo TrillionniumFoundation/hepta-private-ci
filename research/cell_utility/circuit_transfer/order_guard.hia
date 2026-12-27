@@ -1,0 +1,80 @@
+hia-asm.v1 hepta.hia.program.v8 order_guard_1
+fn f0(src:readbuf,dst:mutbuf,tmp:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,tmp:mutbuf)
+  size:usize = buffer.len(src)
+  cap:usize = buffer.len(dst)
+  aux:usize = buffer.len(tmp)
+  zero:usize = const() {"value":0}
+  max:usize = const() {"value":512}
+  small:bool = compare.le(cap,max)
+  nonempty:bool = compare.gt(cap,zero)
+  empty:bool = compare.eq(aux,zero)
+  valid:bool = bool.and(small,nonempty)
+  shape:bool = bool.and(valid,empty)
+  branch shape parse(src,dst,size,cap,zero) bad()
+block parse(f:readbuf,b:mutbuf,n:usize,m:usize,at:usize)
+  pitch:usize = const() {"value":8}
+  start:usize = const() {"value":1}
+  section:usize = int.mul.checked(m,pitch)
+  need:usize = int.add.checked(section,start)
+  same:bool = compare.eq(n,need)
+  branch same mode(f,b,n,start,at) bad()
+block mode(g:readbuf,d:mutbuf,endpos:usize,first:usize,loc:usize)
+  flag:u8 = buffer.load(g,loc)
+  top:u8 = const() {"value":1}
+  okflag:bool = compare.le(flag,top)
+  pad:u64 = int.cast(flag) {"mode":"wrap"}
+  branch okflag scan(g,d,first,endpos,loc,pad) invalid()
+block scan(input:readbuf,output:mutbuf,offset:usize,limit:usize,where:usize,extra:u64)
+  stride:usize = const() {"value":4}
+  step:usize = const() {"value":1}
+  ptr:usize = int.add.checked(offset,stride)
+  next:usize = int.add.checked(ptr,stride)
+  nextout:usize = int.add.checked(where,step)
+  saved:u64 = call(input,offset) {"function":"word"}
+  errors:u64 = call(input,ptr) {"function":"word"}
+  total:u64 = int.add.checked(errors,extra)
+  penalty:u64 = int.add.checked(total,total)
+  favorable:bool = compare.gt(saved,penalty)
+  a:u8 = const() {"value":1}
+  z:u8 = const() {"value":0}
+  choice:u8 = select(favorable,a,z)
+  _ = buffer.store(output,where,choice)
+  finish:bool = compare.eq(next,limit)
+  branch finish success() scan(input,output,next,limit,nextout,extra)
+block success()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block bad()
+  status:u32 = const() {"value":1}
+  ret(status)
+block invalid()
+  error:u32 = const() {"value":2}
+  ret(error)
+end
+
+fn word(x:readbuf,i:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(x:readbuf,i:usize)
+  one:usize = const() {"value":1}
+  j:usize = int.add.checked(i,one)
+  k:usize = int.add.checked(j,one)
+  m:usize = int.add.checked(k,one)
+  a:u8 = buffer.load(x,i)
+  b:u8 = buffer.load(x,j)
+  c:u8 = buffer.load(x,k)
+  d:u8 = buffer.load(x,m)
+  p:u64 = int.cast(a) {"mode":"wrap"}
+  lo:u64 = int.cast(b) {"mode":"wrap"}
+  hi:u64 = int.cast(c) {"mode":"wrap"}
+  ms:u64 = int.cast(d) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  more:u64 = const() {"value":24}
+  low:u64 = int.shl.checked(lo,eight)
+  high:u64 = int.shl.checked(hi,sixteen)
+  highest:u64 = int.shl.checked(ms,more)
+  h:u64 = bit.or(low,high)
+  v:u64 = bit.or(h,p)
+  z:u64 = bit.or(v,highest)
+  ret(z)
+end

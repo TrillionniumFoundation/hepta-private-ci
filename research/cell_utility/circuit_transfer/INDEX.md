@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE145.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/322b85ecd087e6d9a6fb22f1feda22e0422ae5b1/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE145.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a18188eb432e2c4624ca7f7a3fb28e2a689cfaea/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -309,6 +309,8 @@
 [只观察教师第一步再接手](ORDER_TAKE.md) 在全体未见任务中下一步共享对 185 条、本机 183 条，完整余串却只有共享 2 条、本机 4 条。
 
 [主动接手的全分母收益](ORDER_VALUE.md) 在 213 条全体未见请求中共 1,518 个动作，共享接手 66 次仅完整替代一个动作。逐题事后最优也只有 19 个动作。
+
+[用历史实绩限制接手](ORDER_GUARD.md) 使共享学生在原顺序从 −145 变为 +41，本机同规则 +4。全体未见请求一律旁观。HIA 的 31,463 个整数判断全部一致，小批调用较慢。
 
 ## 阻碍真实部署的证据缺口
 
