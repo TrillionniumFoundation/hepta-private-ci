@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE115.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/71e8b1f639c437d826b2fd9a783dcfae9d1b5620/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE124.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/3050c97dbc0597e5b64bb41adde93fa40452bf39/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -273,6 +273,8 @@
 [支持限制](ORDER_SPARSE.md) 显示精确状态可用任何有票动作时至多复现 356/756，默认已复现 344。开发集选出的局部例外反而下降。
 
 [局部成对排序](ORDER_PAIR.md) 在同一批 756 条成功序列中把默认 344 提升到 354，开发选择达到 350。电信两类主规则退步。
+
+[01:00 复查](UPDATE124.md) 覆盖两仓 536 篇更新文档。受控 Transformer 移植证明已知架构下的可达性，八键纠错留出仍失败。按六方全部次序核算，正平均贡献不保证每次有益。
 
 ## 阻碍真实部署的证据缺口
 
