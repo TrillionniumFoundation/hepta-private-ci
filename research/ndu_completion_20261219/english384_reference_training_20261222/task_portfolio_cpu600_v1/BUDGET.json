@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.FIT64.task-cpu600-budget.v1",
+  "source_only": true,
+  "actual_execution": null,
+  "provider": {
+    "name": "private-cpu-process-600-as16g-v1",
+    "wall_seconds": 600,
+    "cpu_soft_seconds": 550,
+    "cpu_hard_seconds": 560,
+    "address_space_bytes": 17179869184,
+    "file_bytes": 4194304,
+    "nofile": 64,
+    "core_bytes": 0,
+    "nice": 15,
+    "affinity_count": 1,
+    "scope": "scientific-child-process",
+    "cgroup_enforced": false,
+    "aggregate_memory_or_CPU_quota_claimed": false
+  },
+  "provider_input_files": {
+    "declared": 2,
+    "existing_protocol_maximum": 16,
+    "each_bytes": 4194304,
+    "total_bytes": 8388608,
+    "outer_ZIP_STORED_bytes": 9437184
+  },
+  "application_input_expansion": {
+    "data_inventory_bytes": 10825509,
+    "data_inventory_cap": 12582912,
+    "data_member_cap": 8388608,
+    "source_existing_members": 25,
+    "source_members_after_freeze": 26,
+    "source_bytes_before_freeze": 768136,
+    "source_cap": 2097152,
+    "source_member_cap": 524288,
+    "combined_cap": 14680064,
+    "raw_transport_buffer_conservative_allowance": 67108864,
+    "whole_process_memory_claim": "actual RLIMIT_AS16GiB; no 14MiB whole-process/RSS claim"
+  },
+  "application_time": {
+    "work_wall_seconds": 500,
+    "work_CPU_seconds": 500,
+    "final_wall_seconds": 580,
+    "final_CPU_seconds": 540
+  },
+  "application_explicit_IO": {
+    "opens": 1024,
+    "read_calls": 8192,
+    "requested_read_bytes": 536870912,
+    "write_calls": 8192,
+    "requested_write_bytes": 8388608,
+    "fsync_calls": 128
+  },
+  "journal_component": {
+    "physical_bytes": 4194304,
+    "raw_logical_bytes": 67108864,
+    "fsync_calls": 512,
+    "read_calls": 8192,
+    "write_calls": 8192,
+    "append_only": true
+  },
+  "outputs": {
+    "pipeline": [
+      "TASK_MASTER.json",
+      "TASK_HEAD_left.json",
+      "TASK_HEAD_right.json",
+      "TASK_EXPORT_left.json",
+      "TASK_EXPORT_right.json",
+      "TASK_EXPORT_RESULT.json",
+      "TASK_SUPERVISION_ADMISSION.json",
+      "TASK_PACKET_RETURNS.json",
+      "FIT_TASK_SCORES_NEW.json",
+      "COMMON_CLOCK_GRAPH.json",
+      "GRAPH_ISOMORPHISM.json",
+      "ZERO_RISK_CONTINUATIONS.json",
+      "COMMON_CLOCK_TEACHER.json",
+      "SHARED_PUBLIC_POLICY.json",
+      "COMMON_CLOCK_SELECTED_POLICY.json",
+      "VALUE_COMPARISON.json",
+      "TASK_REBUILD_WORK.json"
+    ],
+    "outer": [
+      "RUNTIME_BEFORE.json",
+      "INVOCATION_INTENT.json",
+      "ADAPTER_RESULT.json",
+      "SUMMARY.json",
+      "SCIENCE_STATE.json",
+      "RUNTIME_OBSERVATIONS.json",
+      "RESULT.json",
+      "OUTPUT_MANIFEST.json"
+    ],
+    "logical_count": 25,
+    "science_artifacts": [
+      "science.frames",
+      "SCIENCE_INDEX.json",
+      "SCIENCE_SUMMARY.json"
+    ],
+    "provider_attestations": [
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ],
+    "physical_count": 5,
+    "index_bytes": 3145728,
+    "summary_bytes": 65536,
+    "aggregate_physical_bytes": 8388608
+  },
+  "scientific": {
+    "core_invocations": 1,
+    "typed_task_exports": 2,
+    "unique_task_reader_calls": 96,
+    "full_keys": 64,
+    "prefix_keys": 32,
+    "original_projection_multiplies": 147456,
+    "independent_dot_multiplies": 36864,
+    "independent_RNE_checks": 96,
+    "saved_packet_joins": 256,
+    "graph_nodes": 3368,
+    "edges": 3016,
+    "choices": 240,
+    "service_nodes": 2144,
+    "scalar_with_prefix_flows": 2848,
+    "selected_with_prefix_flows_upper": 640,
+    "direct_fixed_LR_flows": 6,
+    "total_new_flows_upper": 3494,
+    "one_unchanged_flow_meter_cap": 4096,
+    "fit_Gram_encoder_new_risk_oracle_calls": 0
+  },
+  "source_authoring": {
+    "Python_executions": 0,
+    "H_calls": 0,
+    "actual_zlib_calls": 0,
+    "actual_pack_calls": 0
+  }
+}
