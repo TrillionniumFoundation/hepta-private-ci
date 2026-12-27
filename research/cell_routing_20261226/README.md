@@ -1,8 +1,14 @@
 # 从智能体示范到可验证的 Cell 学习
 
-**开放权重的真实示范有多少**　[两位教师自由选择](OPEN_TEACHERS.md)时都没有合格的训练示范。[限制重复](OPEN_STUDENTS.md)只获得四条同类示范，[换字母](OPEN_POSITION_Q.md)和[四机装载](OPEN_NATIVE.md)没有补足信号。[末层真实编辑](LAST_EDIT.md)在 1,716 次执行中证实了受限直接解的数值关系。完整监督下 SmolLM2 直接解通过 2/78，交叉熵反传通过 7/78。
+**当前最有用的结果**　[三个本地教师](THREE_TEACHERS.md)在 128 条短任务上共同产生 83 条不重复成功示范。合并读出在 512 条新表达上完成 191 条，优于最佳单源学生的 123 条，与最好的两源持平。加一个来源不一定有新增知识。
 
-[正反提问](BALLOT.md)得到 5 条合格示范，仍然只有一位教师。学生在 512 条新表达上，直接解和 BP 分别通过 8 与 20 条。单独正问在旧数据上明显更好，[下一轮](THREE_TEACHERS_PLAN.md)先固定三个模型与新训练流。[同一请求的背景对照](LEXICAL_ROUTE.md)显示 512 对去向都没变，但 403 对工具集合不同。将失败归为路由错误会误导下一轮训练。[本地重放入口](OPEN_RUN.md)。
+[四机分别求解](COLLECTIVE.md)验证了两轮交换的整数结果。[训练子空间](PROJECT_SPAN.md)的 31 维两种表示分别从本地 28、77 提高到四端的 105、199。63 维等长在同一面板上通过 261 条，丢掉旧成功 8 条。[链侧的精确界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7d8b9775b6e05d6702567f0f93dfaab1443343cb/qualification/cell-routing-20261226/SHIFT.md)表明按表达组与目标长度分别要求不退步时，当前候选混合的最高净增是零。
+
+主线进展见[核对记录](PROGRESS.md)。[WSP 翻转条件](WSP_BOUNDARY.md)与[E6 同条件 Adam 对照](E6_PRICES.md)支持有约束的局部更新，不能推到全模型训练。[有顺序的工具分支](DESK_PLAN.md)单列检验仅看开场无法完成的任务。
+
+**早期尝试**　[两位教师自由选择](OPEN_TEACHERS.md)时都没有合格的训练示范。[限制重复](OPEN_STUDENTS.md)只获得四条同类示范，[换字母](OPEN_POSITION_Q.md)和[四机装载](OPEN_NATIVE.md)没有补足信号。[末层真实编辑](LAST_EDIT.md)在 1,716 次执行中证实了受限直接解的数值关系。完整监督下 SmolLM2 直接解通过 2/78，交叉熵反传通过 7/78。
+
+[正反提问](BALLOT.md)得到 5 条合格示范，仍然只有一位教师。学生在 512 条新表达上，直接解和 BP 分别通过 8 与 20 条。单独正问在旧数据上明显更好，据此[预先固定三个模型及训练流](THREE_TEACHERS_PLAN.md)。[同一请求的背景对照](LEXICAL_ROUTE.md)显示 512 对去向都没变，但 403 对工具集合不同。将失败归为路由错误会误导下一轮训练。[本地重放入口](OPEN_RUN.md)。
 
 **[16 个原生 Cell](NATIVE_RIDGE.md)分布在四台机器，联合读出经 HIA 标记 3 次复核，修复了 21,104 项行动中的 1 项差异。** 已知词项重组 1,948/2,048，换成八类表达后 196/512，最初保留题 20/78。两来源是互补脚本。独立的 [Chain 归因](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0c5c39bb11e3d05c153e6076caebd2dc87360846/qualification/cell-routing-20261226/RIDGE_CREDIT.md)枚举 64 个组合，六方的平均加入贡献都为正，但有 72/192 种加入情形使某个面板退步。
 

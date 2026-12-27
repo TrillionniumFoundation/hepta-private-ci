@@ -329,3 +329,16 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 - [Chain 434p](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/be2b6f81f9a1627c140aedfd04ec389d35b84211/qualification/trajectory-useful-learning/public_fit_heads_434p.json)返回 434 个头、432 个提交、430 棵树，按新路径及未见对象去重后上限仍为 32，实际核实新增独立文件仍为零。三项官方清单各只有一个版本。没有取得结算或生产采用资格。
 
 本分支新增两份[真实模型](OPEN_TEACHERS.md)和[四机接收结果](OPEN_NATIVE.md)、[真实末层编辑](LAST_EDIT.md)、[同请求双版本](LEXICAL_ROUTE.md)以及[正反提问](BALLOT.md)。均为公开权重、本地受限运行、合成请求。对第三个权重版本的[新流](THREE_TEACHERS_PLAN.md)仍需实际结果。
+
+## 12 月 27 日 02:40 UTC 更新
+
+[本次 6 个候选的提交和 CI](checks50.json) · [Hepta 主线两次增量的 Git 对象](main_files50.json)。按前次 20,586 个文件及状态差累计，Hepta 为 20,626 个文件。Chain 主线仍为 [660e56dd](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/660e56ddb933c9a30740599d86ea932d07dc6f5e)，上次完整清单为 41,872 个文件。这里是主线增量及正在推进的工作复核。没有对所有旧分支重复扫描。
+
+- [d2760e51](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d2760e51a39fd20a5e80d8f9bf9ef291d8ec3bf4)新增 11 个文件共 63,284 字节，绑定 Pocket4 的 Laya 检查点并验证 WSP4VLA 官方求解器。复跑 20 次再检查 672 个新增条件，见[翻转边界](WSP_BOUNDARY.md)。当前读取记录不意味着 Laya 正在训练或已达到升级标准。
+- [8308c431](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8308c4311be34fd59997d52ecc6ed3e7db662fb5)的 30 项变动共读 253,226 字节，29 项新增、1 项修改。对 E6 的 [Direct 与 Adam 独立核算](E6_PRICES.md)验证内部成本与样本分量。18 项联合判定没有一项统计通过。E6 与 Laya 是两个对象。
+- [#8809 的后六次提交](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/37a9285970c64df555c3e93b701c1e8943928428...221c9728e59e83a6c8d6df670f928efd83bc9c06)涉及 94 个文件。与格式改动相交的仅 daemon.rs，7 项容量与依赖输入仍未改变。两段比较各低于 300 文件上限。当前 2 项成功、85 项排队。未将旧补丁强塞进新头。
+- [#8806 第 446 轮](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/316842f40c4719b39180571e70905430775cbc4f/experiments/multimodal_output_portfolio/PROGRESS_446_ZH.md)报告 2,985 个调用与 6,602 帧接受。联合有限差分中两个新增块的贡献低于容差，需单独测试。16 个开发样本上固定修复都改善，路由器每次选择同样的修复而多付 1/2000。尚不能证明路由有效。此候选 9 项排队。#8811 和 #8795 还有 5 项及 4 项失败。Chain #1107 失败 33 项，#1118 失败 9 项且 107 项排队。
+- [Hepta 顺序实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9448a32010fcd25c82191b0ecf471c96c4fe1e47/research/cell_utility/circuit_transfer/ORDER_TIMELINE.md)中，共享学生只有 7/24 个次序同时达到总量和分组要求。[Chain 对照](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a92ba94b3daf3c88ce496e07dc8151c9b558b34c/qualification/trajectory-useful-learning/circuit_transfer/ORDER_MIX.md)报告固定域方案相对两个基准的最差净增 11，随机混合提高到 82/7，要求所有域所有顺序非负后最差为 −51。该项以公开模拟试验次序为变量，与[本分支的输入分布](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7d8b9775b6e05d6702567f0f93dfaab1443343cb/qualification/cell-routing-20261226/SHIFT.md)不同。
+- [关联成本复算](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/70bbf47822993cec7261412bf9903d0ded368f47/research/cell_utility/recheck/OPEN_COST.md)从本分支开放模型的实测分项重算，直接解比交叉熵 BP 的单批组合估计在 SmolLM2 较慢，在 Qwen3 较快。证据中缺独立整批墙钟及相同成功集合，不能合并成统一的加速结论。[Chain 434r](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/47679b9896d9dcdc631a13128061d9d37068865d/qualification/trajectory-useful-learning/public_fit_434r.json)相对 434q 没有新的合格文件对，核实新增独立文件为 0。
+
+本分支已实际接入[第三个开放权重版本](THREE_TEACHERS.md)、[四端独立求解](COLLECTIVE.md)、[训练子空间与整数界](PROJECT_SPAN.md)。公开的模拟证据不包含真实用户授权、独立运营者、长期升级或代币结算。新一轮[可分支工具任务](DESK_PLAN.md)单列。
