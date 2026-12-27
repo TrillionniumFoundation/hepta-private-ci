@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.profiled-capped-training-single-entry-request.v1",
+  "execution_identity": "profiled-capped-training-fw-nine-fixed-v1",
+  "status": "source_only_pending_Root_review",
+  "load_order": [
+    {
+      "filename": "FLOORED_CV_ARITHMETIC.js",
+      "bytes": 6638,
+      "sha256": "2ccbaa7463d9456f44651b49f1bcfe8de0e948dc236d81e231c9b67928f53529",
+      "lines": 191
+    },
+    {
+      "filename": "JOINT_TRAINING_VALUE.js",
+      "bytes": 6356,
+      "sha256": "06edd35fd5df5d938d93fdc8803c7c73a70e29f6f8fc1cadf3378b2ea235b1c5",
+      "lines": 130
+    },
+    {
+      "filename": "PROFILED_TRAINING_VALUE.js",
+      "bytes": 3882,
+      "sha256": "ab04e9507156dda283c0ce9e06f2bda7dd0579a757015db2df77a20d1bf04b1b",
+      "lines": 83
+    },
+    {
+      "filename": "PROFILED_CAPPED_FW.js",
+      "bytes": 10564,
+      "sha256": "f0ce2bb8494ccca5032a03a792f82646d62dd1b8db54456b53ff98fff4b2578f",
+      "lines": 218
+    },
+    {
+      "filename": "JOINT_CHECK_ARITHMETIC.js",
+      "bytes": 2556,
+      "sha256": "39689e3bc89df2b7b5ccccb143a8f0311e8d148fc755e513920c5f9796e747bc",
+      "lines": 60
+    },
+    {
+      "filename": "PROFILED_CHECK_MODEL.js",
+      "bytes": 3469,
+      "sha256": "d77200aa9e8ad8efdce32f206df5650dd9b80145f34a6ccb00c80b88a5e8b91c",
+      "lines": 72
+    },
+    {
+      "filename": "PROFILED_CAPPED_CHECKS.js",
+      "bytes": 23836,
+      "sha256": "a26842d54521c7fd97e45d5a9f17b688001240392d43a688c4b5745337c06ab1",
+      "lines": 392
+    }
+  ],
+  "entry": "runProfiledCappedTrainingChecks(solveProfiledCappedTraining)",
+  "entry_invocations": 1,
+  "maximum_solver_attempts": 9,
+  "fixed_cases_file": "FIXED_CASES.json",
+  "inputs": "embedded fixed literals match FIXED_CASES.json; no external data",
+  "ordinary_case": {
+    "id": "capped_nonoptimal",
+    "iterations": 8,
+    "line_bisections": 12,
+    "tolerance": "1/1000000"
+  },
+  "actual_start": null,
+  "actual_result": null,
+  "caps": {
+    "per_solver": {
+      "N": 4,
+      "n": 64,
+      "input_fraction_chars": 24,
+      "input_coefficient_bits": 32,
+      "reduced_bits": 2048,
+      "intermediate_bits": 4097,
+      "shifted_bits": 4097,
+      "counted_operations": 600000,
+      "gcd_steps": 4000000,
+      "iterations": 8,
+      "line_bisections": 12,
+      "history_bytes": 1048576,
+      "profile_attempts": 121
+    },
+    "per_independent_checker": {
+      "reduced_bits": 2048,
+      "intermediate_bits": 4097,
+      "counted_operations": 600000,
+      "gcd_steps": 4000000,
+      "assertions": 4000
+    },
+    "aggregate": {
+      "counted_operations": 6000000,
+      "gcd_steps": 40000000
+    },
+    "complete_result_json_bytes": 16777216
+  },
+  "retained_outputs": [
+    "RESULT.json",
+    "EXECUTION.json"
+  ],
+  "result_policy": "Retain the entire first returned object before interpreting verification_passed. Preserve per-case results and failure prefixes. Report any output-size excess; do not truncate, rerun or silently enlarge a cap.",
+  "initial_step_policy": "Reject initial_eta. Preserve the q0/eta0 zero-step baseline, then count the initial analytic profile even if t_updates is zero.",
+  "old_fixture_invocations": 0,
+  "path_enumerations": 0,
+  "root_solver_invocations": 0,
+  "LP_solver_invocations": 0,
+  "RNG_calls": 0,
+  "model_calls": 0,
+  "H_calls": 0,
+  "runtime": "Root's current V8 evaluator; no new process, provider or model requested",
+  "retry_policy": "none; first failure retained; any changed source or budget requires a frozen successor",
+  "theoretical_source": {
+    "blob": "25f4b7b0d87095c115fe7e806e770f3bb54df1ed",
+    "bytes": 4687,
+    "sha256": "be7b44243278a2998647c7c8ab5915f75d57cddc2b68e108dedebbf9773848f9"
+  },
+  "source_parent": {
+    "blob": "153b195f916a64a3c948afceb04a9350f3ecbaa7",
+    "bytes": 168861,
+    "sha256": "c3901d3ceba87fb527cc721402db6176c35cfe830865c0eda6cea102a5939f17"
+  },
+  "canonical_successor_parent": {
+    "blob": "49ddaa5810d623a062fdf13097a9bd3c125a94ac",
+    "bytes": 75495,
+    "sha256": "4e955707e5c751a992a6667ca0725fe024f1f12b18dfbc4b3ed05319f26ec9b8"
+  },
+  "arithmetic_parent": {
+    "bundle_blob": "71c61c1af71d3aaa30ab4b4d34219fb1cbb5b64a",
+    "bundle_bytes": 59275,
+    "bundle_sha256": "8cfd77b449312bea4c7d95e62523f31a685abc13fddfe69b78813a04dc1c851a",
+    "member": {
+      "filename": "FLOORED_CV_ARITHMETIC.js",
+      "bytes": 6638,
+      "sha256": "2ccbaa7463d9456f44651b49f1bcfe8de0e948dc236d81e231c9b67928f53529",
+      "lines": 191
+    }
+  },
+  "unchanged_parent_members": [
+    "FLOORED_CV_ARITHMETIC.js",
+    "JOINT_TRAINING_VALUE.js",
+    "JOINT_CHECK_ARITHMETIC.js"
+  ],
+  "attached_gh_evidence": "Historical read-only H qualification only; none of its Python, request or API actions is in this load_order or execution request."
+}
