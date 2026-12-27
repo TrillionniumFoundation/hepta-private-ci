@@ -82,6 +82,9 @@ class Node:
         need(c in (0,1),"color")
         self.learn(tuple(sorted((left,right))),True)
         x = (left,right)[c]
+        return self.answer(x)
+
+    def answer(self,x):
         ids = self.group(x)
         if not ids:
             return self.plain[x],()

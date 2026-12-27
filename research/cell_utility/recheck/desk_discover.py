@@ -41,9 +41,9 @@ def reorder(stream,g,order,noise):
     used = [0]*12
     for j in shuffled(order,len(stream)):
         f,row = stream[j]
-        if noise and used[f]<(5 if noise==2 else 1):
+        if noise and used[f]<(5 if noise in (2,3) else 1):
             (c,l,r),a = row[0]
-            other = g[f^1 if noise==2 else (f+1)%12][0]
+            other = g[f^1 if noise in (2,3) else (f+1)%12][used[f] if noise==3 else 0]
             observed = (c,l,other) if c==0 else (c,other,r)
             row = [(observed,a)]+row[1:]
         used[f] += 1
@@ -59,7 +59,7 @@ def recipients(i,network):
     return tuple(j for j in range(N) if j!=i)
 
 
-def play(scores,g,stream,order,method,network,noise,factory=Node,inspect=None):
+def play(scores,g,stream,order,method,network,noise,factory=Node,inspect=None,send=encode,receive=decode):
     peers = [factory(scores,method) for _ in range(N)]
     ids = list(reorder(stream,g,order,noise))
     catalog = set(map(tuple,g))
@@ -87,10 +87,10 @@ def play(scores,g,stream,order,method,network,noise,factory=Node,inspect=None):
             if not links:
                 continue
             for j in recipients(i,network):
-                frame = encode(t,i,j,links)
+                frame = send(t,i,j,links)
                 traffic += len(frame)
                 packets += 1
-                arrived = decode(frame,t,i,j)
+                arrived = receive(frame,t,i,j)
                 arrivals += len(arrived)
                 for edge in arrived:
                     useful += int(peers[j].learn(edge,network=="ring"))
