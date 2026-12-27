@@ -1,0 +1,124 @@
+{
+  "artifacts": {
+    "hsc": "43a3d6faf0ac8070ce2d8ed1b6373f3a3122b65dd94d5dbca133fea0539ae2b3",
+    "hsc_carry": "e69eafb339723887319f700279c067cbd35a16720b4abbe051393b5777ca12ba"
+  },
+  "build_ns": {
+    "hsc": [
+      437856036,
+      267782473
+    ],
+    "hsc_carry": [
+      152098367,
+      59529572
+    ]
+  },
+  "median_ns": {
+    "hsc": {
+      "full": 2115135181,
+      "kernel": 1483951241
+    },
+    "hsc_carry": {
+      "full": 2049907978,
+      "kernel": 1168705436
+    },
+    "scipy": {
+      "full": 429483586,
+      "kernel": 429483586
+    }
+  },
+  "model": {
+    "digest": "09e94e4293c3d5f3604253835a43dcaf0ca06af2efb45fe0c3655d2cef14c36f",
+    "error": [
+      4.3655745685100555e-11,
+      4.092726157978177e-12
+    ]
+  },
+  "model_checks": 9,
+  "native_outputs_checked": 72,
+  "payment": false,
+  "production": false,
+  "runs": [
+    {
+      "ns": {
+        "hsc": {
+          "bridge": 2224494471,
+          "decode": 240212770,
+          "encode": 13198066,
+          "full": 2477905307,
+          "kernel": 1613788410
+        },
+        "hsc_carry": {
+          "bridge": 1991809780,
+          "decode": 233078407,
+          "encode": 7179771,
+          "full": 2232067958,
+          "kernel": 1334369506
+        },
+        "scipy": {
+          "full": 429483586,
+          "kernel": 429483586
+        }
+      },
+      "order": [
+        "hsc",
+        "hsc_carry",
+        "scipy"
+      ]
+    },
+    {
+      "ns": {
+        "hsc": {
+          "bridge": 1882108488,
+          "decode": 169412596,
+          "encode": 63614097,
+          "full": 2115135181,
+          "kernel": 1483951241
+        },
+        "hsc_carry": {
+          "bridge": 1869119800,
+          "decode": 168018310,
+          "encode": 12769868,
+          "full": 2049907978,
+          "kernel": 1102731631
+        },
+        "scipy": {
+          "full": 386392376,
+          "kernel": 386392376
+        }
+      },
+      "order": [
+        "hsc_carry",
+        "scipy",
+        "hsc"
+      ]
+    },
+    {
+      "ns": {
+        "hsc": {
+          "bridge": 1616959399,
+          "decode": 206283273,
+          "encode": 10249170,
+          "full": 1833491842,
+          "kernel": 1262459025
+        },
+        "hsc_carry": {
+          "bridge": 1565900637,
+          "decode": 188527257,
+          "encode": 9460606,
+          "full": 1763888500,
+          "kernel": 1168705436
+        },
+        "scipy": {
+          "full": 450436259,
+          "kernel": 450436259
+        }
+      },
+      "order": [
+        "scipy",
+        "hsc",
+        "hsc_carry"
+      ]
+    }
+  ]
+}
