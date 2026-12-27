@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE115.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/f008314ab5511b2a3538014df3917f98f4899f84/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE115.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/71e8b1f639c437d826b2fd9a783dcfae9d1b5620/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -271,6 +271,8 @@
 [HIA 转移表](ORDER_NATIVE.md) 实跑 4,938 次增量、80 次合并、240 次减表和 36,407 次选择。按名次压缩传输缓冲区减少 73%，只遍历可用项的 Python 仍稍快。
 
 [支持限制](ORDER_SPARSE.md) 显示精确状态可用任何有票动作时至多复现 356/756，默认已复现 344。开发集选出的局部例外反而下降。
+
+[局部成对排序](ORDER_PAIR.md) 在同一批 756 条成功序列中把默认 344 提升到 354，开发选择达到 350。电信两类主规则退步。
 
 ## 阻碍真实部署的证据缺口
 
