@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.root.rpi88.additive-feature-structure.v1",
+  "input_pin": {
+    "blob": "e3af5c08ec464664e8086b77fdf0f73ed6b16991",
+    "bytes": 1495465,
+    "sha256": "8006bfe4272a9a7bceb31f000bb586a6318e54849be466d0c762939748f8a9e1"
+  },
+  "reachable_rows": 88,
+  "exact_control_groups": 3,
+  "groups": [
+    {
+      "rows": 32,
+      "unique_left": 16,
+      "unique_right": 16,
+      "stage_q24": 0,
+      "rectangles": 8,
+      "slots": [
+        2,
+        1
+      ]
+    },
+    {
+      "rows": 38,
+      "unique_left": 16,
+      "unique_right": 31,
+      "stage_q24": 8388608,
+      "rectangles": 0,
+      "slots": [
+        0,
+        3
+      ]
+    },
+    {
+      "rows": 18,
+      "unique_left": 18,
+      "unique_right": 9,
+      "stage_q24": 8388608,
+      "rectangles": 0,
+      "slots": [
+        0
+      ]
+    }
+  ],
+  "full_exact_rectangles": 8,
+  "alternating_target_rectangles": [
+    {
+      "keys": [
+        223,
+        222,
+        233,
+        232
+      ],
+      "slots": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "exact_rectangular_feature_sum": true,
+      "continuous_strict_pair_margin_impossible": true,
+      "native_quantized_impossibility_proved": false
+    }
+  ],
+  "scope": "Exact public-feature duplicate/control/rectangle scan of original accepted Rpi88; no new candidate, loss evaluation, fit or model call.",
+  "new_H": 0,
+  "new_fit": 0,
+  "new_oracle": 0,
+  "new_native_readout": 0,
+  "continuous_feasibility_claim": "the reported strict pair-margin rectangles are impossible",
+  "native_feasibility_claim": null
+}
