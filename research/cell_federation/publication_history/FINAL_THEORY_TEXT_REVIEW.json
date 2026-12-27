@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.research.final-theory-text-review.v1",
+  "date": "2026-12-27",
+  "timezone": "America/New_York",
+  "reviewer": "/root/learning_literature",
+  "review_kind": "Read-only final prose and theorem-scope review; no new training or original experiment rerun.",
+  "reviewed_audit_snapshot": {
+    "host": "mac",
+    "path": "/Users/qianqi/hepta-f83-cell-research-20261227/review-worktree/research/cell_federation/AUDIT.zh-CN.md",
+    "bytes": 33003,
+    "sha256": "ec6baee51c84c89c85773e24f11ff9baeb73329010351f0f60945fdf3d33c623",
+    "version": "16777232:876797307:33003:1798394902016898789:1798394902016898789",
+    "read_offset": 0,
+    "complete_file_read": true,
+    "scope_note": "This record refers only to the old 33003-byte AUDIT snapshot read before the parent's final-main/HIA wording revisions. It does not attest that later AUDIT edits have been applied or re-reviewed."
+  },
+  "overall_result": "Architecture choice, historical weight-editing stage taxonomy and BP comparison scope agree with the fixed RSI source review. Two narrow mathematical scope statements in the old AUDIT should be clarified before publication.",
+  "findings": [
+    {
+      "id": "TEXT-ALLOC-UNCAPPED",
+      "location": "AUDIT.zh-CN.md section 6, conditional-routing allocation paragraph; old snapshot line 195",
+      "old_text": "预算受限、每域完整评价成本为 \\(c_k\\) 时，误差界的连续松弛分配为 \\(n_k\\propto(p_k/c_k)^{2/3}\\)。",
+      "issue": "The immediately preceding displayed excess bound is capped by min(1,...). The proportional allocation is the continuous interior solution for the uncapped square-root objective, not a general optimizer of the capped bound.",
+      "proposed_replacement": "对未截断的平方根上界，在各域采用正样本量、忽略整数和最低覆盖约束的连续内部优化中，\\(n_k\\propto(p_k/c_k)^{2/3}\\)；带截断、最低覆盖或整数约束的实际分配须另行求解。",
+      "analytic_counterexample": {
+        "type": "Constructive algebra, not an executed experiment.",
+        "domains": 2,
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "costs": [
+          1,
+          1
+        ],
+        "square_root_term": "a/sqrt(n), with a>0",
+        "budget": "1.5*a^2",
+        "proportional_allocation": [
+          "0.75*a^2",
+          "0.75*a^2"
+        ],
+        "proportional_capped_bound": 1,
+        "alternative_allocation": [
+          "1.4*a^2",
+          "0.1*a^2"
+        ],
+        "alternative_capped_bound": "0.5+0.5/sqrt(1.4), approximately 0.9226 < 1",
+        "scope": "Continuous positive sample allocations, exactly the relaxation under discussion. This does not dispute the uncapped Lagrange-multiplier calculation."
+      },
+      "parent_reported_acceptance": true,
+      "parent_revised_file_verified": false
+    },
+    {
+      "id": "TEXT-FIXED-MAP-INVARIANCE",
+      "location": "AUDIT.zh-CN.md section 6, delayed feedback stability paragraph; old snapshot line 207",
+      "old_text": "在非空、闭合、不变的乘积域和固定运行模式中，该条件给出唯一固定点。若每个坐标在任意 \\(H\\) 次更新内至少执行一次、读延迟不超过 \\(D\\)，滚动最大状态误差满足 \\(M_{t+H+D}\\leq\\alpha M_t\\)。每次更新的加权误差至多为 \\(\\varepsilon\\) 时，长期误差上界为 \\(\\varepsilon/(1-\\alpha)\\)。",
+      "issue": "A fixed mode label alone need not imply a single fixed map when parameters, topology, rules or external inputs change. The perturbation conclusion also requires actual perturbed iterates and referenced history to remain in the domain on which the gain bounds apply.",
+      "proposed_opening": "在外部输入、参数、拓扑和更新规则冻结、从而形成单一映射 F 的前提下，若 F 作用于非空、闭合、不变的乘积域，该条件给出唯一固定点。",
+      "proposed_perturbation_sentence": "若扰动后的实际迭代及所读取历史也始终留在该域，且每次更新的加权误差至多为 \\(\\varepsilon\\)，则长期误差上界为 \\(\\varepsilon/(1-\\alpha)\\)。",
+      "scope_note": "These are sufficient scope conditions for the stated fixed-point theorem. Time-varying inputs, weight updates, changing routes or hybrid reset behavior need separate tracking/hybrid arguments; the existing exact gain checker does not establish them.",
+      "parent_reported_acceptance": true,
+      "parent_revised_file_verified": false
+    }
+  ],
+  "selection_readme_followup": {
+    "result": "Already explicitly restricted to minimizing the uncapped sum p_k/sqrt(n_k). No matching mathematical omission was found in the source README.",
+    "section": "4. 路由误差、完整成本与预算",
+    "lines_in_reviewed_copy": [
+      127,
+      129,
+      131
+    ],
+    "exact_scope_sentence": "若第 k 域完整教师评价成本为 \\(c_k>0\\)，预算为 \\(S=\\sum_kc_kn_k\\)，仅为最小化界中的 \\(\\sum_kp_k/\\sqrt{n_k}\\)，连续松弛给出",
+    "exact_following_limitation": "这来自 \\(-p_k/(2n_k^{3/2})+\\lambda c_k=0\\)。整数、最低覆盖和容量限制仍需满足，分配应在看见本批损失前冻结。这只是验证样本分配基线，不是自发组织或真实效用最优证明。",
+    "copies": [
+      {
+        "host": "mac",
+        "path": "/Users/qianqi/hepta-f83-cell-research-20261227/review-worktree/research/cell_federation/circuit_selection_theory/README.md",
+        "bytes": 12947,
+        "sha256": "06fe1fc3e05d78ae36342d273aa8979c841d31ff2e49d33daa27fb644fb14a32",
+        "version": "16777232:876811850:12947:1798393928115350326:1798394241891569288",
+        "complete_file_read": true
+      },
+      {
+        "host": "mac",
+        "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-circuit/README.md",
+        "bytes": 12947,
+        "sha256": "06fe1fc3e05d78ae36342d273aa8979c841d31ff2e49d33daa27fb644fb14a32",
+        "version": "16777232:876804805:12947:1798393928115350326:1798393928115729578",
+        "complete_file_read": true
+      }
+    ],
+    "copies_byte_identity_confirmed": true,
+    "required_correction": null,
+    "optional_clarity_only": "If the parent wants literal alignment with the AUDIT wording, replace ‘仅为最小化界中的’ with ‘仅为最小化未截断平方根上界中的’. This is a wording clarification, not a correction to the README's actual objective.",
+    "files_modified": false
+  },
+  "execution": {
+    "source_files_modified": [],
+    "root_worktree_modified": false,
+    "new_training": false,
+    "original_experiments_rerun": false,
+    "new_qualification_tests_run": false,
+    "large_weights_downloaded": false,
+    "commits_or_pushes": false,
+    "artifact_written": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-reviews/FINAL_THEORY_TEXT_REVIEW.json"
+  }
+}

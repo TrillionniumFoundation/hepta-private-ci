@@ -8,9 +8,9 @@
 
 目前尚未建立完整因果链：普通用户请求进入学习、产生下一代参数、由真实 owner 采用、改善后续独立任务、获得一次且仅一次有用工作记账，并在增长的异构节点上持续成立。用户增加能够增加数据和计算供给，但不自动保证独立信息、任务覆盖、净收益或通用能力增加。
 
-建议架构为**共享或缓慢变化的 HCSN 表征与状态算子、可独立编辑的 Cell、小规模稀疏 Circuit、经过评估的跨 Cell 整合**。局部闭式学习可以成为快速更新路径；是否在通用表征学习和长程信用分配上全面替代 BP，仍须实际证明。
+建议以**两状态事件/latent HCSNStem 作为共享骨干**，连接可独立编辑的 Cell、稀疏 Circuit 与经评估的跨 Cell 整合；三状态phase和compact承担专用数值或控制算子。骨干选择依据固定RSI分支的结构与执行证据，具体质量结果见第3节。局部闭式学习可以成为快速更新路径；是否在通用表征学习和长程信用分配上全面替代 BP，仍须实际证明。
 
-发布前重新检查，Hepta main 又推进了七个提交，现有 **1,438 参数的持久化紧凑数值 stem**，并保留 0.1B、0.5B、1B 四维格点参数场。两种表示承载同一组已知结构化规则；增加格点数量提高离散精度和可寻址存储容量，不等于增加语义知识。紧凑实现已有真实参数读取、局部编辑、冷加载和状态回放，尚未建立通用语言、图像、音频能力或生产 Cell owner 接入。
+首批交付基线 `c185339` 相对起点推进了七个提交，包含 **1,438 参数的持久化紧凑数值 stem**，并保留 0.1B、0.5B、1B 四维格点参数场。两种表示承载同一组已知结构化规则；增加格点数量提高离散精度和可寻址存储容量，不等于增加语义知识。紧凑实现已有真实参数读取、局部编辑、冷加载和状态回放，尚未建立通用语言、图像、音频能力或生产 Cell owner 接入。
 
 ## 2. 版本与覆盖
 
@@ -19,7 +19,9 @@
 | 来源 | 固定身份 | 实际含义 |
 |---|---|---|
 | Hepta 初始 main | `52232ed6968dfb1ab94af122ea11f635ae7b2725` | 21,817 路径；初次审计与22项原始测试的基线 |
-| Hepta 发布前 main | `c185339f0bdc1cfcd72ea3b63c2d217d32781984` | 21,858 路径；新增七提交、42个变更文件；本轮分支已快进到此版本 |
+| Hepta 首批交付基线 main | `c185339f0bdc1cfcd72ea3b63c2d217d32781984` | 21,858 路径；新增七提交、42个变更文件；本轮分支已快进到此版本 |
+| Hepta 后续只读补审 main | `f28e1197b52d6351b4fd90cd3e5409912c761b93` | 较 c185339 新增10提交、104个变更路径；本轮对此增量读取源码与归档，未新增运行其模型测试 |
+| Hepta 最终固定 main 回读 | `5e69c9d713231f8183bcbe9a71bac6103880fcf4` | 较 f28e1197 再新增12提交、46个变更路径；direct-stem程序和三档功能资格已入树，本轮只读并核对归档 |
 | Hepta 远端 native 研究分支 | `5bea41b8d28afd51d25f4b23acca6108fb9d12d5` | PR #8817；闭式读出、轨迹和原生 Circuit 研究 |
 | Hepta 本地 native 候选 | `8dc6df7b96685a56e9d7d95039458ccce7897680` | 另有 typed exact patch；读取时不能当作已推送 |
 | Chain main | `660e56ddb933c9a30740599d86ea932d07dc6f5e` | 41,872 路径；主线停在12月24日 |
@@ -28,7 +30,7 @@
 
 初始远端盘点为 Hepta 5,922、Chain 435 个 branch heads。这是盘点时的快照。有关候选另有 HCSN stem PR #8819、Cell system PR #8815、共享 Encoder PR #8822，以及 HIA 分支；不能将它们累加成已经组合验证的能力。
 
-七个新增提交都位于 HCSN foundation 研究目录；未修改 production provider、轨迹 exporter 或 Circuit owner 接线。本轮新增的 Chain 来源聚合模块已经发布到 `feature/chain-native-cluster-review-20261227-f83`，精确 HEAD 为 `3a0fdcfcd6db255b7673aa4eede3fbf05effde34`；Mac 管理员通道普通推送与 GitHub connector 回读身份一致，见 `chain_publication_receipt.json`。
+首批七个新增提交都位于 HCSN foundation 研究目录。后续至 `f28e1197` 的十提交也只修改 HCSN 研究与工具路径，没有修改 production provider、owner、journal、生产 CAS 或启动组装代码。完整增量审阅和104项路径保存在 [main 增量报告](main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.md)。本轮新增的 Chain 来源聚合模块已经发布到 `feature/chain-native-cluster-review-20261227-f83`，精确 HEAD 为 `3a0fdcfcd6db255b7673aa4eede3fbf05effde34`；Mac 管理员通道普通推送与 GitHub connector 回读身份一致，见 `chain_publication_receipt.json`。
 
 ## 3. 仓库实际进度
 
@@ -41,7 +43,7 @@
 | 普通请求学习 | `hepta-agentd/src/state.rs`、`intelligence_invocation.rs` | 定义与测试存在；当前主线扫描未发现完整生产调用链 |
 | 用户侧轨迹 | `hepta-memory/src/h7_trajectory_store.rs` | 明确 qualification-only；不能当作已部署 exporter |
 | HCSN 参数场和编辑 | `tools/hcsn/foundation_20261227/` | 紧凑持久化数值模型、格点场、真实受保护编辑及冷加载；未建立通用表示学习 |
-| HIA 实际子算子 | `hia_field_operator.py` 与保留的 HIA/Core/ELF | Q24插值已真实执行，Call/Risk查表有有限样本误差验证；完整phase与学习链仍在host运行 |
+| HIA 数值执行 | `hia_field_operator.py`、后续 `hia_phase_operator.py` 与保留的 HIA/Core/ELF | 本轮重跑插值；f28e1197归档进一步包含有界完整phase step；全模型、事件骨干和学习集成分别核验 |
 | 原生候选评估 | Chain `scripts/dev_native_head_evaluation.py` | 三个真实冷进程、Q24复算、未来/保持/后续使用及CPU成本 |
 | PoUW与共识 | Chain 开发计划及 consensus-mainline 配置 | 可复用候选与回读组件；runtime、工作原语、公测与release未全部成立 |
 
@@ -49,7 +51,7 @@
 
 发布前的增量复核实际运行了 compact、admission、benchmark 13项测试，以及HIA子算子4项测试，均通过。13项测试覆盖小型checkpoint重建、真实drive编辑、冷加载、撤回、非法patch拒绝和坏候选检测；HIA测试运行189个合法整数输入及1,000个场坐标，最大Call/Risk误差分别为 `1.11456e-4`、`2.45516e-5`。这些是有限样本观察，完整大网格重建和远端7个trap未在本轮重跑。
 
-增量审阅还发现 `COMPACT_CANDIDATE.md` 指向的历史 `compact_checkpoint/` 和 `results/compact_smoke_comparison.json` 不在固定Git树。文档中的历史延迟不能替代原始比较工件；本轮新的比较使用新目录、新回执，单独记录，不能回填成历史原始数据。
+增量审阅还发现 `COMPACT_CANDIDATE.md` 指向的历史 `compact_checkpoint/` 和 `results/compact_smoke_comparison.json` 不在固定Git树。这是 `c185339` 的历史缺口；后续 `f28e1197` 已补齐五个NPY chunk、manifest与比较JSON，最新状态已更新。本轮新的比较仍使用独立目录和新回执，不改标成历史数据恢复。两份记录的compact正确性一致，完整step速度排序相反，尚不支持稳定的跨运行加速结论。
 
 本轮已按现有源码实际重建两个小型checkpoint，并运行冻结比较，完整原始数据保存在 [compact_recheck/README.md](compact_recheck/README.md)。15份实际输入源码/协议与 `c185339` 一致，容差未改变。结果如下：
 
@@ -68,6 +70,49 @@ compact 的场计算较快，但完整step中位时间为analytic的 **1.10694�
 V1/V2 的若干候选提高新任务却损害保持任务，因此返回 NoUpdate。V4直接补丁在受控工具语法中后续执行32/32，但简单词法对照也满分。这证明有限语法和精确补丁运行，不能外推开放语言优势。
 
 Circuit 在 MASSIVE 派生面板上真正省略80%的 child 调用；learned router 正确数512/2318，低于 pooled 的530/2318，因此未采用。2,318个翻译实例对应232个原始来源，不应计为2,318个独立任务。276次 driver 调用与慢结果保留；内部 router 复用的改善也没有自动转化为稳健端到端加速。
+
+### 后续 main 的数值进展与架构修订
+
+固定增量 `c185339 -> f28e1197` 新增了紧凑制品、稀疏规则残差、独立 plant 任务、预算策略和有界完整原生 phase step。此处为源码与归档审阅，新增运行测试数为0；原始执行记录的来源与本轮重跑记录分别保留。
+
+- 三状态数值 phase 的原生路径已有表访问、32次隐式二分、边界松弛、恢复更新和typed输出，轨迹归档报告7条×256步，共1,792次native调用。原始回执为相同baseline/candidate ELF的 `unchanged`，`adopted=false`；完整foundation native、独立native refinement和runtime slot变更均未成立。
+- 新预算策略为1,762参数。16个冻结plant场景上，平均成本从零动作的0.1689762863降至0.1680906696，约改善0.52%；配对结果4胜12负，中位差+0.0306118456，原始报告没有质量批准门。执行合格与实际收益需分别判断。
+- 三个稀疏残差规则增加60参数、9个buffer，形成1,498参数组件，并保留局部保持、冷加载及撤回。生产owner采用仍需独立接线。
+- 主线现将完整干细胞候选转向既有RSI分支的两状态事件/latent HCSNStem；其input projection、逐层drive/time/gate/out、共享hidden和typed heads更接近完整基座需求。三状态数值phase适合作为专用算子。固定 `f28e1197` 下新 `direct_stem_20261227` 仅有三个上游源码，文档提到的纯解析赋权变体及其程序和制品尚未完整入树。此判断仅对应这个固定head；最终固定回读 `5e69c9d7` 已关闭程序与资格制品缺失问题，详见下节。
+
+归档与精确路径见[增量报告](main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.md)。不同状态方程的执行结果、训练工件和性能不交叉归属。
+
+### 最终 main 回读：直接赋权事件骨干已发布
+
+最终固定 main 为 `5e69c9d713231f8183bcbe9a71bac6103880fcf4`。相对f28e1197新增12提交、46个路径，全部位于HCSN研究与direct-stem工具目录；Chain main仍为 `660e56d`。本轮解析21个固定来源对象及三份完整资格JSON，核对7项实际UTF-8 SHA256和三档shape/参数总数；未重新运行三个大模型，也未下载或重新哈希保存在Pocket4的GB级NPY与GPU原始NPZ。完整身份与读取范围见 [FINAL_MAIN_READBACK.md](main_increment_5e69c9d7/FINAL_MAIN_READBACK.md)。
+
+| 直接赋权事件档位 | 实际参数 | 归档功能门 | 单列CPU/GPU诊断 |
+|---|---:|---:|---|
+| 0.1B | 100,824,092 | 18/18 | 通过 |
+| 0.5B | 503,687,196 | 18/18 | 通过 |
+| 1B | 996,692,508 | 18/18 | 通过 |
+
+构造器和消费者已实际发布，采用DCT基、固定排列/缩放、解析偏置与坐标探针生成和消费完整F32权重。冻结输入为4×6×32的数值序列，七个四维head是坐标探针。三份报告均为 `semantic_quality_claim=false`、`NDU_quality_claim=false`、`calibration_claim=false`、`production_admission=false`。因此功能程序和有限数值资格的缺口已关闭；语义、全费用收益、长期记忆及生产采用仍按对应任务验证。这组直接赋权事件制品、下节原RSI训练制品、四维数值格点分别保留身份。
+
+三档历史GPU记录绑定v1资格器。当前v2新增失败收尾和原始数组保留，归档记录12项测试通过、真实CPU smoke成功，以及完成前向后注入异常的失败结果；失败保持 `failed/false` 并保留traceback和已有raw数组记录。它没有把历史GPU运行重新标成v2，本轮也没有重新执行这些测试。
+
+### 共享骨干的固定分支补审
+
+进一步读取原RSI分支 `143a05e75e0c2bc3bb2b7d23196316dff5968eb0`，对32个固定源码/报告对象核对身份与阅读范围；本轮重新计算参数数目和若干指标变化，未重新下载GB权重或运行其历史训练。完整对比见 [RSI_STEM_COMPARISON.md](main_increment_f28e1197/RSI_STEM_COMPARISON.md)。
+
+| 事件/latent骨干档位 | 层数×宽度 | 实际参数 | 首轮TEST预测标准化MSE |
+|---|---:|---:|---:|
+| 0.1B | 24×1024 | 100,780,041 | 0.812991218 |
+| 0.5B | 30×2048 | 503,599,113 | 0.668074726 |
+| 1B | 38×2560 | 996,582,409 | 0.721504038 |
+
+这三档是具有实际输入投影、逐层drive/time/gate/out矩阵、完整hidden及typed heads的事件模型，与四维格点参数场是两组不同制品。它们更贴合共享Cell骨干的接口需求。首轮三档预测仍都劣于persistence的0.134104873，Value MSE也都劣于训练均值基线；100M的head-only预测又优于同尺寸all。
+
+后续预测residual为冻结主体上的FP64 ridge，取得了局部平方误差改善，但100M已编辑主体相对初始化主体的标准化MSE仅改善约0.0666%，500M方向相反。72系数current8+lag1探索对照在原单位MSE和MAE上优于100M residual；该对照是在查看早期DEV后进行，保留其探索身份。1B完整all/init对照、六臂真实worker TEST评分和在线决策净收益仍未完成。
+
+训练阶段应区分：主体路径未调用训练autograd、跨层BP或BPTT，却使用显式CE/MSE局部导数、固定入射状态的有限差分、列块ridge和完整前向接受；worker退出概率头采用Newton IRLS、预条件CG与line search，存在logistic梯度和曲率。另有独立信用方向诊断调用全目标autograd，未写入历史权重。现有证据支持局部学习路径真实存在，尚未给出相同能力、相同全部成本下优于BP的比较。
+
+因此，共享骨干优先复用事件/latent HCSNStem；数值phase和compact承担可验证的专用算子。这个选择依据结构完整性、接口复用和现有执行证据，质量与规模的最优性继续由对照任务决定。其仿射扫描要求同层rate不读取旧boundary，固定输入下的局部收缩也不覆盖整个多层反馈系统；长期知识需另设记忆机制。
 
 ## 4. 在线训练与新的基座
 
@@ -151,6 +196,35 @@ Circuit 应由明确类型的状态接口连接：编码器、坐标及单位、
 
 广域网训练方面，[Decoupled DiLoCo（Google DeepMind，2026-04-23）](https://deepmind.google/blog/decoupled-diloco/)已有跨地域、低通信和故障恢复的实际训练证据。它支持将同步成本高的训练过程按计算域解耦；这些数据中心实验并未解决开放用户的身份、轨迹质量、PoUW激励或本项目的无BP表征学习。
 
+### 条件路由何时优于单一教师
+
+本轮给出完整有限条件推导和合成实验，见 [circuit_selection_theory/README.md](circuit_selection_theory/README.md)。设决策前可观察的 \(K\) 个域、\(M\) 个固定专家和未来域权重 \(p_k\) 已冻结；每域有 \(n_k\) 个独立component，每个component具有全部专家可比较的有界损失。域内未来分布保持不变时，经验最优路由满足
+
+\[
+R(\widehat\pi)-R_{\rm cond}^{*}
+\leq B=\sum_kp_k\min\!\left(1,\sqrt{\frac{2\log(2KM/\delta)}{n_k}}\right)
+\]
+
+的概率至少为 \(1-\delta\)。同一component内的专家结果可以相关；复制记录和新增别名不会增加有效 \(n_k\)。仅观察用户选中的一个教师，通常还不具备这里要求的全信息反馈。
+
+令互补优势 \(\Delta=R_{\rm global}^{*}-R_{\rm cond}^{*}\)。有限专家下，\(\Delta>0\) 的充要条件是：所有正概率域的最优专家集合没有共同成员。加入实际域识别错误上界 \(\eta\) 和以同一损失单位计量的完整增量成本 \(C\)，\(\Delta>B+\eta+C\) 是获得净优势的充分条件。采集成本按事先声明的实际部署量摊销。对未截断的平方根上界，在各域采用正样本量、忽略整数和最低覆盖约束的连续内部优化中，每域完整评价成本为 \(c_k\) 时有 \(n_k\propto(p_k/c_k)^{2/3}\)。带截断、最低覆盖或整数约束的实际分配须另行求解。
+
+新Mac合成实验固定4域、3专家、16种子、5个前缀，保留131,072个component和393,216个损失值。条件oracle风险0.1575，最佳全局专家0.32；n=8时有一次实际路由风险0.3275，另有三次增加样本后风险反转。n=2048时16个种子均选到条件oracle。全部80次结果和六类明确反例保留；根线程已从原始CSV独立重算全部选择、风险、界和充分条件。实验没有训练模型权重，也不提供真实用户独立性证据。
+
+### 有延迟的反馈 Circuit 稳定性
+
+新增 [circuit_gain.py](../../tools/cell_learning/circuit_gain.py) 对声明的非负分块Lipschitz矩阵 \(A\) 和正权重 \(w\) 做精确有理数检查：
+
+\[
+\alpha=\max_i\frac{\sum_jA_{ij}w_j}{w_i}<1.
+\]
+
+在外部输入、参数、拓扑和更新规则冻结、形成单一映射 \(F\) 的前提下，若 \(F\) 作用于非空、闭合、不变的乘积域，该条件给出唯一固定点。若每个坐标在任意 \(H\) 次更新内至少执行一次、读延迟不超过 \(D\)，滚动最大状态误差满足 \(M_{t+H+D}\leq\alpha M_t\)。若扰动后的实际迭代及所读取历史也始终留在该域，且每次更新的加权误差至多为 \(\varepsilon\)，则长期误差上界为 \(\varepsilon/(1-\alpha)\)。
+
+完整推导、7项针对性测试及独立审阅见 [circuit_stability/THEORY.md](circuit_stability/THEORY.md)。检查器验证声明的组合代数，真实Cell的增益、不变域和调度条件须另行建立。HCSN跨阈值reset以及模式切换需要单独的hybrid论证；共享收缩度量本身不足以保证共同固定点。文档保留两个1/2收缩映射交替产生二周期的精确反例。
+
+任务互补优势、反馈稳定性、通信与计算成本共同决定一条边是否值得接入。
+
 ## 7. PoUW：同源闭包与重复收益复核
 
 Chain 新增 `scripts/dev_native_head_cluster_review.py`，在既有真实 native archive 回读之上生成独立的同源汇总。它按声明的 cluster、source event、outcome receipt 建立**传递连通分量**：A与B共享事件、B与C共享结果时，三者进入同一分量。分量跨 future/retention 即拒绝，避免通过改 cluster 名字掩盖重叠。
@@ -181,11 +255,26 @@ Chain 新增 `scripts/dev_native_head_cluster_review.py`，在既有真实 nativ
 
 ## 9. HIA 的具体作用与成本口径
 
-HIA 已有实际归一化Q24插值子算子和Call/Risk查表封装；本轮也加载保留的精确ELF重跑了有限输入检查。该实现没有替代完整HCSN隐式求根、模型调度和学习路径，已有原生构建回执也未宣称净优化收益或完整独立语义精化证明。
+本轮在已有Q24插值复核之外，新增并实际编译、执行了一个有符号Q24仿射行：`z=1.5x-0.25y+0.125`。源码为HIA Core v8，20个操作，ABI为两个u64输入和一个u64输出；用偏移编码承载有界有符号数，明确输入范围、精确乘加、向零截断、输出范围和trap效果。源码、推导与复现入口见 [hia/README.md](../../tools/cell_learning/hia/README.md)。
 
-下一步适合承载有界 Cell 接口、事件调度、Q24及更宽整数矩运算、显式状态更新、版本检查、候选应用和可复现 native replay。将这些契约落实为可验证程序，有助于控制异构设备上的执行差异。HIA 不能自行产生语义表示、独立数据或任务收益。
+| 执行记录 | 每个VM/native baseline/candidate臂 | 结果 |
+|---|---|---|
+| 原始冻结62个输入 | 46返回、16trap | 与固定Python行参考一致 |
+| 独立追加3个输入 | 1返回、2trap | 与各自预期一致；不替换或重跑原62项 |
 
-原生运输应先实现明确的乘加宽度、溢出规则、分母尺度和向零截断，再与当前 rational oracle 对照。性能比较必须包含教师调用、采集与脱敏、编码、统计、求解、候选序列化、传输、独立评测、采用与后续执行；分别报告CPU/GPU时间、墙钟、内存、字节和质量。只比较一次矩阵求解与完整BP训练，会漏掉两条路径不同的前置工作。可报告摊销收益，但要说明共享成本如何分配。
+两次执行绑定相同ELF `61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b`，13,720字节，实际host为x230/Linux x86_64 SysV；Mac用于整理和数值回读。完整u64输入原始UTF-8、Core、workload、context、构建与求值回执、测量、ELF/object和成本账本均保留。原62项另有独立回读审阅；追加3项保留独立job及作者复核。打包只复核字节与归档，没有重新执行native。
+
+追加案例的解释也经过修正：正越界输入虽有合法最终数值，仍须输入guards拒绝；负编码案例即使删去输入guards也会发生checked multiply溢出，不能据它单独证明输入guard的作用。原oracle旧字段保留字节，解释勘误见 [CANCELLATION_INTERPRETATION_V2.json](hia_transport/CANCELLATION_INTERPRETATION_V2.json)。未运行任何删除guard的native版本。
+
+`core_admission` 与 `encoding_check` 回执为proved；额外申请的 `lowering_refinement` 为unsupported，原因是 `int.mul.checked` 位于该Safe Core之外。有限VM/native对应通过与全输入语义精化是不同证据。目标为artifact_bytes、baseline/candidate相同，结果 `unchanged`、`adopted=false`，没有slot变更或速度提升结论。
+
+这关闭了**一条固定有界仿射行的HIA实现与有限原生对照**，尚未实现任意adapter、Q96/Q72矩运输、prior和ridge求解的完整native链。三状态phase已有完整有界step的后续主干归档，见第3节；它、这里的仿射行、两状态事件骨干分别绑定源码和记录，不能互相代替。
+
+HIA适合承载typed Cell接口、事件调度、明确数值语义、状态更新、generation检查、候选应用和可回读执行。共同坐标下的值域和effects契约可减少异构设备差异；语义表示、跨任务信息和独立收益需要学习与评测提供。
+
+两份完整成本账本以无损gzip保留，分别保存压缩与未压缩摘要，符合原有512,000字节blob门而不改allowlist。[INTEGRATION_MANIFEST.json](hia_transport/INTEGRATION_MANIFEST.json) 记录实际发布子集：上游DELIVERY_MANIFEST保留原包装身份，仅三个零字节文件传输锁标记未入Git，源码和实验数据没有省略。服务账本仍将部分外部模型/发现成本标为未知。
+
+训练时间比较必须包含教师调用、采集与脱敏、编码、统计、求解、候选序列化、传输、独立评测、采用和后续执行，并分别报告CPU/GPU时间、墙钟、内存、字节与质量。一次矩阵求解或单次机器调用时间不能替代完整训练链的成本；摊销也需要事先定义部署量及共享成本分配。
 
 ## 10. 剩余 blocker 与完成条件
 
@@ -199,4 +288,4 @@ HIA 已有实际归一化Q24插值子算子和Call/Risk查表封装；本轮也�
 | Foundation的新表示 | 0.1B/0.5B/1B规模分别通过未参与设计的语言、多模态、长程任务及保留评测；证明新增可迁移表示，而非只扩大数值格点。 |
 | BP总体替代 | 在相同数据、任务覆盖、能力、遗忘与完整成本口径下，包含表征获得和信用分配的非BP路径表现更好，并跨任务与规模复现。 |
 
-本轮推进的是受限跨表示矩运输和同源收益复核这两个具体环节。生产学习闭环、开放参与及通用能力仍按上述完成条件判断；受控测试和负结果继续保留，避免把可运行的研究组件当作已完成的总体系统。
+本轮已推进受限跨表示矩运输、同源收益复核、多教师选择条件、固定映射Circuit稳定性，以及固定Q24仿射行的HIA原生实现，并保留真实数值对照、原始损失数据及负结果。生产学习闭环、开放参与及通用能力仍按上述完成条件判断；受控结果与失败记录均保留，后续工作以这些版本和完成条件为基础。

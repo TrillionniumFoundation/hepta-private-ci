@@ -5,7 +5,16 @@ Start with [AUDIT.zh-CN.md](AUDIT.zh-CN.md) for the architecture, current reposi
 ## Implemented and measured
 
 - [Known affine statistics transport](../../tools/cell_learning/README.md): exact moments, one canonical prior, explicit Q24 rounding semantics and fixed-seed reproduction. [VALIDATION.json](VALIDATION.json) records the original tests, two independently found API defects, their fixes and retained negative controls.
+- [HIA bounded signed Q24 affine row](../../tools/cell_learning/hia/README.md): actual Core/VM/native execution, original 62 and additional 3 cases, complete immutable records, lossless ledgers and preserved refinement limitation. [Integration manifest](hia_transport/INTEGRATION_MANIFEST.json) binds the published payload.
 - [Fresh compact HCSN comparison](compact_recheck/README.md): actual small checkpoints and unmodified frozen evaluation. Compact passes the numerical tasks and has faster field evaluation in this run; analytic has faster complete state steps. The failed smoke-grid cases are retained.
+- [Finite conditional expert-selection guarantee](circuit_selection_theory/README.md): full assumptions and proofs, six counterexamples, all synthetic component losses, and independent reconstruction of every trial.
+- [Fixed-mode delayed circuit stability](circuit_stability/THEORY.md): exact rational gain checker, fair-schedule convergence and bounded disturbance analysis, with seven tests and independent review.
+- [Later pinned main increment](main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.md): ten new commits through f28e1197, including archived full bounded phase execution and retained control-task failures.
+- [Final pinned main readback](main_increment_5e69c9d7/FINAL_MAIN_READBACK.md): direct-assigned event-stem program and three scale qualification records are now published. Functional gates are distinct from semantic quality, NDU and production admission.
 - [Native-head provenance review](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120): exact declared-source component aggregation and duplicate-observation handling, with native execution tests. [CHAIN_VALIDATION.json](CHAIN_VALIDATION.json) indexes the archived source and publication checks; [chain_publication_receipt.json](chain_publication_receipt.json) binds the verified remote head.
 
 The contribution is a research implementation and reproducible audit. Independent user provenance, live owner adoption, complete useful-work settlement, new general representations and end-to-end replacement of backpropagation require the separate evidence described in the report.
+
+## Publication and recovery
+
+[Publication history](publication_history/EXECUTION_RECOVERY.json) retains the verified first delivery heads, original Mac push/PR receipts and the temporary execution-environment loss. Published source and results survived. New recovery experiments have their own identities; lost uncommitted draft material is not presented as recovered execution evidence. The recorded GitHub checks were still queued or running, so this report does not claim complete CI success.

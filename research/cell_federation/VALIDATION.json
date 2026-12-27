@@ -13,6 +13,32 @@
     "sha256": "0c5da7c005411defb3b2c69550e9d4e7e3fd10bf4602aaacbb7460b109624f83"
   },
   "execution_class": "Previously executed local observations; packaging does not claim a new test run.",
+  "final_main_review": {
+    "head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+    "new_tests_executed": 0,
+    "scope": "Direct-stem published source and archived 3-scale functional qualification; metadata/parameter/hash consistency only. No new model run or large-array rehash.",
+    "source": "main_increment_5e69c9d7/FINAL_MAIN_READBACK.json"
+  },
+  "final_theory_text_review": {
+    "applied_clarifications": [
+      "Allocation ratio optimizes only the untruncated square-root bound in the continuous interior relaxation.",
+      "Unique fixed point requires a frozen map; perturbed iterates and read history remain in the invariant domain."
+    ],
+    "review": "publication_history/FINAL_THEORY_TEXT_REVIEW.json",
+    "reviewed_snapshot_bytes": 33003,
+    "sha256": "71107d0aa9cf57a158a960e8d17a582cbdd73d459dd389570c315f557b33614b",
+    "tests_rerun": false
+  },
+  "followup_packaged_utc": "2026-12-27T18:35:30.142701+00:00",
+  "hia_package": {
+    "compressed_cost_ledgers_roundtrip": true,
+    "independent_review_original_62_only": "hia_transport/HIA_INDEPENDENT_REVIEW.json",
+    "manifest": "hia_transport/INTEGRATION_MANIFEST.json",
+    "no_new_native_execution": true,
+    "sha256": "7ad3f56a41e2fc82989a23682c96ede5c5c73469d800030db6e8b6f7dee943f3",
+    "upstream_manifest": "hia_transport/DELIVERY_MANIFEST.json",
+    "upstream_manifest_sha256": "11d4ec732a8721818abd78f72abcdeaac5ba443e41279e3ef109746103c82e22"
+  },
   "independent_review_and_fixes": {
     "findings": {
       "TR-01": "Incremental typed pooling checks each source and cumulative cardinality before accepting it; no eager iterator materialization.",
@@ -27,7 +53,7 @@
     "reviewed_v1_source_archive_sha256": "8a0bcd7e545ea5c6dfab2d3d41cd28c7e55617fd8fd593e4e189045a70fb5eb2",
     "verification": "Author tests and old-source negative controls retained. Independent V2 follow-up confirmed both P2 fixes and objective restriction with 17 directed checks and 17 existing tests; no new blocking finding."
   },
-  "overall_scope": "Source-pinned targeted validation: 22 original HCSN tests; latest main 13 compact/admission/harness tests and 4 actual native interpolation tests; current transport 17 tests and 16 synthetic seeds, independently reviewed. Counts are not independent users/tasks. Full foundation learning, full native learning integration, and production useful-work settlement remain unmeasured.",
+  "overall_scope": "Source-pinned targeted validation and exact conditional analyses. Original tests and independent reviews remain separately identified; new fixed-mode gain tests and saved synthetic expert-selection data do not establish real-user provenance, production adoption, general representation learning or whole-system BP replacement.",
   "packaged_utc": "2026-12-27T17:16:47.294619+00:00",
   "packaging_checks": {
     "archives_roundtrip_byte_identical": true,
@@ -471,7 +497,74 @@
       "scope": "New actual 1438-parameter compact and 62633-parameter smoke reconstruction, frozen 1694 fields and 56 trajectories. No historical artifact reconstruction and no large-model run.",
       "source_commit": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
       "summary": "compact_recheck/SUMMARY.json"
+    },
+    {
+      "document_review_clarifications_applied": true,
+      "id": "declared-circuit-gain",
+      "independent_review": "circuit_stability/ROOT_STABILITY_REVIEW.json",
+      "passed": true,
+      "receipt": "circuit_stability/VALIDATION.json",
+      "receipt_sha256": "90961a39213c5e0ddcf7bf4a8c3433d115966167cacdc4947be94cf0c24b9f05",
+      "scope": "Exact algebraic declared gain checks and finite synthetic delayed execution. Fixed-mode theorem assumptions are not inferred from real Cells.",
+      "tests": 7
+    },
+    {
+      "id": "fixed-domain-expert-selection",
+      "independent_reconstruction": "circuit_selection_theory/root-circuit-review.json",
+      "independent_reconstruction_sha256": "7847ae9516220a6d32ae8b8fb64b93794d91b0a6b4bdfa815e12ad33b544b660",
+      "model_weight_training": false,
+      "native_execution": false,
+      "negative_outcomes_retained": true,
+      "raw_components": 131072,
+      "raw_data": "circuit_selection_theory/results_new_mac_v1/raw_component_losses.csv.gz",
+      "raw_data_sha256": "30421c610fb30efa09a25268c567340ee3f1322fe64cf2588465d54d982e206e",
+      "real_users": 0,
+      "receipt": "circuit_selection_theory/results_new_mac_v1/RUN.json",
+      "receipt_sha256": "ad7c32275a32a7fafca2d983a562486f3082ace6734e82ae9c1752eb44478622",
+      "scope": "Frozen 4-domain 3-expert synthetic full-information selection; 80 trials and all 131072 component loss vectors retained. No model weight training or real users.",
+      "trials": 80
+    },
+    {
+      "additional_cases": 3,
+      "additional_job": "1a2b8a99dcc-49c7-74c",
+      "adopted": false,
+      "arms": [
+        "baseline_vm",
+        "candidate_vm",
+        "baseline_native",
+        "candidate_native"
+      ],
+      "core_admission": "proved",
+      "elf_bytes": 13720,
+      "elf_sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+      "encoding_check": "proved",
+      "execution_host": "x230",
+      "id": "hia-fixed-q24-affine-native",
+      "interpretation_correction": "hia_transport/CANCELLATION_INTERPRETATION_V2.json",
+      "lowering_refinement": "unsupported: int.mul.checked outside Safe Core",
+      "native_execution_during_packaging": false,
+      "original_cases": 62,
+      "original_job": "1a2b88fb229-49c7-4f5",
+      "outcome": "unchanged",
+      "per_arm_additional": {
+        "returned": 1,
+        "trapped": 2
+      },
+      "per_arm_original": {
+        "returned": 46,
+        "trapped": 16
+      },
+      "receipt": "hia_transport/NATIVE_VALIDATION.json",
+      "receipt_sha256": "529c67bfeb5d2d3786ecac308c89fa68001c17e456e583e3c95ec744197dac1e",
+      "scope": "One fixed bounded signed Q24 affine row, not arbitrary transport, Q96/Q72 statistics, ridge or foundation learning.",
+      "speedup_claim": false
     }
   ],
-  "schema": "hepta.cell-federation.validation.v2"
+  "schema": "hepta.cell-federation.validation.v3",
+  "subsequent_main_review": {
+    "head": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+    "new_tests_executed": 0,
+    "scope": "Reads retained native phase, compact and control artifacts; not new execution.",
+    "source": "main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.json"
+  }
 }

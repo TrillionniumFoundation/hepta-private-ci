@@ -7,6 +7,23 @@
     "source_original_path": "/dev/shm/f83-research/chain_audit_notes.md",
     "source_sha256": "ec2dbadb880e5486277f9510ca56f96931afafe5bd6026d27ae25e48d6f31af6"
   },
+  "execution_recovery": "publication_history/EXECUTION_RECOVERY.json",
+  "final_main_readback": {
+    "actual_utf8_hash_checks": 7,
+    "additional_commits": 12,
+    "base": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+    "chain_main_unchanged": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "changed_paths": 46,
+    "head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+    "head_tree": "4d78c211552513a567c9c60e68584c6d02c7c996",
+    "large_array_download_or_rehash": false,
+    "new_model_executions": 0,
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "review": "main_increment_5e69c9d7/FINAL_MAIN_READBACK.json",
+    "review_is_not_merge_into_delivery_branch": true,
+    "review_sha256": "0ef7b51d708f12676855f8c01d76d3b5400e73217a74a58f28f341621f4a5303",
+    "source_objects_read": 21
+  },
   "inventory_reproduction": {
     "remote": "git ls-remote --heads <authorized repository URL>; a new observation can differ",
     "tracked_paths": "git --no-lazy-fetch ls-tree -r --name-only <exact commit>; compare raw listing SHA-256"
@@ -393,8 +410,33 @@
       "repository": "TrillionniumFoundation/Trillionnium-Chain"
     }
   ],
+  "rsi_stem_supplement": {
+    "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+    "new_computations": "Parameter counts, source identities and reported metric change ratios",
+    "new_training_or_large_weight_download": false,
+    "review": "main_increment_f28e1197/RSI_STEM_COMPARISON.json",
+    "review_sha256": "df6ab36283c3ce838e38b838aeaee93933a8440fb238e9d3eab0d29c8278abcd",
+    "source_records": 32
+  },
   "schema": "hepta.cell-federation.source-snapshot.v1",
-  "scope": "Audit-start observed remote heads and separately identified local candidates; not a later publication snapshot or line-by-line review of all files and branches.",
+  "scope": "Original remote inventory, subsequent pinned main increments, and separately identified research candidates. Semantic review covers task-relevant components, not every line of every historical branch. Later observations do not rewrite original execution identities.",
+  "subsequent_main_readonly_review": {
+    "additional_commits": 10,
+    "all_changed_paths_within": [
+      "research/hcsn_foundation_20261227/",
+      "tools/hcsn/"
+    ],
+    "base": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
+    "changed_paths": 104,
+    "head": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+    "head_tree": "3759b95bfe7f26f850c49a5f215482721d3d2dff",
+    "new_tests_executed": 0,
+    "paths_outside_scope": [],
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "review": "main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.json",
+    "review_is_not_merge_into_delivery_branch": true,
+    "review_sha256": "92f9e19e2e7fc583413ce4a4dec082878dfd242751e446d5717a778c6f844a43"
+  },
   "unknowns": {
     "branch_last_update_times": null,
     "presence_of_local_candidates_elsewhere_on_github": null
