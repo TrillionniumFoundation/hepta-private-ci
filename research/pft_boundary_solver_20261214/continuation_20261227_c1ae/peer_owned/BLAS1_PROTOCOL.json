@@ -1,0 +1,130 @@
+{
+  "audit": {
+    "additional_full_training_replays": 0,
+    "finite_precision": "Binary64 numerical diagnostics, not interval enclosures or exact-real certificates.",
+    "gradient_l2_max": 1e-06,
+    "gradient_max_abs_difference_max": 1e-10,
+    "independent_full_96_row_evaluations": 1,
+    "objective_abs_difference_from_declared_max": 1e-09,
+    "objective_abs_difference_from_original_independent_max": 1e-09,
+    "parameter_max_abs_difference_from_original_central_max": 1e-09,
+    "reference_parameters": "After worker exit, read and hash-check the original central/checkpoint_B200.npy. Reference coefficients never drive worker updates.",
+    "teacher": "Exactly one post-worker load_inputs reconstruction; require q[64:], lp0 and mass shape/dtype/array equality against original staged teacher.npz before the independent audit.",
+    "worker_inputs": "Reuse original staging/block_0.npz and block_1.npz with original run_id. No make_blocks or teacher preparation before worker training."
+  },
+  "configuration_adapter": {
+    "actual_expected_blas_threads": 1,
+    "function": "blas1_baseline.reference_central_profile2_to_observed_blas1",
+    "only_accepted_reference_expected": 2,
+    "training_entrypoint": "Unchanged train.main() in central mode; no gradient, scalar objective, update, checkpoint, trace, output or failure logic is replaced.",
+    "validation": "Call unchanged math_core.environment(1), including actual OpenBLAS getters and two-CPU affinity; record reference profile 2 and actual profile 1 in worker SUMMARY."
+  },
+  "cost": {
+    "audit": "Post-worker teacher reconstruction and one independent terminal evaluation are separately timed and included in driver cost.",
+    "driver": "Reports setup/worker/audit CPU and wall before final receipt hashing/serialization; does not claim to be the original measure.py full-process-tree receipt.",
+    "memory": "Worker and driver per-process peak RSS; no simultaneous aggregate peak assertion.",
+    "primary": "Popen supervision of the one worker, from launch preparation through exit/reap and required cleanup. Includes wrapper identity checks, imports, original staged input reads, all 200 updates/201 evaluations, checkpoints, traces and final output.",
+    "reuse": "Original teacher/feature generation, original source transfer, input recovery and historical study costs are reused historical costs, not regenerated or erased."
+  },
+  "fixed_budget": {
+    "alpha": "10/11",
+    "checkpoints": [
+      0,
+      1,
+      10,
+      50,
+      100,
+      200
+    ],
+    "early_stop": false,
+    "gradient_evaluations": 201,
+    "line_search": false,
+    "repeat_scientific_runs": 1,
+    "retuning_after_results": false,
+    "updates": 200
+  },
+  "interpretation": {
+    "automatic_retry": false,
+    "comparisons": "Historical wall ratios are descriptive sequential observations on a nonexclusive host. They are not randomized repeated timings, a universal algorithmic speedup, a WAN measurement, or evidence of intrinsic decentralization benefit.",
+    "early_stop": false,
+    "failure": "Preserve failed outputs and real costs; no step reduction, retries, changed tolerances or continuation to pass.",
+    "held_out_access": false,
+    "new_backbone_calls": 0,
+    "replications": 1,
+    "retuning": false,
+    "selection": "Chosen after observing the original central-BLAS2 and peer result; profile BLAS1 is the sole new configuration."
+  },
+  "preserved_artifacts": {
+    "PROTOCOL.json": {
+      "bytes": 4745,
+      "sha256": "ddcddde5dbbaa6ec99ef02f301b085fa09fc2c3311a0b0b81a32403c1d6e6384"
+    },
+    "SYNTHETIC_CHECKS.json": {
+      "bytes": 1259,
+      "sha256": "295bc57fe2cdf9dc5d4bd7c410b6490237701ee8655eeca078258f058beae928"
+    }
+  },
+  "purpose": "One separately frozen, sequential post-observation central BLAS=1 configuration benchmark after the original central-BLAS2/two-peer-BLAS1 comparison. It is not a second attempt under the original protocol.",
+  "reference": {
+    "central_checkpoint_B200": {
+      "bytes": 3622016,
+      "sha256": "b22fe26b867dd50563caeb81dbb3d09abb079fd53f3fca7d7556588e3214018d"
+    },
+    "input": {
+      "bytes": 17810025,
+      "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+    },
+    "output_manifest": {
+      "bytes": 6484,
+      "sha256": "af00d85ea6d9ced9322a7f3b3b6fdeeb1f87f671b3c79e3aed01ab82af2daf31"
+    },
+    "protocol_sha256": "ddcddde5dbbaa6ec99ef02f301b085fa09fc2c3311a0b0b81a32403c1d6e6384",
+    "results": {
+      "bytes": 5385,
+      "sha256": "63c64162bdccb638f437a97c87188deb92babe8e7d22933cc7c37b9f6cb119c1"
+    },
+    "run_id": "b5e230e8ffbf692f7df98bd1b8d87e7074fe4ac7bd21f7f388cc00c6cdc3de37",
+    "source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+    "stage_manifest": {
+      "bytes": 415,
+      "sha256": "7c10ec3e4985de024e045f3eb03e128d667f99970a556e16e060c0aff35e48cc"
+    },
+    "staged_files": {
+      "block_0.npz": {
+        "bytes": 21137622,
+        "sha256": "969f2ea886a239e3487463501786250e3dfbfad0be5cbeb4e84418a228452025"
+      },
+      "block_1.npz": {
+        "bytes": 21137622,
+        "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+      },
+      "teacher.npz": {
+        "bytes": 25757150,
+        "sha256": "1dfa484a2c5c5f8b47913fefde31aadd6da71fe4743a74c94c768d24b1783a3a"
+      }
+    }
+  },
+  "resources": {
+    "allowed_cpus": 2,
+    "central_blas_threads": 1,
+    "exclusive_host": false,
+    "external_cpu_quota_percent": 200,
+    "external_memory_cap_bytes": 1073741824,
+    "external_supervision": "Launcher must apply the 200% CPU quota and memory cap; this script observes affinity/thread getters and does not establish a cgroup limit itself.",
+    "graceful_shutdown_seconds": 5,
+    "host": "Original ROG host identity and CPU affinity must match before dispatch and in worker evidence.",
+    "physical_training_hosts": 1,
+    "shutdown": "Reuse original run.stop_owned; cleanup time is included even if it exceeds the worker deadline.",
+    "worker_deadline_seconds": 300
+  },
+  "schema": "pft-central-blas1-post-observation-v1",
+  "source_sha256": {
+    "blas1_baseline.py": "4c566af16df933c748bc9abc5e15f791ab478786c446bc642f95c805caa40423",
+    "checks.py": "cca46cad59b4fb1842d0f921ed633d8389a49f8532aefe1b02aa20db12b126ee",
+    "math_core.py": "50e412d190db5232f0e15dd7eecaadd30732bbb99c6ba38fd25ce188b297f57d",
+    "measure.py": "8f2f09c2ddfad8c47ce19162c94cd406ae643397605b5cd3b765d98feb45c264",
+    "run.py": "c7b6544eeb24b3e52412ec2a3d475971a8c5d58ae6bf33d9f48ba52a9123c717",
+    "train.py": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d",
+    "wire.py": "766af2d57644de39af4f4b76465194b3b41c9f84f68f53452606f7f08b0bb10b"
+  }
+}
