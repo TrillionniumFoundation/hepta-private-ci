@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.root.fixed88-native-reader-fixture-manifest.v1",
+  "fixture": {
+    "name": "ACCEPTED_FIXED88_FIXTURE.json",
+    "bytes": 549369,
+    "sha256": "9faafb62a9f750ff645a2f0883b2714259674721e03da03c75074bdbd269ba06"
+  },
+  "source_actual_publication": "5605c774dc83daacaf3f4c57eca9626d76743c3f",
+  "source_H": {
+    "host": "rog",
+    "job_id": "1a2b6a2bd45-d253-3bfb6",
+    "request_digest": "170ff9da153c9b1119f7298d74d7b1668f7e5bd68d2387b53b81858913169806",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true
+  },
+  "source_adapter": {
+    "name": "ADAPTER_RESULT.json",
+    "bytes": 118621,
+    "sha256": "46d557526d9d39baf551faa831215521d59ce3d6bc6d39daba5c0d237a8f15be"
+  },
+  "source_original_graph": {
+    "bytes": 6376979,
+    "sha256": "2f5501706b13eeb33b79fd33de6ee1b649a4e1fec7cec74093505a87f426df09"
+  },
+  "source_encoder_impl": {
+    "path": "qualification/memory-cell-v6/v6/encoder.py",
+    "bytes": 8226,
+    "blob": "4d5bd376f006ffae458822005bc27584421a1874",
+    "sha256": "8b4442722f476f972cb8473e781702e769aeeaafb17a7b30e4b1fda0b0a04873"
+  },
+  "rows": 88,
+  "expected_columns_are_post_readout_assertions_only": true,
+  "input_is_original_800_words_and_legal_bits": true,
+  "no_audit_key_input_to_kernel": true,
+  "heads": [
+    {
+      "slot": 0,
+      "side": "left",
+      "name": "CRITIC_emit_left_HEAD.json",
+      "bytes": 3781,
+      "sha256": "4efd1b632aeeaa498bc0f5b8e25a84892bb28138b1f4ed6d2580dd73aea6201a"
+    },
+    {
+      "slot": 0,
+      "side": "right",
+      "name": "CRITIC_emit_right_HEAD.json",
+      "bytes": 5378,
+      "sha256": "ebb03d99dba5e6e66163d01351416515b1daf3dce2c6a4815de10558a08a892d"
+    },
+    {
+      "slot": 1,
+      "side": "left",
+      "name": "CRITIC_left_left_HEAD.json",
+      "bytes": 4851,
+      "sha256": "e26f0b0d77f9af747e3170b7a332276c59d51ff62324c4513ce11d30b2dd65d6"
+    },
+    {
+      "slot": 1,
+      "side": "right",
+      "name": "CRITIC_left_right_HEAD.json",
+      "bytes": 5202,
+      "sha256": "697f138a351f0130425874a93277769dffdf67a99afd6364a739af9be3fcd0de"
+    },
+    {
+      "slot": 2,
+      "side": "left",
+      "name": "CRITIC_right_left_HEAD.json",
+      "bytes": 4876,
+      "sha256": "d25980498dc2fca0adc03157e63bfe02365ef24cb738cb00f1f0cbbe7c125a58"
+    },
+    {
+      "slot": 2,
+      "side": "right",
+      "name": "CRITIC_right_right_HEAD.json",
+      "bytes": 5181,
+      "sha256": "400504ef117dd0beb0ace6d9fde45c1eae550cbc8866e6ad1ef86975cecfa972"
+    },
+    {
+      "slot": 3,
+      "side": "left",
+      "name": "CRITIC_abstain_left_HEAD.json",
+      "bytes": 3784,
+      "sha256": "876e51a6cb4c0725a03a849636e170883b9155a077115b176293e5cf376f8993"
+    },
+    {
+      "slot": 3,
+      "side": "right",
+      "name": "CRITIC_abstain_right_HEAD.json",
+      "bytes": 5383,
+      "sha256": "bfa0405a5e6dda6d35ba6266eb5b0eea9f3606d02611862539e0ec25559abcea"
+    }
+  ],
+  "control_equals_original_accepted_reader": true,
+  "scope_semantics": "Explicit test-only sequence/fence IDs and four-hour expiration; does not create Cell FinalUse, ContributionSet, routing authorization, production adoption or a new encoder run.",
+  "work_expected": {
+    "kernel_calls": 176,
+    "heads": 704,
+    "attention_pairs": 704,
+    "projection_multiplies": 1081344,
+    "control_multiplies": 11264,
+    "control_returns": 352,
+    "scores": 352
+  },
+  "actual_Rust_test_executed": false,
+  "actual_Cell_execution": false,
+  "original_thirteen_operation_gate_unchanged": true
+}
