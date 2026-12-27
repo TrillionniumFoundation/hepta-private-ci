@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.FIT240.actual-root-acceptance.v1",
+  "complete": true,
+  "scope": "One actual fixed NDU-weighted surrogate gradient and Q24 candidate; this is not acceptance of the candidate policy",
+  "source_commit": "f3ba970318c23c2cd8aca418285835489471261f",
+  "logical_blob": "36d7bdc2d392ad250f188c9716452dfef1e65549",
+  "logical_pin": {
+    "bytes": 1852775,
+    "sha256": "86bd4b4c5b02524fbc12df9fedffb861623652e9abf5a0cf2568d54213db84b3"
+  },
+  "physical_journal": {
+    "bytes": 589825,
+    "sha256": "3e13c5fe89065c85610f76caca264284f24aca34c49e0437b5fef38d461e96b6"
+  },
+  "physical_state": {
+    "bytes": 1631,
+    "sha256": "6ff0d54cf9f5cde1c4b33d89f9f89939203ae82e7be0fe45d34f66d51264107f"
+  },
+  "original_H": {
+    "job_id": "1a2b9a44528-49c7-17d4",
+    "digest": "369210570595192abfb9f1f11930bb594c3e961cdee3bf91b88425005b2a37aa",
+    "exit_code": 0,
+    "full_durable_dual_EOF": true
+  },
+  "loss_before": [
+    "696941036615500753605657789664229471281105170635118369529",
+    "480699128058778875664914146277811023462797306460280717312"
+  ],
+  "loss_after": [
+    "474931070981362932868393823427551216286585507257566900501",
+    "480699128058778875664914146277811023462797306460280717312"
+  ],
+  "actual_drop": [
+    "55502491408534455184315991559169563748629915844387867257",
+    "120174782014694718916228536569452755865699326615070179328"
+  ],
+  "guaranteed_drop": [
+    "53821619705736758451400381345213148778841440649",
+    "186740403212821341186086789212602927596389269504"
+  ],
+  "matches": 193,
+  "mismatches": 47,
+  "whole_child_cpu_reported_seconds": 5.52,
+  "conservative_child_cpu_upper_seconds": 6.52,
+  "profile_denominator_seconds": 600,
+  "external_control_and_historical_teacher_cost_excluded": true,
+  "checks": [
+    "all45 logical members and both physical containers read completely and pinned",
+    "one original full-gradient candidate and original8 typed exports",
+    "exact before-after loss rational difference exceeds frozen grid guarantee",
+    "saved3204 candidate equals original quantized model",
+    "original C and all-four-column clip guards pass",
+    "all240 actual scores independently masked with original unique-max/tie3 rule",
+    "all source/input bytes and metadata same before and after",
+    "final whole-child CPU plus one-second reporting margin below fixed600 cap"
+  ],
+  "candidate_policy_accepted": false,
+  "reason": "47 changed selections require independent original owner and NDU/risk evaluation; that evaluation is recorded separately",
+  "prior_startup_failure_retained": true,
+  "production_adopted": false
+}
