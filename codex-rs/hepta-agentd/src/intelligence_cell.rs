@@ -220,14 +220,8 @@ pub struct AgentdCellPopulationStageV1<
     scorer: S,
 }
 
-impl<
-    W: AnchorWitnessStore,
-    E,
-    C,
-    K,
-    S,
-    N: CellKernelV1<Checkpoint = codex_hepta_neuron::SparseCheckpoint>,
-> AgentdCellPopulationStageV1<W, E, C, K, S, N>
+impl<W: AnchorWitnessStore, E, C, K, S, N: CellKernelV1>
+    AgentdCellPopulationStageV1<W, E, C, K, S, N>
 {
     pub fn new(
         run: CellPopulationRunV1<W, N>,
@@ -240,6 +234,17 @@ impl<
         if run.version_vector().len() != 1 {
             return Err(CellExecutionError::ScopeMismatch);
         }
+        Self::from_checked_table(run, encoder, control, clock, step, scorer)
+    }
+
+    fn from_checked_table(
+        run: CellPopulationRunV1<W, N>,
+        encoder: E,
+        control: C,
+        clock: K,
+        step: CellStepInputV1,
+        scorer: S,
+    ) -> Result<Self, CellExecutionError> {
         completion::policy_role(&run, &step.scope)?;
         run.snapshot(&step.scope)?;
         Ok(Self {
@@ -253,10 +258,37 @@ impl<
     }
 }
 
+impl<W: AnchorWitnessStore, E, C, K, S, N: CellKernelV1>
+    AgentdCellPopulationStageV1<W, E, C, K, S, codex_hepta_neuron::CellRoleKernelV1<N>>
+{
+    /// Use a single final Decision in an explicitly role-bound cohort. Other
+    /// partitions retain their own kernels. This stage has no authority to
+    /// schedule peers, derive new scopes or choose among multiple decision heads.
+    pub fn from_bound_population(
+        run: CellPopulationRunV1<W, codex_hepta_neuron::CellRoleKernelV1<N>>,
+        encoder: E,
+        control: C,
+        clock: K,
+        step: CellStepInputV1,
+        scorer: S,
+    ) -> Result<Self, CellExecutionError> {
+        for (scope, definition) in run.bound_roles() {
+            if definition.objective_digest != step.objective_digest
+                || (definition.role == codex_hepta_types::CellRoleV1::Decision
+                    && scope != &step.scope)
+            {
+                return Err(CellExecutionError::InvalidDefinition);
+            }
+        }
+        Self::from_checked_table(run, encoder, control, clock, step, scorer)
+    }
+}
+
 impl<W, E, C, K, S, N> AgentdCellStageV1 for AgentdCellPopulationStageV1<W, E, C, K, S, N>
 where
     W: AnchorWitnessStore + Send,
-    N: CellKernelV1<Checkpoint = codex_hepta_neuron::SparseCheckpoint> + Send,
+    N: CellKernelV1 + Send,
+    N::Checkpoint: Send,
     E: CellInputEncoderV1<N> + Send,
     C: NeuronInferenceControlPort + CellInferenceReadbackPortV1 + Send,
     K: FnMut() -> u64 + Send,

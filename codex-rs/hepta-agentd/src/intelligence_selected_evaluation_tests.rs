@@ -164,6 +164,7 @@ struct ObservedRun {
 enum PolicySlot {
     Legacy,
     BoundDecision,
+    MixedCohort,
 }
 
 async fn run(observation: u8, mode: Option<ReturnMode>) -> ObservedRun {
@@ -220,6 +221,7 @@ async fn run_slot(observation: u8, mode: Option<ReturnMode>, slot: PolicySlot) -
     let create = match slot {
         PolicySlot::Legacy => stage,
         PolicySlot::BoundDecision => super::cell::support::role::decision,
+        PolicySlot::MixedCohort => super::cell::support::role::cohort::decision,
     };
     let cell = create(
         directory.path(),
@@ -373,4 +375,46 @@ async fn bound_decision_reaches_signed_evaluation_for_both_choices_and_keeps_fai
             Err(AgentdIntelligenceProductError::Canonical(_))
         ));
     }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn mixed_cohort_keeps_the_calibrated_action_and_external_evaluation_binding() {
+    for observation in [3, 1] {
+        let live = run_slot(
+            observation,
+            Some(ReturnMode::Exact),
+            PolicySlot::MixedCohort,
+        )
+        .await;
+        assert_eq!(live.observed, vec![live.expected_binding.clone()]);
+        assert_eq!(live.checkpoints.len(), 1);
+        let Ok(complete) = live.result else {
+            panic!("mixed policy")
+        };
+        assert_eq!(
+            complete.policy.request.state_digest,
+            live.checkpoints[0].receipt.checkpoint_after
+        );
+        let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = complete.outcome else {
+            panic!("ready")
+        };
+        assert_eq!(
+            prepared.envelope.decision.decision,
+            AdvisoryDecisionV1::Selected {
+                candidate_id: live.expected_binding.selected_candidate_id,
+                propensity: ProbabilityQ32::ONE,
+            }
+        );
+        assert!(!prepared.envelope.evaluation_receipt_digest.is_zero());
+    }
+    let wrong = run_slot(
+        /*observation*/ 1,
+        Some(ReturnMode::WrongCandidate),
+        PolicySlot::MixedCohort,
+    )
+    .await;
+    assert!(matches!(
+        wrong.result,
+        Err(AgentdIntelligenceProductError::Canonical(_))
+    ));
 }

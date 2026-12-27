@@ -104,6 +104,13 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
         &self.versions
     }
 
+    /// Query the kernel installed in this exact partition, including at
+    /// revision zero when the checkpoint itself does not yet exist.
+    pub fn uses_sparse_checkpoint(&self, scope: &CellScopeV1) -> Result<bool, CellExecutionError> {
+        let native = &self.specs[self.partition_index(scope)?].definition.native;
+        Ok(native.uses_sparse_checkpoint())
+    }
+
     /// Read the frozen classification from the admitted table only.
     pub fn role_for(
         &self,
@@ -225,6 +232,16 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
 }
 
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, crate::CellRoleKernelV1<K>> {
+    /// Roles in the original admitted order. No mutable configurations or
+    /// checkpoints are exposed.
+    pub fn bound_roles(
+        &self,
+    ) -> impl Iterator<Item = (&CellScopeV1, &codex_hepta_types::CellDefinitionV2)> {
+        self.specs
+            .iter()
+            .map(|spec| (&spec.scope, spec.definition.native.role()))
+    }
+
     /// Require both the exact committed decision and a current witness after
     /// lookup. Superseded or pending operations cannot supply current metrics.
     pub fn current_role_evidence_digest(

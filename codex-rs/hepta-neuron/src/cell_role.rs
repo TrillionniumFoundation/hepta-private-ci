@@ -188,6 +188,10 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
 }
 
 impl<K: CellKernelV1> sealed::Kernel for CellRoleKernelV1<K> {
+    fn uses_sparse_checkpoint(&self) -> bool {
+        self.kernel.uses_sparse_checkpoint()
+    }
+
     fn role_seal(&self) -> Option<&RoleSeal> {
         Some(&self.seal)
     }

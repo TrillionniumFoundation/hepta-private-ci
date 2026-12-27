@@ -20,6 +20,11 @@ pub type CellKernelTickV1 = SparseTick;
 pub(crate) mod sealed {
     /// Marker limiting the owner to audited built-in transition implementations.
     pub trait Kernel {
+        /// A readout contract of the concrete kernel, independent of role.
+        fn uses_sparse_checkpoint(&self) -> bool {
+            false
+        }
+
         fn role_seal(&self) -> Option<&crate::cell_role::RoleSeal> {
             None
         }
@@ -33,6 +38,12 @@ pub trait CellCheckpointV1: sealed::Checkpoint + Clone + Debug + Eq {
     fn digest(&self) -> Digest32;
     fn sequence(&self) -> u64;
     fn bounded_encoded_bytes(&self) -> usize;
+
+    /// Consume an already sparse checkpoint. No numerical conversion or
+    /// reinterpretation of other checkpoint formats is permitted.
+    fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
+        Err(CellExecutionError::IncompatibleBundle)
+    }
 }
 
 /// The lineage and clock checked before dispatching an external model request.
@@ -78,6 +89,10 @@ pub trait CellKernelV1: sealed::Kernel + Clone + Debug + Eq {
 impl sealed::Checkpoint for SparseCheckpoint {}
 
 impl CellCheckpointV1 for SparseCheckpoint {
+    fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
+        Ok(self)
+    }
+
     fn digest(&self) -> Digest32 {
         self.digest()
     }
@@ -91,7 +106,11 @@ impl CellCheckpointV1 for SparseCheckpoint {
     }
 }
 
-impl sealed::Kernel for SparseConfig {}
+impl sealed::Kernel for SparseConfig {
+    fn uses_sparse_checkpoint(&self) -> bool {
+        true
+    }
+}
 
 impl CellKernelV1 for SparseConfig {
     type Checkpoint = SparseCheckpoint;

@@ -82,6 +82,13 @@ impl CellMixedCheckpointV1 {
 impl sealed::Checkpoint for CellMixedCheckpointV1 {}
 
 impl CellCheckpointV1 for CellMixedCheckpointV1 {
+    fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
+        match self {
+            Self::Sparse(state) => Ok(*state),
+            Self::Temporal(_) => Err(CellExecutionError::IncompatibleBundle),
+        }
+    }
+
     fn digest(&self) -> Digest32 {
         match self {
             Self::Sparse(value) => value.digest(),
@@ -106,7 +113,11 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
     }
 }
 
-impl sealed::Kernel for CellMixedKernelV1 {}
+impl sealed::Kernel for CellMixedKernelV1 {
+    fn uses_sparse_checkpoint(&self) -> bool {
+        matches!(self, Self::Sparse(_))
+    }
+}
 
 impl CellKernelV1 for CellMixedKernelV1 {
     type Checkpoint = CellMixedCheckpointV1;

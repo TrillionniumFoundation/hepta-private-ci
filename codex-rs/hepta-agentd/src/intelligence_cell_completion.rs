@@ -17,6 +17,7 @@ use codex_hepta_intuition::canonical_calibrated_request_digest_v1;
 use codex_hepta_intuition::canonical_candidate_identity_digest_v2;
 use codex_hepta_intuition::canonical_runtime_commitment_payload_v2;
 use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CellCheckpointV1;
 use codex_hepta_neuron::CellDecisionReceiptV1;
 use codex_hepta_neuron::CellDeferredPreparationV1;
 use codex_hepta_neuron::CellEncodedInputV1;
@@ -28,7 +29,6 @@ use codex_hepta_neuron::CellKernelV1;
 use codex_hepta_neuron::CellPopulationRunV1;
 use codex_hepta_neuron::CellStepInputV1;
 use codex_hepta_neuron::CellWitnessedCheckpointV1;
-use codex_hepta_neuron::SparseCheckpoint;
 use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::Digest32;
 
@@ -38,6 +38,9 @@ pub(super) fn policy_role<W: AnchorWitnessStore, N: CellKernelV1>(
     run: &CellPopulationRunV1<W, N>,
     scope: &codex_hepta_neuron::CellScopeV1,
 ) -> Result<Option<(CellFamilyV1, CellRoleV1)>, CellExecutionError> {
+    if !run.uses_sparse_checkpoint(scope)? {
+        return Err(CellExecutionError::IncompatibleBundle);
+    }
     let role = run.role_for(scope)?;
     match role {
         None | Some((CellFamilyV1::Control, CellRoleV1::Decision)) => Ok(role),
@@ -47,11 +50,19 @@ pub(super) fn policy_role<W: AnchorWitnessStore, N: CellKernelV1>(
 
 /// Only the numerical checkpoint type is projected to the scorer's existing
 /// Sparse interface. Preserve the complete admitted definition identity.
-fn sparse_view<N: CellKernelV1<Checkpoint = SparseCheckpoint>>(
+fn sparse_view<N: CellKernelV1>(
     input: CellWitnessedCheckpointV1<N>,
-) -> CellWitnessedCheckpointV1 {
+) -> Result<CellWitnessedCheckpointV1, CellExecutionError> {
     let snapshot = input.partition_snapshot;
-    CellWitnessedCheckpointV1 {
+    let state = snapshot
+        .checkpoint
+        .ok_or(CellExecutionError::IncompatibleBundle)?;
+    let digest = state.digest();
+    let sparse = state.into_sparse_checkpoint()?;
+    if digest != sparse.digest() || digest != input.receipt.checkpoint_after {
+        return Err(CellExecutionError::IncompatibleBundle);
+    }
+    Ok(CellWitnessedCheckpointV1 {
         journal_header_digest: input.journal_header_digest,
         shared_frame_anchor: input.shared_frame_anchor,
         partition_snapshot: codex_hepta_neuron::CellOwnerSnapshotV1 {
@@ -60,10 +71,10 @@ fn sparse_view<N: CellKernelV1<Checkpoint = SparseCheckpoint>>(
             source_frontier: snapshot.source_frontier,
             writer_epoch: snapshot.writer_epoch,
             revision: snapshot.revision,
-            checkpoint: snapshot.checkpoint,
+            checkpoint: Some(sparse),
         },
         receipt: input.receipt,
-    }
+    })
 }
 
 /// Original canonical context/template and original Cell step. This is not an
@@ -81,9 +92,7 @@ pub struct AgentdCellStepBindingV1<
     template_digest: Digest32,
 }
 
-impl<'a, W: AnchorWitnessStore, N: CellKernelV1<Checkpoint = SparseCheckpoint>>
-    AgentdCellStepBindingV1<'a, W, N>
-{
+impl<'a, W: AnchorWitnessStore, N: CellKernelV1> AgentdCellStepBindingV1<'a, W, N> {
     pub fn new(
         run: &'a mut CellPopulationRunV1<W, N>,
         input: &CanonicalPortInputV1,
@@ -183,7 +192,7 @@ impl<'a, W: AnchorWitnessStore, N: CellKernelV1<Checkpoint = SparseCheckpoint>>
             return Err(cell_failure(CellExecutionError::IncompatibleBundle));
         }
         let role = policy_role(self.run, &receipt.scope).map_err(cell_failure)?;
-        let checkpoint = sparse_view(checkpoint);
+        let checkpoint = sparse_view(checkpoint).map_err(cell_failure)?;
         let features = AgentdCommittedCellFeaturesV1 {
             role,
             feature_snapshot_digest: feature_digest(&self.input, &checkpoint),
