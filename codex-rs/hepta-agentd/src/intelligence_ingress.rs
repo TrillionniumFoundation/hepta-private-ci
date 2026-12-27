@@ -3,8 +3,8 @@
 //! The daemon wire carries the authenticated objective. It never carries the
 //! seven owners' internal profiles, model state, current artifacts, trust
 //! material, policy evidence, or ledger predecessor. A composition owner derives
-//! those inputs from the already-durable RunStart record and the current owner
-//! generation.
+//! those inputs from the already-durable RunStart, its host-admitted objective
+//! material and the current owner generation.
 
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
@@ -15,6 +15,7 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 
+use crate::AgentdCanonicalObjectiveMaterialV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
@@ -125,10 +126,13 @@ impl AgentdIntelligenceInvocationV1 {
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// The borrowed objective is supplied only by the real authenticated publication
+/// path; implementations must preserve its three objective inputs exactly.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
+        objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
 }
