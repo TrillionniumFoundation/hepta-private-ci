@@ -1,0 +1,474 @@
+{
+  "status": "passed",
+  "scope": "Pinned official solver on synthetic mechanism cases; not fresh robot or trading results",
+  "repository": "DSBA-Lab/WSP4VLA",
+  "commit": "d3696207de5e49d9a8e63f15f443beb96e433306",
+  "source_sha256": "948f770ea3d251766d5343bec94de4d0f376c52edb104dfcfe4600295fb13cb1",
+  "python": "3.12.3",
+  "torch": "2.7.1+cpu",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "threads": 1,
+  "least_squares": [
+    {
+      "target": "matched",
+      "protection": 0.0,
+      "max_absolute_error": 1.3877787807814457e-15,
+      "normal_equation_residual": 4.707345624410664e-14
+    },
+    {
+      "target": "matched",
+      "protection": 2.0,
+      "max_absolute_error": 2.914335439641036e-16,
+      "normal_equation_residual": 2.930988785010413e-14
+    },
+    {
+      "target": "mean_reference",
+      "protection": 0.0,
+      "max_absolute_error": 1.3322676295501878e-15,
+      "normal_equation_residual": 5.306866057708248e-14
+    },
+    {
+      "target": "mean_reference",
+      "protection": 2.0,
+      "max_absolute_error": 2.220446049250313e-16,
+      "normal_equation_residual": 4.2265067563635757e-14
+    },
+    {
+      "target": "mean_residual",
+      "protection": 0.0,
+      "max_absolute_error": 5.551115123125783e-16,
+      "normal_equation_residual": 1.0658141036401503e-14
+    },
+    {
+      "target": "mean_residual",
+      "protection": 2.0,
+      "max_absolute_error": 6.938893903907228e-17,
+      "normal_equation_residual": 1.6833362129915423e-14
+    }
+  ],
+  "identity": [
+    {
+      "target": "matched",
+      "delta_nonzero": 0,
+      "delta_l2": 0.0
+    },
+    {
+      "target": "mean_reference",
+      "delta_nonzero": 2,
+      "delta_l2": 0.46115659642600926
+    },
+    {
+      "target": "mean_residual",
+      "delta_nonzero": 0,
+      "delta_l2": 0.0
+    }
+  ],
+  "recoverable": [
+    {
+      "method": "matched",
+      "examples": 4,
+      "original_clean_correct": 4,
+      "edited_clean_correct": 4,
+      "original_changed_correct": 2,
+      "edited_changed_correct": 4,
+      "retained": 4,
+      "lost": 0,
+      "recovered": 2,
+      "changed_mse_before": 6.25,
+      "changed_mse_after": 0.0244140625,
+      "clean_mse_after": 0.0,
+      "delta_l2": 1.3258252147247767,
+      "delta_nonzero": 2,
+      "clean_decisions_before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "clean_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "changed_decisions_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "method": "false_pairing",
+      "examples": 4,
+      "original_clean_correct": 4,
+      "edited_clean_correct": 4,
+      "original_changed_correct": 2,
+      "edited_changed_correct": 0,
+      "retained": 4,
+      "lost": 0,
+      "recovered": 0,
+      "changed_mse_before": 6.25,
+      "changed_mse_after": 23.4619140625,
+      "clean_mse_after": 0.0,
+      "delta_l2": 1.3258252147247767,
+      "delta_nonzero": 2,
+      "clean_decisions_before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "clean_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "changed_decisions_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed_decisions_after": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "method": "mean_reference",
+      "examples": 4,
+      "original_clean_correct": 4,
+      "edited_clean_correct": 4,
+      "original_changed_correct": 2,
+      "edited_changed_correct": 2,
+      "retained": 4,
+      "lost": 0,
+      "recovered": 0,
+      "changed_mse_before": 6.25,
+      "changed_mse_after": 6.25,
+      "clean_mse_after": 0.0,
+      "delta_l2": 0.0,
+      "delta_nonzero": 0,
+      "clean_decisions_before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "clean_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "changed_decisions_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed_decisions_after": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "method": "mean_residual",
+      "examples": 4,
+      "original_clean_correct": 4,
+      "edited_clean_correct": 4,
+      "original_changed_correct": 2,
+      "edited_changed_correct": 2,
+      "retained": 4,
+      "lost": 0,
+      "recovered": 0,
+      "changed_mse_before": 6.25,
+      "changed_mse_after": 6.25,
+      "clean_mse_after": 0.0,
+      "delta_l2": 0.0,
+      "delta_nonzero": 0,
+      "clean_decisions_before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "clean_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "changed_decisions_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed_decisions_after": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "method": "no_protection",
+      "examples": 4,
+      "original_clean_correct": 4,
+      "edited_clean_correct": 4,
+      "original_changed_correct": 2,
+      "edited_changed_correct": 4,
+      "retained": 4,
+      "lost": 0,
+      "recovered": 2,
+      "changed_mse_before": 6.25,
+      "changed_mse_after": 0.0244140625,
+      "clean_mse_after": 0.0,
+      "delta_l2": 1.3258252147247767,
+      "delta_nonzero": 2,
+      "clean_decisions_before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "clean_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "changed_decisions_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "changed_decisions_after": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "conflicting_representation": {
+    "examples": 4,
+    "original_clean_correct": 4,
+    "edited_clean_correct": 0,
+    "original_changed_correct": 0,
+    "edited_changed_correct": 4,
+    "retained": 0,
+    "lost": 4,
+    "recovered": 4,
+    "changed_mse_before": 44.53125,
+    "changed_mse_after": 1.110197368421053,
+    "clean_mse_after": 1.973684210526316,
+    "delta_l2": 1.0526315789473684,
+    "delta_nonzero": 1,
+    "clean_decisions_before": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clean_decisions_after": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "changed_decisions_before": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "changed_decisions_after": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "child_weight": [
+      [
+        -0.05263157894736836
+      ],
+      [
+        0.0
+      ]
+    ],
+    "exact_child_first_row": "-1/19"
+  },
+  "pooling": {
+    "task_order_max_absolute_error": 2.220446049250313e-16,
+    "separate_average_max_absolute_difference": 0.05530276419019199,
+    "orthogonal_equivariance_max_absolute_error": 1.6653345369377348e-16
+  },
+  "fit_calls": [
+    {
+      "name": "lstsq_matched_0.0",
+      "seconds": 0.00180487599936896,
+      "parent_unchanged": true,
+      "output_sha256": "72761e30f7dbdfb15aff54def7011df853ed94540d84ee0a8bf873d0b887f6da",
+      "requires_grad": false
+    },
+    {
+      "name": "lstsq_matched_2.0",
+      "seconds": 0.0008018160006031394,
+      "parent_unchanged": true,
+      "output_sha256": "1fad1902200d53e85bc1cb8c15f0e519995075301afeb545842d22563eeace64",
+      "requires_grad": false
+    },
+    {
+      "name": "lstsq_mean_reference_0.0",
+      "seconds": 0.0008617830026196316,
+      "parent_unchanged": true,
+      "output_sha256": "1fe74c20ee633b83213b31b25a121b1e9531deb9446f713668e816fb1522553b",
+      "requires_grad": false
+    },
+    {
+      "name": "lstsq_mean_reference_2.0",
+      "seconds": 0.0008052199991652742,
+      "parent_unchanged": true,
+      "output_sha256": "09262e737a840eacaf50d3e1bb47be7c4240da2d66816cf512b44447c550563e",
+      "requires_grad": false
+    },
+    {
+      "name": "lstsq_mean_residual_0.0",
+      "seconds": 0.000821205998363439,
+      "parent_unchanged": true,
+      "output_sha256": "93dd4a340e495a71a443d2755afed1a683dcc46ec42b0579c8ddedef4b2add21",
+      "requires_grad": false
+    },
+    {
+      "name": "lstsq_mean_residual_2.0",
+      "seconds": 0.0008040579996304587,
+      "parent_unchanged": true,
+      "output_sha256": "2027df14ba30e0877560a6ff800e2a1f07f0061938f7b538e5f52acbc7d1b815",
+      "requires_grad": false
+    },
+    {
+      "name": "identity_matched",
+      "seconds": 0.00044419700134312734,
+      "parent_unchanged": true,
+      "output_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "requires_grad": false
+    },
+    {
+      "name": "identity_mean_reference",
+      "seconds": 0.00041943399992305785,
+      "parent_unchanged": true,
+      "output_sha256": "1fbdc768066f9cb347a9e47826bce7d437fe3bdbb150ce1487649f35a9b117a2",
+      "requires_grad": false
+    },
+    {
+      "name": "identity_mean_residual",
+      "seconds": 0.00042340899744885974,
+      "parent_unchanged": true,
+      "output_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "requires_grad": false
+    },
+    {
+      "name": "recoverable_matched",
+      "seconds": 0.00035460599974612705,
+      "parent_unchanged": true,
+      "output_sha256": "b07106898da452bde76d1740cf292a71ccdc7c94e52fddf68b46a4585dc9a9e9",
+      "requires_grad": false
+    },
+    {
+      "name": "recoverable_false_pairing",
+      "seconds": 0.00036078599805478007,
+      "parent_unchanged": true,
+      "output_sha256": "c81a6d72b2e9f0026c31be17b3ac842496db7436d6c3955bb00891c5f58ce862",
+      "requires_grad": false
+    },
+    {
+      "name": "recoverable_mean_reference",
+      "seconds": 0.00040592200093669817,
+      "parent_unchanged": true,
+      "output_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "requires_grad": false
+    },
+    {
+      "name": "recoverable_mean_residual",
+      "seconds": 0.00042801900053746067,
+      "parent_unchanged": true,
+      "output_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "requires_grad": false
+    },
+    {
+      "name": "recoverable_no_protection",
+      "seconds": 0.00034918999881483614,
+      "parent_unchanged": true,
+      "output_sha256": "b07106898da452bde76d1740cf292a71ccdc7c94e52fddf68b46a4585dc9a9e9",
+      "requires_grad": false
+    },
+    {
+      "name": "conflicting_representation",
+      "seconds": 0.0003703129987115972,
+      "parent_unchanged": true,
+      "output_sha256": "80ddf5f62a625f9165154e75b571f95ce42596e3008e823ce69eb3bbc309c61b",
+      "requires_grad": false
+    },
+    {
+      "name": "pooled",
+      "seconds": 0.0006264969997573644,
+      "parent_unchanged": true,
+      "output_sha256": "1fad1902200d53e85bc1cb8c15f0e519995075301afeb545842d22563eeace64",
+      "requires_grad": false
+    },
+    {
+      "name": "reordered",
+      "seconds": 0.0005737639985454734,
+      "parent_unchanged": true,
+      "output_sha256": "12ca7daea76d81b73c7678e9d031345e66fc30c446ddbdb68ee64e66acfb9607",
+      "requires_grad": false
+    },
+    {
+      "name": "separate_0",
+      "seconds": 0.0005002170000807382,
+      "parent_unchanged": true,
+      "output_sha256": "4a482ec2aab2dedf5e2c57e5975c030ae3764c9825128f5ef8bc6a2b6c43c566",
+      "requires_grad": false
+    },
+    {
+      "name": "separate_1",
+      "seconds": 0.0004699199998867698,
+      "parent_unchanged": true,
+      "output_sha256": "c6941a0daa2ee27567aaee9338e295bcd2c9079526c53da6744b4b35d59b28b5",
+      "requires_grad": false
+    },
+    {
+      "name": "rotated",
+      "seconds": 0.0006058680010028183,
+      "parent_unchanged": true,
+      "output_sha256": "b086142f96965d5069ceb851b1b9dd9c2579142431240d95eec34df563f2d8ae",
+      "requires_grad": false
+    }
+  ],
+  "fit_call_count": 20,
+  "autograd_calls": 0,
+  "optimizer_updates": 0,
+  "external_llm_calls": 0,
+  "robot_rollouts": 0,
+  "trading_checkpoint_reads": 0,
+  "production_writes": 0,
+  "wall_seconds": 0.03062118199886754,
+  "cpu_seconds": 0.02252304199999955,
+  "max_rss_kib_linux": 241192
+}
