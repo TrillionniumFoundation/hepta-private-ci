@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.fit64.single-cross-parameter-request-template.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-fit64-single-cross-parameter-acceptance-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-fit64-single-cross-parameter-acceptance-282018167c22-v1/source_v1/risk_start.py",
+      "--source-freeze-sha",
+      "a3bb5e6295f3f9d17d53e20a53e05b3b0f4e5e59856ee3c04c992100c523021a",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/dev/shm/ndu-fit64-single-cross-parameter-acceptance-282018167c22-v1",
+    "env": {},
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-fit64-single-cross-parameter-acceptance-282018167c22-v1"
+  },
+  "authority_path": "/dev/shm/ndu-fit64-single-cross-parameter-acceptance-282018167c22-v1/transport_v1/AUTH.parameters.json",
+  "source_freeze": {
+    "bytes": 2634,
+    "sha256": "a3bb5e6295f3f9d17d53e20a53e05b3b0f4e5e59856ee3c04c992100c523021a"
+  },
+  "required_authority_slot": "request.args[9] is the whole SHA256 of the exact AUTH.parameters.json written and twice verified by the accepted materializer; use its receipt.",
+  "prerequisites": [
+    "Root-approved normal source publication and exact four-slot AUTH; fixed K256 candidate and old single-law policy sidecars remain pinned.",
+    "Original materialization H0 plus final receipt:18 sources,AUTH,three parent sidecars,11 compile-only,twice22-file readbacks;run_v1 absent.",
+    "Original COMMON_CLOCK_GRAPH,old ADAPTER_RESULT,parent RESULT and manifest remain whole-pinned at their fixed original paths; full Root88 fixture is a frozen source member.",
+    "The new reader class and additional cross arithmetic are explicit; technical H acceptance alone does not automatically admit nominal service fee/clock transfer.",
+    "512MiB and120s are enforced ceilings,not a completion promise."
+  ],
+  "planned": {
+    "fixed_parameter_set": 1,
+    "original_quantizer": 1,
+    "original_quantization_certificate": 1,
+    "original_typed_export": 8,
+    "head_calls": 704,
+    "score_words": 352,
+    "fit": 0,
+    "projection": 0,
+    "teacher": 0,
+    "encoder": 0,
+    "oracle": 0,
+    "flow": 0,
+    "rollout": 0,
+    "P_estimator": 0,
+    "CALTEST": 0,
+    "qualification_replay": 0,
+    "original_head_input_keys": 88,
+    "single_cross_reader_keys": 88,
+    "single_cross_calls": 88,
+    "fixed_response_scale": 256
+  },
+  "normal_output_files": 32,
+  "manifest_members": 31,
+  "scope": "Actual original8 typed exports and fixed K256 single-cross readout of the entire old88 public-key closure. Same operation path/assessment follows slot equality under the frozen law; old fee/clock/NDU inheritance additionally needs same-service arithmetic admission. No original additive-native-class claim.",
+  "actual_H": null,
+  "actual_result": null,
+  "actual_root_acceptance": null
+}
