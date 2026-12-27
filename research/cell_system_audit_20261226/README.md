@@ -1,5 +1,7 @@
 # Cell system audit and HIA progress — 2026-12-26
 
+> 本页保留初次冻结结果。后续生产接缝、Colab 实验、NDU 推导和固定 ELF 全输入证明见 [2026-12-27 持续研究入口](../cell_system_continuation_20261227/README.md)；当前开放项见该目录 BLOCKERS.json。
+
 Hepta 有建设持久状态、可分化 cell system 的实质基础。建议保留执行与恢复骨架，以一个共同契约、两个计算模板、七个功能谱系推进，接通模型、反馈、候选、独立评价和采用。当前证据尚未证明多代 RSI 或全面优于现有 agent。
 
 ## 阅读顺序

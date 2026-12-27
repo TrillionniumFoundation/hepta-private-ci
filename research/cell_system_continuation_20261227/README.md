@@ -1,23 +1,72 @@
-# Seven-cell continuation: frozen experiments and collected cloud evidence
+# 七类细胞、HIA 与 NDU：持续研究和实现
 
-Read [CLOUD_RESULTS.zh-CN.md](CLOUD_RESULTS.zh-CN.md) for all controls, failures, costs, and the exact coverage/selection decomposition. The original source audit and architectural plan remain in [the preceding audit](../cell_system_audit_20261226/README.md).
+日期：2026-12-27，America/New_York。本目录承接 [初始审计与总体设计](../cell_system_audit_20261226/README.md)。当前验收范围及开放项见 [BLOCKERS.json](BLOCKERS.json)。
 
-The `t1/` source directory was frozen in `4a8512221ebfef0e624756b10318c25c5491d466`; its `T2/` follow-up and standalone T2 cloud entry were frozen in `a01409271dbe29fd800fe8373564b494a0e1896a`. The nesting preserves frozen relative paths.
+**Hepta 具备建设持久、可分化 cell system 的工程基础。固定数值核、部分生产接缝和模型内信用推导已有新证据；完整七职责生产执行、独立净收益及多代 RSI 仍在推进。**
 
-`cloud/t1/` and `cloud/t2/` contain unmodified collected artifact archives, selected inspectable results, and sanitized service receipts. Both Colab jobs succeeded and their owned resources were released. These are development experiments on exposed historical C data; there is no new native HIA, Agentd, independent future assessment, or adoption claim.
+## 已推送结果
 
-## Reproduce the comparison
+| 工作 | 实际结果 | 来源 |
+|---|---|---|
+| 有序多 head 执行 | runtime tuple、预算、FinalUse、双 WAL 和恢复；184 项测试通过 | [实现](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9fb449a1759fb908a86ac178ee921e80976a2d50)、[验证](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b8b53b027548497d8736aeacba10cce273dcd081) |
+| Objective 材料交接 | 验签、接纳、持久化材料传入 provider，返回时核对 exact inputs；269 项测试通过 | [交付](../cell_system_audit_20261226/objective_canonical_handoff/) |
+| 空 signal 上下文修复 | 在迭代之前检查 policy/window/artifact；真实红绿测试与 86 项通过记录 | [证据](../cell_system_audit_20261226/generator_context_binding/) |
+| 固定 native ELF 精化 | q32_mul 全 128 位、plasticity_delta 全 384 位输入，独立内部 pointer ABI 和调用组合 | [证明状态](../../tools/cells/hia_plasticity_q32_20261226/independent_refinement/PROOF_STATUS.json) |
+| 私有 service consumer | 实际 verify/emit/evaluate/lease/invoke/release，6 返回、2 trap、重放和预算检查 | [证据](../cell_system_audit_20261226/native_consumer_boundary/) |
+| 完整 profile → native → Rust | 17/17 全对象或拒绝结果一致；19 次新 native 调用、4 条历史重放、9 个已释放 lease 全部拒绝 | [完整交付](../../tools/cells/hia_q32_profile_consumer_20261226/README.md) |
+| NDU 信用与数值界 | 24 个有理数三路梯度一致、2912 行为前缀；128871 有限域单步、20 Q32 路径、149 严格 margin 比较 | [推导和结果](ndu_credit/RESULTS.zh-CN.md) |
+| T1、T2、T3 | 三次实际 Colab 作业收集并释放，全部结果与重放保留 | [T1/T2](t1/)、[T3](t3/CLOUD_RESULTS.zh-CN.md) |
 
-From this directory, with Python 3.12 and only its standard library:
+测试集分别对应其冻结源码，不代表整个 Rust workspace 已通过。数值 head 不能自动提供全部认知职责；Objective 测试中的观察 provider 明确返回未就绪。
 
-```sh
-python -B unpack_collected.py --root cloud
-python -B reproduce_cloud.py --source-dir t1 --cloud-dir cloud --out replay-new
-python -B derive_cloud_diagnostics.py --cloud-dir cloud --out diagnostics-new.json
-```
+机器码证明限定固定 ELF、Core 和声明的 caller/loader/ISA/Z3 模型。通用 runtime verifier 注册和生产采用权限分别验收。完整 profile 资格也没有创建 Generator/Observer 签名。
 
-Use new extraction/output directories. The first command verifies each archive against its service receipt and rejects unsafe paths, links, duplicate members, and oversized extraction. The second verifies frozen entry hashes, retains logs, and compares seven T1 JSON objects and nine T2 JSON objects plus every decompressed forecast byte. Only T1 score keys ending in `_seconds` are excluded; timing measurements are never pooled. The third only diagnoses frozen results and does not fit or select candidates.
+## 实验发现与后续工作
 
-[COMPARISON.json](COMPARISON.json) records the successful replay after a local environment restart. [CLOUD_DIAGNOSTICS.json](CLOUD_DIAGNOSTICS.json) retains 96 exact rational checks, all four arms, both starts, and all twelve temporal sources.
+T1 新方案没有优于 never-read；T2 四个新 arm 均未达到原冻结门槛。后续需解决表示、预测和信用，原失败结果不删除。
 
-Archives retain every stage's outputs, logs, costs, policy locks, indices, and forecasts. Selected result JSON files make the main claims reviewable without unpacking. `DELIVERY_MANIFEST.json` binds the published files and grants no execution authority.
+T3 云端完成 16,384 次真实 native delta，全部匹配整数 oracle。32 个种子的平均 assessment loss：
+
+| 方法 | 平均 loss |
+|---|---:|
+| exact adjoint | 0.024432084276436658 |
+| diagonal eligibility | 0.025460042194966736 |
+| one step | 0.028620849976762147 |
+| shared broadcast | 0.046592429455885306 |
+| frozen initial | 0.07059398023760054 |
+
+四种学习方法均在 32/32 个流上优于初始状态；exact 对 diagonal 为 30 胜、2 负。共享广播理论上有反向更新例子，但这批 T3 没有观测到错误方向。理论反例和实际实验分开记录。
+
+独立本地重放又执行 16,384 次 native delta；七个确定性文件逐字节相同，另两个结果文件只在声明的 CPU/wall 字段上变化。重放增加实现可信度，不增加独立任务样本。Forward/gradient 仍由 Python 计算。
+
+NDU 新推导明确 continuation 导数如何进入跨期信用权重。全局效用标量不能自动成为每个 cell 的正确局部信号。Q32 margin 只控制同 represented inputs 下的舍入误差，不包括模型、统计和完整成本误差。
+
+T4 已冻结 24 个已知两状态任务族、每族 12 个训练世界与 32 个后生成 assessment 世界、48 次更新和四种传播规则，计划 9,216 次 native 调用：[原协议](t4/PROTOCOL.json)。
+
+首次路由器外层超时为 20 秒，低于子进程的 240 秒上限。原执行已确认停止并释放，未收回完整任务工件，实际调用数与 CPU 保持 unknown：[失败记录](t4/attempt_v1/FAILURE.json)。[修订执行](t4/v2/README.md) 保持数学模型、种子及更新规则相同，外层上限改为 300 秒，并加入调用前后 fsync 日志。两次真实 scalar 检查与失败注入已通过；学习结果仍待收集。后生成数据由同一操作者控制，属于开发评估。
+
+## 七类职责的验收出口
+
+| 谱系 | 本轮推进或已有基础 | 仍需验收 |
+|---|---|---|
+| PERC | 输入、source 与数值 runtime tuple 绑定 | 共享多模态表示的任务价值 |
+| MEM | 持久状态、sequence reader 和恢复骨架 | 长期记忆净收益及遗忘控制 |
+| PRED | 预测缺口及 T1/T2 结果已定位 | 训练、校准的未来预测替换零值通道 |
+| CTRL | NDU 数值契约与递归信用推导 | 实际模型估计、约束控制和 feedback |
+| VERIFY | Rust 全对象重算、固定机器码证明、身份负控 | 独立评价、数据隔离及生产注册 |
+| ACT | FinalUse、实际 worker 执行与持久回执 | 当前 owner、真实 neuron tick 与 canonical 接续 |
+| LEARN | native scalar delta、完整候选和模型内信用实验 | 真实 eligibility/propensity、独立采用与多代改进器 |
+
+以一个共同生命周期契约、两个计算模板和七个功能谱系作为工程起点。七不是已证明的最优数量；分化数、实例数和共享计算需要同预算消融。主线十一类 role、七种 owner façade 和七职责属于不同层级。
+
+保留 DecisionCell → Circuit → Organ → CNS 及 owner/journal/outbox/CAS/FinalUse/recovery 骨架，针对真实输入、执行绑定、反馈及独立评价接缝重构。
+
+当前实现路径把实际 neuron request 与 immutable source、完整模型 tuple、scope、Objective/NDU 一次性绑定，经原 worker 与双 WAL 读回，再由 neuron owner 提交 journal/witness，在原 canonical deadline 内恢复。普通 SequenceReader 的 source-use digest 不能代替 neuron tick 的 semantic digest；异步读回也不能漏计原执行延迟。
+
+## 覆盖与 Git 状态
+
+已无重叠合入 main 至 bf0c17bac93e3cabe991dc5b399316f579554117：[增量记录](main_increments/bf0c17.json)。该批 252 个路径包含 research 197、tools 55，codex-rs tree 与先前主线相同。
+
+审计代理补齐了原缺失的 2,129 个 research blob，并读取核验 20,321 个唯一 blob。完整字节覆盖、结构扫描、语义审阅与私有非 Git 证据分别记录。当前语义审计正核对 HCSN、WSP 与系统规格的最新状态和历史结论。
+
+完成项已推到 research/cell-system-20261226-3aaa，进入 [PR #8815](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8815)。最新所读 architecture、blocking CI、canary 尚 pending/queued；推送与合入受保护 main 分别报告。
