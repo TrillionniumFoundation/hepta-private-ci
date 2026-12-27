@@ -647,7 +647,7 @@ async fn owner_native_failures_preserve_observation_without_partial_execution() 
             /*acquired_at_unix_ms*/ 200_000,
             /*lease_expires_unix_ms*/ 201_000,
             OwnerExecutionStages {
-                recall: |cue, input| {
+                recall: |cue: &MemoryCueV1, input: &GeneratedCandidateInputV1| {
                     recall_generated_with_engram(
                         cue,
                         &context.retrieval_policy,
@@ -656,7 +656,10 @@ async fn owner_native_failures_preserve_observation_without_partial_execution() 
                         &context.dynamics_policy,
                     )
                 },
-                assign: |cue, policy, input, recall| {
+                assign: |cue: &MemoryCueV1,
+                         policy: &RetrievalPolicyV1,
+                         input: &GeneratedCandidateInputV1,
+                         recall: &GeneratedRecallV1| {
                     calls.set(calls.get() + 1);
                     assert_eq!(recall, &baseline.recall);
                     assert_eq!(
