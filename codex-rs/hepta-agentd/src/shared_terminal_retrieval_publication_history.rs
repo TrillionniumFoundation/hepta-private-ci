@@ -48,6 +48,14 @@ pub struct SharedRetrievalPublicationHistoryV1 {
 }
 
 impl SharedRetrievalPublicationHistoryV1 {
+    pub(crate) fn operation_id(&self) -> &codex_hepta_types::StableId {
+        &self.request.operation_id
+    }
+
+    pub(crate) fn prepared_at(&self) -> u64 {
+        self.request.now
+    }
+
     pub fn decode(bytes: &[u8]) -> Result<Self, SharedTerminalCellError> {
         if !(HEADER_BYTES + CHECKSUM_BYTES..=MAX_HISTORY_BYTES).contains(&bytes.len())
             || &bytes[..8] != MAGIC
@@ -148,69 +156,10 @@ impl PublishedSharedTerminalCandidateV1 {
     /// Export exact original signed material. No CURRENT floor, authority,
     /// runtime generation, readiness lease, or live model cache is serialized.
     pub fn export_retrieval_history(&self) -> Result<Vec<u8>, SharedTerminalCellError> {
-        let dataset =
-            self.candidate
-                .retrieval_dataset
-                .as_ref()
-                .ok_or(SharedTerminalCellError::Binding(
-                    "retrieval candidate provenance absent",
-                ))?;
-        let profile = self.candidate.retrieval_training_profile.as_ref().ok_or(
-            SharedTerminalCellError::Binding("original retrieval training profile absent"),
+        let request = self.published.historical_request().ok_or(
+            SharedTerminalCellError::Binding("original publication request absent"),
         )?;
-        let SharedTerminalSourceRelationV1::GeneratorAttested { bindings, .. } =
-            &self.candidate.source_relation
-        else {
-            return Err(SharedTerminalCellError::Binding(
-                "original Generator relations absent",
-            ));
-        };
-        let request =
-            self.published
-                .historical_request()
-                .ok_or(SharedTerminalCellError::Binding(
-                    "original publication request absent",
-                ))?;
-        if !(1..=MAX_BINDINGS).contains(&bindings.len())
-            || !(1..=MAX_PAYLOAD_BYTES).contains(&request.payload.len())
-        {
-            return Err(SharedTerminalCellError::Binding(
-                "publication history input bounds",
-            ));
-        }
-        let metadata = wire::encode(
-            profile,
-            bindings,
-            request,
-            self.candidate.source_use_digest(),
-        )?;
-        let dataset = dataset.export_history()?;
-        let total = HEADER_BYTES
-            .checked_add(metadata.len())
-            .and_then(|n| n.checked_add(dataset.len()))
-            .and_then(|n| n.checked_add(request.payload.len()))
-            .and_then(|n| n.checked_add(CHECKSUM_BYTES))
-            .ok_or(SharedTerminalCellError::Binding(
-                "publication history length",
-            ))?;
-        if metadata.len() > MAX_METADATA_BYTES || total > MAX_HISTORY_BYTES {
-            return Err(SharedTerminalCellError::Binding(
-                "publication history byte bound",
-            ));
-        }
-        let mut bytes = Vec::with_capacity(total);
-        bytes.extend_from_slice(MAGIC);
-        for length in [metadata.len(), dataset.len(), request.payload.len()] {
-            bytes.extend_from_slice(&(length as u64).to_be_bytes());
-        }
-        bytes.extend_from_slice(&metadata);
-        bytes.extend_from_slice(&dataset);
-        bytes.extend_from_slice(&request.payload);
-        let checksum = Digest32::of_bytes(&bytes);
-        bytes.extend_from_slice(checksum.as_array());
-        // Check the same bounded public framing used on cold input.
-        SharedRetrievalPublicationHistoryV1::decode(&bytes)?;
-        Ok(bytes)
+        self.candidate.encode_retrieval_history(request)
     }
 
     pub(crate) fn from_recovered_retrieval(
@@ -245,6 +194,72 @@ impl PublishedSharedTerminalCandidateV1 {
     ) -> Result<(), SharedTerminalCellError> {
         Ok(self.published.revalidate_anchored_owner(owner, now)?)
     }
+}
+
+impl SharedTerminalCandidateV1 {
+    pub(crate) fn encode_retrieval_history(
+        &self,
+        request: &LearningArtifactPublishRequestV1,
+    ) -> Result<Vec<u8>, SharedTerminalCellError> {
+        let dataset =
+            self
+                .retrieval_dataset
+                .as_ref()
+                .ok_or(SharedTerminalCellError::Binding(
+                    "retrieval candidate provenance absent",
+                ))?;
+        let profile = self.retrieval_training_profile.as_ref().ok_or(
+            SharedTerminalCellError::Binding("original retrieval training profile absent"),
+        )?;
+        let SharedTerminalSourceRelationV1::GeneratorAttested { bindings, .. } =
+            &self.source_relation
+        else {
+            return Err(SharedTerminalCellError::Binding(
+                "original Generator relations absent",
+            ));
+        };
+        if !(1..=MAX_BINDINGS).contains(&bindings.len())
+            || !(1..=MAX_PAYLOAD_BYTES).contains(&request.payload.len())
+        {
+            return Err(SharedTerminalCellError::Binding(
+                "publication history input bounds",
+            ));
+        }
+        let metadata = wire::encode(
+            profile,
+            bindings,
+            request,
+            self.source_use_digest(),
+        )?;
+        let dataset = dataset.export_history()?;
+        let total = HEADER_BYTES
+            .checked_add(metadata.len())
+            .and_then(|n| n.checked_add(dataset.len()))
+            .and_then(|n| n.checked_add(request.payload.len()))
+            .and_then(|n| n.checked_add(CHECKSUM_BYTES))
+            .ok_or(SharedTerminalCellError::Binding(
+                "publication history length",
+            ))?;
+        if metadata.len() > MAX_METADATA_BYTES || total > MAX_HISTORY_BYTES {
+            return Err(SharedTerminalCellError::Binding(
+                "publication history byte bound",
+            ));
+        }
+        let mut bytes = Vec::with_capacity(total);
+        bytes.extend_from_slice(MAGIC);
+        for length in [metadata.len(), dataset.len(), request.payload.len()] {
+            bytes.extend_from_slice(&(length as u64).to_be_bytes());
+        }
+        bytes.extend_from_slice(&metadata);
+        bytes.extend_from_slice(&dataset);
+        bytes.extend_from_slice(&request.payload);
+        let checksum = Digest32::of_bytes(&bytes);
+        bytes.extend_from_slice(checksum.as_array());
+        // Check the same bounded public framing used on cold input.
+        SharedRetrievalPublicationHistoryV1::decode(&bytes)?;
+        Ok(bytes)
+    }
+
 }
 
 impl AgentdSharedReplayHostV1 {

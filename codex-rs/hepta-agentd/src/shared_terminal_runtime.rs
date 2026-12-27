@@ -84,6 +84,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     replay,
                     learning,
                     artifacts,
+                    retrieval_history: Default::default(),
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
@@ -93,6 +94,14 @@ impl SharedTerminalRuntimeBootstrapV1 {
             },
             SharedTerminalRuntimeHandleV1 { sender },
         ))
+    }
+
+    /// Enable retention in the already configured artifact owner. This adds no
+    /// writer or namespace outside that owner. Restoring and loading still require
+    /// separate explicit typed requests after startup.
+    pub fn with_retrieval_history(mut self) -> Self {
+        self.owner.enable_retrieval_history();
+        self
     }
 
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
@@ -118,6 +127,7 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     replay: AgentdSharedReplayHostV1,
     learning: Arc<IntuitionPolicyLearningSink>,
     artifacts: LearningArtifactOwnerService,
+    retrieval_history: crate::shared_terminal_cell::retrieval_history::RetrievalHistoryConfiguration,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
@@ -144,6 +154,20 @@ enum ResidentValue {
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
+    pub(crate) fn enable_retrieval_history(&mut self) {
+        self.retrieval_history.enabled = true;
+    }
+
+    #[cfg(test)]
+    pub(crate) fn pause_retrieval_history_for_test(
+        &mut self,
+        delay: std::time::Duration,
+    ) -> Arc<std::sync::atomic::AtomicU64> {
+        let observed = Arc::new(std::sync::atomic::AtomicU64::new(0));
+        self.retrieval_history.pause_after_persist = Some((delay, Arc::clone(&observed)));
+        observed
+    }
+
     #[cfg(test)]
     pub(crate) fn pause_next_retrieval_append_for_test(
         &self,
@@ -477,6 +501,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                         .await?,
                 ))
             }
+            Request::RestoreStoredRetrievalPublication { policy_id, operation_id } => {
+                if !self.retrieval_history.enabled {
+                    return Err(SharedTerminalRuntimeErrorV1::Binding("history retention not configured"));
+                }
+                let history = crate::shared_terminal_cell::retrieval_history::read(
+                    &self.artifacts, &self.agent_id, &policy_id, &operation_id,
+                )?;
+                Reply::Publication(Box::new(
+                    self.restore_retrieval_publication(policy_id, history, state, cancellation)
+                        .await?,
+                ))
+            }
             Request::TrainRetrievalBound {
                 policy_id,
                 dataset,
@@ -590,10 +626,11 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay
-                    .publish_with_ledger_check(
+                    .publish_with_history_and_ledger_check(
                         *candidate,
                         &mut self.artifacts,
                         *request,
+                        &self.retrieval_history,
                         clock,
                         check_ledger,
                     )
