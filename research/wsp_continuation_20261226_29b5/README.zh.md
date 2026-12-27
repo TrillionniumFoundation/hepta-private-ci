@@ -1,12 +1,16 @@
 # Hepta WSP：2026-12-26 新增研究
 
-**第九批结构增补。** [Belief、STOP 与风险公共偏移](belief_stop_structure/BELIEF_STOP_AND_RISK_OFFSET.zh.md)定位原反对称终端头的弃权限制：原完整三臂 5,620 条保存前向记录中 STOP 为零；冻结 Belief 仅编辑 Continuation Q 不能使这些状态选择 STOP0。报告给出精确实数仿射编辑的适用边界，以及固定全局 CVaR 阈值下的解析公共风险偏移和相对价值接口，已获独立复核。一步 J 改善例会牺牲均值，明确不计为分量质量门成功。没有新增模型、世界或权重修改，也不改正在执行的 32,768 OOD 冻结方案。
+**当前更新至第十批，纽约时间 2026-12-27。** [第十批报告](TENTH_BATCH_FINDINGS.zh.md)及[完整 32,768 OOD 结果](root_terminal_32768/ROOT_TERMINAL_RESULTS.zh.md)已保存原始证据并完成两路独立复核。BallDirect、BallAdam、FullMLP 三个带公开范围和初始终端保护的新计算图通过本轮条件模型质量门；B17 失败。原九臂 216 项质量门仍全部未通过，新图结论不改变旧门，也不包含直接编辑对 Adam 的统计优胜结论。
+
+本批新增的 [Laya 末层可行性检查](laya_last_layer_feasibility/FEASIBILITY_ZH.md)绑定真实基础末层和 LoRA 源码，指出冻结偏置、F32 因子可表示性及 PRICE→ACT 值依赖。完整成本、共享计算位置与控制开销边界见[成本报告](root_terminal_32768/AUXILIARY_COST.zh.md)。下方保留各批当时的结果与明确范围。
+
+**第九批结构复核及来源校正。** [Belief、STOP 与风险公共偏移](belief_stop_structure/BELIEF_STOP_AND_RISK_OFFSET.zh.md)补充了 5,620 条保存前向记录的实际检查与仿射刚性命题整理；[来源承接表](belief_stop_structure/PRIOR_WORK_ALIGNMENT.zh.md)明确 STOP 几何、风险公共偏置与全局阈值分解已见 12 月 21 日研究，完整 DP 和四约束优化已在 12 月 22 日执行。自身 Belief 与 STOP 输出次数不用于推断实际遗憾，原算术与记录结果保持。
 
 E6 的 raw→physical→generator→tables 数值依赖检查已在 Runtime [ba4ff924efcf02d166394bf6da010631de2f4eac](https://github.com/TrillionniumFoundation/hepta-runtime/commit/ba4ff924efcf02d166394bf6da010631de2f4eac) 推送并读回。元数据单改、继承不变 core 与实际完整重建的角色分别记录。
 
-**当前更新至第八批。** [第八批报告](EIGHTH_BATCH_FINDINGS.zh.md)汇总全世界校准的实际 E6 状态图接入、尾部保护与旧样本开发结果、环境律歧义的严格数值例、Laya 配对评估准备及第六次资源预检。Runtime 已推送可调用研究 CLI、原生正逆写和独立回执关联核验。旧九臂 216 项严格质量条件仍全部未通过；新的 32,768 OOD 固定末点研究另行冻结和报告，不能追溯改变旧门。此前各批保留当时证据与范围。
+**第八批记录。** [第八批报告](EIGHTH_BATCH_FINDINGS.zh.md)汇总全世界校准的实际 E6 状态图接入、尾部保护与旧样本开发结果、环境律歧义的严格数值例、Laya 配对评估准备及第六次资源预检。Runtime 已推送可调用研究 CLI、原生正逆写和独立回执关联核验。旧九臂 216 项严格质量条件仍全部未通过；新的 32,768 OOD 固定末点研究另行冻结和报告，不能追溯改变旧门。此前各批保留当时证据与范围。
 
-**当前更新至第七批，纽约时间 2026-12-27。** 九臂新留出完成 68,515 次完整 Actor 前向、18,432 个条件分布，216 项严格质量条件全部未通过。新精确软目标上界说明，求解该目标近乎最优仍不能保证动作保持。最新结果、真实 Laya 捕获准入与工作区重置后的证据状态见[第七批报告](SEVENTH_BATCH_FINDINGS.zh.md)和[六模块清单](SIX_MODULE_STATUS_20261227_ZH.md)。下方各批次保留当时的记录。
+**第七批记录，纽约时间 2026-12-27。** 九臂新留出完成 68,515 次完整 Actor 前向、18,432 个条件分布，216 项严格质量条件全部未通过。新精确软目标上界说明，求解该目标近乎最优仍不能保证动作保持。最新结果、真实 Laya 捕获准入与工作区重置后的证据状态见[第七批报告](SEVENTH_BATCH_FINDINGS.zh.md)和[六模块清单](SIX_MODULE_STATUS_20261227_ZH.md)。下方各批次保留当时的记录。
 
 本目录与前一轮 `wsp_continuation_20261225_3b67` 分开，记录新增实验、实际模型身份与实际成本。Pocket4 Laya 与本轮 E6 研究 Actor 是两个不同模型。
 
