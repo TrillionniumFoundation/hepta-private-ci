@@ -4,6 +4,9 @@
 #[path = "sequence_reader_host_v2_tests.rs"]
 mod async_host;
 
+#[path = "sequence_reader_head_bank_integration_tests.rs"]
+mod head_bank;
+
 use super::*;
 use crate::neuron_microbatch::recover_neuron_feature_v2;
 use codex_hepta_contracts::FinalUseAuthority;
