@@ -191,14 +191,19 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     let setup::Trained {
         server,
         mut host,
-        mut lane,
+        lane: (mut lane, mut inbox),
         mut control,
         binding,
         mut ports,
     } = if let Some(a) = &assignment {
-        setup::train_scored(request, turns, 3, |j, action| a.after(j, "train", action)).await?
+        panel::routed::train_scored(request, turns, 3, |j, action| a.after(j, "train", action))
+            .await?
     } else {
-        setup::train_questions(request, 17, &labels.ok_or("missing labels")?).await?
+        let labels = labels.ok_or("missing labels")?;
+        panel::routed::train_scored(request, turns, labels.len(), |j, _| {
+            observer::ObserverMode::ExactMatch(labels[j])
+        })
+        .await?
     };
     let dir = ports.storage.path().to_path_buf();
     let payload = std::fs::read(dir.join("candidate"))?;
@@ -307,11 +312,9 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     let (reservation, seal) = window.prepare_next_use(&pairs, use_id.clone()).await?;
     persist(&dir.join("reservation"), &reservation)?;
     ports.selection_evidence = Some(seal);
+    let expected = decision.0;
     ports.evaluation = Some(decision);
-    assert_eq!(
-        lane.drive(&mut ports).await,
-        Ok(Progress::Pending(Stage::NextUse))
-    );
+    let frozen = panel::routed::select(&mut lane, &mut inbox, &mut ports, expected).await?;
     let selected = std::fs::read(dir.join("selection"))?;
     let parent = binding.request.selected_bundle.digest()?;
     let chosen = if selected == parent.as_array() {
@@ -329,7 +332,6 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
         persist(&dir.join("cutover"), &cut)?;
         ports.read_candidate()?
     };
-    let frozen = ports.pending.clone().ok_or("missing pending use")?;
     let use_window = window
         .open_next_use(&frozen, &pairs, use_id.clone(), &selected)
         .await?;
@@ -414,11 +416,14 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     lane.confirm_panel_use(&resumed, &used, &saved, change.as_deref(), receipt)
         .await
         .map_err(|e| format!("panel use {e:?}"))?;
-    let Ok(Progress::Complete(done)) = lane.drive(&mut ports).await else {
+    let Ok(Progress::Complete(done)) = lane.drive().await else {
         return Err("next use did not complete".into());
     };
     assert_eq!(done.receipts.len(), if update { 7 } else { 6 });
-    assert_eq!(ports.dispatched.len(), done.receipts.len());
+    // C is consumed only by the independent observer, never via a stage inbox.
+    assert!(lane.take_pending_use().is_none());
+    assert!(!ports.dispatched.contains(&Stage::NextUse));
+    assert_eq!(ports.dispatched.len() + 1, done.receipts.len());
     let records = usize::from(turns) * 2;
     assert_eq!(host.records().await?.len(), records);
     // Keep the original terminal ledger and its separate witness after shutdown.

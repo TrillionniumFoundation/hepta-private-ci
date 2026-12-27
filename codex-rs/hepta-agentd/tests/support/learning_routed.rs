@@ -14,18 +14,25 @@ async fn installed(
     turns: u8,
     wait: Duration,
 ) -> TestResult<(Wired, Owner, Capture)> {
-    setup::prepare(
-        request,
-        turns,
-        1,
-        |_, _| observer::ObserverMode::ExactMatch("read"),
-        |config, trust| {
-            let mut owners = fixture::owners();
-            owners.evidence_trust_digest = trust;
-            assert!(Host::install(config, owners.clone(), Duration::ZERO).is_err());
-            Ok(Host::install(config, owners, wait)?)
-        },
-    )
+    prepare_scored(request, turns, wait, 1, |_, _| {
+        observer::ObserverMode::ExactMatch("read")
+    })
+    .await
+}
+
+async fn prepare_scored(
+    request: LearningIterationRequestV1,
+    turns: u8,
+    wait: Duration,
+    questions: usize,
+    scoring: impl Fn(usize, &'static str) -> observer::ObserverMode,
+) -> TestResult<(Wired, Owner, Capture)> {
+    setup::prepare(request, turns, questions, scoring, |config, trust| {
+        let mut owners = fixture::owners();
+        owners.evidence_trust_digest = trust;
+        assert!(Host::install(config, owners.clone(), Duration::ZERO).is_err());
+        Ok(Host::install(config, owners, wait)?)
+    })
     .await
 }
 
@@ -49,7 +56,20 @@ pub(super) async fn through_training(
     request: LearningIterationRequestV1,
     turns: u8,
 ) -> TestResult<Wired> {
-    let (mut ready, owner, last) = installed(request, turns, Duration::from_secs(5)).await?;
+    train_scored(request, turns, 1, |_, _| {
+        observer::ObserverMode::ExactMatch("read")
+    })
+    .await
+}
+
+pub(in super::super) async fn train_scored(
+    request: LearningIterationRequestV1,
+    turns: u8,
+    questions: usize,
+    scoring: impl Fn(usize, &'static str) -> observer::ObserverMode,
+) -> TestResult<Wired> {
+    let (mut ready, owner, last) =
+        prepare_scored(request, turns, Duration::from_secs(5), questions, scoring).await?;
     let (lane, inbox) = &mut ready.lane;
     assert_eq!(lane.bind(owner, last).await, Ok(()));
     let ports = &mut ready.ports;
@@ -65,7 +85,7 @@ pub(super) async fn through_training(
     Ok(ready)
 }
 
-pub(super) async fn select(
+pub(in super::super) async fn select(
     lane: &mut Host,
     inbox: &mut Inboxes,
     ports: &mut Fit,

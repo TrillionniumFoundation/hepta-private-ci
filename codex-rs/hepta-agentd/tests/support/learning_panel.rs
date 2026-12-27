@@ -6,7 +6,7 @@ use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
 use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
 
 #[path = "learning_routed.rs"]
-mod routed;
+pub(super) mod routed;
 
 pub(super) fn closed_result(
     root: &Path,
