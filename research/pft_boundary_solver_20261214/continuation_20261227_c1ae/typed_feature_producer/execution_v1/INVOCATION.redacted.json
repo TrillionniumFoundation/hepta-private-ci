@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-u",
+    "[TYPED_FEATURE_TASK]/frozen_source_358cf205/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/typed_feature_producer/qualify_hidden_forward.py",
+    "--profile",
+    "[TYPED_FEATURE_TASK]/frozen_source_358cf205/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/typed_feature_producer/profile",
+    "--profile-sha256",
+    "6d4bc6086d9d59a727da5133c44e9e4b603e7ad79e886fad7b28982ddcad117d",
+    "--binary",
+    "[TYPED_FEATURE_TASK]/format_v2/compile_v1/target/release/codex-pft-typed-consumer-qualification",
+    "--binary-sha256",
+    "4d2f09e9c431b1561d43fd5801ec612a951217a67c039c50075cf2e90037e687",
+    "--fit",
+    "[PEER_OWNED_TASK]/inputs/FIT_INPUTS.npz",
+    "--peer-0",
+    "[TCP_TASK]/peer_0/worker/checkpoint_B200.npy",
+    "--peer-1",
+    "[TCP_TASK]/recovered_peer_1/worker/checkpoint_B200.npy",
+    "--central",
+    "[PEER_OWNED_TASK]/outputs/central/checkpoint_B200.npy",
+    "--hidden",
+    "[TYPED_FEATURE_TASK]/frozen_source_358cf205/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/typed_feature_producer/cache/hidden.f32le.bin",
+    "--reference-logits",
+    "[TYPED_F64_TASK]/qualification_bc2c16c9_v1/run/numpy_reference_logits.f64le.bin",
+    "--out",
+    "[TYPED_FEATURE_TASK]/qualification_frozen_v1/qualification"
+  ],
+  "blas_threads": 1,
+  "retry_permitted": false,
+  "scientific_runs_permitted": 1
+}

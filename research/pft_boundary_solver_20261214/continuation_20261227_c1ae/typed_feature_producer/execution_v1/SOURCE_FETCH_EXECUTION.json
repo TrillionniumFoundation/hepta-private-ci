@@ -1,0 +1,98 @@
+{
+  "child_cpu_seconds": 0.343296,
+  "elapsed_seconds": 17.945001292042434,
+  "max_child_peak_rss_kib": 21512,
+  "operations": [
+    {
+      "argv": [
+        "git",
+        "init"
+      ],
+      "elapsed_seconds": 0.003689141944050789,
+      "returncode": 0,
+      "stderr": "operation_00.stderr.txt",
+      "stdout": "operation_00.stdout.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+      ],
+      "elapsed_seconds": 0.0016810691449791193,
+      "returncode": 0,
+      "stderr": "operation_01.stderr.txt",
+      "stdout": "operation_01.stdout.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "elapsed_seconds": 0.0011645120102912188,
+      "returncode": 0,
+      "stderr": "operation_02.stderr.txt",
+      "stdout": "operation_02.stdout.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "--filter=blob:none",
+        "origin",
+        "358cf2055f707f80e25a39a6eeae35ea3a5b55ff"
+      ],
+      "elapsed_seconds": 5.219850653782487,
+      "returncode": 0,
+      "stderr": "operation_03.stderr.txt",
+      "stdout": "operation_03.stdout.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "elapsed_seconds": 8.77431979496032,
+      "returncode": 0,
+      "stderr": "operation_04.stderr.txt",
+      "stdout": "operation_04.stdout.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "elapsed_seconds": 0.0018138180021196604,
+      "returncode": 0,
+      "stderr": "operation_05.stderr.txt",
+      "stdout": "operation_05.stdout.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "elapsed_seconds": 3.9315716868732125,
+      "returncode": 0,
+      "stderr": "operation_06.stderr.txt",
+      "stdout": "operation_06.stdout.txt"
+    }
+  ],
+  "resources": {
+    "cpu.max": "200000 100000",
+    "memory.max": "1073741824",
+    "memory.peak": "59207680"
+  },
+  "scientific_execution": false,
+  "self_cpu_seconds": 0.048092,
+  "self_peak_rss_kib": 22020
+}

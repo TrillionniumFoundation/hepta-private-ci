@@ -264,11 +264,17 @@ AQ 原构造保留原八个端点和 32 个保护约束，使用原 64 行训练
 
 当前实现值得复用，不能沿用旧审计的“只有测试调用者”判断。main 提交 `52232ed6968dfb1ab94af122ea11f635ae7b2725` 已有可配置的 Agentd shared-terminal owner 调用链：读取真实 ledger，冻结数据，训练候选，发布工件，再由 current registry 加载消费。其默认 bootstrap 仍为空，需要产品显式配置；源码存在和本轮实测线上启用是两类证据。[实际 owner 调用路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs)
 
-这条既有训练 profile 处理固定状态、固定 action set 的 terminal-value 表格，最多 128 个动作、4096 个源记录。本轮已经另建 50304×9 读出场的 typed F64 profile、真实两片加载与数值消费接口，绑定 encoder、词表、特征坐标、目标、teacher、分片布局和数值格式。接下来需要将已验证接口接入完整 Agentd actor、在线 encoder→hidden→φ 来源、CURRENT 撤销/过期、独立选择以及下一 generation 加载恢复，使前驱、评价和实际消费处于同一生命周期。[原表格训练范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-bellman-operator/src/owner_terminal.rs)；[本轮 typed F64 接口与实测](typed_f64_consumer/execution_v1/RESULTS_ZH.md)
+这条既有训练 profile 处理固定状态、固定 action set 的 terminal-value 表格，最多 128 个动作、4096 个源记录。本轮已经另建 50304×9 读出场的 typed F64 profile、真实两片加载与数值消费接口，并进一步验证原 hidden→φ 的实际计算，绑定 encoder、词表、特征坐标、目标、teacher、分片布局和数值格式。接下来需要将已验证接口接入完整 Agentd actor，建立在线 backbone 的 hidden 与 base logits 同次来源、CURRENT 撤销/过期、独立选择以及下一 generation 加载恢复，使前驱、评价和实际消费处于同一生命周期。[原表格训练范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-bellman-operator/src/owner_terminal.rs)；[本轮 typed F64 接口与实测](typed_f64_consumer/execution_v1/RESULTS_ZH.md)
 
 本轮已实现并验证其中的数值消费部分。冻结提交 `bc2c16c9cfe96243f9ced3a86713308428c833cb` 为 Neuron 增加 F64 词表校正模块，为 Agentd 增加调用现有 `load_pft_parameter_shards_v1` 的 adapter，两个 lib 仅添加模块与导出。实际链路为授权文件、原 manifest/storage 复核、两个 25152×9 原始 F64 张量、完整 `base+Bφ` logits。冻结 profile 另绑定原 checkpoint、tokenizer、128×8 basis、hidden 提取及九维特征的归一化；B 没有被冒充为原 50304×128 输出头。[源码与 profile](typed_f64_consumer/README_ZH.md)
 
 四个真实仓库 crate 加逐字 Agentd adapter 已编译。冻结后 304 个编译输入与原二进制逐字核对，再执行唯一一次 96 行缓存资格：**4,829,184 个 logits 最大绝对差 1.7763568394e−15**，六个总体验收和其中包含的 16 个拒绝案例全部通过。原两 owner 参数拼接与中央 checkpoint 相同，输出保持 DENY_ALL。子进程启动至退出 2.468352229 秒，实际 cgroup 为两 CPU/1 GiB，memory.peak 为 407883776 字节。没有新增训练或 validation 访问；完整 Agentd actor、在线 encoder→φ、CURRENT 撤销/过期及下一 generation 消费仍需接上已有生命周期。[真实跨语言结果](typed_f64_consumer/execution_v1/RESULTS_ZH.md)
+
+随后冻结 **358cf2055f707f80e25a39a6eeae35ea3a5b55ff**，增加实际 hidden 特征生成器和组合 Agentd helper。加载器从完整 feature document 读取并验证原 128×8 basis，先核对 checkpoint，计算 F32 hidden→F64 投影→范数归一化→九维 φ，再将私有字段、不提供任意 φ 构造入口的类型交给原 correction forward。[产品源码与固定资格](typed_feature_producer/README_ZH.md)
+
+该新链路的唯一一次 96 行资格也已完成：native φ 对原缓存最大差 **2.220446049250313e−16**，原 NumPy 公式重算 φ 与缓存字节相同；全部 **4,829,184 个 logits** 对此前冻结全量基准的最大差 **8.881784197001252e−16**。16 个总体验收门通过，其中两项汇总原 16 个和新 19 个底层拒绝案例，不能相加成 51 个独立验证；三个归一化 fixture 与 NumPy 字节相同。资格子进程启动至退出 **1.967731852 秒**，外层入口至收据 **1.989091553 秒**，cgroup 峰值 **427,577,344 字节**；冻结取源/核验另计 17.945001292 秒，编译与回收成本分别保留。没有新增样本、训练、backbone 或验证集访问。[原始结果与成本](typed_feature_producer/execution_v1/RESULTS_ZH.md)
+
+这使 supplied hidden→computed φ→真实参数分片→logits 成为已验证链路。旧直接 φ 接口仍保留；生产 caller 迁移、hidden 与 base logits 的同次在线模型来源以及完整 actor/registry 生命周期仍需实现。这里的数值兼容性不提升原候选的语义质量结论。
 
 Hepta Neuron 已有 Q24 sparse kernel、leak/clip、局部 top-k、侧抑制、有界 homeostasis，以及持久化、crash/reopen 等接线声明。它适合承担局部状态、冻结表示上的计算与候选生命周期；eligibility trace 的当前范围是对角局部 head，不能直接用作完整 dense 权重梯度。HCSN 若参与参数求解，也要明确神经状态与可编辑参数状态的映射，不能用一个电位状态图替代权重空间的实际控制通道。[Neuron 执行合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-neuron/EXECUTION.md)
 
@@ -281,6 +287,8 @@ g=zG^\dagger D+p^\top(I-GG^\dagger)D.
 \]
 
 第二项是噪声不可见方向，不能通过把协方差回归做得更准确而消去。可实施的条件性方案是预定义 D=GN：此时所需方向导数为 zN，并在成本最小化的二次运行成本下使用 −R_u⁻¹(zN)ᵀ。保护约束、固定状态掩码和非线性有限校正都要在同一可控子空间内建立；一次编辑保护也不等于整个随机路径的不变性。预定义、固定权重的不同局部效用可以在共同坐标下线性归并，但完整 critic、跨时梯度和净训练收益还需独立验证。[方向识别、缺项与误差界完整证明](theory/NDU_NOISE_AND_PARAMETER_CONTROL_ZH.md)；[独立复核](theory/NDU_NOISE_CONTROL_REVIEW_ZH.md)
+
+有限步回归到瞬时 Z 的理论连接也已补全。对 dY=−f dt+Z dW，精确总体回归 Z_t^(h)=E_t[ΔYΔWᵀ]/h 同时包含 Z 的条件时间平均与适应漂移交叉项；在明确时间正则性下可界定 O(√h) 或更强条件下的 O(h) 偏差。随机 LQ 的价值响应给出精确因子 log(1+ξ)/ξ，说明即使总体矩阵无估计误差，有限步系数仍可能不同于瞬时敏感度。若 Σ=hI 却固定 ridge λ>0，还会出现 h/(h+λ) 的缩放；critic 误差、样本矩误差和数值求解残差分别传到控制误差。该推导提供具体的步长、正则与采样合同，没有声称现有真实 NDU 队列已满足它们。[有限步连接与完整误差界](theory/NDU_FINITE_STEP_REGRESSION_BRIDGE_ZH.md)；[独立数学审阅](theory/NDU_FINITE_STEP_REGRESSION_BRIDGE_REVIEW_ZH.md)
 
 动态 Cell Split owner 尚未装入 canonical Agentd startup，状态迁移、shadow child、独立选择和路由切换仍有真实 adapter 与目标机资格要求。当前证据登记也保留 systemLearning=`L0_STATIC`、ndu=`D0_SPECIFIED_ONLY`、neuron=`N0_METAPHORICAL`。这些等级限定现有证据，没有抹去上述实现；本轮同机双 peer 成功也没有自动提升整个产品等级。[Cell Split 接线状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md)；[能力证据登记](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/docs/evidence/CLAIMS.json)
 
@@ -342,7 +350,7 @@ Runtime 已有独立 safetensors 候选编辑、恢复和有界 F32 linear forwa
 
 **第三，扩展多宿主结果并完成故障闭环。** 本轮已完成两个真实宿主、相同目标与实际参数 owner 的等价训练，成本按网络发送、等待、初始化、核验和回收分别保留。下一步是有代表性的网络与工作量，以及同质量的稳定资源比较。当前 PREPARED/COMMITTED 只覆盖无故障同步轮次，进程在局部提交后崩溃仍可能造成不同版本，需要独立的恢复或失败处置资格。
 
-**第四，连接产品 owner 与下一代工件。** 将已完成的 typed F64 profile、原始分片 loader 和缓存 logits 消费者接入完整 Agentd actor 与在线表示来源，完成 CURRENT 撤销/过期、独立候选选择、下一 generation 加载与恢复。同步更新 PFT 工程引用的实际理论对象；当前 NDU spec 仍引用旧 ICLR R26/R29，需逐条核对条件后接入本轮 JMLR 版本，而非只替换链接。
+**第四，连接产品 owner 与下一代工件。** 将已完成的 typed F64 profile、原始分片 loader、hidden 特征生成器和实际 logits 消费接入完整 Agentd actor，建立在线 hidden/base logits 的同次来源，完成 CURRENT 撤销/过期、独立候选选择、下一 generation 加载与恢复。同步更新 PFT 工程引用的实际理论对象；当前 NDU spec 仍引用旧 ICLR R26/R29，需逐条核对条件后接入本轮 JMLR 版本，而非只替换链接。
 
 **第五，验证原生化的完整净收益。** 复用已经实现的 HIA 有界求解内核，保留独立数值参考，再逐步增加真实数据与多节点工作量。把表示提取、导数、求解、通信、候选检查、工件加载与故障成本一起计入。当前已取得局部数学闭合、真实同机和两宿主参数持有实验；广域高效训练、完整 foundation model 泛化与全部原目标 blocker 仍需上述证据。
 

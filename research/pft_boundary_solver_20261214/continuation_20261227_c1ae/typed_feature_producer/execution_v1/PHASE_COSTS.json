@@ -1,0 +1,86 @@
+{
+  "compiler_cost_reference": "../provenance/COMPILE_ONLY_RESULT.json",
+  "not_a_full_actor_latency_benchmark": true,
+  "phases": [
+    {
+      "name": "failed local partial-clone preparation",
+      "scientific_execution": false,
+      "worker_body_seconds": 0.19222753285430372
+    },
+    {
+      "name": "successful source fetch and just fmt",
+      "scientific_execution": false,
+      "worker_body_seconds": 15.176401009084657
+    },
+    {
+      "name": "compile-only launcher",
+      "scientific_execution": false,
+      "worker_body_seconds": 25.211889380821958
+    },
+    {
+      "name": "exact frozen source fetch and preflight",
+      "scientific_execution": false,
+      "worker_body_seconds": 17.945001292042434
+    },
+    {
+      "name": "one frozen qualification outer entry to receipt",
+      "scientific_execution": true,
+      "worker_body_seconds": 1.989091553
+    }
+  ],
+  "qualification_child_launch_to_exit_seconds": 1.967731852,
+  "qualification_children_cpu_seconds": 1.744757,
+  "qualification_h_created_to_terminal_publication_seconds": 3.133,
+  "qualification_resources": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "cpu.max": "200000 100000",
+    "memory.max": "1073741824",
+    "memory.peak": "427577344"
+  },
+  "qualification_self_cpu_seconds": 0.039245999999999996,
+  "schema": "pft.typed-hidden.phase-costs.v1",
+  "source_fetch_h_created_to_terminal_publication_seconds": 18.67,
+  "sum_worker_body_seconds": 60.514610767803354,
+  "transfer": {
+    "MCP_JSON_and_base64_overhead_in_payload_bytes": false,
+    "git_wire_bytes_metered": false,
+    "raw_binary_payload_bytes": 14256,
+    "small_binary_transfer_scope": "4 parallel H reads from completed immutable output files; controller wall clock; separate from qualification",
+    "small_binary_transfer_wall_seconds": 19.031,
+    "text_original_file_payload_bytes": 43940,
+    "text_transfer_precise_wall_time_recorded": false
+  }
+}

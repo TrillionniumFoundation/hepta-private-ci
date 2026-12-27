@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "16_acceptance_checks_passed": true,
+    "16_original_refusals_passed": true,
+    "19_producer_refusals_passed": true,
+    "full_native_logits_retained_remote": true,
+    "normalization_fixture_outputs_byte_identical": true,
+    "numpy_recomputed_phi_byte_identical_to_original_phi_cache": true,
+    "one_scientific_job_zero_retries": true,
+    "recovered_binary_chunk_sha256_and_sizes_match_H": true,
+    "recovered_original_files_match_child_and_outer_manifests": true,
+    "recovered_text_file_sha256_and_sizes_match_H": true,
+    "source_profile_protocol_binary_schema_bindings_match": true
+  },
+  "local_numeric_reexecution": false,
+  "new_validation_data_access": false,
+  "raw_binary_files_recovered": 4,
+  "raw_h_preflight_launch": {
+    "bytes": 7361,
+    "sha256": "982f18b10642dd5fee587644110773a00c7907e2b42a8f63f0fa59305efa171b"
+  },
+  "raw_small_binary_transfer_receipt": {
+    "bytes": 21047,
+    "sha256": "d2912c8481274d1845dffc2cb51ba486ab539209f5082cd4e1fb233542602f0a"
+  },
+  "raw_text_transfer_receipt": {
+    "bytes": 51822,
+    "sha256": "504dba240737ed85f78bd9a38e3c1bcad3882f5add7b66322ff45e097337529c"
+  },
+  "redactions": {
+    "H_LAUNCH.redacted.json": {
+      "method": "replace exact known task roots with semantic placeholders; retain all other fields",
+      "public": {
+        "bytes": 2115,
+        "sha256": "295e75cd34c8a7b29d9c6d5751b4e673e139cdf5f3cc3ca6047efbe887355a9f"
+      },
+      "raw": {
+        "bytes": 2716,
+        "sha256": "70fa17a6697afabcec2b841bbf8bb89ce758a7a71d2bdd787ff943e9950b1dfc"
+      }
+    },
+    "INVOCATION.redacted.json": {
+      "method": "replace exact known task roots with semantic placeholders; retain all other fields",
+      "public": {
+        "bytes": 1439,
+        "sha256": "702c121afd9a337fcb2ef1e5ba5fdbf68bf1da9d19a81d3211392e3f3d5389e8"
+      },
+      "raw": {
+        "bytes": 1949,
+        "sha256": "4c6ffe0c2cf5b7ddf9ed8329fbcd67e778d175162d0d846cce718e851d082d1f"
+      }
+    },
+    "RUST_EXECUTION.redacted.json": {
+      "method": "replace exact known task roots with semantic placeholders; retain all other fields",
+      "public": {
+        "bytes": 475,
+        "sha256": "b60188b86d703b41b32ac0afe9b95d58c4a386bf4ed85f69bbbe455e4b35bcfd"
+      },
+      "raw": {
+        "bytes": 667,
+        "sha256": "bb4786c689b8e0325fe38e523b5a6ccafc81d03f6c95f888fcf7d6b81a563705"
+      }
+    }
+  },
+  "schema": "pft.typed-hidden.recovery-checks.v1",
+  "text_files_recovered": 16
+}
