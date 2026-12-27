@@ -1,0 +1,355 @@
+{
+  "schema": "hepta.complete-program-outer-peer-static.v1",
+  "subject": {
+    "name": "INDEX.json",
+    "blob_sha": "0a4bb39658406e703bf61e9437791e208080233f",
+    "bytes": 20306,
+    "sha256": "e3314532aa2fab590dc6e70b0e4ecb3e2c24ed0b8ae16cd179cff39931f0dda6",
+    "lines": 582
+  },
+  "patches": [
+    {
+      "parent": "PARENT_ENTRY.py",
+      "child": "minilm_start.py",
+      "delta": "ENTRY_DELTA.patch",
+      "forward": true,
+      "reverse": true,
+      "hunks": 15,
+      "add": 179,
+      "remove": 80
+    },
+    {
+      "parent": "PARENT_MATERIALIZER.py",
+      "child": "materialize_english384.py",
+      "delta": "MATERIALIZER_DELTA.patch",
+      "forward": true,
+      "reverse": true,
+      "hunks": 7,
+      "add": 17,
+      "remove": 37
+    }
+  ],
+  "identity_checks": [
+    {
+      "name": "config original bundle whole string",
+      "passed": true
+    },
+    {
+      "name": "config authority exact template",
+      "passed": true
+    },
+    {
+      "name": "request code exact",
+      "passed": true
+    },
+    {
+      "name": "request stdin exact",
+      "passed": true
+    },
+    {
+      "name": "bundle pin AUTH.template.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin AUTH.template.json",
+      "passed": true
+    },
+    {
+      "name": "map pin AUTH.template.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin CONDITIONED_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin CONDITIONED_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "map pin CONDITIONED_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin FITTED_ACTUAL.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin FITTED_ACTUAL.json",
+      "passed": true
+    },
+    {
+      "name": "map pin FITTED_ACTUAL.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin FIT_INPUT_SPEC.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin FIT_INPUT_SPEC.json",
+      "passed": true
+    },
+    {
+      "name": "map pin FIT_INPUT_SPEC.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin HEAD_IDENTITIES.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin HEAD_IDENTITIES.json",
+      "passed": true
+    },
+    {
+      "name": "map pin HEAD_IDENTITIES.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin NORMALIZATION.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin NORMALIZATION.json",
+      "passed": true
+    },
+    {
+      "name": "map pin NORMALIZATION.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin NUMERIC_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin NUMERIC_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "map pin NUMERIC_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin OBSERVER_ROOT_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin OBSERVER_ROOT_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "map pin OBSERVER_ROOT_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin ORIGINAL_H_READ.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin ORIGINAL_H_READ.json",
+      "passed": true
+    },
+    {
+      "name": "map pin ORIGINAL_H_READ.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin ORIGINAL_H_STATUS.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin ORIGINAL_H_STATUS.json",
+      "passed": true
+    },
+    {
+      "name": "map pin ORIGINAL_H_STATUS.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin ORIGINAL_OUTPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin ORIGINAL_OUTPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "map pin ORIGINAL_OUTPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin REFERENCE_OBJECTIVE.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin REFERENCE_OBJECTIVE.json",
+      "passed": true
+    },
+    {
+      "name": "map pin REFERENCE_OBJECTIVE.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin SAVED_INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin SAVED_INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "map pin SAVED_INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin STABLE_OUTPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pin STABLE_OUTPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "map pin STABLE_OUTPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "bundle pin bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "map pin bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin diagnostic_fit_admission.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin diagnostic_fit_admission.py",
+      "passed": true
+    },
+    {
+      "name": "map pin diagnostic_fit_admission.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin english384_head_export.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin english384_head_export.py",
+      "passed": true
+    },
+    {
+      "name": "map pin english384_head_export.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin english_fit_cost_gap.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin english_fit_cost_gap.py",
+      "passed": true
+    },
+    {
+      "name": "map pin english_fit_cost_gap.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin english_pair_fit.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin english_pair_fit.py",
+      "passed": true
+    },
+    {
+      "name": "map pin english_pair_fit.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin english_pair_math.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin english_pair_math.py",
+      "passed": true
+    },
+    {
+      "name": "map pin english_pair_math.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin english_pair_reference.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin english_pair_reference.py",
+      "passed": true
+    },
+    {
+      "name": "map pin english_pair_reference.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin minilm_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin minilm_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "map pin minilm_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin minilm_start.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin minilm_start.py",
+      "passed": true
+    },
+    {
+      "name": "map pin minilm_start.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "map pin recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "bundle pin rescore_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pin rescore_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "map pin rescore_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "freeze embedded original",
+      "passed": true
+    },
+    {
+      "name": "26 sources total",
+      "passed": true,
