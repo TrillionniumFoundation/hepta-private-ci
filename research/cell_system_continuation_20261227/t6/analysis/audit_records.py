@@ -66,10 +66,20 @@ def run(root, source):
     assert len(observed)==96
     all_rows=[json.loads(x) for x in (root/'OBSERVATION_PREFIXES.jsonl').read_text().splitlines()]
     assert models==all_rows
-    specs={x['seed']:x for x in load('ENVIRONMENT_SPECS.json')}
+    spec_rows=load('ENVIRONMENT_SPECS.json')
+    seeds=protocol['replicate_seeds'];budgets=protocol['observation_budgets']
+    assert len(spec_rows)==len(seeds)==24 and [x['seed'] for x in spec_rows]==seeds
+    assert len(models)==96 and set(observed)=={(s,b) for s in seeds for b in budgets}
+    assert trajectory['episodes']==786432 and trajectory['transitions']==7864320
+    assert trajectory['behavior_propensity']==protocol['behavior_propensity']
+    assert len(trajectory['blocks'])==24
+    specs={x['seed']:x for x in spec_rows}
     truths={s:true_point_model(v) for s,v in specs.items()}
     checked_prefixes=0
-    for block in trajectory['blocks']:
+    for block_index,block in enumerate(trajectory['blocks']):
+        assert block['seed']==seeds[block_index] and block['offset']==9+block_index*32768*12
+        assert block['sampling_rng_seed']==block['seed']+protocol['sampling_seed_offset']
+        assert block['episodes']==32768
         data=raw[block['offset']:block['offset']+block['bytes']]
         assert len(data)==32768*12 and hashlib.sha256(data).hexdigest()==block['sha256']
         counts={'episodes':0,'initial0':0,'visits':[[0,0],[0,0]],'next0':[[0,0],[0,0]],'reward_positive':[[0,0],[0,0]],'terminal_visits':[0,0],'terminal_positive':[0,0]}
@@ -144,7 +154,11 @@ def run(root, source):
         after=candidate if adoption else before;assert after==finished['accepted_next_q32']
         state[key]=(after,iteration+1);accepted[key]=accepted.get(key,0)+adoption
     assert len(state)==288 and len(guard_rows)==1536 and residual<1e-12 and gradient_residual<1e-12
-    for fit in load('FIT_RESULTS.json'):
+    expected_keys={(s,b,a) for s in seeds for b in budgets for a in protocol['arms']}
+    assert set(state)==expected_keys
+    fits=load('FIT_RESULTS.json')
+    assert len(fits)==288 and {tuple(x[k] for k in ['seed','budget','arm']) for x in fits}==expected_keys
+    for fit in fits:
         key=tuple(fit[k] for k in ['seed','budget','arm'])
         assert state[key]==(fit['parameters_q32'],16) and accepted[key]==fit['counts']['accepted']
     assessment=load('ASSESSMENT_ROWS.json');index={}
@@ -153,8 +167,9 @@ def run(root, source):
         score=value_gradient(row['parameters_q32'],truths[key[0]])[0];baseline=value_gradient([0,0],truths[key[0]])[0]
         residual=max(residual,abs(score-row['true_model_ndu']),abs(score-baseline-row['gain_over_zero']))
         index[key]=row
-    assert len(index)==288 and residual<1e-12
+    assert len(assessment)==len(index)==288 and set(index)==expected_keys and residual<1e-12
     coverage=load('TRUTH_COVERAGE.json')
+    assert len(coverage)==96 and {(x['seed'],x['budget']) for x in coverage}==set(observed)
     for row in coverage:
         expected=truth_coverage(specs[row['seed']],observed[(row['seed'],row['budget'])]['confidence_box'])
         assert all(row[k]==v for k,v in expected.items())

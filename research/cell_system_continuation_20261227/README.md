@@ -20,6 +20,7 @@
 | NDU 信用与数值界 | 24 个有理数三路梯度一致、2912 行为前缀；128871 有限域单步、20 Q32 路径、149 严格 margin 比较 | [推导和结果](ndu_credit/RESULTS.zh-CN.md) |
 | T1、T2、T3 | 三次实际 Colab 作业收集并释放，全部结果与重放保留 | [T1/T2](t1/)、[T3](t3/CLOUD_RESULTS.zh-CN.md) |
 | T5 等实际步长信用比较 | 实际 Colab 18,432 次 native、192 条参数链；normalized recursive−unit 区间跨零，全部原件独立核验 | [完整结果](t5/RESULTS.zh-CN.md) |
+| T6 观测 PRED 与区间接受 | 实际 Colab 786,432 轨迹、9,216 次 native；完整审计通过，低样本保守拒绝有益更新 | [结果与全部成本](t6/RESULTS.zh-CN.md) |
 | 已学习模型误差信用界 | 162 个精确模型比较、324 次二阶 AD 对照、1,296 对实际更新的方向与有限步下界 | [推导与验证](estimated_model_credit/RESULTS.zh-CN.md) |
 | T4 非线性 NDU 学习 | 本地 9216 次真实 native、4608 行更新、96 条参数链全部核对；单位传播在 24/24 个任务族超过正确递归梯度 | [完整结果](t4/RESULTS.zh-CN.md) |
 
@@ -59,7 +60,7 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 |---|---|---|
 | PERC | 输入、source 与数值 runtime tuple 绑定 | 共享多模态表示的任务价值 |
 | MEM | 实际 MemoryCell 数值后端、SGD lab、来源绑定与持久恢复 | 快慢巩固、顺序保留和再次可学性 |
-| PRED | 已有非零双 Q24 affine head；观测轨迹 T6 源码已冻结 | 可证伪未来预测、校准和下游控制净效用 |
+| PRED | 已有非零双 Q24 affine head；T6 已从实际轨迹估计有限 PRED 并执行、审计 | 可证伪未来预测、校准和下游控制净效用 |
 | CTRL | NDU 数值契约与递归信用推导 | 实际模型估计、约束控制和 feedback |
 | VERIFY | Rust 全对象重算、固定机器码证明、身份负控 | 独立评价、数据隔离及生产注册 |
 | ACT | FinalUse、实际 worker 执行、双 WAL 及真实 neuron owner journal/witness | 冷 owner 恢复、独立评价及生产入口 |
@@ -83,4 +84,4 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 
 ## T6：从完整行为轨迹学习 PRED
 
-[T6 冻结协议](t6/PROTOCOL.json) 与全部源码已于 `56f0be69d616d8dc24ac4f5d2399172fa8b4d39a` 推送，随后才计划云执行。24 个新任务族，四个共享观察前缀，observed unconstrained／observed guarded／显式 oracle 三臂，统一实际步长与候选次数。目标保留 786,432 条完整轨迹、288 fits 和 9,216 次真实 native；这些是冻结目标，尚未写成执行结果。区间 gate 同时计入模型误差与实际整数步长，forward、gradient 和向外区间计算仍在宿主执行。source lock `6f71d53068c26e6b7a2aceed80639fb4a1257a345984dafb84b7b7542bbf09da`；入口 SHA-256 `a3a5c652e1980d92d260b18cf51f979ed79faf09b48b572d65b83ff5f37ea6bb`。
+[T6](t6/RESULTS.zh-CN.md) 于 `56f0be69d616d8dc24ac4f5d2399172fa8b4d39a` 冻结，随后 HeptaRuntime Colab 一次完成、收集并释放。24 个新任务族、786,432 条完整轨迹、288 fits 和 9,216 次真实 native 全部保留并独立复核；评分最大残差 5.55e−17。最大观察预算的 guarded 平均 NDU 增益 0.02858585135，24/24 为正；与无保护更新完全相同，未显示保护提高收益。低预算共 512 次拒绝实际有益候选，完整数值输入仅 32 组，反复拒绝成本保留。child CPU 35.817753 秒、wall 129.453274 秒。主机继续计算 forward、gradient 和向外区间；这是有限同模型开发评估，全部七职责生产采用与开放式 RSI 仍待闭合。
