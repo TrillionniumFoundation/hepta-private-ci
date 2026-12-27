@@ -255,7 +255,7 @@ fn native_replay_preserves_complete_large_keys_digests_and_revision() {
         checkpoint_sha256, ..
     } = &mut second
     {
-        *checkpoint_sha256 = digest_b.clone();
+        *checkpoint_sha256 = digest_b;
     }
     let snapshot = history(vec![
         (operation_a.clone(), first),
@@ -267,7 +267,7 @@ fn native_replay_preserves_complete_large_keys_digests_and_revision() {
             },
         ),
         (
-            operation_a.clone(),
+            operation_a,
             CompactPersistenceEventKind::Rehydrated {
                 checkpoint_sha256: digest_a,
                 expected_revision: u64::MAX,

@@ -139,7 +139,7 @@ async fn queued_receipt_native_preserves_each_original_field_and_ignored_fields(
         assert_original(&writer, &candidate);
     }
     // These fields belong to later durable binding checks, not this predicate.
-    let mut ignored = receipt.clone();
+    let mut ignored = receipt;
     ignored.topic.push('\0');
     ignored.occurrence_key.push('界');
     assert_original(&writer, &ignored);
