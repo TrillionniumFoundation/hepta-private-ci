@@ -410,3 +410,6 @@ mod terminal_journal_tests;
 
 #[path = "production_cognitive_source_target_native_boundary_tests.rs"]
 mod native_boundary_tests;
+
+#[path = "production_inherited_terminal_tests.rs"]
+mod inherited_terminal_tests;
