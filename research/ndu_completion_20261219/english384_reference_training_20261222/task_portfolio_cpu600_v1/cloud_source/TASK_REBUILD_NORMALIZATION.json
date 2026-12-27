@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.fit64.shared-task-rebuild-normalization.v1",
+  "feature_dimension": 384,
+  "feature_integer_scale": 16777216,
+  "head": "same original shared task head with query/key zero, value/local equal p/Q24, zero bias",
+  "typed_exports": 2,
+  "unique_full_packet_returns": 64,
+  "unique_prefix_packet_returns": 32,
+  "input_rescaling_performed": false,
+  "parameter_refitting_performed": false,
+  "terminal_bit": "1 if actual original integer task score > 0 else 0",
+  "prefix_supervision": "same fixed FIT64 offline labels; prefix Bayes ambiguity retained",
+  "P": "unchanged original public-history fixed P table",
+  "original_graph_pin": {
+    "bytes": 6376979,
+    "sha256": "2f5501706b13eeb33b79fd33de6ee1b649a4e1fec7cec74093505a87f426df09"
+  },
+  "original_teacher_pin": {
+    "bytes": 1062660,
+    "sha256": "95460f6789da62476374f84abf796756ca4e3ec90e63bf37e8c173d1d51d53ad"
+  },
+  "new_native_action_head_supplied": false
+}
