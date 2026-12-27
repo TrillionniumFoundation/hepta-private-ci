@@ -1,0 +1,114 @@
+{
+  "trial": {
+    "action_rows": 3,
+    "active": 0,
+    "aggregate": {
+      "model_turns": 26,
+      "old_version_refusal": 1,
+      "overlapping": 10,
+      "runners": 10,
+      "tool_completed": 28,
+      "tool_started": 28
+    },
+    "cases": {
+      "after_turn": {
+        "complete": true,
+        "finished": 2,
+        "items": 4,
+        "started": 2,
+        "status": "cancelled"
+      },
+      "contrary": {
+        "hints": 3,
+        "items": 7,
+        "right": 1,
+        "status": "observed"
+      },
+      "decline": {
+        "hints": 0,
+        "items": 7,
+        "right": 0,
+        "status": "denied"
+      },
+      "immediate": {
+        "complete": true,
+        "finished": 2,
+        "items": 2,
+        "started": 2,
+        "status": "cancelled"
+      },
+      "repeat": {
+        "hints": 0,
+        "items": 7,
+        "right": 0,
+        "status": "duplicate"
+      },
+      "shadow": {
+        "hints": 3,
+        "items": 7,
+        "right": 3,
+        "status": "observed"
+      },
+      "stop_observation": {
+        "hints": 0,
+        "items": 7,
+        "right": 0,
+        "status": "stopped"
+      },
+      "teacher": {
+        "hints": 0,
+        "items": 7,
+        "right": 0,
+        "status": "learned"
+      },
+      "terminal_refusal": {
+        "hints": 0,
+        "items": 7,
+        "right": 0,
+        "status": "denied"
+      },
+      "withdraw": {
+        "hints": 0,
+        "items": 7,
+        "right": 0,
+        "status": "denied"
+      }
+    },
+    "ending_rows": 0,
+    "learned": 1,
+    "partitions": {
+      "duplicate": 64,
+      "observed": 64,
+      "packets": 1024,
+      "retry_items": 1664,
+      "shadow_hints": 128,
+      "supplied": 2560,
+      "unique_items": 896
+    },
+    "python": "3.12.3",
+    "sdk": "0.30.0",
+    "seen": 1
+  },
+  "measurements": [
+    {
+      "elapsed_ns": 1015928235,
+      "cpu_ns": 1008049650
+    },
+    {
+      "elapsed_ns": 1008883018,
+      "cpu_ns": 983686376
+    }
+  ],
+  "regression": {
+    "legacy": {
+      "sdk": "0.28.0",
+      "tests": 13,
+      "skipped": 0
+    },
+    "stream": {
+      "sdk": "0.30.0",
+      "tests": 7,
+      "skipped": 0
+    }
+  }
+}
