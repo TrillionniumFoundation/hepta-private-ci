@@ -1,0 +1,13 @@
+# Joint96 准备实际验收
+
+原H job 1a2b919f041-49c7-f3a已成功结束，stdout597字节、stderr0，双EOF、完整持久输出与终态发布均确认。Root核验实际start的request digest、原宽整数fingerprint、冻结source与正确stdin请求；没有重跑prepare。
+
+全部8个生成物共3149685字节已完整读取。Root独立完成76项实际文件、首末metadata、旧输入未变、manifest、bootstrap、冻结源码、实际driver和request接合检查；同行的97项留存检查还包含26源码和272数据frame的完整解码校验。Root没有把同行执行计数冒作自己重跑的检查。
+
+实际driver为94435字节，SHA256 30a1b6fd0fae08ae0c51906decdb5bab56d6392647be993a6ccbd419b6af90f2，与原冻结模板只替换实际BOOT字串后逐字相等。实际qualification request为448字节，SHA256 8941ed2a606028ffd9a0728a9b32c67eca6fdeb71152f62106378ac0ab0b443b，与冻结模板仅填入driver SHA一致。预算、主机、路径与幂等key未变。
+
+prepare进行了16份源码语法编译、template/rendered各一次编译，science/model/fit/child process均为0；33次打开全部关闭，13次fsync。原272输入容器完整SHA与旧包相等，科学目标和原流调用帽没有更改。
+
+同行留存checker的首版将BOOT.accepted_construction误解成整个joint_binding，按真实字段改成full_result pin后通过。原失败与修正均在原包保留；没有改实际源或实际输出来迎合checker。
+
+本验收接受唯一已生成qualification请求。后续96个真实Reader返回、图重建、NDU与同一策略双风险仍必须由该作业真实完成；准备成功不代替这些结果。
