@@ -1,0 +1,36 @@
+{
+  "positive": {
+    "points": 229,
+    "allowed": 24,
+    "refusals": 18,
+    "probes": 9996,
+    "quadratic_terms": 1428,
+    "compiled": false
+  },
+  "rejected": [
+    [
+      "\"value\":1000000",
+      "\"value\":1000001"
+    ],
+    [
+      "\"value\":1000000",
+      "\"value\":999999"
+    ],
+    [
+      "a0,one",
+      "a0,zero"
+    ],
+    [
+      "checked(b0,four)",
+      "checked(b0,two)"
+    ],
+    [
+      "select(pass27,one,zero)",
+      "select(pass27,zero,one)"
+    ],
+    [
+      "compare.le(linear,cap)",
+      "compare.le(quadratic,cap)"
+    ]
+  ]
+}
