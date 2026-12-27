@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.cost-share-v21-actual-summary.v1",
+  "source_commit": "fc841a7608960309740d036c54aa04636608d117",
+  "status": "passed",
+  "solver_calls": 5,
+  "old_21_case_calls": 0,
+  "checks": 488,
+  "all_checks_passed": true,
+  "checker_work": {
+    "rational": 1857,
+    "comparisons": 344,
+    "gcd_steps": 21552,
+    "max_bits": 198
+  },
+  "core_operations": 3619,
+  "core_gcd_steps": 42282,
+  "observed_wall_ms": 16,
+  "wall_observation_is_benchmark": false,
+  "actual_bytes": 57300,
+  "actual_sha256": "e85f0da440b808c6d26c9b7586bcdf16ec9cb25b3e6892172e9f6c24b0c082db",
+  "cases": [
+    {
+      "id": "operations_179",
+      "status": "budget_exhausted",
+      "reason": "rational_operations",
+      "work": {
+        "operations": 179,
+        "gcd_steps": 305,
+        "max_reduced_bits": 9,
+        "max_intermediate_bits": 10,
+        "evaluations": 1,
+        "updates": 0,
+        "history_bytes": 187,
+        "line_searches": 1,
+        "trial_attempts": 1,
+        "trial_returns": 1,
+        "bisections": 0
+      },
+      "last_complete": {
+        "iterations": 0,
+        "lower": "28/3",
+        "upper": "12",
+        "gap": "8/3"
+      },
+      "last_returned_trial": {
+        "gamma": "1",
+        "point": [
+          "3/4",
+          "1/4"
+        ],
+        "H": "5/6",
+        "value": "76/3",
+        "derivative": "424/9"
+      }
+    },
+    {
+      "id": "operations_180",
+      "status": "budget_exhausted",
+      "reason": "rational_operations",
+      "work": {
+        "operations": 180,
+        "gcd_steps": 305,
+        "max_reduced_bits": 9,
+        "max_intermediate_bits": 10,
+        "evaluations": 1,
+        "updates": 0,
+        "history_bytes": 187,
+        "line_searches": 1,
+        "trial_attempts": 1,
+        "trial_returns": 1,
+        "bisections": 0
+      },
+      "last_complete": {
+        "iterations": 0,
+        "lower": "28/3",
+        "upper": "12",
+        "gap": "8/3"
+      },
+      "last_returned_trial": {
+        "gamma": "1",
+        "point": [
+          "3/4",
+          "1/4"
+        ],
+        "H": "5/6",
+        "value": "76/3",
+        "derivative": "424/9"
+      }
+    },
+    {
+      "id": "operations_2000",
+      "status": "budget_exhausted",
+      "reason": "rational_operations",
+      "work": {
+        "operations": 2000,
+        "gcd_steps": 31678,
+        "max_reduced_bits": 192,
+        "max_intermediate_bits": 193,
+        "evaluations": 2,
+        "updates": 1,
+        "history_bytes": 1337,
+        "line_searches": 2,
+        "trial_attempts": 52,
+        "trial_returns": 51,
+        "bisections": 48
+      },
+      "last_complete": {
+        "iterations": 1,
+        "lower": "213068793200251547401729343488/17906476224227569806487305387",
+        "upper": "919293424304128/77258173729877",
+        "gap": "50614009465174753280/17906476224227569806487305387"
+      },
+      "last_returned_trial": {
+        "gamma": "1/16777216",
+        "point": [
+          "163198052045439/562949953421312",
+          "399751901375873/562949953421312"
+        ],
+        "H": "444673028756095/844424930131968",
+        "value": "776274329044201033462850781184/65238731606002920046014293247",
+        "derivative": "6196277435079857383467327203898140678995802652147712/4256092101560084339432407302888291254953877663020909803009"
+      }
+    },
+    {
+      "id": "normal",
+      "status": "optimal_within_tolerance",
+      "reason": null,
+      "work": {
+        "operations": 1120,
+        "gcd_steps": 9767,
+        "max_reduced_bits": 100,
+        "max_intermediate_bits": 193,
+        "evaluations": 2,
+        "updates": 1,
+        "history_bytes": 1337,
+        "line_searches": 1,
+        "trial_attempts": 26,
+        "trial_returns": 26,
+        "bisections": 24
+      },
+      "last_complete": {
+        "iterations": 1,
+        "lower": "213068793200251547401729343488/17906476224227569806487305387",
+        "upper": "919293424304128/77258173729877",
+        "gap": "50614009465174753280/17906476224227569806487305387"
+      },
+      "last_returned_trial": null
+    },
+    {
+      "id": "history_bytes_1",
+      "status": "budget_exhausted",
+      "reason": "history_bytes",
+      "work": {
+        "operations": 140,
+        "gcd_steps": 227,
+        "max_reduced_bits": 14,
+        "max_intermediate_bits": 14,
+        "evaluations": 0,
+        "updates": 0,
+        "history_bytes": 0,
+        "line_searches": 0,
+        "trial_attempts": 0,
+        "trial_returns": 0,
+        "bisections": 0
+      },
+      "last_complete": null,
+      "last_returned_trial": null
+    }
+  ]
+}
