@@ -6,6 +6,8 @@ use std::num::NonZeroU64;
 use sqlx::Sqlite;
 use sqlx::Transaction;
 
+use crate::cognitive_store::CognitiveWriteTransaction;
+
 use super::EventInsert;
 use super::EventRow;
 use super::LocalLeaseOutbox;
@@ -35,11 +37,12 @@ use super::to_i64;
 use super::validate_text;
 use super::verify_occurrence_pair_incremental;
 
-fn active_transaction<'a, 'connection>(
-    transaction: &'a mut Option<Transaction<'connection, Sqlite>>,
-) -> Result<&'a mut Transaction<'connection, Sqlite>, LocalLeaseOutboxError> {
+fn active_transaction(
+    transaction: &mut Option<CognitiveWriteTransaction>,
+) -> Result<&mut Transaction<'static, Sqlite>, LocalLeaseOutboxError> {
     transaction
         .as_mut()
+        .map(CognitiveWriteTransaction::transaction)
         .ok_or_else(|| protocol("action requires the original live transaction"))
 }
 
@@ -54,6 +57,39 @@ impl LocalLeaseOutbox {
         payload: String,
         owner_scope: NonZeroU64,
         policy: &mut impl ContinuationPolicy,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        let mut transaction = None;
+        let result = self
+            .reconcile_with_payload_hia_transaction(
+                occurrence_key,
+                outcome,
+                payload,
+                owner_scope,
+                policy,
+                &mut transaction,
+            )
+            .await;
+        // HIA still selects the original commit action. An early error must
+        // retain that same transaction until its rollback is acknowledged.
+        match transaction {
+            Some(transaction) => {
+                let error = result
+                    .err()
+                    .unwrap_or_else(|| protocol("receipt before original transaction settlement"));
+                transaction.finish(Err(error)).await
+            }
+            None => result,
+        }
+    }
+
+    async fn reconcile_with_payload_hia_transaction(
+        &self,
+        occurrence_key: String,
+        outcome: LocalReconcileOutcome,
+        payload: String,
+        owner_scope: NonZeroU64,
+        policy: &mut impl ContinuationPolicy,
+        transaction: &mut Option<CognitiveWriteTransaction>,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         let (kind, resulting_state) = match outcome {
             LocalReconcileOutcome::Committed => {
@@ -72,7 +108,6 @@ impl LocalLeaseOutbox {
         frame.optional(/*presence*/ 15, self.authority_epoch);
         frame.optional(/*presence*/ 17, self.owner_epoch);
         frame.optional(/*presence*/ 19, self.lease_expires_at_unix_seconds);
-        let mut transaction = None;
         let mut payload_sha256: Option<Sha256Digest> = None;
         let mut admission: Option<EventRow> = None;
         let mut outbox: Option<OutboxRow> = None;
@@ -136,13 +171,12 @@ impl LocalLeaseOutbox {
                         payload_sha256 = Some(sha);
                     }
                     4 => {
-                        transaction = Some(self.store.pool.begin_with("BEGIN IMMEDIATE").await
-                            .map_err(crate::cognitive_store::unavailable)?);
+                        *transaction = Some(self.store.begin_write_transaction().await?);
                     }
                     5 => {
                         // Original helper fetches all 4097 sentinel rows first,
                         // then checks capacity, then decodes/checks the chain.
-                        let (lease, _) = load_lease_chain(active_transaction(&mut transaction)?,
+                        let (lease, _) = load_lease_chain(active_transaction(transaction)?,
                             &self.lease_id, &self.owner_agent_id).await?;
                         frame.words[6] = u64::from(lease.is_some());
                         if let Some(lease) = lease {
@@ -159,7 +193,7 @@ impl LocalLeaseOutbox {
                     }
                     6 => frame.words[21] = u64::from_le_bytes(now_unix_seconds()?.to_le_bytes()),
                     7 => {
-                        admission = find_admission(active_transaction(&mut transaction)?, &self.lease_id,
+                        admission = find_admission(active_transaction(transaction)?, &self.lease_id,
                             &occurrence_key, &self.owner_agent_id).await?;
                         frame.words[22] = u64::from(admission.is_some());
                         if let Some(row) = &admission {
@@ -168,7 +202,7 @@ impl LocalLeaseOutbox {
                         }
                     }
                     8 => {
-                        outbox = find_outbox(active_transaction(&mut transaction)?, &self.lease_id,
+                        outbox = find_outbox(active_transaction(transaction)?, &self.lease_id,
                             &occurrence_key, &self.owner_agent_id).await?;
                         frame.words[24] = u64::from(outbox.is_some());
                         if let Some(row) = &outbox {
@@ -183,7 +217,7 @@ impl LocalLeaseOutbox {
                         // Do not stream-decode SQL4 or duplicate outcome_native.
                         // Its fetch_all and native-before-duplicate-error order
                         // are the original complete implementation.
-                        current = current_outcome(active_transaction(&mut transaction)?, &self.lease_id,
+                        current = current_outcome(active_transaction(transaction)?, &self.lease_id,
                             &occurrence_key, &self.owner_agent_id).await?;
                         frame.words[26] = match current {
                             LocalOutcomeState::Queued => 0, LocalOutcomeState::Indeterminate => 1,
@@ -192,7 +226,7 @@ impl LocalLeaseOutbox {
                         };
                     }
                     11 => {
-                        latest = latest_occurrence_event(active_transaction(&mut transaction)?, &self.lease_id,
+                        latest = latest_occurrence_event(active_transaction(transaction)?, &self.lease_id,
                             &occurrence_key, &self.owner_agent_id).await?;
                         frame.words[27] = u64::from(latest.is_some());
                         if let Some(row) = &latest {
@@ -209,13 +243,13 @@ impl LocalLeaseOutbox {
          WHERE lease_id = ? AND generation = ? AND fencing_token = ?
          ORDER BY lease_sequence DESC LIMIT 1",
                         ).bind(&self.lease_id).bind(to_i64(row.generation, "lease generation")?)
-                            .bind(&row.fencing_token).fetch_optional(&mut **active_transaction(&mut transaction)?)
+                            .bind(&row.fencing_token).fetch_optional(&mut **active_transaction(transaction)?)
                             .await.map_err(crate::cognitive_store::unavailable)?;
                         frame.words[29] = u64::from(predecessor.is_some());
                         frame.span(/*index*/ 9, predecessor.as_deref().unwrap_or("").as_bytes());
                     }
                     13 => {
-                        existing = find_transition(active_transaction(&mut transaction)?, &self.lease_id,
+                        existing = find_transition(active_transaction(transaction)?, &self.lease_id,
                             &occurrence_key, kind, &self.owner_agent_id).await?;
                         frame.words[30] = u64::from(existing.is_some());
                         if let Some(row) = &existing {
@@ -226,12 +260,12 @@ impl LocalLeaseOutbox {
                         // Exact SQL8 optional i64; HIA owns signed/capacity/+1.
                         let value: Option<i64> = sqlx::query_scalar(
                             "SELECT MAX(event_sequence) FROM cognitive_local_events WHERE lease_id = ?",
-                        ).bind(&self.lease_id).fetch_one(&mut **active_transaction(&mut transaction)?)
+                        ).bind(&self.lease_id).fetch_one(&mut **active_transaction(transaction)?)
                             .await.map_err(crate::cognitive_store::unavailable)?;
                         frame.words[31] = u64::from(value.is_some());
                         frame.words[32] = u64::from_le_bytes(value.unwrap_or(0).to_le_bytes());
                     }
-                    15 => previous = Some(event_head(active_transaction(&mut transaction)?, &self.lease_id).await?),
+                    15 => previous = Some(event_head(active_transaction(transaction)?, &self.lease_id).await?),
                     16 => {
                         let event_id = journal_row_id("event", &self.lease_id, decision.sequence);
                         digest = Some(event_digest(&self.lease_id, decision.sequence, &event_id, &occurrence_key,
@@ -243,7 +277,7 @@ impl LocalLeaseOutbox {
                     17 => {
                         // Original helper preserves now() -> sequence i64 ->
                         // generation i64 -> execute. Affected rows is ignored.
-                        insert_event(active_transaction(&mut transaction)?, EventInsert {
+                        insert_event(active_transaction(transaction)?, EventInsert {
                             lease_id: &self.lease_id, sequence: decision.sequence,
                             event_id: new_event_id.as_deref().ok_or_else(|| protocol("missing event id"))?,
                             occurrence_key: &occurrence_key, owner: &self.owner_agent_id,
@@ -262,9 +296,9 @@ impl LocalLeaseOutbox {
             }.await;
             frame.complete(action, result.is_err());
             original_error = result.err();
-            // No retry/second writer. Dropping this future retains original
-            // SQLx transaction cancellation/drop semantics. The C transport's
-            // unknown commit uses resource ACK25, not this adapter's guessing.
+            // No retry or second writer. The owned transaction retains
+            // acquisition and settlement across cancellation. C transport
+            // resource ACK25 remains independent of this SQLx owner.
         }
     }
 }

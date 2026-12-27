@@ -329,3 +329,6 @@ async fn original_insert_failure_retains_its_store_error_and_rolls_back_the_same
         assert_eq!(snapshot(&actual.store).await, snapshot(&original.store).await);
     }).await;
 }
+
+#[path = "local_reconcile_settlement_tests.rs"]
+mod settlement_tests;
