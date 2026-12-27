@@ -16,6 +16,8 @@ import time
 import native_producer_budget as budget
 
 SCHEMA = "codex.hia.native-source-producer-batches.v1"
+NATIVE_SCHEMA = "codex.hia.native-source-producer-batches.v2"
+SCHEMAS = (SCHEMA, NATIVE_SCHEMA)
 POLICY = "ordered-contiguous-original-package-bounds-v1"
 SCOPE = "one cumulative CPU and wall admission; original per-child and per-member bounds unchanged"
 COMMON = {"config_sha256": "selection.json", "producer_sha256": "producer.elf",
@@ -88,36 +90,53 @@ def evidence_paths(receipt):
     require(type(count) is int and 2 <= count <= receipt.get("module_count", 0),
             "invalid complete source batch count")
     result = [Path(name) for name in COMMON.values()]
+    native = receipt.get("schema") == NATIVE_SCHEMA
+    if native:
+        from native_source_startup import FILES
+        result.extend(Path(name) for name in [*FILES.values(), "shared-startup.json"])
     for index in range(count):
         base = batch_directory(index)
         result.extend(base / name for name in [*EVIDENCE.values(), "producer-receipt.json", "stderr.log"])
-    return result
+        if native:
+            result.extend(base / name for name in [*FILES.values(), "shared-startup.json"])
+    return list(dict.fromkeys(result))
 
 
 def expected_names(build):
     from native_archive_backend import AUXILIARY as archive, MODE as archive_mode
     from native_elf_shared_backend import AUXILIARY as shared, SCHEMA as shared_schema
+    from native_elf_naming_backend import AUXILIARY as naming, MODE as naming_mode
+    from native_source_layout_backend import AUXILIARY as layout, MODE as layout_mode
     names = [*build["toolchain"]["modules"], *build["toolchain"].get("platform_components", [])]
     if build["archive_backend"] == archive_mode:
         names.append(archive)
+    if build["object_naming"] == naming_mode:
+        names.append(naming)
     if build["schema"] == shared_schema:
         names.append(shared)
-    require(build["object_naming"] == "gnu-objcopy-f0" and "source_package_framing" not in build,
-            "batched source producer has no qualified native startup/layout selection")
+    if "source_package_framing" in build:
+        require(build["source_package_framing"] == layout_mode and build["object_naming"] == naming_mode,
+                "native batch layout requires its explicit native startup selection")
+        names.append(layout)
     require(len(names) == len(set(names)), "duplicate locked source batch member")
     return names
 
 
 def source_path(name):
     return {"native_archive_kernel": "experimental/native_archive/archive_emit.hepta",
+            "native_elf_naming_kernel": "experimental/native_elf_naming/normalize.hepta",
+            "native_source_layout_kernel": "experimental/native_source_package_layout/layout.hepta",
             "native_elf_shared_kernel": "experimental/native_elf_shared_stream/link_shared_stream.hepta"}.get(
                 name, name + ".hepta")
 
 
-def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
+def admit(directory, receipt, *, compiler_sha256, source_root, names=None, layout_directory=None):
     """Replay all actual leaf wire bytes and enforce complete, ordered custody."""
     from native_source_producer import EVIDENCE, MODE, SOURCES, package, unpack
     directory, source_root = Path(directory), Path(source_root)
+    schema = receipt.get("schema")
+    require(schema in SCHEMAS, "unknown complete source batch schema")
+    native, native_layout = schema == NATIVE_SCHEMA, "source_package_framing" in receipt
     inputs = {}
     def bind(path, expected):
         require(not path.is_symlink() and path.is_file(), "missing or linked source batch evidence")
@@ -125,7 +144,7 @@ def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
         require(sha(raw) == expected, "source batch input changed: " + str(path))
         inputs[path] = expected
         return raw
-    fixed = {"schema": SCHEMA, "status": "built", "build_mode": MODE,
+    fixed = {"schema": schema, "status": "built", "build_mode": MODE,
              "compiler_sha256": compiler_sha256, "budget_profile": budget.PROFILE,
              "limits": budget.LIMITS, "budget_scope": SCOPE, "batching_policy": POLICY,
              "returncode": 0, "stderr_bytes": 0, "seals": 15, "inputs_unchanged": True,
@@ -144,9 +163,23 @@ def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
             "complete source batch count differs")
     require({k for k in receipt if k.startswith("batch_") and k.endswith("_receipt_sha256")} ==
             {batch_key(i) for i in range(count)}, "source batch receipt inventory differs")
-    require(not any(k in receipt for k in ("source_package_framing", "startup_object_backend",
-                                           "source_package_sha256", "result_sha256", "command")),
-            "aggregate cannot claim a single native execution or unsupported backend")
+    require(not any(k in receipt for k in ("source_package_sha256", "result_sha256", "command")),
+            "aggregate cannot claim one package or one child execution")
+    if not native:
+        require(not any(k.startswith(("startup_", "entry_packing_", "source_layout_")) or k in
+                ("source_package_framing", "execution_image_sha256", "legacy_package_called",
+                 "shared_startup_receipt_sha256") for k in receipt),
+                "GNU source batches cannot claim a native startup or layout")
+    else:
+        import native_source_startup as startup
+        startup.admit(directory, receipt, compiler_sha256, source_root, bind)
+        if native_layout:
+            require(receipt["source_package_framing"] == "native-hia-source-package-layout-v1" and
+                    receipt.get("legacy_package_called") is False,
+                    "native source batch layout selection differs")
+        else:
+            require(not any(k.startswith("source_layout_") or k == "legacy_package_called" for k in receipt),
+                    "unselected source batches claim native layout")
     bind(source_root / "native_source_batches.py", receipt["batch_driver_sha256"])
     for key, file in SOURCES.items():
         bind(source_root / file, receipt[key])
@@ -179,18 +212,32 @@ def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
             manifest.get("cold_report_sha256") == receipt["cold_report_sha256"] and
             manifest.get("native_self_repack_equal") is True,
             "complete source batch official producer provenance differs")
-    combined, objects, observed_groups = {}, {}, []
+    combined, objects, observed_groups, leaves = {}, {}, [], []
     for index in range(count):
         base = directory / batch_directory(index)
         leaf = decode(bind(base / "producer-receipt.json", receipt[batch_key(index)]))
-        leaf_fixed = {**fixed, "schema": "codex.hia.native-source-producer.v2"}
+        leaf_fixed = {**fixed, "schema": ("codex.hia.native-source-producer.v6" if native_layout else
+                                          "codex.hia.native-source-producer.v5" if native else
+                                          "codex.hia.native-source-producer.v2")}
         for key in ("budget_scope", "batching_policy"):
             leaf_fixed.pop(key)
         require(all(exact(leaf.get(k), v) for k, v in leaf_fixed.items()),
                 "source batch child execution or original limits differ")
-        require(not any(k in leaf for k in ("source_package_framing", "startup_object_backend",
-                                            "entry_packing_backend", "legacy_package_called")),
-                "source batch child claims an unsupported backend")
+        if native:
+            require(leaf.get("shared_startup_receipt_sha256") == receipt["shared_startup_receipt_sha256"],
+                    "source child does not bind the same native startup")
+            startup.admit(base, leaf, compiler_sha256, source_root, bind)
+            require(all(exact(leaf.get(k), receipt[k]) for k in [*startup.FIXED, *startup.FILES, *startup.RECIPES]),
+                    "source child uses a different native startup")
+            if native_layout:
+                require(all(exact(leaf.get(k), receipt[k]) for k in
+                        ("source_package_framing", "source_layout_kernel_receipt_sha256",
+                         "source_layout_image_sha256", "legacy_package_called")),
+                        "source child uses a different native layout kernel")
+        else:
+            require(not any(k in leaf for k in ("source_package_framing", "startup_object_backend",
+                                                "entry_packing_backend", "legacy_package_called")),
+                    "source batch child claims an unsupported backend")
         require(all(leaf[key] == receipt[key] for key in [*COMMON, *SOURCES]),
                 "source batch child used a different producer or local source")
         raw = {name: bind(base / name, leaf[key]) for key, name in EVIDENCE.items()}
@@ -200,7 +247,8 @@ def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
         require(1 <= len(requests) <= 128 and all(n.endswith(".hepta") for n in requests),
                 "source batch request inventory exceeds original bound")
         group = {n[:-6]: value for n, value in requests.items()}
-        require(package(group) == raw["sources.hiapack"], "source batch framing differs from original oracle")
+        if not native_layout:
+            require(package(group) == raw["sources.hiapack"], "source batch framing differs from original oracle")
         require(set(leaf["sources"]) == set(leaf["objects"]) == set(group) and
                 set(results) == {n + suffix for n in group for suffix in (".hepta", ".hepta.bin")},
                 "source batch result inventory differs")
@@ -213,6 +261,7 @@ def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
                     struct.unpack_from("<HH", obj, 16) == (1, 62), "source batch object custody differs")
             combined[name], objects[name] = source, obj
         observed_groups.append(list(group))
+        leaves.append(leaf)
     require(total == len(combined) and receipt["module_order"] == list(combined) and
             (names is None or list(combined) == names), "complete source batch locked inventory differs")
     require(observed_groups == [list(group) for group in partition(combined)],
@@ -228,10 +277,15 @@ def admit(directory, receipt, *, compiler_sha256, source_root, names=None):
             require(header.rsplit(b" ", 1)[0] + b" selfhost_elf\n" + remainder == observed,
                     "complete source batch differs from the current HIA source: " + name)
             inputs[path] = sha(raw)
+    if native_layout:
+        from native_source_layout_batches import admit_packages
+        selected = directory.parent / "native-source-layout" if layout_directory is None else Path(layout_directory)
+        inputs.update(admit_packages(selected, directory, receipt, leaves, source_root))
     return {"inputs": inputs, "sources": combined, "objects": objects}
 
 
-def compile_components(config_path, compiler, sources, output, groups, *, compile_one):
+def compile_components(config_path, compiler, sources, output, groups, *, compile_one,
+                       text_builder=None, source_framer=None):
     from native_source_producer import MODE, SOURCES, unpack
     output, compiler = Path(output), Path(compiler)
     root = Path(__file__).resolve().parent
@@ -241,7 +295,9 @@ def compile_components(config_path, compiler, sources, output, groups, *, compil
     captured.update({root / file: (root / file).read_bytes() for file in SOURCES.values()})
     compiler_raw, original = compiler.read_bytes(), list(sources.items())
     source_bytes = dict(original)
-    receipt = {"schema": SCHEMA, "status": "running", "build_mode": MODE,
+    native = text_builder is not None
+    require(source_framer is None or native, "native source layout requires the explicit native startup backend")
+    receipt = {"schema": NATIVE_SCHEMA if native else SCHEMA, "status": "running", "build_mode": MODE,
                "compiler_sha256": sha(compiler_raw), "budget_profile": budget.PROFILE,
                "limits": budget.LIMITS, "budget_scope": SCOPE, "batching_policy": POLICY,
                "batch_count": len(groups), "module_count": len(sources), "module_order": list(sources),
@@ -268,11 +324,28 @@ def compile_components(config_path, compiler, sources, output, groups, *, compil
                 "complete source batch original cumulative budget exhausted")
     objects = {}
     try:
+        shared_startup = None
+        if native:
+            import native_source_startup as startup
+            shared_startup = startup.prepare(config_path, compiler, directory, text_builder)
+            captured.update(shared_startup["inputs"])
+            receipt.update({key: shared_startup["record"][key]
+                            for key in [*COMMON, *startup.FIXED, *startup.FILES, *startup.RECIPES]})
+            receipt["shared_startup_receipt_sha256"] = shared_startup["sha256"]
+            receipt["host_owner"] = "Python ordered custody and receipts; one captured HIA startup image shared by all bounded children"
+            receipt["native_owner"] = "HIA startup object, launcher text, entry packing and every bounded source compilation"
+            if source_framer is not None:
+                source_framer.begin_batches(list(sources))
+            account()
         for index, group in enumerate(groups):
             account()
             parent = (directory / batch_directory(index)).parent
             parent.mkdir(parents=True, mode=0o700)
-            _, digest, inputs = compile_one(config_path, compiler, group, parent, deadline_ns=deadline)
+            options = {"deadline_ns": deadline}
+            if native:
+                options.update(text_builder=text_builder, source_framer=source_framer,
+                               shared_startup=shared_startup, layout_batch_index=index)
+            _, digest, inputs = compile_one(config_path, compiler, group, parent, **options)
             account()
             captured.update(inputs)
             child = parent / "native-producer"
@@ -283,7 +356,7 @@ def compile_components(config_path, compiler, sources, output, groups, *, compil
             for key, name in COMMON.items():
                 data = (child / name).read_bytes()
                 require(sha(data) == leaf[key], "source child common evidence changed")
-                if index == 0:
+                if index == 0 and not native:
                     (directory / name).write_bytes(data)
                     receipt[key] = leaf[key]
                 else:
@@ -292,6 +365,14 @@ def compile_components(config_path, compiler, sources, output, groups, *, compil
             result = unpack((child / "result.hiapack").read_bytes())
             objects.update({name: result[name + ".hepta.bin"] for name in group})
         account()
+        if source_framer is not None:
+            source_framer.complete_batches()
+            captured.update(source_framer.inputs)
+            receipt.update(source_package_framing="native-hia-source-package-layout-v1",
+                           source_layout_recipe_sha256=source_framer.recipe_sha256,
+                           source_layout_kernel_receipt_sha256=source_framer.kernel_sha256,
+                           source_layout_image_sha256=source_framer.config["kernel_image_sha256"],
+                           legacy_package_called=False)
         require(list(sources.items()) == original and compiler.read_bytes() == compiler_raw and
                 all(path.read_bytes() == raw for path, raw in captured.items()),
                 "complete source batch input changed")

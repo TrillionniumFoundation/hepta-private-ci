@@ -2,6 +2,7 @@
 // Like the existing receipt, this binds captured artifacts and local source;
 // it is not authentication against a malicious owner of the entire build.
 const HIA_PRODUCER_MODE: &str = "native-selfhost-source-bundle-v1";
+include!("cargo_native_source_batches.rs");
 
 fn hia_admit_source_layout(
     root: &std::path::Path,
@@ -11,6 +12,8 @@ fn hia_admit_source_layout(
     compiler: &str,
 ) {
     let mode = "\"native-hia-source-package-layout-v1\"";
+    let complete =
+        hia_json_field(producer, "schema") == "\"codex.hia.native-source-producer-batches.v2\"";
     hia_archive_expect(report, "source_package_framing", mode);
     hia_archive_expect(producer, "source_package_framing", mode);
     hia_archive_expect(producer, "legacy_package_called", "false");
@@ -20,7 +23,14 @@ fn hia_admit_source_layout(
         &hia_json_hash(report, "native_source_layout_receipt_sha256"),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-source-layout-backend.v1\""),
+        (
+            "schema",
+            if complete {
+                "\"codex.hia.native-source-layout-backend-batches.v1\""
+            } else {
+                "\"codex.hia.native-source-layout-backend.v1\""
+            },
+        ),
         ("status", "\"built\""),
         ("backend", mode),
         ("inputs_unchanged", "true"),
@@ -245,6 +255,10 @@ fn hia_admit_source_layout(
         recipe_digest
     );
     let recipe = hia_archive_json(&directory.join("package.json"), &recipe_digest);
+    if complete {
+        hia_admit_source_layout_batches(dir, producer, &backend, &selection, &recipe);
+        return;
+    }
     for (key, expected) in [
         ("schema", "\"codex.hia.native-source-layout-emission.v1\""),
         ("status", "\"built\""),
@@ -285,7 +299,9 @@ fn hia_admit_source_layout(
         hia_checked(&calls.join("package.output.bin"), &layout_digest),
         layout
     );
-    let count = hia_source_layout_wire(dir, &packet, &layout, &wire);
+    let count = hia_source_layout_wire(
+        dir, &packet, &layout, &wire, /*require_auxiliary*/ true,
+    );
     for text in [&backend, &recipe] {
         hia_archive_expect(text, "member_count", &count.to_string());
     }
@@ -342,6 +358,7 @@ fn hia_source_layout_wire(
     metadata: &[u8],
     layout: &[u8],
     wire: &[u8],
+    require_auxiliary: bool,
 ) -> usize {
     fn word(raw: &[u8], at: usize) -> usize {
         let bytes: [u8; 8] = raw
@@ -419,7 +436,7 @@ fn hia_source_layout_wire(
         "source layout complete ordered coverage"
     );
     assert!(
-        names.contains("native_source_layout_kernel"),
+        !require_auxiliary || names.contains("native_source_layout_kernel"),
         "native layout self-inclusion"
     );
     count
@@ -451,6 +468,10 @@ fn hia_admit_producer(
     hia_checked(
         &root.join("cargo_native_producer.rs"),
         &hia_json_hash(report, "producer_cargo_helper_sha256"),
+    );
+    hia_checked(
+        &root.join("cargo_native_source_batches.rs"),
+        &hia_json_hash(report, "producer_native_batches_cargo_helper_sha256"),
     );
     let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v6\"" {
         assert!(
@@ -532,14 +553,26 @@ fn hia_admit_producer(
         &hia_json_hash(report, "native_producer_receipt_sha256"),
     );
     let receipt = std::str::from_utf8(&raw).unwrap_or_else(|_| panic!("producer receipt UTF8"));
-    if hia_json_field(receipt, "schema") == "\"codex.hia.native-source-producer-batches.v1\"" {
+    if matches!(
+        hia_json_field(receipt, "schema").as_str(),
+        "\"codex.hia.native-source-producer-batches.v1\""
+            | "\"codex.hia.native-source-producer-batches.v2\""
+    ) {
+        let native =
+            hia_json_field(receipt, "schema") == "\"codex.hia.native-source-producer-batches.v2\"";
+        assert_eq!(
+            native, native_launcher,
+            "source batch native startup selection differs"
+        );
         assert!(
-            !native_layout && !native_launcher,
-            "batched producer requires GNU startup without native layout"
+            !native_layout || native,
+            "source batch native layout selection differs"
         );
         hia_admit_producer_batches(root, dir, report, receipt, compiler);
     } else {
-        hia_admit_producer_leaf(root, dir, report, receipt, compiler);
+        hia_admit_producer_leaf(
+            root, dir, report, receipt, compiler, /*native_context*/ None,
+        );
     }
 }
 
@@ -549,6 +582,7 @@ fn hia_admit_producer_leaf(
     report: &str,
     receipt: &str,
     compiler: &str,
+    native_context: Option<&std::path::Path>,
 ) {
     let native_layout = report
         .lines()
@@ -597,7 +631,9 @@ fn hia_admit_producer_leaf(
             native_launcher,
             "source layout requires native startup selection"
         );
-        hia_admit_source_layout(root, dir, report, receipt, compiler);
+        if native_context.is_none() {
+            hia_admit_source_layout(root, dir, report, receipt, compiler);
+        }
     } else {
         assert!(
             !receipt.lines().any(|line| {
@@ -622,7 +658,9 @@ fn hia_admit_producer_leaf(
         );
         assert_eq!(budget_object.len(), 960, "native startup object extent");
         let budget_recipe = hia_archive_json(
-            &dir.join("native-elf-remainders/budget_object.json"),
+            &native_context
+                .unwrap_or(dir)
+                .join("native-elf-remainders/budget_object.json"),
             &hia_json_hash(receipt, "budget_object_recipe_sha256"),
         );
         for (key, expected) in [
@@ -673,6 +711,15 @@ fn hia_admit_producer_leaf(
     for (key, file) in [
         ("producer_driver_sha256", "native_source_producer.py"),
         ("producer_batches_driver_sha256", "native_source_batches.py"),
+        ("producer_startup_driver_sha256", "native_source_startup.py"),
+        (
+            "producer_layout_batches_driver_sha256",
+            "native_source_layout_batches.py",
+        ),
+        (
+            "producer_native_batches_cargo_helper_sha256",
+            "cargo_native_source_batches.rs",
+        ),
         ("producer_budget_driver_sha256", "native_producer_budget.py"),
         ("producer_budget_source_sha256", "native_producer_budget.S"),
         ("producer_cargo_helper_sha256", "cargo_native_producer.rs"),
@@ -1073,8 +1120,18 @@ fn hia_admit_producer_batches(
     use std::collections::BTreeSet;
     let directory = dir.join("native-producer");
     let fields = hia_producer_fields(receipt);
+    let native =
+        hia_json_field(receipt, "schema") == "\"codex.hia.native-source-producer-batches.v2\"";
+    let native_layout = fields.contains("source_package_framing");
     for (key, value) in [
-        ("schema", "\"codex.hia.native-source-producer-batches.v1\""),
+        (
+            "schema",
+            if native {
+                "\"codex.hia.native-source-producer-batches.v2\""
+            } else {
+                "\"codex.hia.native-source-producer-batches.v1\""
+            },
+        ),
         ("status", "\"built\""),
         ("build_mode", "\"native-selfhost-source-bundle-v1\""),
         ("budget_profile", "\"linux-x86_64-selfhost-disposable-v1\""),
@@ -1099,21 +1156,51 @@ fn hia_admit_producer_batches(
     assert!(hia_producer_number(receipt, "cumulative_cpu_nanoseconds") <= 10_000_000_000);
     assert!(hia_producer_number(receipt, "cumulative_wall_nanoseconds") <= 20_000_000_000);
     assert!(
-        !fields.iter().any(|key| key.starts_with("startup_")
-            || key.starts_with("entry_packing_")
-            || key.starts_with("source_layout_")
-            || matches!(
-                key.as_str(),
-                "source_package_framing"
-                    | "source_package_sha256"
-                    | "result_sha256"
-                    | "execution_image_sha256"
-                    | "command"
-                    | "legacy_package_called"
-            )),
+        native
+            || !fields.iter().any(|key| key.starts_with("startup_")
+                || key.starts_with("entry_packing_")
+                || key.starts_with("source_layout_")
+                || matches!(
+                    key.as_str(),
+                    "source_package_framing"
+                        | "source_package_sha256"
+                        | "result_sha256"
+                        | "execution_image_sha256"
+                        | "command"
+                        | "legacy_package_called"
+                )),
         "aggregate claims a single execution or unsupported native backend"
     );
-    hia_archive_expect(report, "object_naming", "\"gnu-objcopy-f0\"");
+    assert!(
+        !["source_package_sha256", "result_sha256", "command"]
+            .iter()
+            .any(|key| fields.contains(*key)),
+        "aggregate claims a single package or execution"
+    );
+    assert_eq!(
+        native_layout,
+        hia_producer_fields(report).contains("source_package_framing")
+    );
+    if native {
+        hia_archive_expect(report, "object_naming", "\"native-hia-elf-name-v2\"");
+        hia_archive_expect(
+            report,
+            "native_producer_batch_schema",
+            "\"codex.hia.native-source-producer-batches.v2\"",
+        );
+        hia_admit_shared_source_startup(root, &directory, receipt, compiler);
+        if !native_layout {
+            assert!(
+                !fields
+                    .iter()
+                    .any(|key| key.starts_with("source_layout_") || key == "legacy_package_called"),
+                "unselected batch claims native layout"
+            );
+        }
+    } else {
+        hia_archive_expect(report, "object_naming", "\"gnu-objcopy-f0\"");
+        assert!(!fields.contains("shared_startup_receipt_sha256"));
+    }
     let lock = hia_archive_json(
         &root.join("toolchain.json"),
         &hia_json_hash(report, "toolchain_lock_sha256"),
@@ -1125,8 +1212,14 @@ fn hia_admit_producer_batches(
     if hia_json_field(report, "archive_backend") == "\"native-hia-ar-v1\"" {
         expected.push("native_archive_kernel".to_owned());
     }
+    if native {
+        expected.push("native_elf_naming_kernel".to_owned());
+    }
     if hia_json_field(report, "schema") == "\"codex.hia.native-build.v6\"" {
         expected.push("native_elf_shared_kernel".to_owned());
+    }
+    if native_layout {
+        expected.push("native_source_layout_kernel".to_owned());
     }
     assert_eq!(
         expected.iter().collect::<BTreeSet<_>>().len(),
@@ -1184,6 +1277,15 @@ fn hia_admit_producer_batches(
     let source_fields = [
         ("producer_driver_sha256", "native_source_producer.py"),
         ("producer_batches_driver_sha256", "native_source_batches.py"),
+        ("producer_startup_driver_sha256", "native_source_startup.py"),
+        (
+            "producer_layout_batches_driver_sha256",
+            "native_source_layout_batches.py",
+        ),
+        (
+            "producer_native_batches_cargo_helper_sha256",
+            "cargo_native_source_batches.rs",
+        ),
         ("producer_budget_driver_sha256", "native_producer_budget.py"),
         ("producer_budget_source_sha256", "native_producer_budget.S"),
         ("producer_cargo_helper_sha256", "cargo_native_producer.rs"),
@@ -1277,12 +1379,39 @@ fn hia_admit_producer_batches(
             &base.join("producer-receipt.json"),
             &hia_json_hash(receipt, &format!("batch_{index:06}_receipt_sha256")),
         );
-        hia_admit_producer_leaf(root, &batch, report, &leaf, compiler);
+        hia_admit_producer_leaf(
+            root,
+            &batch,
+            report,
+            &leaf,
+            compiler,
+            if native { Some(dir) } else { None },
+        );
         let leaf_fields = hia_producer_fields(&leaf);
         assert!(
-            !leaf_fields.contains("legacy_package_called"),
+            native_layout || !leaf_fields.contains("legacy_package_called"),
             "producer child claims another backend"
         );
+        if native {
+            hia_admit_shared_source_startup(root, &base, &leaf, compiler);
+            for key in HIA_SHARED_STARTUP_FIELDS {
+                assert_eq!(
+                    hia_json_field(&leaf, key),
+                    hia_json_field(receipt, key),
+                    "native source child changed shared startup {key}"
+                );
+            }
+            if native_layout {
+                for key in [
+                    "source_package_framing",
+                    "source_layout_kernel_receipt_sha256",
+                    "source_layout_image_sha256",
+                    "legacy_package_called",
+                ] {
+                    assert_eq!(hia_json_field(&leaf, key), hia_json_field(receipt, key));
+                }
+            }
+        }
         assert_eq!(hia_producer_container(&leaf, "limits", '{', '}'), limits);
         assert_eq!(
             hia_producer_container(&leaf, "environment", '{', '}'),
@@ -1367,6 +1496,12 @@ fn hia_admit_producer_batches(
                 "native_elf_shared_kernel" => {
                     root.join("experimental/native_elf_shared_stream/link_shared_stream.hepta")
                 }
+                "native_elf_naming_kernel" => {
+                    root.join("experimental/native_elf_naming/normalize.hepta")
+                }
+                "native_source_layout_kernel" => {
+                    root.join("experimental/native_source_package_layout/layout.hepta")
+                }
                 _ => root.join(format!("{name}.hepta")),
             };
             let current = hia_read(&path);
@@ -1445,4 +1580,7 @@ fn hia_admit_producer_batches(
         hia_producer_container(receipt, "objects", '{', '}'),
         hia_producer_object(&objects)
     );
+    if native_layout {
+        hia_admit_source_layout(root, dir, report, receipt, compiler);
+    }
 }

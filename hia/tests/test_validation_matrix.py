@@ -1031,6 +1031,27 @@ class SourceLayoutAdmissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             matrix.admit_source_layout(self.repo, self.run, summary, True)
 
+    def test_native_aggregate_requires_actual_children_not_only_rehashed_headers(self):
+        import native_producer_admission
+        value, summary = self.positive()
+        schema = "codex.hia.native-source-producer-batches.v2"
+        self.producer.write_text(json.dumps({"schema": schema}))
+        build = json.loads(self.build.read_bytes())
+        build.update(native_producer_batch_schema=schema,
+                     native_producer_receipt_sha256=matrix.digest(self.producer))
+        self.build.write_text(json.dumps(build))
+        value["build_report_sha256"] = matrix.digest(self.build)
+        self.report.write_text(json.dumps(value))
+        with patch.object(native_producer_admission, "admit",
+                               side_effect=ValueError("actual child evidence absent")) as gate:
+            with self.assertRaisesRegex(ValueError, "actual child evidence absent"):
+                matrix.admit_source_layout(self.repo, self.run, summary, True)
+            gate.assert_called_once_with(self.run / "native", build, self.repo / "hia")
+        build.pop("native_producer_batch_schema")
+        self.build.write_text(json.dumps(build))
+        with self.assertRaisesRegex(ValueError, "producer differs"):
+            matrix.admit_source_layout(self.repo, self.run, summary, True)
+
 
 class NduSharedReferencePlanTests(unittest.TestCase):
     def test_shared_reference_is_planned_once_for_either_or_both_modules(self):

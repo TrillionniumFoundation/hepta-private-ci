@@ -601,6 +601,36 @@ fn hia_observer_request(
     source: &str,
     capacity: usize,
 ) {
+    hia_observer_request_paths(
+        raw,
+        HiaObserverNamespaces {
+            image: namespace,
+            calls: namespace,
+        },
+        module,
+        image,
+        source,
+        capacity,
+    );
+}
+
+struct HiaObserverNamespaces<'a> {
+    image: &'a str,
+    calls: &'a str,
+}
+
+fn hia_observer_request_paths(
+    raw: &[u8],
+    namespaces: HiaObserverNamespaces<'_>,
+    module: &str,
+    image: &str,
+    source: &str,
+    capacity: usize,
+) {
+    let HiaObserverNamespaces {
+        image: image_namespace,
+        calls: namespace,
+    } = namespaces;
     assert!(
         raw.is_ascii() && !raw.contains(&b'\r'),
         "archive request ASCII/LF"
@@ -679,7 +709,7 @@ fn hia_observer_request(
         assert_eq!(values[key], expected, "archive request {key}");
     }
     for (key, suffix) in [
-        ("image", format!("/{namespace}/kernel.image.bin")),
+        ("image", format!("/{image_namespace}/kernel.image.bin")),
         ("source", format!("/{namespace}/calls/{module}.input.bin")),
         ("output", format!("/{namespace}/calls/{module}.output.bin")),
     ] {

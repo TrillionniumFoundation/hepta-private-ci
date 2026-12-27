@@ -235,6 +235,8 @@ def main():
     helper_bytes = helper_path.read_bytes()
     producer_helper_path = ROOT / "cargo_native_producer.rs"
     producer_helper_bytes = producer_helper_path.read_bytes()
+    producer_batches_helper_path = ROOT / "cargo_native_source_batches.rs"
+    producer_batches_helper_bytes = producer_batches_helper_path.read_bytes()
     archive_driver = ROOT / "native_archive_backend.py"
     archive_helper = ROOT / "cargo_native_archive.rs"
     archive_inputs = {p: p.read_bytes() for p in (archive_driver, archive_helper)}
@@ -276,6 +278,7 @@ def main():
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
         "cargo_helper_sha256": hashlib.sha256(helper_bytes).hexdigest(),
         "producer_cargo_helper_sha256": hashlib.sha256(producer_helper_bytes).hexdigest(),
+        "producer_native_batches_cargo_helper_sha256": hashlib.sha256(producer_batches_helper_bytes).hexdigest(),
         "archive_driver_sha256": hashlib.sha256(archive_inputs[archive_driver]).hexdigest(),
         "archive_cargo_helper_sha256": hashlib.sha256(archive_inputs[archive_helper]).hexdigest(),
         "archive_backend": archive_backend.MODE if args.native_archive else archive_backend.LEGACY,
@@ -320,6 +323,7 @@ def main():
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
         source_inputs[producer_helper_path] = producer_helper_bytes
+        source_inputs[producer_batches_helper_path] = producer_batches_helper_bytes
         source_inputs.update(archive_inputs)
         source_inputs.update(naming_inputs)
         source_inputs.update(shared_inputs)
@@ -376,6 +380,9 @@ def main():
                 text_builder=naming_engine.remainders if naming_engine is not None else None,
                 source_framer=layout_engine)
             record["native_producer_receipt_sha256"] = receipt_sha
+            producer_record = json.loads((output / "native-producer/producer-receipt.json").read_bytes())
+            if producer_record["schema"] == "codex.hia.native-source-producer-batches.v2":
+                record["native_producer_batch_schema"] = producer_record["schema"]
             source_inputs.update(producer_inputs)
             if layout_engine is not None:
                 layout_engine.accept_batch(output, compiler, component_compile, receipt_sha)

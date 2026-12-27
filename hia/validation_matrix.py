@@ -421,9 +421,16 @@ def admit_source_layout(repo, root, summary, selected):
     require(build.get("status") == "built" and build.get("source_package_framing") == layout.MODE,
             "matrix did not execute the selected source layout build")
     producer = root / "native/native-producer/producer-receipt.json"
+    from native_source_batches import NATIVE_SCHEMA
+    producer_schema = json.loads(producer.read_bytes()).get("schema")
     require(digest(producer) == build["native_producer_receipt_sha256"] and
-            json.loads(producer.read_bytes()).get("schema") == "codex.hia.native-source-producer.v6",
+            (producer_schema == "codex.hia.native-source-producer.v6" and
+             "native_producer_batch_schema" not in build or
+             producer_schema == build.get("native_producer_batch_schema") == NATIVE_SCHEMA),
             "matrix selected source layout producer differs")
+    if producer_schema == NATIVE_SCHEMA:
+        from native_producer_admission import admit
+        admit(root / "native", build, repo / "hia")
     value = json.loads((root / "reports/native-source-layout-abi.json").read_bytes())
     require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True and
             value.get("skipped") == 0 and value.get("native_calls") == value.get("case_count") == 563 and

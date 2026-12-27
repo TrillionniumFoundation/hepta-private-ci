@@ -57,7 +57,12 @@ def admit(directory, build, source_root=HIA):
     selected = directory / "native-producer"
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
     import native_source_batches as batches
-    if receipt.get("schema") == batches.SCHEMA:
+    if receipt.get("schema") in batches.SCHEMAS:
+        native = receipt["schema"] == batches.NATIVE_SCHEMA
+        require((build["object_naming"] == NAMING_MODE) is native and
+                (build.get("native_producer_batch_schema") == batches.NATIVE_SCHEMA) is native and
+                ("source_package_framing" in build) == ("source_package_framing" in receipt),
+                "native source batch backend selection differs")
         try:
             admitted = batches.admit(selected, receipt, compiler_sha256=build["compiler_sha256"],
                                      source_root=source_root, names=batches.expected_names(build))
@@ -70,6 +75,14 @@ def admit(directory, build, source_root=HIA):
             obj = admitted["objects"][name]
             require(bind(directory / (name + ".o"), hashlib.sha256(obj).hexdigest()) == obj,
                     "complete source batch staged object differs")
+        if native:
+            from native_elf_remainders_admission import admit as admit_remainders, decode
+            parent = decode(bind(directory / "native-elf-naming/backend.json", build["native_elf_naming_receipt_sha256"]))
+            primary = decode(bind(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"]))
+            inputs.update(admit_remainders(directory, build, parent, primary, source_root))
+            if "source_package_framing" in build:
+                from native_source_layout_admission import admit as admit_layout
+                inputs.update(admit_layout(directory, build, receipt, source_root))
         return inputs
     native_launcher = build["object_naming"] == NAMING_MODE
     native_layout = "source_package_framing" in build
@@ -194,16 +207,17 @@ def compilation(build, row, name, directory):
 
 def fixture_inputs(artifacts, source, native):
     """Copy only files the actual Cargo admission reads; preserve rejection tests."""
-    paths = {source / "cargo_native_producer.rs": (HIA / "cargo_native_producer.rs").read_bytes()}
+    paths = {source / name: (HIA / name).read_bytes()
+             for name in ("cargo_native_producer.rs", "cargo_native_source_batches.rs")}
     if native_mode(json.loads((artifacts / "build.json").read_bytes())):
         paths.update({source / name: (HIA / name).read_bytes() for name in SOURCES.values()})
         import native_source_batches as batches
         receipt = json.loads((artifacts / "native-producer/producer-receipt.json").read_bytes())
-        names = (batches.evidence_paths(receipt) if receipt.get("schema") == batches.SCHEMA
+        names = (batches.evidence_paths(receipt) if receipt.get("schema") in batches.SCHEMAS
                  else [Path(name) for name in EVIDENCE.values()])
         paths.update({native / "native-producer" / name: (artifacts / "native-producer" / name).read_bytes()
                       for name in [*names, Path("producer-receipt.json")]})
-        if receipt.get("schema") == batches.SCHEMA:
+        if receipt.get("schema") in batches.SCHEMAS:
             build = json.loads((artifacts / "build.json").read_bytes())
             for name in batches.expected_names(build):
                 relative = batches.source_path(name)

@@ -200,14 +200,14 @@ class Batching(unittest.TestCase):
             self.admit(mutated)
 
     def test_selected_native_startup_cannot_silently_fall_back(self):
-        for kwargs in ({"text_builder": object()}, {"source_framer": object()}):
-            with mock.patch.object(P, "_compile_one", side_effect=ValueError("original source package bound")) as child, \
-                 mock.patch.object(B, "compile_components") as fallback:
-                with self.assertRaisesRegex(ValueError, "original source package bound"):
+        for kwargs in ({"text_builder": object()}, {"text_builder": object(), "source_framer": object()}):
+            with mock.patch.object(P, "_compile_one") as child, \
+                 mock.patch.object(B, "compile_components", side_effect=ValueError("selected native batch refused")) as selected:
+                with self.assertRaisesRegex(ValueError, "selected native batch refused"):
                     P.compile_components(None, self.compiler, self.sources, self.root / "unused", **kwargs)
-                self.assertEqual(child.call_args.kwargs["text_builder"], kwargs.get("text_builder"))
-                self.assertEqual(child.call_args.kwargs["source_framer"], kwargs.get("source_framer"))
-                fallback.assert_not_called()
+                self.assertEqual(selected.call_args.kwargs["text_builder"], kwargs.get("text_builder"))
+                self.assertEqual(selected.call_args.kwargs["source_framer"], kwargs.get("source_framer"))
+                child.assert_not_called()
 
     def test_every_original_single_batch_backend_keeps_its_route(self):
         source = {"one": b"labelled source fixture"}

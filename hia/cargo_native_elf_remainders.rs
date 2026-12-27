@@ -2,6 +2,15 @@
 // These records bind captured bytes and checked repository source. They do not
 // authenticate receipts against an owner who can replace the entire build.
 fn hia_remainder_producer_schema(report: &str) -> &'static str {
+    if hia_producer_fields(report).contains("native_producer_batch_schema") {
+        hia_archive_expect(
+            report,
+            "native_producer_batch_schema",
+            "\"codex.hia.native-source-producer-batches.v2\"",
+        );
+        hia_archive_expect(report, "object_naming", "\"native-hia-elf-name-v2\"");
+        return "\"codex.hia.native-source-producer-batches.v2\"";
+    }
     if report
         .lines()
         .any(|line| line.starts_with("  \"source_package_framing\":"))

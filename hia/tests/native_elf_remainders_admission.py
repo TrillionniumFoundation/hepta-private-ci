@@ -45,6 +45,11 @@ def fixed(actual, expected, label):
 
 
 def producer_schema(build):
+    if "native_producer_batch_schema" in build:
+        require(build["native_producer_batch_schema"] == "codex.hia.native-source-producer-batches.v2" and
+                build["object_naming"] == "native-hia-elf-name-v2",
+                "native remainder aggregate producer selection differs")
+        return build["native_producer_batch_schema"]
     if "source_package_framing" in build:
         require(build["source_package_framing"] == "native-hia-source-package-layout-v1",
                 "ELF remainder source framing selection differs")

@@ -263,11 +263,21 @@ def producing_build(directory, prepared):
                        "codex.hia.native-source-producer.v5" if build["object_naming"] == naming.MODE else
                        "codex.hia.native-source-producer.v2")
     import native_source_batches as batches
-    complete_batches = receipt.get("schema") == batches.SCHEMA
+    complete_batches = receipt.get("schema") in batches.SCHEMAS
+    native_batches = receipt.get("schema") == batches.NATIVE_SCHEMA
     if complete_batches:
-        admitted_batches = batches.admit(directory / "producing-batches", receipt,
+        require((build["object_naming"] == naming.MODE) is native_batches and
+                (build.get("native_producer_batch_schema") == batches.NATIVE_SCHEMA) is native_batches,
+                "complete source preparation startup selection differs")
+        context = directory / "producing-native"
+        batch_directory = context / "native-producer" if native_batches else directory / "producing-batches"
+        admitted_batches = batches.admit(batch_directory, receipt,
             compiler_sha256=prepared["identity"]["compiler_sha256"], source_root=HIA,
             names=batches.expected_names(build))
+        if native_batches:
+            sys.path.insert(0, str(HIA / "tests"))
+            from native_producer_admission import admit as admit_producing_native
+            admit_producing_native(context, build, HIA)
         for field in ("modules", "platform_components"):
             require(set(build[field]) == set(build["toolchain"].get(field, [])),
                     "complete source build omitted locked components")
@@ -281,7 +291,7 @@ def producing_build(directory, prepared):
                     "input_bytes": len(raw), "produced_sha256": sha(obj), "produced_bytes": len(obj)}
                 require(exact(row["compilation"], expected),
                         "component compilation does not bind its actual source batch")
-        expected_schema = batches.SCHEMA
+        expected_schema = receipt["schema"]
     require(receipt["schema"] == expected_schema and receipt["status"] == "built" and
             receipt["build_mode"] == MODE and receipt["inputs_unchanged"] is True and
             receipt["compiler_sha256"] == prepared["identity"]["compiler_sha256"],
@@ -300,6 +310,10 @@ def producing_build(directory, prepared):
     if complete_batches:
         checks.extend(["all-original-bounded-batches", "complete-locked-source-inventory",
                        "original-cumulative-budget", "actual-child-producer-receipts"])
+    if native_batches:
+        checks.extend(["shared-native-startup-image-and-original-invocations",
+                       "all-native-source-layout-package-invocations" if selected_layout else
+                       "original-legacy-framing-with-native-startup"])
     return {"schema": "codex.hia.native-source-preparation-check.v1", "status": "passed",
             "checks": len(checks), "checks_detail": checks, "identity": prepared["identity"],
             "selection_sha256": prepared["selection_sha256"],
@@ -339,14 +353,41 @@ def capture(preparation, selection, hepta, artifacts, output):
         captured[source] = sha(source.read_bytes())
     import native_source_batches as batches
     producer_receipt = decode((output / "producing-receipt.json").read_bytes())
-    if producer_receipt.get("schema") == batches.SCHEMA:
+    if producer_receipt.get("schema") in batches.SCHEMAS:
+        native_batches = producer_receipt["schema"] == batches.NATIVE_SCHEMA
+        destination = output / "producing-native/native-producer" if native_batches else output / "producing-batches"
         for relative in batches.evidence_paths(producer_receipt):
             source = artifacts / "native-producer" / relative
-            target = output / "producing-batches" / relative
+            target = destination / relative
             raw = source.read_bytes()
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
             captured[source] = sha(raw)
+        if native_batches:
+            sys.path.insert(0, str(HIA / "tests"))
+            from native_elf_remainders_admission import fixture_inputs as remainder_inputs
+            context = output / "producing-native"
+            paths = remainder_inputs(artifacts, HIA, context, True)
+            if "source_package_framing" in producer_receipt:
+                from native_source_layout_admission import fixture_inputs as layout_inputs
+                paths.update(layout_inputs(artifacts, HIA, context))
+            build = decode((output / "producing-build.json").read_bytes())
+            paths[context / "native-elf-naming/backend.json"] = (artifacts / "native-elf-naming/backend.json").read_bytes()
+            for name in batches.expected_names(build):
+                for suffix in (".o", ".input.bin"):
+                    relative = name + suffix
+                    paths[context / relative] = (artifacts / relative).read_bytes()
+            for target, raw in paths.items():
+                if not target.is_relative_to(context):
+                    continue
+                source = artifacts / target.relative_to(context)
+                require(source.read_bytes() == raw, "native source preparation input changed before capture")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if target.exists():
+                    require(target.read_bytes() == raw, "native source preparation duplicate capture differs")
+                else:
+                    target.write_bytes(raw)
+                captured[source] = sha(raw)
     checked = admit(output, hepta, relocated=True)
     report = producing_build(output, checked)
     report["evidence"] = {str(path.relative_to(output)): {"sha256": sha(path.read_bytes()), "bytes": path.stat().st_size}

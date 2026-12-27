@@ -83,6 +83,8 @@ class NativeSourceLayout:
         self.recipe = None
         self.batch = None
         self.package_called = False
+        self.package_groups = []
+        self.complete_order = None
 
     def unchanged(self):
         if any(path.read_bytes() != raw for path, raw in self.inputs.items()):
@@ -142,6 +144,49 @@ class NativeSourceLayout:
         if self.directory is None or self.package_called:
             raise ValueError("source layout requires one bootstrapped closed batch")
         self.package_called = True
+        return self._package(sources, self.directory)
+
+    def begin_batches(self, names):
+        if (self.directory is None or self.package_called or self.complete_order is not None
+                or len(names) != len(set(names)) or not names):
+            raise ValueError("source layout requires one fresh complete batch inventory")
+        self.package_called = True
+        self.complete_order = list(names)
+
+    def package_batch(self, sources, index):
+        if self.complete_order is None or index != len(self.package_groups):
+            raise ValueError("source layout batch order differs")
+        prior = [name for row in self.package_groups for name in row[0]["members"]]
+        names = list(sources)
+        if self.complete_order[len(prior):len(prior) + len(names)] != names:
+            raise ValueError("source layout batch is outside its complete ordered inventory")
+        directory = self.directory / "packages" / f"{index:06d}"
+        (directory / "calls").mkdir(parents=True, mode=0o700)
+        wire = self._package(sources, directory)
+        self.package_groups.append((self.recipe, self.recipe_sha256))
+        return wire
+
+    def complete_batches(self):
+        names = [name for row in self.package_groups for name in row[0]["members"]]
+        if len(self.package_groups) < 2 or names != self.complete_order:
+            raise ValueError("source layout complete batch inventory is unfinished")
+        recipe = {
+            "schema": "codex.hia.native-source-layout-emission-batches.v1", "status": "built",
+            "backend": MODE, "kernel_receipt_sha256": self.kernel_sha256,
+            "image_sha256": self.config["kernel_image_sha256"], "members": names,
+            "member_count": len(names), "package_count": len(self.package_groups),
+            "sources": {name: digest for row, _ in self.package_groups for name, digest in row["sources"].items()},
+            "source_unchanged": True, "legacy_package_called": False,
+        }
+        recipe.update({f"package_{index:06d}_recipe_sha256": digest
+                       for index, (_, digest) in enumerate(self.package_groups)})
+        raw = rendered(recipe)
+        (self.directory / "package.json").write_bytes(raw)
+        self.inputs[self.directory / "package.json"] = raw
+        self.recipe, self.recipe_sha256 = recipe, sha(raw)
+        self.unchanged()
+
+    def _package(self, sources, directory):
         count = len(sources)
         packet = bytearray(struct.pack("<QQQQ", 1, count, 0, 0))
         captured = []
@@ -155,7 +200,7 @@ class NativeSourceLayout:
                 packet += label[:117].ljust(128, b"\0")
         packet = bytes(packet)
         capacity = 32 + 192 * count if 1 <= count <= 128 else 224
-        result, output = self.invoke(self.directory / "calls", "package", self.image, packet,
+        result, output = self.invoke(directory / "calls", "package", self.image, packet,
                                      image_format=IMAGE_FORMAT, capacity=capacity, workspace_size=0)
         expected = {
             "status": "returned", "abi_status": 0, "return_encoding": "zero-extended-u32",
@@ -202,7 +247,7 @@ class NativeSourceLayout:
         if covered != total or list(sources.items()) != captured:
             raise ValueError("source layout ordered input or complete coverage differs")
         wire = bytes(wire)
-        (self.directory / "layout.bin").write_bytes(output)
+        (directory / "layout.bin").write_bytes(output)
         recipe = {
             "schema": "codex.hia.native-source-layout-emission.v1", "status": "built",
             "backend": MODE, "kernel_receipt_sha256": self.kernel_sha256,
@@ -212,15 +257,19 @@ class NativeSourceLayout:
             "source_package_sha256": sha(wire), "source_package_bytes": total,
             "members": [name for name, _ in captured], "member_count": count,
             "sources": {name: sha(raw) for name, raw in captured},
-            "invocation_sha256": sha((self.directory / "calls/package.receipt.json").read_bytes()),
-            "request_sha256": sha((self.directory / "calls/package.request.json").read_bytes()),
+            "invocation_sha256": sha((directory / "calls/package.receipt.json").read_bytes()),
+            "request_sha256": sha((directory / "calls/package.request.json").read_bytes()),
             "source_unchanged": True, "abi_status": 0, "workspace_bytes": 0,
             "framing_owner": "HIA validation, ordered errors, wire headers, labels and offsets",
             "host_owner": "capture object types and opaque bytes; bounded allocation and copying",
             "legacy_package_called": False,
         }
         recipe_raw = rendered(recipe)
-        (self.directory / "package.json").write_bytes(recipe_raw)
+        (directory / "package.json").write_bytes(recipe_raw)
+        for name in ("package.json", "layout.bin", "calls/package.input.bin", "calls/package.output.bin",
+                     "calls/package.request.json", "calls/package.receipt.json"):
+            path = directory / name
+            self.inputs[path] = path.read_bytes()
         self.recipe, self.recipe_sha256 = recipe, sha(recipe_raw)
         return wire
 
@@ -259,12 +308,18 @@ class NativeSourceLayout:
             "observer_sha256": self.config["observer_sha256"],
             "observer_driver_sha256": self.config["observer_driver_sha256"],
             "package_recipe_sha256": self.recipe_sha256, "batch_receipt_sha256": self.batch_sha256,
-            "source_package_sha256": self.recipe["source_package_sha256"],
-            "source_package_bytes": self.recipe["source_package_bytes"],
             "member_count": self.recipe["member_count"],
             "inputs_unchanged": True, "runtime_python": True, "legacy_package_called": False,
             "whole_native_delivery_qualified": False,
         }
+        if self.complete_order is None:
+            receipt.update(source_package_sha256=self.recipe["source_package_sha256"],
+                           source_package_bytes=self.recipe["source_package_bytes"])
+        else:
+            if self.recipe["schema"] != "codex.hia.native-source-layout-emission-batches.v1":
+                raise ValueError("source layout batches have no complete native recipe")
+            receipt.update(schema="codex.hia.native-source-layout-backend-batches.v1",
+                           package_count=len(self.package_groups))
         receipt.update({key: sha(self.inputs[self.root / name]) for key, name in INPUTS.items()})
         receipt.update({"budget_" + key: value for key, value in LIMITS.items()})
         raw = rendered(receipt)

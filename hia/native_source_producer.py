@@ -16,6 +16,9 @@ SCHEMA = "codex.hia.native-build.v2"
 SOURCES = {
     "producer_driver_sha256": "native_source_producer.py",
     "producer_batches_driver_sha256": "native_source_batches.py",
+    "producer_startup_driver_sha256": "native_source_startup.py",
+    "producer_layout_batches_driver_sha256": "native_source_layout_batches.py",
+    "producer_native_batches_cargo_helper_sha256": "cargo_native_source_batches.rs",
     "producer_budget_driver_sha256": "native_producer_budget.py",
     "producer_budget_source_sha256": "native_producer_budget.S",
     "producer_cargo_helper_sha256": "cargo_native_producer.rs",
@@ -104,22 +107,25 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
     """Compile the complete inventory without enlarging an original package."""
     # Preserve the existing selected-backend routes and their error ordering.
     # The original HIA layout kernel continues to own its bounded admission.
-    if len(sources) <= 128 or text_builder is not None or source_framer is not None:
+    if len(sources) <= 128:
         return _compile_one(config_path, compiler, sources, output,
                             text_builder=text_builder, source_framer=source_framer)
     import native_source_batches as batches
     groups = batches.partition(sources)
     return batches.compile_components(config_path, compiler, sources, output, groups,
-                                      compile_one=_compile_one)
+                                      compile_one=_compile_one, text_builder=text_builder,
+                                      source_framer=source_framer)
 
 
 def _compile_one(config_path, compiler, sources, output, *, text_builder=None, source_framer=None,
-                 deadline_ns=None):
+                 deadline_ns=None, shared_startup=None, layout_batch_index=None):
     """Compile a closed batch under the original limits, with no fallback."""
     values, captured = select(config_path, compiler)
     root = Path(__file__).resolve().parent
     captured.update({root / name: (root / name).read_bytes() for name in SOURCES.values()})
-    wire = package(sources) if source_framer is None else source_framer.package(sources)
+    wire = (package(sources) if source_framer is None else
+            source_framer.package(sources) if layout_batch_index is None else
+            source_framer.package_batch(sources, layout_batch_index))
     directory = output / "native-producer"
     directory.mkdir(mode=0o700)
     for key, name in (("config", "selection.json"), ("producer", "producer.elf"),
@@ -140,7 +146,12 @@ def _compile_one(config_path, compiler, sources, output, *, text_builder=None, s
     receipt.update({"budget_" + key: value for key, value in budget.LIMITS.items()})
     fd = -1
     try:
-        if text_builder is None:
+        if shared_startup is not None:
+            from native_source_startup import consume
+            image, commands, fields, startup_inputs = consume(shared_startup, values, directory)
+            receipt.update(fields)
+            captured.update(startup_inputs)
+        elif text_builder is None:
             image, commands = budget.wrap(values["producer"], directory)
         else:
             receipt.update(

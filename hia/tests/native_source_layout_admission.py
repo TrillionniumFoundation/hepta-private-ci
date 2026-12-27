@@ -36,7 +36,10 @@ def admit(directory, build, producer, source_root):
         return json.loads(bind(path, expected))
 
     backend = document(selected / "backend.json", build["native_source_layout_receipt_sha256"])
-    fixed = {"schema": "codex.hia.native-source-layout-backend.v1", "status": "built",
+    import native_source_batches as batches
+    complete = producer.get("schema") == batches.NATIVE_SCHEMA
+    fixed = {"schema": ("codex.hia.native-source-layout-backend-batches.v1" if complete else
+                        "codex.hia.native-source-layout-backend.v1"), "status": "built",
              "backend": MODE, "revision": build["toolchain"]["revision"],
              "compiler_sha256": build["compiler_sha256"], "inputs_unchanged": True,
              "runtime_python": True, "legacy_package_called": False, "whole_native_delivery_qualified": False}
@@ -74,6 +77,22 @@ def admit(directory, build, producer, source_root):
             batch["native_producer_receipt_sha256"] == build["native_producer_receipt_sha256"],
             "source layout actual native batch receipt differs")
     document(selected / "batch-compilation.json", batch["compilation_sha256"])
+    if complete:
+        from native_source_layout_batches import admit_packages
+        require(backend["package_recipe_sha256"] == build["native_source_layout_recipe_sha256"] ==
+                producer["source_layout_recipe_sha256"] and
+                backend["member_count"] == producer["module_count"] and
+                backend["package_count"] == producer["batch_count"],
+                "native layout complete batch binding differs")
+        leaves = [document(directory / "native-producer" / batches.batch_directory(index) / "producer-receipt.json",
+                           producer[batches.batch_key(index)]) for index in range(producer["batch_count"])]
+        inputs.update(admit_packages(selected, directory / "native-producer", producer, leaves, source_root))
+        for index, leaf in enumerate(leaves):
+            wire = bind(directory / "native-producer" / batches.batch_directory(index) / "sources.hiapack",
+                        leaf["source_package_sha256"])
+            sources = {name[:-6]: raw for name, raw in unpack(wire).items()}
+            require(package(sources) == wire, "native batch differs from the original package oracle")
+        return inputs
     recipe = document(selected / "package.json", backend["package_recipe_sha256"])
     require(backend["package_recipe_sha256"] == build["native_source_layout_recipe_sha256"] ==
             producer["source_layout_recipe_sha256"] and recipe["legacy_package_called"] is False and
@@ -148,11 +167,23 @@ def fixture_inputs(artifacts, source, native):
     artifacts, source, native = Path(artifacts), Path(source), Path(native)
     hia = Path(__file__).resolve().parents[1]
     paths = {source / name: (hia / name).read_bytes() for name in INPUTS.values()}
+    import native_source_batches as batches
+    producer = json.loads((artifacts / "native-producer/producer-receipt.json").read_bytes())
+    complete = producer.get("schema") == batches.NATIVE_SCHEMA
+    if complete:
+        from native_source_layout_batches import evidence_paths
+        files = evidence_paths(producer["batch_count"])
+    else:
+        files = FILES
     paths.update({native / "native-source-layout" / name: (artifacts / "native-source-layout" / name).read_bytes()
-                  for name in FILES})
+                  for name in files})
     for suffix in (".o", ".input.bin"):
         paths[native / (AUXILIARY + suffix)] = (artifacts / (AUXILIARY + suffix)).read_bytes()
-    for name, raw in unpack((artifacts / "native-producer/sources.hiapack").read_bytes()).items():
+    packages = ([artifacts / "native-producer" / batches.batch_directory(index) / "sources.hiapack"
+                 for index in range(producer["batch_count"])] if complete else
+                [artifacts / "native-producer/sources.hiapack"])
+    members = [(name, raw) for path in packages for name, raw in unpack(path.read_bytes()).items()]
+    for name, raw in members:
         require(name.endswith(".hepta"), "source layout fixture requires prepared HIA members")
         prepared = name.removesuffix(".hepta") + ".input.bin"
         source_bytes = (artifacts / prepared).read_bytes()

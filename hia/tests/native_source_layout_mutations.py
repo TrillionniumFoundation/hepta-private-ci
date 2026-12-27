@@ -23,12 +23,22 @@ def render(value):
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
 
 
-def mutate(native, case):
+def mutate(native, case, package_index=None):
     selected = native / "native-source-layout"
+    producer = json.loads((native / "native-producer/producer-receipt.json").read_bytes())
+    complete = producer.get("schema") == "codex.hia.native-source-producer-batches.v2"
+    if complete:
+        if type(package_index) is not int or not 0 <= package_index < producer["batch_count"]:
+            raise AssertionError("one actual native layout package is required")
+        package = selected / "packages" / f"{package_index:06d}"
+    else:
+        if package_index is not None:
+            raise AssertionError("single package mutation has no batch index")
+        package = selected
     paths = {"build": native / "build.json", "producer": native / "native-producer/producer-receipt.json",
              "backend": selected / "backend.json", "kernel": selected / "kernel.json",
              "batch": selected / "batch.json", "compilation": selected / "batch-compilation.json",
-             "recipe": selected / "package.json", "invocation": selected / "calls/package.receipt.json"}
+             "recipe": package / "package.json", "invocation": package / "calls/package.receipt.json"}
     docs = {key: json.loads(path.read_bytes()) for key, path in paths.items()}
     if case == "budget-wall":
         docs["backend"]["budget_wall_seconds"] = 21
@@ -47,25 +57,25 @@ def mutate(native, case):
     elif case == "producer-schema-downgrade":
         docs["producer"]["schema"] = "codex.hia.native-source-producer.v5"
     elif case == "wrong-layout-offset":
-        layout = bytearray((selected / "layout.bin").read_bytes())
+        layout = bytearray((package / "layout.bin").read_bytes())
         struct.pack_into("<Q", layout, 32, 25)
-        for path in (selected / "layout.bin", selected / "calls/package.output.bin"):
+        for path in (package / "layout.bin", package / "calls/package.output.bin"):
             path.write_bytes(layout)
         docs["recipe"]["layout_sha256"] = sha(layout)
         docs["invocation"]["output_sha256"] = sha(layout)
     elif case == "wrong-metadata-count":
-        metadata = bytearray((selected / "calls/package.input.bin").read_bytes())
+        metadata = bytearray((package / "calls/package.input.bin").read_bytes())
         struct.pack_into("<Q", metadata, 8, 1)
-        (selected / "calls/package.input.bin").write_bytes(metadata)
+        (package / "calls/package.input.bin").write_bytes(metadata)
         docs["recipe"]["metadata_sha256"] = sha(metadata)
         docs["invocation"]["input_sha256"] = docs["invocation"]["source_sha256"] = sha(metadata)
-        path = selected / "calls/package.request.json"
+        path = package / "calls/package.request.json"
         request = json.loads(path.read_bytes())
         request["source_sha256"] = sha(metadata)
         path.write_text(json.dumps(request, sort_keys=True) + "\n")
         docs["recipe"]["request_sha256"] = sha(path.read_bytes())
     elif case == "request-capacity":
-        path = selected / "calls/package.request.json"
+        path = package / "calls/package.request.json"
         request = json.loads(path.read_bytes())
         request["capacity"] += 1
         path.write_text(json.dumps(request, sort_keys=True) + "\n")
@@ -82,6 +92,29 @@ def mutate(native, case):
     docs["recipe"]["kernel_receipt_sha256"] = kernel_hash
     docs["producer"]["source_layout_kernel_receipt_sha256"] = kernel_hash
     recipe_hash = publish("recipe")
+    if complete:
+        from native_source_batches import batch_directory, batch_key
+        aggregate_path = selected / "package.json"
+        aggregate = json.loads(aggregate_path.read_bytes())
+        aggregate["kernel_receipt_sha256"] = kernel_hash
+        for index in range(producer["batch_count"]):
+            path = selected / "packages" / f"{index:06d}" / "package.json"
+            recipe = docs["recipe"] if index == package_index else json.loads(path.read_bytes())
+            recipe["kernel_receipt_sha256"] = kernel_hash
+            raw = render(recipe)
+            path.write_bytes(raw)
+            digest = sha(raw)
+            aggregate[f"package_{index:06d}_recipe_sha256"] = digest
+            path = native / "native-producer" / batch_directory(index) / "producer-receipt.json"
+            leaf = json.loads(path.read_bytes())
+            leaf["source_layout_kernel_receipt_sha256"] = kernel_hash
+            leaf["source_layout_recipe_sha256"] = digest
+            raw = render(leaf)
+            path.write_bytes(raw)
+            docs["producer"][batch_key(index)] = sha(raw)
+        raw = render(aggregate)
+        aggregate_path.write_bytes(raw)
+        recipe_hash = sha(raw)
     docs["backend"]["package_recipe_sha256"] = recipe_hash
     docs["producer"]["source_layout_recipe_sha256"] = recipe_hash
     docs["build"]["native_source_layout_recipe_sha256"] = recipe_hash
@@ -98,21 +131,34 @@ def mutate(native, case):
 def rejected_cases(directory, module, reject):
     directory = Path(directory)
     names = ["build.json", "native-producer/producer-receipt.json", module + ".link"]
-    names += ["native-source-layout/" + name for name in (
-        "backend.json", "kernel.json", "batch.json", "batch-compilation.json", "package.json", "layout.bin",
-        "calls/package.receipt.json", "calls/package.request.json", "calls/package.input.bin", "calls/package.output.bin")]
+    common = ("backend.json", "kernel.json", "batch.json", "batch-compilation.json", "package.json")
+    package_files = ("package.json", "layout.bin", "calls/package.receipt.json", "calls/package.request.json",
+                     "calls/package.input.bin", "calls/package.output.bin")
+    names += ["native-source-layout/" + name for name in common]
+    producer = json.loads((directory / "native-producer/producer-receipt.json").read_bytes())
+    if producer.get("schema") == "codex.hia.native-source-producer-batches.v2":
+        count = producer["batch_count"]
+        indexes = range(count)
+        names += [f"native-source-layout/packages/{index:06d}/" + name
+                  for index in indexes for name in package_files]
+        names += [f"native-producer/batches/{index:06d}/native-producer/producer-receipt.json" for index in indexes]
+    else:
+        indexes = [None]
+        names += ["native-source-layout/" + name for name in package_files]
     originals = {directory / name: (directory / name).read_bytes() for name in names}
-    for case in CASES:
-        try:
-            mutate(directory, case)
-            link = directory / (module + ".link")
-            lines = link.read_text().splitlines()
-            matches = [i for i, line in enumerate(lines) if line.startswith("build_report_sha256=")]
-            if len(matches) != 1:
-                raise AssertionError("one original Cargo build report binding is required")
-            lines[matches[0]] = "build_report_sha256=" + sha((directory / "build.json").read_bytes())
-            link.write_text("\n".join(lines) + "\n")
-            reject("source-layout-" + case)
-        finally:
-            for path, raw in originals.items():
-                path.write_bytes(raw)
+    for index in indexes:
+        for case in CASES:
+            try:
+                mutate(directory, case, index)
+                link = directory / (module + ".link")
+                lines = link.read_text().splitlines()
+                matches = [i for i, line in enumerate(lines) if line.startswith("build_report_sha256=")]
+                if len(matches) != 1:
+                    raise AssertionError("one original Cargo build report binding is required")
+                lines[matches[0]] = "build_report_sha256=" + sha((directory / "build.json").read_bytes())
+                link.write_text("\n".join(lines) + "\n")
+                prefix = "" if index is None else f"batch-{index:06d}-"
+                reject("source-layout-" + prefix + case)
+            finally:
+                for path, raw in originals.items():
+                    path.write_bytes(raw)

@@ -100,7 +100,7 @@ def main():
             if native_mode(original):
                 import native_source_batches as batches
                 producer = json.loads((artifacts / "native-producer/producer-receipt.json").read_bytes())
-                producer_paths = (batches.evidence_paths(producer) if producer.get("schema") == batches.SCHEMA else
+                producer_paths = (batches.evidence_paths(producer) if producer.get("schema") in batches.SCHEMAS else
                     [Path(name) for name in ("producer.elf", "execution.elf", "manifest.json", "cold.json",
                                             "selection.json", "sources.hiapack", "result.hiapack")])
                 for name in [*producer_paths, Path("producer-receipt.json")]:
