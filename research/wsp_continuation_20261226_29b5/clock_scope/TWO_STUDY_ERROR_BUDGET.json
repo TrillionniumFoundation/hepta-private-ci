@@ -1,0 +1,44 @@
+{
+  "assumptions": [
+    "Each study has valid simultaneous bounds at its stated log factor.",
+    "The first study's candidate set and all reported coordinates were frozen before its fresh sample.",
+    "The second study's five arms, comparison family and protocol are frozen before its separate fresh sample.",
+    "Conditional on the full prior history, the second study obeys its stated independent-pair sampling law.",
+    "No extra adaptive runs, replacements, or omitted study outcomes are covered by this two-study statement."
+  ],
+  "checker_sha256": "f2ee62280b2bb05b6ee12628417081296c5c49ab7c9b34d91989cf7fe361899d",
+  "combined_failure_upper_bound": "1/20",
+  "first_bounds_numerically_changed": false,
+  "first_original_report_alpha_unchanged": "1/20",
+  "new_model_forwards": 0,
+  "new_worlds_generated": 0,
+  "passed": true,
+  "schema": "hepta.wsp.two-prospective-studies.error-budget.v1",
+  "scope": "Only these two prospective study families, not the complete historical research program.",
+  "second_hypothesis_may_depend_on_first_study": true,
+  "studies": [
+    {
+      "exact_partial_sum": "516046444488582818947/431272380020625",
+      "exact_required_threshold": "727200",
+      "family_size": 9090,
+      "familywise_failure_allowance": "1/40",
+      "frozen_log_factor": 14,
+      "independent_paired_units": 128,
+      "positive_exponential_partial_sum_terms": 25,
+      "strict_inequality_verified": true,
+      "study": "three_arm_shared_head"
+    },
+    {
+      "exact_partial_sum": "54344332731681481644409/16811757062324224",
+      "exact_required_threshold": "1212000",
+      "family_size": 15150,
+      "familywise_failure_allowance": "1/40",
+      "frozen_log_factor": 15,
+      "independent_paired_units": 512,
+      "positive_exponential_partial_sum_terms": 25,
+      "strict_inequality_verified": true,
+      "study": "five_arm_hia_clock_scope"
+    }
+  ],
+  "world_sampling_independently_audited_by_this_script": false
+}
