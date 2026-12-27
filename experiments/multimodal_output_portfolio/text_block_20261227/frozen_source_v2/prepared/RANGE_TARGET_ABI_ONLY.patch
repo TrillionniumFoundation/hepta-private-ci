@@ -1,0 +1,84 @@
+--- pre_freeze/tb2_inputs.py.before_range_abi
++++ source/research/tb2_inputs.py
+@@ -58,6 +58,14 @@
+     if identity(observed_raw)['sha256']!=OBSERVED_SHA or identity(embedded_raw)['sha256']!=EMBEDDING_SHA:
+         raise ValueError('Exact original public manifests')
+     observed,embedded=json.loads(observed_raw),json.loads(embedded_raw)
++    target_metadata_raw=read(Path(source)/'bindings/PRIVATE_DESCRIPTOR_ADMISSION.original.json',65536)
++    if identity(target_metadata_raw)!={'bytes':38663,
++            'sha256':'62fcc374a40d8be76146c2f297901d982f7f66e6b09ca3ab9607a4b71014f00c'}:
++        raise ValueError('Original successful GenV3 public target identity metadata')
++    target_metadata=json.loads(target_metadata_raw)
++    if (target_metadata.get('schema')!='natural400.ranged-target-descriptor-identities.v1'
++        or target_metadata.get('private_body_reads')!=0 or len(target_metadata['rows'])!=16):
++        raise ValueError('Public commitments only, not private target bodies')
+     if (observed['schema']!='natural400.fresh-observed-media.v2'
+         or embedded['schema']!='natural400.prefix-recovered-embeddings.v1'
+         or observed['selected_manifest_sha256']!=SELECTED_SHA
+@@ -82,11 +90,17 @@
+                 or e['modalities'][m]['input_sha256']!=op['sha256']):
+                 raise ValueError('Every input and F32 pair is original byte-for-byte')
+         tr=binding['target_rows'][i]
++        expected=target_metadata['rows'][i]
+         if (type(tr) is not dict or set(tr)!={'descriptor','files_root'}
+             or tr['descriptor']['sha256']!=o['private_target_commitment']
++            or {k:tr['descriptor'][k] for k in ('bytes','sha256')}!=
++               {k:expected['descriptor'][k] for k in ('bytes','sha256')}
++            or expected['ordinal']!=i or expected['episode_id']!=EPISODES[i]
++            or expected['metadata']['group_id']!=GROUPS[i]
+             or type(tr['files_root']) is not str or not Path(tr['files_root']).is_absolute()):
+             raise ValueError('Original committed target descriptor; no target body opened here')
+     return {'observed':observed,'embedded':embedded,'binding':binding,
++        'target_metadata':target_metadata['rows'][:2],
+         'target_bodies_opened':0,'new_encoder_calls':0,'target_descriptor_bodies_opened':0,
+         'authority_scope':'Original complete producers were verified by root; selected bytes are rechecked here'}
+ 
+--- pre_freeze/tb2_targets.py.before_range_abi
++++ source/research/tb2_targets.py
+@@ -5,7 +5,7 @@
+ from actor72_io import relative
+ from actor72_support import digest
+ from tb2_inputs import _file
+-from tb2_contract import ORDINALS,EPISODES,GROUPS
++from tb2_contract import ORDINALS,EPISODES,GROUPS,SELECTED_SHA
+ 
+ class TargetGate:
+     def __init__(self,admitted,public):
+@@ -43,16 +43,31 @@
+                 desc=self.admitted['binding']['target_rows'][i]['descriptor']
+                 raw=meter.call('target_descriptor_read',_file,desc,65536)
+                 self.descriptor_reads+=1
+-                row=json.loads(raw)
+-                if (row.get('ordinal')!=i or row.get('episode_id')!=EPISODES[i]
+-                    or row.get('group_id')!=GROUPS[i] or type(row.get('targets')) is not list
+-                    or len(row['targets'])!=4):raise ValueError('Committed target row identity')
+-                for item in row['targets']:
++                value=json.loads(raw)
++                if (type(value) is not dict or set(value)!={'row','source','targets','trace','partial_source'}):
++                    raise ValueError('Original Range target-return ABI, not old full-GET row schema')
++                row=value['row'];expected=self.admitted['target_metadata'][i]
++                metadata=expected['metadata'];source=value['source']
++                if (row.get('id')!=EPISODES[i] or row.get('candidate_index')!=i
++                    or row.get('participant_id')!=metadata['participant_id']
++                    or row.get('source_group')!=GROUPS[i]
++                    or row.get('experimental_split')!='prospective'
++                    or row.get('annotation_source_split')!=metadata['public_split']
++                    or row.get('source_url')!=metadata['source_url']
++                    or row.get('target_or_annotation_visible_to_generator') is not False
++                    or source.get('episode_id')!=EPISODES[i]
++                    or source.get('url')!=metadata['source_url']
++                    or source.get('selection_sha256')!=SELECTED_SHA
++                    or value['targets']!=expected['targets'] or len(value['targets'])!=4):
++                    raise ValueError('Exact original committed Range source and four target identities')
++                # Original prospective label is provenance; this new experiment
++                # remains previously exposed development, never a new holdout.
++                for item in value['targets']:
+                     if (type(item) is not dict or set(item)!={'name','bytes','sha256'}
+                         or type(item['bytes']) is not int or not 0<=item['bytes']<=32768):
+                         raise ValueError('Original bounded four target descriptors')
+                     relative(item['name'])
+-                self.rows.append(row)
++                self.rows.append(value)
+             result=tuple(self._payload(i,0,meter) for i in ORDINALS)
+             # This verifies only the original text corruption law, without
+             # reading image/audio/video targets or deriving an inference mask.

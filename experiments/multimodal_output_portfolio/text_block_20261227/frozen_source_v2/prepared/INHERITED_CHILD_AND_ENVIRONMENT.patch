@@ -1,0 +1,133 @@
+--- qualified_missing_text_v2/run_missing_text.py
++++ T_v2/run_text_block.py
+@@ -1,4 +1,4 @@
+-"""One frozen hard-text experiment; every actual failure remains a failure."""
++"""One frozen new-cohort T-block experiment; every actual failure remains a failure."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -11,15 +11,15 @@
+ import traceback
+ sys.dont_write_bytecode=True
+ SOURCE=Path(__file__).resolve().parents[1]
+-sys.path[:0]=[str(SOURCE/p) for p in ("runner","research","legacy/runner","legacy/source","legacy/vendor","native")]
++sys.path[:0]=[str(SOURCE/p) for p in ("runner","research","original_t","vendor")]
+ from actor72_io import read,record,save,write,manifest,preserve,write_all,error_row,identity
+ 
+ 
+ def main():
+     ap=argparse.ArgumentParser()
+-    for n in ("source-manifest","executor-manifest","published-commit","native-binding-sha256"):
++    for n in ("source-manifest","executor-manifest","published-commit","native-binding-sha256","cohort-binding-sha256"):
+         ap.add_argument("--"+n,required=True)
+-    for n in ("output","native-binding"):
++    for n in ("output","native-binding","cohort-binding"):
+         ap.add_argument("--"+n,type=Path,required=True)
+     args=ap.parse_args(); out=args.output
+     if out!=SOURCE.parent/"science" or not out.is_absolute() or out.is_symlink():
+@@ -28,13 +28,13 @@
+     errors=[]; failure=None; passed=False; sf=None; store=meter=envstate=None
+     result=candidates=readback=owners=None; result_name=None; close=None
+     work_start=work_seconds=None; finish_attempted=False
+-    setup={"source":False,"environment":False,"native_copy_admitted":False,
++    setup={"source":False,"environment":False,"native_copy_admitted":False,"cohort_binding_received":False,
+            "study_returned":False,"owner_words_saved":False,"group_closed":False,"complete_readback":False}
+     try:
+         sf=manifest(SOURCE,"SOURCE_MANIFEST.json",args.source_manifest); setup["source"]=True
+         protocol=json.loads(read(SOURCE/"PROTOCOL.json",1<<20))
+-        from mth_contract import RESOURCES,PROFILE
+-        if protocol["schema"]!="ndu.missing-text.protocol.v1" or protocol["profile"]!=PROFILE or protocol["resources"]!=RESOURCES:
++        from tb2_contract import RESOURCES,PROFILE
++        if protocol["schema"]!="ndu.text-block.protocol.v2" or protocol["profile"]!=PROFILE or protocol["resources"]!=RESOURCES:
+             raise ValueError("Frozen protocol/resource agreement")
+         resource.setrlimit(resource.RLIMIT_AS,(RESOURCES["address_space_bytes"],)*2)
+         resource.setrlimit(resource.RLIMIT_CPU,(RESOURCES["cpu_seconds_soft"],RESOURCES["cpu_seconds_hard"]))
+@@ -52,7 +52,7 @@
+         save(out/"DISK_RETURN_BEFORE_ASSERT.json",{"free_bytes":disk.free,
+             "minimum_free_bytes":RESOURCES["minimum_free_disk_bytes"]})
+         if disk.free<RESOURCES["minimum_free_disk_bytes"]: raise ValueError("Frozen original disk reserve")
+-        from mth_environment import before,after,imported_source_files
++        from tb2_environment import before,after,imported_source_files
+         envstate=before(SOURCE,out); setup["environment"]=True
+         native_raw=read(args.native_binding,65536)
+         if identity(native_raw)["sha256"]!=args.native_binding_sha256:
+@@ -65,31 +65,36 @@
+             "bytes":origin["binary_bytes"],"sha256":native["binary_sha256"]}:
+             raise ValueError("Only the known completed native binary, new single-link copy; zero compile")
+         setup["native_copy_admitted"]=True
+-        binding=json.loads(read(SOURCE/"bindings/HARD_REFERENCE_BINDING.json",65536))
++        cohort_raw=read(args.cohort_binding,65536)
++        if identity(cohort_raw)["sha256"]!=args.cohort_binding_sha256:
++            raise ValueError("Exact root-staged cohort binding; no synthesized target descriptor")
++        write(out/"COHORT_BINDING.original.json",cohort_raw)
++        binding=json.loads(cohort_raw); setup["cohort_binding_received"]=True
+         from n4_retention import Store
+         from n4_return_pack import PURE_PROFILE
+-        from mth_meter import Meter
+-        from mth_study import run
+-        from mth_artifacts import save_owners,readback as readback_all,summary
++        from n4_meter import Meter
++        from tb2_counts import EXPECTED
++        from tb2_study import study
++        from tb2_artifacts import save_T_owners,readback as readback_all,summary
+         work_start=time.monotonic()
+         store=Store(out/"records",pure_profile=PURE_PROFILE,
+                     seconds=RESOURCES["science_seconds"],raw_cap=RESOURCES["raw_bytes"])
+-        meter=Meter(store)
+-        result,candidates,result_name=run(binding,str(SOURCE/"legacy"),str(out/"original_reference"),meter,native)
++        meter=Meter(store,pure_operations=tuple(EXPECTED)); meter.phase="T_v2"; meter.case="fixed_development_N2"
++        result,result_name=study(SOURCE,args.source_manifest,binding,native,meter)
+         setup["study_returned"]=True
+         # The complete returned result was already captured by run() before any
+         # summary/owner serialization or subsequent assertions.
+-        owners=save_owners(candidates,out); setup["owner_words_saved"]=True
++        owners=save_T_owners(result,out); setup["owner_words_saved"]=True
+         save(out/"CAPTURE_LOCATORS.json",{"names":sorted(store.names),
+-            "callbacks":meter.callbacks,"major":meter.major,"complete_result":result_name})
++            "complete_result":result_name})
+         finish_attempted=True; meter.finish()
+         close=store.close(); setup["group_closed"]=True
+         save(out/"CLOSE_RETURN.original.json",close)
+         readback=readback_all(store,meter,result,result_name,close,out)
+         setup["complete_readback"]=True
+         work_seconds=time.monotonic()-work_start
+-        saved_summary=summary(result,owners,readback,args.source_manifest,args.executor_manifest,
+-                              args.published_commit,work_seconds)
++        saved_summary=summary(result,owners,readback,work_seconds,args.published_commit,
++                              args.source_manifest,args.executor_manifest)
+         save(out/"RESULT_RETURN_BEFORE_TIME_ASSERT.json",saved_summary)
+         if work_seconds>=RESOURCES["science_seconds"]:
+             raise TimeoutError("All science, original admission and complete typed readback share the fixed work budget")
+@@ -127,7 +132,7 @@
+             sa=manifest(SOURCE,"SOURCE_MANIFEST.json",args.source_manifest)
+             save(out/"SOURCE_AFTER.json",{"files":sa,"unchanged":sf==sa})
+             if sf!=sa: raise ValueError("Frozen source changed")
+-            from mth_environment import imported_source_files
++            from tb2_environment import imported_source_files
+             save(out/"IMPORTED_SOURCES.json",imported_source_files(SOURCE,sa))
+         except BaseException as e: error_row(errors,"source_after",e)
+         usage=resource.getrusage(resource.RUSAGE_SELF)
+@@ -138,10 +143,10 @@
+             "work_wall_seconds":work_seconds,"wall_before_archive":time.monotonic()-ENTERED,
+             "user_cpu_seconds":usage.ru_utime,"system_cpu_seconds":usage.ru_stime,"max_rss_kib":usage.ru_maxrss,
+             "normal_complete_durable_exit0_separately_required":True,
+-            "original_G_status":"FAILED","new_compile_runs":0,"automatic_retry":False,"automatic_adoption":False}
++            "new_compile_runs":0,"new_encoder_calls":0,"all_inputs_development":True,"automatic_retry":False,"automatic_adoption":False}
+         try: save(out/"PROCESS.json",process)
+         except BaseException as e: error_row(errors,"process_retention",e)
+-        try: archive=preserve(out,out.parent/"science.original.zip",768<<20)
++        try: archive=preserve(out,out.parent/"science.original.zip",1024<<20)
+         except BaseException as e:
+             error_row(errors,"science_archive",e); archive={"preservation_passed":False,"within_fixed_cap":False}
+         passed=bool(passed and failure is None and not errors and archive["preservation_passed"] and archive["within_fixed_cap"])
+--- qualified_missing_text_v2/mth_environment.py
++++ T_v2/tb2_environment.py
+@@ -36,7 +36,7 @@
+     if identity(raw)["sha256"]!=DISCOVERY_SHA:
+         raise ValueError("Original successful metadata-only discovery")
+     discovery=json.loads(raw)
+-    legacy=json.loads(read(source/"legacy/bindings/ENVIRONMENT_LOCK.json",65536))
++    legacy=json.loads(read(source/"bindings/ENVIRONMENT_LOCK.json",65536))
+     save(output/"ENVIRONMENT_PREFLIGHT_RETURN.json",runtime.preflight(legacy))
+     observed={}
+     by_path={r["path"]:r for r in discovery["loaded_scientific_module_files"].values()}
