@@ -6,6 +6,7 @@ use codex_hepta_learning_ledger::SignedEvidenceError;
 use codex_hepta_plasticity::DurableRegistryAnchorV1;
 use codex_hepta_plasticity::DurableTopologyRegistryAnchorV1;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 #[derive(Clone, Copy)]
 enum Kind {
@@ -162,7 +163,10 @@ async fn parameter_signature_window_uses_service_time_under_stores_lock() -> Tes
         let before = snapshot(&fixture)?;
         let (clock, calls) = clock_under_stores_lock(&fixture, move || Ok(service_time));
         let result = execute(&fixture, Kind::Parameter, Times::current(), lifetime(clock)).await?;
-        assert_eq!(calls.load(Ordering::SeqCst), 1);
+        assert_eq!(
+            calls.load(Ordering::SeqCst),
+            if service_time == 50 { 2 } else { 1 }
+        );
         if service_time == 50 {
             result?;
             assert_ne!(snapshot(&fixture)?, before);
@@ -195,7 +199,10 @@ async fn topology_signature_window_uses_service_time_under_stores_lock() -> Test
         let before = snapshot(&fixture)?;
         let (clock, calls) = clock_under_stores_lock(&fixture, move || Ok(service_time));
         let result = execute(&fixture, Kind::Topology, Times::current(), lifetime(clock)).await?;
-        assert_eq!(calls.load(Ordering::SeqCst), 1);
+        assert_eq!(
+            calls.load(Ordering::SeqCst),
+            if service_time == 50 { 2 } else { 1 }
+        );
         if service_time == 50 {
             result?;
             assert_ne!(snapshot(&fixture)?, before);

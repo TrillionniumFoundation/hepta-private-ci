@@ -172,6 +172,7 @@ impl PlasticityRuntimeOwnerV1 {
         }
         let service_started = Instant::now();
         let stores = Arc::clone(&self.stores);
+        let last_observed_unix_seconds = Arc::clone(&self.last_observed_unix_seconds);
         let metrics = Arc::clone(&self.metrics);
         let cancellation = lifetime.cancellation.clone();
         let service_clock = lifetime.service_clock.clone();
@@ -236,6 +237,7 @@ impl PlasticityRuntimeOwnerV1 {
                     // Generation refresh can itself perform I/O. Sample the
                     // owner's time afterwards and retain both original deadlines.
                     let now = match service_clock.admission_time(
+                        &last_observed_unix_seconds,
                         command.now,
                         command.deadline_unix_seconds,
                         command.deadline,
@@ -261,6 +263,7 @@ impl PlasticityRuntimeOwnerV1 {
                             state: &state,
                             cancellation: &cancellation,
                             clock: &service_clock,
+                            last_observed_unix_seconds: &last_observed_unix_seconds,
                             admitted_at: command.now,
                             deadline_unix_seconds: command.deadline_unix_seconds,
                             deadline: command.deadline,
@@ -326,6 +329,7 @@ impl PlasticityRuntimeOwnerV1 {
         }
         let service_started = Instant::now();
         let stores = Arc::clone(&self.stores);
+        let last_observed_unix_seconds = Arc::clone(&self.last_observed_unix_seconds);
         let metrics = Arc::clone(&self.metrics);
         let cancellation = lifetime.cancellation.clone();
         let service_clock = lifetime.service_clock.clone();
@@ -390,6 +394,7 @@ impl PlasticityRuntimeOwnerV1 {
                     // Generation refresh can itself perform I/O. Sample the
                     // owner's time afterwards and retain both original deadlines.
                     let now = match service_clock.admission_time(
+                        &last_observed_unix_seconds,
                         command.now,
                         command.deadline_unix_seconds,
                         command.deadline,
@@ -415,6 +420,7 @@ impl PlasticityRuntimeOwnerV1 {
                             state: &state,
                             cancellation: &cancellation,
                             clock: &service_clock,
+                            last_observed_unix_seconds: &last_observed_unix_seconds,
                             admitted_at: command.now,
                             deadline_unix_seconds: command.deadline_unix_seconds,
                             deadline: command.deadline,

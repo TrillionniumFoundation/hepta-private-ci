@@ -1285,3 +1285,6 @@ mod terminal_learning_tests;
 
 #[path = "learning_iteration_runtime_tests.rs"]
 mod learning_iteration_tests;
+
+#[path = "plasticity_runtime_original_clock_tests.rs"]
+mod clock_tests;

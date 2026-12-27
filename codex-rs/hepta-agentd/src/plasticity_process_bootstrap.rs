@@ -270,6 +270,9 @@ enum RegistryOpenModeV1 {
     ReopenAnchored,
 }
 
+/// Generation-local storage configuration, not an envelope-consumption lineage
+/// grant. Keep unknown-field rejection: pinning these bytes cannot give V1 an
+/// unimplemented V2 policy projection, reservation or consumption-root contract.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RegistryDescriptorV1 {
@@ -914,3 +917,7 @@ mod tests {
         assert!(existing_paths_alias(&left, &right).expect("identity check"));
     }
 }
+
+#[cfg(test)]
+#[path = "plasticity_process_bootstrap_lineage_tests.rs"]
+mod lineage_boundary_tests;

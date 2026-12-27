@@ -40,8 +40,8 @@ use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
-use crate::propose_agentd_plasticity_v1;
-use crate::propose_agentd_topology_plasticity_v1;
+use crate::plasticity_host::propose_agentd_plasticity_with_clock_v1;
+use crate::topology_plasticity_host::propose_agentd_topology_plasticity_with_clock_v1;
 
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 const MAX_PLASTICITY_RUNTIME_BYTES: usize = 256 * 1024 * 1024;
@@ -79,6 +79,10 @@ pub use limits::PlasticityRuntimeMetricsV1;
 #[path = "plasticity_runtime_owner.rs"]
 mod owner;
 
+#[path = "plasticity_runtime_admission.rs"]
+mod admission;
+use admission::FinalPlasticityAdmissionV1;
+
 #[path = "plasticity_runtime_iteration.rs"]
 mod iteration;
 use iteration::RuntimeOperationV1;
@@ -106,14 +110,31 @@ impl RuntimeServiceClockV1 {
         }
     }
 
+    fn observe(&self, last_observed: &Mutex<Option<u64>>) -> Result<u64, AgentdError> {
+        let now = self.now()?;
+        let mut observed = last_observed.lock().map_err(|_| {
+            AgentdError::Protocol("plasticity service clock owner is poisoned".to_string())
+        })?;
+        if observed.is_some_and(|previous| now < previous) {
+            return Err(AgentdError::Invalid(
+                "plasticity host clock regressed".to_string(),
+            ));
+        }
+        // Every successful observation advances the owner-lifetime floor, even
+        // when the request is later rejected or a later clock read fails.
+        *observed = Some(now);
+        Ok(now)
+    }
+
     fn admission_time(
         &self,
+        last_observed: &Mutex<Option<u64>>,
         admitted_at: u64,
         deadline_unix_seconds: u64,
         deadline: Instant,
     ) -> Result<u64, PlasticityRuntimeCallErrorV1> {
         let now = self
-            .now()
+            .observe(last_observed)
             .map_err(PlasticityRuntimeCallErrorV1::Lifecycle)?;
         if now < admitted_at {
             return Err(PlasticityRuntimeCallErrorV1::Lifecycle(
@@ -498,6 +519,7 @@ pub struct PlasticityRuntimeOwnerV1 {
     parameter_receiver: mpsc::Receiver<ParameterQueueCommandV1>,
     topology_receiver: mpsc::Receiver<TopologyQueueCommandV1>,
     stores: Arc<Mutex<PlasticityRuntimeStoresV1>>,
+    last_observed_unix_seconds: Arc<Mutex<Option<u64>>>,
     metrics: Arc<PlasticityRuntimeMetricsInnerV1>,
     prefer_parameter: bool,
 }
@@ -561,6 +583,7 @@ fn plasticity_runtime_channel_with_limits_v1(
             parameter_receiver,
             topology_receiver,
             stores,
+            last_observed_unix_seconds: Arc::new(Mutex::default()),
             metrics,
             prefer_parameter: true,
         },
@@ -757,7 +780,7 @@ where
 #[path = "plasticity_runtime_lifetime_tests.rs"]
 mod lifetime_tests;
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(all(test, unix))]
 pub(crate) use lifetime_tests::PlasticityOwnerFixture;
 
 #[cfg(test)]

@@ -1,5 +1,6 @@
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::MutexGuard;
 use std::sync::atomic::Ordering;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -51,6 +52,8 @@ mod intelligence_observability;
 mod intelligence_physical;
 #[path = "state_current_objective.rs"]
 mod objective_current;
+#[path = "state_plasticity.rs"]
+mod plasticity;
 #[cfg(unix)]
 #[path = "registered_software_runtime.rs"]
 mod registered_software;
@@ -185,6 +188,12 @@ struct RuntimeState {
     drain_requested: bool,
     fenced: bool,
     terminal_native_fenced: bool,
+}
+
+/// Retains the local lifecycle lock through one synchronous proposal append and
+/// anchor commit. It grants no selection, execution or promotion authority.
+pub(crate) struct PlasticityFinalAdmissionGuardV1<'a> {
+    _runtime: MutexGuard<'a, RuntimeState>,
 }
 
 impl AgentdState {
@@ -829,7 +838,8 @@ impl AgentdState {
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
-        if runtime.drain_requested {
+        // Late readiness cannot reopen a drained or fenced process.
+        if runtime.drain_requested || runtime.fenced {
             return Ok(());
         }
         if !runtime.app_server_ready {
@@ -1011,6 +1021,7 @@ impl AgentdState {
             && runtime.revocation_ready
             && runtime.required_ports_ready
             && runtime.admission_open
+            && !runtime.drain_requested
             && !runtime.fenced)
     }
 
@@ -1022,6 +1033,7 @@ impl AgentdState {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         Ok(runtime.lifecycle == AgentLifecycle::Running
             && runtime.app_server_ready
+            && !runtime.drain_requested
             && !runtime.fenced
             && self.plasticity_runtime.get().is_some_and(
                 crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1::owner_channel_open,

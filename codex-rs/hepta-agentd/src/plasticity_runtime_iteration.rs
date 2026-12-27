@@ -90,6 +90,7 @@ pub(super) struct RuntimeRecheckV1<'a> {
     pub state: &'a AgentdState,
     pub cancellation: &'a CancellationToken,
     pub clock: &'a RuntimeServiceClockV1,
+    pub last_observed_unix_seconds: &'a Mutex<Option<u64>>,
     pub admitted_at: u64,
     pub deadline_unix_seconds: u64,
     pub deadline: Instant,
@@ -119,6 +120,7 @@ impl RuntimeRecheckV1<'_> {
         let now = self
             .clock
             .admission_time(
+                self.last_observed_unix_seconds,
                 self.admitted_at.max(prepared_at),
                 self.deadline_unix_seconds,
                 self.deadline,
@@ -144,6 +146,7 @@ fn parameter_product(
     request: ParameterPlasticityProductRequestV1,
     stores: &mut PlasticityRuntimeStoresV1,
     now: u64,
+    clock: &mut dyn FnMut() -> Result<u64, AgentdError>,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
     let PlasticityRuntimeStoresV1 {
         artifacts,
@@ -155,7 +158,7 @@ fn parameter_product(
         parameter_anchor_store,
         ..
     } = stores;
-    propose_agentd_plasticity_v1(
+    propose_agentd_plasticity_with_clock_v1(
         request,
         AgentdPlasticityOwnersV1 {
             artifacts,
@@ -167,6 +170,7 @@ fn parameter_product(
         parameter_writer,
         parameter_anchor_store,
         now,
+        clock,
     )
 }
 
@@ -174,6 +178,7 @@ fn topology_product(
     request: TopologyPlasticityProductRequestV1,
     stores: &mut PlasticityRuntimeStoresV1,
     now: u64,
+    clock: &mut dyn FnMut() -> Result<u64, AgentdError>,
 ) -> Result<TopologyPlasticityProductReceiptV1, AgentdTopologyHostErrorV1> {
     let PlasticityRuntimeStoresV1 {
         artifacts,
@@ -183,7 +188,7 @@ fn topology_product(
         topology_anchor_store,
         ..
     } = stores;
-    propose_agentd_topology_plasticity_v1(
+    propose_agentd_topology_plasticity_with_clock_v1(
         request,
         artifacts,
         ledger,
@@ -191,6 +196,7 @@ fn topology_product(
         topology_writer,
         topology_anchor_store,
         now,
+        clock,
     )
 }
 
@@ -201,9 +207,14 @@ impl RuntimeOperationV1 for ParameterPlasticityProductRequestV1 {
         self,
         stores: &mut PlasticityRuntimeStoresV1,
         now: u64,
-        _recheck: RuntimeRecheckV1<'_>,
+        recheck: RuntimeRecheckV1<'_>,
     ) -> Result<Self::Receipt, PlasticityRuntimeCallErrorV1> {
-        parameter_product(self, stores, now).map_err(PlasticityRuntimeCallErrorV1::Parameter)
+        let mut admission = FinalPlasticityAdmissionV1::new(&recheck, now);
+        let result = parameter_product(self, stores, now, &mut || admission.observe());
+        match admission.failure.take() {
+            Some(error) => Err(error),
+            None => result.map_err(PlasticityRuntimeCallErrorV1::Parameter),
+        }
     }
 }
 
@@ -214,9 +225,14 @@ impl RuntimeOperationV1 for TopologyPlasticityProductRequestV1 {
         self,
         stores: &mut PlasticityRuntimeStoresV1,
         now: u64,
-        _recheck: RuntimeRecheckV1<'_>,
+        recheck: RuntimeRecheckV1<'_>,
     ) -> Result<Self::Receipt, PlasticityRuntimeCallErrorV1> {
-        topology_product(self, stores, now).map_err(PlasticityRuntimeCallErrorV1::Topology)
+        let mut admission = FinalPlasticityAdmissionV1::new(&recheck, now);
+        let result = topology_product(self, stores, now, &mut || admission.observe());
+        match admission.failure.take() {
+            Some(error) => Err(error),
+            None => result.map_err(PlasticityRuntimeCallErrorV1::Topology),
+        }
     }
 }
 
@@ -259,11 +275,16 @@ impl RuntimeOperationV1 for SelfIterationParameterSubmissionV1 {
         })?;
 
         // From this call onward an Err can follow a physical registry write.
-        let product = parameter_product(self.request.clone(), stores, now).map_err(|error| {
+        let mut admission_guard = FinalPlasticityAdmissionV1::new(&recheck, now);
+        let product = parameter_product(self.request.clone(), stores, now, &mut || {
+            admission_guard.observe()
+        })
+        .map_err(|error| {
             iteration_error(SelfIterationRuntimeErrorV1::ParameterProductOutcomeUnknown(
                 error,
             ))
         })?;
+        drop(admission_guard);
         let terminal =
             finalize_self_iteration_parameter_receipt_v1(&self, &product, &stores.verifier, now)
                 .map_err(|error| {
@@ -317,11 +338,16 @@ impl RuntimeOperationV1 for SelfIterationTopologySubmissionV1 {
 
         // The original product validates all three signed roles before append.
         // All additional envelope, identity and budget fields were checked above.
-        let product = topology_product(self.request.clone(), stores, now).map_err(|error| {
+        let mut admission_guard = FinalPlasticityAdmissionV1::new(&recheck, now);
+        let product = topology_product(self.request.clone(), stores, now, &mut || {
+            admission_guard.observe()
+        })
+        .map_err(|error| {
             iteration_error(SelfIterationRuntimeErrorV1::TopologyProductOutcomeUnknown(
                 error,
             ))
         })?;
+        drop(admission_guard);
         let terminal =
             finalize_self_iteration_topology_receipt_v1(&self, &product).map_err(|error| {
                 iteration_error(SelfIterationRuntimeErrorV1::FinalizationOutcomeUnknown(
