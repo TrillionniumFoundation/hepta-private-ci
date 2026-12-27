@@ -1,0 +1,49 @@
+# Hepta WSP：2026-12-26 新增研究
+
+本目录与前一轮 `wsp_continuation_20261225_3b67` 分开，记录新增实验、实际模型身份与实际成本。Pocket4 Laya 与本轮 E6 研究 Actor 是两个不同模型。
+
+## 已完成的结果
+
+- Pocket4 当前 Laya checkpoint 的版本绑定读取、完整文件哈希核对、170 个张量元数据、2,379 个适配器参数数值检查，以及三个实际编辑层的低秩几何诊断。调度快照为 RUNNING=0 / ADMITTED=0，当前候选创建字段为 2026-11-04。
+- WSP4VLA 官方固定 commit 的 20 次机制实验，含配对错误、软保护冲突、联合求解和正交变换消融。这里只报告机制复现；官方源码未复制入本目录。
+- E6 原完整单时刻目标的 shared147 线性不可行性，用原始 binary64 特征构造精确有理对偶并独立重建检查。结论只针对固定锚定线性问题。
+- 六个可实现安全停止子集的 LP 提案，与同数据、同 49 维方向、同目标、同菜单的 6,144 步 Adam 对照。两者在 TRAIN 上改变同两个动作，四个完整 PMF 指标精确一致。
+- 第一次新留出：128 对 IID/OOD 世界、3 个完整 Actor、2 种环境律，实际完成 1,536 个完整条件 PMF 和 5,620 次模型前向。Direct 和 Adam 的 pooled mean 都下降；Direct 的 J 增加来自较少调用和较低尾部风险。18 个有限样本联合门全部未通过。
+- 标准库独立检查器重算全部 9,090 个浓缩界坐标及 72 个汇总下界。宽置信界表示总体证据不足，不等于证明总体退化。没有部署候选。
+
+## 第二轮机制消融已完成
+
+原生HIA时钟门在512对新样本中完成15,390次真实选择，全部完整预测字检查通过。1,024个世界、5臂、2种law共10,240个完整PMF；38,118次策略前向另加66次参考前向。Gated Direct与Gated Adam的pooled mean和J在两个law下仍下降，30组总体联合门全部未通过。独立标准库检查器重算15,150个浓缩界坐标。原生质量核也实际拒绝全部30组下界。
+
+执行作用域正确与价值改善是两个验收条件。动作审计还发现1次Direct/gated Direct把原本终止改成继续；只限制tick并不能禁止这种反转。下一机制据此明确要求只允许父继续→候选终止，并用完整条件收益分布比较收益。
+
+## 第三轮与第四批结果已完成
+
+第三轮七臂研究完成 1,024 个新世界、14,336 个完整条件分布和 63,400 次完整 Actor 前向。FOSD + Direct、FOSD + Adam 在两个 law 的 pooled mean、CVaR、调用和 J 上均取得经验改善；42 个原定总体联合门仍全部未通过。完整结果与同样本对照图见 [第四批研究报告](FOURTH_BATCH_FINDINGS.zh.md)。
+
+新模型条件统计利用解析守卫的非负结构，在原样本上得到额外抽样为零的尾积分下界：Direct 的 J 下界为 12431/157286400，Adam 为 743/31457280。其全世界模型律与抽样假设保留，不改变旧经验门结论。
+
+固定 TRAIN0000 的有限模型三分量受约束最优策略已完成精确全局上下界相等验证。9 字权重候选没有实现这个世界的最优策略；新的独立 46 字候选已通过 2,772 次完整 Actor 前向与 256 个 TRAIN PMF 验证，只改变预定状态。成功、失败和 Unknown 求解状态全部保留。
+
+工程增量包括已测三输出共享表示的约 2.34 倍接口 CPU 加速、实际 F64 参数写入与逆写、13 项故障恢复资格。数值执行、统计范围和机器证明支持分别记录。
+
+## 第五批：实际 Belief 修复与 Laya 同预算对照
+
+新的17字Belief候选已通过完整Actor与128个TRAIN联合分布检查；46字候选也已精确实现固定世界的受约束全局最优分布。真实Laya的原历史源码、父子同输入校准与实际LoRA增量已经重放核对。HIA参数正写、数值拒绝、逆写与宿主持久恢复已连接并推送运行时仓库。详见[第五批研究报告](FIFTH_BATCH_FINDINGS.zh.md)。这些新增事实不改变先前三轮总体质量门未通过的结果。
+
+## 阅读入口
+
+- [Pocket4 当前 checkpoint 去敏诊断](CHECKPOINT_AUDIT.public.json)
+- [WSP4VLA 与最新方法](official_solver/NEW_MECHANISM_AUDIT.zh.md)
+- [E6 数学与机制定位](math/E6_Weight_Editing_Findings_20261226_ZH.md)
+- [Direct 与 Adam 完整比较](comparison/E6_Direct_Adam_Comparison_20261226_ZH.md)
+- [实际留出经验包络](holdout/EMPIRICAL_POOLED_ENCLOSURES.json)
+- [总体统计下界](holdout/PAIRED_STATISTICS.json)
+- [独立统计复核](holdout/INDEPENDENT_BOUND_REVIEW.public.json)
+- [原生时钟门完整消融](clock_scope/audit/E6_Native_Clock_Ablation_Audit_20261226_ZH.md)
+- [六模块实际源码审计](SIX_MODULE_AUDIT_20261226_ZH.md)
+- [第三轮冻结设计](model_fosd/FOSD_HOLDOUT_DESIGN.json)
+- [第四批结果、精确规划与结构统计](FOURTH_BATCH_FINDINGS.zh.md)
+- [最新 Pocket4 状态](POCKET4_LATE_STATUS.public.json)
+
+本仓库为公开仓库。公开文件包括原创方法代码、协议、汇总和身份哈希；完整权重、逐状态激活、私有世界与 entropy 保存在独立私有证据包中。复现完整模型实验需要对应私有资产和原 TRAIN 输入索引，不能将公开汇总冒充完整数据包。代码使用既有环境；未修改生产交易、模型晋级或训练保护条件。

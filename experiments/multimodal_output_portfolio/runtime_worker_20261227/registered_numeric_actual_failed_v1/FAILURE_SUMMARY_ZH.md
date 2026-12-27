@@ -1,0 +1,11 @@
+# 注册数值分发的第一次实际运行
+
+实际normal作业 `1a2b5e7d892-d253-39ed2` 以退出码1结束。原始1059字节stdout与空stderr完整、持久保存，没有超时、取消或自动重试。此运行保持FAILED。
+
+原Rust分发器已接受36个输入artifact（6,780,109字节，835,449个tensor字与84个叶值字），并返回真实RuntimeReceipt。Receipt状态为Failed，authority为DENY_ALL，恢复语义为ReconcileSameOperation，没有授予候选部署能力。
+
+失败出现在科学入口的环境绑定：host启动脚本显式建立线程与PATH环境，但遗漏原normal的 `HEPTA_RUNTIME_JOB_ID`。Rust子进程转发逻辑原本存在，因父环境没有该值而未能继续传递。原科学运行器的 `bind_job` 因此在任何模型或native工作前拒绝，实际科学body没有返回。
+
+修复方向是把真实父normal身份沿host→Rust→worker传递，并保留每一层实际观测。不会填入预写ID、改掉原绑定检查或把该次失败重命名为成功。新源码使用不同操作身份，经独立环境资格与发布后再执行。
+
+完整125成员原档为15,521,165字节，SHA256 `bb745c30784916811bbc3ff5133607033242d97ba1b2f8ba951ce5161a291b74`，保留在原ROG路径。生产端已验证成员SHA、CRC和EOF；本次root读者读取并核验了小原件与normal日志，没有声称已把该大档完整下载到当前工作区。

@@ -1,0 +1,74 @@
+{
+  "automatic_trading": false,
+  "calendar_time_is_not_worker_admission": true,
+  "compatible_closed_coverage": {
+    "censored_reasons": {
+      "NO_PREDICTION_IN_FIXED_SLOT": 1601,
+      "OUTCOME_MISSING": 3,
+      "PATH_GAP": 3,
+      "PREDICTION_PROCESS_FAILED": 7
+    },
+    "counts": {
+      "CENSORED": 1614,
+      "OBSERVED": 475,
+      "pending": 0
+    },
+    "counts_scope": "PLANS_WITH_COMPATIBLE_FINAL_PROGRESS_ONLY_HISTORY_NOT_RECONSTRUCTED",
+    "eligible_closed_plans": 71,
+    "first_admission_denial_reasons": {
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB": 5,
+      "HOST_FULL_MEMORY_PSI_PRESSURE": 62,
+      "LATEST_SOURCE_QUOTE_NOT_FRESH": 18,
+      "OPERATOR_RESOURCE_HOLD": 2,
+      "OTHER_RESEARCH_WORKER_ACTIVE": 38,
+      "SOURCE_CONTINUITY_NOT_READY": 11,
+      "SOURCE_QUALITY_HOLD_NO_REFRESH_AUTHORITY": 11,
+      "VALUE_PRIORITY_FRESH_FLAT_ORIGINAL_REQUEST": 24
+    },
+    "first_admission_denial_scope": "FIRST_RECORDED_DENIAL_NOT_COMPLETE_CAUSAL_ATTRIBUTION",
+    "first_admission_denial_slots": 143,
+    "model_performance_result": false,
+    "no_prediction_dispositions": {
+      "ADMISSION_DENIAL_OBSERVED": 49,
+      "FUTILITY_SUPPRESSED": 1552
+    },
+    "observational_only": true,
+    "plans_with_diagnostics": 21,
+    "plans_without_diagnostics": 50
+  },
+  "control_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "control_observed_at": "2026-12-26T22:55:20.535000-05:00",
+  "current_candidate_no_forward_trial_is_not_performance_rejection": true,
+  "evaluation_observed_at": "2026-12-26T22:55:43.746000-05:00",
+  "historical_censored": 3431,
+  "historical_evaluation_counts": {
+    "REJECTED": 71
+  },
+  "historical_observed": 1005,
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "latest_candidate_registration": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "future_observations": 0,
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+    "registration_is_performance_result": false,
+    "state": "NO_FORWARD_TRIAL",
+    "trial_allocated": false
+  },
+  "new_training_calendar_eligible_at": "2026-12-27T17:15:00-05:00",
+  "orders_sent": 0,
+  "rejected_plan_status_is_not_by_itself_model_quality_evidence": true,
+  "schema": "hepta.wsp.pocket4.evaluation-coverage-audit.v1",
+  "scope": "saved actual status snapshots; no new prediction, gradient step, source replay or causal attribution",
+  "snapshot_atomic": false,
+  "source_private_snapshot_sha256": "fa56d0e1dad6fce42f5aebc7f079e90e038258a1a5c486048430e42d4d061898"
+}
