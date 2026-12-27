@@ -1,0 +1,75 @@
+[
+  {
+    "argv": [
+      "git",
+      "init",
+      "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.004479105002246797,
+    "stdout": "Initialized empty Git repository in /home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo/.git/\n",
+    "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.0011824429966509342,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo",
+      "fetch",
+      "--depth",
+      "1",
+      "--filter=blob:none",
+      "origin",
+      "fb4f2d505a8c58edb96bdec8c684ca86bce675c2"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 8.661819514003582,
+    "stdout": "",
+    "stderr": "From https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch            fb4f2d505a8c58edb96bdec8c684ca86bce675c2 -> FETCH_HEAD\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo",
+      "sparse-checkout",
+      "set",
+      "codex-rs/hepta-types",
+      "codex-rs/hepta-plasticity",
+      "tools/cells/generator_v3_hia_qualification_20261226"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.001317925998591818,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 8.09183093199681,
+    "stdout": "",
+    "stderr": "HEAD is now at fb4f2d5 fix(plasticity): bind mutation policy context before empty-signal generation\n"
+  }
+]

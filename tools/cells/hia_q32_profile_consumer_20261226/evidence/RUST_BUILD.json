@@ -1,0 +1,65 @@
+{
+  "status": "built",
+  "commands": [
+    {
+      "stage": "prepare",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/package/prepare_runner.py",
+        "--repo",
+        "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/repo",
+        "--destination",
+        "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/workspace"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.22953458099800628,
+      "stdout": "{\"workspace\": \"/home/qq/hepta-q32-profile-consumer-3aaa-20261226/workspace\", \"archive\": \"/home/qq/hepta-q32-profile-consumer-3aaa-20261226/workspace.tar.gz\", \"archive_sha256\": \"92a66929d0cc5329e5bdd8a12abc34499a88a52878bc5ea14be75056c5619412\", \"archive_bytes\": 227360, \"source_files\": 64}\n{\"production_revision\": \"fb4f2d505a8c58edb96bdec8c684ca86bce675c2\", \"production_source_modified\": false, \"transport_overlay\": [\"runner/src/main.rs\", \"runner/src/submitted.rs\"]}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "format",
+      "argv": [
+        "/home/qq/hepta-head-bank-3aaa-20261226/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0744924229948083,
+      "stdout": "",
+      "stderr": "cargo +1.96.0 fmt -p hepta-generator-v3-reference\n"
+    },
+    {
+      "stage": "rust-version",
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0076313930039759725,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": ""
+    },
+    {
+      "stage": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "hepta-generator-v3-reference"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 14.570266042006551,
+      "stdout": "",
+      "stderr": "   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.7\n   Compiling typenum v1.20.0\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling cpufeatures v0.2.17\n   Compiling zmij v1.0.19\n   Compiling cfg-if v1.0.4\n   Compiling serde_core v1.0.229\n   Compiling sha2 v0.10.9\n   Compiling serde_json v1.0.157\n   Compiling codex-hepta-types v0.0.0 (/home/qq/hepta-q32-profile-consumer-3aaa-20261226/workspace/hepta-types)\n   Compiling memchr v2.8.1\n   Compiling itoa v1.0.17\n   Compiling codex-hepta-plasticity v0.0.0 (/home/qq/hepta-q32-profile-consumer-3aaa-20261226/workspace/hepta-plasticity)\n   Compiling hepta-generator-v3-reference v0.0.0 (/home/qq/hepta-q32-profile-consumer-3aaa-20261226/workspace/runner)\n    Finished `release` profile [optimized] target(s) in 14.56s\n"
+    }
+  ],
+  "pending": null,
+  "executable": "/home/qq/hepta-q32-profile-consumer-3aaa-20261226/target/release/hepta-generator-v3-reference",
+  "executable_sha256": "26fc1d537720988b84cc7e41f555c8549c7c55372cb7abc129938ed793b4a233",
+  "source_manifest_sha256": "e2d1e59511e85a41a71e3cf94de648bd0f33671ab2bbc2ded9dae1fe766f172d",
+  "production_files_verified": 64
+}
