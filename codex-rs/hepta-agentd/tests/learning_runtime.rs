@@ -51,18 +51,24 @@ impl AgentdLearningPortsV1 for Stages {
         assert_eq!(generation, 2);
         assert!(!self.starts.contains(&stage));
         self.starts.push(stage);
-        let coordinator =
-            LearningIterationCoordinatorV1::from_snapshot(frozen.clone()).expect("snapshot");
+        let coordinator = LearningIterationCoordinatorV1::from_snapshot(frozen.clone())
+            .unwrap_or_else(|err| panic!("invalid {stage:?} fixture snapshot: {err}"));
         assert_eq!(coordinator.next_stage(), Some(stage));
-        let mut receipt = fixture::receipt(&coordinator);
-        receipt.observed_unix_seconds = owners::now_ms().expect("clock") / 1000;
+        let mut receipt = fixture::receipt(&coordinator)
+            .unwrap_or_else(|err| panic!("failed to produce {stage:?} receipt: {err}"));
+        receipt.observed_unix_seconds = owners::now_ms()
+            .unwrap_or_else(|err| panic!("missing {stage:?} timestamp: {err}"))
+            / 1000;
         if let Obs::Evaluation { disposition, .. } = &mut receipt.observation {
             *disposition = self.disposition;
         }
         if stage == Stage::Training {
             self.training = Some(receipt);
             if let Some(notice) = self.drop_notice.take() {
-                notice.send(()).expect("test listener");
+                assert!(
+                    notice.send(()).is_ok(),
+                    "training cancellation listener dropped"
+                );
                 return std::future::pending().await;
             }
             return None;
@@ -78,7 +84,7 @@ impl AgentdLearningPortsV1 for Stages {
     ) -> Option<Receipt> {
         assert_eq!((stage, generation), (Stage::Training, 2));
         self.reads += 1;
-        let mut receipt = self.training.clone().expect("persisted stage");
+        let mut receipt = self.training.clone()?;
         assert_eq!(receipt.predecessor, frozen.head_digest);
         if self.reads == 1 {
             receipt.actor_id = frozen.owners.evaluator.clone();
@@ -111,7 +117,7 @@ fn provision(host: &host::DriverHost, capture: &Capture) -> TestResult<Owner> {
             scope,
         },
     )
-    .expect("new learning journal"))
+    .map_err(|err| format!("initialize learning journal {err:?}"))?)
 }
 
 async fn qualification(disposition: LearningEvaluationDispositionV1) -> TestResult<()> {

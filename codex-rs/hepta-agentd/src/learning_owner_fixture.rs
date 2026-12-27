@@ -5,7 +5,8 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 pub(super) fn id(value: &str) -> StableId {
-    StableId::new(value).expect("id")
+    StableId::new(value)
+        .unwrap_or_else(|err| panic!("invalid learning fixture ID {value:?}: {err}"))
 }
 pub(super) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -22,7 +23,8 @@ pub(super) fn request() -> LearningIterationRequestV1 {
         evaluation_profile: digest("evaluation-profile"),
         selected_bundle: CellCompatibilityBundleV1 {
             artifact_id: id("artifact:base"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(1)
+                .unwrap_or_else(|err| panic!("invalid initial fixture generation: {err}")),
             components: CellBundleComponentsV1 {
                 base: digest("base"),
                 organ_adapter: Some(digest("adapter")),
@@ -76,14 +78,18 @@ pub(super) fn owners() -> LearningIterationOwnersV1 {
     }
 }
 
-pub(super) fn receipt(coordinator: &LearningIterationCoordinatorV1) -> LearningIterationReceiptV1 {
+pub(super) fn receipt(
+    coordinator: &LearningIterationCoordinatorV1,
+) -> Result<LearningIterationReceiptV1, Box<dyn std::error::Error + Send + Sync>> {
     let snapshot = coordinator.snapshot();
-    let stage = coordinator.next_stage().expect("stage");
+    let stage = coordinator
+        .next_stage()
+        .ok_or("completed iteration has no next receipt")?;
     let mut candidate = snapshot.request.selected_bundle.clone();
     candidate.artifact_id = id(&"x".repeat(128));
-    candidate.generation = candidate.generation.next().expect("generation");
+    candidate.generation = candidate.generation.next()?;
     candidate.components.cell_adapter = Some(digest("trained-adapter"));
-    let source_bundle = snapshot.request.selected_bundle.digest().expect("source");
+    let source_bundle = snapshot.request.selected_bundle.digest()?;
     candidate.training_lineage = Some(CellTrainingLineageV1 {
         source_bundle,
         dataset: digest("dataset"),
@@ -91,11 +97,7 @@ pub(super) fn receipt(coordinator: &LearningIterationCoordinatorV1) -> LearningI
         evaluation_profile: digest("evaluation-profile"),
     });
     candidate.rollback_predecessor = Some(source_bundle);
-    let candidate_bundle = coordinator
-        .candidate()
-        .unwrap_or(&candidate)
-        .digest()
-        .expect("candidate");
+    let candidate_bundle = coordinator.candidate().unwrap_or(&candidate).digest()?;
     let observation = match stage {
         LearningIterationStageV1::Experience => LearningIterationObservationV1::Experience {
             episode_digest: digest("episode"),
@@ -128,16 +130,15 @@ pub(super) fn receipt(coordinator: &LearningIterationCoordinatorV1) -> LearningI
         LearningIterationStageV1::Selection => LearningIterationObservationV1::Selection {
             candidate_bundle: coordinator
                 .next_task_bundle()
-                .expect("decision")
-                .digest()
-                .expect("bundle"),
+                .ok_or("missing fixture selection")?
+                .digest()?,
             selection_digest: digest("selection"),
         },
         LearningIterationStageV1::NextUse
             if coordinator.next_task_bundle() == Some(&snapshot.request.selected_bundle) =>
         {
             LearningIterationObservationV1::RetainedModelNextUse {
-                retained_bundle: snapshot.request.selected_bundle.digest().expect("baseline"),
+                retained_bundle: source_bundle,
                 state_partition: CellStatePartitionV1 {
                     principal_id: snapshot.request.principal_id.clone(),
                     agent_id: snapshot.request.agent_id.clone(),
@@ -153,9 +154,8 @@ pub(super) fn receipt(coordinator: &LearningIterationCoordinatorV1) -> LearningI
         LearningIterationStageV1::NextUse => LearningIterationObservationV1::NextUse {
             candidate_bundle: coordinator
                 .next_task_bundle()
-                .expect("decision")
-                .digest()
-                .expect("bundle"),
+                .ok_or("missing fixture selection")?
+                .digest()?,
             state_partition: CellStatePartitionV1 {
                 principal_id: snapshot.request.principal_id.clone(),
                 agent_id: snapshot.request.agent_id.clone(),
@@ -168,12 +168,12 @@ pub(super) fn receipt(coordinator: &LearningIterationCoordinatorV1) -> LearningI
             state_cutover_receipt: digest("state-cutover"),
         },
     };
-    LearningIterationReceiptV1 {
+    Ok(LearningIterationReceiptV1 {
         operation_id: snapshot.request.operation_id.clone(),
         predecessor: snapshot.head_digest,
         actor_id: snapshot.owners.owner(stage).clone(),
         evidence_digest: digest(&format!("{stage:?}")),
         observed_unix_seconds: 10 + snapshot.receipts.len() as u64,
         observation,
-    }
+    })
 }

@@ -56,16 +56,23 @@ pub(super) fn resume(scenario: Scenario, control: &str) -> TestResult<()> {
         scope,
     };
     let mut owner = Owner::recover(rw(here, "payload")?, rw(here, "witness")?, binding.clone())
-        .expect("process recovery");
+        .map_err(|err| format!("process recovery {err:?}"))?;
     assert_eq!(
-        owner.snapshot().expect("restored").head_digest.to_string(),
+        owner
+            .snapshot()
+            .map_err(|err| format!("restored {err:?}"))?
+            .head_digest
+            .to_string(),
         *head
     );
     assert_eq!(
         owner.reserve(u64::MAX),
         Ok(codex_hepta_agentd::AgentdLearningActionV1::Complete)
     );
-    let chosen = owner.selected().expect("valid").ok_or("selection")?;
+    let chosen = owner
+        .selected()
+        .map_err(|err| format!("valid {err:?}"))?
+        .ok_or("selection")?;
     assert_eq!(chosen.digest()?.to_string(), *selected);
     let decision = if chosen == &binding.request.selected_bundle {
         "abstain"
@@ -97,7 +104,9 @@ pub(super) fn resume(scenario: Scenario, control: &str) -> TestResult<()> {
         "read"
     };
     assert_eq!(decision, scenario.first());
-    let first = owner.snapshot().expect("first recovery");
+    let first = owner
+        .snapshot()
+        .map_err(|err| format!("first recovery {err:?}"))?;
     verify_files(here, first, chosen)?;
     let mut request = first.request.clone();
     let (run_id, task_receipt) = match &first.receipts.last().ok_or("first use")?.observation {
@@ -135,16 +144,18 @@ pub(super) fn resume(scenario: Scenario, control: &str) -> TestResult<()> {
         return Err("invalid test continuation directory".into());
     }
     let mut second = Owner::recover(rw(next, "payload")?, rw(next, "witness")?, next_binding)
-        .expect("continuation recovery");
+        .map_err(|err| format!("continuation recovery {err:?}"))?;
     assert_eq!(
         second.reserve(u64::MAX),
         Ok(codex_hepta_agentd::AgentdLearningActionV1::Complete)
     );
-    let final_state = second.snapshot().expect("second recovery");
+    let final_state = second
+        .snapshot()
+        .map_err(|err| format!("second recovery {err:?}"))?;
     assert_eq!(final_state.head_digest.to_string(), *next_head);
     let resumed = second
         .selected()
-        .expect("continuation choice")
+        .map_err(|err| format!("continuation choice {err:?}"))?
         .ok_or("selection")?;
     assert_eq!(resumed.digest()?.to_string(), *next_selected);
     verify_files(next, final_state, resumed)?;

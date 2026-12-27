@@ -316,7 +316,7 @@ impl Fit {
     async fn respond(&mut self, stage: Stage, snapshot: &Snapshot) -> TestResult<Option<Receipt>> {
         let coordinator = LearningIterationCoordinatorV1::from_snapshot(snapshot.clone())?;
         assert_eq!(coordinator.next_stage(), Some(stage));
-        let mut receipt = fixture::receipt(&coordinator);
+        let mut receipt = fixture::receipt(&coordinator)?;
         let observation = match stage {
             Stage::Experience => Obs::Experience {
                 episode_digest: self.source(snapshot)?.binding.outcome_support_digest()?,
@@ -462,7 +462,9 @@ impl AgentdLearningPortsV1 for Fit {
         if matches!(stage, Stage::Evaluation | Stage::NextUse) {
             self.pending = Some(snapshot.clone());
         }
-        self.respond(stage, snapshot).await.expect("real owner")
+        self.respond(stage, snapshot)
+            .await
+            .unwrap_or_else(|err| panic!("failed to start {stage:?}: {err}"))
     }
 
     async fn read_back(
@@ -475,7 +477,7 @@ impl AgentdLearningPortsV1 for Fit {
         assert!(matches!(stage, Stage::Evaluation | Stage::NextUse));
         self.respond(stage, snapshot)
             .await
-            .expect("observation readback")
+            .unwrap_or_else(|err| panic!("failed to read back {stage:?}: {err}"))
     }
 }
 
@@ -733,7 +735,7 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
     assert_eq!(recovered.snapshot(), Ok(done.as_ref()));
     let chosen = recovered
         .selected()
-        .expect("read")
+        .map_err(|err| format!("read {err:?}"))?
         .ok_or("selected")?
         .clone();
     assert_eq!(chosen.digest()?.as_array(), selected.as_slice());

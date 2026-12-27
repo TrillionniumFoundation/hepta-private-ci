@@ -9,7 +9,7 @@ fn fresh(binding: &Binding) -> TestResult<Owner> {
         tempfile::tempfile()?,
         binding.clone(),
     )
-    .expect("new continuation journal"))
+    .map_err(|err| format!("new continuation journal {err:?}"))?)
 }
 
 pub(super) struct CompletedRound {
@@ -96,7 +96,7 @@ pub(super) async fn second_round(
         File::create_new(dir.join("witness"))?,
         binding.clone(),
     )
-    .expect("fresh journal");
+    .map_err(|err| format!("fresh journal {err:?}"))?;
     assert_eq!(
         lane.continue_after_use(done.head_digest, owner, source)
             .await,

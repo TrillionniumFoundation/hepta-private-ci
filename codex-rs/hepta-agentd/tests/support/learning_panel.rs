@@ -5,6 +5,9 @@ use codex_hepta_agentd::AgentdTerminalComparisonV1 as Item;
 use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
 use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
 
+#[path = "learning_routed.rs"]
+mod routed;
+
 pub(super) fn closed_result(
     root: &Path,
     snapshot: &Snapshot,
@@ -115,11 +118,11 @@ async fn exercise_use(
     let setup::Trained {
         server,
         mut host,
-        mut lane,
+        lane: (mut lane, mut inbox),
         mut control,
         binding,
         mut ports,
-    } = setup::through_training(request, turns).await?;
+    } = routed::through_training(request, turns).await?;
     let directory = ports.storage.path().to_path_buf();
     let bytes = std::fs::read(directory.join("candidate"))?;
     assert!(open(&ports, plan.clone(), &bytes[1..]).await.is_err());
@@ -190,10 +193,7 @@ async fn exercise_use(
     persist(&directory.join("reservation"), &ticket)?;
     ports.selection_evidence = Some(pin);
     ports.evaluation = Some(decision);
-    assert_eq!(
-        lane.drive(&mut ports).await,
-        Ok(Progress::Pending(Stage::NextUse))
-    );
+    let next = routed::select(&mut lane, &mut inbox, &mut ports, expected).await?;
 
     let update = expected == LearningEvaluationDispositionV1::Qualified;
     let selected = std::fs::read(directory.join("selection"))?;
@@ -212,7 +212,6 @@ async fn exercise_use(
         ports.read_candidate()?
     };
     assert_eq!(action, if update { "read" } else { "abstain" });
-    let next = ports.pending.clone().ok_or("missing use reservation")?;
     let ticket = std::fs::read(directory.join("reservation"))?;
     let (reserved, expected_action) = PendingUse::expected_use(&next, &selected, &ticket)?;
     assert_eq!(reserved, run);
@@ -330,9 +329,13 @@ async fn exercise_use(
         );
         assert_eq!(std::fs::metadata(directory.join("payload"))?.len(), prior);
         ports.used = None;
+        assert_eq!(lane.drive().await, Ok(Progress::Pending(Stage::NextUse)));
         assert_eq!(
-            lane.drive(&mut ports).await,
-            Ok(Progress::Pending(Stage::NextUse))
+            lane.take_pending_use(),
+            Some((
+                codex_hepta_agentd::AgentdLearningActionV1::ReadBack(Stage::NextUse),
+                &next
+            ))
         );
         assert_eq!(host.records().await?.len(), usize::from(turns) * 2);
         host.shutdown().await;
@@ -366,11 +369,18 @@ async fn exercise_use(
             .await
             .is_err()
     );
-    let Ok(Progress::Complete(done)) = lane.drive(&mut ports).await else {
+    let Ok(Progress::Complete(done)) = lane.drive().await else {
         return Err("missing durable use".into());
     };
     assert_eq!(done.receipts.len(), if update { 7 } else { 6 });
-    assert_eq!(ports.dispatched.len(), done.receipts.len());
+    let stages: Vec<_> = next
+        .receipts
+        .iter()
+        .map(|r| r.observation.stage())
+        .collect();
+    assert_eq!(ports.dispatched, stages);
+    assert_eq!(next.receipts, done.receipts[..done.receipts.len() - 1]);
+    assert!(lane.take_pending_use().is_none());
     assert_eq!(host.records().await?.len(), usize::from(turns) * 2);
     assert!(window.read_back(&pairs).await.is_err());
     drop(window);
@@ -401,7 +411,7 @@ async fn exercise_use(
     assert!(closed_result(&history, &done, &selected, &ticket).is_err());
     let chosen = recovered
         .selected()
-        .expect("read")
+        .map_err(|err| format!("read {err:?}"))?
         .ok_or("selected")?
         .clone();
     assert_eq!(chosen.digest()?.as_array(), selected.as_slice());

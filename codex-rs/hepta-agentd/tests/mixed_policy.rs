@@ -100,7 +100,7 @@ impl Case {
 
 // The ExactMatch fixture needs a static key. Precompute a small public
 // vocabulary of possible outputs, independent of any answers.
-fn target(bits: u32) -> &'static str {
+fn target(bits: u32) -> TestResult<&'static str> {
     static KEYS: OnceLock<BTreeMap<u32, String>> = OnceLock::new();
     KEYS.get_or_init(|| {
         (0u32..1 << 18)
@@ -109,7 +109,8 @@ fn target(bits: u32) -> &'static str {
             .collect()
     })
     .get(&bits)
-    .expect("bounded key")
+    .map(String::as_str)
+    .ok_or_else(|| "set target outside the fixture vocabulary".into())
 }
 
 fn panel(raw: &[u8]) -> TestResult<Vec<Case>> {
@@ -175,6 +176,8 @@ fn checks_masks_before_request() {
     assert!(panel(&[valid.clone(), valid.clone()].concat()).is_err());
     assert!(panel(&valid[1..]).is_err());
     assert!(panel(&[]).is_err());
+    assert!(target(1 << 18).is_err());
+    assert!(target(0b1111).is_err());
 }
 
 async fn run(root: Option<&Path>) -> TestResult<()> {
@@ -205,13 +208,9 @@ async fn run(root: Option<&Path>) -> TestResult<()> {
         } else {
             let row = rows[index - 1];
             let name = row.identity();
+            let key = target(row.truth)?;
             host.admit_action(&name, row.action()).await?;
-            (
-                name,
-                format!("set-{:05x}", row.chosen),
-                target(row.truth),
-                row.action(),
-            )
+            (name, format!("set-{:05x}", row.chosen), key, row.action())
         };
         assert_eq!(
             host.original.decision.selected_candidate_id.as_str(),
@@ -285,10 +284,10 @@ async fn run(root: Option<&Path>) -> TestResult<()> {
         file.write_all(&receipt)?;
         file.sync_all()?;
     } else {
-        let values: Vec<_> = receipt
-            .chunks_exact(BYTES + 8)
-            .map(|r| i64::from_le_bytes(r[BYTES..].try_into().expect("Q32")))
-            .collect();
+        let mut values = Vec::new();
+        for row in receipt.chunks_exact(BYTES + 8) {
+            values.push(i64::from_le_bytes(row[BYTES..].try_into()?));
+        }
         assert_eq!(values, [1_i64 << 32, 0, 0, 1_i64 << 32]);
     }
     Ok(())

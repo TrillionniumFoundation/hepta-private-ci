@@ -564,11 +564,13 @@ fn cold(input: &str) -> TestResult<()> {
         owner.reserve(u64::MAX),
         Ok(codex_hepta_agentd::AgentdLearningActionV1::Complete)
     );
-    let snapshot = owner.snapshot().expect("recovered state");
+    let snapshot = owner
+        .snapshot()
+        .map_err(|err| format!("recovered state {err:?}"))?;
     assert_eq!(snapshot.head_digest.to_string(), *head);
     let chosen = owner
         .selected()
-        .expect("valid state")
+        .map_err(|err| format!("valid state {err:?}"))?
         .ok_or("missing model")?;
     assert_eq!(chosen.digest()?.to_string(), *selection);
     restart::verify_files(here, snapshot, chosen)?;

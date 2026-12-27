@@ -16,11 +16,15 @@ mod fixture;
 use fixture::digest;
 use fixture::id;
 use fixture::owners;
-use fixture::receipt;
 use fixture::request;
 
 const DATA: &str = "receipts";
 const LOG: &str = "commits";
+
+fn receipt(coordinator: &LearningIterationCoordinatorV1) -> LearningIterationReceiptV1 {
+    fixture::receipt(coordinator)
+        .unwrap_or_else(|err| panic!("journal fixture receipt failed: {err}"))
+}
 
 fn binding() -> Binding {
     let request = request();

@@ -50,10 +50,14 @@ fn checked_value(index: u8, route: u8, data: &[u8; 38]) -> Result<FixedQ32, Stri
     if route > 3 || data[..3] != [index, route, delivery] || !(1..=4).contains(&data[3]) {
         return Err("wrong route or delivery".to_string());
     }
-    let scale = u128::from_le_bytes(data[4..20].try_into().expect("scale"));
-    let prior = i64::from_le_bytes(data[20..28].try_into().expect("prior"));
-    let actual = i64::from_le_bytes(data[28..36].try_into().expect("forecast"));
-    let reported = i16::from_le_bytes(data[36..38].try_into().expect("HIA"));
+    let scale = u128::from_le_bytes(data[4..20].try_into().map_err(|_| "invalid scale width")?);
+    let prior = i64::from_le_bytes(data[20..28].try_into().map_err(|_| "invalid prior width")?);
+    let actual = i64::from_le_bytes(
+        data[28..36]
+            .try_into()
+            .map_err(|_| "invalid forecast width")?,
+    );
+    let reported = i16::from_le_bytes(data[36..38].try_into().map_err(|_| "invalid HIA width")?);
     if scale == 0 || (route == 0 && prior != actual) {
         return Err("forecast scale or hold".to_string());
     }
@@ -63,7 +67,8 @@ fn checked_value(index: u8, route: u8, data: &[u8; 38]) -> Result<FixedQ32, Stri
             return Err("residual domain".to_string());
         }
         let numerator = magnitude * magnitude * 1024 * u128::from(data[3]);
-        Ok(i64::try_from((numerator / scale).min(1024)).expect("capped"))
+        i64::try_from((numerator / scale).min(1024))
+            .map_err(|_| "loss outside capped domain".to_string())
     };
     let net = loss(prior)? - loss(actual)? - i64::from(delivery) * 8;
     if i64::from(reported) != net {

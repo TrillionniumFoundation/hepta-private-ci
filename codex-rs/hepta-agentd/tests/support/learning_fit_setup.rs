@@ -1,10 +1,10 @@
 //! Shared A sequence through the first durable evaluation reservation.
 use super::*;
 
-pub(super) struct Trained {
+pub(super) struct Trained<L = codex_hepta_agentd::AgentdLearningHandleV1> {
     pub(super) server: wiremock::MockServer,
     pub(super) host: host::DriverHost,
-    pub(super) lane: codex_hepta_agentd::AgentdLearningHandleV1,
+    pub(super) lane: L,
     pub(super) control: DurableInferenceControl,
     pub(super) binding: Binding,
     pub(super) ports: Fit,
@@ -29,24 +29,47 @@ pub(super) async fn train_questions(
 }
 
 pub(super) async fn train_scored(
-    mut request: LearningIterationRequestV1,
+    request: LearningIterationRequestV1,
     expected_turns: u8,
     questions: usize,
     scoring: impl Fn(usize, &'static str) -> observer::ObserverMode,
 ) -> TestResult<Trained> {
+    let (mut ready, owner, last) =
+        prepare(request, expected_turns, questions, scoring, |config, _| {
+            Ok(config.install_terminal_learning()?)
+        })
+        .await?;
+    assert_eq!(ready.lane.bind(owner, last).await, Ok(()));
+    assert_eq!(
+        ready.lane.drive(&mut ready.ports).await,
+        Ok(Progress::Pending(Stage::Evaluation))
+    );
+    Ok(ready)
+}
+
+pub(super) async fn prepare<L>(
+    mut request: LearningIterationRequestV1,
+    expected_turns: u8,
+    questions: usize,
+    scoring: impl Fn(usize, &'static str) -> observer::ObserverMode,
+    install: impl FnOnce(&mut codex_hepta_agentd::AgentdConfig, Digest32) -> TestResult<L>,
+) -> TestResult<(Trained<L>, Owner, Capture)> {
     let server = responses::start_mock_server().await;
     let mut handle = None;
-    let mut host =
-        host::DriverHost::start_configured(&server.uri(), expected_turns, |mut config, _, _| {
-            handle = Some(config.install_terminal_learning()?);
+    let mut host = host::DriverHost::start_configured(
+        &server.uri(),
+        expected_turns,
+        |mut config, _, signing| {
+            handle = Some(install(&mut config, signing.verifier.trust_digest())?);
             assert!(matches!(
                 config.install_terminal_learning(),
                 Err(codex_hepta_agentd::AgentdError::Invalid(_))
             ));
             Ok(config)
-        })
-        .await?;
-    let mut lane = handle.ok_or("host lane")?;
+        },
+    )
+    .await?;
+    let lane = handle.ok_or("host lane")?;
     let capacity = if questions > 1 { 32 } else { 16 };
     let mut control = DurableInferenceControl::open(host.root.path().join("driver"), capacity)?;
     let mut captures = Vec::new();
@@ -105,7 +128,7 @@ pub(super) async fn train_scored(
         owners,
         scope,
     };
-    let mut ports = Fit {
+    let ports = Fit {
         handle: host.handle.clone(),
         keys: Arc::clone(&host.signing),
         policy: host.policy.clone(),
@@ -126,18 +149,17 @@ pub(super) async fn train_scored(
         File::create_new(directory.join("witness"))?,
         binding.clone(),
     )
-    .expect("initialize");
-    assert_eq!(lane.bind(owner, last).await, Ok(()));
-    assert_eq!(
-        lane.drive(&mut ports).await,
-        Ok(Progress::Pending(Stage::Evaluation))
-    );
-    Ok(Trained {
-        server,
-        host,
-        lane,
-        control,
-        binding,
-        ports,
-    })
+    .map_err(|err| format!("initialize {err:?}"))?;
+    Ok((
+        Trained {
+            server,
+            host,
+            lane,
+            control,
+            binding,
+            ports,
+        },
+        owner,
+        last,
+    ))
 }
