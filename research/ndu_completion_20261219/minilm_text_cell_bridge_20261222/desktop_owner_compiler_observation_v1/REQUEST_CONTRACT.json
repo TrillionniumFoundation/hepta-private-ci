@@ -75,3 +75,142 @@
     "cgroup_files_per_ancestor": 7,
     "cgroup_file_bytes": 4096,
     "directory_enumerations": 0,
+    "stdout_bytes": 4194304,
+    "individual_raw_profile_json_bytes": 1048576,
+    "file_writes_except_stdout": 0,
+    "network_requests": 0,
+    "children": 0,
+    "compiler_invocations": 0,
+    "model_or_third_party_numeric_imports": 0,
+    "explicit_foreign_function_calls": 0,
+    "kernel_file_cap_boundary": "Reaching the declared cap without observed EOF fails closed; no extra byte is read beyond the maps/mountinfo/meminfo/cgroup file cap.",
+    "ordinary_file_eof_probe": "One requested EOF probe byte is accounted in global read/request budgets; accepted full hashes require empty EOF."
+  },
+  "accounting_scope": "Application reads and filesystem metadata are counted exactly. CPython startup, source transport, and standard-library import internals are outside these counters and must remain within the outer H process/time/memory bounds. No resource reservation is claimed.",
+  "plan_contract": {
+    "unchanged_files": 97,
+    "unchanged_manifests": 5,
+    "unchanged_fixed_count": 7,
+    "only_fixed_path_change": {
+      "from": "/usr/bin/python3.14",
+      "to": "/usr/bin/python3.12"
+    },
+    "current_manifest_and_fixed_pins": "fresh observed bytes and SHA256; original pins are historical comparison only",
+    "compiler_profile_schema": "ndu.owner.compiler-profile.v1",
+    "compiler_execution": false
+  },
+  "observation_method": {
+    "file_passes": 2,
+    "whole_file_sha256": true,
+    "before_after_file_metadata": [
+      "st_dev",
+      "st_ino",
+      "st_mode",
+      "st_uid",
+      "st_gid",
+      "st_nlink",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "alias_evidence": "Named path metadata, canonical result, actual link text, symlink chain, directory identities; global after recheck",
+    "owner_names": [
+      "python",
+      "ctypes_init_py",
+      "ctypes_init_pyc",
+      "ctypes_endian_pyc",
+      "ctypes_endian_py",
+      "ctypes_extension",
+      "hashlib_extension",
+      "loader",
+      "libc",
+      "libcrypto",
+      "libexpat",
+      "libffi",
+      "libm",
+      "libz",
+      "libzstd"
+    ],
+    "role_sources": "Actual sys.executable, imported stdlib __file__/__cached__, exact current /proc/self/maps family, then fixed ABI soname canonical resolution only",
+    "no_guessed_release_suffixes": true,
+    "no_pyc_creation": true,
+    "no_package_installation": true,
+    "capacity": "Before/after /dev/shm statvfs, full bounded mountinfo and meminfo, and the visible current cgroup-v2 ancestry",
+    "unsupported_cgroup_layout": "reported incomplete and cannot become eligible",
+    "complete_sys_version": "actual sys.version, never reconstructed",
+    "role_size_guard": "Owner role size cap is applied before its first content read; second pass rejects growth beyond the first observed byte length before reading."
+  },
+  "output": {
+    "schema": "hepta.minilm.desktop-identity-observation.v1",
+    "ordinary_and_raw_profiles": [
+      "tool_plan",
+      "compiler_profile",
+      "owner_runtime"
+    ],
+    "exact_raw_pin_rule": "For each profile, <name>_raw is the exact ASCII JSON text including trailing LF; <name>_pin is its byte length and SHA256.",
+    "raw_role_descriptor": "owner_roles plus owner_role_evidence; missing roles remain null with explicit absence evidence",
+    "pending_host_epoch": "host_epoch_proposal keeps ready=false and observation_H/result pin null for Root binding",
+    "status": [
+      "prefix",
+      "first_error",
+      "errors",
+      "close_errors",
+      "actual_counts",
+      "work_complete",
+      "final_checks_complete",
+      "observation_complete",
+      "pending_ready"
+    ],
+    "resources": [
+      "capacity_before",
+      "capacity_after"
+    ],
+    "maps": [
+      "maps_before",
+      "maps_after"
+    ],
+    "exact_read_evidence": [
+      "objects_before",
+      "objects_after",
+      "aliases_before",
+      "aliases_after"
+    ],
+    "exit_status": {
+      "0": "complete observation eligible for Root acceptance, still ready=false",
+      "2": "bounded negative/incomplete observation with JSON",
+      "3": "stdout delivery failed or deadline interrupted output; H must not accept a truncated document"
+    }
+  },
+  "acceptance": {
+    "outer_H_required": "Original H completion, exit status 0, complete stdout, exact result bytes/hash, no truncation",
+    "required_result_conditions": [
+      "observation_complete=true",
+      "first_error=null",
+      "close_errors=[]",
+      "work_complete=true",
+      "final_checks_complete=true",
+      "compiler_profile_complete=true",
+      "tool_plan_complete=true",
+      "owner_runtime_complete=true",
+      "resource_observations_complete=true",
+      "pending_ready.eligible_for_Root_acceptance=true"
+    ],
+    "actual_epoch_requires_Root_publication": true,
+    "compiler_or_numeric_success_claimed": false
+  },
+  "missing_role_contract": {
+    "old_split_host_blob": "8df226e8b69bd8bf7d435a0b60e912b9b1d28b51",
+    "no_old_source_changes": true,
+    "potentially_compatible_absences": [
+      "ctypes_init_pyc",
+      "ctypes_endian_pyc",
+      "libzstd"
+    ],
+    "required_action_if_absent": "Do not fabricate. Preserve the old split source. A new desktop-only descriptor contract must bind explicit observed absence and verify it before/after, retain all fifteen role names with null only for observed optional absences, and derive runtime path set/count from non-null observed paths. ROG keeps the original strict fifteen. Other missing roles block readiness.",
+    "actual_absence_not_yet_observed": true
+  },
+  "preserved_draft_source_git_blobs": [
+    "5d20ff7934be260520479466933d7123107e48de",
+    "67c3685351dbfb5ca0f911581ba8bb817728cfd3"
+  ]
+}
