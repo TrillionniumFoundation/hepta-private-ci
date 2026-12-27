@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="6" skipped="0" failures="3" errors="0" uuid="afef8e09-cfab-43fb-8069-c52ef96abcf5" timestamp="2026-12-27T05:25:05.592-05:00" time="0.065">
+    <testsuite name="codex-hepta-plasticity" tests="6" skipped="0" errors="0" failures="3">
+        <testcase name="generator_v3::context_tests::policy_integrity_is_checked_before_profile_context" classname="codex-hepta-plasticity" timestamp="2026-12-27T05:25:05.597-05:00" time="0.016"/>
+        <testcase name="generator_v3::context_tests::empty_signals_reject_another_policy_window_digest" classname="codex-hepta-plasticity" timestamp="2026-12-27T05:25:05.601-05:00" time="0.036">
+            <failure message="thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_window_digest&apos; (511) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:77:5" type="test failure with exit code 101">thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_window_digest&apos; (511) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:77:5:
+assertion `left == right` failed
+  left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(&quot;f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87&quot;), window: ProposalWindowV2 { window_id: StableId(BoundedText(&quot;window:context&quot;)), window_digest: Digest32(&quot;ff406184c9f950eb7ce863f873b6ff540fce33ad1c8885ee9899c29835633746&quot;) }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(&quot;layer:1&quot;)), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(&quot;candidate:no-change:b1f37feddae9ddb4f12dfc318d963dab7c2e2bb18115e5f456fb909ea2c81cd2&quot;)), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(&quot;a2a338791092bb7dbced488b54b88489511f559631e10643994658813b37ecb9&quot;) })
+ right: Err(MutationPolicy(WindowMismatch))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test generator_v3::context_tests::empty_signals_reject_another_policy_window_digest ... FAILED
+
+failures:
+
+failures:
+    generator_v3::context_tests::empty_signals_reject_another_policy_window_digest
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_window_digest&apos; (511) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:77:5:
+assertion `left == right` failed
+  left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(&quot;f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87&quot;), window: ProposalWindowV2 { window_id: StableId(BoundedText(&quot;window:context&quot;)), window_digest: Digest32(&quot;ff406184c9f950eb7ce863f873b6ff540fce33ad1c8885ee9899c29835633746&quot;) }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(&quot;layer:1&quot;)), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(&quot;candidate:no-change:b1f37feddae9ddb4f12dfc318d963dab7c2e2bb18115e5f456fb909ea2c81cd2&quot;)), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(&quot;a2a338791092bb7dbced488b54b88489511f559631e10643994658813b37ecb9&quot;) })
+ right: Err(MutationPolicy(WindowMismatch))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="generator_v3::context_tests::empty_signals_reject_another_policy_artifact" classname="codex-hepta-plasticity" timestamp="2026-12-27T05:25:05.605-05:00" time="0.036">
+            <failure message="thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_artifact&apos; (512) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:57:5" type="test failure with exit code 101">thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_artifact&apos; (512) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:57:5:
+assertion `left == right` failed
+  left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(&quot;2b66f183a9d4f8525bbed6e2ae42542f24ac8ca5a669d615c90f287812894d56&quot;), window: ProposalWindowV2 { window_id: StableId(BoundedText(&quot;window:context&quot;)), window_digest: Digest32(&quot;9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6&quot;) }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(&quot;layer:1&quot;)), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(&quot;candidate:no-change:f3facf2b1e7718ca95e7e32589b8d46a53b7fe12b093797aa4b2f63b26f7d7f2&quot;)), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(&quot;d83abd53b98770261f984547a5ee1642036ed0e48b584a3d95af2fcb9477a195&quot;) })
+ right: Err(MutationPolicy(ArtifactMismatch))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test generator_v3::context_tests::empty_signals_reject_another_policy_artifact ... FAILED
+
+failures:
+
+failures:
+    generator_v3::context_tests::empty_signals_reject_another_policy_artifact
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.01s
+
+</system-out>
+            <system-err>
+thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_artifact&apos; (512) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:57:5:
+assertion `left == right` failed
+  left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(&quot;2b66f183a9d4f8525bbed6e2ae42542f24ac8ca5a669d615c90f287812894d56&quot;), window: ProposalWindowV2 { window_id: StableId(BoundedText(&quot;window:context&quot;)), window_digest: Digest32(&quot;9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6&quot;) }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(&quot;layer:1&quot;)), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(&quot;candidate:no-change:f3facf2b1e7718ca95e7e32589b8d46a53b7fe12b093797aa4b2f63b26f7d7f2&quot;)), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(&quot;d83abd53b98770261f984547a5ee1642036ed0e48b584a3d95af2fcb9477a195&quot;) })
+ right: Err(MutationPolicy(ArtifactMismatch))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="generator_v3::context_tests::empty_signals_reject_another_policy_window_id" classname="codex-hepta-plasticity" timestamp="2026-12-27T05:25:05.605-05:00" time="0.040">
+            <failure message="thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_window_id&apos; (513) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:67:5" type="test failure with exit code 101">thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_window_id&apos; (513) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:67:5:
+assertion `left == right` failed
+  left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(&quot;f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87&quot;), window: ProposalWindowV2 { window_id: StableId(BoundedText(&quot;window:other&quot;)), window_digest: Digest32(&quot;9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6&quot;) }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(&quot;layer:1&quot;)), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(&quot;candidate:no-change:753b0c7e3ddce97950d5b4915225dff98f5ead1e9183aa892e3551f7f89bad59&quot;)), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(&quot;d3f46cf3185472bcce4335d24511f3e964acde207e1af8fedbd5660020b670ad&quot;) })
+ right: Err(MutationPolicy(WindowMismatch))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>
+            <system-out>
+running 1 test
+test generator_v3::context_tests::empty_signals_reject_another_policy_window_id ... FAILED
+
+failures:
+
+failures:
+    generator_v3::context_tests::empty_signals_reject_another_policy_window_id
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+</system-out>
+            <system-err>
+thread &apos;generator_v3::context_tests::empty_signals_reject_another_policy_window_id&apos; (513) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:67:5:
+assertion `left == right` failed
+  left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32(&quot;f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87&quot;), window: ProposalWindowV2 { window_id: StableId(BoundedText(&quot;window:other&quot;)), window_digest: Digest32(&quot;9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6&quot;) }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText(&quot;layer:1&quot;)), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText(&quot;candidate:no-change:753b0c7e3ddce97950d5b4915225dff98f5ead1e9183aa892e3551f7f89bad59&quot;)), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32(&quot;d3f46cf3185472bcce4335d24511f3e964acde207e1af8fedbd5660020b670ad&quot;) })
+ right: Err(MutationPolicy(WindowMismatch))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</system-err>
+        </testcase>
+        <testcase name="generator_v3::context_tests::present_zero_and_nonzero_signals_still_require_the_same_context" classname="codex-hepta-plasticity" timestamp="2026-12-27T05:25:05.605-05:00" time="0.042"/>
+        <testcase name="generator_v3::context_tests::valid_context_preserves_all_four_coverage_terminals" classname="codex-hepta-plasticity" timestamp="2026-12-27T05:25:05.605-05:00" time="0.052"/>
+    </testsuite>
+</testsuites>

@@ -1,6 +1,8 @@
 import importlib.util
 import json
 import pathlib
+import subprocess
+import sys
 import unittest
 
 MODULE_PATH = pathlib.Path(__file__).with_name("scale_matrix.py")
@@ -142,12 +144,61 @@ class ScaleMatrixTests(unittest.TestCase):
         )
         self.assertEqual(scale_matrix.validate_result(result), [])
 
+    def test_integer_metrics_do_not_require_conversion_to_float(self):
+        result = self.complete_result()
+        result["metrics"] = {key: 10**1000 for key in scale_matrix.REQUIRED_METRICS}
+        result["metrics"]["task_utility"] *= -1
+        self.assertEqual(scale_matrix.validate_result(result), [])
+
     def test_missing_metric_does_not_become_zero(self):
         result = self.complete_result()
         del result["metrics"]["rss_bytes"]
         self.assertEqual(
             scale_matrix.validate_result(result), ["metrics.rss_bytes is required"]
         )
+
+    def test_cli_rejects_malformed_json_without_traceback(self):
+        for value in ["", "{", '{"size": }']:
+            with self.subTest(value=value):
+                process = subprocess.run(
+                    [sys.executable, str(MODULE_PATH), "validate", "-"],
+                    input=value,
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                )
+                self.assertEqual(process.returncode, 1)
+                self.assertEqual(process.stdout, "")
+                self.assertIn("invalid JSON:", process.stderr)
+                self.assertNotIn("Traceback", process.stderr)
+
+    def test_cli_rejects_nonfinite_metric(self):
+        result = self.complete_result()
+        result["metrics"]["task_utility"] = float("nan")
+        process = subprocess.run(
+            [sys.executable, str(MODULE_PATH), "validate", "-"],
+            input=json.dumps(result),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(process.returncode, 1)
+        self.assertEqual(process.stdout, "")
+        self.assertEqual(process.stderr, "metrics.task_utility must be a finite number\n")
+
+    def test_cli_accepts_integer_metrics_beyond_float_range(self):
+        result = self.complete_result()
+        result["metrics"]["rss_bytes"] = 10**1000
+        process = subprocess.run(
+            [sys.executable, str(MODULE_PATH), "validate", "-"],
+            input=json.dumps(result),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(process.returncode, 0)
+        self.assertEqual(process.stdout, "valid qualification result shape\n")
+        self.assertEqual(process.stderr, "")
 
 
 if __name__ == "__main__":

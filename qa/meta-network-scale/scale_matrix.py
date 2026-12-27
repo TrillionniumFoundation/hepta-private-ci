@@ -124,7 +124,11 @@ def main(argv: list[str]) -> int:
         json.dump(build_plan(), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0
-    result = json.load(args.result)
+    try:
+        result = json.load(args.result)
+    except ValueError as error:
+        print(f"invalid JSON: {error}", file=sys.stderr)
+        return 1
     errors = validate_result(result)
     if errors:
         for error in errors:

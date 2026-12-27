@@ -1,0 +1,102 @@
+{
+  "adaptive_acceptance": {
+    "armijo_fraction_denominator": 4,
+    "armijo_fraction_numerator": 1,
+    "on_computed_zero_shared_gradient": "Stop before native invocation and report unused budget; no claim of exact stationarity.",
+    "on_reject": "Hold current parameters, log the candidate as rejected, shrink the next step by floor division by 2; a rejection at minimum step ends the fit. Never retry an unresolved native call.",
+    "on_zero_actual_update": "Log candidate and both scalar calls, hold current parameters, stop, and report unused proposal budget.",
+    "predicate": "Require the outward interval lower bound on the exact training directional derivative to be strictly positive, and interval lower bound on U(candidate)-U(current) >= outward upper bound of (1/4)*max(0,directional_derivative_upper)+1e-12. This additive floor is fixed.",
+    "strict_improvement_floor_decimal": "0.000000000001",
+    "target": "Exact real Bellman objective defined by the saved binary64 world constants and exact Q32 policy coordinates."
+  },
+  "assessment_order": "Finish and save all new-family fits, all regression fits, and native receipt before generating any new-family assessment worlds. No regression assessment is generated.",
+  "assessment_seed_offset": 51000000,
+  "assessment_worlds": 32,
+  "cost_scope": "Common maximum candidate budget, not equal realized candidate count. All diagnostic gradient/reference/candidate scores, interval certification, rejected proposals, native calls and fsync costs included. Report actual CPU/wall and no full-lifecycle or equal-FLOP claim.",
+  "delta_bound_q32": 134217728,
+  "failure_scope": "One distinct owned attempt, no replacement seed, outcome-based parameter change or automatic rerun. Preserve partial outputs.",
+  "fixed_acceptance": "Accept every nonzero actual projected proposal, including observed training decreases. Stop after the first zero actual update and count that candidate as rejected/stopped.",
+  "frozen_T4_source_commit": "42a5717d4c79f04160998724c8efb3b3eb366475",
+  "gradient_absolute_limit": 12,
+  "horizon": 10,
+  "hyperparameter_search": false,
+  "hyperparameter_search_scope": "No external hyperparameter tuning or assessment-driven selection. The predeclared training-only backtracking line search counts every rejected candidate in the budget.",
+  "id": "cells-ndu-T6-monotone-tied-policy-20261227-v1",
+  "independent_data_custody": false,
+  "initial_parameters_q32": [
+    0,
+    0
+  ],
+  "initial_step_q32": 134217728,
+  "interval_contract": "Python IEEE binary64 operations with one nextafter outward on each elementary operation; no decimal reinterpretation of saved world constants. Bound values and tied-policy derivative. Fixed decimal floor is bracketed from an exact Fraction.",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "child_cpu_seconds": 220,
+    "child_wall_seconds": 240,
+    "file_bytes": 33554432
+  },
+  "max_candidate_proposals_per_fit": 48,
+  "maximum_native_call_formula": "24 new families * 2 arms * 48 proposals * 2 coordinates + 3 old families * 1 adaptive arm * 48 proposals * 2 coordinates",
+  "maximum_native_calls": 4896,
+  "mechanism_qualification": "Require at least one accepted adaptive move and certified positive final training gain on each old regression fit, all accepted adaptive steps certified, no repeated accepted state or accepted-state two-cycle, complete native journal, source identity, and no arithmetic mismatch. Do not claim general superior assessment performance.",
+  "methods": [
+    "fixed_normalized",
+    "monotone_backtracking"
+  ],
+  "minimum_step_q32": 1,
+  "native_image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+  "native_journal": "Fsync intent before every scalar call and returned after validated value; unknown intent aborts attempt without retry or counting zero.",
+  "native_learning_rate": "Per-candidate step_q32 under the frozen deterministic schedule; both coordinates use the same step. Native delta bound remains initial_step_q32.",
+  "normalization": "For both arms compute the T4 shared_broadcast gradient for each training world, then average the two-coordinate gradients across worlds before maximum-component normalization. Both coordinates remain equal.",
+  "outer_execution_timeout_seconds": 300,
+  "parameter_bound_q32": 3865470566,
+  "parent_T5_source_commit": "90a03492417982213b6230476bd33c8f20499831",
+  "primary_reporting": "All new-family per-arm training and assessment gains and paired adaptive-minus-fixed outcomes; all costs and unused budgets; regression reported separately against original saved T5 final endpoint.",
+  "production_claims": {
+    "full_lifecycle_net_benefit_claimed": false,
+    "native_forward_or_gradient": false,
+    "new_agentd_acknowledgements": 0,
+    "production_nonlinear_ndu_registered": false
+  },
+  "regression_methods": [
+    "monotone_backtracking"
+  ],
+  "regression_scope": "Reuse only saved T5 training worlds and original 48-step baseline endpoints for all three observed cycle families. Start from zero; do not regenerate old worlds or read old assessment outcomes for selection.",
+  "regression_seeds": [
+    275001,
+    275005,
+    275024
+  ],
+  "replicate_seeds": [
+    276001,
+    276002,
+    276003,
+    276004,
+    276005,
+    276006,
+    276007,
+    276008,
+    276009,
+    276010,
+    276011,
+    276012,
+    276013,
+    276014,
+    276015,
+    276016,
+    276017,
+    276018,
+    276019,
+    276020,
+    276021,
+    276022,
+    276023,
+    276024
+  ],
+  "schema": "hepta.cell.ndu-T6-protocol.v1",
+  "scope": "Finite known-model tied-policy study; closes accepted-state cycling only under certified training improvement, not general optimization or production RSI.",
+  "step_reset": "Reset to initial step only at the beginning of each independent fit. After an accepted adaptive proposal retain its step; after rejection halve via integer floor, minimum 1. No increase or reset following acceptance.",
+  "training_seed_offset": 17000000,
+  "training_worlds": 12,
+  "true_model_known": true
+}
