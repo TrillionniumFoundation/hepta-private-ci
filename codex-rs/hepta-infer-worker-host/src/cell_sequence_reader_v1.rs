@@ -1,5 +1,5 @@
-//! A declared scalar-axis Cell model over the original admitted Reader source.
-//! The profile is fixed before execution; no scalar receipt is relabelled.
+//! Explicit scalar-axis or ordered head-bank Cell models over an admitted source.
+//! The profile is fixed before execution; no historical receipt is relabelled.
 
 use std::sync::Arc;
 use std::time::Instant;
@@ -30,12 +30,18 @@ use crate::sequence_reader_runtime_v1::sample_process_rss;
 #[path = "cell_sequence_input_v1.rs"]
 mod input;
 
-/// Explicit model y = scalar * e_index, with a zero prediction channel.
-/// This is not a learned multi-coordinate head or general sparse model.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum CellSequenceProjectionV1 {
+    ScalarAxis { drive_index: usize },
+    HeadBank,
+}
+
+/// Explicit zero-prediction readout: one scalar axis or each actual bank head.
+/// Numerical heads are not declarations of distinct cognitive responsibilities.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellSequenceReadoutV1 {
     width: usize,
-    drive_index: usize,
+    projection: CellSequenceProjectionV1,
     digest: Digest32,
 }
 
@@ -53,7 +59,26 @@ impl CellSequenceReadoutV1 {
         ]);
         Ok(Self {
             width,
-            drive_index,
+            projection: CellSequenceProjectionV1::ScalarAxis { drive_index },
+            digest,
+        })
+    }
+
+    /// Retain the ordered scores of a separately bound 5..=32-head provider.
+    /// This mode cannot turn one scalar head into a multi-coordinate model.
+    pub fn head_bank(width: usize) -> Result<Self, SequenceProviderErrorV1> {
+        if !(5..=32).contains(&width) {
+            return Err(SequenceProviderErrorV1::InvalidPlan);
+        }
+        let digest = Digest32::of_parts(&[
+            b"hepta.cell-sequence.ordered-head-bank-zero-prediction.v1\0",
+            &(width as u64).to_be_bytes(),
+            include_bytes!("cell_sequence_reader_v1.rs"),
+            include_bytes!("cell_sequence_input_v1.rs"),
+        ]);
+        Ok(Self {
+            width,
+            projection: CellSequenceProjectionV1::HeadBank,
             digest,
         })
     }
@@ -76,8 +101,15 @@ impl<'a> CellSequenceReaderV1<'a> {
         readout: CellSequenceReadoutV1,
         source_frontier: Digest32,
     ) -> Result<Self, SequenceProviderErrorV1> {
+        let compatible_readout = match readout.projection {
+            CellSequenceProjectionV1::ScalarAxis { .. } => provider.output_width() == 1,
+            CellSequenceProjectionV1::HeadBank => {
+                provider.head_bank.is_some() && readout.width == provider.output_width()
+            }
+        };
         if source_frontier.is_zero()
             || source_frontier != provider.sequence.identity().base.source_frontier_digest
+            || !compatible_readout
         {
             return Err(SequenceProviderErrorV1::InvalidPlan);
         }
@@ -88,7 +120,7 @@ impl<'a> CellSequenceReaderV1<'a> {
             .map_err(|_| SequenceProviderErrorV1::IncompatibleSource)?;
         let head_digest = Digest32::of_parts(&[
             b"hepta.cell-sequence.head.v1\0",
-            provider.artifact.head().digest().as_array(),
+            provider.runtime.weights_digest.as_array(),
             readout.digest.as_array(),
         ]);
         let mut runtime = provider.runtime.clone();
@@ -282,36 +314,53 @@ impl<F: FnMut() -> Result<(), NeuronMicrobatchErrorV1>> NeuronFeatureBackendV2
         if request != self.request || selected_runtime != &reader.runtime {
             return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
         }
-        let scalar_request = reader.provider.request(request.request_id.clone());
+        let model_request = reader.provider.request(request.request_id.clone());
         // B has completed BOTH intent writes and its real Unix/FinalUse checks.
         // Sample the original Cell clock here, with no write/await before math.
         (self.before_compute)()?;
         let began = Instant::now();
-        let mut scalar = SequenceReaderBackend {
+        let mut observed = SequenceReaderBackend {
             provider: reader.provider,
         }
-        .execute_feature(&scalar_request, &reader.provider.runtime)?;
-        let [score] = scalar.observation.drive_q24.as_slice() else {
-            return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
-        };
-        if scalar.observation.prediction_q24 != [0] {
+        .execute_feature(&model_request, &reader.provider.runtime)?;
+        if observed.observation.prediction_q24.len() != reader.provider.output_width()
+            || observed
+                .observation
+                .prediction_q24
+                .iter()
+                .any(|value| *value != 0)
+        {
             return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
         }
-        let mut drive = vec![0; reader.readout.width];
-        drive[reader.readout.drive_index] = *score;
-        scalar.observation.drive_q24 = drive;
-        scalar.observation.prediction_q24 = vec![0; reader.readout.width];
-        scalar.observation.head_digest = reader.head_digest;
-        scalar.runtime = reader.runtime.clone();
-        scalar.observation.observed_memory_bytes =
+        let output_payload = match reader.readout.projection {
+            CellSequenceProjectionV1::ScalarAxis { drive_index } => {
+                let [score] = observed.observation.drive_q24.as_slice() else {
+                    return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+                };
+                let mut drive = vec![0; reader.readout.width];
+                drive[drive_index] = *score;
+                observed.observation.drive_q24 = drive;
+                observed.observation.prediction_q24 = vec![0; reader.readout.width];
+                2 * reader.readout.width + 2
+            }
+            CellSequenceProjectionV1::HeadBank => {
+                if observed.observation.drive_q24.len() != reader.readout.width {
+                    return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+                }
+                2 * reader.readout.width
+            }
+        };
+        observed.observation.head_digest = reader.head_digest;
+        observed.runtime = reader.runtime.clone();
+        observed.observation.observed_memory_bytes =
             sample_process_rss().map_err(|_| NeuronMicrobatchErrorV1::BackendRejected)?;
         // Known kernel/output/input-copy Vec payload sum (including C's
         // temporary comparison copy), not allocator overhead or peak RSS.
-        scalar.observation.transient_allocation_bytes +=
-            ((2 * reader.readout.width + 2 + 2 * scalar_request.feature_vector_q24.len())
+        observed.observation.transient_allocation_bytes +=
+            ((output_payload + 2 * model_request.feature_vector_q24.len())
                 * std::mem::size_of::<i64>()) as u64;
-        scalar.observation.latency_micros = u64::try_from(began.elapsed().as_micros())
+        observed.observation.latency_micros = u64::try_from(began.elapsed().as_micros())
             .map_err(|_| NeuronMicrobatchErrorV1::BackendRejected)?;
-        Ok(scalar)
+        Ok(observed)
     }
 }
