@@ -1,0 +1,6769 @@
+{
+  "B2_prior_reference": {
+    "bytes": 1311551,
+    "path": "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/four_modal_training_20261227/recovery_actual_v2r2/RESULT.original.json",
+    "sha256": "1087489704c9458949bfd828160d1c575c705ce95582bd3bec87ab4aa653604a"
+  },
+  "Git_or_remote_actions": 0,
+  "actual_recorded_work": {
+    "alignment_DP_cells": [
+      400,
+      144
+    ],
+    "alignment_DP_rows": 2,
+    "alignment_distance_rechecks": 6,
+    "candidate_attempts": 1,
+    "checkpoint_restore_named_calls": 61,
+    "extra_physical_FD_graphs": 0,
+    "foundation_encoder_calls": 0,
+    "full_endpoint_named_calls_each": 1491,
+    "full_endpoint_work_each": {
+      "actor": 16,
+      "actuator": 24,
+      "compose": 48,
+      "critic": 2,
+      "decode": 384,
+      "head4": 18,
+      "initial": 2,
+      "input": 2,
+      "kernel": 16,
+      "q_step": 256,
+      "readout": 18,
+      "routing_policy": 2,
+      "scalar_add": 1828182,
+      "scalar_multiply": 1738630,
+      "serialize": 192,
+      "sigmoid": 10,
+      "tanh": 89552,
+      "visible_check": 384
+    },
+    "hard_bundles": 96,
+    "hard_payloads": 384,
+    "input_restore_named_calls": 65,
+    "native_LINEARIZE": 32,
+    "native_VJP": 8,
+    "native_fresh_contexts": 32,
+    "native_request_return_pairs": 42,
+    "new_parameter_blocks_selected": 11,
+    "new_parameter_blocks_with_changed_words": 11,
+    "old_parameter_block_updates": 0,
+    "optimizer_steps": 1,
+    "physical_graphs": 2,
+    "step_searches": 0,
+    "target_named_calls": 22,
+    "target_source_decodes": 8,
+    "target_source_descriptor_reads": 2,
+    "target_source_payload_reads": 8,
+    "terminal_evaluate_calls": 70,
+    "terminal_only_FD_checks": 16,
+    "total_original_codec_decodes": 784
+  },
+  "actual_source_guard_vs_independent_scope": {
+    "all_post_old23_arrays_independently_exported": false,
+    "best_static_reuses_shared_updated_generator": true,
+    "independent_Direct_optimizer_in_this_actual_run": false,
+    "old23_and_kernel_freeze_source_enforced": true,
+    "post_preference_coefficients_not_exported_in_review_subset": true,
+    "same_input_root_dependency_proof_required_for_preferences": true
+  },
+  "candidate_imports": 0,
+  "checks": [
+    {
+      "label": "review ZIP complete SHA",
+      "passed": true
+    },
+    {
+      "label": "review ZIP exact member set",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/ACTUAL_BINDING_QUALIFICATION.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/ACTUAL_TERMINAL_FD.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/ADMISSION.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/ALL_HARD_PAYLOAD_COMPARISONS.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/CHECKPOINTS.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/HARD_AFTER.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/HARD_BEFORE.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/NEW11_AFTER.npz",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/NEW11_BEFORE.npz",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/PREREQUISITE_ADMISSION.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/RESULT.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/STATUS.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member original/TERMINAL_DEFINITION.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/PREREQUISITES.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/TARGET_INPUT_PINS.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/actual_terminal_checks.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/frozen_alignment.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/mm4_live_reverse.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/once_support.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/released_targets.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/run_supervised_once.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/science_common.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member frozen_source/vector_retention.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/RESULT.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/EXPORT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/EXPOSED_TARGET_RETURN.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/FIXED_TERMINAL_DEFINITION.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/GRADIENTS_NEW11.npz",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/DIRECTIONS_NEW11.npz",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback/NATIVE_WIRE_RECORDS.json",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member independent_readback_source/readback_once.py",
+      "passed": true
+    },
+    {
+      "label": "review ZIP member SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "label": "actual source manifest original SHA",
+      "passed": true
+    },
+    {
+      "label": "fourteen immutable source entries",
+      "passed": true
+    },
+    {
+      "label": "frozen source CHECKPOINT_METADATA.json",
+      "passed": true
+    },
+    {
+      "label": "frozen source PREREQUISITES.json",
+      "passed": true
+    },
+    {
+      "label": "frozen source PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "label": "frozen source TARGET_INPUT_PINS.json",
+      "passed": true
+    },
+    {
+      "label": "frozen source actual_terminal_checks.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source frozen_alignment.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source mm4_live_reverse.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source once_support.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source released_targets.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source run_supervised_once.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source saved_checkpoint.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source science_common.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source supervised_terminal.py",
+      "passed": true
+    },
+    {
+      "label": "frozen source vector_retention.py",
+      "passed": true
+    },
+    {
+      "label": "qualified SSE terminal unchanged",
+      "passed": true
+    },
+    {
+      "label": "protocol original and frozen equal",
+      "passed": true
+    },
+    {
+      "label": "reported actual/independent success",
+      "passed": true
+    },
+    {
+      "label": "original archive distinct from review ZIP",
+      "passed": true
+    },
+    {
+      "label": "export exact DIRECTIONS_NEW11.npz",
+      "passed": true
+    },
+    {
+      "label": "export exact EXPOSED_TARGET_RETURN.json",
+      "passed": true
+    },
+    {
+      "label": "export exact FIXED_TERMINAL_DEFINITION.json",
+      "passed": true
+    },
+    {
+      "label": "export exact GRADIENTS_NEW11.npz",
+      "passed": true
+    },
+    {
+      "label": "export exact NATIVE_WIRE_RECORDS.json",
+      "passed": true
+    },
+    {
+      "label": "NPZ exact eleven blocks",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPZ exact eleven blocks",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPZ exact eleven blocks",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPZ exact eleven blocks",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "NPY magic",
+      "passed": true
+    },
+    {
+      "label": "bounded NPY version",
+      "passed": true
+    },
+    {
+      "label": "exact float64 C-layout header",
+      "passed": true
+    },
+    {
+      "label": "complete NPY words",
+      "passed": true
+    },
+    {
+      "label": "finite saved words",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes T_weight",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words T_weight",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words T_weight",
+      "passed": true
+    },
+    {
+      "label": "saved change count T_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/T_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/T_weight",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products T_weight",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes T_bias",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words T_bias",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words T_bias",
+      "passed": true
+    },
+    {
+      "label": "saved change count T_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/T_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/T_bias",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products T_bias",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes I_weight",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words I_weight",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words I_weight",
+      "passed": true
+    },
+    {
+      "label": "saved change count I_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/I_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/I_weight",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products I_weight",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes I_bias",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words I_bias",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words I_bias",
+      "passed": true
+    },
+    {
+      "label": "saved change count I_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/I_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/I_bias",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products I_bias",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes A_weight",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words A_weight",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words A_weight",
+      "passed": true
+    },
+    {
+      "label": "saved change count A_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/A_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/A_weight",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products A_weight",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes A_bias",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words A_bias",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words A_bias",
+      "passed": true
+    },
+    {
+      "label": "saved change count A_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/A_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/A_bias",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products A_bias",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes V_weight",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words V_weight",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words V_weight",
+      "passed": true
+    },
+    {
+      "label": "saved change count V_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/V_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/V_weight",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products V_weight",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes V_bias",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words V_bias",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words V_bias",
+      "passed": true
+    },
+    {
+      "label": "saved change count V_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/V_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/V_bias",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products V_bias",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes modal_drive",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words modal_drive",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words modal_drive",
+      "passed": true
+    },
+    {
+      "label": "saved change count modal_drive",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/modal_drive",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/modal_drive",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products modal_drive",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes critic_weight",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words critic_weight",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words critic_weight",
+      "passed": true
+    },
+    {
+      "label": "saved change count critic_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/critic_weight",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/critic_weight",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products critic_weight",
+      "passed": true
+    },
+    {
+      "label": "shared block shapes critic_bias",
+      "passed": true
+    },
+    {
+      "label": "saved direction all original words critic_bias",
+      "passed": true
+    },
+    {
+      "label": "one-step projection all words critic_bias",
+      "passed": true
+    },
+    {
+      "label": "saved change count critic_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block before/critic_bias",
+      "passed": true
+    },
+    {
+      "label": "checkpoint raw block after/critic_bias",
+      "passed": true
+    },
+    {
+      "label": "nonnegative gradient-direction products critic_bias",
+      "passed": true
+    },
+    {
+      "label": "16255 changed words no clip",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 0), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 0), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 0), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 0), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 0), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 0), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 0), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 0), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 2), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 2), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 2), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 2), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 2), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 2), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 2), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 2), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 3), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 3), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 3), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 3), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 3), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 3), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 3), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 3), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 4), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 4), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 4), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 4), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 4), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 4), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 4), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 4), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 5), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 5), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 5), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 5), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 5), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 5), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 5), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 5), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 6), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 6), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 6), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 6), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 6), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 6), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 6), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 6), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 7), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 7), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 7), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 7), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 7), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 7), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 7), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 7), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 8), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 8), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 8), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 8), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 8), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 8), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 8), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 8), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 9), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 9), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 9), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 9), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 9), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 9), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 9), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 9), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 10), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 10), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 10), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 10), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 10), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 10), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 10), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 10), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 11), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 11), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 11), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 11), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 11), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 11), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 11), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 11), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 12), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 12), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 12), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 12), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 12), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 12), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 12), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 12), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 13), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 13), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 13), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 13), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 13), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 13), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 13), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 13), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 14), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 14), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 14), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 14), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 14), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 14), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 14), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 14), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 15), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 15), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 15), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 15), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 15), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 15), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('static', 15), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('static', 15), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 0, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 0, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 1, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 1, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 2, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 2, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (0, ('paid', 3, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (0, ('paid', 3, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 0), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 0), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 0), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 0), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 0), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 0), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 0), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 0), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 2), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 2), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 2), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 2), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 2), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 2), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 2), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 2), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 3), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 3), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 3), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 3), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 3), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 3), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 3), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 3), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 4), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 4), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 4), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 4), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 4), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 4), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 4), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 4), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 5), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 5), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 5), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 5), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 5), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 5), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 5), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 5), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 6), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 6), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 6), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 6), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 6), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 6), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 6), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 6), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 7), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 7), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 7), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 7), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 7), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 7), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 7), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 7), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 8), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 8), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 8), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 8), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 8), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 8), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 8), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 8), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 9), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 9), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 9), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 9), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 9), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 9), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 9), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 9), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 10), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 10), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 10), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 10), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 10), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 10), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 10), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 10), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 11), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 11), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 11), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 11), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 11), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 11), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 11), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 11), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 12), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 12), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 12), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 12), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 12), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 12), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 12), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 12), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 13), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 13), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 13), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 13), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 13), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 13), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 13), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 13), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 14), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 14), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 14), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 14), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 14), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 14), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 14), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 14), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 15), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 15), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 15), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 15), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 15), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 15), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('static', 15), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('static', 15), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 0, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 0, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 1, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 1, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 2, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 2, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, -1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, -1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, -1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "payload pair unique (1, ('paid', 3, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "payload pair identity (1, ('paid', 3, 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "192 complete pairs and 96 changes",
+      "passed": true
+    },
+    {
+      "label": "same input packet row 0",
+      "passed": true
+    },
+    {
+      "label": "24 static/paid bundles row 0",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 0), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 0), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 0), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 0), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 0), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 0), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 2), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 2), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 2), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 2), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 2), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 3), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 3), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 3), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 3), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 3), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 4), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 4), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 4), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 4), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 4), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 5), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 5), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 5), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 5), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 5), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 6), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 6), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 6), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 6), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 7), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 7), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 7), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 7), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 8), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 8), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 8), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 8), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 8), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 9), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 9), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 9), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 9), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 9), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 10), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 10), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 10), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 10), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 11), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 11), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 11), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 11), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 12), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 12), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 12), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 12), 1)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 13), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 13), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 13), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 13), 1)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 14), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 14), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 14), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 15), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('static', 15), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('static', 15), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 0, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 0, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 0, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 0, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 0, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 0, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 1, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 1, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 1, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 1, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 1, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 1, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 2, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 2, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 2, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 2, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 2, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 2, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 3, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 3, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 3, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 3, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (0, ('paid', 3, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (0, ('paid', 3, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "same input packet row 1",
+      "passed": true
+    },
+    {
+      "label": "24 static/paid bundles row 1",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 0), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 0), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 0), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 0), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 0), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 0), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 1), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 1), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 1), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 2), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 2), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 2), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 2), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 2), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 3), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 3), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 3), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 3), 2)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 3), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 4), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 4), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 4), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 4), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 4), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 5), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 5), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 5), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 5), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 5), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 6), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 6), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 6), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 6), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 7), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 7), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 7), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 7), 3)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 8), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 8), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 8), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 8), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 8), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 9), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 9), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 9), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 9), 1)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 9), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 10), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 10), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 10), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 10), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 11), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 11), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 11), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 11), 2)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 12), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 12), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 12), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 12), 1)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 13), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 13), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 13), 0)",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 13), 1)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 14), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 14), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 14), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 15), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('static', 15), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('static', 15), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 0, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 0, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 0, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 0, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 0, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 0, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 1, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 1, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 1, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 1, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 1, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 1, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 2, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 2, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 2, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 2, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 2, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 2, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 3, -1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 3, -1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 3, -1), 0)",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 3, 1), 'before')",
+      "passed": true
+    },
+    {
+      "label": "exact joint from saved qualities (1, ('paid', 3, 1), 'after')",
+      "passed": true
+    },
+    {
+      "label": "unchanged payload unchanged quality (1, ('paid', 3, 1), 0)",
+      "passed": true
+    },
+    {
+      "label": "all 48 hard text values unchanged",
+      "passed": true
+    },
+    {
+      "label": "actual reported gain recursive_NDU",
+      "passed": true
+    },
+    {
+      "label": "actual reported gain external_CE",
+      "passed": true
+    },
+    {
+      "label": "same-owner diagnostic maximum 0",
+      "passed": true
+    },
+    {
+      "label": "distinct objective gaps 0",
+      "passed": true
+    },
+    {
+      "label": "same-owner diagnostic maximum 1",
+      "passed": true
+    },
+    {
+      "label": "distinct objective gaps 1",
+      "passed": true
+    },
+    {
+      "label": "42 complete native pairs",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 1",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 2",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 2",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 3",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 3",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 4",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 4",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 5",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 5",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 6",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 6",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 7",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 7",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 8",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 8",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 9",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 9",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 10",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 10",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 11",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 11",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 12",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 12",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 13",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 13",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 14",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 14",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 15",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 15",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 16",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 16",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 17",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 17",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 18",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 19",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 20",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 21",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 22",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 23",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 24",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 25",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 26",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 26",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 27",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 27",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 28",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 28",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 29",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 29",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 30",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 30",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 31",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 31",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 32",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 32",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 33",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 33",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 34",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 34",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 35",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 35",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 36",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 36",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 37",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 37",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 38",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 38",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 39",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 39",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 40",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 40",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 41",
+      "passed": true
+    },
+    {
+      "label": "six actual LINEARIZE words 41",
+      "passed": true
+    },
+    {
+      "label": "native request/return SHA and exact framing 42",
+      "passed": true
+    },
+    {
+      "label": "native command matrix",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 0",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 1",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 2",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 3",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 4",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 5",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 6",
+      "passed": true
+    },
+    {
+      "label": "fixed actual event-law/increment words 7",
+      "passed": true
+    },
+    {
+      "label": "terminal wire success",
+      "passed": true
+    }
+  ],
+  "checks_are_saved_evidence_assertions_not_experiments": true,
+  "codec_replays": 0,
+  "full_archive_readback_is_an_existing_independent_receipt": {
+    "after_CE_minus_same_owner_best_static": -0.013176494355614299,
+    "after_smooth_recursive_NDU": 0.38320396641208937,
+    "all_members_length_sha_crc_verified": true,
+    "all_old23_raw_freeze_guard_is_source_enforced": true,
+    "all_post_old23_words_independently_reconstructed": false,
+    "archive": {
+      "bytes": 287466778,
+      "sha256": "694eef8f238212e8aebf9f01ffce19d0bcf838c51f36e9a6d1d83db3691cf75a"
+    },
+    "archive_members": 24067,
+    "automatic_retry": false,
+    "base_kernel_identities_fixed_in_both_endpoints": true,
+    "before_smooth_recursive_NDU": 0.3775960186706202,
+    "changed_words": {
+      "A_bias": 256,
+      "A_weight": 4608,
+      "I_bias": 64,
+      "I_weight": 1152,
+      "T_bias": 376,
+      "T_weight": 6016,
+      "V_bias": 192,
+      "V_weight": 3456,
+      "critic_bias": 5,
+      "critic_weight": 110,
+      "modal_drive": 20
+    },
+    "clipped_words": {
+      "A_bias": 0,
+      "A_weight": 0,
+      "I_bias": 0,
+      "I_weight": 0,
+      "T_bias": 0,
+      "T_weight": 0,
+      "V_bias": 0,
+      "V_weight": 0,
+      "critic_bias": 0,
+      "critic_weight": 0,
+      "modal_drive": 0
+    },
+    "content_addressed_blobs_verified": 16924,
+    "elapsed_seconds": 20.241679925005883,
+    "exact_hard_modal_quality_comparisons": 384,
+    "exports": {
+      "DIRECTIONS_NEW11.npz": {
+        "bytes": 132796,
+        "sha256": "349c462eea1a0138260760baafcb7d8dd4ac867866ee5322c4d51c1c0f04e65e"
+      },
+      "EXPORT_MANIFEST.json": {
+        "bytes": 860,
+        "sha256": "20e6960e5fb9438d9c7f1ea8d4a3bc1fd820ae37144e38e30c413e1e7f454dc1"
+      },
+      "EXPOSED_TARGET_RETURN.json": {
+        "bytes": 239459,
+        "sha256": "42213d2b1eb550f75f68a2ad5b568dfb96760ed6ea66bb653f1953e2edf3af34"
+      },
+      "FIXED_TERMINAL_DEFINITION.json": {
+        "bytes": 535228,
+        "sha256": "80469bd3c15eef7758cb189da167b53f4936a5f9ae8a236d33925de306dd27eb"
+      },
+      "GRADIENTS_NEW11.npz": {
+        "bytes": 132796,
+        "sha256": "32c590e47d0afad68e316021cafd8325fff3b8f315081644834e041eda40c8ae"
+      },
+      "NATIVE_WIRE_RECORDS.json": {
+        "bytes": 74572,
+        "sha256": "6a0c65ce590b3cc2671578bf8cd5728cdd964624686dccdf4fdaec32c3934234"
+      }
+    },
+    "full_typed_gradient_blocks_verified": 11,
+    "gradient_normalization_projection_checkpoint_chain_verified": true,
+    "hard_CE_gain": 0.0022789952546427017,
+    "hard_NDU_gain": 0.0068023045386016445,
+    "hard_outputs_codec_replayed": false,
+    "hard_quantities_use_retained_decoded_words": true,
+    "live_classes_restored": 0,
+    "logical_records_byte_verified": 7113,
+    "maximum_terminal_FD_error": 3.036753113512189e-13,
+    "native_commands": {
+      "HELLO": 1,
+      "LINEARIZE": 32,
+      "QUIT": 1,
+      "VJP": 8
+    },
+    "native_requests": 42,
+    "native_returns": 42,
+    "native_terminal_verified": true,
+    "new_original_codec_calls": 0,
+    "new_private_target_source_reads": 0,
+    "new_scientific_forward_reverse_calls": 0,
+    "passed": true,
+    "positive_negative_input_arrays_verified": 32,
+    "same_owner_static_context_CE_recomputed": 32,
+    "schema": "ndu.mm4.actual-SSE-once.independent-readback.v1",
+    "selected_full_typed_graphs": 263,
+    "smooth_gain": 0.005607947741469166,
+    "terminal_directional_FD_recomputed": 16,
+    "unchanged_target_binding_and_return_digest_verified": true,
+    "updated_parameter_words": 16255
+  },
+  "hard_quality_saved_value_comparison": {
+    "changed_payloads_by_mode": {
+      "0": 0,
+      "1": 32,
+      "2": 32,
+      "3": 32
+    },
+    "joint_quality_directions": {
+      "equal": 4,
+      "increase": 44
+    },
+    "modal_quality_directions": {
+      "0": {
+        "decrease": 0,
+        "equal": 48,
+        "increase": 0
+      },
+      "1": {
+        "decrease": 0,
+        "equal": 16,
+        "increase": 32
+      },
+      "2": {
+        "decrease": 0,
+        "equal": 16,
+        "increase": 32
+      },
+      "3": {
+        "decrease": 0,
+        "equal": 16,
+        "increase": 32
+      }
+    },
+    "original_codec_or_target_quality_function_replayed": false,
+    "rows": [
+      {
+        "action_values_after": [
+          0.7202854629024907,
+          0.6403007481765546,
+          0.6403280749351418,
+          0.6402958143256934,
+          0.6403143382908613
+        ],
+        "action_values_before": [
+          0.7196079909160464,
+          0.6397067070704545,
+          0.6397344848968269,
+          0.6396865796767987,
+          0.6397227036301646
+        ],
+        "bundle_deltas": [
+          {
+            "joint_delta": {
+              "approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "key": [
+              "static",
+              0
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "key": [
+              "static",
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00030243025519031144,
+              "denominator": "591872",
+              "numerator": "179"
+            },
+            "key": [
+              "static",
+              2
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00030243025519031144,
+              "denominator": "591872",
+              "numerator": "179"
+            },
+            "key": [
+              "static",
+              3
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 5.088427453656862e-05,
+              "denominator": "68717379600000",
+              "numerator": "3496634009"
+            },
+            "key": [
+              "static",
+              4
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 5.088427453656862e-05,
+              "denominator": "68717379600000",
+              "numerator": "3496634009"
+            },
+            "key": [
+              "static",
+              5
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00035331452972688006,
+              "denominator": "1099478073600000",
+              "numerator": "388461578519"
+            },
+            "key": [
+              "static",
+              6
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00035331452972688006,
+              "denominator": "1099478073600000",
+              "numerator": "388461578519"
+            },
+            "key": [
+              "static",
+              7
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00032415745671736834,
+              "denominator": "426147840",
+              "numerator": "138139"
+            },
+            "key": [
+              "static",
+              8
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00032415745671736834,
+              "denominator": "426147840",
+              "numerator": "138139"
+            },
+            "key": [
+              "static",
+              9
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006265877119076798,
+              "denominator": "25067520",
+              "numerator": "15707"
+            },
+            "key": [
+              "static",
+              10
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006265877119076798,
+              "denominator": "25067520",
+              "numerator": "15707"
+            },
+            "key": [
+              "static",
+              11
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00037504173125393696,
+              "denominator": "5863883059200000",
+              "numerator": "2199200854393"
+            },
+            "key": [
+              "static",
+              12
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00037504173125393696,
+              "denominator": "5863883059200000",
+              "numerator": "2199200854393"
+            },
+            "key": [
+              "static",
+              13
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006774719864442484,
+              "denominator": "5863883059200000",
+              "numerator": "3972616504393"
+            },
+            "key": [
+              "static",
+              14
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006774719864442484,
+              "denominator": "5863883059200000",
+              "numerator": "3972616504393"
+            },
+            "key": [
+              "static",
+              15
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006774719864442484,
+              "denominator": "5863883059200000",
+              "numerator": "3972616504393"
+            },
+            "key": [
+              "paid",
+              0,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006774719864442484,
+              "denominator": "5863883059200000",
+              "numerator": "3972616504393"
+            },
+            "key": [
+              "paid",
+              0,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006769601140073651,
+              "denominator": "52774947532800000",
+              "numerator": "35726534498537"
+            },
+            "key": [
+              "paid",
+              1,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024153470620274253,
+                "denominator": "99878400",
+                "numerator": "241241"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006769601140073651,
+              "denominator": "52774947532800000",
+              "numerator": "35726534498537"
+            },
+            "key": [
+              "paid",
+              1,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024153470620274253,
+                "denominator": "99878400",
+                "numerator": "241241"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006947941210964114,
+              "denominator": "6763417600000",
+              "numerator": "4699182787"
+            },
+            "key": [
+              "paid",
+              2,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.0005456512735098531,
+                "denominator": "4042198800000",
+                "numerator": "2205630923"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006948022162392011,
+              "denominator": "17591649177600000",
+              "numerator": "12222716835899"
+            },
+            "key": [
+              "paid",
+              2,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.0005457160346521711,
+                "denominator": "68717379600000",
+                "numerator": "37500175907"
+              },
+              {
+                "approximation": 0.0025932596537389468,
+                "denominator": "53268480",
+                "numerator": "138139"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.000674784030389686,
+              "denominator": "52774947532800000",
+              "numerator": "35611691799787"
+            },
+            "key": [
+              "paid",
+              3,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.002571756005302448,
+                "denominator": "799027200",
+                "numerator": "2054903"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0006746751479886864,
+              "denominator": "52774947532800000",
+              "numerator": "35605945536787"
+            },
+            "key": [
+              "paid",
+              3,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0024194420415224916,
+                "denominator": "73984",
+                "numerator": "179"
+              },
+              {
+                "approximation": 0.00040707419629254895,
+                "denominator": "8589672450000",
+                "numerator": "3496634009"
+              },
+              {
+                "approximation": 0.002570884946094451,
+                "denominator": "799027200",
+                "numerator": "2054207"
+              }
+            ]
+          }
+        ],
+        "packet_identity": "d5b3e58e7e560371c82bfde44b0154e457820b210aa151cd6ec75db01fecce90",
+        "root_policy_after": [
+          0.32154206454906425,
+          0.1525656572858239,
+          0.1753172842218499,
+          0.17526205227595293,
+          0.17531294166730899
+        ],
+        "root_policy_before": [
+          0.25625238913204806,
+          0.16584910308984485,
+          0.19263555191317464,
+          0.1926316231005796,
+          0.19263133276435299
+        ],
+        "row": 0
+      },
+      {
+        "action_values_after": [
+          0.9773283784454588,
+          0.7709800655268924,
+          0.8619766014232034,
+          0.8619477128551855,
+          0.8621748380297379
+        ],
+        "action_values_before": [
+          0.9743504864226061,
+          0.7701956824352676,
+          0.8594533650007086,
+          0.8594105696396509,
+          0.8596135544311819
+        ],
+        "bundle_deltas": [
+          {
+            "joint_delta": {
+              "approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "key": [
+              "static",
+              0
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0,
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "key": [
+              "static",
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00034436124327181855,
+              "denominator": "133171200",
+              "numerator": "45859"
+            },
+            "key": [
+              "static",
+              2
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.00034436124327181855,
+              "denominator": "133171200",
+              "numerator": "45859"
+            },
+            "key": [
+              "static",
+              3
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 5.125714108647414e-05,
+              "denominator": "18324634560000",
+              "numerator": "939268379"
+            },
+            "key": [
+              "static",
+              4
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 5.125714108647414e-05,
+              "denominator": "18324634560000",
+              "numerator": "939268379"
+            },
+            "key": [
+              "static",
+              5
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0003956183843582927,
+              "denominator": "219895614720000",
+              "numerator": "86994747823"
+            },
+            "key": [
+              "static",
+              6
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0003956183843582927,
+              "denominator": "219895614720000",
+              "numerator": "86994747823"
+            },
+            "key": [
+              "static",
+              7
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0005164547276988818,
+              "denominator": "6392217600",
+              "numerator": "3301291"
+            },
+            "key": [
+              "static",
+              8
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0025806948436799147,
+              "denominator": "6392217600",
+              "numerator": "16496363"
+            },
+            "key": [
+              "static",
+              9
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0008608159709707003,
+              "denominator": "6392217600",
+              "numerator": "5502523"
+            },
+            "key": [
+              "static",
+              10
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0029266348817662277,
+              "denominator": "6392217600",
+              "numerator": "18707687"
+            },
+            "key": [
+              "static",
+              11
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.000567711868785356,
+              "denominator": "10554989506560000",
+              "numerator": "5992192817779"
+            },
+            "key": [
+              "static",
+              12
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.002631951984766389,
+              "denominator": "10554989506560000",
+              "numerator": "27780225580979"
+            },
+            "key": [
+              "static",
+              13
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0009120731120571745,
+              "denominator": "10554989506560000",
+              "numerator": "9626922126979"
+            },
+            "key": [
+              "static",
+              14
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0029778920228527017,
+              "denominator": "10554989506560000",
+              "numerator": "31431619052879"
+            },
+            "key": [
+              "static",
+              15
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0009120731120571745,
+              "denominator": "10554989506560000",
+              "numerator": "9626922126979"
+            },
+            "key": [
+              "paid",
+              0,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0009120731120571745,
+              "denominator": "10554989506560000",
+              "numerator": "9626922126979"
+            },
+            "key": [
+              "paid",
+              0,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0029788281611969284,
+              "denominator": "10554989506560000",
+              "numerator": "31441499983279"
+            },
+            "key": [
+              "paid",
+              1,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.002762379052928361,
+                "denominator": "49939200",
+                "numerator": "137951"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0029788763447881755,
+              "denominator": "390925537280000",
+              "numerator": "1164518835577"
+            },
+            "key": [
+              "paid",
+              1,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027627645216583363,
+                "denominator": "199756800",
+                "numerator": "551881"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.002995246899402011,
+              "denominator": "52774947532800000",
+              "numerator": "158073997963723"
+            },
+            "key": [
+              "paid",
+              2,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.0005488961410862646,
+                "denominator": "2863224150000",
+                "numerator": "1571612687"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.002995256058096706,
+              "denominator": "10554989506560000",
+              "numerator": "31614896262671"
+            },
+            "key": [
+              "paid",
+              2,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.000548969410643825,
+                "denominator": "3435868980000",
+                "numerator": "1886186969"
+              },
+              {
+                "approximation": 0.004131637821591054,
+                "denominator": "799027200",
+                "numerator": "3301291"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0030240473665005775,
+              "denominator": "5277494753280000",
+              "numerator": "15959394110377"
+            },
+            "key": [
+              "paid",
+              3,
+              -1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.0042054863714276565,
+                "denominator": "399513600",
+                "numerator": "1680149"
+              }
+            ]
+          },
+          {
+            "joint_delta": {
+              "approximation": 0.0030236875539685387,
+              "denominator": "11497809920000",
+              "numerator": "34765784753"
+            },
+            "key": [
+              "paid",
+              3,
+              1
+            ],
+            "modal_deltas": [
+              {
+                "approximation": 0.0,
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "approximation": 0.0027548899461745484,
+                "denominator": "16646400",
+                "numerator": "45859"
+              },
+              {
+                "approximation": 0.00041005712869179314,
+                "denominator": "2290579320000",
+                "numerator": "939268379"
+              },
+              {
+                "approximation": 0.004204910671376394,
+                "denominator": "133171200",
+                "numerator": "559973"
+              }
+            ]
+          }
+        ],
+        "packet_identity": "3236ca1723131ea42faabc1e558de9cce550f4a635e846a9afa50292c360b406",
+        "root_policy_after": [
+          0.32054716596939514,
+          0.1528987700388686,
+          0.1755377556072492,
+          0.17548286016989256,
+          0.17553344821459457
+        ],
+        "root_policy_before": [
+          0.255810770771189,
+          0.16607736941703782,
+          0.19270664935266404,
+          0.1927027493511038,
+          0.19270246110800535
+        ],
+        "row": 1
+      }
+    ]
+  },
+  "input_pins": {
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/PUBLICATION_MANIFEST.json": {
+      "bytes": 9849,
+      "sha256": "aba8c6bb83265d6f44b6d73297e26114698320370f29437e2052bd5b49353640"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/SOURCE_FREEZE.json": {
+      "bytes": 261,
+      "sha256": "5e68d787f605717b21080e08ab99aa69a626f24899f08b42aa7efedf922cb5ba"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/CHECKPOINT_METADATA.json": {
+      "bytes": 16179,
+      "sha256": "2d29b623389a5b41e54310f0c204b15bbcac783d85d5d0297093db995d1debc0"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/PREREQUISITES.json": {
+      "bytes": 423,
+      "sha256": "7b3bde86dd898c1f0c73f7bf0606336cff2e6f0a1ec119d21e032d2ef96d3e66"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/PROTOCOL.json": {
+      "bytes": 3969,
+      "sha256": "d720aaa6f078638d4dcba5037a7f3b07748e81c646f4a7c3c278af114c42c30f"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/SOURCE_MANIFEST.json": {
+      "bytes": 1827,
+      "sha256": "307410482f8a8c8e68383bef110cfd0fd4884e57f74b0d8a898afb0665180a7a"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/TARGET_INPUT_PINS.json": {
+      "bytes": 2963,
+      "sha256": "118a2d2a599f4357cf41b10bdee526d2d7b1e482f545bd51c8196db821b126c0"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/actual_terminal_checks.py": {
+      "bytes": 4634,
+      "sha256": "ead52f9303d678e9558b78aaf434cf6d0d1c7474798ca888882caf9343753d52"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/frozen_alignment.py": {
+      "bytes": 13200,
+      "sha256": "d8f0c7152d214251c35e7b53c528a8defef5a9813c81735497adceb7e4512ae5"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/mm4_live_reverse.py": {
+      "bytes": 24208,
+      "sha256": "9f2d809d290b27c56aeee257cffdec89caa6c277f3fb63988273a65d0826f625"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/once_support.py": {
+      "bytes": 6215,
+      "sha256": "b48f9ef63fbc3b0aeea438cece98c1d78ae3f01c3812acf87885982f5f24bf4b"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/released_targets.py": {
+      "bytes": 7536,
+      "sha256": "17e847fb8827fe37b7d1bf491046af96bcb251ab0acdee2e225b6b2b9692a2dc"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/run_supervised_once.py": {
+      "bytes": 20095,
+      "sha256": "18844cbe8d292d0941657e33badf43915e3bf169d4b7788d5b00e7181f0bd6f5"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/saved_checkpoint.py": {
+      "bytes": 4552,
+      "sha256": "8f9dd8c1cfddeb3fe6663fab71ba050780bc808a9f8f8ad78438d8195c7a5689"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/science_common.py": {
+      "bytes": 3068,
+      "sha256": "4b40e55b3c22909c4ecb55656978022c3d7217529eef62da4a78c4b491778411"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/supervised_terminal.py": {
+      "bytes": 9342,
+      "sha256": "bebda1936a1dca786368a60c256cc8d72ca3a205d96d22edee346e169634c8ff"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/frozen_source/vector_retention.py": {
+      "bytes": 7292,
+      "sha256": "25d86d4a407485cee2841f1bb7d0d83dc5272d39421792c4a0fb1e75b821afdb"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/DIRECTIONS_NEW11.npz": {
+      "bytes": 132796,
+      "sha256": "349c462eea1a0138260760baafcb7d8dd4ac867866ee5322c4d51c1c0f04e65e"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/EXPORT_MANIFEST.json": {
+      "bytes": 860,
+      "sha256": "20e6960e5fb9438d9c7f1ea8d4a3bc1fd820ae37144e38e30c413e1e7f454dc1"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/EXPOSED_TARGET_RETURN.json": {
+      "bytes": 239459,
+      "sha256": "42213d2b1eb550f75f68a2ad5b568dfb96760ed6ea66bb653f1953e2edf3af34"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/FIXED_TERMINAL_DEFINITION.json": {
+      "bytes": 535228,
+      "sha256": "80469bd3c15eef7758cb189da167b53f4936a5f9ae8a236d33925de306dd27eb"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/GRADIENTS_NEW11.npz": {
+      "bytes": 132796,
+      "sha256": "32c590e47d0afad68e316021cafd8325fff3b8f315081644834e041eda40c8ae"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/NATIVE_WIRE_RECORDS.json": {
+      "bytes": 74572,
+      "sha256": "6a0c65ce590b3cc2671578bf8cd5728cdd964624686dccdf4fdaec32c3934234"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback/RESULT.json": {
+      "bytes": 3212,
+      "sha256": "e6367b163d9a0c0fb2b6ca6cf1470775af299f73bedc62f2c687d193e585b08b"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/independent_readback_source/readback_once.py": {
+      "bytes": 31574,
+      "sha256": "ad5169b7ac3c4e01fe7c4e84a1adfbe5bffb536545b42555c0c691d0d6543c97"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/ACTUAL_BINDING_QUALIFICATION.json": {
+      "bytes": 269106,
+      "sha256": "4e480a139fbfbae12071c4aea0b4e6bc6e04accca66e984f829eb64d659e8b66"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/ACTUAL_TERMINAL_FD.json": {
+      "bytes": 6967,
+      "sha256": "d2b6487f3554e5b5194625f13a44f73762683e85bfbdf953fb30c173cca1a8b6"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/ADMISSION.json": {
+      "bytes": 1053,
+      "sha256": "69caa0b838667fe2105b1faa9d31e1fe8781a1e5fd2cba02c9a61e8b70de170e"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/ALL_HARD_PAYLOAD_COMPARISONS.json": {
+      "bytes": 49662,
+      "sha256": "9662f4982e5a1bb49687aded5ae80858abd44c549ae88b0ed01c4c7d5ad27b6b"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/CHECKPOINTS.json": {
+      "bytes": 4150,
+      "sha256": "54ae5106def0584c9f1b8f934a88e202cb9e5bad3e714c9b7d6eed7318ab2a25"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/HARD_AFTER.json": {
+      "bytes": 16614,
+      "sha256": "f044e9ab6d787b087284db51d34b3e52ec7e25aec39efe76f224ed645908da87"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/HARD_BEFORE.json": {
+      "bytes": 16537,
+      "sha256": "3e17ac9daac8081495fd39703e7562435e43fa45f44274fe6b80b4871ea340ab"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/NEW11_AFTER.npz": {
+      "bytes": 132796,
+      "sha256": "4dd888d6729481dcd8173c7f8ff53ee63adf225adff550ae0b8e29fca37a3277"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/NEW11_BEFORE.npz": {
+      "bytes": 132796,
+      "sha256": "4469f828165589704a4ed40ff5434f826e2a2677b06102d5a500fde7b70d4cd8"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/PREREQUISITE_ADMISSION.json": {
+      "bytes": 2420,
+      "sha256": "3ddd8dd6ca1917bce7f04abc49aa9c3919553204431bb984994567fc43e4a0d7"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/PROTOCOL.json": {
+      "bytes": 3969,
+      "sha256": "d720aaa6f078638d4dcba5037a7f3b07748e81c646f4a7c3c278af114c42c30f"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/RESULT.json": {
+      "bytes": 12827,
+      "sha256": "2d8049a057567fae41aa18214989318e8bdcc8833c7ad020108a4d9c307b541b"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/STATUS.json": {
+      "bytes": 678,
+      "sha256": "3c98647bf9b043eb88edfa1460fae7b7caa2a0fd10bf5b290f7bd3457a5209b2"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/original/TERMINAL_DEFINITION.json": {
+      "bytes": 265652,
+      "sha256": "a1a5956cb995e8a6536603979f46d2f1a8dcaacf7e694e33565c5fe10790f961"
+    },
+    "/workspace/scratch/29c21622cfa1/hepta-private-ci/experiments/multimodal_output_portfolio/supervised_joint_once_20261227_9325/review_originals_v1.zip": {
+      "bytes": 942634,
+      "sha256": "6155cd5f575a9a755adf666c172f176dae8315f74c8a610b059151fb434e417b"
+    },
+    "/workspace/scratch/29c21622cfa1/ndu_supervised_joint_actual_audit_v1/B2_PUBLIC_REFERENCE_PROJECTION.json": {
+      "bytes": 85316,
+      "sha256": "b504a85498c9c2188dc2d67ddae39ab68a953f1a347a218d19f17020d14b8bcb"
+    }
+  },
+  "metrics": [
+    {
+      "NDU_minus_static_CE": -0.07624784365995385,
+      "best_static_CE": 0.8164151459538317,
+      "best_static_mask": 9,
+      "hard_external_CE": 0.8021760374608686,
+      "hard_recursive_NDU": 0.7401673022938778,
+      "phase": "before",
+      "same_CE_gap": -0.01423910849296306
+    },
+    {
+      "NDU_minus_static_CE": -0.07066192023864615,
+      "best_static_CE": 0.8176315270711256,
+      "best_static_mask": 11,
+      "hard_external_CE": 0.8044550327155113,
+      "hard_recursive_NDU": 0.7469696068324795,
+      "phase": "after",
+      "same_CE_gap": -0.013176494355614299
+    }
+  ],
+  "native_wire_audit": {
+    "LINEARIZE_requests": [
+      {
+        "conditioning_digest": "be0aff6893ad52bbbc9b376232b3d6daa87da300cd1e2aa8ec5d0ed53db6c02b",
+        "sequence": 2,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fe748379fd66c02",
+          "3fe748379fd66c02"
+        ]
+      },
+      {
+        "conditioning_digest": "ddd2d507093c772729fec9230300da1b8317fcd10f1355b7433bae8b36ce66be",
+        "sequence": 3,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fe7487a0ec733f7",
+          "3fe7487a0ec733f7"
+        ]
+      },
+      {
+        "conditioning_digest": "a811ed693f3e7610ca0284dd225ea6f10321229fc05bd97a3720f1aae51e5e9e",
+        "sequence": 4,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fe748077d11e812",
+          "3fe748077cbeb54f"
+        ]
+      },
+      {
+        "conditioning_digest": "0c4d52f3a5e00328bd6f680106341b72042f385573d22a8b60e35db0845640ea",
+        "sequence": 5,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fe7485dcc9f2603",
+          "3fe7485df647a2a9"
+        ]
+      },
+      {
+        "conditioning_digest": "b21a6573376ff8e00429f784c3460342787edcc2959a342a3fa528f9660da711",
+        "sequence": 6,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fec16cc6772adf3",
+          "3fec16cc6772adf3"
+        ]
+      },
+      {
+        "conditioning_digest": "2d89a6d7f587a1f0c46279e44011aaba3123b03fedca42414c117d6479f64a14",
+        "sequence": 7,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fef6f4aa6c09dea",
+          "3fef6f4aa6c09dea"
+        ]
+      },
+      {
+        "conditioning_digest": "5eb14356b147b2badf268de33ea7bbe28ccf13f237be07695f61d23928e8c31f",
+        "sequence": 8,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fef6ee0b8f14019",
+          "3fef6ee0b855e951"
+        ]
+      },
+      {
+        "conditioning_digest": "02048b298e0581d4ac2dbed66c3c09a6fe41dfc172fbf0ea9cdcca23a6f41b9f",
+        "sequence": 9,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fef70d6e07d32ac",
+          "3fef70d77525ef7d"
+        ]
+      },
+      {
+        "conditioning_digest": "57e6585e7f586dc590be96be54e25c85b44c6851fbc808bb5e2737a4530a6b41",
+        "sequence": 10,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fd931652c83a221",
+          "3fd93166365e2192"
+        ]
+      },
+      {
+        "conditioning_digest": "db86600451a5ece724e78d395cf716114461dbdc87c3f79c13b3dd184b437744",
+        "sequence": 11,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fd92efc26261e3a",
+          "3fd92efc2eead6d6"
+        ]
+      },
+      {
+        "conditioning_digest": "15d47f6b263f9a27234ebddef1ab6e1353f18bc111349078a7a2659770b3f7c3",
+        "sequence": 12,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fd92e175174032e",
+          "3fd92e1750502fb5"
+        ]
+      },
+      {
+        "conditioning_digest": "d1504d5a525b334faa3c0c1641c20a0e74f72f91aa20fc9cc07696954f1f7ef1",
+        "sequence": 13,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fd92ec17bf0be28",
+          "3fd92ec18fda3c9a"
+        ]
+      },
+      {
+        "conditioning_digest": "6ac71cc068b3ba0f9bfb99ec787ca37297cd948cd6f466672700a7892228e3b8",
+        "sequence": 14,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fdcfe2e37ede9f9",
+          "3fdcfe2d1c0fd18e"
+        ]
+      },
+      {
+        "conditioning_digest": "c141845458f18a8e21b4a598051ce499be911a37a7274e05a5346a1d4883066c",
+        "sequence": 15,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fdcfb397567820f",
+          "3fdcfb3989b2b563"
+        ]
+      },
+      {
+        "conditioning_digest": "29df3027858f8895d2244e4843df3481f97de7dbad694b19f993251ddf0978c5",
+        "sequence": 16,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fdcfa6769001bba",
+          "3fdcfa6767d02014"
+        ]
+      },
+      {
+        "conditioning_digest": "eb0bf435092c1173ea110dceafc6b2f85cec6173288f6e02a2ea85339ff2c691",
+        "sequence": 17,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fdcfb7b9f95360c",
+          "3fdcfb7bbdd8f18e"
+        ]
+      },
+      {
+        "conditioning_digest": "e2c7cd7fcf20661a88220b6dcafb4404aa5688eb310236f5df3bfbaff5ba66e8",
+        "sequence": 26,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fe74dc462d73ed3",
+          "3fe74dc462d73ed3"
+        ]
+      },
+      {
+        "conditioning_digest": "8c01c21fe04e8dd927f76b0066c604cb511b43494be7995a07e06016fe9abf7f",
+        "sequence": 27,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fe74e05bef8d07f",
+          "3fe74e05bef8d07f"
+        ]
+      },
+      {
+        "conditioning_digest": "4715aff216701dcb1730f748b522bc6251b2e26e97991f5ceaaa63c929fca060",
+        "sequence": 28,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fe74db893d2c9dc",
+          "3fe74db897d82d9d"
+        ]
+      },
+      {
+        "conditioning_digest": "b762e7d2f2ca8a5c3ac2c3eda1271f470cdaba8007a8f5dc549b08dbe16f9e04",
+        "sequence": 29,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fe74de4ec8a1ad8",
+          "3fe74de4dbbde895"
+        ]
+      },
+      {
+        "conditioning_digest": "ebb926cd4095c9c3f0682c313eff193becf42c436ac154328e5a8fe4b7b4eccd",
+        "sequence": 30,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fec1e4528f8b0ca",
+          "3fec1e4528f8b0ca"
+        ]
+      },
+      {
+        "conditioning_digest": "507ecbad1c93b25f4edae901724bdb078f2c15860e52fdee1fb02a77c617fd39",
+        "sequence": 31,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fef87b1b4f1aa29",
+          "3fef87b1cecff790"
+        ]
+      },
+      {
+        "conditioning_digest": "eed82fec744179d025a748ba7e6c799c3d6c3a2b3386ec2114f13d78958273eb",
+        "sequence": 32,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fef876a35e07e94",
+          "3fef876a3a2feab8"
+        ]
+      },
+      {
+        "conditioning_digest": "16a7a3da80c6b3fa42e86dc5bd398467d114847dd506b55e344756ad739aed7e",
+        "sequence": 33,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fef899cc38e7fe2",
+          "3fef899c970afab0"
+        ]
+      },
+      {
+        "conditioning_digest": "b3809cf902c7d644e1f552ab679664c683980de784af66797dde065182934977",
+        "sequence": 34,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fd93c2cabe25e9a",
+          "3fd93c2db3f4704b"
+        ]
+      },
+      {
+        "conditioning_digest": "caa67a5a3750108ed13d2f980c354cba6eec763ee1a53190b9193d2d2fe4a4c8",
+        "sequence": 35,
+        "words": [
+          "3fdfa4b82240ba14",
+          "3fe02da3eedfa2f6",
+          "bff02de5c2786b78",
+          "3fefa538e2a2ec95",
+          "3fd939d1cc846ef9",
+          "3fd939d1d3bb2b7b"
+        ]
+      },
+      {
+        "conditioning_digest": "30f8e1d90b0638aeb60c1798f2f1b358612bb687a9d231aaa90c08f115b51ccf",
+        "sequence": 36,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fd9393351f89c7d",
+          "3fd939335a44fe84"
+        ]
+      },
+      {
+        "conditioning_digest": "478ff3191619208efed38e2131a61aa04898e810a8e70fb6e98255424181da59",
+        "sequence": 37,
+        "words": [
+          "3fdf9c63bd4628be",
+          "3fe031ce215ceba1",
+          "bff0321c99597ca7",
+          "3fef9cfce7f2921c",
+          "3fd9398b72c7827b",
+          "3fd9398b84cf4bd2"
+        ]
+      },
+      {
+        "conditioning_digest": "18189346224855101440a4295bf7c410f0c41f1c5b4bab5fefe70643adc62bb3",
+        "sequence": 38,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fdd664b12b3c7fd",
+          "3fdd664b0bff8366"
+        ]
+      },
+      {
+        "conditioning_digest": "4a2d59f48d67b6d585c2654ed7bfd6ffcba29947944c5f60bb63e597ee43ca68",
+        "sequence": 39,
+        "words": [
+          "3fdfa43a70097adc",
+          "3fe02de2c7fb4292",
+          "bff02e255261f9ef",
+          "3fefa4bc91fa33aa",
+          "3fdd57a6e8c4a5ca",
+          "3fdd57a6fb0d3486"
+        ]
+      },
+      {
+        "conditioning_digest": "0f344c8093d6401b783e4f8891a912ecbc467d0fe679dc176a63a1449624ed06",
+        "sequence": 40,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fdd5718e6abe97b",
+          "3fdd5718eef657bf"
+        ]
+      },
+      {
+        "conditioning_digest": "1d5409414975d74cf623ddc722fc9b7a7f552c17bd6fd50c79404f4cde7ad579",
+        "sequence": 41,
+        "words": [
+          "3fdf9bafc338d738",
+          "3fe032281e639464",
+          "bff03277b4b0f176",
+          "3fef9c4b15f11a61",
+          "3fdd580c3052a680",
+          "3fdd580c50b3aded"
+        ]
+      }
+    ],
+    "coefficients_not_present_in_wire_export": true,
+    "commands": {
+      "HELLO": 1,
+      "LINEARIZE": 32,
+      "QUIT": 1,
+      "VJP": 8
+    },
+    "fixed_law_matches": 8,
+    "groups": [
+      "hard_before",
+      "smooth_before",
+      "hard_after",
+      "smooth_after"
+    ],
+    "original_full_archive_not_reopened_here": true
+  },
+  "new_scientific_calls": 0,
+  "new_target_source_reads": 0,
+  "original_full_archive_pin": {
+    "bytes": 287466778,
+    "included_in_review_bundle": false,
+    "path": "/home/qian-qi/work/ndu-supervised-once-93254713-20261227-v1/actual_v1.original.zip",
+    "sha256": "694eef8f238212e8aebf9f01ffce19d0bcf838c51f36e9a6d1d83db3691cf75a"
+  },
+  "passed": true,
+  "prior_shared_phase_keys": [
+    "global",
+    "rows"
+  ],
+  "review_archive_fully_verified_here": {
+    "bytes": 942634,
+    "sha256": "6155cd5f575a9a755adf666c172f176dae8315f74c8a610b059151fb434e417b"
+  },
+  "saved_update_chain": {
+    "A_bias": {
+      "changed_words": 256,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.0007834676366732418,
+        "denominator": "2787593149816327892691964784081045188247552",
+        "numerator": "2183989017093116466788720021888311556397"
+      },
+      "maximum_absolute_gradient": 1.4206831415776824e-05,
+      "words": 256
+    },
+    "A_weight": {
+      "changed_words": 4608,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.0008299467624199224,
+        "denominator": "91343852333181432387730302044767688728495783936",
+        "numerator": "75810534510887398256095214562077154368890485"
+      },
+      "maximum_absolute_gradient": 3.3692092753528504e-06,
+      "words": 4608
+    },
+    "I_bias": {
+      "changed_words": 64,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.002525712754936581,
+        "denominator": "664613997892457936451903530140172288",
+        "numerator": "1678624051586374917009361790352769"
+      },
+      "maximum_absolute_gradient": 7.262066473663246e-05,
+      "words": 64
+    },
+    "I_weight": {
+      "changed_words": 1152,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.0034132967709420447,
+        "denominator": "5575186299632655785383929568162090376495104",
+        "numerator": "19029765393936469968552650585428715384285"
+      },
+      "maximum_absolute_gradient": 3.633758302192359e-05,
+      "words": 1152
+    },
+    "T_bias": {
+      "changed_words": 376,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.015320228543269943,
+        "denominator": "2722258935367507707706996859454145691648",
+        "numerator": "41705629043788935985168275977053591843"
+      },
+      "maximum_absolute_gradient": 0.014869593142268425,
+      "words": 376
+    },
+    "T_weight": {
+      "changed_words": 6016,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.015986716868716454,
+        "denominator": "178405961588244985132285746181186892047843328",
+        "numerator": "2852125595602375623781658537028662376438971"
+      },
+      "maximum_absolute_gradient": 0.0034837359833181612,
+      "words": 6016
+    },
+    "V_bias": {
+      "changed_words": 192,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.0032434591051168004,
+        "denominator": "21267647932558653966460912964485513216",
+        "numerator": "68980746331275860616797375431908845"
+      },
+      "maximum_absolute_gradient": 4.65139908308936e-05,
+      "words": 192
+    },
+    "V_weight": {
+      "changed_words": 3456,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.003935370953397909,
+        "denominator": "356811923176489970264571492362373784095686656",
+        "numerator": "1404187278294804796428481895611422601286465"
+      },
+      "maximum_absolute_gradient": 2.726074097523079e-05,
+      "words": 3456
+    },
+    "critic_bias": {
+      "changed_words": 5,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.014163937186150003,
+        "denominator": "83076749736557242056487941267521536",
+        "numerator": "1176693864898100631831506238566649"
+      },
+      "maximum_absolute_gradient": 0.011283106735669068,
+      "words": 5
+    },
+    "critic_weight": {
+      "changed_words": 110,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 0.029145827892888613,
+        "denominator": "43556142965880123323311949751266331066368",
+        "numerator": "1269479846561593104824180160267693307085"
+      },
+      "maximum_absolute_gradient": 0.011283106735669068,
+      "words": 110
+    },
+    "modal_drive": {
+      "changed_words": 20,
+      "clipped_words": 0,
+      "exact_saved_word_dot": {
+        "approximation": 4.1370370801166164e-07,
+        "denominator": "22300745198530623141535718272648361505980416",
+        "numerator": "9225900980055378064024198242705574577"
+      },
+      "maximum_absolute_gradient": 1.7571834764219688e-07,
+      "words": 20
+    }
+  },
+  "schema": "ndu.supervised-joint-saved-artifact-audit.v1"
+}
