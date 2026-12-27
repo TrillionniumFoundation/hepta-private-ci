@@ -1,0 +1,17 @@
+--- a/manage_colab.py
++++ b/manage_colab.py
+@@ -38,1 +38,2 @@
+-import resource_profiles as resources
++import resource_profiles as resources
++from provision_history_scan import scan_kernel_unknown_locked
+@@ -903,4 +904,6 @@
+-                for previous in self.journal.records():
+-                    if (previous["key"] != key and previous.get("endpoint") == record["endpoint"]
+-                            and previous.get("phase") == "kernel_unknown"):
+-                        raise BootstrapError("UNRESOLVED_KERNEL_BLOCKS_NEW_REQUEST")
++                history = scan_kernel_unknown_locked(
++                    self.journal, key, record["endpoint"],
++                    open_status_parent=_open_status_parent,
++                    failure_type=BootstrapError)
++                if history["blocked"]:
++                    raise BootstrapError("UNRESOLVED_KERNEL_BLOCKS_NEW_REQUEST")
