@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.ndu.tv-stage1-ci-queue-readonly.v1",
+  "observed_utc": "2026-12-27T12:37:09.567303+00:00",
+  "runs": [
+    {
+      "run_id": 52102406728,
+      "head_sha": "5ab36e813c7fcefec96f2df1fb4eb37ba35d8389",
+      "status": "queued",
+      "conclusion": null,
+      "event": "pull_request",
+      "workflow_path": ".github/workflows/blocking-ci.yml",
+      "created_at": "2026-12-27T11:34:47Z",
+      "updated_at": "2026-12-27T11:34:47Z",
+      "run_started_at": "2026-12-27T11:34:47Z",
+      "run_attempt": 1,
+      "total_jobs": 3,
+      "jobs": [
+        {
+          "name": "Select blocking CI scope",
+          "id": 161106194111,
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-27T11:34:48Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-24.04-arm"
+          ],
+          "runner_id": 0,
+          "runner_assigned": false
+        },
+        {
+          "name": "Blob size policy / Blob size policy",
+          "id": 161106194558,
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-27T11:34:48Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 0,
+          "runner_assigned": false
+        },
+        {
+          "name": "Codespell / Check for spelling errors",
+          "id": 161106194626,
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-27T11:34:48Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "runner_id": 0,
+          "runner_assigned": false
+        }
+      ],
+      "run_original_sha256": "33047ad70af022d05560132ef94473735123f1863d225508f8fa8e9cc61637a3",
+      "jobs_original_sha256": "a26dcb43fd6439c1bcf6dba2a0fce43bb85f1604f24bf25ad41702a49688c63a"
+    },
+    {
+      "run_id": 52102406738,
+      "head_sha": "5ab36e813c7fcefec96f2df1fb4eb37ba35d8389",
+      "status": "queued",
+      "conclusion": null,
+      "event": "pull_request",
+      "workflow_path": ".github/workflows/hepta-architecture-convergence.yml",
+      "created_at": "2026-12-27T11:34:47Z",
+      "updated_at": "2026-12-27T11:34:47Z",
+      "run_started_at": "2026-12-27T11:34:47Z",
+      "run_attempt": 1,
+      "total_jobs": 2,
+      "jobs": [
+        {
+          "name": "Architecture convergence (source-head)",
+          "id": 161106194076,
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-27T11:34:48Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-24.04-arm"
+          ],
+          "runner_id": 0,
+          "runner_assigned": false
+        },
+        {
+          "name": "Architecture convergence (base-merge)",
+          "id": 161106194409,
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-27T11:34:48Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-24.04-arm"
+          ],
+          "runner_id": 0,
+          "runner_assigned": false
+        }
+      ],
+      "run_original_sha256": "2ca172d979594fd0468e929c8c4591ec04b25c6204fbabf0122bcbc88409e4cc",
+      "jobs_original_sha256": "610982a255617b97999b6dbede7b67830457f1dd62dd48c4bb9ac9882b946157"
+    }
+  ],
+  "repository_runner_observation": {
+    "reported_self_hosted_runner_count": 0,
+    "listed_count": 0,
+    "online_idle_count": 0,
+    "offline_count": 0,
+    "original_sha256": "eaf246b440702f4f5894b32011df091ca74f75fc7d0925e56823d8379cb77a6e",
+    "does_not_describe_github_hosted_capacity": true
+  },
+  "mutating_requests_performed": false,
+  "remote_ci_pass_claimed": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ndu.tv-stage1-validation.v1",
+  "tested_commit": "5ab36e813c7fcefec96f2df1fb4eb37ba35d8389",
+  "tested_tree": "8839714ef4295869bef5e998e03970f749b775d5",
+  "base_commit": "99697ead04d2b3df389d09841b403d642a75b93c",
+  "versions": {
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "just": "just 1.58.0",
+    "nextest": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-gnu"
+  },
+  "cargo_build_jobs": 2,
+  "whole_workspace_tests": false,
+  "steps": [
+    {
+      "phase": "test",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      "returncode": 0,
+      "wall_seconds": 8.734854459762573,
+      "child_cpu_seconds": 14.234852
+    },
+    {
+      "phase": "fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      "returncode": 0,
+      "wall_seconds": 4.95754075050354,
+      "child_cpu_seconds": 5.834981
+    },
+    {
+      "phase": "fmt",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "99697ead04d2b3df389d09841b403d642a75b93c"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.19567084312438965,
+      "child_cpu_seconds": 0.21056899999999867
+    }
+  ],
+  "diff_name_status": "",
+  "head_after": "5ab36e813c7fcefec96f2df1fb4eb37ba35d8389",
+  "tests_rerun_after_fix_or_fmt": false,
+  "post_fix_fmt_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_count": 71,
+  "test_passed": 71,
+  "test_skipped": 0,
+  "remote_ci_status_claimed_passed": false,
+  "raw_validation_sha256": "2127cded4461eaad5840d8f67b7752b5b133656dbbe267874524ce9c47d3d728",
+  "raw_log_sha256": {
+    "test_stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_stderr.log": "4d79411320f19da735a3ab63686c5138b2e05ae5e1c2f682de73ddd673a04178",
+    "fmt_stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fmt_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fix_stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fix_stderr.log": "26b04c0b3c4d768a0bb12a090784404ec16b910242f53dec425e503bee064559"
+  }
+}
