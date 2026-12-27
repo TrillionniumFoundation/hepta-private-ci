@@ -25,6 +25,19 @@
       "lines": 25,
       "reason": "CSV writer emits CRLF; all reported whitespace was the CR at line end",
       "disposition": "preserved original artifact bytes and source manifest; repeated check with explicit core.whitespace=trailing-space,space-before-tab,cr-at-eol succeeded"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "path": "research/hcsn_rsi_stem_20261227/audit/main_74e9f8c_followup/docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "line_numbers": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "The fixed upstream Markdown source has two-space hard line breaks on four metadata lines.",
+      "disposition": "Preserved exact source bytes, Git blob and SHA256; scoped check of all other newly staged files passed."
     }
   ],
   "repository_just_fmt": "completed successfully in isolated ROG checkout; registry selects no formatter for this tools/hcsn Python path",
