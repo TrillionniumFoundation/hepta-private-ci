@@ -98,7 +98,7 @@ export function inspectSource(src){
     "if matches!(state.automation_admission_ready()", "LedgerAcknowledged(*receipt)",
     "HistoricalAppend(*receipt)","command.response.send(result)"])
   ordered(code,["Request::Credit {","credit::Operation::Append","Request::HistoricalCredit {","credit::Operation::Inspect"])
-  ordered(owner,["self.learning.with_writer(","Self::require_admission(state, cancellation)?;",
+  ordered(owner,["self.learning\n            .with_writer(","Self::require_admission(state, cancellation)?;",
     "Operation::Append =>","NativeMilliseconds.now()?","writer.append_credit_batch(predecessor, batch, evidence, now)?",
     "Ok(Reply::Append","Operation::Inspect =>","writer.historical_credit_receipt(predecessor, &batch, evidence)?",
     "Ok(Reply::HistoricalAppend"])
@@ -124,7 +124,7 @@ export function regress(src){
     ["protocol","::HistoricalCredit { batch, .. }","::HistoricalCredit { .. }"],
     ["credit","Self::require_admission(state, cancellation)?;",""],
     ["credit","NativeMilliseconds.now()?","0"],
-    ["credit","self.learning.with_writer(","other.with_writer("],
+    ["credit","self.learning\n            .with_writer(","other.with_writer("],
     ["credit","predecessor, &batch","Digest32::ZERO, &batch"],
     ["credit","Operation::Inspect => {","Operation::Inspect => { let _ = clock.now()?;"],
     ["","LedgerAcknowledged(*receipt)","LedgerCommittedUnacknowledged(*receipt)"],

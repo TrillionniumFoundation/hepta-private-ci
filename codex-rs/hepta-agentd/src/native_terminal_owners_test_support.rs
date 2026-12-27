@@ -105,7 +105,9 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
-    learning_files(path, mode, now, /*credit*/ false, /*recover*/ false)
+    learning_files(
+        path, mode, now, /*credit*/ false, /*recover*/ false,
+    )
 }
 
 pub(crate) fn learning_files(

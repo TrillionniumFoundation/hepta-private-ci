@@ -194,7 +194,10 @@ impl SharedTerminalRuntimeOwnerV1 {
             self.prune_models();
             #[cfg(test)]
             let inject_drain = self.drain_after_credit
-                && matches!(&command.request, SharedTerminalRuntimeRequestV1::Credit { .. });
+                && matches!(
+                    &command.request,
+                    SharedTerminalRuntimeRequestV1::Credit { .. }
+                );
             let result = match state.automation_admission_ready() {
                 Ok(true) if !cancellation.is_cancelled() => {
                     self.execute(command.request, &state, &cancellation).await

@@ -38,14 +38,20 @@ fn prepare_credit(writer: &mut LedgerWriter) -> CreditIntent {
         &must(decision_signing_payload_v2(&decision)),
     );
     let first = must(writer.append_decision(Digest32::ZERO, decision, &generator, /*now*/ 50));
-    let terminal = outcome("credit-terminal", "outcome-2", /*predecessor*/ None, /*value*/ 120);
+    let terminal = outcome(
+        "credit-terminal",
+        "outcome-2",
+        /*predecessor*/ None,
+        /*value*/ 120,
+    );
     let observer = sign(
         writer.verifier(),
         "observer",
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&terminal),
     );
-    let second = must(writer.append_outcome(first.chain_digest, terminal, &observer, /*now*/ 50));
+    let second =
+        must(writer.append_outcome(first.chain_digest, terminal, &observer, /*now*/ 50));
     let batch = credit_batch();
     let finalized = must(finalize_credit_batch(batch.clone(), /*now*/ 50));
     let evidence = sign(
@@ -137,12 +143,16 @@ fn expired_or_revoked_allocator_does_not_erase_exact_history() {
             &rotated,
             /*now*/ 75,
         ),
-        Err(ProductionLedgerError::Evidence(SignedEvidenceError::Revoked))
+        Err(ProductionLedgerError::Evidence(
+            SignedEvidenceError::Revoked
+        ))
     ));
     assert_eq!(must(intent.query(&writer)), expected);
     assert!(matches!(
         intent.append(&mut writer, /*now*/ 101),
-        Err(ProductionLedgerError::Causal(CausalV2Error::AuthenticationWindow))
+        Err(ProductionLedgerError::Causal(
+            CausalV2Error::AuthenticationWindow
+        ))
     ));
     assert_eq!(must(intent.query(&writer)), expected);
     assert_eq!(persistent_state(&mut writer), before);

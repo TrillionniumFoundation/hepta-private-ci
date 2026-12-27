@@ -26,21 +26,23 @@ impl SharedTerminalRuntimeOwnerV1 {
         state: &AgentdState,
         cancellation: &CancellationToken,
     ) -> Result<Reply, Error> {
-        self.learning.with_writer(|writer| -> Result<Reply, Error> {
-            Self::require_admission(state, cancellation)?;
-            match operation {
-                Operation::Append => {
-                    // The producer waited for the queue and then this same writer.
-                    let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
-                    let receipt = writer.append_credit_batch(predecessor, batch, evidence, now)?;
-                    Ok(Reply::Append(Box::new(receipt)))
+        self.learning
+            .with_writer(|writer| -> Result<Reply, Error> {
+                Self::require_admission(state, cancellation)?;
+                match operation {
+                    Operation::Append => {
+                        // The producer waited for the queue and then this same writer.
+                        let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
+                        let receipt =
+                            writer.append_credit_batch(predecessor, batch, evidence, now)?;
+                        Ok(Reply::Append(Box::new(receipt)))
+                    }
+                    Operation::Inspect => {
+                        let receipt =
+                            writer.historical_credit_receipt(predecessor, &batch, evidence)?;
+                        Ok(Reply::HistoricalAppend(receipt.map(Box::new)))
+                    }
                 }
-                Operation::Inspect => {
-                    let receipt =
-                        writer.historical_credit_receipt(predecessor, &batch, evidence)?;
-                    Ok(Reply::HistoricalAppend(receipt.map(Box::new)))
-                }
-            }
-        })?
+            })?
     }
 }

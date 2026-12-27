@@ -1,0 +1,99 @@
+{
+  "input": "5cbf423f56a9f6dd5e90d63311c289a32013f8dc",
+  "before": "9c4dee4344a1fb5f71268ca9fdb7cae38e52c7bc",
+  "after": "343547d67c673edc703aba58e0784c74b03d0a93",
+  "profile": "a33832d4f009959fcdea95fc86d58c43551416f9cd0536a06bcabb7137e6ef06",
+  "packages": {
+    "codex-hepta-agentd": [
+      424,
+      13
+    ],
+    "codex-hepta-learning-ledger": [
+      140,
+      1
+    ]
+  },
+  "tests": [
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::closed_runtime_prerequisite_rejects_credit_before_writer",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::credit_uses_existing_terminal_outcome_and_same_learning_owner",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::lost_credit_reply_reconciles_original_after_owner_restart",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::post_commit_admission_change_retains_actual_credit_receipt",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::rejected_credit_preserves_ledger_and_witness_bytes",
+    "production::tests::historical_credit_tests::acknowledged_credit_reconciles_exact_original_without_writes",
+    "production::tests::historical_credit_tests::credit_history_handles_absence_wrong_event_and_canonical_order",
+    "production::tests::historical_credit_tests::credit_history_rejects_changed_original_identity_and_fields",
+    "production::tests::historical_credit_tests::credit_history_rejects_witness_rollback_and_poison",
+    "production::tests::historical_credit_tests::credit_history_reports_committed_unacknowledged_without_advancing_witness",
+    "production::tests::historical_credit_tests::expired_or_revoked_allocator_does_not_erase_exact_history"
+  ],
+  "logs": {
+    "ledgerA": {
+      "bytes": 23402,
+      "sha256": "68c34312d52e55ccd1f97779bf2f59d344e49ba298ec759626226551b11beab3",
+      "passes": 140,
+      "warnings": 1
+    },
+    "agentA": {
+      "bytes": 150689,
+      "sha256": "12b252ae0931fd22ffa06be7bc97693470b77fcb5a5d18b0156cba1a4dc9de4c",
+      "passes": 424,
+      "warnings": 104
+    },
+    "ledgerB": {
+      "bytes": 21578,
+      "sha256": "96145560331359c22a711562ae46607e4d9cb7db22080f9655d9b2c998faddc4",
+      "passes": 140,
+      "warnings": 1
+    },
+    "agentB": {
+      "bytes": 101300,
+      "sha256": "69e4b45a353edd7b65d06d267a59a315582dbcd9b743411bb170d79155ac3cc4",
+      "passes": 424,
+      "warnings": 104
+    },
+    "fmtA": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passes": 0,
+      "warnings": 0
+    },
+    "fixA": {
+      "bytes": 101059,
+      "sha256": "bcc070cce02cef81086a6304b413b31250343f6050214c559b32d11f95d13384",
+      "passes": 0,
+      "warnings": 119
+    },
+    "lintA": {
+      "bytes": 77939,
+      "sha256": "c0af370d96adc41f60b9dcc2aa5bf66e3e3ba82726f36cbcf6c9181c6c07a8c1",
+      "passes": 0,
+      "warnings": 134
+    }
+  },
+  "files": {
+    "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs": [
+      "a0c0c006f48bfcb0538c9eaf05e01d7f14af2164474f61b1e60d60fd1007f6ac",
+      "ebc88178b88bcd2829c86c23db70b2c3ffefeccfa7dd28552e310a86f2b20aa8"
+    ],
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": [
+      "0abab27419d6236697463f76e7b2acb6a1a387fc3a60a91732e69a8fc0093b9c",
+      "5a5744755a78e46b7698374a01fd1b86133f9f5eac8f2043d70f3b41273745d7"
+    ],
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_credit.rs": [
+      "ffb54376911114ec0b496827b6136aed8bdd328c592affc607a6ff5c7ed698fc",
+      "532cc06fc89c97fc1a9781ff646c938a2df9eae9c3114340b9c9a717caa9f688"
+    ],
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_credit_tests.rs": [
+      "19d63c5e608c9cf5faa14554660dcf0d4c23ca200dcdff92a0adbb3a328404c4",
+      "5f77146010acae196aa971c1ac2e2552e9808c6046039f5652b513b913a5d916"
+    ],
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs": [
+      "2366a1400178d2d80c27b235508d119dd53041772ff4f428fcf6824d3d502305",
+      "c71967cc786ed90ce000d3b29d0600129932d13e12de55eca8cb229648b6b899"
+    ],
+    "codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs": [
+      "e029f637da19e77da285c212c3a7aedf676f1f4df724211a71e290cd2953ae1f",
+      "940470495072b2e1803a4448097f93f2d8f89168dec6415d32c14cbe35b30816"
+    ]
+  }
+}

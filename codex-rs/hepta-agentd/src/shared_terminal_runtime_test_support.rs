@@ -150,7 +150,10 @@ impl Fixture {
             let (writer, signing) =
                 owners::learning_files(path, mode, epoch, /*credit*/ true, recover)
                     .expect("credit learning owner");
-            (Arc::new(IntuitionPolicyLearningSink::new(writer)), Signing(signing))
+            (
+                Arc::new(IntuitionPolicyLearningSink::new(writer)),
+                Signing(signing),
+            )
         } else {
             learning(&canonical.join("learning"), mode, now)
         };

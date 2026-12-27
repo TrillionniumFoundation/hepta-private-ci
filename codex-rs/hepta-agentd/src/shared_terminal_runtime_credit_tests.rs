@@ -255,9 +255,18 @@ async fn lost_credit_reply_reconciles_original_after_owner_restart() {
             panic!("original credit missing")
         };
         assert_eq!(receipt.state, HistoricalAppendStateV1::WitnessAcknowledged);
-        assert_eq!(receipt.append.disposition, AppendDisposition::IdempotentReplay);
-        assert_eq!(receipt.append.chain_digest, committed.records()[2].chain_digest);
-        assert_eq!(receipt.append.event_digest, committed.records()[2].event_digest);
+        assert_eq!(
+            receipt.append.disposition,
+            AppendDisposition::IdempotentReplay
+        );
+        assert_eq!(
+            receipt.append.chain_digest,
+            committed.records()[2].chain_digest
+        );
+        assert_eq!(
+            receipt.append.event_digest,
+            committed.records()[2].event_digest
+        );
         assert_eq!(receipt.witness.anchor.sequence, 3);
     }
     assert_eq!(snapshot(&reopened), *committed);
