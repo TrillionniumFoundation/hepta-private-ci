@@ -1,0 +1,133 @@
+--- parent/minilm_start.py
++++ source/minilm_start.py
+@@ -1,6 +1,6 @@
+-"""One nonzero recursive teacher, saved critic fit and fixed quantized fit audit.
+-No subprocess, download, install, compiler, Rust/Cell call or production activation.
+-Accept only H0 plus final summary, complete manifest and all original output bytes.
++"""One exact post-analysis of unchanged saved nonzero fit outputs.
++No teacher, fitting, model, actor rollout, CAL/TEST or production activation.
++Accept only H0 plus final summary, complete manifest and all new output bytes.
+ """
+ import hashlib
+ import json
+@@ -12,20 +12,21 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/dev/shm/ndu-english384-recursive-critic-282018167c22-v1")
+-ORIGINAL = Path("/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1")
+-SOURCE, OUTPUT, AUTH = ROOT / "source_v1", ROOT / "run_v1", ROOT / "transport_v1/AUTH.critic.json"
++ROOT = Path("/dev/shm/ndu-english384-saved-secant-282018167c22-v1")
++ORIGINAL = Path("/dev/shm/ndu-english384-recursive-critic-282018167c22-v1/run_v1")
++FRACTION_EVIDENCE = ORIGINAL.parent / "transport_v1"
++SOURCE, OUTPUT, AUTH = ROOT / "source_v1", ROOT / "run_v1", ROOT / "transport_v1/AUTH.analysis.json"
+ PYTHON = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python"
+-WORK_SECONDS, FINAL_SECONDS = 540, 580
+-READ_LIMIT, WRITE_LIMIT = 1 << 30, 256 << 20
+-CALL_LIMIT, OPEN_LIMIT, FILE_LIMIT = 32768, 16384, 4096
++WORK_SECONDS, FINAL_SECONDS = 90, 110
++READ_LIMIT, WRITE_LIMIT = 128 << 20, 32 << 20
++CALL_LIMIT, OPEN_LIMIT, FILE_LIMIT = 8192, 2048, 16
+ FREE_FLOOR = 2 << 30
+ IO = dict(read_requested_bytes=0, read_returned_bytes=0, read_calls=0,
+           write_bytes=0, write_calls=0, opens=0, closes=0, fsync_calls=0)
+ CLEANUP, CREATED = [], {}
+ STARTED = time.monotonic()
+ WORK, FINAL = STARTED + WORK_SECONDS, STARTED + FINAL_SECONDS
+-RECORD = {"schema": "hepta.english384.recursive-fit-run.v1", "passed": False,
++RECORD = {"schema": "hepta.english384.saved-secant-run.v1", "passed": False,
+     "first_error": None, "errors": [], "late_output_error": None,
+     "source_before": {}, "source_after": {}, "model_before": {}, "model_after": {},
+     "authority_before": None, "authority_after": None, "free_observations": [],
+@@ -43,7 +44,10 @@
+     "network_requests": 0, "existing_failed_copies_written": False,
+     "constructor_read_upper_bytes_outside_application_meter": 0,
+     "imports_internal_IO_not_certified_by_application_meter": True,
+-    "terminal_acceptance_requires_H_and_summary_and_manifest": True}
++    "terminal_acceptance_requires_H_and_summary_and_manifest": True,
++    "analysis_attempts": 0, "analysis_returns": 0,
++    "new_teacher_calls": 0, "new_fit_calls": 0, "new_actor_rollouts": 0,
++    "numerical_packages_imported": False}
+ 
+ 
+ def need(ok, why):
+@@ -330,20 +334,64 @@
+ 
+ 
+ def check_authority(auth, template, freeze_pin):
+-    need(type(auth) is dict and set(auth) == set(template), "exact_reference_authority_fields")
++    need(type(auth) is dict and set(auth) == set(template), "exact_analysis_authority_fields")
+     commit, expires = auth["source_publication"], auth["expires_at_ms"]
+-    need(type(commit) is str and len(commit) == 40 and set(commit) <= set("0123456789abcdef"),
++    need(type(commit) is str and len(commit) == 40
++         and set(commit) <= set("0123456789abcdef") and commit != "0" * 40,
+          "actual_normal_source_publication")
+     now = time.time_ns() // 1000000
+     need(type(expires) is int and now + 600000 < expires <= now + 86400000,
+-         "fixed_bounded_reference_authority_lifetime")
++         "bounded_current_authority_lifetime")
+     expected = dict(template)
+-    need(type(auth["fractions_extension"]) is dict, "explicit_future_fractions_actual_required")
+-    expected.update(approved=True, source_publication=commit, source_freeze=freeze_pin,
+-                    expires_at_ms=expires, fractions_extension=auth["fractions_extension"])
+-    need(auth == expected, "only_declared_Root_approval_fields")
++    expected.update(approved=True, source_publication=commit,
++                    source_freeze=freeze_pin, expires_at_ms=expires)
++    need(auth == expected, "only_four_Root_filled_authority_fields")
+ 
+ 
++def check_original(status, read, summary_raw, manifest, binding):
++    h = binding["original_H"]
++    need(h == {"host": "rog", "job_id": "1a2b4dae320-d253-36acf",
++               "request_digest": "e6cafaa90e561d0ea3317d7688188439290d86e133ff05c246a4b6a025143ab1"},
++         "same_original_nonzero_H_identity")
++    need(status["job_id"] == read["job_id"] == h["job_id"]
++         and status["audit_recorded"] is read["audit_recorded"] is True
++         and status["exit_code"] == 0 and status["state"] == "succeeded"
++         and all(status[k] is True for k in
++                 ("output_complete", "output_durable", "terminal_publication_confirmed"))
++         and all(status[k] is False for k in ("timed_out", "cancelled", "automatic_retry")),
++         "original_nonzero_H0_complete")
++    streams = {}
++    for name in ("stdout", "stderr"):
++        row = read[name]
++        raw = bytes.fromhex(row["bytes_hex"])
++        need(row["offset"] == 0 and row["eof"] is True
++             and row["size"] == row["next_offset"] == len(raw)
++             and row["text"].encode("utf-8") == raw
++             and status["log_bytes"][name]["seen"] == status["log_bytes"][name]["stored"] == len(raw)
++             and status["log_errors"][name] is None and status["log_synced"][name] is True
++             and status["log_truncated"][name] is False, "original_full_stream:" + name)
++        streams[name] = raw
++    need(streams["stderr"] == b"" and streams["stdout"] == summary_raw
++         and len(summary_raw) == 1954, "complete_original_summary_and_empty_stderr")
++    summary = decode(summary_raw)
++    need(summary["schema"] == "hepta.english384.recursive-summary.v1"
++         and summary["passed"] is summary["reference_complete"] is True
++         and summary["first_error"] is summary["late_output_error"] is None
++         and summary["cleanup_errors"] == []
++         and summary["output"] == str(ORIGINAL)
++         and summary["complete_outputs"] == len(manifest["members"]) + 1 == 40
++         and summary["critic_completed_updates"] == 200
++         and summary["critic_fit_attempts"] == summary["critic_fit_returns"] == 1
++         and summary["recursive_teacher_attempts"] == summary["recursive_teacher_returns"] == 1
++         and summary["actual_forward_attempts"] == summary["actual_forward_returns"] == 0,
++         "original_fixed_teacher_fit_completed_not_new_analysis")
++    need(manifest["schema"] == "hepta.english384.recursive-outputs.v1"
++         and manifest["result_requires_terminal_H0_and_stdout"] is True
++         and manifest["incomplete_names"] == manifest["unobserved_names"] == [],
++         "original_complete_manifest")
++    return summary
++
++
+ def check_observer(binding, review):
+     need(review["schema"] == "hepta.root.actual-minilm-runtime-observation.v4"
+          and review["accepted"] is True and review["actual_constructor_calls"] == 1
+@@ -367,255 +415,182 @@
+          "original_observation_record_binding")
+ 
+ 
+-
+-def check_original_h(status, read, manifest):
+-    need(status["job_id"] == read["job_id"] == "1a2b44c649a-d253-34b2d"
+-         and status["exit_code"] == 0 and status["state"] == "succeeded"
