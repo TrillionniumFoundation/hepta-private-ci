@@ -8,6 +8,7 @@
 2. [初值、受控输出过程、递归 NDU、HJB、梯度与有限菜单全局优化](02_MODEL_ZH.md)。
 3. [实际实验、严格区间、真实 MM4 反向、监督 terminal 与一次联合更新](03_RESULTS_ZH.md)。
 4. [最新 HCSN 事件骨干、三状态控制组件、HIA 与实施接口](04_ARCHITECTURE_ZH.md)。
+5. [实际执行、编码语义、成本与原目标的剩余缺口](05_EXECUTION_AND_GAPS_ZH.md)。
 
 ## 新实验入口
 
@@ -17,7 +18,7 @@
 - [实际 MM4 原生反向与可携带完整梯度导出](../mm4_native_reverse_20261227_9325/COMPACT_EXPORT_ZH.md)。
 - [固定 SSE／文字概率监督 terminal](../supervised_sse_terminal_20261227_9325/)。
 - [真实 B2 一次联合更新与独立完整读回](../supervised_joint_once_20261227_9325/README_ZH.md)。
-- [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照，后续执行结果单独发布。
+- [CPU28 固定环境恢复与真实编码语义](../runtime_recovery_20261227_9325/ENCODER_SEMANTICS_ZH.md)。该目录 STATUS 是封存时的启动快照；[CPU28 完整实际成功与独立读回](../cpu28_actual_20261227_9325/STATUS_ZH.md) 单独保留。
 
 联合更新的真实硬 CE 从 0.8021760375 增为 0.8044550327；同权重最佳静态为 0.8176315271，差距仍为负。96 对变化 payload 全为 numeric，硬文本未变。这是已见开发数据上的有限一步，尚未建立动态方案优于静态、端到端语义训练或通用 foundation 能力。
 

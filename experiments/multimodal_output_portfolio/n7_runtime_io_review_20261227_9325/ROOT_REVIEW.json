@@ -1,0 +1,26 @@
+{
+  "schema": "ndu.n7.runtime-io.root-review.v1",
+  "source_manifest_sha256": "d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c",
+  "executor_manifest_sha256": "0bb652ac5107e0861a02fabd4489a50c4b50daba78b11c6b7e56a4a4a9ac56ed",
+  "qualification_sha256": "3ecd8b1a1e58674d11e237b38b85bfadc3c70ba846b621e68d8586f5bfaa7256",
+  "source_interface_member_limit": {
+    "old": 192,
+    "new": 256,
+    "actual": 233
+  },
+  "reviewed_runtime_io_source_sha256": "466fb127a49f99216fd123367cef0fc496a3981e477487a186e7335b77c031c9",
+  "checks": [
+    "Versioned manifest extension only for exact owned locations and complete source identity",
+    "Existing single-link regular-file and no-symlink rules retained",
+    "Create-only ZIP output and physical cap on every actual header/body/footer write",
+    "Complete original archive SHA/CRC/EOF verification retained",
+    "Actual outer and copied child entry paths tested with zero science",
+    "257-member and over-cap writes rejected"
+  ],
+  "original_physical_caps_retained": true,
+  "original_vendor_math_unchanged_reported": true,
+  "root_new_scientific_calls": 0,
+  "passed_for_G_R_launch": true,
+  "T_barrier": "Do not release targets until joint and Direct candidates, protocols and target-free payload G/readback are complete",
+  "scope": "Read actual v3 source and successful entry qualification; not a generated-output or score result"
+}
