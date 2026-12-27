@@ -1,0 +1,130 @@
+{
+  "request": "cell-day-grid-f6484b50-20261227-01",
+  "source": "c18cd81ae3ebf97870d559999605f59c5aed13061ad3b4e66054fda60595548f",
+  "provider": "colab",
+  "accelerator": "T4",
+  "allocated": "confirmed",
+  "bind": {
+    "at": "2026-12-27T20:47:57.196230+00:00",
+    "error_code": "TOO_MANY_PROVISIONING_RECORDS",
+    "status": "unknown"
+  },
+  "phase": "runtime_ready",
+  "kernel_attempts": 0,
+  "closure": {
+    "at": "2026-12-27T20:48:53.681588+00:00",
+    "status": "confirmed"
+  },
+  "outcome": {
+    "compute_succeeded": false,
+    "error_code": "TOO_MANY_PROVISIONING_RECORDS",
+    "provider_terminal_state": "never_dispatched",
+    "resource_released": true
+  },
+  "state": "CLEANED_NOT_EXECUTED",
+  "events": [
+    {
+      "at": "2026-12-27T20:47:07.748101+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-27T20:47:41.807777+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-27T20:47:45.280098+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-27T20:47:57.192661+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-27T20:47:57.196249+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-27T20:48:03.018699+00:00",
+      "event": "effect_response_unconfirmed",
+      "stage": "bind",
+      "error_code": "TOO_MANY_PROVISIONING_RECORDS"
+    },
+    {
+      "at": "2026-12-27T20:48:03.022435+00:00",
+      "event": "execution_needs_observation",
+      "error_code": "TOO_MANY_PROVISIONING_RECORDS"
+    },
+    {
+      "at": "2026-12-27T20:48:07.885893+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T20:48:39.327958+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T20:48:53.677754+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T20:48:53.681598+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "close_unstarted"
+    },
+    {
+      "at": "2026-12-27T20:49:01.818516+00:00",
+      "event": "effect_response_received",
+      "stage": "close_unstarted"
+    },
+    {
+      "at": "2026-12-27T20:49:01.822668+00:00",
+      "event": "owned_resource_cleaned_without_execution"
+    }
+  ],
+  "evaluation": {
+    "at": "2026-12-27T20:43:34.787710+00:00",
+    "candidates": [
+      {
+        "provider": "kaggle",
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ]
+      },
+      {
+        "provider": "colab",
+        "ready": true,
+        "blockers": []
+      },
+      {
+        "provider": "colab",
+        "ready": false,
+        "blockers": [
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ]
+      },
+      {
+        "provider": "colab",
+        "ready": true,
+        "blockers": []
+      }
+    ]
+  }
+}
