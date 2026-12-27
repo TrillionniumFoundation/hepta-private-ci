@@ -129,7 +129,7 @@ impl ReconciliationCursor {
                    AND (o.prepared_at_unix_seconds, o.operation_id) <= (?, ?)
                    AND (
                        SELECT e.event_kind
-                       FROM cognitive_local_events e
+                       FROM cognitive_local_events e INDEXED BY cognitive_local_events_transition_kind
                        WHERE e.lease_id = o.lease_id
                          AND e.occurrence_key = o.operation_id
                        ORDER BY e.event_sequence DESC
