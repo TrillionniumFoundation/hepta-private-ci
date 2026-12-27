@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.joint96.additive-normalization.v1",
+  "Q24": 16777216,
+  "layout": [
+    {
+      "name": "left",
+      "start": 0,
+      "width": 384
+    },
+    {
+      "name": "right",
+      "start": 384,
+      "width": 384
+    },
+    {
+      "name": "controls",
+      "start": 768,
+      "width": 32
+    }
+  ],
+  "training_matrices": "raw public q24 / 2^24; control matrix appends exact 1",
+  "inference_dimensions": 800,
+  "bias_dimensions": 1,
+  "actions": 4,
+  "dictionary_indices": "training/audit only; absent from inference weights",
+  "side_l2_radius": "1/8",
+  "control_l1_radius": "1/2",
+  "bias_box": "[-1/8,1/8]",
+  "quantization": "original signed nearest ties-even; 2 side projections plus 1 control/bias RNE",
+  "tick_error": "sum(abs(x_q24))/(2*Q24)+2",
+  "clip_q24": [
+    -1048576,
+    1048576
+  ],
+  "readout_scale": "(clip(mixed,Q24/16)<<8)*64",
+  "tie_selector": "original selected_action; unique legal maximum else slot3",
+  "inherited_clock": "unchanged retained graph; no flow or rollout executed",
+  "hidden_labels_and_audit_ids_are_not_inference_inputs": true
+}
