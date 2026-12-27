@@ -1,0 +1,68 @@
+{
+  "binary_step": 0.01,
+  "date_america_new_york": "2026-12-26",
+  "evaluation_contexts": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "failure_loss": 0.8,
+  "frozen_unix_ns": 1798339110521496696,
+  "gradient_check_encoder_scales": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6
+  ],
+  "gradient_tolerance": 1e-08,
+  "initialization_seeds": [
+    610001,
+    610002,
+    610003,
+    610004,
+    610005,
+    610006,
+    610007,
+    610008
+  ],
+  "interpretation": "finite derivative correctness and omitted-score ablation only; evaluation contexts are fixed deterministic checks, not a population holdout",
+  "known_limits": [
+    "scalar decoder channels",
+    "synthetic known conditional law",
+    "no general-purpose training or global optimum",
+    "risk versus raw quality tradeoff reported separately"
+  ],
+  "learning_rate": 0.05,
+  "methods": [
+    "full",
+    "frozen_probability"
+  ],
+  "risk": 1.25,
+  "sampling": "enumerate every specified context and both failure atoms; no Monte Carlo",
+  "schema": "hepta.ndu.finite-generator-gradient-protocol.v1",
+  "selection": "no sweep, validation tuning, model selection or reruns from observed outcomes",
+  "source_sha256": {
+    "training_gradient.py": "9ab350fe81f681b6c0ba7d1c08f7988859d498e071b635e0c2e76473e0b60f46",
+    "training_gradient_experiment.py": "2d2a9da4d35814af03fa29557bfe5c6e65f10418d98b170df2cb91b267ed8137"
+  },
+  "steps": 300,
+  "train_contexts": [
+    0.15,
+    0.35,
+    0.55,
+    0.75
+  ]
+}
