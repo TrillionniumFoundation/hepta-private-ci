@@ -1,4 +1,4 @@
-"""Diagnostic-only build. Never include instrumented times in the deadline pass rate."""
+"""Native paired replay. Never include instrumented times in the deadline pass rate."""
 from collections import Counter
 import json
 import os
@@ -68,8 +68,8 @@ def trial(binary,z,sensor,root,tag,mode):
     cap = limits()
     check(len(os.sched_getaffinity(0))==1 and mode in ("clock","value"))
     record = recorded("settle_driver_build.json")
-    check(tag in ("reference","probe") and digest(binary.read_bytes())==build_pin(tag))
-    check(digest(Path(os.environ["HEPTA_COGNITIVE_TEST_CODEX_EXE"]).read_bytes())==record[tag]["cli"])
+    check(tag in ("reference","probe","selector") and digest(binary.read_bytes())==build_pin(tag))
+    check(digest(Path(os.environ["HEPTA_COGNITIVE_TEST_CODEX_EXE"]).read_bytes())==record["reference"]["cli"])
     root.mkdir(mode=0o700)
     ac,b = root/"actor",root/"judge"
     prepare(z,sensor,b,mode,"B")

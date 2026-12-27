@@ -58,7 +58,7 @@ def build_pin(probe):
     expected = json.loads((HERE/"settle_observed_build.json").read_bytes())
     if probe is None:
         return expected["sha"]
-    check(probe in ("reference","probe"))
+    check(probe in ("reference","probe","selector"))
     from intent_driver_marks import PINS
     book = json.loads((HERE/"settle_driver_build.json").read_bytes())
     check(book["restored"]==PINS and book["generator"]==digest((HERE/"intent_driver_marks.py").read_bytes()))
@@ -67,6 +67,17 @@ def build_pin(probe):
         row = book[k]
         check(row["cli"]=="3c1c067f103e9c29dec1a3e50784055da9fee99fc0e207e9983326fff7120375")
         check(row["profile"]==expected["profile"] and canonical(row["sha"]))
+    if probe=="selector":
+        change = json.loads((HERE/"selector_build.json").read_bytes())
+        reference,row = book["reference"],change["change"]
+        check(change["reference"]==reference and row["profile"]==reference["profile"])
+        check(row["cli"]==reference["cli"] and canonical(row["sha"]))
+        check(row["sha"] not in (reference["sha"],book["probe"]["sha"]))
+        folder = "codex-rs/ext/skills/src/dynamic_skill_selector/"
+        check(change["source"]=={
+            folder+"character_ngram.rs":"38b432555df2ab2dd89ab8af660a9812bc52c677a4f644e383fbdf2c2e81fcd5",
+            folder+"character_ngram_tests.rs":"5da72a40982276c58d88bb4bc59e570ec4c532d4ce43020f14086d0cc522fd8e"})
+        return row["sha"]
     return book[probe]["sha"]
 
 

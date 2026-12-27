@@ -77,3 +77,62 @@ fn document<'a>(id: usize, name: &'a str, description: &'a str) -> SkillSelectio
         dependencies: None,
     }
 }
+
+#[test]
+fn borrowed_fields_follow_the_ordered_gram_limit() {
+    let long = (0..300)
+        .map(|i| format!("item{i:03}"))
+        .collect::<Vec<_>>()
+        .join(" ");
+    for value in [
+        "Écriture 演示 e\u{301} АБВ Δδ İß １２".to_string(),
+        "abc bd a abc ABC abc! é ".repeat(100),
+        format!("{}終わり", "a".repeat(MAX_DOCUMENT_BYTES - 1)),
+        format!("{} zzz", "aa ".repeat(MAX_DOCUMENT_TERMS)),
+        long,
+    ] {
+        let (text, _) = bounded(&value, MAX_DOCUMENT_BYTES);
+        let terms = normalized_terms(text)
+            .into_iter()
+            .take(MAX_DOCUMENT_TERMS)
+            .collect::<Vec<_>>();
+        let expected = grams(&terms, MAX_DOCUMENT_GRAMS)
+            .0
+            .into_iter()
+            .map(String::into_bytes)
+            .collect::<HashSet<_>>();
+        let normalized = normalized_text(text);
+        let actual = document_grams(&normalized)
+            .into_iter()
+            .map(<[u8]>::to_vec)
+            .collect::<HashSet<_>>();
+        assert_eq!(expected, actual);
+    }
+}
+
+#[test]
+fn each_gram_contributes_at_most_once_per_field() {
+    let doc = SkillSelectionDocument {
+        short_description: Some("温度 reading reading"),
+        ..document(/*id*/ 9, "reading", "温度 reading")
+    };
+    let query = ["rea", "温度", "di", "absent"].map(str::to_string);
+    assert_eq!(vec![13, 5, 0, 0], field_weights(&doc, &query));
+}
+
+#[test]
+fn non_matching_grams_still_take_space() {
+    let prefix = (0..200)
+        .map(|i| format!("item{i:03}"))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let text = format!("{prefix} terminal");
+    let docs = [
+        document(/*id*/ 3, "first", &text),
+        document(/*id*/ 4, "other", "terminal"),
+    ];
+    assert_eq!(
+        CharacterNgramSkillSelector.select("terminal", &docs[1..], /*limit*/ 2),
+        CharacterNgramSkillSelector.select("terminal", &docs, /*limit*/ 2),
+    );
+}

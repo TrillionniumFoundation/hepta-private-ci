@@ -1,4 +1,3 @@
-use std::collections::HashMap;
 use std::collections::HashSet;
 
 use super::CheapSkillSelection;
@@ -15,7 +14,7 @@ const MAX_CANDIDATES: usize = 1_000;
 const MAX_RESULTS: usize = 50;
 const MIN_GRAM_CHARS: usize = 2;
 const MAX_GRAM_CHARS: usize = 5;
-const FIELD_WEIGHTS: [f64; 3] = [8.0, 4.0, 1.0];
+const FIELD_WEIGHTS: [u8; 3] = [8, 4, 1];
 
 const STOP_WORDS: &[&str] = &[
     "a", "an", "and", "are", "as", "at", "be", "by", "do", "for", "from", "how", "i", "in", "is",
@@ -52,24 +51,41 @@ impl CheapSkillSelector for CharacterNgramSkillSelector {
             };
         }
 
+        // Only query grams contribute to the score. Keep their original order,
+        // including when summing floating-point terms to break near ties.
+        let mut frequencies = vec![0usize; query_grams.len()];
         let prepared = documents
             .iter()
             .take(MAX_CANDIDATES)
-            .map(PreparedDocument::new)
+            .map(|document| {
+                let weights = field_weights(document, &query_grams);
+                for (frequency, &weight) in frequencies.iter_mut().zip(&weights) {
+                    *frequency += usize::from(weight != 0);
+                }
+                (document, weights)
+            })
             .collect::<Vec<_>>();
-        let document_frequencies = document_frequencies(&prepared);
-        let document_count = prepared.len() as f64;
+        let count = prepared.len() as f64;
+        let idf = frequencies
+            .iter()
+            .map(|&n| {
+                let frequency = n as f64;
+                (1.0 + (count - frequency + 0.5) / (frequency + 0.5)).ln()
+            })
+            .collect::<Vec<_>>();
         let minimum_matches = query_grams.len().min(3);
         let mut scored = prepared
             .iter()
-            .filter_map(|document| {
-                let (score, matched_grams) = score_document(
-                    document,
-                    &query_grams,
-                    &document_frequencies,
-                    document_count,
-                );
-                (matched_grams >= minimum_matches).then_some((score, document.id, document.name))
+            .filter_map(|(document, weights)| {
+                let mut score = 0.0;
+                let mut matched = 0;
+                for (&weight, &factor) in weights.iter().zip(&idf) {
+                    if weight != 0 {
+                        score += factor * f64::from(weight);
+                        matched += 1;
+                    }
+                }
+                (matched >= minimum_matches).then_some((score, document.id, document.name))
             })
             .collect::<Vec<_>>();
         scored.sort_by(|left, right| {
@@ -93,71 +109,65 @@ impl CheapSkillSelector for CharacterNgramSkillSelector {
     }
 }
 
-struct PreparedDocument<'a> {
-    id: usize,
-    name: &'a str,
-    fields: [HashSet<String>; 3],
-}
-
-impl<'a> PreparedDocument<'a> {
-    fn new(document: &'a SkillSelectionDocument<'a>) -> Self {
-        Self {
-            id: document.id,
-            name: document.name,
-            fields: [
-                document_grams(document.name),
-                document_grams(document.short_description.unwrap_or_default()),
-                document_grams(document.description),
-            ],
+fn field_weights(document: &SkillSelectionDocument<'_>, query: &[String]) -> Vec<u8> {
+    let fields = [
+        document.name,
+        document.short_description.unwrap_or_default(),
+        document.description,
+    ];
+    let mut weights = vec![0u8; query.len()];
+    for (text, weight) in fields.into_iter().zip(FIELD_WEIGHTS) {
+        if text.is_empty() {
+            continue;
+        }
+        let (text, _) = bounded(text, MAX_DOCUMENT_BYTES);
+        let normalized = normalized_text(text);
+        let seen = document_grams(&normalized);
+        for (gram, value) in query.iter().zip(&mut weights) {
+            if seen.contains(gram.as_bytes()) {
+                *value += weight;
+            }
         }
     }
+    weights
 }
 
-fn score_document(
-    document: &PreparedDocument<'_>,
-    query_grams: &[String],
-    document_frequencies: &HashMap<String, usize>,
-    document_count: f64,
-) -> (f64, usize) {
-    query_grams.iter().fold((0.0, 0), |(score, matched), gram| {
-        let frequency = document_frequencies.get(gram).copied().unwrap_or_default() as f64;
-        if frequency == 0.0 {
-            return (score, matched);
-        }
-        let inverse_document_frequency =
-            (1.0 + (document_count - frequency + 0.5) / (frequency + 0.5)).ln();
-        let field_weight = document
-            .fields
-            .iter()
-            .enumerate()
-            .filter(|(_, field)| field.contains(gram))
-            .map(|(index, _)| FIELD_WEIGHTS[index])
-            .sum::<f64>();
-        if field_weight == 0.0 {
-            (score, matched)
+// Count distinct grams in the same order as the query path. Grams outside
+// the query still consume the field limit. Slices borrow the normalized text
+// only while filling the current document's row.
+fn document_grams(normalized: &str) -> HashSet<&[u8]> {
+    let mut seen = HashSet::with_capacity(normalized.len().min(MAX_DOCUMENT_GRAMS));
+    let mut offsets = Vec::new();
+    for term in normalized.split_whitespace().take(MAX_DOCUMENT_TERMS) {
+        if term.is_ascii() {
+            let first = if term.len() > MIN_GRAM_CHARS {
+                MIN_GRAM_CHARS + 1
+            } else {
+                MIN_GRAM_CHARS
+            };
+            for size in first..=MAX_GRAM_CHARS.min(term.len()) {
+                for gram in term.as_bytes().windows(size) {
+                    seen.insert(gram);
+                    if seen.len() == MAX_DOCUMENT_GRAMS {
+                        return seen;
+                    }
+                }
+            }
         } else {
-            (
-                score + inverse_document_frequency * field_weight,
-                matched + 1,
-            )
-        }
-    })
-}
-
-fn document_frequencies(documents: &[PreparedDocument<'_>]) -> HashMap<String, usize> {
-    let mut frequencies = HashMap::new();
-    for document in documents {
-        let grams = document
-            .fields
-            .iter()
-            .flatten()
-            .map(String::as_str)
-            .collect::<HashSet<_>>();
-        for gram in grams {
-            *frequencies.entry(gram.to_string()).or_default() += 1;
+            offsets.clear();
+            offsets.extend(term.char_indices().map(|(i, _)| i));
+            offsets.push(term.len());
+            for size in MIN_GRAM_CHARS..=MAX_GRAM_CHARS.min(offsets.len() - 1) {
+                for range in offsets.windows(size + 1) {
+                    seen.insert(&term.as_bytes()[range[0]..range[size]]);
+                    if seen.len() == MAX_DOCUMENT_GRAMS {
+                        return seen;
+                    }
+                }
+            }
         }
     }
-    frequencies
+    seen
 }
 
 fn query_terms(query: &str) -> (Vec<String>, bool) {
@@ -176,15 +186,6 @@ fn query_terms(query: &str) -> (Vec<String>, bool) {
         terms.push(term);
     }
     (terms, false)
-}
-
-fn document_grams(value: &str) -> HashSet<String> {
-    let (value, _) = bounded(value, MAX_DOCUMENT_BYTES);
-    let terms = normalized_terms(value)
-        .into_iter()
-        .take(MAX_DOCUMENT_TERMS)
-        .collect::<Vec<_>>();
-    grams(&terms, MAX_DOCUMENT_GRAMS).0.into_iter().collect()
 }
 
 fn grams(terms: &[String], limit: usize) -> (Vec<String>, bool) {
@@ -215,7 +216,7 @@ fn grams(terms: &[String], limit: usize) -> (Vec<String>, bool) {
     (grams, false)
 }
 
-fn normalized_terms(value: &str) -> Vec<String> {
+fn normalized_text(value: &str) -> String {
     let mut normalized = String::with_capacity(value.len());
     for character in value.chars() {
         if character.is_alphanumeric() {
@@ -224,7 +225,14 @@ fn normalized_terms(value: &str) -> Vec<String> {
             normalized.push(' ');
         }
     }
-    normalized.split_whitespace().map(str::to_string).collect()
+    normalized
+}
+
+fn normalized_terms(value: &str) -> Vec<String> {
+    normalized_text(value)
+        .split_whitespace()
+        .map(str::to_string)
+        .collect()
 }
 
 fn bounded(value: &str, max_bytes: usize) -> (&str, bool) {
