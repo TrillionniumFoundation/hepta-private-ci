@@ -1,0 +1,372 @@
+{
+  "combinations": [
+    {
+      "defined": [
+        "admission",
+        "revocation",
+        "trajectory"
+      ],
+      "heads": 4560
+    },
+    {
+      "defined": [
+        "admission",
+        "bundle",
+        "contract",
+        "edit",
+        "head",
+        "observation",
+        "revocation",
+        "rollback",
+        "route",
+        "statistics",
+        "trajectory"
+      ],
+      "heads": 478
+    },
+    {
+      "defined": [
+        "admission",
+        "head",
+        "revocation",
+        "trajectory"
+      ],
+      "heads": 444
+    },
+    {
+      "defined": [
+        "admission",
+        "bundle",
+        "head",
+        "revocation",
+        "rollback",
+        "trajectory"
+      ],
+      "heads": 423
+    },
+    {
+      "defined": [],
+      "heads": 3
+    },
+    {
+      "defined": [
+        "admission",
+        "bundle",
+        "head",
+        "observation",
+        "revocation",
+        "rollback",
+        "route",
+        "trajectory"
+      ],
+      "heads": 3
+    },
+    {
+      "defined": [
+        "admission",
+        "bundle",
+        "revocation",
+        "rollback",
+        "trajectory"
+      ],
+      "heads": 2
+    },
+    {
+      "defined": [
+        "admission",
+        "bundle",
+        "edit",
+        "head",
+        "observation",
+        "revocation",
+        "rollback",
+        "route",
+        "trajectory"
+      ],
+      "heads": 1
+    }
+  ],
+  "difference_from_main": {
+    "app-server": 186,
+    "hepta-agentd": 430,
+    "hepta-automation": 417,
+    "hepta-bellman-operator": 440,
+    "hepta-compiled-use": 43,
+    "hepta-infer-core": 354,
+    "hepta-infer-worker-host": 364,
+    "hepta-intelligence": 366,
+    "hepta-intuition": 69,
+    "hepta-learning-artifacts": 325,
+    "hepta-learning-ledger": 218,
+    "hepta-memory": 307,
+    "hepta-memory-federation": 42,
+    "hepta-ndu": 286,
+    "hepta-neuron": 375,
+    "hepta-plasticity": 427,
+    "hepta-runtime": 295
+  },
+  "joint": {
+    "heads": 478,
+    "roots": 478,
+    "tuples": 286
+  },
+  "main_definitions": [
+    "admission",
+    "bundle",
+    "contract",
+    "edit",
+    "head",
+    "observation",
+    "revocation",
+    "rollback",
+    "route",
+    "statistics",
+    "trajectory"
+  ],
+  "markers": {
+    "admission": "admit_manifest_at_withdrawal_head_v3",
+    "bundle": "CellParameterBundleOwnerV1",
+    "contract": "HeadLearningContractV1",
+    "edit": "compile_affine_weight_edit_v1",
+    "head": "CellHeadV1",
+    "observation": "ExternalSessionObservationOwner",
+    "revocation": "prepare_dataset_revocation",
+    "rollback": "rollback_to_old_bundle",
+    "route": "CellCircuitRoutePolicyV1",
+    "statistics": "HeadStatisticsV1",
+    "trajectory": "H7TrajectoryEventKind"
+  },
+  "observation_impl": {
+    "FixtureOwner": 4
+  },
+  "overall": {
+    "blobs": 31282,
+    "bytes": 564182097,
+    "defined": {
+      "admission": 10,
+      "bundle": 9,
+      "contract": 4,
+      "edit": 2,
+      "head": 9,
+      "observation": 2,
+      "revocation": 8,
+      "rollback": 9,
+      "route": 2,
+      "statistics": 4,
+      "trajectory": 8
+    },
+    "digest": "10451d120332317ec3b85f00d245f7fea0b7b97090ea1cfe7dbf17caa8bb4b6d",
+    "mentioned": {
+      "admission": 622,
+      "bundle": 93,
+      "contract": 128,
+      "edit": 79,
+      "head": 520,
+      "observation": 23,
+      "revocation": 110,
+      "rollback": 19,
+      "route": 24,
+      "statistics": 118,
+      "trajectory": 223
+    }
+  },
+  "packages": {
+    "app-server": {
+      "blobs": 1191,
+      "bytes": 54332910,
+      "defined": {
+        "observation": 2
+      },
+      "digest": "37ad64a6be4e770ab0ab886c65ba878240307edbeb6a4f4bee34ff9954d71082",
+      "mentioned": {
+        "observation": 23
+      },
+      "versions": 228
+    },
+    "hepta-agentd": {
+      "blobs": 15746,
+      "bytes": 226254545,
+      "defined": {},
+      "digest": "feb79587ece8b684004040420fd588a49b17e168f2c088d5d9394cf47d215c28",
+      "mentioned": {
+        "admission": 127,
+        "bundle": 13,
+        "contract": 8,
+        "head": 54,
+        "rollback": 1,
+        "route": 2,
+        "statistics": 9,
+        "trajectory": 97
+      },
+      "versions": 1269
+    },
+    "hepta-automation": {
+      "blobs": 1178,
+      "bytes": 28970427,
+      "defined": {},
+      "digest": "200da2b9ff360183e5fdfe8f029e066c3c4534a22581a4d167de87713aac0c1c",
+      "mentioned": {},
+      "versions": 228
+    },
+    "hepta-bellman-operator": {
+      "blobs": 334,
+      "bytes": 3794941,
+      "defined": {},
+      "digest": "34ff6acc24255c2472c41432f18d361ce9ace6f961fbf9ab57fb599967b79c23",
+      "mentioned": {},
+      "versions": 62
+    },
+    "hepta-compiled-use": {
+      "blobs": 11,
+      "bytes": 84770,
+      "defined": {},
+      "digest": "670b6b67e35f376708c9a1244507912c2565989e29c8dc0cf3599e40d12172e9",
+      "mentioned": {},
+      "versions": 6
+    },
+    "hepta-infer-core": {
+      "blobs": 908,
+      "bytes": 14495184,
+      "defined": {},
+      "digest": "dfc90e2ac63365b7d2d36c754326c1f7eb33efe4839fd3656f79bfb9e612de16",
+      "mentioned": {},
+      "versions": 198
+    },
+    "hepta-infer-worker-host": {
+      "blobs": 2532,
+      "bytes": 45438089,
+      "defined": {},
+      "digest": "fc20567b390a1f9eb755237696175abd93bd5e70d9e75d1144df3dfd2109b01d",
+      "mentioned": {
+        "admission": 27,
+        "bundle": 4,
+        "head": 11
+      },
+      "versions": 416
+    },
+    "hepta-intelligence": {
+      "blobs": 634,
+      "bytes": 10569287,
+      "defined": {
+        "route": 2
+      },
+      "digest": "29fac05e1cf2a6bdf6338800bd62e8ba938bb6e3e5fbef2687558ce49c38d195",
+      "mentioned": {
+        "admission": 17,
+        "contract": 2,
+        "head": 15,
+        "route": 22,
+        "statistics": 1
+      },
+      "versions": 204
+    },
+    "hepta-intuition": {
+      "blobs": 73,
+      "bytes": 1005773,
+      "defined": {},
+      "digest": "7bed6b2cf3bdffbc870a5c7a863c77706a0d29e38071a9af881925353892682d",
+      "mentioned": {},
+      "versions": 19
+    },
+    "hepta-learning-artifacts": {
+      "blobs": 1544,
+      "bytes": 28895581,
+      "defined": {
+        "admission": 10,
+        "bundle": 9,
+        "revocation": 8,
+        "rollback": 9
+      },
+      "digest": "3752467d5340c0c098581e505abc6fd401af040ace4f6750cc00efe1da2f78f6",
+      "mentioned": {
+        "admission": 450,
+        "bundle": 67,
+        "revocation": 110,
+        "rollback": 18
+      },
+      "versions": 205
+    },
+    "hepta-learning-ledger": {
+      "blobs": 814,
+      "bytes": 13241507,
+      "defined": {},
+      "digest": "a59adef9ade0f60f3a177084caf96106ac545cc29e4c888a714de5532e04f9f3",
+      "mentioned": {},
+      "versions": 123
+    },
+    "hepta-memory": {
+      "blobs": 2693,
+      "bytes": 88139891,
+      "defined": {
+        "trajectory": 8
+      },
+      "digest": "9b61382f307e1dda75b6d55b8ade548f2636ced5b37723deea16514facbd675f",
+      "mentioned": {
+        "admission": 1,
+        "trajectory": 126
+      },
+      "versions": 387
+    },
+    "hepta-memory-federation": {
+      "blobs": 18,
+      "bytes": 383806,
+      "defined": {},
+      "digest": "4d14810366ace2039e7c60a6ba62b2f4927d17e895997cc4aede775f334a7ef4",
+      "mentioned": {},
+      "versions": 11
+    },
+    "hepta-ndu": {
+      "blobs": 741,
+      "bytes": 10352807,
+      "defined": {},
+      "digest": "1d59893ff93524e34f2dc4d8869db077ac9de92c56d6fbf27d1163a6cb5f43d8",
+      "mentioned": {},
+      "versions": 155
+    },
+    "hepta-neuron": {
+      "blobs": 2512,
+      "bytes": 30858775,
+      "defined": {
+        "contract": 4,
+        "edit": 2,
+        "head": 9,
+        "statistics": 4
+      },
+      "digest": "8c66e729e5c278ba05a4bc7e2890e17698b8bbf59fd0296f58185df1dd1eff1c",
+      "mentioned": {
+        "contract": 118,
+        "edit": 79,
+        "head": 440,
+        "statistics": 108
+      },
+      "versions": 331
+    },
+    "hepta-plasticity": {
+      "blobs": 169,
+      "bytes": 2589405,
+      "defined": {},
+      "digest": "426bebc06692ace8c7625efa791592324cf238dbcbee3eb4b1478b0bf019face",
+      "mentioned": {},
+      "versions": 49
+    },
+    "hepta-runtime": {
+      "blobs": 197,
+      "bytes": 4873358,
+      "defined": {},
+      "digest": "9a2856744247d921327567fc923e87b072864428b2700d3b45a997872a4d85d8",
+      "mentioned": {
+        "bundle": 9
+      },
+      "versions": 80
+    }
+  },
+  "same_packages": {
+    "heads": 29,
+    "roots": 29,
+    "tuples": 1
+  },
+  "snapshot": {
+    "count": 5914,
+    "sha256": "a7f45ba0a0d402a14ec78005581adeb64f71ae25b26af7a9c6fc02caeebc899f"
+  }
+}
