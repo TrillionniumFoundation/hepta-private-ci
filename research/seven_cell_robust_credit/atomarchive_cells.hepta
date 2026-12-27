@@ -1,0 +1,151 @@
+hia-asm.v1 hepta.hia.program.v8 atomarchive
+exports(archive_encode,archive_restore)
+fn archive_encode(center:u64,state:u64) -> (u64) effects(trap) entry(entry)
+block entry(center:u64,state:u64)
+  zero:u64 = const() {"value":0}
+  min:u64 = const() {"value":128}
+  max:u64 = const() {"value":6240}
+  minok:bool = compare.ge(state,min)
+  maxok:bool = compare.le(state,max)
+  range:bool = bool.and(minok,maxok)
+  c0:u64 = const() {"value":203}
+  d0:u64 = const() {"value":1}
+  eq0:bool = compare.eq(center,c0)
+  part0:u64 = select(eq0,d0,zero)
+  c1:u64 = const() {"value":229}
+  d1:u64 = const() {"value":2}
+  eq1:bool = compare.eq(center,c1)
+  part1:u64 = select(eq1,d1,part0)
+  c2:u64 = const() {"value":247}
+  d2:u64 = const() {"value":3}
+  eq2:bool = compare.eq(center,c2)
+  part2:u64 = select(eq2,d2,part1)
+  c3:u64 = const() {"value":265}
+  d3:u64 = const() {"value":4}
+  eq3:bool = compare.eq(center,c3)
+  part3:u64 = select(eq3,d3,part2)
+  c4:u64 = const() {"value":283}
+  d4:u64 = const() {"value":5}
+  eq4:bool = compare.eq(center,c4)
+  part4:u64 = select(eq4,d4,part3)
+  c5:u64 = const() {"value":309}
+  d5:u64 = const() {"value":6}
+  eq5:bool = compare.eq(center,c5)
+  part5:u64 = select(eq5,d5,part4)
+  found:bool = compare.gt(part5,zero)
+  pass:bool = bool.and(range,found)
+  branch pass pack(part5,state) empty(center,state)
+block empty(x:u64,y:u64)
+  clear:u64 = const() {"value":0}
+  nullx:bool = compare.eq(x,clear)
+  nully:bool = compare.eq(y,clear)
+  first:bool = bool.and(nullx,nully)
+  branch first accepted(clear) bad()
+block pack(key:u64,data:u64)
+  radix:u64 = const() {"value":128}
+  one:u64 = const() {"value":1}
+  group:u64 = const() {"value":2400}
+  index:u64 = int.sub.checked(key,one)
+  jump:u64 = int.mul.checked(index,group)
+  n:u64 = int.div.checked(data,radix)
+  off:u64 = int.mul.checked(n,radix)
+  total:u64 = int.sub.checked(data,off)
+  limit:u64 = int.add.checked(n,n)
+  valid:bool = compare.le(total,limit)
+  sq:u64 = int.mul.checked(n,n)
+  address:u64 = int.add.checked(jump,sq)
+  code:u64 = int.add.checked(address,total)
+  branch valid accepted(code) bad()
+block accepted(answer:u64)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn archive_restore(code:u64) -> (u64) effects(trap) entry(entry)
+block entry(code:u64)
+  cap:u64 = const() {"value":14400}
+  safe:bool = compare.le(code,cap)
+  branch safe check(code) bad()
+block check(value:u64)
+  blank:u64 = const() {"value":0}
+  init:bool = compare.eq(value,blank)
+  branch init ok(blank) read(value)
+block read(packed:u64)
+  zero:u64 = const() {"value":0}
+  unit:u64 = const() {"value":1}
+  group:u64 = const() {"value":2400}
+  prior:u64 = int.sub.checked(packed,unit)
+  index:u64 = int.div.checked(prior,group)
+  jump:u64 = int.mul.checked(index,group)
+  local:u64 = int.sub.checked(packed,jump)
+  slot:u64 = int.add.checked(index,unit)
+  c0:u64 = const() {"value":203}
+  d0:u64 = const() {"value":1}
+  eq0:bool = compare.eq(slot,d0)
+  part0:u64 = select(eq0,c0,zero)
+  c1:u64 = const() {"value":229}
+  d1:u64 = const() {"value":2}
+  eq1:bool = compare.eq(slot,d1)
+  part1:u64 = select(eq1,c1,part0)
+  c2:u64 = const() {"value":247}
+  d2:u64 = const() {"value":3}
+  eq2:bool = compare.eq(slot,d2)
+  part2:u64 = select(eq2,c2,part1)
+  c3:u64 = const() {"value":265}
+  d3:u64 = const() {"value":4}
+  eq3:bool = compare.eq(slot,d3)
+  part3:u64 = select(eq3,c3,part2)
+  c4:u64 = const() {"value":283}
+  d4:u64 = const() {"value":5}
+  eq4:bool = compare.eq(slot,d4)
+  part4:u64 = select(eq4,c4,part3)
+  c5:u64 = const() {"value":309}
+  d5:u64 = const() {"value":6}
+  eq5:bool = compare.eq(slot,d5)
+  part5:u64 = select(eq5,c5,part4)
+  bit32:u64 = const() {"value":32}
+  can32:u64 = int.add.checked(zero,bit32)
+  sq32:u64 = int.mul.checked(can32,can32)
+  take32:bool = compare.le(sq32,local)
+  guess32:u64 = select(take32,can32,zero)
+  bit16:u64 = const() {"value":16}
+  can16:u64 = int.add.checked(guess32,bit16)
+  sq16:u64 = int.mul.checked(can16,can16)
+  take16:bool = compare.le(sq16,local)
+  guess16:u64 = select(take16,can16,guess32)
+  bit8:u64 = const() {"value":8}
+  can8:u64 = int.add.checked(guess16,bit8)
+  sq8:u64 = int.mul.checked(can8,can8)
+  take8:bool = compare.le(sq8,local)
+  guess8:u64 = select(take8,can8,guess16)
+  bit4:u64 = const() {"value":4}
+  can4:u64 = int.add.checked(guess8,bit4)
+  sq4:u64 = int.mul.checked(can4,can4)
+  take4:bool = compare.le(sq4,local)
+  guess4:u64 = select(take4,can4,guess8)
+  bit2:u64 = const() {"value":2}
+  can2:u64 = int.add.checked(guess4,bit2)
+  sq2:u64 = int.mul.checked(can2,can2)
+  take2:bool = compare.le(sq2,local)
+  guess2:u64 = select(take2,can2,guess4)
+  bit1:u64 = const() {"value":1}
+  can1:u64 = int.add.checked(guess2,bit1)
+  sq1:u64 = int.mul.checked(can1,can1)
+  take1:bool = compare.le(sq1,local)
+  guess1:u64 = select(take1,can1,guess2)
+  stride:u64 = const() {"value":8192}
+  radix:u64 = const() {"value":128}
+  tag:u64 = int.mul.checked(stride,part5)
+  counter:u64 = int.mul.checked(radix,guess1)
+  sq:u64 = int.mul.checked(guess1,guess1)
+  total:u64 = int.sub.checked(local,sq)
+  start:u64 = int.add.checked(tag,counter)
+  decoded:u64 = int.add.checked(start,total)
+  ret(decoded)
+block ok(answer:u64)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

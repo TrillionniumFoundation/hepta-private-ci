@@ -1,0 +1,71 @@
+hia-asm.v1 hepta.hia.program.v8 atomguard
+exports(archive_guard,archive_open)
+fn archive_guard(word:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64)
+  high:u64 = const() {"value":14400}
+  safe:bool = compare.le(word,high)
+  branch safe read(word) bad()
+block read(raw:u64)
+  four:u64 = const() {"value":4}
+  unit:u64 = const() {"value":16384}
+  q1:u64 = int.div.checked(raw,four)
+  s1:u64 = int.add.checked(raw,q1)
+  q2:u64 = int.div.checked(q1,four)
+  s2:u64 = int.add.checked(s1,q2)
+  q3:u64 = int.div.checked(q2,four)
+  s3:u64 = int.add.checked(s2,q3)
+  q4:u64 = int.div.checked(q3,four)
+  s4:u64 = int.add.checked(s3,q4)
+  q5:u64 = int.div.checked(q4,four)
+  s5:u64 = int.add.checked(s4,q5)
+  q6:u64 = int.div.checked(q5,four)
+  s6:u64 = int.add.checked(s5,q6)
+  back:u64 = const() {"value":65536}
+  amount:u64 = int.sub.checked(back,s6)
+  quotient:u64 = int.div.checked(amount,four)
+  multiple:u64 = int.mul.checked(quotient,four)
+  offset:u64 = int.sub.checked(amount,multiple)
+  prefix:u64 = int.mul.checked(offset,unit)
+  stored:u64 = int.add.checked(prefix,raw)
+  ret(stored)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn archive_open(word:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64)
+  high:u64 = const() {"value":65535}
+  safe:bool = compare.le(word,high)
+  branch safe read(word) bad()
+block read(raw:u64)
+  four:u64 = const() {"value":4}
+  unit:u64 = const() {"value":16384}
+  q1:u64 = int.div.checked(raw,four)
+  s1:u64 = int.add.checked(raw,q1)
+  q2:u64 = int.div.checked(q1,four)
+  s2:u64 = int.add.checked(s1,q2)
+  q3:u64 = int.div.checked(q2,four)
+  s3:u64 = int.add.checked(s2,q3)
+  q4:u64 = int.div.checked(q3,four)
+  s4:u64 = int.add.checked(s3,q4)
+  q5:u64 = int.div.checked(q4,four)
+  s5:u64 = int.add.checked(s4,q5)
+  q6:u64 = int.div.checked(q5,four)
+  s6:u64 = int.add.checked(s5,q6)
+  q7:u64 = int.div.checked(q6,four)
+  s7:u64 = int.add.checked(s6,q7)
+  soft:u64 = const() {"value":14400}
+  quotient:u64 = int.div.checked(s7,four)
+  multiple:u64 = int.mul.checked(quotient,four)
+  head:u64 = int.mul.checked(q7,unit)
+  code:u64 = int.sub.checked(raw,head)
+  valid:bool = compare.eq(s7,multiple)
+  inside:bool = compare.le(code,soft)
+  permit:bool = bool.and(valid,inside)
+  branch permit ok(code) bad()
+block ok(output:u64)
+  ret(output)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
