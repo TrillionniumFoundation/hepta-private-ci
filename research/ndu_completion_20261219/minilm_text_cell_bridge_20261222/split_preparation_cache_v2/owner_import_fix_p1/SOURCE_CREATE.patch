@@ -1396,3 +1396,483 @@
 +                      "AUTH_build_v1.json", "AUTH_integration_v1.json"):
 +        need(not os.path.lexists(ROOT / forbidden), "no_early_science_or_AUTH")
 +    io.new_dir(ROOT / "source_v1")
++    io.new_dir(ROOT / "checkout_v1")
++    if materials.scope == "all":
++        io.new_dir(ROOT / "cargo_home")
++    record["outputs"] = {}
++    for name, selected_source in selected.items():
++        spec = materials.by_path[name]
++        row, raw = materials.source_read(spec, selected_source["source"])
++        verify_content(spec, raw)
++        need(row == {k: selected_source[k] for k in ("pin", "metadata")},
++             "local_full_source_equal_during_copy")
++        dest = (io.symlink(ROOT / name, raw) if spec["mode"] == "120000"
++                else io.put(ROOT / name, raw, 0o755 if spec["mode"] == "100755" else 0o644))
++        record["outputs"][name] = {"pin": dest["pin"], "metadata": dest["metadata"]}
++    if archive is not None:
++        sink = CopySink(io, ROOT, {k: materials.by_path[k] for k in local["missing"]})
++        try:
++            archive.scan(sink=sink)
++        except BaseException as exc:
++            sink.close_partial(exc)
++            raise
++        record["outputs"].update(sink.outputs)
++    for name, data in source.items():
++        row = io.put(ROOT / "source_v1" / name, data, 0o600)
++        record["outputs"]["source_v1/" + name] = {"pin": row["pin"], "metadata": row["metadata"]}
++    row = io.put(ROOT / "source_v1/SOURCE_FREEZE.json", freeze_raw, 0o600)
++    record["outputs"]["source_v1/SOURCE_FREEZE.json"] = {"pin": row["pin"], "metadata": row["metadata"]}
++    for name, data in extra.items():
++        row = io.put(ROOT / name, data, 0o600)
++        record["outputs"][name] = {"pin": row["pin"], "metadata": row["metadata"]}
++    record["material_inventory_count"] = inventory(io, materials)
++    for name, before in record["outputs"].items():
++        if name == LICENSE:
++            after, _ = io.link(ROOT / name)
++        else:
++            after, _ = io.read(ROOT / name, max(before["pin"]["bytes"], 1))
++        need(after == before, "all_destination_full_after:" + name)
++    for name, selected_source in selected.items():
++        row, raw = materials.source_read(materials.by_path[name], selected_source["source"])
++        verify_content(materials.by_path[name], raw)
++        need(row == {k: selected_source[k] for k in ("pin", "metadata")},
++             "local_source_third_whole_check:" + name)
++    if archive is not None:
++        archive.final_inputs()
++    materials.unchanged_inputs()
++    record["qualification_source_freeze"] = pin(freeze_raw)
++    record["source_unchanged"] = True
++    record["destination_full_readback"] = True
++    record["AUTH_files_created"] = 0
++    record["scientific_operations"] = 0
+--- /dev/null
++++ b/research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/owner_import_fix_p1/source/split_build_transfer.py
+@@ -0,0 +1,171 @@
++"""Copy original completed build evidence and a retained ELF; never execute the ELF."""
++from pathlib import Path
++import os
++from split_prepare_io import ROOT, need, pin, decode, encoded, relative, complete_H
++from split_pack import Archive, CopySink, pack, output_directory
++
++BUILD = ROOT / "build_run_v1"
++ARTIFACT = "execution_artifacts/worker_host_lib_test"
++PURE = (
++    "minilm_text_sequence_v1::tests::minilm_q24_exact_ties_signed_zero_and_subnormal",
++    "minilm_text_sequence_v1::tests::minilm_q24_nonfinite_range_and_noncanonical_words_reject",
++    "minilm_text_sequence_v1::tests::minilm_packet_preserves_full384_shared_allocation_and_raw_identity",
++    "minilm_text_sequence_v1::tests::minilm_packet_scope_epoch_request_and_runtime_cannot_be_rebound",
++    "minilm_text_sequence_v1::tests::minilm_packet_last_word_mismatch_and_dimension_truncation_reject",
++    "minilm_text_sequence_v1::tests::minilm_packet_token_masks_profile_and_unreturned_forward_reject",
++    "minilm_text_sequence_v1::tests::minilm_packet_external_pin_and_extra_field_reject",
++    "minilm_text_sequence_v1::tests::minilm_packet_raw_text_and_source_selection_are_independent_exact_inputs",
++)
++
++
++def destination_name(name):
++    relative(name)
++    return ("desktop_RESULT.json" if name == "RESULT.json" else
++            "worker_host_lib_test" if name == ARTIFACT else
++            "original/" + name)
++
++
++def accepted_source(value):
++    need(type(value) is dict and set(value) == {
++        "H", "source_publication", "source_freeze", "result", "manifest", "artifact"},
++        "fixed_accepted_source_build_fields")
++    complete_H(value["H"])
++    need(type(value["source_publication"]) is str and len(value["source_publication"]) == 40
++         and value["source_publication"] != "0" * 40, "normal_source_publication")
++    from split_prepare_io import valid_pin
++    for key, cap in (("source_freeze", 65536), ("result", 16 << 20), ("manifest", 1 << 20)):
++        valid_pin(value[key], cap)
++    artifact = value["artifact"]
++    need(set(artifact) == {"path", "pin", "metadata"}
++         and artifact["path"] == str(BUILD / ARTIFACT), "fixed_original_retained_ELF_path")
++    valid_pin(artifact["pin"], 512 << 20)
++
++
++def join(value, result_raw, manifest_raw):
++    need(pin(result_raw) == value["result"] and pin(manifest_raw) == value["manifest"],
++         "exact_original_RESULT_and_manifest")
++    result, manifest = decode(result_raw), decode(manifest_raw)
++    need(result["schema"] == "hepta.minilm.qualification-result.v1"
++         and result["stage"] == "build" and result["passed"] is True
++         and result["first_error"] is None and result["cleanup_errors"] == []
++         and result["source_freeze"] == value["source_freeze"]
++         and [x["name"] for x in result["tests"]] == list(PURE)
++         and len(result["commands"]) == 11
++         and all(x["complete"] is True for x in result["commands"]),
++         "original_eight_pure_and_eleven_closed_Owners")
++    need(result["artifact"]["retained"] == value["artifact"]
++         and manifest["RESULT.json"]["pin"] == value["result"]
++         and manifest[ARTIFACT] == {
++             "pin": value["artifact"]["pin"], "metadata": value["artifact"]["metadata"]},
++         "whole_original_retained_artifact_join")
++    need(type(manifest) is dict and 1 <= len(manifest) <= 257
++         and sum(x["pin"]["bytes"] for x in manifest.values()) <= (1 << 30) + (16 << 20),
++         "original_full_manifest_bound")
++    for name, row in manifest.items():
++        relative(name)
++        need(set(row) == {"pin", "metadata"} and len(row["metadata"]) == 9,
++             "original_file_metadata_schema")
++        from split_prepare_io import valid_pin
++        valid_pin(row["pin"], 512 << 20)
++    return result, manifest
++
++
++def export_build(io, cfg, record):
++    need(cfg["host"] == "desktop", "desktop_build_export")
++    value = cfg["accepted_build"]
++    accepted_source(value)
++    _, result_raw = io.read(BUILD / "RESULT.json", 16 << 20, keep=True)
++    mf_row, manifest_raw = io.read(BUILD / "MANIFEST.json", 1 << 20, keep=True)
++    result, manifest = join(value, result_raw, manifest_raw)
++    specs, source_names = [], {}
++    for name, old in sorted(manifest.items()):
++        key = destination_name(name)
++        specs.append({"path": key, "mode": "100755" if name == ARTIFACT else "100644",
++                      "bytes": old["pin"]["bytes"], "sha256": old["pin"]["sha256"],
++                      "git_blob": None})
++        source_names[key] = (BUILD / name, old)
++    specs.append({"path": "desktop_MANIFEST.json", "mode": "100644",
++                  "bytes": len(manifest_raw), "sha256": pin(manifest_raw)["sha256"],
++                  "git_blob": None})
++    source_names["desktop_MANIFEST.json"] = (BUILD / "MANIFEST.json", mf_row)
++
++    def read(spec):
++        path, expected = source_names[spec["path"]]
++        row, raw = io.read(path, 512 << 20, keep=True)
++        need(row == expected, "full_original_manifest_member_stable:" + spec["path"])
++        return row, raw
++
++    output = output_directory("pack_build", cfg["host"])
++    return pack(io, output, specs, read, record,
++                {"kind": "accepted_desktop_build", "accepted_build": value})
++
++
++def receive_build(io, cfg, record):
++    need(cfg["host"] == "rog", "ROG_received_build_only")
++    value = cfg["accepted_build"]
++    accepted_source(value)
++    accepted = cfg["accepted_pack"]
++    complete_H(accepted["H"])
++    archive = Archive(io, ROOT / "received_build_parts_v1/PACK.json", accepted["pin"],
++                      (1 << 30) + (17 << 20), 258)
++    need(archive.value["boundary"] == {
++         "kind": "accepted_desktop_build", "accepted_build": value}, "same_accepted_build_export")
++    provisional = {f["path"]: {"path": f["path"], "mode": f["mode"],
++                    "bytes": f["pin"]["bytes"], "sha256": f["pin"]["sha256"], "git_blob": None}
++                   for f in archive.files}
++    archive.bind_specs(provisional)
++    small = archive.scan(wants=("desktop_RESULT.json", "desktop_MANIFEST.json"))
++    result, manifest = join(value, small["desktop_RESULT.json"], small["desktop_MANIFEST.json"])
++    specs = {}
++    for name, old in manifest.items():
++        key = destination_name(name)
++        specs[key] = {"path": key, "mode": "100755" if name == ARTIFACT else "100644",
++                      "bytes": old["pin"]["bytes"], "sha256": old["pin"]["sha256"],
++                      "git_blob": None}
++        need(archive.by_path[key]["source"] == old,
++             "original_same_host_metadata_preserved_as_evidence")
++    specs["desktop_MANIFEST.json"] = {"path": "desktop_MANIFEST.json", "mode": "100644",
++        "bytes": value["manifest"]["bytes"], "sha256": value["manifest"]["sha256"], "git_blob": None}
++    archive.bind_specs(specs)
++    destination = ROOT / "received_build_v1"
++    need(not os.path.lexists(destination), "independent_create_only_ROG_receiving_directory")
++    io.new_dir(destination)
++    sink = CopySink(io, destination, specs)
++    try:
++        archive.scan(sink=sink)
++    except BaseException as exc:
++        sink.close_partial(exc)
++        raise
++    record["outputs"] = sink.outputs
++    for name, before in sink.outputs.items():
++        after, _ = io.read(destination / name, 512 << 20)
++        need(after == before, "ROG_independent_full_destination_after:" + name)
++    archive.final_inputs()
++    parent = io.mkdirs(destination)
++    try:
++        os.fsync(parent)
++    finally:
++        io.close(parent)
++    retained = sink.outputs["worker_host_lib_test"]
++    need(retained["pin"] == value["artifact"]["pin"]
++         and retained["metadata"][5] == 1 and retained["metadata"][2] & 0o7777 == 0o755,
++         "same_ELF_bytes_independent_ROG_identity")
++    observed = {
++        "schema": "hepta.minilm.split-build-transfer.v1", "accepted_by_Root": False,
++        "source_host": "desktop", "destination_host": "rog", "source_H": value["H"],
++        "source_publication": value["source_publication"], "source_freeze": value["source_freeze"],
++        "source_result": value["result"], "source_manifest": value["manifest"],
++        "source_artifact": value["artifact"],
++        "destination": {"path": str(destination / "worker_host_lib_test"), **retained},
++        "transport_evidence": [accepted["pin"]] + [
++            p["compressed_pin"] for p in archive.value["parts"]],
++        "source_unchanged_at_transport": True, "destination_full_readback": True,
++        "destination_directory_fsync": True, "complete": True, "first_error": None,
++        "cleanup_errors": []}
++    need(len(encoded(observed)) <= 65536, "small_Root_acceptance_receipt")
++    row = io.put(destination / "TRANSFER_RECEIPT.observed.json", encoded(observed), 0o600)
++    record["observed_transfer_receipt"] = {"pin": row["pin"], "metadata": row["metadata"]}
++    record["source_full_manifest_members"] = len(manifest)
++    record["actual_compiler_calls"] = record["actual_ELF_calls"] = record["actual_model_calls"] = 0
++    record["Root_acceptance_required"] = True
++    record["final_TRANSFER_RECEIPT_created"] = False
+--- /dev/null
++++ b/research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/owner_import_fix_p1/source/run_split_prepare.py
+@@ -0,0 +1,354 @@
++"""Bounded fixed split preparation/transport; only the optional local cat-file uses Owner."""
++import hashlib
++import importlib
++import json
++import os
++from pathlib import Path
++import stat
++import sys
++import time
++
++ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
++SOURCE = ROOT / "prepare_source_v1"
++EARLY = {"read_bytes": 0, "requested_bytes": 0, "files": {}, "compile_only": []}
++STARTED = time.monotonic()
++
++
++def need(ok, name):
++    if not ok:
++        raise RuntimeError(name)
++
++
++def unique(pairs):
++    result = {}
++    for key, value in pairs:
++        need(key not in result, "duplicate_JSON_key")
++        result[key] = value
++    return result
++
++
++def decode(raw):
++    return json.loads(raw, object_pairs_hook=unique,
++                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError("constant")))
++
++
++def pin(raw):
++    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++
++
++def stamp(s):
++    return [s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid,
++            s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns]
++
++
++def early_read(path, cap):
++    need(time.monotonic() < STARTED + 30 and path.resolve(strict=True) == path,
++         "bounded_canonical_bootstrap")
++    before = path.lstat()
++    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++         and 0 <= before.st_size <= cap, "ordinary_bootstrap_member")
++    need(EARLY["requested_bytes"] + before.st_size + 1 <= 16 << 20,
++         "bootstrap_16MiB_read_cap")
++    EARLY["requested_bytes"] += before.st_size + 1
++    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as f:
++        need(stamp(os.fstat(f.fileno())) == stamp(before), "bootstrap_open_identity")
++        raw = f.read(before.st_size + 1)
++        EARLY["read_bytes"] += len(raw)
++        need(len(raw) == before.st_size and stamp(os.fstat(f.fileno())) == stamp(before),
++             "bootstrap_complete_file")
++    need(stamp(path.lstat()) == stamp(before), "bootstrap_named_identity")
++    row = {"pin": pin(raw), "metadata": stamp(before)}
++    EARLY["files"][str(path)] = row
++    return raw, row
++
++
++def bootstrap():
++    need(len(sys.argv) == 3 and __debug__ and sys.byteorder == "little"
++         and sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1,
++         "isolated_fixed_two_pin_invocation")
++    freeze_sha, config_sha = sys.argv[1:]
++    raw, freeze_row = early_read(SOURCE / "SOURCE_FREEZE.json", 65536)
++    need(freeze_row["pin"]["sha256"] == freeze_sha, "Root_selected_prepare_source_freeze")
++    freeze = decode(raw)
++    need(freeze["schema"] == "hepta.minilm.split-preparation-freeze.v1"
++         and freeze["source_root"] == str(SOURCE) and len(freeze["files"]) <= 20,
++         "fixed_prepare_source_schema")
++    entries = list(SOURCE.iterdir())
++    need(len(entries) == len(freeze["files"]) + 1 and {p.name for p in entries} ==
++         set(freeze["files"]) | {"SOURCE_FREEZE.json"}, "complete_prepare_source_set")
++    raw_files = {}
++    for name, expected in sorted(freeze["files"].items()):
++        need(Path(name).name == name, "flat_prepare_member")
++        raw, row = early_read(SOURCE / name, 4 << 20)
++        need(row["pin"] == expected, "full_prepare_source_pin:" + name)
++        raw_files[name] = raw
++    for name, raw in raw_files.items():
++        if name.endswith(".py"):
++            compile(raw, str(SOURCE / name), "exec", dont_inherit=True)
++            EARLY["compile_only"].append(name)
++    need(len(EARLY["compile_only"]) == 8, "eight_preparation_Python_syntax_only")
++    config_raw = sys.stdin.buffer.read((128 << 10) + 1)
++    need(len(config_raw) <= 128 << 10 and pin(config_raw)["sha256"] == config_sha,
++         "whole_Root_selected_small_config")
++    cfg = decode(config_raw)
++    need(cfg["schema"] == "hepta.minilm.split-preparation-request.v1"
++         and cfg["approved"] is True and cfg["source_review_complete"] is True
++         and cfg["source_freeze"] == freeze_row["pin"]
++         and type(cfg["source_publication"]) is str and len(cfg["source_publication"]) == 40,
++         "explicit_approved_source_request")
++    host = cfg["host"]
++    need(host in ("desktop", "rog") and cfg["hostname"] == os.uname().nodename
++         and os.uname().machine == "x86_64" and sys.version == cfg["control_version"]
++         and sys.executable == ("/usr/bin/python3.12" if host == "desktop"
++                                else "/usr/bin/python3.14"), "actual_control_host")
++    need(cfg["action"] in ("locate", "pack", "install", "pack_build",
++                          "receive_build", "git_export"), "fixed_preparation_action")
++    need(cfg["scope"] == ("all" if (host == "desktop" and cfg["action"] in ("locate", "install"))
++                          or (host == "rog" and cfg["action"] == "pack") else "workspace"),
++         "fixed_host_material_scope")
++    sys.path.insert(0, str(SOURCE))
++    return cfg, pin(config_raw), freeze_row
++
++
++def root_top(io):
++    if not os.path.lexists(ROOT):
++        return {"exists": False, "identity": None, "entries": {}}
++    s = io.meta(ROOT)
++    need(stat.S_ISDIR(s.st_mode) and not ROOT.is_symlink()
++         and s.st_uid == os.getuid() and s.st_mode & 0o7777 == 0o700, "private_existing_split_root")
++    found = {}
++    with os.scandir(ROOT) as scan:
++        for entry in scan:
++            need(len(found) < 64, "bounded_split_top_inventory")
++            found[entry.name] = stamp(io.meta(entry.path))
++    return {"exists": True, "identity": stamp(s)[:5], "metadata": stamp(s), "entries": found}
++
++
++def record_error(record, exc, field="first_error"):
++    value = {"type": type(exc).__name__, "message": str(exc)[:2000]}
++    if record.get(field) is None:
++        record[field] = value
++    else:
++        record["cleanup_errors"].append(value)
++
++
++def pack_materials(io, materials, cfg, record):
++    from split_prepare_io import complete_H, verify_content
++    from split_pack import pack, output_directory
++    peer = "desktop" if cfg["host"] == "rog" else "rog"
++    need(materials.scope == ("all" if peer == "desktop" else "workspace"),
++         "only_fixed_opposite_host_material_scope")
++    if cfg["host"] == "desktop":
++        accepted_install = cfg["accepted_install"]
++        complete_H(accepted_install["H"])
++        path = ROOT / "prepare_install_desktop_v1/RESULT.json"
++        installed, installed_row, _ = io.json(path, accepted_install["pin"], 32 << 20)
++        need(installed["schema"] == "hepta.minilm.split-preparation-result.v1"
++             and installed["action"] == "install" and installed["host"] == "desktop"
++             and installed["scope"] == "all" and installed["complete"] is True
++             and installed["first_error"] is None and installed["cleanup_errors"] == []
++             and installed["late_output_error"] is None
++             and installed["material_pin"] == materials_module.MATERIAL_PIN
++             and installed["source_unchanged"] is True
++             and installed["destination_full_readback"] is True,
++             "accepted_desktop_materialization_before_workspace_export")
++        materials.inputs["accepted_desktop_install"] = {"path": str(path), **installed_row}
++        need(cfg["candidate_roots"] == {
++            "checkout_v1": [str(ROOT / "checkout_v1")], "cargo_home": []},
++            "only_completed_desktop_workspace_for_ROG")
++    else:
++        need(cfg["accepted_install"] is None, "ROG_original_material_export_no_new_install")
++    accepted = cfg["accepted_locate"]
++    complete_H(accepted["H"])
++    source = ROOT / "prepare_inputs_v1" / ("LOCATE." + peer + ".json")
++    locate, locate_row, _ = io.json(source, accepted["pin"], 32 << 20)
++    need(locate["schema"] == "hepta.minilm.split-material-location.v1"
++         and locate["host"] == peer and locate["scope"] == materials.scope
++         and locate["complete"] is True and locate["first_error"] is None
++         and locate["cleanup_errors"] == [] and locate["material_pin"] == materials_module.MATERIAL_PIN
++         and set(locate["files"]).isdisjoint(locate["missing"])
++         and set(locate["files"]) | set(locate["missing"]) == set(materials.by_path)
++         and len(locate["missing"]) == len(set(locate["missing"])),
++         "exact_desktop_missing_set_only")
++    materials.inputs["requested_locate"] = {"path": str(source), **locate_row}
++    roots = materials.roots(cfg["candidate_roots"])
++    selected = {}
++    record["selected_originals"] = selected
++    for name in locate["missing"]:
++        got, tried = materials.find(materials.by_path[name], roots)
++        need(got is not None, "missing_exact_original_for_transport:" + name)
++        selected[name] = got
++
++    def read(spec):
++        before = selected[spec["path"]]
++        row, raw = materials.source_read(spec, before["source"])
++        verify_content(spec, raw)
++        need(row == {k: before[k] for k in ("pin", "metadata")},
++             "selected_export_input_unchanged")
++        return row, raw
++
++    return pack(io, output_directory("pack", cfg["host"]),
++                [materials.by_path[k] for k in sorted(selected)], read, record,
++                {"kind": "fixed_material_subset", "material_pin": materials_module.MATERIAL_PIN,
++                 "scope": materials.scope, "requested_locate_pin": accepted["pin"]})
++
++
++def output_path(action, host):
++    return ROOT / {
++        "pack": ("transport_materials_to_desktop_v1" if host == "rog"
++                 else "transport_workspace_to_rog_v1"),
++        "pack_build": "transport_build_to_rog_v1",
++        "receive_build": "receive_build_run_v1",
++        "install": "prepare_install_" + host + "_v1",
++        "git_export": "git_export_v1"}[action]
++
++
++def main():
++    global materials_module
++    cfg, config_pin, freeze_row = bootstrap()
++    from split_prepare_io import IO, LIMITS, encoded
++    materials_module = importlib.import_module("split_materials")
++    io = IO(cfg["action"])
++    io.started = STARTED
++    io.work = STARTED + LIMITS[cfg["action"]][0]
++    io.final = STARTED + LIMITS[cfg["action"]][1]
++    io.deadline = io.work
++    record = {"schema": "hepta.minilm.split-preparation-result.v1",
++              "action": cfg["action"], "host": cfg["host"], "scope": cfg["scope"],
++              "source_freeze": freeze_row["pin"], "config_pin": config_pin,
++              "material_pin": materials_module.MATERIAL_PIN,
++              "source_publication": cfg["source_publication"],
++              "first_error": None, "cleanup_errors": [], "late_output_error": None,
++              "complete": False, "Owner_calls": 0, "Cargo_calls": 0, "model_calls": 0,
++              "qualification_calls": 0, "bootstrap": EARLY, "outputs": {}}
++    old = root_top(io)
++    record["old_top"] = old
++    materials = None
++    try:
++        materials = materials_module.Materials(io, cfg["scope"])
++        if cfg["action"] == "locate":
++            record["schema"] = "hepta.minilm.split-material-location.v1"
++            materials.attach_git(cfg["accepted_git_export"])
++            materials.locate(materials.roots(cfg["candidate_roots"]), record)
++        elif cfg["action"] == "pack":
++            pack_materials(io, materials, cfg, record)
++        elif cfg["action"] == "install":
++            importlib.import_module("split_install").install(io, materials, cfg, record)
++        elif cfg["action"] == "git_export":
++            importlib.import_module("split_git_export").export(io, materials, cfg, record)
++        elif cfg["action"] == "pack_build":
++            importlib.import_module("split_build_transfer").export_build(io, cfg, record)
++        else:
++            importlib.import_module("split_build_transfer").receive_build(io, cfg, record)
++    except BaseException as exc:
++        record_error(record, exc)
++    finally:
++        io.deadline = io.final
++        try:
++            if materials is not None:
++                materials.unchanged_inputs()
++            for path, wanted in EARLY["files"].items():
++                row, _ = io.read(path, 4 << 20)
++                need(row == wanted, "prepare_source_full_after:" + path)
++            now = root_top(io)
++            need(now["exists"] == old["exists"] and now["identity"] == old["identity"],
