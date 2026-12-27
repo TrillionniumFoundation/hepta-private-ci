@@ -1,0 +1,11 @@
+--- a/JOINT_CAPPED_CHECKS.js
++++ b/JOINT_CAPPED_CHECKS.js
+@@ -280,7 +280,7 @@
+     vectorEqual("KKT:capped_point", point, ["3/7", "4/7", "432/4613"]);
+     equal("KKT:capped_value", a.Psi, "53568/434281");
+     vectorEqual("KKT:capped_gradient", a.gradient,
+-      ["8424/434281", "42282/434281", "2926/4613"]);
++      ["8424/434281", "42282/434281", "418/659"]);
+     equal("KKT:capped_global_gap", a.gap, "0");
+     for (let i = 0; i < a.scores.length; i += 1) {
+       check("KKT:vertex_support:" + i, cmp(a.scores[i], a.Psi) <= 0);
