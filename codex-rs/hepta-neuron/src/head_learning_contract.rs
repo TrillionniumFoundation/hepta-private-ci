@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use std::fmt;
 
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
@@ -15,7 +16,7 @@ use crate::CellHeadV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 
 const MAX_WIDTH: usize = 64;
-const MAX_ROWS: usize = 65_536;
+pub(crate) const MAX_ROWS: usize = 65_536;
 const Q24: i64 = 1 << 24;
 
 /// The immutable meanings required before combining local training statistics.
@@ -167,6 +168,29 @@ impl HeadStatisticsV1 {
 
     pub fn sample_count(&self) -> usize {
         self.samples.len()
+    }
+
+    /// Bind the semantic contract, sorted sample identities and exact moments.
+    /// Equal moments from different declared samples have different identities.
+    pub fn digest(&self) -> Result<Digest32, HeadLearningErrorV1> {
+        let mut digest = Digest32Builder::default();
+        digest.update(b"hepta.head-statistics.q48.v1\0");
+        digest.update(self.contract.digest()?.as_array());
+        digest.update(&(self.samples.len() as u64).to_be_bytes());
+        for sample in &self.samples {
+            digest.update(sample.as_array());
+        }
+        for moments in [&self.gram_q48, &self.rhs_q48] {
+            digest.update(&(moments.len() as u64).to_be_bytes());
+            for moment in moments {
+                digest.update(&moment.to_be_bytes());
+            }
+        }
+        Ok(digest.finish())
+    }
+
+    pub(crate) fn sample_ids(&self) -> &BTreeSet<Digest32> {
+        &self.samples
     }
 
     pub fn gram_q48(&self) -> &[i128] {

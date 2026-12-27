@@ -444,7 +444,13 @@ runtime identity; `decide_cell` returns a complete legal behavior policy and sta
 proposal; `commit_cell_step` CAS-publishes state/receipt through the existing owner.
 `propose_cell_update` consumes an immutable dataset, fixed value/credit profile,
 trainable-parameter mask and budget and returns only a candidate artifact.
-These names describe implementation work, not existing exported Rust symbols.
+These interfaces are exported by the current
+[`hepta-neuron` source](../../codex-rs/hepta-neuron/src/lib.rs); the update
+proposal checks are implemented in
+[`cell_update.rs`](../../codex-rs/hepta-neuron/src/cell_update.rs).
+Source interfaces establish the implementation seam. Backend integration,
+measured learning benefit and runtime adoption require their corresponding
+execution and evaluation evidence.
 
 Use existing exact stable IDs/digests/generations for identity fields and monotonic
 logical deadlines for ordering. Bound observations by the admitted tokenizer/input

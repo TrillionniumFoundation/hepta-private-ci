@@ -1,0 +1,46 @@
+warning: field `candidate_set_digest` is never read
+  --> /workspace/scratch/13e483fbd7f5/native-shared-router-source/research/decentralized_cell_learning/round2_circuit/../../../codex-rs/hepta-intelligence/src/cell_circuit_route.rs:33:5
+   |
+28 | pub struct CellCircuitRoutePolicyV1 {
+   |            ------------------------ field in this struct
+...
+33 |     candidate_set_digest: Digest32,
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `CellCircuitRoutePolicyV1` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `policy_digest`, `candidate_set_digest`, `edge_ids`, `evaluate_route`, and `evaluate_routes_shared_router` are never used
+   --> /workspace/scratch/13e483fbd7f5/native-shared-router-source/research/decentralized_cell_learning/round2_circuit/../../../codex-rs/hepta-intelligence/src/cell_circuit_route.rs:79:12
+    |
+ 78 | impl CellCircuitRoutePolicyV1 {
+    | ----------------------------- associated items in this implementation
+ 79 |     pub fn new(
+    |            ^^^
+...
+177 |     pub fn policy_digest(&self) -> Digest32 {
+    |            ^^^^^^^^^^^^^
+...
+182 |     pub fn candidate_set_digest(&self) -> Digest32 {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+187 |     pub fn edge_ids(&self) -> impl Iterator<Item = &StableId> {
+    |            ^^^^^^^^
+...
+196 |     pub fn evaluate_route(
+    |            ^^^^^^^^^^^^^^
+...
+212 |     pub fn evaluate_routes_shared_router(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `policy_count` is never used
+   --> /workspace/scratch/13e483fbd7f5/native-shared-router-source/research/decentralized_cell_learning/round2_circuit/../../../codex-rs/hepta-intelligence/src/cell_circuit_route.rs:303:12
+    |
+292 | impl CellCircuitRouterGroupV1 {
+    | ----------------------------- method in this implementation
+...
+303 |     pub fn policy_count(&self) -> usize {
+    |            ^^^^^^^^^^^^
+
+warning: 3 warnings emitted
+

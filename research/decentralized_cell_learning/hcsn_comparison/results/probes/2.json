@@ -1,0 +1,110 @@
+{
+  "repetition": 2,
+  "order": [
+    "forward",
+    "reverse"
+  ],
+  "setup_ns": 955195,
+  "total_ns": 108922078,
+  "routes": {
+    "forward": {
+      "elapsed_ns": 55341192,
+      "loss": 4.115007700996051,
+      "gradient": [
+        6.334319888192146,
+        -1.8131880118223143,
+        -12.810209207331415,
+        2.424607106544507,
+        77.28250047834109,
+        -17.808784724282084
+      ]
+    },
+    "reverse": {
+      "elapsed_ns": 52589967,
+      "loss": 4.115007700996051,
+      "gradient": [
+        6.3343198881921605,
+        -1.8131880118223158,
+        -12.81020920733143,
+        2.424607106544504,
+        77.28250047834115,
+        -17.80878472428209
+      ]
+    }
+  },
+  "gradient_max_abs_difference": 5.684341886080802e-14,
+  "work": {
+    "roles": {
+      "probe/forward": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 745,
+        "tangent_steps": 64,
+        "tangent_columns": 384,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "probe/reverse": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 745,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      }
+    },
+    "totals": {
+      "rollouts": 2,
+      "step_calls": 128,
+      "completed_steps": 128,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 1490,
+      "tangent_steps": 64,
+      "tangent_columns": 384,
+      "local_jacobians": 128,
+      "svd_calls": 0,
+      "least_squares_solves": 0
+    },
+    "extra_roles": {
+      "model_setup": {
+        "cost_inverse_calls": 4,
+        "cost_excess_evaluations": 48
+      },
+      "probe/forward": {
+        "maximum_retained_trace_array_bytes": 8920,
+        "scalar_loss_gradients": 1
+      },
+      "probe/reverse": {
+        "maximum_retained_trace_array_bytes": 2632,
+        "scalar_loss_gradients": 1,
+        "reverse_sweeps": 1,
+        "reverse_state_steps": 64,
+        "reverse_matrix_vector_products": 256,
+        "reverse_parameter_outer_products": 64
+      }
+    },
+    "independent_step_meter": {
+      "step_calls": 128,
+      "completed_steps": 128,
+      "successful_step_root_evaluations": 1490
+    },
+    "ledger_matches": true,
+    "root_accounting": {
+      "successful_step_root_evaluations": 1490,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    },
+    "training_rollouts": 0,
+    "maximum_root_residual": 5.551115123125783e-17,
+    "minimum_root_slope": 0.9913527767004879
+  },
+  "passed": true
+}

@@ -1,0 +1,146 @@
+{"method": "forward_gn", "repetition": 0, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 535213257, "compute_ns": 814651595}
+{"method": "reverse_lbfgs", "repetition": 0, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016672, "training_ns": 5336134096, "compute_ns": 5626211571}
+{"method": "forward_lbfgs", "repetition": 0, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016678, "training_ns": 5854855733, "compute_ns": 6149828379}
+{"method": "reverse_lbfgs", "repetition": 1, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016672, "training_ns": 5373411921, "compute_ns": 5656249759}
+{"method": "forward_lbfgs", "repetition": 1, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016678, "training_ns": 6554833432, "compute_ns": 6829899945}
+{"method": "forward_gn", "repetition": 1, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 521824721, "compute_ns": 788542258}
+{"method": "forward_lbfgs", "repetition": 2, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016678, "training_ns": 5850030829, "compute_ns": 6199749274}
+{"method": "forward_gn", "repetition": 2, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 732769594, "compute_ns": 1459176936}
+{"method": "reverse_lbfgs", "repetition": 2, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016672, "training_ns": 5733765639, "compute_ns": 6059930536}
+{"method": "forward_gn", "repetition": 3, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 660747241, "compute_ns": 963067924}
+{"method": "reverse_lbfgs", "repetition": 3, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016672, "training_ns": 6094592093, "compute_ns": 6392089686}
+{"method": "forward_lbfgs", "repetition": 3, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016678, "training_ns": 9361758557, "compute_ns": 9926523095}
+{"method": "reverse_lbfgs", "repetition": 4, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016672, "training_ns": 11273931806, "compute_ns": 12467068792}
+{"method": "forward_lbfgs", "repetition": 4, "status": "budget_or_quality_failure", "final_loss": 1.0240992276016678, "training_ns": 15341365223, "compute_ns": 15792382746}
+{"method": "forward_gn", "repetition": 4, "status": "quality_met", "final_loss": 0.6296943986207286, "training_ns": 1129544254, "compute_ns": 1730609977}
+{
+  "protocol_valid": true,
+  "summaries": {
+    "forward_gn": {
+      "repetitions": 5,
+      "successful_quality_runs": 5,
+      "validation_failures": 0,
+      "final_losses": [
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286
+      ],
+      "accepted_updates": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "stopping_reasons": [
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold"
+      ],
+      "median_training_ns": 660747241,
+      "median_setup_training_and_required_replays_ns": 741416726,
+      "training_rollouts": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "training_root_evaluations": [
+        7456,
+        7456,
+        7456,
+        7456,
+        7456
+      ]
+    },
+    "reverse_lbfgs": {
+      "repetitions": 5,
+      "successful_quality_runs": 0,
+      "validation_failures": 0,
+      "final_losses": [
+        1.0240992276016672,
+        1.0240992276016672,
+        1.0240992276016672,
+        1.0240992276016672,
+        1.0240992276016672
+      ],
+      "accepted_updates": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "stopping_reasons": [
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease"
+      ],
+      "median_training_ns": 5733765639,
+      "median_setup_training_and_required_replays_ns": 5805980046,
+      "training_rollouts": [
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "training_root_evaluations": [
+        64497,
+        64497,
+        64497,
+        64497,
+        64497
+      ]
+    },
+    "forward_lbfgs": {
+      "repetitions": 5,
+      "successful_quality_runs": 0,
+      "validation_failures": 0,
+      "final_losses": [
+        1.0240992276016678,
+        1.0240992276016678,
+        1.0240992276016678,
+        1.0240992276016678,
+        1.0240992276016678
+      ],
+      "accepted_updates": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "stopping_reasons": [
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease",
+        "no_acceptable_free_run_decrease"
+      ],
+      "median_training_ns": 6554833432,
+      "median_setup_training_and_required_replays_ns": 6626479220,
+      "training_rollouts": [
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "training_root_evaluations": [
+        64470,
+        64470,
+        64470,
+        64470,
+        64470
+      ]
+    }
+  }
+}

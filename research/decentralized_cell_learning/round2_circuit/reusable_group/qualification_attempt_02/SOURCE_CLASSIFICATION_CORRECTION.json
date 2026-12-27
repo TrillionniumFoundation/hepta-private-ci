@@ -1,0 +1,15 @@
+{
+  "prior_unfiltered_result_retained": true,
+  "excluded_generated_paths": {
+    "codex-rs/target/nextest/local/junit.xml": {
+      "tested_sha256": "e9a5412ac2a5a336a84f03f59fc151f044535572b2bd2fe1262f810ad4b0db19",
+      "final_sha256": "7cd207ff515f6e48bb60716ef4dcdf5c072f486e07a49d253fc252a9a3161bee",
+      "reason": "Generated nextest/target output, not source or build configuration."
+    }
+  },
+  "source_context_file_count": 10448,
+  "tested_and_final_source_files_identical": true,
+  "tests_rerun_after_fix_or_format": false,
+  "classification_error": "The recursive collector included generated codex-rs/target/nextest/local/junit.xml, which successful tests rewrite. Only that generated report is excluded. All original 10,445 source/context paths, the two new owned source/doc paths, and an additional unchanged third_party/zip-9.1.3/Cargo.lock remain covered.",
+  "additional_unchanged_context": "codex-rs/third_party/zip-9.1.3/Cargo.lock"
+}

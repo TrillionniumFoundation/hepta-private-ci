@@ -1,0 +1,896 @@
+{
+  "artifact_authority": "DENY_ALL",
+  "binaries": {
+    "final_use_forward_tests": {
+      "path": "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_forward_tests",
+      "sha256": "afff876ff213a6e43e65f8265e310256dbf4d7e78f74e68e3ed695eb50a9969b"
+    },
+    "final_use_test_issuer": {
+      "path": "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+      "sha256": "bd4b82b43312abe5e458958a14ca3ddfe2e5d97808abc55d743cc9063254f253"
+    },
+    "native_owner_probe": {
+      "path": "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+      "sha256": "21bb2d48c23e9f1196595ee5553063efd7c8168a6559b377c8796c0c8c21a251"
+    }
+  },
+  "candidate_only": true,
+  "complete_wall_ns": 28777545393,
+  "contract_digest": "e8aea22242278f5d65334be2ec7c315711477f57fbe2eee93845b6f540a5fe0a",
+  "encoder_calls": 4,
+  "exact_full_outputs": 4,
+  "existing_fence_tests_passed": 4,
+  "final_use_trust": "existing synthetic compatibility authority; no external rollback oracle",
+  "fixture_sha256": "d4d9c99b042a946e34bc66c45a403fa719a9f143a7fccf954fe3f0c573113880",
+  "head_digest": "6d93588da285fef544c6d0cac85465ddf4eee4fb99e81cad8856b92c8f7e0129",
+  "private_keys_copied_into_evidence": false,
+  "private_runtime_removed": true,
+  "process_invocations": 27,
+  "production_activation": false,
+  "production_training_lineage_complete": false,
+  "profile": "hepta.ridge-owner-integration.qualification.v1",
+  "protocol_sha256": "eb29aa75b1b63d8366f830e83b7a6dcca2135f3fdb150853691b4e9547b0f3fb",
+  "provenance_sha256": "ef5520559aaf1922a3925f866b756962408ecfa83b0fe4e45bd620e60dfe2d38",
+  "provided_feature_encoder": true,
+  "records": [
+    {
+      "case": "fence_tests",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_forward_tests",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "observations": [],
+      "stderr_sha256": "46cf38bd40f5b7a4c8ddb8e1fa106b7f8966ea9bf0971a657e8f91dd9b62422f",
+      "stdout_sha256": "ab9896c5e0ce05c99d671fa73bb1be755c0248c035e5bce01333468dcada6d47",
+      "wall_ns": 891791879
+    },
+    {
+      "case": "prepare",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "prepare",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "authority": "DENY_ALL",
+          "candidate_only": true,
+          "contract_digest": "e8aea22242278f5d65334be2ec7c315711477f57fbe2eee93845b6f540a5fe0a",
+          "payload_digest": "a84e5b627f4d7be582550139ea1d5b77d11cdb275e4e1d2d38826922bd833a63",
+          "phase": "published",
+          "pid": 2699901,
+          "registry_head": "75338cae212cf0d0fc93ef40a3c84d4370cf207ef0452d2fe36c7909b47f28a2"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7f40806272abc31d8f43afaf54d303a84962b2186a85965685ff52ce9cc3a388",
+      "wall_ns": 1909303499
+    },
+    {
+      "case": "binding",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "binding",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "binding": {
+            "destination_id": "research:a892:candidate-head-forward",
+            "payload_sha256": [
+              168,
+              78,
+              91,
+              98,
+              127,
+              77,
+              123,
+              229,
+              130,
+              85,
+              1,
+              57,
+              234,
+              29,
+              91,
+              119,
+              209,
+              28,
+              219,
+              39,
+              94,
+              78,
+              29,
+              45,
+              56,
+              130,
+              105,
+              34,
+              189,
+              131,
+              58,
+              99
+            ],
+            "request_sha256": [
+              111,
+              36,
+              171,
+              242,
+              199,
+              188,
+              142,
+              120,
+              187,
+              66,
+              125,
+              12,
+              27,
+              234,
+              193,
+              8,
+              228,
+              5,
+              29,
+              2,
+              155,
+              255,
+              199,
+              10,
+              150,
+              144,
+              247,
+              24,
+              166,
+              87,
+              207,
+              173
+            ],
+            "scope_sha256": [
+              103,
+              83,
+              189,
+              180,
+              27,
+              2,
+              73,
+              252,
+              97,
+              67,
+              181,
+              202,
+              181,
+              20,
+              3,
+              235,
+              152,
+              177,
+              78,
+              22,
+              62,
+              187,
+              120,
+              34,
+              45,
+              94,
+              145,
+              236,
+              196,
+              29,
+              242,
+              75
+            ],
+            "subject_id": "massive-block-0"
+          },
+          "candidate_only": true,
+          "forward_calls": 0
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "582d54e630b7e829cda21d2ddfaf09cd6a1be2de12f975ae5d3b6392acfabec5",
+      "wall_ns": 1822229174
+    },
+    {
+      "case": "issue_wrong_payload",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_payload",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "wrong_payload"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "wrong_payload",
+          "issuer_pid": 2700039,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c61bb5a032f3f61d5b5f2bb2d3d3a7f5974f7b129d7f171a5083e51b085e292c",
+      "wall_ns": 1760930
+    },
+    {
+      "case": "wrong_payload",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_payload/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_payload/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "BindingMismatch",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "f46ad8c82fe915c7011b07ee29c106ef554c0742f854d7342b205e586a2deb49",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 2105540033
+    },
+    {
+      "case": "issue_wrong_scope",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_scope",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "wrong_scope"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "wrong_scope",
+          "issuer_pid": 2700136,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "12234004243bb5f07e734dde730eb7b34452ba978f56eeb9ef1ac86858f5b256",
+      "wall_ns": 2025750
+    },
+    {
+      "case": "wrong_scope",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_scope/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_scope/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "BindingMismatch",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "f46ad8c82fe915c7011b07ee29c106ef554c0742f854d7342b205e586a2deb49",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 3979445445
+    },
+    {
+      "case": "issue_wrong_request",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_request",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "wrong_request"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "wrong_request",
+          "issuer_pid": 2700255,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4c8a15c4f6dae01ed0c0e16bbb06118b4c4559e78545030dcdd474618bbf4f2a",
+      "wall_ns": 1760571
+    },
+    {
+      "case": "wrong_request",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_request/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_request/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "BindingMismatch",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "f46ad8c82fe915c7011b07ee29c106ef554c0742f854d7342b205e586a2deb49",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 2728683066
+    },
+    {
+      "case": "issue_wrong_subject",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_subject",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "wrong_subject"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "wrong_subject",
+          "issuer_pid": 2700368,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6350bb344306ccc53878c7036cfc6671232ff3d4489f3720a562ba25f9a8498b",
+      "wall_ns": 1215982
+    },
+    {
+      "case": "wrong_subject",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_subject/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_wrong_subject/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "BindingMismatch",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "f46ad8c82fe915c7011b07ee29c106ef554c0742f854d7342b205e586a2deb49",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 2006922542
+    },
+    {
+      "case": "issue_expired",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_expired",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "expired"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "expired",
+          "issuer_pid": 2700442,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6f4293908d528da6e9026847f557834c5a8c57d733495ba42b3ff721a6c29056",
+      "wall_ns": 3736783
+    },
+    {
+      "case": "expired",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_expired/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_expired/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "Expired",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "e9408b31f8327c1f42391d6fbc0db4e054eaef911a179bbb928a86a210d3c1fc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 2198671326
+    },
+    {
+      "case": "issue_revoked",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_revoked",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "revoked"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "revoked",
+          "issuer_pid": 2700562,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "675af7fe5d11b06064ec99c8e5da874b36f76cb36ddecca5500b4e5133c04da4",
+      "wall_ns": 7708846
+    },
+    {
+      "case": "revoked",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_revoked/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_revoked/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "Revoked",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "396643c1981fb8de4b51e04913e47c84ae390e7b2ce141bba4c49fbb1d82c528",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1317443024
+    },
+    {
+      "case": "issue_bad_signature",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_bad_signature",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "bad_signature"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "bad_signature",
+          "issuer_pid": 2701032,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "fa70257cad64247c1426dfd09905e2ec8b26990d5c62d29aa8a5a5e189d16a52",
+      "wall_ns": 1402754
+    },
+    {
+      "case": "bad_signature",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_bad_signature/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_bad_signature/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "InvalidSignature",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "00aa588194c2198eba839a1188c330557f71f3859c5db7e6bd270e39cbf8cb4b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1316729677
+    },
+    {
+      "case": "issue_valid",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid",
+        "/home/qq/hepta-dcl-13e483/owner_integration_retry_results/binding.stdout",
+        "valid"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "valid",
+          "issuer_pid": 2701138,
+          "private_key_written": false,
+          "trust": "synthetic_qualification_only"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4a00ad749250b9bdba670563c88985cd29f45cdf9f313f1d034568ebc4f75b78",
+      "wall_ns": 1462432
+    },
+    {
+      "case": "valid",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 0,
+      "observations": [
+        {
+          "authority": "DENY_ALL",
+          "candidate_only": true,
+          "compatibility_digest": "e8aea22242278f5d65334be2ec7c315711477f57fbe2eee93845b6f540a5fe0a",
+          "encoder_calls": 4,
+          "expected_contract_source": "independent caller input",
+          "final_use_fence": "held_through_forward_and_validation",
+          "final_use_trust": "compatibility_only_no_external_rollback_oracle",
+          "head_digest": "6d93588da285fef544c6d0cac85465ddf4eee4fb99e81cad8856b92c8f7e0129",
+          "outputs": [
+            {
+              "abstain": false,
+              "action_logits_q24": [
+                -1023590,
+                7190322,
+                -1192118,
+                -685313,
+                655404,
+                0,
+                0,
+                -186948,
+                7994315,
+                1721577,
+                0,
+                0,
+                -239836,
+                2843970,
+                -619665,
+                1171354
+              ],
+              "case": 0,
+              "uncertainty_q24": 0,
+              "value_q24": 0
+            },
+            {
+              "abstain": false,
+              "action_logits_q24": [
+                -713969,
+                -165266,
+                -665698,
+                987953,
+                -722255,
+                0,
+                0,
+                609991,
+                819780,
+                2434252,
+                0,
+                0,
+                418595,
+                4094809,
+                -1142688,
+                1373418
+              ],
+              "case": 1,
+              "uncertainty_q24": 0,
+              "value_q24": 0
+            },
+            {
+              "abstain": false,
+              "action_logits_q24": [
+                -2057602,
+                -1290726,
+                333489,
+                166455,
+                165272,
+                0,
+                0,
+                1049734,
+                -1051942,
+                34330,
+                0,
+                0,
+                -665934,
+                -647791,
+                3134623,
+                5933302
+              ],
+              "case": 2,
+              "uncertainty_q24": 0,
+              "value_q24": 0
+            },
+            {
+              "abstain": false,
+              "action_logits_q24": [
+                -2979758,
+                1177276,
+                -2921271,
+                -559090,
+                3144753,
+                0,
+                0,
+                -1392380,
+                2117883,
+                -278688,
+                0,
+                0,
+                -349126,
+                715691,
+                572554,
+                -1258751
+              ],
+              "case": 3,
+              "uncertainty_q24": 0,
+              "value_q24": 0
+            }
+          ],
+          "phase": "cold-loaded",
+          "pid": 2701139,
+          "rejections": [
+            {
+              "case": "action_order",
+              "error": "expected learning contract differs from selected compatibility pin"
+            },
+            {
+              "case": "encoder",
+              "error": "expected learning contract differs from selected compatibility pin"
+            },
+            {
+              "case": "generation",
+              "error": "expected learning contract differs from selected compatibility pin"
+            },
+            {
+              "case": "payload_bytes",
+              "error": "pinned candidate storage error: PayloadMismatch"
+            }
+          ]
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f25ffd63201aa06f796fecf872555a3149cdce8c4350912790483def14961d43",
+      "wall_ns": 991819185
+    },
+    {
+      "case": "replay_after_process_restart",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "AlreadyClaimed",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "fa5b881d7c2e2de161cc0c3e33953ce4b0906c86307ae9794279227c97e6de32",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1257829343
+    },
+    {
+      "case": "missing_grant",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/absent-grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "No such file or directory (os error 2)",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "412ea063281760bf8078328ba019901a5caade8dc06590140ed4d6527efb6ebc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1026882889
+    },
+    {
+      "case": "fifo_trust",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/no-writer.fifo",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "JSON input must be a bounded regular file",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "8210b7319b8bf9e77128b692d8155d4a68b2980f95631a6c70a16818cd77d31c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1290674079
+    },
+    {
+      "case": "fifo_grant",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/no-writer.fifo"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "JSON input must be a bounded regular file",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "8210b7319b8bf9e77128b692d8155d4a68b2980f95631a6c70a16818cd77d31c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 856476933
+    },
+    {
+      "case": "fifo_input",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/no-writer.fifo",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "JSON input must be a bounded regular file",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "8210b7319b8bf9e77128b692d8155d4a68b2980f95631a6c70a16818cd77d31c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 943603
+    },
+    {
+      "case": "symlink_trust",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/trust-link.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "Too many levels of symbolic links (os error 40)",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "76d9f11fb5709e085553dee002066cf2f95ac835e47e0b85b7e1894a9ccf496c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 860935094
+    },
+    {
+      "case": "directory_trust",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "JSON input must be a bounded regular file",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "8210b7319b8bf9e77128b692d8155d4a68b2980f95631a6c70a16818cd77d31c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 800203381
+    },
+    {
+      "case": "oversized_trust",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/oversized-trust.json",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/issuer_valid/grant.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "JSON input must be a bounded regular file",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "8210b7319b8bf9e77128b692d8155d4a68b2980f95631a6c70a16818cd77d31c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 797941105
+    },
+    {
+      "case": "old_unfenced_resume_rejected",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+        "resume",
+        "/home/qq/hepta-dcl-13e483/tmp/hepta-ridge-owner-4rz2xj8j/owner",
+        "/home/qq/hepta-dcl-13e483/owner_integration_sources/research/decentralized_cell_learning/owner_integration/trusted_fixture.json"
+      ],
+      "exit_code": 1,
+      "observations": [
+        {
+          "encoder_calls": 0,
+          "error": "usage: native_owner_probe prepare|binding ROOT TRUSTED_INPUT.json; resume ROOT TRUSTED_INPUT.json TRUSTED_FINAL_USE.json SIGNED_GRANT.json",
+          "phase": "failed"
+        }
+      ],
+      "stderr_sha256": "9a39673de6d7605a9a22e00a1488536916b077b1c3db1b34d36cf4095c2e629c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1438303
+    }
+  ],
+  "rejected_invocations": 16,
+  "rejected_invocations_encoder_calls": 0,
+  "runner_sha256": "85794799d7b27626ea59f95df1f3a03f08097c65e10f8533fb5c8aeb2f0c605a",
+  "selection_or_evaluation_granted": false,
+  "semantic_and_payload_rejections": [
+    {
+      "case": "action_order",
+      "error": "expected learning contract differs from selected compatibility pin"
+    },
+    {
+      "case": "encoder",
+      "error": "expected learning contract differs from selected compatibility pin"
+    },
+    {
+      "case": "generation",
+      "error": "expected learning contract differs from selected compatibility pin"
+    },
+    {
+      "case": "payload_bytes",
+      "error": "pinned candidate storage error: PayloadMismatch"
+    }
+  ],
+  "status": "pass",
+  "synthetic_owner": true,
+  "temporary_directory_parent": "/home/qq/hepta-dcl-13e483/tmp",
+  "unchanged_qualification_sources": {
+    "build_probe.py": "9aa4bec548792119b414db390b7a740d0c9e9a1564e8eb375a40e245eb075607",
+    "final_use_forward.rs": "24bc5930e598a8c58076aa9794f6e0f568a0d79637134ffa3cdbdd29a3a70ccc",
+    "final_use_forward_tests.rs": "a79f56b3f38c470c877af65717daaa3034d541363ddaadf269ea5ad853343060",
+    "final_use_test_issuer.rs": "c9eeae3753dbcdc1cbf33120476053a6d2aa5e23a476309dbe97007043cf9cee",
+    "native_owner_probe.rs": "5ddfd3fd020cff7a5f93351b0c5ccc17aa1d8da4db3057879a24c13d95506afa",
+    "regular_json.rs": "f93c5e9d6eb3d380b6312d4c0d8815b62eac9db800374dde2c42a95dcf844864",
+    "run_final_use_qualification.py": "534e0cc6b5caf5f072e794a5c4df65142b77f674d30b6abdbb27c7119bda6de2"
+  },
+  "useful_work_certified": false
+}

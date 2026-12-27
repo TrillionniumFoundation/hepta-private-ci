@@ -1,0 +1,829 @@
+{
+  "allocated_receiver_parameters": 14400,
+  "base_preparation_ns": 158859837,
+  "calibration_fit_count": 9,
+  "calibration_fit_ns": 36641447,
+  "calibration_sha256": "1f6f527e030ab153cb2a5c1f3aa700a84423144d733f270e48500dab999d96d9",
+  "cost_per_message": 0.0025,
+  "counts": {
+    "dev": 472,
+    "test": 2318,
+    "train": 114
+  },
+  "decision_manifest": {
+    "base": {
+      "edges": [],
+      "mode": "static",
+      "receiver_sha256": "d8b443032200e143b1c49820b6d78c32d519553a3f63a38f48e8bc31da084f0a",
+      "threshold": 0.0
+    },
+    "dense_budget": {
+      "edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mode": "dense_budget",
+      "receiver_sha256": "ff30af9c66b0774601020766626a1a14fb3820019152bd3080c186cce3ea202b",
+      "threshold": 0.0
+    },
+    "growth": {
+      "edges": [
+        1
+      ],
+      "mode": "static",
+      "receiver_sha256": "1abc7e927f4701fb8528ed1f26740eb932f6d8ea37aa2dee087eb23281faff55",
+      "threshold": 0.0
+    },
+    "random_edges": {
+      "edges": [
+        1,
+        3
+      ],
+      "mode": "static",
+      "receiver_sha256": "f2e2ae03bf05aa69c0a12060f51899e20c0026d4037bd194576377a12d28ef96",
+      "threshold": 0.0
+    }
+  },
+  "effective_capacity_note": "dense can use four distinct blocks; static graphs at most two",
+  "fixture_sha256": "283d0babce51352df0674f2f6b1416375a7c8d05c8a7c3347f4497b94504378b",
+  "frozen_decisions_sha256": "a095f4f2bc2a22a46cea44e3d5b6a96805fb13d82f016ae67b79bc9a8ce64436",
+  "growth_rounds": [
+    {
+      "acceptance_threshold": 0.00211864406779661,
+      "accepted": true,
+      "chosen_edges": [
+        1
+      ],
+      "round": 1,
+      "utility_gain": 0.004772245762711846
+    },
+    {
+      "acceptance_threshold": 0.00211864406779661,
+      "accepted": false,
+      "chosen_edges": [
+        1,
+        3
+      ],
+      "round": 2,
+      "utility_gain": -0.0036069915254237084
+    }
+  ],
+  "lambda": 4.0,
+  "message_budget": 2,
+  "model_artifact_sha256": "5cf5b198ab54528aa8cea15039a6759ef434380ebbd1b21dd529c435b0069b4a",
+  "protocol_sha256": "1d3f44bf831c63e654853ae908fd63033f7912d528106b2e13e05464c2f81d98",
+  "runner_sha256": "63e3d024faf3fcb86c4d6c26ac7dc3fc95f3c8ea03c481df5e7d4f4f5db61d2f",
+  "scope": "executed offline residual-circuit experiment; fixed public observations",
+  "sender_margin": 0.05,
+  "test": {
+    "base": {
+      "accuracy": 0.2286453839516825,
+      "correct": 530,
+      "fallback_rate": 1.0,
+      "language": {
+        "ar-SA": {
+          "accuracy": 0.14655172413793102,
+          "correct": 34,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.019720822284072667,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.14655172413793102
+        },
+        "de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.01842215891676272,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.25862068965517243
+        },
+        "en-US": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.017671438990284963,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.2672413793103448
+        },
+        "es-ES": {
+          "accuracy": 0.22077922077922077,
+          "correct": 51,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.01835903119503008,
+          "n": 231,
+          "receiver_use_rate": 0.0,
+          "utility": 0.22077922077922077
+        },
+        "fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.01792001590749459,
+          "n": 231,
+          "receiver_use_rate": 0.0,
+          "utility": 0.2683982683982684
+        },
+        "ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.018353036889717907,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.20689655172413793
+        },
+        "ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.018043611668800374,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.25862068965517243
+        },
+        "pt-PT": {
+          "accuracy": 0.23706896551724138,
+          "correct": 55,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.017946132446965312,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.23706896551724138
+        },
+        "tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.019378554368920435,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.16810344827586207
+        },
+        "zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "fallback_rate": 1.0,
+          "maximum_messages": 0,
+          "mean_messages": 0.0,
+          "mse": 0.018107672497562677,
+          "n": 232,
+          "receiver_use_rate": 0.0,
+          "utility": 0.2543103448275862
+        }
+      },
+      "maximum_messages": 0,
+      "mean_messages": 0.0,
+      "mse": 0.018392465570025628,
+      "n": 2318,
+      "prediction_sha256": "bd56460dc35e36452d3a9cb9bd819661ed2ca3aac9351719a288baf79a87edb2",
+      "receiver_use_rate": 0.0,
+      "utility": 0.2286453839516825
+    },
+    "dense_budget": {
+      "accuracy": 0.2342536669542709,
+      "correct": 543,
+      "fallback_rate": 0.026747195858498704,
+      "language": {
+        "ar-SA": {
+          "accuracy": 0.15517241379310345,
+          "correct": 36,
+          "fallback_rate": 0.04741379310344827,
+          "maximum_messages": 2,
+          "mean_messages": 1.7025862068965518,
+          "mse": 0.019766172467363438,
+          "n": 232,
+          "receiver_use_rate": 0.9525862068965517,
+          "utility": 0.15091594827586208
+        },
+        "de-DE": {
+          "accuracy": 0.2629310344827586,
+          "correct": 61,
+          "fallback_rate": 0.01293103448275862,
+          "maximum_messages": 2,
+          "mean_messages": 1.7974137931034482,
+          "mse": 0.018421098102933423,
+          "n": 232,
+          "receiver_use_rate": 0.9870689655172413,
+          "utility": 0.2584375
+        },
+        "en-US": {
+          "accuracy": 0.2801724137931034,
+          "correct": 65,
+          "fallback_rate": 0.034482758620689655,
+          "maximum_messages": 2,
+          "mean_messages": 1.7586206896551724,
+          "mse": 0.0176362801905885,
+          "n": 232,
+          "receiver_use_rate": 0.9655172413793104,
+          "utility": 0.2757758620689655
+        },
+        "es-ES": {
+          "accuracy": 0.22943722943722944,
+          "correct": 53,
+          "fallback_rate": 0.025974025974025976,
+          "maximum_messages": 2,
+          "mean_messages": 1.7922077922077921,
+          "mse": 0.018359494214135016,
+          "n": 231,
+          "receiver_use_rate": 0.974025974025974,
+          "utility": 0.22495670995670997
+        },
+        "fr-FR": {
+          "accuracy": 0.2813852813852814,
+          "correct": 65,
+          "fallback_rate": 0.021645021645021644,
+          "maximum_messages": 2,
+          "mean_messages": 1.7792207792207793,
+          "mse": 0.017883810489307702,
+          "n": 231,
+          "receiver_use_rate": 0.9783549783549783,
+          "utility": 0.2769372294372295
+        },
+        "ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "fallback_rate": 0.03879310344827586,
+          "maximum_messages": 2,
+          "mean_messages": 1.75,
+          "mse": 0.018360999642011253,
+          "n": 232,
+          "receiver_use_rate": 0.9612068965517241,
+          "utility": 0.20252155172413794
+        },
+        "ko-KR": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "fallback_rate": 0.01293103448275862,
+          "maximum_messages": 2,
+          "mean_messages": 1.8017241379310345,
+          "mse": 0.018033189398813026,
+          "n": 232,
+          "receiver_use_rate": 0.9870689655172413,
+          "utility": 0.2498060344827586
+        },
+        "pt-PT": {
+          "accuracy": 0.22413793103448276,
+          "correct": 52,
+          "fallback_rate": 0.02586206896551724,
+          "maximum_messages": 2,
+          "mean_messages": 1.8232758620689655,
+          "mse": 0.01794497969047513,
+          "n": 232,
+          "receiver_use_rate": 0.9741379310344828,
+          "utility": 0.21957974137931036
+        },
+        "tr-TR": {
+          "accuracy": 0.1853448275862069,
+          "correct": 43,
+          "fallback_rate": 0.021551724137931036,
+          "maximum_messages": 2,
+          "mean_messages": 1.771551724137931,
+          "mse": 0.019406576884634298,
+          "n": 232,
+          "receiver_use_rate": 0.978448275862069,
+          "utility": 0.18091594827586208
+        },
+        "zh-CN": {
+          "accuracy": 0.2629310344827586,
+          "correct": 61,
+          "fallback_rate": 0.02586206896551724,
+          "maximum_messages": 2,
+          "mean_messages": 1.8448275862068966,
+          "mse": 0.01809021039475027,
+          "n": 232,
+          "receiver_use_rate": 0.9741379310344828,
+          "utility": 0.2583189655172414
+        }
+      },
+      "maximum_messages": 2,
+      "mean_messages": 1.7821397756686799,
+      "mse": 0.018390512923856493,
+      "n": 2318,
+      "prediction_sha256": "b90ccde29a43754956436707ac184e77d7132c1d2caf378a30fcb39f4f9d2e57",
+      "receiver_use_rate": 0.9732528041415013,
+      "utility": 0.22979831751509922
+    },
+    "dense_shuffled_messages": {
+      "accuracy": 0.23037100949094047,
+      "correct": 534,
+      "fallback_rate": 0.026747195858498704,
+      "language": {
+        "ar-SA": {
+          "accuracy": 0.15086206896551724,
+          "correct": 35,
+          "fallback_rate": 0.03017241379310345,
+          "maximum_messages": 2,
+          "mean_messages": 1.7629310344827587,
+          "mse": 0.019733208832921383,
+          "n": 232,
+          "receiver_use_rate": 0.9698275862068966,
+          "utility": 0.14645474137931033
+        },
+        "de-DE": {
+          "accuracy": 0.2629310344827586,
+          "correct": 61,
+          "fallback_rate": 0.008620689655172414,
+          "maximum_messages": 2,
+          "mean_messages": 1.7672413793103448,
+          "mse": 0.01844922955722314,
+          "n": 232,
+          "receiver_use_rate": 0.9913793103448276,
+          "utility": 0.25851293103448275
+        },
+        "en-US": {
+          "accuracy": 0.27155172413793105,
+          "correct": 63,
+          "fallback_rate": 0.017241379310344827,
+          "maximum_messages": 2,
+          "mean_messages": 1.8060344827586208,
+          "mse": 0.01766626901329047,
+          "n": 232,
+          "receiver_use_rate": 0.9827586206896551,
+          "utility": 0.2670366379310345
+        },
+        "es-ES": {
+          "accuracy": 0.22077922077922077,
+          "correct": 51,
+          "fallback_rate": 0.04329004329004329,
+          "maximum_messages": 2,
+          "mean_messages": 1.7575757575757576,
+          "mse": 0.018405613264759094,
+          "n": 231,
+          "receiver_use_rate": 0.9567099567099567,
+          "utility": 0.21638528138528138
+        },
+        "fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "fallback_rate": 0.047619047619047616,
+          "maximum_messages": 2,
+          "mean_messages": 1.7878787878787878,
+          "mse": 0.017971322903622546,
+          "n": 231,
+          "receiver_use_rate": 0.9523809523809523,
+          "utility": 0.26392857142857146
+        },
+        "ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "fallback_rate": 0.03879310344827586,
+          "maximum_messages": 2,
+          "mean_messages": 1.7456896551724137,
+          "mse": 0.0183834488841696,
+          "n": 232,
+          "receiver_use_rate": 0.9612068965517241,
+          "utility": 0.2025323275862069
+        },
+        "ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 0.017241379310344827,
+          "maximum_messages": 2,
+          "mean_messages": 1.8103448275862069,
+          "mse": 0.018068924780925862,
+          "n": 232,
+          "receiver_use_rate": 0.9827586206896551,
+          "utility": 0.25409482758620694
+        },
+        "pt-PT": {
+          "accuracy": 0.2413793103448276,
+          "correct": 56,
+          "fallback_rate": 0.034482758620689655,
+          "maximum_messages": 2,
+          "mean_messages": 1.793103448275862,
+          "mse": 0.01796340791624266,
+          "n": 232,
+          "receiver_use_rate": 0.9655172413793104,
+          "utility": 0.23689655172413795
+        },
+        "tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "fallback_rate": 0.008620689655172414,
+          "maximum_messages": 2,
+          "mean_messages": 1.8146551724137931,
+          "mse": 0.0194114571593145,
+          "n": 232,
+          "receiver_use_rate": 0.9913793103448276,
+          "utility": 0.1635668103448276
+        },
+        "zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "fallback_rate": 0.021551724137931036,
+          "maximum_messages": 2,
+          "mean_messages": 1.7758620689655173,
+          "mse": 0.0181273876998453,
+          "n": 232,
+          "receiver_use_rate": 0.978448275862069,
+          "utility": 0.2498706896551724
+        }
+      },
+      "maximum_messages": 2,
+      "mean_messages": 1.7821397756686799,
+      "mse": 0.018418225067596463,
+      "n": 2318,
+      "prediction_sha256": "c5932b6904a76bdcb4b4e1c64cb97cbf62fc984f6500ea94c42c02eb7dcf6b0a",
+      "receiver_use_rate": 0.9732528041415013,
+      "utility": 0.22591566005176877
+    },
+    "growth": {
+      "accuracy": 0.23295944779982744,
+      "correct": 540,
+      "fallback_rate": 0.3584987057808456,
+      "language": {
+        "ar-SA": {
+          "accuracy": 0.15086206896551724,
+          "correct": 35,
+          "fallback_rate": 0.40086206896551724,
+          "maximum_messages": 1,
+          "mean_messages": 0.5991379310344828,
+          "mse": 0.01973385931283401,
+          "n": 232,
+          "receiver_use_rate": 0.5991379310344828,
+          "utility": 0.14936422413793102
+        },
+        "de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 0.2801724137931034,
+          "maximum_messages": 1,
+          "mean_messages": 0.7198275862068966,
+          "mse": 0.018423983560068694,
+          "n": 232,
+          "receiver_use_rate": 0.7198275862068966,
+          "utility": 0.2568211206896552
+        },
+        "en-US": {
+          "accuracy": 0.2801724137931034,
+          "correct": 65,
+          "fallback_rate": 0.41379310344827586,
+          "maximum_messages": 1,
+          "mean_messages": 0.5862068965517241,
+          "mse": 0.017649678122952324,
+          "n": 232,
+          "receiver_use_rate": 0.5862068965517241,
+          "utility": 0.2787068965517241
+        },
+        "es-ES": {
+          "accuracy": 0.23376623376623376,
+          "correct": 54,
+          "fallback_rate": 0.329004329004329,
+          "maximum_messages": 1,
+          "mean_messages": 0.670995670995671,
+          "mse": 0.018362103287286123,
+          "n": 231,
+          "receiver_use_rate": 0.670995670995671,
+          "utility": 0.2320887445887446
+        },
+        "fr-FR": {
+          "accuracy": 0.2727272727272727,
+          "correct": 63,
+          "fallback_rate": 0.38961038961038963,
+          "maximum_messages": 1,
+          "mean_messages": 0.6103896103896104,
+          "mse": 0.017911407339658673,
+          "n": 231,
+          "receiver_use_rate": 0.6103896103896104,
+          "utility": 0.27120129870129867
+        },
+        "ja-JP": {
+          "accuracy": 0.21120689655172414,
+          "correct": 49,
+          "fallback_rate": 0.3448275862068966,
+          "maximum_messages": 1,
+          "mean_messages": 0.6551724137931034,
+          "mse": 0.018388144361231883,
+          "n": 232,
+          "receiver_use_rate": 0.6551724137931034,
+          "utility": 0.20956896551724138
+        },
+        "ko-KR": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "fallback_rate": 0.39655172413793105,
+          "maximum_messages": 1,
+          "mean_messages": 0.603448275862069,
+          "mse": 0.018055205942247608,
+          "n": 232,
+          "receiver_use_rate": 0.603448275862069,
+          "utility": 0.2657327586206896
+        },
+        "pt-PT": {
+          "accuracy": 0.22844827586206898,
+          "correct": 53,
+          "fallback_rate": 0.34913793103448276,
+          "maximum_messages": 1,
+          "mean_messages": 0.6508620689655172,
+          "mse": 0.017947271719197872,
+          "n": 232,
+          "receiver_use_rate": 0.6508620689655172,
+          "utility": 0.22682112068965518
+        },
+        "tr-TR": {
+          "accuracy": 0.1724137931034483,
+          "correct": 40,
+          "fallback_rate": 0.34051724137931033,
+          "maximum_messages": 1,
+          "mean_messages": 0.6594827586206896,
+          "mse": 0.019383926063041543,
+          "n": 232,
+          "receiver_use_rate": 0.6594827586206896,
+          "utility": 0.17076508620689657
+        },
+        "zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "fallback_rate": 0.34051724137931033,
+          "maximum_messages": 1,
+          "mean_messages": 0.6594827586206896,
+          "mse": 0.018107677171496313,
+          "n": 232,
+          "receiver_use_rate": 0.6594827586206896,
+          "utility": 0.25266163793103447
+        }
+      },
+      "maximum_messages": 1,
+      "mean_messages": 0.6415012942191545,
+      "mse": 0.018396549648635265,
+      "n": 2318,
+      "prediction_sha256": "44c747cc768190424a32746a46498176bcf0cab0bf9fa8cd7a9934bb6e6c99e7",
+      "receiver_use_rate": 0.6415012942191545,
+      "utility": 0.23135569456427957
+    },
+    "growth_shuffled_messages": {
+      "accuracy": 0.22907679033649697,
+      "correct": 531,
+      "fallback_rate": 0.3584987057808456,
+      "language": {
+        "ar-SA": {
+          "accuracy": 0.15086206896551724,
+          "correct": 35,
+          "fallback_rate": 0.33189655172413796,
+          "maximum_messages": 1,
+          "mean_messages": 0.6681034482758621,
+          "mse": 0.019724810677894875,
+          "n": 232,
+          "receiver_use_rate": 0.6681034482758621,
+          "utility": 0.1491918103448276
+        },
+        "de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 0.3577586206896552,
+          "maximum_messages": 1,
+          "mean_messages": 0.6422413793103449,
+          "mse": 0.018429185058290554,
+          "n": 232,
+          "receiver_use_rate": 0.6422413793103449,
+          "utility": 0.25701508620689656
+        },
+        "en-US": {
+          "accuracy": 0.2629310344827586,
+          "correct": 61,
+          "fallback_rate": 0.34051724137931033,
+          "maximum_messages": 1,
+          "mean_messages": 0.6594827586206896,
+          "mse": 0.017670373173403954,
+          "n": 232,
+          "receiver_use_rate": 0.6594827586206896,
+          "utility": 0.2612823275862069
+        },
+        "es-ES": {
+          "accuracy": 0.21645021645021645,
+          "correct": 50,
+          "fallback_rate": 0.41125541125541126,
+          "maximum_messages": 1,
+          "mean_messages": 0.5887445887445888,
+          "mse": 0.018370870104085148,
+          "n": 231,
+          "receiver_use_rate": 0.5887445887445888,
+          "utility": 0.21497835497835496
+        },
+        "fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "fallback_rate": 0.3722943722943723,
+          "maximum_messages": 1,
+          "mean_messages": 0.6277056277056277,
+          "mse": 0.017933224622672966,
+          "n": 231,
+          "receiver_use_rate": 0.6277056277056277,
+          "utility": 0.26682900432900436
+        },
+        "ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "fallback_rate": 0.3706896551724138,
+          "maximum_messages": 1,
+          "mean_messages": 0.6293103448275862,
+          "mse": 0.018359253880523337,
+          "n": 232,
+          "receiver_use_rate": 0.6293103448275862,
+          "utility": 0.20532327586206897
+        },
+        "ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 0.3275862068965517,
+          "maximum_messages": 1,
+          "mean_messages": 0.6724137931034483,
+          "mse": 0.01805568145268298,
+          "n": 232,
+          "receiver_use_rate": 0.6724137931034483,
+          "utility": 0.2569396551724138
+        },
+        "pt-PT": {
+          "accuracy": 0.2413793103448276,
+          "correct": 56,
+          "fallback_rate": 0.35344827586206895,
+          "maximum_messages": 1,
+          "mean_messages": 0.646551724137931,
+          "mse": 0.01794926188774443,
+          "n": 232,
+          "receiver_use_rate": 0.646551724137931,
+          "utility": 0.23976293103448276
+        },
+        "tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "fallback_rate": 0.35344827586206895,
+          "maximum_messages": 1,
+          "mean_messages": 0.646551724137931,
+          "mse": 0.019384484530129233,
+          "n": 232,
+          "receiver_use_rate": 0.646551724137931,
+          "utility": 0.16648706896551724
+        },
+        "zh-CN": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "fallback_rate": 0.36637931034482757,
+          "maximum_messages": 1,
+          "mean_messages": 0.6336206896551724,
+          "mse": 0.018111946705239287,
+          "n": 232,
+          "receiver_use_rate": 0.6336206896551724,
+          "utility": 0.2570366379310345
+        }
+      },
+      "maximum_messages": 1,
+      "mean_messages": 0.6415012942191545,
+      "mse": 0.01839912220481964,
+      "n": 2318,
+      "prediction_sha256": "a087a78fa6d1c8dd1483fb818b3b5d9aad528fcfa97d17a1edcf38d81854bfa2",
+      "receiver_use_rate": 0.6415012942191545,
+      "utility": 0.22747303710094907
+    },
+    "random_edges": {
+      "accuracy": 0.23295944779982744,
+      "correct": 540,
+      "fallback_rate": 0.14797238999137188,
+      "language": {
+        "ar-SA": {
+          "accuracy": 0.15086206896551724,
+          "correct": 35,
+          "fallback_rate": 0.22413793103448276,
+          "maximum_messages": 2,
+          "mean_messages": 1.168103448275862,
+          "mse": 0.019738714301856707,
+          "n": 232,
+          "receiver_use_rate": 0.7758620689655172,
+          "utility": 0.1479418103448276
+        },
+        "de-DE": {
+          "accuracy": 0.2629310344827586,
+          "correct": 61,
+          "fallback_rate": 0.11637931034482758,
+          "maximum_messages": 2,
+          "mean_messages": 1.3232758620689655,
+          "mse": 0.018415833352764456,
+          "n": 232,
+          "receiver_use_rate": 0.8836206896551724,
+          "utility": 0.2596228448275862
+        },
+        "en-US": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "fallback_rate": 0.16379310344827586,
+          "maximum_messages": 2,
+          "mean_messages": 1.2327586206896552,
+          "mse": 0.017642459546501937,
+          "n": 232,
+          "receiver_use_rate": 0.8362068965517241,
+          "utility": 0.26415948275862067
+        },
+        "es-ES": {
+          "accuracy": 0.23376623376623376,
+          "correct": 54,
+          "fallback_rate": 0.16017316017316016,
+          "maximum_messages": 2,
+          "mean_messages": 1.2554112554112553,
+          "mse": 0.018364972684523577,
+          "n": 231,
+          "receiver_use_rate": 0.8398268398268398,
+          "utility": 0.23062770562770563
+        },
+        "fr-FR": {
+          "accuracy": 0.2727272727272727,
+          "correct": 63,
+          "fallback_rate": 0.15584415584415584,
+          "maximum_messages": 2,
+          "mean_messages": 1.2380952380952381,
+          "mse": 0.017898406276633055,
+          "n": 231,
+          "receiver_use_rate": 0.8441558441558441,
+          "utility": 0.2696320346320346
+        },
+        "ja-JP": {
+          "accuracy": 0.21120689655172414,
+          "correct": 49,
+          "fallback_rate": 0.13793103448275862,
+          "maximum_messages": 2,
+          "mean_messages": 1.25,
+          "mse": 0.018378444585025844,
+          "n": 232,
+          "receiver_use_rate": 0.8620689655172413,
+          "utility": 0.20808189655172415
+        },
+        "ko-KR": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "fallback_rate": 0.15086206896551724,
+          "maximum_messages": 2,
+          "mean_messages": 1.2112068965517242,
+          "mse": 0.018042090392667347,
+          "n": 232,
+          "receiver_use_rate": 0.8491379310344828,
+          "utility": 0.2642133620689655
+        },
+        "pt-PT": {
+          "accuracy": 0.23275862068965517,
+          "correct": 54,
+          "fallback_rate": 0.10775862068965517,
+          "maximum_messages": 2,
+          "mean_messages": 1.2801724137931034,
+          "mse": 0.01794004484565577,
+          "n": 232,
+          "receiver_use_rate": 0.8922413793103449,
+          "utility": 0.2295581896551724
+        },
+        "tr-TR": {
+          "accuracy": 0.17672413793103448,
+          "correct": 41,
+          "fallback_rate": 0.12931034482758622,
+          "maximum_messages": 2,
+          "mean_messages": 1.1724137931034482,
+          "mse": 0.019377038173320354,
+          "n": 232,
+          "receiver_use_rate": 0.8706896551724138,
+          "utility": 0.17379310344827587
+        },
+        "zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "fallback_rate": 0.1336206896551724,
+          "maximum_messages": 2,
+          "mean_messages": 1.2887931034482758,
+          "mse": 0.018101453358762176,
+          "n": 232,
+          "receiver_use_rate": 0.8663793103448276,
+          "utility": 0.2510883620689655
+        }
+      },
+      "maximum_messages": 2,
+      "mean_messages": 1.2420189818809317,
+      "mse": 0.01839016857857974,
+      "n": 2318,
+      "prediction_sha256": "b5ea4305abecd850221072abd578319c1f7d0aedcc8f987898a25d89a26928f2",
+      "receiver_use_rate": 0.8520276100086281,
+      "utility": 0.2298544003451251
+    }
+  },
+  "test_evaluation_ns": 208006637,
+  "threshold_selection_ns": 51559822,
+  "total_process_elapsed_ns": 479246720
+}

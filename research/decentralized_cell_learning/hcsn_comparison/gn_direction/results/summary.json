@@ -1,0 +1,501 @@
+{
+  "schema": "hepta.hcsn.gn-direction-comparison.v1",
+  "protocol": {
+    "schema": "hepta.hcsn.gn-direction.protocol.v1",
+    "registration_order": "Separate follow-up declared after first optimizer comparison; first protocol, failures and outputs remain immutable. This compares derivative directions with the same GN update.",
+    "first_protocol_sha256": "d04cbd265299f4d7f95aa79c090541814f7f54e3322e8c1be940ea05db0ac312",
+    "first_summary_sha256": "b39b286370ef15c9ccbf8a9ff3d087465937b45ac6c7a70c4bb7d16dc2fca2bf",
+    "upstream_commit": "67eb35aecc0f6878160b84f378fb83bc7749bbf7",
+    "upstream_source_sha256": {
+      "tools/hcsn/forward_tangent_edit_20261227/tangent.py": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+      "tools/hcsn/forward_tangent_edit_20261227/qualify.py": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+      "tools/hcsn/forward_tangent_edit_20261227/PROTOCOL.json": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+      "tools/hcsn/fixed_upper_moving_implicit_edit_20261222/implicit.py": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+      "tools/hcsn/fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+      "tools/hcsn/fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+      "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    "meter_source_sha256": "040f8c7af261a2171f26089660b9b46e02e5fdbcebd63d0d45fe07d84d2972bd",
+    "upstream_protocol": {
+      "schema": "hepta.hcsn.forward-tangent.protocol.v1",
+      "scope": "synthetic fixed-input moving-implicit trajectory; no real dataset or speed comparison",
+      "time_steps": 64,
+      "input_dimensions": 2,
+      "stored_parameters": 6,
+      "free_parameters_with_retention": 4,
+      "time_index": "t=1,...,64",
+      "input_formula": [
+        "sin(0.13*t)",
+        "cos(0.07*t)"
+      ],
+      "external_goal_formula": [
+        "0.45+0.06*sin(0.13*t)-0.025*cos(0.07*t)",
+        "0.065+0.006*cos(0.09*t)"
+      ],
+      "head_rows": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "initial_state": [
+        -0.2,
+        -0.2,
+        -0.5
+      ],
+      "initial_theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "retained_design": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "retained_replay": "16 zero-input steps from the same initial state",
+      "iteration_budget": 8,
+      "damping": 0.001,
+      "trust_radius": 1.0,
+      "armijo": 0.0001,
+      "max_halvings": 16,
+      "min_improvement": 1e-12,
+      "finite_difference_step": 1e-06,
+      "finite_difference_scaled_tolerance": 2e-05,
+      "forbidden_derivative_route": "MovingImplicit.pullback; guarded by a raising counter",
+      "negative_controls": [
+        "stale parameter tangent",
+        "changed task identity",
+        "nonfinite weights or goals",
+        "constant-head no descent",
+        "sign-flipped tangent rejected by free replay",
+        "missing old-recovery coupling fails finite differences"
+      ],
+      "no_hidden_teacher": "Goals are the two explicit numerical formulas above. No target-generating HCSN weights are constructed."
+    },
+    "quality_gate": {
+      "sum_squared_loss_at_most": 0.63,
+      "fixed_intercepts_bitwise": true,
+      "retained_zero_input_steps": 16,
+      "retained_state_drift_exactly": 0.0
+    },
+    "optimizer": {
+      "maximum_updates": 100,
+      "maximum_training_rollouts": 128,
+      "maximum_halvings": 16,
+      "armijo": 0.0001,
+      "minimum_resolved_improvement": 1e-12,
+      "trust_radius": 1.0,
+      "gn_damping": 0.001,
+      "lbfgs_history": 10,
+      "lbfgs_curvature_relative_threshold": 1e-12,
+      "lbfgs_initial_inverse_hessian_scale": 1.0,
+      "lbfgs_subsequent_scale": "s dot y / (y dot y)",
+      "lbfgs_non_descent": "clear history and retry negative gradient once",
+      "parameter_constraints": "Only first four row-major coordinates change; two intercepts exactly pinned",
+      "stop": "first accepted candidate meeting quality threshold, or declared budget/no-descent failure",
+      "linearization_replay_policy": "All three methods freshly replay the current trajectory for each derivative evaluation; candidate Armijo tests use full free nonlinear replay without derivative construction",
+      "used_update": "Unmodified tangent.update for both routes; only Jacobian construction changes",
+      "ignored_options": "all lbfgs-prefixed options"
+    },
+    "methods": [
+      "forward_gn",
+      "reverse_jacobian_gn"
+    ],
+    "reverse_jacobian": {
+      "output_seed_columns": 128,
+      "state_adjoint_shape": [
+        3,
+        128
+      ],
+      "parameter_accumulator_shape": [
+        6,
+        128
+      ],
+      "recurrence": "At time t in reverse order: adj[:,2t:2t+2] += H_t.T @ head[:2]; J_acc += D_t.T @ B_t.T @ adj; adj = A_t.T @ adj",
+      "trace_binding": "Construct the public Trace from actual primal states and the computed full Jacobian; recompute its ordinary content identity; retain this experiment source hashes separately. No authenticated owner or adoption claim.",
+      "terminal_forward_tangent": null,
+      "forward_sensitivity_columns": 0
+    },
+    "validation": {
+      "initial_full_parameter_finite_difference_outputs": true,
+      "every_final_directional_output_finite_difference": true,
+      "forward_reverse_jacobian_scaled_tolerance": 1e-10,
+      "finite_difference_step": 1e-06,
+      "finite_difference_scaled_tolerance": 2e-05,
+      "final_direction": "normalized cos(arange(6)+0.2)",
+      "retained_trajectory_steps": 16,
+      "independent_step_ledger": true
+    },
+    "repetitions": {
+      "per_method": 5,
+      "order": "forward then reverse on even repetition; reverse then forward on odd repetition",
+      "training_warmups": 0,
+      "keep_all_failures": true,
+      "no_threshold_or_optimizer_tuning": true
+    },
+    "costs": {
+      "time": [
+        "training wall and process CPU time",
+        "model setup",
+        "required final and retained replays",
+        "derivative validation",
+        "complete process including imports and receipt writing"
+      ],
+      "counts": [
+        "all successful and failed implicit steps",
+        "successful-step root equation evaluations and unknown failed-step counts",
+        "candidate replays and baseline rollouts",
+        "GN SVD and least-squares calls",
+        "forward tangent columns",
+        "reverse output seed columns and propagated seed-state columns",
+        "reverse local Jacobian and matrix multiplication calls"
+      ],
+      "memory": "Report named NumPy trace/workspace array bytes, including the full Jacobian and reverse adjoint; not a complete heap or RSS claim."
+    },
+    "scope": "One fixed synthetic 64-step, six-stored/four-free-parameter problem. A full 128-output Jacobian differs from one scalar-loss reverse sweep. No foundation-model performance inference."
+  },
+  "protocol_sha256": "8c8d7302afca7c885465cbe15d256558426a558e33e329c6095690a13a3c5540",
+  "source_sha256": {
+    "launch.py": "49273597df1b6c0c4274f5dfaafb9baa01d9ff95a020e2f2be1905fae462114c",
+    "compare.py": "1724cc54cac0feae6af66ded0f0e21f33df9726e7a2f1e158b8d11fc47d4b47b"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "x86_64",
+    "threads": 1
+  },
+  "initial_derivative_check": {
+    "passed": true,
+    "jacobian_scaled_difference": 6.398852783717447e-16,
+    "finite_difference_scaled_errors": [
+      1.7465260504647758e-10,
+      2.2561164048084947e-10,
+      8.424272721683387e-11,
+      2.777201246750849e-10,
+      4.943318538710808e-11,
+      4.0381709087711215e-10
+    ]
+  },
+  "summaries": {
+    "forward_gn": {
+      "repetitions": 5,
+      "successful_quality_runs": 5,
+      "validation_failures": 0,
+      "final_losses": [
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286,
+        0.6296943986207286
+      ],
+      "accepted_updates": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "stopping_reasons": [
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold"
+      ],
+      "training_ns": {
+        "values": [
+          4494976763,
+          5761652602,
+          5785923104,
+          2358240310,
+          3078787232
+        ],
+        "median": 4494976763,
+        "minimum": 2358240310,
+        "maximum": 5785923104
+      },
+      "training_cpu_ns": {
+        "values": [
+          975769386,
+          1259329448,
+          1260004183,
+          674627652,
+          803500161
+        ],
+        "median": 975769386,
+        "minimum": 674627652,
+        "maximum": 1260004183
+      },
+      "setup_training_and_required_replays_ns": {
+        "values": [
+          4999928653,
+          6721883044,
+          6531469439,
+          2658448802,
+          3844357589
+        ],
+        "median": 4999928653,
+        "minimum": 2658448802,
+        "maximum": 6721883044
+      },
+      "training_rollouts": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tangent_columns": [
+        1920,
+        1920,
+        1920,
+        1920,
+        1920
+      ],
+      "successful_step_root_evaluations": [
+        7456,
+        7456,
+        7456,
+        7456,
+        7456
+      ],
+      "svd_calls": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "least_squares_solves": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "local_jacobians": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "linearization_extras": [
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        },
+        {
+          "maximum_retained_trace_array_bytes": 8920,
+          "maximum_returned_linearized_trace_array_bytes": 8920
+        }
+      ]
+    },
+    "reverse_jacobian_gn": {
+      "repetitions": 5,
+      "successful_quality_runs": 5,
+      "validation_failures": 0,
+      "final_losses": [
+        0.6296943986207288,
+        0.6296943986207288,
+        0.6296943986207288,
+        0.6296943986207288,
+        0.6296943986207288
+      ],
+      "accepted_updates": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "stopping_reasons": [
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold",
+        "quality_threshold"
+      ],
+      "training_ns": {
+        "values": [
+          5556557600,
+          4900240426,
+          5453536229,
+          3610783452,
+          2676405395
+        ],
+        "median": 4900240426,
+        "minimum": 2676405395,
+        "maximum": 5556557600
+      },
+      "training_cpu_ns": {
+        "values": [
+          986579817,
+          1062101598,
+          1345054637,
+          1007914253,
+          782453769
+        ],
+        "median": 1007914253,
+        "minimum": 782453769,
+        "maximum": 1345054637
+      },
+      "setup_training_and_required_replays_ns": {
+        "values": [
+          6064246856,
+          5320029228,
+          6188872414,
+          4094238639,
+          3067948216
+        ],
+        "median": 5320029228,
+        "minimum": 3067948216,
+        "maximum": 6188872414
+      },
+      "training_rollouts": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tangent_columns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "successful_step_root_evaluations": [
+        7471,
+        7471,
+        7471,
+        7471,
+        7471
+      ],
+      "svd_calls": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "least_squares_solves": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "local_jacobians": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "linearization_extras": [
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        },
+        {
+          "maximum_retained_trace_array_bytes": 2632,
+          "reverse_full_jacobian_sweeps": 5,
+          "reverse_output_seed_columns": 640,
+          "reverse_state_steps": 320,
+          "reverse_propagated_seed_columns": 40960,
+          "reverse_matrix_multiply_calls": 1280,
+          "maximum_named_reverse_workspace_bytes": 9504,
+          "maximum_returned_linearized_trace_array_bytes": 8776
+        }
+      ]
+    }
+  },
+  "protocol_valid": true,
+  "all_methods_met_quality": true,
+  "script_elapsed_ns_before_final_serialization": 76424834465,
+  "trial_receipts": [
+    "trials/0_forward_gn.json",
+    "trials/0_reverse_jacobian_gn.json",
+    "trials/1_reverse_jacobian_gn.json",
+    "trials/1_forward_gn.json",
+    "trials/2_forward_gn.json",
+    "trials/2_reverse_jacobian_gn.json",
+    "trials/3_reverse_jacobian_gn.json",
+    "trials/3_forward_gn.json",
+    "trials/4_forward_gn.json",
+    "trials/4_reverse_jacobian_gn.json"
+  ],
+  "scope": "One fixed synthetic 64-step, six-stored/four-free-parameter problem. A full 128-output Jacobian differs from one scalar-loss reverse sweep. No foundation-model performance inference."
+}

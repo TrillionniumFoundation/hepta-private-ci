@@ -1,0 +1,958 @@
+{
+  "chosen": {
+    "base": {
+      "dev": {
+        "accuracy": 0.2817796610169492,
+        "correct": 133,
+        "fallback_rate": 1.0,
+        "maximum_messages": 0,
+        "mean_messages": 0.0,
+        "mse": 0.017804671770905785,
+        "n": 472,
+        "receiver_use_rate": 0.0,
+        "utility": 0.2817796610169492
+      },
+      "edges": [],
+      "mode": "static",
+      "receiver_sha256": "d8b443032200e143b1c49820b6d78c32d519553a3f63a38f48e8bc31da084f0a",
+      "threshold": 0.0
+    },
+    "dense_budget": {
+      "active_training_columns": 84,
+      "calibration_elapsed_ns": 4839176,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.025423728813559324,
+        "maximum_messages": 2,
+        "mean_messages": 1.7966101694915255,
+        "mse": 0.017778700364140577,
+        "n": 472,
+        "receiver_use_rate": 0.9745762711864406,
+        "threshold": 0.0,
+        "utility": 0.28152542372881356
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.025423728813559324,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.017778700364140577,
+          "n": 472,
+          "receiver_use_rate": 0.9745762711864406,
+          "threshold": 0.0,
+          "utility": 0.28152542372881356
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.3114406779661017,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.017764463257515954,
+          "n": 472,
+          "receiver_use_rate": 0.6885593220338984,
+          "threshold": 0.05,
+          "utility": 0.27728813559322035
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5296610169491526,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.017770216963860053,
+          "n": 472,
+          "receiver_use_rate": 0.4703389830508475,
+          "threshold": 0.1,
+          "utility": 0.27728813559322035
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.7733050847457628,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.01776804441782197,
+          "n": 472,
+          "receiver_use_rate": 0.2266949152542373,
+          "threshold": 0.2,
+          "utility": 0.27728813559322035
+        }
+      ],
+      "edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fit_elapsed_ns": 3132798,
+      "mode": "dense_budget",
+      "normal_equation_error": 2.0782173408035505e-16,
+      "receiver_sha256": "ff30af9c66b0774601020766626a1a14fb3820019152bd3080c186cce3ea202b",
+      "threshold": 0.0,
+      "training_residual_objective": 40.98192250370486
+    },
+    "growth": {
+      "active_training_columns": 19,
+      "calibration_elapsed_ns": 4573736,
+      "dev": {
+        "accuracy": 0.288135593220339,
+        "correct": 136,
+        "fallback_rate": 0.3665254237288136,
+        "maximum_messages": 1,
+        "mean_messages": 0.6334745762711864,
+        "mse": 0.017784953501703452,
+        "n": 472,
+        "receiver_use_rate": 0.6334745762711864,
+        "threshold": 0.0,
+        "utility": 0.286551906779661
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.288135593220339,
+          "correct": 136,
+          "fallback_rate": 0.3665254237288136,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.017784953501703452,
+          "n": 472,
+          "receiver_use_rate": 0.6334745762711864,
+          "threshold": 0.0,
+          "utility": 0.286551906779661
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5783898305084746,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.017780056249598396,
+          "n": 472,
+          "receiver_use_rate": 0.4216101694915254,
+          "threshold": 0.05,
+          "utility": 0.2801959745762712
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.7139830508474576,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.017784846015500077,
+          "n": 472,
+          "receiver_use_rate": 0.2860169491525424,
+          "threshold": 0.1,
+          "utility": 0.2801959745762712
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8580508474576272,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.01778280099646438,
+          "n": 472,
+          "receiver_use_rate": 0.1419491525423729,
+          "threshold": 0.2,
+          "utility": 0.2801959745762712
+        }
+      ],
+      "edges": [
+        1
+      ],
+      "fit_elapsed_ns": 2442101,
+      "mode": "static",
+      "normal_equation_error": 2.7755575615628914e-17,
+      "receiver_sha256": "1abc7e927f4701fb8528ed1f26740eb932f6d8ea37aa2dee087eb23281faff55",
+      "threshold": 0.0,
+      "training_residual_objective": 43.86593420957903
+    },
+    "random_edges": {
+      "active_training_columns": 40,
+      "calibration_elapsed_ns": 6513749,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.15254237288135594,
+        "maximum_messages": 2,
+        "mean_messages": 1.228813559322034,
+        "mse": 0.01779001817174434,
+        "n": 472,
+        "receiver_use_rate": 0.847457627118644,
+        "threshold": 0.0,
+        "utility": 0.2829449152542373
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.15254237288135594,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.01779001817174434,
+          "n": 472,
+          "receiver_use_rate": 0.847457627118644,
+          "threshold": 0.0,
+          "utility": 0.2829449152542373
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.423728813559322,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.01778262106114372,
+          "n": 472,
+          "receiver_use_rate": 0.576271186440678,
+          "threshold": 0.05,
+          "utility": 0.2787076271186441
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.6016949152542372,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.017780871250203906,
+          "n": 472,
+          "receiver_use_rate": 0.3983050847457627,
+          "threshold": 0.1,
+          "utility": 0.2787076271186441
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8177966101694916,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.017777229485816788,
+          "n": 472,
+          "receiver_use_rate": 0.18220338983050846,
+          "threshold": 0.2,
+          "utility": 0.2787076271186441
+        }
+      ],
+      "edges": [
+        1,
+        3
+      ],
+      "fit_elapsed_ns": 10123388,
+      "mode": "static",
+      "normal_equation_error": 1.1102230246251565e-16,
+      "receiver_sha256": "f2e2ae03bf05aa69c0a12060f51899e20c0026d4037bd194576377a12d28ef96",
+      "threshold": 0.0,
+      "training_residual_objective": 42.98127613773409
+    }
+  },
+  "fits": [
+    {
+      "active_training_columns": 25,
+      "calibration_elapsed_ns": 6784397,
+      "dev": {
+        "accuracy": 0.2817796610169492,
+        "correct": 133,
+        "fallback_rate": 0.4152542372881356,
+        "maximum_messages": 1,
+        "mean_messages": 0.5847457627118644,
+        "mse": 0.017783250369017425,
+        "n": 472,
+        "receiver_use_rate": 0.5847457627118644,
+        "threshold": 0.0,
+        "utility": 0.28031779661016953
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.4152542372881356,
+          "maximum_messages": 1,
+          "mean_messages": 0.5847457627118644,
+          "mse": 0.017783250369017425,
+          "n": 472,
+          "receiver_use_rate": 0.5847457627118644,
+          "threshold": 0.0,
+          "utility": 0.28031779661016953
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5720338983050848,
+          "maximum_messages": 1,
+          "mean_messages": 0.5847457627118644,
+          "mse": 0.017776989330828795,
+          "n": 472,
+          "receiver_use_rate": 0.4279661016949153,
+          "threshold": 0.05,
+          "utility": 0.28031779661016953
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.701271186440678,
+          "maximum_messages": 1,
+          "mean_messages": 0.5847457627118644,
+          "mse": 0.017777715383230346,
+          "n": 472,
+          "receiver_use_rate": 0.298728813559322,
+          "threshold": 0.1,
+          "utility": 0.28031779661016953
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8601694915254238,
+          "maximum_messages": 1,
+          "mean_messages": 0.5847457627118644,
+          "mse": 0.01778032342463588,
+          "n": 472,
+          "receiver_use_rate": 0.13983050847457626,
+          "threshold": 0.2,
+          "utility": 0.28031779661016953
+        }
+      ],
+      "edges": [
+        0
+      ],
+      "fit_elapsed_ns": 3112517,
+      "mode": "static",
+      "normal_equation_error": 1.1102230246251565e-16,
+      "receiver_sha256": "92e20b219ad9c6f76d168e9dbed00b8244b274a748f7e9e0eaac166b5a9db55b",
+      "threshold": 0.0,
+      "training_residual_objective": 43.29585143776043
+    },
+    {
+      "active_training_columns": 19,
+      "calibration_elapsed_ns": 4573736,
+      "dev": {
+        "accuracy": 0.288135593220339,
+        "correct": 136,
+        "fallback_rate": 0.3665254237288136,
+        "maximum_messages": 1,
+        "mean_messages": 0.6334745762711864,
+        "mse": 0.017784953501703452,
+        "n": 472,
+        "receiver_use_rate": 0.6334745762711864,
+        "threshold": 0.0,
+        "utility": 0.286551906779661
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.288135593220339,
+          "correct": 136,
+          "fallback_rate": 0.3665254237288136,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.017784953501703452,
+          "n": 472,
+          "receiver_use_rate": 0.6334745762711864,
+          "threshold": 0.0,
+          "utility": 0.286551906779661
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5783898305084746,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.017780056249598396,
+          "n": 472,
+          "receiver_use_rate": 0.4216101694915254,
+          "threshold": 0.05,
+          "utility": 0.2801959745762712
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.7139830508474576,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.017784846015500077,
+          "n": 472,
+          "receiver_use_rate": 0.2860169491525424,
+          "threshold": 0.1,
+          "utility": 0.2801959745762712
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8580508474576272,
+          "maximum_messages": 1,
+          "mean_messages": 0.6334745762711864,
+          "mse": 0.01778280099646438,
+          "n": 472,
+          "receiver_use_rate": 0.1419491525423729,
+          "threshold": 0.2,
+          "utility": 0.2801959745762712
+        }
+      ],
+      "edges": [
+        1
+      ],
+      "fit_elapsed_ns": 2442101,
+      "mode": "static",
+      "normal_equation_error": 2.7755575615628914e-17,
+      "receiver_sha256": "1abc7e927f4701fb8528ed1f26740eb932f6d8ea37aa2dee087eb23281faff55",
+      "threshold": 0.0,
+      "training_residual_objective": 43.86593420957903
+    },
+    {
+      "active_training_columns": 19,
+      "calibration_elapsed_ns": 5253015,
+      "dev": {
+        "accuracy": 0.2817796610169492,
+        "correct": 133,
+        "fallback_rate": 0.3411016949152542,
+        "maximum_messages": 1,
+        "mean_messages": 0.6588983050847458,
+        "mse": 0.017818589703425262,
+        "n": 472,
+        "receiver_use_rate": 0.6588983050847458,
+        "threshold": 0.0,
+        "utility": 0.2801324152542373
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.3411016949152542,
+          "maximum_messages": 1,
+          "mean_messages": 0.6588983050847458,
+          "mse": 0.017818589703425262,
+          "n": 472,
+          "receiver_use_rate": 0.6588983050847458,
+          "threshold": 0.0,
+          "utility": 0.2801324152542373
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5254237288135594,
+          "maximum_messages": 1,
+          "mean_messages": 0.6588983050847458,
+          "mse": 0.017813825851039494,
+          "n": 472,
+          "receiver_use_rate": 0.4745762711864407,
+          "threshold": 0.05,
+          "utility": 0.2801324152542373
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.6652542372881356,
+          "maximum_messages": 1,
+          "mean_messages": 0.6588983050847458,
+          "mse": 0.017809752249779126,
+          "n": 472,
+          "receiver_use_rate": 0.3347457627118644,
+          "threshold": 0.1,
+          "utility": 0.2801324152542373
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8453389830508474,
+          "maximum_messages": 1,
+          "mean_messages": 0.6588983050847458,
+          "mse": 0.017811059216094025,
+          "n": 472,
+          "receiver_use_rate": 0.15466101694915255,
+          "threshold": 0.2,
+          "utility": 0.2801324152542373
+        }
+      ],
+      "edges": [
+        2
+      ],
+      "fit_elapsed_ns": 2884051,
+      "mode": "static",
+      "normal_equation_error": 5.551115123125783e-17,
+      "receiver_sha256": "317f2980afe409a52fbf41de95005c78e28f95f741f07f5c40e13aade9ae1852",
+      "threshold": 0.0,
+      "training_residual_objective": 43.76998066768394
+    },
+    {
+      "active_training_columns": 21,
+      "calibration_elapsed_ns": 5776886,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.4046610169491525,
+        "maximum_messages": 1,
+        "mean_messages": 0.5953389830508474,
+        "mse": 0.017809737774932822,
+        "n": 472,
+        "receiver_use_rate": 0.5953389830508474,
+        "threshold": 0.0,
+        "utility": 0.2845286016949153
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.4046610169491525,
+          "maximum_messages": 1,
+          "mean_messages": 0.5953389830508474,
+          "mse": 0.017809737774932822,
+          "n": 472,
+          "receiver_use_rate": 0.5953389830508474,
+          "threshold": 0.0,
+          "utility": 0.2845286016949153
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5911016949152542,
+          "maximum_messages": 1,
+          "mean_messages": 0.5953389830508474,
+          "mse": 0.017806047560708905,
+          "n": 472,
+          "receiver_use_rate": 0.4088983050847458,
+          "threshold": 0.05,
+          "utility": 0.2802913135593221
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.711864406779661,
+          "maximum_messages": 1,
+          "mean_messages": 0.5953389830508474,
+          "mse": 0.01779942021627836,
+          "n": 472,
+          "receiver_use_rate": 0.288135593220339,
+          "threshold": 0.1,
+          "utility": 0.2802913135593221
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8665254237288136,
+          "maximum_messages": 1,
+          "mean_messages": 0.5953389830508474,
+          "mse": 0.017797318009888437,
+          "n": 472,
+          "receiver_use_rate": 0.13347457627118645,
+          "threshold": 0.2,
+          "utility": 0.2802913135593221
+        }
+      ],
+      "edges": [
+        3
+      ],
+      "fit_elapsed_ns": 2184012,
+      "mode": "static",
+      "normal_equation_error": 5.551115123125783e-17,
+      "receiver_sha256": "37ffe12efbd9ee57b6d6dda210b6c389300dfc9b8e065d978db6cba5acd6badc",
+      "threshold": 0.0,
+      "training_residual_objective": 43.70319782579974
+    },
+    {
+      "active_training_columns": 44,
+      "calibration_elapsed_ns": 5674174,
+      "dev": {
+        "accuracy": 0.2838983050847458,
+        "correct": 134,
+        "fallback_rate": 0.15677966101694915,
+        "maximum_messages": 2,
+        "mean_messages": 1.2182203389830508,
+        "mse": 0.017763809496589938,
+        "n": 472,
+        "receiver_use_rate": 0.8432203389830508,
+        "threshold": 0.0,
+        "utility": 0.28085275423728817
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2838983050847458,
+          "correct": 134,
+          "fallback_rate": 0.15677966101694915,
+          "maximum_messages": 2,
+          "mean_messages": 1.2182203389830508,
+          "mse": 0.017763809496589938,
+          "n": 472,
+          "receiver_use_rate": 0.8432203389830508,
+          "threshold": 0.0,
+          "utility": 0.28085275423728817
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.4088983050847458,
+          "maximum_messages": 2,
+          "mean_messages": 1.2182203389830508,
+          "mse": 0.01775191831007204,
+          "n": 472,
+          "receiver_use_rate": 0.5911016949152542,
+          "threshold": 0.05,
+          "utility": 0.27873411016949157
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5932203389830508,
+          "maximum_messages": 2,
+          "mean_messages": 1.2182203389830508,
+          "mse": 0.017757702316149145,
+          "n": 472,
+          "receiver_use_rate": 0.4067796610169492,
+          "threshold": 0.1,
+          "utility": 0.27873411016949157
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8029661016949152,
+          "maximum_messages": 2,
+          "mean_messages": 1.2182203389830508,
+          "mse": 0.017759478087259063,
+          "n": 472,
+          "receiver_use_rate": 0.19703389830508475,
+          "threshold": 0.2,
+          "utility": 0.27873411016949157
+        }
+      ],
+      "edges": [
+        0,
+        1
+      ],
+      "fit_elapsed_ns": 5558565,
+      "mode": "static",
+      "normal_equation_error": 1.1102230246251565e-16,
+      "receiver_sha256": "aa1459f71aba5fc6340f83dfce6eece583006f100f65f968ec7bca17e1b681fc",
+      "threshold": 0.0,
+      "training_residual_objective": 42.565744450455945
+    },
+    {
+      "active_training_columns": 38,
+      "calibration_elapsed_ns": 5975397,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.1271186440677966,
+        "maximum_messages": 2,
+        "mean_messages": 1.2923728813559323,
+        "mse": 0.017798652469028318,
+        "n": 472,
+        "receiver_use_rate": 0.8728813559322034,
+        "threshold": 0.0,
+        "utility": 0.28278601694915256
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.1271186440677966,
+          "maximum_messages": 2,
+          "mean_messages": 1.2923728813559323,
+          "mse": 0.017798652469028318,
+          "n": 472,
+          "receiver_use_rate": 0.8728813559322034,
+          "threshold": 0.0,
+          "utility": 0.28278601694915256
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.3983050847457627,
+          "maximum_messages": 2,
+          "mean_messages": 1.2923728813559323,
+          "mse": 0.0177888507014096,
+          "n": 472,
+          "receiver_use_rate": 0.6016949152542372,
+          "threshold": 0.05,
+          "utility": 0.27854872881355935
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.586864406779661,
+          "maximum_messages": 2,
+          "mean_messages": 1.2923728813559323,
+          "mse": 0.017790303679300463,
+          "n": 472,
+          "receiver_use_rate": 0.413135593220339,
+          "threshold": 0.1,
+          "utility": 0.27854872881355935
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8029661016949152,
+          "maximum_messages": 2,
+          "mean_messages": 1.2923728813559323,
+          "mse": 0.01778886812210332,
+          "n": 472,
+          "receiver_use_rate": 0.19703389830508475,
+          "threshold": 0.2,
+          "utility": 0.27854872881355935
+        }
+      ],
+      "edges": [
+        1,
+        2
+      ],
+      "fit_elapsed_ns": 3616008,
+      "mode": "static",
+      "normal_equation_error": 1.1102230246251565e-16,
+      "receiver_sha256": "cd29155f020b5760a08c8f569ac3e28e7231aa52c72b1ebbd6ab53b0f8b0bd96",
+      "threshold": 0.0,
+      "training_residual_objective": 43.041129069095355
+    },
+    {
+      "active_training_columns": 40,
+      "calibration_elapsed_ns": 6169292,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.15254237288135594,
+        "maximum_messages": 2,
+        "mean_messages": 1.228813559322034,
+        "mse": 0.01779001817174434,
+        "n": 472,
+        "receiver_use_rate": 0.847457627118644,
+        "threshold": 0.0,
+        "utility": 0.2829449152542373
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.15254237288135594,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.01779001817174434,
+          "n": 472,
+          "receiver_use_rate": 0.847457627118644,
+          "threshold": 0.0,
+          "utility": 0.2829449152542373
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.423728813559322,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.01778262106114372,
+          "n": 472,
+          "receiver_use_rate": 0.576271186440678,
+          "threshold": 0.05,
+          "utility": 0.2787076271186441
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.6016949152542372,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.017780871250203906,
+          "n": 472,
+          "receiver_use_rate": 0.3983050847457627,
+          "threshold": 0.1,
+          "utility": 0.2787076271186441
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8177966101694916,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.017777229485816788,
+          "n": 472,
+          "receiver_use_rate": 0.18220338983050846,
+          "threshold": 0.2,
+          "utility": 0.2787076271186441
+        }
+      ],
+      "edges": [
+        1,
+        3
+      ],
+      "fit_elapsed_ns": 3588007,
+      "mode": "static",
+      "normal_equation_error": 1.1102230246251565e-16,
+      "receiver_sha256": "f2e2ae03bf05aa69c0a12060f51899e20c0026d4037bd194576377a12d28ef96",
+      "threshold": 0.0,
+      "training_residual_objective": 42.98127613773409
+    },
+    {
+      "active_training_columns": 84,
+      "calibration_elapsed_ns": 4839176,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.025423728813559324,
+        "maximum_messages": 2,
+        "mean_messages": 1.7966101694915255,
+        "mse": 0.017778700364140577,
+        "n": 472,
+        "receiver_use_rate": 0.9745762711864406,
+        "threshold": 0.0,
+        "utility": 0.28152542372881356
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.025423728813559324,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.017778700364140577,
+          "n": 472,
+          "receiver_use_rate": 0.9745762711864406,
+          "threshold": 0.0,
+          "utility": 0.28152542372881356
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.3114406779661017,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.017764463257515954,
+          "n": 472,
+          "receiver_use_rate": 0.6885593220338984,
+          "threshold": 0.05,
+          "utility": 0.27728813559322035
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.5296610169491526,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.017770216963860053,
+          "n": 472,
+          "receiver_use_rate": 0.4703389830508475,
+          "threshold": 0.1,
+          "utility": 0.27728813559322035
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.7733050847457628,
+          "maximum_messages": 2,
+          "mean_messages": 1.7966101694915255,
+          "mse": 0.01776804441782197,
+          "n": 472,
+          "receiver_use_rate": 0.2266949152542373,
+          "threshold": 0.2,
+          "utility": 0.27728813559322035
+        }
+      ],
+      "edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fit_elapsed_ns": 3132798,
+      "mode": "dense_budget",
+      "normal_equation_error": 2.0782173408035505e-16,
+      "receiver_sha256": "ff30af9c66b0774601020766626a1a14fb3820019152bd3080c186cce3ea202b",
+      "threshold": 0.0,
+      "training_residual_objective": 40.98192250370486
+    },
+    {
+      "active_training_columns": 40,
+      "calibration_elapsed_ns": 6513749,
+      "dev": {
+        "accuracy": 0.2860169491525424,
+        "correct": 135,
+        "fallback_rate": 0.15254237288135594,
+        "maximum_messages": 2,
+        "mean_messages": 1.228813559322034,
+        "mse": 0.01779001817174434,
+        "n": 472,
+        "receiver_use_rate": 0.847457627118644,
+        "threshold": 0.0,
+        "utility": 0.2829449152542373
+      },
+      "dev_trials": [
+        {
+          "accuracy": 0.2860169491525424,
+          "correct": 135,
+          "fallback_rate": 0.15254237288135594,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.01779001817174434,
+          "n": 472,
+          "receiver_use_rate": 0.847457627118644,
+          "threshold": 0.0,
+          "utility": 0.2829449152542373
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.423728813559322,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.01778262106114372,
+          "n": 472,
+          "receiver_use_rate": 0.576271186440678,
+          "threshold": 0.05,
+          "utility": 0.2787076271186441
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.6016949152542372,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.017780871250203906,
+          "n": 472,
+          "receiver_use_rate": 0.3983050847457627,
+          "threshold": 0.1,
+          "utility": 0.2787076271186441
+        },
+        {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "fallback_rate": 0.8177966101694916,
+          "maximum_messages": 2,
+          "mean_messages": 1.228813559322034,
+          "mse": 0.017777229485816788,
+          "n": 472,
+          "receiver_use_rate": 0.18220338983050846,
+          "threshold": 0.2,
+          "utility": 0.2787076271186441
+        }
+      ],
+      "edges": [
+        1,
+        3
+      ],
+      "fit_elapsed_ns": 10123388,
+      "mode": "static",
+      "normal_equation_error": 1.1102230246251565e-16,
+      "receiver_sha256": "f2e2ae03bf05aa69c0a12060f51899e20c0026d4037bd194576377a12d28ef96",
+      "threshold": 0.0,
+      "training_residual_objective": 42.98127613773409
+    }
+  ],
+  "fixture_sha256": "283d0babce51352df0674f2f6b1416375a7c8d05c8a7c3347f4497b94504378b",
+  "protocol_sha256": "1d3f44bf831c63e654853ae908fd63033f7912d528106b2e13e05464c2f81d98",
+  "rounds": [
+    {
+      "acceptance_threshold": 0.00211864406779661,
+      "accepted": true,
+      "chosen_edges": [
+        1
+      ],
+      "round": 1,
+      "utility_gain": 0.004772245762711846
+    },
+    {
+      "acceptance_threshold": 0.00211864406779661,
+      "accepted": false,
+      "chosen_edges": [
+        1,
+        3
+      ],
+      "round": 2,
+      "utility_gain": -0.0036069915254237084
+    }
+  ],
+  "scope": "development-only selection, frozen before test metric computation"
+}

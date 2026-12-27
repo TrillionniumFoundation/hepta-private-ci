@@ -1,0 +1,58 @@
+{
+  "artifact_authority": "DENY_ALL",
+  "binaries": {
+    "final_use_forward_tests": {
+      "path": "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_forward_tests",
+      "sha256": "afff876ff213a6e43e65f8265e310256dbf4d7e78f74e68e3ed695eb50a9969b"
+    },
+    "final_use_test_issuer": {
+      "path": "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_test_issuer",
+      "sha256": "bd4b82b43312abe5e458958a14ca3ddfe2e5d97808abc55d743cc9063254f253"
+    },
+    "native_owner_probe": {
+      "path": "/home/qq/hepta-dcl-13e483/owner_integration_build/native_owner_probe",
+      "sha256": "21bb2d48c23e9f1196595ee5553063efd7c8168a6559b377c8796c0c8c21a251"
+    }
+  },
+  "candidate_only": true,
+  "complete_wall_ns": 61416445,
+  "error": "RuntimeError: unexpected process outcome for fence_tests: 101",
+  "final_use_trust": "existing synthetic compatibility authority; no external rollback oracle",
+  "fixture_sha256": "d4d9c99b042a946e34bc66c45a403fa719a9f143a7fccf954fe3f0c573113880",
+  "private_keys_copied_into_evidence": false,
+  "private_runtime_removed": true,
+  "production_activation": false,
+  "production_training_lineage_complete": false,
+  "profile": "hepta.ridge-owner-integration.qualification.v1",
+  "protocol_sha256": "eb29aa75b1b63d8366f830e83b7a6dcca2135f3fdb150853691b4e9547b0f3fb",
+  "provenance_sha256": "ef5520559aaf1922a3925f866b756962408ecfa83b0fe4e45bd620e60dfe2d38",
+  "provided_feature_encoder": true,
+  "records": [
+    {
+      "case": "fence_tests",
+      "command": [
+        "/home/qq/hepta-dcl-13e483/owner_integration_build/final_use_forward_tests",
+        "--nocapture"
+      ],
+      "exit_code": 101,
+      "observations": [],
+      "stderr_sha256": "38cdf23f8e9ddb4caf0d89a3a7267beeb3001991e1f5c7c11a89654ccf01726a",
+      "stdout_sha256": "f56f7111c7e719a9e767319e130942f9a6cf1b790119a649733581a83efc89cf",
+      "wall_ns": 2589975
+    }
+  ],
+  "runner_sha256": "ee14e635d54cb4c14f6f65073a509448a225026cef8611c731b57d7abd30aac9",
+  "selection_or_evaluation_granted": false,
+  "status": "fail",
+  "synthetic_owner": true,
+  "unchanged_qualification_sources": {
+    "build_probe.py": "9aa4bec548792119b414db390b7a740d0c9e9a1564e8eb375a40e245eb075607",
+    "final_use_forward.rs": "24bc5930e598a8c58076aa9794f6e0f568a0d79637134ffa3cdbdd29a3a70ccc",
+    "final_use_forward_tests.rs": "a79f56b3f38c470c877af65717daaa3034d541363ddaadf269ea5ad853343060",
+    "final_use_test_issuer.rs": "c9eeae3753dbcdc1cbf33120476053a6d2aa5e23a476309dbe97007043cf9cee",
+    "native_owner_probe.rs": "5ddfd3fd020cff7a5f93351b0c5ccc17aa1d8da4db3057879a24c13d95506afa",
+    "regular_json.rs": "f93c5e9d6eb3d380b6312d4c0d8815b62eac9db800374dde2c42a95dcf844864",
+    "run_final_use_qualification.py": "534e0cc6b5caf5f072e794a5c4df65142b77f674d30b6abdbb27c7119bda6de2"
+  },
+  "useful_work_certified": false
+}

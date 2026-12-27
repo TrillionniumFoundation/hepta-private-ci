@@ -1,0 +1,3465 @@
+{
+  "method": "forward_lbfgs",
+  "repetition": 0,
+  "status": "budget_or_quality_failure",
+  "setup_ns": 1030435,
+  "training_ns": 5854855733,
+  "training_work": {
+    "roles": {
+      "training_linearization": {
+        "rollouts": 33,
+        "step_calls": 2112,
+        "completed_steps": 2112,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 24777,
+        "tangent_steps": 2112,
+        "tangent_columns": 12672,
+        "local_jacobians": 2112,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "training/candidate_replay": {
+        "rollouts": 53,
+        "step_calls": 3392,
+        "completed_steps": 3392,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 39693,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      }
+    },
+    "totals": {
+      "rollouts": 86,
+      "step_calls": 5504,
+      "completed_steps": 5504,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 64470,
+      "tangent_steps": 2112,
+      "tangent_columns": 12672,
+      "local_jacobians": 2112,
+      "svd_calls": 0,
+      "least_squares_solves": 0
+    },
+    "extra_roles": {
+      "model_setup": {
+        "cost_inverse_calls": 4,
+        "cost_excess_evaluations": 48
+      },
+      "training_linearization": {
+        "maximum_retained_trace_array_bytes": 8920
+      },
+      "training_gradient": {
+        "scalar_loss_gradients": 33
+      },
+      "training/lbfgs": {
+        "pairs_used": 275,
+        "two_loop_dot_products": 550,
+        "curvature_dot_products": 96,
+        "pairs_inserted": 32
+      },
+      "training/candidate_replay": {
+        "maximum_retained_trace_array_bytes": 2632
+      }
+    },
+    "independent_step_meter": {
+      "step_calls": 5504,
+      "completed_steps": 5504,
+      "successful_step_root_evaluations": 64470
+    },
+    "ledger_matches": true,
+    "root_accounting": {
+      "successful_step_root_evaluations": 64470,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    },
+    "training_rollouts": 86,
+    "maximum_root_residual": 1.1102230246251565e-16,
+    "minimum_root_slope": 0.9783851273116352
+  },
+  "fit": {
+    "theta": [
+      [
+        0.21256821660628536,
+        0.9218240754337509
+      ],
+      [
+        0.2653376920108754,
+        1.2965684814150664
+      ],
+      [
+        0.86,
+        0.0
+      ]
+    ],
+    "history": [
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 4.115007700996051,
+        "loss_after": 3.472974535973816,
+        "theta": [
+          [
+            0.011594453124479445,
+            -0.04896910142221518
+          ],
+          [
+            0.16923391290977785,
+            0.018505275391412668
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 38.042822604326034,
+            "accepted": false
+          },
+          {
+            "alpha": 0.5,
+            "actual_loss": 9.394552248817337,
+            "accepted": false
+          },
+          {
+            "alpha": 0.25,
+            "actual_loss": 3.472974535973816,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -14.607923834989947,
+        "alpha": 0.25,
+        "iteration": 0
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 3.472974535973816,
+        "loss_after": 2.1408802900204025,
+        "theta": [
+          [
+            -0.03554827573985364,
+            -0.03942753095367687
+          ],
+          [
+            0.10547665586662383,
+            0.03278441184023532
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 2.1408802900204025,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -2.1092263594045195,
+        "alpha": 1.0,
+        "iteration": 1
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 2.1408802900204025,
+        "loss_after": 1.722736383725747,
+        "theta": [
+          [
+            -0.12336784716940237,
+            -0.01812953233779128
+          ],
+          [
+            0.11956497163494238,
+            0.032391014685074326
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.722736383725747,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.6462881270475849,
+        "alpha": 1.0,
+        "iteration": 2
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.722736383725747,
+        "loss_after": 1.6407701314675136,
+        "theta": [
+          [
+            -0.17788045994685253,
+            -0.004482694249710897
+          ],
+          [
+            0.14996601051591954,
+            0.028210883229172385
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6407701314675136,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.15559648671273943,
+        "alpha": 1.0,
+        "iteration": 3
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6407701314675136,
+        "loss_after": 1.638846236350218,
+        "theta": [
+          [
+            -0.17874983573997094,
+            -0.005219963306360085
+          ],
+          [
+            0.15562603537874062,
+            0.02882838129700327
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.638846236350218,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.004536401751439698,
+        "alpha": 1.0,
+        "iteration": 4
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.638846236350218,
+        "loss_after": 1.6387670415777684,
+        "theta": [
+          [
+            -0.17913736633076735,
+            -0.005174354518115584
+          ],
+          [
+            0.1551512556476203,
+            0.029044194900618648
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6387670415777684,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.00013015917196345262,
+        "alpha": 1.0,
+        "iteration": 5
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6387670415777684,
+        "loss_after": 1.6387282803281553,
+        "theta": [
+          [
+            -0.17928526585711288,
+            -0.0053694144083631275
+          ],
+          [
+            0.1551077595822015,
+            0.029500494571410657
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6387282803281553,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -4.2671759922349194e-05,
+        "alpha": 1.0,
+        "iteration": 6
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6387282803281553,
+        "loss_after": 1.6384605614274508,
+        "theta": [
+          [
+            -0.18018876857307078,
+            -0.007363430637182925
+          ],
+          [
+            0.15540853894629267,
+            0.03369685968160524
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6384605614274508,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.0003453682941833826,
+        "alpha": 1.0,
+        "iteration": 7
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6384605614274508,
+        "loss_after": 1.6379216452360361,
+        "theta": [
+          [
+            -0.18183319744567075,
+            -0.01229907822402615
+          ],
+          [
+            0.15687474453590639,
+            0.04364417349546251
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6379216452360361,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.0006551064515206052,
+        "alpha": 1.0,
+        "iteration": 8
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6379216452360361,
+        "loss_after": 1.6363444712230368,
+        "theta": [
+          [
+            -0.18632194721443596,
+            -0.028293066999619296
+          ],
+          [
+            0.1626262627960293,
+            0.075302557005029
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6363444712230368,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.0019586703320426165,
+        "alpha": 1.0,
+        "iteration": 9
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6363444712230368,
+        "loss_after": 1.6323188587679953,
+        "theta": [
+          [
+            -0.19709451113531756,
+            -0.07142829906054629
+          ],
+          [
+            0.17950773782493112,
+            0.15992081282271975
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6323188587679953,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.004929184833769063,
+        "alpha": 1.0,
+        "iteration": 10
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6323188587679953,
+        "loss_after": 1.6209702359826133,
+        "theta": [
+          [
+            -0.22534939428361156,
+            -0.19667521909597926
+          ],
+          [
+            0.23008344669598332,
+            0.4044028595168862
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6209702359826133,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.013783620235914739,
+        "alpha": 1.0,
+        "iteration": 11
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6209702359826133,
+        "loss_after": 1.6180361809927037,
+        "theta": [
+          [
+            -0.29882555955247436,
+            -0.5794072915313536
+          ],
+          [
+            0.3815996014351395,
+            1.1480218068502985
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6180361809927037,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.03990753643931981,
+        "alpha": 1.0,
+        "iteration": 12
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.6180361809927037,
+        "loss_after": 1.5939212674565337,
+        "theta": [
+          [
+            -0.2468135921057208,
+            -0.4110602419683187
+          ],
+          [
+            0.30493799376452063,
+            0.8193017989082407
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.5939212674565337,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.0739972429931406,
+        "alpha": 1.0,
+        "iteration": 13
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.5939212674565337,
+        "loss_after": 1.5798006500555588,
+        "theta": [
+          [
+            -0.255083551861539,
+            -0.5213834776660399
+          ],
+          [
+            0.3445321037930002,
+            1.0421114634131494
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.5798006500555588,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.01596134945440355,
+        "alpha": 1.0,
+        "iteration": 14
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.5798006500555588,
+        "loss_after": 1.5742764380763175,
+        "theta": [
+          [
+            -0.2633205306762284,
+            -0.661346326241733
+          ],
+          [
+            0.39416424310713377,
+            1.3291419778857123
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.6045300329096013,
+            "accepted": false
+          },
+          {
+            "alpha": 0.5,
+            "actual_loss": 1.5742764380763175,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.02988162768971919,
+        "alpha": 0.5,
+        "iteration": 15
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.5742764380763175,
+        "loss_after": 1.5712118431083475,
+        "theta": [
+          [
+            -0.2542317099029167,
+            -0.6138627303644089
+          ],
+          [
+            0.37628849406462483,
+            1.2398577129537975
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.5712118431083475,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.005567446674775434,
+        "alpha": 1.0,
+        "iteration": 16
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.5712118431083475,
+        "loss_after": 1.5670515687367155,
+        "theta": [
+          [
+            -0.2488401181796021,
+            -0.6077594656781934
+          ],
+          [
+            0.3764040751207709,
+            1.24998376553596
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.5670515687367155,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.004260244859200208,
+        "alpha": 1.0,
+        "iteration": 17
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.5670515687367155,
+        "loss_after": 1.4786531086557373,
+        "theta": [
+          [
+            -0.03385653868106542,
+            -0.34467767444713016
+          ],
+          [
+            0.4135429166536878,
+            1.8229739255199855
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.4786531086557373,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.20500848148556897,
+        "alpha": 1.0,
+        "iteration": 18
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.4786531086557373,
+        "loss_after": 1.3720560963322697,
+        "theta": [
+          [
+            -0.03437631245180922,
+            -0.11432398872886379
+          ],
+          [
+            0.347194914182519,
+            1.3966268711161183
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.3720560963322697,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.19078185649289645,
+        "alpha": 1.0,
+        "iteration": 19
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.3720560963322697,
+        "loss_after": 1.1703481534866516,
+        "theta": [
+          [
+            0.11390908954760948,
+            0.47999148906274197
+          ],
+          [
+            0.28104790432698784,
+            1.1829953081850157
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.1703481534866516,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.23482483391978365,
+        "alpha": 1.0,
+        "iteration": 20
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.1703481534866516,
+        "loss_after": 1.0746669282740957,
+        "theta": [
+          [
+            0.3293335098401924,
+            1.225072230475117
+          ],
+          [
+            0.21947669039229672,
+            1.3401005860292083
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0746669282740957,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.3856275202910583,
+        "alpha": 1.0,
+        "iteration": 21
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0746669282740957,
+        "loss_after": 1.056009510654825,
+        "theta": [
+          [
+            0.3208808843432582,
+            1.4633493243916302
+          ],
+          [
+            0.18331502634251803,
+            0.9020995430052668
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.1989874960333795,
+            "accepted": false
+          },
+          {
+            "alpha": 0.5,
+            "actual_loss": 1.056009510654825,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.16671241703108244,
+        "alpha": 0.5,
+        "iteration": 22
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.056009510654825,
+        "loss_after": 1.0343306858381276,
+        "theta": [
+          [
+            0.2270073965978835,
+            1.008461675896539
+          ],
+          [
+            0.23738467604277708,
+            1.1908996161085244
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0343306858381276,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.06909437199520556,
+        "alpha": 1.0,
+        "iteration": 23
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0343306858381276,
+        "loss_after": 1.0262165039115803,
+        "theta": [
+          [
+            0.23573258590974358,
+            1.0116105337579375
+          ],
+          [
+            0.24016225884508688,
+            1.1799202493576184
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0262165039115803,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.018114520277518482,
+        "alpha": 1.0,
+        "iteration": 24
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0262165039115803,
+        "loss_after": 1.0251475569160158,
+        "theta": [
+          [
+            0.23590557263355746,
+            1.0314341278323629
+          ],
+          [
+            0.24014427149526857,
+            1.1721194680233848
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0251475569160158,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.0017674185739397718,
+        "alpha": 1.0,
+        "iteration": 25
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0251475569160158,
+        "loss_after": 1.0246232604096557,
+        "theta": [
+          [
+            0.22784970947904085,
+            1.0004171746801607
+          ],
+          [
+            0.2475047909303431,
+            1.2038929208817317
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0246232604096557,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.0006572545706577777,
+        "alpha": 1.0,
+        "iteration": 26
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0246232604096557,
+        "loss_after": 1.0241172974152493,
+        "theta": [
+          [
+            0.2128797363013207,
+            0.9271651473563508
+          ],
+          [
+            0.2647716015307585,
+            1.2910255982833025
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0241172974152493,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -0.000989007240096848,
+        "alpha": 1.0,
+        "iteration": 27
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0241172974152493,
+        "loss_after": 1.0240999517962184,
+        "theta": [
+          [
+            0.21256945713172154,
+            0.9227911831036439
+          ],
+          [
+            0.26519044844877027,
+            1.2951143655408808
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0240999517962184,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -2.9240087414941128e-05,
+        "alpha": 1.0,
+        "iteration": 28
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0240999517962184,
+        "loss_after": 1.024099227768323,
+        "theta": [
+          [
+            0.21256143172229106,
+            0.921801164035159
+          ],
+          [
+            0.26534182169372694,
+            1.296575086749627
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.024099227768323,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -1.4417775153818829e-06,
+        "alpha": 1.0,
+        "iteration": 29
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.024099227768323,
+        "loss_after": 1.0240992276026908,
+        "theta": [
+          [
+            0.21256887088191606,
+            0.9218271935391421
+          ],
+          [
+            0.2653369562117796,
+            1.2965648976166018
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0240992276026908,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -3.4789142940348153e-10,
+        "alpha": 1.0,
+        "iteration": 30
+      },
+      {
+        "accepted": true,
+        "reason": "actual_free_run_decrease",
+        "loss_before": 1.0240992276026908,
+        "loss_after": 1.0240992276016678,
+        "theta": [
+          [
+            0.21256821660628536,
+            0.9218240754337509
+          ],
+          [
+            0.2653376920108754,
+            1.2965684814150664
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.0240992276016678,
+            "accepted": true
+          }
+        ],
+        "directional_derivative": -2.0630734212592824e-12,
+        "alpha": 1.0,
+        "iteration": 31
+      },
+      {
+        "accepted": false,
+        "reason": "no_acceptable_free_run_decrease",
+        "loss_before": 1.0240992276016678,
+        "loss_after": 1.0240992276016678,
+        "theta": [
+          [
+            0.21256821660628536,
+            0.9218240754337509
+          ],
+          [
+            0.2653376920108754,
+            1.2965684814150664
+          ],
+          [
+            0.86,
+            0.0
+          ]
+        ],
+        "trials": [
+          {
+            "alpha": 1.0,
+            "actual_loss": 1.024099227601666,
+            "accepted": false
+          },
+          {
+            "alpha": 0.5,
+            "actual_loss": 1.0240992276016676,
+            "accepted": false
+          },
+          {
+            "alpha": 0.25,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 0.125,
+            "actual_loss": 1.0240992276016674,
+            "accepted": false
+          },
+          {
+            "alpha": 0.0625,
+            "actual_loss": 1.0240992276016674,
+            "accepted": false
+          },
+          {
+            "alpha": 0.03125,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 0.015625,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 0.0078125,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 0.00390625,
+            "actual_loss": 1.024099227601667,
+            "accepted": false
+          },
+          {
+            "alpha": 0.001953125,
+            "actual_loss": 1.0240992276016674,
+            "accepted": false
+          },
+          {
+            "alpha": 0.0009765625,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 0.00048828125,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 0.000244140625,
+            "actual_loss": 1.0240992276016674,
+            "accepted": false
+          },
+          {
+            "alpha": 0.0001220703125,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 6.103515625e-05,
+            "actual_loss": 1.0240992276016678,
+            "accepted": false
+          },
+          {
+            "alpha": 3.0517578125e-05,
+            "actual_loss": 1.0240992276016687,
+            "accepted": false
+          },
+          {
+            "alpha": 1.52587890625e-05,
+            "actual_loss": 1.0240992276016683,
+            "accepted": false
+          }
+        ],
+        "directional_derivative": -1.8999510660896897e-15,
+        "iteration": 32
+      }
+    ],
+    "initial_loss": 4.115007700996051,
+    "stopping_reason": "no_acceptable_free_run_decrease",
+    "error": null,
+    "accepted_updates": 32,
+    "lbfgs_pairs_retained": 10
+  },
+  "final_and_retention_ns": 78692665,
+  "derivative_validation_ns": 215123901,
+  "final_loss": 1.0240992276016678,
+  "final_theta": [
+    [
+      0.21256821660628536,
+      0.9218240754337509
+    ],
+    [
+      0.2653376920108754,
+      1.2965684814150664
+    ],
+    [
+      0.86,
+      0.0
+    ]
+  ],
+  "derivative_check": {
+    "passed": true,
+    "forward_reverse_scaled_error": 3.3877317333473085e-16,
+    "finite_difference_scaled_error": 1.3157131156830656e-10,
+    "gradient_forward": [
+      3.9421607736208134e-07,
+      -6.440634358131914e-08,
+      3.765082750937371e-07,
+      -5.654735930893384e-08,
+      4.033756288165436,
+      -0.7466632777822371
+    ],
+    "gradient_reverse": [
+      3.9421607872860975e-07,
+      -6.440634375912829e-08,
+      3.7650827552915267e-07,
+      -5.654735885790574e-08,
+      4.033756288165435,
+      -0.7466632777822378
+    ],
+    "finite_differences": [
+      -1.367974872379385
+    ],
+    "analytic_directional": [
+      -1.3679748721993987
+    ]
+  },
+  "retained_state_drift": 0.0,
+  "fixed_intercepts_bitwise": true,
+  "work": {
+    "roles": {
+      "training_linearization": {
+        "rollouts": 33,
+        "step_calls": 2112,
+        "completed_steps": 2112,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 24777,
+        "tangent_steps": 2112,
+        "tangent_columns": 12672,
+        "local_jacobians": 2112,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "training/candidate_replay": {
+        "rollouts": 53,
+        "step_calls": 3392,
+        "completed_steps": 3392,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 39693,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "final_replay": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 749,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "retained_before": {
+        "rollouts": 1,
+        "step_calls": 16,
+        "completed_steps": 16,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 189,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "retained_after": {
+        "rollouts": 1,
+        "step_calls": 16,
+        "completed_steps": 16,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 189,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "final_validation/forward": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 749,
+        "tangent_steps": 64,
+        "tangent_columns": 384,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "final_validation/reverse": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 749,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "final_validation/finite_difference": {
+        "rollouts": 2,
+        "step_calls": 128,
+        "completed_steps": 128,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 1500,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      }
+    },
+    "totals": {
+      "rollouts": 93,
+      "step_calls": 5856,
+      "completed_steps": 5856,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 68595,
+      "tangent_steps": 2176,
+      "tangent_columns": 13056,
+      "local_jacobians": 2240,
+      "svd_calls": 0,
+      "least_squares_solves": 0
+    },
+    "extra_roles": {
+      "model_setup": {
+        "cost_inverse_calls": 4,
+        "cost_excess_evaluations": 48
+      },
+      "training_linearization": {
+        "maximum_retained_trace_array_bytes": 8920
+      },
+      "training_gradient": {
+        "scalar_loss_gradients": 33
+      },
+      "training/lbfgs": {
+        "pairs_used": 275,
+        "two_loop_dot_products": 550,
+        "curvature_dot_products": 96,
+        "pairs_inserted": 32
+      },
+      "training/candidate_replay": {
+        "maximum_retained_trace_array_bytes": 2632
+      },
+      "final_replay": {
+        "maximum_retained_trace_array_bytes": 2632
+      },
+      "retained_before": {
+        "maximum_retained_trace_array_bytes": 712
+      },
+      "retained_after": {
+        "maximum_retained_trace_array_bytes": 712
+      },
+      "final_validation/forward": {
+        "maximum_retained_trace_array_bytes": 8920,
+        "scalar_loss_gradients": 1
+      },
+      "final_validation/reverse": {
+        "maximum_retained_trace_array_bytes": 2632,
+        "scalar_loss_gradients": 1,
+        "reverse_sweeps": 1,
+        "reverse_state_steps": 64,
+        "reverse_matrix_vector_products": 256,
+        "reverse_parameter_outer_products": 64
+      },
+      "final_validation/finite_difference": {
+        "maximum_retained_trace_array_bytes": 2632
+      }
+    },
+    "independent_step_meter": {
+      "step_calls": 5856,
+      "completed_steps": 5856,
+      "successful_step_root_evaluations": 68595
+    },
+    "ledger_matches": true,
+    "root_accounting": {
+      "successful_step_root_evaluations": 68595,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    },
+    "training_rollouts": 86,
+    "maximum_root_residual": 1.1102230246251565e-16,
+    "minimum_root_slope": 0.9783851273116352
+  },
+  "validation_passed": true,
+  "quality_met": false,
+  "compute_ns": 6149828379,
+  "setup_training_and_required_replays_ns": 5934578833,
+  "all_forward_events": [
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 4.115007700996051,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.3136221875020822,
+          0.0441235943111393
+        ],
+        [
+          0.8269356516391113,
+          -0.10597889843434932
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 38.042822604326034,
+      "maximum_root_residual": 1.1102230246251565e-16
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.0968110937510411,
+          -0.017938202844430352
+        ],
+        [
+          0.3884678258195557,
+          -0.022989449217174662
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 9.394552248817337,
+      "maximum_root_residual": 1.1102230246251565e-16
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.011594453124479445,
+          -0.04896910142221518
+        ],
+        [
+          0.16923391290977785,
+          0.018505275391412668
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 3.472974535973816,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.011594453124479445,
+          -0.04896910142221518
+        ],
+        [
+          0.16923391290977785,
+          0.018505275391412668
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 3.472974535973816,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.03554827573985364,
+          -0.03942753095367687
+        ],
+        [
+          0.10547665586662383,
+          0.03278441184023532
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 2.1408802900204025,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.03554827573985364,
+          -0.03942753095367687
+        ],
+        [
+          0.10547665586662383,
+          0.03278441184023532
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 2.1408802900204025,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.12336784716940237,
+          -0.01812953233779128
+        ],
+        [
+          0.11956497163494238,
+          0.032391014685074326
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.722736383725747,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.12336784716940237,
+          -0.01812953233779128
+        ],
+        [
+          0.11956497163494238,
+          0.032391014685074326
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.722736383725747,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.17788045994685253,
+          -0.004482694249710897
+        ],
+        [
+          0.14996601051591954,
+          0.028210883229172385
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6407701314675136,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.17788045994685253,
+          -0.004482694249710897
+        ],
+        [
+          0.14996601051591954,
+          0.028210883229172385
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6407701314675136,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.17874983573997094,
+          -0.005219963306360085
+        ],
+        [
+          0.15562603537874062,
+          0.02882838129700327
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.638846236350218,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.17874983573997094,
+          -0.005219963306360085
+        ],
+        [
+          0.15562603537874062,
+          0.02882838129700327
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.638846236350218,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.17913736633076735,
+          -0.005174354518115584
+        ],
+        [
+          0.1551512556476203,
+          0.029044194900618648
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6387670415777684,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.17913736633076735,
+          -0.005174354518115584
+        ],
+        [
+          0.1551512556476203,
+          0.029044194900618648
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6387670415777684,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.17928526585711288,
+          -0.0053694144083631275
+        ],
+        [
+          0.1551077595822015,
+          0.029500494571410657
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6387282803281553,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.17928526585711288,
+          -0.0053694144083631275
+        ],
+        [
+          0.1551077595822015,
+          0.029500494571410657
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6387282803281553,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.18018876857307078,
+          -0.007363430637182925
+        ],
+        [
+          0.15540853894629267,
+          0.03369685968160524
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6384605614274508,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.18018876857307078,
+          -0.007363430637182925
+        ],
+        [
+          0.15540853894629267,
+          0.03369685968160524
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6384605614274508,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.18183319744567075,
+          -0.01229907822402615
+        ],
+        [
+          0.15687474453590639,
+          0.04364417349546251
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6379216452360361,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.18183319744567075,
+          -0.01229907822402615
+        ],
+        [
+          0.15687474453590639,
+          0.04364417349546251
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6379216452360361,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.18632194721443596,
+          -0.028293066999619296
+        ],
+        [
+          0.1626262627960293,
+          0.075302557005029
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6363444712230368,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.18632194721443596,
+          -0.028293066999619296
+        ],
+        [
+          0.1626262627960293,
+          0.075302557005029
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6363444712230368,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.19709451113531756,
+          -0.07142829906054629
+        ],
+        [
+          0.17950773782493112,
+          0.15992081282271975
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6323188587679953,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.19709451113531756,
+          -0.07142829906054629
+        ],
+        [
+          0.17950773782493112,
+          0.15992081282271975
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6323188587679953,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.22534939428361156,
+          -0.19667521909597926
+        ],
+        [
+          0.23008344669598332,
+          0.4044028595168862
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6209702359826133,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.22534939428361156,
+          -0.19667521909597926
+        ],
+        [
+          0.23008344669598332,
+          0.4044028595168862
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6209702359826133,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.29882555955247436,
+          -0.5794072915313536
+        ],
+        [
+          0.3815996014351395,
+          1.1480218068502985
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6180361809927037,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.29882555955247436,
+          -0.5794072915313536
+        ],
+        [
+          0.3815996014351395,
+          1.1480218068502985
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.6180361809927037,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.2468135921057208,
+          -0.4110602419683187
+        ],
+        [
+          0.30493799376452063,
+          0.8193017989082407
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.5939212674565337,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.2468135921057208,
+          -0.4110602419683187
+        ],
+        [
+          0.30493799376452063,
+          0.8193017989082407
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.5939212674565337,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.255083551861539,
+          -0.5213834776660399
+        ],
+        [
+          0.3445321037930002,
+          1.0421114634131494
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.5798006500555588,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.255083551861539,
+          -0.5213834776660399
+        ],
+        [
+          0.3445321037930002,
+          1.0421114634131494
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.5798006500555588,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.27155750949091784,
+          -0.801309174817426
+        ],
+        [
+          0.4437963824212674,
+          1.6161724923582754
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.6045300329096013,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.2633205306762284,
+          -0.661346326241733
+        ],
+        [
+          0.39416424310713377,
+          1.3291419778857123
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.5742764380763175,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.2633205306762284,
+          -0.661346326241733
+        ],
+        [
+          0.39416424310713377,
+          1.3291419778857123
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.5742764380763175,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.2542317099029167,
+          -0.6138627303644089
+        ],
+        [
+          0.37628849406462483,
+          1.2398577129537975
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.5712118431083475,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.2542317099029167,
+          -0.6138627303644089
+        ],
+        [
+          0.37628849406462483,
+          1.2398577129537975
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.5712118431083475,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.2488401181796021,
+          -0.6077594656781934
+        ],
+        [
+          0.3764040751207709,
+          1.24998376553596
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.5670515687367155,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.2488401181796021,
+          -0.6077594656781934
+        ],
+        [
+          0.3764040751207709,
+          1.24998376553596
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.5670515687367155,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.03385653868106542,
+          -0.34467767444713016
+        ],
+        [
+          0.4135429166536878,
+          1.8229739255199855
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.4786531086557373,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.03385653868106542,
+          -0.34467767444713016
+        ],
+        [
+          0.4135429166536878,
+          1.8229739255199855
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.4786531086557373,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          -0.03437631245180922,
+          -0.11432398872886379
+        ],
+        [
+          0.347194914182519,
+          1.3966268711161183
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.3720560963322697,
+      "maximum_root_residual": 1.734723475976807e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          -0.03437631245180922,
+          -0.11432398872886379
+        ],
+        [
+          0.347194914182519,
+          1.3966268711161183
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.3720560963322697,
+      "maximum_root_residual": 1.734723475976807e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.11390908954760948,
+          0.47999148906274197
+        ],
+        [
+          0.28104790432698784,
+          1.1829953081850157
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.1703481534866516,
+      "maximum_root_residual": 1.3877787807814457e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.11390908954760948,
+          0.47999148906274197
+        ],
+        [
+          0.28104790432698784,
+          1.1829953081850157
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.1703481534866516,
+      "maximum_root_residual": 1.3877787807814457e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.3293335098401924,
+          1.225072230475117
+        ],
+        [
+          0.21947669039229672,
+          1.3401005860292083
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0746669282740957,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.3293335098401924,
+          1.225072230475117
+        ],
+        [
+          0.21947669039229672,
+          1.3401005860292083
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0746669282740957,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.31242825884632397,
+          1.7016264183081438
+        ],
+        [
+          0.14715336229273934,
+          0.46409849998132535
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.1989874960333795,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.3208808843432582,
+          1.4633493243916302
+        ],
+        [
+          0.18331502634251803,
+          0.9020995430052668
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.056009510654825,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.3208808843432582,
+          1.4633493243916302
+        ],
+        [
+          0.18331502634251803,
+          0.9020995430052668
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.056009510654825,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.2270073965978835,
+          1.008461675896539
+        ],
+        [
+          0.23738467604277708,
+          1.1908996161085244
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0343306858381276,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.2270073965978835,
+          1.008461675896539
+        ],
+        [
+          0.23738467604277708,
+          1.1908996161085244
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0343306858381276,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.23573258590974358,
+          1.0116105337579375
+        ],
+        [
+          0.24016225884508688,
+          1.1799202493576184
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0262165039115803,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.23573258590974358,
+          1.0116105337579375
+        ],
+        [
+          0.24016225884508688,
+          1.1799202493576184
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0262165039115803,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.23590557263355746,
+          1.0314341278323629
+        ],
+        [
+          0.24014427149526857,
+          1.1721194680233848
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0251475569160158,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.23590557263355746,
+          1.0314341278323629
+        ],
+        [
+          0.24014427149526857,
+          1.1721194680233848
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0251475569160158,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.22784970947904085,
+          1.0004171746801607
+        ],
+        [
+          0.2475047909303431,
+          1.2038929208817317
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0246232604096557,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.22784970947904085,
+          1.0004171746801607
+        ],
+        [
+          0.2475047909303431,
+          1.2038929208817317
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0246232604096557,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.2128797363013207,
+          0.9271651473563508
+        ],
+        [
+          0.2647716015307585,
+          1.2910255982833025
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0241172974152493,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.2128797363013207,
+          0.9271651473563508
+        ],
+        [
+          0.2647716015307585,
+          1.2910255982833025
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0241172974152493,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256945713172154,
+          0.9227911831036439
+        ],
+        [
+          0.26519044844877027,
+          1.2951143655408808
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240999517962184,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.21256945713172154,
+          0.9227911831036439
+        ],
+        [
+          0.26519044844877027,
+          1.2951143655408808
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0240999517962184,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256143172229106,
+          0.921801164035159
+        ],
+        [
+          0.26534182169372694,
+          1.296575086749627
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.024099227768323,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.21256143172229106,
+          0.921801164035159
+        ],
+        [
+          0.26534182169372694,
+          1.296575086749627
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.024099227768323,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256887088191606,
+          0.9218271935391421
+        ],
+        [
+          0.2653369562117796,
+          1.2965648976166018
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276026908,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.21256887088191606,
+          0.9218271935391421
+        ],
+        [
+          0.2653369562117796,
+          1.2965648976166018
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0240992276026908,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660628536,
+          0.9218240754337509
+        ],
+        [
+          0.2653376920108754,
+          1.2965684814150664
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training_linearization",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660628536,
+          0.9218240754337509
+        ],
+        [
+          0.2653376920108754,
+          1.2965684814150664
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821202259182,
+          0.9218240858964726
+        ],
+        [
+          0.2653376872856137,
+          1.2965684396804842
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.024099227601666,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.2125682143144386,
+          0.9218240806651118
+        ],
+        [
+          0.26533768964824456,
+          1.2965684605477754
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016676,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821546036198,
+          0.9218240780494313
+        ],
+        [
+          0.26533769082956,
+          1.296568470981421
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821603332365,
+          0.9218240767415911
+        ],
+        [
+          0.26533769142021774,
+          1.2965684761982437
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016674,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821631980452,
+          0.921824076087671
+        ],
+        [
+          0.26533769171554655,
+          1.296568478806655
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016674,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821646304494,
+          0.9218240757607109
+        ],
+        [
+          0.265337691863211,
+          1.2965684801108608
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821653466515,
+          0.9218240755972309
+        ],
+        [
+          0.2653376919370432,
+          1.2965684807629636
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821657047525,
+          0.921824075515491
+        ],
+        [
+          0.26533769197395934,
+          1.296568481089015
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.2125682165883803,
+          0.9218240754746209
+        ],
+        [
+          0.26533769199241736,
+          1.2965684812520406
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.024099227601667,
+      "maximum_root_residual": 3.469446951953614e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821659733283,
+          0.9218240754541859
+        ],
+        [
+          0.2653376920016464,
+          1.2965684813335536
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016674,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.2125682166018091,
+          0.9218240754439684
+        ],
+        [
+          0.2653376920062609,
+          1.29656848137431
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660404723,
+          0.9218240754388597
+        ],
+        [
+          0.26533769200856816,
+          1.2965684813946883
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660516628,
+          0.9218240754363053
+        ],
+        [
+          0.2653376920097218,
+          1.2965684814048772
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016674,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660572583,
+          0.9218240754350281
+        ],
+        [
+          0.2653376920102986,
+          1.2965684814099718
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660600558,
+          0.9218240754343895
+        ],
+        [
+          0.26533769201058705,
+          1.2965684814125191
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660614547,
+          0.9218240754340702
+        ],
+        [
+          0.2653376920107312,
+          1.2965684814137928
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016687,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "training/candidate_replay",
+      "training": true,
+      "theta": [
+        [
+          0.21256821660621542,
+          0.9218240754339105
+        ],
+        [
+          0.2653376920108033,
+          1.2965684814144296
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016683,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "final_replay",
+      "training": false,
+      "theta": [
+        [
+          0.21256821660628536,
+          0.9218240754337509
+        ],
+        [
+          0.2653376920108754,
+          1.2965684814150664
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "retained_before",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 2.953410003508856,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "retained_after",
+      "training": false,
+      "theta": [
+        [
+          0.21256821660628536,
+          0.9218240754337509
+        ],
+        [
+          0.2653376920108754,
+          1.2965684814150664
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 2.953410003508856,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "final_validation/forward",
+      "training": false,
+      "theta": [
+        [
+          0.21256821660628536,
+          0.9218240754337509
+        ],
+        [
+          0.2653376920108754,
+          1.2965684814150664
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "final_validation/reverse",
+      "training": false,
+      "theta": [
+        [
+          0.21256821660628536,
+          0.9218240754337509
+        ],
+        [
+          0.2653376920108754,
+          1.2965684814150664
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240992276016678,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "final_validation/finite_difference",
+      "training": false,
+      "theta": [
+        [
+          0.21256879265546078,
+          0.9218242884150833
+        ],
+        [
+          0.2653373461103101,
+          1.2965678946519879
+        ],
+        [
+          0.8599997118416766,
+          2.7537786541005077e-07
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0240978596619068,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "final_validation/finite_difference",
+      "training": false,
+      "theta": [
+        [
+          0.21256764055710994,
+          0.9218238624524184
+        ],
+        [
+          0.2653380379114407,
+          1.296569068178145
+        ],
+        [
+          0.8600002881583234,
+          -2.7537786541005077e-07
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 1.0241005956116516,
+      "maximum_root_residual": 2.7755575615628914e-17
+    }
+  ]
+}

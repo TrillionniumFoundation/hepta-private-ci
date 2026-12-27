@@ -1,0 +1,415 @@
+{
+  "check": {
+    "passed": true,
+    "jacobian_scaled_difference": 6.398852783717447e-16,
+    "finite_difference_scaled_errors": [
+      1.7465260504647758e-10,
+      2.2561164048084947e-10,
+      8.424272721683387e-11,
+      2.777201246750849e-10,
+      4.943318538710808e-11,
+      4.0381709087711215e-10
+    ]
+  },
+  "work": {
+    "roles": {
+      "validation/forward": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 745,
+        "tangent_steps": 64,
+        "tangent_columns": 384,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "validation/reverse": {
+        "rollouts": 1,
+        "step_calls": 64,
+        "completed_steps": 64,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 745,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 64,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      },
+      "validation/fd": {
+        "rollouts": 12,
+        "step_calls": 768,
+        "completed_steps": 768,
+        "failed_steps": 0,
+        "successful_step_root_evaluations": 8895,
+        "tangent_steps": 0,
+        "tangent_columns": 0,
+        "local_jacobians": 0,
+        "svd_calls": 0,
+        "least_squares_solves": 0
+      }
+    },
+    "totals": {
+      "rollouts": 14,
+      "step_calls": 896,
+      "completed_steps": 896,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 10385,
+      "tangent_steps": 64,
+      "tangent_columns": 384,
+      "local_jacobians": 128,
+      "svd_calls": 0,
+      "least_squares_solves": 0
+    },
+    "extra_roles": {
+      "model_setup": {
+        "cost_inverse_calls": 4,
+        "cost_excess_evaluations": 48
+      },
+      "validation/forward": {
+        "maximum_retained_trace_array_bytes": 8920,
+        "maximum_returned_linearized_trace_array_bytes": 8920
+      },
+      "validation/reverse": {
+        "maximum_retained_trace_array_bytes": 2632,
+        "reverse_full_jacobian_sweeps": 1,
+        "reverse_output_seed_columns": 128,
+        "reverse_state_steps": 64,
+        "reverse_propagated_seed_columns": 8192,
+        "reverse_matrix_multiply_calls": 256,
+        "maximum_named_reverse_workspace_bytes": 9504,
+        "maximum_returned_linearized_trace_array_bytes": 8776
+      },
+      "validation/fd": {
+        "maximum_retained_trace_array_bytes": 2632
+      }
+    },
+    "independent_step_meter": {
+      "step_calls": 896,
+      "completed_steps": 896,
+      "successful_step_root_evaluations": 10385
+    },
+    "ledger_matches": true,
+    "root_accounting": {
+      "successful_step_root_evaluations": 10385,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    },
+    "training_rollouts": 0,
+    "maximum_root_residual": 5.551115123125783e-17,
+    "minimum_root_slope": 0.9913527749072312
+  },
+  "elapsed_ns": 6518822629,
+  "all_forward_events": [
+    {
+      "role": "validation/forward",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": true,
+      "status": "completed",
+      "loss": 4.115007700996051,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/reverse",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115007700996051,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.120001,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115014035347954,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.119999,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115001366708169,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.079999
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115005887808322,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.080001
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115009514184344,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.049999,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.114994890866477,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.050001000000000004,
+          0.06
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115020511284888,
+      "maximum_root_residual": 2.7755575615628914e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.060001
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115010125605439,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.059999
+        ],
+        [
+          0.86,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115005276391225,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.860001,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115084983868283,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.859999,
+          0.0
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.114930418867325,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          1e-06
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.1149898922266175,
+      "maximum_root_residual": 5.551115123125783e-17
+    },
+    {
+      "role": "validation/fd",
+      "training": false,
+      "theta": [
+        [
+          0.12,
+          -0.08
+        ],
+        [
+          -0.05,
+          0.06
+        ],
+        [
+          0.86,
+          -1e-06
+        ]
+      ],
+      "linearize": false,
+      "status": "completed",
+      "loss": 4.115025509796076,
+      "maximum_root_residual": 5.551115123125783e-17
+    }
+  ]
+}

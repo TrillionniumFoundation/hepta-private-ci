@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.hcsn.gradient-cost-work-audit.v1",
+  "all_work_totals": {
+    "rollouts": 1039,
+    "step_calls": 65056,
+    "completed_steps": 65056,
+    "failed_steps": 0,
+    "successful_step_root_evaluations": 761715,
+    "tangent_steps": 13504,
+    "tangent_columns": 81024,
+    "local_jacobians": 25408,
+    "svd_calls": 50,
+    "least_squares_solves": 25
+  },
+  "all_extra_counters": {
+    "cost_inverse_calls": 84,
+    "cost_excess_evaluations": 1008,
+    "scalar_loss_gradients": 372,
+    "reverse_sweeps": 186,
+    "reverse_state_steps": 11904,
+    "reverse_matrix_vector_products": 47616,
+    "reverse_parameter_outer_products": 11904,
+    "pairs_used": 2750,
+    "two_loop_dot_products": 5500,
+    "curvature_dot_products": 960,
+    "pairs_inserted": 320
+  },
+  "maximum_forward_reverse_scaled_error": 1.0172194647063894e-15,
+  "maximum_finite_difference_scaled_error": 8.620324325018057e-10,
+  "all_retained_drift_zero": true,
+  "engine_and_protocol_hashes_match": true,
+  "all_ledgers_match": true,
+  "root_counts_complete": true,
+  "process_wall_ns": 89913675129,
+  "paired_probe_ranges_ns": {
+    "forward": [
+      55341192,
+      251652077
+    ],
+    "reverse": [
+      52589967,
+      208814210
+    ]
+  }
+}

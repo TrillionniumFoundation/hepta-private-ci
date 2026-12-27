@@ -1,0 +1,5310 @@
+{
+  "counts": {
+    "all_rows": 3504,
+    "shards": [
+      37,
+      25,
+      25,
+      27
+    ],
+    "train": 114
+  },
+  "environment": {
+    "blas_threads": 1,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux",
+    "python": "3.12.16"
+  },
+  "exact_moments_equal": true,
+  "fixture_sha256": "283d0babce51352df0674f2f6b1416375a7c8d05c8a7c3347f4497b94504378b",
+  "gradient_tuning": {
+    "adam": {
+      "chosen_index": 2,
+      "configurations": [
+        {
+          "converged": true,
+          "elapsed_ns": 196732688,
+          "normalized_objective_gap": 6.140787618250388e-11,
+          "rate": 0.001,
+          "steps": 821
+        },
+        {
+          "converged": true,
+          "elapsed_ns": 33945856,
+          "normalized_objective_gap": 1.1625825804507894e-11,
+          "rate": 0.01,
+          "steps": 234
+        },
+        {
+          "converged": true,
+          "elapsed_ns": 23687381,
+          "normalized_objective_gap": 5.956864852011374e-11,
+          "rate": 0.03,
+          "steps": 233
+        },
+        {
+          "converged": false,
+          "elapsed_ns": 422090172,
+          "normalized_objective_gap": 0.018078954025898677,
+          "rate": 0.1,
+          "steps": 5000
+        }
+      ],
+      "total_elapsed_ns": 676456097
+    },
+    "gd": {
+      "chosen_index": 3,
+      "configurations": [
+        {
+          "converged": true,
+          "elapsed_ns": 159498230,
+          "normalized_objective_gap": 9.944183001635183e-11,
+          "rate": 0.03490952761673743,
+          "steps": 3340
+        },
+        {
+          "converged": true,
+          "elapsed_ns": 52489463,
+          "normalized_objective_gap": 9.974131710122612e-11,
+          "rate": 0.10472858285021228,
+          "steps": 1110
+        },
+        {
+          "converged": true,
+          "elapsed_ns": 25093673,
+          "normalized_objective_gap": 9.848512816699455e-11,
+          "rate": 0.20945716570042455,
+          "steps": 553
+        },
+        {
+          "converged": true,
+          "elapsed_ns": 21465708,
+          "normalized_objective_gap": 9.670191830631884e-11,
+          "rate": 0.26531240988720445,
+          "steps": 436
+        }
+      ],
+      "total_elapsed_ns": 258547074
+    }
+  },
+  "mathematical_fixtures": {
+    "conflicting_teachers_uniform_mse": 1.0,
+    "correct_single_prior_two_samples": 0.6666666666666666,
+    "duplicated_prior_two_samples": 0.5,
+    "kind": "executed synthetic algebra controls",
+    "local_head_average": 0.7,
+    "lost_feature_mse": 1.0,
+    "pooled_head": 0.9090909090909091,
+    "restored_feature_mse": 0.00023668639053254275,
+    "rows": 256
+  },
+  "message_shuffle": [
+    {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.012711864406779662,
+          "correct": 6,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.06666666666666667,
+          "correct": 8,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.012578616352201259,
+          "correct": 2,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.025,
+          "correct": 3,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.05,
+          "correct": 4,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.0125,
+          "correct": 2,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.002857142857142857,
+          "correct": 1,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.03333333333333333,
+          "correct": 4,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.0125,
+          "correct": 2,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.015,
+          "correct": 3,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.025,
+          "correct": 2,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.01875,
+          "correct": 3,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.05128205128205128,
+          "correct": 2,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.004329004329004329,
+          "correct": 1,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.021645021645021644,
+          "correct": 5,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.021551724137931036,
+          "correct": 5,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.014667817083692839,
+          "correct": 34,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.012958963282937365,
+          "correct": 12,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.015804597701149427,
+          "correct": 22,
+          "n": 1392
+        }
+      },
+      "seed": 7
+    },
+    {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.014830508474576272,
+          "correct": 7,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.025,
+          "correct": 3,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.03773584905660377,
+          "correct": 6,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.016666666666666666,
+          "correct": 2,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.0375,
+          "correct": 3,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.01875,
+          "correct": 3,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.002857142857142857,
+          "correct": 1,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.058333333333333334,
+          "correct": 7,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.01875,
+          "correct": 3,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.015,
+          "correct": 3,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.025,
+          "correct": 2,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.00625,
+          "correct": 1,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.05128205128205128,
+          "correct": 2,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.004310344827586207,
+          "correct": 1,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.02586206896551724,
+          "correct": 6,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.012987012987012988,
+          "correct": 3,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.017316017316017316,
+          "correct": 4,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.02586206896551724,
+          "correct": 6,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.02586206896551724,
+          "correct": 6,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.015962036238136326,
+          "correct": 37,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.0183585313174946,
+          "correct": 17,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.014367816091954023,
+          "correct": 20,
+          "n": 1392
+        }
+      },
+      "seed": 19
+    },
+    {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.014830508474576272,
+          "correct": 7,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.025,
+          "correct": 3,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.018867924528301886,
+          "correct": 3,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.016666666666666666,
+          "correct": 2,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.0125,
+          "correct": 1,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.0125,
+          "correct": 2,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.011111111111111112,
+          "correct": 1,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.002857142857142857,
+          "correct": 1,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.05,
+          "correct": 6,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.0125,
+          "correct": 2,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.008333333333333333,
+          "correct": 1,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.025,
+          "correct": 2,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.0375,
+          "correct": 3,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.00625,
+          "correct": 1,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.1,
+          "correct": 1,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.021551724137931036,
+          "correct": 5,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.004329004329004329,
+          "correct": 1,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.012987012987012988,
+          "correct": 3,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.034482758620689655,
+          "correct": 8,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.004310344827586207,
+          "correct": 1,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.004310344827586207,
+          "correct": 1,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.012079378774805867,
+          "correct": 28,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.011879049676025918,
+          "correct": 11,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.01221264367816092,
+          "correct": 17,
+          "n": 1392
+        }
+      },
+      "seed": 41
+    },
+    {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.01059322033898305,
+          "correct": 5,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.06666666666666667,
+          "correct": 8,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.018867924528301886,
+          "correct": 3,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.041666666666666664,
+          "correct": 5,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.00625,
+          "correct": 1,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.002857142857142857,
+          "correct": 1,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.06666666666666667,
+          "correct": 8,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.025,
+          "correct": 4,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.025,
+          "correct": 5,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.025,
+          "correct": 2,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.00625,
+          "correct": 1,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.012987012987012988,
+          "correct": 3,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.017316017316017316,
+          "correct": 4,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.03017241379310345,
+          "correct": 7,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.02586206896551724,
+          "correct": 6,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.01725625539257981,
+          "correct": 40,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.01511879049676026,
+          "correct": 14,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.01867816091954023,
+          "correct": 26,
+          "n": 1392
+        }
+      },
+      "seed": 73
+    },
+    {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.014830508474576272,
+          "correct": 7,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.03333333333333333,
+          "correct": 4,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.018867924528301886,
+          "correct": 3,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.008333333333333333,
+          "correct": 1,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.025,
+          "correct": 2,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.01875,
+          "correct": 3,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.016666666666666666,
+          "correct": 2,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.025,
+          "correct": 5,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.008333333333333333,
+          "correct": 1,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.05,
+          "correct": 4,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.00625,
+          "correct": 1,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.02564102564102564,
+          "correct": 1,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.017241379310344827,
+          "correct": 4,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.025974025974025976,
+          "correct": 6,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.012987012987012988,
+          "correct": 3,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.01293103448275862,
+          "correct": 3,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.004310344827586207,
+          "correct": 1,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.008620689655172414,
+          "correct": 2,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.012510785159620362,
+          "correct": 29,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.016198704103671708,
+          "correct": 15,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.010057471264367816,
+          "correct": 14,
+          "n": 1392
+        }
+      },
+      "seed": 101
+    }
+  ],
+  "methods": {
+    "adam": {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.6333333333333333,
+          "correct": 76,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.22012578616352202,
+          "correct": 35,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.2,
+          "correct": 24,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.7125,
+          "correct": 57,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.35,
+          "correct": 56,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.022222222222222223,
+          "correct": 2,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.054285714285714284,
+          "correct": 19,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.43333333333333335,
+          "correct": 52,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.25625,
+          "correct": 41,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.285,
+          "correct": 57,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.09166666666666666,
+          "correct": 11,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.25,
+          "correct": 20,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.4,
+          "correct": 32,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.09375,
+          "correct": 15,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.725,
+          "correct": 29,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.475,
+          "correct": 19,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.5128205128205128,
+          "correct": 20,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.95,
+          "correct": 38,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.2,
+          "correct": 2,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.13333333333333333,
+          "correct": 4,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.75,
+          "correct": 30,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.325,
+          "correct": 13,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.65,
+          "correct": 26,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.14655172413793102,
+          "correct": 34,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.22077922077922077,
+          "correct": 51,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.23706896551724138,
+          "correct": 55,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.2286453839516825,
+          "correct": 530,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.25377969762419006,
+          "correct": 235,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.21192528735632185,
+          "correct": 295,
+          "n": 1392
+        }
+      },
+      "objective_gap": 3.311416115108124e-09,
+      "parameter_error": 5.1212606009803235e-06
+    },
+    "centralized_ridge": {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.6333333333333333,
+          "correct": 76,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.22012578616352202,
+          "correct": 35,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.2,
+          "correct": 24,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.7125,
+          "correct": 57,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.35,
+          "correct": 56,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.022222222222222223,
+          "correct": 2,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.054285714285714284,
+          "correct": 19,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.43333333333333335,
+          "correct": 52,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.25625,
+          "correct": 41,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.285,
+          "correct": 57,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.09166666666666666,
+          "correct": 11,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.25,
+          "correct": 20,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.4,
+          "correct": 32,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.09375,
+          "correct": 15,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.725,
+          "correct": 29,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.475,
+          "correct": 19,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.5128205128205128,
+          "correct": 20,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.95,
+          "correct": 38,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.2,
+          "correct": 2,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.13333333333333333,
+          "correct": 4,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.75,
+          "correct": 30,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.325,
+          "correct": 13,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.65,
+          "correct": 26,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.14655172413793102,
+          "correct": 34,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.22077922077922077,
+          "correct": 51,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.23706896551724138,
+          "correct": 55,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.2286453839516825,
+          "correct": 530,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.25377969762419006,
+          "correct": 235,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.21192528735632185,
+          "correct": 295,
+          "n": 1392
+        }
+      },
+      "objective_gap": 0.0,
+      "parameter_error": 0.0
+    },
+    "gd": {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.6333333333333333,
+          "correct": 76,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.22012578616352202,
+          "correct": 35,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.2,
+          "correct": 24,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.7125,
+          "correct": 57,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.35,
+          "correct": 56,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.022222222222222223,
+          "correct": 2,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.054285714285714284,
+          "correct": 19,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.43333333333333335,
+          "correct": 52,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.25625,
+          "correct": 41,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.285,
+          "correct": 57,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.09166666666666666,
+          "correct": 11,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.25,
+          "correct": 20,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.4,
+          "correct": 32,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.09375,
+          "correct": 15,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.725,
+          "correct": 29,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.475,
+          "correct": 19,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.5128205128205128,
+          "correct": 20,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.95,
+          "correct": 38,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.2,
+          "correct": 2,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.13333333333333333,
+          "correct": 4,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.75,
+          "correct": 30,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.325,
+          "correct": 13,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.65,
+          "correct": 26,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.14655172413793102,
+          "correct": 34,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.22077922077922077,
+          "correct": 51,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.23706896551724138,
+          "correct": 55,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.2286453839516825,
+          "correct": 530,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.25377969762419006,
+          "correct": 235,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.21192528735632185,
+          "correct": 295,
+          "n": 1392
+        }
+      },
+      "objective_gap": 5.375651430689904e-09,
+      "parameter_error": 4.037078457211352e-06
+    },
+    "local_uniform_average": {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.22033898305084745,
+          "correct": 104,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.525,
+          "correct": 63,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.12578616352201258,
+          "correct": 20,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.13333333333333333,
+          "correct": 16,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.7375,
+          "correct": 59,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.33125,
+          "correct": 53,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.002857142857142857,
+          "correct": 1,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.475,
+          "correct": 57,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.18125,
+          "correct": 29,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.625,
+          "correct": 25,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.25,
+          "correct": 50,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.1875,
+          "correct": 15,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.3625,
+          "correct": 29,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.05,
+          "correct": 8,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.525,
+          "correct": 21,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.55,
+          "correct": 22,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.1282051282051282,
+          "correct": 5,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.225,
+          "correct": 9,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.975,
+          "correct": 39,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.35,
+          "correct": 14,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.975,
+          "correct": 39,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.75,
+          "correct": 30,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.675,
+          "correct": 27,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.625,
+          "correct": 25,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.625,
+          "correct": 25,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.4,
+          "correct": 16,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.65,
+          "correct": 26,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.13793103448275862,
+          "correct": 32,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.1810344827586207,
+          "correct": 42,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.19827586206896552,
+          "correct": 46,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.19480519480519481,
+          "correct": 45,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.22943722943722944,
+          "correct": 53,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.1810344827586207,
+          "correct": 42,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.1724137931034483,
+          "correct": 40,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.1939655172413793,
+          "correct": 45,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.14655172413793102,
+          "correct": 34,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.19827586206896552,
+          "correct": 46,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.18334771354616047,
+          "correct": 425,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.20086393088552915,
+          "correct": 186,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.17169540229885058,
+          "correct": 239,
+          "n": 1392
+        }
+      },
+      "objective_gap": 18.622787989857756,
+      "parameter_error": 0.11335044482584242
+    },
+    "local_weighted_average": {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.21610169491525424,
+          "correct": 102,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.5583333333333333,
+          "correct": 67,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.13836477987421383,
+          "correct": 22,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.1,
+          "correct": 12,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.7125,
+          "correct": 57,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.3375,
+          "correct": 54,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.4583333333333333,
+          "correct": 55,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.1625,
+          "correct": 26,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.775,
+          "correct": 31,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.255,
+          "correct": 51,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.03333333333333333,
+          "correct": 4,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.1375,
+          "correct": 11,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.35,
+          "correct": 28,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.04375,
+          "correct": 7,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.65,
+          "correct": 26,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.525,
+          "correct": 21,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.15384615384615385,
+          "correct": 6,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.4,
+          "correct": 16,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.2,
+          "correct": 8,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.975,
+          "correct": 39,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.75,
+          "correct": 30,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.6,
+          "correct": 24,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.575,
+          "correct": 23,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.775,
+          "correct": 31,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.575,
+          "correct": 23,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.525,
+          "correct": 21,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.625,
+          "correct": 25,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.13793103448275862,
+          "correct": 32,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.1896551724137931,
+          "correct": 44,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.19827586206896552,
+          "correct": 46,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.19047619047619047,
+          "correct": 44,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.21645021645021645,
+          "correct": 50,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.1896551724137931,
+          "correct": 44,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.17672413793103448,
+          "correct": 41,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.15517241379310345,
+          "correct": 36,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.21120689655172414,
+          "correct": 49,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.18334771354616047,
+          "correct": 425,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.19870410367170627,
+          "correct": 184,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.17313218390804597,
+          "correct": 241,
+          "n": 1392
+        }
+      },
+      "objective_gap": 18.189888244974846,
+      "parameter_error": 0.11629580323444078
+    },
+    "sharded_ridge": {
+      "metrics": {
+        "dev": {
+          "accuracy": 0.2817796610169492,
+          "correct": 133,
+          "n": 472
+        },
+        "domain/alarm": {
+          "accuracy": 0.6333333333333333,
+          "correct": 76,
+          "n": 120
+        },
+        "domain/audio": {
+          "accuracy": 0.22012578616352202,
+          "correct": 35,
+          "n": 159
+        },
+        "domain/calendar": {
+          "accuracy": 0.2,
+          "correct": 24,
+          "n": 120
+        },
+        "domain/cooking": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "domain/datetime": {
+          "accuracy": 0.7125,
+          "correct": 57,
+          "n": 80
+        },
+        "domain/email": {
+          "accuracy": 0.35,
+          "correct": 56,
+          "n": 160
+        },
+        "domain/general": {
+          "accuracy": 0.022222222222222223,
+          "correct": 2,
+          "n": 90
+        },
+        "domain/iot": {
+          "accuracy": 0.054285714285714284,
+          "correct": 19,
+          "n": 350
+        },
+        "domain/lists": {
+          "accuracy": 0.43333333333333335,
+          "correct": 52,
+          "n": 120
+        },
+        "domain/music": {
+          "accuracy": 0.25625,
+          "correct": 41,
+          "n": 160
+        },
+        "domain/news": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "domain/play": {
+          "accuracy": 0.285,
+          "correct": 57,
+          "n": 200
+        },
+        "domain/qa": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 199
+        },
+        "domain/recommendation": {
+          "accuracy": 0.09166666666666666,
+          "correct": 11,
+          "n": 120
+        },
+        "domain/social": {
+          "accuracy": 0.25,
+          "correct": 20,
+          "n": 80
+        },
+        "domain/takeaway": {
+          "accuracy": 0.4,
+          "correct": 32,
+          "n": 80
+        },
+        "domain/transport": {
+          "accuracy": 0.09375,
+          "correct": 15,
+          "n": 160
+        },
+        "domain/weather": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/alarm_query": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/alarm_remove": {
+          "accuracy": 0.725,
+          "correct": 29,
+          "n": 40
+        },
+        "intent/alarm_set": {
+          "accuracy": 0.475,
+          "correct": 19,
+          "n": 40
+        },
+        "intent/audio_volume_down": {
+          "accuracy": 0.5128205128205128,
+          "correct": 20,
+          "n": 39
+        },
+        "intent/audio_volume_mute": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/audio_volume_other": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/audio_volume_up": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/calendar_remove": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/calendar_set": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/cooking_query": {
+          "accuracy": null,
+          "correct": 0,
+          "n": 0
+        },
+        "intent/cooking_recipe": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/datetime_convert": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/datetime_query": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "n": 40
+        },
+        "intent/email_addcontact": {
+          "accuracy": 0.425,
+          "correct": 17,
+          "n": 40
+        },
+        "intent/email_query": {
+          "accuracy": 0.95,
+          "correct": 38,
+          "n": 40
+        },
+        "intent/email_querycontact": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/email_sendemail": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "intent/general_greet": {
+          "accuracy": 0.2,
+          "correct": 2,
+          "n": 10
+        },
+        "intent/general_joke": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/general_quirky": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_cleaning": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_coffee": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightchange": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/iot_hue_lightdim": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lightoff": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_hue_lighton": {
+          "accuracy": 0.13333333333333333,
+          "correct": 4,
+          "n": 30
+        },
+        "intent/iot_hue_lightup": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_off": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/iot_wemo_on": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/lists_createoradd": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/lists_query": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/lists_remove": {
+          "accuracy": 0.375,
+          "correct": 15,
+          "n": 40
+        },
+        "intent/music_dislikeness": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/music_likeness": {
+          "accuracy": 0.175,
+          "correct": 7,
+          "n": 40
+        },
+        "intent/music_query": {
+          "accuracy": 0.75,
+          "correct": 30,
+          "n": 40
+        },
+        "intent/music_settings": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/news_query": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "n": 40
+        },
+        "intent/play_audiobook": {
+          "accuracy": 0.05,
+          "correct": 2,
+          "n": 40
+        },
+        "intent/play_game": {
+          "accuracy": 0.325,
+          "correct": 13,
+          "n": 40
+        },
+        "intent/play_music": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/play_podcasts": {
+          "accuracy": 0.7,
+          "correct": 28,
+          "n": 40
+        },
+        "intent/play_radio": {
+          "accuracy": 0.075,
+          "correct": 3,
+          "n": 40
+        },
+        "intent/qa_currency": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_definition": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_factoid": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_maths": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/qa_stock": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 39
+        },
+        "intent/recommendation_events": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_locations": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/recommendation_movies": {
+          "accuracy": 0.275,
+          "correct": 11,
+          "n": 40
+        },
+        "intent/social_post": {
+          "accuracy": 0.5,
+          "correct": 20,
+          "n": 40
+        },
+        "intent/social_query": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/takeaway_order": {
+          "accuracy": 0.65,
+          "correct": 26,
+          "n": 40
+        },
+        "intent/takeaway_query": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_query": {
+          "accuracy": 0.1,
+          "correct": 4,
+          "n": 40
+        },
+        "intent/transport_taxi": {
+          "accuracy": 0.125,
+          "correct": 5,
+          "n": 40
+        },
+        "intent/transport_ticket": {
+          "accuracy": 0.15,
+          "correct": 6,
+          "n": 40
+        },
+        "intent/transport_traffic": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 40
+        },
+        "intent/weather_query": {
+          "accuracy": 0.025,
+          "correct": 1,
+          "n": 40
+        },
+        "language/ar-SA": {
+          "accuracy": 0.14655172413793102,
+          "correct": 34,
+          "n": 232
+        },
+        "language/de-DE": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/en-US": {
+          "accuracy": 0.2672413793103448,
+          "correct": 62,
+          "n": 232
+        },
+        "language/es-ES": {
+          "accuracy": 0.22077922077922077,
+          "correct": 51,
+          "n": 231
+        },
+        "language/fr-FR": {
+          "accuracy": 0.2683982683982684,
+          "correct": 62,
+          "n": 231
+        },
+        "language/ja-JP": {
+          "accuracy": 0.20689655172413793,
+          "correct": 48,
+          "n": 232
+        },
+        "language/ko-KR": {
+          "accuracy": 0.25862068965517243,
+          "correct": 60,
+          "n": 232
+        },
+        "language/pt-PT": {
+          "accuracy": 0.23706896551724138,
+          "correct": 55,
+          "n": 232
+        },
+        "language/tr-TR": {
+          "accuracy": 0.16810344827586207,
+          "correct": 39,
+          "n": 232
+        },
+        "language/zh-CN": {
+          "accuracy": 0.2543103448275862,
+          "correct": 59,
+          "n": 232
+        },
+        "test": {
+          "accuracy": 0.2286453839516825,
+          "correct": 530,
+          "n": 2318
+        },
+        "test_seen_languages": {
+          "accuracy": 0.25377969762419006,
+          "correct": 235,
+          "n": 926
+        },
+        "test_unseen_languages": {
+          "accuracy": 0.21192528735632185,
+          "correct": 295,
+          "n": 1392
+        }
+      },
+      "objective_gap": 0.0,
+      "parameter_error": 0.0
+    }
+  },
+  "native": {
+    "reason": "no executable supplied",
+    "status": "not_run"
+  },
+  "objective": {
+    "convention": "sum squared error, bias regularized",
+    "lambda": 4.0,
+    "prior": "zero"
+  },
+  "protocol_sha256": "83ef960e18f76f6e6c47ccad04dfa4bf1783e5245035cb533831b6a6d97ece51",
+  "scope": "new offline regression and native integration; cached public observations",
+  "semantic_holdout": {
+    "domains": [
+      "email",
+      "transport"
+    ],
+    "metrics": {
+      "remaining_domains": {
+        "accuracy": 0.22872872872872874,
+        "correct": 457,
+        "n": 1998
+      },
+      "withheld_semantic_domains": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "n": 320
+      }
+    },
+    "train_remaining": 96
+  },
+  "source_commit": "e828ef331cb7d99a1d19146be0e1f9329294f345",
+  "timings": {
+    "cached_median_ns": {
+      "adam": 21403286,
+      "centralized_ridge": 161858,
+      "gd": 22042927,
+      "sharded_ridge": 2719900
+    },
+    "cached_repeats_ns": {
+      "adam": [
+        42697436,
+        13605358,
+        34126832,
+        20158320,
+        21403286,
+        16470842,
+        24780452
+      ],
+      "centralized_ridge": [
+        290808,
+        151603,
+        161858,
+        195387,
+        172163,
+        152324,
+        155348
+      ],
+      "gd": [
+        43999141,
+        18747790,
+        15252651,
+        24558421,
+        23867459,
+        20319893,
+        22042927
+      ],
+      "sharded_ridge": [
+        8231616,
+        2719900,
+        2868479,
+        1302355,
+        2959843,
+        1338819,
+        2430814
+      ]
+    },
+    "preparation_ns": 16890279,
+    "reference_exact_moments_ns": 35911722,
+    "reference_shard_moments_and_merge_ns": 41149324,
+    "spectral_setup_ns": 881906,
+    "validation_ns": 138784878
+  },
+  "total_process_elapsed_ns": 1608177445
+}

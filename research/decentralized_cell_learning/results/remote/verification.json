@@ -1,0 +1,97 @@
+{
+  "independent_users_verified": false,
+  "moments_exactly_match_centralized": true,
+  "negative_controls": [
+    {
+      "case": "duplicate_sample",
+      "reason": "invalid or duplicate sample identity",
+      "rejected": true
+    },
+    {
+      "case": "out_of_range",
+      "reason": "Q24 observation is not a bounded integer",
+      "rejected": true
+    },
+    {
+      "case": "boolean_not_integer",
+      "reason": "Q24 observation is not a bounded integer",
+      "rejected": true
+    },
+    {
+      "case": "wrong_dimension",
+      "reason": "row dimension mismatch",
+      "rejected": true
+    }
+  ],
+  "pooled_parameter_max_difference": 0.0,
+  "privacy_verified": false,
+  "production_transport_admission_verified": false,
+  "records": [
+    {
+      "aggregation_elapsed_ns": 16313166,
+      "compressed_bytes": 31637,
+      "host_alias": "main",
+      "machine": "arm64",
+      "moments_json_bytes": 98710,
+      "moments_sha256": "51266b393d7da6ef5ed4b4f77f28bc90195358f157cc85c1280238e80b6d1626",
+      "platform": "Darwin",
+      "python": "3.9.6",
+      "reply_bytes": 42577,
+      "request_bytes": 29687,
+      "request_sha256": "bbefeefcd0332774d6bab0b442887fea38f62fc4b064bbb222744e4516a4f9fd",
+      "sample_count": 37,
+      "schema": "hepta-research-q48-shard-v1"
+    },
+    {
+      "aggregation_elapsed_ns": 7352255,
+      "compressed_bytes": 30039,
+      "host_alias": "ai395",
+      "machine": "x86_64",
+      "moments_json_bytes": 92432,
+      "moments_sha256": "223aaa488397d3d987b31136a1393fedc89cf3723bdc6be11f3765f8e94971d3",
+      "platform": "Linux",
+      "python": "3.14.4",
+      "reply_bytes": 40445,
+      "request_bytes": 20494,
+      "request_sha256": "59640e794a476f946ab6727bf91fd6dbe967c17e5170654ad63f02e9dc714bde",
+      "sample_count": 25,
+      "schema": "hepta-research-q48-shard-v1"
+    },
+    {
+      "aggregation_elapsed_ns": 26861236,
+      "compressed_bytes": 30120,
+      "host_alias": "desktop",
+      "machine": "x86_64",
+      "moments_json_bytes": 92647,
+      "moments_sha256": "a6e32f769f49990fb344d07777776418db20fd94cce4eed3dba9d4ffed187975",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "reply_bytes": 40554,
+      "request_bytes": 20494,
+      "request_sha256": "c55729ac00d0cc3793e1b290e3cbb107790aa217b91f634a265bc5270a21cd8c",
+      "sample_count": 25,
+      "schema": "hepta-research-q48-shard-v1"
+    },
+    {
+      "aggregation_elapsed_ns": 10629987,
+      "compressed_bytes": 30370,
+      "host_alias": "pocket4",
+      "machine": "x86_64",
+      "moments_json_bytes": 94227,
+      "moments_sha256": "fece6fc9c76bbb7e7319772b69a8740553af5f8d99d479f854be4eb2663da7eb",
+      "platform": "Linux",
+      "python": "3.14.4",
+      "reply_bytes": 40890,
+      "request_bytes": 22056,
+      "request_sha256": "9234534fab47db7481643e2d08c31f8e1068d777a20502b147d065e482c730e1",
+      "sample_count": 27,
+      "schema": "hepta-research-q48-shard-v1"
+    }
+  ],
+  "retained_native_solver_consumed_this_transport": false,
+  "sample_count": 114,
+  "schema": "hepta-research-q48-four-host-readback-v1",
+  "scope": "Four configured hosts under one operator; public cached frozen features; actual replies retained.",
+  "status": "executed",
+  "worker_sha256": "c977b8750ab16b480f5df9bb8196af0f3f9a768fcdef73b91e6fd8146d665603"
+}
