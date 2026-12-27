@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.colab.loaded-origin-plan-failure-review.v1",
+  "checks": [
+    {
+      "name": "H_identity",
+      "passed": true
+    },
+    {
+      "name": "request_binding",
+      "passed": true
+    },
+    {
+      "name": "complete_failure",
+      "passed": true
+    },
+    {
+      "name": "full_streams",
+      "passed": true
+    },
+    {
+      "name": "error_type",
+      "passed": true
+    },
+    {
+      "name": "no_execute",
+      "passed": true
+    }
+  ],
+  "job_id": "1a2b96007db-49c7-1461",
+  "request_digest": "64868db882ddfadd945449d2b2631914a99c14ad300c72272cc3e14223f37940",
+  "request_fingerprint": "7243632874281106141",
+  "stdout": {
+    "bytes": 852,
+    "sha256": "eef11c48b5d6a92fa2a719bb2361af697ece1589803964ea35fe77fb89fdb4e0"
+  },
+  "error": {
+    "code": "NO_READY_ACCOUNT",
+    "details": {
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+            "active_runtime_count": 0,
+            "authenticated": true,
+            "blockers": [
+              "BOOTSTRAP_OPERATION_FAILED"
+            ],
+            "completed_at": "2026-12-27T21:20:27.962713+00:00",
+            "failure_diagnostic": {
+              "kind": "tls_failure",
+              "provider": "colab",
+              "schema": "hepta.readiness.failure.v1",
+              "stage": "backend_construction"
+            },
+            "observed_at": "2026-12-27T21:20:08.658935+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          }
+        ],
+        "elapsed_seconds": 19.305,
+        "observed_at": "2026-12-27T21:20:27.963175+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    }
+  },
+  "source_review": {
+    "compute_base": {
+      "bytes": 134515,
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2"
+    },
+    "manage_colab": {
+      "bytes": 68749,
+      "sha256": "fc8976def311ee9a5cbee4b8ba6522ccd3d8a4715fdb40e8c5dcf372ba341053"
+    },
+    "inference": "NO_READY_ACCOUNT is raised before source freeze/PLANNED insert; the request returned no ready candidate and no allocation was dispatched. The tls_failure enum identifies an SSLError during backend construction, not a specific failed endpoint or certificate cause.",
+    "official_next_observation": [
+      "qiqian",
+      "manage",
+      "readiness"
+    ],
+    "local_readiness_behavior": "Backend authentication/SDK setup then Manager(Journal).readiness; Journal may ensure its existing private directories. No create/bind/release or scientific execution."
+  },
+  "execute_dispatched": false,
+  "provider_job_started": false,
+  "source_and_resource_gates_unchanged": true,
+  "account_rotation": false
+}
