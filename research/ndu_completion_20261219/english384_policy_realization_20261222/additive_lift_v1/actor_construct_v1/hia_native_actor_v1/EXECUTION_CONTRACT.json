@@ -1,0 +1,269 @@
+{
+  "schema": "hepta.hia.additive-actor-execution-contract.v2",
+  "status": "source-candidate; not dispatchable",
+  "dispatchable": false,
+  "fixed_goal": "One actual HIA direct machine implementation of the accepted additive Q24 actor; exact all-four-score and selected-slot agreement on the original ordered 240 inputs.",
+  "forbidden_actions": [
+    "new training",
+    "new encoder/task/P execution",
+    "new teacher/flow/oracle",
+    "rewriting original HEAD/model/inputs/readouts",
+    "reusing old 181 proof for new Core",
+    "Python/Rust/C target replacement",
+    "raising existing producer/source caps",
+    "deleting compiler identities or selectors",
+    "changing normal refs"
+  ],
+  "source_entrypoints": {
+    "core": "actor/ACTOR_CORE.json",
+    "author": "actor/AUTHOR_CORE.js::actorCoreText",
+    "emission": "actor/actor_emit.py::emit_actor",
+    "registration": "actor/actor_numeric_interface.py::register_parameters",
+    "packing": "actor/actor_numeric_interface.py::pack_row",
+    "native_child": "actor/actor_native_child.py::main",
+    "stream": "actor/actor_numeric_interface.py::parse_complete_native_stdout",
+    "reference": "actor/actor_numeric_interface.py::compare_fixed240",
+    "public_admission": "actor/actor_numeric_interface.py::register_public240",
+    "fixed_inputs": "actor/actor_fixed_inputs.py::admit_actual_inputs",
+    "binary_inputs": "actor/actor_fixed_inputs.py::save_native_inputs"
+  },
+  "pending_admission": [
+    "actual runtime/linker and active native-owner selection evidence, including any selected manifests/images/conditional source dependencies",
+    "actual private new materialization and source/runtime whole identities",
+    "whole approved outer and exact requests/keys with durable H capture",
+    "actual HIA Core admission, original direct emission/linking and exact new ELF identity"
+  ],
+  "parameters": {
+    "Q24": 16777216,
+    "actions": 4,
+    "left_features": 384,
+    "right_features": 384,
+    "controls": 32,
+    "bias_per_action": 1,
+    "physical_legal_slots": 4,
+    "legal3_required": true,
+    "rows": 240,
+    "parameter_words": 3204,
+    "row_bytes": 6432,
+    "parameter_bytes": 25632,
+    "output_bytes": 40
+  },
+  "phases": [
+    {
+      "name": "source_and_original_admission",
+      "target_calls": 0,
+      "require_originals": true,
+      "existing_checks_retained": true,
+      "new_source_root": null,
+      "root_auth": null,
+      "fixed_original_reads": 10,
+      "new_binary_files": 2,
+      "new_binary_total_bytes": 1569312
+    },
+    {
+      "name": "emit",
+      "entry": "emit_actor",
+      "target_calls": 0,
+      "explicit_verify_calls": 1,
+      "direct_emit_api_calls": 1,
+      "compile_api_calls": 1,
+      "compile_reemits_image": true,
+      "total_expected_emit_operations": 2,
+      "linker_role": "generated original HIA object only",
+      "source_time_parameter_max_seconds": 150,
+      "proposed_H_seconds": 180,
+      "proposed_memory_max_bytes": 536870912,
+      "proposed_cpu_quota_percent": 100,
+      "actual_request": null,
+      "proposed_work_seconds": 150
+    },
+    {
+      "name": "native_child",
+      "entry": "actor_native_child.py",
+      "load_attempts": 1,
+      "target_calls": 240,
+      "work_seconds": 50,
+      "proposed_H_seconds": 60,
+      "proposed_memory_max_bytes": 536870912,
+      "proposed_cpu_quota_percent": 100,
+      "stdin_config_max_bytes": 16384,
+      "stdout_max_bytes": 1048576,
+      "stdout_line_max_bytes": 16384,
+      "successful_stdout_lines": 483,
+      "expected_stderr_bytes": 0,
+      "inputs_max_bytes": 68678176,
+      "actual_request": null
+    },
+    {
+      "name": "original_reference_and_join",
+      "new_target_calls": 0,
+      "original_heads": 1920,
+      "original_projection_multiplies": 2949120,
+      "original_control_multiplies": 30720,
+      "original_control_returns": 960,
+      "flows": 0,
+      "transitions": 0,
+      "task_fits": 0,
+      "critic_fits": 0,
+      "preference_fits": 0,
+      "actor_rollouts": 0,
+      "actual_request": null,
+      "pure_mask_selector_evaluations": 240,
+      "original_stateful_selector_calls": 0,
+      "owner_states_created": 0
+    }
+  ],
+  "outputs_required": {
+    "emission": [
+      "CORE_CANONICAL.json",
+      "ACTOR_OBJECT.o",
+      "ACTOR_MACHINE_TEXT.bin",
+      "actual shared ELF",
+      "complete original build_receipt",
+      "original linker command stdout/stderr",
+      "source/runtime whole before-after and materialization receipt",
+      "RESULT/manifest"
+    ],
+    "native": [
+      "whole raw original stdout/stderr",
+      "original start/status/read identity and dual EOF",
+      "all 240 attempt and return records",
+      "whole input/parameter/ELF before-after identities",
+      "one load and actual 240 return summary",
+      "RESULT/manifest"
+    ],
+    "reference": [
+      "registration result",
+      "whole original inputs/pins",
+      "all 240 original projections/scores/selected",
+      "all 240 actual native output bytes/scores/selected joins",
+      "exact original HEAD/control arithmetic counts plus pure mask selector count; original stateful selector calls=0",
+      "RESULT/manifest"
+    ]
+  },
+  "successful_claim": "finite unchanged original numeric reader/selector agreement for this pinned Core, producer/runtime, ELF, parameters, and 240 inputs",
+  "never_infer": [
+    "universal machine refinement",
+    "whole-language soundness",
+    "new calibrated NDU values",
+    "new risk/population guarantee",
+    "Rust/Cell/live model integration",
+    "scientific fee/clock admission",
+    "performance advantage"
+  ],
+  "failure_policy": {
+    "persist_all_original_prefixes": true,
+    "unknown_H_observe_original_identity": true,
+    "new_key_retry_for_unknown": false,
+    "partial_is_success": false,
+    "crash_implies_zero_result": false,
+    "skip_required_rows": false,
+    "source_changes_are_failure": true
+  },
+  "prior_evidence_is_not_execution_authorization": {
+    "old_181": false,
+    "old_python_240_only_is_new_native_success": false
+  },
+  "actual": {
+    "requests": null,
+    "materialization": null,
+    "Core": null,
+    "object": null,
+    "ELF": null,
+    "native_H": null,
+    "reference_result": null,
+    "root_acceptance": null
+  },
+  "parent_source_bundle": {
+    "bytes": 537950,
+    "sha256": "45f4169235b1973fc781478ce2fbd256b224419d8bad0de9a04de4ee9f11b6bb"
+  },
+  "closed_source_and_data_items": [
+    "all same-parent named _implementation_hash source files and four ABI resources received byte-for-byte",
+    "real same-parent pyproject and known default-path import sources present without selector patches",
+    "actual model + eight original HEAD files + ordered PUBLIC_240 full capsule received and all 10 whole pins verified"
+  ],
+  "original_input_closure": {
+    "blob_sha": "8aaa2cf430b0aea53ab1997dc8fb2a5abc8d77f9",
+    "bytes": 1589955,
+    "sha256": "75e34b8814acd7705ea9143e1ca48b531bb4eefa90ca412917dbb3b3e4cad1b3",
+    "full_git_equal": true,
+    "members": [
+      {
+        "name": "PUBLIC_240.json",
+        "bytes": 1509030,
+        "sha256": "9d8652063fb165fc7e1468bd7a81e65f12f62da2198ca1f43abad316485b347b"
+      },
+      {
+        "name": "CRITIC_Q24.json",
+        "bytes": 20034,
+        "sha256": "48970daed49ced94bf8dfc4fcd714a5ca3ee3ad671d9092e3a879d9d13a35587"
+      },
+      {
+        "name": "CRITIC_emit_left_HEAD.json",
+        "bytes": 7178,
+        "sha256": "adc7e164d8282f6a5ea7a1297670ecdd0da1569de8ccb64d1966615319fba826"
+      },
+      {
+        "name": "CRITIC_emit_right_HEAD.json",
+        "bytes": 7173,
+        "sha256": "f1e84f872f8dcb3b18e79ef4efaa4c0282718baa5167e9b6534bee22037746cb"
+      },
+      {
+        "name": "CRITIC_left_left_HEAD.json",
+        "bytes": 6994,
+        "sha256": "360016c17066ad1230d3817a9faeaed75757cd1b96294561bee2510b5d9e6c02"
+      },
+      {
+        "name": "CRITIC_left_right_HEAD.json",
+        "bytes": 7217,
+        "sha256": "b2acbbc147eb96e91049390359e309f45880f8d8c18e19cb81b0096bc4144455"
+      },
+      {
+        "name": "CRITIC_right_left_HEAD.json",
+        "bytes": 7125,
+        "sha256": "10e0dca80356c07471e1dc04d074295def47b99466f0b2001a0da9f8d29801db"
+      },
+      {
+        "name": "CRITIC_right_right_HEAD.json",
+        "bytes": 6160,
+        "sha256": "a42838ec53990618a29d79b3072228ef9d899c42f029a1a72c27a85b6d53d7ef"
+      },
+      {
+        "name": "CRITIC_abstain_left_HEAD.json",
+        "bytes": 6559,
+        "sha256": "e14679bb4218bc0c15d2973bf67341965e3f55ef9f447abe55c183a1a4bfab7a"
+      },
+      {
+        "name": "CRITIC_abstain_right_HEAD.json",
+        "bytes": 6584,
+        "sha256": "e3b226f09435233034c20ac7a6e3dd1a7b679f86169e29fa50fa353f79191259"
+      }
+    ]
+  },
+  "selection_policy": {
+    "preserve_existing_selectors": true,
+    "preserve_checkout_installed_resource_rule": true,
+    "clear_or_override_HEPTA_selector": false,
+    "stubs": false,
+    "pretend_file_paths": false,
+    "import_all_sources": false,
+    "unobserved_environment": null,
+    "on_unadmitted_active_owner": "Stop before producer invocation, preserve observation; recover only its exact selected closure if authorized. Do not silently switch to unselected/default/reference ownership."
+  },
+  "data_handling": {
+    "original_source_files_unchanged": true,
+    "original_inputs_unchanged": true,
+    "public_model_buffers": "Only x_q24, legal and admitted parameters reach the HIA target; targets and retained outputs are host-side assertions.",
+    "packing_executed_here": false,
+    "original_reader_executed_here": false,
+    "build_or_native_executed_here": false
+  },
+  "original_reference_functions": {
+    "canonical": "reference/english_pair_math.py::canonical",
+    "critic_projections": "reference/english_pair_fit.py::critic_projections",
+    "critic_scores": "reference/english_pair_fit.py::critic_scores",
+    "stateful_selected_action_called": false,
+    "new_export_head_calls": 0
+  }
+}
