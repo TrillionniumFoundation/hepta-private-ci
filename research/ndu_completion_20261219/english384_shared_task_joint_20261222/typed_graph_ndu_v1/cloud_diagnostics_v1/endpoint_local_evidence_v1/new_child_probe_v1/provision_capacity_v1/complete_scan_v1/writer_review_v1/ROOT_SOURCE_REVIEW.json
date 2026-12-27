@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.colab.history-scan.writer-closure.root-review.v1",
+  "complete": true,
+  "source_only": true,
+  "bundle": {
+    "blob": "263a83a41180058b75bf7c332179cbf10d877711",
+    "bytes": 191821,
+    "sha256": "041652b0f383af9ce9963ed98675dc222ceec22f775806179c8403f9bfd70513"
+  },
+  "source_and_original_tool_joins": [
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/stage_continuation.py",
+      "passed": true,
+      "bytes": 12265,
+      "sha256": "a0b1fcc278296b05a7ae1ec508b3109e9973ae27292107adee9d9efa79540084",
+      "version": "66306:36311888:12265:1798291314296005198:1798291314296005198"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/stage_absence_control.py",
+      "passed": true,
+      "bytes": 5690,
+      "sha256": "ac1c18256cd09408003351b3b89874d26b1f9b708f3634c58275c87de62ca70f",
+      "version": "66306:36311886:5690:1798291314279089327:1798291314279089327"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/stage_control.py",
+      "passed": true,
+      "bytes": 4121,
+      "sha256": "8b200043d98b94beb6465bec4b1c4ac10bc1384c47746ece100766c775a5d955",
+      "version": "66306:36311889:4121:1798291314314424011:1798291314314424011"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/stage_registered_runner.py",
+      "passed": true,
+      "bytes": 10465,
+      "sha256": "4d4a488992efe7c00b37d9471d96525452e6afe0a6633d90e11b74bf0d418cc0",
+      "version": "66306:36311894:10465:1798291314380421253:1798291314380421253"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/stage_observation.py",
+      "passed": true,
+      "bytes": 10001,
+      "sha256": "80b74b7220da7dd75a63f033fd695d2eab8bd32787c40f516c009ca69cb44825",
+      "version": "66306:36311891:10001:1798291314345681297:1798291314345681297"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/release_dispatcher.py",
+      "passed": true,
+      "bytes": 31582,
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "version": "66306:36311872:31582:1798291314207590736:1798291314207590736"
+    }
+  ],
+  "reviewed_full_new_entrypoint_sources": [
+    "stage_continuation.py",
+    "stage_absence_control.py",
+    "stage_control.py",
+    "stage_registered_runner.py",
+    "stage_observation.py"
+  ],
+  "dispatcher": "exact match to previously read installed dispatcher; relevant parent/read/ledger/routing/release paths re-read",
+  "findings": [
+    "Continuation entry holds original journal.locked around direct and synchronous indirect calls; _assignment(dict(record)) may save copied record, still inside same lock",
+    "Absence entry holds same lock across observation and final save",
+    "Inspect-account stage and explicit registered-runner/observer chain perform no provisioning save",
+    "Original manager create/reconcile/bind/reconcile_unstarted_absent/release use the same lock",
+    "This closes the reviewed current official entrypoint lock premise; it does not exclude arbitrary noncooperating host writers"
+  ],
+  "offline_qualification_commit": "0636c83c7e13c7437a610d29c3bf298aa4e3da08",
+  "account_readonly_commit": "ee279f7ac1457afe73bd0bb7633c3c7710c3442a",
+  "production_successor_installed": false,
+  "normal_release_full_source_admission_still_required": true,
+  "new_process_or_provider_calls": 0
+}
