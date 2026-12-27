@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.cell.neuron-owner-bridge.root-review.v1",
+  "reviewer": "root",
+  "source_base": "42a5717d4c79f04160998724c8efb3b3eb366475",
+  "current_modified_path_baselines_verified_at": "781f9b6a390f4c5bef07219d1363055d9b66efc8",
+  "modified_baselines_verified": 10,
+  "delivered_source_files": 15,
+  "all_final_git_blobs_and_sha256_verified": true,
+  "source_final_equals_tested_v4": true,
+  "v3_to_v4_changed_paths": [
+    "codex-rs/hepta-infer-worker-host/src/neuron_sequence_bridge_tests.rs"
+  ],
+  "v3_to_v4_production_source_unchanged": true,
+  "evidence": {
+    "bytes": 383320,
+    "sha256": "8622b80ba4f6b0fa48d74819c4a5e553a66802155be91274474039d8ba0e31e3",
+    "git_blob": "8e7a86fb3fdde2ced75af36298841e4411a65e83",
+    "manifest_rows_verified": 29
+  },
+  "actual_validation": {
+    "v1": "compile exit 101; ambiguous assert_eq imports retained",
+    "v2": "compile exit 101; unnecessary pretty_assertions import retained",
+    "v3": {
+      "tests_run": 763,
+      "passed": 762,
+      "failed": 1,
+      "skipped": 0,
+      "wall_seconds": 342.404
+    },
+    "v4": {
+      "tests_run": 5,
+      "passed": 5,
+      "failed": 0,
+      "filtered": 184,
+      "wall_seconds": 23.146
+    },
+    "fix_exit_code": 0,
+    "fmt_exit_code": 0,
+    "post_style_source_changes_in_delivery": 0,
+    "root_test_reexecution": false
+  },
+  "reviewed_boundaries": [
+    "actual runtime model request, live incarnation, journal/witness frontier and V2 binding",
+    "source, complete runtime tuple, semantic input, Objective/NDU and frozen plan identity",
+    "before/after-await currentness, absolute deadline, pending cutoff cannot be renewed",
+    "worker/control double-WAL readback and private exact-request one-use owner port",
+    "live poisoned and reopened unresolved intent both prevent another dispatch",
+    "actual model receipt latency added to local work; unknown historical queue cost stays unknown",
+    "post-publication expiry/revocation returns a historical non-admissible fact"
+  ],
+  "remaining": [
+    "canonical production provider and independent evaluator",
+    "cold empty neuron owner recovery",
+    "parent canonical cutoff across cold restart",
+    "cross-build grant migration",
+    "hard interruption of synchronous arithmetic",
+    "seven cognitive roles, grounded feedback and independent future benefit"
+  ]
+}
