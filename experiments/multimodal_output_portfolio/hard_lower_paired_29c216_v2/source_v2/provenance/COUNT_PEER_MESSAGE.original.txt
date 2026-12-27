@@ -1,0 +1,5 @@
+From: /root/repo_audit
+To: /root/ndu_theory
+Scope: limited source-only count review; not complete new outer approval.
+
+限定计数静读已闭合，0 导入/执行：inputs = 2×(4 public read + 1 packet admit + 4 内部 decode + 4 embedding read + 4 F32 promote) + (1 owner read + 1 members + 23 arrays + 1 restore + 5 kernel) = 65；checkpoint = 1 read + 1 members + 58 arrays + 1 restore = 61。full 每行 generation 514（root6/common8/critic+policy2/static16×13/paid8×23/paid emit8×13+2 text checks），两行1028 + target1 + score48×9 + row objective2×6 + aggregate18 =1491；Direct2×222 + target1 + score32×9 + context16 =749。Joint 两次 hard full16 LINEARIZE + 两次 lower forward16 LINEARIZE + before reverse8 VJP，成功 native callbacks=84 wire（HELLO+32L+8V+QUIT各请求/返回）+64 scalar+16 reverse+2 start+1 terminal=167，非另加 major。640 payload=2×192+2×128；lower provider36+4在两次forward口径成立。接口前提：saved_checkpoint.load 强制 Recorder.rows 为空，inputs/checkpoint/每个full或Direct均须独立Recorder；target/cache自己的I/O不能混入1491/749。所读依赖支持这些数，未把正在写的outer视为最终批准。

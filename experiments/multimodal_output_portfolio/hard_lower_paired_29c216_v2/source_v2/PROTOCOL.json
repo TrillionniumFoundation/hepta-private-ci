@@ -1,0 +1,137 @@
+{
+  "actual_job_id": null,
+  "actual_source_installation": null,
+  "arms": {
+    "direct": {
+      "LINEARIZE": 0,
+      "VJP": 0,
+      "active_new_blocks": 8,
+      "fixed_training_mask": 15,
+      "frozen_blocks": [
+        "modal_drive",
+        "critic_weight",
+        "critic_bias"
+      ],
+      "hard_bundles": 64,
+      "hard_endpoint_calls": [
+        749,
+        749
+      ],
+      "hard_payloads": 256,
+      "independent_before_gradient": true,
+      "lower_providers": [
+        2,
+        2
+      ],
+      "objective": "per-row lower minus static15 then context CE"
+    },
+    "joint": {
+      "LINEARIZE": 32,
+      "VJP": 8,
+      "active_new_blocks": 11,
+      "hard_bundles": 96,
+      "hard_endpoint_calls": [
+        1491,
+        1491
+      ],
+      "hard_payloads": 384,
+      "independent_before_gradient": true,
+      "lower_providers": [
+        18,
+        18
+      ],
+      "objective": "fixed lower recursive NDU"
+    }
+  },
+  "automatic_adoption": false,
+  "automatic_retry": false,
+  "checkpoint_calls_per_arm": 61,
+  "codec_decodes_total_with_public": 1296,
+  "cohort": {
+    "N7_or_future_holdout_access": false,
+    "episodes": [
+      "P18_08",
+      "P31_06"
+    ],
+    "original_ordinals": [
+      2,
+      3
+    ],
+    "public_binding_sha256": "170f1026b7e7536d9c94f4845b9f505fbb830b0cc36dae12658a37cf2b9aae2d",
+    "stage": "previously-exposed-development"
+  },
+  "entry": "source/run_pair.py",
+  "fixed_preferences_gate": "actual coefficients/weights/increments/current-fee words; old weights alone insufficient",
+  "frozen_definition_transfer": "Joint BEFORE definition only, after complete Joint all-return readback",
+  "hard_payloads_total": 640,
+  "inherited_base_source": "128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0",
+  "inherited_lower_source": "2c784c958b1f1d49d9ac53aaf5a70fa1fe83d541862767818d9d432ab13ef479",
+  "inputs_calls_per_arm": 65,
+  "installer": "executor/prepare_install.py",
+  "lower_inner_calls_success_path": 200,
+  "native_nonstderr_callbacks": 167,
+  "new_FD_LP_line_search_terminal_qualification_calls": 0,
+  "new_foundation_encoder_calls": 0,
+  "new_private_target_source_reads": 0,
+  "normalization": "each original block g/max(abs(g)); zero block stays zero",
+  "old_export_reads_per_arm": 3,
+  "original_shared_BEFORE_only": true,
+  "profile": "ndu.mm4.hard-lower.paired-once.v2",
+  "proposal": "original simultaneous projection; boxes4 except modal_drive16",
+  "recorder_total_success_path": 4732,
+  "resource_limits": {
+    "cpu600_art96_cloud_profile_admitted": false,
+    "limits_are_caps_not_measured_consumption": true,
+    "math_per_arm": {
+      "address_space_bytes": 2147483648,
+      "cpu_soft_hard": [
+        1150,
+        1200
+      ],
+      "evidence_disk_bytes": 2147483648,
+      "logical_unique_raw_bytes": 8589934592,
+      "metadata_bytes": 33554432,
+      "wall_seconds": 1100
+    },
+    "native_separate_process": {
+      "accumulated_IO_seconds": 60,
+      "address_space_bytes": 134217728,
+      "command_seconds": 5,
+      "cpu_soft_hard": [
+        20,
+        25
+      ]
+    },
+    "outer": {
+      "address_space_hard_after_last_fork": 536870912,
+      "address_space_hard_before_last_fork": 2147483648,
+      "address_space_soft_bytes": 536870912,
+      "child_log_cap_per_stream": 1048576,
+      "cpu_hard_after_last_fork": 120,
+      "cpu_hard_before_last_fork": 1250,
+      "cpu_soft": 90,
+      "normal_cgroup_memory_max_bytes": 3221225472,
+      "normal_timeout_seconds": 3800,
+      "required_free_disk_bytes": 12884901888,
+      "wall_seconds": 3700
+    },
+    "readback_per_arm": {
+      "address_space_bytes": 2147483648,
+      "archive_bytes": 2415919104,
+      "cpu_soft_hard": [
+        600,
+        650
+      ],
+      "wall_seconds": 700
+    }
+  },
+  "root_review_and_actual_publication_required": true,
+  "same_original_58_array_checkpoint": true,
+  "schema": "ndu.mm4.hard-lower.paired-protocol.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "step": {
+    "denominator": "16",
+    "numerator": "1"
+  },
+  "success_does_not_require_positive_gain": true
+}
