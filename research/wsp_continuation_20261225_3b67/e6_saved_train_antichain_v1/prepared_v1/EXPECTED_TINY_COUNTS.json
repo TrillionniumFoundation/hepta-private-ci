@@ -1,0 +1,75 @@
+{
+  "Core": 0,
+  "TEST": 0,
+  "actual_TRAIN_worlds": 0,
+  "antichain_exact": {
+    "forward": {
+      "entries": 12,
+      "exceptions": {},
+      "returned": 12
+    },
+    "pooled_report": {
+      "entries": 1,
+      "exceptions": {},
+      "returned": 1
+    },
+    "relative_suffixes": {
+      "entries": 8,
+      "exceptions": {},
+      "returned": 8
+    },
+    "select_local": {
+      "entries": 5,
+      "exceptions": {},
+      "returned": 5
+    },
+    "tail_metrics": {
+      "entries": 18,
+      "exceptions": {},
+      "returned": 18
+    },
+    "verify_layer": {
+      "entries": 5,
+      "exceptions": {
+        "ContractError": 1
+      },
+      "returned": 4
+    }
+  },
+  "entries_are_not_independent_workloads": true,
+  "fit": 0,
+  "fixture_design": "Eight source DAG constructions, one exact two-point tail pair, one synthetic NPY container and two-world pooled arithmetic. Includes repeated algorithm calls only where a different invariant is tested.",
+  "model": 0,
+  "native": 0,
+  "nested_api_entries": 83,
+  "schema": "hepta.e6.saved-train-antichain.tiny-counts.v1",
+  "source_graph": {
+    "actions_npy": {
+      "entries": 8,
+      "exceptions": {
+        "ContractError": 6
+      },
+      "returned": 2
+    },
+    "augment": {
+      "entries": 10,
+      "exceptions": {
+        "ContractError": 2
+      },
+      "returned": 8
+    },
+    "parse_world": {
+      "entries": 15,
+      "exceptions": {
+        "ContractError": 5
+      },
+      "returned": 10
+    },
+    "read_actions": {
+      "entries": 1,
+      "exceptions": {},
+      "returned": 1
+    }
+  },
+  "test_methods": 11
+}

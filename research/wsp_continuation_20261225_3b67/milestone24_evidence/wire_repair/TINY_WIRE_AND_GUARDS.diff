@@ -1,0 +1,51 @@
+--- original/test_tiny.py
++++ recovery_v2/test_tiny.py
+@@ -85,7 +85,7 @@
+             "whole_domain_continuation_order_proved": True,
+             "proof_basis": "already_terminal_and_all_Q_nonincreasing"}
+         rows.append({"world": "0000", "physical_id": i, "tick": graph["ticks"][i],
+-            "legal": list(graph["masks"][i]), "legal_q": legal_q, "parent_action": old,
++            "legal": [a for a, enabled in enumerate(graph["masks"][i]) if enabled], "legal_q": legal_q, "parent_action": old,
+             "terminal_action": terminal, "terminal_word": 0 if terminal == 0 else 0x3ff0000000000000,
+             "fee_aliases": [{"augmented_id": k, "exact_fee": str(graph["keys"][k][1]),
+                             "original_occupancy": str(occupancy[k])} for k in keys],
+@@ -192,6 +192,15 @@
+         bad[1]["fee_aliases"].append({"augmented_id": 2, "exact_fee": "1/2", "original_occupancy": "0"})
+         call(aj.join_world, graph, mu, bad, "0000", 3, WORK, refuse=True)
+ 
++    def test_legal_action_wire_refusals(self):
++        graph, mu = simple(), (F(1), F(1))
++        invalid = ((0, 1), [0, 1, 1], [1, 0], [-1, 0, 1],
++                   [0, 1, 6], [0.0, 1], [True, True, False, False, False, False], [0, 2])
++        for legal in invalid:
++            rows = rows_for(graph, mu)
++            rows[0]["legal"] = legal
++            call(aj.join_world, graph, mu, rows, "0000", 3, WORK, refuse=True)
++
+     def test_row_scope_refusals(self):
+         graph, mu = simple(), (F(1), F(1))
+         original = rows_for(graph, mu)
+@@ -201,8 +210,8 @@
+             if kind == 0: row["world"] = "0001"
+             elif kind == 1: row["physical_id"] = True
+             elif kind == 2: row["tick"] = 1
+-            elif kind == 3: row["legal"][4] = True
+-            elif kind == 4: row["legal"][0] = 1
++            elif kind == 3: row["legal"].append(4)
++            elif kind == 4: row["legal"][0] = False
+             elif kind == 5: row["legal_q"] = [True]
+             elif kind == 6: row["parent_action"] = 4
+             elif kind == 7: row["terminal_action"] = 5
+@@ -301,10 +310,10 @@
+     stream = io.StringIO()
+     result = unittest.TextTestRunner(stream=stream, verbosity=2).run(
+         unittest.defaultTestLoader.loadTestsFromTestCase(Tiny))
+-    expected = {"attempts": 64, "returns": 17, "expected_refusals": 47}
++    expected = {"attempts": 72, "returns": 17, "expected_refusals": 55}
+     counts_ok = dict(API) == expected and DIRECT["tiny_independent_root_pmfs"] == 4
+     return {"schema": "hepta.e6.event-adapter.synthetic.v1",
+-        "passed": result.wasSuccessful() and result.testsRun == 14 and counts_ok,
++        "passed": result.wasSuccessful() and result.testsRun == 15 and counts_ok,
+         "methods": result.testsRun, "api": dict(API), "expected_api": expected,
+         "independent_synthetic_root_forwards": DIRECT["tiny_independent_root_pmfs"],
+         "work": dict(WORK), "direct_work": dict(DIRECT),

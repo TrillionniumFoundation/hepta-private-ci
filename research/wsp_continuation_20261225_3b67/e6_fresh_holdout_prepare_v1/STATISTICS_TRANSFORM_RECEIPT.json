@@ -1,0 +1,118 @@
+{
+  "candidate_eta": "1",
+  "changes": [
+    {
+      "new": "Fixed-source, ONE-comparison fresh E6/candidate conditional-PMF statistics.",
+      "occurrences": 1,
+      "old": "Fixed-source, five-comparison paired conditional-PMF statistics."
+    },
+    {
+      "new": "CANDIDATE = \"candidate\"\nPOLICIES = (\"e6\", CANDIDATE)",
+      "occurrences": 1,
+      "old": "D = \"spectral_lsq159\"\nA = \"adam_lsq159\"\nPOLICIES = (\"e6\", \"zero159\", D, A)"
+    },
+    {
+      "new": "COMPARISONS = ((CANDIDATE, \"e6\"),)",
+      "occurrences": 1,
+      "old": "COMPARISONS = ((D, \"e6\"), (D, \"zero159\"), (A, \"e6\"), (A, \"zero159\"), (D, A))"
+    },
+    {
+      "new": "FAMILY_SIZE = 3030",
+      "occurrences": 1,
+      "old": "FAMILY_SIZE = 15150"
+    },
+    {
+      "new": "LOG_UPPER = Fraction(12)",
+      "occurrences": 1,
+      "old": "LOG_UPPER = Fraction(14)"
+    },
+    {
+      "new": "MAX_RATIONAL_BITS = 16384",
+      "occurrences": 1,
+      "old": "MAX_RATIONAL_BITS = 8192"
+    },
+    {
+      "new": "class FreshPairStatistics:",
+      "occurrences": 1,
+      "old": "class PairedPopulationStatistics:"
+    },
+    {
+      "new": "set(candidate_bindings) == {CANDIDATE}",
+      "occurrences": 1,
+      "old": "set(candidate_bindings) == {D, A}"
+    },
+    {
+      "new": "v[\"bytes\"] == 32",
+      "occurrences": 1,
+      "old": "v[\"bytes\"] == 1272"
+    },
+    {
+      "new": "for p in (CANDIDATE,)",
+      "occurrences": 2,
+      "old": "for p in (D, A)"
+    },
+    {
+      "new": "len(self.etas) == 6",
+      "occurrences": 1,
+      "old": "len(self.etas) == 12"
+    },
+    {
+      "new": "\"hepta.e6.fresh-holdout.one-comparison-paired-binding.v1\"",
+      "occurrences": 1,
+      "old": "\"hepta.learned-lsq159.paired-binding.v1\""
+    },
+    {
+      "new": "\"old_TEST_or_surrogate_weights_not_reused\": True",
+      "occurrences": 1,
+      "old": "\"old_candidate_etas_and_weights_not_reused\": True"
+    },
+    {
+      "new": "for parent in (\"e6\",)",
+      "occurrences": 1,
+      "old": "for parent in (\"e6\", \"zero159\", A)"
+    },
+    {
+      "new": "for candidate in (CANDIDATE,)",
+      "occurrences": 1,
+      "old": "for candidate in (D, A)"
+    },
+    {
+      "new": "len(summaries) == 6",
+      "occurrences": 1,
+      "old": "len(summaries) == 30"
+    },
+    {
+      "new": "\"hepta.e6.fresh-holdout.paired-numerical-report.v1\"",
+      "occurrences": 1,
+      "old": "\"hepta.paired-five-comparison.numerical-report.v1\""
+    },
+    {
+      "new": "\"FRESH_PREDECLARED_FIXED_ETA_ONE\"",
+      "occurrences": 1,
+      "old": "\"NEW_STUDY_PREDECLARED_ETA_ONE\""
+    },
+    {
+      "new": "\"ONE_FROZEN_B2_CANDIDATE_BINDING\"",
+      "occurrences": 1,
+      "old": "\"NEW_CANDIDATE_BINDINGS\""
+    },
+    {
+      "new": "require(evidence_scope in (\"synthetic-component-qualification\",\n                                   \"prospective-fixed-pairs-external-provenance-required\"), \"EVIDENCE_SCOPE\")",
+      "occurrences": 1,
+      "old": "require(evidence_scope in (\"exposed-fixture-numerical-qualification\",\n                                   \"synthetic-component-qualification\",\n                                   \"prospective-fixed-pairs-external-provenance-required\"), \"EVIDENCE_SCOPE\")"
+    }
+  ],
+  "derived": {
+    "bytes": 19137,
+    "sha256": "1e4fe76c24182b943e9ac4b0dac70ad3d7593f448d138ce29125699922306bd2"
+  },
+  "log_upper": 12,
+  "new_comparisons": 1,
+  "new_interval_coordinates": 3030,
+  "original": {
+    "bytes": 19241,
+    "sha256": "c1d42df4c3129ff9ec76502819ffe54393e14c486e8d4836d4e0acd11bd34246"
+  },
+  "schema": "hepta.fresh-holdout.one-comparison-source-transform.v1",
+  "source_only_no_statistical_execution": true
+}

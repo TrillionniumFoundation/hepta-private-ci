@@ -1,0 +1,1921 @@
+{
+  "CPU_seconds": 0.04436204199999999,
+  "FOSD_parent_and_candidate_Actor_calls": 24972,
+  "FOSD_reference_Actor_calls": 4,
+  "alpha_reinterpretation_checks": [
+    {
+      "family_size": 9090,
+      "fixed_log_upper": 14,
+      "passed": true,
+      "positive_exp_partial_sum_25_terms": "516046444488582818947/431272380020625",
+      "required_argument_for_alpha_1_60": "1090800"
+    },
+    {
+      "family_size": 15150,
+      "fixed_log_upper": 15,
+      "passed": true,
+      "positive_exp_partial_sum_25_terms": "54344332731681481644409/16811757062324224",
+      "required_argument_for_alpha_1_60": "1818000"
+    },
+    {
+      "family_size": 21210,
+      "fixed_log_upper": 15,
+      "passed": true,
+      "positive_exp_partial_sum_25_terms": "54344332731681481644409/16811757062324224",
+      "required_argument_for_alpha_1_60": "2545200"
+    }
+  ],
+  "arithmetic_interval_checks": 336,
+  "auxiliary_compute_in_original_J": false,
+  "clock_reference_Actor_calls": 84,
+  "combined_three_family_failure_budget": "At most 1/20 conditional on valid fresh sampling and concentration assumptions. No old numerical bound or nominal alpha changed; not a project-wide guarantee.",
+  "complete_joint_and_marginal_PMF_checks": 14336,
+  "difference_rows": 42,
+  "differences": [
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.001995518483613727,
+          0.001995518483613727
+        ],
+        "calls": [
+          -0.09759017932476408,
+          -0.09759017932476408
+        ],
+        "mean": [
+          0.0010130760683795667,
+          0.0010130760683795667
+        ],
+        "risk": [
+          -2.6162487946079088e-05,
+          -2.6162487946079088e-05
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0008568671029325322,
+          0.0008568671029325322
+        ],
+        "calls": [
+          -0.04461600705290574,
+          -0.04461600705290574
+        ],
+        "mean": [
+          0.00040647767040015377,
+          0.00040647767040015377
+        ],
+        "risk": [
+          -1.691744801328407e-05,
+          -1.691744801328407e-05
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.001138651380681195,
+          0.001138651380681195
+        ],
+        "calls": [
+          -0.05297417227185834,
+          -0.05297417227185834
+        ],
+        "mean": [
+          0.0006065983979794128,
+          0.0006065983979794128
+        ],
+        "risk": [
+          -9.245039932795017e-06,
+          -9.245039932795017e-06
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.0009071039013174471,
+          0.0009071039013174471
+        ],
+        "calls": [
+          0.15639128748064243,
+          0.15639128748064243
+        ],
+        "mean": [
+          0.0031161529231418534,
+          0.0031161529231418534
+        ],
+        "risk": [
+          0.0025805445880719272,
+          0.0025805445880719272
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0006106733931241804,
+          0.0006106733931241804
+        ],
+        "calls": [
+          0.0739717847235537,
+          0.0739717847235537
+        ],
+        "mean": [
+          0.0017247289883057797,
+          0.0017247289883057797
+        ],
+        "risk": [
+          0.0014973509917842486,
+          0.0014973509917842486
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.0034967536868204313,
+          0.0034967536868204313
+        ],
+        "calls": [
+          -0.058218822224158126,
+          -0.058218822224158126
+        ],
+        "mean": [
+          0.0030622077680029906,
+          0.0030622077680029906
+        ],
+        "risk": [
+          0.000590569213696562,
+          0.000590569213696562
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0017532605176066468,
+          0.0017532605176066468
+        ],
+        "calls": [
+          -0.030903120594470174,
+          -0.030903120594470174
+        ],
+        "mean": [
+          0.001459506682867562,
+          0.001459506682867562
+        ],
+        "risk": [
+          6.110948482246742e-05,
+          6.110948482246742e-05
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.00199811896486076,
+          0.00199811896486076
+        ],
+        "calls": [
+          -0.09771243981013987,
+          -0.09771243981013987
+        ],
+        "mean": [
+          0.001014393699336555,
+          0.001014393699336555
+        ],
+        "risk": [
+          -2.6403469691225744e-05,
+          -2.6403469691225744e-05
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0008580299202960297,
+          0.0008580299202960297
+        ],
+        "calls": [
+          -0.04467580762456581,
+          -0.04467580762456581
+        ],
+        "mean": [
+          0.000407017039582728,
+          0.000407017039582728
+        ],
+        "risk": [
+          -1.701921787057408e-05,
+          -1.701921787057408e-05
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.0011400890445647305,
+          0.0011400890445647305
+        ],
+        "calls": [
+          -0.05303663218557406,
+          -0.05303663218557406
+        ],
+        "mean": [
+          0.0006073766597538271,
+          0.0006073766597538271
+        ],
+        "risk": [
+          -9.38425182065166e-06,
+          -9.38425182065166e-06
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.0009039237748391114,
+          0.0009039237748391114
+        ],
+        "calls": [
+          0.15638102332200188,
+          0.15638102332200188
+        ],
+        "mean": [
+          0.003107581131899081,
+          0.003107581131899081
+        ],
+        "risk": [
+          0.0025593884953598028,
+          0.0025593884953598028
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0005711826788744134,
+          0.0005711826788744134
+        ],
+        "calls": [
+          0.07398905892008908,
+          0.07398905892008908
+        ],
+        "mean": [
+          0.0016848639769946171,
+          0.0016848639769946171
+        ],
+        "risk": [
+          0.0014951628356772515,
+          0.0014951628356772515
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.0034983405704930985,
+          0.0034983405704930985
+        ],
+        "calls": [
+          -0.058296961257010387,
+          -0.058296961257010387
+        ],
+        "mean": [
+          0.0030591640867408156,
+          0.0030591640867408156
+        ],
+        "risk": [
+          0.0005751725152712833,
+          0.0005751725152712833
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0017211762447840384,
+          0.0017211762447840384
+        ],
+        "calls": [
+          -0.030938564524892572,
+          -0.030938564524892572
+        ],
+        "mean": [
+          0.0014269437110586687,
+          0.0014269437110586687
+        ],
+        "risk": [
+          6.0612446094223886e-05,
+          6.0612446094223886e-05
+        ]
+      },
+      "cohort": "iid",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.007856232327114689,
+          0.007856232327114689
+        ],
+        "calls": [
+          -0.05858384167131413,
+          -0.05858384167131413
+        ],
+        "mean": [
+          0.0032783878086282744,
+          0.0032783878086282744
+        ],
+        "risk": [
+          -0.01596802440709309,
+          -0.01596802440709309
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0029120737791710717,
+          0.0029120737791710717
+        ],
+        "calls": [
+          -0.024594097685128276,
+          -0.024594097685128276
+        ],
+        "mean": [
+          0.0012483064932319423,
+          0.0012483064932319423
+        ],
+        "risk": [
+          -0.005671305236351386,
+          -0.005671305236351386
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.004944158547943616,
+          0.004944158547943616
+        ],
+        "calls": [
+          -0.03398974398618585,
+          -0.03398974398618585
+        ],
+        "mean": [
+          0.002030081315396332,
+          0.002030081315396332
+        ],
+        "risk": [
+          -0.010296719170741705,
+          -0.010296719170741705
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          -0.005638274759571486,
+          -0.005638274759571486
+        ],
+        "calls": [
+          0.07720690769849742,
+          0.07720690769849742
+        ],
+        "mean": [
+          0.0009582751943947461,
+          0.0009582751943947461
+        ],
+        "risk": [
+          0.02329792350792503,
+          0.02329792350792503
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          -0.0020167164617443654,
+          -0.0020167164617443654
+        ],
+        "calls": [
+          0.03919523079975272,
+          0.03919523079975272
+        ],
+        "mean": [
+          0.0010632711709022743,
+          0.0010632711709022743
+        ],
+        "risk": [
+          0.01075214129859645,
+          0.01075214129859645
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.00557279864464188,
+          0.00557279864464188
+        ],
+        "calls": [
+          -0.04040224571195601,
+          -0.04040224571195601
+        ],
+        "mean": [
+          0.0033665184619950965,
+          0.0033665184619950965
+        ],
+        "risk": [
+          -0.007209030902108894,
+          -0.007209030902108894
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0013076693283335522,
+          0.0013076693283335522
+        ],
+        "calls": [
+          -0.02006284768512825,
+          -0.02006284768512825
+        ],
+        "mean": [
+          0.0007967439932319414,
+          0.0007967439932319414
+        ],
+        "risk": [
+          -0.0012411874330013133,
+          -0.0012411874330013133
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.007854373690007986,
+          0.007854373690007986
+        ],
+        "calls": [
+          -0.058555557430449726,
+          -0.058555557430449726
+        ],
+        "mean": [
+          0.0032351001694589094,
+          0.0032351001694589094
+        ],
+        "risk": [
+          -0.016134871784978317,
+          -0.016134871784978317
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.002971021366381455,
+          0.002971021366381455
+        ],
+        "calls": [
+          -0.024594183725499943,
+          -0.024594183725499943
+        ],
+        "mean": [
+          0.0012483212225344329,
+          0.0012483212225344329
+        ],
+        "risk": [
+          -0.005907033226368091,
+          -0.005907033226368091
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.004883352323626531,
+          0.004883352323626531
+        ],
+        "calls": [
+          -0.03396137370494978,
+          -0.03396137370494978
+        ],
+        "mean": [
+          0.001986778946924476,
+          0.001986778946924476
+        ],
+        "risk": [
+          -0.010227838558610227,
+          -0.010227838558610227
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          -0.0051826196759860894,
+          -0.0051826196759860894
+        ],
+        "calls": [
+          0.0772682493367153,
+          0.0772682493367153
+        ],
+        "mean": [
+          0.0013359062578962115,
+          0.0013359062578962115
+        ],
+        "risk": [
+          0.02298337376206059,
+          0.02298337376206059
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          -0.0017131275892137106,
+          -0.0017131275892137106
+        ],
+        "calls": [
+          0.03924553379052814,
+          0.03924553379052814
+        ],
+        "mean": [
+          0.0013433850005161773,
+          0.0013433850005161773
+        ],
+        "risk": [
+          0.010656229007298427,
+          0.010656229007298427
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.005555947330046311,
+          0.005555947330046311
+        ],
+        "calls": [
+          -0.04038782706630868,
+          -0.04038782706630868
+        ],
+        "mean": [
+          0.003293242962940666,
+          0.003293242962940666
+        ],
+        "risk": [
+          -0.007435304385770234,
+          -0.007435304385770234
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0013102087150314587,
+          0.0013102087150314587
+        ],
+        "calls": [
+          -0.02006293372549993,
+          -0.02006293372549993
+        ],
+        "mean": [
+          0.0007967587225344324,
+          0.0007967587225344324
+        ],
+        "risk": [
+          -0.0012512826209681077,
+          -0.0012512826209681077
+        ]
+      },
+      "cohort": "ood",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.004488210494112204,
+          0.004488210494112204
+        ],
+        "calls": [
+          -0.07808701049803911,
+          -0.07808701049803911
+        ],
+        "mean": [
+          0.0021457319385039205,
+          0.0021457319385039205
+        ],
+        "risk": [
+          -0.006246433802511567,
+          -0.006246433802511567
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0017241158497780062,
+          0.0017241158497780062
+        ],
+        "calls": [
+          -0.03460505236901701,
+          -0.03460505236901701
+        ],
+        "mean": [
+          0.000827392081816048,
+          0.000827392081816048
+        ],
+        "risk": [
+          -0.002202692977087153,
+          -0.002202692977087153
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.002764094644334197,
+          0.002764094644334197
+        ],
+        "calls": [
+          -0.0434819581290221,
+          -0.0434819581290221
+        ],
+        "mean": [
+          0.0013183398566878725,
+          0.0013183398566878725
+        ],
+        "risk": [
+          -0.004043740825424414,
+          -0.004043740825424414
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          -0.001691368805767025,
+          -0.001691368805767025
+        ],
+        "calls": [
+          0.11679909758956993,
+          0.11679909758956993
+        ],
+        "mean": [
+          0.0020372140587682996,
+          0.0020372140587682996
+        ],
+        "risk": [
+          0.010242367554558502,
+          0.010242367554558502
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          -0.0004764601858755259,
+          -0.0004764601858755259
+        ],
+        "calls": [
+          0.05658350776165321,
+          0.05658350776165321
+        ],
+        "mean": [
+          0.001394000079604027,
+          0.001394000079604027
+        ],
+        "risk": [
+          0.005218500751452083,
+          0.005218500751452083
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": false,
+      "law": "learned",
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.00420299806717397,
+          0.00420299806717397
+        ],
+        "calls": [
+          -0.04931053396805707,
+          -0.04931053396805707
+        ],
+        "mean": [
+          0.0032143631149990433,
+          0.0032143631149990433
+        ],
+        "risk": [
+          -0.001982118449977424,
+          -0.001982118449977424
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0014335915383202902,
+          0.0014335915383202902
+        ],
+        "calls": [
+          -0.02548298413979921,
+          -0.02548298413979921
+        ],
+        "mean": [
+          0.0011281253380497516,
+          0.0011281253380497516
+        ],
+        "risk": [
+          -0.0002025454354901852,
+          -0.0002025454354901852
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "learned",
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.004461489285039276,
+          0.004461489285039276
+        ],
+        "calls": [
+          -0.0781339986202948,
+          -0.0781339986202948
+        ],
+        "mean": [
+          0.002124746934397732,
+          0.002124746934397732
+        ],
+        "risk": [
+          -0.006221609457754382,
+          -0.006221609457754382
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.001748308742313039,
+          0.001748308742313039
+        ],
+        "calls": [
+          -0.03463499567503288,
+          -0.03463499567503288
+        ],
+        "mean": [
+          0.0008276691310585805,
+          0.0008276691310585805
+        ],
+        "risk": [
+          -0.0022971586180165196,
+          -0.0022971586180165196
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.0027131805427262363,
+          0.0027131805427262363
+        ],
+        "calls": [
+          -0.04349900294526192,
+          -0.04349900294526192
+        ],
+        "mean": [
+          0.0012970778033391517,
+          0.0012970778033391517
+        ],
+        "risk": [
+          -0.003924450839737862,
+          -0.003924450839737862
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          -0.0014683361530285616,
+          -0.0014683361530285616
+        ],
+        "calls": [
+          0.11682463632935859,
+          0.11682463632935859
+        ],
+        "mean": [
+          0.0022217436948976464,
+          0.0022217436948976464
+        ],
+        "risk": [
+          0.010087333938530488,
+          0.010087333938530488
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          -0.00031442704420777654,
+          -0.00031442704420777654
+        ],
+        "calls": [
+          0.05661729635530861,
+          0.05661729635530861
+        ],
+        "mean": [
+          0.0015141244887553972,
+          0.0015141244887553972
+        ],
+        "risk": [
+          0.0050495142776403506,
+          0.0050495142776403506
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": false,
+      "law": "independent",
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "candidate_minus_parent": {
+        "J": [
+          0.00416794145761465,
+          0.00416794145761465
+        ],
+        "calls": [
+          -0.04934239416165953,
+          -0.04934239416165953
+        ],
+        "mean": [
+          0.003176203524840741,
+          0.003176203524840741
+        ],
+        "risk": [
+          -0.0019932559646292564,
+          -0.0019932559646292564
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "candidate_minus_parent": {
+        "J": [
+          0.0014164702231089048,
+          0.0014164702231089048
+        ],
+        "calls": [
+          -0.02550074912519625,
+          -0.02550074912519625
+        ],
+        "mean": [
+          0.0011118512167965506,
+          0.0011118512167965506
+        ],
+        "risk": [
+          -0.0001984460602415668,
+          -0.0001984460602415668
+        ]
+      },
+      "cohort": "pooled",
+      "empirical_joint_pass": true,
+      "law": "independent",
+      "parent": "gated_adam"
+    }
+  ],
+  "empirical_joint_passes": 26,
+  "evaluator_internal_CPU_seconds": 37.123272645,
+  "evaluator_internal_wall_seconds": 52.71009866404347,
+  "finite_sample_joint_gate_rows": 42,
+  "finite_sample_joint_passes": 0,
+  "fixed_eta_by_cohort": {
+    "iid": "84757744987112737/72057594037927936",
+    "ood": "167173618167992817/144115188075855872",
+    "pooled": "2648679530847273/2251799813685248"
+  },
+  "fresh_pairs": 512,
+  "fresh_worlds": 1024,
+  "full_original_Actor_calls_including_auxiliary_and_reference": 63400,
+  "graph_augmentation": true,
+  "guard_constructor_CPU_seconds": 0.753208626,
+  "guard_timings": [
+    {
+      "CDF_CPU_seconds": 0.007986582,
+      "CDF_wall_seconds": 0.00808821,
+      "PMF_CPU_seconds_by_law": {
+        "independent": 0.177098389,
+        "learned": 3.266806252
+      },
+      "PMF_wall_seconds_by_law": {
+        "independent": 0.177674357,
+        "learned": 3.271528439
+      },
+      "accepted_stops": 77,
+      "candidate_Actor_CPU_seconds": 0.229186446,
+      "candidate_Actor_calls": 4653,
+      "conditional_baseline_Actor_CPU_seconds": 0.024462221,
+      "conditional_baseline_Actor_calls": 445,
+      "eligible_local_certificates": 138,
+      "fallbacks": 7615,
+      "label": "fosd_direct",
+      "local_PMF_CPU_seconds": 0.156677354,
+      "local_PMF_wall_seconds": 0.15689193,
+      "native_FOSD_CPU_seconds": 0.016534548,
+      "native_FOSD_wall_seconds": 0.018714801,
+      "online_candidate_Actor_CPU_seconds": 0.229186446,
+      "online_candidate_Actor_calls": 4653,
+      "online_parent_Actor_CPU_seconds": 0.408458218,
+      "online_parent_Actor_calls": 7374,
+      "parent_Actor_CPU_seconds": 0.432920439,
+      "parent_Actor_calls": 7819,
+      "policy_decisions": 7692,
+      "postevaluation_root_verification_CPU_seconds": 1.056656453,
+      "postevaluation_root_verification_wall_seconds": 1.060062597,
+      "total_guard_CPU_seconds": 2.050943107,
+      "total_guard_wall_seconds": 2.057829831,
+      "verification_baseline_Actor_CPU_seconds": 0.0,
+      "verification_baseline_Actor_calls": 0
+    },
+    {
+      "CDF_CPU_seconds": 0.003541437,
+      "CDF_wall_seconds": 0.003590268,
+      "PMF_CPU_seconds_by_law": {
+        "independent": 0.176014033,
+        "learned": 3.189888146
+      },
+      "PMF_wall_seconds_by_law": {
+        "independent": 0.176582522,
+        "learned": 3.193358773
+      },
+      "accepted_stops": 39,
+      "candidate_Actor_CPU_seconds": 0.226142237,
+      "candidate_Actor_calls": 4681,
+      "conditional_baseline_Actor_CPU_seconds": 0.011334312,
+      "conditional_baseline_Actor_calls": 194,
+      "eligible_local_certificates": 65,
+      "fallbacks": 7727,
+      "label": "fosd_adam",
+      "local_PMF_CPU_seconds": 0.071902756,
+      "local_PMF_wall_seconds": 0.072033856,
+      "native_FOSD_CPU_seconds": 0.012797203,
+      "native_FOSD_wall_seconds": 0.014691298,
+      "online_candidate_Actor_CPU_seconds": 0.226142237,
+      "online_candidate_Actor_calls": 4681,
+      "online_parent_Actor_CPU_seconds": 0.424119347,
+      "online_parent_Actor_calls": 7625,
+      "parent_Actor_CPU_seconds": 0.435453659,
+      "parent_Actor_calls": 7819,
+      "policy_decisions": 7766,
+      "postevaluation_root_verification_CPU_seconds": 1.064757245,
+      "postevaluation_root_verification_wall_seconds": 1.066616681,
+      "total_guard_CPU_seconds": 1.963330785,
+      "total_guard_wall_seconds": 1.968490563,
+      "verification_baseline_Actor_CPU_seconds": 0.0,
+      "verification_baseline_Actor_calls": 0
+    }
+  ],
+  "independent_paired_units_for_pooled_statistics": 512,
+  "local_conservative_bound_word_checks": 30916,
+  "local_exact_CDF_certificates": 203,
+  "local_proof_unavailable_in_fresh_run": 0,
+  "model_graph_bindings": {
+    "adam": {
+      "bytes": 162037,
+      "sha256": "a4179b70d98ea810404622f44bbd3e5a71aba0f20babbbdd59e320ef46ff9488"
+    },
+    "direct": {
+      "bytes": 162021,
+      "sha256": "1b557abbd3826a8e280da9d60c33cc42a731413f8c9fb244335344a61b33f3c7"
+    },
+    "e6": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "fosd_adam": {
+      "bytes": 5549,
+      "sha256": "86146a3604fe2bd51d39c2432cbfe04d305a89abe345fee22583cf676537e8de"
+    },
+    "fosd_direct": {
+      "bytes": 5551,
+      "sha256": "37b9a31b9f578915e3f612bf6d6629838cfb4bb30614a965dda4aec78d9bdcc6"
+    },
+    "gated_adam": {
+      "bytes": 1107,
+      "sha256": "1a895404c1c3b025e8820cd584cab0dad9eb0a81c87c3367795eb9d0adbf85d3"
+    },
+    "gated_direct": {
+      "bytes": 1111,
+      "sha256": "07c38ab5696d0237c5e483453c78f396d911f7ffd79cfa337b0617a249870548"
+    }
+  },
+  "native_FOSD_calls": 15458,
+  "native_clock_calls": 15522,
+  "native_proof_model_counts": {
+    "core_terminal_paths": 1,
+    "decoded_instructions": 167,
+    "machine_terminal_paths": 2,
+    "maximum_observed_stack_bytes": 440,
+    "symbolic_machine_steps": 173
+  },
+  "native_proof_scope": "Exact Core-to-ELF scalar routing refinement under explicit caller/loader/checker/solver assumptions. PMF correctness and law fidelity are separate.",
+  "native_qualification_child_selections": 34,
+  "native_qualification_observations_recomputed": 309,
+  "new_model_calls_by_review": 0,
+  "new_native_calls_by_review": 0,
+  "new_weights": 0,
+  "new_worlds_by_review": 0,
+  "old_baseline_holdout_used_for_eta": true,
+  "own_law_root_FOSD_checks": 2048,
+  "passed": true,
+  "plain_five_arm_Actor_calls": 38340,
+  "producer_reported_codec_checks_not_independently_reexecuted": 265,
+  "production_eligible": false,
+  "qualification_costs": [
+    {
+      "CPU_seconds": 0.288623077,
+      "FOSD_accepted_stops": 0,
+      "model_or_hyperparameter_selection": false,
+      "new_entropy": 0,
+      "new_worlds": 0,
+      "old_seen_worlds": 8,
+      "passed": true,
+      "qualification_only": true,
+      "root_PMFS": 112,
+      "source_file_sha256": "741a0d5c5e9d7f022a55daf49c756742cdd7a97f7de23eb21a87c316cb5b5444",
+      "wall_seconds": 0.4085127820726484
+    },
+    {
+      "CPU_seconds": 0.375374902,
+      "FOSD_accepted_stops": 5,
+      "model_or_hyperparameter_selection": false,
+      "new_entropy": 0,
+      "new_worlds": 0,
+      "old_seen_worlds": 4,
+      "passed": true,
+      "qualification_only": true,
+      "root_PMFS": 56,
+      "source_file_sha256": "2072198aa5d0bd65608d14c6aa41135bf34c8222f51878fbf7f2abbf44c8e73f",
+      "wall_seconds": 0.6997575298883021
+    }
+  ],
+  "qualification_failure_retained": {
+    "boundary_native_calls_before_error": 7,
+    "error": "KeyError selection_law in qualification truth-loader seal",
+    "exit_code": 1,
+    "failed_qualification_source_sha256": "b4bcd1f8b2ea469748f8a7378ca19fe545b179b71377adf6f32d53d9fcffe530",
+    "job": "1a2b5706ca2-d253-38a69",
+    "new_entropy": 0,
+    "new_worlds": 0,
+    "old_worlds_executed": 0,
+    "phase": "old-world qualification before first world",
+    "repaired_only_qualification_seal": true,
+    "unit_CPU_accounting": {
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "CPUUsageNSec=[not set]\n"
+    }
+  },
+  "review_script_sha256": "61df4edbbfe68ae5c401a7336344bb20122bde0bd18e85f16427bbb697fb4250",
+  "row_J_identities": 42,
+  "schema": "hepta.wsp.independent-fosd-summary-cost-audit.v1",
+  "selected_complete_prediction_checks": 15458,
+  "source_pins": {
+    "native_observed/INDEPENDENT_PROOF.private.json": {
+      "bytes": 18457,
+      "sha256": "9a1b9cb943217ec6cea82bfa51cbe1f6453ee29b55b4b1066a1b3bfbec99ddf2"
+    },
+    "native_observed/LOCAL_FOSD.core.json": {
+      "bytes": 3816,
+      "sha256": "bbbbfe839da7b85812c8a2269173f68681d3d766573c63a45c05f9010a20380c"
+    },
+    "native_observed/NATIVE_MANIFEST.private.json": {
+      "bytes": 2869,
+      "sha256": "c27de891e49388ae11d572173b0bf70220a9ea2675c4024ad06fc0f45c9d42a3"
+    },
+    "native_observed/NATIVE_QUALIFICATION.private.json": {
+      "bytes": 65566,
+      "sha256": "788399b4681e277c5cc0bdfce41604398981e73ecb86d4cd158d31a52190ecd4"
+    },
+    "native_observed/WORKLOAD.json": {
+      "bytes": 41191,
+      "sha256": "73b50bc6abadc055cfa708ecf67e62225df460c99f14e6f5460f5f7286a24715"
+    },
+    "observed/ETA_CALIBRATION.public.json": {
+      "bytes": 1747,
+      "sha256": "ed916dc745869638634e151b1a69ebe37c1dec9883755c1545a0f60626cc1bb4"
+    },
+    "observed/FOSD_ADAM.json": {
+      "bytes": 5549,
+      "sha256": "86146a3604fe2bd51d39c2432cbfe04d305a89abe345fee22583cf676537e8de"
+    },
+    "observed/FOSD_DIRECT.json": {
+      "bytes": 5551,
+      "sha256": "37b9a31b9f578915e3f612bf6d6629838cfb4bb30614a965dda4aec78d9bdcc6"
+    },
+    "observed/FOSD_FINAL_REQUEST.private.json": {
+      "bytes": 9621,
+      "sha256": "7028224b8c24f67597fd6588e420f15cf8dc514b3d537cfdc81722662920dda7"
+    },
+    "observed/FOSD_PROCESS_COST.private.json": {
+      "bytes": 280,
+      "sha256": "5e351ec78288579a4e71dfbf000913cafe8d1e029656fc2ee1801eb07dd5f95d"
+    },
+    "observed/FOSD_QUALIFICATION_FAILURE_v2.private.json": {
+      "bytes": 559,
+      "sha256": "8a56404f10a43cace281e7d91ddfb20b36205421985e1c42a89c02a34711031b"
+    },
+    "observed/INDEPENDENT_BOUND_REVIEW.public.json": {
+      "bytes": 14814,
+      "sha256": "6294fc0f15648309d394aca779dc39de039c4678f63acb45924e2aafc3ff7e91"
+    },
+    "observed/MECHANICS_QUALIFICATION_0.private.json": {
+      "bytes": 14626,
+      "sha256": "741a0d5c5e9d7f022a55daf49c756742cdd7a97f7de23eb21a87c316cb5b5444"
+    },
+    "observed/MECHANICS_QUALIFICATION_1.private.json": {
+      "bytes": 15796,
+      "sha256": "2072198aa5d0bd65608d14c6aa41135bf34c8222f51878fbf7f2abbf44c8e73f"
+    },
+    "observed/RAW_EVIDENCE_REVIEW.public.json": {
+      "bytes": 2651,
+      "sha256": "4979ba467bd509fe9aa305c04f59d5f7f7b3f600b0003d0493cd939e133f7a1d"
+    },
+    "observed/fresh_fosd_holdout_v1/EMPIRICAL_POOLED_ENCLOSURES.json": {
+      "bytes": 98920,
+      "sha256": "84a2273506bd205964092c3c8667a6dc0d6a08fce4f2341576555c7701eabc54"
+    },
+    "observed/fresh_fosd_holdout_v1/FROZEN_BINDING.private.json": {
+      "bytes": 15749,
+      "sha256": "c58ac7a78bd414916160581c23d7f1d59f8fedabac6181226bbf305724de4535"
+    },
+    "observed/fresh_fosd_holdout_v1/PAIRED_STATISTICS.json": {
+      "bytes": 29681,
+      "sha256": "972ef799cf0d837b3e16ce5c8de8f4083dfefb1556b6a0e1aece851278f25428"
+    },
+    "observed/fresh_fosd_holdout_v1/RESULT.private.json": {
+      "bytes": 13123,
+      "sha256": "0850c2aee3b792f0003978b2348e5bfa30f16308ab70991ad0057727fda51603"
+    }
+  },
+  "statistics": [
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.60383827044724,
+        "calls": -0.8434081192960886,
+        "mean": -0.3461865269061936,
+        "risk": -0.9968706493923419
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.6038471498855296,
+        "calls": -0.8473484134805174,
+        "mean": -0.34614935163360994,
+        "risk": -0.9968972564684578
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.6041589817766855,
+        "calls": -0.8555350143759476,
+        "mean": -0.34632174818441697,
+        "risk": -0.9971275337940362
+      },
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.6144011486036386,
+        "calls": -1.1706271041381537,
+        "mean": -0.3495078556280288,
+        "risk": -1.012748087736913
+      },
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.610468658830654,
+        "calls": -1.03335100700637,
+        "mean": -0.3492790359604638,
+        "risk": -1.0034244512005064
+      },
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.6073320826705995,
+        "calls": -0.8718329288029394,
+        "mean": -0.34890219403935685,
+        "risk": -0.9988462373728527
+      },
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -0.6070087258867958,
+        "calls": -0.8623879582767687,
+        "mean": -0.349164073313154,
+        "risk": -0.9968830919634962
+      },
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6044641957437875,
+        "calls": -0.8433036413344487,
+        "mean": -0.3461853725065229,
+        "risk": -0.9993831472956802
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6044745214790934,
+        "calls": -0.8473135860556713,
+        "mean": -0.3461490595708311,
+        "risk": -0.9994093041908222
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6047837157780286,
+        "calls": -0.8554813319388442,
+        "mean": -0.3463210550815293,
+        "risk": -0.9996313895084432
+      },
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6152553900422251,
+        "calls": -1.1705983986769342,
+        "mean": -0.3497267426909254,
+        "risk": -1.0152906534581212
+      },
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6112756213029851,
+        "calls": -1.033365852381365,
+        "mean": -0.34942805299607443,
+        "risk": -1.0060556391323878
+      },
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6080325498773623,
+        "calls": -0.8717875662768368,
+        "mean": -0.34898224706976166,
+        "risk": -1.0013297085793293
+      },
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "iid",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -0.6076214131993589,
+        "calls": -0.8623774804398503,
+        "mean": -0.349145199402833,
+        "risk": -0.9994097559685099
+      },
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.10013363273613,
+        "calls": -0.8443606904462442,
+        "mean": -0.4203498890408639,
+        "risk": -2.6853605471632145
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.0998070100025203,
+        "calls": -0.8473486875750371,
+        "mean": -0.4197652481721045,
+        "risk": -2.6862730998186617
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.1018673847834615,
+        "calls": -0.8524675214908083,
+        "mean": -0.42067034323343383,
+        "risk": -2.690689465340478
+      },
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.1173401480636185,
+        "calls": -1.0294282589434998,
+        "mean": -0.42365630232532037,
+        "risk": -2.7335582525954525
+      },
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.106618170318699,
+        "calls": -0.9553354457402952,
+        "mean": -0.421317227653794,
+        "risk": -2.702990352830009
+      },
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.1003946698211944,
+        "calls": -0.8613769808225227,
+        "mean": -0.4203301689623576,
+        "risk": -2.6858029242024464
+      },
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.099114482738503,
+        "calls": -0.8495341661881585,
+        "mean": -0.41930185069448783,
+        "risk": -2.6852691615285353
+      },
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.1012419345813227,
+        "calls": -0.844370276778457,
+        "mean": -0.4202925562589244,
+        "risk": -2.690022702218455
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.100991165649648,
+        "calls": -0.8473485846305544,
+        "mean": -0.4197652333364164,
+        "risk": -2.6910097858677045
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.1027814598225318,
+        "calls": -0.8524718199489797,
+        "mean": -0.4205928371236807,
+        "risk": -2.6946556179974452
+      },
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.1177438480663455,
+        "calls": -1.029668660689069,
+        "mean": -0.42339826350063847,
+        "risk": -2.7361955918352656
+      },
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.1079143263304765,
+        "calls": -0.9555305016370349,
+        "mean": -0.4217373504130494,
+        "risk": -2.706486683604227
+      },
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.1012922399896872,
+        "calls": -0.861374962582554,
+        "mean": -0.42019089495386724,
+        "risk": -2.6899503816399775
+      },
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "ood",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.1001628561107626,
+        "calls": -0.8495340628920458,
+        "mean": -0.41930183598677406,
+        "risk": -2.6894627179802724
+      },
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.045833812792301,
+        "calls": -0.8153134168687967,
+        "mean": -0.41863108531409515,
+        "risk": -2.476198373238072
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.0462609814681594,
+        "calls": -0.8301085913809294,
+        "mean": -0.4186144226293219,
+        "risk": -2.4773818917001127
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.0465836001359277,
+        "calls": -0.8327885240694967,
+        "mean": -0.4189858563413003,
+        "risk": -2.4770794342157294
+      },
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.0583296912000018,
+        "calls": -1.0574404732055567,
+        "mean": -0.42073788201100654,
+        "risk": -2.5080696178277586
+      },
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.051656604917862,
+        "calls": -0.9613159750025616,
+        "mean": -0.419836090342009,
+        "risk": -2.488829419303309
+      },
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.0468108207839968,
+        "calls": -0.8393054964324717,
+        "mean": -0.4187878095386685,
+        "risk": -2.4785198251240144
+      },
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "learned",
+      "lower_bound_improvement_display": {
+        "J": -1.046892570735291,
+        "calls": -0.8392728904872572,
+        "mean": -0.41930351389025966,
+        "risk": -2.4767853117606347
+      },
+      "parent": "gated_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.0466417172776663,
+        "calls": -0.815276912859992,
+        "mean": -0.4186030201165413,
+        "risk": -2.4795437121301
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.047099230522477,
+        "calls": -0.8300889743541873,
+        "mean": -0.4186141706799827,
+        "risk": -2.4807366803958106
+      },
+      "parent": "e6"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.047326946537539,
+        "calls": -0.8327798675036636,
+        "mean": -0.4189481484150599,
+        "risk": -2.48020399778977
+      },
+      "parent": "fosd_adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.0588683155335605,
+        "calls": -1.0575288965494047,
+        "mean": -0.42070429054222663,
+        "risk": -2.5103549441033595
+      },
+      "parent": "direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.0525191962289684,
+        "calls": -0.961389171527214,
+        "mean": -0.4199957240513942,
+        "risk": -2.4916383218492086
+      },
+      "parent": "adam"
+    },
+    {
+      "candidate": "fosd_direct",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.0475704979207952,
+        "calls": -0.839281493027204,
+        "mean": -0.4187813511501378,
+        "risk": -2.481585327361541
+      },
+      "parent": "gated_direct"
+    },
+    {
+      "candidate": "fosd_adam",
+      "cohort": "pooled",
+      "joint_gate": false,
+      "law": "independent",
+      "lower_bound_improvement_display": {
+        "J": -1.0476724086370275,
+        "calls": -0.8392658927070151,
+        "mean": -0.4192967612512349,
+        "risk": -2.4799319538348903
+      },
+      "parent": "gated_adam"
+    }
+  ],
+  "task_N_includes_terminal_decisions": true,
+  "timing_scope": "One shared evaluation; per-law costs reflect shared caches and fixed order. Role and purpose counters overlap; local-PMF and native timers are included in total_guard, post-evaluation root checks are separate. No cross-scope speed ratio.",
+  "wall_seconds": 0.04436012300084258,
+  "whole_child_process_cost": {
+    "HIA_compilation_included": false,
+    "child_exit_code": 0,
+    "child_max_RSS_KiB": 133444,
+    "child_system_CPU_seconds": 0.919527,
+    "child_total_CPU_seconds": 37.454148,
+    "child_user_CPU_seconds": 36.534621,
+    "imports_included": true,
+    "wall_seconds": 53.077114961110055
+  }
+}

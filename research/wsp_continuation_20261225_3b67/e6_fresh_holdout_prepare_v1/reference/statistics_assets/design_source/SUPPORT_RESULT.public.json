@@ -1,0 +1,71 @@
+{
+  "Actor_calls": 0,
+  "CPU_seconds": 0.494451449,
+  "actual_charge_words_part_of_key": true,
+  "completed": true,
+  "domains": {
+    "iid": {
+      "abstract_states": 5382,
+      "categorical_schedule_product": 36691771392,
+      "categorical_semantics": "Product under independent category selections; PCG seed reachability or uniformity over all products is not established here",
+      "delay_control_fixtures": 64,
+      "exact_fee_bound_before_rounding": "75660473739824331/144115188075855872",
+      "legal_completion_edges": 8950,
+      "loss_lower": "-1",
+      "loss_upper": "219775661815811275/144115188075855872",
+      "maximum_actual_float_charge_error": "17/144115188075855872",
+      "maximum_continuation_actions": 6,
+      "maximum_fee_attained_by_legal_path": true,
+      "maximum_reads": 3,
+      "maximum_repairs": 3,
+      "paired_mean_width": "363890849891667147/72057594037927936",
+      "rounding_allowance": "1/1099511627776"
+    },
+    "ood": {
+      "abstract_states": 4264,
+      "categorical_schedule_product": 417942208512,
+      "categorical_semantics": "Product under independent category selections; PCG seed reachability or uniformity over all products is not established here",
+      "delay_control_fixtures": 64,
+      "exact_fee_bound_before_rounding": "151320947479648665/144115188075855872",
+      "legal_completion_edges": 7382,
+      "loss_lower": "-1",
+      "loss_upper": "295436135555635609/144115188075855872",
+      "maximum_actual_float_charge_error": "41/144115188075855872",
+      "maximum_continuation_actions": 6,
+      "maximum_fee_attained_by_legal_path": true,
+      "maximum_reads": 3,
+      "maximum_repairs": 3,
+      "paired_mean_width": "439551323631491481/72057594037927936",
+      "rounding_allowance": "1/1099511627776"
+    }
+  },
+  "history_symbols_merged_only_for_control_equivalent_states": true,
+  "invariant": "repairs <= failed completions <= reads <=3; failures-repairs equals broken; budget=3-reads",
+  "new_scientific_worlds": 0,
+  "original_task_definitions_executed_unchanged": true,
+  "parameter_changes": 0,
+  "policy_PMFS": 0,
+  "rng_calls": 0,
+  "schema": "hepta.wsp.source-fee-bound-result.v1",
+  "scope": "Finite abstract controls support the source induction and exact fee bound. No Actor, belief/transition law, policy PMF or market-data experiment is executed.",
+  "source_files": {
+    "joint_protocol.json": {
+      "bytes": 12063,
+      "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+    },
+    "joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "run_kaggle_holdout.py": {
+      "bytes": 17734,
+      "sha256": "841aad7bf946dd5485760b1883df2ffb6d3a081e56dff9958584f4e23166c484"
+    }
+  },
+  "source_freeze": {
+    "bytes": 974,
+    "sha256": "f558fb6aa1da50f2204ac2e2087b09d3f43b6818a8ce430e61111f039aae1e40"
+  },
+  "total_abstract_control_fixtures": 128,
+  "wall_seconds": 0.5030886929998815
+}

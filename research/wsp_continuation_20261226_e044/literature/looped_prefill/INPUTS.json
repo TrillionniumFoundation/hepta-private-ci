@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.looped-prefill-functional-inputs.v1",
+  "purpose": "fixed numerical/resource implementation qualification, no capability or quality gain claim",
+  "formula": {"q": "((arange(Q*D) % 7) - 3) / 4", "k": "((arange(K*D) % 11) - 5) / 8", "v": "((arange(K*V) % 13) - 6) / 4"},
+  "helper_cases": [
+    {"id": "noncausal_partial_last_tile", "q": 7, "k": 10, "d": 3, "v": 5, "cap": 30, "causal": false},
+    {"id": "causal_cached_offset3", "q": 7, "k": 10, "d": 3, "v": 5, "cap": 30, "causal": true},
+    {"id": "causal_no_cache_k_gt_cap", "q": 9, "k": 9, "d": 2, "v": 3, "cap": 8, "causal": true},
+    {"id": "single_query_k_gt_cap", "q": 1, "k": 9, "d": 1, "v": 1, "cap": 8, "causal": false, "constant_counterexample": true},
+    {"id": "single_query_causal_k_gt_cap", "q": 1, "k": 9, "d": 1, "v": 1, "cap": 8, "causal": true, "constant_counterexample": true},
+    {"id": "multi_query_k_gt_cap", "q": 2, "k": 9, "d": 1, "v": 1, "cap": 8, "causal": false, "constant_counterexample": true},
+    {"id": "multi_query_causal_k_gt_cap", "q": 2, "k": 9, "d": 1, "v": 1, "cap": 8, "causal": true, "constant_counterexample": true},
+    {"id": "noncausal_q_gt_k", "q": 13, "k": 3, "d": 2, "v": 3, "cap": 7, "causal": false},
+    {"id": "causal_cap_one", "q": 5, "k": 11, "d": 2, "v": 3, "cap": 1, "causal": true},
+    {"id": "large_logits", "q": 3, "k": 5, "d": 2, "v": 2, "cap": 4, "causal": true, "q_scale": 10000000, "k_scale": 1000000},
+    {"id": "single_key", "q": 1, "k": 1, "d": 1, "v": 2, "cap": 1, "causal": true}
+  ],
+  "fixed_released_weight_tasks": [
+    {"task": "parity", "input": "0110101"},
+    {"task": "parity", "input": "1011001010010110101010011010100110101"},
+    {"task": "hanoi", "input": "3"},
+    {"task": "checker", "input": "2"}
+  ],
+  "synthetic_generic_tasks": ["none_last", "prefix_last", "causal_last", "none_all"],
+  "synthetic_generic_formula": "d_model4, head(2,2), one layer, two loops; each matrix ((arange+phase)%7-3)/32, embeddings divisor16, phase indices fixed in qualify.py; tokens [[0],[1],[2]]; max_new3 except all-readout",
+  "runtime_score_caps": [1048576, 8],
+  "helper_reference_tolerance": {"rtol": 1e-12, "atol": 1e-12},
+  "official_logit_tolerance": {"rtol": 1e-10, "atol": 1e-9},
+  "additional_functional_cases": ["all_masked_prefix_update_then_valid", "all_masked_tile_after_valid", "invalid_cap", "empty_keys", "causal_q_gt_k", "nonfinite_input", "float32_input", "F64_cancellation_diagnostic_not_quality"],
+  "resource_limits": {"cpu_soft_seconds": 30, "cpu_hard_seconds": 32, "wall_alarm_seconds": 45, "outer_timeout_seconds": 55, "address_space_bytes": 805306368, "file_size_bytes": 4194304, "open_files": 128, "blas_threads": 1, "cpu_affinity_count": 1},
+  "forbidden": ["training", "gradient", "input_selection_after_results", "million_step_hanoi", "broker", "Hepta_Actor", "native_runtime", "network_during_execution", "production_changes"]
+}

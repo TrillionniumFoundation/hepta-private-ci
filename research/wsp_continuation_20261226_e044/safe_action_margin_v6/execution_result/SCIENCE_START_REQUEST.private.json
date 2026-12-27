@@ -1,0 +1,32 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/host/run_bounded_rog_pipeline.py",
+    "--prepared",
+    "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/prepared",
+    "--authority",
+    "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/AUTHORITY.json",
+    "--run-root",
+    "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/science_run_r1",
+    "--original-checkpoint",
+    "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226/original/E6.private.json.gz",
+    "--interpreter",
+    "/usr/bin/python3"
+  ],
+  "cwd": "/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226",
+  "env": {
+    "PYTHONPATH": "/home/qian-qi/hepta-wsp-e044-v6-deps-20261226",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "idempotency_key": "e044-v6-safe-margin-rog-pipeline-20261226-r1",
+  "timeout_seconds": 7300,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15
+}

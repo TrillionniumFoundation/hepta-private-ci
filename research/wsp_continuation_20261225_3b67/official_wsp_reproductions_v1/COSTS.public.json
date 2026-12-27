@@ -1,0 +1,91 @@
+{
+  "R1_actual": {
+    "child_max_rss_kib": 0,
+    "children_cpu_seconds": 0.0,
+    "official_entry_parent_cpu_seconds": 0.16077685599999997,
+    "official_entry_wall_seconds": 0.16342805605381727,
+    "parent_cpu_seconds": 0.527053718,
+    "parent_max_rss_kib": 72292,
+    "wall_seconds": 0.7212228248827159
+  },
+  "R1_static": {
+    "final_query_forward_calls": 3,
+    "final_query_rows_per_call": 150,
+    "finite_difference_directions": 32,
+    "finite_difference_perturbation": 0.1,
+    "finite_difference_row_evaluations": 57600,
+    "fold_proposals": 36,
+    "planted_label_rows_separate": 225,
+    "ridge_solves_if_base": 54,
+    "ridge_solves_if_expected_output_selected": 55,
+    "ridge_solves_if_multilayer": 56,
+    "scope": "Source-derived, branch-conditional counts; save original selection report to verify actual branch. No extra counter instrumentation or forward calls.",
+    "selected_refit_max": 1,
+    "total_response_row_values_if_expected_branch": 62775
+  },
+  "SCAN_actual": {
+    "child_max_rss_kib": 497448,
+    "children_cpu_seconds": 238.72056600000002,
+    "official_entry_parent_cpu_seconds": 129.086202356,
+    "official_entry_wall_seconds": 201.0203363879118,
+    "parent_cpu_seconds": 129.631087924,
+    "parent_max_rss_kib": 559040,
+    "wall_seconds": 202.0721687239129
+  },
+  "SCAN_driver_real_update_s": 126.44337286800146,
+  "SCAN_static": {
+    "backward_steps": 0,
+    "centroid_reference_rows_each": 964,
+    "composed_jump_rows": 7706,
+    "editing_chunks": 31,
+    "editing_rows": 15195,
+    "editing_top_calls": 10,
+    "evaluation_chunks": 16,
+    "evaluation_rows": 7136,
+    "evaluation_top_calls": 8,
+    "experience_chunks": 2,
+    "experience_rows": 65,
+    "experience_top_calls": 2,
+    "finite_difference_calls": 0,
+    "grammar_rows": 20910,
+    "old_no_jump_rows": 13203,
+    "scope": "Source-derived counts, not new runtime measurements. All forward probes of the retained editing program included.",
+    "total_chunks": 49,
+    "total_rows": 22396,
+    "total_top_calls": 20
+  },
+  "history_and_preparation_not_hidden": [
+    {
+      "job": "1a2b0593276-d253-2ba68",
+      "model_or_program_runs": 0,
+      "name": "q1",
+      "result_sha256": "92b086dbe80034b48976f0d9f6c1d22934f31961c5e21db892ad6b17dffd2d83",
+      "status": "failed_download_timeout",
+      "wall_seconds": 240.1320163011551
+    },
+    {
+      "actual_numpy_imports": 0,
+      "job": "1a2b063aa3a-d253-2bbaf",
+      "model_or_program_runs": 0,
+      "name": "q2",
+      "result_sha256": "b7e3fa934ecb51de185576e38daa88689a3cd2fa8f5766e783be14b7035cc681",
+      "status": "failed_startup_absence_gate_after_exact_range_install",
+      "wall_seconds": 140.023809598
+    },
+    {
+      "actual_numpy_imports": 1,
+      "job": "1a2b073d5d8-d253-2bd70",
+      "model_or_program_runs": 0,
+      "name": "q3",
+      "status": "successful_import_only_with_pinned_normal_startup",
+      "wall_seconds": 1.1436434108763933
+    }
+  ],
+  "interpretation": [
+    "R1 hidden finite differences are zero at base w=0, but those computations still occur.",
+    "R0 is displayed-record arithmetic only, not original native model execution.",
+    "Neither replay includes new LLM program discovery, original pretraining or a new matched-Adam comparison.",
+    "Separate parent/child RSS maxima are not additive simultaneous group peak."
+  ],
+  "scope": "static original-source operation counts plus separately measured actual timings; no extra forward instrumentation"
+}

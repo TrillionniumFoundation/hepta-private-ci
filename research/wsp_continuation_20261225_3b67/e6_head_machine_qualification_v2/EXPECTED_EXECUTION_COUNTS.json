@@ -1,0 +1,104 @@
+{
+  "conditional_rn291_not_counted_as_executed": true,
+  "derivation": "Static accounting only. Four full finite no-plan review buffers decode 497 words each: two successful, one hidden-domain rejection and one finite-bound rejection. The planned-delta successful case decodes644. Other review refusals decode no words. Two sequential references contribute194 RN /388 decode calls. Direct primitive/refusal calls are specified by method. Predictions must match the future unique run; none has produced them.",
+  "executed_during_preparation": {
+    "core": 0,
+    "fixture": 0,
+    "host_probe": 0,
+    "model": 0,
+    "native": 0,
+    "reference": 0
+  },
+  "head_review_outcomes": {
+    "contract_error": 9,
+    "enclosure_returned": 3,
+    "not_evaluated_returned": 15
+  },
+  "methods": 12,
+  "python_word_probe_separate": {
+    "additional_unpack_for_subtraction": 2,
+    "host_subtraction": 1,
+    "pack_for_roundtrips": 7,
+    "pack_subtraction_result": 1,
+    "unpack_for_roundtrips": 7,
+    "word_roundtrips": 7
+  },
+  "reference_rn": {
+    "finite_returned": 208,
+    "inside_two_sequential_references": 194,
+    "invalid_contract_entries": 2,
+    "numeric_attempts": 211,
+    "numeric_attempts_outside_sequential_reference": 17,
+    "overflow": 3
+  },
+  "schema": "hepta.e6.head147.machine-enclosure.expected-execution-counts.v1",
+  "state": "PREDECLARED_NOT_OBSERVED",
+  "top_level_calls": 61,
+  "top_level_calls_by_method": {
+    "test_01_finite_word_interpretation": 9,
+    "test_02_independent_nearest_even_midpoints": 6,
+    "test_03_subnormal_and_signed_zero": 8,
+    "test_04_finite_overflow_boundary": 4,
+    "test_05_reduction_order_is_not_universal": 2,
+    "test_06_baseline_word_anchor_has_directed_error": 1,
+    "test_07_planned_delta_is_not_saved_delta": 1,
+    "test_08_zero_numeric_difference_is_not_word_identity": 1,
+    "test_09_low_index_ties_and_unresolved_intervals": 4,
+    "test_10_profile_cannot_self_authorize": 10,
+    "test_11_record_identity_types_and_extents": 13,
+    "test_12_conservative_guard_is_not_actual_overflow": 2
+  },
+  "tracked_api_counts": {
+    "add_words": {
+      "entries": 102,
+      "exceptions": {
+        "RNOverflow": 1
+      },
+      "returned": 101,
+      "top_level_entries": 4
+    },
+    "argmax_enclosure": {
+      "entries": 7,
+      "exceptions": {},
+      "returned": 7,
+      "top_level_entries": 4
+    },
+    "decode_word": {
+      "entries": 3045,
+      "exceptions": {
+        "ContractError": 5
+      },
+      "returned": 3040,
+      "top_level_entries": 9
+    },
+    "multiply_words": {
+      "entries": 100,
+      "exceptions": {},
+      "returned": 100,
+      "top_level_entries": 4
+    },
+    "review_head_edit": {
+      "entries": 27,
+      "exceptions": {
+        "ContractError": 9
+      },
+      "returned": 18,
+      "top_level_entries": 27
+    },
+    "round_fraction": {
+      "entries": 213,
+      "exceptions": {
+        "ContractError": 2,
+        "RNOverflow": 3
+      },
+      "returned": 208,
+      "top_level_entries": 11
+    },
+    "sequential_reference": {
+      "entries": 2,
+      "exceptions": {},
+      "returned": 2,
+      "top_level_entries": 2
+    }
+  }
+}

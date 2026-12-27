@@ -1,0 +1,91 @@
+{
+  "allowed_imports": "Python standard library only; no numpy/scipy/torch or scientific Actor modules",
+  "checkpoint": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "checkpoint_access": "one read of existing pinned full E6, static parameter arithmetic only; no checkpoint copy published",
+  "claims": "finite synthetic certificate qualification and pinned static structure; no numerical real-E6 global upper bound, policy improvement, or full network irreducibility claim",
+  "fixed_qualification_cases": {
+    "E6_checks": [
+      "exact zero fee column 3",
+      "nonzero belief-row coefficients",
+      "all-head zero-column scan",
+      "exact rational rank and nonzero minor witness",
+      "all 1128 hidden affine row pairs equal/opposite scan",
+      "constant-row scan"
+    ],
+    "E6_rank": "computed rather than assumed; finite binary64 coefficients interpreted exactly as rationals; minor determinant verified both by elimination and Leibniz sum",
+    "LP_certificates": "for each eta use exact explicit primal/dual witnesses at M=(1/2,1/2) and M=(1,1); no LP/MILP solver",
+    "M_verification": "exact reverse hitting-probability DP on the fixed toy DAGs, not baseline occupancy",
+    "expected_alias_J": "49/100",
+    "expected_full_state_J": "31/25",
+    "expected_gap": "3/4",
+    "negative_controls": [
+      "missing dual class term rejected",
+      "eta=0 alone fails as a global upper bound",
+      "baseline occupancy on a two-node DAG excludes a legal newly reached state"
+    ],
+    "policies": "enumerate the 4 fixed state-action choices, of which 2 are alias-constant",
+    "risk": "beta=1/4, tail=1/20, cost=1/100; global loss support {-1,0}",
+    "two_root_alias_example": "mu=(1/2,1/2), rewards=((1,0),(0,1)), one alias class, one inclusive call"
+  },
+  "fixture": {
+    "bytes": 375,
+    "sha256": "4ffc9604b320b01f590e8429ab756fbf5e3f716b576063d6c06e5be987f2e488"
+  },
+  "frozen_at_utc": "2026-12-26T13:56:28.816385+00:00",
+  "launcher_source": {
+    "bytes": 3788,
+    "sha256": "56712340ac65263ce4fc191fa190b3a5bc173361dcc6691ec4430102a5ef88aa"
+  },
+  "method_document": {
+    "bytes": 13850,
+    "sha256": "485ad7a6cffbd4dfc3ee463ed19ca437580e1afa4c15e750f784198799374166"
+  },
+  "model_bytes_read_during_preparation": 0,
+  "new_worlds_during_preparation": 0,
+  "preparation_source": {
+    "bytes": 3852,
+    "sha256": "3f8f511c4329d9d65f12cc3762965b50e8449be1ad09f22d1bd8aedffa4df8ea"
+  },
+  "prohibited_actions": [
+    "read v6 TRAIN/selection/TEST",
+    "generate random worlds",
+    "fit/edit weights",
+    "Actor forward",
+    "LP/MILP solver",
+    "broker/network/production action",
+    "install dependencies"
+  ],
+  "qualification_budget": {
+    "AS_bytes": 268435456,
+    "CPU_seconds": [
+      8,
+      8
+    ],
+    "FSIZE_bytes": 2097152,
+    "attempts": 1,
+    "whole_child_wall_seconds": 15
+  },
+  "qualification_source": {
+    "bytes": 19589,
+    "sha256": "36bd93517ad7b96aed8a471004213e837532e944744d5736779fc5e2e0482f07"
+  },
+  "schema": "hepta-fixed-representation-global-upper-bound-protocol-v1",
+  "scientific_execution_during_preparation": 0,
+  "upstream_sources": {
+    "joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    }
+  }
+}

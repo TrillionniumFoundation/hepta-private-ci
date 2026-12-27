@@ -1,0 +1,80 @@
+{
+  "schema": "fwsp-pfg-first-host-qualification-receipt-v1",
+  "authorization": "parent explicit first qualification after Git preregistration",
+  "preregistered_commit": "8d24b8251f8479faa90508191fabe05ff6869b4f",
+  "started_utc": "2026-12-26T14:58:19.470132+00:00",
+  "source_before": {
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 1126,
+      "sha256": "1853d1b0e7cb21549781e33f8085da72525fd0648db76cc9e812e1ad84ad58ac"
+    },
+    "pfg_kernel.py": {
+      "bytes": 5152,
+      "sha256": "179ac9b3858ed63d15d06ac1e619409bcd51666a78f07778d462b7334eec1833"
+    },
+    "qualify_pfg.py": {
+      "bytes": 6993,
+      "sha256": "92c77cf9c8e9eb0f3f0c854fe4c6a31ee803a0a9cf47b29ea535ebc0fe29ab07"
+    }
+  },
+  "outer_process_timeout_seconds": 20,
+  "protocol_limits": {
+    "CPU_soft_seconds": 8,
+    "CPU_hard_seconds": 9,
+    "wall_seconds": 15,
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 1048576,
+    "threads": 1,
+    "nice": 19
+  },
+  "attempt": 1,
+  "checkpoint_reads": 0,
+  "Actor_calls": 0,
+  "new_worlds": 0,
+  "training_fits": 0,
+  "native_calls": 0,
+  "exit_code": 0,
+  "outer_timeout": false,
+  "ended_utc": "2026-12-26T14:58:19.666340+00:00",
+  "wall_seconds": 0.1962093710026238,
+  "children_user_cpu_seconds": 0.147142,
+  "children_system_cpu_seconds": 0.042378,
+  "children_max_rss_kib": 24512,
+  "stdout": {
+    "bytes": 74,
+    "sha256": "edeacde57d633d701cbacf0a97df6bc69f387ec3f8266c55bd57399fc17f4d3b"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_after": {
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 1126,
+      "sha256": "1853d1b0e7cb21549781e33f8085da72525fd0648db76cc9e812e1ad84ad58ac"
+    },
+    "pfg_kernel.py": {
+      "bytes": 5152,
+      "sha256": "179ac9b3858ed63d15d06ac1e619409bcd51666a78f07778d462b7334eec1833"
+    },
+    "qualify_pfg.py": {
+      "bytes": 6993,
+      "sha256": "92c77cf9c8e9eb0f3f0c854fe4c6a31ee803a0a9cf47b29ea535ebc0fe29ab07"
+    }
+  },
+  "source_unchanged": true,
+  "result": {
+    "bytes": 2571,
+    "sha256": "536626c6cbf39dd4eb86009ec478cc5c3cf75b9949d3da83a0558f14a85a10cb"
+  },
+  "command_template": [
+    "python",
+    "-B",
+    "qualify_pfg.py",
+    "--output",
+    "qualification_q1"
+  ],
+  "interpreter_profile": "existing codex-primary-runtime Python 3.12.16; NumPy 2.3.5",
+  "resource_observation_scope": "Original qualifier set CPU 8/9, AS 256 MiB, FSIZE 1 MiB, one-core affinity, all numeric thread environment variables 1, nice 19 and 15-second ITIMER before numerical imports; these calls completed. No independent threadpool introspection was added.",
+  "outer_timeout_scope": "20-second outer capture fallback; the frozen inner 15-second alarm was unchanged."
+}

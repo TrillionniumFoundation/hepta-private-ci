@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "contract": "Four frozen logit words: +0,-0,+minimum subnormal,-minimum subnormal. Original p=.5 and terminal STOP; do not replace by logit sign.",
+      "method": "test_01_zero_and_subnormal_scalar_decoder"
+    },
+    {
+      "contract": "Four calls at +700,+1000,-700,-1000; each same-sign clipped pair has identical returned q/p/action words.",
+      "method": "test_02_clip_uses_original_source"
+    },
+    {
+      "contract": "Three exact F64 tie/mask argmax cases.",
+      "method": "test_03_low_index_tie_and_mask"
+    },
+    {
+      "contract": "h=(1,0...0,1), ||h||²=2; Q/Q normal²4 and weak infimum1/4; Q/terminal normal²2 and infimum1/2; strict zero gap.",
+      "method": "test_04_two_block_and_one_block_bounds"
+    },
+    {
+      "contract": "Strict/weak rhs1 normal²4; strict zero and negative RHS distinguish infimum attainment.",
+      "method": "test_05_strict_infima"
+    },
+    {
+      "contract": "Four zero-normal strict/weak feasibility cases, no adoption decision.",
+      "method": "test_06_fixed_normal_obstruction"
+    },
+    {
+      "contract": "Minimum subnormal and signed zero exact decode; five word refusals and three strict Fraction/type/normal refusals.",
+      "method": "test_07_finite_words_and_refusals"
+    },
+    {
+      "contract": "Bad bias, range, extent; bool/unsorted/duplicate/empty/out-of-range masks; non-Q/bool targets.",
+      "method": "test_08_feature_and_mask_refusals"
+    },
+    {
+      "contract": "Exact-value ±0 alias conflict vs changed anchor, changed mask, and distinct tick non-conflicts.",
+      "method": "test_09_hidden_alias_scope"
+    },
+    {
+      "contract": "Only two members valid NPY; five opaque members must not be decoded. Extra member/bool index, truncated/extra payload, big-endian/Fortran/bool-row failures.",
+      "method": "test_10_npz_selective_decode_and_extent_refusals"
+    },
+    {
+      "contract": "Two source byte mutations rejected before capsule construction.",
+      "method": "test_11_source_identity_refusals"
+    },
+    {
+      "contract": "Invalid parent extent and no-terminal mask rejected before any scalar counter advances.",
+      "method": "test_12_decoder_invalid_extent_precedes_sigmoid"
+    }
+  ],
+  "inputs_and_assertions": "Exact fixture words, masks, containers and independent expected values are frozen in test_tiny.py.",
+  "no_actual_data": true,
+  "no_candidate_or_radius_selection": true,
+  "schema": "hepta.e6.terminal-hidden.fixtures.v1",
+  "status": "PREPARED_NOT_EXECUTED"
+}

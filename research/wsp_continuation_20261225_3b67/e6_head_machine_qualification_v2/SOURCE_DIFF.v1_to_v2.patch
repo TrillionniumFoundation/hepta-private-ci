@@ -1,0 +1,120 @@
+--- v1/QUALIFY.py
++++ v2/QUALIFY.py
+@@ -4,7 +4,6 @@
+ from collections import Counter
+ from fractions import Fraction
+ import hashlib
+-import importlib.util
+ import io
+ import json
+ import os
+@@ -16,6 +15,7 @@
+ import sys
+ import time
+ import traceback
++import types
+ import unittest
+ 
+ 
+@@ -43,13 +43,13 @@
+     return {"path": path.name, "bytes": len(blob), "sha256": sha(blob)}
+ 
+ 
+-def read_json(path):
++def read_control_bytes(path):
+     if path.is_symlink() or not path.is_file():
+         raise ValueError("control input must be an existing regular nonsymlink file")
+-    return json.loads(path.read_text(encoding="utf-8"))
+-
+-
+-def identities(entries):
++    return path.read_bytes()
++
++
++def identities(entries, capture=None):
+     observed = []
+     for entry in entries:
+         rel = Path(entry["path"])
+@@ -62,6 +62,8 @@
+         got = {"path": str(rel), "bytes": len(blob), "sha256": sha(blob)}
+         if got != entry:
+             raise ValueError("source identity mismatch: " + str(rel))
++        if capture is not None:
++            capture[str(rel)] = blob
+         observed.append(got)
+     return observed
+ 
+@@ -205,11 +207,12 @@
+             "scope": "seven fixed finite codecs and one diagnostic only; not universal arithmetic qualification"}
+ 
+ 
+-def load_module(name, path):
+-    spec = importlib.util.spec_from_file_location(name, path)
+-    module = importlib.util.module_from_spec(spec)
++def load_module(name, path, verified_blob):
++    module = types.ModuleType(name)
++    module.__file__ = str(path)
++    module.__package__ = ""
+     sys.modules[name] = module
+-    spec.loader.exec_module(module)
++    exec(compile(verified_blob, str(path), "exec", dont_inherit=True), module.__dict__)
+     return module
+ 
+ 
+@@ -221,11 +224,11 @@
+     if not args.run:
+         raise SystemExit("prepare-only by default; explicit --run and approved identity required")
+     request_path = HERE / "REQUEST.json"
+-    request_blob = request_path.read_bytes()
++    request_blob = read_control_bytes(request_path)
+     if sha(request_blob) != args.request_sha256:
+         raise ValueError("REQUEST hash mismatch")
+-    request = read_json(request_path)
+-    freeze_blob = (HERE / "FREEZE.json").read_bytes()
++    request = json.loads(request_blob.decode("utf-8"))
++    freeze_blob = read_control_bytes(HERE / "FREEZE.json")
+     freeze = json.loads(freeze_blob.decode("utf-8"))
+     frozen_by_path = {entry["path"]: entry for entry in freeze["members"]}
+     if len(frozen_by_path) != len(freeze["members"]):
+@@ -233,8 +236,8 @@
+     if any(frozen_by_path.get(entry["path"]) != entry for entry in request["source_inputs"]):
+         raise ValueError("request source pins differ from complete freeze")
+     approval_path = HERE / "ROOT_EXECUTION_APPROVAL.json"
+-    approval_blob = approval_path.read_bytes()
+-    approval = read_json(approval_path)
++    approval_blob = read_control_bytes(approval_path)
++    approval = json.loads(approval_blob.decode("utf-8"))
+     for key, value in {"approved": True, "operation_key": request["operation_key"],
+                        "request_sha256": sha(request_blob), "freeze_sha256": sha(freeze_blob)}.items():
+         if type(approval.get(key)) is not type(value) or approval[key] != value:
+@@ -278,15 +281,18 @@
+         signal.signal(signal.SIGALRM, deadline)
+         signal.alarm(20)
+         phase = "source-before"
+-        before = identities(freeze["members"])
++        verified_blobs = {}
++        before = identities(freeze["members"], capture=verified_blobs)
+         write_new(output / "SOURCE_BEFORE.json", before)
+         phase = "python-word-probe"
+         word_probe = python_word_probe(word_observations)
+         write_new(output / "PYTHON_WORD_PROBE.json", word_probe)
+         phase = "load-frozen-source"
+-        module = load_module("enclosure", HERE / "module" / "enclosure.py")
++        module = load_module("enclosure", HERE / "module" / "enclosure.py",
++                             verified_blobs["module/enclosure.py"])
+         ledger.install(module)
+-        tests = load_module("e6_machine_synthetic_tests", HERE / "module" / "test_enclosure.py")
++        tests = load_module("e6_machine_synthetic_tests", HERE / "module" / "test_enclosure.py",
++                            verified_blobs["module/test_enclosure.py"])
+         suite = unittest.defaultTestLoader.loadTestsFromModule(tests)
+         if suite.countTestCases() != 12:
+             raise ValueError("fixture method extent differs from request")
+@@ -303,7 +309,7 @@
+         if not outcome.wasSuccessful() or outcome.testsRun != 12:
+             raise AssertionError("synthetic fixture failure; no retry")
+         phase = "exact-execution-counts"
+-        expected = read_json(HERE / "EXPECTED_EXECUTION_COUNTS.json")
++        expected = json.loads(verified_blobs["EXPECTED_EXECUTION_COUNTS.json"].decode("utf-8"))
+         actual = ledger.snapshot()
+         if actual != expected["tracked_api_counts"] or len(ledger.top_level) != expected["top_level_calls"]:
+             raise AssertionError("actual API execution counts differ from predeclared record")

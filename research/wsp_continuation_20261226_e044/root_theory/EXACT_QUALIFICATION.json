@@ -1,0 +1,252 @@
+{
+  "schema": "wsp-fixed-support-exact-qualification-v1",
+  "source_sha256": "4b3873513d13847fa805c57f2773b81ffde0ebf4d52e165a6935ceb1b3c4e06b",
+  "kind": "exact finite illustrative qualification; no fitted or empirical model claims",
+  "constants": {
+    "beta": {
+      "exact": "1/4",
+      "display": 0.25
+    },
+    "tail": {
+      "exact": "1/20",
+      "display": 0.05
+    },
+    "call": {
+      "exact": "1/100",
+      "display": 0.01
+    },
+    "hinge": {
+      "exact": "5",
+      "display": 5.0
+    }
+  },
+  "exhaustive": [
+    {
+      "policy_pairs": 81,
+      "safe_pairs": 47,
+      "strict_safe_pairs": 26
+    },
+    {
+      "policy_pairs": 64,
+      "safe_pairs": 38,
+      "strict_safe_pairs": 18
+    }
+  ],
+  "old_occupancy_counterexample": {
+    "eta": {
+      "exact": "0",
+      "display": 0.0
+    },
+    "before": {
+      "mean": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "cvar95": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "calls": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "J": {
+        "exact": "-1/100",
+        "display": -0.01
+      },
+      "F_eta": {
+        "exact": "-1/100",
+        "display": -0.01
+      },
+      "eta_gap": {
+        "exact": "0",
+        "display": 0.0
+      }
+    },
+    "after": {
+      "mean": {
+        "exact": "-1",
+        "display": -1.0
+      },
+      "cvar95": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "calls": {
+        "exact": "2",
+        "display": 2.0
+      },
+      "J": {
+        "exact": "-127/100",
+        "display": -1.27
+      },
+      "F_eta": {
+        "exact": "-301/50",
+        "display": -6.02
+      },
+      "eta_gap": {
+        "exact": "19/4",
+        "display": 4.75
+      }
+    },
+    "advantages": {
+      "0": {
+        "exact": "99/100",
+        "display": 0.99
+      },
+      "1": {
+        "exact": "-7",
+        "display": -7.0
+      }
+    },
+    "old_occupancy": {
+      "0": {
+        "exact": "1",
+        "display": 1.0
+      }
+    },
+    "new_occupancy": {
+      "0": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "1": {
+        "exact": "1",
+        "display": 1.0
+      }
+    }
+  },
+  "per_world_eta_counterexample": {
+    "individual_etas": [
+      {
+        "exact": "2",
+        "display": 2.0
+      },
+      {
+        "exact": "-1",
+        "display": -1.0
+      }
+    ],
+    "individual_support_gains": [
+      {
+        "exact": "1/5",
+        "display": 0.2
+      },
+      {
+        "exact": "0",
+        "display": 0.0
+      }
+    ],
+    "pooled_eta": {
+      "exact": "-1",
+      "display": -1.0
+    },
+    "pooled_before": {
+      "mean": {
+        "exact": "7/8",
+        "display": 0.875
+      },
+      "cvar95": {
+        "exact": "3/2",
+        "display": 1.5
+      },
+      "calls": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "J": {
+        "exact": "49/100",
+        "display": 0.49
+      },
+      "F_eta": {
+        "exact": "49/100",
+        "display": 0.49
+      },
+      "eta_gap": {
+        "exact": "0",
+        "display": 0.0
+      }
+    },
+    "pooled_after": {
+      "mean": {
+        "exact": "17/20",
+        "display": 0.85
+      },
+      "cvar95": {
+        "exact": "2",
+        "display": 2.0
+      },
+      "calls": {
+        "exact": "1",
+        "display": 1.0
+      },
+      "J": {
+        "exact": "17/50",
+        "display": 0.34
+      },
+      "F_eta": {
+        "exact": "17/50",
+        "display": 0.34
+      },
+      "eta_gap": {
+        "exact": "0",
+        "display": 0.0
+      }
+    }
+  },
+  "fee_alias": {
+    "eta": {
+      "exact": "1/2",
+      "display": 0.5
+    },
+    "rows": [
+      {
+        "fee": {
+          "exact": "0",
+          "display": 0.0
+        },
+        "baseline_action": 0,
+        "safe_actions": [
+          0,
+          1
+        ],
+        "continue_advantage": {
+          "exact": "9/100",
+          "display": 0.09
+        }
+      },
+      {
+        "fee": {
+          "exact": "1/2",
+          "display": 0.5
+        },
+        "baseline_action": 0,
+        "safe_actions": [
+          0
+        ],
+        "continue_advantage": {
+          "exact": "-41/100",
+          "display": -0.41
+        }
+      }
+    ],
+    "common_hidden_safe_intersection": [
+      0
+    ],
+    "meaning": "A shared deterministic readout cannot realize a safe strict change here."
+  },
+  "safe_envelope_ties": {
+    "qualified_score_vectors": 80,
+    "zero_margin_counterexample": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "new_models": 0,
+  "new_worlds": 0,
+  "checkpoint_reads": 0,
+  "holdout_reads": 0,
+  "result": "PASS"
+}

@@ -1,0 +1,73 @@
+{
+  "absolute_positive_NDU_gate_passed": false,
+  "atoms": {
+    "baseline": 234,
+    "composite": 201
+  },
+  "decimal_display_only": {
+    "baseline": {
+      "J": -0.13276769185633278,
+      "calls": 6.444548677523191,
+      "eta": 1.1825,
+      "hinge": 0.0018056223443779717,
+      "mean": 0.23633090664078898,
+      "risk": 1.2186124468875594,
+      "tail_mass_strict": 0.044647160970145476,
+      "tail_mass_weak": 0.05071944392542493
+    },
+    "composite": {
+      "J": -0.06959925341835349,
+      "calls": 4.600334249206757,
+      "eta": 1.17,
+      "hinge": 0.0011662408911758528,
+      "mean": 0.27473529352959336,
+      "risk": 1.193324817823517,
+      "tail_mass_strict": 0.044483158136222334,
+      "tail_mass_weak": 0.050666934760753325
+    }
+  },
+  "decision": null,
+  "delta_decimal_display_only": {
+    "J": 0.06316843843797929,
+    "calls": -1.8442144283164341,
+    "mean": 0.03840438688880435,
+    "risk": -0.025287629064042395
+  },
+  "exact_NDU_lower_bound_and_CVaR_bound_verified": true,
+  "exact_change_equalities": 4,
+  "exact_fixed_eta_vector_equalities": 3,
+  "exact_report_metric_equalities": 16,
+  "independent_tail_integrals": 2,
+  "input_after_identity": true,
+  "inputs": {
+    "data_q1/POOLED_COMPOSITE.jsonl.gz": {
+      "bytes": 11901,
+      "sha256": "d9027d07c7f917fbc583b3e2eec8a369a3362240d21ddf0c8246d2bd7db55b9c"
+    },
+    "data_q1/POOLED_REPORT.json": {
+      "bytes": 83240,
+      "sha256": "2a5af01785bec757e14aca65a50601495191e79ef85e416631125a916158d20b"
+    },
+    "data_q1/RESULT.json": {
+      "bytes": 3222,
+      "sha256": "072b2ae54d25b5f5156366f2c92658f830a31a4022c9b5e4c11527e931f6d9ce"
+    },
+    "reference/ORIGINAL_POOLED_BASELINE.json": {
+      "bytes": 65179,
+      "sha256": "6d58436453ce9c8ba79f242f9e399c9c1516ecfb974109e8a9838095d830c2ef"
+    }
+  },
+  "method": "independent exact ascending CDF overlap integral; no producer modules imported",
+  "new_TRAIN_or_TEST_queries": 0,
+  "new_graph_propagations": 0,
+  "new_model_calls": 0,
+  "new_parameter_writes": 0,
+  "new_selection_passes": 0,
+  "passed": true,
+  "policy_implemented_as_shared_weights": false,
+  "process_cpu_seconds": 0.058758130000000006,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.saved-multitick.independent-pooled-audit.v1",
+  "strict_relative_improvement": true,
+  "wall_seconds": 0.0617391800005862
+}

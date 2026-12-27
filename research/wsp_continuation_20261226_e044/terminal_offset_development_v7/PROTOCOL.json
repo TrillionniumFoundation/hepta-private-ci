@@ -1,0 +1,889 @@
+{
+  "baseline_gate_eta": {
+    "selection": "1",
+    "train": "86108824875323885/72057594037927936"
+  },
+  "calls": {
+    "additional_network_calls_for_offset_programs": 0,
+    "checkpoint_edits": 0,
+    "existing_world_reconstructions": 48,
+    "expected_original_Actor_calls": 24760,
+    "hard_original_Actor_cap": 25965,
+    "new_fits": 0,
+    "new_public_draws": 0,
+    "new_seeds": 0
+  },
+  "caps": {
+    "CPU_cores": 1,
+    "CPU_hard_seconds": 46,
+    "CPU_soft_seconds": 45,
+    "address_space_bytes": 1073741824,
+    "coordinator_CPU_hard_seconds": 61,
+    "coordinator_CPU_soft_seconds": 60,
+    "coordinator_wall_deadline_seconds": 600,
+    "disk_reserve_bytes": 8388608,
+    "output_cap_scope": "16 MiB completed-output acceptance gate, with pre-stage allowances and post-stage audit; not an OS aggregate quota on failure artifacts or logs. Each file still has hard 4 MiB FSIZE.",
+    "single_file_bytes": 4194304,
+    "summary_workers": 1,
+    "total_durable_output_bytes": 16777216,
+    "total_stage_soft_CPU_upper_seconds": 315,
+    "wall_seconds": 60,
+    "worker_count": 6,
+    "worker_zip_bytes": 2097152,
+    "worlds_per_worker": 8
+  },
+  "classification": "exposed-v6 development mechanism diagnostic; no generalization inference",
+  "cross_environment_scope": "Baseline actions/PMF equality is required, but does not prove old ROG p/q or all counterfactual branch arithmetic bit identity. New words and graph hashes belong to this local replay.",
+  "execution_requires": "Root publication commit, byte-equal readback and matching protocol authority; no science has run.",
+  "failure_contract": "Mismatch/nonfinite/limit/incomplete result is retained and stops. No automatic environment reinterpretation, retry, row pruning, menu change or partial-completion claim.",
+  "failure_output_scope": "A hard CPU/AS/FSIZE or outer-wall failure can leave partial files. Preserve actual exit status and all existing bytes; no trimming or retry. Ordinary exception receipts are attempted, not guaranteed past hard limits.",
+  "human_protocol": {
+    "bytes": 8809,
+    "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/DEVELOPMENT_DIAGNOSTIC_DRAFT.zh.md",
+    "sha256": "3d1f43edc5a24c682b75a6a59559be8f39cc5e4843efe3d7be459b7f76d50993"
+  },
+  "inherited_source_root": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226",
+  "inputs": {
+    "CANDIDATES_SEALED.json": {
+      "bytes": 67362,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/CANDIDATES_SEALED.json",
+      "sha256": "e83bda63ed33464819d9cc62ad999a88cca8ef7e2c3a81e0720d2244e8e4e326"
+    },
+    "COMPILED.json": {
+      "bytes": 14121,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/COMPILED.json",
+      "sha256": "fac7fb5eaf3b58eba6925cb78889b47987e0a0020609c6acaf9510cc9b60b95a"
+    },
+    "MODEL.private.json.gz": {
+      "bytes": 161922,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/MODEL.private.json.gz",
+      "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+    },
+    "SELECTION_PMFS.private.json.gz": {
+      "bytes": 6688,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/SELECTION_PMFS.private.json.gz",
+      "sha256": "ea2232b7840953b401dfe48d63b82566674af768a294c2b480ea6219cd365909"
+    },
+    "SELECTION_PUBLICS.json": {
+      "bytes": 14953,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/SELECTION_PUBLICS.json",
+      "sha256": "c56afcc6a30a79abfe766d3d2c9494d96f79f450d560571870db1d435651ac02"
+    },
+    "TRAIN_PMFS_00.private.json.gz": {
+      "bytes": 11387,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/TRAIN_PMFS_00.private.json.gz",
+      "sha256": "4ecf0b8d0ebc69e3f257a70fd0cec7b6ad6e3185f8b586004d641e9623e8356c"
+    },
+    "TRAIN_PMFS_01.private.json.gz": {
+      "bytes": 20125,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/TRAIN_PMFS_01.private.json.gz",
+      "sha256": "15a428adb16ace94f1160ba5d86f167b29e884b9a232c75c6e2b46a778712abe"
+    },
+    "TRAIN_PUBLICS.json": {
+      "bytes": 29814,
+      "local_path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/TRAIN_PUBLICS.json",
+      "sha256": "8bad3553e99efa6059f049c0b8296610a8d9a2c4268cb3591e70e28ea086d8ff"
+    }
+  },
+  "local_environment_preflight": {
+    "bytes": 2141,
+    "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/LOCAL_EXECUTION_PREFLIGHT.json",
+    "sha256": "9c7604d3b1611c5fa25ba1e49bf5304d391fac6443efed447d181253fbde1c18"
+  },
+  "local_execution_identity": {
+    "no_remote_science_dispatched": true,
+    "request_key": "e044-v7-terminal-development-local-20261226-r1",
+    "run_root": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/development_diagnostic_local_r1",
+    "state": "not created or launched"
+  },
+  "numerical_profile": {
+    "existing_input_inspection": {
+      "bytes": 1662,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/EXISTING_RATIONAL_LENGTHS.json",
+      "sha256": "69e6e968f290757a997c67c2b5f1000e6567cd998dd07c9165a36a28191c24ad"
+    },
+    "integer_decimal_string_digits": 4300,
+    "scope": "Preserve the inspected Python default 4300-digit decimal conversion bound. Old saved input maximum is 720 digits per numerator/denominator; this does not bound new exact arithmetic. Exceeding the fixed limit is a retained failure, not permission to change representation or precision."
+  },
+  "program_eta_menu": [
+    "0",
+    "1",
+    "86108824875323885/72057594037927936"
+  ],
+  "required_gates": [
+    "all input hashes",
+    "no sampler or random seed",
+    "old public order",
+    "augmented state counts",
+    "every original augmented action byte SHA",
+    "every original payoff probability and calls exact Fraction",
+    "actual p/q from one uncached original Actor.predict per physical state",
+    "unchanged checkpoint hash"
+  ],
+  "resource_measurements": "Own Linux ru_maxrss at receipt plus coordinator cumulative RUSAGE_CHILDREN peak after each reaped child; the latter is not an isolated per-stage peak.",
+  "retention": "All three programs and complete PMFs retained. Save original physical score/belief words once, graph and action identities, counts and bounded witnesses. No eta winner or production adoption.",
+  "runtime_plan": "One local execution using newly recorded existing interpreter/dependencies. Original ROG numerical outputs are hard cross-environment gates, not assumed reproducible.",
+  "same_three_programs_in_both_cohorts": true,
+  "schema": "hepta-terminal-offset-development-diagnostic-draft-v7",
+  "scope_document": "DEVELOPMENT_DIAGNOSTIC_DRAFT.zh.md",
+  "sources": {
+    "diagnostic_aggregate.py": {
+      "bytes": 8814,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/diagnostic_aggregate.py",
+      "sha256": "48a71fc703978fbe2c1a8f1cf30e993bde3ffd0fd1ae6f02b0d596c2590ba127"
+    },
+    "diagnostic_common.py": {
+      "bytes": 2996,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/diagnostic_common.py",
+      "sha256": "9628cd81e920b6c4169d7162eb159d1826d0cf359ae712eb45946f4c85b98c0b"
+    },
+    "diagnostic_worker.py": {
+      "bytes": 4368,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/diagnostic_worker.py",
+      "sha256": "1120eb612499beff395d1ea681cc6fb6eeb8d5e61f76e3a288b4dfb82633b06c"
+    },
+    "diagnostic_world.py": {
+      "bytes": 9732,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/diagnostic_world.py",
+      "sha256": "672190d259c20a9307dd05f6242d56d69814941dce30f6a03bb6eccf2c22d502"
+    },
+    "inherited/baseline_certificate.py": {
+      "bytes": 8412,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/baseline_certificate.py",
+      "sha256": "c0f96c98985603c45adf0452650b2aaf70559023973820d606515f006efcc570"
+    },
+    "inherited/context.py": {
+      "bytes": 2649,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/context.py",
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f"
+    },
+    "inherited/source/joint_deploy.py": {
+      "bytes": 4445,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "inherited/source/joint_task.py": {
+      "bytes": 12845,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/joint_task.py",
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "inherited/source/legacy_task.py": {
+      "bytes": 12163,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/legacy_task.py",
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "inherited/source/planning.py": {
+      "bytes": 12785,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/planning.py",
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "inherited/source/policy.py": {
+      "bytes": 991,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/policy.py",
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d"
+    },
+    "inherited/source/risk_graph.py": {
+      "bytes": 6475,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/risk_graph.py",
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    },
+    "inherited/source/risk_summary.py": {
+      "bytes": 1916,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/source/risk_summary.py",
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11"
+    },
+    "inherited/worlds.py": {
+      "bytes": 8414,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/worlds.py",
+      "sha256": "12f219fd3ede5261756eb2fac4ab3b9601362e5000c7bd0ae2aa1425dfc9203d"
+    },
+    "prepare_frozen_diagnostic.py": {
+      "bytes": 4899,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/prepare_frozen_diagnostic.py",
+      "sha256": "334180906a831cc3f7845f6d8d60f04215fd82bdc1dfcd55bba2919dc6391b1f"
+    },
+    "run_local_diagnostic.py": {
+      "bytes": 7453,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/run_local_diagnostic.py",
+      "sha256": "c7ded1c7e87affde7b3623624268b975d5a5c8e08b6a736972708cefef7b8ed9"
+    },
+    "terminal_offset_program.py": {
+      "bytes": 3511,
+      "local_path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/terminal_offset_program.py",
+      "sha256": "f9b06e2a8a016d58b2d156f5206f3ed546907ae46eb7c14f01ddaed1ad9e8445"
+    }
+  },
+  "state": "FROZEN_DEVELOPMENT_DIAGNOSTIC",
+  "v6_archive_sha256": "c6916ac216f01c4f2f41a3a7b2a0866e8fc3b34ba4f64565dab4222c18aea234",
+  "v6_preregistration": "bae2d866c53472d1b113917fad95735e4e46caa6",
+  "worker_blocks": [
+    {
+      "Actor_call_cap": 4622,
+      "cohort": "train",
+      "id": "train_0",
+      "start": 0,
+      "stop": 8
+    },
+    {
+      "Actor_call_cap": 2890,
+      "cohort": "train",
+      "id": "train_1",
+      "start": 8,
+      "stop": 16
+    },
+    {
+      "Actor_call_cap": 3570,
+      "cohort": "train",
+      "id": "train_2",
+      "start": 16,
+      "stop": 24
+    },
+    {
+      "Actor_call_cap": 5139,
+      "cohort": "train",
+      "id": "train_3",
+      "start": 24,
+      "stop": 32
+    },
+    {
+      "Actor_call_cap": 3690,
+      "cohort": "selection",
+      "id": "selection_0",
+      "start": 0,
+      "stop": 8
+    },
+    {
+      "Actor_call_cap": 6054,
+      "cohort": "selection",
+      "id": "selection_1",
+      "start": 8,
+      "stop": 16
+    }
+  ],
+  "world_records": [
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "bf3e5c503050ad55e51becd750d998c9c57d79b40af7a54ee9000f83300ee754"
+      },
+      "e6_actions": {
+        "bytes": 498,
+        "sha256": "f90e451e60a5f0ef83bc3a67a21830e531bab1795333dbbd92cf448fa1e69a26"
+      },
+      "expected_augmented_states": 498,
+      "index": 0
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 182,
+        "sha256": "05773288d7f4712e390765f9d4c280292bb9b5409603bc7b9e21a7199fe3f617"
+      },
+      "e6_actions": {
+        "bytes": 184,
+        "sha256": "364ca2cfe4a3a0ec58e8f0177a3c8bbcd296d628104fa59d94df11223b680f25"
+      },
+      "expected_augmented_states": 184,
+      "index": 1
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 430,
+        "sha256": "164356f93a221253286ddaea92ff6a984d4eb116bb5668351b97c5591e570ad4"
+      },
+      "e6_actions": {
+        "bytes": 632,
+        "sha256": "5b0fe1f4ebef1b6bf6f87199f428a9aed552c74572b3f397f8bb5393835913ac"
+      },
+      "expected_augmented_states": 632,
+      "index": 2
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "625a129678c19560805cd6a0bd8fef08b2f85d9bb484319c2bec2b65328d1e2e"
+      },
+      "e6_actions": {
+        "bytes": 452,
+        "sha256": "b74168d2e60d77d808ba1f9e6bb51f6d75e043b7b2f474b992ee6aca9817ba47"
+      },
+      "expected_augmented_states": 452,
+      "index": 3
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 108,
+        "sha256": "44e3f9dde6802a22cf302304b8beb405506ab35744725b33580f7b1de21b5523"
+      },
+      "e6_actions": {
+        "bytes": 552,
+        "sha256": "0198f41ec754702b64dcf4bdcf58b2873b1241d7fa18813aba678f8311769ebd"
+      },
+      "expected_augmented_states": 552,
+      "index": 4
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 186,
+        "sha256": "0b95af830ae9d7c84279279dd8adf6ebed933b5bcd4cc3f8217624f6eada83f1"
+      },
+      "e6_actions": {
+        "bytes": 766,
+        "sha256": "20c77b2b9d09cad37eb375a4a1126bc5c39c5b547c9559fc58b4edfcfe9c08a9"
+      },
+      "expected_augmented_states": 766,
+      "index": 5
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "cd33e0b914118341f48b152b853882e59df75a6d3e3c31678e6a675b08db187c"
+      },
+      "e6_actions": {
+        "bytes": 485,
+        "sha256": "f3d18db7c2126991f8d1d93581193a6cdef52242d68e896555abe52a47e9df88"
+      },
+      "expected_augmented_states": 485,
+      "index": 6
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "00dc5b7a609398c95f79adf7470e1caac2e1501cfb2a02b4e1ea75dc9d757bf1"
+      },
+      "e6_actions": {
+        "bytes": 1053,
+        "sha256": "5387751be70875640fc8da35ada0ca5a64a23a1471c6475fdf1bca1be988ca4b"
+      },
+      "expected_augmented_states": 1053,
+      "index": 7
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "06d69d2f8d743aeaaff79eca4a32498b504b08432076e7f7f4805ec5fe84285c"
+      },
+      "e6_actions": {
+        "bytes": 365,
+        "sha256": "6196eb1876179392dc0ba2fad2e0679bb092e08bac01bcaefcf39ab33e5cf662"
+      },
+      "expected_augmented_states": 365,
+      "index": 8
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 790,
+        "sha256": "76eccc02f9c619cdd2ff5524abe1f59ac0613eab865171ccd43d13e1363e7156"
+      },
+      "e6_actions": {
+        "bytes": 225,
+        "sha256": "9007203537f710ea2ea8bd1f996d8fd1a5157b9f546bd43977eeccccf265664a"
+      },
+      "expected_augmented_states": 225,
+      "index": 9
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 113,
+        "sha256": "ec35c8051023634cd0b47f9ae1d9b3022afaf04a19281350de85d6a7275526e3"
+      },
+      "e6_actions": {
+        "bytes": 238,
+        "sha256": "864707ca714c1c691b7b7e11a57514681cd81132fdc8eb47c7805953db2dd494"
+      },
+      "expected_augmented_states": 238,
+      "index": 10
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 240,
+        "sha256": "44c0943176c3fecbf9ac986dfe6839255ebe846fe26a163497290482284d1c2b"
+      },
+      "e6_actions": {
+        "bytes": 285,
+        "sha256": "5310c71cb504962667e7f27123478205617a7c6fc1ea0c41cae730a6935113cc"
+      },
+      "expected_augmented_states": 285,
+      "index": 11
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 943,
+        "sha256": "272df6fd74f714e2a51d29b5a182017e927fbfda351ab8bc01e12c564e759057"
+      },
+      "e6_actions": {
+        "bytes": 463,
+        "sha256": "67783503cd0707553bbe9cb03eb507720570fc5dca56d2ff098e694c910922a7"
+      },
+      "expected_augmented_states": 463,
+      "index": 12
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "9db4a3d35e4bb0771f57a27f0b9ce6be85221d11bcf02a8f0987a5ebac7ce4cd"
+      },
+      "e6_actions": {
+        "bytes": 413,
+        "sha256": "412fe6f957b749435f0ccafa9799e3be01b5efff8e0c670b8b549107d3b24b56"
+      },
+      "expected_augmented_states": 413,
+      "index": 13
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 1955,
+        "sha256": "281326136672bcad5b2e48b46736a9ce6c8d91b6b8991e81ab3a6a5be3070818"
+      },
+      "e6_actions": {
+        "bytes": 605,
+        "sha256": "d1276e34853b71a54f19525bc630dbee670fc5cd19c013807d81205b93ec4915"
+      },
+      "expected_augmented_states": 605,
+      "index": 14
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "46def3318a17ec3918f7707f106cf78ef51e07317ac310a766cdc02e43ae3b66"
+      },
+      "e6_actions": {
+        "bytes": 296,
+        "sha256": "335b28e6f21c21ef5e6623baab7ebd189c81b880cc02a86ce8dc2ff198796865"
+      },
+      "expected_augmented_states": 296,
+      "index": 15
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 108,
+        "sha256": "29344228b89ab08754d36a287dc4a7f031be5e7159812071a4be63687f4901b7"
+      },
+      "e6_actions": {
+        "bytes": 459,
+        "sha256": "c72e82e2269942268330e6f174fedd2aa4c5933954ce117eb59abeba68d5cbbd"
+      },
+      "expected_augmented_states": 459,
+      "index": 16
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "8d3aa50778996a7bb22f09860b118461515b9b1d415833575aa9d6d431cd0e9f"
+      },
+      "e6_actions": {
+        "bytes": 171,
+        "sha256": "ac25b35f5a97d23d69fb4cfe3438ea0657739258f7ddf90b512bd5cd1dfce975"
+      },
+      "expected_augmented_states": 171,
+      "index": 17
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "fabdd428aa121b3a9068499456111fbeb9d5123d8d21aa3c0647a92282565b4b"
+      },
+      "e6_actions": {
+        "bytes": 226,
+        "sha256": "296b418a60bdfc3bdc59c6a060e00c100e3b99b4c5f49e0d3dc6938c06b7f58e"
+      },
+      "expected_augmented_states": 226,
+      "index": 18
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 732,
+        "sha256": "08d9037299342f2af801b50a59cedfa8c0c4282ec8f6f745b29a43c6b98ff9c6"
+      },
+      "e6_actions": {
+        "bytes": 529,
+        "sha256": "57b1a22d0d4196e7ef763abf201bbb71458efeaeec2a628ff65012282f1a2ce0"
+      },
+      "expected_augmented_states": 529,
+      "index": 19
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "542cc11a5f1bade81df3a96e8c9e185e00912df72e23a0775a2c44716a3a7a01"
+      },
+      "e6_actions": {
+        "bytes": 639,
+        "sha256": "d2761fb8fdaf72c9246f6cd5e4ea30727e3dc204c5b9581c9794df7d7c7b6dd4"
+      },
+      "expected_augmented_states": 639,
+      "index": 20
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "153083adc1c44e7c11c8db6c155bef91e8769258f9457ef83362ba46f6d448b0"
+      },
+      "e6_actions": {
+        "bytes": 496,
+        "sha256": "3d9cc98e45123134a9cea196765a6958bb749d735d6240d57345920a18aeaef1"
+      },
+      "expected_augmented_states": 496,
+      "index": 21
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 1396,
+        "sha256": "d0c9b73a0a86f54302f74c61323bdd9faed98381d59e25ea1b006cbeac557999"
+      },
+      "e6_actions": {
+        "bytes": 389,
+        "sha256": "627fc52e444da1835378e1818fbc851e628b7f3f4ccc363afa15e54aa1d8b5e1"
+      },
+      "expected_augmented_states": 389,
+      "index": 22
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 675,
+        "sha256": "fa739c96694e74f66553c33cc858378ba085d59eefab5e5b13c2076bdaebd01d"
+      },
+      "e6_actions": {
+        "bytes": 661,
+        "sha256": "afb53c2c4f0588105c7b311c81618759a8e632e037c2291f4d1e42f1cefb27b8"
+      },
+      "expected_augmented_states": 661,
+      "index": 23
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 491,
+        "sha256": "9121ec5a0ce64061687bfc12d99d254a74c82cc52d80efb18113c74de91e5e96"
+      },
+      "e6_actions": {
+        "bytes": 274,
+        "sha256": "7c0cca28babaeb0726e9ec2836c69d679a3183a0871dd0c191217b7436110bae"
+      },
+      "expected_augmented_states": 274,
+      "index": 24
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 2290,
+        "sha256": "94ba4350c4a62d707b0de63927d9df37389dd20e664abed1b7349379f219e3b2"
+      },
+      "e6_actions": {
+        "bytes": 1131,
+        "sha256": "43299dbe974c9667b81f1097be81ebe4b1e220634875bcc3ffbed6f337dedd2c"
+      },
+      "expected_augmented_states": 1131,
+      "index": 25
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 248,
+        "sha256": "b39e3068ae20fa0da766f087b2a01ae846758549e6f899735e02dd36e92d4572"
+      },
+      "e6_actions": {
+        "bytes": 722,
+        "sha256": "b68618c8a36e8135be369e52fc1fc48bc3ee352a4df6a77c2d731fa4e0ac6e9e"
+      },
+      "expected_augmented_states": 722,
+      "index": 26
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 1410,
+        "sha256": "8143e752e26604649533bcc86116b596e0bcfe4e058bef4fa7d41cb257bce9b0"
+      },
+      "e6_actions": {
+        "bytes": 582,
+        "sha256": "637b8f03ae89f6a219b5c45eabdf41188c926ab0fd6d144bfd112bb61cdedb24"
+      },
+      "expected_augmented_states": 582,
+      "index": 27
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 1161,
+        "sha256": "99eed4596dcc5671f6de242879aae70cbb434f8a1524fe3ca1b6f48900e71cb7"
+      },
+      "e6_actions": {
+        "bytes": 757,
+        "sha256": "5f084de624d59cfd0fa25a510b2b149ab404fc28908fdf65e53872831c4c8c2f"
+      },
+      "expected_augmented_states": 757,
+      "index": 28
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 242,
+        "sha256": "90589e29cdf6810b00dee2939e4a141ceea51d75a7bb940aaf7e175584ac2940"
+      },
+      "e6_actions": {
+        "bytes": 483,
+        "sha256": "5f0c8e930d5782360c6c3095ae9e231f5b56d3fd5c4f6a114dfa736c4dd23f8b"
+      },
+      "expected_augmented_states": 483,
+      "index": 29
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 108,
+        "sha256": "cf6d9dfa12f9ec15c21758fdbae00268234d903e0965a6da2bd58f094d1cd4dd"
+      },
+      "e6_actions": {
+        "bytes": 616,
+        "sha256": "1a29ad831d761f5ac151b55afbca81e8704e62f373249f3365f4f2e71e3de8e4"
+      },
+      "expected_augmented_states": 616,
+      "index": 30
+    },
+    {
+      "cohort": "train",
+      "e6_PMF": {
+        "bytes": 566,
+        "sha256": "d642af808bc76e1ac752f27d86d0de9c1b52c326adb5a76a798846524e5dba79"
+      },
+      "e6_actions": {
+        "bytes": 574,
+        "sha256": "50a095016ebbd03b7b5d350648c63810c89d71559ae66f240c2781df0db7a400"
+      },
+      "expected_augmented_states": 574,
+      "index": 31
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "6140c9976eebbaf54347b06fd88beca856e7e3050b83688448e3f47ee930b3f0"
+      },
+      "e6_actions": {
+        "bytes": 465,
+        "sha256": "bac5f4ea43aa4f372aa716c84f9a14219901b3ea2f43fc9e4d010538407a8764"
+      },
+      "expected_augmented_states": 465,
+      "index": 0
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 108,
+        "sha256": "6a92ce6497bdc7811a979991dea985f3dfc2da7b4e2e34af15722f2e07ef9f19"
+      },
+      "e6_actions": {
+        "bytes": 472,
+        "sha256": "230ba8863b3c2bb26c6485df4e1fd26091737687d13ffba84904c29d5eac0dd7"
+      },
+      "expected_augmented_states": 472,
+      "index": 1
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "65687d9216b1fcad39bdd495258e92b41801e53c712ad63cccdf5f4f31b44e85"
+      },
+      "e6_actions": {
+        "bytes": 351,
+        "sha256": "e19718f3d46021ce3b462e2f4aac9fee94fe8ec213a2c19b26d2fce7281a27ba"
+      },
+      "expected_augmented_states": 351,
+      "index": 2
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 106,
+        "sha256": "119163f192e6e28312de49403d45b0c81f549cdd807e4a4c9e14325c3ad37aca"
+      },
+      "e6_actions": {
+        "bytes": 406,
+        "sha256": "4a341f7eea35b166d80e34a7b49884fa2baf2122ff205023f983937d7d788fe5"
+      },
+      "expected_augmented_states": 406,
+      "index": 3
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "d2843e20b347c4cbbb5ddefc53582d804bb17f5e17674725aec6addc50c69eb2"
+      },
+      "e6_actions": {
+        "bytes": 685,
+        "sha256": "8a730327d522d3013a0b46220bc016fe3387804a2b6d6a44e922872ff3c262ef"
+      },
+      "expected_augmented_states": 685,
+      "index": 4
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "f648a056300d8263514921e5fa8fa8588683c4e9b5dd2a0fd4e9f4fc17d197ad"
+      },
+      "e6_actions": {
+        "bytes": 598,
+        "sha256": "fd36b719724d8c56e1132493ff7dd86862611bef228e56f461edecf547990dd6"
+      },
+      "expected_augmented_states": 598,
+      "index": 5
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 109,
+        "sha256": "dd0bbca7f00dd6f201fa7ca6cf544508d2ab2ea9b4dce64bdfacaeb7a9c975f1"
+      },
+      "e6_actions": {
+        "bytes": 333,
+        "sha256": "99d8b71aac8d6b8ab0861af1f25080a0356eeb6fb7a911b407473c42f6a6d2be"
+      },
+      "expected_augmented_states": 333,
+      "index": 6
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 242,
+        "sha256": "205e605d2446fd9683b1a406103cb632e1f468546ec453fedf34bd4f277f8bf9"
+      },
+      "e6_actions": {
+        "bytes": 380,
+        "sha256": "deec84ab33b46ea45db3896986a32778d338944150ac231b682e59986650588a"
+      },
+      "expected_augmented_states": 380,
+      "index": 7
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 113,
+        "sha256": "b45466c7144c68214bdc95613a1947bb6a924432f1e5705aaa07b87c7b98d457"
+      },
+      "e6_actions": {
+        "bytes": 1070,
+        "sha256": "7ebfe0da8062d0d40688572b606b53ab429c30ae8cc92186afbe96f2bcbf9188"
+      },
+      "expected_augmented_states": 1070,
+      "index": 8
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "f5265beae4af9156e5053099609e10c874e1b915de75986f9bbcae31c2b82d0a"
+      },
+      "e6_actions": {
+        "bytes": 244,
+        "sha256": "61d5567bbbbfbea91985cf8f858aa1f5253a2ece1e69f38ea5f3cabf4111be5d"
+      },
+      "expected_augmented_states": 244,
+      "index": 9
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "077d573402fb7a52ce7e85718f68d9907bfea726930c55b1570a06f2c1cf9e3f"
+      },
+      "e6_actions": {
+        "bytes": 1056,
+        "sha256": "2e05c9b0547cc33ab683ac863d2cb27ff0ddf644ebfb53b9f1fff19cd783c075"
+      },
+      "expected_augmented_states": 1056,
+      "index": 10
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 109,
+        "sha256": "5ba650d3cb5a18ce2d4e560b22f0d40e03e4d634f876b9cb7f96781b2b78a6f2"
+      },
+      "e6_actions": {
+        "bytes": 597,
+        "sha256": "158d3201959635cd01fcaf4b52a35eb5f87291296909b7c8685da2c8c8831055"
+      },
+      "expected_augmented_states": 597,
+      "index": 11
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 108,
+        "sha256": "11373cc58f5a1a3372168ef97cbea7608de663ab4048ce492e2dea8d93c38bb4"
+      },
+      "e6_actions": {
+        "bytes": 894,
+        "sha256": "b49544205697f384e81f2a51e34bac60dfb0bda959d7f45709937bf5ea92eff8"
+      },
+      "expected_augmented_states": 894,
+      "index": 12
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 113,
+        "sha256": "809dc4c1e3596103f358d804b6b9bccbcd30a34cf55fec10ebb8e4ec2d9ba9e3"
+      },
+      "e6_actions": {
+        "bytes": 922,
+        "sha256": "eaffc8e25ce85f46f21799265a221597c64012776aee33d8e8b4d7027b7d4667"
+      },
+      "expected_augmented_states": 922,
+      "index": 13
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "3e2a345d60dd5633711badd946028965c25da2b1982a8cb988bd21a1d36be825"
+      },
+      "e6_actions": {
+        "bytes": 647,
+        "sha256": "b835d724678d0ca16a37b6a43a3cb392b298cb00fbb47e8b279499742cf75558"
+      },
+      "expected_augmented_states": 647,
+      "index": 14
+    },
+    {
+      "cohort": "selection",
+      "e6_PMF": {
+        "bytes": 110,
+        "sha256": "3b9f6e49f7b63593a7c6d1ebb4050979b63227f84bddf5201452b7059927c640"
+      },
+      "e6_actions": {
+        "bytes": 624,
+        "sha256": "d7cfa2582c100e60a8a4d3137dc5b0161e14c102d3957f5da1268563824f42ce"
+      },
+      "expected_augmented_states": 624,
+      "index": 15
+    }
+  ]
+}

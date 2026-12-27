@@ -1,0 +1,57 @@
+{
+  "actual": {
+    "argv": [
+      "<RESEARCH_ROOT>/pythia_lan_v1/env/bin/python",
+      "-I",
+      "-S",
+      "-B",
+      "<RESEARCH_ROOT>/e6_full_actor_bias_local_event_v2/RUN.py",
+      "<FINAL_REQUEST_SHA256>",
+      "<ROOT_ACTUAL_APPROVAL_SHA256>"
+    ],
+    "candidate_pin_current": null,
+    "input_binding_current": null,
+    "limits": {
+      "CPU_hard_seconds": 65,
+      "CPU_soft_seconds": 60,
+      "address_space_bytes": 1073741824,
+      "affinity_cpus": 1,
+      "alarm_seconds": 75,
+      "artifact_file_bytes": 8388608,
+      "artifact_total_bytes": 67108864,
+      "cgroup_cpu_percent_max": 100,
+      "cgroup_memory_max_bytes": 1073741824,
+      "host_mem_available_min_bytes": 4294967296,
+      "nice_minimum": 19,
+      "outer_grace_seconds": 5,
+      "outer_seconds": 90,
+      "output_fs_free_min_bytes": 268435456
+    },
+    "operation_key": "wsp-3b67-e6-full-actor-bias-equivalence-v1-q1",
+    "runs": 1
+  },
+  "dispatch_authorized": false,
+  "environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "schema": "hepta.e6.full-actor-bias.commands-prepared.v1",
+  "staged_root": "<RESEARCH_ROOT>/e6_full_actor_bias_local_event_v2",
+  "tiny": {
+    "original_job": "1a2b155016a-d253-2d94c",
+    "original_request": {
+      "bytes": 733,
+      "sha256": "19bb40ff1f36588d54a95f5cfafe76b454acc5f616ad80e23a1ac104229c57ea"
+    },
+    "original_result": {
+      "bytes": 40490,
+      "sha256": "534febf5cf4a18060717a6f53c16f09d107c094781d33f8fcbf9e8d229f200b5"
+    },
+    "reason": "Inherited exact eight-method/35-API tiny; no repeat authorized for upstream literal-only change.",
+    "runs": 0
+  }
+}
