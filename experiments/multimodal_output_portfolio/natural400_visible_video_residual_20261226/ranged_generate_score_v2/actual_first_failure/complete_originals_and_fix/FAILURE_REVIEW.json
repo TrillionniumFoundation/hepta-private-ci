@@ -1,0 +1,123 @@
+{
+  "schema": "natural400.generation-v2-actual-failure-review.v1",
+  "complete_readonly_handoff": true,
+  "normal_job": "1a2b4f9d842-d253-37154",
+  "normal_exit": 1,
+  "normal_no_timeout": true,
+  "normal_streams": {
+    "stdout": {
+      "bytes": 517,
+      "sha256": "03c1af5837f9af54a8574fa10b6cf39b97c95e9944e8a968fb78c5f4404104f3"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "archive": {
+    "bytes": 2267547,
+    "sha256": "8c86f27822b9db372bd67942bfbf9d19c84553df0de05856697f136510f33dd1"
+  },
+  "archive_member_count": 177,
+  "independently_read_all_archive_members": true,
+  "source_commit": "8fc6244e763113d21e8841114b7e8a694e8d6f90",
+  "source_manifest": {
+    "bytes": 8187,
+    "sha256": "b85b417b91cc11a8bf75e0357229fc1d86feb4bb88bee0f94d866872bb908d20"
+  },
+  "source_file_count": 53,
+  "all_source_bytes_before_after_equal": true,
+  "input": {
+    "bytes": 14714,
+    "sha256": "c55069cc2534f20bd865f00af96152663d0e02fda78952cf07623944bde270c1"
+  },
+  "publication": {
+    "bytes": 816,
+    "sha256": "5af049c63b84857b3ec041cd8885bdb41b648dd4ffed000146d9f04b791a1230"
+  },
+  "normal_wall_seconds_from_timestamps": 13.266,
+  "outer_wall_seconds": 11.573295666001286,
+  "science_wall_seconds": 8.518785182999636,
+  "observed_actual_prefix": {
+    "finalization_errors": [],
+    "generation": null,
+    "generation_closed": false,
+    "primary_error": {
+      "message": "Keep the actual cooperative failure",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-range-generate-score-29c21622-20261226-v2/source/run_range_generate_score.py\", line 87, in main\n    observed,embedding,cohort_sources,encoder_inputs,encoder_proof=encoder(\n                                                                   ^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-range-generate-score-29c21622-20261226-v2/source/range_stage_inputs.py\", line 44, in encoder\n    return recovered_encoder(entry,source,reader,output)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-range-generate-score-29c21622-20261226-v2/source/range_recovered_encoder.py\", line 103, in encoder\n    prior=admit_prior(source,reader,output);fixed=prior[\"fixed\"]\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-range-generate-score-29c21622-20261226-v2/source/range_recovered_prior.py\", line 45, in admit_prior\n    need(failure.get(\"type\")==\"RuntimeError\"\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-range-generate-score-29c21622-20261226-v2/source/range_stage_common.py\", line 22, in need\n    raise ValueError(why)\nValueError: Keep the actual cooperative failure\n",
+      "type": "ValueError"
+    },
+    "private_original_open_attempts": 0,
+    "result_returned": false,
+    "scoring": null
+  },
+  "source_order_inference": {
+    "failed_at": "range_recovered_prior.admit_prior historical failure metadata gate",
+    "generation_Store_created": false,
+    "generation_or_scoring_wrapper_calls_entered": false,
+    "owner_restore_entered": false,
+    "new_foundation_model_entry": false,
+    "observed_ledger_nulls_preserved": true,
+    "target_reads_observed": 0
+  },
+  "historical_clauses": {
+    "failure_type_RuntimeError": true,
+    "failure_message_exact": true,
+    "old_process_and_receipt_FAILED": true,
+    "old_PROCESS_finalization_errors_empty": true,
+    "V2_incorrect_old_RECEIPT_finalization_errors_empty": false,
+    "old_job_before_after": true,
+    "old_target_reads_zero": true,
+    "old_no_automatic_retry": true,
+    "old_source_after_same": true
+  },
+  "exact_old_receipt_finalization_errors": [
+    {
+      "message": "Phase did not finish successfully",
+      "stage": "phase_finalization",
+      "type": "RuntimeError"
+    }
+  ],
+  "old_receipt_pin": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/first_encoder_v3/RECEIPT.json",
+    "bytes": 2941,
+    "sha256": "10d41af8278e427f7e8ae81a223c6b5fe53ba18562724b40287f1d12b3d011f7"
+  },
+  "accepted_erp_prior_source": {
+    "bytes": 23262,
+    "sha256": "a600092a7cf254e6843772036fa2a8e3c5905ebc4668d3d4387ec65bbb071535"
+  },
+  "accepted_erp_prior_semantics": "Its fixed receipt hash remains enforced; it does not incorrectly demand empty receipt.finalization_errors. New consumer will require the exact already-pinned phase_finalization row, not arbitrary errors.",
+  "actual_child_finalization_errors": [
+    {
+      "message": "Phase did not finish successfully",
+      "stage": "output_finish",
+      "type": "RuntimeError"
+    }
+  ],
+  "child_output_finish_explanation": "fresh_io.Output.finish intentionally raises after writing FAILED PROCESS/OUTPUT_INDEX; this was then separately recorded in CHILD_RECEIPT. These errors are not erased or relabelled as I/O success.",
+  "minimal_admission_fix": {
+    "before": {
+      "bytes": 6959,
+      "sha256": "1de4944a6f8d5e4dd99f907d589d3b3fb4fbfd99d1e5ff97254b3f181761d9a9"
+    },
+    "after": {
+      "bytes": 7080,
+      "sha256": "ac73dfac54a40f542827c35156acb169944064a715b4c32b0891cf4a2bf35e83"
+    },
+    "patch": {
+      "bytes": 885,
+      "sha256": "821f6b51b522d423e32018ad15387c5ad70bc90707e3993eb9ad084ce9913891"
+    },
+    "AST_compile_only": true,
+    "algorithm_execution": 0,
+    "same_original_control_archive_source_pins": true
+  },
+  "separate_grouped_storage_candidate": "Not part of this exact admission patch; it remains a separately reviewable V3 storage delta.",
+  "new_science": 0,
+  "new_target_reads": 0,
+  "new_h_processes": 0,
+  "replayed_qualification": 0,
+  "original_status_relabelled": false,
+  "whole_archive_static_private_flag": "Original receipt private_target_originals_included=true is preserved as the generic archive field; actual verified path inventory and prefix show no target bodies or generation returns."
+}

@@ -1,0 +1,13 @@
+--- v2/range_recovered_prior.py
++++ v3/range_recovered_prior.py
+@@ -45,7 +45,9 @@
+     need(failure.get("type")=="RuntimeError"
+          and failure.get("message")=="Before-next-operation resource boundary"
+          and process.get("status")==receipt.get("status")=="FAILED"
+-         and process.get("finalization_errors")==[] and receipt.get("finalization_errors")==[]
++         and process.get("finalization_errors")==[]
++         and receipt.get("finalization_errors")==[{"message":"Phase did not finish successfully",
++             "stage":"phase_finalization","type":"RuntimeError"}]
+          and receipt.get("normal_job_before")==receipt.get("normal_job_after")==fixed["normal_job"]
+          and receipt.get("target_reads")==0 and receipt.get("automatic_retry") is False
+          and controls["SOURCE_AFTER.json"].get("same") is True,"Keep the actual cooperative failure")

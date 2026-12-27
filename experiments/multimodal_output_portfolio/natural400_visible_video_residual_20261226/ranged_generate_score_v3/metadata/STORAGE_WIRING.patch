@@ -1,0 +1,697 @@
+--- v2/execute_range_generate_score.py
++++ v3/execute_range_generate_score.py
+@@ -14,6 +14,74 @@
+ from fresh_io import canonical,parse,stable,write,relative
+ from range_stage_common import need,identity,PYTHON,COMMIT
+ from range_stage_archive import source_originals,file_identity,preserve
++from range_group_storage import close_control,PURE_PROFILE
++
++def grouped_gate(root,values,members,result,source):
++    """Independent stdlib control checks; the child already expanded all typed graphs."""
++    contract=parse(source["GROUP_STORAGE_CONTRACT.json"])
++    admission=values["GROUP_STORAGE_ADMISSION.json"]
++    need(admission.get("passed") is True and admission.get("pure_profile")==PURE_PROFILE
++         and admission.get("shared_modules")==contract["shared_modules"]
++         and admission.get("actual_qualification")==contract["actual_qualification"]
++         and admission.get("new_qualification_executions")==0,
++         "Same actual qualified group implementation, without qualification replay")
++    r=result["actual_paid_router_repairs"]
++    complete_captures=complete_frames=0
++    for phase,captures,calls in (("generation",1220+36*r,560+18*r),("scoring",503,176)):
++        title=phase.upper();folder=phase+"_returns"
++        close_return=values[title+"_GROUP_CLOSE_RETURN.original.json"]
++        checkpoint,close=close_control(root/folder,close_return,captures,2)
++        need(members[folder+"/GROUP_CLOSE.json"]=={k:checkpoint[k] for k in ("bytes","sha256")}
++             and members[folder+"/"+close["file"]["name"]]=={k:close["file"][k] for k in ("bytes","sha256")},
++             "Full independently hashed frames and final close match the actual ACK")
++        typed=values[title+"_TYPED_READBACK.json"]
++        rows=typed["captures"]
++        need(typed.get("schema")=="natural400.generation-group-full-typed-readback.v3"
++             and typed.get("phase")==phase and typed.get("passed") is True and typed.get("error") is None
++             and typed.get("checkpoint")==checkpoint and typed.get("all_complete_typed_captures_read") is True
++             and typed.get("capture_count")==typed.get("expected_capture_count")==len(rows)==captures
++             and typed.get("event_count")==2
++             and typed.get("actual_call_count")==typed.get("expected_call_count")==typed.get("request_count")==calls
++             and typed.get("actual_returned_recorded_durable_agree") is True
++             and typed.get("raw_words_recomputed") is False and typed.get("model_or_codec_replayed") is False
++             and [row["capture_sequence"] for row in rows]==list(range(1,captures+1))
++             and [row["frame_sequence"] for row in rows]==list(range(1,captures+1))
++             and len({row["name"] for row in rows})==captures,
++             "Actual exhaustive typed inventory and exact complete-return counts")
++        counts=result["actual_"+phase]
++        prefix=values["ACTUAL_PREFIX.json"][phase]
++        for field in ("calls","arithmetic","logging_errors","last_call_id","open_call_ids",
++                "actual_returned_calls","recorded_return_calls","durable_return_calls",
++                "recorded_by_role","retained_by_role","pending_return_ids",
++                "actual_returned_without_complete_capture_ids"):
++            need(prefix[field]==counts[field],"Finalization cannot alter the actual callback ledger")
++        need(counts["frontier"]["durable_frames"]==counts["frontier"]["completed_frames"]==captures
++             and counts["frontier"]["durable_bytes"]==counts["frontier"]["append_bytes"]
++             and prefix["frontier"]["durable_frames"]==prefix["frontier"]["completed_frames"]==captures+2
++             and prefix["frontier"]["durable_bytes"]==prefix["frontier"]["append_bytes"]==close["file"]["bytes"]
++             and prefix["frontier"]["pending_complete_frames"]==0
++             and prefix["frontier"]["open_frame"] is None and prefix["frontier"]["poisoned"] is False,
++             "Only the two final events advance the complete phase frontier")
++        accounting=values["ACTUAL_STORAGE_ACCOUNTING.json"][phase]
++        need(accounting["close_attempted"] is True and accounting["close_report"]==close
++             and accounting["close_error"] is None
++             and accounting["capture_names_recorded"]==captures
++             and accounting["timing"]["captures_recorded"]==accounting["timing"]["captures_retained"]==captures
++             and accounting["timing"]["events_recorded"]==accounting["timing"]["events_durable"]==2
++             and accounting["timing"]["store_failed"] is False
++             and accounting["timing"]["writer_poisoned"] is False
++             and accounting["timing"]["writer_closed"] is True
++             and accounting["timing"]["group_frontier"]==close["frontier"],
++             "Actual resource accounting belongs to this immutable acknowledged phase")
++        complete_captures+=captures;complete_frames+=captures+2
++    need(result.get("storage_profile")==PURE_PROFILE
++         and result.get("actual_complete_captures")==complete_captures==1723+36*r
++         and result.get("actual_complete_frames")==complete_frames==1727+36*r
++         and result.get("actual_final_events")==4
++         and result.get("per_call_append_claimed_durable") is False,
++         "New grouped resource counts do not change scientific calls")
++    return {"captures":complete_captures,"frames":complete_frames,"events":4,
++            "all_typed_captures_verified_by_child":True,"all_frame_files_hashed_by_outer":True}
+ 
+ def child_gate(root,source,args):
+     need(not any((root/n).exists() for n in ("FAILURE.json","FINALIZATION_FAILURE.json",
+@@ -22,7 +90,10 @@
+     values={n:parse(stable(root/n,8*1024**2)) for n in (
+         "RESULT.json","PROCESS.json","OUTPUT_INDEX.json","CHILD_RECEIPT.json","SCIENCE_FILE_MANIFEST.json",
+         "SOURCE_AFTER.json","GENERATION_CLOSED.json","SCORING_SAVED_READBACK.json","TARGET_RELEASE_RECEIPT.json",
+-        "ACTUAL_PREFIX.json","ADMISSION.json")}
++        "ACTUAL_PREFIX.json","ADMISSION.json","GROUP_STORAGE_ADMISSION.json",
++        "GENERATION_TYPED_READBACK.json","SCORING_TYPED_READBACK.json",
++        "GENERATION_GROUP_CLOSE_RETURN.original.json","SCORING_GROUP_CLOSE_RETURN.original.json",
++        "ACTUAL_STORAGE_ACCOUNTING.json","ACTUAL_RESOURCE_USAGE.json")}
+     mf=values["SCIENCE_FILE_MANIFEST.json"]
+     need(mf.get("primary_error") is None and mf.get("finalization_errors")==[],"Science manifest finalized")
+     for name,pin in mf["members"].items():
+@@ -46,7 +117,7 @@
+     after=values["SOURCE_AFTER.json"]
+     need(after.get("same") is True and after.get("files")=={k:identity(v) for k,v in source.items()},
+          "Every frozen source byte unchanged")
+-    need(result.get("schema")=="natural400.ranged-generate-score.result.v2"
++    need(result.get("schema")=="natural400.ranged-generate-score.result.v3"
+          and result.get("status")=="PASSED" and result.get("actual_source_commit")==args.commit
+          and result.get("source_manifest_sha256")==args.source_manifest
+          and result.get("input_binding_sha256")==args.inputs_sha256
+@@ -69,13 +140,22 @@
+         count=0
+         for name,row in ledger["calls"].items():
+             need(name.startswith(phase+":") and row["failed"]==row["refused_before_call"]==0
+-                 and row["requested"]==row["attempted"]==row["returned"]==ledger["retained_by_role"][name],
+-                 "Actual attempted/returned/retained wrapper accounting")
++                 and row["requested"]==row["attempted"]==row["returned"]
++                     ==ledger["recorded_by_role"][name]==ledger["retained_by_role"][name],
++                 "Actual attempted/returned/recorded/durable wrapper accounting")
+             count+=row["returned"]
+-        need(count==total,"Complete actual wrapper count")
++        need(count==total==ledger["actual_returned_calls"]==ledger["recorded_return_calls"]
++             ==ledger["durable_return_calls"]
++             and ledger["pending_return_ids"]==ledger["actual_returned_without_complete_capture_ids"]==[],
++             "Complete actual wrapper count, with no pending tail promoted")
+     closed=values["GENERATION_CLOSED.json"];released=values["TARGET_RELEASE_RECEIPT.json"]
+-    need(closed.get("complete") is True and closed.get("bundles")==48 and closed.get("hard_payloads")==192
++    need(closed.get("schema")=="natural400.ranged-generation-closed.v3"
++         and closed.get("complete") is True and closed.get("bundles")==48 and closed.get("hard_payloads")==192
+          and closed.get("target_bodies_opened")==0 and closed.get("storage_closed_before_readback") is True
++         and closed.get("group_acknowledged_complete") is True
++         and closed.get("all_complete_typed_captures_read") is True
++         and closed.get("complete_typed_capture_count")==1220+36*r
++         and closed.get("typed_readback")==identity(stable(root/"GENERATION_TYPED_READBACK.json",8*1024**2))
+          and len(closed["payload_records"])==48 and released.get("complete") is True
+          and released.get("generation_closed")==identity(stable(root/"GENERATION_CLOSED.json",4*1024**2))
+          and released.get("original_target_descriptor_reads")==16
+@@ -88,11 +168,17 @@
+                  "All 192 final hard payloads still exact")
+     readback=values["SCORING_SAVED_READBACK.json"]
+     need(readback.get("passed") is True and len(readback.get("returns",[]))==2
++         and readback.get("group_acknowledged_complete") is True
++         and readback.get("all_complete_typed_captures_read") is True
++         and readback.get("complete_typed_capture_count")==503
++         and readback.get("typed_readback")==identity(stable(root/"SCORING_TYPED_READBACK.json",8*1024**2))
+          and readback.get("original_values_recomputed") is False and readback.get("model_or_codec_replayed") is False,
+          "Complete original scalar/Fraction results were read back")
++    grouped=grouped_gate(root,values,mf["members"],result,source)
+     return {"status":"PASSED","RESULT":identity(stable(root/"RESULT.json",8*1024**2)),
+             "actual_wrapper_calls":736+18*r,"actual_bundles":48,"actual_payloads":192,
+-            "all_science_members_verified":len(mf["members"]),"new_model_or_scoring_replays":0}
++            "all_science_members_verified":len(mf["members"]),"new_model_or_scoring_replays":0,
++            "grouped_storage":grouped}
+ 
+ def main():
+     p=argparse.ArgumentParser()
+@@ -122,7 +208,7 @@
+         write(root/"ROOT_ACTUAL_PUBLICATION.original.json",pub_raw)
+         write(root/"INPUT_BINDING.original.json",input_raw)
+         pub=parse(pub_raw)
+-        need(pub.get("schema")=="natural400.ranged-generate-score.authorization.v2"
++        need(pub.get("schema")=="natural400.ranged-generate-score.authorization.v3"
+              and pub.get("actual_source_commit")==args.commit and pub.get("source_manifest_sha256")==args.source_manifest
+              and pub.get("input_binding_sha256")==args.inputs_sha256==identity(input_raw)["sha256"]
+              and pub.get("host")=="desktop" and pub.get("role")=="generate_all_then_score"
+@@ -209,7 +295,7 @@
+         try:archive=preserve(root,plan,primary,errors)
+         except BaseException as other:note("full_original_archive",other)
+     passed=primary is None and not errors and gate is not None and archive is not None
+-    receipt={"schema":"natural400.ranged-generate-score.outer-receipt.v2","status":"PASSED" if passed else "FAILED",
++    receipt={"schema":"natural400.ranged-generate-score.outer-receipt.v3","status":"PASSED" if passed else "FAILED",
+         "actual_source_commit":args.commit,"source_manifest_sha256":args.source_manifest,
+         "input_binding_sha256":args.inputs_sha256,"normal_job_before":job,
+         "normal_job_after":os.environ.get("HEPTA_RUNTIME_JOB_ID"),
+--- v2/range_generation_gate.py
++++ v3/range_generation_gate.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ from fresh_io import canonical,parse,stable
+ from range_stage_common import need,identity
+-from n4_return_reader import read_capture,read_events
++from range_group_storage import read_closed
+ import fresh_generate as generation
+ 
+ def expected_generation_calls(repaired):
+@@ -21,10 +21,18 @@
+          "Only the declared actual wrapper calls; no omitted open or logging failures")
+     for key,count in want.items():
+         need(record["calls"][key]=={"requested":count,"attempted":count,"returned":count,
+-             "failed":0,"refused_before_call":0} and record["retained_by_role"].get(key)==count,
+-             "Actual requests/attempts/returns/retention agree: "+key)
+-    need(set(record["retained_by_role"])==set(want),"No extra retained operator")
+-    return sum(expected.values())
++             "failed":0,"refused_before_call":0} and record["recorded_by_role"].get(key)==count
++             and record["retained_by_role"].get(key)==count,
++             "Actual requests/attempts/returns/recorded/durable agree: "+key)
++    total=sum(expected.values())
++    need(set(record["recorded_by_role"])==set(record["retained_by_role"])==set(want)
++         and record["actual_returned_calls"]==record["recorded_return_calls"]
++             ==record["durable_return_calls"]==total
++         and record["pending_return_ids"]==record["actual_returned_without_complete_capture_ids"]==[]
++         and record["frontier"]["pending_complete_frames"]==0
++         and record["frontier"]["open_frame"] is None and record["frontier"]["poisoned"] is False,
++         "Only the complete flushed actual ledger may become a success result")
++    return total
+ 
+ def export_payloads(cohort,gate,output):
+     need(generation.ready(cohort)==gate,"Complete live generation before export")
+@@ -91,13 +99,16 @@
+         need(type(v) is dict and set(v)=={"object_id","tuple"},"Exact saved tuple")
+         return v["tuple"]
+ 
+-def close_readback(cohort,gate,payloads,meter_record,capture_name,root,output,storage_closed):
+-    need(storage_closed is True and generation.ready(cohort)==gate,
++def close_readback(cohort,gate,payloads,meter_record,capture_name,root,output,
++                   close_return,capture_names):
++    need(generation.ready(cohort)==gate,
+          "Closed original store and complete live cohort")
+     repaired=sum(int(row[2]["decision"]["repair"]) for row in cohort)
+     total=check_meter(meter_record,"generation",expected_generation_calls(repaired))
+     need(total==560+18*repaired,"Frozen science count expression")
+-    got=read_capture(Path(root),capture_name)
++    selected,typed=read_closed(Path(root),capture_names,(capture_name,),"generation",meter_record,
++        close_return,1220+36*repaired,total,output)
++    got=selected[capture_name]
+     receipt=got["manifest"]
+     need(receipt["name"]==capture_name and receipt["status"]=="complete","Complete all-generation snapshot")
+     graph=GraphView(got["value"]);top=graph.fields(got["value"])
+@@ -130,17 +141,15 @@
+                 descs.append({k:record[k] for k in ("name","bytes","sha256")})
+             checked.append({"ordinal":i,"arm_index":a,"mode":actual["mode"],
+                             "generation_identity":actual["identity"],"payloads":descs})
+-    events=list(read_events(root))
+-    need(len(events)>=2 and events[-2]["tag"]=="final_actual_counts"
+-         and events[-1]["tag"]=="complete_return_index","Actual return index was the final store event")
+-    # Event data are compact canonical values. Their full originals remain in the closed frames.
+-    need(events[-2]["data"]==meter_record,"Actual final generation ledger persisted")
+-    proof={"schema":"natural400.ranged-generation-closed.v1","complete":True,
++    proof={"schema":"natural400.ranged-generation-closed.v3","complete":True,
+         "capture_name":capture_name,"capture_sequence":receipt["capture_sequence"],
+         "complete_capture_manifest_sha256":receipt["frame"]["manifest_sha256"],
+         "rows":16,"bundles":48,"hard_payloads":192,"payload_records":checked,
+         "actual_routed_repairs":repaired,"actual_wrapper_calls":total,"actual_counts":meter_record,
+         "generation_gate":gate,"storage_closed_before_readback":True,
++        "group_close":typed["checkpoint"],"group_acknowledged_complete":True,
++        "all_complete_typed_captures_read":True,"complete_typed_capture_count":typed["capture_count"],
++        "typed_readback":identity(stable(output.root/"GENERATION_TYPED_READBACK.json",8*1024**2)),
+         "full_capture_arrays_verified":len(got["array_bytes"]),
+         "full_capture_byte_objects_verified":len(got["byte_values"]),
+         "target_bodies_opened":0,"owner_parameter_updates":0,
+--- /dev/null
++++ v3/range_group_storage.py
+@@ -0,0 +1,186 @@
++"""Qualified grouped storage; appends are not durable receipts or science success."""
++import math
++from pathlib import Path
++import time
++from fresh_io import parse,stable
++from range_stage_common import need,identity,path_root
++from n4_return_pack import PURE_PROFILE,MAX_META,admit_group_checkpoint
++
++GENERATION_OPERATIONS=(
++    "fresh_admit_observed","residual_missing","residual_input_forward",
++    "residual_q_initial","residual_state_words","residual_root_heads",
++    "fresh_visible_geometry","fresh_fixed_decision","fresh_actual_compose",
++    "fresh_path_tariff","fresh_video_block","fresh_video_complete","fresh_hard_video_check")
++SCORING_OPERATIONS=("fresh_actual_target_decode","fresh_actual_joint_quality",
++                    "fresh_external_exp","fresh_analytic_H_decision")
++
++def admit_shared_storage(source,entry,encoder_proof,reader,output):
++    """Reuse the actual qualification already admitted through the complete encoder."""
++    contract=parse(source["GROUP_STORAGE_CONTRACT.json"])
++    inherited=parse(source["ENCODER_RECOVERY_CONTRACT.json"])
++    need(contract.get("schema")=="natural400.generation-group-storage.v3"
++         and contract.get("pure_profile")==PURE_PROFILE
++         and contract["shared_modules"]==inherited["shared_storage_modules"],
++         "Same five qualified modules and explicit new research profile")
++    for name,pin in contract["shared_modules"].items():
++        need(identity(source[name])==pin==entry["source_members"][name],
++             "Actual generation and successful encoder use the identical qualified storage")
++    root=path_root(entry["root"])
++    shared=parse(reader.read(root,"source/SHARED_STORAGE_CONTRACT.json",
++        entry["source_members"]["SHARED_STORAGE_CONTRACT.json"],"generation_storage_upstream_contract.json"))
++    prior=contract["actual_qualification"]
++    normal=encoder_proof["actual_storage_qualification_normal"]
++    need(shared["qualification_source_manifest_sha256"]==prior["source_manifest_sha256"]
++         and shared["qualification_executor_manifest_sha256"]==prior["executor_manifest_sha256"]
++         and shared["shared_modules"]==contract["shared_modules"]
++         and shared["case_names"]==inherited["storage_case_names"]
++         and normal["job_id"]==prior["normal_job_id"]
++         and normal["status"]==prior["normal_status"] and normal["logs"]==prior["normal_logs"]
++         and normal["exit_code"]==0 and normal["complete"] is True and normal["durable"] is True,
++         "Actual successful pure10 V2 identity, including the fully checked normal streams")
++    report={"schema":"natural400.generation-storage-admission.v3","passed":True,
++        "pure_profile":PURE_PROFILE,"shared_modules":contract["shared_modules"],
++        "actual_qualification":prior,"normal":normal,
++        "complete_qualification_admitted_via_successful_encoder":True,
++        "new_qualification_executions":0,
++        "scope":"Fixed pure/read-only callbacks only; this is not a purity proof for arbitrary callbacks."}
++    output.json("GROUP_STORAGE_ADMISSION.json",report)
++    return report
++
++def capture_names_after_close(store):
++    need(store.close_attempted is True and store.close_error is None
++         and store.close_report is not None and store.writer.closed is True,
++         "One completed group close before any successful readback")
++    rows=store.capture_status
++    need(set(rows)==store.names and len(rows)==store.captures_recorded==store.captures_retained,
++         "Every attempted capture belongs to the complete acknowledged store")
++    need(all(row["recorded"] is True and row["durable"] is True for row in rows.values()),
++         "No pending capture is promoted by its append return")
++    return tuple(sorted(rows,key=lambda name:rows[name]["frame_sequence"]))
++
++def close_control(root,close_return,captures,events):
++    """Metadata check only; the qualified reader subsequently checks every data byte."""
++    root=Path(root)
++    raw=stable(root/"GROUP_CLOSE.json",MAX_META);marker=parse(raw)
++    need(marker==close_return and marker.get("schema")=="hepta.pure-group-close.v4",
++         "Original returned close equals the actually published close file")
++    admit_group_checkpoint(marker)
++    need(marker["captures_recorded"]==marker["captures_durable"]==captures
++         and marker["events_recorded"]==marker["events_durable"]==events
++         and marker["frontier"]["durable_frames"]==captures+events
++         and marker["failed_frames_recorded"]==marker["failed_frames_durable"]==0
++         and marker["pending_capture_names"]==[],"Exact complete phase and no failed/pending tail")
++    return {"name":"GROUP_CLOSE.json",**identity(raw),"schema":marker["schema"]},marker
++
++def read_closed(root,names,selected_names,phase,meter_record,close_return,
++                expected_captures,expected_calls,output):
++    """Expand every actual complete graph once; retain only selected live comparisons.
++
++    The source-bound successful Store provides all names. The qualified reader
++    checks the entire file/ACK and admits exactly that many distinct captures;
++    inclusion plus equal cardinality establishes exhaustive capture coverage.
++    No saved class is instantiated and no model/codec is replayed.
++    """
++    from n4_return_reader import read_captures,read_events
++    need(phase in ("generation","scoring") and type(names) is tuple
++         and len(names)==len(set(names))==expected_captures
++         and type(selected_names) is tuple and len(set(selected_names))==len(selected_names)
++         and set(selected_names)<=set(names),"Complete explicit actual capture inventory")
++    checkpoint,close=close_control(root,close_return,expected_captures,2)
++    saved={};rows=[];requests={};returns={};event_rows=None;passed=False;error=None
++    wall,cpu=time.monotonic(),time.process_time()
++    try:
++        for name,got in read_captures(root,names):
++            manifest=got["manifest"]
++            # Record the reader's observed descriptor before its semantic tests.
++            rows.append({"name":name,"capture_sequence":manifest["capture_sequence"],
++                "frame_sequence":manifest["frame_sequence"],"frame":manifest["frame"],
++                "array_content_count":len(got["array_bytes"]),
++                "immutable_bytes_content_count":len(got["byte_values"]),
++                "array_bytes_expanded":sum(len(x) for x in got["array_bytes"].values()),
++                "immutable_bytes_expanded":sum(len(x) for x in got["byte_values"].values())})
++            need(manifest["name"]==name and manifest["status"]=="complete"
++                 and manifest["durability_checkpoint"]==checkpoint,
++                 "Each complete typed graph belongs to this exact final acknowledged file")
++            meta=manifest["computation_returned"]
++            if name.startswith("call_"):
++                need(type(meta) is dict and type(meta.get("id")) is int
++                     and meta.get("phase")==phase and meta.get("case")=="fixed_complete_cohort",
++                     "Actual request/return call metadata")
++                call_id=meta["id"];prefix="call_%06d_"%call_id
++                if name==prefix+"request":
++                    need(meta.get("role")=="before_actual_call" and meta.get("call_intent") is True
++                         and meta.get("request")==name and meta.get("counter_snapshot_precedes_attempt") is True
++                         and meta.get("durable_before_call_required") is False
++                         and meta.get("pure_profile")==PURE_PROFILE and call_id not in requests,
++                         "Merged request/intent is declared appended, not per-call durable")
++                    requests[call_id]={"operation":meta["operation"],"name":name}
++                elif name==prefix+"return":
++                    need(meta.get("role")=="actual_return_before_any_assert" and call_id not in returns
++                         and type(meta.get("elapsed_seconds")) in (int,float)
++                         and math.isfinite(meta["elapsed_seconds"]) and meta["elapsed_seconds"]>=0,
++                         "Complete actual callback return before caller assertions")
++                    returns[call_id]={"operation":meta["operation"],"name":name,
++                        "frame_sequence":manifest["frame_sequence"],"elapsed_seconds":meta["elapsed_seconds"]}
++                else:raise ValueError("Unknown request/return record name")
++            if name in selected_names:saved[name]=got
++            output.check()
++        need([r["capture_sequence"] for r in rows]==list(range(1,expected_captures+1))
++             and len({r["frame_sequence"] for r in rows})==expected_captures
++             and set(saved)==set(selected_names),"All original typed captures expanded in original order")
++        event_rows=list(read_events(root))
++        need(len(event_rows)==2 and [e["tag"] for e in event_rows]
++             ==["final_actual_counts","complete_return_index"]
++             and event_rows[0]["data"]==meter_record,"Exact final ledger before the two close events")
++        final=event_rows[1]["data"];ids=sorted(returns)
++        need(len(ids)==expected_calls and set(requests)==set(returns)
++             and all(requests[i]["operation"]==returns[i]["operation"] for i in ids)
++             and final["actual_returned_ids"]==final["recorded_ids"]==final["durable_ids"]==ids
++             and set(final["calls"])=={str(i) for i in ids}
++             and final["captures_attempted"]==final["captures_recorded"]
++                 ==final["captures_durable"]==expected_captures,
++             "Every actual request has one complete returned, recorded and durable result")
++        for call_id,row in returns.items():
++            item=final["calls"][str(call_id)]
++            need(item["capture"]==row["name"] and item["operation"]==row["operation"]
++                 and item["phase"]==phase and item["case"]=="fixed_complete_cohort"
++                 and item["recorded"] is True and item["durable"] is True
++                 and item["frame_sequence"]==row["frame_sequence"],
++                 "Final call index refers to its actual original typed return")
++        need(final["counts"]["calls"]==meter_record["calls"]
++             and final["counts"]["recorded_by_role"]==meter_record["recorded_by_role"]
++             and final["counts"]["retained_by_role"]==meter_record["retained_by_role"]
++             and final["counts"]["pending_return_ids"]==[]
++             and final["counts"]["actual_returned_without_complete_capture_ids"]==[],
++             "Pre-close final events cannot change the actual return ledger")
++        passed=True
++    except BaseException as exc:
++        error={"type":type(exc).__name__,"message":str(exc)}
++        raise
++    finally:
++        report={"schema":"natural400.generation-group-full-typed-readback.v3",
++            "phase":phase,"passed":passed,"error":error,"checkpoint":checkpoint,
++            "capture_count":len(rows),"expected_capture_count":expected_captures,
++            "captures":rows,"all_complete_typed_captures_read":passed,
++            "event_count":None if event_rows is None else len(event_rows),
++            "actual_call_count":len(returns),"expected_call_count":expected_calls,
++            "request_count":len(requests),"actual_returned_recorded_durable_agree":passed,
++            "wrapper_callback_elapsed_seconds_sum":sum(r["elapsed_seconds"] for r in returns.values()),
++            "wrapper_elapsed_scope":"Only callback intervals; nested intervals would overlap. Not storage wall time.",
++            "wall_seconds_before_report_write":time.monotonic()-wall,
++            "process_cpu_seconds_before_report_write":time.process_time()-cpu,
++            "raw_words_recomputed":False,"model_or_codec_replayed":False,
++            "failure_prefix_scope":"Already durable original frames remain intact; abrupt loss of this readback does not prove completion."}
++        output.json(phase.upper()+"_TYPED_READBACK.json",report)
++    return saved,report
++
++def storage_accounting(stores):
++    rows={}
++    for phase,store in stores.items():
++        rows[phase]={"timing":store.timing_report(),"close_attempted":store.close_attempted,
++            "close_report":store.close_report,
++            "close_error":None if store.close_error is None else {
++                "type":type(store.close_error).__name__,"message":str(store.close_error)},
++            "capture_names_recorded":len(store.capture_status),
++            "scope":"Recorded complete frames may be pending until actual group ACK; failures are not retried."}
++    return rows
+--- v2/range_stage_archive.py
++++ v3/range_stage_archive.py
+@@ -50,13 +50,13 @@
+ def parse_source(raw):
+     from fresh_io import parse
+     value=parse(raw)
+-    need(value.get("schema")=="natural400.ranged-generate-score.source.v2","Independent new source profile")
++    need(value.get("schema")=="natural400.ranged-generate-score.source.v3","Independent new source profile")
+     return value
+ 
+ def preserve(root,plan,primary,errors):
+     rows=inventory(root,plan["prefix_bytes"])
+     mf=write(root/"FILE_MANIFEST.json",canonical({
+-        "schema":"natural400.ranged-generate-score.prefix.v2","members":rows,
++        "schema":"natural400.ranged-generate-score.prefix.v3","members":rows,
+         "primary_error":primary,"finalization_errors":list(errors),
+         "private_target_originals_may_be_in_frames":True}))
+     rows["FILE_MANIFEST.json"]=mf
+--- v2/range_target_release.py
++++ v3/range_target_release.py
+@@ -35,8 +35,11 @@
+                      "Private originals remain read-only")
+                 self.actual_open_attempts+=1
+     def release(self,paths,proof,proof_raw):
+-        need(not self.opened and proof.get("schema")=="natural400.ranged-generation-closed.v1"
++        need(not self.opened and proof.get("schema")=="natural400.ranged-generation-closed.v3"
+              and proof.get("complete") is True and proof.get("bundles")==48 and proof.get("hard_payloads")==192
++             and proof.get("group_acknowledged_complete") is True
++             and proof.get("all_complete_typed_captures_read") is True
++             and proof.get("complete_typed_capture_count")==1220+36*proof["actual_routed_repairs"]
+              and proof.get("target_bodies_opened")==0 and self.actual_open_attempts==0
+              and canonical(proof)==proof_raw,"One-way release after full saved-generation proof")
+         self.allowed={str(p) for p in paths}
+@@ -151,10 +154,11 @@
+         root=Path(row["window_root"])
+         paths.append(relative(root,row["descriptor"]["name"]))
+         paths.extend(relative(root,x["name"]) for x in row["targets"])
+-    # This snapshot has no target body. The audit capability is opened only after it is retained.
++    # This snapshot has no target body. Its append is not a durable receipt.
+     meter.snapshot("all48_closed_before_range_private_target_open",{
+         "generation_proof":identity(proof_raw),"complete_bundles":48,"complete_hard_payloads":192,
+         "target_body_reads_before_this_point":0})
++    meter.store.flush("before_private_target_release")
+     private_gate.release(paths,proof,proof_raw)
+     all_targets=[];actual=[]
+     for i,(entry,visible) in enumerate(zip(descriptors,observed["rows"])):
+--- v2/run_range_generate_score.py
++++ v3/run_range_generate_score.py
+@@ -5,6 +5,7 @@
+ from pathlib import Path
+ import resource
+ import sys
++import time
+ import traceback
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from fresh_io import canonical,parse,stable,write,Output
+@@ -19,13 +20,16 @@
+     source=Path(__file__).resolve().parent
+     originals=source_originals(source,args.source_manifest)
+     plan=parse(originals["PLAN_FIXED.json"])
+-    need(plan["schema"]=="natural400.ranged-generate-score.plan.v2"
++    need(plan["schema"]=="natural400.ranged-generate-score.plan.v3"
+          and str(source)==plan["source_root"] and sys.flags.isolated and sys.dont_write_bytecode,
+          "Actual isolated frozen child entry")
+     outroot=Path(plan["output"])/"science"
+     output=Output(outroot,plan["work_seconds"],plan["output_bytes"])
+     job=os.environ.get("HEPTA_RUNTIME_JOB_ID")
+-    primary=None;errors=[];stores={};meters={};generation_proof=None;result=None
++    primary=None;errors=[];stores={};all_stores={};meters={};finished_meters=set()
++    generation_proof=None;result=None;phase_timings={}
++    run_clock=(time.monotonic(),time.process_time())
++    phase_name="entry_and_source_admission";phase_start=run_clock
+     private_gate=None;actual_generation=None;actual_scoring=None
+     def failure(stage,exc):
+         row={"stage":stage,"type":type(exc).__name__,"message":str(exc)}
+@@ -36,7 +40,7 @@
+         for name,raw in originals.items():output.put("source/"+name,raw)
+         pubraw=stable(args.authorization,262144)
+         output.put("ROOT_ACTUAL_PUBLICATION.original.json",pubraw);pub=parse(pubraw)
+-        need(pub.get("schema")=="natural400.ranged-generate-score.authorization.v2"
++        need(pub.get("schema")=="natural400.ranged-generate-score.authorization.v3"
+              and pub.get("actual_source_commit")==args.commit and COMMIT.fullmatch(args.commit)
+              and pub.get("source_manifest_sha256")==args.source_manifest
+              and pub.get("host")=="desktop" and pub.get("role")=="generate_all_then_score"
+@@ -82,16 +86,25 @@
+             "affinity":sorted(os.sched_getaffinity(0)),"nice":os.getpriority(os.PRIO_PROCESS,0),
+             "new_foundation_model_calls":0,"private_targets_open":False})
+         from range_stage_inputs import environment,encoder,owner as owner_inputs
++        from range_group_storage import (admit_shared_storage,GENERATION_OPERATIONS,SCORING_OPERATIONS,
++            capture_names_after_close,read_closed,storage_accounting,PURE_PROFILE)
++        phase_timings[phase_name]={"wall_seconds":time.monotonic()-phase_start[0],
++            "cpu_seconds":time.process_time()-phase_start[1]}
++        phase_name="public_input_admission";phase_start=(time.monotonic(),time.process_time())
+         environment(originals,output)
+         reader=Reader(output)
+         observed,embedding,cohort_sources,encoder_inputs,encoder_proof=encoder(
+             inputs["encoder"],originals,reader,output)
++        admit_shared_storage(originals,inputs["encoder"],encoder_proof,reader,output)
+         descriptors=prepare_public(cohort_sources,encoder_inputs,observed,originals,reader,output)
+         owner_raw=owner_inputs(inputs["owner"],reader,output)
+         output.json("ALL_GENERATION_INPUTS_READY.json",{"actual_rows":16,"original_embedding_pairs":64,
+             "public_observed_payloads":64,"all_private_descriptors_admitted_without_body_reads":True,
+             "private_target_body_reads":private_gate.actual_open_attempts,"new_foundation_forwards":0,
+             "encoder_source_manifest":encoder_proof["source_manifest_sha256"]})
++        phase_timings["public_input_admission"]={"wall_seconds":time.monotonic()-phase_start[0],
++            "cpu_seconds":time.process_time()-phase_start[1]}
++        phase_name=None
+         from n4_retention import Store
+         from n4_meter import Meter
+         import fresh_owner
+@@ -99,12 +112,15 @@
+         import fresh_score
+         from range_generation_gate import export_payloads,close_readback,scoring_counts
+         from range_stage_common import portable
+-        stores["generation"]=Store(outroot/"generation_returns",seconds=plan["work_seconds"],
++        phase_name="generation_and_full_closed_readback";phase_start=(time.monotonic(),time.process_time())
++        stores["generation"]=Store(outroot/"generation_returns",pure_profile=PURE_PROFILE,seconds=plan["work_seconds"],
+                                    raw_cap=plan["generation_return_bytes"])
++        all_stores["generation"]=stores["generation"]
+         stores["generation"].deadline=min(stores["generation"].deadline,output.deadline)
+         owner=fresh_owner.load(outroot/"owner",owner_raw,identity(owner_raw)["sha256"],
+                                store=stores["generation"])
+-        gen=Meter(stores["generation"]);gen.phase="generation";gen.case="fixed_complete_cohort"
++        gen=Meter(stores["generation"],pure_operations=GENERATION_OPERATIONS)
++        gen.phase="generation";gen.case="fixed_complete_cohort"
+         meters["generation"]=gen
+         observed_raw=stable(outroot/"inputs/OBSERVED_MANIFEST.json",2*1024**2)
+         embedding_raw=stable(outroot/"inputs/EMBEDDING_MANIFEST.json",2*1024**2)
+@@ -112,36 +128,54 @@
+             outroot/"inputs",embedding_raw,identity(embedding_raw)["sha256"],meter=gen)
+         capture_name="snapshot_%06d_fresh_all_generation_before_targets"%gen.serial
+         payloads=export_payloads(cohort,gate,output)
++        stores["generation"].flush("generation_before_final_counts")
+         actual_generation=gen.record()
+         output.json("GENERATION_ACTUAL_COUNTS.json",actual_generation)
++        # Never repeat finish after a partial event append or failed group.
++        finished_meters.add("generation")
+         gen.finish()
+-        stores["generation"].close()
++        generation_close=stores["generation"].close()
++        generation_names=capture_names_after_close(stores["generation"])
++        output.json("GENERATION_GROUP_CLOSE_RETURN.original.json",generation_close)
+         stores.pop("generation")
+         generation_proof=close_readback(cohort,gate,payloads,actual_generation,capture_name,
+-            outroot/"generation_returns",output,storage_closed=True)
++            outroot/"generation_returns",output,generation_close,generation_names)
+         need(private_gate.actual_open_attempts==0,"No target body was opened during generation/closure")
++        phase_timings["generation_and_full_closed_readback"]={"wall_seconds":time.monotonic()-phase_start[0],
++            "cpu_seconds":time.process_time()-phase_start[1]}
++        phase_name=None
+         # The scoring store is a separate closed phase; the prior immutable log is never appended.
+-        stores["scoring"]=Store(outroot/"scoring_returns",seconds=plan["work_seconds"],
++        phase_name="scoring_and_full_closed_readback";phase_start=(time.monotonic(),time.process_time())
++        stores["scoring"]=Store(outroot/"scoring_returns",pure_profile=PURE_PROFILE,seconds=plan["work_seconds"],
+                                 raw_cap=plan["scoring_return_bytes"])
++        all_stores["scoring"]=stores["scoring"]
+         stores["scoring"].deadline=min(stores["scoring"].deadline,output.deadline)
+-        score=Meter(stores["scoring"]);score.phase="scoring";score.case="fixed_complete_cohort"
++        score=Meter(stores["scoring"],pure_operations=SCORING_OPERATIONS)
++        score.phase="scoring";score.case="fixed_complete_cohort"
+         meters["scoring"]=score
+         targets=release_targets(cohort,gate,generation_proof,descriptors,observed,private_gate,output,meter=score)
+         scored=fresh_score.score(cohort,targets,meter=score)
+         scored_name=score.snapshot("range_complete_scoring_return",scored)
+         analytic=fresh_score.analytic_matched_policy(cohort,scored,meter=score)
+         analytic_name=score.snapshot("range_complete_analytic_counterfactual_return",analytic)
++        stores["scoring"].flush("scoring_before_final_counts")
+         actual_scoring=score.record()
+         calls=scoring_counts(actual_scoring)
+         need(fresh_generate.ready(cohort)==gate and calls==176,"Original complete scoring and unchanged actual generations")
++        finished_meters.add("scoring")
+         score.finish()
+-        stores["scoring"].close();stores.pop("scoring")
+-        # Whole closed scoring-log integrity and the two complete final returns.
+-        from n4_return_reader import read_captures,read_events
+-        names=[scored_name,analytic_name]
++        scoring_close=stores["scoring"].close()
++        scoring_names=capture_names_after_close(stores["scoring"])
++        output.json("SCORING_GROUP_CLOSE_RETURN.original.json",scoring_close)
++        stores.pop("scoring")
++        # Every typed capture is expanded; compare both final original results.
++        names=(scored_name,analytic_name)
++        saved,scoring_typed=read_closed(outroot/"scoring_returns",scoring_names,names,"scoring",
++            actual_scoring,scoring_close,503,176,output)
+         from range_generation_gate import GraphView
+         saved_final=[]
+-        for name,got in read_captures(outroot/"scoring_returns",names):
++        for name in names:
++            got=saved[name]
+             original=scored if name==scored_name else analytic
+             need(got["manifest"]["name"]==name and got["manifest"]["status"]=="complete",
+                  "Complete actual scoring/analytic return identity")
+@@ -152,19 +186,24 @@
+                                 "manifest_sha256":got["manifest"]["frame"]["manifest_sha256"]})
+         need(len(saved_final)==2,"Both complete final returns were independently read back")
+         output.json("SCORING_SAVED_READBACK.json",{"passed":True,"returns":saved_final,
+-                    "original_values_recomputed":False,"model_or_codec_replayed":False})
+-        events=list(read_events(outroot/"scoring_returns"))
+-        need(events[-2]["tag"]=="final_actual_counts" and events[-2]["data"]==actual_scoring
+-             and events[-1]["tag"]=="complete_return_index","Complete actual scoring close")
+-        from range_generation_gate import check_meter
++                    "original_values_recomputed":False,"model_or_codec_replayed":False,
++                    "group_close":scoring_typed["checkpoint"],"group_acknowledged_complete":True,
++                    "all_complete_typed_captures_read":True,"complete_typed_capture_count":503,
++                    "typed_readback":identity(stable(outroot/"SCORING_TYPED_READBACK.json",8*1024**2))})
++        phase_timings["scoring_and_full_closed_readback"]={"wall_seconds":time.monotonic()-phase_start[0],
++            "cpu_seconds":time.process_time()-phase_start[1]}
++        phase_name=None
+         r=generation_proof["actual_routed_repairs"]
+-        result={"schema":"natural400.ranged-generate-score.result.v2","status":"PASSED",
++        result={"schema":"natural400.ranged-generate-score.result.v3","status":"PASSED",
+             "actual_source_commit":args.commit,"source_manifest_sha256":args.source_manifest,
+             "input_binding_sha256":args.inputs_sha256,"normal_job":job,
+             "actual_rows":16,"actual_bundles":48,"actual_hard_payloads":192,
+             "actual_paid_router_repairs":r,"actual_generation_wrapper_calls":560+18*r,
+             "actual_scoring_wrapper_calls":176,"total_actual_wrapper_calls":736+18*r,
+             "actual_generation":actual_generation,"actual_scoring":actual_scoring,
++            "storage_profile":PURE_PROFILE,"actual_complete_captures":1723+36*r,
++            "actual_complete_frames":1727+36*r,"actual_final_events":4,
++            "per_call_append_claimed_durable":False,
+             "generation_closed":identity(stable(outroot/"GENERATION_CLOSED.json",4*1024**2)),
+             "private_descriptor_reads":16,"private_target_payload_reads":64,
+             "private_original_open_attempts":private_gate.actual_open_attempts,
+@@ -185,11 +224,29 @@
+     finally:
+         for phase,store in list(stores.items()):
+             # Independent attempts preserve every feasible prefix even if a prior step fails.
+-            if phase in meters:
++            if phase in meters and phase not in finished_meters:
++                finished_meters.add(phase)
+                 try:meters[phase].finish()
+                 except BaseException as other:failure(phase+"_meter_finish",other)
+-            try:store.close()
+-            except BaseException as other:failure(phase+"_store_close",other)
++            if not store.close_attempted:
++                try:store.close()
++                except BaseException as other:failure(phase+"_store_close",other)
++        try:
++            from range_group_storage import storage_accounting
++            output.json("ACTUAL_STORAGE_ACCOUNTING.json",storage_accounting(all_stores))
++        except BaseException as other:failure("actual_storage_accounting",other)
++        try:
++            usage=resource.getrusage(resource.RUSAGE_SELF)
++            output.json("ACTUAL_RESOURCE_USAGE.json",{
++                "phases":phase_timings,"wall_seconds_before_final_controls":time.monotonic()-run_clock[0],
++                "cpu_seconds_before_final_controls":time.process_time()-run_clock[1],
++                "unfinished_phase":None if phase_name is None else {"name":phase_name,
++                    "wall_seconds_including_finalization_so_far":time.monotonic()-phase_start[0],
++                    "cpu_seconds_including_finalization_so_far":time.process_time()-phase_start[1]},
++                "rusage_user_seconds":usage.ru_utime,"rusage_system_seconds":usage.ru_stime,
++                "rusage_maxrss_bytes_linux":usage.ru_maxrss*1024,
++                "scope":"Measured intervals, including storage; nested layers are not additive. No unmeasured wall time is attributed to model computation."})
++        except BaseException as other:failure("actual_resource_usage",other)
+         try:output.json("ACTUAL_PREFIX.json",{
+             "generation":None if "generation" not in meters else meters["generation"].record(),
+             "scoring":None if "scoring" not in meters else meters["scoring"].record(),
+@@ -211,11 +268,11 @@
+         try:
+             members=inventory(outroot,plan["prefix_bytes"])
+             write(outroot/"SCIENCE_FILE_MANIFEST.json",canonical({
+-                "schema":"natural400.ranged-generate-score.science-prefix.v2","members":members,
++                "schema":"natural400.ranged-generate-score.science-prefix.v3","members":members,
+                 "primary_error":primary,"finalization_errors":list(errors)}))
+         except BaseException as other:failure("science_manifest",other)
+     passed=primary is None and not errors and result is not None
+-    receipt={"schema":"natural400.ranged-generate-score.child-receipt.v2","status":"PASSED" if passed else "FAILED",
++    receipt={"schema":"natural400.ranged-generate-score.child-receipt.v3","status":"PASSED" if passed else "FAILED",
+         "primary_error":primary,"finalization_errors":errors,"normal_job_before":job,
+         "normal_job_after":os.environ.get("HEPTA_RUNTIME_JOB_ID"),
+         "actual_source_commit":args.commit,"source_manifest_sha256":args.source_manifest,

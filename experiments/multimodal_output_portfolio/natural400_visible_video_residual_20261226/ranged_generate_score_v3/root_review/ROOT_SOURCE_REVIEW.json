@@ -1,0 +1,50 @@
+{
+  "schema": "natural400.generation-v3.root-source-review.v1",
+  "status": "SOURCE_ACCEPTED_FOR_PUBLICATION_ACTUAL_EXECUTION_PENDING",
+  "source_manifest": {
+    "bytes": 8509,
+    "sha256": "bf6ee97c714432e53f594b57b787700d039ca52fd6b4f9ded7c695340c3bd254"
+  },
+  "source_count_including_manifest": 55,
+  "python_ast_compile_only": 37,
+  "root_source_checks": 211,
+  "checks_passed": true,
+  "source_read_and_reviewed": [
+    "run_range_generate_score.py",
+    "range_group_storage.py",
+    "execute_range_generate_score.py",
+    "range_generation_gate.py",
+    "range_target_release.py",
+    "range_recovered_prior.py delta",
+    "PLAN_FIXED.json",
+    "PROTOCOL.json",
+    "ROOT_PUBLICATION_TEMPLATE.json",
+    "RUN_ZH.md",
+    "source identity and unchanged numerical closure"
+  ],
+  "qualified_storage_reused_without_reexecution": true,
+  "V2_actual_failure_and_all_originals_preserved": true,
+  "generation_scoring_calls_expected": "560+18r and 176, r in 0..16",
+  "expected_hard_output_scope": {
+    "rows": 16,
+    "bundles": 48,
+    "payloads": 192
+  },
+  "target_release_after_all_generation_close_and_readback": true,
+  "work_childwait_normal_seconds": [
+    300,
+    330,
+    450
+  ],
+  "source_only": true,
+  "candidate_modules_imported": 0,
+  "new_numeric_model_codec_target_calls": 0,
+  "remaining_execution_risks": [
+    "Complete old/new public encoder archive hashing and public source/normal admission remain in the300s work budget.",
+    "Output.put and192 exported payload files still use individual fsync/readback; group storage does not remove that cost.",
+    "Every generation/scoring typed capture is now expanded before phase acceptance, which costs CPU/I/O even if most content is deduplicated.",
+    "Group byte limits, large singleton frames, final full-file scans, device/scheduler delays and outer archive CRC/SHA can dominate wall time.",
+    "No runtime or successful completion is asserted; timeout or storage failure preserves the actual prefix and is not automatically resumed."
+  ],
+  "qualification_scope": "Actual normal success, full archive and output quality remain separate observations."
+}

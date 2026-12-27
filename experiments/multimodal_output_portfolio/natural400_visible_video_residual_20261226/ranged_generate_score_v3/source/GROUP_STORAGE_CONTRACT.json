@@ -1,0 +1,97 @@
+{
+  "schema": "natural400.generation-group-storage.v3",
+  "pure_profile": "pure_research_group_commit_v4",
+  "shared_modules": {
+    "n4_meter.py": {
+      "bytes": 12073,
+      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+    },
+    "n4_retention.py": {
+      "bytes": 27898,
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    "n4_return_pack.py": {
+      "bytes": 32272,
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    "n4_return_reader.py": {
+      "bytes": 11361,
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    "n4_fraction.py": {
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    }
+  },
+  "actual_qualification": {
+    "published_commit": "0ce0523d416052508f9d851ff70ba8428f61874d",
+    "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162",
+    "executor_manifest_sha256": "b70f99efd544e64af9aa29a9dd64cf895a763490f61e470500b9b000b5468491",
+    "normal_job_id": "1a2b4a130bf-d253-35e89",
+    "normal_status": {
+      "bytes": 730,
+      "sha256": "2fbb303f1468951091ab322ea0bad39d6fbe7e242e9e241784fb2c3619d2eb12"
+    },
+    "normal_logs": {
+      "bytes": 2608,
+      "sha256": "9e81ac775809c0bc968cbf301612daedb129ecd27da5eead0d1d9d390774ff55"
+    },
+    "actual_binding": {
+      "bytes": 5547,
+      "sha256": "e1c0706e3a03c2839e4d8f3263ff831e689835f81d79df74f1f55f5efb106c32"
+    },
+    "case_count": 10,
+    "checks": 79,
+    "expected_failed_close_cases": 5,
+    "qualification_replayed_here": false,
+    "admission_route": "Pinned successful encoder already checked complete qualification/normal/two ZIPs; this consumer independently checks its recorded proof, normal full streams and the same five module bytes."
+  },
+  "case_names": [
+    "G01_pending_reuse_and_tick",
+    "F01_partial_tail",
+    "F02_sync_failure",
+    "F03_readback_failure",
+    "B01_frame_count",
+    "B02_byte_boundary",
+    "B03_oversized_singleton",
+    "B04_deadline_finalize",
+    "F04_close_metadata_write",
+    "F05_close_directory_sync"
+  ],
+  "old_generation_source_manifest_sha256": "b85b417b91cc11a8bf75e0357229fc1d86feb4bb88bee0f94d866872bb908d20",
+  "capture_return": "Complete frame appended, not necessarily durable. Pending frames cannot justify success or target release.",
+  "ordinary_group_max_frames": 32,
+  "ordinary_group_max_bytes": 8388608,
+  "oversized_single_frame_max_bytes": 67108863,
+  "checkpoint_calls_per_store": 0,
+  "close_calls_per_store": 1,
+  "pure_operations": {
+    "generation": [
+      "fresh_admit_observed",
+      "residual_missing",
+      "residual_input_forward",
+      "residual_q_initial",
+      "residual_state_words",
+      "residual_root_heads",
+      "fresh_visible_geometry",
+      "fresh_fixed_decision",
+      "fresh_actual_compose",
+      "fresh_path_tariff",
+      "fresh_video_block",
+      "fresh_video_complete",
+      "fresh_hard_video_check"
+    ],
+    "scoring": [
+      "fresh_actual_target_decode",
+      "fresh_actual_joint_quality",
+      "fresh_external_exp",
+      "fresh_analytic_H_decision"
+    ]
+  },
+  "operation_scope": "Only these fixed local pure/read-only callbacks; no external side effect is justified by a pending intent. The list is not a proof for arbitrary callbacks.",
+  "finalization": "Flush completed captures; record actual ledger; append two final events; close once. A poisoned writer or failed close is never retried.",
+  "target_release": "After generation GROUP_CLOSE ACK, expand every original typed capture, read both final events and compare the complete saved cohort and all 192 exported hard payloads to live original bytes. Persist GENERATION_CLOSED; append and flush the scoring public release snapshot; only then authorize exactly 80 private original reads.",
+  "failure": "Keep complete, pending and partial tails separately. A physically complete tail without matching group ACK is not durable. Abrupt-process missing counts remain unknown.",
+  "new_qualifications": 0,
+  "new_scientific_executions": 0
+}

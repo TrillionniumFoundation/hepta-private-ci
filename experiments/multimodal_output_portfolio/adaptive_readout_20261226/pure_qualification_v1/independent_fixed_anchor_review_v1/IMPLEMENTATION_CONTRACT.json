@@ -1,0 +1,91 @@
+{
+  "actual_scope": "Only already completed Pure8 is admitted here; no full NDU or hard-quality success claim.",
+  "anchor": {
+    "G_domain": [
+      0,
+      1
+    ],
+    "G_expression": "G0 + sum_m <C_m, H_m(theta)-H_m(theta_star)>",
+    "M_contract": "positive original full-fee moment; fixed diagnostic only",
+    "contexts": 2,
+    "create_count": 1,
+    "dynamic_paths": 21,
+    "mutable_after_candidate_evaluation": false,
+    "old_G_is_new_hard_score": false,
+    "reanchor_per_perturbation": false,
+    "required_bindings": [
+      "source_profile_environment",
+      "public_input_packets_mask",
+      "owner_22_blocks",
+      "new_nonzero_mix_anchor_head_words",
+      "old_G_and_M_source_words",
+      "fixed_coefficient_words",
+      "kernel_and_native_identity",
+      "psi_mapping",
+      "cost_contract",
+      "path_order"
+    ]
+  },
+  "conditional_bridge": {
+    "established_by_pure8": false,
+    "gain_sufficient_condition": "continuous_gain > epsilon_old + epsilon_new + delta",
+    "premise": "all hard leaf G and continuous G at each endpoint differ by at most epsilon, same actual tree/law/psi/fees and common monotone C0 box L<=20/21",
+    "root_error_bound": "epsilon (not L^2 epsilon because early Emit exists)"
+  },
+  "documentation": {
+    "bytes": 14079,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_learned8_pure8_evidence_review_20261226_v1/FIXED_ANCHOR_AND_HARD_RISK_CONTRACT_ZH.md",
+    "sha256": "30b803ade0ea4b282b4783192f30a202476283db2c1e89bef1383b5457953498"
+  },
+  "fees": {
+    "M_includes_old_complete_path_fees": true,
+    "dynamic_base_units": 7,
+    "emit_units": 9,
+    "extra_fee_bar": "minus actual context risk tilt",
+    "fee_check_source": "obj.values[root] independently minus original base/setup/copy and extra once",
+    "new_readout_hardware_fee_calibrated": false,
+    "refine_location": "after cubic inversion",
+    "refine_per_layer_units": 18,
+    "root_extra_deductions": 1,
+    "static_M_translation": "one explicitly recorded F64 exp(-4/2000), then two multiplies; no hard score recovery",
+    "static_base_units": 6,
+    "subtract_old_fees_again_from_M": false
+  },
+  "hard_stage": {
+    "G_hard": "sum_target_probability * exact_joint_quality",
+    "M_hard": "sum_target_probability * exp(-4*(quality-complete_path_fee))",
+    "authorized_by_this_contract": false,
+    "checkpoint_equals_deployment_choice": false,
+    "future_conservative_gain_gate": "L(J_hard(candidate)) >= U(J_hard(incumbent)) + fixed_delta",
+    "future_conservative_risk_gate": "L(CE_hard(candidate)) >= U(frozen_B)",
+    "generation_before_targets": true,
+    "joint_target_law_required": true,
+    "missing_or_overlap_or_failure": "unproven; keep incumbent, no infeasibility claim",
+    "new_hard_payloads_and_scores_required": true,
+    "optional_CE_nondecrease_gate": "L(CE_hard(candidate)) >= U(CE_hard(incumbent))",
+    "ordinary_F64_gate_scope": "numerical acceptance only unless a valid enclosure is supplied",
+    "same_owner_static_and_direct_information_cost_comparators_required": true,
+    "saved_M_reuse_as_candidate_risk": false,
+    "whole_declared_cohort_before_target_release": true
+  },
+  "implemented_by_this_review": false,
+  "reverse": {
+    "C0_internal_node_action_batches": 10,
+    "C0_scalar_fullstate_returns": 20,
+    "dynamic_node_local_readout_bars": 21,
+    "embedding_total": "direct initial bar + encoded input bar, each once",
+    "external_ce_native_pullback_supported": false,
+    "head_bar": "terminal_quality_bar * frozen C; never the physical path probability",
+    "input_bridge_pullbacks": 1,
+    "leaf_extension_attachment_count": 1,
+    "new_IEEE_derivative_or_full_Hessian_claim": false,
+    "objective": "recursive_ndu",
+    "parameter_blocks": 22,
+    "parameter_words": 829263,
+    "physical_edge_pullbacks": 20,
+    "root_initial_pullbacks": 1
+  },
+  "schema": "ndu.learned8.fixed-anchor-hard-risk.contract.v1",
+  "source_changed": false,
+  "status": "MATHEMATICAL_AND_IMPLEMENTATION_CONTRACT_ONLY"
+}
