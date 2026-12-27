@@ -6,3 +6,214 @@
   "status": "complete source-only delivery; no new candidate run; Root alone reviews and executes",
   "manifest": {
     "name": "MANIFEST.json",
+    "blob_sha": "3fbc4b6ec3165ffd021f3572fb39311087d95bb5",
+    "bytes": 1874,
+    "sha256": "fd4dde2d1aab311aead911d88061f3ac38815ae9f23ba1cec79d749568e039c8",
+    "lines": 52
+  },
+  "payload_files": 5,
+  "payload_bytes": 91040,
+  "files": [
+    {
+      "name": "english_fit_cost_gap.py",
+      "blob_sha": "c6d75a361da8c0e4a4acb0ade107cd02ed2be863",
+      "bytes": 33499,
+      "sha256": "e204ca710fb187066969f87a7b1dcf37b23baa7bac3ad8b325151cdd479017aa",
+      "lines": 558
+    },
+    {
+      "name": "COMPLETE_PROGRAM_COST_ADVANTAGE_ZH.md",
+      "blob_sha": "dd16fc6fff325f00e985f3b0d7137e627067c199",
+      "bytes": 17194,
+      "sha256": "53e46f1a6b18b51010699c9670066df55eb1fda7a32f886e2df54b011128287f",
+      "lines": 214
+    },
+    {
+      "name": "PREVIEW_TO_FINAL.patch",
+      "blob_sha": "8fd35d89e173dc260292380d8848fd006918ded6",
+      "bytes": 11535,
+      "sha256": "2c07dfbfc3a31559d998fb7a20e28576b7bf936c82696327b0acd47de147f254",
+      "lines": 141
+    },
+    {
+      "name": "FIXED_FIT_CHECK_REQUEST.json",
+      "blob_sha": "aafd5d341f7b19c19feb489614def91b4c84df3a",
+      "bytes": 14895,
+      "sha256": "237f1b35b3460fc9f671911761c726b92a830bfd65849d9c4ebcafef9c03cec6",
+      "lines": 311
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob_sha": "7c2396fac5508b38f52b1641f2cd6ea2f032af24",
+      "bytes": 13917,
+      "sha256": "6f9ab5bc07d44c96cf423d848fd8594b24df43c1f8e2366aa99c11da0a3e9eda",
+      "lines": 302
+    }
+  ],
+  "read_first": [
+    "COMPLETE_PROGRAM_COST_ADVANTAGE_ZH.md",
+    "PREVIEW_TO_FINAL.patch",
+    "english_fit_cost_gap.py",
+    "FIXED_FIT_CHECK_REQUEST.json",
+    "SOURCE_BINDINGS.json"
+  ],
+  "core_findings": [
+    "原teacher动作目录收费；没有原cheap baseline的零critic/零P完整程序。相同两输出且完整两Refine+Emit时，learned必比cheap baseline低5/4096，不随critic精度消失。",
+    "最终master误差rho、整数导出差delta、原tie-Abstain selector gap alpha分开；单状态regret上界2(rho+delta)+alpha。",
+    "四个最终凸拟合目标用精确梯度/支撑函数与向上有理sqrt给优化余量；不重放200步，不把优化余量说成teacher表示误差。",
+    "同一根law、嵌套信息单元和可测actor下：真实完整程序收益=收费目录最优值对cheap baseline的差−实际路径regret的期望。",
+    "两路风险须分别由同世界完整输出和原fit.outcomes的terminal标签计算；scalar Q*不能替代。新检查只给fit64经验law结果，不授予独立校准/生产采用。"
+  ],
+  "preview_preserved": {
+    "module": {
+      "blob_sha": "1a02d93728ad053858724b8d85f11ca3dde91394",
+      "bytes": 29128,
+      "sha256": "c8215b82c6ad9f5be4243f97ffc306e5144722a08b49d7e0bad293969eaa8a4e",
+      "lines": 496
+    },
+    "proof": {
+      "blob_sha": "9091475bd7261a8f47b9b215f2c0d8833fb4668f",
+      "bytes": 14718,
+      "sha256": "317f71e21f3cede31b2fd349807dd66f5c09f736b0b2dc1e1b696e6544f40222",
+      "lines": 193
+    },
+    "patch_checks": [
+      {
+        "name": "english_fit_cost_gap.py",
+        "forward": {
+          "hunks": 3,
+          "plus": 64,
+          "minus": 2
+        },
+        "reverse_exact": true,
+        "forward_exact": true
+      },
+      {
+        "name": "COMPLETE_PROGRAM_COST_ADVANTAGE_ZH.md",
+        "forward": {
+          "hunks": 3,
+          "plus": 23,
+          "minus": 2
+        },
+        "reverse_exact": true,
+        "forward_exact": true
+      }
+    ],
+    "scope": "Emit H=2 / Abstain H=0 wording correction and finite same-law performance-difference connection. No fees, frozen model or scientific results changed."
+  },
+  "fixed_check": {
+    "entry": "english_fit_cost_gap.run_fit_audit",
+    "one_invocation": true,
+    "input_objects": 275,
+    "input_bytes": 4436744,
+    "runtime_source_files": 5,
+    "runtime_source_bytes": 79496,
+    "source_parents": [
+      {
+        "name": "english_pair_math.py",
+        "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+        "bytes": 7124,
+        "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c",
+        "origin": "Git_blob"
+      },
+      {
+        "name": "english_pair_fit.py",
+        "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+        "bytes": 10797,
+        "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4",
+        "origin": "Git_blob"
+      },
+      {
+        "name": "english384_head_export.py",
+        "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+        "bytes": 5609,
+        "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2",
+        "origin": "Git_blob"
+      },
+      {
+        "name": "english_pair_reference.py",
+        "blob_sha": "a9ff8ae53ab5f0810d46d86fa5069b03a964a2df",
+        "bytes": 22467,
+        "sha256": "26f0547bfcde1e753eaedac0296bc41064e480233918f0049734b923ee04810b",
+        "origin": "Git_blob"
+      }
+    ],
+    "fit_states": 320,
+    "legal_labels": 896,
+    "pair_gaps": 896,
+    "exact_dot_terms": 716800,
+    "exact_gradient_terms": 716800,
+    "final_objectives": 4,
+    "upward_sqrt_calls": 8,
+    "program_calls": {
+      "baseline": 64,
+      "learned": 64,
+      "total": 128,
+      "P0": 0
+    },
+    "original_parent_rollout_unchanged": true,
+    "output_before_labels_commit": true,
+    "fitted_params_changes": 0,
+    "new_fit": 0,
+    "new_encoder": 0,
+    "new_teacher": 0,
+    "CAL_TEST_UJI_reads": 0,
+    "previous_qualification_replays": 0,
+    "synthetic_execution_cases": 0,
+    "new_readout_arithmetic": "Explicitly charged in reference_work/program_work; this is not zero arithmetic and not live ORT execution.",
+    "actual_result": null
+  },
+  "bounded_execution": {
+    "pure_module": true,
+    "callbacks_owned_by_existing_Root_collector": true,
+    "new_Owner_or_scheduler": false,
+    "arithmetic_caps": {
+      "master": "finite actual F64 little-endian words, interpreted exactly as dyadic rationals; current master-to-export RNE equality checked",
+      "target": "same original teacher numerator/denominator F64 conversion and /64 used by accepted stable fit",
+      "exact_rationals": "Python integer pairs; math.gcd after each R normalization; no NumPy/Fraction/BLAS dependency",
+      "normalized_integer_bit_cap": 4096,
+      "pre_normalization_gate": "R checks its numerator/denominator before gcd. Two already bounded operands can allocate at most8193 bits for one rejected product-plus-sum before the next gate; this is not a claim of all interpreter memory<=4096 bits.",
+      "rational_constructor_cap": 8000000,
+      "comparison_cap": 1000000,
+      "sqrt_enclosure": "ceil(2^32*sqrt(x))/2^32 using integer isqrt and exact upward correction; eight calls",
+      "utility_scale": 64,
+      "unchanged_normalized_clip": [
+        "-1/16",
+        "1/16"
+      ],
+      "quantum_bound_fallback": "25728/2^24, ideal real affine+clip only; not teacher error and not F64 evaluation rounding",
+      "F64_runtime_evaluation_rounding_bound": null,
+      "teacher_unseen_error_bound": null
+    },
+    "success_result_bytes": 16777216,
+    "proposed_failure_capture_bytes": 67108864,
+    "proposed_external_memory_bytes": 536870912,
+    "proposed_external_wall_seconds": 600,
+    "no_timing_or_memory_measurement": true,
+    "no_compile_by_author": true,
+    "first_unexpected_failure": "Preserve first_error, attempted work and completed prefixes; no automatic replay or source tweak followed by retry.",
+    "host_request_status": "The fixed scientific call is concrete. Root binds its current accepted interpreter/collector/Host identity before any dispatch; this delivery makes no host call."
+  },
+  "sources_and_actuals": {
+    "stable_original_actual": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+    "fit_manifest_normal": "7807d5b59aafee220dd6e4976254560c4c30fa6d",
+    "fit_outcomes_normal": "e9dc7511adabebb2b70c110ee93a1115d49cc30c",
+    "scope": "Only fit source and selected stable outputs were read. New numerical result, source compilation, execution identity and normal publication all remain null.",
+    "new_actual": null,
+    "new_normal_publication": null
+  },
+  "source_integrity": {
+    "all_five_payloads_full_readback_equal": true,
+    "manifest_full_readback_equal": true,
+    "patch_forward_reverse_exact": true,
+    "new_tests_or_numeric_diagnostics_executed": false,
+    "independent_peer": "Requested by Root separately; pending final source-delta report, not represented as passed."
+  },
+  "remaining_boundaries": [
+    "0 alias witness is not proof of sufficient state or linear representability.",
+    "F64 master is interpreted as an ideal real affine function; its BLAS evaluation rounding is not measured.",
+    "Offline cached feature/score reuse does not make an online controller free. Complete original nominal fees remain; physical prices are unknown.",
+    "General nonzero recursive Phi requires same trueP dynamics and full joint transport; cheap0P cannot be mechanically substituted by subtracting5/4096.",
+    "Fit-law gate result is not an independent or IID validation result, and no old exposed CAL/TEST is reused for tuning."
+  ]
+}
