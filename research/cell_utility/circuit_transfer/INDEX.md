@@ -1,15 +1,19 @@
 # 从智能体示范到独立学生
 
-**目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
+**已完成本机授权回放、小型可撤回学习、四机按需计分、共现分片和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_PROTECTED.md) · [四批与回退](SUPPORT_GATE.md) · [等缓存对照](CACHED_GRADIENT.md) · [上一轮联合结论](EVIDENCE_MENU.md) · [架构与论文](DESIGN_REVIEW.md) · [数值终态与计价](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [最新分支复核](UPDATE207.md) · [先前分支与退出计价](UPDATE198.md) · [此前分支更新](UPDATE190.md) · [主干合并反例](UPDATE195.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_SPARSE.md) · [四批完整证据](EVIDENCE_PROTECTED.md) · [四批与回退](SUPPORT_GATE.md) · [等缓存对照](CACHED_GRADIENT.md) · [上一轮联合结论](EVIDENCE_MENU.md) · [架构与论文](DESIGN_REVIEW.md) · [数值终态与计价](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [最新分支复核](UPDATE217.md) · [06:59 分支](UPDATE207.md) · [先前分支与退出计价](UPDATE198.md) · [此前分支更新](UPDATE190.md) · [主干合并反例](UPDATE195.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
+| 四台设备能否只在需要时回答 | [定点区间](SPARSE_SCORE.md)和[两代跨机](CELL_WIRE.md)合并核对 34560 次，2466 个分片回复一致 | 首次安装和反复询问分别与直接下载比价 |
+| 回路可以根据共现自行调整吗 | [四批布局](CELL_LAYOUT.md)三源 1267 → 1166 次询问。四次留出都减轻峰值 | 现有权重重新分配未收回成本，撤回后仍需复验 |
+| 教师接入要不要等待 | [确定性等待](WAITING.md)与[独立随机选择](ARRIVAL_RISK.md) | 四批六语同时保护时，随机中途启用受限。尚不可自动发布 |
+| 新主干是否改变编辑结论 | [三种受限策略通过](TERMINAL_PAIRS.md)，B17 失败。[共享计算](UPDATE217.md)有变慢项 | 没有直接编辑优于反传的成对证据 |
 | 同时保持旧动作并学会新的任务 | [四批](PROTECTED_FOURTH.md)六语 2397 → 2570，锚点 472 个均保持。新六语另有 128 项被破坏 | [回退取舍](SUPPORT_GATE.md)随损失成本而变 |
 | 缓存和权重编辑谁带来收益 | [逆矩阵共同复用](CACHED_GRADIENT.md)后 260 事件 32.710 对 32.956 ms | 没有普遍替代反向传播的证据 |
 | 增加回路是否有益 | [按语言选择来源](LANGUAGE_ROUTE.md)比三源共用读出少 4 条 | 合并前先核对新增示范和独立任务收益 |
-| HIA 能否精确计价 | [两种原生程序](PRICE_HIA.md)各 203 例，另有 507 个小步观测 | 整体函数的全输入机器检查未完成 |
+| HIA 能否精确计价 | [两种原生程序](PRICE_HIA.md)各 203 例，另有 507 个小步观测 | [十条公式已复算](PRICE_SIGN.md)，完整机器检查仍超时 |
 | 新来源加入后何时能记账 | [八种状态与退出余量](UPDATE198.md)重算净增 8、只给正增量计分反而累计 26 的反例 | 若所有人都可退出且无新保障，固定表可保证的总额为零 |
 | 来源退出能否准确撤回 | [两架构](MENU_RETRACT.md)各核对 864 次事件，每次 2,320 个实例，选择与独立批解一致 | 只撤回受控小头上的动作监督，最后一个支持者退出才减少训练行 |
 | 固定表示上直接编辑比反传快多少 | [训练目标](MENU_OBJECTIVE.md)与[两机实测](MENU_COST.md)显示三源 E5 直接解比线性两步拟合快，正确数 413 对 425 | 线性两步在四种语言上退步。整体没有无条件替换证据 |
