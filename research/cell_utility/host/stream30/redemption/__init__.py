@@ -1,0 +1,1 @@
+"""Real redemption in a local synthetic, independently metered consumer."""
