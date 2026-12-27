@@ -16,6 +16,11 @@ use crate::fixed::mul_q32_ties_even_reference;
 #[path = "preference_native.rs"]
 mod native;
 
+#[path = "preference_receipts.rs"]
+mod receipts;
+pub use receipts::NduSolverIterationReceipt;
+use receipts::SolverSourceV1;
+
 const ETA_MIN_RAW: i64 = 1_i64 << 28;
 const ETA_MAX_RAW: i64 = 1_i64 << 30;
 const RESIDUAL_TOLERANCE_RAW: i64 = 1_i64 << 12;
@@ -30,85 +35,6 @@ pub struct PreferenceState {
     pub predecessor_digest: Digest32,
     pub values: Vec<AxisValue>,
     pub state_digest: Digest32,
-}
-
-/// Local deterministic solver step. This is not the canonical
-/// `NduIterationReceiptV1` until bound through the protocol adapter with the
-/// frozen objective, subject, event, coefficient and generation context.
-/// Fields are intentionally private so callers cannot fabricate canonical-
-/// looking state-machine evidence without going through the solver.
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct NduSolverIterationReceipt {
-    subject_id: StableId,
-    subject_class: SubjectClass,
-    iteration: u32,
-    predecessor_revision: Revision,
-    next_revision: Revision,
-    residual_raw: i64,
-    projection_count: u32,
-    state_digest: Digest32,
-}
-
-impl NduSolverIterationReceipt {
-    #[must_use]
-    pub fn subject_id(&self) -> &StableId {
-        &self.subject_id
-    }
-
-    #[must_use]
-    pub const fn subject_class(&self) -> SubjectClass {
-        self.subject_class
-    }
-
-    #[must_use]
-    pub const fn iteration(&self) -> u32 {
-        self.iteration
-    }
-
-    #[must_use]
-    pub const fn predecessor_revision(&self) -> Revision {
-        self.predecessor_revision
-    }
-
-    #[must_use]
-    pub const fn next_revision(&self) -> Revision {
-        self.next_revision
-    }
-
-    #[must_use]
-    pub const fn residual_raw(&self) -> i64 {
-        self.residual_raw
-    }
-
-    #[must_use]
-    pub const fn projection_count(&self) -> u32 {
-        self.projection_count
-    }
-
-    #[must_use]
-    pub const fn state_digest(&self) -> Digest32 {
-        self.state_digest
-    }
-
-    pub(crate) fn validate(&self) -> Result<(), NduError> {
-        if !(1..=MAX_ITERATIONS).contains(&self.iteration) {
-            return Err(NduError::InvalidSolverReceipt("iteration"));
-        }
-        let expected_next = self
-            .predecessor_revision
-            .next()
-            .map_err(|_| NduError::InvalidSolverReceipt("predecessor revision"))?;
-        if self.next_revision != expected_next {
-            return Err(NduError::InvalidSolverReceipt("revision adjacency"));
-        }
-        if self.residual_raw < 0 {
-            return Err(NduError::InvalidSolverReceipt("negative residual"));
-        }
-        if self.state_digest.is_zero() {
-            return Err(NduError::InvalidSolverReceipt("state digest"));
-        }
-        Ok(())
-    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -232,8 +158,24 @@ const fn expected_parent_class(child: SubjectClass) -> Option<SubjectClass> {
 /// state.
 pub fn solve_preference_target(
     initial: PreferenceState,
+    target: Vec<AxisValue>,
+    eta: FixedQ32,
+) -> Result<
+    (
+        PreferenceState,
+        NduSolverTerminationReceipt,
+        Vec<NduSolverIterationReceipt>,
+    ),
+    NduError,
+> {
+    solve_preference_target_bound(initial, target, eta, /*source_context*/ None)
+}
+
+pub(crate) fn solve_preference_target_bound(
+    initial: PreferenceState,
     mut target: Vec<AxisValue>,
     eta: FixedQ32,
+    source_context: Option<Digest32>,
 ) -> Result<
     (
         PreferenceState,
@@ -266,14 +208,32 @@ pub fn solve_preference_target(
     if expected_state_digest != state.state_digest {
         return Err(NduError::StateDigestMismatch);
     }
+    // Freeze the normalized input before either numerical backend runs. The
+    // validated backend receipts receive only this precomputed provenance.
+    let source = source_context.map(|context_digest| {
+        let mut bytes = b"hepta.ndu.preference-solve-input.v1\0".to_vec();
+        bytes.extend_from_slice(context_digest.as_array());
+        bytes.extend_from_slice(state.state_digest.as_array());
+        bytes.extend_from_slice(&eta.raw().to_be_bytes());
+        bytes.extend_from_slice(&usize_to_u32(target.len()).to_be_bytes());
+        for value in &target {
+            push_id(&mut bytes, &value.axis);
+            bytes.extend_from_slice(&value.value.raw().to_be_bytes());
+        }
+        SolverSourceV1 {
+            context_digest,
+            input_digest: Digest32::of_bytes(&bytes),
+        }
+    });
     #[cfg(feature = "hia-native")]
-    {
-        native::solve_normalized(state, &target, eta)
-    }
+    let result = native::solve_normalized(state, &target, eta);
     #[cfg(not(feature = "hia-native"))]
-    {
-        solve_normalized_reference(state, &target, eta)
+    let result = solve_normalized_reference(state, &target, eta);
+    let (state, termination, mut receipts) = result?;
+    for receipt in &mut receipts {
+        receipt.source = source;
     }
+    Ok((state, termination, receipts))
 }
 
 // The original bounded Rust algorithm remains the default implementation and
@@ -409,6 +369,7 @@ fn update_once(
         residual_raw,
         projection_count,
         state_digest,
+        source: None,
     };
     Ok((next, receipt))
 }

@@ -233,6 +233,7 @@ fn decode_success(
             residual_raw: residual as i64,
             projection_count: projections as u32,
             state_digest,
+            source: None,
         });
         state = PreferenceState {
             subject_id: state.subject_id,

@@ -344,7 +344,7 @@ def run_rational(args):
 
 
 
-QUALIFICATION_PATHS = ('codex-rs/hepta-ndu/src/preference.rs', 'codex-rs/hepta-ndu/src/preference_tests.rs', 'codex-rs/hepta-ndu/src/preference_native.rs', 'codex-rs/hepta-ndu/src/preference_native_tests.rs', 'codex-rs/utils/hia-native/src/ndu_preference.rs', 'hia/tests/test_ndu_preference_abi.py', 'codex-rs/hepta-ndu/src/fixed.rs', 'codex-rs/hepta-ndu/src/preference_native_differential_tests.rs', 'hia/tests/fixtures/rewrite_ndu_original/preference.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/fixed.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/preference_tests.rs.txt')
+QUALIFICATION_PATHS = ('codex-rs/hepta-ndu/src/preference.rs', 'codex-rs/hepta-ndu/src/preference_tests.rs', 'codex-rs/hepta-ndu/src/preference_native.rs', 'codex-rs/hepta-ndu/src/preference_native_tests.rs', 'codex-rs/utils/hia-native/src/ndu_preference.rs', 'hia/tests/test_ndu_preference_abi.py', 'codex-rs/hepta-ndu/src/fixed.rs', 'codex-rs/hepta-ndu/src/preference_native_differential_tests.rs', 'hia/tests/fixtures/rewrite_ndu_original/preference.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/fixed.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/preference_tests.rs.txt', 'codex-rs/hepta-ndu/src/preference_receipts.rs', 'codex-rs/hepta-ndu/src/protocol.rs', 'codex-rs/hepta-ndu/src/protocol_tests.rs', 'codex-rs/hepta-ndu/src/lib.rs', 'codex-rs/hepta-ndu/tests/public_api_compat.rs', 'codex-rs/hepta-ndu/tests/preference_context.rs')
 
 
 def run(args):
