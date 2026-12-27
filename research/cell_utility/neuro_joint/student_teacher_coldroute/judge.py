@@ -126,6 +126,12 @@ class Independently:
         return expected
 
 
+def pressure_cost(fees,col):
+    # Packet meter column 0 is active families, column 1 is billed rows.
+    valid(col in (2,7))
+    return fees[:,1:2] if col==2 else np.repeat(fees[:,10:],2,axis=1)
+
+
 def assess(case,entry,verification,registry):
     domain,exact,col,num,den,mode,limit,*_=CASES[case]
     wire,seal,body=entry
@@ -149,7 +155,7 @@ def assess(case,entry,verification,registry):
     table.append([-1]+[0]*(len(FIELDS)-1))
     # Strong stress comparison. No selector cost for a per-order oracle.
     fees=verification.tab["fees"].astype(np.int64)
-    costs=fees[:,0:1] if col==2 else np.repeat(fees[:,10:],2,axis=1)
+    costs=pressure_cost(fees,col)
     values=verification.scores[:,:,0].astype(np.int64)*den-costs*num
     for sources in (1,2):
         use=[sum(x>0 for x in q)==sources and (not exact or sum(q)==12) for q in SIZES]
@@ -159,6 +165,7 @@ def assess(case,entry,verification,registry):
         best=q*12+k
         expected=meter(verification.tab["fees"][q],k,0,verification.ready,n)
         item=verification.validate(best)
+        valid(values[q,k]==item[0]*den-num*(expected[0] if col==2 else expected[5]))
         table.append([best,*item,int(values[q,k]),*expected])
     return table
 

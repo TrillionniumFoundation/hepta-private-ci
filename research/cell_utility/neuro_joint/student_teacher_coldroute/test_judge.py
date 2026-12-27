@@ -2,7 +2,8 @@ from unittest import TestCase
 from fractions import Fraction as F
 from .orders import draws
 from .report import tail
-from .judge import route
+from .judge import route,pressure_cost
+import numpy as np
 
 
 class Trial(TestCase):
@@ -15,6 +16,11 @@ class Trial(TestCase):
         self.assertGreater(F(tail(64,39,21)[-1]),F(1,20))
         self.assertLess(F(tail(64,40,21)[-1]),F(1,20))
         self.assertEqual(F(tail(64,0,21)[-1]),1)
+
+    def test_priced_rows(self):
+        m=np.array([[19,171,877,160,100,2454,4908,12,20,40,0,6216,20,22,23,25]])
+        self.assertEqual(pressure_cost(m,2).tolist(),[[171]])
+        self.assertEqual(pressure_cost(m,7).tolist(),[[0,0,6216,6216,20,20,22,22,23,23,25,25]])
 
     def test_threshold(self):
         waiting=([],bytes(234),None)
