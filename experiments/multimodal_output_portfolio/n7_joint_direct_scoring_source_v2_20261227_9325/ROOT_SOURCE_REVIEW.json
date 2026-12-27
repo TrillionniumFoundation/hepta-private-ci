@@ -1,0 +1,35 @@
+{
+  "schema": "ndu.new7.S.v2.root-source-review.v1",
+  "passed": true,
+  "source_manifest_sha256": "b5d505caa296524028fa8638a149f7960a04a0fc87645b6d59f892cad98d0395",
+  "canonical_string_to_int_binding_reviewed": true,
+  "private_target_reads": 0,
+  "science_calls": 0,
+  "source_members_byte_verified": 9,
+  "unchanged_scoring_helper_sha256": "d3f3a0daddc269ee220b0c042ab568eaec7c2f65a91f4e84ea9afffb438b859b",
+  "reviewed_changes": [
+    "New v2 output root and once key preserve v1",
+    "Fourteen complete restoration proofs are retained in separate files; aggregate stores immutable file bindings",
+    "Readback checks every complete restoration against its actual typed admission and row identity",
+    "Sixteen complete scoring phase proofs are separately retained; all score, target, native and weighted aggregate checks remain",
+    "Actual existing fourteen R metadata proofs round-trip identically; combined projection reproduces failure and separate index passes without raising the 300000-visit limit"
+  ],
+  "unchanged": [
+    "candidate parameters and pre-target registration",
+    "score helper and formulas",
+    "cost schedule and context weights",
+    "2673 named calls, 16 phases, 280 bundles, 1120 payloads",
+    "28 native LINEARIZE, zero native VJP and zero training"
+  ],
+  "qualification": {
+    "job_id": "1a2b90201c2-49c7-d5b",
+    "source_only": true,
+    "passed": true,
+    "exit_code": 0,
+    "checks": 5,
+    "complete_R_metadata_proofs": 14,
+    "sha256": "8860e1f9cf364fd8f354d5d4f7853a6951c1cdc1df8e079d3d2c5f2ef4a4f238"
+  },
+  "actual_target_release_and_S_execution_success_still_required": true,
+  "independent_math_review_required_separately": true
+}
