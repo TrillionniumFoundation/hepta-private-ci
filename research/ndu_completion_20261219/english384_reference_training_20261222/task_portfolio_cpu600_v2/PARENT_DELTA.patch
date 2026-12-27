@@ -1,0 +1,462 @@
+--- a/cloud_code.template.py
++++ b/cloud_code.template.py
+@@ -17,8 +17,9 @@
+ FRAMES = __FRAME_SOURCE_STRING__
+ STARTED = time.monotonic()
+ IO = {}
+-BOOT_RECORD = {"schema":"hepta.FIT64.task-cpu600-bootstrap.v1",
+-               "source_materialized":{},"stage":"start","complete":False}
++BOOT_RECORD = {"schema":"hepta.FIT64.task-cpu600-bootstrap.v2",
++               "source_materialized":{},"stage":"start","complete":False,
++               "observed_execution_binding":None}
+ WORKDIR = None
+ FINALIZING = False
+ 
+@@ -138,10 +139,33 @@
+     need(sys.version_info >= (3,10) and sys.float_info.radix == 2
+          and sys.float_info.mant_dig == 53 and sys.float_info.max_exp == 1024,
+          "Python with original binary64 arithmetic")
+-    need(BOOT["schema"] == "hepta.FIT64.task-cpu600-bootstrap-config.v1"
++    need(BOOT["schema"] == "hepta.FIT64.task-cpu600-bootstrap-config.v2"
+          and set(BOOT["physical"]) == {"data.frames","source.frames"}
+          and sum(item["bytes"] for item in BOOT["physical"].values()) <= 8<<20,
+          "two bounded physical inputs")
++    declared = BOOT["binding"]
++    need(declared["schema"] == "hepta.FIT64.task-cpu600-execution-destination.v2"
++         and declared["binding_mode"] == "normal-router-owned-at-execution"
++         and declared["task_source_version"] == 2
++         and declared["task_id"] == "ndu-colab-ndu272-cpu600-282018-v2"
++         and declared["provision_key"] == "hc-6dca37c6e2a6e0e8e0d88257bfcc440dc4c94502"
++         and declared["provision_key"] ==
++             "hc-"+hashlib.sha256(declared["task_id"].encode("utf-8")).hexdigest()[:40]
++         and declared["account_alias"] == "qiqian"
++         and declared["account_identity_sha256"] ==
++             "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01"
++         and declared["resource_profile"] == "private-ml-cpu600-as16g-art96m-v1"
++         and declared["future_scientific_intent_digest_embedded"] is False
++         and declared["normal_router_owns_provision_bind_submit_run"] is True
++         and declared["external_Root_router_and_bound_receipt_join_required"] is True,
++         "explicit v2 task and unchanged original resource route")
++    future_fields = (
++        "endpoint","kernel_id","session_id","server_session_id_audit",
++        "client_session_id_audit","profile_name","profile_file","profile_fingerprint",
++        "binding_evidence_commit","actual_router_intent_sha256",
++        "actual_router_private_input_execution","actual_provision_receipt","actual_bound_receipt")
++    need(all(declared[key] is None for key in future_fields),
++         "future runtime identities are not prefilled in source")
+     script = Path(__file__).resolve(strict=True)
+     attestation_path = Path(os.environ["HEPTA_PRIVATE_INPUT_ATTESTATION"])
+     WORKDIR = attestation_path.parent
+@@ -170,11 +194,14 @@
+          and receipt["cgroup_enforced"] is False,
+          "original CPU600 resource attestation")
+     identity = receipt["identity"]
+-    need(set(identity) == {"job_id","payload_sha256","endpoint","kernel_id","session_id"}
++    need(type(identity) is dict
++         and set(identity) == {"job_id","payload_sha256","endpoint","kernel_id","session_id"}
++         and all(type(value) is str and 0 < len(value) <= 512 for value in identity.values())
++         and len(identity["payload_sha256"]) == 64
++         and set(identity["payload_sha256"]) <= set("0123456789abcdef")
+          and all(inputs[key] == value for key,value in identity.items())
+-         and all(identity[key] == BOOT["binding"][key]
+-                 for key in ("endpoint","kernel_id","session_id"))
+-         and script.parent.name == identity["job_id"], "same actual bound provider identity")
++         and script.parent.name == identity["job_id"],
++         "same actual input/resource identity and provider job directory")
+     need(receipt["python"] == sys.version and receipt["python_executable"] == sys.executable
+          and receipt["pid"] == os.getpid(), "actual current child interpreter identity")
+     limits = {"CPU":(550,560),"AS":(16<<30,16<<30),"FSIZE":(4<<20,4<<20),
+@@ -201,6 +228,9 @@
+         value = inputs["router_binding"][key]
+         need(type(value) is str and len(value) == 64
+              and set(value) <= set("0123456789abcdef"), "actual router digest form")
++    need(inputs["router_binding"]["account_identity_sha256"] ==
++         declared["account_identity_sha256"],
++         "same canonical account identity checked by the original provider context")
+     need({row["name"]:{key:row[key] for key in ("bytes","sha256")}
+           for row in inputs["files"]} == BOOT["physical"]
+          and len(inputs["files"]) == 2
+@@ -209,6 +239,26 @@
+     script_raw,script_before = read(script,262144)
+     need(pin(script_raw)["sha256"] == receipt["code_sha256"],
+          "entire submitted driver matches original provider code SHA")
++    execution_binding = {
++        "schema":"hepta.FIT64.task-cpu600-observed-execution-binding.v2",
++        "binding_mode":declared["binding_mode"],"task_source_version":2,
++        "task_id":inputs["router_binding"]["task_id"],
++        "expected_provision_key":declared["provision_key"],
++        "provision_key_derivation":"hc- plus first40 SHA256 UTF8 task_id",
++        "account_alias":declared["account_alias"],
++        "router_binding":dict(inputs["router_binding"]),"identity":dict(identity),
++        "remote_dir":str(script.parent),"work_dir":str(WORKDIR),
++        "input_root":str(input_root),"code_pin":pin(script_raw),
++        "resource_profile":declared["resource_profile"],
++        "process_profile":dict(receipt["profile"]),
++        "declared_resource_contract_sha256":declared["resource_contract_sha256"],
++        "declared_private_protocol_sha256":declared["private_protocol_sha256"],
++        "declared_remote_runner_sha256":declared["remote_runner_sha256"],
++        "provider_receipts_before":{name:row["pin"] for name,row in provider_before.items()},
++        "external_router_bound_receipt_join_performed":False,
++        "actual_provision_receipt":None,"actual_bound_receipt":None,
++        "provider_final_attestation_pending_until_child_exit":True}
++    BOOT_RECORD["observed_execution_binding"] = execution_binding
+     physical_raw, physical_before = {}, {}
+     for name in ("source.frames","data.frames"):
+         body,row = read(input_root/name,4<<20,BOOT["physical"][name])
+@@ -260,6 +310,7 @@
+         original_provider_caps_unchanged=True)
+     ctx = {"budget":budget,"source":source,"workdir":WORKDIR,"script":script,
+         "input_root":input_root,"binding":BOOT["binding"],
++        "execution_binding":execution_binding,
+         "physical":BOOT["physical"],"physical_before":physical_before,
+         "provider":provider,"provider_before":provider_before,
+         "script_before":script_before,"source_bytes":source_bytes,
+@@ -269,7 +320,7 @@
+     exit_code = foundation["task_cpu600_entry"].main(ctx)
+ except BaseException as exc:
+     FINALIZING = True
+-    diagnostic = {"schema":"hepta.FIT64.task-cpu600-bootstrap-failure.v1",
++    diagnostic = {"schema":"hepta.FIT64.task-cpu600-bootstrap-failure.v2",
+         "complete":False,"passed":False,
+         "error":{"type":type(exc).__name__,"message":str(exc)[:2000]},
+         "bootstrap":BOOT_RECORD,"application_io":IO,
+--- a/cloud_source/task_cpu600_entry.py
++++ b/cloud_source/task_cpu600_entry.py
+@@ -53,7 +53,7 @@
+ def main(ctx):
+     budget, source, workdir = ctx["budget"],ctx["source"],ctx["workdir"]
+     source_bytes, source_pins = ctx["source_bytes"],ctx["source_pins"]
+-    record = {"schema":"hepta.FIT64.task-cpu600-application.v1","passed":False,
++    record = {"schema":"hepta.FIT64.task-cpu600-application.v2","passed":False,
+               "first_error":None,"late_errors":[],"core_attempts":0,"core_returns":0,
+               "adapter":{},"logical_before":{},"logical_after":{},
+               "runtime_before":{},"runtime_after":{},"runtime_same":False,
+@@ -110,12 +110,20 @@
+         return raw
+ 
+     try:
+-        need(type(ctx["binding"]) is dict and ctx["binding"]["task_id"] ==
+-             "ndu-colab-ndu272-cpu600-282018-v1", "same already-owned task binding")
++        need(type(ctx["binding"]) is dict
++             and ctx["binding"]["schema"] == "hepta.FIT64.task-cpu600-execution-destination.v2"
++             and ctx["binding"]["binding_mode"] == "normal-router-owned-at-execution"
++             and ctx["binding"]["task_source_version"] == 2
++             and ctx["binding"]["task_id"] == "ndu-colab-ndu272-cpu600-282018-v2"
++             and ctx["execution_binding"]["task_id"] == ctx["binding"]["task_id"]
++             and ctx["execution_binding"]["expected_provision_key"] == ctx["binding"]["provision_key"]
++             and ctx["execution_binding"]["identity"] == ctx["provider"]["resources"]["identity"]
++             and ctx["execution_binding"]["router_binding"] == ctx["provider"]["input"]["router_binding"],
++             "same v2 declared task and observed original provider execution")
+         spec = decode(source_bytes["INPUTS.json"])
+         inventory = decode(source_bytes["SAVED_INPUTS.json"])
+         migration = decode(source_bytes["DATA_MIGRATION_INVENTORY.json"])
+-        need(spec["schema"] == "hepta.FIT64.task-cpu600-inputs.v1"
++        need(spec["schema"] == "hepta.FIT64.task-cpu600-inputs.v2"
+              and spec["original_inventory"] == pin(source_bytes["SAVED_INPUTS.json"])
+              and spec["migration"] == pin(source_bytes["DATA_MIGRATION_INVENTORY.json"]),
+              "fixed original data inventories")
+@@ -153,12 +161,14 @@
+             "candidate":spec["candidate"],"construction_result":spec["construction_result"],
+             "supervision":spec["supervision"],"original_inventory":spec["original_inventory"],
+             "migration":spec["migration"],"CPU600_binding":ctx["binding"],
++            "observed_execution_binding":ctx["execution_binding"],
++            "external_router_and_bound_receipt_join_performed":False,
+             "provider_before":ctx["provider"],
+             "input_transport":"2physical containers /272 exact logical originals",
+             "same_original_nominal_law_clock_cost":True,
+             "scope":"frozen FIT64 successful-service law; shared-table values only"}
+         persist("INVOCATION_INTENT.json",{
+-            "schema":"hepta.FIT64.task-cpu600-intent.v1","binding":binding,
++            "schema":"hepta.FIT64.task-cpu600-intent.v2","binding":binding,
+             "planned_core_calls":1,"planned_task_exports":2,"planned_head_returns":96,
+             "planned_original_input_members":272,"planned_core_inputs_each_direction":270,
+             "planned_scalar_DP":1,"planned_fixed_table_DP":1,
+@@ -196,7 +206,7 @@
+              and set(returned["outputs"]) == PIPELINE, "complete original scientific interface")
+         persist("ADAPTER_RESULT.json",returned)
+         comparison = returned["records"]["comparison"]
+-        summary = {"schema":"hepta.FIT64.task-cpu600-science-summary.v1",
++        summary = {"schema":"hepta.FIT64.task-cpu600-science-summary.v2",
+             "core_complete":True,"binding":binding,"actual_work":returned["actual_work"],
+             "clock_work":returned["clock_work"],
+             "minimum_full_margin_ticks":returned["records"]["task_returns"][
+@@ -283,7 +293,7 @@
+     try:
+         if journal is not None and not journal.poisoned:
+             if summary is None:
+-                summary = {"schema":"hepta.FIT64.task-cpu600-science-summary.v1",
++                summary = {"schema":"hepta.FIT64.task-cpu600-science-summary.v2",
+                            "core_complete":record["adapter"].get("complete",False),
+                            "first_error":record["first_error"],"actual_work":
+                            record["adapter"].get("actual_work",{}),"binding":binding}
+@@ -309,7 +319,7 @@
+                 need(set(members) == NORMAL-{"OUTPUT_MANIFEST.json"},
+                      "24 complete exact logical output members")
+             persist("OUTPUT_MANIFEST.json",{
+-                "schema":"hepta.FIT64.task-cpu600-logical-outputs.v1","members":members,
++                "schema":"hepta.FIT64.task-cpu600-logical-outputs.v2","members":members,
+                 "application_passed_before_final_readback":record["passed"],
+                 "incomplete_names":[n for n,r in journal.rows.items() if not r["complete"]],
+                 "final_acceptance_requires_physical_index_provider_terminal_and_Root":True},128<<10)
+@@ -353,10 +363,11 @@
+                 prefix["unpersisted_stage_record_pins"][name] = pin(canonical(value))
+             except BaseException as exc:
+                 prefix["unpersisted_stage_record_pins"][name] = {"serialization_failure":failure(exc)}
+-    index = {"schema":"hepta.FIT64.task-cpu600-container-index.v1",
++    index = {"schema":"hepta.FIT64.task-cpu600-container-index.v2",
+         "complete":record["passed"],"identity":ctx["provider"]["resources"]["identity"],
+         "code_sha256":ctx["provider"]["resources"]["code_sha256"],
+-        "binding":ctx["binding"],"source_freeze":freeze_pin,
++        "binding":ctx["binding"],"observed_execution_binding":ctx["execution_binding"],
++        "external_router_and_bound_receipt_join_performed":False,"source_freeze":freeze_pin,
+         "provider_input_attestation_during_child":ctx["provider_before"]["hepta-input-attestation.json"],
+         "provider_final_attestation_is_written_after_child":True,
+         "journal":verified,"journal_rows":None if journal is None else journal.rows,
+@@ -377,10 +388,13 @@
+     except BaseException as exc:
+         record["passed"] = False
+         remember(exc)
+-    terminal = {"schema":"hepta.FIT64.task-cpu600-terminal-summary.v1",
++    terminal = {"schema":"hepta.FIT64.task-cpu600-terminal-summary.v2",
+         "passed":record["passed"],"complete":record["passed"],
+         "first_error":record["first_error"],"late_errors":record["late_errors"],
+         "core_attempts":record["core_attempts"],"core_returns":record["core_returns"],
++        "task_id":ctx["binding"]["task_id"],"expected_provision_key":ctx["binding"]["provision_key"],
++        "observed_execution_binding":ctx["execution_binding"],
++        "external_router_and_bound_receipt_join_performed":False,
+         "core_complete":adapter.get("complete",False),"actual_work":adapter.get("actual_work",{}),
+         "clock_work":adapter.get("clock_work"),"complete_logical_outputs":len(durable),
+         "journal_physical":None if verified is None else verified["physical"],
+--- a/pack_task_cpu600.py
++++ b/pack_task_cpu600.py
+@@ -69,7 +69,7 @@
+     raw = read_boot(args.package,2<<20)
+     need(pin(raw)["sha256"] == args.package_sha256, "immutable build package identity")
+     package = json.loads(raw)
+-    need(package["schema"] == "hepta.FIT64.task-cpu600-build-package.v1",
++    need(package["schema"] == "hepta.FIT64.task-cpu600-build-package.v2",
+          "fixed packing package schema")
+     self_raw = read_boot(Path(__file__).resolve(strict=True),128<<10)
+     need(pin(self_raw) == package["packer"]["pin"]
+@@ -95,7 +95,7 @@
+     output.mkdir(mode=0o700)
+     io_work, codec_work = {}, {}
+     budget = Budget(started,io_work)
+-    result = {"schema":"hepta.FIT64.task-cpu600-packing-result.v1",
++    result = {"schema":"hepta.FIT64.task-cpu600-packing-result.v2",
+               "complete":False,"failure":None,"before":{},"after":{},
+               "containers":{},"outputs":{},"codec_work":codec_work,
+               "original_scientific_executions":0,"new_fit_Gram_encoder_oracle_calls":0}
+@@ -123,7 +123,7 @@
+             need(name in files and pin(files[name]) == expected,
+                  "all four sealed scientific modules unchanged")
+         need("SOURCE_FREEZE.json" not in files, "source freeze constructed once")
+-        frozen = {"schema":"hepta.FIT64.task-cpu600-source-freeze.v1",
++        frozen = {"schema":"hepta.FIT64.task-cpu600-source-freeze.v2",
+                   "files":{name:pin(body) for name,body in sorted(files.items())},
+                   "same_scientific_four_modules":package["scientific_core"],
+                   "source_only_at_authoring":True}
+@@ -146,10 +146,19 @@
+              "same CPU600 two-file private-input physical caps")
+         binding = package["binding"]
+         need(json.loads(files["CLOUD_BINDING.json"]) == binding
+-             and binding["task_id"] == "ndu-colab-ndu272-cpu600-282018-v1"
++             and binding["schema"] == "hepta.FIT64.task-cpu600-execution-destination.v2"
++             and binding["binding_mode"] == "normal-router-owned-at-execution"
++             and binding["task_source_version"] == 2
++             and binding["task_id"] == "ndu-colab-ndu272-cpu600-282018-v2"
++             and binding["provision_key"] == "hc-6dca37c6e2a6e0e8e0d88257bfcc440dc4c94502"
+              and binding["provision_key"] ==
+-                 "hc-e415c418f87d8d41a7eedec32ad823ced12f4d3e",
+-             "same already-owned Colab task, no provision action")
++                 "hc-"+hashlib.sha256(binding["task_id"].encode("utf-8")).hexdigest()[:40]
++             and all(binding[key] is None for key in (
++                 "endpoint","kernel_id","session_id","server_session_id_audit",
++                 "client_session_id_audit","profile_name","profile_file","profile_fingerprint",
++                 "binding_evidence_commit","actual_router_intent_sha256",
++                 "actual_router_private_input_execution","actual_provision_receipt","actual_bound_receipt")),
++             "explicit new task with future normal-router runtime identities unresolved")
+         manifest = {"schema":"hepta-private-input-manifest-v1",
+             "owning_task":binding["task_id"],"is_private":True,
+             "license_name":"owner-authorized-private",
+@@ -159,7 +168,7 @@
+         manifest_raw = canonical(manifest)
+         result["outputs"]["private-input-manifest.json"] = budget.write_new(
+             output/"private-input-manifest.json",manifest_raw,128<<10)
+-        config = {"schema":"hepta.FIT64.task-cpu600-bootstrap-config.v1",
++        config = {"schema":"hepta.FIT64.task-cpu600-bootstrap-config.v2",
+             "binding":binding,"physical":physical,"data_pins":data_pins,
+             "source_pins":source_pins,"source_freeze":pin(files["SOURCE_FREEZE.json"]),
+             "private_manifest":pin(manifest_raw),
+@@ -185,7 +194,7 @@
+         result["outputs"]["cloud_code.py"] = budget.write_new(output/"cloud_code.py",code_raw,262145)
+         result["outputs"]["BOOTSTRAP_CONFIG.json"] = budget.write_new(
+             output/"BOOTSTRAP_CONFIG.json",canonical(config),256<<10)
+-        plan = {"schema":"hepta.FIT64.task-cpu600-official-plan-arguments.v1",
++        plan = {"schema":"hepta.FIT64.task-cpu600-official-plan-arguments.v2",
+             "method":"Router.plan",
+             "arguments":{
+                 "request_id":binding["task_id"],"source":str(output/"cloud_code.py"),
+@@ -194,10 +203,14 @@
+                 "private_input_manifest":str(output/"private-input-manifest.json"),
+                 "colab_private_inputs_cpu600_v1":True,
+                 "colab_resource_profile":"private-ml-cpu600-as16g-art96m-v1"},
+-            "existing_provision_key":binding["provision_key"],
++            "derived_provision_key":binding["provision_key"],
++            "execution_binding_mode":binding["binding_mode"],
+             "provider_adds_input_and_process_attestations":True,
+             "future_intent_digest_not_embedded_in_code":True,
+-            "new_allocation_or_fit_requested":False}
++            "manual_provision_or_bind_requested":False,
++            "normal_execute_sequence":["create","bind","submit_local","run"],
++            "new_allocation_is_requested_only_by_original_Router_execute":True,
++            "packer_allocation_calls":0,"new_fit_requested":False}
+         result["outputs"]["OFFICIAL_PLAN_ARGUMENTS.json"] = budget.write_new(
+             output/"OFFICIAL_PLAN_ARGUMENTS.json",canonical(plan),65536)
+         result["source_freeze"] = config["source_freeze"]
+@@ -258,7 +271,7 @@
+             result["complete"] = False
+             result["late_failure"] = {"type":type(exc).__name__,"message":str(exc)[:2000]}
+             result_row = None
+-    print(canonical({"schema":"hepta.FIT64.task-cpu600-packing-terminal.v1",
++    print(canonical({"schema":"hepta.FIT64.task-cpu600-packing-terminal.v2",
+         "complete":result["complete"],"failure":result["failure"],
+         "late_failure":result.get("late_failure"),
+         "result_pin":None if result_row is None else result_row["intended"],
+--- a/build_package.js
++++ b/build_package.js
+@@ -1,27 +1,36 @@
+-function buildTaskCpu600(v1, v2, sources, packer, driver, codec) {
++function buildTaskCpu600V2(v1, v2, sources, packer, driver, codec) {
+   const pin = text => ({bytes:codec.utf8(text).length,sha256:codec.sha256(codec.utf8(text))});
+   const json = value => JSON.stringify(value,null,2)+"\n";
+   const binding = {
+-    schema:"hepta.FIT64.task-cpu600-bound-destination.v1",
+-    task_id:"ndu-colab-ndu272-cpu600-282018-v1",
+-    provision_key:"hc-e415c418f87d8d41a7eedec32ad823ced12f4d3e",
+-    account_alias:"qiqian",
+-    endpoint:"m-s-ase1a2-3htfrcyhd30s6",
+-    kernel_id:"67f73b41-2cfa-4578-94a3-a89ffad45086",
+-    session_id:"fd395613-7f9f-4815-ba80-373549ce2b85",
+-    server_session_id_audit:"0df40df2-90be-4df2-bafb-9b75ff5e49ff",
+-    client_session_id_audit:"fd395613-7f9f-4815-ba80-373549ce2b85",
+-    remote_root:"/content/hepta_jobs",
+-    profile_name:"rog-colab-qiqian-a82024820d0e91f6",
+-    profile_file:{bytes:830,sha256:"99c8118113dc3bbe605575940a7541369b77ea58c2622c1a806f061328f76a9a"},
+-    profile_fingerprint:"7b2cff1f79d62a940be74d2d00f1c0e19ec071fd85773720aa646bcfce9c612b",
+-    resource_profile:"private-ml-cpu600-as16g-art96m-v1",
+-    resource_contract_sha256:"5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+-    private_protocol_sha256:"1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+-    remote_runner_sha256:"80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+-    binding_evidence_commit:"16076738aac4082b5d09d1cb2a09c82930d4e3b2",
+-    future_scientific_intent_digest_embedded:false,
+-    actual_cloud_interpreter_preclaimed:false
++    "schema": "hepta.FIT64.task-cpu600-execution-destination.v2",
++    "task_id": "ndu-colab-ndu272-cpu600-282018-v2",
++    "provision_key": "hc-6dca37c6e2a6e0e8e0d88257bfcc440dc4c94502",
++    "account_alias": "qiqian",
++    "endpoint": null,
++    "kernel_id": null,
++    "session_id": null,
++    "server_session_id_audit": null,
++    "client_session_id_audit": null,
++    "remote_root": "/content/hepta_jobs",
++    "profile_name": null,
++    "profile_file": null,
++    "profile_fingerprint": null,
++    "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
++    "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
++    "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
++    "remote_runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
++    "binding_evidence_commit": null,
++    "future_scientific_intent_digest_embedded": false,
++    "actual_cloud_interpreter_preclaimed": false,
++    "binding_mode": "normal-router-owned-at-execution",
++    "task_source_version": 2,
++    "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
++    "actual_router_intent_sha256": null,
++    "actual_router_private_input_execution": null,
++    "actual_provision_receipt": null,
++    "actual_bound_receipt": null,
++    "normal_router_owns_provision_bind_submit_run": true,
++    "external_Root_router_and_bound_receipt_join_required": true
+   };
+   const process_profile = {
+     name:"private-cpu-process-600-as16g-v1",wall_seconds:600,
+@@ -87,7 +96,7 @@
+     new_native_action_head_supplied:false
+   }));
+   put("INPUTS.json",json({
+-    schema:"hepta.FIT64.task-cpu600-inputs.v1",
++    schema:"hepta.FIT64.task-cpu600-inputs.v2",
+     original_inventory:fileMap["SAVED_INPUTS.json"].pin,
+     migration:fileMap["DATA_MIGRATION_INVENTORY.json"].pin,
+     candidate:fileMap["SHARED_TASK_HEAD_SCALED_CANDIDATE.json"].pin,
+@@ -101,7 +110,7 @@
+   }));
+   const cloud_files=Object.values(fileMap).sort((a,b)=>a.name.localeCompare(b.name,"en"));
+   const result = {
+-    schema:"hepta.FIT64.task-cpu600-build-package.v1",
++    schema:"hepta.FIT64.task-cpu600-build-package.v2",
+     source_only:true,scientific_execution_at_authoring:0,
+     binding,process_profile,scientific_core,
+     cloud_files,packer:{content:packer,pin:pin(packer)},
+--- a/cloud_source/CLOUD_BINDING.json
++++ b/cloud_source/CLOUD_BINDING.json
+@@ -1,25 +1,31 @@
+ {
+-  "schema": "hepta.FIT64.task-cpu600-bound-destination.v1",
+-  "task_id": "ndu-colab-ndu272-cpu600-282018-v1",
+-  "provision_key": "hc-e415c418f87d8d41a7eedec32ad823ced12f4d3e",
++  "schema": "hepta.FIT64.task-cpu600-execution-destination.v2",
++  "task_id": "ndu-colab-ndu272-cpu600-282018-v2",
++  "provision_key": "hc-6dca37c6e2a6e0e8e0d88257bfcc440dc4c94502",
+   "account_alias": "qiqian",
+-  "endpoint": "m-s-ase1a2-3htfrcyhd30s6",
+-  "kernel_id": "67f73b41-2cfa-4578-94a3-a89ffad45086",
+-  "session_id": "fd395613-7f9f-4815-ba80-373549ce2b85",
+-  "server_session_id_audit": "0df40df2-90be-4df2-bafb-9b75ff5e49ff",
+-  "client_session_id_audit": "fd395613-7f9f-4815-ba80-373549ce2b85",
++  "endpoint": null,
++  "kernel_id": null,
++  "session_id": null,
++  "server_session_id_audit": null,
++  "client_session_id_audit": null,
+   "remote_root": "/content/hepta_jobs",
+-  "profile_name": "rog-colab-qiqian-a82024820d0e91f6",
+-  "profile_file": {
+-    "bytes": 830,
+-    "sha256": "99c8118113dc3bbe605575940a7541369b77ea58c2622c1a806f061328f76a9a"
+-  },
+-  "profile_fingerprint": "7b2cff1f79d62a940be74d2d00f1c0e19ec071fd85773720aa646bcfce9c612b",
++  "profile_name": null,
++  "profile_file": null,
++  "profile_fingerprint": null,
+   "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+   "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+   "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+   "remote_runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+-  "binding_evidence_commit": "16076738aac4082b5d09d1cb2a09c82930d4e3b2",
++  "binding_evidence_commit": null,
+   "future_scientific_intent_digest_embedded": false,
+-  "actual_cloud_interpreter_preclaimed": false
++  "actual_cloud_interpreter_preclaimed": false,
++  "binding_mode": "normal-router-owned-at-execution",
++  "task_source_version": 2,
++  "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
++  "actual_router_intent_sha256": null,
++  "actual_router_private_input_execution": null,
++  "actual_provision_receipt": null,
++  "actual_bound_receipt": null,
++  "normal_router_owns_provision_bind_submit_run": true,
++  "external_Root_router_and_bound_receipt_join_required": true
+ }
+--- a/cloud_source/INPUTS.json
++++ b/cloud_source/INPUTS.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.FIT64.task-cpu600-inputs.v1",
++  "schema": "hepta.FIT64.task-cpu600-inputs.v2",
+   "original_inventory": {
+     "bytes": 94148,
+     "sha256": "84bcd8117ec3f64d7c6a8f2a658c47f8ee5926b16a9061156eaf93d20624e9cb"
