@@ -194,10 +194,10 @@ fn debug_value(typ: &str, v: Value, f: &mut fmt::Formatter) -> fmt::Result {
     // Regular operations like `.to_repr()` crash, but `Debug` should work.
     if let Some(x) = v.0.unpack_ptr() {
         if let AValueOrForwardUnpack::Forward(fwd) = x.unpack() {
-            return f.debug_tuple(typ).field(&fwd).finish();
+            return fmt::DebugTuple::finish(f.debug_tuple(typ).field(&fwd));
         }
     }
-    f.debug_tuple(typ).field(v.get_ref().as_debug()).finish()
+    fmt::DebugTuple::finish(f.debug_tuple(typ).field(v.get_ref().as_debug()))
 }
 
 impl Debug for Value<'_> {

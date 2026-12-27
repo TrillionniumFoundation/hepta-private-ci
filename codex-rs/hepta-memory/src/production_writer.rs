@@ -880,7 +880,7 @@ impl ProductionDurableWriter {
                 "cannot close a shared original writer".to_string(),
             ));
         }
-        self.store.clone().close().await;
+        CognitiveStore::close(self.store.clone()).await;
         Ok(())
     }
 

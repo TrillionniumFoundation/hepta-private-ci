@@ -28,7 +28,7 @@ pub(super) fn snapshot_context(
         .ok_or(CellExecutionError::CommitConflict)?;
     let mut bytes = b"hepta.cell.split.full-snapshot.v1".to_vec();
     for digest in [
-        snapshot.scope.digest(),
+        crate::CellScopeV1::digest(&snapshot.scope),
         snapshot.definition_digest,
         snapshot.source_frontier,
         checkpoint.split_context_digest(),
@@ -51,9 +51,9 @@ fn validate(
     if state.receipt.is_some() {
         return Err(CellExecutionError::OperationAlreadyCommitted);
     }
-    let request_digest = request.digest()?;
+    let request_digest = SparseSplitRequestV1::digest(&request)?;
     let descriptor = &state.descriptor;
-    if request.descriptor_digest != descriptor.digest()? {
+    if request.descriptor_digest != super::SparseSplitDescriptorV1::digest(descriptor)? {
         return Err(CellExecutionError::OperationConflict);
     }
     let indices = descriptor.indices(specs)?;
@@ -77,7 +77,7 @@ fn validate(
         || parent_receipt.scope != parent.scope
         || parent_receipt.source_frontier != parent.source_frontier
         || parent_receipt.bundle_digest != parent_spec.definition.bundle_digest
-        || parent_receipt.checkpoint_after != checkpoint.digest()
+        || parent_receipt.checkpoint_after != crate::SparseCheckpoint::digest(checkpoint)
         || checkpoint.body_digest() != parent_spec.definition.bundle_digest
     {
         return Err(CellExecutionError::CommitConflict);
@@ -94,7 +94,7 @@ fn validate(
     for (index, child) in projected.into_iter().enumerate() {
         let spec = &specs[indices[index + 1]];
         if child.parent_config_digest != parent_spec.definition.runtime.native_config_digest
-            || child.parent_scope != parent.scope.digest()
+            || child.parent_scope != crate::CellScopeV1::digest(&parent.scope)
         {
             return Err(CellExecutionError::IncompatibleBundle);
         }
@@ -105,7 +105,7 @@ fn validate(
             before.checkpoint_digest,
             request_digest,
             parent_context,
-            spec.scope.digest(),
+            crate::CellScopeV1::digest(&spec.scope),
             definition,
         ] {
             binding.extend_from_slice(digest.as_array());
@@ -176,7 +176,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             .ok_or(CellExecutionError::InvalidDefinition)?;
         match &state.receipt {
             Some(receipt) if &receipt.material.request.operation_id == operation => {
-                if receipt.material.request.digest()? != request_digest {
+                if SparseSplitRequestV1::digest(&receipt.material.request)? != request_digest {
                     return Err(CellExecutionError::OperationConflict);
                 }
                 Ok(Some(receipt.clone()))
@@ -218,7 +218,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     ) -> Result<SparseSplitReceiptV1, CellExecutionError> {
         if let Some(receipt) = self.lookup_sparse_split(
             &prepared.material.request.operation_id,
-            prepared.material.request.digest()?,
+            SparseSplitRequestV1::digest(&prepared.material.request)?,
         )? {
             if receipt.material != prepared.material {
                 return Err(CellExecutionError::CommitConflict);
