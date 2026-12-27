@@ -6,6 +6,9 @@ use std::io::Read;
 use std::io::Write;
 use std::str::FromStr;
 
+#[path = "modality_portfolio_joint_protocol.rs"]
+mod joint_protocol;
+
 use crate::modality_portfolio::ActionV1;
 use crate::modality_portfolio::ActionValueV1;
 use crate::modality_portfolio::ConfigV1;
@@ -194,7 +197,12 @@ pub(crate) fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result
             .trim_end_matches(['\r', '\n'])
             .split('\t')
             .collect::<Vec<_>>();
-        let result = match command(&mut current, &fields) {
+        let reply = if fields.get(/*index*/ 1) == Some(&"JOINT_CHOOSE_V1") {
+            joint_protocol::command(&mut current, &fields).map_err(|error| error.to_string())
+        } else {
+            command(&mut current, &fields).map_err(|error| error.to_string())
+        };
+        let result = match reply {
             Ok(result) => result,
             Err(error) => format!("MP1\tERR\t{error}"),
         };
