@@ -42,8 +42,9 @@ def main():
     platform = build.get("platform_components")
     if (not isinstance(modules, dict) or not modules or len(modules) > 127
             or any(not re.fullmatch(r"[a-z][a-z0-9_]*", name) for name in modules)
-            or not isinstance(platform, dict) or set(platform) != {"fd_transfer"}):
-        raise ValueError("only pure modules plus the FD platform component are supported")
+            or not isinstance(platform, dict)
+            or set(platform) not in ({"fd_transfer"}, {"fd_transfer", "fd_sync"})):
+        raise ValueError("only pure modules plus the closed FD transfer/sync profiles are supported")
     root = build_path.parent
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -64,14 +65,14 @@ def main():
         "artifacts": [],
     }
     try:
-        for name in [*modules, "fd_transfer"]:
-            pure = name != "fd_transfer"
+        for name in [*modules, *platform]:
+            pure = name in modules
             abi = modules[name]["codex_link_abi"] if pure else platform[name]["fd_link_abi"]
             symbol = "codex_hia_" + name
             archive_name, library_name = "lib" + symbol + ".a", "lib" + symbol + ".so"
             if abi["symbol"] != symbol or abi["archive"] != archive_name or abi["library"] != library_name:
                 raise ValueError("selected member identity differs")
-            names = [name + ".namespaced.o"] if pure else ["fd_transfer.adapter.o", "fd_transfer.namespaced.o"]
+            names = [name + ".namespaced.o"] if pure else [name + ".adapter.o", name + ".namespaced.o"]
             fields = ["object_sha256"] if pure else ["adapter_object_sha256", "policy_object_sha256"]
             if (pure and abi["object"] != names[0]) or (not pure and
                     (abi["adapter_object"] != names[0] or abi["policy_object"] != names[1])):

@@ -84,7 +84,14 @@ block fd(fd_source:readbuf,fd_output:mutbuf,fd_profile:usize,fd_n1:usize,fd_n2:u
   fd_v9:u64 = const() {"value":0}
   fd_v10:bool = compare.ne(fd_v6,fd_v9)
   fd_v11:bool = bool.and(fd_v8,fd_v10)
-  branch fd_v11 layout(fd_source,fd_output,fd_profile,fd_n1,fd_n2,fd_v2,fd_v6) invalid()
+  fd_v12:u64 = const() {"value":32}
+  fd_v13:u64 = int.shr.checked(fd_v2,fd_v12)
+  fd_v14:u64 = int.shr.checked(fd_v6,fd_v12)
+  fd_v15:u64 = const() {"value":10}
+  fd_v16:u64 = int.add.checked(fd_v13,fd_v15)
+  fd_v17:bool = compare.eq(fd_v16,fd_v14)
+  fd_v18:bool = bool.and(fd_v11,fd_v17)
+  branch fd_v18 layout(fd_source,fd_output,fd_profile,fd_n1,fd_n2,fd_v2,fd_v6) invalid()
 block layout(layout_source:readbuf,layout_output:mutbuf,layout_profile:usize,layout_n1:usize,layout_n2:usize,layout_info1:u64,layout_info2:u64)
   layout_v0:u64 = const() {"value":32}
   layout_v1:u64 = int.shr.checked(layout_info1,layout_v0)
@@ -526,7 +533,14 @@ block import_name(import_name_source:readbuf,import_name_base:usize,import_name_
   import_name_v4:usize = call(import_name_source,import_name_v1,import_name_v2,import_name_v3) {"function":"check_name"}
   import_name_v5:usize = const() {"value":0}
   import_name_v6:bool = compare.ne(import_name_v4,import_name_v5)
-  branch import_name_v6 name(import_name_source,import_name_base,import_name_role,import_name_stroff,import_name_strsize,import_name_nameoff) invalid()
+  import_name_v7:usize = int.add.checked(import_name_v0,import_name_nameoff)
+  import_name_v8:usize = int.sub.checked(import_name_strsize,import_name_nameoff)
+  import_name_v9:usize = call(import_name_source,import_name_v7,import_name_v8,import_name_role) {"function":"check_name"}
+  import_name_v10:usize = const() {"value":10}
+  import_name_v11:usize = int.add.checked(import_name_v9,import_name_v10)
+  import_name_v12:bool = compare.eq(import_name_v4,import_name_v11)
+  import_name_v13:bool = bool.and(import_name_v6,import_name_v12)
+  branch import_name_v13 name(import_name_source,import_name_base,import_name_role,import_name_stroff,import_name_strsize,import_name_nameoff) invalid()
 block name(name_source:readbuf,name_base:usize,name_role:u32,name_stroff:usize,name_strsize:usize,name_nameoff:usize)
   name_v0:usize = int.add.checked(name_base,name_stroff)
   name_v1:usize = int.add.checked(name_v0,name_nameoff)
@@ -675,7 +689,7 @@ block entry(entry_source:readbuf,entry_at:usize,entry_length:usize,entry_role:u3
 block adapter_length(adapter_length_source:readbuf,adapter_length_at:usize,adapter_length_length:usize)
   adapter_length_v0:usize = const() {"value":22}
   adapter_length_v1:bool = compare.eq(adapter_length_length,adapter_length_v0)
-  branch adapter_length_v1 adapter(adapter_length_source,adapter_length_at) no()
+  branch adapter_length_v1 adapter(adapter_length_source,adapter_length_at) sync_adapter_length(adapter_length_source,adapter_length_at,adapter_length_length)
 block adapter(adapter_source:readbuf,adapter_at:usize)
   adapter_v0:usize = const() {"value":0}
   adapter_v1:usize = int.add.checked(adapter_at,adapter_v0)
@@ -728,7 +742,7 @@ block adapter(adapter_source:readbuf,adapter_at:usize)
 block policy_length(policy_length_source:readbuf,policy_length_at:usize,policy_length_length:usize)
   policy_length_v0:usize = const() {"value":32}
   policy_length_v1:bool = compare.eq(policy_length_length,policy_length_v0)
-  branch policy_length_v1 policy(policy_length_source,policy_length_at) no()
+  branch policy_length_v1 policy(policy_length_source,policy_length_at) sync_policy_length(policy_length_source,policy_length_at,policy_length_length)
 block policy(policy_source:readbuf,policy_at:usize)
   policy_v0:usize = const() {"value":0}
   policy_v1:usize = int.add.checked(policy_at,policy_v0)
@@ -754,6 +768,58 @@ block policy(policy_source:readbuf,policy_at:usize)
   policy_v21:bool = bool.and(policy_v20,policy_v14)
   policy_v22:bool = bool.and(policy_v21,policy_v19)
   ret(policy_v22)
+block sync_adapter_length(sync_adapter_length_source:readbuf,sync_adapter_length_at:usize,sync_adapter_length:usize)
+  sync_adapter_size:usize = const() {"value":18}
+  sync_adapter_valid:bool = compare.eq(sync_adapter_length,sync_adapter_size)
+  branch sync_adapter_valid sync_adapter(sync_adapter_length_source,sync_adapter_length_at) no()
+block sync_adapter(sync_adapter_source:readbuf,sync_adapter_at:usize)
+  sync_adapter_offset0:usize = const() {"value":0}
+  sync_adapter_pos0:usize = int.add.checked(sync_adapter_at,sync_adapter_offset0)
+  sync_adapter_got0:u64 = buffer.load.u64.le(sync_adapter_source,sync_adapter_pos0)
+  sync_adapter_want0:u64 = const() {"value":7595425742262136675}
+  sync_adapter_match0:bool = compare.eq(sync_adapter_got0,sync_adapter_want0)
+  sync_adapter_offset1:usize = const() {"value":8}
+  sync_adapter_pos1:usize = int.add.checked(sync_adapter_at,sync_adapter_offset1)
+  sync_adapter_got1:u64 = buffer.load.u64.le(sync_adapter_source,sync_adapter_pos1)
+  sync_adapter_want1:u64 = const() {"value":7960520669897580385}
+  sync_adapter_match1:bool = compare.eq(sync_adapter_got1,sync_adapter_want1)
+  sync_adapter_all1:bool = bool.and(sync_adapter_match0,sync_adapter_match1)
+  sync_adapter_offset2:usize = const() {"value":10}
+  sync_adapter_pos2:usize = int.add.checked(sync_adapter_at,sync_adapter_offset2)
+  sync_adapter_got2:u64 = buffer.load.u64.le(sync_adapter_source,sync_adapter_pos2)
+  sync_adapter_want2:u64 = const() {"value":27987490600084582}
+  sync_adapter_match2:bool = compare.eq(sync_adapter_got2,sync_adapter_want2)
+  sync_adapter_all2:bool = bool.and(sync_adapter_all1,sync_adapter_match2)
+  ret(sync_adapter_all2)
+block sync_policy_length(sync_policy_length_source:readbuf,sync_policy_length_at:usize,sync_policy_length:usize)
+  sync_policy_size:usize = const() {"value":28}
+  sync_policy_valid:bool = compare.eq(sync_policy_length,sync_policy_size)
+  branch sync_policy_valid sync_policy(sync_policy_length_source,sync_policy_length_at) no()
+block sync_policy(sync_policy_source:readbuf,sync_policy_at:usize)
+  sync_policy_offset0:usize = const() {"value":0}
+  sync_policy_pos0:usize = int.add.checked(sync_policy_at,sync_policy_offset0)
+  sync_policy_got0:u64 = buffer.load.u64.le(sync_policy_source,sync_policy_pos0)
+  sync_policy_want0:u64 = const() {"value":7595425742262136675}
+  sync_policy_match0:bool = compare.eq(sync_policy_got0,sync_policy_want0)
+  sync_policy_offset1:usize = const() {"value":8}
+  sync_policy_pos1:usize = int.add.checked(sync_policy_at,sync_policy_offset1)
+  sync_policy_got1:u64 = buffer.load.u64.le(sync_policy_source,sync_policy_pos1)
+  sync_policy_want1:u64 = const() {"value":7960520669897580385}
+  sync_policy_match1:bool = compare.eq(sync_policy_got1,sync_policy_want1)
+  sync_policy_all1:bool = bool.and(sync_policy_match0,sync_policy_match1)
+  sync_policy_offset2:usize = const() {"value":16}
+  sync_policy_pos2:usize = int.add.checked(sync_policy_at,sync_policy_offset2)
+  sync_policy_got2:u64 = buffer.load.u64.le(sync_policy_source,sync_policy_pos2)
+  sync_policy_want2:u64 = const() {"value":8746950815730655075}
+  sync_policy_match2:bool = compare.eq(sync_policy_got2,sync_policy_want2)
+  sync_policy_all2:bool = bool.and(sync_policy_all1,sync_policy_match2)
+  sync_policy_offset3:usize = const() {"value":20}
+  sync_policy_pos3:usize = int.add.checked(sync_policy_at,sync_policy_offset3)
+  sync_policy_got3:u64 = buffer.load.u64.le(sync_policy_source,sync_policy_pos3)
+  sync_policy_want3:u64 = const() {"value":13922426289351020}
+  sync_policy_match3:bool = compare.eq(sync_policy_got3,sync_policy_want3)
+  sync_policy_all3:bool = bool.and(sync_policy_all2,sync_policy_match3)
+  ret(sync_policy_all3)
 block no()
   no_v0:bool = const() {"value":false}
   ret(no_v0)

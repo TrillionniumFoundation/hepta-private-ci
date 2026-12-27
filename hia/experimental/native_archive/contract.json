@@ -61,11 +61,17 @@
         3,
         3
       ],
-      "exports": [
-        "codex_hia_fd_transfer",
-        "codex_hia_fd_transfer_policy_v1"
-      ],
-      "hidden_import": "codex_hia_fd_transfer_policy_v1"
+      "hidden_import": "must equal the paired policy export; mixed member or import profiles are rejected",
+      "export_pairs": [
+        [
+          "codex_hia_fd_transfer",
+          "codex_hia_fd_transfer_policy_v1"
+        ],
+        [
+          "codex_hia_fd_sync",
+          "codex_hia_fd_sync_policy_v1"
+        ]
+      ]
     }
   },
   "errors": {

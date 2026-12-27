@@ -117,10 +117,12 @@ def main():
     try:
         emitted = args.output / "archives"
         emitted.mkdir()
-        for name in [*build["modules"], "fd_transfer"]:
+        platforms = build["platform_components"]
+        assert set(platforms) in ({"fd_transfer"}, {"fd_transfer", "fd_sync"})
+        for name in [*build["modules"], *platforms]:
             objects = [(reference / (name + ".namespaced.o")).read_bytes()]
-            if name == "fd_transfer":
-                objects.insert(0, (reference / "fd_transfer.adapter.o").read_bytes())
+            if name in platforms:
+                objects.insert(0, (reference / (name + ".adapter.o")).read_bytes())
             expected = v.positive("locked-" + name, objects)
             old = (reference / ("libcodex_hia_" + name + ".a")).read_bytes()
             assert expected == old, (name, "fresh GNU ar differs from frozen archive")
@@ -133,6 +135,46 @@ def main():
         pure = (reference / "token_budget.namespaced.o").read_bytes()
         adapter = (reference / "fd_transfer.adapter.o").read_bytes()
         policy = (reference / "fd_transfer.namespaced.o").read_bytes()
+
+        # Independent objcopy fixtures exercise only the two closed archive shapes.
+        # Their machine code is opaque; actual sync syscall behavior has its own gate.
+        pair_dir = args.output / "paired-symbols"
+        pair_dir.mkdir()
+        def renamed(label, original, replacements):
+            source = pair_dir / (label + ".in.o")
+            target = pair_dir / (label + ".o")
+            source.write_bytes(original)
+            v.command(["/usr/bin/objcopy", *["--redefine-sym=" + a + "=" + b
+                      for a, b in replacements], source, target])
+            return target.read_bytes()
+        transfer = "codex_hia_fd_transfer"
+        sync = "codex_hia_fd_sync"
+        suffix = "_policy_v1"
+        sync_adapter = renamed("sync-adapter", adapter, [(transfer, sync),
+                               (transfer + suffix, sync + suffix)])
+        sync_policy = renamed("sync-policy", policy, [(transfer + suffix, sync + suffix)])
+        v.positive("fd-sync/closed-pair", [sync_adapter, sync_policy])
+        v.reject("fd-sync/cross-members-transfer-sync", [adapter, sync_policy])
+        v.reject("fd-sync/cross-members-sync-transfer", [sync_adapter, policy])
+        wrong_export = renamed("mixed-adapter-export", adapter, [(transfer, sync)])
+        wrong_import = renamed("mixed-adapter-import", adapter,
+                               [(transfer + suffix, sync + suffix)])
+        v.reject("fd-sync/cross-import-transfer", [wrong_export, sync_policy])
+        v.reject("fd-sync/cross-import-sync", [wrong_import, policy])
+        for label, original, name, index in [
+            ("adapter", sync_adapter, sync, 0),
+            ("import", sync_adapter, sync + suffix, 0),
+            ("policy", sync_policy, sync + suffix, 1),
+        ]:
+            _, rows = section_table(original)
+            strings = rows[7 if index == 0 else 4]
+            start = original.index(name.encode() + b"\0", strings[4],
+                                   strings[4] + strings[5])
+            for offset, char in enumerate(name.encode()):
+                changed = replace(original, start + offset, "<B", ord("z") if char != ord("z") else ord("y"))
+                objects = [sync_adapter, sync_policy]
+                objects[index] = changed
+                v.reject("fd-sync/" + label + "-byte-" + str(offset), objects)
         v.call("pure/zero-output", packet([pure]), 0, SHORT)
         v.call("fd/zero-output", packet([adapter, policy]), 0, SHORT)
         v.reject("nonempty-workspace", [pure], workspace_length=1)
