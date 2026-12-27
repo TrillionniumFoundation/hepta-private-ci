@@ -1,0 +1,295 @@
+{
+  "schema": "hepta.minilm.owner-import-fix.v1",
+  "status": "source_only",
+  "finding": "PREP-P1-OWNER-IMPORT",
+  "parent": {
+    "index": "14f1547179929af6cba72893d378390300edeb43",
+    "manifest": "91e052dc22552a3155d5683b7e9c624847a19489",
+    "payload_count": 35,
+    "payload_bytes": 12851245,
+    "preserved": true
+  },
+  "scope": "Only optional pre-install local-Git Owner dependency loading plus its source-pin cascade. No Owner/science bytes or resource caps change.",
+  "source_patch": {
+    "path": "OWNER_IMPORT_FIX.patch",
+    "bytes": 5748,
+    "sha256": "bb3be93b12e061862065959ed431bf4a321ed96aedbf2dc63a947e3fae1838c0",
+    "targets": [
+      {
+        "name": "split_git_export.py",
+        "hunks": 3,
+        "added": 62,
+        "removed": 5
+      },
+      {
+        "name": "materialize_split_prepare.py",
+        "hunks": 1,
+        "added": 2,
+        "removed": 2
+      }
+    ],
+    "hunks": 4,
+    "added": 64,
+    "removed": 7,
+    "forward_reverse_exact": true
+  },
+  "metadata_patch": {
+    "path": "OWNER_IMPORT_METADATA.patch",
+    "bytes": 132724,
+    "sha256": "6e5ffbaff66b0c537cbc19f304388e862209b8c7fcfeb0e00aaffa21f5d93c5a",
+    "targets": [
+      {
+        "name": "SOURCE_FREEZE.json",
+        "old": {
+          "bytes": 1999,
+          "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
+        },
+        "new": {
+          "bytes": 2000,
+          "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+        },
+        "hunks": 1,
+        "added": 2,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "CONFIGS.template.json",
+        "old": {
+          "bytes": 10366,
+          "sha256": "80a17ec67bd68252727952f8bf67b82f30ecae562b5d85eebbb35636ade72bc3"
+        },
+        "new": {
+          "bytes": 10538,
+          "sha256": "ea0084898ce64b80354c20f1eac7a644348892d4e637b52573e32f566fc56411"
+        },
+        "hunks": 10,
+        "added": 20,
+        "removed": 19,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "REQUESTS.template.json",
+        "old": {
+          "bytes": 12706,
+          "sha256": "877b9b8f7023e16f577109a834d1a5fee6bbbc6d022fc589422e5ba4b1d1602f"
+        },
+        "new": {
+          "bytes": 13066,
+          "sha256": "9e35538364951dc29307bf8683fe547e219e3efac57027490a72aa21ce15de47"
+        },
+        "hunks": 19,
+        "added": 24,
+        "removed": 22,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "BUDGET.json",
+        "old": {
+          "bytes": 8549,
+          "sha256": "2663c25f3a6506f1088af44e830255008273ad1894182a65f8ab9c0b49c35cc3"
+        },
+        "new": {
+          "bytes": 10801,
+          "sha256": "73514594c29c728b340d7eb0536400370810006b517e4d13a9e10564081256fa"
+        },
+        "hunks": 5,
+        "added": 58,
+        "removed": 8,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "PLAN_ZH.md",
+        "old": {
+          "bytes": 12167,
+          "sha256": "82294cea7840e51ba9f05bbdda4523a49ed4feab617f4b4c0531700a1c124d79"
+        },
+        "new": {
+          "bytes": 15331,
+          "sha256": "45141ae7df4ac75ae5a055e3b8ad0ea783c5ee39d24f641f2dd231f51b51660c"
+        },
+        "hunks": 1,
+        "added": 12,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "MATERIALIZE_CONFIG.template.json",
+        "old": {
+          "bytes": 1619,
+          "sha256": "e08e653a87137dd750a276b6f13251a9d44979c7fbc0b16f92ce1a93228295a5"
+        },
+        "new": {
+          "bytes": 1635,
+          "sha256": "9b48c832b7a4148cc846094099f02d4f1dc6e3339b97bd3d28d36d41ed99b269"
+        },
+        "hunks": 2,
+        "added": 9,
+        "removed": 9,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "MATERIALIZE_REQUESTS.template.json",
+        "old": {
+          "bytes": 44239,
+          "sha256": "1ef6ed80b7183d9dacd576a37a5adbc9155864fd730415095ecfe020932b3f32"
+        },
+        "new": {
+          "bytes": 44261,
+          "sha256": "33c68696ed8a8a0e50696bc9261f6f8844d98cebc132680130ee1f9901f9a72f"
+        },
+        "hunks": 6,
+        "added": 10,
+        "removed": 10,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "SOURCE_LINEAGE.json",
+        "old": {
+          "bytes": 15214,
+          "sha256": "2e92e19314cd157ad4bbfd32a8f90e21c00c5e986be66677b2a3e3a0ab83467e"
+        },
+        "new": {
+          "bytes": 17086,
+          "sha256": "465fe9f9bbf3af6b1390acf8bd13ef947d566b9a4a4917ee29e13672ab62f787"
+        },
+        "hunks": 4,
+        "added": 46,
+        "removed": 4,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "STATIC_CHECKS.json",
+        "old": {
+          "bytes": 20605,
+          "sha256": "1d75a4488c1d005d47861e2a9f9e5d1d51e0aac2cf62fc27f2094c61f2557c6e"
+        },
+        "new": {
+          "bytes": 33388,
+          "sha256": "cfa280840b3bbabb8356fca2ecfc4e9c87f6af92c16a589beb096dcf20a9e2ad"
+        },
+        "hunks": 13,
+        "added": 602,
+        "removed": 26,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "hunks": 61,
+    "added": 783,
+    "removed": 100,
+    "forward_reverse_exact": true
+  },
+  "large_derived_artifacts": [
+    {
+      "name": "SOURCE_BUNDLE.json",
+      "parent": {
+        "name": "SOURCE_BUNDLE.json",
+        "path": "SOURCE_BUNDLE.json",
+        "blob": "3d6be181dcf901e28ba763ee3dbe5fa9993568ae",
+        "bytes": 5526025,
+        "sha256": "331ab76968678c7f83ea9f38a36745e05d1342f21c47fcd37ff8707044496521",
+        "reused": false,
+        "native": false
+      },
+      "output": {
+        "bytes": 5529375,
+        "sha256": "9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74"
+      },
+      "method": "Parse the full parent JSON, retaining key order; replace only source_bytes and the complete two files rows below. Serialize with ECMAScript JSON.stringify plus one LF. Parent and child whole raw bytes must match their pins; reverse replaces the same fields with exact parent rows.",
+      "source_bytes": {
+        "before": 4998507,
+        "after": 5001681
+      },
+      "rows": [
+        {
+          "name": "split_git_export.py",
+          "before": {
+            "content_from_parent_blob": "a974da01292bdf797ebc2de942109796ed7f8085",
+            "pin": {
+              "bytes": 9374,
+              "sha256": "f6fd860fe86c6821963fe84f0125143822da19d3c2e966a77da56c3709500d04"
+            }
+          },
+          "after": {
+            "content_from_payload": "split_git_export.py",
+            "pin": {
+              "bytes": 12547,
+              "sha256": "aa889c88527f9284228f4a5a1333e7cbbf922456ffc8fc7466e90285dc545a59"
+            }
+          }
+        },
+        {
+          "name": "SOURCE_FREEZE.json",
+          "before": {
+            "content_from_parent_blob": "4303d5daedb8df7eb7184a18ce1bd2184763095b",
+            "pin": {
+              "bytes": 1999,
+              "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
+            }
+          },
+          "after": {
+            "content_from_payload": "SOURCE_FREEZE.json",
+            "pin": {
+              "bytes": 2000,
+              "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+            }
+          }
+        }
+      ],
+      "other_fields_and_member_content_unchanged": true,
+      "parent_roundtrip_exact": true,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "SOURCE_CREATE.patch",
+      "parent": {
+        "name": "SOURCE_CREATE.patch",
+        "path": "SOURCE_CREATE.patch",
+        "blob": "208d3885d9369f936730a333cb83c4b7dadbb517",
+        "bytes": 115234,
+        "sha256": "c51f6dc2032738a595a3c01305ceb40c5f60051ea89e61747df4d1a813a331d4",
+        "reused": false,
+        "native": false
+      },
+      "output": {
+        "bytes": 118624,
+        "sha256": "7b60a24467a436fce627a2e166716fa18d78a2193e2e8ee3c488e1461759533c"
+      },
+      "method": "Reproduce each complete UTF-8 source as a /dev/null unified addition, in the recorded order, with exactly one trailing LF; derive source line count from exact text. Parent/current repository prefixes differ explicitly.",
+      "files": [
+        "split_prepare_io.py",
+        "split_materials.py",
+        "split_pack.py",
+        "split_git_export.py",
+        "split_install.py",
+        "split_build_transfer.py",
+        "run_split_prepare.py",
+        "materialize_split_prepare.py"
+      ],
+      "parent_prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/",
+      "current_prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/owner_import_fix_p1/",
+      "parent_lines": 2353,
+      "current_lines": 2410,
+      "hunks": 8,
+      "removed": 0,
+      "parent_reconstruction_exact": true,
+      "current_reconstruction_exact": true
+    }
+  ],
+  "loader_contract": {
+    "container": {
+      "blob": "b9b97ba4b2ee3df30a7ff8b1a16ca80a63e02c7b",
+      "bytes": 2288240,
+      "sha256": "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"
+    },
+    "helper": {
