@@ -105,6 +105,10 @@ fn legacy_refuses_before_workspace_desktop_mechanism_fixture() -> Result<()> {
         .as_ref()
         .expect("private desktop")
         .name;
+    assert_eq!(
+        desktop.startup_name,
+        to_wide(format!("{}\\{name}", super::current_window_station_name()?))
+    );
     assert_eq!(desktop_write_access(workspace.0, name)?, ERROR_SUCCESS);
     assert_eq!(
         desktop_write_access(other_workspace.0, name)?,

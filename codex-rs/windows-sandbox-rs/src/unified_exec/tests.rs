@@ -944,8 +944,12 @@ async fn assert_elevated_tty_descendant_lifecycle(
             powershell_literal(&survival_marker),
         ),
     };
+    // Publish readiness only after the complete PID has been written and closed.
+    // The ready path stays absent while Set-Content creates the staging file.
+    let ready_staging = ready_marker.with_extension("pending");
     let child_command = format!(
-        "Set-Content -LiteralPath '{}' -Value $PID; {child_tail}",
+        "Set-Content -LiteralPath '{0}' -Value $PID; [System.IO.File]::Move('{0}', '{1}'); {child_tail}",
+        powershell_literal(&ready_staging),
         powershell_literal(&ready_marker),
     );
     let parent_tail = match lifecycle {
