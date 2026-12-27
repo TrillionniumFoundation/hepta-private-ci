@@ -1,0 +1,407 @@
+{
+  "schema": "hepta.ndu-three-rational-checks.v1",
+  "complete": true,
+  "first_error": null,
+  "cases": [
+    {
+      "id": "C1_conditional_mean_before_flow_and_interval_transport",
+      "complete": true,
+      "checks": [
+        {
+          "name": "late value",
+          "passed": true
+        },
+        {
+          "name": "early value",
+          "passed": true
+        },
+        {
+          "name": "strict order difference",
+          "passed": true
+        },
+        {
+          "name": "orders are different",
+          "passed": true
+        },
+        {
+          "name": "parent lower",
+          "passed": true
+        },
+        {
+          "name": "parent upper",
+          "passed": true
+        },
+        {
+          "name": "parent width",
+          "passed": true
+        },
+        {
+          "name": "parent contains true value",
+          "passed": true
+        },
+        {
+          "name": "parent width obeys E times child mean width",
+          "passed": true
+        },
+        {
+          "name": "root true",
+          "passed": true
+        },
+        {
+          "name": "root lower",
+          "passed": true
+        },
+        {
+          "name": "root upper",
+          "passed": true
+        },
+        {
+          "name": "root width",
+          "passed": true
+        },
+        {
+          "name": "recursive bound",
+          "passed": true
+        },
+        {
+          "name": "root contains true value",
+          "passed": true
+        },
+        {
+          "name": "recursive interval width bound",
+          "passed": true
+        },
+        {
+          "name": "max-lower selects the admitted first action",
+          "passed": true
+        },
+        {
+          "name": "fixed-example regret",
+          "passed": true
+        },
+        {
+          "name": "regret fits attained lower and optimum upper",
+          "passed": true
+        }
+      ],
+      "result": {
+        "multiplier": [
+          "2",
+          "1"
+        ],
+        "child_values": [
+          [
+            "-4",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "child_intervals": [
+          [
+            [
+              "-4",
+              "1"
+            ],
+            [
+              "-15",
+              "4"
+            ]
+          ],
+          [
+            [
+              "-1",
+              "4"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ],
+        "late": [
+          "-8",
+          "3"
+        ],
+        "early": [
+          "-2",
+          "1"
+        ],
+        "early_minus_late": [
+          "2",
+          "3"
+        ],
+        "interval": [
+          [
+            "-136",
+            "49"
+          ],
+          [
+            "-120",
+            "47"
+          ]
+        ],
+        "width": [
+          "512",
+          "2303"
+        ],
+        "prefix_multiplier": [
+          "3",
+          "2"
+        ],
+        "root_true": [
+          "-3",
+          "1"
+        ],
+        "root_interval": [
+          [
+            "-34",
+            "11"
+          ],
+          [
+            "-90",
+            "31"
+          ]
+        ],
+        "root_width": [
+          "64",
+          "341"
+        ],
+        "recursive_width_bound": [
+          "768",
+          "2303"
+        ],
+        "max_lower": {
+          "selected": 0,
+          "other": [
+            "-13",
+            "4"
+          ],
+          "actual": [
+            "-3",
+            "1"
+          ],
+          "optimum": [
+            "-3",
+            "1"
+          ],
+          "regret": [
+            "0",
+            "1"
+          ],
+          "upper_minus_lower": [
+            "64",
+            "341"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C2_terminal_fee_is_not_cash_translation",
+      "complete": true,
+      "checks": [
+        {
+          "name": "fee inside terminal coordinate",
+          "passed": true
+        },
+        {
+          "name": "fee incorrectly pulled outside",
+          "passed": true
+        },
+        {
+          "name": "nontranslation difference",
+          "passed": true
+        },
+        {
+          "name": "nontranslation is strict",
+          "passed": true
+        }
+      ],
+      "result": {
+        "E": [
+          "2",
+          "1"
+        ],
+        "y": [
+          "-1",
+          "1"
+        ],
+        "fee": [
+          "1",
+          "1"
+        ],
+        "flow_after_fee": [
+          "-8",
+          "3"
+        ],
+        "fee_after_flow": [
+          "-13",
+          "5"
+        ],
+        "difference": [
+          "-1",
+          "15"
+        ]
+      }
+    },
+    {
+      "id": "C3_shared_key_sibling_bindings_cannot_be_pasted",
+      "complete": true,
+      "checks": [
+        {
+          "name": "relaxed sibling actions differ",
+          "passed": true
+        },
+        {
+          "name": "nodewise relaxed value",
+          "passed": true
+        },
+        {
+          "name": "complete table zero",
+          "passed": true
+        },
+        {
+          "name": "complete table one",
+          "passed": true
+        },
+        {
+          "name": "compatible optimum",
+          "passed": true
+        },
+        {
+          "name": "strict compatibility gap",
+          "passed": true
+        },
+        {
+          "name": "individual first-key visits pass",
+          "passed": true
+        },
+        {
+          "name": "global sibling conflict is rejected",
+          "passed": true
+        },
+        {
+          "name": "a true constant table is accepted",
+          "passed": true
+        },
+        {
+          "name": "ten rational Mobius evaluations only",
+          "passed": true
+        },
+        {
+          "name": "exactly three frozen fixtures",
+          "passed": true
+        }
+      ],
+      "result": {
+        "public_branches": [
+          "L",
+          "R"
+        ],
+        "integer_masses": [
+          1,
+          1
+        ],
+        "one_shared_key": "shared",
+        "payoffs": [
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "-1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ],
+        "relaxed_actions": [
+          0,
+          1
+        ],
+        "relaxed_value": [
+          "0",
+          "1"
+        ],
+        "complete_tables": [
+          {
+            "action": 0,
+            "value": [
+              "-1",
+              "2"
+            ]
+          },
+          {
+            "action": 1,
+            "value": [
+              "-1",
+              "2"
+            ]
+          }
+        ],
+        "compatible_optimum": [
+          "-1",
+          "2"
+        ],
+        "relaxation_gap": [
+          "1",
+          "2"
+        ],
+        "path_local_admission": [
+          true,
+          true
+        ],
+        "sibling_join": {
+          "compatible": false,
+          "conflict": {
+            "key": "shared",
+            "first": 0,
+            "next": 1
+          }
+        },
+        "one_legal_join": {
+          "compatible": true,
+          "bindings": [
+            {
+              "key": "shared",
+              "action": 0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "work": {
+    "guards": 3431,
+    "arithmetic": 406,
+    "gcd_steps": 183,
+    "mobius": 10,
+    "checks": 34,
+    "max_bits": 21
+  },
+  "limits": {
+    "guards": 16384,
+    "arithmetic": 512,
+    "gcd_steps": 4096,
+    "mobius": 10,
+    "checks": 128,
+    "bits": 128
+  },
+  "scope": "three fixed rational examples; not an old science replay or generalization result",
+  "original_phase_flow_calls": 0,
+  "exp_calls": 0,
+  "model_calls": 0,
+  "fit_calls": 0
+}
