@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.colab.original-key-release-observer.root-v3-review.v1",
+  "status": "SOURCE_REVIEWED_NOT_DISPATCHED",
+  "reason": "Current repository AGENTS.md disallows Python __future__ imports; remove the single unused import from the previously fully reviewed v2.",
+  "parent_source": {
+    "bytes": 12353,
+    "sha256": "1595797e8fdfb7a95e6ef6f1517680f3057583d407da669a9909e0dd46aa66fa"
+  },
+  "source": {
+    "bytes": 12318,
+    "sha256": "d07f4f31396791c0350378d907021daeb9443825706e87a965c1535c5a906301"
+  },
+  "change": {
+    "deleted_lines": 1,
+    "inserted_lines": 0,
+    "deleted_text": "from __future__ import annotations",
+    "forward_reverse_patch_verified": true,
+    "release_capture_control_statements_unchanged": true
+  },
+  "preserved": [
+    "Original task and key",
+    "Original account dispatcher, launcher, manager and adapter pins",
+    "Original source/interpreter verification",
+    "Normal manager release gate and ledger semantics",
+    "Bounded passive metadata and normal exit propagation",
+    "No exception-message, local-variable or credential capture"
+  ],
+  "execution": {
+    "H": null,
+    "release_attempt": null,
+    "release_confirmed": false,
+    "observer_has_internal_timeout": false,
+    "required_outer_child_timeout_seconds": 150,
+    "planned_outer_H_seconds": 240,
+    "outer_runner_source_review_pending": true
+  },
+  "infrastructure": "The existing H tunnel is unavailable. Source publication is not a release attempt."
+}
