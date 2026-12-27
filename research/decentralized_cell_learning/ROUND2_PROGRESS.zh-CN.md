@@ -69,7 +69,9 @@ smoke 和64个训练请求，全部通过单独受理检查。
 观察器核对任务、命令、参数、工具源码、退出状态、返回和样本身份。训练
 目标由观察到的动作形成。原始 Codex CLI 两次捕获启动失败均保留，最终
 producer 明确为 `collaboration-agent-selected-owned-subprocess-v1`，没有
-把替代 producer 写成 CLI 成功，也未声称这些事件来自独立用户。
+把替代 producer 写成 CLI 成功，也未声称这些事件来自独立用户。CLI失败
+保存捕获回执、退出状态和stderr摘要；受可见事件边界约束，原始stdout/stderr
+不在该捕获器中完整保留。这与Circuit逐进程完整raw归档的保存范围不同。
 
 详见[事件适配](round2_trajectory/OBSERVED_AGENT_ADAPTER.md)、
 [恢复记录](round2_trajectory/EXECUTION_RECOVERY.md)与
@@ -87,6 +89,24 @@ producer 明确为 `collaboration-agent-selected-owned-subprocess-v1`，没有
 
 本轮实现了一个受控研究实例的可见采集、候选比较及实际后续工具执行。
 持久生产 exporter、独立用户来源、完整 owner 采用、奖励结算尚未由此完成。
+
+下图表示完整目标链路；生产 owner 和结算仍按上述未闭合范围处理：
+
+```mermaid
+flowchart TD
+    A["授权的可见轨迹"] --> B["来源与真实结果受理"]
+    B --> C["冻结表示与动作契约"]
+    C --> D["局部编程或拟合"]
+    C --> H["表示缺失与新专长任务"]
+    H --> D
+    D --> E["未来、保留和成本比较"]
+    E --> F["生产 owner 采用候选"]
+    E --> I["NoUpdate 保留原模型"]
+    F --> G["实际后续任务消费"]
+    I --> G
+    G --> B
+    G --> J["服务与学习收益分账"]
+```
 
 ## 四、失败驱动的四代方法与全部实际结果
 
@@ -255,6 +275,11 @@ iid条件，因此该数字只是解释样本限制，不是V4的置信结论。
 [独立数学复核](round2_trajectory/THEORY_REVIEW.md)。152个构造Q24案例、
 1,520行恒等式和16,641个小规模截断比较均实际检查，但不是新增 Rust 执行。
 
+进一步的[前瞻样本规模推导](round2_trajectory/PROSPECTIVE_SCALE_REQUIREMENTS.md)
+把“用户更多”转成可检验条件：在明确的iid、效用界、错误预算和真实净收益
+假设下，计算足以以指定概率接受好更新的独立任务簇数。它也给出零保留失败
+仍对应正风险的有限样本界。全部数值是规划示例，没有计入本轮实验或用户数。
+
 ## 八、不同 Cell 的表示如何交换
 
 相同维度不代表相同含义。若本地 Xi 与共同表示满足已知线性关系 Zi=XiTi，
@@ -344,6 +369,9 @@ GitHub API限额错误。后续先形成可审核的本地提交与bundle，不�
 替换账号。具体已发布/待发布划分以最终回执为准。
 
 ## 十二、剩余阻塞及闭合标准
+
+机器可读[阻塞清单](ROUND2_BLOCKERS.json)逐项保留证据范围和验收出口，不按
+条目比例推算项目完成百分比，也不把局部关闭写成总体目标完成。
 
 | 阻塞 | 本轮进展 | 完成仍需的证据 |
 |---|---|---|

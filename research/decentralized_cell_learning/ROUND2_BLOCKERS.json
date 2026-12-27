@@ -1,0 +1,166 @@
+{
+  "profile": "hepta.decentralized-cell-learning.known-blockers.v2",
+  "recorded_utc": "2026-12-27T15:11:24Z",
+  "status_is_scoped_not_percentage": true,
+  "all_original_goal_blockers_closed": false,
+  "independent_user_qualified": false,
+  "production_adoption_authorized": false,
+  "learning_reward_authorized": false,
+  "foundation_model_goal_demonstrated": false,
+  "scheduling_automation_created": false,
+  "items": [
+    {
+      "id": "DCL-01",
+      "goal": "可见 Agent 轨迹和结果受理",
+      "status": "closed_scoped",
+      "evidence_summary": "受控合作agent的8个smoke和64个训练请求实际执行并受理；不是独立用户。",
+      "evidence_paths": [
+        "round2_trajectory/OBSERVED_AGENT_ADAPTER.md"
+      ],
+      "exit_condition": "已定义的受控可见事件实例完成。"
+    },
+    {
+      "id": "DCL-02",
+      "goal": "持久用户侧在线 exporter",
+      "status": "open_deployment",
+      "evidence_summary": "原始CLI启动失败；当前使用单操作者研究collector。",
+      "evidence_paths": [
+        "round2_trajectory/EXECUTION_RECOVERY.md"
+      ],
+      "exit_condition": "支持用户实际Agent的授权事件流、持久续传、撤回和故障恢复，完成真实会话。"
+    },
+    {
+      "id": "DCL-03",
+      "goal": "固定表示原生拟合与来源撤回",
+      "status": "closed_scoped",
+      "evidence_summary": "345项neuron release测试通过；账本重建保留来源，原生快照求值无拟合。",
+      "evidence_paths": [
+        "round2_trajectory/LEARNING_AND_WITHDRAWAL_THEORY.md"
+      ],
+      "exit_condition": "固定契约与明确输入范围内的数值实现已完成；派生表示影响须另追踪。"
+    },
+    {
+      "id": "DCL-04",
+      "goal": "类型化精确局部补丁",
+      "status": "in_progress",
+      "evidence_summary": "理论、研究V4真实执行及静态API复核完成；完整新包测试进行中。",
+      "evidence_paths": [
+        "round2_trajectory/EXACT_PATCH_PROTOCOL_V4.md",
+        "round2_trajectory/NATIVE_API_REVIEW.md"
+      ],
+      "exit_condition": "精确源字节的原包release测试、fix/fmt、独立回读及发布。"
+    },
+    {
+      "id": "DCL-05",
+      "goal": "真实条件执行与共享路由",
+      "status": "closed_scoped",
+      "evidence_summary": "276次driver调用；80%child省略；不可变路由组118项测试通过。",
+      "evidence_paths": [
+        "round2_circuit/README.md"
+      ],
+      "exit_condition": "该冻结native面板下的执行与绑定等价完成，非分布式服务能力声明。"
+    },
+    {
+      "id": "DCL-06",
+      "goal": "路由产生净任务收益",
+      "status": "open_negative_result",
+      "evidence_summary": "learned512/2318低于pooled530/2318；保持pooled。",
+      "evidence_paths": [
+        "round2_circuit/analysis_attempt_01/RESULTS.json"
+      ],
+      "exit_condition": "新独立任务与同预算强基线上同时改善任务质量和完整成本。"
+    },
+    {
+      "id": "DCL-07",
+      "goal": "长期局部补丁避免指数宽度",
+      "status": "in_progress",
+      "evidence_summary": "已证明dense宽度递推；条件分支原型正在单独冻结与执行。",
+      "evidence_paths": [
+        "round2_trajectory/CIRCUIT_ORGANIZATION_THEORY.md"
+      ],
+      "exit_condition": "真实native分支、数值/失败等价、完整成本、明确组合语义；生产跨表示接口另验证。"
+    },
+    {
+      "id": "DCL-08",
+      "goal": "跨表示Cell通信",
+      "status": "open_research",
+      "evidence_summary": "给出线性transport、先验度量、秩/误差和Q24不交换条件。",
+      "evidence_paths": [
+        "round2_trajectory/CIRCUIT_ORGANIZATION_THEORY.md"
+      ],
+      "exit_condition": "实际可识别adapter、任务语义和误差界、完整传输成本与原生集成。"
+    },
+    {
+      "id": "DCL-09",
+      "goal": "自组织采纳与并发一致性",
+      "status": "open_implementation",
+      "evidence_summary": "固定全局目标的有限改善及终身验证预算推导完成。",
+      "evidence_paths": [
+        "round2_trajectory/CIRCUIT_ORGANIZATION_THEORY.md"
+      ],
+      "exit_condition": "运行中的organizer、联合容量约束、并发采用、漂移与失效恢复。"
+    },
+    {
+      "id": "DCL-10",
+      "goal": "一般BP替代与训练时间优势",
+      "status": "open_research",
+      "evidence_summary": "局部ridge和已知结构补丁免BP；没有全模型或完整teacher成本优势证据。",
+      "evidence_paths": [
+        "round2_trajectory/CURRENT_RESEARCH_20261227.md",
+        "round2_trajectory/THEORY_REVIEW.md"
+      ],
+      "exit_condition": "同任务同预算的表示学习、长时信用分配、完整训练与验证成本对照。"
+    },
+    {
+      "id": "DCL-11",
+      "goal": "独立用户与总体收益",
+      "status": "open_evidence",
+      "evidence_summary": "七组完整冷进程比较和208次后续工具执行属受控方法开发。",
+      "evidence_paths": [
+        "round2_trajectory/RESULTS.json"
+      ],
+      "exit_condition": "冻结候选后新的独立用户任务簇、有效验证预算、完整teacher/encoder成本。"
+    },
+    {
+      "id": "DCL-12",
+      "goal": "生产owner与useful-work结算",
+      "status": "open_deployment",
+      "evidence_summary": "研究Selection不授予生产采用或结算；相关标志保持false。",
+      "evidence_paths": [
+        "ROUND2_PROGRESS.zh-CN.md"
+      ],
+      "exit_condition": "当前owner授权采用、持久frontier、真实下一次消费、独立记账和结算规则执行。"
+    },
+    {
+      "id": "DCL-13",
+      "goal": "Chain严格构建与private资格",
+      "status": "in_progress",
+      "evidence_summary": "126项测试通过；两次strict Clippy SIGKILL保留，资源改善后安排一次重试。",
+      "evidence_paths": [
+        "ROUND2_PROGRESS.zh-CN.md"
+      ],
+      "exit_condition": "原workspace全targets全features -D warnings通过，private验证环境与部署资格单独成立。"
+    },
+    {
+      "id": "DCL-14",
+      "goal": "GitHub交付",
+      "status": "access_blocked",
+      "evidence_summary": "Hepta四阶段已发布至8cc9f8b；后续API限额；Chain所需HeptaRuntime隧道不可用。",
+      "evidence_paths": [
+        "ROUND2_PROGRESS.zh-CN.md"
+      ],
+      "exit_condition": "授权通道恢复，保持现有父提交和预期ref的非force发布，远端字节/CI回读。"
+    },
+    {
+      "id": "DCL-15",
+      "goal": "新foundation model",
+      "status": "open_research",
+      "evidence_summary": "具有局部学习、条件组合、版本化运行基础；未建立开放任务整体能力。",
+      "evidence_paths": [
+        "ROUND2_PROGRESS.zh-CN.md"
+      ],
+      "exit_condition": "实际统一表示、开放任务和跨模态长程泛化、规模/成本曲线及独立评估。"
+    }
+  ],
+  "note": "Working known-blocker ledger. Closed scoped items do not assert completion of their parent research or deployment objective. Later qualification/publication receipts must update statuses without erasing failures."
+}
