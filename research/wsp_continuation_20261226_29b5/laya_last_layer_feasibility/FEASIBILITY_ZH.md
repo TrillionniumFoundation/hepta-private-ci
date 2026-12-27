@@ -12,7 +12,7 @@
 |---|---|
 |scorer 路径|LayerNorm(768) → Linear(768,768) → GELU → Linear(768,1)|
 |最后层权重|`scorer.3.weight`，形状 `[1,768]`，base 存储 F16|
-|最后层偏置|`scorer.3.bias`，形状 `[1]`，F16，非零，精确值 `647/32768`|
+|最后层偏置|`scorer.3.bias`，形状 `[1]`，F16，非零（具体参数值仅保存在私有证据）|
 |LoRA 因子|A `[1,768]`，B `[1,1]`，当前和父 adapter 均存储 F32|
 |缩放|源码没有 alpha/rank 乘数|
 |实际运算形态|`base(x) + Linear(Linear(x,A),B)`，通过 row 0 的 `index_add` 相加|
@@ -83,3 +83,7 @@ B'A'=s(w+BA)-w,\qquad t=(1-s)b.
 本地保留的旧任务账本只有 argv_prefix 与部分资源字段，没有完整原 args/env/stdin 请求，不能据此构造“精确重发”。本次未重发 start。随后对 ROG 与 pocket4 各作一次只读分页观察并沿返回 pending cursor 继续；两者都以 `durable inventory source entry bound exceeded` 拒绝。原始工具结果已保存。
 
 这些错误说明当前目录观察无法给出所需 job identity，并不证明旧任务成功、失败或未启动。两个 UNKNOWN 仍保留原状态；此前第六次 CPU preflight 的已确认资源拒绝则是另一条已对账记录。没有因此改变 GPU 门槛或启动新的模型执行。
+
+## 公开投影修订
+
+第二版公开投影删除实际 base bias 标量及由其可逆推导的具体输出 offset，保留非零状态、张量形状、文件身份、奇数部分位数和原可表示性结论。原始分析和私有归档不变，没有重跑分析或模型。公开复现源码仅将原始结果的输出名称改为 `RESULT.private.json`，防止把含参数值的完整内部结果误当可发布文件；实际执行版本仍由原私有归档及原 SHA 绑定。此修订没有重写已存在的 Git 历史。
