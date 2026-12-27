@@ -1,0 +1,172 @@
+{
+  "schema": "same-native-run-artifact-independent-reconciliation-v1",
+  "reviewer": "/root/repair_review",
+  "decision": "CONFIRM_ORIGINAL_CHILD_205_PASSED_WITH_EXPLICIT_WRAPPER_COLLECTION_FAILURE_PRESERVED",
+  "job_id": "1a2b90f1be7-49c7-e1e",
+  "tested_commit": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "tested_tree": "24f2908e10437d609917c2acd806db929e0f84f7",
+  "argv": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "--locked",
+    "--offline",
+    "--test-threads",
+    "1"
+  ],
+  "original_wrapper_exit_code": 4,
+  "original_wrapper_status": "WRAPPER_OR_PRECONDITION_FAILED",
+  "original_wrapper_error": "SUCCESS_WITHOUT_NEW_JUNIT",
+  "child_exit_code": 0,
+  "executed_testcase_count": 205,
+  "passed_count": 205,
+  "failed_count": 0,
+  "nextest_omitted_standalone_case_count": 2,
+  "xml_skipped_case_count": 0,
+  "retries_observed": 0,
+  "uuid": "3784ef44-65bb-4697-8fa1-5562303b1de8",
+  "junit_bytes": 43353,
+  "junit_sha256": "fde522e18884d0f069123c7cce8521d8434877c08223e8535bc0ec05d6ca53fa",
+  "stderr_sha256": "4d679716b2caec2398a52923407dd03a8eaef7a95fd66b4d2deef98a4f56f491",
+  "junit_matches_all_current_pass_names": true,
+  "actual_junit_remote_path": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/hepta-private-ci/codex-rs/target/nextest/local/junit.xml",
+  "junit_mtime_ns": 1798401141154188177,
+  "child_launch_wall_ns": 1798401109737374356,
+  "run_completed_at_utc": "2026-12-27T19:52:22.118196+00:00",
+  "actual_junit_path_absence_before_run_observed": false,
+  "freshness_basis": [
+    "UUID equals actual current run stderr",
+    "all 205 names equal the current PASS record set",
+    "mtime lies within the actual child launch and completion interval"
+  ],
+  "required_feature_cases": {
+    "restore": [
+      "owner_host::manifest_provenance_restore::tests::legacy_restore_is_exact_idempotent_and_survives_restart",
+      "owner_host::manifest_provenance_restore::tests::wrong_preimage_unknown_register_and_legacy_v1_projection_are_refused",
+      "owner_host::manifest_provenance_restore::tests::prepare_time_service_time_and_durable_drain_are_preserved",
+      "owner_host::manifest_provenance_restore::tests::corrupt_existing_sidecar_is_not_overwritten_even_after_reopen",
+      "owner_host::manifest_provenance_restore::tests::successor_head_invalidates_plan_and_other_missing_register_still_blocks_revoke",
+      "owner_host::manifest_provenance_restore::tests::pending_publication_and_expired_writer_refuse_restore",
+      "owner_host::manifest_provenance_restore::tests::exact_bytes_with_multiple_links_do_not_bypass_owner_file_boundary"
+    ],
+    "provenance": [
+      "owner_host::manifest_provenance_tests::published_manifest_survives_restart_and_selects_real_dataset",
+      "owner_host::manifest_provenance_tests::legacy_store_without_manifest_preimage_is_explicitly_incomplete",
+      "owner_host::manifest_provenance_tests::provenance_round_trips_full_supported_lineage_and_exact_projection"
+    ],
+    "revocation": [
+      "owner_host::revocation::tests::durable_revocation_advances_original_reader_and_survives_restart",
+      "owner_host::revocation::tests::durable_revocation_resumes_each_explicit_commit_boundary",
+      "owner_host::revocation::tests::ordinary_register_after_revocation_keeps_historical_retry_read_only",
+      "owner_host::revocation::tests::revocation_requires_installed_matching_notice_before_any_checkpoint",
+      "owner_host::revocation::tests::registry_durable_recovery_requires_the_actual_recorded_snapshot"
+    ]
+  },
+  "omission_source_attribution": [
+    {
+      "standalone_worker": "owner_host::tests::owner_host_process_fault_worker",
+      "ignore_reason": "worker is invoked only by owner_host_process_kill_reopen_matrix",
+      "parent": "owner_host::tests::owner_host_process_kill_reopen_matrix",
+      "source": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "source_sha256": "947fcf03c05d876431e6d949b82ec41f50ba49253db1efdb56a01092c514a117",
+      "source_evidence": "Parent explicitly invokes this exact ignored worker, waits for durable marker, kills/reaps it, and verifies reopen at eight stages."
+    },
+    {
+      "standalone_worker": "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker",
+      "ignore_reason": "called only by the new-process owner parent test",
+      "parent": "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process",
+      "source": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs",
+      "source_sha256": "7e542b83aa531dd8e355ce4b10e37bf7ecad7f674004c62810e9f89d89fbbdd7",
+      "source_evidence": "Parent invokes this exact ignored worker and checks process exit plus COLD_OWNER_ACK_RECHECKED output."
+    }
+  ],
+  "omission_attribution_method": "Two explicit ignored worker definitions found by read-only scoped source search; exact source identities matched S; both parent cases passed. No separate nextest list command was run.",
+  "source_before_after_record": {
+    "inventory_sha256": "24cdd4f091195f835b63e0890fae36bedcafa8362298687b9614112f9e1f3d21",
+    "checked": {
+      "hepta": 10712,
+      "chain": 2815
+    },
+    "changes": [],
+    "hepta_status_after": "",
+    "chain_status_after": ""
+  },
+  "original_artifacts_preserved": true,
+  "additional_tests_executed_by_reviewer": 0,
+  "repo_files_changed_by_reviewer": 0,
+  "limits": [
+    "This reconciles existing evidence of one selected-crate Linux run, not a new test run or full workspace qualification.",
+    "Wrapper collection failure remains exit 4; no original receipt, status, or success field was rewritten.",
+    "The two child workers are not added to the 205 independently reported top-level cases.",
+    "Before-run absence was observed at the wrong wrapper path, not at the actual JUnit path; freshness uses the explicit evidence above.",
+    "Raw testcase contents do not establish performance, cross-platform behavior, or unrestricted crash/power-loss guarantees."
+  ],
+  "verified_original_artifacts": [
+    {
+      "file": "collection-reconciliation.json",
+      "bytes": 22759,
+      "sha256": "b20ef3a3ce6a6aafda5d3b7629e75bc9b34c2d2d239b572f9e991775cc9475ef"
+    },
+    {
+      "file": "junit-binary-read-receipt.json",
+      "bytes": 366,
+      "sha256": "fda02f98e31a95775b1452f7ee152448811e89f9916049707939712acf6b19b9"
+    },
+    {
+      "file": "junit-location-process-status.json",
+      "bytes": 731,
+      "sha256": "fcc5a0c57f9113addaf217f1114be152fafb2f3451efa6ceabccd9f69f0586d1"
+    },
+    {
+      "file": "junit-location.json",
+      "bytes": 4649,
+      "sha256": "b727b81f99af203beedf00a2539df93ac68ecd6307ee5bcbd3e39b6db75689a2"
+    },
+    {
+      "file": "junit.xml",
+      "bytes": 43353,
+      "sha256": "fde522e18884d0f069123c7cce8521d8434877c08223e8535bc0ec05d6ca53fa"
+    },
+    {
+      "file": "original-nextest.toml",
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"
+    },
+    {
+      "file": "original-run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    },
+    {
+      "file": "process-status.json",
+      "bytes": 728,
+      "sha256": "141c48bb853cf0dc1e8c06cb9e77700cbef43234e5b20a7de6f16f910c060464"
+    },
+    {
+      "file": "result.json",
+      "bytes": 5508,
+      "sha256": "c550198c54ca703e8e9535ace7b7c0a66cc75e91d2047795a3ddf55b90e66c00"
+    },
+    {
+      "file": "stderr.log",
+      "bytes": 33191,
+      "sha256": "4d679716b2caec2398a52923407dd03a8eaef7a95fd66b4d2deef98a4f56f491"
+    },
+    {
+      "file": "stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "wrapper.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "wrapper.stdout.log",
+      "bytes": 5508,
+      "sha256": "c550198c54ca703e8e9535ace7b7c0a66cc75e91d2047795a3ddf55b90e66c00"
+    }
+  ]
+}

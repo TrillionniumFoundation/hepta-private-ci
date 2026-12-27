@@ -1,0 +1,126 @@
+{
+  "schema": "hepta-original-workflow-native-execution-v1",
+  "operation": "s-clippy",
+  "run_id": "source-s-clippy-01",
+  "started_at_utc": "2026-12-27T19:50:52.035987+00:00",
+  "hepta_expected_head": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "chain_source_commit": "4951454836c9330acec7e2984802baefb2d41f34",
+  "tested_commit": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "pre_source_mutation_workflow": false,
+  "hepta_input_inventory_sha256": "24cdd4f091195f835b63e0890fae36bedcafa8362298687b9614112f9e1f3d21",
+  "chain_input_inventory_sha256": "5ec12197b8e0052d3ca9f4f02ac7e359daacd252ee2461597e7a531be490f27a",
+  "argv": [
+    "just",
+    "clippy",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "--locked",
+    "--offline",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/hepta-private-ci",
+  "environment_overrides": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-target",
+    "TMPDIR": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/runtime-tmp",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "scoped_path_prefix": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/tools/cargo-nextest-0.9.154/bin",
+  "inherited_build_controls": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_INCREMENTAL": null,
+    "NEXTEST_PROFILE": null,
+    "NEXTEST_USER_CONFIG_FILE": null
+  },
+  "requested_outer_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "timeout_seconds": 600
+  },
+  "inner_limits": {
+    "task_directory_bytes": 2147483648,
+    "filesystem_minimum_free_bytes": 134217728,
+    "initial_task_headroom_bytes": 134217728,
+    "command_output_bytes": 8388608,
+    "wall_seconds": 570
+  },
+  "cgroup_before": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b90e4b54-49c7-e10.service\n",
+    "memory.max": "4294967296",
+    "memory.current": "39784448",
+    "memory.peak": "39784448",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 76221\nuser_usec 60559\nsystem_usec 15662\nnice_usec 56000\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  },
+  "runner_sha256": "c2c103d00a90581f78be4f91480d3458fb293a9de610ad0f1813d1d6eb58f042",
+  "wrapper_self_tests_run": 0,
+  "child_test_command_requested": false,
+  "resource_monitoring_semantics": "Periodic logical task-file-size sampling, not a filesystem hard quota. Supervisor CPU, memory and 600-second wall controls are separate; closing evidence bytes are accounted below.",
+  "hepta_observed_head": "b22bd35657f458c8ee699258962f231cf948d40c",
+  "hepta_observed_tree": "24f2908e10437d609917c2acd806db929e0f84f7",
+  "before_source_files_checked": {
+    "hepta": 10712,
+    "chain": 2815
+  },
+  "hepta_git_status_before": "",
+  "initial_task_bytes": 456753621,
+  "peak_observed_task_bytes": 509985660,
+  "initial_filesystem_free_bytes": 348146298880,
+  "child_launch_wall_ns": 1798401053334950476,
+  "child_exit_code": 0,
+  "stop_reason": null,
+  "final_task_bytes": 509985660,
+  "stdout": {
+    "file": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-evidence/source-s-clippy-01/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "file": "/home/qian-qi/chain-audit58-hepta-revoke-5e69c9d7-20261227/native-evidence/source-s-clippy-01/stderr.log",
+    "bytes": 899,
+    "sha256": "78569fbb4413f6920f2086c9484fa5d887f5b3d68ce0003ecca27a95c4a9435f"
+  },
+  "chain_git_status_after": "",
+  "hepta_git_status_after": "",
+  "source_changes": [],
+  "source_after_verified": true,
+  "after_source_files_checked": {
+    "hepta": 10712,
+    "chain": 2815
+  },
+  "post_source_inventory": {
+    "name": "source-s-clippy-01.post-source-inventory.json",
+    "bytes": 2964843,
+    "sha256": "043f2bbddc57f9a4e7cd9c27c2eb1988c2caa0699df4c9619beb11d0e44f0769"
+  },
+  "status": "COMMAND_EXIT_ZERO_SOURCE_VERIFIED",
+  "monitor_observations": {
+    "vanished_mutable_entries": 0,
+    "observed_mutable_symlinks": 0,
+    "observed_allowed_source_symlinks": 11,
+    "observed_mutable_special_files": 0
+  },
+  "cgroup_after": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b90e4b54-49c7-e10.service\n",
+    "memory.max": "4294967296",
+    "memory.current": "438902784",
+    "memory.peak": "798347264",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 5821970\nuser_usec 4828610\nsystem_usec 993360\nnice_usec 4820000\ncore_sched.force_idle_usec 0\nnr_periods 69\nnr_throttled 20\nthrottled_usec 793530\nnr_bursts 0\nburst_usec 0"
+  },
+  "completed_children_maxrss_kib": 341064,
+  "elapsed_seconds": 6.762267,
+  "completed_at_utc": "2026-12-27T19:50:58.798261+00:00",
+  "task_bytes_after_post_inventory_junit_before_result": 512950503,
+  "result_write_reserve_bytes": 1048576,
+  "task_bytes_with_reserved_result_upper_bound": 513999079,
+  "final_wall_check_seconds": 6.86616
+}
