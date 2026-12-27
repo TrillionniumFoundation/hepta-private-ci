@@ -1,0 +1,253 @@
+{
+  "delay": 2,
+  "measured": 4032,
+  "runners": 4038,
+  "stages": {
+    "start": {
+      "wall": 1847950,
+      "cpu": 1866871
+    },
+    "source_0": {
+      "wall": 82109318,
+      "cpu": 81868329
+    },
+    "tools_0": {
+      "wall": 30340723,
+      "cpu": 30335437
+    },
+    "oracle_common0": {
+      "wall": 713885417,
+      "cpu": 713851068
+    },
+    "oracle_separate0": {
+      "wall": 559753818,
+      "cpu": 559271209
+    },
+    "source_1": {
+      "wall": 185775480,
+      "cpu": 185687119
+    },
+    "tools_1": {
+      "wall": 29796653,
+      "cpu": 29799515
+    },
+    "oracle_common1": {
+      "wall": 559449737,
+      "cpu": 559446427
+    },
+    "oracle_separate1": {
+      "wall": 606055253,
+      "cpu": 605925985
+    },
+    "source_2": {
+      "wall": 123070046,
+      "cpu": 123053382
+    },
+    "tools_2": {
+      "wall": 30989096,
+      "cpu": 30966328
+    },
+    "oracle_common2": {
+      "wall": 542911989,
+      "cpu": 542906467
+    },
+    "oracle_separate2": {
+      "wall": 567799268,
+      "cpu": 567704635
+    },
+    "source_3": {
+      "wall": 59347155,
+      "cpu": 59350795
+    },
+    "tools_3": {
+      "wall": 32859248,
+      "cpu": 32863056
+    },
+    "oracle_common3": {
+      "wall": 602531592,
+      "cpu": 602534421
+    },
+    "oracle_separate3": {
+      "wall": 582703613,
+      "cpu": 582529027
+    },
+    "source_4": {
+      "wall": 89394307,
+      "cpu": 89397142
+    },
+    "tools_4": {
+      "wall": 30771579,
+      "cpu": 30763397
+    },
+    "oracle_common4": {
+      "wall": 585693631,
+      "cpu": 585225834
+    },
+    "oracle_separate4": {
+      "wall": 573572374,
+      "cpu": 573575148
+    },
+    "source_5": {
+      "wall": 52659202,
+      "cpu": 52660721
+    },
+    "tools_5": {
+      "wall": 30176354,
+      "cpu": 30063559
+    },
+    "oracle_common5": {
+      "wall": 542633461,
+      "cpu": 542565099
+    },
+    "oracle_separate5": {
+      "wall": 573548207,
+      "cpu": 573349533
+    },
+    "withdraw": {
+      "wall": 2820056110,
+      "cpu": 18193251
+    },
+    "stop": {
+      "wall": 130845,
+      "cpu": 53231
+    },
+    "total": {
+      "wall": 135980431559,
+      "cpu": 46747265965
+    }
+  },
+  "teacher": {
+    "wall": 145451104,
+    "cpu": 145393903,
+    "messages": {
+      "open": [
+        1,
+        68,
+        14,
+        223258
+      ],
+      "issue": [
+        6,
+        1003,
+        85,
+        538168
+      ],
+      "demand": [
+        6,
+        914,
+        81,
+        1158869
+      ],
+      "close": [
+        1,
+        16,
+        104,
+        60393
+      ]
+    },
+    "counts": {
+      "accepted": 6,
+      "direct": 6,
+      "direct_cpu": 405067,
+      "direct_ns": 421441,
+      "reads": 6,
+      "row_bytes": 196656
+    }
+  },
+  "sdk": "0.30.0",
+  "withdrawn": 7,
+  "control": {
+    "ordinary": [
+      {
+        "missing": {
+          "count": 6,
+          "wake": 440533,
+          "ready": 2212501,
+          "ack": 2369526,
+          "receipt": 3206573,
+          "before": 0,
+          "sent": -387956894,
+          "table": 0
+        },
+        "invalid": {
+          "count": 1,
+          "wake": 76012,
+          "ready": 432129,
+          "ack": 463879,
+          "receipt": 595255,
+          "before": 0,
+          "sent": -64344422,
+          "table": -64560517
+        }
+      },
+      {
+        "direct": 7,
+        "direct_ns": 757959,
+        "served": 7,
+        "claimed": 7,
+        "tables": 1
+      }
+    ],
+    "pause": [
+      "missing",
+      920134,
+      70079773,
+      {
+        "direct": 1,
+        "direct_ns": 148778,
+        "served": 1,
+        "declined": 2,
+        "claimed": 1,
+        "repeat": 1
+      }
+    ],
+    "off": [
+      {
+        "denied": 1,
+        "declined": 2
+      }
+    ],
+    "no_preview": [
+      "invalid",
+      544340,
+      null,
+      {
+        "tables": 1,
+        "direct": 1,
+        "direct_ns": 151243,
+        "served": 1,
+        "declined": 2,
+        "claimed": 1,
+        "repeat": 1
+      }
+    ],
+    "late": [
+      "late",
+      856806,
+      null,
+      {
+        "direct": 1,
+        "direct_ns": 130805,
+        "served": 1,
+        "tables": 1,
+        "declined": 2,
+        "claimed": 1,
+        "repeat": 1
+      }
+    ],
+    "withdraw": [
+      "invalid",
+      793998,
+      null,
+      {
+        "tables": 1,
+        "direct": 1,
+        "direct_ns": 85400,
+        "served": 1,
+        "declined": 2,
+        "claimed": 1,
+        "repeat": 1
+      }
+    ]
+  }
+}
