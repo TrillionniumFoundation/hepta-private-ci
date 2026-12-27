@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.cells.evidence-asset-size-registration.v1",
+  "policy": "scripts/check_blob_size.py",
+  "workflow": ".github/workflows/blob-size-policy.yml",
+  "limit_bytes": 512000,
+  "existing_exception_rule": "Paths matched exactly; intentional large checked-in assets only.",
+  "registered_asset": {
+    "path": "research/cell_system_continuation_20261227/t3/cloud/hepta_t3_artifacts.tar.gz",
+    "bytes": 1625434,
+    "sha256": "15cc4f88227ecaab006ce8c186a1f9206712beced29f6e9c640df1b2dd66d1d8",
+    "git_blob": "7b560e333a3137a2188ae9c57156545ff2667fd9",
+    "reason": "Complete original collected Colab output, all native update rows and training/assessment data, retained for lossless independent replay."
+  },
+  "general_limit_changed": false,
+  "checker_or_workflow_changed": false,
+  "original_archive_changed": false,
+  "validation_pending": "Exact existing checker is being run on the task head; no CI result inferred from this registration."
+}
