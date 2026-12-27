@@ -2356,3 +2356,79 @@
 +                            actual_names.add(item.name)
 +                except BaseException as exc:
 +                    primary = exc
++                    raise
++                finally:
++                    close_all((fd, d), primary)
++                expected_created = {Path(x["path"]).name for x in STATE["outputs"]}
++                need(actual_names == expected_created, "exact_materialized_source_prefix")
++                for written in STATE["outputs"]:
++                    _, observed = read(written["path"], 4 << 20)
++                    need(written["complete"] and observed == {
++                        "pin": written["pin"], "metadata": written["metadata"]},
++                        "complete_source_second_readback")
++            after = top()
++            old = STATE["old_top"]
++            if old is not None:
++                need(after is not None and after["identity"] == old["identity"],
++                     "same_existing_root_identity")
++                for name, expected in old["entries"].items():
++                    need(after["entries"].get(name) == expected, "old_top_member_preserved")
++            if after is not None and config is not None:
++                expected_new = {SOURCE.name, OUT.name} | set(STAGING)
++                old_names = set() if old is None else set(old["entries"])
++                need(set(after["entries"]) - old_names <= expected_new, "only_declared_new_directories")
++            STATE["after_top"] = after
++            need(not STATE["cleanup_errors"], "no_descriptor_cleanup_error")
++        except BaseException as exc:
++            error(exc)
++        STATE["complete"] = STATE["first_error"] is None and not STATE["cleanup_errors"]
++        STATE["elapsed_seconds_before_outputs"] = time.monotonic() - STARTED
++        if str(OUT) in STATE["created_dirs"]:
++            try:
++                snapshot = encode(STATE)
++                need(len(snapshot) <= 1 << 20, "bounded_materialization_receipt")
++                receipt = put(OUT / "RESULT.json", snapshot)
++                files = {Path(x["path"]).relative_to(ROOT).as_posix():
++                         {"pin": x["pin"], "metadata": x["metadata"]}
++                         for x in STATE["outputs"] if x["complete"]}
++                mf = encode({"schema": "hepta.minilm.split-materialization-manifest.v1",
++                    "files": files, "source_freeze": FREEZE_PIN, "stage_passed": STATE["complete"],
++                    "complete_observed_prefix": True})
++                need(len(mf) <= 65536, "bounded_materialization_manifest")
++                put(OUT / "OUTPUT_MANIFEST.json", mf)
++                need(not STATE["cleanup_errors"], "no_late_close_failure")
++                disk()
++                STATE["result_pin"] = receipt["pin"]
++            except BaseException as exc:
++                error(exc, late=True)
++        passed = STATE["complete"] and STATE["late_error"] is None and not STATE["cleanup_errors"]
++        summary = encode({"schema": "hepta.minilm.split-materialization-summary.v1",
++            "passed": passed, "result_pin": STATE.get("result_pin"),
++            "source_freeze": FREEZE_PIN, "source_count": STATE.get("source_count"),
++            "first_error": STATE["first_error"], "late_error": STATE["late_error"],
++            "cleanup_errors": STATE["cleanup_errors"], "compile_only": STATE["compile_only"],
++            "created_dirs": STATE["created_dirs"], "output_prefix": STATE["outputs"],
++            "read_bytes": STATE["read_bytes"], "requested_bytes": STATE["requested_bytes"],
++            "write_bytes": STATE["write_bytes"], "elapsed_seconds": time.monotonic() - STARTED,
++            "Owner_calls": 0, "compiler_calls": 0, "model_calls": 0, "AUTH_files_created": 0})
++        need(len(summary) <= 1 << 20, "bounded_materializer_stdout")
++        check()
++        need(sys.stdout.buffer.write(summary) == len(summary), "complete_materialization_stdout")
++        sys.stdout.buffer.flush()
++        check()
++        return 0 if passed else 1
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except SystemExit:
++        raise
++    except BaseException as exc:
++        error(exc, late=True)
++        raw = encode({"schema": "hepta.minilm.split-materialization-late-failure.v1",
++                      "complete": False, "state": STATE})
++        if len(raw) <= 1 << 20:
++            sys.stdout.buffer.write(raw)
++            sys.stdout.buffer.flush()
++        raise SystemExit(2)
