@@ -1,0 +1,184 @@
+--- a/hepta/hia_safe_core.py
++++ b/hepta/hia_safe_core.py
+@@ -41,7 +41,9 @@
+ PROFILE_V2 = "hia.safe-core.unsigned-acyclic-single-borrow.x86_64.v2"
+ ARTIFACT_PROFILE_V2 = "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v2"
+ PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.x86_64.v3"
+-ARTIFACT_PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.supplied-elf.x86_64.v3"
++ARTIFACT_PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.supplied-elf.x86_64.v3"
++PROFILE_V4 = "hia.safe-core.unsigned-checked-mul-shr-acyclic-single-borrow.x86_64.v4"
++ARTIFACT_PROFILE_V4 = "hia.safe-core.unsigned-checked-mul-shr-acyclic-single-borrow.supplied-elf.x86_64.v4"
+ LEAF_ARTIFACT_PROFILE = "hia.safe-core.pure-u8-scalar-leaf.supplied-elf.x86_64.v1"
+ LEAF_IMMEDIATE_POLICY = "hia.safe-core.pure-u8-scalar-leaf.immediate-alu.v1"
+ LEAF_IMMEDIATE_ARTIFACT_PROFILE = "hia.safe-core.pure-u8-scalar-leaf.immediate-alu.supplied-elf.x86_64.v1"
+@@ -71,7 +73,8 @@
+ # deliberately does not import the producer's lowering or opcode selection.
+ WORD_MEMORY = {"buffer.load.u64.le": (False, "little"), "buffer.load.u64.be": (False, "big"),
+                "buffer.store.u64.le": (True, "little"), "buffer.store.u64.be": (True, "big")}
+-OPERATIONS_V3 = OPERATIONS | WORD_MEMORY.keys()
++OPERATIONS_V3 = OPERATIONS | WORD_MEMORY.keys()
++OPERATIONS_V4 = OPERATIONS | {"int.mul.checked", "int.shr.checked"}
+ SCALAR_CALL_OPERATIONS = OPERATIONS - {"buffer.len", "buffer.load", "buffer.store"}
+ LIMITS = {
+     "functions": 1, "blocks": 16, "operations": 64, "abi_argument_words": 6,
+@@ -172,11 +175,12 @@
+ 
+ 
+ def _profile_configuration(profile_version):
+-    require(type(profile_version) is int and profile_version in (1, 2, 3),
+-            "Safe Core profile_version must be exactly 1, 2 or 3")
+-    return {1: (PROFILE, ARTIFACT_PROFILE, WIDTHS),
+-            2: (PROFILE_V2, ARTIFACT_PROFILE_V2, WIDTHS_V2),
+-            3: (PROFILE_V3, ARTIFACT_PROFILE_V3, WIDTHS_V2)}[profile_version]
++    require(type(profile_version) is int and profile_version in (1, 2, 3, 4),
++            "Safe Core profile_version must be exactly 1, 2, 3 or 4")
++    return {1: (PROFILE, ARTIFACT_PROFILE, WIDTHS),
++            2: (PROFILE_V2, ARTIFACT_PROFILE_V2, WIDTHS_V2),
++            3: (PROFILE_V3, ARTIFACT_PROFILE_V3, WIDTHS_V2),
++            4: (PROFILE_V4, ARTIFACT_PROFILE_V4, WIDTHS_V2)}[profile_version]
+ 
+ 
+ def _profile(checked, image=None, *, foreign_buffer_exports=(), profile_version=1):
+@@ -213,9 +217,10 @@
+     for block in blocks.values():
+         types.extend(p["type"] for p in block["params"])
+         for op in block["ops"]:
+-            require(op["op"] in (OPERATIONS_V3 if profile_version == 3 else OPERATIONS),
++            require(op["op"] in (OPERATIONS_V3 if profile_version == 3 else
++                                 OPERATIONS_V4 if profile_version == 4 else OPERATIONS),
+                     "operation lies outside Safe Core: " + op["op"])
+-            require(op["op"] != "int.cast" or op["attrs"]["mode"] == "wrap" or profile_version in (2, 3),
++            require(op["op"] != "int.cast" or op["attrs"]["mode"] == "wrap" or profile_version in (2, 3, 4),
+                     "checked casts are outside Safe Core v1")
+             types.extend(p["type"] for p in op["out"])
+     require(all(t in widths or t in LOANS for t in types), "type lies outside Safe Core")
+@@ -515,8 +520,19 @@
+                     value = self.normalized(a + b if name.startswith("int.add.") else a - b, typ)
+                     if name.endswith("checked"):
+                         trap = z.ULT(value, a) if name.startswith("int.add.") else z.ULT(a, b)
+-                elif name == "int.mul.wrap":
+-                    value = self.normalized(args[0] * args[1], typ)
++                elif name == "int.mul.wrap":
++                    value = self.normalized(args[0] * args[1], typ)
++                elif name == "int.mul.checked":
++                    # Widen before multiplying; a low word hides overflow.
++                    full = z.ZeroExt(64, args[0]) * z.ZeroExt(64, args[1])
++                    limit = z.BitVecVal((1 << self.widths[typ]) - 1, 128, ctx=self.ctx)
++                    trap = z.UGT(full, limit)
++                    value = self.normalized(z.Extract(63, 0, full), typ)
++                elif name == "int.shr.checked":
++                    # Core rejects a count outside the source operand width.
++                    # The x86 model applies its count mask independently.
++                    trap = z.UGE(args[1], self.bv(self.widths[typ]))
++                    value = self.normalized(z.LShR(args[0], args[1]), typ)
+                 elif name in ("bit.and", "bool.and", "bit.or", "bool.or", "bit.xor"):
+                     a, b = args
+                     value = a & b if name.endswith("and") else a | b if name.endswith("or") and name != "bit.xor" else a ^ b
+@@ -717,7 +733,8 @@
+     machine = Executor(t, binding, t.words, t.loan, selfhost_scalar_forms=selfhost_scalar or hia_source_calls,
+                        word_memory_forms=profile_version == 3, acyclic_scalar_calls=scalar_calls,
+                        selfhost_u32_forms=hia_source_u32_calls,
+-                       selfhost_u32_arithmetic_forms=hia_source_u32_calls)
++                       selfhost_u32_arithmetic_forms=hia_source_u32_calls,
++                       checked_unsigned_arithmetic=profile_version == 4)
+     if leaf:
+         _leaf_machine_profile(machine, binding, scalar_instruction_profile=scalar_instruction_profile)
+     observed = machine.run()
+--- a/hepta/hia_safe_core_x64.py
++++ b/hepta/hia_safe_core_x64.py
+@@ -27,8 +27,8 @@
+     size: int
+ 
+ 
+-def decode(data, *, selfhost_scalar_forms=False, word_memory_forms=False, selfhost_u32_forms=False,
+-           selfhost_u32_arithmetic_forms=False):
++def decode(data, *, selfhost_scalar_forms=False, word_memory_forms=False, selfhost_u32_forms=False,
++           selfhost_u32_arithmetic_forms=False, checked_unsigned_arithmetic=False):
+     """Decode complete bytes, including unreachable code, with exact boundaries."""
+     require(type(data) is bytes and 0 < len(data) <= 65536, "machine text budget exceeded")
+     require(type(selfhost_scalar_forms) is bool, "explicit instruction profile required")
+@@ -38,7 +38,9 @@
+     require(type(selfhost_u32_arithmetic_forms) is bool and
+             (not selfhost_u32_arithmetic_forms or selfhost_u32_forms),
+             "u32 arithmetic requires its separate explicit normalization and arithmetic profiles")
+-    result, pc = {}, 0
++    require(type(checked_unsigned_arithmetic) is bool,
++            "explicit checked unsigned arithmetic profile required")
++    result, pc = {}, 0
+     while pc < len(data):
+         begin, rex = pc, None
+ 
+@@ -183,11 +185,17 @@
+             require(wide and mode == 3 and high_r == 0 and group in (4, 5) and count < 64,
+                     "unreviewed shift instruction")
+             op, args = ("shl" if group == 4 else "shr"), (rm, count)
+-        elif opcode == 0xf7:
+-            mode, reg, rm, disp, group = modrm()
+-            require(wide and mode == 3 and high_r == 0 and group == 2,
+-                    "unreviewed unary instruction")
+-            op, args = "not", (rm,)
++        elif opcode == 0xd3 and checked_unsigned_arithmetic:
++            mode, reg, rm, disp, group = modrm()
++            require(wide and mode == 3 and high_r == 0 and group == 5,
++                    "only 64-bit register SHR by CL is admitted")
++            op, args = "shr_cl", (rm,)
++        elif opcode == 0xf7:
++            mode, reg, rm, disp, group = modrm()
++            require(wide and mode == 3 and high_r == 0 and
++                    (group == 2 or checked_unsigned_arithmetic and group == 4),
++                    "unreviewed unary or multiply instruction")
++            op, args = ("not" if group == 2 else "mul_unsigned"), (rm,)
+         else:
+             raise SafeCoreMachineRejected(f"unsupported machine opcode at byte {begin}")
+         result[begin] = Instruction(op, args, pc - begin)
+@@ -221,13 +229,14 @@
+ class Executor:
+     """Symbolically execute exact decoded bytes under an explicit caller contract."""
+ 
+-    def __init__(self, theory, binding, words, loan, *, selfhost_scalar_forms=False,
+-                 word_memory_forms=False, acyclic_scalar_calls=False, selfhost_u32_forms=False,
+-                 selfhost_u32_arithmetic_forms=False):
++    def __init__(self, theory, binding, words, loan, *, selfhost_scalar_forms=False,
++                 word_memory_forms=False, acyclic_scalar_calls=False, selfhost_u32_forms=False,
++                 selfhost_u32_arithmetic_forms=False, checked_unsigned_arithmetic=False):
+         self.t, self.z, self.ctx = theory, theory.z, theory.ctx
+         self.code = decode(binding["text"], selfhost_scalar_forms=selfhost_scalar_forms,
+                            word_memory_forms=word_memory_forms, selfhost_u32_forms=selfhost_u32_forms,
+-                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms)
++                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms,
++                           checked_unsigned_arithmetic=checked_unsigned_arithmetic)
+         self.word_memory_forms = word_memory_forms
+         require(type(acyclic_scalar_calls) is bool, "explicit scalar-call instruction profile required")
+         self.acyclic_scalar_calls = acyclic_scalar_calls
+@@ -390,7 +399,30 @@
+                     # this also preserves self-aliases. CMOV never changes flags.
+                     regs[destination] = z.simplify(z.If(z.Not(state.flags["zf"]),
+                         regs[source], regs[destination]))
+-                elif op == "imul":
++                elif op == "mul_unsigned":
++                    # Snapshot both sources before RAX/RDX writes; the explicit
++                    # operand may alias either implicit destination register.
++                    left, right = regs[0], regs[args[0]]
++                    full = z.ZeroExt(64, left) * z.ZeroExt(64, right)
++                    low, high = z.Extract(63, 0, full), z.Extract(127, 64, full)
++                    regs[0], regs[2] = z.simplify(low), z.simplify(high)
++                    # ZF is unspecified. Preserving it or deriving it from the
++                    # product would admit a false proof for a following branch.
++                    state.flags = {"cf": high != 0,
++                        "zf": z.Bool("mul_undefined_zf_step_" + str(self.steps), ctx=self.ctx)}
++                elif op == "shr_cl":
++                    # Capture CL and the destination before writing, including
++                    # SHR RCX,CL. A masked zero count preserves modeled flags.
++                    register = args[0]
++                    old, count = regs[register], regs[1] & self.value(63)
++                    result = z.simplify(z.LShR(old, count))
++                    zero = count == 0
++                    carry = (z.LShR(old, count - self.value(1)) & self.value(1)) != 0
++                    previous = state.flags
++                    regs[register] = result
++                    state.flags = {"zf": z.If(zero, previous["zf"], result == 0),
++                                   "cf": z.If(zero, previous["cf"], carry)}
++                elif op == "imul":
+                     destination, source = args
+                     # Two-operand IMUL keeps the low product. CF (and OF,
+                     # outside this decoder's condition set) reports signed
