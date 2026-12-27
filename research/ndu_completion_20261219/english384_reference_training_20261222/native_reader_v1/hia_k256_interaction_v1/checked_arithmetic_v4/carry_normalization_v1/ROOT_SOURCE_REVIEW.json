@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hia.carry-normalization.root-source-review.v1",
+  "status": "source_review_complete_execution_pending",
+  "bundles": {
+    "review": {
+      "git_blob": "8267a3d9c018efce5ca39b00beff4d17a2bbfb58",
+      "bytes": 129242,
+      "sha256": "aaf1a44d300c777b6091be51f0b6c9da1a74cde613f458299610bea79bd18876"
+    },
+    "execution": {
+      "git_blob": "6051261cebbc19b42b142137565aed1d1d67e46b",
+      "bytes": 327831,
+      "sha256": "6c38928c5567bea26bc2181e3962fecb3c31689e5fe336158eef5cd0ca6e12c6"
+    }
+  },
+  "root_review": [
+    "Full Core change and 224-line lemma source reviewed; unconditional range bound is sound and preserves all terminal rows.",
+    "Full 189-line materializer and 260-line bootstrap reviewed.",
+    "Core and materializer exact deltas reconstructed forward and reverse against recovered complete parent sources.",
+    "All 18 payload pins and all 57 original parent-bundle payload pins recomputed.",
+    "The 54 inherited source entries, three supplied Python sources, source freeze, embedded script and stdin agree exactly.",
+    "No multiplication, path condition, observed input, or ABI restriction is used to fold the carry trap.",
+    "The strict upper_sum < 2^logical_width condition is preserved, with full-range fallback and bounded records.",
+    "Bootstrap exact delta reconstructed forward and reverse against the fully fetched 42b98c26 partition bootstrap, Git blob c6d9689f43de6b4f3449e64f3528cb698597d51a."
+  ],
+  "static_joins": {
+    "parent_payloads_verified": 57,
+    "parent_python_members": 56,
+    "unchanged_copied": 54,
+    "new_python_members": 57,
+    "new_total_source_files": 58,
+    "source_bytes": 771530,
+    "read_upper": 3746394,
+    "write_upper": 1033674,
+    "materializer_code_matches_request": true,
+    "material_stdin_matches_request": true,
+    "all_updated_source_pins_match": true
+  },
+  "peer_review": "runtime_hia independently confirmed exact inventories, explicit IO counts, source joins, and both mode output sets; no deterministic source blocker found.",
+  "expected_execution": {
+    "materializer": {
+      "H_seconds": 60,
+      "work_seconds": 50,
+      "memory_bytes": 268435456
+    },
+    "lemma": {
+      "H_seconds": 30,
+      "shared_seconds": 12,
+      "per_query_ms": 2000,
+      "queries": 4,
+      "checks": 21,
+      "expected": [
+        "unsat",
+        "unsat",
+        "sat",
+        "sat"
+      ]
+    },
+    "artifact": {
+      "H_seconds": 120,
+      "shared_solver_ms": 60000,
+      "queries": 181,
+      "cells": 174,
+      "cells_pruned": 0,
+      "output_files_including_manifest": 365
+    }
+  },
+  "actual": {
+    "materialization": null,
+    "lemma": null,
+    "artifact": null
+  },
+  "blocker": "HeptaRuntime tunnel returned tunnel_client_not_connected. No candidate H or solver job dispatched after that failure.",
+  "acceptance_requirements": [
+    "Actual terminal H success and complete stdout/stderr; receipts do not replace these observations.",
+    "Before/after source, runtime and original-input identities.",
+    "All four lemma queries and diagnostics; then all 181 artifact queries and diagnostics.",
+    "UNKNOWN, partial output or timeout remains failure."
+  ]
+}
