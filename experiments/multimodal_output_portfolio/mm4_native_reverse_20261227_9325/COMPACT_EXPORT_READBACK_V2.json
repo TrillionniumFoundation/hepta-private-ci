@@ -1,0 +1,95 @@
+{
+  "schema": "ndu.mm4.compact-export-root-readback.v2",
+  "archive_sha256": "9fe4a872ea977d262f5c976f1f1ad5ef66e849d8d164ca852ed72e1773fefb7c",
+  "original_archive_sha256": "3988697144eecfe04e159adf1ddf9bd277267ff77d19a2060cd555e66d7b97d7",
+  "archive_members": 32,
+  "manifested_members": 31,
+  "arrays": 197,
+  "array_words": 890994,
+  "native_records": 583,
+  "native_wire_pairs": 146,
+  "native_commands": {
+    "HELLO": 1,
+    "LINEARIZE": 136,
+    "VJP": 8,
+    "QUIT": 1
+  },
+  "typed_point_values": 17,
+  "ad_reconstruction_errors": {
+    "generator": 0.0,
+    "physical": 0.0,
+    "critic": 0.0,
+    "embedding": 0.0
+  },
+  "finite_differences": [
+    {
+      "kind": "generator",
+      "h": 0.000244140625,
+      "ad": 0.0053021149846529305,
+      "fd": 0.005302114983351203,
+      "absolute_error": 1.3017278227556162e-12,
+      "original_tolerance": 1.0654229969305862e-06
+    },
+    {
+      "kind": "generator",
+      "h": 0.0001220703125,
+      "ad": 0.0053021149846529305,
+      "fd": 0.00530211498380595,
+      "absolute_error": 8.46980471869152e-13,
+      "original_tolerance": 1.0654229969305862e-06
+    },
+    {
+      "kind": "physical",
+      "h": 0.000244140625,
+      "ad": -7.766038489061546e-05,
+      "fd": -7.766038493173255e-05,
+      "absolute_error": 4.1117093453960085e-14,
+      "original_tolerance": 2.0532076986346513e-08
+    },
+    {
+      "kind": "physical",
+      "h": 0.0001220703125,
+      "ad": -7.766038489061546e-05,
+      "fd": -7.766038515910623e-05,
+      "absolute_error": 2.6849076889719214e-13,
+      "original_tolerance": 2.0532077031821244e-08
+    },
+    {
+      "kind": "critic",
+      "h": 0.000244140625,
+      "ad": -0.0021795681232634483,
+      "fd": -0.002179568110477703,
+      "absolute_error": 1.2785745118898406e-11,
+      "original_tolerance": 4.4091362465268967e-07
+    },
+    {
+      "kind": "critic",
+      "h": 0.0001220703125,
+      "ad": -0.0021795681232634483,
+      "fd": -0.0021795681200273975,
+      "absolute_error": 3.2360507502826596e-12,
+      "original_tolerance": 4.4091362465268967e-07
+    },
+    {
+      "kind": "embedding",
+      "h": 0.000244140625,
+      "ad": 9.450578977994274e-07,
+      "fd": 9.450577636016533e-07,
+      "absolute_error": 1.3419777410305945e-13,
+      "original_tolerance": 5.189011579559885e-09
+    },
+    {
+      "kind": "embedding",
+      "h": 0.0001220703125,
+      "ad": 9.450578977994274e-07,
+      "fd": 9.450577636016533e-07,
+      "absolute_error": 1.3419777410305945e-13,
+      "original_tolerance": 5.189011579559885e-09
+    }
+  ],
+  "new_scientific_or_codec_or_target_calls": 0,
+  "full_original_archive_read_in_this_process": false,
+  "scope": "Complete compact-export integrity and saved AD/FD recomputation.",
+  "passed": true,
+  "wall_seconds": 0.3174139210022986
+}
