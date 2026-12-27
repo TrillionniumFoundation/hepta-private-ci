@@ -1,0 +1,302 @@
+{
+  "schema": "ndu.objective.owner-context-facts.v1",
+  "base_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "facts": [
+    {
+      "id": "O01",
+      "fact": "New non-idempotent start inserts Admitted/revision=1 before returning; existing exact snapshot returns idempotent=true; capacity includes map length.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 190,
+          "end_line": 225,
+          "excerpt": "    pub fn start_run(\n        &mut self,\n        now_ms: u64,\n        snapshot: RunSnapshot,\n    ) -> Result<RunReceipt, AgentRunError> {\n        validate_snapshot(now_ms, &snapshot)?;\n        if let Some(current) = self.runs.get(&snapshot.run_id) {\n            if current.snapshot == snapshot {\n                return Ok(receipt(current, /*idempotent*/ true));\n            }\n            return Err(AgentRunError::Conflict);\n        }\n        if !self.accepting_runs {\n            return Err(AgentRunError::AdmissionClosed);\n        }\n        if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {\n            return Err(AgentRunError::CapacityExceeded);\n        }\n        let record = RunRecord {\n            snapshot: snapshot.clone(),\n            revision: 1,\n            phase: RunPhase::Admitted,\n            context_digest: None,\n            compilation_receipt_digest: None,\n            cancel_reason: None,\n            cancel_ack_deadline_ms: None,\n        };\n        let result = receipt(&record, /*idempotent*/ false);\n        self.runs.insert(snapshot.run_id, record);\n        Ok(result)\n    }\n\n    /// Admit one durable run-start record only after the product owner has\n    /// revalidated its authentication/currentness against the live trust\n    /// frontier. This method deliberately does not authenticate raw records.\n    /// It only fixes the canonical durable-owner -> daemon-owner projection.\n"
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "fact": "Post-start clock and attachment errors leave the frozen caller without cleanup.",
+      "sources": [
+        {
+          "path": "candidate/codex-rs/hepta-agentd/src/state.rs",
+          "bytes": 40391,
+          "sha256": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+          "git_blob_sha1": "712075f4ca73ca674904388245fe8018164dd611",
+          "start_line": 725,
+          "end_line": 810,
+          "excerpt": "            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {\n                let first_now = self.require_current_run_start(record)?;\n                let second_now = self.require_current_run_start(record)?;\n                let now_ms = first_now.max(second_now);\n                let snapshot = prepared.run_snapshot();\n                let attachment = prepared.context_attachment();\n                let mut runs = self.runs.lock().map_err(poisoned_state)?;\n                // Lock acquisition may outlive either earlier freshness check.\n                // Read only the clock under this lock, avoiding lock inversion.\n                let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);\n                let objective_deadline_ms =\n                    crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;\n                if snapshot.deadline_ms <= now_ms {\n                    return Err(AgentdError::Invalid(\n                        \"canonical preparation deadline has expired\".to_string(),\n                    ));\n                }\n                if snapshot.deadline_ms > objective_deadline_ms\n                    || attachment.deadline_ms != snapshot.deadline_ms\n                {\n                    return Err(AgentdError::Invalid(\n                        \"canonical runtime deadline exceeds the durable objective bound\"\n                            .to_string(),\n                    ));\n                }\n                let admitted = runs\n                    .start_run(\n                        now_ms,\n                        crate::RunSnapshot {\n                            run_id: snapshot.run_id,\n                            request_digest: snapshot.request_digest,\n                            objective_digest: snapshot.objective_digest,\n                            body_digest: snapshot.body_digest,\n                            artifact_set_digest: snapshot.artifact_set_digest,\n                            authority_epoch: snapshot.authority_epoch,\n                            generation: snapshot.generation,\n                            fence_digest: snapshot.fence_digest,\n                            deadline_ms: snapshot.deadline_ms,\n                        },\n                    )\n                    .map_err(run_error)?;\n                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);\n                if attachment.deadline_ms <= context_now_ms {\n                    return Err(AgentdError::Invalid(\n                        \"canonical preparation deadline has expired\".to_string(),\n                    ));\n                }\n                let run_receipt = runs\n                    .attach_context(\n                        context_now_ms,\n                        admitted.revision,\n                        crate::ContextAttachment {\n                            run_id: attachment.run_id,\n                            request_digest: attachment.request_digest,\n                            objective_digest: attachment.objective_digest,\n                            body_digest: attachment.body_digest,\n                            artifact_set_digest: attachment.artifact_set_digest,\n                            authority_epoch: attachment.authority_epoch,\n                            generation: attachment.generation,\n                            fence_digest: attachment.fence_digest,\n                            deadline_ms: attachment.deadline_ms,\n                            context_digest: attachment.context_digest,\n                            compilation_receipt_digest: attachment.compilation_receipt_digest,\n                        },\n                    )\n                    .map_err(run_error)?;\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {\n                    prepared,\n                    run_receipt,\n                })\n            }\n            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)\n            }\n            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)\n            }\n        })();\n        crate::intuition_policy_service::finish_canonical_admission(\n            admission,\n            authenticated_intuition,\n        )\n        .map(Some)\n    }\n\n    /// Revalidate a durable run-start record against the current owner trust,\n"
+        }
+      ]
+    },
+    {
+      "id": "O03",
+      "fact": "For a new revision-1 record attachment rejection precedes mutation; the sole post-mutation Result error is checked revision increment, impossible to overflow from 1.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 266,
+          "end_line": 307,
+          "excerpt": "    pub fn attach_context(\n        &mut self,\n        now_ms: u64,\n        expected_revision: u64,\n        attachment: ContextAttachment,\n    ) -> Result<RunReceipt, AgentRunError> {\n        validate_attachment(&attachment)?;\n        let record = self\n            .runs\n            .get_mut(&attachment.run_id)\n            .ok_or(AgentRunError::RunNotFound)?;\n        if attachment.request_digest != record.snapshot.request_digest\n            || attachment.objective_digest != record.snapshot.objective_digest\n            || attachment.body_digest != record.snapshot.body_digest\n            || attachment.artifact_set_digest != record.snapshot.artifact_set_digest\n            || attachment.authority_epoch != record.snapshot.authority_epoch\n            || attachment.generation != record.snapshot.generation\n            || attachment.fence_digest != record.snapshot.fence_digest\n            || attachment.deadline_ms != record.snapshot.deadline_ms\n        {\n            return Err(AgentRunError::MixedSnapshot);\n        }\n        if record.phase == RunPhase::ContextAttached\n            && record.context_digest.as_deref() == Some(attachment.context_digest.as_str())\n            && record.compilation_receipt_digest.as_deref()\n                == Some(attachment.compilation_receipt_digest.as_str())\n        {\n            return Ok(receipt(record, /*idempotent*/ true));\n        }\n        require_revision(record, expected_revision)?;\n        require_live_deadline(record, now_ms)?;\n        if record.phase != RunPhase::Admitted {\n            return Err(AgentRunError::InvalidTransition);\n        }\n        record.context_digest = Some(attachment.context_digest);\n        record.compilation_receipt_digest = Some(attachment.compilation_receipt_digest);\n        record.phase = RunPhase::ContextAttached;\n        advance_revision(record)?;\n        Ok(receipt(record, /*idempotent*/ false))\n    }\n\n    pub fn mark_dispatched(\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 717,
+          "end_line": 724,
+          "excerpt": "fn advance_revision(record: &mut RunRecord) -> Result<(), AgentRunError> {\n    record.revision = record\n        .revision\n        .checked_add(1)\n        .ok_or(AgentRunError::ArithmeticOverflow)?;\n    Ok(())\n}\n\n"
+        }
+      ]
+    },
+    {
+      "id": "O04",
+      "fact": "Existing cancel_run validates identity/revision and supports cancellation before dispatch, including real expiry receipts.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 334,
+          "end_line": 389,
+          "excerpt": "    pub fn cancel_run(\n        &mut self,\n        now_ms: u64,\n        run_id: &str,\n        expected_revision: u64,\n        reason: &str,\n    ) -> Result<(CancellationDisposition, RunReceipt), AgentRunError> {\n        validate_identity(run_id, \"run\")?;\n        validate_cancel_reason(reason)?;\n        let record = self\n            .runs\n            .get_mut(run_id)\n            .ok_or(AgentRunError::RunNotFound)?;\n        require_revision(record, expected_revision)?;\n        let expired = expire_record(record, now_ms)?;\n        if expired {\n            let disposition = match record.phase {\n                RunPhase::Cancelled => CancellationDisposition::AlreadyTerminal,\n                RunPhase::Cancelling => CancellationDisposition::CancellingAfterDispatch,\n                _ => return Err(AgentRunError::InvalidTransition),\n            };\n            return Ok((disposition, receipt(record, /*idempotent*/ false)));\n        }\n\n        let disposition = match record.phase {\n            RunPhase::Admitted | RunPhase::ContextAttached => {\n                record.phase = RunPhase::Cancelled;\n                record.cancel_reason = Some(reason.to_string());\n                advance_revision(record)?;\n                CancellationDisposition::CancelledBeforeDispatch\n            }\n            RunPhase::Dispatched => {\n                record.phase = RunPhase::Cancelling;\n                record.cancel_reason = Some(reason.to_string());\n                record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);\n                advance_revision(record)?;\n                CancellationDisposition::CancellingAfterDispatch\n            }\n            RunPhase::Cancelling => {\n                if record.cancel_reason.as_deref() != Some(reason) {\n                    return Err(AgentRunError::Conflict);\n                }\n                return Ok((\n                    CancellationDisposition::CancellingAfterDispatch,\n                    receipt(record, /*idempotent*/ true),\n                ));\n            }\n            RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed => {\n                return Ok((\n                    CancellationDisposition::AlreadyTerminal,\n                    receipt(record, /*idempotent*/ true),\n                ));\n            }\n            RunPhase::Indeterminate => return Err(AgentRunError::TerminalObservationRequired),\n        };\n        Ok((disposition, receipt(record, /*idempotent*/ false)))\n"
+        }
+      ]
+    },
+    {
+      "id": "O05",
+      "fact": "Finalizer preserves policy receipt and source error but has no coordinator; post-attach bind is itself fallible.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+          "bytes": 6857,
+          "sha256": "3eb45c25d013e6e2c25ba4f68386bf1268ec9a75c1deed29602c74b4641a1a5e",
+          "git_blob_sha1": "062af7b134955bd2cb8386f61f4471ffe40e6f7b",
+          "start_line": 41,
+          "end_line": 76,
+          "excerpt": "/// Convert every post-policy failure without losing its acknowledged receipt.\n/// The caller must enforce the process profile before invoking the pipeline;\n/// absence of a policy receipt represents explicit development compatibility.\npub(crate) fn finish_canonical_admission(\n    admission: Result<AgentdIntelligenceAdmittedOutcomeV1, AgentdError>,\n    policy_receipt: Option<AgentdIntuitionDecisionReceiptV2>,\n) -> Result<CanonicalIntuitionAdmissionV2, AgentdError> {\n    let Some(receipt) = policy_receipt else {\n        return admission.map(|outcome| CanonicalIntuitionAdmissionV2 {\n            outcome,\n            policy_receipt: None,\n            binding_digest: None,\n        });\n    };\n    let bound = admission.and_then(|outcome| {\n        bind_admitted_outcome(&outcome, &receipt).map(|digest| (outcome, digest))\n    });\n    match bound {\n        Ok((outcome, digest)) => Ok(CanonicalIntuitionAdmissionV2 {\n            outcome,\n            policy_receipt: Some(receipt),\n            binding_digest: Some(digest),\n        }),\n        Err(source) => Err(AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {\n            receipt,\n            source: Box::new(source),\n        }\n        .into()),\n    }\n}\n\nfn mismatch() -> AgentdError {\n    AgentdError::Protocol(\"agentd.intuition.service.admitted_binding_mismatch\".to_string())\n}\n\nfn bind_admitted_outcome(\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+          "bytes": 6857,
+          "sha256": "3eb45c25d013e6e2c25ba4f68386bf1268ec9a75c1deed29602c74b4641a1a5e",
+          "git_blob_sha1": "062af7b134955bd2cb8386f61f4471ffe40e6f7b",
+          "start_line": 82,
+          "end_line": 173,
+          "excerpt": "        || receipt.decision.authentication_digest.is_zero()\n        || receipt.decision.decision.authority.grants_any()\n    {\n        return Err(mismatch());\n    }\n    let identity = (\n        \"hepta.agentd.intuition-admitted.v2\",\n        receipt.service_receipt_digest.to_string(),\n        receipt.host_binding_digest.to_string(),\n        receipt.decision.authentication_digest.to_string(),\n    );\n    let bytes = match (outcome, &receipt.decision.decision.disposition) {\n        (\n            AgentdIntelligenceAdmittedOutcomeV1::Ready {\n                prepared,\n                run_receipt,\n            },\n            ProductionDispositionV1::Selected(selected),\n        ) => {\n            let AdvisoryDecisionV1::Selected {\n                candidate_id,\n                propensity,\n            } = &prepared.envelope.decision.decision\n            else {\n                return Err(mismatch());\n            };\n            let rows = &receipt.decision.decision.propensities;\n            if candidate_id != selected\n                || propensity.raw() == 0\n                || rows\n                    .iter()\n                    .filter(|row| &row.candidate_id == selected)\n                    .count()\n                    != 1\n                || !rows\n                    .iter()\n                    .any(|row| &row.candidate_id == selected && row.probability == *propensity)\n                || receipt.learning.is_none()\n                || receipt.production_record_id.is_none()\n            {\n                return Err(mismatch());\n            }\n            let snapshot = prepared.run_snapshot();\n            let attachment = prepared.context_attachment();\n            if run_receipt.run_id != snapshot.run_id\n                || run_receipt.phase != RunPhase::ContextAttached\n                || run_receipt.authority_epoch != snapshot.authority_epoch\n                || run_receipt.generation != snapshot.generation\n                || run_receipt.fence_digest != snapshot.fence_digest\n                || run_receipt.deadline_ms != snapshot.deadline_ms\n                || run_receipt.context_digest.as_ref() != Some(&attachment.context_digest)\n                || run_receipt.compilation_receipt_digest.as_ref()\n                    != Some(&attachment.compilation_receipt_digest)\n                || run_receipt.terminal_observed\n                || run_receipt.cancel_reason.is_some()\n                || run_receipt.cancel_ack_deadline_ms.is_some()\n            {\n                return Err(mismatch());\n            }\n            // The phase is fixed above. Bind the complete immutable snapshot,\n            // context attachment, proposal and observed final revision instead\n            // of hashing Debug output or only the selected candidate name.\n            serde_json::to_vec(&(\n                identity,\n                \"ready\",\n                prepared.dispatch_proposal_digest.to_string(),\n                snapshot,\n                attachment,\n                run_receipt.revision,\n                run_receipt.idempotent,\n            ))?\n        }\n        (AgentdIntelligenceAdmittedOutcomeV1::Abstained, ProductionDispositionV1::Abstained(_)) => {\n            if receipt.learning.is_some() || receipt.production_record_id.is_some() {\n                return Err(mismatch());\n            }\n            serde_json::to_vec(&(identity, \"abstained\"))?\n        }\n        (AgentdIntelligenceAdmittedOutcomeV1::SlowPath, ProductionDispositionV1::SlowPath(_)) => {\n            if receipt.learning.is_some() || receipt.production_record_id.is_some() {\n                return Err(mismatch());\n            }\n            serde_json::to_vec(&(identity, \"slow_path\"))?\n        }\n        _ => return Err(mismatch()),\n    };\n    Ok(Digest32::of_bytes(&bytes))\n}\n\n#[cfg(test)]\n#[path = \"intuition_policy_admission_tests.rs\"]\nmod tests;\n"
+        }
+      ]
+    },
+    {
+      "id": "O06",
+      "fact": "Required generation monitor invokes expiry and sleeps 50ms after other work; this is not a hard cleanup latency.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/runtime.rs",
+          "bytes": 21991,
+          "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+          "git_blob_sha1": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "start_line": 29,
+          "end_line": 35,
+          "excerpt": "const EVENT_CAPACITY: usize = 128;\nconst GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);\nconst APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);\nconst RUN_DRAIN_POLL_INTERVAL: Duration = Duration::from_millis(50);\nconst RUN_DRAIN_GRACE: Duration = Duration::from_secs(5);\nconst RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);\n\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/runtime.rs",
+          "bytes": 21991,
+          "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+          "git_blob_sha1": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "start_line": 285,
+          "end_line": 291,
+          "excerpt": "            }\n            Ok(())\n        })?;\n        tasks.spawn_required(\n            \"generation-monitor\",\n            monitor_runtime(Arc::clone(&state), cancellation.clone()),\n        )?;\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/runtime.rs",
+          "bytes": 21991,
+          "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+          "git_blob_sha1": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "start_line": 441,
+          "end_line": 513,
+          "excerpt": "async fn monitor_runtime(\n    state: Arc<AgentdState>,\n    cancellation: CancellationToken,\n) -> Result<(), AgentdError> {\n    let mut app_server_ready = false;\n    loop {\n        if state.is_fenced()? {\n            return Err(AgentdError::GenerationFenced(\n                \"agentd runtime was fenced by an owner or generation violation\".to_string(),\n            ));\n        }\n        if let Err(error) = state.refresh_generation() {\n            state.mark_fenced();\n            return Err(error);\n        }\n        state.expire_run_deadlines()?;\n        if !app_server_ready {\n            let observation = tokio::select! {\n                () = cancellation.cancelled() => return Ok(()),\n                observation = probe_app_server(state.identity()) => observation,\n            };\n            match observation {\n                Ok(()) => {\n                    state.mark_app_server_ready()?;\n                    if let Some(host) = state.objective_runtime.get() {\n                        host.reconcile(\n                            &state,\n                            state.current_generation()?,\n                            crate::authbus_ingress::now_ms()?,\n                        )?;\n                    }\n                    app_server_ready = true;\n                }\n                Err(error @ AgentdError::GenerationFenced(_)) => {\n                    state.mark_fenced();\n                    return Err(error);\n                }\n                Err(_not_ready) => {}\n            }\n        }\n        tokio::select! {\n            () = cancellation.cancelled() => return Ok(()),\n            () = tokio::time::sleep(GENERATION_POLL_INTERVAL) => {}\n        }\n    }\n}\n\nasync fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> {\n    let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;\n    let client = timeout(\n        APP_SERVER_PROBE_TIMEOUT,\n        RemoteAppServerClient::connect(RemoteAppServerConnectArgs {\n            endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },\n            client_name: \"hepta-agentd-readiness\".to_string(),\n            client_version: env!(\"CARGO_PKG_VERSION\").to_string(),\n            experimental_api: false,\n            mcp_server_openai_form_elicitation: false,\n            opt_out_notification_methods: Vec::new(),\n            channel_capacity: 8,\n        }),\n    )\n    .await\n    .map_err(|_| AgentdError::Protocol(\"App Server readiness probe timed out\".to_string()))??;\n    let expected_home = identity.home_root.to_string_lossy();\n    if client.codex_home() != Some(expected_home.as_ref()) {\n        let actual = client.codex_home().unwrap_or(\"<missing>\").to_string();\n        let _ = client.shutdown().await;\n        return Err(AgentdError::GenerationFenced(format!(\n            \"App Server home {actual} does not match agent home {expected_home}\"\n        )));\n    }\n    client.shutdown().await?;\n    Ok(())\n"
+        }
+      ]
+    },
+    {
+      "id": "O07",
+      "fact": "Expiry changes Admitted/ContextAttached to Cancelled with revision increment, without removing entries.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 466,
+          "end_line": 477,
+          "excerpt": "    pub fn expire_deadlines(&mut self, now_ms: u64) -> Result<usize, AgentRunError> {\n        let mut changed = 0usize;\n        for record in self.runs.values_mut() {\n            if expire_record(record, now_ms)? {\n                changed = changed\n                    .checked_add(1)\n                    .ok_or(AgentRunError::ArithmeticOverflow)?;\n            }\n        }\n        Ok(changed)\n    }\n\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 672,
+          "end_line": 709,
+          "excerpt": "    }\n}\n\nfn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunError> {\n    if record.phase == RunPhase::Cancelling\n        && record\n            .cancel_ack_deadline_ms\n            .is_some_and(|deadline| deadline <= now_ms)\n    {\n        record.phase = RunPhase::Indeterminate;\n        record.cancel_ack_deadline_ms = None;\n        advance_revision(record)?;\n        return Ok(true);\n    }\n    if record.snapshot.deadline_ms > now_ms {\n        return Ok(false);\n    }\n    match record.phase {\n        RunPhase::Admitted | RunPhase::ContextAttached => {\n            record.phase = RunPhase::Cancelled;\n            record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());\n            advance_revision(record)?;\n            Ok(true)\n        }\n        RunPhase::Dispatched => {\n            record.phase = RunPhase::Cancelling;\n            record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());\n            record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);\n            advance_revision(record)?;\n            Ok(true)\n        }\n        RunPhase::Cancelling\n        | RunPhase::Cancelled\n        | RunPhase::Succeeded\n        | RunPhase::Failed\n        | RunPhase::Indeterminate => Ok(false),\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "O08",
+      "fact": "Explicit remove checks revision and closed phase. Active and unresolved counts differ; map length is the retained capacity criterion.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 525,
+          "end_line": 562,
+          "excerpt": "\n    pub fn remove_closed_run(\n        &mut self,\n        run_id: &str,\n        expected_revision: u64,\n    ) -> Result<RunReceipt, AgentRunError> {\n        validate_identity(run_id, \"run\")?;\n        let record = self.runs.get(run_id).ok_or(AgentRunError::RunNotFound)?;\n        require_revision(record, expected_revision)?;\n        if !record.phase.closed() {\n            return Err(AgentRunError::InvalidTransition);\n        }\n        let receipt = receipt(record, /*idempotent*/ false);\n        self.runs.remove(run_id);\n        Ok(receipt)\n    }\n\n    pub fn run(&self, run_id: &str) -> Option<RunReceipt> {\n        self.runs\n            .get(run_id)\n            .map(|record| receipt(record, /*idempotent*/ false))\n    }\n\n    pub fn active_run_count(&self) -> usize {\n        self.runs\n            .values()\n            .filter(|record| !record.phase.closed())\n            .count()\n    }\n\n    pub fn unresolved_run_count(&self) -> usize {\n        self.runs\n            .values()\n            .filter(|record| record.phase.unresolved_after_dispatch())\n            .count()\n    }\n}\n\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 17,
+          "end_line": 39,
+          "excerpt": "    Cancelling,\n    Cancelled,\n    Succeeded,\n    Failed,\n    Indeterminate,\n}\n\nimpl RunPhase {\n    fn closed(self) -> bool {\n        matches!(self, Self::Cancelled | Self::Succeeded | Self::Failed)\n    }\n\n    fn terminal_observed(self) -> bool {\n        matches!(self, Self::Cancelled | Self::Succeeded | Self::Failed)\n    }\n\n    fn unresolved_after_dispatch(self) -> bool {\n        matches!(\n            self,\n            Self::Dispatched | Self::Cancelling | Self::Indeterminate\n        )\n    }\n}\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "bytes": 26084,
+          "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+          "git_blob_sha1": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+          "start_line": 204,
+          "end_line": 211,
+          "excerpt": "        }\n        if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {\n            return Err(AgentRunError::CapacityExceeded);\n        }\n        let record = RunRecord {\n            snapshot: snapshot.clone(),\n            revision: 1,\n            phase: RunPhase::Admitted,\n"
+        }
+      ]
+    },
+    {
+      "id": "O09",
+      "fact": "Shutdown drain invokes expiry with 50ms polling, 5s drain and 2s reconciliation windows, independently from admission compensation.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/runtime.rs",
+          "bytes": 21991,
+          "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+          "git_blob_sha1": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "start_line": 29,
+          "end_line": 35,
+          "excerpt": "const EVENT_CAPACITY: usize = 128;\nconst GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);\nconst APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);\nconst RUN_DRAIN_POLL_INTERVAL: Duration = Duration::from_millis(50);\nconst RUN_DRAIN_GRACE: Duration = Duration::from_secs(5);\nconst RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);\n\n"
+        },
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/runtime.rs",
+          "bytes": 21991,
+          "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+          "git_blob_sha1": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "start_line": 515,
+          "end_line": 550,
+          "excerpt": "\nasync fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {\n    state.mark_draining()?;\n    let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;\n    loop {\n        state.expire_run_deadlines()?;\n        if state.active_run_count()? == 0 {\n            return Ok(());\n        }\n        if Instant::now() >= drain_deadline {\n            break;\n        }\n        sleep(RUN_DRAIN_POLL_INTERVAL).await;\n    }\n\n    state.mark_unresolved_runs_indeterminate(\"shutdown_drain_timeout\")?;\n    let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;\n    loop {\n        if state.unresolved_run_count()? == 0 {\n            return Ok(());\n        }\n        if Instant::now() >= reconcile_deadline {\n            break;\n        }\n        sleep(RUN_DRAIN_POLL_INTERVAL).await;\n    }\n\n    let unresolved = state.unresolved_run_count()?;\n    if unresolved == 0 {\n        Ok(())\n    } else {\n        Err(AgentdError::Protocol(format!(\n            \"agentd shutdown left {unresolved} indeterminate run(s); owner recovery is required\"\n        )))\n    }\n}\n"
+        },
+        {
+          "path": "candidate/codex-rs/hepta-agentd/src/state.rs",
+          "bytes": 40391,
+          "sha256": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+          "git_blob_sha1": "712075f4ca73ca674904388245fe8018164dd611",
+          "start_line": 900,
+          "end_line": 919,
+          "excerpt": "    pub(crate) fn expire_run_deadlines(&self) -> Result<usize, AgentdError> {\n        self.runs\n            .lock()\n            .map_err(poisoned_state)?\n            .expire_deadlines(unix_now_ms()?)\n            .map_err(run_error)\n    }\n\n    pub(crate) fn active_run_count(&self) -> Result<usize, AgentdError> {\n        Ok(self.runs.lock().map_err(poisoned_state)?.active_run_count())\n    }\n\n    pub(crate) fn unresolved_run_count(&self) -> Result<usize, AgentdError> {\n        Ok(self\n            .runs\n            .lock()\n            .map_err(poisoned_state)?\n            .unresolved_run_count())\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "id": "O10",
+      "fact": "Policy serving invokes existing commit and retains the acknowledged receipt on final parity error; no run cleanup here.",
+      "sources": [
+        {
+          "path": "dependencies/codex-rs/hepta-agentd/src/intuition_policy_serving.rs",
+          "bytes": 19953,
+          "sha256": "048dcca9a968ad63643306def95ad1fc6ddfe991e149d18dd92388402f7bcf80",
+          "git_blob_sha1": "ccc085b5a70f22a9e13b47d6866ad88135c13583",
+          "start_line": 122,
+          "end_line": 181,
+          "excerpt": "        let policy_prepared = {\n            let qualification = IntuitionQualificationEvidenceV2 {\n                completeness: &completeness_evidence,\n                profile_qualification: &profile_qualification_evidence,\n                runtime: &runtime_evidence,\n            };\n            state\n                .prepare_intuition_policy_v3(\n                    request,\n                    profile,\n                    scoring,\n                    assignment,\n                    qualification,\n                    episode_id,\n                    run_snapshot_digest,\n                    now,\n                )\n                .map_err(AgentdError::from)?\n        };\n        require_outcome_parity(\n            canonical,\n            &policy_prepared.decision().decision.disposition,\n            &policy_prepared.decision().decision.propensities,\n        )?;\n\n        // The commit samples the owner clock after acquiring the writer.\n        let committed = state\n            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)\n            .map_err(AgentdError::from)?;\n        let final_check = (|| {\n            require_outcome_parity(\n                canonical,\n                &committed.decision.decision.disposition,\n                &committed.decision.decision.propensities,\n            )?;\n            match &committed.decision.decision.disposition {\n                ProductionDispositionV1::Selected(_) if committed.learning.is_none() => {\n                    Err(AgentdError::Protocol(\n                        \"agentd.intuition.service.selected_without_durable_decision\".to_string(),\n                    ))\n                }\n                ProductionDispositionV1::Abstained(_) | ProductionDispositionV1::SlowPath(_)\n                    if committed.learning.is_some() =>\n                {\n                    Err(AgentdError::Protocol(\n                        \"agentd.intuition.service.nonselected_with_decision\".to_string(),\n                    ))\n                }\n                _ => Ok(()),\n            }\n        })();\n        if let Err(source) = final_check {\n            return Err(\n                crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {\n                    receipt: committed,\n                    source: Box::new(source),\n                }\n                .into(),\n            );\n        }\n"
+        }
+      ]
+    },
+    {
+      "id": "O11",
+      "fact": "Canonical call follows objective publication/readback observation; tracing is explicitly not a durable audit or transport ACK.",
+      "sources": [
+        {
+          "path": "candidate/codex-rs/hepta-agentd/src/objective_runtime.rs",
+          "bytes": 26791,
+          "sha256": "5298d60331482bf81c34c45f2bfa2b8f70f4ee7835f7855da9718f274a56d8e9",
+          "git_blob_sha1": "7240826041dafbd846ef415ad09285c73dba23e4",
+          "start_line": 340,
+          "end_line": 389,
+          "excerpt": "        // This is the only constructor boundary for typed objective observations.\n        // The exact record was published/read back and its real AuthBus identity\n        // was revalidated above. Capture does not claim later turn execution.\n        if let Some(owner) = agentd.objective_input_owner.get() {\n            match owner.observe(\n                agentd.identity(),\n                current_generation,\n                &record,\n                &published.publication,\n            )? {\n                input::CaptureDisposition::Captured | input::CaptureDisposition::AlreadyPresent => {\n                }\n                input::CaptureDisposition::CapacityRefused => {\n                    tracing::warn!(\n                        run_id = %record.snapshot.run_id,\n                        \"optional objective input observation capacity refused\"\n                    );\n                }\n            }\n        }\n\n        let disposition = match record.disposition {\n            RunStartObjectiveDispositionV1::Compiled => {\n                let objective = AgentdCanonicalObjectiveMaterialV1::new(\n                    &source,\n                    &self.profile,\n                    &context,\n                    &published,\n                    &record,\n                    agentd.prompt_pipeline_owner(),\n                );\n                match agentd\n                    .start_canonical_intelligence(&record, &objective)\n                    .await?\n                {\n                    Some(admission) => {\n                        // This terminal event is observational, not a durable\n                        // audit or transport acknowledgement. The in-process\n                        // result retains the full authenticated policy receipt.\n                        if let Some(policy) = admission.policy_receipt() {\n                            tracing::info!(\n                                policy_receipt_digest = %policy.service_receipt_digest,\n                                admission_binding_digest = ?admission.binding_digest(),\n                                \"canonical intuition admission bound\"\n                            );\n                        }\n                        admission.disposition()\n                    }\n                    None => {\n                        agentd.start_current_run_start_record(&record)?;\n"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "fact": "Provider-before-runner and owner semaphore scope existed in pinned base; whole-preparation budget coverage is inherited.",
+      "sources": [
+        {
+          "path": "baseline_reverse/codex-rs/hepta-agentd/src/state.rs",
+          "bytes": 38461,
+          "sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704",
+          "git_blob_sha1": "3f95e32841ce326f80be77dac9e0279d1602351b",
+          "start_line": 677,
+          "end_line": 699,
+          "excerpt": "        // The caller authenticates ObjectiveStart; repeat the current trust and Fleet\n        // checks at the host-owned provider boundary before any owner work.\n        self.require_current_run_start(record)?;\n        let invocation = provider.build(&self.identity, record)?;\n        invocation.validate(&self.identity, record)?;\n        let crate::AgentdIntelligenceInvocationV1 {\n            request,\n            inputs,\n            intuition_product,\n        } = invocation;\n        let episode_id = request.run_id.clone();\n        let run_snapshot_digest = request.snapshot.digest();\n        let intuition_request = inputs.intuition_request.clone();\n\n        // Carry the current, authenticated durable generation and fence into both\n        // the prepared run snapshot and its context attachment.\n        let outcome = runner\n            .prepare_for_run_start(record, request, inputs)\n            .await\n            .map_err(|error| {\n                AgentdError::Protocol(format!(\n                    \"canonical intelligence preparation failed: {error}\"\n                ))\n"
+        },
+        {
+          "path": "baseline_reverse/codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+          "bytes": 18121,
+          "sha256": "1fc497c743737f4002f26c5cecc39f47297c4497fbb532c71133cc32ddf5ce0e",
+          "git_blob_sha1": "d287cb7a77a06cf906252e1311bfd3f53fb74114",
+          "start_line": 110,
+          "end_line": 163,
+          "excerpt": "        mut inputs: AgentdIntelligenceOwnerInputsV1,\n        generation: u64,\n        fence_digest: String,\n    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {\n        let candidate_ids = request\n            .legal_candidates\n            .candidates\n            .iter()\n            .map(|candidate| candidate.candidate_id.clone())\n            .collect::<Vec<_>>();\n        let intuition_ids = inputs\n            .intuition_request\n            .candidates\n            .iter()\n            .map(|candidate| candidate.candidate_id.clone())\n            .collect::<Vec<_>>();\n        if candidate_ids != intuition_ids {\n            return Err(AgentdIntelligenceProductError::CandidateSetMismatch);\n        }\n\n        let snapshot = request.snapshot.clone();\n        let timeout_micros = request.budget.total_micros;\n        let started_ms = wall_clock_ms()?;\n        let timeout_ms = timeout_micros.saturating_add(999) / 1_000;\n        let deadline_ms = started_ms\n            .checked_add(timeout_ms.max(1))\n            .ok_or(AgentdIntelligenceProductError::Clock)?;\n        let authority_file = self.authority_file.clone();\n        let authority_verifier = self.authority_verifier.clone();\n        let evaluation_session = match inputs.signed_evaluation.take() {\n            None => None,\n            Some(signed) => {\n                let trust = self\n                    .evaluation_trust\n                    .as_ref()\n                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;\n                let mut oracle = FileBackedFreshnessOracleV1::new(\n                    authority_file.clone(),\n                    authority_verifier.clone(),\n                );\n                let owner_id = StableId::new(\"learning.eval\")\n                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;\n                let current_owner = oracle\n                    .current(&owner_id)\n                    .map_err(AgentdIntelligenceProductError::Canonical)?;\n                Some(AgentdEvaluationSessionV1 {\n                    run_id: request.run_id.clone(),\n                    current_owner,\n                    trust: std::sync::Arc::clone(trust),\n                    signed,\n                })\n            }\n        };\n        let mut worker = self.spawn_owner_work(move || {\n"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "fact": "Pinned predecessor used same now_ms for start and attach; keep the candidate fresh post-start clock.",
+      "sources": [
+        {
+          "path": "baseline_reverse/codex-rs/hepta-agentd/src/state.rs",
+          "bytes": 38461,
+          "sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704",
+          "git_blob_sha1": "3f95e32841ce326f80be77dac9e0279d1602351b",
+          "start_line": 717,
+          "end_line": 766,
+          "excerpt": "        let admission = (|| match outcome {\n            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {\n                let first_now = self.require_current_run_start(record)?;\n                let second_now = self.require_current_run_start(record)?;\n                let now_ms = first_now.max(second_now);\n                let snapshot = prepared.run_snapshot();\n                let attachment = prepared.context_attachment();\n                let mut runs = self.runs.lock().map_err(poisoned_state)?;\n                let admitted = runs\n                    .start_run(\n                        now_ms,\n                        crate::RunSnapshot {\n                            run_id: snapshot.run_id,\n                            request_digest: snapshot.request_digest,\n                            objective_digest: snapshot.objective_digest,\n                            body_digest: snapshot.body_digest,\n                            artifact_set_digest: snapshot.artifact_set_digest,\n                            authority_epoch: snapshot.authority_epoch,\n                            generation: snapshot.generation,\n                            fence_digest: snapshot.fence_digest,\n                            deadline_ms: snapshot.deadline_ms,\n                        },\n                    )\n                    .map_err(run_error)?;\n                let run_receipt = runs\n                    .attach_context(\n                        now_ms,\n                        admitted.revision,\n                        crate::ContextAttachment {\n                            run_id: attachment.run_id,\n                            request_digest: attachment.request_digest,\n                            objective_digest: attachment.objective_digest,\n                            body_digest: attachment.body_digest,\n                            artifact_set_digest: attachment.artifact_set_digest,\n                            authority_epoch: attachment.authority_epoch,\n                            generation: attachment.generation,\n                            fence_digest: attachment.fence_digest,\n                            deadline_ms: attachment.deadline_ms,\n                            context_digest: attachment.context_digest,\n                            compilation_receipt_digest: attachment.compilation_receipt_digest,\n                        },\n                    )\n                    .map_err(run_error)?;\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {\n                    prepared,\n                    run_receipt,\n                })\n            }\n            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {\n                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)\n"
+        },
+        {
+          "path": "candidate/codex-rs/hepta-agentd/src/state.rs",
+          "bytes": 40391,
+          "sha256": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+          "git_blob_sha1": "712075f4ca73ca674904388245fe8018164dd611",
+          "start_line": 733,
+          "end_line": 773,
+          "excerpt": "                // Read only the clock under this lock, avoiding lock inversion.\n                let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);\n                let objective_deadline_ms =\n                    crate::objective_deadline::require_live_objective_deadline(record, now_ms)?;\n                if snapshot.deadline_ms <= now_ms {\n                    return Err(AgentdError::Invalid(\n                        \"canonical preparation deadline has expired\".to_string(),\n                    ));\n                }\n                if snapshot.deadline_ms > objective_deadline_ms\n                    || attachment.deadline_ms != snapshot.deadline_ms\n                {\n                    return Err(AgentdError::Invalid(\n                        \"canonical runtime deadline exceeds the durable objective bound\"\n                            .to_string(),\n                    ));\n                }\n                let admitted = runs\n                    .start_run(\n                        now_ms,\n                        crate::RunSnapshot {\n                            run_id: snapshot.run_id,\n                            request_digest: snapshot.request_digest,\n                            objective_digest: snapshot.objective_digest,\n                            body_digest: snapshot.body_digest,\n                            artifact_set_digest: snapshot.artifact_set_digest,\n                            authority_epoch: snapshot.authority_epoch,\n                            generation: snapshot.generation,\n                            fence_digest: snapshot.fence_digest,\n                            deadline_ms: snapshot.deadline_ms,\n                        },\n                    )\n                    .map_err(run_error)?;\n                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);\n                if attachment.deadline_ms <= context_now_ms {\n                    return Err(AgentdError::Invalid(\n                        \"canonical preparation deadline has expired\".to_string(),\n                    ));\n                }\n                let run_receipt = runs\n                    .attach_context(\n"
+        }
+      ]
+    }
+  ],
+  "Rust_execution": 0
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "ndu.objective.control-flow-examples.complete.v1",
+  "kind": "source-derived schedules, not executed tests",
+  "candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "Rust_execution": 0,
+  "examples": [
+    {
+      "id": "provider_not_charged_to_runner_start",
+      "conditions": "All non-time authority, input, candidate, and owner checks are assumed valid solely to isolate the timing path.",
+      "provider_entry_wall_ms": 1000,
+      "provider_return_and_runner_start_wall_ms": 1120,
+      "request_total_micros": 10000,
+      "durable_deadline_ms": 5000,
+      "runner_budget_deadline_ms": 1130,
+      "owner_return_wall_ms": 1125,
+      "whole_provider_plus_owner_elapsed_ms": 125,
+      "runner_elapsed_ms": 5,
+      "conclusion": "The runner's time checks can accept this schedule while provider+owner exceeds 10 ms. This is a preparation accounting scope gap, already present in the pinned predecessor; it is not an observed successful candidate run or a cause assigned to the 35 failures."
+    },
+    {
+      "id": "second_clock_crosses_deadline",
+      "conditions": "Exact new snapshot and trust checks pass, no prior same ID; source-derived schedule without concurrent monitor transitions, not an executed test.",
+      "start_run_now_ms": 1000,
+      "prepared_and_attachment_deadline_ms": 1001,
+      "context_clock_ms": 1001,
+      "caller_path": [
+        "start_run(now_ms, snapshot) returns admitted receipt",
+        "fresh context clock is read",
+        "attachment.deadline_ms <= context_now_ms",
+        "return Invalid before attach_context",
+        "outer finish_canonical_admission receives the failure and authenticated intuition"
+      ],
+      "conclusion": "The real start inserts Admitted/revision=1. Fresh clock rejection does not attach/cancel/remove. At local unlock it remains; finalizer preserves policy but does not clean it. Later expiry may cancel while retaining map entry.",
+      "owner_deltas_at_unlock_without_concurrent_transition": {
+        "active": 1,
+        "retained": 1,
+        "unresolved_after_dispatch": 0
+      }
+    },
+    {
+      "id": "second_clock_failure",
+      "conditions": "start_run returns success; authbus_ingress::now_ms returns an error on the subsequent read.",
+      "conclusion": "Second clock error exits after insertion, no automatic rollback. Later clock recovery before deadline need not cancel immediately. Proposed cleanup uses only last actual reading for cancellation, not admission."
+    },
+    {
+      "id": "successful_attach_then_final_binding_error",
+      "kind": "fallible source edge; valid-production reachability not established",
+      "conclusion": "bind_admitted_outcome/serialization are after context mutation and run-lock release. Minimal context-error cleanup does not cover this edge."
+    }
+  ]
+}

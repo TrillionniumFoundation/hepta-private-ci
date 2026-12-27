@@ -1,0 +1,271 @@
+{
+  "journal_bytes": 68589,
+  "journal_sha256": "cf9b3a514c4af360b4f245a47b39fa6aa6e0cb3f0e2b0c6ceae1931f21aa2325",
+  "event_counts": {
+    "intent": 25,
+    "return": 17,
+    "check": 75,
+    "exception": 8
+  },
+  "event_total": 125,
+  "api_return_count": 17,
+  "result": {
+    "schema": "ndu.b2.action-ce.interval.qualification.v1",
+    "completed_fixed_groups": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07"
+    ],
+    "api_call_attempts": 25,
+    "check_count": 75,
+    "all_checks_passed": true,
+    "scientific_experiments": 0,
+    "qualification_runs": 1,
+    "model_calls": 0,
+    "target_reads": 0,
+    "native_calls": 0,
+    "real_B2_capture_values_evaluated": false,
+    "production_IEEE_graph_qualified": false,
+    "physical_uniform_errors_established": false
+  },
+  "zip_crc_first_error": null,
+  "zip_members": [
+    {
+      "path": "CALLS.jsonl",
+      "bytes": 68589,
+      "sha256": "cf9b3a514c4af360b4f245a47b39fa6aa6e0cb3f0e2b0c6ceae1931f21aa2325",
+      "equals_disk": true
+    },
+    {
+      "path": "CHECKS.json",
+      "bytes": 5514,
+      "sha256": "57d14c6374638120eb1c2bad30c9deac4b184a10723430460bf6c9c790567688",
+      "equals_disk": true
+    },
+    {
+      "path": "MANIFEST.original.json",
+      "bytes": 1150,
+      "sha256": "0bce9d76847fd810a005740ba2f69926d0ff3ee7af0963db75e288205b1f158b",
+      "equals_disk": true
+    },
+    {
+      "path": "PROCESS.json",
+      "bytes": 233,
+      "sha256": "b3ffc3342dbc74397c0456223fa7bf079d8672d2b6e7db98372c8ef0173e151c",
+      "equals_disk": true
+    },
+    {
+      "path": "REQUEST.json",
+      "bytes": 586,
+      "sha256": "c20365928530bd95e61bb41d82593376a5423a5875023e9de7893bc94ad07227",
+      "equals_disk": true
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 506,
+      "sha256": "04aeb4f1da132aa4fd9a48e1ff766cebf77c856f4ea1f8f6cba9ba38c01b403c",
+      "equals_disk": true
+    },
+    {
+      "path": "SOURCE_AFTER.json",
+      "bytes": 808,
+      "sha256": "4db015927060b123d0e122642fe0efe76cc6717d329883774b620eaf64b75241",
+      "equals_disk": true
+    },
+    {
+      "path": "SOURCE_BEFORE.json",
+      "bytes": 808,
+      "sha256": "4db015927060b123d0e122642fe0efe76cc6717d329883774b620eaf64b75241",
+      "equals_disk": true
+    },
+    {
+      "path": "STDERR.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equals_disk": true
+    },
+    {
+      "path": "STDOUT.original",
+      "bytes": 50,
+      "sha256": "9badaed5013778fa09ae1eae5cb47beb146e6a6796f5520b757ad3b3c970b1d2",
+      "equals_disk": true
+    }
+  ],
+  "full_return_graphs_decoded": true,
+  "display_intervals_are_float_approximations_only": true,
+  "display": [
+    {
+      "call": 1,
+      "label": "C01.singleton_stop",
+      "normalized_ce": [
+        0.3,
+        0.3
+      ],
+      "raw_ce": [
+        0.3,
+        0.3
+      ],
+      "raw_log_mass_offset": [
+        0.0,
+        0.0
+      ],
+      "policy_gap": [
+        0.0,
+        0.0
+      ],
+      "posterior_error_envelope": [
+        0.2,
+        0.2
+      ]
+    },
+    {
+      "call": 3,
+      "label": "C02.five_equal_values_raw_mass",
+      "normalized_ce": [
+        0.375,
+        0.375
+      ],
+      "raw_ce": [
+        -0.027359478108525095,
+        -0.027359478108525095
+      ],
+      "raw_log_mass_offset": [
+        0.40235947810852507,
+        0.40235947810852507
+      ],
+      "policy_gap": [
+        0.0,
+        0.0
+      ],
+      "posterior_error_envelope": [
+        0.14285714285714285,
+        0.14285714285714285
+      ]
+    },
+    {
+      "call": 5,
+      "label": "C03.fixed_log_ideal_softmax",
+      "normalized_ce": [
+        0.46061912087587326,
+        0.46061912087587326
+      ],
+      "raw_ce": [
+        -0.40235947810852507,
+        -0.40235947810852507
+      ],
+      "raw_log_mass_offset": [
+        0.8629785989843983,
+        0.8629785989843983
+      ],
+      "policy_gap": [
+        0.28938087912412674,
+        0.28938087912412674
+      ],
+      "posterior_error_envelope": [
+        0.10991468578733442,
+        0.10991468578733442
+      ]
+    },
+    {
+      "call": 6,
+      "label": "C03.fixed_policy_value_translation",
+      "normalized_ce": [
+        0.8981191208758732,
+        0.8981191208758732
+      ],
+      "raw_ce": [
+        0.03514052189147491,
+        0.03514052189147491
+      ],
+      "raw_log_mass_offset": [
+        0.8629785989843983,
+        0.8629785989843983
+      ],
+      "policy_gap": [
+        0.28938087912412674,
+        0.28938087912412674
+      ],
+      "posterior_error_envelope": [
+        0.10991468578733442,
+        0.10991468578733442
+      ]
+    },
+    {
+      "call": 7,
+      "label": "C04.stop_support_full_menu",
+      "normalized_ce": [
+        0.0,
+        0.0
+      ],
+      "raw_ce": [
+        0.0,
+        0.0
+      ],
+      "raw_log_mass_offset": [
+        0.0,
+        0.0
+      ],
+      "policy_gap": [
+        1.0,
+        1.0
+      ],
+      "posterior_error_envelope": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "call": 9,
+      "label": "C05.negative_mass_offset",
+      "normalized_ce": [
+        0.2,
+        0.2
+      ],
+      "raw_ce": [
+        0.7,
+        0.7
+      ],
+      "raw_log_mass_offset": [
+        -0.5,
+        -0.5
+      ],
+      "policy_gap": [
+        0.0,
+        0.0
+      ],
+      "posterior_error_envelope": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "call": 10,
+      "label": "C06.small_positive_support",
+      "normalized_ce": [
+        0.0,
+        0.0
+      ],
+      "raw_ce": [
+        -2.18912769067413e-27,
+        -2.18912769067413e-27
+      ],
+      "raw_log_mass_offset": [
+        2.18912769067413e-27,
+        2.18912769067413e-27
+      ],
+      "policy_gap": [
+        0.0,
+        0.0
+      ],
+      "posterior_error_envelope": [
+        1.173331944064626e-25,
+        1.173331944064626e-25
+      ]
+    }
+  ],
+  "candidate_import_or_reexecution": false
+}

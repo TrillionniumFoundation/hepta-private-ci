@@ -1,0 +1,63 @@
+{
+  "schema": "ndu.objective.context-read-scope.v1",
+  "full_candidate_semantic_reads": [
+    "candidate/codex-rs/hepta-agentd/src/state.rs",
+    "candidate/codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+    "candidate/codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "candidate/codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+    "candidate/codex-rs/hepta-agentd/src/objective_deadline.rs",
+    "candidate/codex-rs/hepta-agentd/src/objective_runtime.rs"
+  ],
+  "other_candidate_files": "All 17 identities verified; other files retain prior read scope only, not another full semantic review.",
+  "dependencies": [
+    {
+      "path": "dependencies/codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+      "read": "full file"
+    },
+    {
+      "path": "dependencies/codex-rs/hepta-agentd/src/intuition_policy_service.rs",
+      "read": "full file"
+    },
+    {
+      "path": "dependencies/codex-rs/hepta-agentd/src/intuition_policy_serving.rs",
+      "read": "production lines 1-390, test module not fully reread"
+    },
+    {
+      "path": "dependencies/codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+      "read": "full file"
+    },
+    {
+      "path": "dependencies/codex-rs/hepta-agentd/src/runtime_tasks.rs",
+      "read": "lines 1-270 plus exact-name searches, remainder not fully reviewed"
+    },
+    {
+      "path": "dependencies/codex-rs/hepta-agentd/src/runtime.rs",
+      "read": "18-42,235-308,408-550; full identity, limited semantic scope"
+    }
+  ],
+  "baseline": "All 10 identities checked; relevant provider/runner/start/attach excerpts read.",
+  "proposal": "Single added state branch fully read; byte reverse patch checked; no Rust parser/compiler execution.",
+  "uncovered": [
+    "original third-run 137949-byte JUnit/full failure stream",
+    "all 412 main-delta bodies semantic audit",
+    "entire production error/control ABI",
+    "all provider implementations",
+    "full Rust compilation dependency closure"
+  ],
+  "execution": {
+    "GitHub_API": 0,
+    "H_calls": 0,
+    "remote_START": 0,
+    "network_Git": 0,
+    "Git_ref_writes": 0,
+    "Rust_compile_tests": 0,
+    "candidate_execution": 0,
+    "model_target": 0
+  },
+  "superseded_drafts": {
+    "OWNER_TRANSACTION_DESIGN.pending.md": "History before dependencies; use OWNER_REPAIR_DESIGN.md.",
+    "BUDGET_CONTEXT_FACTS.json": "Original owner-pending scope; use complete file.",
+    "STATIC_CONTROL_FLOW_EXAMPLES.json": "Original caller-only scope; use complete file.",
+    "DEPENDENCY_ADMISSION.json": "Original three-file admission; use six-file complete."
+  }
+}

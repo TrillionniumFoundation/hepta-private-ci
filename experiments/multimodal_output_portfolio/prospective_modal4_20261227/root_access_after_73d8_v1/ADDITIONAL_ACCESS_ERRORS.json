@@ -1,0 +1,69 @@
+{
+  "schema": "ndu.root.cpu28.remote-access-recovery-errors.v1",
+  "publication_anchor": "73d8db04659bb8df13aada7ab6f213bc08a90d66",
+  "operation_order": "after host_list success and same-key compact reconcile process_start error",
+  "scientific_jobs_started": false,
+  "unknown_mirror_request_reclassified": false,
+  "unretained_file_info_results": "Four separately dispatched file_info results were not retained after the local formatting script failed; their statuses cannot be asserted.",
+  "new_read_operation_id": null,
+  "records": {
+    "root_cpu28_recovery_73d8_rog_health": {
+      "name": "rog_health",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.host_health`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "root_cpu28_recovery_73d8_rog_process_page": {
+      "name": "rog_process_page",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.process_list_page`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "root_cpu28_recovery_73d8_local_retention_failure": {
+      "error": "Attempted to store undefined parsed page",
+      "preserved_names": [
+        "rog_health",
+        "rog_process_page"
+      ],
+      "unretained_read_only_results": [
+        "mirror_intent",
+        "mirror_receipt",
+        "source_before",
+        "encoder_lock"
+      ],
+      "no_scientific_execution": true
+    },
+    "root_cpu28_async_intent_metadata_request_v1": {
+      "idempotency_key": "ndu-root-cpu28-rog-intent-metadata-73d8-v1",
+      "operation": {
+        "tool": "file_info",
+        "arguments": {
+          "host": "rog",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-prospective-cpu28-encoder-29c21622-v1/rog_transport_v1/INTENT.json"
+        }
+      }
+    },
+    "root_cpu28_async_intent_metadata_start_v1": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.operation_start`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+        }
+      ],
+      "isError": true
+    }
+  }
+}
+

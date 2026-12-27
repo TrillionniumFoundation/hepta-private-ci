@@ -1,0 +1,77 @@
+{
+  "schema": "ndu.objective.new-run-cleanup-source-only.v1",
+  "base_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "candidate_patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "original": {
+    "path": "candidate/codex-rs/hepta-agentd/src/state.rs",
+    "bytes": 40391,
+    "sha256": "9980595aac1ced8a7227235c4dc201e1eb25e944e1c1b777c36b17d2fdd3568a",
+    "git_blob_sha1": "712075f4ca73ca674904388245fe8018164dd611"
+  },
+  "proposed": {
+    "path": "proposed_minimal/codex-rs/hepta-agentd/src/state.rs",
+    "bytes": 43374,
+    "sha256": "329db890b5fca8d420245a13372d6c3bdd9aae4b62c3e6c8883680f405f837bc",
+    "git_blob_sha1": "a0bd9900644812950f48e681e39b8b1d32869ef8"
+  },
+  "patch": {
+    "path": "MINIMAL_NEW_RUN_CLEANUP.patch",
+    "bytes": 6225,
+    "sha256": "2f363f7686881d4fb9614007c4a4163552b464ae2e79952d230e589a339b35a7",
+    "git_blob_sha1": "5bd0b1dfc0d7b8fb5e8102342eb4a7a16e0087d0"
+  },
+  "checks": [
+    {
+      "name": "unchanged_prefix_before_original_post_start_clock",
+      "passed": true
+    },
+    {
+      "name": "unchanged_success_and_finalizer_suffix",
+      "passed": true
+    },
+    {
+      "name": "original_second_clock_expression_retained_once",
+      "passed": true
+    },
+    {
+      "name": "original_context_body_retained_except_result_binding_and_clock_capture",
+      "passed": true
+    },
+    {
+      "name": "cleanup_guard_is_only_non_idempotent_start",
+      "passed": true
+    },
+    {
+      "name": "existing_cancel_api_and_expected_revision",
+      "passed": true
+    },
+    {
+      "name": "existing_remove_api_uses_returned_cancel_revision",
+      "passed": true
+    },
+    {
+      "name": "cleanup_success_preserves_original_primary_error",
+      "passed": true
+    },
+    {
+      "name": "no_await_or_spawn_in_added_locked_region",
+      "passed": true
+    },
+    {
+      "name": "original_candidate_unchanged",
+      "passed": true
+    }
+  ],
+  "rust_compilation": 0,
+  "rust_tests": 0,
+  "candidate_execution": 0,
+  "git_ref_writes": 0,
+  "scope": "Only the new canonical run insertion when the second clock or attach_context fails; not a general admission transaction.",
+  "remaining": [
+    "post-attach policy-binding failure",
+    "preexisting idempotent run",
+    "compatibility prepare_and_admit",
+    "whole-preparation budget"
+  ],
+  "receipt_limit": "tracing warning is a best-effort diagnostic; no new durable cleanup-receipt contract is claimed."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "ndu.cpu28.n7-resume-steps.v1",
+  "controller": "root exclusively",
+  "historical_reconcile_state": "UNKNOWN without returned job_id; not a scientific failure or absence proof",
+  "reconcile_key": "ndu-cpu28-env-samepath-reconcile-29c21622-v1",
+  "exact_request_file": "/workspace/scratch/29c21622cfa1/runtime_hia_cpu28_env_transport_rog_v1/NORMAL_RECONCILE_REQUEST_COMPACT.json",
+  "request_pin": {
+    "bytes": 230701,
+    "sha256": "d00409fae56cbbed8299f328a578326e635a7b40169c8d11388770d361036dd6"
+  },
+  "reconcile_fixed_paths": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-prospective-cpu28-encoder-29c21622-v1/rog_transport_v1/INTENT.json",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-prospective-cpu28-encoder-29c21622-v1/rog_transport_v1/RECEIPT.json",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-prospective-cpu28-encoder-29c21622-v1/rog_transport_v1/FAILURE.json",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-prospective-cpu28-encoder-29c21622-v1/rog_transport_v1/TEN_ORIGINALS.json.gz"
+  ],
+  "steps": [
+    "Recover existing fixed INTENT/receipt/failure and original normal identity when present. Missing read/file alone does not prove no prior execution.",
+    "If no identity is available, root uses formal idempotent recovery with the exact saved COMPACT request/key only. Never substitute same-key uncompressed draft.",
+    "Collect original successful normal/full streams/receipt/gzip and verify all ten full-byte identities; preserve ninth original write UNKNOWN as history.",
+    "Only after full mirror admission, root may use existing N7 source-only unique request. If installed root already exists, recover its INTENT/job and do not overwrite/reinstall.",
+    "Verify 167 exact sources, 123 AST, complete source readback and 174-member ZIP before plan construction.",
+    "Then root handles preparation plan, selection, public window production, 31-file CPU input and later CPU28/N7 scientific execution."
+  ],
+  "reconcile_limits": {
+    "normal_wall_seconds": 90,
+    "CPU_soft_hard_seconds": [
+      20,
+      25
+    ],
+    "memory_bytes": 268435456,
+    "quota_percent": 100,
+    "nice": 15
+  },
+  "source_install_key": "ndu-n7-cpu-source-only-29c21622-v1",
+  "source_install_fixed_output": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-cpu-v1/source_preparation_v1",
+  "source_install_request_pin": {
+    "bytes": 629201,
+    "sha256": "a3ccbd30d983ccf90e2f1a021434f30691e2f2315485c77e35b3b7cf55aad941"
+  },
+  "new_H_or_START": 0
+}

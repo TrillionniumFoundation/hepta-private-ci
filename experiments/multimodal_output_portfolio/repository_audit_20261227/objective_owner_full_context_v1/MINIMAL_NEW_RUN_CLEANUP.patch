@@ -1,0 +1,106 @@
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -763,31 +763,78 @@
+                         },
+                     )
+                     .map_err(run_error)?;
+-                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
+-                if attachment.deadline_ms <= context_now_ms {
+-                    return Err(AgentdError::Invalid(
+-                        "canonical preparation deadline has expired".to_string(),
+-                    ));
+-                }
+-                let run_receipt = runs
+-                    .attach_context(
+-                        context_now_ms,
+-                        admitted.revision,
+-                        crate::ContextAttachment {
+-                            run_id: attachment.run_id,
+-                            request_digest: attachment.request_digest,
+-                            objective_digest: attachment.objective_digest,
+-                            body_digest: attachment.body_digest,
+-                            artifact_set_digest: attachment.artifact_set_digest,
+-                            authority_epoch: attachment.authority_epoch,
+-                            generation: attachment.generation,
+-                            fence_digest: attachment.fence_digest,
+-                            deadline_ms: attachment.deadline_ms,
+-                            context_digest: attachment.context_digest,
+-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
+-                        },
+-                    )
+-                    .map_err(run_error)?;
++                // Keep the real post-start clock and all attachment checks.
++                // Only a fresh insertion may be compensated under this same lock.
++                let mut cleanup_now_ms = now_ms;
++                let context_result: Result<RunReceipt, AgentdError> = (|| {
++                    let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
++                    cleanup_now_ms = context_now_ms;
++                    if attachment.deadline_ms <= context_now_ms {
++                        return Err(AgentdError::Invalid(
++                            "canonical preparation deadline has expired".to_string(),
++                        ));
++                    }
++                    runs
++                        .attach_context(
++                            context_now_ms,
++                            admitted.revision,
++                            crate::ContextAttachment {
++                                run_id: attachment.run_id,
++                                request_digest: attachment.request_digest,
++                                objective_digest: attachment.objective_digest,
++                                body_digest: attachment.body_digest,
++                                artifact_set_digest: attachment.artifact_set_digest,
++                                authority_epoch: attachment.authority_epoch,
++                                generation: attachment.generation,
++                                fence_digest: attachment.fence_digest,
++                                deadline_ms: attachment.deadline_ms,
++                                context_digest: attachment.context_digest,
++                                compilation_receipt_digest: attachment.compilation_receipt_digest,
++                            },
++                        )
++                        .map_err(run_error)
++                })();
++                let run_receipt = match context_result {
++                    Ok(receipt) => receipt,
++                    Err(source) => {
++                        if !admitted.idempotent {
++                            // A failed new attachment is still revision 1. The
++                            // only post-mutation failure would be 1 + 1 overflow.
++                            // If the clock read failed, use the last real reading
++                            // solely to cancel; never use it to grant admission.
++                            let (disposition, cancelled) = runs
++                                .cancel_run(
++                                    cleanup_now_ms,
++                                    &admitted.run_id,
++                                    admitted.revision,
++                                    "canonical_context_admission_failed",
++                                )
++                                .map_err(|cleanup| {
++                                    AgentdError::Protocol(format!(
++                                        "canonical context admission failed: {source:?}; new-run cancellation failed: {cleanup:?}; start receipt: {admitted:?}"
++                                    ))
++                                })?;
++                            let removed = runs
++                                .remove_closed_run(&admitted.run_id, cancelled.revision)
++                                .map_err(|cleanup| {
++                                    AgentdError::Protocol(format!(
++                                        "canonical context admission failed: {source:?}; new-run removal failed: {cleanup:?}; cancellation receipt: {cancelled:?}; start receipt: {admitted:?}"
++                                    ))
++                                })?;
++                            // This diagnostic is not a durable receipt store.
++                            // The original primary error and policy receipt keep
++                            // their existing return path when cleanup succeeds.
++                            tracing::warn!(
++                                start_receipt = ?admitted,
++                                cancellation_disposition = ?disposition,
++                                cancellation_receipt = ?cancelled,
++                                removal_receipt = ?removed,
++                                "unpublished canonical run insertion compensated"
++                            );
++                        }
++                        return Err(source);
++                    }
++                };
+                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                     prepared,
+                     run_receipt,

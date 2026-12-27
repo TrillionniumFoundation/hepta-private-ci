@@ -1,0 +1,47 @@
+{
+  "allowed_preparation": {
+    "ast_parse": [
+      "proxy_constants.py"
+    ],
+    "compile_without_exec": [
+      "proxy_constants.py"
+    ],
+    "metadata_sha_and_json": true
+  },
+  "fixed_scope": {
+    "derivatives": "external global C_b^4 envelopes; bridge alone C_b^2",
+    "dimension": "fixed d and m per comparison",
+    "domain": "fixed alpha ball covers all actual Z_h; beta ball radius L",
+    "factor": "same d-by-m Sigma and same noise-coordinate control domains",
+    "fees": "after F inverse; error coefficient exactly one",
+    "law": "complete fixed Gaussian expectation",
+    "nonlinear_outer": "same F_h, rho and kappa nonnegative",
+    "tau": "fixed positive tau with explicit positive lower bound"
+  },
+  "future_boundary": {
+    "actual_derivative_or_law_certificates_required": true,
+    "any_future_numeric_run_requires_its_own_fixed_protocol": true,
+    "inverse_applied_only_by_frozen_action_error": true,
+    "no_automatic_direct_score_monotonicity": true,
+    "no_generic_fixed_sample_Stein_identity": true,
+    "no_implicit_affine_recursive_closure": true
+  },
+  "not_performed": {
+    "Gaussian_integral_or_MC": true,
+    "git_write": true,
+    "model_or_encoder": true,
+    "new_numeric_qualification": true,
+    "new_target_or_media_read": true,
+    "proxy_function_call": true,
+    "proxy_module_import": true,
+    "remote_start": true,
+    "root_solver": true
+  },
+  "schema": "ndu.gaussian-proxy.source-only-protocol.v1",
+  "source_manifest": {
+    "bytes": 723,
+    "path": "SOURCE_MANIFEST.json",
+    "sha256": "20d528571a8c605df5e34a17c7bd070bf903cf0f1589f3e5e4b11436b5abc37b"
+  },
+  "status": "THEORY_AND_SOURCE_ONLY"
+}
