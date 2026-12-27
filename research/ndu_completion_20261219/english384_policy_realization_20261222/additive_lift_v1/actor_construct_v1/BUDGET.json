@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.joint96.additive-budget.v1",
+  "prepare": {
+    "H_seconds": 120,
+    "work_seconds": 100,
+    "final_seconds": 110,
+    "memory_bytes": 536870912,
+    "CPU_percent": 100,
+    "nice": 15,
+    "source_files": 19,
+    "python_compile_only": 14,
+    "stdin_bytes": 289172,
+    "stdin_cap": 1048576,
+    "new_imports": 0,
+    "new_science": 0
+  },
+  "science": {
+    "H_seconds": 600,
+    "work_seconds": 500,
+    "final_seconds": 580,
+    "memory_bytes": 1073741824,
+    "CPU_percent": 100,
+    "nice": 15,
+    "one_clock_from_process_start": true
+  },
+  "fit": {
+    "attempts": 1,
+    "max_passes": 4096,
+    "training_visits": 983040,
+    "final_validation_rows": 240,
+    "max_updates": 100000,
+    "parameter_increments": 600000,
+    "score_additions": 7866240,
+    "zero_update_full_pass_required": true
+  },
+  "linear_algebra": {
+    "Gram_factorizations": 3,
+    "Gram_dimensions": [
+      48,
+      48,
+      5
+    ],
+    "RHS_per_factorization": 4,
+    "exact_Gram_products": 903663,
+    "LU_updates": 71470,
+    "LU_divisions": 2266,
+    "triangular_products": 18128,
+    "solve_divisions": 404,
+    "weight_products": 148116,
+    "exact_residual_products": 148116,
+    "affine_public_products": 768000,
+    "affine_bias_scale_products": 960
+  },
+  "scale": {
+    "max_candidates": 64,
+    "exponents_inclusive": [
+      0,
+      63
+    ],
+    "coefficient_common_scale_checks_max": 205056,
+    "native_reader_candidates": 1,
+    "dyadic_numerator_denominator_bit_cap": 4096
+  },
+  "exports": {
+    "original_export_attempts_max": 8,
+    "typed_triplets_max": 8,
+    "side_weights_each": 384,
+    "total_parameter_coordinates": 3204
+  },
+  "native_reference": {
+    "rows": 240,
+    "head_returns": 1920,
+    "projection_products": 2949120,
+    "control_products": 30720,
+    "control_returns": 960,
+    "selectors": 240,
+    "real_Rust_Cell_calls": 0
+  },
+  "zero_calls": {
+    "encoder": 0,
+    "old200fit": 0,
+    "task_fit": 0,
+    "P_fit": 0,
+    "teacher": 0,
+    "DP": 0,
+    "flow": 0,
+    "actor_rollout": 0,
+    "CAL": 0,
+    "TEST": 0
+  },
+  "files": {
+    "per_output_bytes": 16777216,
+    "total_written_bytes": 67108864,
+    "total_read_requested_bytes": 536870912,
+    "source_bytes": 264044,
+    "source_files": 19,
+    "output_success_count": 40,
+    "manifest_success_members": 39,
+    "journal_records": 100000,
+    "journal_record_bytes": 160,
+    "journal_fsync_every": 256,
+    "headroom_bytes": 100663296,
+    "reservation": false
+  },
+  "runtime": {
+    "snapshots": 2,
+    "max_files_per_snapshot": 256,
+    "max_one_file": 33554432,
+    "max_total_file_bytes_per_snapshot": 134217728,
+    "forbidden_imports": [
+      "numpy",
+      "onnxruntime",
+      "tokenizers",
+      "torch",
+      "tensorflow"
+    ],
+    "all_project_imports_before_first_snapshot": true,
+    "warnings_preloaded": true
+  },
+  "any_external_H_kill_is_failure_prefix_not_normal_work_limit": true,
+  "unknown_not_infeasible": true,
+  "actual": null
+}
