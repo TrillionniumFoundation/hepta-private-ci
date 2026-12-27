@@ -295,7 +295,45 @@ pub(super) async fn exercise(
     let (runtime, mut lane) = AgentdLearningRuntimeV1::channel(handle.clone(), verifier);
     let cancel = CancellationToken::new();
     let worker = tokio::spawn(runtime.run(Arc::clone(state), cancel.clone()));
-    let bound = lane.bind(owner, capture.clone()).await;
+    // Compare a fresh strict bind with the unchanged legacy path, at the
+    // same Decision and Outcome. Deferral must not even reserve Experience.
+    let bound = if censored {
+        lane.try_bind_terminal_v1(owner, capture.clone(), profile.clone())
+            .await
+            .map(|_| ())
+    } else {
+        let saved = || {
+            ["training", "training-witness"].map(|name| std::fs::read(storage.join(name)).unwrap())
+        };
+        let before = saved();
+        let preflight = lane
+            .try_bind_terminal_v1(owner, capture.clone(), profile.clone())
+            .await
+            .unwrap();
+        let crate::AgentdTerminalBindV1::Deferred {
+            owner,
+            ledger_head,
+            shortfalls,
+        } = preflight
+        else {
+            panic!("one observed action cannot cover two")
+        };
+        assert_eq!(ledger_head, capture.append.chain_digest);
+        assert_eq!(
+            shortfalls,
+            [crate::AgentdTerminalShortfallV1 {
+                action_id: id("abstain"),
+                at_most: 0,
+                required: 1,
+            }]
+        );
+        assert!(owner.needs_first_dispatch().unwrap());
+        assert!(owner.snapshot().unwrap().receipts.is_empty());
+        assert_eq!(saved(), before);
+        // A control run with the same owner must still be able to bind. The
+        // unchanged trainer below independently reproduces the missing cell.
+        lane.bind(*owner, capture.clone()).await
+    };
     let mut ports = Training {
         handle,
         keys,

@@ -308,6 +308,8 @@ pub use learning_runtime::AgentdLearningHandleV1;
 pub use learning_runtime::AgentdLearningPortsV1;
 pub use learning_runtime::AgentdLearningProgressV1;
 pub use learning_runtime::AgentdLearningRuntimeV1;
+pub use learning_runtime::AgentdTerminalBindV1;
+pub use learning_runtime::AgentdTerminalShortfallV1;
 pub use learning_terminal::AgentdTerminalComparisonV1;
 pub use learning_terminal::AgentdTerminalDatasetV1;
 pub use learning_terminal::AgentdTerminalFitV1;

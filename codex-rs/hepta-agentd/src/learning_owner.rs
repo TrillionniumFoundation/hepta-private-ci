@@ -219,6 +219,10 @@ impl AgentdLearningOwnerV1 {
         Ok(())
     }
 
+    pub(crate) fn scope_binding(&self) -> Digest32 {
+        self.binding
+    }
+
     pub(crate) fn needs_first_dispatch(&self) -> Result<bool, Error> {
         self.snapshot()?;
         Ok(!self.anchor.sequence.is_multiple_of(2) && self.state.next_stage().is_some())

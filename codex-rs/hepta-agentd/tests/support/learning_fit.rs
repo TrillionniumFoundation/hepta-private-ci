@@ -576,6 +576,10 @@ fn test_request(scenario: Scenario) -> LearningIterationRequestV1 {
 }
 
 async fn exercise(scenario: Scenario) -> TestResult<()> {
+    exercise_with_support_check(scenario, false).await
+}
+
+async fn exercise_with_support_check(scenario: Scenario, checked: bool) -> TestResult<()> {
     let key = scenario.first();
     if let Ok(control) = std::env::var(restart::CONTROL) {
         return restart::resume(scenario, &control);
@@ -587,11 +591,15 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
         mut control,
         binding,
         mut ports,
-    } = setup::through_training(
-        test_request(scenario),
-        8 + 2 * u8::try_from(scenario.probes().len())?,
-    )
-    .await?;
+    } = if checked {
+        support::paired(scenario).await?
+    } else {
+        setup::through_training(
+            test_request(scenario),
+            8 + 2 * u8::try_from(scenario.probes().len())?,
+        )
+        .await?
+    };
     let directory = ports.storage.path().to_path_buf();
     let candidate_action = ports.read_candidate()?;
     let left = ("b-proposal", candidate_action);
@@ -795,3 +803,6 @@ mod panel;
 
 #[path = "learning_cache.rs"]
 mod cache;
+
+#[path = "learning_fit_support.rs"]
+mod support;

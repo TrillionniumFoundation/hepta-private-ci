@@ -5,10 +5,12 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::SystemTime;
 
+use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_learning_artifacts::LearningIterationError;
 use codex_hepta_learning_artifacts::LearningIterationReceiptV1 as Receipt;
 use codex_hepta_learning_artifacts::LearningIterationSnapshotV1 as Snapshot;
 use codex_hepta_learning_artifacts::LearningIterationStageV1 as Stage;
+use codex_hepta_learning_ledger::LedgerSnapshot;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio_util::sync::CancellationToken;
@@ -25,7 +27,11 @@ use codex_hepta_types::Digest32;
 
 #[path = "learning_source.rs"]
 mod source;
+#[path = "learning_support.rs"]
+mod support;
 pub(crate) use source::history as confirm_terminal_history;
+pub use support::AgentdTerminalBindV1;
+pub use support::AgentdTerminalShortfallV1;
 
 /// Trusted host adapters route to the designated owner. Verify source-task
 /// authority, current generation at effect time, scope and evidence before
@@ -54,7 +60,7 @@ pub enum AgentdLearningProgressV1 {
 }
 
 enum Command {
-    Bind(Box<Owner>, Box<Capture>),
+    Bind(Box<Owner>, Box<Capture>, Option<Box<TerminalCellProfileV1>>),
     Continue(Digest32, Box<Owner>, Box<Capture>),
     Reserve,
     Acknowledge(Box<Receipt>),
@@ -63,6 +69,7 @@ enum Command {
 enum Outcome {
     Reserved(Action, u64, Box<Snapshot>),
     Recorded,
+    Terminal(AgentdTerminalBindV1),
 }
 
 struct Request {
@@ -91,11 +98,11 @@ impl AgentdLearningHandleV1 {
     /// worker. A second bind is never allowed to replace an existing owner.
     pub async fn bind(&mut self, owner: Owner, capture: Capture) -> Result<(), Error> {
         match self
-            .submit(Command::Bind(Box::new(owner), Box::new(capture)))
+            .submit(Command::Bind(Box::new(owner), Box::new(capture), None))
             .await?
         {
             Outcome::Recorded => Ok(()),
-            Outcome::Reserved(..) => Err(Error::InvalidJournal),
+            Outcome::Reserved(..) | Outcome::Terminal(_) => Err(Error::InvalidJournal),
         }
     }
 
@@ -117,7 +124,7 @@ impl AgentdLearningHandleV1 {
             .await?
         {
             Outcome::Recorded => Ok(()),
-            Outcome::Reserved(..) => Err(Error::InvalidJournal),
+            Outcome::Reserved(..) | Outcome::Terminal(_) => Err(Error::InvalidJournal),
         }
     }
 
@@ -138,7 +145,7 @@ impl AgentdLearningHandleV1 {
             .map_err(|_| Error::Rejected(LearningIterationError::ContextMismatch))?;
         match self.submit(Command::Acknowledge(Box::new(receipt))).await? {
             Outcome::Recorded => Ok(()),
-            Outcome::Reserved(..) => Err(Error::InvalidJournal),
+            Outcome::Reserved(..) | Outcome::Terminal(_) => Err(Error::InvalidJournal),
         }
     }
 
@@ -222,7 +229,7 @@ impl AgentdLearningRuntimeV1 {
             if reply.is_closed() {
                 continue;
             }
-            if let Command::Bind(_, capture) | Command::Continue(_, _, capture) = &command {
+            if let Command::Bind(_, capture, _) | Command::Continue(_, _, capture) = &command {
                 if matches!(command, Command::Bind(..)) && operation.is_some() {
                     let _ = reply.send(Err(Error::Unavailable));
                     continue;
@@ -237,6 +244,22 @@ impl AgentdLearningRuntimeV1 {
                     continue;
                 }
             }
+            let view = if matches!(&command, Command::Bind(_, _, Some(_))) {
+                let current = tokio::select! {
+                    biased;
+                    _ = cancellation.cancelled()=>return Ok(()),
+                    result = support::ledger(&self.terminal)=>result,
+                };
+                match current {
+                    Ok(snapshot) => Some(snapshot),
+                    Err(error) => {
+                        let _ = reply.send(Err(error));
+                        continue;
+                    }
+                }
+            } else {
+                None
+            };
             let live = Arc::clone(&state);
             let trust = Arc::clone(&self.verifier);
             let stop = cancellation.clone();
@@ -246,7 +269,14 @@ impl AgentdLearningRuntimeV1 {
                     let _ = reply.send(Err(Error::Unavailable));
                     return Ok(operation);
                 };
-                let result = operate(&mut operation, command, generation, &live, &trust);
+                let result = operate(
+                    &mut operation,
+                    command,
+                    generation,
+                    &live,
+                    &trust,
+                    view.as_deref(),
+                );
                 // Suppress a grant if the generation changed during fsync.
                 if stop.is_cancelled() || live.admitted_generation()? != Some(generation) {
                     let _ = reply.send(Err(Error::Unavailable));
@@ -276,10 +306,24 @@ fn operate(
     generation: u64,
     live: &AgentdState,
     trust: &LearningEvidenceVerifierV1,
+    view: Option<&LedgerSnapshot>,
 ) -> Result<Outcome, Error> {
     match command {
-        Command::Bind(owner, capture) => {
+        Command::Bind(owner, capture, profile) => {
             source::validate(&owner, &capture, live, trust)?;
+            if let Some(profile) = profile {
+                let view = view.ok_or(Error::Unavailable)?;
+                let shortfalls = support::assess(&owner, &capture, &profile, view)?;
+                if !shortfalls.is_empty() {
+                    return Ok(Outcome::Terminal(AgentdTerminalBindV1::Deferred {
+                        owner,
+                        ledger_head: view.head_digest,
+                        shortfalls,
+                    }));
+                }
+                *operation = Some((owner, capture));
+                return Ok(Outcome::Terminal(AgentdTerminalBindV1::Bound));
+            }
             *operation = Some((owner, capture));
             Ok(Outcome::Recorded)
         }

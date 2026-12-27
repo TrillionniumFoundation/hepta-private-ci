@@ -218,6 +218,22 @@ impl AgentdPanelLearningHostV1 {
         self.driver.bind(owner, capture).await
     }
 
+    /// Fresh strict table with the same endpoint-owner check as bind.
+    /// A deferred operation consumes no route and retains its original scope.
+    pub async fn try_bind_terminal_v1(
+        &mut self,
+        owner: Owner,
+        capture: Capture,
+        profile: codex_hepta_bellman_operator::TerminalCellProfileV1,
+    ) -> Result<crate::AgentdTerminalBindV1, Error> {
+        if owner.snapshot()?.owners != self.routes.owners {
+            return Err(Error::Rejected(LearningIterationError::ContextMismatch));
+        }
+        self.driver
+            .try_bind_terminal_v1(owner, capture, profile)
+            .await
+    }
+
     /// The existing successor check requires identical owners, the selected
     /// bytes and the actual preceding task receipt.
     pub async fn continue_after_use(

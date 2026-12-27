@@ -71,7 +71,11 @@ pub(in super::super) async fn train_scored(
     let (mut ready, owner, last) =
         prepare_scored(request, turns, Duration::from_secs(5), questions, scoring).await?;
     let (lane, inbox) = &mut ready.lane;
-    assert_eq!(lane.bind(owner, last).await, Ok(()));
+    assert!(matches!(
+        lane.try_bind_terminal_v1(owner, last, ready.ports.profile.clone())
+            .await,
+        Ok(codex_hepta_agentd::AgentdTerminalBindV1::Bound)
+    ));
     let ports = &mut ready.ports;
     let (progress, worker) = tokio::join!(lane.drive(), async {
         start(&mut inbox.experience, Stage::Experience, ports).await?;
@@ -137,6 +141,24 @@ async fn lost_reply() -> TestResult<()> {
         lane.bind(wrong, last.clone()).await,
         Err(Error::Rejected(LearningIterationError::ContextMismatch))
     );
+    // A different Selection owner changes neither the training profile nor
+    // the stage being tested. The endpoint set must still match in full.
+    let mut wrong_routes = ready.binding.clone();
+    wrong_routes.owners.selector = fixture::id("wrong.selector");
+    wrong_routes.scope = FrozenLearningScopeV2::freeze(
+        &wrong_routes.request,
+        &wrong_routes.owners,
+        LearningUpdateScopeV2::Cell,
+        terminal_fit_rule_v1(&ready.ports.profile)?,
+    )?;
+    let wrong_selection =
+        Owner::initialize(tempfile::tempfile()?, tempfile::tempfile()?, wrong_routes)
+            .map_err(|err| format!("other selection {err:?}"))?;
+    assert!(matches!(
+        lane.try_bind_terminal_v1(wrong_selection, last.clone(), ready.ports.profile.clone())
+            .await,
+        Err(Error::Rejected(LearningIterationError::ContextMismatch))
+    ));
     let wrong_run = Owner::initialize(
         tempfile::tempfile()?,
         tempfile::tempfile()?,
