@@ -1,0 +1,62 @@
+hia-asm.v1 hepta.hia.program.v8 curvature
+exports(ndu_cap,ndu_allow)
+fn ndu_cap(g:u64,k:u64,h:u64) -> (u64) effects(trap) entry(entry)
+block entry(g:u64,k:u64,h:u64)
+  gmax:u64 = const() {"value":1073741824}
+  kmax:u64 = const() {"value":34359738368}
+  hmax:u64 = const() {"value":134217728}
+  ga:bool = compare.le(g,gmax)
+  ka:bool = compare.le(k,kmax)
+  ha:bool = compare.le(h,hmax)
+  both:bool = bool.and(ga,ka)
+  ok:bool = bool.and(both,ha)
+  branch ok slope(g,k,h) bad()
+block slope(a:u64,b:u64,c:u64)
+  zero:u64 = const() {"value":0}
+  positive:bool = compare.gt(a,zero)
+  branch positive curve(a,b,c) keep(zero)
+block curve(s:u64,t:u64,u:u64)
+  z:u64 = const() {"value":0}
+  curved:bool = compare.gt(t,z)
+  branch curved shrink(s,t,u) keep(u)
+block shrink(x:u64,y:u64,w:u64)
+  scale:u64 = const() {"value":4294967296}
+  one:u64 = const() {"value":1}
+  gross:u64 = int.mul.checked(x,scale)
+  strict:u64 = int.sub.checked(gross,one)
+  limit:u64 = int.div.checked(strict,y)
+  smaller:bool = compare.le(limit,w)
+  step:u64 = select(smaller,limit,w)
+  ret(step)
+block keep(d:u64)
+  ret(d)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn ndu_allow(g:u64,k:u64,h:u64) -> (u64) effects(trap) entry(entry)
+block entry(g:u64,k:u64,h:u64)
+  gmax:u64 = const() {"value":1073741824}
+  kmax:u64 = const() {"value":34359738368}
+  hmax:u64 = const() {"value":134217728}
+  ga:bool = compare.le(g,gmax)
+  ka:bool = compare.le(k,kmax)
+  ha:bool = compare.le(h,hmax)
+  both:bool = bool.and(ga,ka)
+  ok:bool = bool.and(both,ha)
+  branch ok evaluate(g,k,h) bad()
+block evaluate(a:u64,b:u64,c:u64)
+  scale:u64 = const() {"value":4294967296}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  gain:u64 = int.mul.checked(a,scale)
+  cost:u64 = int.mul.checked(b,c)
+  larger:bool = compare.gt(gain,cost)
+  moved:bool = compare.gt(c,zero)
+  accept:bool = bool.and(larger,moved)
+  bit:u64 = select(accept,one,zero)
+  ret(bit)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
