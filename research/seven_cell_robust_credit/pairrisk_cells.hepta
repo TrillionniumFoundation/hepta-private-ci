@@ -1,0 +1,66 @@
+hia-asm.v1 hepta.hia.program.v8 pairrisk
+exports(pair_gate,risk_mid)
+fn pair_gate(loss:u64,atoms:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(loss:u64,atoms:u64,mode:u64)
+  maximum:u64 = const() {"value":1853020188851841}
+  threeatoms:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  a:bool = compare.le(loss,maximum)
+  b:bool = compare.le(atoms,threeatoms)
+  c:bool = compare.le(mode,four)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid decide(loss,atoms,mode) bad()
+block decide(i:u64,j:u64,k:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  nom:bool = compare.le(k,zero)
+  basic:bool = compare.le(k,one)
+  first:bool = compare.le(k,two)
+  middle:bool = compare.le(k,three)
+  independent:u64 = const() {"value":9288380239322}
+  coupled:u64 = const() {"value":9265100944259}
+  cut:u64 = select(nom,independent,coupled)
+  hi:u64 = const() {"value":127}
+  mid:u64 = const() {"value":63}
+  lo:u64 = const() {"value":31}
+  highcut:u64 = const() {"value":1185932920865178}
+  midcut:u64 = const() {"value":592966460432589}
+  lowcut:u64 = const() {"value":296483230216294}
+  smalld:u64 = select(middle,mid,lo)
+  d:u64 = select(first,hi,smalld)
+  smallcut:u64 = select(middle,midcut,lowcut)
+  limit:u64 = select(first,highcut,smallcut)
+  atom:u64 = const() {"value":617673396283947}
+  x:u64 = int.mul.checked(atom,j)
+  y:u64 = int.mul.checked(i,d)
+  mixed:u64 = int.add.checked(x,y)
+  total:u64 = select(basic,i,mixed)
+  threshold:u64 = select(basic,cut,limit)
+  pass:bool = compare.le(total,threshold)
+  answer:u64 = select(pass,one,zero)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+fn risk_mid(left:u64,right:u64) -> (u64) effects(trap) entry(entry)
+block entry(left:u64,right:u64)
+  diameter:u64 = const() {"value":7730941132}
+  ordered:bool = compare.le(left,right)
+  bounded:bool = compare.le(right,diameter)
+  valid:bool = bool.and(ordered,bounded)
+  branch valid split(left,right) bad()
+block split(x:u64,y:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  sum:u64 = int.add.checked(x,y)
+  next:u64 = int.add.checked(sum,one)
+  answer:u64 = int.div.checked(next,two)
+  ret(answer)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
