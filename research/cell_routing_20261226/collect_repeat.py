@@ -11,7 +11,7 @@ from collect_audit import publish
 from collect_stats import body,need
 
 
-def repeat(folder,library,fixtures,public):
+def repeat(folder,library,fixtures,public,*,reporter=publish):
     folder.mkdir(mode=0o700)
     roots = [folder/str(i) for i in range(4)]
     worker = Path(__file__).resolve().parent/"collect_peer.py"
@@ -32,7 +32,7 @@ def repeat(folder,library,fixtures,public):
             packet = (r/f"out{stage}.bin").read_bytes()
             result = dict(note=json.loads(job.stdout),frame=b64encode(packet).decode())
             (folder/f"peer{stage}_{i}.json").write_bytes(body(result))
-    publish(folder,public,folder/"recheck")
+    reporter(folder,public,folder/"recheck")
 
 
 if __name__=="__main__":
