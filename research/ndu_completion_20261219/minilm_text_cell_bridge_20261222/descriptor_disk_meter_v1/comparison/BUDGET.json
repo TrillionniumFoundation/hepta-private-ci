@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.minilm.meter-comparison-budget.v1",
+  "outer_wall_seconds": 300,
+  "work_seconds": 240,
+  "final_seconds": 280,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "full_root_scan_attempts": 2,
+  "old_scan_attempts": 1,
+  "new_scan_attempts": 1,
+  "Owner_commands": 0,
+  "compiler_calls": 0,
+  "model_calls": 0,
+  "explicit_filesystem_write_bytes": 0,
+  "stdin_cap_bytes": 131072,
+  "stdout_cap_bytes": 131072,
+  "comparison_reader": {
+    "request_byte_cap": 33554432,
+    "read_calls": 8192,
+    "file_opens": 128,
+    "single_file_cap": 16777216,
+    "normal_input_bytes": 20337114,
+    "normal_input_files": 52
+  },
+  "inherited_license_content_reads": {
+    "normal_bytes": 33450,
+    "extra_EOF_requests": 2,
+    "uses_original_bio_READ_CAP": true
+  },
+  "walk": {
+    "original_count_limits_unchanged": true,
+    "entry_max": 100000,
+    "directory_max": 30000,
+    "depth_max": 64,
+    "new_name_max": 130000,
+    "new_next_max": 160000,
+    "new_directory_fd_peak_max": 66,
+    "new_scandir_iterator_max": 1,
+    "closes_on_all_paths": true,
+    "metadata_is_not_physical_IO": true
+  },
+  "preserve": {
+    "Owner_10_second_cadence": true,
+    "minimum_free_bytes": 12884901888,
+    "isolated_bytes": 12884901888,
+    "aggregate_bytes": 21474836480
+  },
+  "actual": null
+}
