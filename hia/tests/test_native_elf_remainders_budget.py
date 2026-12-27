@@ -163,49 +163,90 @@ def main():
             producer = directory / "native-producer"
             require((producer / "budget.o").read_bytes() == launcher_input.read_bytes(),
                     "fresh GNU launcher oracle differs from the actual native startup object")
-            image = (producer / "execution.elf").read_bytes()
-            wire = (producer / "sources.hiapack").read_bytes()
-            expected = (producer / "result.hiapack").read_bytes()
-            fd = os.memfd_create("codex-hia-launcher-budget-witness", os.MFD_ALLOW_SEALING)
-            try:
-                with os.fdopen(os.dup(fd), "wb") as stream:
-                    stream.write(image)
-                os.fchmod(fd, 0o500)
-                fcntl.fcntl(fd, fcntl.F_ADD_SEALS, 15)
-                require(fcntl.fcntl(fd, fcntl.F_GET_SEALS) == 15 and os.pread(fd, len(image) + 1, 0) == image,
-                        "budget witness executable custody differs")
-                command = ["/proc/self/fd/" + str(fd), "build"]
-                start, observed = time.monotonic(), None
-                child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.PIPE, cwd=evidence, env={"PATH": ""}, pass_fds=(fd,))
+            batch_roots = [producer]
+            if "native_producer_batch_schema" in build:
+                from native_source_batches import NATIVE_SCHEMA, admit as admit_batches
+                from native_source_batches import batch_directory, expected_names
+                receipt_raw = (producer / "producer-receipt.json").read_bytes()
+                require(sha(receipt_raw) == build["native_producer_receipt_sha256"],
+                        "complete source batch receipt differs")
+                receipt = json.loads(receipt_raw)
+                require(receipt["schema"] == build["native_producer_batch_schema"] == NATIVE_SCHEMA,
+                        "selected complete source batch schema differs")
+                admitted = admit_batches(producer, receipt, compiler_sha256=build["compiler_sha256"],
+                                         source_root=HIA, names=expected_names(build))
+                captured.update(admitted["inputs"])
+                batch_roots = [producer / batch_directory(index) for index in range(receipt["batch_count"])]
+            replay_started = time.monotonic()
+            replay_deadline = replay_started + 20
+            initial_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+            initial_cpu = initial_usage.ru_utime + initial_usage.ru_stime
+            report["producer_replays"] = []
+            for batch_index, producer in enumerate(batch_roots):
+                usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+                consumed = usage.ru_utime + usage.ru_stime - initial_cpu
+                require(0 <= consumed <= LIMITS["RLIMIT_CPU"][0] and time.monotonic() < replay_deadline,
+                        "complete producer replay exceeded its original cumulative budget")
+                image = (producer / "execution.elf").read_bytes()
+                wire = (producer / "sources.hiapack").read_bytes()
+                expected = (producer / "result.hiapack").read_bytes()
+                fd = os.memfd_create("codex-hia-launcher-budget-witness", os.MFD_ALLOW_SEALING)
                 try:
-                    while child.poll() is None and time.monotonic() - start < 2:
-                        try:
-                            actual = effective(child.pid)
-                            if actual == LIMITS:
-                                observed = actual
-                                break
-                        except ProcessLookupError:
-                            pass
-                    require(observed == LIMITS, "no live launcher effective resource limits witness")
-                    stdout, stderr = child.communicate(wire, timeout=max(0.001, 20 - (time.monotonic() - start)))
-                    require(child.returncode == 0 and not stderr and stdout == expected,
-                            "actual sealed producer replay differs under original launcher limits")
+                    with os.fdopen(os.dup(fd), "wb") as stream:
+                        stream.write(image)
+                    os.fchmod(fd, 0o500)
+                    fcntl.fcntl(fd, fcntl.F_ADD_SEALS, 15)
+                    require(fcntl.fcntl(fd, fcntl.F_GET_SEALS) == 15 and os.pread(fd, len(image) + 1, 0) == image,
+                            "budget witness executable custody differs")
+                    command = ["/proc/self/fd/" + str(fd), "build"]
+                    start, observed = time.monotonic(), None
+                    child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                             stderr=subprocess.PIPE, cwd=evidence, env={"PATH": ""}, pass_fds=(fd,))
+                    try:
+                        while child.poll() is None and time.monotonic() - start < 2 and time.monotonic() < replay_deadline:
+                            try:
+                                actual = effective(child.pid)
+                                if actual == LIMITS:
+                                    observed = actual
+                                    break
+                            except ProcessLookupError:
+                                pass
+                        require(observed == LIMITS, "no live launcher effective resource limits witness")
+                        stdout, stderr = child.communicate(wire, timeout=max(0.001, replay_deadline - time.monotonic()))
+                        require(child.returncode == 0 and not stderr and stdout == expected,
+                                "actual sealed producer replay differs under original launcher limits")
+                    finally:
+                        if child.poll() is None:
+                            child.kill()
+                            child.communicate()
+                    result_name = ("producer-result.hiapack" if len(batch_roots) == 1 else
+                                   f"producer-batch-{batch_index:06d}-result.hiapack")
+                    (evidence / result_name).write_bytes(stdout)
+                    replay = {
+                        "command": command, "pid": child.pid, "returncode": child.returncode,
+                        "elapsed_seconds": time.monotonic() - start, "environment": {"PATH": ""},
+                        "seals": 15, "execution_image_sha256": sha(image), "source_package_sha256": sha(wire),
+                        "result_sha256": sha(stdout), "observed_effective_limits": observed,
+                        "nondumpability_evidence": "admitted source-bound launcher and prior actual prctl trace",
+                    }
+                    report["producer_replays"].append(replay)
+                    report["checks"] += 1
                 finally:
-                    if child.poll() is None:
-                        child.kill()
-                        child.communicate()
-                (evidence / "producer-result.hiapack").write_bytes(stdout)
-                report["producer_replay"] = {
-                    "command": command, "pid": child.pid, "returncode": child.returncode,
-                    "elapsed_seconds": time.monotonic() - start, "environment": {"PATH": ""},
-                    "seals": 15, "execution_image_sha256": sha(image), "source_package_sha256": sha(wire),
-                    "result_sha256": sha(stdout), "observed_effective_limits": observed,
-                    "nondumpability_evidence": "admitted source-bound launcher and prior actual prctl trace",
+                    os.close(fd)
+                usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+                consumed = usage.ru_utime + usage.ru_stime - initial_cpu
+                require(0 <= consumed <= LIMITS["RLIMIT_CPU"][0] and time.monotonic() <= replay_deadline,
+                        "complete producer replay exceeded its original cumulative budget")
+            if len(batch_roots) == 1:
+                report["producer_replay"] = report["producer_replays"][0]
+            else:
+                report["producer_batch_replay"] = {
+                    "schema": receipt["schema"], "batch_count": len(batch_roots),
+                    "module_count": receipt["module_count"],
+                    "cumulative_cpu_seconds": consumed,
+                    "cumulative_wall_seconds": time.monotonic() - replay_started,
+                    "cpu_limit_seconds": LIMITS["RLIMIT_CPU"][0], "wall_limit_seconds": 20,
                 }
-                report["checks"] += 1
-            finally:
-                os.close(fd)
         for path, digest in captured.items():
             require(sha(path.read_bytes()) == digest, "admitted native ELF custody changed")
         require(sha(observer.read_bytes()) == selection["observer_sha256"], "official observer changed")
