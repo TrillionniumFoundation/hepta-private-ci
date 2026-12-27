@@ -1,0 +1,25 @@
+--- a/refit_recursive_critic.py
++++ b/refit_recursive_critic.py
+@@ -1,12 +1,16 @@
+-"""Saved fit only. Caller owns immutable bytes, time, epoch, I/O and final evidence.
+-
+-No constructor, encode, task/preference fit, teacher rebuild, calibration or test.
+-Read callbacks receive only the fixed original names; all full pins are mandatory.
++"""One nonzero recursive saved-fit successor. All I/O is caller-owned.
++One new fixed teacher, one200-update critic, actual quantized fit-table audit.
++No encoder/task/P replay, calibration/test or production adoption.
+ """
+ import json
+ import struct
+-from english_pair_math import HISTORIES, Q24, Q32, canonical, legal, need, pin
++from fractions import Fraction
++from english_pair_math import (ACTIONS, HISTORIES, Q24, Q32, canonical, controls,
++                               legal, need, nominal_budget, pin)
+ from english_pair_reference import critic_fit, key
++from english_pair_fit import critic_projections, critic_scores
++from english_recursive_saved_bridge import prepare_fit_problem, audited_actor
++from english_pair_recursive import OBJECTIVE
+ from english_critic_conditioned import fit_matrix
+ from english_critic_certificates import quantization_certificate, teacher_rounding_certificate
+ 
+@@ -14,9 +18,9 @@
