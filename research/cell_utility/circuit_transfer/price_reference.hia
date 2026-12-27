@@ -1,0 +1,37 @@
+hia-asm.v1 hepta.hia.program.v6 coalition_price
+exports(minimum_twice)
+fn minimum_twice(a:u32,b:u32,c:u32,ab:u32,ac:u32,bc:u32) -> (u64) effects() entry(entry)
+block entry(a:u32,b:u32,c:u32,ab:u32,ac:u32,bc:u32)
+  u:u64 = int.cast(a) {"mode":"wrap"}
+  v:u64 = int.cast(b) {"mode":"wrap"}
+  w:u64 = int.cast(c) {"mode":"wrap"}
+  uv:u64 = int.cast(ab) {"mode":"wrap"}
+  uw:u64 = int.cast(ac) {"mode":"wrap"}
+  vw:u64 = int.cast(bc) {"mode":"wrap"}
+  x:u64 = int.add.wrap(u,v)
+  total:u64 = int.add.wrap(x,w)
+  zero:u64 = const() {"value":0}
+  y:u64 = int.add.wrap(u,w)
+  z:u64 = int.add.wrap(v,w)
+  dx:u64 = int.sub.wrap(uv,x)
+  dy:u64 = int.sub.wrap(uw,y)
+  dz:u64 = int.sub.wrap(vw,z)
+  gx:bool = compare.gt(uv,x)
+  gy:bool = compare.gt(uw,y)
+  gz:bool = compare.gt(vw,z)
+  rx:u64 = select(gx,dx,zero)
+  ry:u64 = select(gy,dy,zero)
+  rz:u64 = select(gz,dz,zero)
+  e:u64 = int.add.wrap(rx,ry)
+  allres:u64 = int.add.wrap(e,rz)
+  p:bool = compare.gt(rx,ry)
+  t:u64 = select(p,rx,ry)
+  q:bool = compare.gt(t,rz)
+  high:u64 = select(q,t,rz)
+  high2:u64 = int.add.wrap(high,high)
+  f:bool = compare.gt(high2,allres)
+  extra:u64 = select(f,high2,allres)
+  total2:u64 = int.add.wrap(total,total)
+  value:u64 = int.add.wrap(total2,extra)
+  ret(value)
+end

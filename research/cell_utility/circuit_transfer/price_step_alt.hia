@@ -1,0 +1,9 @@
+hia-asm.v1 hepta.hia.program.v6 cover_step
+exports(step)
+fn step(v:u64,a:u64,b:u64) -> (u64) effects() entry(entry)
+block entry(v:u64,a:u64,b:u64)
+  x:u64 = int.add.wrap(a,b)
+  g:bool = compare.gt(x,v)
+  value:u64 = select(g,x,v)
+  ret(value)
+end

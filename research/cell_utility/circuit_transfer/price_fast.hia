@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v6 coalition_price
+exports(minimum_twice)
+fn minimum_twice(a:u32,b:u32,c:u32,ab:u32,ac:u32,bc:u32) -> (u64) effects() entry(entry)
+block entry(a:u32,b:u32,c:u32,ab:u32,ac:u32,bc:u32)
+  u:u64 = int.cast(a) {"mode":"wrap"}
+  v:u64 = int.cast(b) {"mode":"wrap"}
+  w:u64 = int.cast(c) {"mode":"wrap"}
+  uv:u64 = int.cast(ab) {"mode":"wrap"}
+  uw:u64 = int.cast(ac) {"mode":"wrap"}
+  vw:u64 = int.cast(bc) {"mode":"wrap"}
+  x:u64 = int.add.wrap(u,v)
+  total:u64 = int.add.wrap(x,w)
+  ux:u64 = int.add.wrap(u,vw)
+  vy:u64 = int.add.wrap(v,uw)
+  wz:u64 = int.add.wrap(w,uv)
+  p:bool = compare.gt(total,ux)
+  m:u64 = select(p,total,ux)
+  q:bool = compare.gt(vy,wz)
+  n:u64 = select(q,vy,wz)
+  f:bool = compare.gt(m,n)
+  best:u64 = select(f,m,n)
+  twice:u64 = int.add.wrap(best,best)
+  e:u64 = int.add.wrap(uv,uw)
+  cycle:u64 = int.add.wrap(e,vw)
+  g:bool = compare.gt(twice,cycle)
+  value:u64 = select(g,twice,cycle)
+  ret(value)
+end
