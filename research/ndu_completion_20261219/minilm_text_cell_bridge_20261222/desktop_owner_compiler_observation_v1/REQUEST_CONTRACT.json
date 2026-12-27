@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.minilm.desktop-identity-observer-request.v1",
+  "state": "source_only_unexecuted",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "filename": "desktop_identity_observer.py",
+    "git_blob": "67a662936a75e545864957525071e92738252d7b",
+    "bytes": 70298,
+    "sha256": "188c815bec5f947d8bdbec941db639cbbb97429d3bf05eb8bdf0c07c69ec5da5"
+  },
+  "host_alias": "desktop",
+  "dispatch_authority": "Root only; this request is not an H observation",
+  "invocation": {
+    "argv_prefix": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "final_argv_utf8_from_exact_source_blob": {
+      "git_blob": "67a662936a75e545864957525071e92738252d7b",
+      "bytes": 70298,
+      "sha256": "188c815bec5f947d8bdbec941db639cbbb97429d3bf05eb8bdf0c07c69ec5da5"
+    },
+    "extra_arguments": [],
+    "stdin": "unused by helper",
+    "working_directory": "no filesystem discovery or data dependency on cwd",
+    "source_is_self_contained": true,
+    "application_output": "one JSON document to stdout only"
+  },
+  "embedded_inputs": {
+    "original_tool_plan": {
+      "git_blob": "51ca68590cb2a6fc17979cbff36af1e1a630d946",
+      "bytes": 13780,
+      "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473"
+    },
+    "desktop_tool_plan": {
+      "git_blob": "3e2beefbe295e0d5341c876eeed2e0d865360e66",
+      "bytes": 13567,
+      "sha256": "1252b8658c736d5409e21c387919a912f450ed1a4d8122d63104d00b9207e63e"
+    },
+    "build_profile": {
+      "git_blob": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"
+    }
+  },
+  "budgets": {
+    "work_wall_seconds": 420,
+    "final_wall_seconds_from_start": 470,
+    "outer_H_wall_seconds": 500,
+    "process_address_space_bytes": 536870912,
+    "outer_H_memory_bytes": 536870912,
+    "application_returned_bytes": 2147483648,
+    "application_requested_bytes": 3221225472,
+    "per_ordinary_file_bytes": 536870912,
+    "per_owner_role_bytes": 33554432,
+    "ordinary_read_block_bytes": 1048576,
+    "kernel_read_block_max_bytes": 65536,
+    "read_calls": 32768,
+    "open_attempts": 1024,
+    "metadata_calls": 32768,
+    "readlink_calls": 4096,
+    "statvfs_calls": 2,
+    "canonical_objects": 128,
+    "named_aliases": 128,
+    "proc_self_maps_bytes_per_sample": 1048576,
+    "proc_self_maps_lines_per_sample": 4096,
+    "matched_map_paths_per_sample": 128,
+    "matched_map_lines_per_sample": 512,
+    "mountinfo_bytes_per_sample": 262144,
+    "meminfo_and_membership_bytes_per_file": 65536,
+    "cgroup_ancestors_per_sample": 16,
+    "cgroup_files_per_ancestor": 7,
+    "cgroup_file_bytes": 4096,
+    "directory_enumerations": 0,

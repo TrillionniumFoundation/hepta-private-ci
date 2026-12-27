@@ -478,3 +478,406 @@ def unescape_mount(value):
 
 def capacity_sample():
     sampled_at = time.time_ns()
+    charge("statvfs_calls")
+    st = os.statvfs("/dev/shm")
+    shm = {
+        "path": "/dev/shm", "observed_unix_ns": sampled_at,
+        "metadata": stamp(meta("/dev/shm")),
+        "block_size": st.f_bsize, "fragment_size": st.f_frsize,
+        "total_bytes": st.f_blocks * st.f_frsize,
+        "free_bytes": st.f_bfree * st.f_frsize,
+        "available_bytes": st.f_bavail * st.f_frsize,
+        "total_inodes": st.f_files, "free_inodes": st.f_ffree,
+        "available_inodes": st.f_favail, "flags": st.f_flag,
+        "resource_reservation": False,
+    }
+    mem = small_read("/proc/meminfo", 64 << 10)
+    chosen = {}
+    for line in mem["raw"].splitlines():
+        parts = line.split()
+        if parts and parts[0] in ("MemAvailable:", "MemTotal:", "SwapTotal:", "SwapFree:"):
+            need(len(parts) == 3 and parts[2] == "kB" and parts[1].isdigit(),
+                 "meminfo_value_format")
+            chosen[parts[0][:-1]] = int(parts[1]) * 1024
+    need(set(chosen) == {"MemAvailable", "MemTotal", "SwapTotal", "SwapFree"},
+         "required_current_memory_fields")
+    mem["selected_bytes"] = chosen
+    mounts = small_read("/proc/self/mountinfo", LIMITS["mountinfo_bytes_per_sample"])
+    mount_lines = mounts["raw"].splitlines()
+    need(len(mount_lines) <= 4096 and all(len(s) <= 8192 for s in mount_lines),
+         "mountinfo_line_cap")
+    cgroup_mounts, shm_mounts = [], []
+    for line in mount_lines:
+        left, separator, right = line.partition(" - ")
+        need(separator, "mountinfo_separator")
+        fields, tail = left.split(), right.split()
+        need(len(fields) >= 6 and len(tail) >= 3, "mountinfo_field_count")
+        root, point = unescape_mount(fields[3]), unescape_mount(fields[4])
+        if point == "/dev/shm":
+            shm_mounts.append({"root": root, "mountpoint": point,
+                               "filesystem": tail[0], "line": line})
+        if tail[0] == "cgroup2":
+            cgroup_mounts.append({"root": root, "mountpoint": point, "line": line})
+    need(len(shm_mounts) == 1, "one_observed_dev_shm_mount")
+    shm["mount"] = shm_mounts[0]
+    member = small_read("/proc/self/cgroup", 64 << 10)
+    entries = member["raw"].splitlines()
+    need(len(entries) <= 64, "self_cgroup_entry_cap")
+    unified = [line.split(":", 2)[2] for line in entries if line.startswith("0::")]
+    group = {"membership": member, "mounts": cgroup_mounts, "ancestors": [],
+             "complete": False, "resource_reservation": False}
+    if len(unified) != 1:
+        group["status"] = "no_unique_cgroup_v2_membership"
+        return {"observed_unix_ns": sampled_at, "dev_shm": shm, "meminfo": mem,
+                "mountinfo": mounts, "cgroup": group}
+    member_path = safe_path(unified[0])
+    choices = []
+    for mount in cgroup_mounts:
+        root, point = safe_path(mount["root"]), safe_path(mount["mountpoint"])
+        if member_path == root or member_path.startswith(root.rstrip("/") + "/"):
+            choices.append(mount)
+    if not choices:
+        group["status"] = "no_cgroup2_mount_covering_current_membership"
+        return {"observed_unix_ns": sampled_at, "dev_shm": shm, "meminfo": mem,
+                "mountinfo": mounts, "cgroup": group}
+    longest = max(len(m["root"]) for m in choices)
+    choices = [m for m in choices if len(m["root"]) == longest]
+    need(len(choices) == 1, "unambiguous_current_cgroup_mount")
+    mount = choices[0]
+    point, root = mount["mountpoint"], mount["root"]
+    current = point.rstrip("/") + "/" + member_path[len(root):].lstrip("/")
+    current = safe_path(os.path.normpath(current))
+    need(current == point or current.startswith(point.rstrip("/") + "/"),
+         "current_cgroup_mount_containment")
+    group.update({"membership_path": member_path, "selected_mount": mount,
+                  "current_directory": current})
+    for _ in range(LIMITS["cgroup_ancestors"]):
+        check()
+        before = meta(current)
+        need(stat.S_ISDIR(before.st_mode), "current_cgroup_directory")
+        row = {"path": current, "directory_identity": stamp(before)[:5], "files": {}}
+        group["ancestors"].append(row)
+        for leaf in ("memory.current", "memory.max", "memory.high",
+                     "memory.swap.current", "memory.swap.max",
+                     "memory.events", "memory.events.local"):
+            path = current + "/" + leaf
+            try:
+                row["files"][leaf] = small_read(path, 4096)
+            except FileNotFoundError:
+                row["files"][leaf] = {"missing": True}
+        need(stamp(meta(current))[:5] == row["directory_identity"],
+             "cgroup_ancestor_directory_stable")
+        if current == point:
+            group["complete"] = True
+            group["status"] = "complete_current_v2_ancestry"
+            break
+        current = os.path.dirname(current)
+        need(current == point or current.startswith(point.rstrip("/") + "/"),
+             "cgroup_ancestor_mount_containment")
+    if not group["complete"]:
+        group["status"] = "ancestry_exceeds_sixteen"
+    finite_limits, headroom = [], []
+    for row in group["ancestors"]:
+        values = row["files"]
+        limit = values["memory.max"].get("raw", "").strip()
+        used = values["memory.current"].get("raw", "").strip()
+        if limit.isdigit():
+            finite_limits.append(int(limit))
+            if used.isdigit():
+                headroom.append(max(0, int(limit) - int(used)))
+    group["minimum_finite_memory_max_bytes"] = min(finite_limits) if finite_limits else None
+    group["minimum_observed_memory_headroom_bytes"] = min(headroom) if headroom else None
+    group["scope"] = "Visible current cgroup-v2 ancestry only; values are time-local and unreserved"
+    return {"observed_unix_ns": sampled_at, "dev_shm": shm, "meminfo": mem,
+            "mountinfo": mounts, "cgroup": group}
+
+
+def alarm_handler(_signal, _frame):
+    raise BoundFailure(PHASE + "_wall_alarm")
+
+
+def configure_process():
+    need(sys.executable == "/usr/bin/python3.12"
+         and tuple(sys.version_info[:2]) == (3, 12)
+         and sys.implementation.name == "cpython"
+         and sys.flags.isolated == 1 and sys.flags.no_site == 1
+         and sys.dont_write_bytecode and sys.flags.optimize == 0,
+         "fixed_isolated_cpython312_I_S_B")
+    need(len(sys.argv) == 1, "no_external_data_arguments")
+    actual = os.uname()
+    need(actual.machine == "x86_64", "desktop_x86_64")
+    RESULT["identity"] = {
+        "hostname": actual.nodename, "machine": actual.machine,
+        "kernel": actual.release, "uid": os.getuid(), "gid": os.getgid(),
+        "python_executable": sys.executable, "control_version": sys.version,
+        "observed_unix_ns": time.time_ns(),
+    }
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    wanted = min(LIMITS["address_space_bytes"], soft) if soft >= 0 else LIMITS["address_space_bytes"]
+    resource.setrlimit(resource.RLIMIT_AS, (wanted, hard))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, resource.getrlimit(resource.RLIMIT_CORE)[1]))
+    RESULT["process_address_space_limit"] = list(resource.getrlimit(resource.RLIMIT_AS))
+    signal.signal(signal.SIGALRM, alarm_handler)
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, DEADLINE - time.monotonic()))
+
+
+def observe_compiler():
+    profile = {
+        "schema": "ndu.owner.compiler-profile.v1", "toolchain": PLAN["toolchain"],
+        "target": PLAN["target"], "rows": {}, "objects": {}, "bytes": 0,
+        "scope": PLAN["scope"], "snapshot_executes_compiler": False,
+    }
+    RESULT["compiler_profile"] = profile
+    RESULT["manifest_and_fixed_observations"] = []
+    for kind in ("manifests", "fixed"):
+        for i, row in enumerate(PLAN[kind]):
+            observed = optional(kind + ":" + row["path"],
+                lambda row=row: observe_named(row["path"], True, True))
+            evidence = {"kind": kind, "path": row["path"], "current": observed,
+                        "historical_path": ORIGINAL[kind][i]["path"],
+                        "historical_pin": ORIGINAL[kind][i]["pin"]}
+            if observed is not None:
+                row["pin"] = observed["pin"]
+                evidence["bytes_equal_historical_pin"] = observed["pin"] == ORIGINAL[kind][i]["pin"]
+            RESULT["manifest_and_fixed_observations"].append(evidence)
+    RESULT["prefix"].append("five_manifests_and_seven_fixed_paths_attempted")
+    for name in PLAN["files"]:
+        observed = optional("compiler_file:" + name, lambda name=name: observe_named(name))
+        if observed is None:
+            continue
+        alias_row = RESULT["aliases_before"][name]
+        profile["rows"][name] = {k: alias_row[k] for k in ("resolved", "link_target", "metadata")}
+        canonical = alias_row["resolved"]
+        if canonical not in profile["objects"]:
+            profile["objects"][canonical] = observed
+            profile["bytes"] += observed["pin"]["bytes"]
+    RESULT["prefix"].append("ninety_seven_compiler_paths_attempted")
+    for path, before in list(RESULT["objects_before"].items()):
+        after = full_hash(path, before["pin"]["bytes"])
+        RESULT["objects_after"][path] = after
+        need(after == before, "second_complete_hash_and_metadata_equal:" + path)
+    RESULT["prefix"].append("all_observed_objects_full_hashed_twice")
+
+
+def final_checks():
+    RESULT["capacity_after"] = capacity_sample()
+    RESULT["maps_after"] = maps_sample()
+    before_group = RESULT.get("capacity_before", {}).get("cgroup", {})
+    after_group = RESULT["capacity_after"]["cgroup"]
+    need(before_group.get("membership", {}).get("raw") ==
+         after_group.get("membership", {}).get("raw"), "current_cgroup_membership_unchanged")
+    if RESULT.get("maps_before") is not None:
+        need(RESULT["maps_after"]["matching_paths"] == RESULT["maps_before"]["matching_paths"],
+             "current_runtime_map_path_family_unchanged")
+    for path, before in list(RESULT["aliases_before"].items()):
+        after = alias(path)
+        RESULT["aliases_after"][path] = after
+        need(after == before, "global_after_alias_identity:" + path)
+    for path, before in list(RESULT["objects_before"].items()):
+        need(stamp(meta(path)) == before["metadata"], "global_after_object_metadata:" + path)
+    for role in RESULT["missing_owner_roles"]:
+        evidence = RESULT["owner_role_evidence"][role]
+        candidate = evidence["candidate"]
+        if candidate is None:
+            module = MODULES[evidence["module"]]
+            need(getattr(module, evidence["attribute"], None) is None,
+                 "missing_role_attribute_unchanged:" + role)
+            evidence["absence_confirmed_after"] = True
+            continue
+        try:
+            alias(candidate)
+        except FileNotFoundError as exc:
+            evidence["absence_confirmed_after"] = True
+            evidence["after_missing_at"] = getattr(exc, "filename", None)
+            evidence["after_absence_unix_ns"] = time.time_ns()
+        else:
+            raise BoundFailure("missing_owner_role_appeared:" + role)
+    RESULT["prefix"].append("final_resources_aliases_objects_and_absences_observed")
+    RESULT["final_checks_complete"] = True
+
+
+def raw_document(name, value):
+    raw = (json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
+    need(len(raw) <= 1 << 20, "individual_profile_json_cap:" + name)
+    RESULT[name] = value
+    RESULT[name + "_raw"] = raw.decode("ascii")
+    RESULT[name + "_pin"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def describe_output():
+    RESULT["all_observed_objects_full_hash_stable"] = (
+        bool(RESULT["objects_before"])
+        and RESULT["objects_before"] == RESULT["objects_after"]
+        and RESULT["aliases_before"] == RESULT["aliases_after"]
+    )
+    profile = RESULT.get("compiler_profile")
+    RESULT["compiler_profile_complete"] = (
+        profile is not None and len(profile["rows"]) == 97
+        and RESULT["all_observed_objects_full_hash_stable"]
+    )
+    RESULT["tool_plan_complete"] = (
+        PLAN is not None and all(row["pin"] is not None
+        for row in PLAN["manifests"] + PLAN["fixed"])
+        and RESULT["all_observed_objects_full_hash_stable"]
+    )
+    roles = RESULT["owner_roles"]
+    RESULT["owner_runtime_complete"] = (
+        set(roles) == set(ROLE_NAMES) and all(type(p) is str for p in roles.values())
+        and len(set(roles.values())) == 15
+        and RESULT["all_observed_objects_full_hash_stable"]
+    )
+    if PLAN is not None:
+        raw_document("tool_plan", PLAN)
+    if profile is not None:
+        raw_document("compiler_profile", profile)
+    files = {p: RESULT["objects_before"][p]["pin"] for p in roles.values()
+             if p is not None and p in RESULT["objects_before"]}
+    runtime = {
+        "schema": "hepta.minilm.desktop-owner7-runtime.v1",
+        "host_alias": "desktop", "files": files,
+        "scope": ("Fresh full hashes of available current desktop objects for the "
+                  "original fifteen Owner role names. Completeness and absence evidence "
+                  "are in the observation; no entire-runtime or ROG identity claim."),
+    }
+    raw_document("owner_runtime", runtime)
+    missing = RESULT["missing_owner_roles"]
+    permitted_adaptation = {"ctypes_init_pyc", "ctypes_endian_pyc", "libzstd"}
+    RESULT["compatible_descriptor_adaptation"] = {
+        "required": bool(missing), "missing_roles": list(missing),
+        "source_changed": False, "installed_or_fabricated": False,
+        "original_split_host_accepts_this_role_set": RESULT["owner_runtime_complete"],
+        "instruction": (
+            "Preserve the original split_host source. If any of the two ctypes cache "
+            "roles or libzstd is genuinely absent on CPython 3.12, a new desktop-only "
+            "descriptor version must bind its explicit observed absence, retain all "
+            "fifteen role names with null only for those evidenced absent roles, and "
+            "derive the runtime files set and count from non-null observed paths. "
+            "Before/after checks must recheck those exact absent candidates or absent "
+            "module attributes. ROG retains its original fifteen required paths. "
+            "Other missing roles remain blockers. Do not invent a pin, install a "
+            "package, create pyc files, or treat an unobserved path as compatible."
+        ) if missing else None,
+        "missing_roles_with_described_adaptation": sorted(set(missing) & permitted_adaptation),
+        "other_missing_roles_blocking": sorted(set(missing) - permitted_adaptation),
+    }
+    resources_complete = all(
+        RESULT.get(key, {}).get("cgroup", {}).get("complete") is True
+        for key in ("capacity_before", "capacity_after"))
+    RESULT["resource_observations_complete"] = resources_complete
+    if not resources_complete and RESULT["first_error"] is None:
+        failure("resource_observation", BoundFailure("complete_visible_cgroup_v2_ancestry_required"))
+    passed = (RESULT["work_complete"] and RESULT["final_checks_complete"]
+              and RESULT["compiler_profile_complete"] and RESULT["tool_plan_complete"]
+              and RESULT["owner_runtime_complete"] and resources_complete
+              and RESULT["first_error"] is None and not RESULT["close_errors"])
+    RESULT["observation_complete"] = passed
+    RESULT["pending_ready"] = {
+        "ready": False, "eligible_for_Root_acceptance": passed,
+        "status": "pending_Root_acceptance" if passed else "incomplete_or_incompatible",
+        "requires": ["Root accepts complete original H stdout and exit status",
+                     "Root binds observation H and exact result bytes",
+                     "Root publishes newly observed descriptor and profile pins"],
+    }
+    identity = RESULT.get("identity", {})
+    RESULT["host_epoch_proposal"] = {
+        "ready": False, "host_alias": "desktop",
+        "hostname": identity.get("hostname"), "machine": identity.get("machine"),
+        "control_version": identity.get("control_version"),
+        "tool_plan_pin": RESULT.get("tool_plan_pin"),
+        "compiler_profile_pin": RESULT.get("compiler_profile_pin"),
+        "owner_runtime_pin": RESULT.get("owner_runtime_pin"),
+        "owner_roles": roles, "observation_H": None, "observation_result_pin": None,
+    }
+    RESULT["actual_counts"] = dict(COUNTS)
+    RESULT["elapsed_seconds"] = time.monotonic() - START
+    RESULT["process_peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    RESULT["open_descriptors_remaining"] = None if RESULT["close_errors"] else len(OPEN_FDS)
+    RESULT["stdout_delivery"] = "Only outer H can confirm complete delivery of this JSON."
+    return passed
+
+
+def main():
+    global PHASE, DEADLINE
+    try:
+        configure_process()
+        validate_templates()
+        RESULT["capacity_before"] = capacity_sample()
+        import_role_modules()
+        RESULT["maps_before"] = maps_sample()
+        observe_roles(RESULT["maps_before"]["matching_paths"])
+        observe_compiler()
+        RESULT["work_complete"] = True
+    except BaseException as exc:
+        failure("work", exc)
+    finally:
+        PHASE, DEADLINE = "final", START + 470.0
+        try:
+            signal.signal(signal.SIGALRM, alarm_handler)
+            signal.setitimer(signal.ITIMER_REAL, max(0.001, DEADLINE - time.monotonic()))
+            if PLAN is not None and MODULES:
+                final_checks()
+        except BaseException as exc:
+            failure("final", exc)
+        for fd in tuple(OPEN_FDS):
+            try:
+                close_read(fd)
+            except BaseException as exc:
+                failure("final_close", exc)
+    try:
+        passed = describe_output()
+    except BaseException as exc:
+        failure("describe_output", exc)
+        RESULT["observation_complete"] = False
+        RESULT["pending_ready"] = {"ready": False, "eligible_for_Root_acceptance": False,
+                                   "status": "report_finalization_failed"}
+        RESULT["actual_counts"] = dict(COUNTS)
+        passed = False
+    raw = (json.dumps(RESULT, ensure_ascii=True, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
+    if len(raw) > LIMITS["stdout_bytes"]:
+        failure("stdout_cap", BoundFailure("complete_report_exceeds_stdout_cap"))
+        # Preserve the status and completed counts; never label this bounded fallback complete.
+        raw = (json.dumps({
+            "schema": RESULT["schema"], "ready": False, "observation_complete": False,
+            "prefix": RESULT["prefix"], "first_error": RESULT["first_error"],
+            "errors": RESULT["errors"], "close_errors": RESULT["close_errors"],
+            "actual_counts": COUNTS, "full_report_bytes": len(raw),
+            "stdout_cap_exceeded": True,
+        }, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
+        passed = False
+    try:
+        offset = 0
+        while offset < len(raw):
+            check()
+            count = os.write(1, raw[offset:offset + (64 << 10)])
+            need(count > 0, "stdout_write_progress")
+            offset += count
+        signal.setitimer(signal.ITIMER_REAL, 0)
+    except BaseException:
+        raise SystemExit(3)
+    raise SystemExit(0 if passed else 2)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit:
+        raise
+    except BaseException as exc:
+        # Only failures before any stdout write reach this fallback.
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        failure("fatal_before_output", exc)
+        try:
+            minimal = {"schema": RESULT["schema"], "ready": False,
+                       "observation_complete": False, "prefix": RESULT["prefix"],
+                       "first_error": RESULT["first_error"], "close_errors": RESULT["close_errors"],
+                       "actual_counts": COUNTS}
+            raw = (json.dumps(minimal, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
+            offset = 0
+            while offset < len(raw):
+                count = os.write(1, raw[offset:])
+                if count <= 0:
+                    raise SystemExit(3)
+                offset += count
+        except BaseException:
+            raise SystemExit(3)
+        raise SystemExit(2)
