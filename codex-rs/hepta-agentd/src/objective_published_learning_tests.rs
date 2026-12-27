@@ -66,6 +66,8 @@ struct Training {
     starts: Vec<Stage>,
     reads: usize,
     pending: Option<Digest32>,
+    case: Case,
+    trained: Option<crate::AgentdSelectedForecastV1>,
     forecast: Option<(Digest32, Digest32)>,
 }
 
@@ -124,14 +126,14 @@ impl Training {
                     signatures,
                 )
                 .await?;
-            let artifact = result.artifact;
+            let artifact = &result.artifact;
             assert_eq!(artifact.cells.len(), 1);
             let cell = &artifact.cells[0];
             assert_eq!(cell.action_id, id("action.read"));
             assert_eq!(cell.sensor_id, self.profile.sensor_id);
             assert_eq!(cell.sample_count, 1);
             assert_eq!(cell.mean_target, FixedQ32::ONE);
-            let data = encode_tabular_payload_v1(&artifact)?;
+            let data = encode_tabular_payload_v1(artifact)?;
             let path = self.storage.join("candidate");
             let mut file = File::create_new(&path)?;
             std::io::Write::write_all(&mut file, &data)?;
@@ -140,7 +142,9 @@ impl Training {
             assert_eq!(std::fs::read(path)?, data);
             let evidence = artifact.artifact_digest;
             self.forecast = Some((evidence, artifact.training_profile_digest));
-            return Ok(Some((result.observation, evidence)));
+            let observed = result.observation.clone();
+            self.trained = Some(result);
+            return Ok(Some((observed, evidence)));
         }
         let failure = frozen
             .fit(
@@ -210,6 +214,22 @@ impl AgentdLearningPortsV1 for Training {
                 };
                 verified
             }
+            Stage::Evaluation if self.case.compare() => {
+                assert_eq!(snapshot.receipts.len(), 3);
+                super::compare(
+                    snapshot,
+                    &self.profile,
+                    self.trained.as_ref().unwrap(),
+                    self.case,
+                    &self.storage,
+                )
+                .await
+            }
+            Stage::Proposal | Stage::Selection if self.case.compare() => {
+                assert_eq!(snapshot.receipts.len(), 4);
+                self.pending = Some(snapshot.head_digest);
+                return None;
+            }
             Stage::Evaluation if self.forecast.is_some() => {
                 assert_eq!(snapshot.receipts.len(), 3);
                 self.pending = Some(snapshot.head_digest);
@@ -236,7 +256,11 @@ impl AgentdLearningPortsV1 for Training {
         assert_eq!(generation, self.capture.binding.run.generation);
         assert_eq!(
             stage,
-            if self.forecast.is_some() {
+            if self.case == Case::Improve {
+                Stage::Proposal
+            } else if self.case == Case::Retain {
+                Stage::Selection
+            } else if self.forecast.is_some() {
                 Stage::Evaluation
             } else {
                 Stage::Training
@@ -258,6 +282,7 @@ struct Source {
     snapshot: Digest32,
     expiry: u64,
     forecast: bool,
+    compare: bool,
 }
 
 impl Source {
@@ -287,7 +312,11 @@ impl Source {
             sensor_id: id("published.terminal"),
             objective_digest: self.objective,
             run_snapshot_digest: self.snapshot,
-            unit_profile_digest: digest("published.utility"),
+            unit_profile_digest: if self.compare {
+                crate::selected_success_unit_v1()
+            } else {
+                digest("published.utility")
+            },
             action_ids: vec![id("action.read"), id("abstain")],
             minimum_samples_per_action: 1,
         };
@@ -331,7 +360,8 @@ pub(super) async fn exercise(
         trust: verifier.trust_digest(),
         snapshot: capture.binding.decision_snapshot_digest,
         expiry: now_ms().unwrap() / 1000 + 120,
-        forecast: case == Case::Forecast,
+        forecast: case.forecast(),
+        compare: case.compare(),
     };
     let (binding, profile) = source.prepare();
     assert_eq!(
@@ -427,6 +457,8 @@ pub(super) async fn exercise(
         reads: 0,
         pending: None,
         forecast: None,
+        trained: None,
+        case,
     };
     if censored {
         assert_eq!(
@@ -446,7 +478,11 @@ pub(super) async fn exercise(
         for _ in 0..2 {
             assert_eq!(
                 lane.drive(&mut ports).await.unwrap(),
-                Progress::Pending(if source.forecast {
+                Progress::Pending(if case == Case::Improve {
+                    Stage::Proposal
+                } else if case == Case::Retain {
+                    Stage::Selection
+                } else if source.forecast {
                     Stage::Evaluation
                 } else {
                     Stage::Training
@@ -456,6 +492,11 @@ pub(super) async fn exercise(
         let mut expected = vec![Stage::Experience, Stage::Dataset, Stage::Training];
         if source.forecast {
             expected.push(Stage::Evaluation);
+            if case == Case::Improve {
+                expected.push(Stage::Proposal);
+            } else if case == Case::Retain {
+                expected.push(Stage::Selection);
+            }
         }
         assert_eq!(ports.starts, expected);
         assert_eq!(ports.reads, 1);
@@ -463,8 +504,13 @@ pub(super) async fn exercise(
     cancel.cancel();
     worker.await.unwrap().unwrap();
     let (observed, training_profile) = ports.forecast.unwrap_or((Digest32::ZERO, Digest32::ZERO));
+    let evaluation = match case {
+        Case::Improve => "win",
+        Case::Retain => "retain",
+        _ => "none",
+    };
     format!(
-        "{} {} {} {} {} {} {observed} {training_profile}",
+        "{} {} {} {} {} {} {observed} {training_profile} {evaluation}",
         source.agent.as_str(),
         source.objective,
         source.trust,
@@ -477,7 +523,8 @@ pub(super) async fn exercise(
 pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censored: bool) {
     let expected = std::env::var("HEPTA_PUBLISHED_TEST_TRAINING").unwrap();
     let fields = expected.split_ascii_whitespace().collect::<Vec<_>>();
-    assert_eq!(fields.len(), 8);
+    assert_eq!(fields.len(), 9);
+    assert!(matches!(fields[8], "win" | "retain" | "none"));
     let artifact: Digest32 = fields[6].parse().unwrap();
     let training: Digest32 = fields[7].parse().unwrap();
     let source = Source {
@@ -489,6 +536,7 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
         snapshot: fields[3].parse().unwrap(),
         expiry: fields[4].parse().unwrap(),
         forecast: !artifact.is_zero(),
+        compare: fields[8] != "none",
     };
     let (binding, profile) = source.prepare();
     let open = |name| File::open(storage.join(name)).unwrap();
@@ -510,7 +558,16 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
         return;
     }
     assert_eq!(journal.head_digest, fields[5].parse::<Digest32>().unwrap());
-    assert_eq!(journal.receipts.len(), if source.forecast { 3 } else { 2 });
+    assert_eq!(
+        journal.receipts.len(),
+        if source.compare {
+            4
+        } else if source.forecast {
+            3
+        } else {
+            2
+        }
+    );
     assert!(!recovered.needs_first_dispatch().unwrap());
     let Obs::Dataset {
         snapshot_digest,
@@ -564,7 +621,35 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
             FixedQ32::ONE
         );
         assert!(head.predict(&profile.sensor_id, &id("abstain")).is_err());
-        Stage::Evaluation
+        if source.compare {
+            use codex_hepta_learning_artifacts::LearningEvaluationDispositionV1 as Disposition;
+            let commitment = std::fs::read(storage.join("before-observation")).unwrap();
+            assert_eq!(commitment.len(), 32);
+            assert_ne!(commitment, [0; 32]);
+            let Obs::Evaluation {
+                candidate_bundle,
+                evaluation_profile,
+                disposition,
+            } = &journal.receipts[3].observation
+            else {
+                panic!("missing Evaluation")
+            };
+            assert_eq!(candidate.digest().unwrap(), *candidate_bundle);
+            assert_eq!(
+                *evaluation_profile,
+                crate::selected_forecast_evaluation_v1()
+            );
+            assert!(!journal.receipts[3].evidence_digest.is_zero());
+            if fields[8] == "win" {
+                assert_eq!(*disposition, Disposition::Qualified);
+                Stage::Proposal
+            } else {
+                assert_eq!(*disposition, Disposition::NoUpdate);
+                Stage::Selection
+            }
+        } else {
+            Stage::Evaluation
+        }
     } else {
         assert!(!candidate_path.exists());
         Stage::Training

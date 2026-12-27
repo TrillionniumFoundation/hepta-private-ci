@@ -28,6 +28,12 @@ use crate::SignedDecisionReplayBindingV1;
 
 const INVALID: Error = Error::Binding("terminal learning operation");
 
+#[path = "learning_forecast.rs"]
+mod forecast;
+pub use forecast::AgentdForecastTrialV1;
+pub use forecast::selected_forecast_probe_v1;
+pub use forecast::selected_success_unit_v1;
+
 #[path = "learning_heads.rs"]
 mod heads;
 pub use heads::AgentdTerminalHeadV1;

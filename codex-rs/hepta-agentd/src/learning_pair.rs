@@ -201,7 +201,7 @@ impl AgentdTerminalPairV1 {
         )
     }
 
-    fn score_for<'a>(
+    pub(super) fn score_for<'a>(
         first: &LedgerRecord,
         last: &'a LedgerRecord,
         capture: &Capture,

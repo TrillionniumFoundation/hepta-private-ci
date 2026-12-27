@@ -41,14 +41,161 @@ async fn control(state: &Arc<AgentdState>, method: AgentdMethod) -> crate::Agent
     receipt
 }
 
-pub(super) async fn finish(
+struct Captured {
+    capture: crate::NativeTerminalCaptureAcknowledgementV1,
+    signed: TerminalRecord,
+    handle: crate::SharedTerminalRuntimeHandleV1,
+    policy: codex_hepta_contracts::Sha256Digest,
+    cancellation: CancellationToken,
+    actor: tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
+    head: Digest32,
+}
+
+async fn compare(
+    frozen: &codex_hepta_learning_artifacts::LearningIterationSnapshotV1,
+    profile: &codex_hepta_bellman_operator::TerminalCellProfileV1,
+    fit: &crate::AgentdSelectedForecastV1,
+    case: super::Case,
+    storage: &std::path::Path,
+) -> (
+    codex_hepta_learning_artifacts::LearningIterationObservationV1,
+    Digest32,
+) {
+    use crate::AgentdForecastTrialV1;
+    use codex_hepta_learning_artifacts::LearningEvaluationDispositionV1 as Disposition;
+    use codex_hepta_learning_artifacts::LearningIterationObservationV1 as Obs;
+    let run = crate::selected_forecast_probe_v1(frozen).unwrap();
+    assert_ne!(run, frozen.request.source_run_id);
+    let super::Active {
+        fixture,
+        sink,
+        retained,
+        status,
+        event,
+        client,
+        owner,
+        cancellation,
+        server,
+    } = super::begin(case, Some(&run))
+        .await
+        .expect("dedicated signed trial");
+    assert_eq!(status.run_id, run.as_str());
+    let decision = retained.prepared.production_decision().unwrap();
+    let (reference_model, before) = retained.prepared.selected_forecast_reference().unwrap();
+    let request = &frozen.request;
+    let training = frozen.receipts.last().unwrap();
+    let ledger = sink.with_writer(|w| w.snapshot()).unwrap().unwrap();
+    let [first] = ledger.records() else {
+        panic!("expected one committed decision")
+    };
+    let LedgerEvent::AuthenticatedDecisionV2(actual) = &first.event else {
+        panic!("missing original decision")
+    };
+    let mut actions = profile.action_ids.clone();
+    actions.sort();
+    let mut offered = decision.candidate_ids.clone();
+    offered.sort();
+    assert_eq!(run, decision.episode_id);
+    assert!(
+        reference_model == request.selected_bundle.components.heads,
+        "scoring model"
+    );
+    assert!(
+        decision.objective_digest == request.envelope.objective_digest,
+        "objective"
+    );
+    assert!(
+        decision.run_snapshot_digest == profile.run_snapshot_digest,
+        "run snapshot"
+    );
+    assert!(
+        profile.unit_profile_digest == crate::selected_success_unit_v1(),
+        "unit"
+    );
+    assert!(fit.observation == training.observation, "training");
+    assert!(
+        training.evidence_digest == fit.artifact.artifact_digest,
+        "artifact"
+    );
+    assert_eq!(actions, offered);
+    assert!(before <= 1u64 << 32, "range");
+    assert!(actual.record_id == decision.record_id, "id");
+    assert!(
+        actual.support_digest == decision.support_digest,
+        "decision support"
+    );
+    assert!(
+        actual.selected_candidate_id == decision.selected_candidate_id,
+        "chosen"
+    );
+    // The writer normalizes order. The original signing request appends the abstention sentinel last.
+    assert_ne!(actual.candidate_ids, decision.candidate_ids);
+    assert_eq!(actual.candidate_ids, offered);
+    assert!(actual.policy_digest == decision.policy_digest, "policy");
+    let mut other = profile.clone();
+    other.action_ids[0] = id("substitute");
+    assert!(AgentdForecastTrialV1::open(frozen, &other, fit, &retained.prepared, &sink).is_err());
+    let mut other = profile.clone();
+    other.unit_profile_digest = digest("unspecified.utility");
+    assert!(AgentdForecastTrialV1::open(frozen, &other, fit, &retained.prepared, &sink).is_err());
+    let trial = AgentdForecastTrialV1::open(frozen, profile, fit, &retained.prepared, &sink)
+        .expect("before output");
+    let (proposed, parent) = trial.forecasts();
+    assert_eq!(proposed, 1u64 << 32);
+    assert!(parent > 0 && parent < proposed, "confidence {parent}");
+    let path = storage.join("before-observation");
+    let mut file = std::fs::File::create_new(&path).unwrap();
+    std::io::Write::write_all(&mut file, trial.commitment().as_array()).unwrap();
+    file.sync_all().unwrap();
+    std::fs::File::open(storage).unwrap().sync_all().unwrap();
+    assert_eq!(std::fs::read(&path).unwrap(), trial.commitment().as_array());
+    let (label, expected) = match case {
+        super::Case::Improve => (FixedQ32::ONE, Disposition::Qualified),
+        super::Case::Retain => (FixedQ32::ZERO, Disposition::NoUpdate),
+        _ => panic!("unexpected independent trial"),
+    };
+    let observed = observe(&fixture.state, &sink, retained, status, event, case, label).await;
+    assert!(
+        AgentdForecastTrialV1::open(frozen, profile, fit, &observed.signed.prepared, &sink)
+            .is_err()
+    );
+    let mut wrong = observed.capture.clone();
+    wrong.intent.outcome.episode_id = frozen.request.source_run_id.clone();
+    assert!(trial.read_back(&observed.handle, &wrong).await.is_err());
+    let judged = trial
+        .read_back(&observed.handle, &observed.capture)
+        .await
+        .unwrap();
+    assert_eq!(
+        trial
+            .read_back(&observed.handle, &observed.capture)
+            .await
+            .unwrap(),
+        judged
+    );
+    let Obs::Evaluation { disposition, .. } = &judged.0 else {
+        panic!("missing comparison")
+    };
+    assert_eq!(*disposition, expected);
+    assert!(!judged.1.is_zero());
+    assert_eq!(std::fs::read(path).unwrap(), trial.commitment().as_array());
+    observed.cancellation.cancel();
+    observed.actor.await.unwrap().unwrap();
+    cancellation.cancel();
+    server.await.unwrap().unwrap();
+    drop((client, owner));
+    judged
+}
+
+async fn observe(
     state: &Arc<AgentdState>,
     sink: &Arc<IntuitionPolicyLearningSink>,
     signed: TerminalRecord,
     attached: crate::AgentRunReceipt,
     event: Digest32,
     case: super::Case,
-) -> (Digest32, String) {
+    label: FixedQ32,
+) -> Captured {
     let censored = case == super::Case::Censored;
     let identity = state.identity();
     let run = id(&attached.run_id);
@@ -221,8 +368,12 @@ pub(super) async fn finish(
         episode_id: run.clone(),
         observer: signed.observer.clone(),
         observed_at: (!censored).then_some(time),
-        value: (!censored).then_some(FixedQ32::ONE),
-        unit_profile_digest: digest("published.utility"),
+        value: (!censored).then_some(label),
+        unit_profile_digest: if case.compare() {
+            crate::selected_success_unit_v1()
+        } else {
+            digest("published.utility")
+        },
         support_digest: binding.outcome_support_digest().unwrap(),
         watermark: OutcomeWatermarkV1 {
             latest_observable_at: time,
@@ -315,10 +466,39 @@ pub(super) async fn finish(
         relation_evidence,
         append: *ack,
     };
+
+    Captured {
+        capture,
+        signed,
+        handle,
+        policy: source.policy_id().clone(),
+        cancellation,
+        actor,
+        head: anchor.chain_digest,
+    }
+}
+
+pub(super) async fn finish(
+    state: &Arc<AgentdState>,
+    sink: &Arc<IntuitionPolicyLearningSink>,
+    signed: TerminalRecord,
+    attached: crate::AgentRunReceipt,
+    event: Digest32,
+    case: super::Case,
+) -> (Digest32, String) {
+    let Captured {
+        capture,
+        signed,
+        handle,
+        policy,
+        cancellation,
+        actor,
+        head,
+    } = observe(state, sink, signed, attached, event, case, FixedQ32::ONE).await;
     let training = learning::exercise(
         state,
         handle,
-        source.policy_id().clone(),
+        policy,
         signed,
         capture,
         Arc::new(sink.with_writer(|w| w.verifier().clone()).unwrap()),
@@ -327,7 +507,7 @@ pub(super) async fn finish(
     .await;
     cancellation.cancel();
     actor.await.unwrap().unwrap();
-    (anchor.chain_digest, training)
+    (head, training)
 }
 
 // Run the same native test binary as a separate reader after the writer drops.
@@ -395,10 +575,14 @@ pub(super) fn check_child(
             "training",
             "training-witness",
             "candidate",
+            "before-observation",
         ]
         .map(|name| match std::fs::read(dir.join(name)) {
             Ok(data) => Some(data),
-            Err(error) if name == "candidate" && error.kind() == std::io::ErrorKind::NotFound => {
+            Err(error)
+                if matches!(name, "candidate" | "before-observation")
+                    && error.kind() == std::io::ErrorKind::NotFound =>
+            {
                 None
             }
             Err(error) => panic!("failed to read {name}: {error}"),

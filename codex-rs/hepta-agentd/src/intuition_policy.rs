@@ -156,6 +156,7 @@ pub struct AgentdIntuitionDecisionReceiptV1 {
 /// Non-dispatchable result of authenticated policy preparation.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PreparedAgentdIntuitionDecisionV3 {
+    selected_reference: Option<(Digest32, u64)>,
     decision: AuthenticatedIntuitionDecisionV3,
     host_binding_digest: Digest32,
     production: Option<ProductionDecisionV2>,
@@ -169,6 +170,12 @@ pub struct PreparedAgentdIntuitionDecisionV3 {
 }
 
 impl PreparedAgentdIntuitionDecisionV3 {
+    /// Refer only to the model and confidence accepted by the original
+    /// authenticated scorer, never a substitute supplied with the result.
+    pub(crate) fn selected_forecast_reference(&self) -> Option<(Digest32, u64)> {
+        self.selected_reference
+    }
+
     #[must_use]
     pub fn decision(&self) -> &AuthenticatedIntuitionDecisionV3 {
         &self.decision
@@ -519,7 +526,15 @@ impl AgentdIntuitionPolicyHostV1 {
             }
             None => bytes.push(0),
         }
+        let selected_reference = production.as_ref().and_then(|selected| {
+            request
+                .candidates
+                .iter()
+                .find(|row| row.candidate_id == selected.selected_candidate_id)
+                .map(|row| (product.pins.model_artifact_digest, row.calibrated_confidence.raw()))
+        });
         Ok(PreparedAgentdIntuitionDecisionV3 {
+            selected_reference,
             decision,
             host_binding_digest,
             production,

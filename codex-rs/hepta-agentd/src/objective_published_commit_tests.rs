@@ -14,16 +14,42 @@ enum Case {
     Good,
     Valued,
     Forecast,
+    Improve,
+    Retain,
     Censored,
     Substituted,
     Unverified,
 }
 
-async fn exercise(case: Case) {
+impl Case {
+    fn compare(self) -> bool {
+        matches!(self, Self::Improve | Self::Retain)
+    }
+    fn forecast(self) -> bool {
+        self == Self::Forecast || self.compare()
+    }
+}
+
+struct Active {
+    fixture: Fixture,
+    sink: Arc<crate::IntuitionPolicyLearningSink>,
+    retained: policy::TerminalRecord,
+    status: crate::AgentRunReceipt,
+    event: Digest32,
+    client: AgentdClient,
+    owner: Arc<AgentdObjectiveInputOwnerV1>,
+    cancellation: CancellationToken,
+    server: tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
+}
+
+async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
     let owner = input_owner(&fixture);
     let mut submission = request(&fixture, /*sequence*/ 1, &["read"]);
     submission.body.authority_epoch = 11;
+    if let Some(run) = assigned {
+        submission.body.run_id = run.to_string();
+    }
     let mut source: serde_json::Value =
         serde_json::from_str(&submission.body.source_envelope_json).unwrap();
     source["structuredIntent"]["softDimensions"] = serde_json::json!([{
@@ -126,8 +152,7 @@ async fn exercise(case: Case) {
     assert_eq!(*seen.lock().unwrap(), vec![published.record_digest()]);
     let status = client.run_status(run.clone()).await.unwrap();
     let sink = ledger.lock().unwrap().take();
-    let mut witnessed = None;
-    let location = home.join("committed-decision/ledger");
+
     if case == Case::Substituted {
         let failure = result.unwrap_err();
         assert!(
@@ -160,7 +185,12 @@ async fn exercise(case: Case) {
         );
         if matches!(
             case,
-            Case::Good | Case::Valued | Case::Censored | Case::Forecast
+            Case::Good
+                | Case::Valued
+                | Case::Censored
+                | Case::Forecast
+                | Case::Improve
+                | Case::Retain
         ) {
             let ObjectiveStartOutcome::Admitted { receipt } = result.expect("admission") else {
                 panic!("expected a durable canonical admission");
@@ -171,18 +201,17 @@ async fn exercise(case: Case) {
             assert_eq!(snapshot.records().len(), 1);
             assert!(!snapshot.records()[0].event_digest.is_zero());
             if case != Case::Good {
-                witnessed = Some(
-                    terminal::finish(
-                        state,
-                        &sink,
-                        retained,
-                        status.unwrap(),
-                        snapshot.records()[0].event_digest,
-                        case,
-                    )
-                    .await,
-                );
-                assert_eq!(state.active_run_count().unwrap(), 0);
+                return Some(Active {
+                    fixture,
+                    sink,
+                    retained,
+                    status: status.unwrap(),
+                    event: snapshot.records()[0].event_digest,
+                    client,
+                    owner,
+                    cancellation,
+                    server,
+                });
             }
         } else {
             let failure = result.unwrap_err();
@@ -193,12 +222,39 @@ async fn exercise(case: Case) {
     }
     cancellation.cancel();
     server.await.unwrap().unwrap();
-    if let Some((head, training)) = witnessed {
+    None
+}
+
+async fn exercise(case: Case) {
+    if let Some(Active {
+        fixture,
+        sink,
+        retained,
+        status,
+        event,
+        client,
+        owner,
+        cancellation,
+        server,
+    }) = begin(case, None).await
+    {
+        let state = &fixture.state;
+        let location = state.identity().home_root.join("committed-decision/ledger");
+        let run = status.run_id.clone();
+        let (head, training) = terminal::finish(state, &sink, retained, status, event, case).await;
+        drop(sink);
+        assert_eq!(state.active_run_count().unwrap(), 0);
+        cancellation.cancel();
+        server.await.unwrap().unwrap();
         drop(client);
         drop(owner);
         drop(fixture.state);
         let name = if case == Case::Censored {
             "published_terminal_missing_label_survives_restart"
+        } else if case == Case::Improve {
+            "published_terminal_forecast_improves_on_independent_episode"
+        } else if case == Case::Retain {
+            "published_terminal_forecast_retains_on_independent_episode"
         } else if case == Case::Forecast {
             "published_terminal_selected_forecast_survives_restart"
         } else {
@@ -249,5 +305,19 @@ async fn published_terminal_missing_label_survives_restart() {
 async fn published_terminal_selected_forecast_survives_restart() {
     if !terminal::inspect_child() {
         exercise(Case::Forecast).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_forecast_improves_on_independent_episode() {
+    if !terminal::inspect_child() {
+        exercise(Case::Improve).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_forecast_retains_on_independent_episode() {
+    if !terminal::inspect_child() {
+        exercise(Case::Retain).await;
     }
 }
