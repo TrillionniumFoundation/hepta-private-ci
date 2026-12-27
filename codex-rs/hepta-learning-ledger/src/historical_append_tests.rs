@@ -46,7 +46,7 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
     }
 }
 
-fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
+pub(super) fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
     let file = if readonly_witness {
         must(File::open(fixture.root.join("witness")))
     } else {
@@ -74,14 +74,14 @@ fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
     ))
 }
 
-type PersistentState = (
+pub(super) type PersistentState = (
     Vec<u8>,
     Vec<u8>,
     LedgerSnapshot,
     Result<LedgerWitnessFrontier, DurableLedgerError>,
 );
 
-fn persistent_state(writer: &mut LedgerWriter) -> PersistentState {
+pub(super) fn persistent_state(writer: &mut LedgerWriter) -> PersistentState {
     let LedgerBackend::Durable(ledger) = &mut writer.backend else {
         panic!("historical append fixture must use the durable ledger");
     };
@@ -93,7 +93,7 @@ fn persistent_state(writer: &mut LedgerWriter) -> PersistentState {
     )
 }
 
-fn expected_history(
+pub(super) fn expected_history(
     writer: &LedgerWriter,
     append: &AppendReceipt,
     state: HistoricalAppendStateV1,

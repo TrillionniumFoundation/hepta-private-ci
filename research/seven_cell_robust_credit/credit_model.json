@@ -1,0 +1,73 @@
+{
+  "original": "991bcb556aad8badfbe55f9a4ea2817b33749ce8",
+  "before": {
+    "causal_v2.rs": "5ce584b61e976a8d3bb5f96a612531f367d1d14fb8f704233c87bb5451297f36",
+    "historical_append.rs": "0c15ee47e27f1b293e83545c436fd31a32be382d0a690053ca9b5fdfbe77db0b",
+    "historical_append_tests.rs": "aa324db9fb18a51b54f3ed22f4f6d0ef6a16d4bea54073435cb7ca5935de53ad",
+    "production_tests.rs": "bb6a84c905a10be37f8248df265ec4144c96986bc6c2e584de4411f035b2d0b2",
+    "model.rs": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+    "production.rs": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+    "ledger.rs": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f"
+  },
+  "after": {
+    "causal_v2.rs": "dea33a009fc36a25257470243f51fe115e680d7e7add69ece953a0650748a476",
+    "historical_append.rs": "c3d3645582cda8007f1b8e53885f495db56e1161d6e060809a75ec90a5a15fc2",
+    "historical_append_tests.rs": "f8e9bb22d0ae7e4743be368a9defeeb296974e254f60911c20fd13d55b4523a5",
+    "production_tests.rs": "fc80d74b589f378761d7572871c3412833b8ab7835fd18f5207c0b5073b83f29",
+    "model.rs": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+    "production.rs": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+    "ledger.rs": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f",
+    "credit_canonical.rs": "e8e08789a6264c0b26a227ef6d70e72498724a7fd33f45010b2eaa3d6982c965",
+    "historical_credit_tests.rs": "e029f637da19e77da285c212c3a7aedf676f1f4df724211a71e290cd2953ae1f"
+  },
+  "shape": {
+    "fields": [
+      "record_id",
+      "batch_id",
+      "episode_id",
+      "outcome_id",
+      "allocator_id",
+      "allocator_controller_id",
+      "allocator_credential_chain_digest",
+      "allocator_signing_key_digest",
+      "allocator_scope_digest",
+      "allocator_authority_epoch",
+      "terminal_outcome",
+      "allocations",
+      "conservation_residual",
+      "support_digest",
+      "authentication_digest"
+    ],
+    "pureBytes": 2358,
+    "tests": [
+      "acknowledged_credit_reconciles_exact_original_without_writes",
+      "expired_or_revoked_allocator_does_not_erase_exact_history",
+      "credit_history_handles_absence_wrong_event_and_canonical_order",
+      "credit_history_rejects_changed_original_identity_and_fields",
+      "credit_history_reports_committed_unacknowledged_without_advancing_witness",
+      "credit_history_rejects_witness_rollback_and_poison"
+    ]
+  },
+  "rejected": 8,
+  "model": {
+    "all": 746460,
+    "valid": 8136,
+    "badSum": 81360,
+    "repeated": 656964,
+    "groups": 765,
+    "sizes": [
+      0,
+      36,
+      162,
+      324,
+      243
+    ],
+    "extremes": 5,
+    "outcomes": {
+      "error": 2996,
+      "none": 98,
+      "ack": 36,
+      "pending": 6
+    }
+  }
+}
