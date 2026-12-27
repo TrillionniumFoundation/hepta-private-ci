@@ -11,6 +11,10 @@ mod deadline_native;
 #[path = "lane_b_transition_native.rs"]
 mod transition_native;
 
+#[cfg(feature = "hia-native")]
+#[path = "lane_b_start_cancel_native.rs"]
+mod start_cancel_native;
+
 #[path = "lane_b_memory_input.rs"]
 mod memory_input;
 pub(crate) use memory_input::CurrentRunMemoryInputV1;
@@ -213,17 +217,32 @@ impl AgentRunCoordinator {
         snapshot: RunSnapshot,
     ) -> Result<RunReceipt, AgentRunError> {
         validate_snapshot(now_ms, &snapshot)?;
-        if let Some(current) = self.runs.get(&snapshot.run_id) {
-            if current.snapshot == snapshot {
+        #[cfg(feature = "hia-native")]
+        {
+            if start_cancel_native::start(self, &snapshot)? {
+                let current = self
+                    .runs
+                    .get(&snapshot.run_id)
+                    .ok_or(AgentRunError::NativeBoundary)?;
                 return Ok(receipt(current, /*idempotent*/ true));
             }
-            return Err(AgentRunError::Conflict);
         }
-        if !self.accepting_runs {
-            return Err(AgentRunError::AdmissionClosed);
-        }
-        if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
-            return Err(AgentRunError::CapacityExceeded);
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if let Some(current) = self.runs.get(&snapshot.run_id) {
+                if current.snapshot == snapshot {
+                    return Ok(receipt(current, /*idempotent*/ true));
+                }
+                return Err(AgentRunError::Conflict);
+            }
+            if !self.accepting_runs {
+                return Err(AgentRunError::AdmissionClosed);
+            }
+            if self.active_run_count() >= self.max_active_runs
+                || self.runs.len() >= MAX_RETAINED_RUNS
+            {
+                return Err(AgentRunError::CapacityExceeded);
+            }
         }
         let record = RunRecord {
             approved_memory_input: None,
@@ -382,49 +401,58 @@ impl AgentRunCoordinator {
             .runs
             .get_mut(run_id)
             .ok_or(AgentRunError::RunNotFound)?;
-        require_revision(record, expected_revision)?;
-        let expired = expire_record(record, now_ms)?;
-        if expired {
-            let disposition = match record.phase {
-                RunPhase::Cancelled => CancellationDisposition::AlreadyTerminal,
-                RunPhase::Cancelling => CancellationDisposition::CancellingAfterDispatch,
-                _ => return Err(AgentRunError::InvalidTransition),
-            };
-            return Ok((disposition, receipt(record, /*idempotent*/ false)));
+        #[cfg(feature = "hia-native")]
+        {
+            let (disposition, idempotent) =
+                start_cancel_native::cancel(record, now_ms, expected_revision, reason)?;
+            Ok((disposition, receipt(record, idempotent)))
         }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            require_revision(record, expected_revision)?;
+            let expired = expire_record(record, now_ms)?;
+            if expired {
+                let disposition = match record.phase {
+                    RunPhase::Cancelled => CancellationDisposition::AlreadyTerminal,
+                    RunPhase::Cancelling => CancellationDisposition::CancellingAfterDispatch,
+                    _ => return Err(AgentRunError::InvalidTransition),
+                };
+                return Ok((disposition, receipt(record, /*idempotent*/ false)));
+            }
 
-        let disposition = match record.phase {
-            RunPhase::Admitted | RunPhase::ContextAttached => {
-                record.phase = RunPhase::Cancelled;
-                record.cancel_reason = Some(reason.to_string());
-                advance_revision(record)?;
-                CancellationDisposition::CancelledBeforeDispatch
-            }
-            RunPhase::Dispatched => {
-                record.phase = RunPhase::Cancelling;
-                record.cancel_reason = Some(reason.to_string());
-                record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                advance_revision(record)?;
-                CancellationDisposition::CancellingAfterDispatch
-            }
-            RunPhase::Cancelling => {
-                if record.cancel_reason.as_deref() != Some(reason) {
-                    return Err(AgentRunError::Conflict);
+            let disposition = match record.phase {
+                RunPhase::Admitted | RunPhase::ContextAttached => {
+                    record.phase = RunPhase::Cancelled;
+                    record.cancel_reason = Some(reason.to_string());
+                    advance_revision(record)?;
+                    CancellationDisposition::CancelledBeforeDispatch
                 }
-                return Ok((
-                    CancellationDisposition::CancellingAfterDispatch,
-                    receipt(record, /*idempotent*/ true),
-                ));
-            }
-            RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed => {
-                return Ok((
-                    CancellationDisposition::AlreadyTerminal,
-                    receipt(record, /*idempotent*/ true),
-                ));
-            }
-            RunPhase::Indeterminate => return Err(AgentRunError::TerminalObservationRequired),
-        };
-        Ok((disposition, receipt(record, /*idempotent*/ false)))
+                RunPhase::Dispatched => {
+                    record.phase = RunPhase::Cancelling;
+                    record.cancel_reason = Some(reason.to_string());
+                    record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
+                    advance_revision(record)?;
+                    CancellationDisposition::CancellingAfterDispatch
+                }
+                RunPhase::Cancelling => {
+                    if record.cancel_reason.as_deref() != Some(reason) {
+                        return Err(AgentRunError::Conflict);
+                    }
+                    return Ok((
+                        CancellationDisposition::CancellingAfterDispatch,
+                        receipt(record, /*idempotent*/ true),
+                    ));
+                }
+                RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed => {
+                    return Ok((
+                        CancellationDisposition::AlreadyTerminal,
+                        receipt(record, /*idempotent*/ true),
+                    ));
+                }
+                RunPhase::Indeterminate => return Err(AgentRunError::TerminalObservationRequired),
+            };
+            Ok((disposition, receipt(record, /*idempotent*/ false)))
+        }
     }
 
     pub fn observe_terminal(

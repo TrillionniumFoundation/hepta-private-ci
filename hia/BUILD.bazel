@@ -381,3 +381,9 @@ hia_native_artifacts(
     toolchain_lock = ":toolchain.json",
     visibility = ["//visibility:public"],
 )
+
+filegroup(
+    name = "agent_run_start_cancel_original_fixture",
+    srcs = ["tests/fixtures/agent_run_start_cancel/original_owner.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)

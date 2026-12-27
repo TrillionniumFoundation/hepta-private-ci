@@ -4063,6 +4063,31 @@
       "source_git_blob": "38bc833cafc474d9c136cc38ead8e8185ad37e93",
       "integration_parent": "ea390c12165e6eb2a0ac3c07e3550cea5a901f95",
       "abi_contract": "hia/ndu_candidate_admission.buffer_contract.json"
+    },
+    {
+      "module": "agent_run_start_cancel",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agent_run_start_cancel.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentRunCoordinator::start_run and cancel_run retain ordered public input validation and owned run-map access. HIA compares complete snapshots/reasons and decides replay, admission, capacity, revision, expiry, cancellation and partial-error mutations; Rust applies only a validated reply.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agent_run_start_cancel_abi.py",
+      "source_revision": null,
+      "source_origin": "new HIA implementation; exact original start/cancel methods, helpers and type declarations retained from 8c9f4b0f",
+      "source_git_blob": "047e8958bd2caaef7075cdf492c719b5c040d086",
+      "source_sha256": "bec06bcd2d9c79612b7b53737f819b50b74e8791c4694c28bdd48f76579a6a3e",
+      "authored_from_revision": "8c9f4b0ffe38bd4768ec09d830b68f3a7dd77ed5",
+      "abi_contract": "hia/agent_run_start_cancel.buffer_contract.json"
     }
   ],
   "platform_components": [

@@ -90,6 +90,7 @@ impl Error for NativeAbiError {}
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
     feature = "agent-run-context",
+    feature = "agent-run-start-cancel",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -623,3 +624,8 @@ pub use production_cognitive_receipt_validation::production_cognitive_receipt_va
 mod production_reconciliation_batch;
 #[cfg(feature = "production-reconciliation-batch")]
 pub use production_reconciliation_batch::production_reconciliation_batch;
+
+#[cfg(feature = "agent-run-start-cancel")]
+mod agent_run_start_cancel;
+#[cfg(feature = "agent-run-start-cancel")]
+pub use agent_run_start_cancel::agent_run_start_cancel;

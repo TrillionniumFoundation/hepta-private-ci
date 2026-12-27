@@ -164,6 +164,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_TRANSITION").is_some() {
         link_native("agent_run_transition");
     }
+    if std::env::var_os("CARGO_FEATURE_AGENT_RUN_START_CANCEL").is_some() {
+        link_native("agent_run_start_cancel");
+    }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_CONTEXT").is_some() {
         link_native("agent_run_context");
     }
