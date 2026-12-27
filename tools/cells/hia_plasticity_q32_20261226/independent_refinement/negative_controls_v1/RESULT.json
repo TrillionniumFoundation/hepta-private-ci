@@ -1,0 +1,81 @@
+{
+  "all_controls_as_expected": true,
+  "checks": [
+    {
+      "as_expected": true,
+      "expected": "unsat",
+      "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+      "input_words": [
+        4294967296,
+        4294967296
+      ],
+      "name": "original_has_no_counterexample_at_fixed_case",
+      "native_execution_performed": false,
+      "query_sha256": "00666d1f255d6ba72d1923d56396b809d74421fbbfa2c8aeeecf1acd91999d65",
+      "result": "unsat",
+      "seconds": 0.00045322199002839625,
+      "timeout_ms": 5000
+    },
+    {
+      "as_expected": true,
+      "complete_model": "(define-fun initial_rsp () (_ BitVec 64)\n  #x0000001080000068)\n(define-fun loaded_text_base () (_ BitVec 64)\n  #xffffffe400000000)",
+      "expected": "sat",
+      "image_sha256": "a1210f0e77820ac59d405641330e08db9d2b5bdb218c9e82bffe924b04c2134a",
+      "input_words": [
+        4294967296,
+        4294967296
+      ],
+      "name": "zero_return_mutant_has_concrete_counterexample",
+      "native_execution_performed": false,
+      "observed": {
+        "core_return": "4294967296",
+        "initial_rsp": "70866960488",
+        "loaded_text_base": "18446743953450467328",
+        "native_abort": "False",
+        "native_return": "0"
+      },
+      "query_sha256": "78cd13712b7fe515e84ecaae65a3fc90eb929f9ad279b4f88ae9270909004e93",
+      "result": "sat",
+      "seconds": 0.005771480005932972,
+      "timeout_ms": 5000
+    },
+    {
+      "as_expected": true,
+      "call_ordinal": 0,
+      "complete_model": "(define-fun initial_rsp () (_ BitVec 64)\n  #x0000002600000678)\n(define-fun loaded_text_base () (_ BitVec 64)\n  #xffffffeb0ab50000)",
+      "expected": "sat",
+      "name": "wrong_pointer_precondition_counterexample",
+      "observed": {
+        "initial_rsp": "163208758904",
+        "loaded_text_base": "18446743983694872576"
+      },
+      "query_sha256": "1d03cdd4c4db42dc48c241d377696f5e7f97eb22d4fa07efd329d4d468086125",
+      "result": "sat",
+      "seconds": 0.0037987350078765303,
+      "timeout_ms": 5000
+    }
+  ],
+  "mutations": [
+    {
+      "after_hex": "4831c090909090",
+      "before_hex": "488b85f8ffffff",
+      "file_offset": 7814,
+      "image_sha256": "a1210f0e77820ac59d405641330e08db9d2b5bdb218c9e82bffe924b04c2134a",
+      "name": "zero public q32 return register",
+      "native_execution_performed": false
+    },
+    {
+      "after_hex": "20ffffff",
+      "before_hex": "18ffffff",
+      "file_offset": 7107,
+      "image_sha256": "6b90c5833ea2cab51d81ad1cb403fa75d6631f5d8bc6bf1cc609139fc693127b",
+      "name": "first fn0 input pointer shifted by one word",
+      "native_execution_performed": false,
+      "scope": "Component precondition check; the whole-image qualifier also rejects the unpinned image."
+    }
+  ],
+  "native_execution_performed": false,
+  "schema": "hepta.q32.symbolic-negative-controls.v1",
+  "scope": "One concrete scalar counterexample and one actual-byte pointer-precondition counterexample; tests do not replace universal proofs.",
+  "source_sha256": "f37477445d97ad96724140765c5565304771de14ceeb6a385265d8e7d517ac9c"
+}
