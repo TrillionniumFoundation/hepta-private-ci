@@ -1,4 +1,5 @@
 """Select real consumers and verify each declared Cargo route to a native owner."""
+import hashlib
 import re
 import tomllib
 
@@ -41,7 +42,8 @@ def package_source(repo, declaration):
     return root, cargo
 
 
-def dependency_edge(repo, workspace, source, target, target_feature, *, bridge):
+def dependency_edge(repo, workspace, source, target, target_feature, *, bridge,
+                    source_feature="hia-native"):
     root, cargo = package_source(repo, source)
     dependency = target["package"]
     declared = cargo.get("dependencies", {}).get(dependency, {})
@@ -58,7 +60,7 @@ def dependency_edge(repo, workspace, source, target, target_feature, *, bridge):
             (dependency_root / actual["path"]).resolve(strict=True) ==
             (repo / target["path"]).resolve(strict=True),
             "native dependency path differs from its declared route")
-    enabled = feature_closure(cargo, "hia-native")
+    enabled = feature_closure(cargo, source_feature)
     require(dependency + "/" + target_feature in enabled,
             "consumer feature does not enable its native domain module: " + dependency)
     if declared.get("optional") is True:
@@ -66,7 +68,56 @@ def dependency_edge(repo, workspace, source, target, target_feature, *, bridge):
                 "consumer feature does not activate its optional route dependency")
 
 
+DIRECT_UTILITY_ROUTE = "direct-utility-owner-v1"
+OPTIONAL_BRIDGE_ROUTE = "optional-domain-bridge-v1"
+DIRECT_UTILITY_BUILDER_SHA256 = "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288"
+
+
+def direct_utility_route(repo, workspace, consumer, owner, row):
+    require("via" not in consumer and "link_feature" not in consumer,
+            "direct utility route cannot declare intermediates or a link feature")
+    require(consumer["package"] != owner["package"] and consumer["path"] != owner["path"],
+            "direct utility route requires a distinct consumer and owner")
+    root, cargo = package_source(repo, consumer)
+    owner_root, _ = package_source(repo, owner)
+    dependency = owner["package"]
+    declared = cargo.get("dependencies", {}).get(dependency, {})
+    require(isinstance(declared, dict) and declared and declared.get("optional", False) is False,
+            "direct utility dependency must be non-optional")
+    actual = declared
+    if declared.get("workspace") is True:
+        actual = workspace.get("workspace", {}).get("dependencies", {}).get(dependency, {})
+    require(isinstance(actual, dict) and actual and actual.get("optional", False) is False,
+            "direct utility workspace dependency must be non-optional")
+    dependency_edge(repo, workspace, consumer, owner, "hia-native", bridge=False)
+    require(row["production_link_sites"] == [owner["path"] + "/build.rs"],
+            "direct utility requires its exact native owner link site")
+    build_path = owner_root / "build.rs"
+    require(build_path.is_file() and not build_path.is_symlink(),
+            "direct utility build script must be a regular file")
+    include = "../" * len(owner_root.relative_to(repo).parts) + "hia/cargo_build.rs"
+    calls = r'(?:\s*link_native\("[a-z0-9_]+"\);)+'
+    shape = r'\s*include!\("' + re.escape(include) + r'"\);\s*fn main\(\) \{' + calls + r'\s*\}\s*'
+    build = build_path.read_text()
+    require(re.fullmatch(shape, build) is not None,
+            "direct utility build must contain only its canonical include and literal link calls")
+    modules = re.findall(r'link_native\("([a-z0-9_]+)"\);', build)
+    require(len(modules) == len(set(modules)) and row["module"] in modules,
+            "direct utility build does not link the declared module exactly once")
+    shared_root = repo / "hia"
+    shared = shared_root / "cargo_build.rs"
+    require(not shared_root.is_symlink() and shared.is_file() and not shared.is_symlink() and
+            (owner_root / include).resolve(strict=True) == shared.resolve(strict=True),
+            "direct utility shared builder path differs")
+    require(hashlib.sha256(shared.read_bytes()).hexdigest() == DIRECT_UTILITY_BUILDER_SHA256,
+            "direct utility shared builder identity differs")
+
+
 def native_route(repo, workspace, consumer, owner, row):
+    kind = consumer.get("route_kind", OPTIONAL_BRIDGE_ROUTE)
+    if kind == DIRECT_UTILITY_ROUTE:
+        return direct_utility_route(repo, workspace, consumer, owner, row)
+    require(kind == OPTIONAL_BRIDGE_ROUTE, "unknown native consumer route kind")
     via = consumer.get("via", [])
     require(isinstance(via, list) and all(isinstance(item, dict) for item in via),
             "invalid consumer route")
@@ -92,12 +143,55 @@ def native_route(repo, workspace, consumer, owner, row):
             "bridge build does not select the declared domain feature")
 
 
+def oracle_routes(repo, workspace, row, by_site):
+    sites = row.get("oracle_link_sites", [])
+    consumers = row.get("oracle_consumer_packages", [])
+    require(isinstance(sites, list) and len(sites) == len(set(sites)),
+            "invalid oracle link sites")
+    require(isinstance(consumers, list) and bool(consumers) == bool(sites),
+            "oracle consumers differ from oracle link sites")
+    if not sites:
+        return
+    require(row["role"] == "retained_oracle_only" and not row["production_link_sites"]
+            and row.get("production_protocol_superseded") is True
+            and isinstance(row.get("replacement"), str),
+            "oracle links require a superseded non-production module")
+    require(len(sites) == 1 and sites[0] in by_site,
+            "oracle route requires one declared native bridge")
+    owner = by_site[sites[0]]
+    seen = set()
+    for consumer in consumers:
+        require(isinstance(consumer, dict) and
+                set(consumer) == {"package", "path", "feature", "link_feature"},
+                "invalid oracle consumer declaration")
+        require(consumer["feature"] == "hia-oracle-components",
+                "oracle consumer must use its explicit qualification feature")
+        require(consumer["package"] not in seen, "duplicate oracle consumer")
+        seen.add(consumer["package"])
+        _, cargo = package_source(repo, consumer)
+        link_feature = consumer["link_feature"]
+        require(link_feature == row["module"].replace("_", "-"),
+                "oracle bridge feature differs from module")
+        route = owner["package"] + "/" + link_feature
+        require(route not in feature_closure(cargo, "hia-native"),
+                "retired oracle is enabled by the production feature")
+        dependency_edge(repo, workspace, consumer, owner, link_feature, bridge=True,
+                        source_feature=consumer["feature"])
+        bridge = tomllib.loads((repo / owner["path"] / "Cargo.toml").read_text())
+        require("hia-native" in feature_closure(bridge, link_feature),
+                "oracle bridge feature does not enable native linking")
+        guard = "CARGO_FEATURE_" + link_feature.upper().replace("-", "_")
+        require(guard in (repo / owner["path"] / "build.rs").read_text(),
+                "oracle bridge does not select its declared feature")
+
+
 def select_consumers(repo, rows, link_owners):
     by_site = {owner["path"] + "/build.rs": owner for owner in link_owners.values()}
     selected = {}
     workspace_path = repo / "codex-rs/Cargo.toml"
     workspace = tomllib.loads(workspace_path.read_text()) if workspace_path.exists() else {}
     for row in rows:
+        oracle_routes(repo, workspace, row, by_site)
         sites = row["production_link_sites"]
         declared = row.get("consumer_packages")
         if declared is None:
@@ -108,6 +202,9 @@ def select_consumers(repo, rows, link_owners):
             consumers = declared
         seen = set()
         for consumer in consumers:
+            kind = consumer.get("route_kind", OPTIONAL_BRIDGE_ROUTE)
+            require(kind in (OPTIONAL_BRIDGE_ROUTE, DIRECT_UTILITY_ROUTE),
+                    "unknown native consumer route kind")
             package, relative = consumer["package"], consumer["path"]
             package_source(repo, consumer)
             require(package not in seen, "duplicate consumer package: " + package)
@@ -125,6 +222,8 @@ def select_consumers(repo, rows, link_owners):
                 require(explicit_site is None or explicit_site == relative + "/build.rs",
                         "a direct consumer must name its own native link site")
                 require(not consumer.get("via"), "a native link owner cannot have a routed consumer")
+                require("route_kind" not in consumer,
+                        "a native link owner cannot declare a routed consumer kind")
             existing = selected.setdefault(package, {"package": package, "path": relative,
                                                       "modules": []})
             require(existing["path"] == relative, "consumer has multiple source paths")

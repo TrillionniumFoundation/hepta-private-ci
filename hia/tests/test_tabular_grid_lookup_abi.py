@@ -13,7 +13,7 @@ import traceback
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "hia/tests/fixtures/tabular_grid_lookup"
-ORIGINAL_PROOF_SHA256 = '5acdc59d1d4fc80ef2fa69209cf95dc4acd993378deeb9273e68dc915179a4d7'
+ORIGINAL_PROOF_SHA256 = '6e3637d4142c8e727efb28a7b41e23ae305f6aa78e9a8cb03a592fd4ac79fd39'
 RAW_GATE_SHA256 = "07d9759049299ffa62c70bd3caac597286d4ba0d3a3f3fabb1010f2c30f86c94"
 SCALAR_GATE_SHA256 = "ae3b35b5661a8b2f37ace5f93ceec4c472e8d26d9b85ea8b3b5f92913cb1463b"
 
@@ -55,40 +55,102 @@ def rust_function(raw, marker):
     return raw[start:end]
 
 
+def derive_original_fragments(sources):
+    """Select unchanged original source bytes; wrap only names/impl context."""
+    require(set(sources) == {"bounded.rs", "identity.rs", "fixed.rs",
+                             "digest.rs", "learned.rs", "loaded.rs"},
+            "exact frozen original source inventory required")
+
+    def original_struct(source, name):
+        marker = ("pub struct " + name + " {").encode()
+        require(source.count(marker) == 1, "one original structure required")
+        start = source.index(marker)
+        prefix = b"#[derive(Clone, Debug, Eq, PartialEq)]\n"
+        require(source[start - len(prefix):start] == prefix,
+                "original structure derives differ")
+        return prefix + rust_function(source, marker)
+
+    loaded, learned, digest_source = (sources["loaded.rs"], sources["learned.rs"],
+                                      sources["digest.rs"])
+    predict = rust_function(loaded, b"pub fn predict(")
+    fragments = {
+        "original_fragments/predict_impl.rs": b"impl LoadedTabularOperatorV1 {\n"
+            + predict.replace(b"predict(", b"predict_original(", 1) + b"\n}\n",
+        "original_fragments/validator.rs":
+            rust_function(learned, b"pub(crate) fn validate_tabular_artifact(") + b"\n",
+        "original_fragments/round_ratio.rs":
+            rust_function(learned, b"fn round_ratio(") + b"\n",
+        "original_fragments/encoder.rs":
+            rust_function(loaded, b"pub fn encode_tabular_payload_v1(") + b"\n",
+        "original_fragments/put_id.rs":
+            rust_function(loaded, b"fn put_id(") + b"\n",
+        "original_fragments/tabular_types.rs": b"\n".join([
+            original_struct(learned, name) for name in
+            ("TabularOperatorCellV1", "TabularOperatorArtifactV1",
+             "TabularOperatorPredictionV1")
+        ] + [original_struct(loaded, "LoadedTabularOperatorV1")]) + b"\n",
+    }
+    representation = (
+        b"#[derive(Clone, Copy, Eq, Hash, Ord, PartialEq, PartialOrd)]\n"
+        b"pub struct Digest32([u8; 32]);")
+    zero = b"pub const ZERO: Self = Self([0; 32]);"
+    require(digest_source.count(representation) == digest_source.count(zero) == 1,
+            "original digest representation/constant differ")
+    methods = (b"pub const fn from_array(", b"pub const fn as_array(",
+               b"pub const fn into_array(", b"pub fn is_zero(")
+    fragments["original_fragments/digest_values.rs"] = (
+        b"use std::fmt;\n" + representation + b"\nimpl Digest32 {\n" + zero + b"\n"
+        + b"\n".join(rust_function(digest_source, marker) for marker in methods)
+        + b"\n}\n" + rust_function(digest_source, b"impl fmt::Debug for Digest32 {")
+        + b"\n" + rust_function(digest_source, b"impl fmt::Display for Digest32 {")
+        + b"\n")
+    return fragments
+
+
 def admit_original_reference(bindings):
     require(isinstance(ORIGINAL_PROOF_SHA256, str) and len(ORIGINAL_PROOF_SHA256) == 64,
             "original Rust reference proof has not been frozen")
     proof = json.loads(bind_input(bindings, FIXTURES / "original-reference.json",
                                   ORIGINAL_PROOF_SHA256))
-    require(proof["schema"] == "codex.hia.tabular-grid.original-rust-reference.v1"
+    require(proof["schema"] == "codex.hia.tabular-grid.original-rust-reference.v3"
             and proof["historical_qualification_transferred"] is False,
             "original reference proof schema differs")
-    names = {"scalar_gate.py", "raw_gate.py", "tail_gate.py", "original_lookup.rs",
-             "original_types.rs", "lookup_common.rs", "fixture.rs"}
-    require({row["path"] for row in proof["files"]} == names
-            and len(proof["files"]) == len(names), "exact fixture set")
-    for row in proof["files"]:
-        raw = bind_input(bindings, FIXTURES / row["path"], row["sha256"])
-        require(len(raw) == row["bytes"], "original fixture length differs")
-    for row in proof["current_original_source_files"]:
-        path = Path(row["path"])
-        require(not path.is_absolute() and ".." not in path.parts,
-                "relative original source path required")
+    gates = {"scalar_gate.py", "raw_gate.py", "tail_gate.py"}
+    drivers = {"original_lookup.rs", "original_types.rs", "lookup_common.rs", "fixture.rs"}
+    for key, names in (("files", gates), ("driver_sources", drivers)):
+        require({row["path"] for row in proof[key]} == names
+                and len(proof[key]) == len(names), "exact current fixture set")
+        for row in proof[key]:
+            require(set(row) == {"path", "bytes", "sha256"}, "current fixture fields differ")
+            raw = bind_input(bindings, FIXTURES / row["path"], row["sha256"])
+            require(len(raw) == row["bytes"], "current fixture length differs")
+    sources = {}
+    rows = proof["retained_original_source_files"]
+    require(len(rows) == 6, "exact original frozen file count")
+    for row in rows:
+        require(row["source_revision"] == "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+                "receiving original revision differs")
+        path = Path(row["fixture"])
+        require(not path.is_absolute() and ".." not in path.parts
+                and path.name.endswith(".rs.txt"), "frozen Rust source data required")
         raw = bind_input(bindings, ROOT / path, row["sha256"])
         require(len(raw) == row["bytes"], "original source length differs")
-    common = bind_input(bindings, FIXTURES / "lookup_common.rs")
-    current_learned = bind_input(bindings,
-        ROOT / "codex-rs/hepta-bellman-operator/src/learned.rs")
-    current_loaded = bind_input(bindings,
-        ROOT / "codex-rs/hepta-bellman-operator/src/loaded.rs")
-    for marker in (b"pub(crate) fn validate_tabular_artifact(", b"fn round_ratio("):
-        require(rust_function(common, marker) == rust_function(current_learned, marker),
-                "reference validator differs from current original source")
-    for marker in (b"pub fn encode_tabular_payload_v1(", b"fn put_id("):
-        require(rust_function(common, marker) == rust_function(current_loaded, marker),
-                "reference encoder differs from current original source")
-    original = rust_function(common, b"pub fn predict_original(").replace(
-        b"predict_original(", b"predict(", 1)
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        require(blob == row["git_blob"], "original source Git blob differs")
+        name = Path(row["source_path"]).name
+        require(name not in sources, "duplicate original source basename")
+        sources[name] = raw
+    fragments = derive_original_fragments(sources)
+    expected = proof["generated_original_fragments"]
+    require(len(expected) == len(fragments)
+            and {row["path"] for row in expected} == set(fragments),
+            "exact original fragment inventory required")
+    for row in expected:
+        require(set(row) == {"path", "bytes", "sha256"}, "original fragment fields differ")
+        raw = fragments[row["path"]]
+        require(len(raw) == row["bytes"] and digest(raw) == row["sha256"],
+                "exact original fragment identity differs")
+    original = rust_function(sources["loaded.rs"], b"pub fn predict(")
     require(len(original) == proof["original_predict"]["bytes"]
             and digest(original) == proof["original_predict"]["sha256"],
             "original complete prediction changed")
@@ -103,6 +165,57 @@ def admit_original_reference(bindings):
             and b'#[cfg(not(feature = "hia-native"))]\n' + tail in current,
             "retained default search and complete prediction differ")
     return proof
+
+
+def materialize_original_reference(directory, proof, report, bindings):
+    """Create a private, exact source tree; never mutate repository fixtures."""
+    root = directory / "source"
+    root.mkdir(mode=0o700)
+    restored, drivers, derived = [], [], []
+    sources = {}
+
+    def write(relative, data, expected):
+        relative = Path(relative)
+        require(not relative.is_absolute() and ".." not in relative.parts,
+                "relative materialized source path required")
+        target = root / relative
+        target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        actual = bind_input(bindings, target, expected)
+        require(actual == data, "materialized source differs")
+        return identity(target)
+
+    for row in proof["retained_original_source_files"]:
+        data = bind_input(bindings, ROOT / row["fixture"], row["sha256"])
+        require(len(data) == row["bytes"], "original source extent differs")
+        name = Path(row["source_path"]).name
+        require(name not in sources, "duplicate restored original source")
+        sources[name] = data
+        actual = write("original_sources/" + name, data, row["sha256"])
+        restored.append({"source_fixture": row["fixture"],
+                         "original_git_blob": row["git_blob"], **actual})
+    for row in proof["driver_sources"]:
+        data = bind_input(bindings, FIXTURES / row["path"], row["sha256"])
+        require(len(data) == row["bytes"], "current driver extent differs")
+        drivers.append({"source_fixture": row["path"],
+                        **write(row["path"], data, row["sha256"])})
+    fragments = derive_original_fragments(sources)
+    require(set(fragments) == {row["path"] for row in proof["generated_original_fragments"]},
+            "exact generated original fragment inventory required")
+    for row in proof["generated_original_fragments"]:
+        data = fragments[row["path"]]
+        require(len(data) == row["bytes"] and digest(data) == row["sha256"],
+                "derived original fragment differs")
+        derived.append(write(row["path"], data, row["sha256"]))
+    report["original_reference_materialization"] = {
+        "source_root": str(root), "restored_original_sources": restored,
+        "current_drivers": drivers, "derived_original_fragments": derived,
+        "repository_fixture_bytes_changed": False,
+    }
+    return root
 
 
 def command(report, bindings, directory, name, argv, env, timeout):
@@ -135,8 +248,10 @@ def compile_original_references(args, report, bindings):
     directory = args.report.parent / (args.report.stem + "-original-rust")
     require(not directory.exists(), "new original-reference output required")
     directory.mkdir(mode=0o700)
+    original_source_root = materialize_original_reference(directory, proof, report, bindings)
     env = dict(os.environ, RUSTUP_TOOLCHAIN="1.96.0", CARGO_NET_OFFLINE="true")
-    launcher = shutil.which("rustc")
+    requested = os.environ.get("HIA_ORACLE_RUSTC", "rustc")
+    launcher = shutil.which(requested) or requested
     require(launcher is not None, "installed original Rust 1.96.0 is required")
     bind_input(bindings, Path(launcher))
     sysroot = command(report, bindings, directory, "rust-sysroot",
@@ -156,12 +271,12 @@ def compile_original_references(args, report, bindings):
         types = directory / ("libcodex_hepta_types_O" + str(level) + ".rlib")
         command(report, bindings, directory, "types-O" + str(level),
             flags + ["--crate-type=rlib", "--crate-name=codex_hepta_types",
-                     str(FIXTURES / "original_types.rs"), "-o", str(types)], env, 120)
+                     str(original_source_root / "original_types.rs"), "-o", str(types)], env, 120)
         bind_input(bindings, types)
         output = directory / ("original_lookup_O" + str(level))
         command(report, bindings, directory, "lookup-O" + str(level),
             flags + ["--extern", "codex_hepta_types=" + str(types),
-                     str(FIXTURES / "original_lookup.rs"), "-o", str(output)], env, 120)
+                     str(original_source_root / "original_lookup.rs"), "-o", str(output)], env, 120)
         bind_input(bindings, output)
         outputs.append(output)
         report.setdefault("built_original_reference_binaries", []).append(
@@ -210,6 +325,56 @@ def load_fixture(path, name, bindings, expected):
     return module
 
 
+QUALIFICATION_PATHS = (
+    'codex-rs/hepta-bellman-operator/src/loaded.rs',
+    'codex-rs/hepta-bellman-operator/src/learned.rs',
+    'codex-rs/hepta-bellman-operator/src/loaded_tests.rs',
+    'codex-rs/hepta-bellman-operator/src/learned_tests.rs',
+    'codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs',
+    'codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs',
+    'codex-rs/hepta-agentd/src/cognitive_ranker.rs',
+    'codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs',
+    'codex-rs/hepta-agentd/src/cognitive_context_core.rs',
+    'codex-rs/utils/hia-native/src/tabular_grid_lookup.rs',
+    'hia/tests/test_tabular_grid_lookup_abi.py',
+    'hia/tests/fixtures/tabular_grid_lookup/original-reference.json',
+    'hia/tests/fixtures/tabular_grid_lookup/scalar_gate.py',
+    'hia/tests/fixtures/tabular_grid_lookup/raw_gate.py',
+    'hia/tests/fixtures/tabular_grid_lookup/tail_gate.py',
+    'hia/tests/fixtures/tabular_grid_lookup/original_lookup.rs',
+    'hia/tests/fixtures/tabular_grid_lookup/original_types.rs',
+    'hia/tests/fixtures/tabular_grid_lookup/lookup_common.rs',
+    'hia/tests/fixtures/tabular_grid_lookup/fixture.rs',
+    'hia/tests/fixtures/tabular_grid_lookup/original_sources/bounded.rs.txt',
+    'hia/tests/fixtures/tabular_grid_lookup/original_sources/identity.rs.txt',
+    'hia/tests/fixtures/tabular_grid_lookup/original_sources/fixed.rs.txt',
+    'hia/tests/fixtures/tabular_grid_lookup/original_sources/digest.rs.txt',
+    'hia/tests/fixtures/tabular_grid_lookup/original_sources/learned.rs.txt',
+    'hia/tests/fixtures/tabular_grid_lookup/original_sources/loaded.rs.txt',
+)
+
+
+def admit_current_sources(report, bindings):
+    contract = json.loads(bind_input(bindings, ROOT / "hia/tabular_grid_lookup.buffer_contract.json"))
+    source = bind_input(bindings, ROOT / "hia/tabular_grid_lookup.hepta", contract["source_sha256"])
+    require(len(source) == contract["source_bytes"], "receiving grid source length differs")
+    rows = contract.get("qualification_sources")
+    require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+            and [row.get("path") for row in rows] == list(QUALIFICATION_PATHS),
+            "receiving grid qualification source inventory differs")
+    for row in rows:
+        require(set(row) == {"path", "bytes", "sha256"}, "qualification source fields differ")
+        path = ROOT / row["path"]
+        require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
+        data = bind_input(bindings, path, row["sha256"])
+        require(len(data) == row["bytes"], "receiving grid source length differs: " + row["path"])
+    require(json.loads((ROOT / "hia/toolchain.json").read_bytes())["revision"]
+            == contract["compiler_pin"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
+            and json.loads((ROOT / "hia/toolchain.json").read_bytes())["bootstrap_sha256"]
+            == "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a", "receiving grid parent/compiler differs")
+    report["current_qualification_sources"] = rows
+
+
 def run(args):
     require(not args.report.exists(), "new complete report required")
     args = argparse.Namespace(**vars(args))
@@ -222,6 +387,7 @@ def run(args):
     bindings = {}
     complete = False
     try:
+        admit_current_sources(report, bindings)
         complete = select_native_inputs(args, report, bindings)
         references = compile_original_references(args, report, bindings)
         scalar = FIXTURES / "scalar_gate.py"

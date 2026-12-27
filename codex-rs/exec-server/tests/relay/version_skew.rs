@@ -14,7 +14,6 @@ use codex_exec_server::CODEX_EXEC_SERVER_URL_ENV_VAR;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
@@ -84,7 +83,17 @@ fn version_skew_binaries() -> Result<Option<(PathBuf, PathBuf)>> {
 }
 
 async fn assert_noise_version_skew(app_binary: &Path, executor_binary: &Path) -> Result<()> {
-    let codex_home = TempDir::new()?;
+    // The SQLite state runtime requires an owner-controlled home.
+    #[cfg(unix)]
+    let codex_home = {
+        use std::os::unix::fs::PermissionsExt;
+
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()?
+    };
+    #[cfg(not(unix))]
+    let codex_home = tempfile::tempdir()?;
     let model = mock_model(codex_home.path()).await?;
     let model_url = model.uri();
     std::fs::write(

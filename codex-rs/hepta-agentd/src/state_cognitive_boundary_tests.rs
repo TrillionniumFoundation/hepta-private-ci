@@ -89,7 +89,7 @@ async fn native_boundary_preserves_the_live_owner_and_does_not_enter_recovery() 
         .expect("owner lock")
         .clone()
         .expect("owner retained");
-    assert!(Arc::ptr_eq(&retained, &store));
+    assert!(Arc::ptr_eq(&retained.read_store, &store));
     assert!(!state.is_fenced().expect("generation remains unfenced"));
     assert_eq!(
         store

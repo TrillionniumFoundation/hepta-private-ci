@@ -119,6 +119,47 @@ class Probe:
             require(buffers[2][:len(GUARD)]==before[2][:len(GUARD)] and buffers[2][len(GUARD)+16:]==before[2][len(GUARD)+16:],'native cell bounds workspace boundary changed')
         return bytes(buffers[1][len(GUARD):len(GUARD)+16]) if returned==16 else returned
 
+QUALIFICATION_PATHS = (
+    'codex-rs/hepta-bellman-operator/src/learned.rs',
+    'codex-rs/hepta-bellman-operator/src/learned_tests.rs',
+    'codex-rs/hepta-bellman-operator/src/loaded.rs',
+    'codex-rs/hepta-bellman-operator/src/loaded_tests.rs',
+    'codex-rs/hepta-bellman-operator/src/learned_strict.rs',
+    'codex-rs/hepta-bellman-operator/src/dataset_bound.rs',
+    'codex-rs/hepta-agentd/src/cognitive_ranker.rs',
+    'codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs',
+    'codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs',
+    'codex-rs/utils/hia-native/src/tabular_cell_bounds.rs',
+    'hia/tests/tabular_cell_bounds_original.py',
+    'hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt',
+    'hia/tests/test_tabular_cell_bounds_abi.py',
+)
+
+def current_sources(source, report):
+    contract_path = ROOT / "hia/tabular_cell_bounds.buffer_contract.json"
+    contract = json.loads(contract_path.read_bytes())
+    require(contract["schema"] == "codex.hia.tabular-cell-bounds-buffer-contract.v1"
+            and contract["source_bytes"] == source.stat().st_size
+            and contract["source_sha256"] == sha(source), "current numeric kernel/contract differs")
+    rows = contract.get("qualification_sources")
+    require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+            and [row.get("path") for row in rows] == list(QUALIFICATION_PATHS),
+            "current numerical source inventory differs")
+    bound = {str(contract_path): sha(contract_path)}
+    for row in rows:
+        require(set(row) == {"path", "bytes", "sha256"}, "qualification source fields differ")
+        path = ROOT / row["path"]
+        require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
+        require(path.stat().st_size == row["bytes"] and sha(path) == row["sha256"],
+                "current numerical qualification source changed: " + row["path"])
+        bound[str(path)] = row["sha256"]
+    require(json.loads((ROOT / "hia/toolchain.json").read_bytes())["revision"]
+            == contract["hepta_revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
+            and json.loads((ROOT / "hia/toolchain.json").read_bytes())["bootstrap_sha256"]
+            == "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a", "current numeric integration/compiler binding differs")
+    report["current_qualification_sources"] = rows
+    return bound
+
 def run(args):
     started=time.monotonic();report_path=args.report.resolve()
     require(not report_path.exists(),'cell-bounds report already exists')
@@ -138,6 +179,7 @@ def run(args):
             library=args.development_library.resolve();symbol=args.development_symbol
             report['development_scope']='Isolated numerical native differential; full product and owner qualification are separate.'
         bound={str(p):sha(p) for p in (source,library,Path(__file__).resolve(),ROOT/'hia/tests/tabular_cell_bounds_original.py')}
+        bound.update(current_sources(source,report))
         report['source_and_library']=bound
         binary,oracle_inputs=build_original(work/'oracle',report)
         input_path,count,small,groups=corpus(work)

@@ -1,0 +1,82 @@
+// Same module as the complete original evaluator; every transition calls its
+// unchanged aggregate_values. The resulting prefix state is retained on error.
+pub(crate) fn original_raw_frame(input: &[u8]) -> Result<crate::wire::FrameOutput, String> {
+    use crate::wire::{count, require, signed, word, words};
+    require(word(input, 0)? == 1, "aggregation version differs")?;
+    let slots = count(input, 8, 80)?;
+    let updates = count(input, 16, 32768)?;
+    require(word(input, 24)? == 0, "aggregation reserved word differs")?;
+    require(input.len() == 32 + slots * 24 + updates * 16, "aggregation input extent differs")?;
+    let mut axes = Vec::with_capacity(slots);
+    let mut rules = BTreeMap::new();
+    let mut states = BTreeMap::new();
+    for index in 0..slots {
+        let offset = 32 + index * 24;
+        let operator = match word(input, offset)? {
+            1 => AggregationOperator::Sum,
+            2 => AggregationOperator::Maximum,
+            3 => AggregationOperator::Minimum,
+            4 => AggregationOperator::RequireEqual,
+            _ => return Err("aggregation operator outside raw domain".to_owned()),
+        };
+        let present = word(input, offset + 8)?;
+        require(present <= 1, "aggregation presence outside raw domain")?;
+        let value = signed(input, offset + 16)?;
+        require(present == 1 || value == 0, "absent aggregation value is not canonical")?;
+        let axis = StableId::new(format!("slot-{index:02}")).map_err(|e| e.to_string())?;
+        require(rules.insert(axis.clone(), operator).is_none(), "duplicate synthetic axis")?;
+        if present == 1 { states.insert(axis.clone(), FixedQ32::from_raw(value)); }
+        axes.push(axis);
+    }
+    // Validate the entire raw domain first. Native protocol refusals are a
+    // separate gate and are never represented here as Rust domain errors.
+    let mut incoming = Vec::with_capacity(updates);
+    for index in 0..updates {
+        let offset = 32 + slots * 24 + index * 16;
+        let slot = usize::try_from(word(input, offset)?).map_err(|_| "slot exceeds usize")?;
+        require(slot < slots, "update references a missing slot")?;
+        incoming.push((slot, signed(input, offset + 8)?));
+    }
+    let mut status = 0_u64;
+    let mut applied = u64::try_from(updates).map_err(|_| "update count exceeds u64")?;
+    let mut failed_slot = u64::MAX;
+    let mut original_error = None;
+    for (index, (slot, value)) in incoming.into_iter().enumerate() {
+        let result = aggregate_values(
+            &mut states,
+            vec![AxisValue { axis: axes[slot].clone(), value: FixedQ32::from_raw(value) }],
+            &rules,
+        );
+        if let Err(error) = result {
+            status = match &error {
+                NduError::Arithmetic => 1,
+                NduError::AggregationConflict(_) => 2,
+                _ => return Err(format!("unexpected original aggregation error: {error:?}")),
+            };
+            applied = u64::try_from(index).map_err(|_| "update index exceeds u64")?;
+            failed_slot = u64::try_from(slot).map_err(|_| "slot index exceeds u64")?;
+            original_error = Some(error);
+            break;
+        }
+    }
+    let mut raw = words(&[
+        1, u64::try_from(slots).map_err(|_| "slot count exceeds u64")?,
+        status, applied, failed_slot, 0,
+    ]);
+    for axis in &axes {
+        match states.get(axis) {
+            Some(value) => {
+                raw.extend_from_slice(&1_u64.to_le_bytes());
+                raw.extend_from_slice(&value.raw().to_le_bytes());
+            }
+            None => {
+                raw.extend_from_slice(&0_u64.to_le_bytes());
+                raw.extend_from_slice(&0_i64.to_le_bytes());
+            }
+        }
+    }
+    let witness = format!(
+        "original_function=evaluator::aggregate_values\noriginal_error={original_error:?}\noriginal_states={states:?}\n"
+    ).into_bytes();
+    Ok(crate::wire::FrameOutput { raw, witness })
+}

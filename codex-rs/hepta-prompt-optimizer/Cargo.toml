@@ -14,6 +14,12 @@ doctest = false
 hia-native = [
     "codex-hepta-kg/hia-native",
     "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/prompt-request-admission",
+    "codex-utils-hia-native/prompt-portfolio-selection",
+]
+
+hia-oracle-components = [
+    "hia-native",
     "codex-utils-hia-native/prompt-portfolio-step",
 ]
 
@@ -21,15 +27,15 @@ hia-native = [
 workspace = true
 
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-kg = { path = "../hepta-kg" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-prompt-registry = { path = "../hepta-prompt-registry" }
 codex-hepta-types = { path = "../hepta-types" }
 
-codex-utils-hia-native = { workspace = true, optional = true }
 
 [dev-dependencies]
-codex-hepta-contracts = { path = "../hepta-contracts" }
 pretty_assertions = { workspace = true }
+codex-hepta-contracts = { path = "../hepta-contracts" }
 tempfile = { workspace = true }
 ed25519-dalek = { workspace = true }

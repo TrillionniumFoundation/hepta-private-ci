@@ -1,6 +1,7 @@
 """Exercise scoped formatting with the host's real rustfmt and Cargo tools."""
 
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import os
@@ -135,21 +136,152 @@ class RealRustfmtTests(unittest.TestCase):
 
     def retained_lookup_references(self):
         relative = Path("hia/tests/fixtures/tabular_grid_lookup")
-        original = Path(__file__).resolve().parents[1] / relative
         destination = self.root / relative
         destination.mkdir(parents=True)
-        manifest = original / "original-reference.json"
-        document = json.loads(manifest.read_bytes())
-        (destination / manifest.name).write_bytes(manifest.read_bytes())
+        manifest = destination / "original-reference.json"
+        document = {
+            "schema": "codex.hia.tabular-grid.original-rust-reference.v1",
+            "files": [],
+        }
         paths = []
-        for row in document["files"]:
-            if Path(row["path"]).suffix == ".rs":
-                source = original / row["path"]
-                target = destination / row["path"]
-                target.write_bytes(source.read_bytes())
-                paths.append(target)
+        for index, name in enumerate(
+            (
+                "fixture.rs",
+                "lookup_common.rs",
+                "original_lookup.rs",
+                "original_types.rs",
+            )
+        ):
+            # Legacy-v1 policy is still covered independently of the repository's
+            # current v3 authored-driver and frozen-data layout.
+            raw = f"pub fn original_{index}( ) {{}}\n".encode()
+            target = destination / name
+            target.write_bytes(raw)
+            document["files"].append(
+                {
+                    "path": name,
+                    "bytes": len(raw),
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                }
+            )
+            paths.append(target)
+        manifest.write_text(json.dumps(document))
         self.assertEqual(len(paths), 4)
-        return destination / manifest.name, paths
+        return manifest, paths
+
+    def current_lookup_references(self):
+        relative = Path("hia/tests/fixtures/tabular_grid_lookup")
+        repository = Path(__file__).resolve().parents[1]
+        original = repository / relative / "original-reference.json"
+        manifest = self.root / relative / original.name
+        manifest.parent.mkdir(parents=True)
+        manifest.write_bytes(original.read_bytes())
+        document = json.loads(original.read_bytes())
+        drivers, frozen = [], []
+        for row in [*document["driver_sources"], *document["files"]]:
+            target = self.root / relative / row["path"]
+            target.write_bytes((repository / relative / row["path"]).read_bytes())
+            if row in document["driver_sources"]:
+                drivers.append(target)
+        for row in document["retained_original_source_files"]:
+            target = self.root / row["fixture"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((repository / row["fixture"]).read_bytes())
+            frozen.append(target)
+        return manifest, drivers, frozen
+
+    def test_v3_authored_drivers_and_neighbor_stay_in_normal_format_scope(self):
+        _, drivers, frozen = self.current_lookup_references()
+        immutable = {path: path.read_bytes() for path in frozen}
+        fixture = next(path for path in drivers if path.name == "fixture.rs")
+        fixture.write_bytes(
+            fixture.read_bytes().replace(b"fn key_name(", b"fn key_name (", 1)
+        )
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        neighbor = drivers[0].with_name("current_product.rs")
+        neighbor.write_bytes(b"pub fn neighbor( ) {}\n")
+        paths = [*drivers, product, neighbor]
+        group = self.group(paths, check=False)
+        self.assertEqual(
+            [command.args[-1] for command in group.commands], sorted(map(str, paths))
+        )
+        result, _ = self.run_group(group)
+        self.assertEqual(result.returncode, 0, result.output)
+        self.assertIn(b"fn key_name(", fixture.read_bytes())
+        self.assertEqual(neighbor.read_bytes(), b"pub fn neighbor() {}\n")
+        self.assertEqual({path: path.read_bytes() for path in frozen}, immutable)
+        checked, _ = self.run_group(self.group(paths, check=True))
+        self.assertEqual(checked.returncode, 0, checked.output)
+
+    def test_v3_checks_every_frozen_original_before_formatting_any_driver(self):
+        _, drivers, frozen = self.current_lookup_references()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        for source in frozen:
+            before = source.read_bytes()
+            source.write_bytes(before + b"\n")
+            for check in (False, True):
+                with self.subTest(source=source.name, check=check):
+                    with self.assertRaisesRegex(
+                        ValueError, "retained Rust reference drift"
+                    ):
+                        self.group([product, drivers[0]], check=check)
+                    self.assertEqual(product.read_bytes(), b"pub fn product( ) {}\n")
+            source.write_bytes(before)
+
+    def test_v3_cannot_rebind_original_authority_or_expand_driver_exemptions(self):
+        manifest, drivers, frozen = self.current_lookup_references()
+        before = manifest.read_bytes()
+        for kind in (
+            "rehash-original",
+            "original-revision",
+            "missing-driver",
+            "extra-driver",
+            "driver-fields",
+            "policy",
+        ):
+            with self.subTest(kind=kind):
+                changed = json.loads(before)
+                if kind == "rehash-original":
+                    changed["retained_original_source_files"][0]["sha256"] = "0" * 64
+                elif kind == "original-revision":
+                    changed["receiving_original_base"]["head"] = "a" * 40
+                elif kind == "missing-driver":
+                    changed["driver_sources"].pop()
+                elif kind == "extra-driver":
+                    changed["driver_sources"].append(
+                        {
+                            "path": "extra.rs",
+                            "bytes": 1,
+                            "sha256": "0" * 64,
+                        }
+                    )
+                elif kind == "driver-fields":
+                    changed["driver_sources"][0]["bytes"] = True
+                else:
+                    changed["driver_source_policy"][
+                        "frozen_original_source_rows_mutable"
+                    ] = True
+                manifest.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "retained Rust reference"):
+                    self.group(drivers, check=False)
+                manifest.write_bytes(before)
+        frozen[-1].unlink()
+        with self.assertRaisesRegex(ValueError, "retained Rust reference source path"):
+            self.group(drivers[:1], check=True)
+
+    def test_v3_allows_only_declared_driver_hash_rebinding_after_formatting(self):
+        manifest, drivers, frozen = self.current_lookup_references()
+        before = {path: path.read_bytes() for path in frozen}
+        document = json.loads(manifest.read_bytes())
+        for row in document["driver_sources"]:
+            source = manifest.parent / row["path"]
+            source.write_bytes(source.read_bytes() + b"\n")
+            row["bytes"] = source.stat().st_size
+            row["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+        manifest.write_text(json.dumps(document))
+        group = self.group(drivers, check=False)
+        self.assertEqual(len(group.commands), 4)
+        self.assertEqual({path: path.read_bytes() for path in frozen}, before)
 
     def test_retained_oracles_stay_exact_while_product_and_neighbor_are_formatted(self):
         _, references = self.retained_lookup_references()

@@ -372,6 +372,78 @@ def formatting_configuration_changed(path: str, base: str | None = None) -> bool
     return previous != current
 
 
+def format_managed_lookup_drivers(
+    document: dict, directory: Path, names: set[str]
+) -> None:
+    """Admit v3 frozen originals while leaving its four authored drivers in scope."""
+    drivers = document.get("driver_sources")
+    if (
+        not isinstance(drivers, list)
+        or len(drivers) != len(names)
+        or any(
+            not isinstance(row, dict)
+            or set(row) != {"path", "bytes", "sha256"}
+            or not isinstance(row["path"], str)
+            or type(row["bytes"]) is not int
+            or row["bytes"] <= 0
+            or not isinstance(row["sha256"], str)
+            or len(row["sha256"]) != 64
+            or any(character not in "0123456789abcdef" for character in row["sha256"])
+            for row in drivers
+        )
+        or {row["path"] for row in drivers} != names
+    ):
+        raise ValueError("invalid retained Rust reference driver inventory")
+
+    # V3 explicitly permits rebinding only the authored drivers' byte count and
+    # SHA256 after normal formatting. Pin every other manifest field, including
+    # exact original Git identities, historical evidence and derived fragments.
+    immutable = {
+        **document,
+        "driver_sources": [{"path": row["path"]} for row in drivers],
+    }
+    canonical = json.dumps(
+        immutable, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode()
+    if hashlib.sha256(canonical).hexdigest() != (
+        "141a585edf21212684d771afe11d89ba6a617994aada4985d0ef731fc5e1618b"
+    ):
+        raise ValueError("retained Rust reference immutable authority differs")
+
+    for row in drivers:
+        source = REPO_ROOT / directory / row["path"]
+        if (
+            source.is_symlink()
+            or not source.is_file()
+            or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+        ):
+            raise ValueError("invalid retained Rust reference driver path")
+
+    frozen = [
+        (Path(row["fixture"]), row)
+        for row in document["retained_original_source_files"]
+    ]
+    gates = [(directory / row["path"], row) for row in document["files"]]
+    for relative, row in [*frozen, *gates]:
+        source = REPO_ROOT / relative
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or source.is_symlink()
+            or not source.is_file()
+            or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+        ):
+            raise ValueError("invalid retained Rust reference source path")
+        raw = source.read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if (
+            len(raw) != row["bytes"]
+            or hashlib.sha256(raw).hexdigest() != row["sha256"]
+            or ("git_blob" in row and blob != row["git_blob"])
+        ):
+            raise ValueError(f"retained Rust reference drift: {relative}")
+
+
 def retained_rust_reference_paths(paths: set[str]) -> set[str]:
     """Keep byte-pinned lookup oracles unchanged, without exempting their directory."""
     directory = Path("hia/tests/fixtures/tabular_grid_lookup")
@@ -388,6 +460,11 @@ def retained_rust_reference_paths(paths: set[str]) -> set[str]:
     manifest = REPO_ROOT / directory / "original-reference.json"
     try:
         document = json.loads(manifest.read_bytes())
+        if isinstance(document, dict) and document.get("schema") == (
+            "codex.hia.tabular-grid.original-rust-reference.v3"
+        ):
+            format_managed_lookup_drivers(document, directory, names)
+            return set()
         if (
             not isinstance(document, dict)
             or document.get("schema")

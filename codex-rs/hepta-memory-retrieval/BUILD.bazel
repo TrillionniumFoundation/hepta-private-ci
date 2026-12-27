@@ -1,6 +1,9 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:hia_gnu_consumers.bzl", "hia_gnu_crate")
 
 codex_rust_crate(
     name = "hepta-memory-retrieval",
     crate_name = "codex_hepta_memory_retrieval",
 )
+
+hia_gnu_crate(role = "retrieval")

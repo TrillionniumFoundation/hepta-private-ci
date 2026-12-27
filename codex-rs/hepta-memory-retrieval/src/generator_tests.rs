@@ -756,3 +756,6 @@ fn engram_execution_errors_preserve_native_boundary_after_generator_admission() 
         Err(GeneratorErrorV1::DigestMismatch("generator_receipt"))
     );
 }
+
+#[path = "generator_order_tests.rs"]
+mod order_tests;

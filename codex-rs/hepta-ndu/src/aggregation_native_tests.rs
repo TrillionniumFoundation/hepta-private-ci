@@ -461,3 +461,188 @@ fn aggregation_native_public_candidate_limit_follows_numerical_errors() {
         NduError::Arithmetic
     ));
 }
+
+// Source-only successor tests. These run only inside the existing native
+// aggregation test module; no production injection or owner API is added.
+fn aggregation_wire_word(bytes: &[u8], word_index: usize) -> u64 {
+    let start = must(
+        word_index
+            .checked_mul(/*rhs*/ 8)
+            .ok_or("word offset overflow"),
+    );
+    let end = must(start.checked_add(/*rhs*/ 8).ok_or("word extent overflow"));
+    let value = must(bytes.get(start..end).ok_or("truncated aggregation word"));
+    u64::from_le_bytes(must(value.try_into()))
+}
+
+#[test]
+fn aggregation_native_70000_updates_carry_every_typed_slot_across_three_chunks() {
+    let (profile, policy) = fixture([
+        AggregationOperator::Sum,
+        AggregationOperator::Maximum,
+        AggregationOperator::Minimum,
+        AggregationOperator::RequireEqual,
+    ]);
+    let input = (0..875)
+        .map(|organ| {
+            contribution(
+                "candidate",
+                organ,
+                [(organ % 3) as i64 - 1, organ as i64, -(organ as i64), 17],
+            )
+        })
+        .collect::<Vec<_>>();
+    let expected_extents = [32768_usize, 32768, 4464];
+    let mut calls = 0_usize;
+    let mut previous_states: Option<Vec<(u64, u64)>> = None;
+    let actual = group_with(
+        input.clone(),
+        &profile,
+        &policy,
+        |source, output, workspace| {
+            let slots = must(usize::try_from(aggregation_wire_word(
+                source, /*word_index*/ 1,
+            )));
+            let updates = must(usize::try_from(aggregation_wire_word(
+                source, /*word_index*/ 2,
+            )));
+            assert_eq!(slots, 80);
+            assert_eq!(updates, expected_extents[calls]);
+            assert_eq!(source.len(), 32 + 24 * slots + 16 * updates);
+            assert!(source.len() <= 526240);
+            assert_eq!(output.len(), 48 + 16 * slots);
+            assert_eq!(workspace.len(), 16 * slots);
+            for index in 0..slots {
+                let current = (
+                    aggregation_wire_word(source, 5 + 3 * index),
+                    aggregation_wire_word(source, 6 + 3 * index),
+                );
+                let expected = previous_states
+                    .as_ref()
+                    .map_or(/*default*/ (0, 0), |states| states[index]);
+                assert_eq!(current, expected, "typed chunk lost state for slot {index}");
+            }
+            let written = codex_utils_hia_native::ndu_aggregation(source, output, workspace)?;
+            assert_eq!(written as usize, output.len());
+            assert_eq!(aggregation_wire_word(output, /*word_index*/ 2), 0);
+            assert_eq!(
+                aggregation_wire_word(output, /*word_index*/ 3),
+                updates as u64
+            );
+            previous_states = Some(
+                (0..slots)
+                    .map(|index| {
+                        (
+                            aggregation_wire_word(output, 6 + 2 * index),
+                            aggregation_wire_word(output, 7 + 2 * index),
+                        )
+                    })
+                    .collect(),
+            );
+            calls += 1;
+            Ok(written)
+        },
+    );
+    compare_groups(original_group(input, &profile, &policy), actual);
+    assert_eq!(calls, expected_extents.len());
+    assert_eq!(expected_extents.iter().sum::<usize>(), 70000);
+}
+
+#[test]
+fn aggregation_native_first_error_in_third_chunk_retains_typed_original_error() {
+    let (profile, policy) = fixture([
+        AggregationOperator::Sum,
+        AggregationOperator::RequireEqual,
+        AggregationOperator::Minimum,
+        AggregationOperator::Maximum,
+    ]);
+    let mut input = (0..875)
+        .map(|organ| contribution("candidate", organ, [0; 4]))
+        .collect::<Vec<_>>();
+    // Original normalization orders utility[0..8], then risk axes[0..32].
+    // 819 * 80 + 8 + 8 = 65536: the first update of the third native frame.
+    let changed = must(
+        input[819]
+            .risk
+            .iter_mut()
+            .find(|value| value.axis.as_str() == "axis-08")
+            .ok_or("fixed risk axis is missing"),
+    );
+    changed.value = FixedQ32::from_raw(/*raw*/ 1);
+    let mut calls = 0_usize;
+    let mut failure_header = None;
+    let actual = group_with(
+        input.clone(),
+        &profile,
+        &policy,
+        |source, output, workspace| {
+            let written = codex_utils_hia_native::ndu_aggregation(source, output, workspace)?;
+            calls += 1;
+            let status = aggregation_wire_word(output, /*word_index*/ 2);
+            if status != 0 {
+                failure_header = Some((
+                    status,
+                    aggregation_wire_word(output, /*word_index*/ 3),
+                    aggregation_wire_word(output, /*word_index*/ 4),
+                ));
+            }
+            Ok(written)
+        },
+    );
+    assert_eq!(
+        actual.as_ref().err(),
+        Some(&NduError::AggregationConflict("axis-08".to_owned()))
+    );
+    compare_groups(original_group(input, &profile, &policy), actual);
+    assert_eq!(calls, 3);
+    assert_eq!(failure_header, Some((2, 0, 16)));
+}
+
+#[test]
+fn aggregation_native_orders_cross_chunk_candidate_failures_by_original_request() {
+    let (profile, policy) = fixture([
+        AggregationOperator::Sum,
+        AggregationOperator::RequireEqual,
+        AggregationOperator::Minimum,
+        AggregationOperator::Maximum,
+    ]);
+    for a_first_at_failure in [false, true] {
+        let mut input = Vec::new();
+        for organ in 0..875 {
+            let mut z = contribution("z-original", organ, [0; 4]);
+            let mut a = contribution("a-sorted-first", organ, [0; 4]);
+            if organ == 600 {
+                z.utility[0].value = FixedQ32::from_raw(i64::MAX);
+            }
+            if organ == 601 {
+                z.utility[0].value = FixedQ32::from_raw(/*raw*/ 1);
+                a.risk[0].value = FixedQ32::from_raw(/*raw*/ 1);
+            }
+            if organ == 601 && a_first_at_failure {
+                input.extend([a, z]);
+            } else {
+                input.extend([z, a]);
+            }
+        }
+        let mut calls = 0_usize;
+        let actual = group_with(
+            input.clone(),
+            &profile,
+            &policy,
+            |source, output, workspace| {
+                calls += 1;
+                codex_utils_hia_native::ndu_aggregation(source, output, workspace)
+            },
+        );
+        let expected_error = if a_first_at_failure {
+            NduError::AggregationConflict("axis-31".to_owned())
+        } else {
+            NduError::Arithmetic
+        };
+        assert_eq!(actual.as_ref().err(), Some(&expected_error));
+        compare_groups(original_group(input, &profile, &policy), actual);
+        // Both candidates fail in their second frame; BTreeMap order is a,z,
+        // but the final error must use the original request's global ordinal.
+        assert_eq!(calls, 4);
+    }
+}

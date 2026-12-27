@@ -19,6 +19,8 @@ import sys
 import time
 import traceback
 
+from ndu_abi_worker import run as run_module
+
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 ONE, LOW, HIGH, LIMIT, U64 = 1 << 32, 1 << 28, 1 << 30, 4096, (1 << 64) - 1
@@ -186,14 +188,14 @@ class Probe:
         return bytes(buffers[1][len(GUARD):len(GUARD) + code]) if isinstance(expected, bytes) else code
 
 
-def run(args):
+def run_rational(args):
     started = time.monotonic()
     report_path = args.report.resolve()
     require(not report_path.exists(), "preference ABI report already exists")
     work = report_path.parent / (report_path.stem + "-work")
     work.mkdir(parents=True, exist_ok=False)
     report = {
-        "schema": "codex.hia.ndu-preference-abi.v1", "passed": False,
+        "schema": "codex.hia.ndu-preference-abi.v1", "reference_mode": "rational", "passed": False,
         "production_admission": False, "whole_product_qualified": False,
         "typed_Rust_consumer_qualified": False, "original_Rust_differential_executed": False,
         "reference": "Independent Fraction and nearest-even complete bounded iteration.",
@@ -341,6 +343,16 @@ def run(args):
     return 0 if report["passed"] else 1
 
 
+
+QUALIFICATION_PATHS = ('codex-rs/hepta-ndu/src/preference.rs', 'codex-rs/hepta-ndu/src/preference_tests.rs', 'codex-rs/hepta-ndu/src/preference_native.rs', 'codex-rs/hepta-ndu/src/preference_native_tests.rs', 'codex-rs/utils/hia-native/src/ndu_preference.rs', 'hia/tests/test_ndu_preference_abi.py', 'codex-rs/hepta-ndu/src/fixed.rs', 'codex-rs/hepta-ndu/src/preference_native_differential_tests.rs', 'hia/tests/fixtures/rewrite_ndu_original/preference.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/fixed.rs.txt', 'hia/tests/fixtures/rewrite_ndu_original/preference_tests.rs.txt')
+
+
+def run(args):
+    if getattr(args, "reference_mode", "original-rust") == "rational":
+        return run_rational(args)
+    return run_module('ndu_preference', args, QUALIFICATION_PATHS)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
@@ -348,5 +360,18 @@ if __name__ == "__main__":
     group.add_argument("--development-library", type=Path)
     parser.add_argument("--development-symbol", default="f0")
     parser.add_argument("--build-profile", choices=("current-locked",), default="current-locked")
+    parser.add_argument("--original-report", type=Path)
+    parser.add_argument("--original-report-sha256")
+    parser.add_argument("--candidate-identity", type=Path)
+    parser.add_argument("--candidate-identity-sha256")
     parser.add_argument("--report", type=Path, required=True)
-    raise SystemExit(run(parser.parse_args()))
+    parser.add_argument("--reference-mode", choices=("original-rust", "rational"),
+                        default="original-rust",
+                        help="Original Rust is the production ABI gate; rational runs the retained exact-arithmetic corpus.")
+    args = parser.parse_args()
+    if args.reference_mode == "original-rust":
+        for field in ("original_report", "original_report_sha256",
+                      "candidate_identity", "candidate_identity_sha256"):
+            if getattr(args, field) is None:
+                parser.error("--" + field.replace("_", "-") + " is required for the original Rust gate")
+    raise SystemExit(run(args))

@@ -174,11 +174,18 @@
   },
   "consumers": [
     "DurableOperationStore::claim_operation",
-    "DurableOperationStore::claim_next"
+    "DurableOperationStore::claim_next",
+    "DurableOperationStore::renew_claim (via durable_store::next_revision)",
+    "DurableOperationStore::authorize_dispatch (via durable_store::next_revision)",
+    "DurableOperationStore::adopt_unsettled_generation (via durable_store::next_revision)",
+    "durable_store::dispatch::record_dispatch_tx (via durable_store::next_revision)",
+    "durable_store::dispatch::mark_indeterminate_tx (via durable_store::next_revision)",
+    "durable_store::dispatch::release_not_dispatched_tx (via durable_store::next_revision)"
   ],
   "decision_placement": [
     "Exact: read operation state, outbox String and signed next_eligible; eligibility; raw ledger then outbox generation; generation; attempt decode and limit; fence decode and increment; revision decode and increment; deadline; destination decode; original SQL binds, commit and readback.",
-    "Queue: original clock guard and expired-lease recovery; existing SQL eligible-row selection and missing-row commit; scope/operation IDs and nonzero outbox generation; generation; attempt decode and limit with original quarantine commit; fence decode and increment; deadline; full original operation load; revision increment; original SQL binds, in-transaction readback and commit."
+    "Queue: original clock guard and expired-lease recovery; existing SQL eligible-row selection and missing-row commit; scope/operation IDs and nonzero outbox generation; generation; attempt decode and limit with original quarantine commit; fence decode and increment; deadline; full original operation load; revision increment; original SQL binds, in-transaction readback and commit.",
+    "Shared revision helper: next_revision uses only the existing full-width counter decision at the unchanged renew_claim, authorize_dispatch, adopt_unsettled_generation, record_dispatch_tx, mark_indeterminate_tx and release_not_dispatched_tx call sites. Earlier validation and replay/error priority, later signed SQL binds, SQL statement order and transaction ownership remain unchanged. This is library call routing; external product execution and candidate qualification remain separate evidence."
   ],
   "scope": "Five pure decisions at their existing transaction observation points. SQL eligibility selection, decoding, attempt-limit quarantine SQL arithmetic, lease recovery, actual clocks, transactions, signed SQL binds, durability and recovery remain with the existing single Rust owner."
 }

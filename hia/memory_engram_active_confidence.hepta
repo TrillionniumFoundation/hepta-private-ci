@@ -1,0 +1,176 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_engram_active_confidence
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_good:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_good capacity(entry_s,entry_o) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf)
+  capacity_size:usize = const() {"value":24}
+  capacity_length:usize = buffer.len(capacity_o)
+  capacity_enough:bool = compare.ge(capacity_length,capacity_size)
+  branch capacity_enough compute(capacity_s,capacity_o) short()
+block compute(compute_s:readbuf,compute_o:mutbuf)
+  compute_p8:usize = const() {"value":8}
+  compute_count:u64 = buffer.load.u64.le(compute_s,compute_p8)
+  compute_n:usize = int.cast(compute_count) {"mode":"checked"}
+  compute_value:u64 = call(compute_s,compute_n) {"function":"weighted_mean"}
+  compute_p0:usize = const() {"value":0}
+  compute_p16:usize = const() {"value":16}
+  compute_version:u64 = const() {"value":1}
+  compute_tag:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(compute_o,compute_p0,compute_version)
+  _ = buffer.store.u64.le(compute_o,compute_p8,compute_tag)
+  _ = buffer.store.u64.le(compute_o,compute_p16,compute_value)
+  compute_written:u32 = const() {"value":24}
+  ret(compute_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_header:usize = const() {"value":16}
+  entry_enough:bool = compare.ge(entry_size,entry_header)
+  branch entry_enough header(entry_s,entry_size) no()
+block header(header_s:readbuf,header_size:usize)
+  header_p0:usize = const() {"value":0}
+  header_p8:usize = const() {"value":8}
+  header_version:u64 = buffer.load.u64.le(header_s,header_p0)
+  header_count:u64 = buffer.load.u64.le(header_s,header_p8)
+  header_one:u64 = const() {"value":1}
+  header_limit:u64 = const() {"value":448}
+  header_version_ok:bool = compare.eq(header_version,header_one)
+  header_count_ok:bool = compare.le(header_count,header_limit)
+  header_good:bool = bool.and(header_version_ok,header_count_ok)
+  branch header_good extent(header_s,header_size,header_count) no()
+block extent(extent_s:readbuf,extent_size:usize,extent_count:u64)
+  extent_n:usize = int.cast(extent_count) {"mode":"checked"}
+  extent_header:usize = const() {"value":16}
+  extent_stride:usize = const() {"value":16}
+  extent_payload:usize = int.mul.checked(extent_n,extent_stride)
+  extent_expected:usize = int.add.checked(extent_header,extent_payload)
+  extent_exact:bool = compare.eq(extent_size,extent_expected)
+  extent_zero:usize = const() {"value":0}
+  branch extent_exact rows(extent_s,extent_n,extent_zero) no()
+block rows(rows_s:readbuf,rows_n:usize,rows_i:usize)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_s,rows_n,rows_i) yes()
+block row(row_s:readbuf,row_n:usize,row_i:usize)
+  row_header:usize = const() {"value":16}
+  row_stride:usize = const() {"value":16}
+  row_eight:usize = const() {"value":8}
+  row_relative:usize = int.mul.checked(row_i,row_stride)
+  row_a_at:usize = int.add.checked(row_header,row_relative)
+  row_c_at:usize = int.add.checked(row_a_at,row_eight)
+  row_a:u64 = buffer.load.u64.le(row_s,row_a_at)
+  row_c:u64 = buffer.load.u64.le(row_s,row_c_at)
+  row_zero:u64 = const() {"value":0}
+  row_scale:u64 = const() {"value":4294967296}
+  row_positive:bool = compare.gt(row_a,row_zero)
+  row_a_bounded:bool = compare.le(row_a,row_scale)
+  row_c_bounded:bool = compare.le(row_c,row_scale)
+  row_a_ok:bool = bool.and(row_positive,row_a_bounded)
+  row_good:bool = bool.and(row_a_ok,row_c_bounded)
+  branch row_good advance(row_s,row_n,row_i) no()
+block advance(advance_s:readbuf,advance_n:usize,advance_i:usize)
+  advance_one:usize = const() {"value":1}
+  advance_next:usize = int.add.checked(advance_i,advance_one)
+  jump rows(advance_s,advance_n,advance_next)
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn weighted_mean(entry_s:readbuf,entry_n:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_n:usize)
+  entry_index:usize = const() {"value":0}
+  entry_zero:u64 = const() {"value":0}
+  jump rows(entry_s,entry_n,entry_index,entry_zero,entry_zero,entry_zero)
+block rows(rows_s:readbuf,rows_n:usize,rows_i:usize,rows_total:u64,rows_hi:u64,rows_lo:u64)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_s,rows_n,rows_i,rows_total,rows_hi,rows_lo) finish(rows_total,rows_hi,rows_lo)
+block row(row_s:readbuf,row_n:usize,row_i:usize,row_total:u64,row_hi:u64,row_lo:u64)
+  row_header:usize = const() {"value":16}
+  row_stride:usize = const() {"value":16}
+  row_eight:usize = const() {"value":8}
+  row_relative:usize = int.mul.checked(row_i,row_stride)
+  row_a_at:usize = int.add.checked(row_header,row_relative)
+  row_c_at:usize = int.add.checked(row_a_at,row_eight)
+  row_a:u64 = buffer.load.u64.le(row_s,row_a_at)
+  row_c:u64 = buffer.load.u64.le(row_s,row_c_at)
+  row_total_next:u64 = int.add.checked(row_total,row_a)
+  row_scale:u64 = const() {"value":4294967296}
+  row_zero:u64 = const() {"value":0}
+  row_one:u64 = const() {"value":1}
+  row_product_lo:u64 = int.mul.wrap(row_a,row_c)
+  row_a_full:bool = compare.eq(row_a,row_scale)
+  row_c_full:bool = compare.eq(row_c,row_scale)
+  row_product_wide:bool = bool.and(row_a_full,row_c_full)
+  row_product_hi:u64 = select(row_product_wide,row_one,row_zero)
+  row_sum_lo:u64 = int.add.wrap(row_lo,row_product_lo)
+  row_overflow:bool = compare.lt(row_sum_lo,row_lo)
+  row_carry:u64 = select(row_overflow,row_one,row_zero)
+  row_partial_hi:u64 = int.add.checked(row_hi,row_product_hi)
+  row_sum_hi:u64 = int.add.checked(row_partial_hi,row_carry)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_step)
+  jump rows(row_s,row_n,row_next,row_total_next,row_sum_hi,row_sum_lo)
+block finish(finish_total:u64,finish_hi:u64,finish_lo:u64)
+  finish_zero:u64 = const() {"value":0}
+  finish_empty:bool = compare.eq(finish_total,finish_zero)
+  branch finish_empty empty() divide(finish_total,finish_hi,finish_lo)
+block empty()
+  empty_value:u64 = const() {"value":0}
+  ret(empty_value)
+block divide(divide_total:u64,divide_hi:u64,divide_lo:u64)
+  divide_value:u64 = call(divide_lo,divide_hi,divide_total) {"function":"divide_bounded"}
+  ret(divide_value)
+end
+fn divide_bounded(entry_lo:u64,entry_hi:u64,entry_d:u64) -> (u64) effects(trap) entry(entry)
+block entry(entry_lo:u64,entry_hi:u64,entry_d:u64)
+  entry_bits:u64 = const() {"value":73}
+  entry_zero:u64 = const() {"value":0}
+  jump loop(entry_lo,entry_hi,entry_d,entry_bits,entry_zero,entry_zero)
+block loop(loop_lo:u64,loop_hi:u64,loop_d:u64,loop_left:u64,loop_r:u64,loop_q:u64)
+  loop_zero:u64 = const() {"value":0}
+  loop_more:bool = compare.gt(loop_left,loop_zero)
+  branch loop_more position(loop_lo,loop_hi,loop_d,loop_left,loop_r,loop_q) done(loop_q)
+block position(position_lo:u64,position_hi:u64,position_d:u64,position_left:u64,position_r:u64,position_q:u64)
+  position_one:u64 = const() {"value":1}
+  position_width:u64 = const() {"value":64}
+  position_index:u64 = int.sub.checked(position_left,position_one)
+  position_upper:bool = compare.ge(position_index,position_width)
+  branch position_upper high_bit(position_lo,position_hi,position_d,position_index,position_r,position_q) low_bit(position_lo,position_hi,position_d,position_index,position_r,position_q)
+block high_bit(high_bit_lo:u64,high_bit_hi:u64,high_bit_d:u64,high_bit_index:u64,high_bit_r:u64,high_bit_q:u64)
+  high_bit_width:u64 = const() {"value":64}
+  high_bit_one:u64 = const() {"value":1}
+  high_bit_shift:u64 = int.sub.checked(high_bit_index,high_bit_width)
+  high_bit_word:u64 = int.shr.checked(high_bit_hi,high_bit_shift)
+  high_bit_value:u64 = bit.and(high_bit_word,high_bit_one)
+  jump step(high_bit_lo,high_bit_hi,high_bit_d,high_bit_index,high_bit_r,high_bit_q,high_bit_value)
+block low_bit(low_bit_lo:u64,low_bit_hi:u64,low_bit_d:u64,low_bit_index:u64,low_bit_r:u64,low_bit_q:u64)
+  low_bit_one:u64 = const() {"value":1}
+  low_bit_word:u64 = int.shr.checked(low_bit_lo,low_bit_index)
+  low_bit_value:u64 = bit.and(low_bit_word,low_bit_one)
+  jump step(low_bit_lo,low_bit_hi,low_bit_d,low_bit_index,low_bit_r,low_bit_q,low_bit_value)
+block step(step_lo:u64,step_hi:u64,step_d:u64,step_index:u64,step_r:u64,step_q:u64,step_bit:u64)
+  step_zero:u64 = const() {"value":0}
+  step_one:u64 = const() {"value":1}
+  step_two:u64 = const() {"value":2}
+  step_doubled_r:u64 = int.mul.checked(step_r,step_two)
+  step_candidate:u64 = int.add.checked(step_doubled_r,step_bit)
+  step_enough:bool = compare.ge(step_candidate,step_d)
+  step_reduced:u64 = int.sub.wrap(step_candidate,step_d)
+  step_next_r:u64 = select(step_enough,step_reduced,step_candidate)
+  step_qbit:u64 = select(step_enough,step_one,step_zero)
+  step_doubled_q:u64 = int.mul.checked(step_q,step_two)
+  step_next_q:u64 = int.add.checked(step_doubled_q,step_qbit)
+  jump loop(step_lo,step_hi,step_d,step_index,step_next_r,step_next_q)
+block done(done_q:u64)
+  ret(done_q)
+end

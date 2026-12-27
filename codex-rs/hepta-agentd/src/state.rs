@@ -27,6 +27,8 @@ use crate::EventBuffer;
 use crate::RunReceipt;
 use crate::RuntimeComposition;
 
+#[path = "state_cognitive_owner.rs"]
+mod cognitive_owner;
 #[path = "state_control.rs"]
 mod control;
 
@@ -78,6 +80,8 @@ pub use memory_dispatch::AgentdObjectiveMemoryTurnInputV1;
 pub use memory_dispatch::AgentdObjectiveMemoryTurnRouteV1;
 pub(crate) use memory_dispatch::MemoryTurnAdmission;
 
+use cognitive_owner::AttachedCognitive;
+
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
@@ -119,7 +123,7 @@ pub(crate) struct AgentdState {
     runtime: Mutex<RuntimeState>,
     events: Mutex<EventBuffer>,
     automation: Mutex<Option<AutomationStore>>,
-    cognitive: Mutex<Option<Arc<CognitiveStore>>>,
+    cognitive: Mutex<Option<AttachedCognitive>>,
     runs: Mutex<AgentRunCoordinator>,
     app_server_drain: AppServerDrainHandle,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
@@ -358,7 +362,7 @@ impl AgentdState {
                 "cognitive store was attached more than once".to_string(),
             ));
         }
-        *cognitive = Some(store);
+        *cognitive = Some(AttachedCognitive::from(store));
         Ok(())
     }
 

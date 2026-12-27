@@ -10,6 +10,7 @@ import tomllib
 
 from learning_ledger_dependencies import freeze
 import frozen_oracle_workspace as frozen_dependencies
+from learning_ledger_types_source import compile_original_types
 from learning_ledger_support import copy_frozen, execute, read_json, record, recheck, require, save
 
 HERE = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ def original_inputs():
             and manifest["revision"] == REVISION and manifest["original_types_features"] == []
             and len(manifest["types_sources"]) == 23, "original Types source manifest differs")
     frozen, frozen_inputs = frozen_dependencies.frozen_sources("ledger")
-    proofs = [proof, *(record(Path(path), expected) for path, expected in frozen_inputs.items())]
+    proofs = [proof, record(HERE / "learning_ledger_types_source.py"), *(record(Path(path), expected) for path, expected in frozen_inputs.items())]
     for name, expected in manifest["types_sources"].items():
         require(name.startswith("codex-rs/hepta-types/") and ".." not in Path(name).parts,
                 "original Types path differs")
@@ -137,6 +138,7 @@ def build_original(work, rustc, report):
     for row in closure["files"]:
         proofs.extend((row["source_identity"], row["frozen_identity"]))
     proofs.append(record(work / "frozen-dependencies/report.json"))
+    roots = compile_original_types(work, rustc, cc, closure, manifest, proofs, env, report)
     original = work / "retained-source"
     original.mkdir()
     for name in manifest["fixtures"]:
@@ -149,13 +151,14 @@ def build_original(work, rustc, report):
                "-C", "overflow-checks=yes", "-C", "linker=" + cc,
                str(original / "original_codec_cli.rs"), "-L",
                "dependency=" + str(work / "frozen-dependencies/deps"), "-o", str(binary)]
-    for name, path in sorted(closure["roots"].items()):
+    for name, path in sorted(roots.items()):
         command.extend(["--extern", name + "=" + path])
     execute("original-direct-rustc", command, work, report, env, cwd=ROOT / "codex-rs", timeout=180)
     copied = copy_frozen(binary, work / "original-codec-cli.frozen")
     proofs.extend((copied["source_identity"], copied["frozen_identity"]))
     report["original_compilation"] = {
         "source_revision": REVISION, "types_features": [], "rustc": str(rustc),
+        "original_types": report["original_types_compilation"],
         "rustc_version": version, "cargo": str(cargo),
         "cargo_lock": record(original_root / "codex-rs/Cargo.lock"),
         "dependency_freeze": record(work / "frozen-dependencies/report.json"),

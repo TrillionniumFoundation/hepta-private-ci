@@ -247,6 +247,8 @@ pub struct PinnedCognitiveRanker {
     cache: Mutex<Option<RevalidatingCandidate>>,
     selection: Option<CurrentCognitiveSelectionV1>,
     metrics: CognitiveRankerCountersV1,
+    #[cfg(all(test, feature = "hia-native"))]
+    ordering_test_invoke: Option<learned_order_native::TestOrderingInvoker>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -315,6 +317,8 @@ impl PinnedCognitiveRanker {
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
             selection: None,
             metrics: CognitiveRankerCountersV1::default(),
+            #[cfg(all(test, feature = "hia-native"))]
+            ordering_test_invoke: None,
         };
         value.revalidate()?;
         Ok(value)
@@ -602,11 +606,20 @@ impl PinnedCognitiveRanker {
                     }
                 };
             #[cfg(feature = "hia-native")]
-            let order = learned_order_native::order(&scored).inspect_err(|_| {
-                self.metrics
-                    .ranker_unavailable
-                    .fetch_add(1, Ordering::Relaxed);
-            })?;
+            let order = {
+                #[cfg(not(test))]
+                let result = learned_order_native::order(&scored);
+                #[cfg(test)]
+                let result = match &self.ordering_test_invoke {
+                    Some(invoke) => learned_order_native::order_with_test_invoker(&scored, invoke),
+                    None => learned_order_native::order(&scored),
+                };
+                result.inspect_err(|_| {
+                    self.metrics
+                        .ranker_unavailable
+                        .fetch_add(1, Ordering::Relaxed);
+                })?
+            };
             #[cfg(not(feature = "hia-native"))]
             let order = {
                 scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));

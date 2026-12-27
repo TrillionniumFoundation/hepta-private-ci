@@ -30,6 +30,7 @@ codex_rust_crate(
     compile_data = _HCSN_PEN_FIXTURES + [
         "//hia:agent_run_deadline_original_fixture",
         "//hia:agent_run_transition_original_fixture",
+        "src/lane_b_context_original.rs.txt",
     ],
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
@@ -61,6 +62,7 @@ rust_library(
     compile_data = _HCSN_PEN_FIXTURES + [
         "//hia:agent_run_deadline_original_fixture",
         "//hia:agent_run_transition_original_fixture",
+        "src/lane_b_context_original.rs.txt",
     ],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",

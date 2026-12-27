@@ -100,6 +100,92 @@ class Probe:
         return returned
 
 
+QUALIFICATION_PATHS = (
+    'codex-rs/hepta-agentd/src/cognitive_ranker.rs',
+    'codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs',
+    'codex-rs/hepta-agentd/src/cognitive_context_core.rs',
+    'codex-rs/hepta-agentd/src/cognitive_learned_order_native.rs',
+    'codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs',
+    'codex-rs/utils/hia-native/src/learned_order.rs',
+    'hia/tests/cognitive_learned_order_original.py',
+    'hia/tests/fixtures/cognitive_learned_order/cognitive_ranker.rs.txt',
+    'hia/tests/test_cognitive_learned_order_abi.py',
+    'codex-rs/hepta-agentd/src/cognitive_context.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_order_native_tests.rs',
+    'codex-rs/hepta-memory-retrieval/Cargo.toml',
+    'codex-rs/hepta-memory/Cargo.toml',
+    'codex-rs/hepta-agentd/Cargo.toml',
+    'codex-rs/Cargo.lock',
+    'hia/joint_module_roles.json',
+    'codex-rs/hepta-memory-retrieval/src/generator.rs',
+    'codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs',
+    'codex-rs/utils/hia-native/Cargo.toml',
+    'codex-rs/utils/hia-native/build.rs',
+    'codex-rs/utils/hia-native/src/lib.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/decision.rs',
+    'codex-rs/hepta-memory-retrieval/src/decision_tests.rs',
+    'codex-rs/hepta-types/src/fixed.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_active_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_sparse_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_coverage.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_abs_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_confidence.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_rank_inhibition.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_rank_inhibition_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_path_order.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_path_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generator_order.rs',
+    'codex-rs/hepta-memory-retrieval/src/generator_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generator_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_support_strength.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_support_strength_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_support_lookup_reference.rs',
+    'codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs',
+    'codex-rs/hepta-agentd/src/cognitive_rank_batch_values_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/candidate_union_order_native.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs',
+)
+
+
+def current_sources(report):
+    contract_path = ROOT / "hia/cognitive_learned_order.buffer_contract.json"
+    source = ROOT / "hia/cognitive_learned_order.hepta"
+    contract = json.loads(contract_path.read_bytes())
+    require(contract["source_sha256"] == sha(source)
+            and contract["source_bytes"] == source.stat().st_size, "current selector source differs")
+    rows = contract.get("qualification_sources")
+    require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+            and [row.get("path") for row in rows] == list(QUALIFICATION_PATHS),
+            "current learned-order inventory differs")
+    bound = {str(source): sha(source), str(contract_path): sha(contract_path)}
+    for row in rows:
+        require(set(row) == {"path", "bytes", "sha256"}, "qualification source fields differ")
+        path = ROOT / row["path"]
+        require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
+        require(path.stat().st_size == row["bytes"] and sha(path) == row["sha256"],
+                "current selector source changed: " + row["path"])
+        bound[str(path)] = row["sha256"]
+    require(json.loads((ROOT / "hia/toolchain.json").read_bytes())["revision"]
+            == contract["hepta_revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
+            and json.loads((ROOT / "hia/toolchain.json").read_bytes())["bootstrap_sha256"]
+            == "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a", "current selector parent/compiler differs")
+    report["current_qualification_sources"] = rows
+    return bound
+
+
 def run(args):
     report_path = args.report.resolve()
     require(not report_path.exists(), "learned-order selector report already exists")
@@ -130,6 +216,7 @@ def run(args):
         bound = {str(path): sha(path) for path in (
             source, library, Path(__file__).resolve(),
             ROOT / "hia/tests/cognitive_learned_order_original.py")}
+        bound.update(current_sources(report))
         report["source_and_library"] = bound
         original, fixture_inputs = build_original(work / "oracle", report)
         corpus = list(cases())

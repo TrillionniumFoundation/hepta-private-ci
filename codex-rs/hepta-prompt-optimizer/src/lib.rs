@@ -14,10 +14,15 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+#[cfg(feature = "hia-native")]
+mod native_portfolio_selection;
+#[cfg(any(feature = "hia-native", test))]
+mod request_admission;
+
 pub mod canonical;
 mod graph;
 pub mod local_shadow;
-#[cfg(feature = "hia-native")]
+#[cfg(all(test, feature = "hia-oracle-components"))]
 mod portfolio_step_native;
 pub mod resource_portfolio;
 pub mod verified;
@@ -41,8 +46,11 @@ pub use resource_portfolio::canonical_action_risk_profile_digest;
 pub use resource_portfolio::select_resource_portfolio_shadow_v1;
 pub use resource_portfolio::validate_action_risk_profile_v1;
 
+#[cfg(not(feature = "hia-native"))]
 const MAX_CANDIDATES: usize = 4_096;
+#[cfg(not(feature = "hia-native"))]
 const MAX_SELECTED: usize = 128;
+#[cfg(not(feature = "hia-native"))]
 const MAX_BUDGET: u64 = 1_000_000;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -123,9 +131,42 @@ impl fmt::Display for Error {
 impl StdError for Error {}
 
 pub fn optimize(request: OptimizationRequest) -> Result<PromptPortfolioReceipt, Error> {
-    optimize_with_factor_graph_constraints(request, &BTreeSet::new(), &BTreeSet::new())
+    #[cfg(feature = "hia-native")]
+    {
+        optimize_with_native_factor_graph_constraints(
+            request,
+            &BTreeSet::new(),
+            &BTreeSet::new(),
+            native_portfolio_selection::PublicScope::Unconstrained,
+        )
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        optimize_with_factor_graph_constraints(request, &BTreeSet::new(), &BTreeSet::new())
+    }
 }
 
+#[cfg(feature = "hia-native")]
+pub(crate) fn optimize_with_native_factor_graph_constraints(
+    request: OptimizationRequest,
+    conflicts: &BTreeSet<(StableId, StableId)>,
+    substitutes: &BTreeSet<(StableId, StableId)>,
+    scope: native_portfolio_selection::PublicScope,
+) -> Result<PromptPortfolioReceipt, Error> {
+    native_portfolio_selection::execute_public(
+        request,
+        conflicts,
+        substitutes,
+        scope,
+        |source, output, workspace| {
+            codex_utils_hia_native::prompt_portfolio_selection(source, output, workspace)
+                .map_err(|error| error.to_string())
+        },
+    )
+    .map_err(|_| Error::NativeBoundary)?
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn optimize_with_factor_graph_constraints(
     mut request: OptimizationRequest,
     conflicts: &BTreeSet<(StableId, StableId)>,
@@ -202,43 +243,6 @@ pub(crate) fn optimize_with_factor_graph_constraints(
             selected_factor_ids.insert(candidate.factor_id.clone());
             CandidateDisposition::Selected
         };
-        #[cfg(feature = "hia-native")]
-        let disposition = {
-            let eligible =
-                candidate.admitted && candidate.legal && candidate.expected_gain > FixedQ32::ZERO;
-            let conflict = eligible
-                && selected_factor_ids.iter().any(|selected_factor| {
-                    let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);
-                    conflicts.contains(&pair)
-                });
-            let substitute = eligible
-                && !conflict
-                && selected_factor_ids.iter().any(|selected_factor| {
-                    let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);
-                    substitutes.contains(&pair)
-                });
-            let decision = portfolio_step_native::decide(portfolio_step_native::Request {
-                state: portfolio_step_native::State {
-                    remaining,
-                    count: selected.len(),
-                    total_gain,
-                    marginal_excluded_gain,
-                },
-                candidate,
-                maximum_selected: request.maximum_selected,
-                budget: request.budget,
-                conflict,
-                substitute,
-            })?;
-            remaining = decision.state.remaining;
-            total_gain = decision.state.total_gain;
-            marginal_excluded_gain = decision.state.marginal_excluded_gain;
-            if decision.disposition == CandidateDisposition::Selected {
-                selected.push(candidate.candidate_id.clone());
-                selected_factor_ids.insert(candidate.factor_id.clone());
-            }
-            decision.disposition
-        };
         decisions.push(CandidateDecision {
             candidate_id: candidate.candidate_id.clone(),
             disposition,
@@ -271,6 +275,12 @@ pub(crate) fn optimize_with_factor_graph_constraints(
     })
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
+    request_admission::validate(request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
     if request.candidates.len() > MAX_CANDIDATES {
         return Err(Error::CandidateLimitExceeded);

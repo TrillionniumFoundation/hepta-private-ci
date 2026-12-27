@@ -27,29 +27,77 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_MEMORY_RECALL_DECISION").is_some() {
         link_native("memory_recall_decision");
     }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_AUTHORITY_VALIDATION").is_some() {
+        link_native("production_authority_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_COGNITIVE_RECEIPT_VALIDATION").is_some() {
+        link_native("production_cognitive_receipt_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_FINAL_USE_DISPATCH_BINDING").is_some() {
+        link_native("production_final_use_dispatch_binding");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_RECONCILIATION_BATCH").is_some() {
+        link_native("production_reconciliation_batch");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_LEASE_HEAD").is_some() {
+        link_native("production_lease_head");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_QUEUED_RECEIPT_BINDING").is_some() {
+        link_native("production_queued_receipt_binding");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_COMPACT_REPLAY").is_some() {
+        link_native("memory_compact_replay");
+    }
+    if std::env::var_os("CARGO_FEATURE_SQLITE_RECONCILE_TRANSACTION").is_some() {
+        link_native("sqlite_reconcile_transaction");
+    }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_GRID_LOOKUP").is_some() {
+        link_native("tabular_grid_lookup");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_LEARNED_ORDER").is_some() {
+        link_native("cognitive_learned_order");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_ACTIVE_CONFIDENCE").is_some() {
+        link_native("memory_engram_active_confidence");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_PATH_COMPARE").is_some() {
+        link_native("memory_engram_path_compare");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_RESOURCE_BUDGET").is_some() {
+        link_native("memory_engram_resource_budget");
+    }
     if std::env::var_os("CARGO_FEATURE_TABULAR_CELL_BOUNDS").is_some() {
         link_native("tabular_cell_bounds");
     }
     if std::env::var_os("CARGO_FEATURE_TABULAR_STATISTICS").is_some() {
         link_native("tabular_statistics");
     }
-    if std::env::var_os("CARGO_FEATURE_COGNITIVE_LEARNED_ORDER").is_some() {
-        link_native("cognitive_learned_order");
-    }
-    if std::env::var_os("CARGO_FEATURE_TABULAR_GRID_LOOKUP").is_some() {
-        link_native("tabular_grid_lookup");
-    }
     if std::env::var_os("CARGO_FEATURE_MEMORY_CANDIDATE_ADMISSION").is_some() {
         link_native("memory_candidate_admission");
-    }
-    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_RESOURCE_BUDGET").is_some() {
-        link_native("memory_engram_resource_budget");
     }
     if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_CONFIDENCE").is_some() {
         link_native("memory_engram_confidence");
     }
     if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_SPARSE_SELECT").is_some() {
         link_native("memory_engram_sparse_select");
+    }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_REQUEST_ADMISSION").is_some() {
+        link_native("intuition_request_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_DISTRIBUTION").is_some() {
+        link_native("intuition_distribution");
+    }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_ASSIGNMENT").is_some() {
+        link_native("intuition_assignment");
+    }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_SELECTION").is_some() {
+        link_native("intuition_selection");
+    }
+    if std::env::var_os("CARGO_FEATURE_PROMPT_PORTFOLIO_SELECTION").is_some() {
+        link_native("prompt_portfolio_selection");
+    }
+    if std::env::var_os("CARGO_FEATURE_PROMPT_REQUEST_ADMISSION").is_some() {
+        link_native("prompt_request_admission");
     }
     if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_QUERY_RULES").is_some() {
         link_native("knowledge_query_rules");
@@ -105,6 +153,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_TRANSITION").is_some() {
         link_native("agent_run_transition");
     }
+    if std::env::var_os("CARGO_FEATURE_AGENT_RUN_CONTEXT").is_some() {
+        link_native("agent_run_context");
+    }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_DEADLINE").is_some() {
         link_native("agent_run_deadline");
     }
@@ -137,6 +188,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_OPERATIONS_TERMINAL_TRANSITION").is_some() {
         link_native("operations_terminal_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_OPERATIONS_OWNER_HANDOFF").is_some() {
+        link_native("operations_owner_handoff");
     }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_FEASIBILITY").is_some() {
         link_native("objective_feasibility");
