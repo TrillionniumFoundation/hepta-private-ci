@@ -80,3 +80,9 @@ python3 -B ../toolkit_study/repack.py evaluate "$second_sha"
 ```
 
 其中 first_sha 与 second_sha 手动设为上面独立核对的构造摘要。时间和环境也进入摘要。新环境重跑需在隔离副本中将 repack.py 的 PIN 改为第一次的实际摘要，并单独记录源码改动与新摘要。已提交的封存验证固定原始摘要。跨设备重跑不保证位相同。
+
+## 原生 HIA 读回
+
+[读取脚本](native_readback.py)从未改动的 safetensors 文件按唯一层名和偏移读出父矩阵，核对层形状与摘要，再读两轮封存的八个 BF16 副本。[原生执行器](https://github.com/TrillionniumFoundation/hepta-runtime/tree/0df956bea42b2b3be35ce4475fb14d2815615c94/experiments/weight/wsp-3331bda-20261226/bf16_radius)按精确整数平方和复核。在[实际回执](readback.json)中八次各读回 3,670,016 个字。各项母矩阵、候选、改动字数、精确距离及预算状态均与原来采用 NumPy 分箱的实现一致。四件首版全超限，四件重打包版均通过。单次同进程核对用 CPU 33.9 至 48.7 毫秒，不含读文件。这里独立验证实际距离，没有使用秩一方向或验证沿此方向的最大性。
+
+在先前准备原件和构造收据的工作目录，将 BF16_RADIUS 环境变量设为已编译的执行器目录，执行 python3 -B ../toolkit_study/native_readback.py。原始运行要求两份固定的构造摘要。重跑时若更换原始摘要，应将脚本的新版本与新结果独立保存。
