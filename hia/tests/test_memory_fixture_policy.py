@@ -24,7 +24,11 @@ class MemoryFixtureSelectionTests(unittest.TestCase):
         for name in policy.SOURCES:
             path = self.repo / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("reviewed fixture: " + name + "\n")
+            if name in policy.ORIGINAL_SOURCE_PREFIXES:
+                current = Path(__file__).resolve().parents[2] / name
+                path.write_bytes(current.read_bytes())
+            else:
+                path.write_text("reviewed fixture: " + name + "\n")
             sources[name] = hashlib.sha256(path.read_bytes()).hexdigest()
         binding = patch.object(policy, "SOURCES", sources)
         binding.start()
@@ -78,6 +82,33 @@ class MemoryFixtureSelectionTests(unittest.TestCase):
                 self.data["test-count"] -= 1
                 with self.assertRaises(ValueError):
                     self.selection()
+
+    def test_complete_original_outbox_prefix_retains_its_independent_binding(self):
+        name = "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs"
+        original = policy.ORIGINAL_SOURCE_PREFIXES[name]
+        self.assertEqual(original, {
+            "bytes": 102753,
+            "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
+        })
+        data = (self.repo / name).read_bytes()
+        self.assertGreater(len(data), original["bytes"])
+        self.assertEqual(hashlib.sha256(data[:original["bytes"]]).hexdigest(),
+                         original["sha256"])
+        self.assertEqual(policy.admit_sources(self.repo), policy.SOURCES)
+
+    def test_renewing_full_hash_cannot_admit_a_changed_or_truncated_original_prefix(self):
+        name = "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs"
+        path = self.repo / name
+        original = path.read_bytes()
+        for changed in (bytes([original[0] ^ 1]) + original[1:],
+                        original[:policy.ORIGINAL_SOURCE_PREFIXES[name]["bytes"] - 1]):
+            with self.subTest(bytes=len(changed)):
+                path.write_bytes(changed)
+                sources = {**policy.SOURCES, name: hashlib.sha256(changed).hexdigest()}
+                with patch.object(policy, "SOURCES", sources):
+                    with self.assertRaisesRegex(ValueError, "original memory fixture prefix changed"):
+                        self.selection()
+        path.write_bytes(original)
 
     def test_unreviewed_ignored_and_expression_filtered_tests_are_rejected(self):
         cases = self.data["rust-suites"][policy.BINARY]["testcases"]
