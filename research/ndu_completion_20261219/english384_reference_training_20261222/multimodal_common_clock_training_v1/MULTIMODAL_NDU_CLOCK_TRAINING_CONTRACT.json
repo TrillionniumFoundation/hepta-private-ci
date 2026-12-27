@@ -152,3 +152,146 @@
     "invariant_box": "New z/jump driver must separately establish an invariant bounded range; original Riccati endpoints do not transfer automatically."
   },
   "portfolio_QP": {
+    "required": [
+      "real continuous allocation control profile",
+      "nonempty convex legal K with every resource/inactive constraint",
+      "affine drift and linear joint diffusion",
+      "all other w dependence explicitly accounted",
+      "concave quadratic Hamiltonian at fixed valid value derivatives",
+      "paid computational selector"
+    ],
+    "Euclidean_projection": "only A=kappa I+c11^T and the corresponding constrained K; generic tangent scalar curvature requires a shifted center",
+    "q52_probability_projection_is_not_optimal_w": true
+  },
+  "error_and_acceptance": {
+    "uniform_operator": "On the full bounded continuation box, not only the fitted target vector",
+    "recursion": "Delta_h=d_h+L_h*max_structural_children Delta_child; include zero-frequency possible branches",
+    "action_coverage": "two-way cost/information-preserving lift for optimal-value equality; one-way lift only covers that policy subset",
+    "policy_gap": "local regret <= 2*epsilon_Q+actual_selector_alpha; transport on the true kernel",
+    "risks": "utility gain never substitutes for separate output-risk capital or valid simultaneous upper bounds",
+    "nonrectangular_root_law": "one shared policy across complete root laws; no independent worst-law replacement per node",
+    "initial_information": "pre-prefix comparison must compose the original common prefix stopped operator; an unweighted positive continuation mean is insufficient",
+    "hidden_markov_claim": "full-state HJB is only an upper bound for restricted public-history policies unless its selector is executable under the same observation contract"
+  },
+  "retrospective_and_training": {
+    "exact_local_L": "U_L=r+sum p*L*U_Lchild; r uses the saved exact teacher and selected action",
+    "valid_retrospective_lower": "(Vstar-Vbaseline)-U_L = gain-(U_L-D); preserve original coarse field",
+    "scope": "same original finite fit law and common-paid baseline only; not prospective, cheap, population or failure-inclusive evidence",
+    "gauge_loss": "pairwise errors obey sum_(a,b)(e_a-e_b)^2=2m*sum_a(e_a-mean(e))^2",
+    "absolute_value": "Phi(y+c)-Phi(y)=c[1+a(2y+c+4)]; absolute continuation must be retained",
+    "fitting": "Uncapped coupled quadratic loss has explicit C31-C36 whole-matrix Hessian/step proof; deployment C38-C39 separately retains clip, arithmetic, target and selector errors. No implementation or execution.",
+    "selector": "clip/quantization/overflow/tie handling can break ideal gauge invariance; alpha remains actual",
+    "original_experiment": "no change to existing weights, costs, Phi, action map, clip, tie, teacher or outputs",
+    "next_epoch": "fit-source-only preregistered loss/feature/constraint/menu, no CAL/TEST-driven choice"
+  },
+  "sources": {
+    "current_spec": {
+      "blob_sha": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17"
+    },
+    "clock_proof": {
+      "blob_sha": "abeb1a0134a5b9902b507aaa9970406b8bf6d163",
+      "bytes": 21087,
+      "sha256": "769b75080d3c6c0195397ba4897e393b775f82cf132ab8ad595577142fa0bd4e"
+    },
+    "original_atomic_operator": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+    "original_saved_bridge": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+    "secant_proof": "989961cc4008c2804659d23031d2b8f64ed030c7",
+    "secant_source_peer": "9a0102438b794b6c2aa86eefafc1019a387c26a3",
+    "primary_Merton_paper": {
+      "url": "https://www.sfu.ca/~kkasa/Merton_71.pdf",
+      "edition": "Journal of Economic Theory 3, 373-413 (1971)",
+      "scope": "sections 3-4 budget/first-order conditions/value-derivative dependence"
+    },
+    "primary_MIT_record": {
+      "url": "https://dspace.mit.edu/entities/publication/45b93de3-551e-475d-9d42-4724ecd84484",
+      "edition": "1970 working paper 58, not the 1971 journal edition"
+    },
+    "earlier_primary_BSDE_NDU_target_sources": "full exact URLs and read scopes in base common-clock contract c0a744234c7c81ef2a500dbdac7c657abc1ef4e5",
+    "accepted_Q24_norm_bound_source_normal_ref": "6f9c4824056f956671a9617d4e1b8432cc1e6332",
+    "accepted_Q24_norm_bound_actual_normal_ref": "d90268d623a4773792bc5e2069f4c6530355b6d3",
+    "Q24_norm_bound_scope": "Root-provided normal-ref identity; ideal real affine plus clip only, not hardware evaluation or teacher error; no new retrieval or rerun in this supplement",
+    "base_common_clock_normal_ref": "596ca2e299eb7b82c5d9fb00c42f62722cfdcd77",
+    "primary_Soner_title_note": "The paper's formal title is Stochastic Target Problems, Dynamic Programming, and Viscosity Solutions; the base contract used its running title. Root review at the normal base publication records this bibliographic correction, without changing original bytes."
+  },
+  "performed": {
+    "mathematical_derivation": true,
+    "primary_paper_reading": true,
+    "candidate_execution": 0,
+    "new_teacher": 0,
+    "new_fit": 0,
+    "model": 0,
+    "H": 0,
+    "host": 0,
+    "CAL_TEST_UJI_read": 0,
+    "normal_ref": 0
+  },
+  "limitations": [
+    "no new multimodal forward or continuum qualification",
+    "no general NN global optimum",
+    "no native first-passage-to-SDE equivalence",
+    "no observed physical service durations",
+    "no QP/source runtime created by this interface-only package"
+  ],
+  "coupled_affine_loss": {
+    "status": "mathematical_design_only_no_new_fitter_or_qualification",
+    "input": "fixed fit rows, actual paid feature words, nonempty legal action masks, frozen same-law suffix targets Qstar/64",
+    "layout": "current 800 features plus bias yields 801-by-4 master; dimensions alone do not establish source/runtime compatibility",
+    "target_scale": "c=64 only normalizes the regression; fixed external J and evaluation units do not change",
+    "loss": "F=1/2 sum_i omega_i [tau_i sum_legal e_ia^2 + beta_i sum_unordered_legal_pairs (e_ia-e_ib)^2] + lambda/2 tr(Theta^T R Theta)",
+    "error": "e_i=Theta^T z_i-Qstar_i/c; no clip, round, tie or actor choice inside F",
+    "parameters": "omega_i,tau_i,beta_i,lambda>=0 fixed before fitting; R=diag(slopes 1,bias 0)",
+    "laplacian": "L_i=m_i diag(v_i)-v_i v_i^T; K_i=tau_i diag(v_i)+beta_i L_i",
+    "gradient": "sum_i omega_i z_i (K_i e_i)^T + lambda R Theta",
+    "hessian_action": "H[Delta]=sum_i omega_i z_i z_i^T Delta K_i + lambda R Delta",
+    "lipschitz_upper": "Lbar=sum_i omega_i ||z_i||^2 (tau_i+beta_i*m_i)+lambda ||R||op",
+    "rounding_of_bound": "exact rational or upward enclosure, never rounded downward",
+    "feasible_set": "fixed nonempty closed convex K, initial point feasible; attained minimum for the stated objective-gap rate",
+    "ideal_step": "all columns share the same old Theta; Euclidean projection Pi_K(Theta-eta grad F), fixed binary 0<eta<=1/Lbar",
+    "zero_Lbar": "constant-objective branch, no division",
+    "ideal_descent": "F(next)<=F(current)-||next-current||^2/(2 eta)",
+    "ideal_rate": "F(Theta_T)-Fstar<=||Theta_0-Theta_star||^2/(2 eta T)",
+    "numerical_scope": "F64 gradient or merely feasible enclosing projection does not inherit the ideal rate; exact objective nonincrease gate alone proves only nonincrease",
+    "optional_inexact_rate": "needs a verified all-v projection inequality with zeta_t; average gap <= initial_distance^2/(2 eta T)+sum zeta_t/T; last iterate also needs actual monotonicity",
+    "no_columnwise_inheritance": "projection may separate if K is a product; gradients remain coupled; sequential coordinate updates require their own proof",
+    "gauge": "pairwise-only loss can leave a common offset and unpenalized bias unidentified; no automatic strong convexity",
+    "pairwise_row_bound": "m_i>=2: span(e_i)<=sqrt(2 sum_unordered_pairs(e_a-e_b)^2/m_i); m_i=1: span=0",
+    "no_population_claim": "row loss bounds cover only the declared fixed rows; zero-weight/unseen/aliased states require independent defects",
+    "clipped_loss": "generally nonconvex; no convexity or PGD-rate claim after clip/round/tie",
+    "required_records": [
+      "fit/history/law/suffix identities",
+      "actual input words and legal masks",
+      "exact and rounded targets",
+      "all loss weights and regularizer",
+      "constraint and projection profile",
+      "rational/upward Lbar and binary step",
+      "all simultaneous update prefixes",
+      "exact stated objective gate",
+      "master/export byte identities",
+      "separate training work"
+    ]
+  },
+  "deployment_error_split": {
+    "actual_pipeline_required": true,
+    "ideal_master": "u_a=64*Theta_a^T z on exact actual input words and master F64-as-dyadic coefficients",
+    "ideal_export": "bar_u_a is the exact real function of exported words on those same inputs",
+    "integer_readout": "u_int is the actual pre-final-clip Q32 value; every prior rounding, intermediate clip and rejection is included",
+    "final_scores": "Qdep=C(u_int), only when this matches the bound implementation; actual C=[-4,4] contains declared Qstar in [-4,0]",
+    "export_bound": "b_export>=|C(bar_u)-C(u)|; accepted norm/coefficient bound applies only under its exact state/layout/source pins",
+    "integer_bound": "b_int>=|C(u_int)-C(bar_u)|; unknown numerical evaluation error is not zero",
+    "absolute_error": "|Qdep-Qstar|<=|u-Qstar|+b_export+b_int",
+    "float_training_report": "if residual is measured from hardware F64 affine, add its separate ideal-real evaluation enclosure b_eval",
+    "exact_rational_master_audit": "may directly evaluate ideal dyadic affine, avoiding that approximation step; does not declare hardware rounding zero",
+    "Q24_fallback": "25728/Q24 retains its original universal ideal-function scope; min with a tighter bound only when both apply to the identical function/state/pins",
+    "Q32_rounding": "1/(2 Q32) only for one proved final nearest-even rounding; not a bound for an unexamined multistage pipeline",
+    "clip_span": "h=C(u)-u; d=Qdep-C(u); r<=span(u-Qstar)+span(h)+2 max_a(b_export+b_int)+alpha_actual",
+    "alternative_bound": "r<=2 max_a(|u-Qstar|+b_export+b_int)+alpha_actual; take min only when all respective premises hold",
+    "alpha_actual": "max_legal Qdep-Qdep[selected]; preserve actual tie-to-Abstain even when it is not an argmax",
+    "rounded_target": "span error additionally includes span(rounded_target-exact_target)",
+    "absolute_continuation": "must reconstruct raw-J V before nonlinear backup; cannot center children and silently change the driver",
+    "failures": "illegal action, overflow, incomplete execution and absent evidence are handled by the fixed failure contract, never inserted as zero error",
+    "reference_action": "advantage reference must be legal at that state; a separate zero-query/P cheap program is not freely reachable after paid controller work",
+    "acceptance": "same complete program clock/true P/root law plus independent output-risk, resource and delivery gates"
+  }
+}
