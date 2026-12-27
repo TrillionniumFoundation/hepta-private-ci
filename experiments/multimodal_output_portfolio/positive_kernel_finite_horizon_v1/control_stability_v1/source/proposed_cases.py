@@ -1,0 +1,96 @@
+"""Frozen inputs for a future qualification; not imported or called at freeze.
+
+Eight semantic groups: twelve positive operator calls; four boundary rejects.
+A future runner must separately count any factory/recorder/harness calls.
+The logarithmic Q descriptions below are mathematical provenance, not inputs
+to an exponential evaluator. All operator inputs are explicit rational words.
+"""
+from fractions import Fraction as F
+
+
+def positive_cases():
+    return (
+        {'id': 'S01', 'function': 'ce_partials',
+         'args': ((F(1,4), F(3,4)), (F(1,2), F(1,2)), F(4)),
+         'expected_subset': {'values': (F(1,2), F(1,2)), 'logits': (F(-1,16), F(1,16))},
+         'origin': 'Q=(0,log(3)/4), prior=(1,3)/4 gives exact tilted=(1,1)/2'},
+        {'id': 'S02', 'function': 'coupled_partials',
+         'args': ((F(1,3), F(2,3)), (F(1,2), F(1,2)), F(4), F(4)),
+         'expected_subset': {'bars': (F(1,3), F(2,3)), 'sum': F(1),
+                             'local_linf_derivative_norm': F(1)},
+         'origin': 'Q=(0,log(2)/4), uniform bias, a=eta=4; true smoothmax identity'},
+        {'id': 'S03', 'function': 'coupled_partials',
+         'args': ((F(1,17), F(16,17)), (F(1,5), F(4,5)), F(8), F(4)),
+         'expected_subset': {'bars': (F(-7,85), F(92,85)), 'sum': F(1),
+                             'local_linf_derivative_norm': F(99,85),
+                             'nonnegative_at_supplied_probabilities': False},
+         'origin': 'Q=(0,log(4)/4); exp(a*Q1)=16, exp((a-eta)*Q1)=4; new synthetic point'},
+        {'id': 'S04a', 'function': 'temperature_certificate',
+         'args': (F(4), F(4), None),
+         'expected_subset': {'global_all_Q_monotonicity_certified': True,
+                             'bounded_domain_monotonicity_certified': True,
+                             'lipschitz_upper': F(1)},
+         'origin': 'Global convex-weight boundary'},
+        {'id': 'S04b', 'function': 'temperature_certificate',
+         'args': (F(8), F(4), F(1,8)),
+         'expected_subset': {'global_all_Q_monotonicity_certified': False,
+                             'bounded_domain_monotonicity_certified': True,
+                             'lipschitz_upper': F(1)},
+         'origin': 'Sufficient rational finite-domain boundary a*R=1'},
+        {'id': 'S04c', 'function': 'temperature_certificate',
+         'args': (F(8), F(4), F(1,4)),
+         'expected_subset': {'bounded_domain_monotonicity_certified': False,
+                             'failure_to_certify_is_not_a_counterexample': True,
+                             'lipschitz_upper': F(3)},
+         'origin': 'Failed sufficient gate gives signed-gradient upper bound only'},
+        {'id': 'S05a', 'function': 'kl_curvature',
+         'args': ((F(1,2), F(1,2)), (F(1), F(4)), F(4), F(1,4), (F(1), F(-1))),
+         'expected_subset': {'hessian_quadratic': F(-16,25), 'local_threshold': F(9,100),
+                             'global_sufficient_threshold': F(9,64),
+                             'global_strict_concavity_certified': True},
+         'origin': 'S=5/2, Var=9/4; explicit negative tangent curvature'},
+        {'id': 'S05b', 'function': 'kl_curvature',
+         'args': ((F(1,2), F(1,2)), (F(1), F(4)), F(4), F(1,16), (F(1), F(-1))),
+         'expected_subset': {'hessian_quadratic': F(11,100),
+                             'local_strict_negative_definite_on_nonzero_tangents': False,
+                             'global_strict_concavity_certified': False},
+         'origin': 'Same finite s and direction, positive tangent curvature; no optimizer executed'},
+        {'id': 'S06', 'function': 'kl_stationarity_targets',
+         'args': ((F(1,7), F(2,7), F(4,7)), (F(1), F(1,2), F(1,4)), F(4), F(1)),
+         'expected_subset': {'required_log_density_ratio_differences': (F(), F(7,24), F(7,16)),
+                             'risk_expectation': F(3,7), 'stationarity_or_optimality_verified': False},
+         'origin': 'Q=(0,log2/4,log4/4), pi0 uniform. Required adjacent gaps 7/24 and 7/48 differ, while actual log-density gaps both log2'},
+        {'id': 'S07', 'function': 'finite_horizon_bound',
+         'args': ((F(1,1000),)*3, (F(20,21),)*3, F(1,100)),
+         'expected_subset': {'root_error_upper': F(106481,9261000),
+                             'physical_uniform_premises_verified': False,
+                             'gradient_error_bound_claimed': False},
+         'origin': '(1+20/21+400/441)/1000+(8000/9261)/100; declared abstract errors, not B2 estimates'},
+        {'id': 'S08a', 'function': 'c0_coefficient_partials',
+         'args': (F(1,4), F(), F(3,32), F(1,32)),
+         'expected_subset': {'rho': F(-128,563), 'kappa': F(-8,563), 'A': F(),
+                             'outside_current_fee': F(-1), 'denominator': F(563,512)},
+         'origin': 'Algebra at the already saved P01 exact root; no C0 or inverse repeated'},
+        {'id': 'S08b', 'function': 'coefficient_change_bound',
+         'args': (F(1), F(1,20), F(1,64), F(), F()),
+         'expected_subset': {'root_error_upper': F(5,336),
+                             'common_root_domain_origin_checked': False},
+         'origin': '(1/64)/(1+1/20), conditional common-domain perturbation only'},
+    )
+
+
+def reject_cases():
+    return (
+        {'id': 'R01', 'function': 'ce_partials',
+         'args': ((F(1),), (F(1),), 4.0), 'expected_exception': 'TypeError',
+         'reason': 'Do not silently reinterpret a float as exact rational eta'},
+        {'id': 'R02', 'function': 'coupled_partials',
+         'args': ((F(1,4), F(1,4)), (F(1,2), F(1,2)), F(4), F(4)),
+         'expected_exception': 'ValueError', 'reason': 'Unnormalized prior is not admitted'},
+        {'id': 'R03', 'function': 'finite_horizon_bound',
+         'args': ((F(),), (F(-1),), F()), 'expected_exception': 'ValueError',
+         'reason': 'A norm/Lipschitz upper bound cannot be negative'},
+        {'id': 'R04', 'function': 'kl_stationarity_targets',
+         'args': ((F(1,2), F(1,2)), (F(1), F(2)), F(4), F()),
+         'expected_exception': 'ValueError', 'reason': 'Positive KL multiplier needed by the stated interior KKT'},
+    )

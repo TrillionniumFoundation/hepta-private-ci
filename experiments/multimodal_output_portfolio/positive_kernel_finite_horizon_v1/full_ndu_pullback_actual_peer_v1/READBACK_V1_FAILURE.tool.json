@@ -1,0 +1,7 @@
+{
+  "chunk_id": "bf2a76",
+  "wall_time_seconds": 1.386446176,
+  "exit_code": 1,
+  "original_token_count": 313,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_full_ndu_pullback_actual_peer_v1/read_saved_originals.py\", line 198, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_full_ndu_pullback_actual_peer_v1/read_saved_originals.py\", line 125, in main\n    rec=loads(raw); rec['value']=decode(rec['value']); records[name]=rec; labels[rec['label']]+=1\n                                 ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_full_ndu_pullback_actual_peer_v1/read_saved_originals.py\", line 60, in decode\n    return {k:decode(x,depth+1) for k,x in v.items()}\n              ^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_full_ndu_pullback_actual_peer_v1/read_saved_originals.py\", line 60, in decode\n    return {k:decode(x,depth+1) for k,x in v.items()}\n              ^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/29c21622cfa1/runtime_hia_full_ndu_pullback_actual_peer_v1/read_saved_originals.py\", line 52, in decode\n    if type(v[tag]) is not list: raise ValueError('Sequence layout')\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Sequence layout\n"
+}

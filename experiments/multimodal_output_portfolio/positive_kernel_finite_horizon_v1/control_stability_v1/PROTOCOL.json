@@ -1,0 +1,39 @@
+{
+  "schema": "ndu.control-stability.source-only.v1",
+  "status": "SOURCE_ONLY_NO_CANDIDATE_IMPORT_OR_EXECUTION",
+  "entry": "source/control_certificates.py",
+  "fixed_future_case_source": "source/proposed_cases.py",
+  "exact_algebra_only": true,
+  "limits": {
+    "actions": 32,
+    "horizon": 128,
+    "fraction_bits": 4096
+  },
+  "future_operator_matrix": {
+    "semantic_groups": 8,
+    "positive_operator_requests": 12,
+    "expected_reject_requests": 4,
+    "operator_requests_total": 16,
+    "factory_invocations_if_used": 2,
+    "factory_recorder_or_runner_calls_not_hidden_in_operator_total": true,
+    "no_current_execution_permission_implied": true
+  },
+  "future_retention_requirements": [
+    "root must first review and freeze the complete once runner",
+    "record full exact request before each operator invocation",
+    "record full typed return or exception before any check",
+    "retain failed prefix without automatic retry",
+    "retain full stdout and stderr, source before/after and whole archive identity",
+    "keep ordinary assertions separate from operator calls and cases",
+    "no exp/log/C0/native/model/target calls are needed by this matrix"
+  ],
+  "unverified_premises": [
+    "origin of supplied exact probabilities and risk words unless case analytic identity is supplied",
+    "physical uniform approximation errors and Jacobian bounds",
+    "state-dependent complete common domain and all C0 positivity gates",
+    "actual IEEE rounding allowances",
+    "live vector/native/encoder reverse correctness",
+    "hard-codec derivatives or optimization gain"
+  ],
+  "old_source_and_actual_results_modified": false
+}

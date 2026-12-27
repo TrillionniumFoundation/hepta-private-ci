@@ -1,0 +1,37 @@
+--- our_frozen/THEORY_ZH.md
++++ concurrent/THEORY_ZH.md
+@@ -135,10 +135,6 @@
+ 
+ 这不提供训练参数整个盒的 Hessian 界，也不证明某个步长改善实际硬质量。所有未来资格都须保存首个拒绝，不自适应放宽门。
+ 
+-### 2.1 组合区间的固定舍入
+-
+-新 rational_intervals 只对非退化组合区间使用固定192位二进制向外取整：下端点取 floor(2^192 a)/2^192，上端点取 ceil(2^192 b)/2^192。它保持集合包含，单次每端额外宽度小于2^-192；精确点有理运算不舍入。因而可用归纳证明有限图的每个值及cotangent包络仍包含该精确实数表达式。不能把单次舍入界不加传播地称为全图总误差。32768位拒绝门、原严格exp与C0源码不变；资格另外检查各返回宽度，失败不加精度或重跑。
+-
+ ## 3. raw / normalized CE、控制以及 context 的完整 VJP
+ 
+ 固定支持 \(A\)，\(\eta=4\)，有限 log mass \(\ell_a\)；支持外用 None 表示真正零质量，不给一个大负有限数冒充零：
+@@ -173,14 +169,6 @@
+ ={\beta\tau_c\over\eta}(\pi_a-\alpha_a).
+ \]
+ 此式没有把 critic 的预测 \(\widehat Q\) 当成真实 action value \(Q\)：一条边调路由，一条边经 C0/终端调真实价值，两条必须同时保留。预测误差的 uniform 资格仍是另外的问题。
+-
+-若恰有同一参数同时给出真实 Q 与控制 logits=αQ，则两条链不能择一。种子1时总导数为
+-
+-\[
+-{dC\over dQ_a}=\alpha_a+{\alpha\over\eta}(\pi_a-\alpha_a).
+-\]
+-
+-这里右侧带下标的 α_a 是后验，未带下标的 α 是控制温度。α=η 时总导数恰为prior π；α>η 则可有负分量和大于1的绝对行和。因此“固定π时CE正权非扩张”不能直接用于策略随值变化的耦合映射。纯资格P06分别验证温度4与8；8只用于反例，不是修改实际critic的温度。P07共享terminal输入也送入一条policy logit，检查同一命名输入确实汇总两路。
+ 
+ 原可见 critic 用五维 sigmoid 值再 softmax，\(\tau_c=4\)。梯度继续经其 sigmoid、weight/bias 和22个输入特征。现有训练只消费 weight/bias；新接线同时把前16 feature bars 送回 root readout。missing4 和整数资源2的 ambient bars 保留报告，不当离散掩码/预算梯度使用。
+ 
+@@ -240,8 +228,6 @@
+ 
+ 接口返回 base23、actuator9、critic2 共34块的结构，词数按原布局为829287+16140+115=845542；其中上述四个旧块为结构性零。32词事件核在本profile冻结，仍把 p-bar 通过其固定权重传回输入；若要训练kernel权重需另加参数owner与权重bar合同，不能把当前返回当已包含其训练。
+ 
+-新增 mm4_training_port.build_conditional 已把这套live反向接到原11块proposal ABI：T两块、I/A/V六块、modal_drive、critic两块。它保全完整34块梯度，而此次proposal明确只更新这11块、固定原23块；原按块L∞归一化、step=1/16及owner投影是优化器规则，不再声称投影后的方向等于未经变换的全梯度。该入口不改原mm4_training，也不打开目标或启动native。新完整Direct训练与硬输出验收仍需独立profile，不能由本端口的存在追认。
+-
+ ## 6. 外部 CE 与递归 NDU 是两套反传
+ 
+ 若真实完整路径 \(h\) 的终端净值 \(G_h-d_h\) 与概率 \(P_h\) 给

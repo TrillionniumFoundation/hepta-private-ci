@@ -1,0 +1,29 @@
+--- our_frozen/source/mm4_live_reverse.py
++++ concurrent/source/mm4_live_reverse.py
+@@ -161,17 +161,23 @@
+ def forward(base, owner, rows, fees, adapter, terminal_provider, *,
+             terminal_definition_identity, retain):
+     """Fresh objective over admitted physical/output tapes; no generation."""
+-    native.admit(adapter, q, live=True)
+-    base.validate(); owner.validate()
+     if (type(rows) is not tuple or len(rows) != 2 or type(fees) is not tuple or len(fees) != 2
+             or rows[0]["identity"] == rows[1]["identity"] or not callable(terminal_provider)
+             or type(terminal_definition_identity) is not str or len(terminal_definition_identity) != 64):
+         raise ValueError("Fixed two rows and separately admitted terminal")
++    fee_identities = tuple(objective.fee_identity(row_fees) for row_fees in fees)
++    for key in ("resource_policy_sha256", "old_fee_record_sha256"):
++        if fees[0][key] != fees[1][key]:
++            raise ValueError("One frozen price rule across both context rows")
++    # Different realized per-row costs are legal under the same frozen rule.
++    # Admit the complete pair before any terminal or native-session request.
++    native.admit(adapter, q, live=True)
++    base.validate(); owner.validate()
+     terminal_rows, all_steps, local = [], [], []
+     for i, (row, row_fees) in enumerate(zip(rows, fees)):
+         packet, root = row["packet"], row["root"]
+         _validate_common(base, owner, row)
+-        fid = objective.fee_identity(row_fees)
++        fid = fee_identities[i]
+         critic.validate_return(row["critic_return"])
+         critic.validate_policy(row["policy_return"], row["critic_return"]["identity"])
+         if row["critic_return"]["frame_identity"] != row["common_static"]["frame"].identity:
