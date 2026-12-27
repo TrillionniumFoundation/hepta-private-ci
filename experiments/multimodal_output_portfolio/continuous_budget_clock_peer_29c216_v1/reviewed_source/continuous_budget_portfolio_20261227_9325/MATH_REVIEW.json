@@ -1,0 +1,16 @@
+{
+  "schema": "ndu.local-rate-allocator-math-review.v1",
+  "reviewer": "ndu_math",
+  "allocator_source_sha256": "3318aa29ba3f8de31e3a3a92451477e05de673eae1c615d86bb85364b560d4ab",
+  "qualification_source_sha256": "e2848c43e5403fc1139937f35e91f8b4e2dfcb6348ecc88d80af7cefa8274446",
+  "breakpoint_and_KKT_algorithm_reviewed": true,
+  "zero_budget_and_zero_upper_limits_reviewed": true,
+  "independent_face_oracle_reviewed": true,
+  "no_algorithmic_blocker_identified": true,
+  "clarifications_applied_to_README": [
+    "Current interval is Delta=1 or inputs have already been integrated; actual rates require Delta times resource use and Hamiltonian value.",
+    "Envelope gradient concerns continuous gross value; max(0,W-K) generally has a kink at activation threshold."
+  ],
+  "actual_model_HIA_or_N7_execution": false,
+  "whole_NDU_global_optimality_claim": false
+}

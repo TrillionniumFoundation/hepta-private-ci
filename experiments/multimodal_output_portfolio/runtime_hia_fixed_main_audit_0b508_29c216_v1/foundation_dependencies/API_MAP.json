@@ -1,0 +1,87 @@
+{
+  "localized_hardening": [
+    "StructuredStem constructor lacks immediate reader.close on all post-read initialization failures",
+    "save_heads lacks durable ACK and readback; production layer must provide it"
+  ],
+  "pinned_main": "0b508458f7fa0d5b6ac3345eae5100e21929410f",
+  "ports": [
+    {
+      "NDU_connection": "not the 768-dimensional encoder or 400-dimensional state; requires declared new projection",
+      "input": "finite (...,4), signal/target [-1,1], uncertainty/budget [0,1]",
+      "name": "coordinates",
+      "runtime_field_restriction": "exact (4,)"
+    },
+    {
+      "direct_formula": true,
+      "full_NDU": false,
+      "name": "CompactProgrammableStem.field",
+      "output": "14 NumPy F64 design fields",
+      "semantic_encoder": false,
+      "weights": "1438 persisted F32, 232 maximum declared coefficients per family/event"
+    },
+    {
+      "interpolation": "cubic signal/target and linear other coordinates",
+      "name": "StructuredStem.field",
+      "new_counterexample_executed": false,
+      "positive_probability_kernel": false,
+      "reads": "4x4x2x2 stencil; 64 vertices times14 words, total declared1103 coefficients per family/event"
+    },
+    {
+      "forward": "field[0:2] -> HCSNCell.step -> moving implicit CPU reference",
+      "name": "StructuredStem.step",
+      "native_HIA_owner_call": false,
+      "state": "x/v/b",
+      "trained_gradient_or_VJP_provided": false
+    },
+    {
+      "binding": "base checkpoint + current F32 heads digest, exact generation",
+      "name": "snapshot/restore",
+      "scope": "local research state; no Runtime receipt or production durable admission"
+    },
+    {
+      "dtype": "F32",
+      "file_and_directory_fsync_in_save": false,
+      "heads_shape": [
+        7,
+        14,
+        14
+      ],
+      "local_older_generation_rollback_allowed": true,
+      "name": "save_heads/load_heads",
+      "production_quality_or_authority_gate": false,
+      "raw_envelope_cap": 1048576
+    },
+    {
+      "conversion": "finite abs<=8 then round-to-nearest-even times2^24 to int64",
+      "name": "project_cell_v1",
+      "new_external_entry_requires": [
+        "exact14shape",
+        "model/generation/state binding",
+        "typed semantic slot mapping",
+        "whole-source and numerical budget",
+        "complete Runtime receipt/retention"
+      ],
+      "runtime_owner_call": false,
+      "slots": "14 channels, predicted first5 replaced by x/v/margin/risk/call"
+    },
+    {
+      "actual_call": "base.field, not base.step",
+      "name": "budget candidate connection",
+      "parent_compact": "StemController(base,False)",
+      "phase_kernel_experiment_claim": false
+    }
+  ],
+  "production_port_blockers": [
+    "no declared encoder/400state-to-coordinate mapping",
+    "no same-target fullNDU fee/law/CE graph or complete reverse",
+    "Q24 projection is not native owner dispatch or numerical-equivalence proof"
+  ],
+  "schema": "ndu.hcsn.foundation-dependency.api-map.v1",
+  "scope_not_extended": [
+    "physical hard codec differentiability",
+    "global network optimality",
+    "latest-main CI",
+    "positive-kernel theorem for cubic interpolation",
+    "old CPU28/N7 alteration"
+  ]
+}

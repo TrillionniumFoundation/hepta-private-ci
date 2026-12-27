@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport json\\nroot=Path('/home/qian-qi/work/ndu-direct-text-boundary-readonly-29c21622-v1')\\nroot.mkdir(exist_ok=False)\\nfor rel in ('source/deps','normal'):\\n    (root/rel).mkdir(parents=True,exist_ok=False)\\nprint(json.dumps({'created':str(root),'subdirectories':['source/deps','normal'],'scientific_calls':0}))\"\n    ],\n    \"created_unix_ms\": 1798399972151,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b8fdd337-49c7-d01\",\n    \"idempotency_key\": \"ndu-direct-text-boundary-stage-dir-29c21622-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8fdd337-49c7-d01\",\n    \"request_digest\": \"70220b3de82e636f4d3bf7f039cf857199835c73b87ac5553a6d8498222f0bc4\",\n    \"request_fingerprint\": 8080033041972355951,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b8fdd337-49c7-d01\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b8fdd337-49c7-d01\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

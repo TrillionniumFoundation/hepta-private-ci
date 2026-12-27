@@ -1,0 +1,28 @@
+{
+  "schema": "ndu.rate-differentiation.independent-math-review.v1",
+  "reviewer": "ndu_math",
+  "scope": "Source and analytic review; no repeated numerical or model execution.",
+  "source_sha256": {
+    "differentiation.py": "7b49e70548603dc0a2b8fd924d3c8be0e7ff006f2da9225250aa1b6270177a4f",
+    "qualify_differentiation.py": "0a92c8fe6c2dc0d097aa5145c88fa1ca87ed2862eff14fea07e192d23aa58288",
+    "DIFFERENTIATION_RESULT.json": "c5ca973e9c4e374c6923627d2950ab69f6aac6c31e324a299b9523d34a36af8e",
+    "DIFFERENTIATION_ZH.md": "622640f2e127a76eb9864d6cfd4e0e3be20479bf711ca6e5bc4ffb1fe9701401"
+  },
+  "passed": true,
+  "findings": [
+    "Critical cone g-perp intersect tangent cone and positive quadratic projection are correct.",
+    "Finite face enumeration includes the true optimizer; zero budget and fixed zero bounds are handled.",
+    "Classical VJP formula is valid on declared strict stable faces.",
+    "Rejection outside strict profile does not assert every rejected point is nondifferentiable.",
+    "Optimal-value direction and activation-rate discontinuity are correctly separated."
+  ],
+  "fixed_parameters": [
+    "D",
+    "resource",
+    "upper",
+    "budget",
+    "activation_fee"
+  ],
+  "derivative_parameter": "marginal A",
+  "upstream_NDU_marginal_learning_completed": false
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "ndu.independent-clock-saturation.source-only-protocol.v1",
+  "status": "SOURCE_ONLY_NOT_QUALIFIED",
+  "risk_version": "independent-clock-radial-saturation.v1",
+  "task_scope": "Proof and conditional rational certificate composition for a new local independent-clock rate Hamiltonian",
+  "original_profiles_mutated": false,
+  "git_or_remote_operations": 0,
+  "candidate_imports": 0,
+  "candidate_function_calls": 0,
+  "new_optimization_calls": 0,
+  "new_transcendental_calls": 0,
+  "model_codec_target_calls": 0,
+  "author_checks_permitted": ["read_existing_source", "write_new_source", "source_identity", "ast_parse", "compile_without_execution"],
+  "numeric_execution_authorized_here": false,
+  "runner_included": false,
+  "implementation": {
+    "new_module": "source/certificate_port.py",
+    "inherited_module": "source/vendor/allocator.py",
+    "inherited_optimizer_called_here": false,
+    "external_strict_risk_primitive_implemented_here": false,
+    "strict_risk_interval_truth_verified_here": false,
+    "future_risk_enclosures_required": true,
+    "boundaries": {
+      "modalities": [1, 4],
+      "original_qp_input_bits": 256,
+      "maximum_supplied_fraction_bits": 4096,
+      "maximum_grid_nodes": 4097,
+      "grid_endpoint_rule": "exactly 0 and the prior proved Sbar; one node only when Sbar=0",
+      "no_implicit_float_conversion": true,
+      "no_auto_retry_or_grid_refinement": true
+    }
+  },
+  "future_call_design": {
+    "one_original_qp_solve_per_grid_node": true,
+    "candidate_true_risk_separate_from_tangent": true,
+    "all_returns_before_assertions": true,
+    "startup_fee_applied_once_after_hamiltonian": true,
+    "actual_grid_and_runtime_budget": null,
+    "future_start_requires_separate_root_protocol": true
+  },
+  "claims_not_made": [
+    "Original scalar C0 equivalence",
+    "Current N7 or B2 rate-actuator implementation",
+    "Exact hardware time tariff",
+    "True risk coverage from SHA strings alone",
+    "Global neural network training optimum",
+    "Hard output quality improvement",
+    "Ordinary derivative at weak active faces or startup switches"
+  ]
+}

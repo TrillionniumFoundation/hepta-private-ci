@@ -1,0 +1,49 @@
+{
+  "all_passed": true,
+  "checks": {
+    "actual_phase_state_changed": true,
+    "cold_reload_same_behavior": true,
+    "conflict_did_not_mutate": true,
+    "ctrl_role_unchanged": true,
+    "drive_delta_matches_declared_rule": true,
+    "exact_rollback_restores_behavior_and_snapshot": true,
+    "exactly_one_coefficient_changed": true,
+    "full_rank_conflict_rejected": true,
+    "old_snapshot_rejected": true,
+    "other_learn_channels_unchanged": true
+  },
+  "cold_reload_seconds": 2.024632433982333,
+  "coordinate_count": 128,
+  "coordinate_seed": 81009,
+  "drive_delta_absolute_error": 2.692893415201514e-09,
+  "drive_delta_absolute_tolerance": 1e-07,
+  "edited_digest": "59c163984d7da1cbd756be51635ed3c9876e6b6e836f7518aee3a01db1228123",
+  "external_actions_executed": false,
+  "linear_edit_receipt": {
+    "candidate_sha256": "bf4c065ba3e69d1a5a4792d47e3c7c6c039625d5bc332d3706dcae2adf22ff98",
+    "changed_coefficients": 1,
+    "delta_frobenius": 0.0625,
+    "editable_dimensions": 1,
+    "gradient_steps": 0,
+    "method": "explicit constrained linear solve; targets supplied, never optimized",
+    "optimizer_steps": 0,
+    "parent_sha256": "898a26f8f82b1ac560f70dfbfc4d980665d96918a734c06148e306ae8c73ee59",
+    "protected_rank": 13,
+    "retention_residual": 0.0,
+    "schema": "hepta.hcsn.protected-head-edit.v1",
+    "target_residual": 0.0,
+    "uses_labels": false
+  },
+  "maximum_phase_state_change": 0.10634020839554881,
+  "parent_digest": "c05b2f0a9d29c5fb1c17da6cd87f81ab2adbdaf5b482cef9be7114c02f9f91fc",
+  "rule": "LEARN head W[0,6] += 0.0625; drive receives 0.0625 * uncertainty",
+  "scope": "one explicit LEARN drive rule; protected linear-port constraints",
+  "seconds": 2.6172202880261466,
+  "state_change_detection_threshold": 1e-08,
+  "terminal_phase_state_change": [
+    0.08762634772870076,
+    0.03628264051468097,
+    0.0
+  ],
+  "trajectory_steps": 64
+}

@@ -1,0 +1,25 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/work/ndu-direct-text-boundary-readonly-29c21622-v1/source/run_once.py",
+    "--binding",
+    "/home/qian-qi/work/ndu-direct-text-boundary-readonly-29c21622-v1/ROOT_ACTUAL_BINDING.json",
+    "--output",
+    "/home/qian-qi/work/ndu-direct-text-boundary-readonly-29c21622-v1/first_readonly_v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-direct-text-boundary-readonly-29c21622-v1",
+  "idempotency_key": "ndu-direct-text-boundary-readonly-29c21622-v1",
+  "timeout_seconds": 150,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "nice": 15,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

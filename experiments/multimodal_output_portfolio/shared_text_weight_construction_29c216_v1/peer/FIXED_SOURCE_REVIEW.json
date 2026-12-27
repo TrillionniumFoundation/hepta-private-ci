@@ -1,0 +1,69 @@
+{
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "conditional_reference_counts": {
+    "F64_additions": 12784,
+    "F64_multiplications": 12784,
+    "classes": 752,
+    "construction_requests": 4,
+    "construction_returns": 4,
+    "firstmax_comparisons": 744,
+    "reference_requests": 8,
+    "reference_returns": 8
+  },
+  "execute_once": {
+    "bytes": 3617,
+    "sha256": "b741b2fa7369da2abc67b1c90ca7d52752a21c495de790d78881b787b172e669"
+  },
+  "findings_status": "No confirmed execution blocker in the fixed repaired reference scope",
+  "forward_arithmetic_ast_unchanged": true,
+  "limits": {
+    "child_AS_bytes": 268435456,
+    "child_alarm_seconds": 20,
+    "child_cpu_soft_hard_seconds": [
+      10,
+      15
+    ],
+    "file_bytes": 2097152,
+    "file_count": 64,
+    "root_timeout_seconds": 30,
+    "total_bytes": 16777216
+  },
+  "make_slot_ast_unchanged": true,
+  "new_geometry_evaluations": 0,
+  "new_model_codec_native_target_H_Git_calls": 0,
+  "new_reference_forwards": 0,
+  "old_unexecuted_source": {
+    "bytes": 12292,
+    "sha256": "853d653133072bbd4be014cad034722bfaa6bd393a1695ba555e0c02e482cce6"
+  },
+  "protocol": {
+    "bytes": 3289,
+    "sha256": "207a661450a55f01b291ed04dde24eaca512b6047c7ecc48b1b72e4adea8c128"
+  },
+  "reference_condition": "All four exact bias differences inside [-8,8]; otherwise no reference calls, valid recorded construction-domain negative result.",
+  "report": {
+    "bytes": 13969,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_direct_shared_text_geometry_peer_v1/REVIEW_ZH.md",
+    "sha256": "a282fe19103e0e7bdd4565dff4ccc663e4f5835a08d6279ffb584ea10558d89a"
+  },
+  "resolved_findings": [
+    "Current-class partial arrays registered before operations and stages appended individually",
+    "Nonfinite F64 returned values losslessly encoded before finite assertions"
+  ],
+  "schema": "ndu.shared-text.fixed-reference.source-peer.v1",
+  "scope": [
+    "New saved-feature/head affine reference, not original owner/model/codec/NDU",
+    "All 94 classes must be checked; U>0 is not feasibility",
+    "Ideal pair margins equal U/2 only before bias/F64 arithmetic rounding",
+    "Old geometry scaled-only gate is not generic no-overflow admission for arbitrarily tiny beta; fixed beta=1 result is unaffected",
+    "No claim of all machine steps retained after forced kill or storage failure"
+  ],
+  "source": {
+    "bytes": 12397,
+    "sha256": "a7cc7ce8d002c66f6895f41661678e9e850d2bb4d86389f94d22552731f04956"
+  },
+  "source_mutations_by_peer": 0,
+  "source_review_passed": true,
+  "static_ast_files": 3
+}

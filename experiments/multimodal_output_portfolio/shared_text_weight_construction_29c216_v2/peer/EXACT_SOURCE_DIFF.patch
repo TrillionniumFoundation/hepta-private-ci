@@ -1,0 +1,92 @@
+--- v1/source.py
++++ v2/source.py
+@@ -1,11 +1,11 @@
+-"""Fixed shared-text weight construction and eight NEW affine reference calls."""
++"""Analytic box-admissible amplitude and eight NEW affine reference calls."""
+ from fractions import Fraction as F
+ from pathlib import Path
+ import hashlib,json,math,os,resource,signal,struct,time,traceback
+ 
+ PACKAGE=Path(__file__).resolve().parent
+ BASE=Path('/workspace/scratch/29c21622cfa1/root_direct_text_boundary_actual_v1/original/science')
+-ROOT=PACKAGE/'first_reference_v1'
++ROOT=PACKAGE/'first_reference_v2'
+ PINS={
+  'RAW_before_0.json':(26211,'b456eec12c0c1fcc970004227d83ffcdf3b73bd413863dc6f7d909bd9267a608'),
+  'RAW_before_1.json':(26212,'0e4469b329ae4131e9ecb5cf2bcb225db22ca66cfa08d6751c81e0e5b4f347a0'),
+@@ -48,18 +48,31 @@
+  d0=head[0][ia]-head[0][ib];d1=head[1][ib]-head[1][ia]
+  v=tuple(sgn(x-y) for x,y in zip(*features))
+  background=tuple(sgn(x+y) for x,y in zip(*features))
+- delta=(d1-d0)/(2*beta)-4*sum((F(v[k])*(features[0][k]+features[1][k]) for k in range(16)),F())
++ intercept=(d1-d0)/(2*beta)
++ slope=sum((F(v[k])*(features[0][k]+features[1][k]) for k in range(16)),F())
++ if slope==0:
++  lower,upper=F(0),F(4)
++  feasible=abs(intercept)<=8
++ else:
++  endpoints=sorted(((intercept-8)/slope,(intercept+8)/slope))
++  lower,upper=max(F(0),endpoints[0]),min(F(4),endpoints[1])
++  feasible=lower<=upper
++ amplitude=upper if feasible else None
++ delta=intercept-amplitude*slope if feasible else None
+  distance=sum((abs(x-y) for x,y in zip(*features)),F())
+  result={'slot':slot,'labels':labels,'difference_sign':v,'background_sign':background,
+-         'd0':d0,'d1':d1,'bias_difference':delta,'bias_difference_in_domain':abs(delta)<=8,
+-         'feature_distance_L1':distance,'real_pair_margin':(d0+d1+8*beta*distance)/2}
+- if abs(delta)>8:
+-  result.update({'weights':None,'biases':None,'status':'FIXED_CONSTRUCTION_BIAS_DOMAIN_FAILED'})
++         'd0':d0,'d1':d1,'bias_intercept':intercept,'bias_slope':slope,
++         'amplitude_interval':[lower,upper],'amplitude':amplitude,
++         'bias_difference':delta,'bias_difference_in_domain':feasible,
++         'feature_distance_L1':distance,
++         'real_pair_margin':(d0+d1)/2+amplitude*beta*distance if feasible else None}
++ if not feasible:
++  result.update({'weights':None,'biases':None,'status':'NO_ADMISSIBLE_EQUALIZING_AMPLITUDE'})
+   return result
+  c=4-abs(delta)/2
+  weights=[tuple(F(-4*z) for z in background) for _ in range(94)]
+  biases=[F(-4) for _ in range(94)]
+- weights[ia]=tuple(F(4*z) for z in v);weights[ib]=tuple(F(-4*z) for z in v)
++ weights[ia]=tuple(amplitude*z for z in v);weights[ib]=tuple(-amplitude*z for z in v)
+  biases[ia]=c+delta/2;biases[ib]=c-delta/2
+  result.update({'weights':weights,'biases':biases,'common_bias':c,'status':'CONSTRUCTED'})
+  return result
+@@ -100,7 +113,7 @@
+  signal.signal(signal.SIGALRM,timeout);signal.alarm(20)
+  start=time.monotonic();source=pin(Path(__file__).read_bytes());protocol=pin((PACKAGE/'PROTOCOL_ZH.md').read_bytes())
+  error=None;rows=[];constructs=[];inputs={};parameters=None
+- save('REQUEST.json',{'schema':'ndu.shared-text-construct.reference-request.v1','source':source,'protocol':protocol,
++ save('REQUEST.json',{'schema':'ndu.shared-text-construct.reference-request.v2','source':source,'protocol':protocol,
+       'input_pins':PINS,'four_fixed_slots':[0,1,2,3],'new_reference_forward_calls_planned':8,
+       'new_original_model_codec_target_native_calls':0,'new_candidate_constructions_planned':4,'auto_retry':False})
+  try:
+@@ -173,7 +186,7 @@
+  except BaseException as exc:error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+  finally:signal.alarm(0)
+  compact=[{k:v for k,v in row.items() if k not in ('real_output_of_rounded_candidate','F64_minus_real_output')} for row in rows]
+- result={'schema':'ndu.shared-text-construct.reference-result.v1','execution_passed':error is None,'error':error,
++ result={'schema':'ndu.shared-text-construct.reference-result.v2','execution_passed':error is None,'error':error,
+          'candidate_correct_all_eight':len(rows)==8 and all(row['correct'] for row in rows),
+          'all_bias_differences_in_domain':len(constructs)==4 and all(c['bias_difference_in_domain'] for c in constructs),
+          'rows':compact,'parameters':parameters,'counts':dict(COUNTS),'source':source,'protocol':protocol,'inputs':inputs,
+--- v1/execute_once.py
++++ v2/execute_once.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import hashlib,json,os,subprocess,time
+ ROOT=Path(__file__).resolve().parent
+-OUT=ROOT/'root_actual_v1'
++OUT=ROOT/'root_actual_v2'
+ PYTHON='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python'
+ def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+ def save(name,value):
+@@ -29,7 +29,7 @@
+  normal={'exit_code':code,'timed_out':timed,'wall_seconds':time.monotonic()-start,
+          'stdout':save('stdout.original',stdout),'stderr':save('stderr.original',stderr)}
+  save('PROCESS.original.json',normal)
+- run=ROOT/'first_reference_v1'
++ run=ROOT/'first_reference_v2'
+  if not (run/'RESULT.json').is_file() or not (run/'FILE_MANIFEST.json').is_file():
+   save('ROOT_ADMISSION.json',{'passed':False,'normal':normal,'incomplete_outputs':True});return 1
+  raw=(run/'RESULT.json').read_bytes();result=json.loads(raw)
