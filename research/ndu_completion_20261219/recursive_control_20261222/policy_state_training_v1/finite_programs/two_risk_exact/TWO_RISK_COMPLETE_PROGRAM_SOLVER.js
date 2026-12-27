@@ -131,7 +131,7 @@ function createTwoRiskPortfolioSolver() {
       primalCandidates, dualCandidates
     };
   }
-  return { solve, limits, work };
+  return { solve, limits, get work() { return Object.freeze({ ...work }); } };
 }
 
 /** Finite deterministic verification cases, independent closed-form targets. */
@@ -211,7 +211,15 @@ function runTwoRiskPortfolioChecks() {
   rejects("decimal_float_rejected", () => engine.solve({ programs: canonical, budgets: [0.1, 0] }), "integer_or_fraction_required");
   rejects("negative_risk_budget_rejected", () => engine.solve({ programs: canonical, budgets: ["-1/10", 0] }), "risk_budget_range");
   rejects("duplicate_identity_rejected", () => engine.solve({ programs: [canonical[0], canonical[0]], budgets: [1, 1] }), "duplicate_program_id");
+  const workSnapshot = engine.work, countedBefore = workSnapshot.arithmetic;
+  let snapshotWriteRejected = false;
+  try { workSnapshot.arithmetic = -Infinity; } catch (error) { snapshotWriteRejected = error instanceof TypeError; }
+  eq("work_snapshot_frozen", Object.isFrozen(workSnapshot), true);
+  eq("work_snapshot_write_rejected", snapshotWriteRejected, true);
+  eq("private_counter_unchanged_by_snapshot_write", engine.work.arithmetic, countedBefore);
   rejects("zero_moment_rejected", () => engine.solve({ programs: [{ id: "bad", moment: 0, risks: [0, 0] }], budgets: [1, 1] }), "program_range");
+  eq("work_getter_returns_current_snapshot", engine.work.arithmetic > countedBefore, true);
+  eq("previous_work_snapshot_stays_fixed", workSnapshot.arithmetic, countedBefore);
   rejects("too_many_programs_rejected", () => engine.solve({ programs: Array.from({ length: 17 }, (_, i) => ({ id: "p" + i, moment: 1, risks: [0, 0] })), budgets: [1, 1] }), "input_cardinality");
   return {
     schema: "hepta.ndu.two-risk-complete-program-exact-checks.v1",
