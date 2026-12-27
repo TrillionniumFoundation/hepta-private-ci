@@ -1,0 +1,625 @@
+--- qualified-9ee3/adapter.py
++++ multitarget-draft/adapter.py
+@@ -7,6 +7,7 @@
+ from contextlib import contextmanager
+ import hashlib
+ import json
++from pathlib import Path
+ import time
+ 
+ import numpy as np
+@@ -138,12 +139,14 @@
+         self.z = np.asarray(z, dtype=np.float64).copy()
+         self.base_logits = np.asarray(base_logits, dtype=np.float64).copy()
+         self.groups = np.asarray(groups, dtype=np.int64).copy()
+-        if self.z.shape != (3, 5) or self.base_logits.shape != (3, 12):
+-            raise ValueError("qualification requires three frozen input rows")
++        if self.z.shape != (7, 5) or self.base_logits.shape != (7, 12):
++            raise ValueError("qualification requires seven fixed artificial input rows")
+         if not np.array_equal(self.groups, np.arange(12) % 3):
+             raise ValueError("unexpected inherited vocabulary grouping")
+         if not np.isfinite(self.z).all() or not np.isfinite(self.base_logits).all():
+             raise ValueError("non-finite frozen inputs")
++        self.all_rows = tuple(range(7))
++        self.target_rows = tuple(range(1, 7))
+         self.ledger = ledger
+         self.identity = hashlib.sha256(
+             self.z.tobytes() + self.base_logits.tobytes() + self.groups.tobytes()
+@@ -187,14 +190,22 @@
+         if actual != expected:
+             raise ValueError("inherited fixture bytes differ from frozen protocol")
+         fixture = json.loads(raw)[protocol["source_binding"]["fixture_case_index"]]
+-        indices = [protocol["source_binding"]["protected_point_index"]]
+-        indices += protocol["source_binding"]["target_point_indices"]
+-        z = np.asarray([fixture["z"][i][j] for i, j in indices], dtype=np.float64)
+-        base = np.asarray(
+-            [fixture["base_logits"][i][j] for i, j in indices], dtype=np.float64
+-        )
++        artificial_path = Path(__file__).resolve().parent / "ARTIFICIAL_INPUTS.json"
++        artificial_raw = artificial_path.read_bytes()
++        if hashlib.sha256(artificial_raw).hexdigest() != protocol["source_binding"]["artificial_inputs_sha256"]:
++            raise ValueError("artificial input bytes differ from frozen protocol")
++        artificial = json.loads(artificial_raw)
++        numerators = np.asarray(artificial["z_numerators"], dtype=np.int64)
++        if numerators.shape != (7, 5) or artificial["z_denominator"] != 2:
++            raise ValueError("undeclared artificial input geometry")
++        if artificial["protected_row"] != 0 or artificial["target_rows"] != list(range(1, 7)):
++            raise ValueError("undeclared target/protection row order")
++        if artificial["base_logits_rule"] != "all zeros" or artificial["base_logits_shape"] != [7, 12]:
++            raise ValueError("undeclared artificial base logits")
++        z = numerators.astype(np.float64) / 2.0
++        base = np.zeros((7, 12), dtype=np.float64)
+         theta0 = vector(fixture["theta0"], 27, "inherited initialization").copy()
+-        groups = np.asarray(fixture["groups"], dtype=np.int64)
++        groups = np.asarray(artificial["groups"], dtype=np.int64)
+         return z, base, groups, theta0, actual
+ 
+ 
+@@ -217,7 +228,7 @@
+         temporary = pack(U, V, np.zeros(3, dtype=np.float64))
+         bias = protected - model.evaluate(temporary, (0,), "witness_bias_compensation")
+         witness = pack(U, V, bias)
+-        target = model.evaluate(witness, (1, 2), "witness_target")
++        target = model.evaluate(witness, model.target_rows, "witness_target")
+         witness_protection = model.evaluate(witness, (0,), "witness_protection_check")
+     return {
+         "name": case_spec["name"],
+@@ -229,6 +240,7 @@
+         "witness_protection_residual": float(np.linalg.norm(witness_protection - protected)),
+         "witness_edit_norm": float(np.linalg.norm(witness - theta0)),
+         "source_fixture_sha256": input_hash,
++        "artificial_inputs_sha256": protocol["source_binding"]["artificial_inputs_sha256"],
+     }
+ 
+ 
+@@ -236,9 +248,9 @@
+     """Fixed-U target least squares with hard protection and minimum edit."""
+     started = time.perf_counter()
+     U0, V0, b0 = unpack(theta0)
+-    with model.ledger.operation("baseline_hidden_features", rows=3):
+-        design = np.column_stack((np.tanh(model.z @ U0.T), np.ones(3)))
+-    current = model.evaluate(theta0, (0, 1, 2), "baseline_parent").reshape(3, 3)
++    with model.ledger.operation("baseline_hidden_features", rows=len(model.z)):
++        design = np.column_stack((np.tanh(model.z @ U0.T), np.ones(len(model.z))))
++    current = model.evaluate(theta0, model.all_rows, "baseline_parent").reshape(len(model.z), 3)
+     if np.linalg.norm(current[0] - protected) > protocol["solver"]["protection_l2_tolerance"]:
+         raise ValueError("baseline parent is not the declared protected state")
+     with model.ledger.operation("baseline_protection_nullspace_svd"):
+@@ -247,12 +259,12 @@
+         target_design = design[1:] @ nullspace
+     with model.ledger.operation("baseline_svd_least_squares"):
+         coefficients, _, rank, singular = np.linalg.lstsq(
+-            target_design, target.reshape(2, 3) - current[1:],
++            target_design, target.reshape(len(model.target_rows), 3) - current[1:],
+             rcond=protocol["baseline"]["rcond"]
+         )
+         delta = nullspace @ coefficients
+     candidate = pack(U0.copy(), V0 + delta[:3].T, b0 + delta[3])
+-    actual = model.evaluate(candidate, (0, 1, 2), "baseline_actual_replay").reshape(3, 3)
++    actual = model.evaluate(candidate, model.all_rows, "baseline_actual_replay").reshape(len(model.z), 3)
+     target_residual = float(np.linalg.norm(actual[1:].reshape(-1) - target))
+     protection_residual = float(np.linalg.norm(actual[0] - protected))
+     edit_norm = float(np.linalg.norm(candidate - theta0))
+--- qualified-9ee3/solver.py
++++ multitarget-draft/solver.py
+@@ -194,7 +194,7 @@
+     """All 27 coordinates are optimization variables; no fixed subspace B."""
+     started = time.perf_counter()
+     theta0 = vector(theta0, 27, "initial parameter").copy()
+-    target = vector(target, 6, "target").copy()
++    target = vector(target, 3 * len(model.target_rows), "target").copy()
+     protected = vector(protected, 3, "protected output").copy()
+     theta = theta0.copy()
+     history = []
+@@ -204,7 +204,7 @@
+     reason = "outer_iteration_budget"
+     try:
+         for outer in range(settings["max_outer_steps"] + 1):
+-            target_linear = model.linearize(theta, (1, 2), "target")
++            target_linear = model.linearize(theta, model.target_rows, "target")
+             protection_linear = model.linearize(theta, (0,), "protection")
+             require_same_snapshot(target_linear, protection_linear)
+             error = target_linear.value - target
+@@ -273,7 +273,7 @@
+                 entry["line_search"].append(line)
+                 if candidate is None:
+                     continue
+-                observed = model.evaluate(candidate, (1, 2), "armijo_target")
++                observed = model.evaluate(candidate, model.target_rows, "armijo_target")
+                 after_error = observed - target
+                 after_objective = 0.5 * float(after_error @ after_error)
+                 right = objective + settings["armijo_factor"] * alpha * derivative
+--- qualified-9ee3/audit.py
++++ multitarget-draft/audit.py
+@@ -13,7 +13,7 @@
+ 
+ def scalar_reference(model, theta, purpose="audit"):
+     """Different reduction path from the vectorized scientific implementation."""
+-    with model.ledger.operation("independent_scalar_forward", rows=3):
++    with model.ledger.operation("independent_scalar_forward", rows=len(model.z)):
+         model.ledger.add("independent_scalar_forward_" + purpose)
+         values = []
+         for z in model.z:
+@@ -52,16 +52,16 @@
+             lower = scalar_reference(self.model, theta - delta, "finite_difference")
+             columns.append((upper - lower) / (2.0 * step))
+         reference = np.column_stack(columns)
+-        linear = self.model.linearize(theta, (0, 1, 2), "independent_derivative_check")
++        linear = self.model.linearize(theta, self.model.all_rows, "independent_derivative_check")
+         jvp_errors = []
+         for column in np.eye(27):
+             jvp_errors.append(float(np.max(np.abs(linear.jvp(column) - reference @ column))))
+         vjp_errors = []
+-        for seed in np.eye(9):
++        for seed in np.eye(linear.output_size):
+             vjp_errors.append(float(np.max(np.abs(linear.vjp(seed) - reference.T @ seed))))
+         direction = np.linspace(-0.7, 0.9, 27, dtype=np.float64)
+         direction /= np.linalg.norm(direction)
+-        seed = np.linspace(0.8, -0.4, 9, dtype=np.float64)
++        seed = np.linspace(0.8, -0.4, linear.output_size, dtype=np.float64)
+         seed /= np.linalg.norm(seed)
+         adjoint = abs(float(seed @ linear.jvp(direction) - direction @ linear.vjp(seed)))
+         D = reference[:3]
+@@ -73,7 +73,7 @@
+             "vjp_max_absolute_error": max(vjp_errors),
+             "adjoint_dot_absolute_error": adjoint,
+             "scalar_forward_max_absolute_error": float(np.max(np.abs(base - linear.value))),
+-            "dense_reference_jacobian_shape": [9, 27],
++            "dense_reference_jacobian_shape": list(reference.shape),
+             "dense_reference_jacobian_bytes": int(reference.nbytes),
+             "dense_reference_projection_bytes": int(projection.nbytes),
+         }
+@@ -86,7 +86,7 @@
+ def guard_checks(model, theta0, protocol):
+     ledger = model.ledger
+     checks = {}
+-    left = model.linearize(theta0, (1, 2), "stale_guard_current")
++    left = model.linearize(theta0, model.target_rows, "stale_guard_current")
+     stale = theta0.copy()
+     stale[0] += 0.001
+     right = model.linearize(stale, (0,), "stale_guard_different_actual_point")
+@@ -319,11 +319,11 @@
+     checks["strong_baseline_first_layer_is_fixed"] = np.array_equal(baseline_theta[:15], theta0[:15])
+     checks["strong_baseline_actual_results_reported"] = (
+         abs(baseline_target - baseline["target_residual_l2"])
+-        <= tolerances["forward_reference_absolute_tolerance"] * np.sqrt(6.0)
++        <= tolerances["forward_reference_absolute_tolerance"] * np.sqrt(float(target.size))
+         and abs(baseline_hold - baseline["protection_residual_l2"])
+         <= tolerances["forward_reference_absolute_tolerance"] * np.sqrt(3.0)
+     )
+-    with model.ledger.operation("independent_baseline_optimality", rows=3):
++    with model.ledger.operation("independent_baseline_optimality", rows=len(model.z)):
+         hidden = np.asarray([
+             [
+                 math.tanh(math.fsum(float(theta0[5*h+k] * z[k]) for k in range(5)))
+@@ -331,7 +331,7 @@
+             ]
+             for z in model.z
+         ])
+-        design = np.column_stack((hidden, np.ones(3)))
++        design = np.column_stack((hidden, np.ones(len(model.z))))
+         hold_row = design[0]
+         hold_projection = np.eye(4) - np.outer(hold_row, hold_row) / float(hold_row @ hold_row)
+         restricted = design[1:] @ hold_projection
+@@ -339,14 +339,37 @@
+             (baseline_theta[15:24] - theta0[15:24]).reshape(3, 3).T,
+             baseline_theta[24:] - theta0[24:],
+         ))
+-        desired_shift = target.reshape(2, 3) - initial["value"][3:].reshape(2, 3)
++        desired_shift = target.reshape(len(model.target_rows), 3) - initial["value"][3:].reshape(len(model.target_rows), 3)
+         normal_equations = hold_projection @ design[1:].T @ (design[1:] @ delta - desired_shift)
+-        _, singular, right = np.linalg.svd(restricted, full_matrices=False)
++        left, singular, right = np.linalg.svd(restricted, full_matrices=False)
+         cutoff = protocol["baseline"]["rcond"] * float(singular[0])
+         rank = int(np.count_nonzero(singular > cutoff))
+         row_projection = right[:rank].T @ right[:rank]
+         minimum_norm_residual = float(np.linalg.norm(delta - row_projection @ delta))
+         constrained_stationarity = float(np.linalg.norm(normal_equations))
++        irreducible = desired_shift - left[:, :rank] @ (left[:, :rank].T @ desired_shift)
++        irreducible_residual = float(np.linalg.norm(irreducible))
++        residual_projection_difference = abs(irreducible_residual - baseline_target)
++        # A dual lower bound for every readout edit inside the same parameter
++        # ball, even with the declared finite protection tolerance. Any dual
++        # direction is valid in exact real arithmetic; no exact SVD nullspace
++        # assumption is needed for this inequality.
++        dual_norm = float(np.linalg.norm(irreducible))
++        leakage = design[1:] @ hold_row / float(hold_row @ hold_row)
++        protected_tolerance = (
++            settings["protection_l2_tolerance"]
++            + tolerances["forward_reference_absolute_tolerance"] * np.sqrt(3.0)
++        )
++        if dual_norm > 0.0:
++            alignment = float(np.sum(irreducible * desired_shift))
++            tangent_defect = float(np.linalg.norm(restricted.T @ irreducible))
++            protection_defect = float(np.linalg.norm(leakage @ irreducible))
++            readout_lower_bound = max(0.0, (
++                alignment - settings["parameter_ball_radius"] * tangent_defect
++                - protected_tolerance * protection_defect
++            ) / dual_norm)
++        else:
++            alignment = tangent_defect = protection_defect = readout_lower_bound = 0.0
+     checks["strong_baseline_hard_protection_met"] = (
+         baseline_hold <= settings["protection_l2_tolerance"]
+         + tolerances["forward_reference_absolute_tolerance"] * np.sqrt(3.0)
+@@ -355,6 +378,38 @@
+         constrained_stationarity <= tolerances["baseline_optimality_absolute_tolerance"]
+         and minimum_norm_residual <= tolerances["baseline_optimality_absolute_tolerance"]
+         and rank == baseline["rank"]
++        and residual_projection_difference <= tolerances["baseline_optimality_absolute_tolerance"]
++    )
++    checks["fixed_U_cannot_meet_target_in_declared_ball"] = (
++        readout_lower_bound > settings["target_l2_tolerance"]
++        + tolerances["baseline_optimality_absolute_tolerance"]
++    )
++    checks["fixed_U_unrestricted_irreducible_residual_exceeds_target"] = (
++        irreducible_residual > settings["target_l2_tolerance"]
++        + tolerances["baseline_optimality_absolute_tolerance"]
++    )
++    checks["fixed_U_maximum_allowed_rank_observed"] = rank == 3
++    checks["readout_dual_bound_consistent_with_in_ball_baseline"] = (
++        not (baseline["inside_same_parameter_ball"] and baseline_hold <= protected_tolerance)
++        or readout_lower_bound <= baseline_target
++        + tolerances["baseline_optimality_absolute_tolerance"]
++    )
++    with model.ledger.operation("independent_whole_ball_bounds", rows=len(model.z)):
++        v_upper = math.sqrt(math.fsum(float(value) ** 2 for value in theta0[15:24])) + settings["parameter_ball_radius"]
++        z_squared = [math.fsum(float(value) ** 2 for value in row) for row in model.z]
++        second_bounds = [math.sqrt(value) + 4.0 / (3.0 * math.sqrt(3.0)) * v_upper * value for value in z_squared]
++        scalar_bounds = {
++            "protection_jacobian_lipschitz": second_bounds[0],
++            "target_jacobian_lipschitz": math.sqrt(math.fsum(value * value for value in second_bounds[1:])),
++            "target_jacobian_norm_upper": math.sqrt(math.fsum(4.0 + v_upper * v_upper * value for value in z_squared[1:])),
++            "protection_smallest_row_singular_lower": 1.0,
++        }
++        bound_difference = max(abs(solution["bounds"][key] - value) for key, value in scalar_bounds.items())
++        bound_tolerance = settings["linear_arithmetic_slack_factor"] * np.finfo(float).eps * (1.0 + max(scalar_bounds.values()))
++    checks["whole_ball_bounds_match_scalar_formulas"] = bound_difference <= bound_tolerance
++    checks["protection_bias_block_matches_identity"] = (
++        np.max(np.abs(initial["J"][:3, 24:27] - np.eye(3)))
++        <= tolerances["full_coordinate_derivative_absolute_tolerance"]
+     )
+     with model.ledger.operation("independent_full_vocabulary_check"):
+         parent_logits = model.base_logits[0] + initial["value"][:3][model.groups]
+@@ -387,6 +442,28 @@
+         "independent_baseline_protection_residual_l2": baseline_hold,
+         "baseline_constrained_stationarity_residual": constrained_stationarity,
+         "baseline_minimum_norm_residual": minimum_norm_residual,
++        "independent_fixed_U_irreducible_residual_l2": irreducible_residual,
++        "independent_fixed_U_rank": rank,
++        "independent_fixed_U_singular_values": singular.tolist(),
++        "baseline_irreducible_projection_difference": residual_projection_difference,
++        "readout_dual_lower_bound": {
++            "value": readout_lower_bound,
++            "dual_direction": irreducible.tolist(),
++            "independent_protected_design_row": hold_row.tolist(),
++            "independent_target_design": design[1:].tolist(),
++            "independent_desired_shift": desired_shift.tolist(),
++            "dual_norm": dual_norm,
++            "alignment": alignment,
++            "tangent_defect": tangent_defect,
++            "protection_defect": protection_defect,
++            "parameter_ball_radius": settings["parameter_ball_radius"],
++            "protection_tolerance_used": protected_tolerance,
++            "separation_threshold": settings["target_l2_tolerance"] + tolerances["baseline_optimality_absolute_tolerance"],
++            "scope": "Exact-real inequality evaluated in ordinary F64, not an interval lower enclosure. Independent scalar hidden features; SVD chooses a dual direction but exact orthogonality is not assumed.",
++        },
++        "independent_whole_ball_bound_formulas": scalar_bounds,
++        "whole_ball_bound_formula_maximum_difference": bound_difference,
++        "whole_ball_bound_formula_tolerance": bound_tolerance,
+         "protected_full_vocabulary_logit_gap": logit_gap,
+         "protected_softmax_probability_gap": probability_gap,
+         "dense_reference_cache_bytes": sum(
+--- qualified-9ee3/qualify.py
++++ multitarget-draft/qualify.py
+@@ -17,7 +17,7 @@
+ 
+ 
+ ROOT = Path(__file__).resolve().parent
+-FROZEN_FILES = ("adapter.py", "solver.py", "audit.py", "qualify.py", "PROTOCOL.json")
++FROZEN_FILES = ("adapter.py", "solver.py", "audit.py", "qualify.py", "PROTOCOL.json", "ARTIFICIAL_INPUTS.json")
+ 
+ 
+ def digest(raw):
+@@ -69,6 +69,7 @@
+         "witness_protection_residual": case["witness_protection_residual"],
+         "witness_edit_norm": case["witness_edit_norm"],
+         "source_fixture_sha256": case["source_fixture_sha256"],
++        "artificial_inputs_sha256": case["artificial_inputs_sha256"],
+         "model_input_identity": model.identity,
+     }
+ 
+@@ -176,7 +177,7 @@
+                 after_audit = ledger.snapshot()
+                 case_result["audit"] = audit
+                 case_result["cost_snapshots"]["after_independent_audit"] = after_audit
+-                if case_spec["name"] == "reachable_all27_protected":
++                if case_spec.get("run_fixed_guards", False):
+                     with ledger.phase("fixed_invalid_input_guards"):
+                         guards = guard_checks(model, case["theta0"], protocol)
+         except Exception as failure:
+@@ -197,7 +198,7 @@
+         and len(guards["checks"]) == 2
+     )
+     output = {
+-        "schema": "hepta.pft.protected-matrix-free-results.v1",
++        "schema": "hepta.pft.protected-matrix-free-multitarget-results.v1",
+         "source_identity": source_identity,
+         "execution": {
+             "declared_runtime": args.runtime_label,
+@@ -222,6 +223,9 @@
+         "exception": error,
+         "cost_ledger_through_scientific_work": ledger.snapshot(),
+         "excluded_claims": protocol["excluded_claims"],
++        "qualification_scope": "One fixed artificial representation-capacity case; no success is presumed and no natural held-out generalization is measured.",
++        "representation_capacity_demonstrated": success,
++        "acceptance_semantics": "All declared audits, true nonlinear endpoint/protection conditions, and the fixed-U residual lower-bound separation gate must pass. A failed scientific condition is retained without retry.",
+     }
+     serialization_started = time.perf_counter()
+     fixture_bytes = encode_json(fixtures)
+@@ -247,7 +251,7 @@
+     }
+     hashing_seconds = time.perf_counter() - hash_started
+     measurement = {
+-        "schema": "hepta.pft.protected-matrix-free-measure.v1",
++        "schema": "hepta.pft.protected-matrix-free-multitarget-measure.v1",
+         "source_identity": source_identity,
+         "internal_wall_through_results_write_and_hash_seconds": time.perf_counter() - DRIVER_STARTED,
+         "process_cpu_through_results_write_and_hash_seconds": time.process_time() - CPU_STARTED,
+--- qualified-9ee3/PROTOCOL.json
++++ multitarget-draft/PROTOCOL.json
+@@ -1,73 +1,121 @@
+ {
+-  "schema": "hepta.pft.protected-matrix-free-protocol.v1",
+-  "date": "2026-12-27",
+-  "stage": "SOURCE_DRAFT_REQUIRES_REVIEW_FREEZE_AND_EXPLICIT_GO",
+-  "runtime_profile": "Linux, Python 3.10 or later, NumPy binary64 and threadpoolctl enforcing one BLAS thread; record exact runtime/library versions.",
+-  "purpose": "Qualify bounded matrix-free projected Gauss-Newton in all 27 coordinates of the existing tanh family, with actual nonlinear protection correction and a strong fixed-first-layer readout baseline.",
+-  "source_binding": {
+-    "fixture_default_relative_path": "../nonlinear/NONLINEAR_FIXTURES.json",
+-    "fixture_sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297",
+-    "fixture_case_index": 0,
+-    "protected_point_index": [0, 0],
+-    "target_point_indices": [[0, 1], [1, 0]],
+-    "inherited_family_script_sha256": "95b4ce6524e874e25b6c8e5df2b75186f031bcec227dafe3fc18fce3095ca909",
+-    "reuse_scope": "Existing frozen inputs and normal-case initialization are reused. This is new algorithm qualification, not new held-out data or independent foundation-model evidence."
+-  },
+-  "model": {
+-    "feature_width_with_bias": 5,
+-    "hidden_width": 3,
+-    "group_count": 3,
+-    "parameter_count": 27,
+-    "grouped_vocabulary_size": 12,
+-    "observation": "Actual group-logit shifts V tanh(U z) + b. F is the six coordinates on two target inputs. C is the three coordinates on one protected input.",
+-    "editable_coordinates": "All 27 physical U,V,b coordinates; no fixed B or selected intervention subspace.",
+-    "protection_spectral_lower_bound": "For one full group-logit output, the bias derivative is I_3, hence D D^T >= I_3 in exact arithmetic."
++  "baseline": {
++    "candidate_count_per_case": 1,
++    "dual_bound": "For target shift T, protected row h, P=I-h^T h/(h h^T), A=H_target P, g=H_target h^T/(h h^T), any nonzero W gives residual >= max(0,(<W,T>-R||A^T W||_F-epsilon||g^T W||_2)/||W||_F) for readout edits of norm<=R and protection error<=epsilon. Use the independent left-space residual as W; evaluate ordinary F64 and report all terms.",
++    "dual_replay_evidence": "Persist W, the independent protected row h, target design H, desired shift T, all lower-bound terms, independent rank and singular values; no such quantity is evaluated before freeze/GO.",
++    "independent_irreducible_residual": "Independently form scalar hidden features and the protection projection; record the SVD left-space residual, rank, constrained stationarity and minimum-edit residual. Report actual best readout errors even when it solves the task.",
++    "information_parity": "Same frozen initialization, inputs and endpoint values as the nonlinear solver. It receives no witness parameters.",
++    "method": "Use the exact fixed-U protection-row nullspace, then one SVD-based least-squares solve for all allowed V,b coordinates. This minimizes the true target residual under the same hard protection and chooses the minimum-norm readout edit, including rank-deficient cases.",
++    "name": "fixed_U_full_readout_minimum_edit",
++    "rcond": 1e-12,
++    "representation_separation_gate": "All are required: independently observed fixed-U target rank is 3 (maximum allowed); independent unrestricted irreducible SVD residual exceeds target_l2_tolerance + existing baseline_optimality_absolute_tolerance (3.2e-9 total); the same-ball finite-protection dual lower bound also exceeds that same threshold. These are numerical qualification conditions, not assumed success or interval lower enclosures.",
++    "selection": "No candidate selection. Report rank, singular values, true target/protection residuals, parameter norm, domain result, all work and time even if this baseline solves exactly or fails.",
++    "structural_capacity": "At fixed U, each output has four affine readout coordinates. One nonzero protection row removes one coordinate, leaving at most three per output and nine total; six target rows require eighteen scalar observations. This dimension bound does not presume a nonzero residual for the fixed witness."
+   },
+   "cases": [
+     {
+-      "name": "reachable_all27_protected",
++      "expected_status": "TARGET_MET",
+       "initialization": "frozen_fixture_theta0",
+-      "expected_status": "TARGET_MET",
++      "interpretation": "expected_status is the predeclared success criterion, not a predicted observation. All statuses and baseline outcomes are retained.",
++      "name": "six_target_representation",
++      "require_actual_nonlinear_correction": true,
+       "require_first_layer_change": true,
+       "require_readout_change": true,
+-      "require_actual_nonlinear_correction": true
+-    },
+-    {
+-      "name": "zero_init_stationary_unsolved",
+-      "initialization": "all_zero",
+-      "expected_status": "STATIONARY_UNSOLVED",
+-      "expected_accepted_steps": 0,
+-      "meaning": "The fixed witness makes the boundary reachable, but U=V=b=0 has only bias derivatives and protection removes them. A zero projected gradient must not be called success."
++      "run_fixed_guards": true
+     }
+   ],
+-  "witness_rule": {
+-    "amplitude": 0.05,
+-    "U_direction": "reshape(arange(-7,8),(3,5))/14",
+-    "V_direction": "reshape(arange(-4,5),(3,3))/8",
+-    "construction": "U*=U0+amplitude*dU; V*=V0+amplitude*dV; b*=C(theta0)-V*tanh(U*z_protect). Targets are F(theta*). The witness is retained for reachability checks and is not supplied to the solver or baseline as an initialization or direction.",
+-    "no_adaptation": "No seed sweep, target rescaling, alternate directions, fallback witness, or post-observation threshold adjustment."
++  "cost_accounting": {
++    "external_wrapper_required": "The execution owner must additionally record whole-process launch-to-exit time and bundle/staging costs. Internal timings are not an end-to-end network or lifecycle benchmark.",
++    "numerical_meaning": "Binary64 numerical qualification. Arithmetic comparison slack is declared and logged; it is not an interval enclosure.",
++    "physical_distribution": "One process. No physical peer, transport, WAN or speedup claim.",
++    "record": [
++      "Every forward and linearization build, processed input rows, JVP and VJP call",
++      "Every protection-Gram column and small linear solve",
++      "CG iterations, actual residual recomputations, backtracks and normal corrections",
++      "Fixture loading and fixed witness construction",
++      "Full readout baseline construction and verification",
++      "Independent finite-difference and nonlinear replay checks",
++      "Internal wall and process CPU time, phase timings, peak process RSS, output serialization",
++      "All source/protocol/input hashes and exact Python/NumPy/BLAS information",
++      "Independent fixed-U irreducible residual, dual lower-bound terms and whole-ball scalar formula audit"
++    ]
+   },
++  "date": "2026-12-27",
++  "excluded_claims": [
++    "Recovery of unknown original model weights",
++    "Full FBSDE coefficient identification or backward-value solution",
++    "Foundation-model quality or fresh held-out generalization",
++    "A full-model scalability or decentralized efficiency result",
++    "An unconditional global optimum or boundary solvability guarantee",
++    "A speed advantage over the analytic readout baseline",
++    "27 independently identifiable weight directions",
++    "New natural held-out data or generalization from this artificial fixture",
++    "Baseline failure inferred from dimension count without actual residual evidence",
++    "Presumed superiority or guaranteed convergence of the all-parameter method"
++  ],
++  "execution_gate": {
++    "freeze_manifest": "External JSON must bind authorization, source_commit, protocol_sha256, and exact sha256 for adapter.py, solver.py, audit.py, qualify.py, PROTOCOL.json and ARTIFICIAL_INPUTS.json. Inherited theta0 fixture bytes must separately match before scientific evaluation.",
++    "output_policy": "Require a new output directory; retain all trials, failures and baseline outcomes. Do not overwrite prior results.",
++    "required_authorization_value": "GO_PROTECTED_MATRIX_FREE_MULTITARGET_V1"
++  },
++  "independent_checks": {
++    "adjoint_dot_absolute_tolerance": 2e-13,
++    "audit_points": "Full-coordinate finite differences at every accepted step base and both case endpoints; independent scalar nonlinear replay at every recorded normal-correction candidate. Duplicate derivative audits may be reused only with exact parameter-byte equality.",
++    "baseline_optimality_absolute_tolerance": 3e-09,
++    "dense_reference_scope": "The independent auditor may materialize a 21 by 27 finite-difference Jacobian and a 27 by 27 reference projection. Neither enters target construction, solver or baseline. Calls, bytes and times are separate cost items.",
++    "finite_difference_step": 1e-05,
++    "fixed_guard_checks": [
++      "Mismatched target/protection linearization snapshots are rejected before a shared step. The stale point is theta0 with coordinate zero increased by exactly 0.001.",
++      "A zero-budget ledger rejects an attempted operation before numerical work."
++    ],
++    "forward_reference_absolute_tolerance": 5e-15,
++    "full_coordinate_derivative_absolute_tolerance": 3e-09,
++    "minimum_changed_parameter_block_max_absolute": 1e-10,
++    "projected_linear_reference_absolute_tolerance": 3e-09,
++    "tangent_reference_absolute_tolerance": 3e-09,
++    "whole_ball_bounds": "Retain the inherited analytic whole-ball Hessian/Jacobian proof. Independently reevaluate its norm formulas using scalar fsum/sqrt, with the existing 128*machine-epsilon*(1+maximum bound) comparison tolerance; also check the protected bias derivative against I_3 in the coordinate audit."
++  },
++  "model": {
++    "editable_coordinates": "All 27 physical U,V,b coordinates; no fixed B or selected intervention subspace.",
++    "feature_width_with_bias": 5,
++    "group_count": 3,
++    "grouped_vocabulary_size": 12,
++    "hidden_width": 3,
++    "input_count": 7,
++    "input_geometry": "Four-dimensional dyadic cube vertices with appended constant feature 1. Seven distinct rows, every coordinate nonzero, squared norm exactly 2; the first five rows have exact rank 5 by row subtraction.",
++    "observation": "Actual group-logit shifts V tanh(U z) + b. F is the 18 coordinates on six fixed artificial target inputs. C is the three coordinates on the protected input.",
++    "parameter_count": 27,
++    "protection_spectral_lower_bound": "For one full group-logit output, the bias derivative is I_3, hence D D^T >= I_3 in exact arithmetic.",
++    "target_input_count": 6
++  },
++  "profile_changes": {
++    "new_gate": "Fixed-U same-ball/tolerance dual separation uses the existing target and baseline-audit tolerances; no post-observation threshold selection.",
++    "numeric_solver_settings": "All inherited solver numbers, target/protection tolerances, independent tolerances, radius and budgets are unchanged.",
++    "structural_changes": "Target rows 2->6, total input rows 3->7, dense audit rows 9->21; one case instead of two. Zero base logits are artificial bookkeeping only."
++  },
++  "purpose": "One fixed artificial representation-capacity qualification: six target inputs, one true nonlinear protection input, all 27 parameters editable, and an optimal fixed-U readout baseline. Failure is retained.",
++  "runtime_profile": "Linux, Python 3.10 or later, NumPy binary64 and threadpoolctl enforcing one BLAS thread; record exact runtime/library versions.",
++  "schema": "hepta.pft.protected-matrix-free-multitarget-protocol.v1",
+   "solver": {
++    "armijo_arithmetic_slack_factor": 128.0,
++    "armijo_factor": 0.0001,
++    "backtrack_factor": 0.5,
++    "linear_arithmetic_slack_factor": 128.0,
++    "max_backtracks": 20,
++    "max_cg_iterations": 64,
++    "max_normal_iterations": 40,
++    "max_outer_steps": 20,
++    "maximum_total_oracle_calls": 50000,
+     "method": "Projected damped Gauss-Newton with matrix-free JVP/VJP; fixed-base D-dagger normal correction; actual nonlinear Armijo.",
+-    "objective": "0.5 * squared Euclidean target-logit residual",
+-    "search_damping": 0.00001,
+-    "parameter_ball_radius": 0.25,
+-    "max_outer_steps": 20,
+-    "max_cg_iterations": 64,
+-    "projected_linear_relative_factor": 0.1,
+-    "max_backtracks": 20,
+-    "backtrack_factor": 0.5,
+-    "armijo_factor": 0.0001,
+-    "max_normal_iterations": 40,
+-    "target_l2_tolerance": 2e-10,
+-    "protection_l2_tolerance": 2e-12,
+-    "stationary_projected_gradient_tolerance": 1e-14,
+-    "linear_arithmetic_slack_factor": 128.0,
+-    "armijo_arithmetic_slack_factor": 128.0,
+     "minimum_observed_protection_gram_eigenvalue": 0.5,
+-    "maximum_total_oracle_calls": 50000,
+     "normal_domain_rule": "E=base_protection_error+norm(D delta)+L_C*norm(delta)^2/2; require L_C*(norm(delta)+2E)<=1/2 and norm(theta-theta0)+norm(delta)+2E<=radius, using analytic gamma=1.",
+     "normal_map": "z <- z - (C(theta + delta + D^T solve(D D^T,z))-C0), with D fixed at the current accepted theta.",
++    "objective": "0.5 * squared Euclidean target-logit residual",
++    "parameter_ball_radius": 0.25,
++    "projected_linear_relative_factor": 0.1,
++    "protection_l2_tolerance": 2e-12,
++    "search_damping": 1e-05,
++    "stationary_projected_gradient_tolerance": 1e-14,
+     "statuses": [
+       "TARGET_MET",
+       "STATIONARY_UNSOLVED",
+@@ -76,59 +124,25 @@
+       "BUDGET_EXHAUSTED",
+       "INVALID_INPUT",
+       "STALE_LINEARIZATION"
+-    ]
++    ],
++    "target_l2_tolerance": 2e-10
+   },
+-  "baseline": {
+-    "name": "fixed_U_full_readout_minimum_edit",
+-    "method": "Use the exact fixed-U protection-row nullspace, then one SVD-based least-squares solve for all allowed V,b coordinates. This minimizes the true target residual under the same hard protection and chooses the minimum-norm readout edit, including rank-deficient cases.",
+-    "rcond": 1e-12,
+-    "candidate_count_per_case": 1,
+-    "selection": "No candidate selection. Report rank, singular values, true target/protection residuals, parameter norm, domain result, all work and time even if this baseline solves exactly or fails.",
+-    "information_parity": "Same frozen initialization, inputs and endpoint values as the nonlinear solver. It receives no witness parameters."
++  "source_binding": {
++    "artificial_inputs_relative_path": "ARTIFICIAL_INPUTS.json",
++    "artificial_inputs_sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5",
++    "fixture_case_index": 0,
++    "fixture_default_relative_path": "../nonlinear/NONLINEAR_FIXTURES.json",
++    "fixture_sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297",
++    "inherited_scope": "Only theta0 from the old normal case; old input rows and base logits are not reused.",
++    "previous_qualified_source_commit": "9ee3c96ff5904a0eb5193ba62563c4c5b58f9445",
++    "reuse_scope": "Known manual JVP/VJP and bounded solver mechanics are reused. Seven rational artificial inputs are fixed before any target/rank evaluation. No new natural held-out data or foundation-model evidence."
+   },
+-  "independent_checks": {
+-    "finite_difference_step": 1e-5,
+-    "full_coordinate_derivative_absolute_tolerance": 3e-9,
+-    "adjoint_dot_absolute_tolerance": 2e-13,
+-    "forward_reference_absolute_tolerance": 5e-15,
+-    "projected_linear_reference_absolute_tolerance": 3e-9,
+-    "tangent_reference_absolute_tolerance": 3e-9,
+-    "baseline_optimality_absolute_tolerance": 3e-9,
+-    "minimum_changed_parameter_block_max_absolute": 1e-10,
+-    "audit_points": "Full-coordinate finite differences at every accepted step base and both case endpoints; independent scalar nonlinear replay at every recorded normal-correction candidate. Duplicate derivative audits may be reused only with exact parameter-byte equality.",
+-    "dense_reference_scope": "The independent auditor may materialize a 9 by 27 finite-difference Jacobian and a 27 by 27 reference projection. Neither enters target construction, the solver, or the baseline. Its calls, bytes and time are separate cost items.",
+-    "fixed_guard_checks": [
+-      "Mismatched target/protection linearization snapshots are rejected before a shared step. The stale point is theta0 with coordinate zero increased by exactly 0.001.",
+-      "A zero-budget ledger rejects an attempted operation before numerical work."
+-    ]
+-  },
+-  "cost_accounting": {
+-    "record": [
+-      "Every forward and linearization build, processed input rows, JVP and VJP call",
+-      "Every protection-Gram column and small linear solve",
+-      "CG iterations, actual residual recomputations, backtracks and normal corrections",
+-      "Fixture loading and fixed witness construction",
+-      "Full readout baseline construction and verification",
+-      "Independent finite-difference and nonlinear replay checks",
+-      "Internal wall and process CPU time, phase timings, peak process RSS, output serialization",
+-      "All source/protocol/input hashes and exact Python/NumPy/BLAS information"
+-    ],
+-    "external_wrapper_required": "The execution owner must additionally record whole-process launch-to-exit time and bundle/staging costs. Internal timings are not an end-to-end network or lifecycle benchmark.",
+-    "physical_distribution": "One process. No physical peer, transport, WAN or speedup claim.",
+-    "numerical_meaning": "Binary64 numerical qualification. Arithmetic comparison slack is declared and logged; it is not an interval enclosure."
+-  },
+-  "execution_gate": {
+-    "required_authorization_value": "GO_PROTECTED_MATRIX_FREE_V1",
+-    "freeze_manifest": "External JSON must provide authorization, source_commit, protocol_sha256, and sha256 for adapter.py, solver.py, audit.py, qualify.py and PROTOCOL.json. Source and input bytes must match before any scientific evaluation.",
+-    "output_policy": "Require a new output directory; retain all trials, failures and baseline outcomes. Do not overwrite prior results."
+-  },
+-  "excluded_claims": [
+-    "Recovery of unknown original model weights",
+-    "Full FBSDE coefficient identification or backward-value solution",
+-    "Foundation-model quality or fresh held-out generalization",
+-    "A full-model scalability or decentralized efficiency result",
+-    "An unconditional global optimum or boundary solvability guarantee",
+-    "A speed advantage over the analytic readout baseline",
+-    "27 independently identifiable weight directions"
+-  ]
++  "stage": "SOURCE_DRAFT_REQUIRES_REVIEW_FREEZE_AND_EXPLICIT_GO",
++  "witness_rule": {
++    "U_direction": "reshape(arange(-7,8),(3,5))/14",
++    "V_direction": "reshape(arange(-4,5),(3,3))/8",
++    "amplitude": 0.05,
++    "construction": "The unchanged single amplitude/direction rule is applied to inherited theta0. U*=U0+amplitude*dU; V*=V0+amplitude*dV; b*=C(theta0)-V*tanh(U*z_protect). Targets are F(theta*) at the six fixed target rows. Witness parameters are not supplied to the solver or baseline as initialization or direction.",
++    "no_adaptation": "No seed sweep, target rescaling, alternate directions, fallback witness, or post-observation threshold adjustment."
++  }
+ }
