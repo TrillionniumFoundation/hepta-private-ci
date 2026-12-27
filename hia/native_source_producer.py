@@ -15,6 +15,7 @@ MODE = "native-selfhost-source-bundle-v1"
 SCHEMA = "codex.hia.native-build.v2"
 SOURCES = {
     "producer_driver_sha256": "native_source_producer.py",
+    "producer_batches_driver_sha256": "native_source_batches.py",
     "producer_budget_driver_sha256": "native_producer_budget.py",
     "producer_budget_source_sha256": "native_producer_budget.S",
     "producer_cargo_helper_sha256": "cargo_native_producer.rs",
@@ -100,6 +101,20 @@ def select(config_path, compiler):
 
 
 def compile_components(config_path, compiler, sources, output, *, text_builder=None, source_framer=None):
+    """Compile the complete inventory without enlarging an original package."""
+    # Preserve the existing selected-backend routes and their error ordering.
+    # The original HIA layout kernel continues to own its bounded admission.
+    if len(sources) <= 128 or text_builder is not None or source_framer is not None:
+        return _compile_one(config_path, compiler, sources, output,
+                            text_builder=text_builder, source_framer=source_framer)
+    import native_source_batches as batches
+    groups = batches.partition(sources)
+    return batches.compile_components(config_path, compiler, sources, output, groups,
+                                      compile_one=_compile_one)
+
+
+def _compile_one(config_path, compiler, sources, output, *, text_builder=None, source_framer=None,
+                 deadline_ns=None):
     """Compile a closed batch under the original limits, with no fallback."""
     values, captured = select(config_path, compiler)
     root = Path(__file__).resolve().parent
@@ -170,8 +185,13 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
             raise ValueError("captured executable is not sealed and exact")
         argv = ["/proc/self/fd/" + str(fd), "build"]
         started = time.monotonic()
+        timeout = budget.LIMITS["wall_seconds"]
+        if deadline_ns is not None:
+            timeout = min(timeout, (deadline_ns - time.monotonic_ns()) / 1_000_000_000)
+            if timeout <= 0:
+                raise TimeoutError("complete source batch deadline expired before execution")
         result = subprocess.run(argv, input=wire, capture_output=True, env={"PATH": ""},
-                                cwd=directory, pass_fds=(fd,), timeout=budget.LIMITS["wall_seconds"])
+                                cwd=directory, pass_fds=(fd,), timeout=timeout)
         receipt.update(command=argv, returncode=result.returncode,
                        elapsed_seconds=time.monotonic() - started, seals=15,
                        startup_commands=commands, stderr_bytes=len(result.stderr))

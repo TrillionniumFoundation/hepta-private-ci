@@ -57,9 +57,23 @@ matching successful `tools/replay_hia_selfhost_cold.py` report. The repository
 still rebuilds real B1/B2/B3, requires the locked fixed point, and checks the
 producer's complete official source manifest against that cold qualification.
 Core checking and the exact `selfhost_elf` header projection happen before the
-native source CLI compiles the selected components. A closed HIAREL01 batch
-contains every locked module and platform policy; every returned source and
+native source CLI compiles the selected components. Closed HIAREL01 packages
+cover every locked module and platform policy; every returned source and
 object is checked. Missing or partial output cannot produce link receipts.
+
+With GNU startup selected, an inventory larger than 128 modules is partitioned
+in its locked order into contiguous packages. Every package retains the original
+128-member, 64 MiB wire and 1 MiB member bounds. The distinct
+`codex.hia.native-source-producer-batches.v1` receipt binds every original child
+receipt and its complete source/result packages. Cargo and portable source
+preparation replay the complete ordered union, current sources, staged objects
+and deterministic partition. The driver exposes component outputs only after
+every child succeeds and the aggregate passes its original 10-second child-CPU
+and 20-second cumulative wall limits. All children share one wall deadline;
+the fixed per-child startup limits remain unchanged. Native ELF startup and
+HIA source layout retain their original single-package route and its 128-member
+bound. Extending those selected paths is required for the complete native CI
+configuration, which continues to request all native backends.
 
 With the default GNU archive and ELF naming backends, this mode writes `codex.hia.native-build.v2`,
 a distinct `native-selfhost-source-bundle-v1` mode and v2 pure/FD link records.

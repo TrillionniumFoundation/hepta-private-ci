@@ -262,6 +262,26 @@ def producing_build(directory, prepared):
     expected_schema = ("codex.hia.native-source-producer.v6" if selected_layout else
                        "codex.hia.native-source-producer.v5" if build["object_naming"] == naming.MODE else
                        "codex.hia.native-source-producer.v2")
+    import native_source_batches as batches
+    complete_batches = receipt.get("schema") == batches.SCHEMA
+    if complete_batches:
+        admitted_batches = batches.admit(directory / "producing-batches", receipt,
+            compiler_sha256=prepared["identity"]["compiler_sha256"], source_root=HIA,
+            names=batches.expected_names(build))
+        for field in ("modules", "platform_components"):
+            require(set(build[field]) == set(build["toolchain"].get(field, [])),
+                    "complete source build omitted locked components")
+            for name, row in build[field].items():
+                raw, obj = admitted_batches["sources"][name], admitted_batches["objects"][name]
+                expected = {"schema": "codex.hia.native-source-compilation.v1", "case": name,
+                    "status": "produced", "transport": "sealed-native-source-cli",
+                    "producer_receipt_sha256": sha(producer_raw),
+                    "compiler_sha256": prepared["identity"]["compiler_sha256"],
+                    "source_unchanged": True, "source_sha256": sha(raw), "input_sha256": sha(raw),
+                    "input_bytes": len(raw), "produced_sha256": sha(obj), "produced_bytes": len(obj)}
+                require(exact(row["compilation"], expected),
+                        "component compilation does not bind its actual source batch")
+        expected_schema = batches.SCHEMA
     require(receipt["schema"] == expected_schema and receipt["status"] == "built" and
             receipt["build_mode"] == MODE and receipt["inputs_unchanged"] is True and
             receipt["compiler_sha256"] == prepared["identity"]["compiler_sha256"],
@@ -277,6 +297,9 @@ def producing_build(directory, prepared):
               "current-component-build", "actual-producer-receipt", "selection-used-by-build",
               "producer-used-by-build", "manifest-used-by-build", "cold-report-used-by-build",
               "producer-helper-sources"]
+    if complete_batches:
+        checks.extend(["all-original-bounded-batches", "complete-locked-source-inventory",
+                       "original-cumulative-budget", "actual-child-producer-receipts"])
     return {"schema": "codex.hia.native-source-preparation-check.v1", "status": "passed",
             "checks": len(checks), "checks_detail": checks, "identity": prepared["identity"],
             "selection_sha256": prepared["selection_sha256"],
@@ -314,6 +337,16 @@ def capture(preparation, selection, hepta, artifacts, output):
         require(source.read_bytes() == (output / ROLES[role]).read_bytes(),
                 "actual build captured a different prepared " + role)
         captured[source] = sha(source.read_bytes())
+    import native_source_batches as batches
+    producer_receipt = decode((output / "producing-receipt.json").read_bytes())
+    if producer_receipt.get("schema") == batches.SCHEMA:
+        for relative in batches.evidence_paths(producer_receipt):
+            source = artifacts / "native-producer" / relative
+            target = output / "producing-batches" / relative
+            raw = source.read_bytes()
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            captured[source] = sha(raw)
     checked = admit(output, hepta, relocated=True)
     report = producing_build(output, checked)
     report["evidence"] = {str(path.relative_to(output)): {"sha256": sha(path.read_bytes()), "bytes": path.stat().st_size}

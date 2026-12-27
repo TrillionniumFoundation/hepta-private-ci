@@ -98,9 +98,13 @@ def main():
             damage("changed-unified-machine-object", artifacts / "unified_diff.o",
                    lambda raw: bytes([raw[0] ^ 1]) + raw[1:], unified)
             if native_mode(original):
-                for name in ("producer.elf", "execution.elf", "manifest.json", "cold.json",
-                             "selection.json", "sources.hiapack", "result.hiapack", "producer-receipt.json"):
-                    damage("changed-native-producer-" + name, artifacts / "native-producer" / name,
+                import native_source_batches as batches
+                producer = json.loads((artifacts / "native-producer/producer-receipt.json").read_bytes())
+                producer_paths = (batches.evidence_paths(producer) if producer.get("schema") == batches.SCHEMA else
+                    [Path(name) for name in ("producer.elf", "execution.elf", "manifest.json", "cold.json",
+                                            "selection.json", "sources.hiapack", "result.hiapack")])
+                for name in [*producer_paths, Path("producer-receipt.json")]:
+                    damage("changed-native-producer-" + str(name), artifacts / "native-producer" / name,
                            lambda raw: raw + b"\n")
                 producer_path = artifacts / "native-producer/producer-receipt.json"
                 for key, value in (("budget_cpu_seconds", 11), ("seals", 0), ("returncode", 18)):

@@ -532,6 +532,29 @@ fn hia_admit_producer(
         &hia_json_hash(report, "native_producer_receipt_sha256"),
     );
     let receipt = std::str::from_utf8(&raw).unwrap_or_else(|_| panic!("producer receipt UTF8"));
+    if hia_json_field(receipt, "schema") == "\"codex.hia.native-source-producer-batches.v1\"" {
+        assert!(
+            !native_layout && !native_launcher,
+            "batched producer requires GNU startup without native layout"
+        );
+        hia_admit_producer_batches(root, dir, report, receipt, compiler);
+    } else {
+        hia_admit_producer_leaf(root, dir, report, receipt, compiler);
+    }
+}
+
+fn hia_admit_producer_leaf(
+    root: &std::path::Path,
+    dir: &std::path::Path,
+    report: &str,
+    receipt: &str,
+    compiler: &str,
+) {
+    let native_layout = report
+        .lines()
+        .any(|line| line.starts_with("  \"source_package_framing\":"));
+    let native_launcher = hia_json_field(report, "object_naming") == "\"native-hia-elf-name-v2\"";
+    let directory = dir.join("native-producer");
     for (key, value) in [
         (
             "schema",
@@ -649,6 +672,7 @@ fn hia_admit_producer(
     );
     for (key, file) in [
         ("producer_driver_sha256", "native_source_producer.py"),
+        ("producer_batches_driver_sha256", "native_source_batches.py"),
         ("producer_budget_driver_sha256", "native_producer_budget.py"),
         ("producer_budget_source_sha256", "native_producer_budget.S"),
         ("producer_cargo_helper_sha256", "cargo_native_producer.rs"),
@@ -664,7 +688,12 @@ fn hia_admit_producer(
         ("source_package_sha256", "sources.hiapack"),
         ("result_sha256", "result.hiapack"),
     ] {
-        hia_checked(&directory.join(file), &hia_json_hash(receipt, key));
+        let expected = hia_json_hash(receipt, key);
+        if matches!(file, "sources.hiapack" | "result.hiapack") {
+            hia_producer_pack_checked(&directory.join(file), &expected);
+        } else {
+            hia_checked(&directory.join(file), &expected);
+        }
     }
     let raw = hia_checked(
         &directory.join("manifest.json"),
@@ -692,5 +721,595 @@ fn hia_admit_producer(
     assert_eq!(
         hia_json_field(cold, "status"),
         "\"COLD_SELFHOST_REPLAY_PASS\""
+    );
+}
+
+// These receipts use the same canonical indent=2 representation as the existing
+// Cargo gate. Containers keep that representation and reject duplicate root keys.
+fn hia_producer_fields(text: &str) -> std::collections::BTreeSet<String> {
+    let mut fields = std::collections::BTreeSet::new();
+    for line in text.lines() {
+        if let Some(field) = line.strip_prefix("  \"") {
+            let (key, _) = field
+                .split_once("\": ")
+                .expect("producer JSON field syntax");
+            assert!(!key.is_empty() && key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'));
+            assert!(
+                fields.insert(key.to_owned()),
+                "duplicate producer root field"
+            );
+        }
+    }
+    fields
+}
+
+fn hia_producer_container(text: &str, key: &str, open: char, close: char) -> String {
+    let marker = hia_json_field(text, key);
+    if marker == format!("{open}{close}") {
+        return marker;
+    }
+    assert_eq!(marker, open.to_string(), "producer container {key}");
+    let lines: Vec<_> = text.lines().collect();
+    let prefix = format!("  \"{key}\": {open}");
+    let begin = lines
+        .iter()
+        .position(|line| *line == prefix)
+        .expect("producer container start");
+    let end_marker = format!("  {close}");
+    let end_comma = format!("  {close},");
+    let end = (begin + 1..lines.len())
+        .find(|index| lines[*index] == end_marker || lines[*index] == end_comma)
+        .expect("producer container end");
+    let body: Vec<_> = lines[begin + 1..end]
+        .iter()
+        .map(|line| {
+            line.strip_prefix("  ")
+                .expect("producer container indentation")
+        })
+        .collect();
+    format!("{open}\n{}\n{close}", body.join("\n"))
+}
+
+fn hia_producer_strings(text: &str, key: &str) -> Vec<String> {
+    let block = hia_producer_container(text, key, '[', ']');
+    if block == "[]" {
+        return Vec::new();
+    }
+    let lines: Vec<_> = block.lines().collect();
+    lines[1..lines.len() - 1]
+        .iter()
+        .enumerate()
+        .map(|(index, line)| {
+            let value = line.strip_prefix("  ").expect("producer array indentation");
+            let value = if index + 1 < lines.len() - 2 {
+                value.strip_suffix(',').expect("producer array comma")
+            } else {
+                value
+            };
+            let value = value
+                .strip_prefix('"')
+                .and_then(|value| value.strip_suffix('"'))
+                .expect("producer array string");
+            assert!(
+                value
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'_'),
+                "producer array token"
+            );
+            value.to_owned()
+        })
+        .collect()
+}
+
+fn hia_producer_number(text: &str, key: &str) -> u64 {
+    let value = hia_json_field(text, key);
+    assert!(
+        !value.is_empty()
+            && value.bytes().all(|b| b.is_ascii_digit())
+            && (value == "0" || !value.starts_with('0')),
+        "producer integer {key}"
+    );
+    value
+        .parse()
+        .unwrap_or_else(|_| panic!("producer integer overflow {key}"))
+}
+
+fn hia_producer_object(rows: &std::collections::BTreeMap<String, String>) -> String {
+    if rows.is_empty() {
+        return "{}".to_owned();
+    }
+    let fields: Vec<_> = rows
+        .iter()
+        .map(|(key, value)| {
+            assert!(!key.is_empty() && key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'));
+            format!("  \"{key}\": {}", value.replace('\n', "\n  "))
+        })
+        .collect();
+    format!("{{\n{}\n}}", fields.join(",\n"))
+}
+
+fn hia_producer_pack_checked(path: &std::path::Path, expected: &str) -> Vec<u8> {
+    use std::io::Read;
+    const LIMIT: u64 = 64 * 1024 * 1024;
+    println!("cargo:rerun-if-changed={}", path.display());
+    let metadata = std::fs::symlink_metadata(path).expect("producer pack metadata");
+    assert!(
+        metadata.is_file() && (24..=LIMIT).contains(&metadata.len()),
+        "producer pack bound"
+    );
+    let mut raw = Vec::new();
+    std::fs::File::open(path)
+        .expect("producer pack open")
+        .take(LIMIT + 1)
+        .read_to_end(&mut raw)
+        .expect("producer pack read");
+    assert_eq!(
+        raw.len() as u64,
+        metadata.len(),
+        "producer pack extent changed"
+    );
+    assert_eq!(hia_sha256(&raw), expected, "producer pack bytes changed");
+    raw
+}
+
+fn hia_producer_unpack(raw: &[u8]) -> Vec<(String, Vec<u8>)> {
+    fn word(raw: &[u8], at: usize) -> usize {
+        let bytes: [u8; 8] = raw
+            .get(at..at.checked_add(8).expect("producer word extent"))
+            .expect("producer word bytes")
+            .try_into()
+            .unwrap();
+        usize::try_from(u64::from_le_bytes(bytes)).expect("producer host extent")
+    }
+    assert!(
+        (24..=67108864).contains(&raw.len()) && &raw[..8] == b"HIAREL01",
+        "producer package header"
+    );
+    let count = word(raw, 8);
+    assert!(
+        (1..=256).contains(&count) && word(raw, 16) == 0,
+        "producer member count or reserved word"
+    );
+    let mut at = 24;
+    let mut names = std::collections::BTreeSet::new();
+    let mut rows = Vec::new();
+    for _ in 0..count {
+        let name_bytes = word(raw, at);
+        let mode = word(raw, at + 8);
+        let bytes = word(raw, at + 16);
+        at += 24;
+        assert!(
+            (1..=127).contains(&name_bytes) && (1..=1048576).contains(&bytes) && mode == 256,
+            "producer original member bounds"
+        );
+        let end_name = at.checked_add(name_bytes).expect("producer name overflow");
+        let end = end_name.checked_add(bytes).expect("producer data overflow");
+        let name = std::str::from_utf8(raw.get(at..end_name).expect("producer name extent"))
+            .expect("producer ASCII name");
+        assert!(
+            name.as_bytes()[0].is_ascii_alphanumeric()
+                && name
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-')),
+            "producer member name"
+        );
+        assert!(names.insert(name.to_owned()), "duplicate producer member");
+        rows.push((
+            name.to_owned(),
+            raw.get(end_name..end)
+                .expect("producer member extent")
+                .to_vec(),
+        ));
+        at = end;
+    }
+    assert_eq!(at, raw.len(), "producer package trailing bytes");
+    rows
+}
+
+fn hia_admit_producer_batches(
+    root: &std::path::Path,
+    dir: &std::path::Path,
+    report: &str,
+    receipt: &str,
+    compiler: &str,
+) {
+    use std::collections::BTreeMap;
+    use std::collections::BTreeSet;
+    let directory = dir.join("native-producer");
+    let fields = hia_producer_fields(receipt);
+    for (key, value) in [
+        ("schema", "\"codex.hia.native-source-producer-batches.v1\""),
+        ("status", "\"built\""),
+        ("build_mode", "\"native-selfhost-source-bundle-v1\""),
+        ("budget_profile", "\"linux-x86_64-selfhost-disposable-v1\""),
+        (
+            "batching_policy",
+            "\"ordered-contiguous-original-package-bounds-v1\"",
+        ),
+        (
+            "budget_scope",
+            "\"one cumulative CPU and wall admission; original per-child and per-member bounds unchanged\"",
+        ),
+        ("returncode", "0"),
+        ("stderr_bytes", "0"),
+        ("seals", "15"),
+        ("inputs_unchanged", "true"),
+        ("runtime_python", "false"),
+        ("whole_native_delivery_qualified", "false"),
+    ] {
+        hia_archive_expect(receipt, key, value);
+    }
+    assert_eq!(hia_json_hash(receipt, "compiler_sha256"), compiler);
+    assert!(hia_producer_number(receipt, "cumulative_cpu_nanoseconds") <= 10_000_000_000);
+    assert!(hia_producer_number(receipt, "cumulative_wall_nanoseconds") <= 20_000_000_000);
+    assert!(
+        !fields.iter().any(|key| key.starts_with("startup_")
+            || key.starts_with("entry_packing_")
+            || key.starts_with("source_layout_")
+            || matches!(
+                key.as_str(),
+                "source_package_framing"
+                    | "source_package_sha256"
+                    | "result_sha256"
+                    | "execution_image_sha256"
+                    | "command"
+                    | "legacy_package_called"
+            )),
+        "aggregate claims a single execution or unsupported native backend"
+    );
+    hia_archive_expect(report, "object_naming", "\"gnu-objcopy-f0\"");
+    let lock = hia_archive_json(
+        &root.join("toolchain.json"),
+        &hia_json_hash(report, "toolchain_lock_sha256"),
+    );
+    let mut expected = hia_producer_strings(&lock, "modules");
+    if hia_producer_fields(&lock).contains("platform_components") {
+        expected.extend(hia_producer_strings(&lock, "platform_components"));
+    }
+    if hia_json_field(report, "archive_backend") == "\"native-hia-ar-v1\"" {
+        expected.push("native_archive_kernel".to_owned());
+    }
+    if hia_json_field(report, "schema") == "\"codex.hia.native-build.v6\"" {
+        expected.push("native_elf_shared_kernel".to_owned());
+    }
+    assert_eq!(
+        expected.iter().collect::<BTreeSet<_>>().len(),
+        expected.len(),
+        "duplicate locked producer module"
+    );
+    let total = usize::try_from(hia_producer_number(receipt, "module_count"))
+        .expect("producer module count");
+    let count =
+        usize::try_from(hia_producer_number(receipt, "batch_count")).expect("producer batch count");
+    assert_eq!(total, expected.len(), "producer locked module count");
+    assert!((2..=total).contains(&count), "producer batch count bounds");
+    assert_eq!(
+        hia_producer_strings(receipt, "module_order"),
+        expected,
+        "producer locked module order"
+    );
+    let keys: BTreeSet<_> = (0..count)
+        .map(|index| format!("batch_{index:06}_receipt_sha256"))
+        .collect();
+    assert_eq!(
+        fields
+            .iter()
+            .filter(|key| key.starts_with("batch_") && key.ends_with("_receipt_sha256"))
+            .cloned()
+            .collect::<BTreeSet<_>>(),
+        keys,
+        "producer batch receipt inventory"
+    );
+    let budgets: BTreeMap<String, String> = [
+        ("address_bytes", "268435456"),
+        ("compiler_workspace_bytes", "1048576"),
+        ("core_bytes", "0"),
+        ("core_dumpable", "false"),
+        ("cpu_seconds", "10"),
+        ("descriptors", "32"),
+        ("file_bytes", "16777216"),
+        ("member_output_capacity", "1048576"),
+        ("stack_bytes", "8388608"),
+        ("wall_seconds", "20"),
+    ]
+    .into_iter()
+    .map(|(key, value)| (key.to_owned(), value.to_owned()))
+    .collect();
+    let limits = hia_producer_object(&budgets);
+    let environment = "{\n  \"PATH\": \"\"\n}";
+    assert_eq!(hia_producer_container(receipt, "limits", '{', '}'), limits);
+    assert_eq!(
+        hia_producer_container(receipt, "environment", '{', '}'),
+        environment
+    );
+    for (key, value) in &budgets {
+        hia_archive_expect(receipt, &format!("budget_{key}"), value);
+    }
+    let source_fields = [
+        ("producer_driver_sha256", "native_source_producer.py"),
+        ("producer_batches_driver_sha256", "native_source_batches.py"),
+        ("producer_budget_driver_sha256", "native_producer_budget.py"),
+        ("producer_budget_source_sha256", "native_producer_budget.S"),
+        ("producer_cargo_helper_sha256", "cargo_native_producer.rs"),
+    ];
+    for (key, name) in source_fields {
+        hia_checked(&root.join(name), &hia_json_hash(receipt, key));
+    }
+    assert_eq!(
+        hia_json_hash(receipt, "batch_driver_sha256"),
+        hia_json_hash(receipt, "producer_batches_driver_sha256")
+    );
+    let common = [
+        ("config_sha256", "selection.json"),
+        ("producer_sha256", "producer.elf"),
+        ("producer_manifest_sha256", "manifest.json"),
+        ("cold_report_sha256", "cold.json"),
+    ];
+    let common_bytes: BTreeMap<_, _> = common
+        .into_iter()
+        .map(|(key, name)| {
+            (
+                name,
+                hia_checked(&directory.join(name), &hia_json_hash(receipt, key)),
+            )
+        })
+        .collect();
+    let config =
+        std::str::from_utf8(&common_bytes["selection.json"]).expect("producer selection UTF8");
+    assert_eq!(
+        hia_producer_fields(config),
+        ["schema", "producer", "manifest", "cold_report"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect()
+    );
+    hia_archive_expect(config, "schema", "\"codex.hia.native-source-selection.v1\"");
+    for (role, key) in [
+        ("producer", "producer_sha256"),
+        ("manifest", "producer_manifest_sha256"),
+        ("cold_report", "cold_report_sha256"),
+    ] {
+        let row = hia_producer_container(config, role, '{', '}');
+        assert_eq!(
+            hia_producer_fields(&row),
+            ["path", "sha256"].into_iter().map(str::to_owned).collect()
+        );
+        let path = hia_json_field(&row, "path");
+        assert!(
+            path.starts_with("\"/") && path.ends_with('"'),
+            "absolute producer selection role"
+        );
+        assert_eq!(hia_json_hash(&row, "sha256"), hia_json_hash(receipt, key));
+    }
+    let cold = std::str::from_utf8(&common_bytes["cold.json"]).expect("producer cold UTF8");
+    hia_archive_expect(cold, "schema", "\"hepta.hia.selfhost-cold-replay.v1\"");
+    hia_archive_expect(cold, "status", "\"COLD_SELFHOST_REPLAY_PASS\"");
+    hia_archive_expect(cold, "returncode", "0");
+    assert_eq!(
+        hia_producer_strings(cold, "generation_sha256"),
+        vec![compiler.to_owned(); 3]
+    );
+    let checks: BTreeMap<_, _> = [
+        "export_manifest_matches_qualification",
+        "isolated_python_without_site",
+        "nested_full_qualification_pass",
+        "nested_process_exit_zero",
+        "no_ancestor_git_identity",
+        "no_bytecode_cache_created",
+        "no_inherited_home_or_python_cache",
+        "no_inherited_seed_or_successor_images",
+        "origin_hashes_preserved",
+        "owned_process_tree_cleanup_confirmed",
+        "source_export_hashes_preserved",
+    ]
+    .into_iter()
+    .map(|key| (key.to_owned(), "true".to_owned()))
+    .collect();
+    assert_eq!(
+        hia_producer_container(cold, "checks", '{', '}'),
+        hia_producer_object(&checks)
+    );
+    let manifest =
+        std::str::from_utf8(&common_bytes["manifest.json"]).expect("producer manifest UTF8");
+    for (key, value) in [
+        ("schema", "\"hepta.hia.source-build-bootstrap.v1\""),
+        ("status", "\"NATIVE_SOURCE_BUILDER_BUILT\""),
+        ("native_self_repack_equal", "true"),
+    ] {
+        hia_archive_expect(manifest, key, value);
+    }
+    assert_eq!(hia_json_hash(manifest, "compiler_sha256"), compiler);
+    assert_eq!(
+        hia_json_hash(manifest, "executable_sha256"),
+        hia_json_hash(receipt, "producer_sha256")
+    );
+    assert_eq!(
+        hia_json_hash(manifest, "cold_report_sha256"),
+        hia_json_hash(receipt, "cold_report_sha256")
+    );
+    let source_manifest = hia_producer_container(cold, "source_manifest", '{', '}');
+    assert_ne!(source_manifest, "{}", "empty cold source inventory");
+    assert_eq!(
+        hia_producer_container(manifest, "source_manifest", '{', '}'),
+        source_manifest
+    );
+    let mut order = Vec::new();
+    let mut groups = Vec::new();
+    let mut sources = BTreeMap::new();
+    let mut objects = BTreeMap::new();
+    for index in 0..count {
+        let batch = directory.join("batches").join(format!("{index:06}"));
+        let base = batch.join("native-producer");
+        let leaf = hia_archive_json(
+            &base.join("producer-receipt.json"),
+            &hia_json_hash(receipt, &format!("batch_{index:06}_receipt_sha256")),
+        );
+        hia_admit_producer_leaf(root, &batch, report, &leaf, compiler);
+        let leaf_fields = hia_producer_fields(&leaf);
+        assert!(
+            !leaf_fields.contains("legacy_package_called"),
+            "producer child claims another backend"
+        );
+        assert_eq!(hia_producer_container(&leaf, "limits", '{', '}'), limits);
+        assert_eq!(
+            hia_producer_container(&leaf, "environment", '{', '}'),
+            environment
+        );
+        for (key, _) in source_fields.into_iter().chain(common) {
+            assert_eq!(
+                hia_json_hash(&leaf, key),
+                hia_json_hash(receipt, key),
+                "producer child input differs"
+            );
+        }
+        for (_, name) in common {
+            assert_eq!(
+                hia_checked(&base.join(name), &hia_sha256(&common_bytes[name])),
+                common_bytes[name]
+            );
+        }
+        assert!(hia_checked(&base.join("stderr.log"), &hia_sha256(&[])).is_empty());
+        let requests = hia_producer_unpack(&hia_producer_pack_checked(
+            &base.join("sources.hiapack"),
+            &hia_json_hash(&leaf, "source_package_sha256"),
+        ));
+        let results: BTreeMap<_, _> = hia_producer_unpack(&hia_producer_pack_checked(
+            &base.join("result.hiapack"),
+            &hia_json_hash(&leaf, "result_sha256"),
+        ))
+        .into_iter()
+        .collect();
+        assert!(
+            (1..=128).contains(&requests.len()),
+            "producer original request count"
+        );
+        let mut group = Vec::new();
+        let mut source_hashes = BTreeMap::new();
+        let mut object_hashes = BTreeMap::new();
+        for (label, source) in requests {
+            let name = label.strip_suffix(".hepta").expect("producer source label");
+            assert!(
+                (1..=117).contains(&name.len())
+                    && name.as_bytes()[0].is_ascii_lowercase()
+                    && name
+                        .bytes()
+                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_'),
+                "producer module name"
+            );
+            assert_eq!(
+                results.get(&label),
+                Some(&source),
+                "producer returned source bytes"
+            );
+            let object = results
+                .get(&format!("{name}.hepta.bin"))
+                .expect("producer returned object");
+            assert!(
+                object.len() >= 64
+                    && object[..7] == *b"\x7fELF\x02\x01\x01"
+                    && object[16..20] == [1, 0, 62, 0],
+                "producer object ELF profile"
+            );
+            let source_digest = hia_sha256(&source);
+            let object_digest = hia_sha256(object);
+            source_hashes.insert(name.to_owned(), format!("\"{source_digest}\""));
+            object_hashes.insert(
+                name.to_owned(),
+                hia_producer_object(&BTreeMap::from([
+                    ("bytes".to_owned(), object.len().to_string()),
+                    ("sha256".to_owned(), format!("\"{object_digest}\"")),
+                ])),
+            );
+            assert!(
+                sources.insert(name.to_owned(), source.clone()).is_none(),
+                "duplicate source across producer batches"
+            );
+            assert!(objects
+                .insert(name.to_owned(), object_hashes[name].clone())
+                .is_none());
+            let path = match name {
+                "native_archive_kernel" => {
+                    root.join("experimental/native_archive/archive_emit.hepta")
+                }
+                "native_elf_shared_kernel" => {
+                    root.join("experimental/native_elf_shared_stream/link_shared_stream.hepta")
+                }
+                _ => root.join(format!("{name}.hepta")),
+            };
+            let current = hia_read(&path);
+            let newline = current
+                .iter()
+                .position(|byte| *byte == b'\n')
+                .expect("producer current HIA header");
+            let namespace = current[..newline]
+                .iter()
+                .rposition(|byte| *byte == b' ')
+                .expect("producer current HIA namespace");
+            let mut prepared = current[..namespace].to_vec();
+            prepared.extend_from_slice(b" selfhost_elf\n");
+            prepared.extend_from_slice(&current[newline + 1..]);
+            assert_eq!(
+                source, prepared,
+                "producer source differs from the current module"
+            );
+            assert_eq!(
+                hia_checked(&dir.join(format!("{name}.input.bin")), &source_digest),
+                source
+            );
+            assert_eq!(
+                hia_checked(&dir.join(format!("{name}.o")), &object_digest),
+                *object
+            );
+            order.push(name.to_owned());
+            group.push(name.to_owned());
+        }
+        assert_eq!(
+            results.len(),
+            group.len() * 2,
+            "producer returned extra or missing files"
+        );
+        assert_eq!(
+            hia_producer_container(&leaf, "sources", '{', '}'),
+            hia_producer_object(&source_hashes)
+        );
+        assert_eq!(
+            hia_producer_container(&leaf, "objects", '{', '}'),
+            hia_producer_object(&object_hashes)
+        );
+        groups.push(group);
+    }
+    assert_eq!(order, expected, "producer complete source order");
+    assert_eq!(sources.len(), total, "producer complete source count");
+    let mut expected_groups = Vec::new();
+    let mut current = Vec::new();
+    let mut extent = 24usize;
+    for name in &order {
+        let member = 24 + name.len() + 6 + sources[name].len();
+        if current.len() == 128 || extent + member > 67108864 {
+            expected_groups.push(current);
+            current = Vec::new();
+            extent = 24;
+        }
+        current.push(name.clone());
+        extent += member;
+    }
+    if !current.is_empty() {
+        expected_groups.push(current);
+    }
+    assert_eq!(
+        groups, expected_groups,
+        "producer deterministic original-bound partition"
+    );
+    let source_hashes = sources
+        .iter()
+        .map(|(name, raw)| (name.clone(), format!("\"{}\"", hia_sha256(raw))))
+        .collect();
+    assert_eq!(
+        hia_producer_container(receipt, "sources", '{', '}'),
+        hia_producer_object(&source_hashes)
+    );
+    assert_eq!(
+        hia_producer_container(receipt, "objects", '{', '}'),
+        hia_producer_object(&objects)
     );
 }

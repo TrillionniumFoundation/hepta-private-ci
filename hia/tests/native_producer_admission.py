@@ -56,6 +56,18 @@ def admit(directory, build, source_root=HIA):
             "source producer requires the actual locked fixed point")
     selected = directory / "native-producer"
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
+    import native_source_batches as batches
+    if receipt.get("schema") == batches.SCHEMA:
+        admitted = batches.admit(selected, receipt, compiler_sha256=build["compiler_sha256"],
+                                 source_root=source_root, names=batches.expected_names(build))
+        inputs.update(admitted["inputs"])
+        for name, source in admitted["sources"].items():
+            require(bind(directory / (name + ".input.bin"), hashlib.sha256(source).hexdigest()) == source,
+                    "complete source batch staged input differs")
+            obj = admitted["objects"][name]
+            require(bind(directory / (name + ".o"), hashlib.sha256(obj).hexdigest()) == obj,
+                    "complete source batch staged object differs")
+        return inputs
     native_launcher = build["object_naming"] == NAMING_MODE
     native_layout = "source_package_framing" in build
     if native_layout:
@@ -182,8 +194,19 @@ def fixture_inputs(artifacts, source, native):
     paths = {source / "cargo_native_producer.rs": (HIA / "cargo_native_producer.rs").read_bytes()}
     if native_mode(json.loads((artifacts / "build.json").read_bytes())):
         paths.update({source / name: (HIA / name).read_bytes() for name in SOURCES.values()})
+        import native_source_batches as batches
+        receipt = json.loads((artifacts / "native-producer/producer-receipt.json").read_bytes())
+        names = (batches.evidence_paths(receipt) if receipt.get("schema") == batches.SCHEMA
+                 else [Path(name) for name in EVIDENCE.values()])
         paths.update({native / "native-producer" / name: (artifacts / "native-producer" / name).read_bytes()
-                      for name in [*EVIDENCE.values(), "producer-receipt.json"]})
+                      for name in [*names, Path("producer-receipt.json")]})
+        if receipt.get("schema") == batches.SCHEMA:
+            build = json.loads((artifacts / "build.json").read_bytes())
+            for name in batches.expected_names(build):
+                relative = batches.source_path(name)
+                paths[source / relative] = (HIA / relative).read_bytes()
+                for suffix in (".o", ".input.bin"):
+                    paths[native / (name + suffix)] = (artifacts / (name + suffix)).read_bytes()
     paths.update(archive_fixture_inputs(artifacts, source, native))
     build = json.loads((artifacts / "build.json").read_bytes())
     if "source_package_framing" in build:
