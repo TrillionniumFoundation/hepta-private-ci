@@ -1,0 +1,17 @@
+hia-asm.v1 hepta.hia.program.v8 splice
+exports(merge_actions)
+fn merge_actions(timing:u64,side:u64) -> (u64) effects(trap) entry(entry)
+block entry(timing:u64,side:u64)
+  last:u64 = const() {"value":5}
+  first:u64 = const() {"value":4}
+  fail:u64 = const() {"value":18446744073709551615}
+  a:bool = compare.le(timing,last)
+  b:bool = compare.le(side,last)
+  valid:bool = bool.and(a,b)
+  t:bool = compare.ge(timing,first)
+  s:bool = compare.ge(side,first)
+  both:bool = bool.and(t,s)
+  applied:u64 = select(both,side,timing)
+  result:u64 = select(valid,applied,fail)
+  ret(result)
+end

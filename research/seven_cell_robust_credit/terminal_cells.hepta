@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v8 terminal
+exports(choose_side)
+fn choose_side(action:u64,low:u64,high:u64) -> (u64) effects(trap) entry(entry)
+block entry(action:u64,low:u64,high:u64)
+  largest:u64 = const() {"value":5}
+  scale:u64 = const() {"value":9007199254740992}
+  a:bool = compare.le(action,largest)
+  b:bool = compare.le(low,high)
+  c:bool = compare.le(high,scale)
+  bounds:bool = bool.and(b,c)
+  valid:bool = bool.and(a,bounds)
+  branch valid choose(action,low,high) invalid()
+block choose(old:u64,lo:u64,hi:u64)
+  half:u64 = const() {"value":4503599627370496}
+  left:u64 = const() {"value":4}
+  right:u64 = const() {"value":5}
+  may_choose:bool = compare.ge(old,left)
+  negative:bool = compare.lt(hi,half)
+  positive:bool = compare.gt(lo,half)
+  nonpositive:u64 = select(negative,left,old)
+  corrected:u64 = select(positive,right,nonpositive)
+  result:u64 = select(may_choose,corrected,old)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
