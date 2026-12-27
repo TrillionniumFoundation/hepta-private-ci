@@ -24,7 +24,9 @@ def scan(heads,row,root):
     before = fold(heads)
     past = set(heads.values())
     s = row["sweep"]
-    check(not s["del"] and s["main"]==heads["main"])
+    check({"main","del","moves","added","size","distinct"}<=s.keys() and not s["del"])
+    check({"changes","new"}<=row.keys())
+    check(len({k for k,_,_ in s["moves"]})==len(s["moves"]))
     check([r["branch"] for r in row["changes"]]==[v[0] for v in s["moves"]])
     check([r["branch"] for r in row["new"]]==[v[0] for v in s["added"]])
     for record,(name,a,b) in zip(row["changes"],s["moves"],strict=True):
@@ -33,11 +35,15 @@ def scan(heads,row,root):
     for record,(name,b) in zip(row["new"],s["added"],strict=True):
         check(name not in heads and record["from"] in past and record["to"]==b)
         heads[name] = b
+    check(s["main"]==heads["main"])
     changes = row["changes"]+row["new"]
     sizes = []
     for c in changes:
         check(c["status"]=="ahead")
-        if c["paths"]>=300:
+        if c["to"]=="daa2c6ab73f9d89bf11d73fccb08154979c9ac23":
+            from scan_integration import verify
+            verify(c,json.loads((HERE/"inventory155.json").read_bytes()))
+        elif c["paths"]>=300:
             from scan_tree import verify
             verify(c,root)
         for p,h in c["docs"]:

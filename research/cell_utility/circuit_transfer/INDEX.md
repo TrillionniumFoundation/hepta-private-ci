@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE145.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a18188eb432e2c4624ca7f7a3fb28e2a689cfaea/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE155.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a92ba94b3daf3c88ce496e07dc8151c9b558b34c/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -313,6 +313,8 @@
 [用历史实绩限制接手](ORDER_GUARD.md) 使共享学生在原顺序从 −145 变为 +41，本机同规则 +4。全体未见请求一律旁观。HIA 的 31,463 个整数判断全部一致，小批调用较慢。
 
 [四批试验全部 24 种次序](ORDER_TIMELINE.md) 下，共享均优于旁观、14 次优于本机，7 次同时通过所有分域与未见请求条件。稳定正值来自本机已见的重复任务。
+
+[02:32 主干与新增分支更新](UPDATE155.md)复核 E6 同支持编辑与 Adam、Qwen 完整生成、四端求解和 Chain 的五折文件路由。直接法在限制范围内拟合更快，端到端的质量和规模优势尚未建立。
 
 ## 阻碍真实部署的证据缺口
 
