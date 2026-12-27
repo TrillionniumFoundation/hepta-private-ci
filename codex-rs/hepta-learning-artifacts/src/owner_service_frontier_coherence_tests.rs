@@ -566,3 +566,164 @@ fn independent_reader_refuses_missing_extra_and_oversized_floor_records_without_
         ));
     }
 }
+
+#[test]
+fn live_writer_checks_every_enabled_floor_record_before_read_or_publication() {
+    for damage in [
+        "missing-record",
+        "extra-record",
+        "changed-record",
+        "missing-directory",
+    ] {
+        let mut fixture = Fixture::new();
+        let next = extension(fixture.service.withdrawal_registry());
+        fixture
+            .service
+            .install_withdrawal_frontier(next)
+            .fixture("commit both actual complete frontiers");
+        let view = fixture
+            .service
+            .current_registry_view(/*now*/ 21)
+            .fixture("current view before physical damage");
+        let complete_path = fixture.directory.path().join("withdrawal.CURRENT");
+        let complete = fs::read(&complete_path).fixture("original complete frontier");
+        let floor = fixture.directory.path().join("writer/withdrawal-floor-v1");
+        let last = fs::read(floor.join("0001.v1")).fixture("complete final floor record");
+        let retained = fixture.directory.path().join("retained-floor");
+        match damage {
+            "missing-record" => {
+                fs::remove_file(floor.join("0000.v1")).fixture("remove actual prefix")
+            }
+            "extra-record" => fs::write(floor.join("unknown"), b"unrecognized")
+                .fixture("add an actual foreign floor entry"),
+            "changed-record" => {
+                fs::write(floor.join("0000.v1"), b"changed").fixture("damage actual prefix bytes")
+            }
+            "missing-directory" => fs::rename(&floor, &retained)
+                .fixture("retain all floor bytes under another directory name"),
+            _ => unreachable!("listed physical damage"),
+        }
+        let read = fixture.service.current_registry_view(/*now*/ 21);
+        let revalidate = fixture
+            .service
+            .revalidate_current_registry_view(&view, /*now*/ 21);
+        let mut request = fixture.published.clone();
+        request.operation_id = id("blocked-by-physical-withdrawal-floor");
+        let publish = fixture.service.publish(request);
+        let receipt = fixture
+            .service
+            .read_original_publication(&fixture.published.operation_id);
+        let context = OriginalArtifactPublicationContextV1 {
+            operation_id: id("original-preparation-blocked-by-physical-floor"),
+            admission: fixture.published.admission.clone(),
+            expected_registry_predecessor_head: fixture.service.registry().snapshot().head_digest,
+        };
+        let prepare = fixture
+            .service
+            .prepare_original_registry(context.clone(), &fixture.published.payload);
+        let readback = fixture.service.read_original_registry_durable(&context);
+        if damage == "missing-directory" {
+            assert!(matches!(
+                read,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)
+                ))
+            ));
+            assert!(matches!(
+                revalidate,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)
+                ))
+            ));
+            assert!(matches!(
+                publish,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)
+                ))
+            ));
+            assert!(matches!(
+                receipt,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)
+                ))
+            ));
+            assert!(matches!(
+                prepare,
+                Err(OriginalArtifactPreparationErrorV1::Owner(
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)
+                ))
+            ));
+            assert!(matches!(
+                readback,
+                Err(OriginalArtifactPreparationErrorV1::Owner(
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)
+                ))
+            ));
+            assert!(!floor.exists());
+            assert_eq!(
+                fs::read(retained.join("0001.v1")).fixture("retained floor"),
+                last
+            );
+        } else {
+            assert!(matches!(
+                read,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::CurrentHeadRollback
+                ))
+            ));
+            assert!(matches!(
+                revalidate,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::CurrentHeadRollback
+                ))
+            ));
+            assert!(matches!(
+                publish,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::CurrentHeadRollback
+                ))
+            ));
+            assert!(matches!(
+                receipt,
+                Err(LearningArtifactOwnerServiceError::Host(
+                    ArtifactOwnerHostError::CurrentHeadRollback
+                ))
+            ));
+            assert!(matches!(
+                prepare,
+                Err(OriginalArtifactPreparationErrorV1::Owner(
+                    ArtifactOwnerHostError::CurrentHeadRollback
+                ))
+            ));
+            assert!(matches!(
+                readback,
+                Err(OriginalArtifactPreparationErrorV1::Owner(
+                    ArtifactOwnerHostError::CurrentHeadRollback
+                ))
+            ));
+            assert_eq!(
+                fs::read(floor.join("0001.v1")).fixture("last record unchanged"),
+                last
+            );
+            match damage {
+                "missing-record" => assert!(!floor.join("0000.v1").exists()),
+                "extra-record" => assert_eq!(
+                    fs::read(floor.join("unknown")).fixture("unknown entry not deleted"),
+                    b"unrecognized"
+                ),
+                "changed-record" => assert_eq!(
+                    fs::read(floor.join("0000.v1")).fixture("damaged prefix not repaired"),
+                    b"changed"
+                ),
+                _ => unreachable!("present floor cases"),
+            }
+        }
+        assert_eq!(
+            fs::read(&complete_path).fixture("complete frontier not rewritten"),
+            complete
+        );
+        assert!(!fixture.directory.path().join("withdrawal.pending").exists());
+        assert!(!fixture.directory.path().join("withdrawal.next").exists());
+        assert!(fixture.service.recovery_required().is_none());
+    }
+}

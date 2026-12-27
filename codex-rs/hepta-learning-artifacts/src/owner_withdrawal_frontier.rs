@@ -99,29 +99,52 @@ fn parse_intent(
 /// Only the same exclusive writer may complete its exact incomplete staging
 /// prefix. CURRENT is never truncated or repaired by this helper.
 fn complete_staging(path: &Path, expected: &[u8]) -> Result<(), ArtifactOwnerHostError> {
-    match fs::symlink_metadata(path) {
-        Ok(_) => {
-            let existing = read_small_record(path, LIMIT)?;
-            if !expected.starts_with(&existing) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-        }
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => return Err(error.into()),
+    if expected.len() > LIMIT {
+        return Err(ArtifactOwnerHostError::Capacity);
     }
     let mut options = OpenOptions::new();
-    options
-        .read(/*read*/ true)
-        .write(/*write*/ true)
-        .create(/*create*/ true)
-        .truncate(/*truncate*/ true);
+    options.read(true).write(true).create_new(true);
     #[cfg(unix)]
-    options.mode(/*mode*/ 0o600);
-    let mut file = options.open(path)?;
-    file.write_all(expected)
+    options.mode(0o600);
+    let mut file = match options.open(path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+            owner_file_metadata(path)?;
+            OpenOptions::new().read(true).write(true).open(path)?
+        }
+        Err(error) => return Err(error.into()),
+    };
+    verify_owner_file(&file, path)?;
+    match file.try_lock() {
+        Ok(()) => {}
+        Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
+        Err(TryLockError::Error(error)) => return Err(error.into()),
+    }
+    verify_owner_file(&file, path)?;
+    if file.metadata()?.len() > LIMIT as u64 {
+        return Err(ArtifactOwnerHostError::Capacity);
+    }
+    let mut existing = Vec::new();
+    (&mut file)
+        .take(LIMIT as u64 + 1)
+        .read_to_end(&mut existing)?;
+    if existing.len() > LIMIT {
+        return Err(ArtifactOwnerHostError::Capacity);
+    }
+    if !expected.starts_with(&existing) {
+        return Err(ArtifactOwnerHostError::CheckpointMismatch);
+    }
+    verify_owner_file(&file, path)?;
+    if file.metadata()?.len() != existing.len() as u64 {
+        return Err(ArtifactOwnerHostError::CheckpointMismatch);
+    }
+    // The prefix read and missing suffix write use this same locked, validated
+    // descriptor. Never reopen a checked staging path with truncation.
+    file.write_all(&expected[existing.len()..])
         .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
     file.sync_all()
         .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+    verify_owner_file(&file, path)?;
     Ok(())
 }
 
@@ -308,3 +331,7 @@ impl LearningArtifactOwnerHost {
         Ok(())
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "owner_withdrawal_staging_tests.rs"]
+mod staging_tests;

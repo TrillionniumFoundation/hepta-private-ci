@@ -61,6 +61,16 @@ pub(super) fn require_platform_durability(
 }
 
 impl OwnerDurableControls {
+    pub(super) fn require_complete_withdrawal_floor(
+        &self,
+        frontier: &DatasetWithdrawalRegistry,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        if let Some(floor) = &self.withdrawals {
+            floor.require_complete(frontier)?;
+        }
+        Ok(())
+    }
+
     pub(super) fn has_withdrawal_floor(&self) -> bool {
         self.withdrawals.is_some()
     }
@@ -189,6 +199,8 @@ impl LearningArtifactOwnerService {
             &self.withdrawal_registry,
             self.storage_binding,
         )?;
+        self.controls
+            .require_complete_withdrawal_floor(&self.withdrawal_registry)?;
         Ok(())
     }
 

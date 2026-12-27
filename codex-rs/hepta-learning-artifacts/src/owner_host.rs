@@ -1449,7 +1449,10 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
     sync_owner_directory(parent)
 }
 
-fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwnerHostError> {
+pub(super) fn read_small_record(
+    path: &Path,
+    limit: usize,
+) -> Result<Vec<u8>, ArtifactOwnerHostError> {
     open_small_record(path, limit).map(|(_, bytes)| bytes)
 }
 
@@ -1512,6 +1515,7 @@ fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), Artif
     }
     let mut bytes = Vec::new();
     (&mut file).take(limit as u64 + 1).read_to_end(&mut bytes)?;
+    verify_owner_file(&file, path)?;
     let _ = file.unlock();
     if bytes.len() > limit {
         return Err(ArtifactOwnerHostError::Capacity);

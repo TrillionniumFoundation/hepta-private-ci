@@ -540,3 +540,215 @@ async fn unreadable_existing_signed_intent_preserves_indeterminate_outcome() -> 
     );
     Ok(())
 }
+
+#[test]
+fn recovery_rpc_preserves_indeterminate_after_real_publication_failure() -> anyhow::Result<()> {
+    use crate::release_transaction::ReleaseTransactionKind;
+    use crate::release_transaction::write_release_transaction;
+    use crate::signed_intent::write_intent;
+    use codex_hepta_contracts::Sha256Digest;
+
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .context("current-thread RPC runtime")?;
+    for (point, expected_intent) in [
+        (
+            "release_transaction.publication_ack",
+            SignedIntentStatus::RecoveryRequired,
+        ),
+        (
+            "signed_intent.file_sync",
+            SignedIntentStatus::RecoveryRequired,
+        ),
+        (
+            "signed_intent.publication_ack",
+            SignedIntentStatus::RolledBack,
+        ),
+    ] {
+        let temporary = tempfile::tempdir().context("temporary recovery fleet")?;
+        let root = HeptaFleetRoot::parse(temporary.path().join("fleet"))?;
+        let registry = FleetRegistry::initialize(root.clone())?;
+        let instance = SingleInstanceLock::acquire(registry.layout().supervisor_lock())?;
+        let runtime_modules = crate::DurableRuntimeModuleSupervisorV1::open(
+            registry.layout().runtime_module_supervisor_state(),
+        )?;
+        let workspace = temporary.path().join("workspace");
+        std::fs::create_dir(&workspace)?;
+        let agent_id = AgentId::parse(AGENT_ID)?;
+        registry.register(AgentManifest::new(
+            agent_id.clone(),
+            WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
+            ResourceBudget::local_default(),
+        )?)?;
+        let source = ReleaseId::parse("recovery-source")?;
+        let target = ReleaseId::parse("recovery-target")?;
+        for release in [&source, &target] {
+            let program = temporary.path().join(release.as_str());
+            std::fs::write(&program, b"#!/bin/sh\nexit 0\n")?;
+            registry.install_release(release.clone(), &program, Vec::new())?;
+            registry.allow_release(&agent_id, release)?;
+        }
+        registry.compare_and_set_release_state(
+            &agent_id,
+            /*expected_generation*/ 0,
+            Some(source.clone()),
+            /*previous*/ None,
+        )?;
+        let starting = registry.compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
+        registry.compare_and_transition(&agent_id, starting.generation, AgentLifecycle::Failed)?;
+        let record = registry.load_agent(&agent_id)?;
+        let epoch = SupervisorEpoch::parse(EPOCH)
+            .map_err(|error| anyhow::anyhow!("daemon epoch: {error}"))?;
+        let authority_epoch = authority_epoch_for_supervisor_epoch(epoch.as_str());
+        let source_binding = registry.resolve_release_binding(&agent_id, &source)?;
+        let target_binding = registry.resolve_release_binding(&agent_id, &target)?;
+        let intent = SignedSupervisorIntent::new(
+            Sha256Digest::for_bytes(b"recovery-publication-grant"),
+            agent_id.to_string(),
+            H7H89ProductionTransition::Upgrade,
+            source.to_string(),
+            target.to_string(),
+            /*expected_control_revision*/ 0,
+            record.lifecycle.generation,
+            authority_epoch,
+            SignedIntentStatus::RecoveryRequired,
+        )?;
+        write_intent(record.layout.run_root(), &intent)?;
+        let transaction = DurableReleaseTransaction::new(
+            agent_id.to_string(),
+            ReleaseTransactionKind::Upgrade,
+            source.to_string(),
+            target.to_string(),
+            /*rollback_predecessor*/ None,
+            Some(source_binding.clone()),
+            Some(target_binding),
+            record.release_state.generation,
+            record.lifecycle.generation,
+        )?
+        .with_authority(intent.grant_sha256.clone(), authority_epoch)?
+        .with_phase(ReleaseTransactionPhase::RecoveryRequired)?;
+        write_release_transaction(record.layout.run_root(), &transaction)?;
+        let observed = Arc::new(StdMutex::new(Vec::new()));
+        let (supervisor, recovered) = Supervisor::recover(
+            registry.clone(),
+            ObservedDriver {
+                registry: registry.clone(),
+                behavior: DrainBehavior::Accept,
+                observed: Arc::clone(&observed),
+            },
+            SupervisorConfig::local_default(),
+            Instant::now(),
+        )?;
+        assert_eq!(recovered, TickReport::default());
+        let issuer = H7H89ProductionGrantSigner::from_seed(
+            "recovery-publication-authority",
+            /*signer_epoch*/ 4,
+            [9; 32],
+        )?;
+        let verifier = H7H89ProductionGrantVerifier::new(
+            issuer.signer_id(),
+            issuer.signer_epoch(),
+            issuer.verifying_key(),
+        )?;
+        let state = Arc::new(DaemonState {
+            registry: registry.clone(),
+            supervisor: Mutex::new(supervisor),
+            runtime_modules: tokio::sync::Mutex::new(runtime_modules),
+            supervisor_epoch: epoch,
+            production_grant_verifier: Some(verifier),
+            observed_faults: AtomicU64::default(),
+            _instance: instance,
+        });
+        let before = runtime.block_on(agent_status(&state, &agent_id))?;
+        let now = unix_seconds_now();
+        let decision = issuer.sign_recovery(
+            &agent_id,
+            intent.grant_sha256.clone(),
+            intent.intent_sha256.clone(),
+            transaction.transaction_sha256.clone(),
+            source.to_string(),
+            Sha256Digest::parse(source_binding.manifest_sha256).map_err(anyhow::Error::msg)?,
+            Sha256Digest::parse(source_binding.agentd_program_sha256)
+                .map_err(anyhow::Error::msg)?,
+            source_binding
+                .matrixd_program_sha256
+                .map(Sha256Digest::parse)
+                .transpose()
+                .map_err(anyhow::Error::msg)?,
+            crate::ProductionRecoveryOutcome::RolledBack,
+            record.lifecycle.generation,
+            authority_epoch,
+            now,
+            now + 600,
+        )?;
+        let payload = crate::durability::with_qualification_fault(point, ErrorKind::Other, || {
+            runtime.block_on(handle_request(
+                Arc::clone(&state),
+                SupervisordMethod::ResolveProductionRecovery {
+                    fence: before.control_fence.clone(),
+                    decision: decision.clone(),
+                },
+            ))
+        });
+        assert!(
+            matches!(&payload, SupervisordPayload::Error { code, .. } if code == "operation_indeterminate"),
+            "{point}: {payload:?}"
+        );
+        let terminal = read_release_transaction(record.layout.run_root())?
+            .context("actually published terminal transaction")?;
+        assert_eq!(terminal.phase, ReleaseTransactionPhase::RolledBack);
+        assert_eq!(
+            terminal.recovery_decision_sha256.as_ref(),
+            Some(decision.digest())
+        );
+        assert_eq!(
+            read_intent(record.layout.run_root())?
+                .context("retained signed intent")?
+                .status,
+            expected_intent,
+        );
+        assert_eq!(
+            runtime.block_on(async {
+                state
+                    .supervisor
+                    .lock(SupervisorLockClass::Read)
+                    .await
+                    .snapshot(&agent_id)
+                    .map(|snapshot| snapshot.control_revision)
+            }),
+            Some(0),
+        );
+        assert!(observed.lock().expect("driver observations").is_empty());
+        drop(state);
+
+        let (reopened, recovered) = Supervisor::recover(
+            registry.clone(),
+            ObservedDriver {
+                registry: registry.clone(),
+                behavior: DrainBehavior::Accept,
+                observed: Arc::clone(&observed),
+            },
+            SupervisorConfig::local_default(),
+            Instant::now(),
+        )?;
+        assert_eq!(recovered, TickReport::default());
+        assert!(!reopened.production_recovery_required(&agent_id)?);
+        assert_eq!(
+            read_intent(record.layout.run_root())?
+                .context("cold-reconciled signed intent")?
+                .status,
+            SignedIntentStatus::RolledBack,
+        );
+        assert_eq!(
+            registry.load_agent(&agent_id)?.release_state,
+            record.release_state
+        );
+        assert!(observed.lock().expect("driver observations").is_empty());
+    }
+    Ok(())
+}

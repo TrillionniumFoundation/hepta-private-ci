@@ -92,6 +92,53 @@ impl DurableWithdrawalFloor {
             .collect())
     }
 
+    /// Read the complete current floor without writing, repairing or syncing.
+    /// Startup may validate an older prefix; use requires this exact frontier.
+    pub(crate) fn require_complete(
+        &self,
+        frontier: &DatasetWithdrawalRegistry,
+    ) -> Result<(), crate::ArtifactOwnerHostError> {
+        #[cfg(not(unix))]
+        {
+            let _ = frontier;
+            Err(crate::ArtifactOwnerHostError::UnsupportedObservationPlatform)
+        }
+        #[cfg(unix)]
+        {
+            let expected = self.expected(frontier)?;
+            let parent = self
+                .directory
+                .parent()
+                .ok_or(crate::ArtifactOwnerHostError::PathBoundary)?;
+            if !fs::symlink_metadata(parent)?.is_dir()
+                || !fs::symlink_metadata(&self.directory)?.is_dir()
+            {
+                return Err(crate::ArtifactOwnerHostError::PathBoundary);
+            }
+            let mut names = fs::read_dir(&self.directory)?
+                .take(expected.len().saturating_add(/*rhs*/ 1))
+                .map(|entry| entry.map(|entry| entry.file_name()))
+                .collect::<io::Result<Vec<_>>>()?;
+            names.sort();
+            if names.len() != expected.len() {
+                return Err(crate::ArtifactOwnerHostError::CurrentHeadRollback);
+            }
+            let limit = MAX_RECORD_BYTES
+                .try_into()
+                .map_err(|_| crate::ArtifactOwnerHostError::Capacity)?;
+            for (sequence, (name, bytes)) in names.iter().zip(&expected).enumerate() {
+                if name != &std::ffi::OsString::from(format!("{sequence:04}.v1"))
+                    || crate::owner_host::read_small_record(&self.directory.join(name), limit)?
+                        .as_slice()
+                        != bytes.as_slice()
+                {
+                    return Err(crate::ArtifactOwnerHostError::CurrentHeadRollback);
+                }
+            }
+            Ok(())
+        }
+    }
+
     #[cfg(unix)]
     fn validated_file(&self, sequence: usize, expected: &[u8]) -> io::Result<File> {
         let path = self.directory.join(format!("{sequence:04}.v1"));

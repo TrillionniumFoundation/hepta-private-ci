@@ -35,8 +35,12 @@ impl LearningArtifactOwnerService {
         if !self.withdrawals_settled() {
             return Err(ArtifactOwnerHostError::Indeterminate);
         }
-        self.host
-            .require_original_withdrawal_frontier(&self.withdrawal_registry, self.storage_binding)
+        self.host.require_original_withdrawal_frontier(
+            &self.withdrawal_registry,
+            self.storage_binding,
+        )?;
+        self.controls
+            .require_complete_withdrawal_floor(&self.withdrawal_registry)
     }
 
     pub(super) fn persist_original_withdrawal_frontier(

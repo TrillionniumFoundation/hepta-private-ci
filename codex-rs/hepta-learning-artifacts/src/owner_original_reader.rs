@@ -5,7 +5,6 @@ use std::os::unix::fs::MetadataExt;
 use std::sync::Mutex;
 
 use crate::owner_service::DurableWithdrawalFloor;
-use crate::owner_service::WITHDRAWAL_FLOOR_RECORD_BYTES;
 
 use super::*;
 
@@ -188,32 +187,13 @@ impl LearningArtifactReadViewV1 {
             return Err(ArtifactOwnerHostError::PathBoundary);
         }
         if let Some(pin) = &floor_directory {
-            let expected = DurableWithdrawalFloor::new(
+            DurableWithdrawalFloor::new(
                 &self.root,
                 &self.verifier.trust.registry_id,
                 self.verifier.trust.withdrawal_scope_digest,
                 *binding,
             )
-            .expected(&current)?;
-            let path = self.root.join(DURABLE_WITHDRAWAL_FLOOR_DIRECTORY);
-            let mut names = fs::read_dir(&path)?
-                .take(expected.len().saturating_add(/*rhs*/ 1))
-                .map(|entry| entry.map(|entry| entry.file_name()))
-                .collect::<std::io::Result<Vec<_>>>()?;
-            names.sort();
-            if names.len() != expected.len() {
-                return Err(ArtifactOwnerHostError::CurrentHeadRollback);
-            }
-            let limit = WITHDRAWAL_FLOOR_RECORD_BYTES
-                .try_into()
-                .map_err(|_| ArtifactOwnerHostError::Capacity)?;
-            for (sequence, (name, bytes)) in names.iter().zip(&expected).enumerate() {
-                if name != &std::ffi::OsString::from(format!("{sequence:04}.v1"))
-                    || read_small_record(&path.join(name), limit)?.as_slice() != bytes.as_slice()
-                {
-                    return Err(ArtifactOwnerHostError::CurrentHeadRollback);
-                }
-            }
+            .require_complete(&current)?;
             if directory(
                 &self.root,
                 DURABLE_WITHDRAWAL_FLOOR_DIRECTORY,

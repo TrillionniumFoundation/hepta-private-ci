@@ -33,7 +33,7 @@ fn signed_recovery_and_abort_do_not_spend_or_resume_pending_restart() -> Result<
             record.layout.run_root(),
             /*maximum_attempts*/ 3,
             Duration::from_secs(/*secs*/ 60),
-            Duration::ZERO,
+            Duration::from_millis(/*millis*/ 1),
         )
         .unwrap();
         let control = FakeControl::default();
