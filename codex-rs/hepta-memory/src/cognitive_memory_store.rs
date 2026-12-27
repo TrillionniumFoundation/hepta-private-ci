@@ -81,18 +81,17 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         draft: &MemoryDraft,
     ) -> Result<MemoryRevisionRecord, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let record = self
-            .create_memory_revision_tx(&mut transaction, access, draft)
-            .await?;
-        self.publish_legacy_zero_fact_projection_tx(&mut transaction, &record)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(record)
+        let mut transaction = self.begin_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let record = self
+                .create_memory_revision_tx(transaction.transaction(), access, draft)
+                .await?;
+            self.publish_legacy_zero_fact_projection_tx(transaction.transaction(), &record)
+                .await?;
+            Ok(record)
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     pub(crate) async fn create_memory_revision_tx(
@@ -145,24 +144,23 @@ impl CognitiveStore {
         expected_revision: u64,
         draft: &MemoryRevisionDraft,
     ) -> Result<MemoryRevisionRecord, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let record = self
-            .revise_memory_revision_tx(
-                &mut transaction,
-                access,
-                memory_id,
-                expected_revision,
-                draft,
-            )
-            .await?;
-        self.publish_legacy_zero_fact_projection_tx(&mut transaction, &record)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(record)
+        let mut transaction = self.begin_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let record = self
+                .revise_memory_revision_tx(
+                    transaction.transaction(),
+                    access,
+                    memory_id,
+                    expected_revision,
+                    draft,
+                )
+                .await?;
+            self.publish_legacy_zero_fact_projection_tx(transaction.transaction(), &record)
+                .await?;
+            Ok(record)
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     pub(crate) async fn revise_memory_revision_tx(
