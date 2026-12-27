@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE133.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a73469e951d74318b3c26c930c82317c21407ed4/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE139.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a73469e951d74318b3c26c930c82317c21407ed4/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -289,6 +289,8 @@
 [不使用任务编号的记忆](ORDER_MEMORY.md) 让完整复现从 96 提高到 123/756，新增 45 条，改错 18 条。去掉零售后净减 2 条。
 
 [按历史收益选邻居](ORDER_NEIGHBOR.md) 自适应一位邻居复现 121 条，本机 123 条，全部合并 79 条。在所有教师都未见过的 213 条上没有增加命中。
+
+[01:38 复核](UPDATE139.md) 把两次不同的 E6 构造分开。首个方案直接转移后 41 个环境的决策时序改变。Chain 五次操作只对应两个不同的采用输出。
 
 ## 阻碍真实部署的证据缺口
 
