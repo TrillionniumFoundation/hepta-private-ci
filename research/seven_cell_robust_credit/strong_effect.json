@@ -1,0 +1,98 @@
+{
+  "order": [
+    "mean",
+    "risk_reduction",
+    "calls_reduction",
+    "J"
+  ],
+  "passed": true,
+  "stages": [
+    {
+      "all_pass": false,
+      "lower": {
+        "iid/independent": null,
+        "iid/learned": null,
+        "ood/independent": null,
+        "ood/learned": null,
+        "pooled/independent": null,
+        "pooled/learned": null
+      },
+      "pairs": 32768
+    },
+    {
+      "all_pass": false,
+      "lower": {
+        "iid/independent": null,
+        "iid/learned": null,
+        "ood/independent": [
+          718368,
+          3473477593,
+          51494508180,
+          1384032849
+        ],
+        "ood/learned": [
+          5666825,
+          3330539097,
+          51488146889,
+          1353183068
+        ],
+        "pooled/independent": [
+          108873737,
+          1002171149,
+          43943967584,
+          798856200
+        ],
+        "pooled/learned": [
+          96929529,
+          1038300833,
+          43933312758,
+          795837865
+        ]
+      },
+      "pairs": 65536
+    },
+    {
+      "all_pass": true,
+      "lower": {
+        "iid/independent": [
+          153493396,
+          32830201,
+          24020444310,
+          401905390
+        ],
+        "iid/learned": [
+          117063083,
+          34720960,
+          24007880873,
+          365822131
+        ],
+        "ood/independent": [
+          179238644,
+          3784032265,
+          51140105234,
+          1636647763
+        ],
+        "ood/learned": [
+          174765922,
+          3638383233,
+          51132752810,
+          1595689259
+        ],
+        "pooled/independent": [
+          269433039,
+          1435244045,
+          44175058664,
+          1069994638
+        ],
+        "pooled/learned": [
+          251790075,
+          1471407689,
+          44164624256,
+          1061288240
+        ]
+      },
+      "pairs": 131072
+    }
+  ],
+  "units": 1000000000000
+}

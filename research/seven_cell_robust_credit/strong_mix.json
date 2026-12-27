@@ -1,0 +1,386 @@
+{
+  "arm_labels": [
+    "mean",
+    "negative_risk",
+    "negative_calls",
+    "J"
+  ],
+  "coverage": {
+    "iid/independent/interval/edits": 13236,
+    "iid/independent/interval/harmful": 3334,
+    "iid/independent/interval/outside": 525692,
+    "iid/independent/interval/submit": 525692,
+    "iid/independent/interval/wrong": 6563,
+    "iid/independent/parent_interval/edits": 13342,
+    "iid/independent/parent_interval/harmful": 3350,
+    "iid/independent/parent_interval/outside": 527622,
+    "iid/independent/parent_interval/submit": 527622,
+    "iid/independent/parent_interval/wrong": 6548,
+    "iid/learned/interval/edits": 13236,
+    "iid/learned/interval/harmful": 0,
+    "iid/learned/interval/outside": 208,
+    "iid/learned/interval/submit": 525692,
+    "iid/learned/interval/wrong": 0,
+    "iid/learned/parent_interval/edits": 13342,
+    "iid/learned/parent_interval/harmful": 0,
+    "iid/learned/parent_interval/outside": 207,
+    "iid/learned/parent_interval/submit": 527622,
+    "iid/learned/parent_interval/wrong": 0,
+    "ood/independent/interval/edits": 38669,
+    "ood/independent/interval/harmful": 1990,
+    "ood/independent/interval/outside": 251830,
+    "ood/independent/interval/submit": 251830,
+    "ood/independent/interval/wrong": 6625,
+    "ood/independent/parent_interval/edits": 38784,
+    "ood/independent/parent_interval/harmful": 2083,
+    "ood/independent/parent_interval/outside": 261778,
+    "ood/independent/parent_interval/submit": 261778,
+    "ood/independent/parent_interval/wrong": 6827,
+    "ood/learned/interval/edits": 38669,
+    "ood/learned/interval/harmful": 0,
+    "ood/learned/interval/outside": 134,
+    "ood/learned/interval/submit": 251830,
+    "ood/learned/interval/wrong": 0,
+    "ood/learned/parent_interval/edits": 38784,
+    "ood/learned/parent_interval/harmful": 0,
+    "ood/learned/parent_interval/outside": 143,
+    "ood/learned/parent_interval/submit": 261778,
+    "ood/learned/parent_interval/wrong": 0
+  },
+  "delta_labels": [
+    "mean",
+    "risk_reduction",
+    "calls_reduction",
+    "J"
+  ],
+  "grid": 4722366482869645213696,
+  "groups": {
+    "iid/independent": {
+      "child": [
+        [
+          240094763758843,
+          -1219953196278677,
+          -6201637083699432,
+          -126909906147820
+        ],
+        [
+          240094763758844,
+          -1219953196278676,
+          -6201637083699431,
+          -126909906147819
+        ]
+      ],
+      "empirical": true,
+      "group": 131072,
+      "hi_1e15": [
+        1275244362747,
+        1253357812309,
+        142711462206212,
+        3015698437886
+      ],
+      "lo_1e15": [
+        1275244362746,
+        1253357812308,
+        142711462206211,
+        3015698437885
+      ],
+      "parent": [
+        [
+          238819519396097,
+          -1221206554090986,
+          -6344348545905644,
+          -129925604585706
+        ],
+        [
+          238819519396098,
+          -1221206554090985,
+          -6344348545905643,
+          -129925604585705
+        ]
+      ],
+      "rows": {
+        "component_decline": 20403,
+        "dominates_or_equal": 107625,
+        "equal_calls": 101645,
+        "equal_joint": 92490,
+        "equal_payoff": 92490,
+        "j_negative": 13706,
+        "j_positive": 24876
+      },
+      "strict_decline": false
+    },
+    "iid/learned": {
+      "child": [
+        [
+          229102512919935,
+          -1220390811354433,
+          -6201748420165393,
+          -138012674120327
+        ],
+        [
+          229102512919936,
+          -1220390811354432,
+          -6201748420165392,
+          -138012674120326
+        ]
+      ],
+      "empirical": true,
+      "group": 131072,
+      "hi_1e15": [
+        1188656902754,
+        1268405725603,
+        142667973780875,
+        2932438071963
+      ],
+      "lo_1e15": [
+        1188656902753,
+        1268405725602,
+        142667973780874,
+        2932438071962
+      ],
+      "parent": [
+        [
+          227913856017182,
+          -1221659217080035,
+          -6344416393946268,
+          -140945112192289
+        ],
+        [
+          227913856017183,
+          -1221659217080034,
+          -6344416393946267,
+          -140945112192288
+        ]
+      ],
+      "rows": {
+        "component_decline": 20489,
+        "dominates_or_equal": 107522,
+        "equal_calls": 101645,
+        "equal_joint": 92490,
+        "equal_payoff": 92490,
+        "j_negative": 13761,
+        "j_positive": 24821
+      },
+      "strict_decline": false
+    },
+    "ood/independent": {
+      "child": [
+        [
+          182263310310387,
+          -1250275196003103,
+          -2109682503522910,
+          -151402313725618
+        ],
+        [
+          182263310310388,
+          -1250275196003102,
+          -2109682503522909,
+          -151402313725617
+        ]
+      ],
+      "empirical": true,
+      "group": 131072,
+      "hi_1e15": [
+        1502823880259,
+        27137319421710,
+        274020987324881,
+        11027363608935
+      ],
+      "lo_1e15": [
+        1502823880258,
+        27137319421709,
+        274020987324880,
+        11027363608934
+      ],
+      "parent": [
+        [
+          180760486430129,
+          -1277412515424812,
+          -2383703490847791,
+          -162429677334552
+        ],
+        [
+          180760486430130,
+          -1277412515424811,
+          -2383703490847790,
+          -162429677334551
+        ]
+      ],
+      "rows": {
+        "component_decline": 9396,
+        "dominates_or_equal": 118764,
+        "equal_calls": 111102,
+        "equal_joint": 108485,
+        "equal_payoff": 108485,
+        "j_negative": 6756,
+        "j_positive": 15831
+      },
+      "strict_decline": false
+    },
+    "ood/learned": {
+      "child": [
+        [
+          164481629630250,
+          -1255172987681071,
+          -2109347351260280,
+          -170405090802620
+        ],
+        [
+          164481629630251,
+          -1255172987681070,
+          -2109347351260279,
+          -170405090802619
+        ]
+      ],
+      "empirical": true,
+      "group": 131072,
+      "hi_1e15": [
+        1509439831483,
+        26461200577063,
+        273967097865536,
+        10864410954404
+      ],
+      "lo_1e15": [
+        1509439831482,
+        26461200577062,
+        273967097865535,
+        10864410954403
+      ],
+      "parent": [
+        [
+          162972189798768,
+          -1281634188258133,
+          -2383314449125816,
+          -181269501757023
+        ],
+        [
+          162972189798769,
+          -1281634188258132,
+          -2383314449125815,
+          -181269501757022
+        ]
+      ],
+      "rows": {
+        "component_decline": 9313,
+        "dominates_or_equal": 118851,
+        "equal_calls": 111101,
+        "equal_joint": 108485,
+        "equal_payoff": 108485,
+        "j_negative": 6717,
+        "j_positive": 15870
+      },
+      "strict_decline": false
+    },
+    "pooled/independent": {
+      "child": [
+        [
+          211179037034615,
+          -1241863283229042,
+          -4155659793611171,
+          -140843381708757
+        ],
+        [
+          211179037034616,
+          -1241863283229041,
+          -4155659793611170,
+          -140843381708756
+        ]
+      ],
+      "empirical": true,
+      "group": 262144,
+      "hi_1e15": [
+        1389034121503,
+        9518481417698,
+        208366224765546,
+        5852316723583
+      ],
+      "lo_1e15": [
+        1389034121502,
+        9518481417697,
+        208366224765545,
+        5852316723582
+      ],
+      "parent": [
+        [
+          209790002913113,
+          -1251381764646740,
+          -4364026018376717,
+          -146695698432339
+        ],
+        [
+          209790002913114,
+          -1251381764646739,
+          -4364026018376716,
+          -146695698432338
+        ]
+      ],
+      "rows": {
+        "component_decline": 29799,
+        "dominates_or_equal": 226389,
+        "equal_calls": 212747,
+        "equal_joint": 200975,
+        "equal_payoff": 200975,
+        "j_negative": 20462,
+        "j_positive": 40707
+      },
+      "strict_decline": false
+    },
+    "pooled/learned": {
+      "child": [
+        [
+          196792071275093,
+          -1243650407179678,
+          -4155547885712837,
+          -155676009376955
+        ],
+        [
+          196792071275094,
+          -1243650407179677,
+          -4155547885712836,
+          -155676009376954
+        ]
+      ],
+      "empirical": true,
+      "group": 262144,
+      "hi_1e15": [
+        1349048367118,
+        9713132183606,
+        208317535823206,
+        5860506771251
+      ],
+      "lo_1e15": [
+        1349048367117,
+        9713132183605,
+        208317535823205,
+        5860506771250
+      ],
+      "parent": [
+        [
+          195443022907975,
+          -1253363539363283,
+          -4363865421536042,
+          -161536516148206
+        ],
+        [
+          195443022907976,
+          -1253363539363282,
+          -4363865421536041,
+          -161536516148205
+        ]
+      ],
+      "rows": {
+        "component_decline": 29802,
+        "dominates_or_equal": 226373,
+        "equal_calls": 212746,
+        "equal_joint": 200975,
+        "equal_payoff": 200975,
+        "j_negative": 20478,
+        "j_positive": 40691
+      },
+      "strict_decline": false
+    }
+  },
+  "pairs": 131072,
+  "raw_digest": "1f1b24dd8233a45611f11976fe7a8d6ff34556f0ade9469b768e39110fa06be7",
+  "signatures": 262144
+}
