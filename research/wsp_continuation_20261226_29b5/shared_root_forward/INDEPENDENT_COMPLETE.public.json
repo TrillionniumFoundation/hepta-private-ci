@@ -1,0 +1,137 @@
+{
+  "ABBA_cost": [
+    {
+      "queries_per_mode": 512,
+      "timings": {
+        "shared": {
+          "block_CPU": 0.4128773699999999,
+          "graph_CPU_ns": 276633575,
+          "graph_wall_ns": 286831213
+        },
+        "unshared": {
+          "block_CPU": 0.34507606600000007,
+          "graph_CPU_ns": 233565647,
+          "graph_wall_ns": 244528286
+        }
+      },
+      "unshared_over_shared_graph_CPU": 0.8443141690230479,
+      "workload": "b17"
+    },
+    {
+      "queries_per_mode": 512,
+      "timings": {
+        "shared": {
+          "block_CPU": 0.3796877120000002,
+          "graph_CPU_ns": 241213711,
+          "graph_wall_ns": 260916956
+        },
+        "unshared": {
+          "block_CPU": 0.383706796,
+          "graph_CPU_ns": 246511240,
+          "graph_wall_ns": 262866330
+        }
+      },
+      "unshared_over_shared_graph_CPU": 1.0219619729659564,
+      "workload": "ball_direct"
+    },
+    {
+      "queries_per_mode": 512,
+      "timings": {
+        "shared": {
+          "block_CPU": 0.27199023899999997,
+          "graph_CPU_ns": 160142418,
+          "graph_wall_ns": 183868518
+        },
+        "unshared": {
+          "block_CPU": 0.33199133499999967,
+          "graph_CPU_ns": 222472676,
+          "graph_wall_ns": 216822484
+        }
+      },
+      "unshared_over_shared_graph_CPU": 1.3892176649911705,
+      "workload": "ball_adam"
+    },
+    {
+      "queries_per_mode": 512,
+      "timings": {
+        "shared": {
+          "block_CPU": 0.4118957729999999,
+          "graph_CPU_ns": 238853981,
+          "graph_wall_ns": 281811253
+        },
+        "unshared": {
+          "block_CPU": 0.4935592370000004,
+          "graph_CPU_ns": 340952830,
+          "graph_wall_ns": 351154190
+        }
+      },
+      "unshared_over_shared_graph_CPU": 1.4274529927135693,
+      "workload": "full_mlp_adam"
+    },
+    {
+      "queries_per_mode": 512,
+      "timings": {
+        "shared": {
+          "block_CPU": 0.6639884330000001,
+          "graph_CPU_ns": 410621144,
+          "graph_wall_ns": 426481338
+        },
+        "unshared": {
+          "block_CPU": 0.8117232859999999,
+          "graph_CPU_ns": 593914505,
+          "graph_wall_ns": 577438688
+        }
+      },
+      "unshared_over_shared_graph_CPU": 1.4463807177937238,
+      "workload": "all_four"
+    }
+  ],
+  "comparisons": {
+    "F64_word_pairs": 6313200,
+    "gain_pairs": 262144,
+    "parent_SUBMIT": 23374,
+    "prediction_pairs": 126264,
+    "scope_false": 0,
+    "tail_pairs": 65536,
+    "worlds": 32768
+  },
+  "conclusion": "all_saved_outputs_and_bound_cost_scope_match",
+  "full_process_CPU_including_import_exit": 57.615649000000005,
+  "full_process_wall": 57.80081109800085,
+  "limitations": [
+    "Saved bytes and source-bound counts, not hardware tracing.",
+    "Finite input equivalence, not universal BLAS proof.",
+    "Function/graph/block/process times are nested; do not add.",
+    "No ratio to the earlier 221-second scientific run with different workload.",
+    "Retain the B17 slowdown and fixed nonrandom ABBA scope.",
+    "No new model quality, data, alpha, training or pure-weight claim."
+  ],
+  "new_endpoint_calls": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_worlds": 0,
+  "producer_imports": 0,
+  "request": {
+    "bytes": 3422,
+    "sha256": "f81f0c52ebf39e6b439343155201468079dcb6d2f6c1a2dd1b745be03667c72f"
+  },
+  "result": {
+    "bytes": 3471,
+    "sha256": "5e93c0511769f800755be9869283d12725d0c92d33d9f7243573094ecac80519"
+  },
+  "review_CPU_seconds": 5.640132334,
+  "review_wall_seconds": 5.68603610900027,
+  "schema": "hepta.shared-root.completed-independent-review.v1",
+  "small_complete_process_CPU": 5.751308999999999,
+  "small_complete_process_wall": 5.820120860000316,
+  "source_component_counts_checked": {
+    "encoder_invocations_source_bound": 56142,
+    "full_prediction_outputs": 126264,
+    "graph_queries": 32768,
+    "original_4x48_head_invocations_source_bound": 126264,
+    "parent_SUBMIT_queries": 23374,
+    "parent_non_SUBMIT_queries": 9394,
+    "representation_invocations_source_bound": 32768
+  },
+  "uncompressed_new_observation_bytes": 131829266
+}

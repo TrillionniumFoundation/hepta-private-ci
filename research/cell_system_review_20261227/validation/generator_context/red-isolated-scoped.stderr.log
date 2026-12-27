@@ -1,0 +1,90 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+     Locking 10 packages to latest compatible versions
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling cfg-if v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling codex-hepta-types v0.0.0 (/tmp/hepta-cell-222d/generator-validation/isolated/codex-rs/hepta-types)
+   Compiling codex-hepta-plasticity v0.0.0 (/tmp/hepta-cell-222d/generator-validation/isolated/codex-rs/hepta-plasticity)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 04s
+────────────
+ Nextest run ID afef8e09-cfab-43fb-8069-c52ef96abcf5 with nextest profile: local
+    Starting 6 tests across 1 binary (80 tests skipped)
+        PASS [   0.016s] (1/6) codex-hepta-plasticity generator_v3::context_tests::policy_integrity_is_checked_before_profile_context
+        FAIL [   0.036s] (2/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_digest
+  stdout ───
+
+    running 1 test
+    test generator_v3::context_tests::empty_signals_reject_another_policy_window_digest ... FAILED
+
+    failures:
+
+    failures:
+        generator_v3::context_tests::empty_signals_reject_another_policy_window_digest
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'generator_v3::context_tests::empty_signals_reject_another_policy_window_digest' (511) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:77:5:
+    assertion `left == right` failed
+      left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32("f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87"), window: ProposalWindowV2 { window_id: StableId(BoundedText("window:context")), window_digest: Digest32("ff406184c9f950eb7ce863f873b6ff540fce33ad1c8885ee9899c29835633746") }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText("layer:1")), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText("candidate:no-change:b1f37feddae9ddb4f12dfc318d963dab7c2e2bb18115e5f456fb909ea2c81cd2")), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32("a2a338791092bb7dbced488b54b88489511f559631e10643994658813b37ecb9") })
+     right: Err(MutationPolicy(WindowMismatch))
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.036s] (3/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_artifact
+  stdout ───
+
+    running 1 test
+    test generator_v3::context_tests::empty_signals_reject_another_policy_artifact ... FAILED
+
+    failures:
+
+    failures:
+        generator_v3::context_tests::empty_signals_reject_another_policy_artifact
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.01s
+
+  stderr ───
+
+    thread 'generator_v3::context_tests::empty_signals_reject_another_policy_artifact' (512) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:57:5:
+    assertion `left == right` failed
+      left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32("2b66f183a9d4f8525bbed6e2ae42542f24ac8ca5a669d615c90f287812894d56"), window: ProposalWindowV2 { window_id: StableId(BoundedText("window:context")), window_digest: Digest32("9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6") }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText("layer:1")), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText("candidate:no-change:f3facf2b1e7718ca95e7e32589b8d46a53b7fe12b093797aa4b2f63b26f7d7f2")), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32("d83abd53b98770261f984547a5ee1642036ed0e48b584a3d95af2fcb9477a195") })
+     right: Err(MutationPolicy(ArtifactMismatch))
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.040s] (4/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_id
+  stdout ───
+
+    running 1 test
+    test generator_v3::context_tests::empty_signals_reject_another_policy_window_id ... FAILED
+
+    failures:
+
+    failures:
+        generator_v3::context_tests::empty_signals_reject_another_policy_window_id
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'generator_v3::context_tests::empty_signals_reject_another_policy_window_id' (513) panicked at hepta-plasticity/src/generator_v3_context_tests.rs:67:5:
+    assertion `left == right` failed
+      left: Ok(GeneratedParameterCandidateSetV3 { selected_artifact_digest: Digest32("f0ca2499e702f54568c36bdbc9c53e93dee8bf0e1012234c0f842d0fc83b6d87"), window: ProposalWindowV2 { window_id: StableId(BoundedText("window:other")), window_digest: Digest32("9edbf50b5b24d1e09d94a92e907b6c954f9e1b7d945d522556afd05a4ca637c6") }, norm_layers: [LayerNormDenominatorV2 { layer_id: StableId(BoundedText("layer:1")), baseline_squared_l2_raw_q64: 160000 }], candidates: [ParameterCandidateRequestV2 { candidate_id: StableId(BoundedText("candidate:no-change:753b0c7e3ddce97950d5b4915225dff98f5ead1e9183aa892e3551f7f89bad59")), kind: NoChange, parameter_deltas: [] }], generator_digest: Digest32("d3f46cf3185472bcce4335d24511f3e964acde207e1af8fedbd5660020b670ad") })
+     right: Err(MutationPolicy(WindowMismatch))
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        PASS [   0.042s] (5/6) codex-hepta-plasticity generator_v3::context_tests::present_zero_and_nonzero_signals_still_require_the_same_context
+        PASS [   0.052s] (6/6) codex-hepta-plasticity generator_v3::context_tests::valid_context_preserves_all_four_coverage_terminals
+────────────
+     Summary [   0.065s] 6 tests run: 3 passed, 3 failed, 80 skipped
+        FAIL [   0.036s] (2/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_digest
+        FAIL [   0.036s] (3/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_artifact
+        FAIL [   0.040s] (4/6) codex-hepta-plasticity generator_v3::context_tests::empty_signals_reject_another_policy_window_id
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100
