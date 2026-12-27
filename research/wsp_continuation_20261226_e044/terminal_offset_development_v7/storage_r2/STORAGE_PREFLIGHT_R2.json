@@ -1,0 +1,71 @@
+{
+  "mounts": [
+    {
+      "filesystem": "tmpfs",
+      "mount_point": "/",
+      "options": "rw,nosuid,nodev,relatime",
+      "source": "tmpfs"
+    },
+    {
+      "filesystem": "tmpfs",
+      "mount_point": "/dev/shm",
+      "options": "rw,nosuid,nodev,relatime",
+      "source": "tmpfs"
+    },
+    {
+      "filesystem": "tmpfs",
+      "mount_point": "/tmp",
+      "options": "rw,nosuid,nodev,relatime",
+      "source": "tmpfs"
+    },
+    {
+      "filesystem": "ext4",
+      "mount_point": "/workspace",
+      "options": "rw,nosuid,nodev,relatime",
+      "source": "/dev/vdb"
+    },
+    {
+      "filesystem": "tmpfs",
+      "mount_point": "/dev/shm",
+      "options": "rw,nosuid,nodev,relatime",
+      "source": "tmpfs"
+    }
+  ],
+  "new_Actor_graph_fit": 0,
+  "original_failure": {
+    "path": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/PRELAUNCH_FAILURE_R1.json",
+    "sha256": "d7b7b9a663d71775815288424bbfbfef6a22890874c12889c5a19798d4b4ed25"
+  },
+  "original_failure_exit": 1,
+  "original_run_root": "/workspace/scratch/e04463665915/neuron_audit/continuation_20261226/terminal_offset_v7/development_diagnostic_local_r1",
+  "original_run_root_exists": false,
+  "original_science_dispatch_state": "not dispatched; synchronous pre-root storage guard failure",
+  "original_scientific_children_spawned": 0,
+  "paths": [
+    {
+      "device": 39,
+      "free_bytes": 4362596352,
+      "path": "/tmp",
+      "realpath": "/tmp",
+      "total_bytes": 5225701376,
+      "used_bytes": 863105024
+    },
+    {
+      "device": 65040,
+      "free_bytes": 16748544,
+      "path": "/workspace",
+      "realpath": "/workspace",
+      "total_bytes": 20957446144,
+      "used_bytes": 19850178560
+    },
+    {
+      "device": 38,
+      "free_bytes": 4808294400,
+      "path": "/dev/shm",
+      "realpath": "/dev/shm",
+      "total_bytes": 5225701376,
+      "used_bytes": 417406976
+    }
+  ],
+  "schema": "hepta-terminal48-storage-readonly-preflight"
+}

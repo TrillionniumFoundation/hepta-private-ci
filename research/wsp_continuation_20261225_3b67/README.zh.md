@@ -1,5 +1,28 @@
 # Hepta Weight-Space Programming：2026-12-25 增量研究
 
+## 当前交付：第26批
+
+本轮已推进超过20小时。优先阅读[主要结论](Hepta_WSP_Current_Findings_20261226_ZH.md)及[完整报告第26节](Hepta_WSP_Research_20261225_ZH.md)。以下结果均保留原来源、失败与成本；生产候选未被替换。
+
+| 对象 | 当前实际结果 |
+| --- | --- |
+| Pocket4真实权重 | 170张量、321,908,998标量全部有限；基座和adapter身份核对完成 |
+| 最后现场观察 | 纽约04:39仍0训练、0有效QUOTE、0prediction worker；原E5恢复阻塞仍在 |
+| E6三偏置语义 | 2,772次完整Actor前向通过，128个实际动作驱动PMF独立重算严格一致 |
+| 新独立留出 | 1,024对IID/OOD、8,192 PMF；联合质量INCONCLUSIVE，保留全部mean下降和IID不利结果 |
+| 159参数同支持比较 | Direct二次目标低约8.45%，完整fit入口没有更快，两臂质量门都未通过 |
+| 实际HIA往返 | 新官方context，2Core+2borrowed准入、2actual owned；32字节完整恢复、0活动租约，最终179文件目录门通过 |
+
+- [完整Actor实际结果](e6_full_actor_bias_local_event_v2/public_actual_q1/RESULTS.zh.md)
+- [独立根分布实际结果](e6_selected_actor_distribution_local_event_v2/public_actual_q1/README.zh.md)
+- [全部留出结果](e6_fresh_holdout_prepare_v1/actual_public_v1/RESULTS.zh.md)与[完整原件封存](e6_fresh_holdout_archive_prepare_v1/public_q1/RESULTS.zh.md)
+- [原生context恢复源码与结果](native_bias3_owned_roundtrip_context_recovery_v3/)
+- [Pocket4最终状态](pocket4_status/fresh_read_v7/REPORT.zh.md)
+
+## 历次研究记录
+
+下方按原阶段保留证据与研究索引，阶段性的待执行状态由上面的当前结果及第26节更新。
+
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
 最新结果见完整报告第22节：实际Colab阈值扫描已收齐128 world/1,386状态，886个continuation状态全域排名通过；HIA停止阈值60参考、120 Core与120 native通过。此前受限三偏置修改、事件适配器、精确半径前沿和Direct/Adam结果保留。完整事件与固定R=1实际候选继续接线；Pocket4仍缺新forward，生产收益未闭合。

@@ -1,8 +1,8 @@
 # Hepta Weight-Space Programming：真实权重、精确控制与原生执行
 
-日期：2026-12-25。用户时区：America/New_York。本文区分本轮新测量、已有仓库证据和未完成的能力；完整原始数据与执行回执随私有归档交付。
+日期：2026-12-25至2026-12-26。用户时区：America/New_York。本文区分本轮新测量、已有仓库证据和未完成的能力；完整原始数据与执行回执随私有归档交付。
 
-状态：执行中，最新增量见第25节。完整Actor的1,386个状态核对已完成；固定三偏置候选完成1,024对新IID/OOD世界留出，混合J点估计提高但mean下降，预定联合质量确认未通过。原生owned首调用因旧context过期在0实际invoke处拒绝，正在按官方合同重建context；独立TRAIN分布复核与完整原件封存继续。原Direct/Adam不利TEST和Pocket4生产缺口保留。
+状态：本轮研究已推进超过20小时，最新结果见第26节；精简阅读入口为[当前结论](Hepta_WSP_Current_Findings_20261226_ZH.md)。固定候选的完整Actor、独立根分布和官方新context原生往返均完成，最后运行目录门已通过；1,024对新IID/OOD世界留出执行完整，联合质量未确认，未采用候选。Pocket4最后现场仍无训练、有效报价或forward worker。原Direct/Adam不利TEST、原context首败、完整Runtime门与生产缺口全部保留。
 
 ## 1. 当前结论
 
@@ -665,9 +665,9 @@ Pocket4的真实训练与数据链仍是生产门槛。15:06纽约时间为RUNNI
 
 工程侧已有Rust MCP→HIA参数补丁、不可变源绑定、owned intent、关闭与UNKNOWN围栏。新增RN-even数值原语完成固定481案例资格，ACT2完整原生评价仍在推进；完整encoder、F64 softmax、通用自主电路定位及生产收益尚未完成。
 
-所有时长按实际回执记录。本报告没有通过长任务、定时器或空等凑时长，也没有声称持续研究已达20小时。未完成门槛继续以实际推导、实验和发布推进。
+截至本节对应的早期阶段，尚未达到20小时。完整工作会话的时间范围和最后交付见第26节；各计算任务的时长仍按其实际回执分别记录。
 
-## 12. 前一阶段记录（当前状态见第17节）
+## 12. 前一阶段记录（本节保留当时状态，最新见第26节）
 
 本节更新此前各阶段状态；截至本次报告快照，研究主分支为 `8f38e21f94aad4998029ab62bdd93347d897daac`。本批两个提交的58件及16件文件，均核对远端原字节、Git对象、父提交、树与main引用，未只依赖提交返回值。本版更正上一快照的阈值标注：原ETA_0000的序号为0，但其精确η为−1；上界族阻断论证使用的是这个已保存的η=−1点。
 
@@ -1698,3 +1698,49 @@ VERIFY_AND_PROJECT.py用标准库Decimal提出平方根，再以精确有理数�
 首次真实候选owned入口取得可信failed/exit1。首败在isolated_kernel_adoption：旧qualification context的总wall预算过期，官方hia_adopt返回E_HIA_BUDGET。actual_native_entrypoint_count=0、owned_invoke_attempts=0、slot_adoptions=0，inverse与cleanup均未尝试，active_leases_after=0，数据库关闭，来源、环境、输入前后相同。完整失败包148成员已经封存。不能将此结果解释为参数算法执行失败，也不能记作成功往返。
 
 正在通过官方接口新建context并按context绑定重新emit/verify/evaluate；同一Core、image、packet和候选身份需要重新核对。旧上下文和全部失败证据保留。独立的128个TRAIN世界根分布复核正在绑定实际Actor动作，其结果不由动作一致性或新TEST结果替代。
+
+## 26. 原生往返、独立分布与完整证据交付
+
+### 26.1 本轮时间范围与当前结论
+
+首次Pocket4实际读取记录于2026-12-25纽约08:36:47；本次结果更新的时钟读取为2026-12-26纽约04:49:24，间隔20小时12分37秒。这是研究会话的时间跨度；科学CPU、原生子进程、传输与验证成本分别按原回执计量。此间完成了真实权重核验、可实现性与预算推导、多项官方方法复现、匹配直接法/Adam比较、原生计算、失败定位及新世界留出。
+
+核心结果是：解析规划已对应到真实共享权重、完整网络动作与独立分布；原生修改和恢复执行正确性已经取得实际证据。模型质量仍由第25节的INCONCLUSIVE结论约束，生产模型保持原版本。当前阅读入口[Hepta_WSP_Current_Findings_20261226_ZH.md](Hepta_WSP_Current_Findings_20261226_ZH.md)经过独立校阅，明确区分F64编译二次目标与端到端收益、固定secondary根SUBMIT_0上界与相对E6的改善，以及经验风险下降与总体风险确认。
+
+### 26.2 128个实际动作驱动的独立分布已通过
+
+已保存的FullActor真实动作送入另一份根传播实现，完成128/128世界，每个完整联合(loss,calls) PMF与原事件曲线选定位置严格相等。共消费1,386行实际动作，其中160行改变；恢复57,635物理状态、60,984增强状态和65,265条带形式费用的边。
+
+等权混合后的精确分数指标也逐项相等，显示近似为mean0.2214201479685、risk1.1976492880722762、calls5.3088078994731545、J−0.13108025304430063。151项源/输入与1,050项stdlib前后相同；inner CPU4.24061309秒、wall4.56086277秒，outer CPU4.84371704秒、wall5.20996001秒。0新Actor前向、world、TEST、fit或候选选择。
+
+这闭合了选定事件→真实机器Actor动作→独立完整分布的对应关系，适用对象是已曝光TRAIN。它不新增泛化证据。原RESULT为201,914字节，SHA256为5260f3c973eba02a6172dea75004558bed1fc163fdc69fce06872c5b94b5954e；131个原输出文件完整回收。见[实际独立分布结果](e6_selected_actor_distribution_local_event_v2/public_actual_q1/README.zh.md)。
+
+### 26.3 官方新context中的真实三偏置往返
+
+首个owned入口因原context总wall预算过期而拒绝，失败发生在0参数invoke、0slot adoption、0活动租约，原失败没有改写。恢复入口使用官方hia_context创建新上下文，重新取得与它绑定的Core admission、emit、encoding和evaluation回执；旧context的created_ns、attempts、原artifact字节及metadata保持原样，原预算不变。
+
+成功路径实际为2次确定性build、2次Core与2次borrowed-native准入，另2次真实候选owned调用。准入只重用原第13条已资格short_packet拒绝例，status3且全部buffer原字保持；它不是对真实候选的第二轮质量评价。新image的Core、object和38,520字节ELF与原资格相同，native metadata仅由官方链绑定新context。
+
+两次实际owned调用均返回status0。前向返回的32字节候选SHA为1e87aa7691a1c74ad085fd0a02837dd0f3fc6f3dee10e9089d5b65947f80ea85；该实际回传值送入逆向调用后，全部32字节恢复为原parent，SHA为6a8edcfb42dc20ee12c37ab7c4841a4f65eef3d7e36703eb854e7ccae3f5c999。pending为空、成功cleanup确认，活动租约0；来源、环境和输入after全部一致。
+
+原科学作业job1a2b1bc0d92-d253-2e3b7取得succeeded/exit0、完整持久化日志与确认终态。wall4.434673053秒，coordinator CPU2.130128614秒、已结束子进程CPU1.156141秒。RESULT为1,753字节，SHA256为ae3eacd4bc914c6f63033e20311ff62b14991bafd850dd0c6e60af3246b3c528。
+
+之后独立final gate又完成两次完整目录快照，核验179个文件、3,486,905字节（包括最终RESULT）、44项输入after，全部通过。gate原job1a2b1bfab4e-d253-2e41d同样成功、完整且持久化；wall0.056206327秒，0新HIA/模型调用。gate RESULT为56,436字节，SHA256为d70971988f03ec4e62344d5944e82da9b9333d577f318b429de6eed00e5a6796。
+
+该结果是隔离返回字节谱系的修改/恢复，不是同一live allocation的交易模型替换；0新模型、PMF、TEST、质量判定或生产checkpoint写入。官方context的native10秒属于共享预算上限，不表示每次调用重新得到10秒额度。见[官方新context源码与原结果](native_bias3_owned_roundtrip_context_recovery_v3/)、[独立静态复核](native_bias3_context_recovery_independent_review_v3/INDEPENDENT_STATIC_REVIEW.zh.md)。
+
+### 26.4 新留出全部原始输出已封存
+
+第25节唯一留出实验的85份准备源码、9个实际输入、8,211份原输出、原熵/世界/动作/状态/PMF/矩/统计、批准和完整运输依据，已按原清单保存。私有ZIP13,370,327字节，共8,383成员，其中8,382载荷47,491,569字节；ZIP SHA256为198f1ec949395240490106a0a794553d5b19b05b0e3809efd22833f163359c87。
+
+封存前后两次核验101项原科学登记；原源/输入、完整输出集合、版本和SHA一致。205个固定版本小块已完整回收，整ZIP、全成员CRC及SHA、清单闭集全部通过；根代理另独立检查整包所有成员。原结论保持INCONCLUSIVE，0新随机材料、世界、PMF、模型或统计计算。元数据封存CPU1.883278006秒、wall2.877756175秒，与科学运行成本分开。
+
+外部Python/NumPy/OpenBLAS安装体没有重复打包，保存其原身份与复核结果；该包不是完整离线环境镜像。完整Actor、事件/半径、独立分布、首败和最后Pocket4观察也分别保存原件。见[留出原件封存说明](e6_fresh_holdout_archive_prepare_v1/public_q1/RESULTS.zh.md)。
+
+### 26.5 Pocket4最后现场状态与仍未闭合的目标
+
+2026-12-26纽约04:39的三状态文件顺序读取仍为RUNNING0、ADMITTED0、COMPLETED114、FAILED2；prediction workers0，当前行情段QUOTE0、FAILURE37，均为SOCKET_CONNECT_FAILED。execution auto-restart/status6，最近24条日志中3条含原E5恢复错误；gateway active/running没有给出行情恢复证据。候选登记manifest和adapter指纹仍与原历史登记相同，本次没有再扫643MB模型。
+
+当时MemAvailable约10.66GB，但full-memory PSI与forward窗口仍被原控制器列为阻塞，不能再用早期快照的可用内存数描述最后状态。各文件、服务和历史登记读取分别有时间与版本，没有跨文件原子性声明。0broker/订单/ledger访问、0服务或权重写入。[最终有界只读观察](pocket4_status/fresh_read_v7/REPORT.zh.md)
+
+原目标仍有三类明确缺口：候选尚未获得预定模型质量确认；生产行情/原订单终态/forward链未恢复；通用电路定位与完整当前Runtime的全契约验收尚未全部完成。研究中有条件的算子、数值核与隔离执行已获得实际结果，不能据此把这些缺口记为关闭。下一种编辑应在TRAIN选择中同时约束mean、风险和调用成本，或针对已经定位的状态/信息/读出接口改变可实现参数族，再在冻结候选之后取得独立新数据。
