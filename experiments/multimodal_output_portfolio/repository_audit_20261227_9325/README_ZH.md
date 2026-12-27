@@ -19,12 +19,14 @@
 - [固定 SSE／文字概率监督 terminal](../supervised_sse_terminal_20261227_9325/)。
 - [真实 B2 一次联合更新与独立完整读回](../supervised_joint_once_20261227_9325/README_ZH.md)。
 - [同起点独立 Direct 训练与完整原档独读回](../supervised_direct_once_20261227_9325/README_ZH.md)。
+- [冻结codec的数值质量归一化与ASCII补全范围](../n7_metric_scope_20261227_9325/README_ZH.md)：保留原主指标，明确可见位置贡献与真正的生成空间。
 - [保存硬输出表的精确费用支配与路由收益上界](../routing_ceiling_20261227_9325/README_ZH.md)。
 - [连续生成速率、预算影子价格和启动决策的精确配置器](../continuous_budget_portfolio_20261227_9325/README_ZH.md)。
 - [配置器的边际价值误差、近似求解与保守执行界](../continuous_budget_portfolio_20261227_9325/PERTURBATION_AND_DUAL_ZH.md)：精确原始—对偶检查及实际32实例验证。
 - [两原子 NDU 的全实轴单调、收缩及生成时钟局部一致性](../c0_time_consistency_20261227_9325/THEORY_ZH.md)。
 - [真实32个C0条件律的独立读回与非凹性补充](../c0_actual_law_readback_20261227_9325/README_ZH.md)：全部原字有理条件通过，单调收缩与全局凹性分别处理。
 - [原 N7 四臂的实际生成与独立全产物读回](../n7_original_GR_actual_20261227_9325/STATUS_ZH.md)。
+- [原 N7 四臂实际 S 评分及完整独立读回](../n7_original_S_actual_20261227_9325/README_ZH.md)：保留开发所选静态臂相对原静态臂的负结果，与新 Direct／static15 分开。
 - [联合／Direct 新候选的冻结来源与 G 启动快照](../n7_joint_direct_frozen_20261227_9325/STATUS_ZH.md)。此封存包明确未声称 G/R 成功，后续实际完成将另附结果。
 - [联合／Direct 七窗口实际 G/R 完整成功](../n7_joint_direct_GR_actual_20261227_9325/STATUS_ZH.md)：280包、1,120硬payload，完整原档与独立读回通过。
 - [七窗口评分的冻结完整源码和实际接口验证](../n7_joint_direct_scoring_source_20261227_9325/frozen_source/PROTOCOL.json)：使用原固定硬CE、费用、候选及两参与者权重，不以源码验证替代实际评分。
