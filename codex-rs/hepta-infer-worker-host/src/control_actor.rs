@@ -37,6 +37,8 @@ use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunOutput;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalOwnerBinding;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalStateWinner;
 use codex_hepta_infer_core::recovery_contracts::RecoveryExecutionPlan;
 use codex_hepta_infer_core::recovery_contracts::VerifiedRecoveryReconciliationReceipt;
 use codex_hepta_infer_core::recovery_contracts::VerifiedRecoveryRetirement;
@@ -509,6 +511,69 @@ impl NativeJournalWriterHandle {
 }
 
 impl NativeControlPort for NativeJournalWriterHandle {
+    fn reconcile_native_terminal_state_winner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        winner: NativeTerminalStateWinner,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.reconcile_terminal_state_winner(
+                request_id.to_string(),
+                publication_digest.to_string(),
+                winner,
+            )
+            .await
+            .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn bind_native_terminal_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeTerminalOwnerBinding,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.bind_terminal_owner(request_id.to_string(), binding)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn record_native_terminal_publication_failure<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        error_digest: &'a str,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.record_terminal_publication_failure(
+                request_id.to_string(),
+                publication_digest.to_string(),
+                error_digest.to_string(),
+            )
+            .await
+            .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn acknowledge_native_terminal_publication<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        owner_revision: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.acknowledge_terminal_publication(
+                request_id.to_string(),
+                publication_digest.to_string(),
+                owner_revision,
+            )
+            .await
+            .map_err(NativeControlPortError::Actor)
+        })
+    }
+
     fn bind_native_owner<'a>(
         &'a mut self,
         request_id: &'a str,

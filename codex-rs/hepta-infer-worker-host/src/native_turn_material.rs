@@ -77,6 +77,9 @@ impl AppServerModelDriver {
         {
             return Ok(());
         }
+        if native.terminal_owner.is_some() && native.observation.is_some() {
+            super::terminal_publication::ensure_capture_qualified(native)?;
+        }
         // This lookup can return a private value only for a real successful
         // live call. Cold/reconciled outputs close with no observed material.
         let observed = owner.get(request_id)?.filter(|value| {

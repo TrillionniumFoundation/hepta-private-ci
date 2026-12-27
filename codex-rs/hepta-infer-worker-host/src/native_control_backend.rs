@@ -16,6 +16,8 @@ use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
 use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalOwnerBinding;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalStateWinner;
 
 #[derive(Clone, Copy)]
 pub(super) struct NativeExecutionAuthority<'a> {
@@ -32,6 +34,81 @@ pub(super) enum NativeRunControl<'a> {
 }
 
 impl NativeRunControl<'_> {
+    pub(super) async fn reconcile_native_terminal_state_winner(
+        &mut self,
+        request_id: &str,
+        publication_digest: &str,
+        winner: NativeTerminalStateWinner,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => Ok(control.reconcile_native_terminal_state_winner(
+                request_id,
+                publication_digest,
+                winner,
+            )?),
+            Self::Authorized { control, .. } => Ok(control
+                .reconcile_native_terminal_state_winner(request_id, publication_digest, winner)
+                .await?),
+        }
+    }
+
+    pub(super) async fn bind_native_terminal_owner(
+        &mut self,
+        request_id: &str,
+        binding: NativeTerminalOwnerBinding,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => Ok(control.bind_native_terminal_owner(request_id, binding)?),
+            Self::Authorized { control, .. } => Ok(control
+                .bind_native_terminal_owner(request_id, binding)
+                .await?),
+        }
+    }
+
+    pub(super) async fn record_native_terminal_publication_failure(
+        &mut self,
+        request_id: &str,
+        publication_digest: &str,
+        error_digest: &str,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => Ok(control.record_native_terminal_publication_failure(
+                request_id,
+                publication_digest,
+                error_digest,
+            )?),
+            Self::Authorized { control, .. } => Ok(control
+                .record_native_terminal_publication_failure(
+                    request_id,
+                    publication_digest,
+                    error_digest,
+                )
+                .await?),
+        }
+    }
+
+    pub(super) async fn acknowledge_native_terminal_publication(
+        &mut self,
+        request_id: &str,
+        publication_digest: &str,
+        owner_revision: u64,
+    ) -> Result<NativeRunRecord> {
+        match self {
+            Self::Direct(control) => Ok(control.acknowledge_native_terminal_publication(
+                request_id,
+                publication_digest,
+                owner_revision,
+            )?),
+            Self::Authorized { control, .. } => Ok(control
+                .acknowledge_native_terminal_publication(
+                    request_id,
+                    publication_digest,
+                    owner_revision,
+                )
+                .await?),
+        }
+    }
+
     pub(super) async fn bind_native_owner(
         &mut self,
         request_id: &str,

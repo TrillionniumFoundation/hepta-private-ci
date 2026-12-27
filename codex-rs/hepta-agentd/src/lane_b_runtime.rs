@@ -3,6 +3,9 @@ use std::collections::BTreeMap;
 #[path = "codex_effect_owner.rs"]
 mod codex_effect;
 
+#[path = "codex_effect_persistence.rs"]
+mod effect_persistence;
+
 #[cfg(all(test, unix))]
 #[path = "lane_b_instance.rs"]
 pub(crate) mod instance;
@@ -94,8 +97,7 @@ fn revalidated_checkpointed_run_start_snapshot(
     })
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum RunPhase {
     Admitted,
     ContextAttached,
@@ -136,9 +138,8 @@ pub struct RuntimeComposition {
     pub max_active_runs: usize,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
-#[cfg_attr(test, serde(deny_unknown_fields))]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RunSnapshot {
     pub run_id: String,
     pub request_digest: String,
@@ -230,20 +231,19 @@ pub enum AgentRunError {
     StaleActivation,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
-#[cfg_attr(test, serde(deny_unknown_fields))]
-struct RunRecord {
-    snapshot: RunSnapshot,
-    incarnation: u64,
-    #[cfg_attr(test, serde(default, skip_serializing_if = "is_false"))]
-    pre_effect_aborted: bool,
-    revision: u64,
-    phase: RunPhase,
-    context_digest: Option<String>,
-    compilation_receipt_digest: Option<String>,
-    cancel_reason: Option<String>,
-    cancel_ack_deadline_ms: Option<u64>,
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct RunRecord {
+    pub(crate) snapshot: RunSnapshot,
+    pub(crate) incarnation: u64,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) pre_effect_aborted: bool,
+    pub(crate) revision: u64,
+    pub(crate) phase: RunPhase,
+    pub(crate) context_digest: Option<String>,
+    pub(crate) compilation_receipt_digest: Option<String>,
+    pub(crate) cancel_reason: Option<String>,
+    pub(crate) cancel_ack_deadline_ms: Option<u64>,
 }
 
 /// Owner-local Lane B coordinator for Agentd.
@@ -332,6 +332,13 @@ impl AgentRunCoordinator {
         }
         validate_snapshot(now_ms, &snapshot)?;
         self.ensure_effect_frontier()?;
+        if self
+            .effects
+            .as_ref()
+            .is_some_and(|effects| effects.was_reopened(&snapshot.run_id))
+        {
+            return Err(AgentRunError::Conflict);
+        }
         if let Some(current) = self.runs.get(&snapshot.run_id) {
             if current.snapshot == snapshot {
                 return Ok(receipt(current, /*idempotent*/ true));
@@ -341,7 +348,7 @@ impl AgentRunCoordinator {
         if self
             .effects
             .as_ref()
-            .is_some_and(|effects| effects.contains(&snapshot.run_id))
+            .is_some_and(|effects| effects.has_retained_run_identity(&snapshot.run_id))
         {
             return Err(AgentRunError::Conflict);
         }
@@ -350,6 +357,9 @@ impl AgentRunCoordinator {
         }
         if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
             return Err(AgentRunError::CapacityExceeded);
+        }
+        if self.uses_effect_frontier() {
+            return self.transact_effects(|staged| staged.start_run(now_ms, snapshot));
         }
         let incarnation = self
             .admission_sequence
@@ -407,6 +417,11 @@ impl AgentRunCoordinator {
         if self.journal.is_some() {
             return self
                 .transact(|staged| staged.attach_context(now_ms, expected_revision, attachment));
+        }
+        if self.uses_effect_frontier() {
+            return self.transact_effects(|staged| {
+                staged.attach_context(now_ms, expected_revision, attachment)
+            });
         }
         validate_attachment(&attachment)?;
         let record = self
@@ -473,6 +488,9 @@ impl AgentRunCoordinator {
         if record.phase != RunPhase::ContextAttached {
             return Err(AgentRunError::ContextRequired);
         }
+        let mut next = record.clone();
+        advance_revision(&mut next)?;
+        next.phase = RunPhase::Dispatched;
         if let Some(effects) = &mut self.effects {
             let owner_revision = record
                 .revision
@@ -500,10 +518,10 @@ impl AgentRunCoordinator {
                     idempotent: false,
                 },
                 /*legacy*/ true,
+                &next,
             )?;
         }
-        advance_revision(record)?;
-        record.phase = RunPhase::Dispatched;
+        *record = next;
         Ok(receipt(record, /*idempotent*/ false))
     }
 
@@ -536,6 +554,11 @@ impl AgentRunCoordinator {
                     result.map(Ok)
                 }
             })?;
+        }
+        if self.uses_effect_frontier() {
+            return self.transact_effects(|staged| {
+                staged.cancel_run(now_ms, run_id, expected_revision, reason)
+            });
         }
         validate_identity(run_id, "run")?;
         validate_cancel_reason(reason)?;
@@ -604,6 +627,14 @@ impl AgentRunCoordinator {
                 staged.observe_terminal(run_id, expected_revision, phase, terminal_observed)
             });
         }
+        if self.uses_effect_frontier() {
+            return self.observe_terminal_persisted(
+                run_id,
+                expected_revision,
+                phase,
+                terminal_observed,
+            );
+        }
         validate_identity(run_id, "run")?;
         let record = self
             .runs
@@ -647,6 +678,7 @@ impl AgentRunCoordinator {
         if self.journal.is_some() {
             return self.transact(|staged| staged.recover_indeterminate(recovery));
         }
+        self.ensure_effect_frontier()?;
         validate_recovery(&recovery)?;
         let run_id = recovery.snapshot.run_id.clone();
         if let Some(current) = self.runs.get(&run_id) {
@@ -660,6 +692,12 @@ impl AgentRunCoordinator {
             if same {
                 return Ok(receipt(current, /*idempotent*/ true));
             }
+            return Err(AgentRunError::Conflict);
+        }
+        // A configured production owner may only recover the complete record
+        // already restored from its effect journal. Importing a RAM-only
+        // snapshot would bypass durable incarnation and release tombstones.
+        if self.uses_effect_frontier() {
             return Err(AgentRunError::Conflict);
         }
         if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
@@ -691,6 +729,9 @@ impl AgentRunCoordinator {
         if self.journal.is_some() {
             return self.transact(|staged| staged.expire_deadlines(now_ms));
         }
+        if self.uses_effect_frontier() {
+            return self.transact_effects(|staged| staged.expire_deadlines(now_ms));
+        }
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
             let next_changed = changed
@@ -707,6 +748,9 @@ impl AgentRunCoordinator {
         #[cfg(all(test, unix))]
         if self.journal.is_some() {
             return self.transact(|staged| staged.begin_drain(now_ms, reason));
+        }
+        if self.uses_effect_frontier() {
+            return self.transact_effects(|staged| staged.begin_drain(now_ms, reason));
         }
         validate_cancel_reason(reason)?;
         self.accepting_runs = false;
@@ -742,6 +786,9 @@ impl AgentRunCoordinator {
         if self.journal.is_some() {
             return self.transact(|staged| staged.mark_unresolved_indeterminate(reason));
         }
+        if self.uses_effect_frontier() {
+            return self.transact_effects(|staged| staged.mark_unresolved_indeterminate(reason));
+        }
         validate_cancel_reason(reason)?;
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
@@ -772,6 +819,20 @@ impl AgentRunCoordinator {
         if self.journal.is_some() {
             return self.transact(|staged| staged.remove_closed_run(run_id, expected_revision));
         }
+        if self.uses_effect_frontier() {
+            validate_identity(run_id, "run")?;
+            self.ensure_effect_frontier()?;
+            if let Some(record) = self
+                .effects
+                .as_ref()
+                .and_then(|effects| effects.released_run(run_id))
+            {
+                require_revision(record, expected_revision)?;
+                return Ok(receipt(record, /*idempotent*/ true));
+            }
+            return self
+                .transact_effects(|staged| staged.remove_closed_run(run_id, expected_revision));
+        }
         validate_identity(run_id, "run")?;
         let record = self.runs.get(run_id).ok_or(AgentRunError::RunNotFound)?;
         require_revision(record, expected_revision)?;
@@ -788,17 +849,21 @@ impl AgentRunCoordinator {
     pub fn run(&self, run_id: &str) -> Option<RunReceipt> {
         self.runs
             .get(run_id)
+            .or_else(|| self.effects.as_ref()?.released_run(run_id))
             .map(|record| receipt(record, /*idempotent*/ false))
     }
 
     pub(crate) fn run_observation(&self, run_id: &str) -> Option<(RunSnapshot, u64, RunReceipt)> {
-        self.runs.get(run_id).map(|record| {
-            (
-                record.snapshot.clone(),
-                record.incarnation,
-                receipt(record, /*idempotent*/ false),
-            )
-        })
+        self.runs
+            .get(run_id)
+            .or_else(|| self.effects.as_ref()?.released_run(run_id))
+            .map(|record| {
+                (
+                    record.snapshot.clone(),
+                    record.incarnation,
+                    receipt(record, /*idempotent*/ false),
+                )
+            })
     }
 
     pub fn active_run_count(&self) -> usize {
@@ -1006,7 +1071,6 @@ mod tests;
 #[path = "lane_b_runtime_fault_tests.rs"]
 mod fault_tests;
 
-#[cfg(test)]
 fn is_false(value: &bool) -> bool {
     !*value
 }

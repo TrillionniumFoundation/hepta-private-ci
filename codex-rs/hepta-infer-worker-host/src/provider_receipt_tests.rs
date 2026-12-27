@@ -54,6 +54,8 @@ fn record() -> NativeRunRecord {
         pre_dispatch_stop: None,
         owner_binding: None,
         owner_abort: None,
+        terminal_owner: None,
+        terminal_publication: None,
         dispatch_rejection: None,
         execution_binding: None,
         protected_output: None,

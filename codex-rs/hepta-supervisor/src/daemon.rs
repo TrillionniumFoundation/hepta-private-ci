@@ -2031,6 +2031,18 @@ mod tests {
             match client.health().await {
                 Ok(health) => break health,
                 Err(error) => {
+                    // Surface an early startup error without extending the original deadline.
+                    if daemon.is_finished() {
+                        let startup = daemon.await;
+                        panic!(
+                            "recovery daemon exited before binding a reachable socket: {error}; startup result: {startup:?}"
+                        );
+                    }
+                    if Instant::now() >= deadline {
+                        eprintln!(
+                            "recovery daemon task is still pending at the original readiness deadline"
+                        );
+                    }
                     assert!(
                         Instant::now() < deadline,
                         "recovery daemon did not bind a reachable socket: {error}"

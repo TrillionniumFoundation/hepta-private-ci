@@ -403,6 +403,8 @@ pub use codex_hepta_agent_protocol::CODEX_EFFECT_BOUNDARY_CAPABILITY;
 pub use codex_hepta_agent_protocol::CodexEffectBinding;
 pub use codex_hepta_agent_protocol::CodexEffectDecision;
 pub use codex_hepta_agent_protocol::CodexEffectReceipt;
+pub use codex_hepta_agent_protocol::CodexRunRevisionReceipt;
+pub use codex_hepta_agent_protocol::CodexRunRevisionWinner;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryControlV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryQueryV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryReadOutcomeV1;

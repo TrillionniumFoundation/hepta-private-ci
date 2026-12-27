@@ -872,6 +872,21 @@ impl AgentdState {
                     self.observe_intelligence_receipt(&receipt);
                     AgentdPayload::RunReceipt(wire_run_receipt(receipt))
                 }
+                crate::AgentdMethod::RunEffectStatus { binding } => {
+                    require_run_reconciliation_ready(lifecycle, fenced)?;
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let receipt = runs.codex_effect_status(&binding).map_err(run_error)?;
+                    AgentdPayload::CodexEffectStatus { receipt }
+                }
+                crate::AgentdMethod::RunRevisionStatus { binding, expected_revision } => {
+                    require_run_reconciliation_ready(lifecycle, fenced)?;
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let revision = runs.codex_revision_status(&binding, expected_revision)
+                        .map_err(run_error)?;
+                    AgentdPayload::CodexRevisionStatus {
+                        revision: revision.map(wire_revision_receipt),
+                    }
+                }
                 crate::AgentdMethod::RunEnterEffect { binding } => {
                     require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
                     if binding.generation != current_generation {
@@ -931,13 +946,15 @@ impl AgentdState {
                             terminal_observed,
                         )
                         .map_err(run_error)?;
-                    self.observe_intelligence_receipt(&receipt);
+                    if let Some(current) = runs.run(&run_id) {
+                        self.observe_intelligence_receipt(&current);
+                    }
                     AgentdPayload::RunReceipt(wire_run_receipt(receipt))
                 }
                 crate::AgentdMethod::RunStatus { run_id } => {
                     require_run_reconciliation_ready(lifecycle, fenced)?;
-                    let runs = self.runs.lock().map_err(poisoned_state)?;
-                    let run = runs.run(&run_id);
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let run = runs.reconciled_run_status(&run_id).map_err(run_error)?;
                     if let Some(receipt) = &run {
                         self.observe_intelligence_receipt(receipt);
                     }
@@ -1901,3 +1918,38 @@ fn now_seconds() -> Result<i64, AgentdError> {
 mod run_control;
 #[cfg(all(test, unix))]
 pub(crate) use run_control::InstanceCommand;
+
+fn wire_revision_receipt(
+    value: crate::codex_effect_journal::SavedRevision,
+) -> codex_hepta_agent_protocol::CodexRunRevisionReceipt {
+    let receipt = wire_run_receipt(value.record.effect_receipt(/*idempotent*/ true));
+    let incarnation = value.record.incarnation;
+    let snapshot = value.record.snapshot;
+    let winner = match value.observation {
+        Some((phase, terminal_observed)) => {
+            codex_hepta_agent_protocol::CodexRunRevisionWinner::Observation {
+                phase: wire_run_phase(phase),
+                terminal_observed,
+            }
+        }
+        None => codex_hepta_agent_protocol::CodexRunRevisionWinner::State,
+    };
+    codex_hepta_agent_protocol::CodexRunRevisionReceipt {
+        binding: value.binding,
+        expected_revision: value.expected_revision,
+        owner: crate::AgentRunSnapshot {
+            run_id: snapshot.run_id,
+            request_digest: snapshot.request_digest,
+            objective_digest: snapshot.objective_digest,
+            body_digest: snapshot.body_digest,
+            artifact_set_digest: snapshot.artifact_set_digest,
+            authority_epoch: snapshot.authority_epoch,
+            generation: snapshot.generation,
+            fence_digest: snapshot.fence_digest,
+            deadline_ms: snapshot.deadline_ms,
+        },
+        incarnation,
+        receipt,
+        winner,
+    }
+}

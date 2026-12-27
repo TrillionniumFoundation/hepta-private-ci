@@ -25,25 +25,33 @@ impl AppServerModelDriver {
         }
         let record = compatibility_record(self, control, request_id)?;
         require_original_prompt(&record, expected_prompt)?;
+        let record = self
+            .finish_terminal_publication(&mut NativeRunControl::Direct(control), request_id)
+            .await?;
         if let Some(output) = record
             .observation
             .as_ref()
             .filter(|output| output.terminal_observed && output.observed_output_tokens.is_some())
         {
+            super::terminal_publication::ensure_returnable(&record)?;
             self.capture_material_after_settle(&mut NativeRunControl::Direct(control), request_id)?;
             attempt.complete(request_id, output, /*provider_receipt*/ false);
             return Ok(output.clone());
         }
         if let Some(observed) = self.reconcile_existing(&record, expected_prompt).await? {
-            let settled = control.settle_native(request_id, observed)?;
+            control.settle_native(request_id, observed)?;
+            let settled = self
+                .finish_terminal_publication(&mut NativeRunControl::Direct(control), request_id)
+                .await?;
+            let output =
+                super::control::normalized_live_output(settled, /*transient_plaintext*/ None)?;
             self.capture_material_after_settle(&mut NativeRunControl::Direct(control), request_id)?;
-            let output = settled
-                .observation
-                .ok_or("durable recovery omitted its normalized observation")?;
             attempt.complete(request_id, &output, /*provider_receipt*/ false);
             return Ok(output);
         }
-        if let Some(output) = record.observation {
+        if record.observation.is_some() {
+            let output =
+                super::control::normalized_live_output(record, /*transient_plaintext*/ None)?;
             crate::native_observability::record_output(request_id, &output);
             return Ok(output);
         }
@@ -66,10 +74,12 @@ impl AppServerModelDriver {
             ),
             codex_terminal_correlation_digest: None,
         };
-        let output = control
-            .settle_native(request_id, unknown)?
-            .observation
-            .ok_or("durable recovery omitted its normalized observation")?;
+        control.settle_native(request_id, unknown)?;
+        let settled = self
+            .finish_terminal_publication(&mut NativeRunControl::Direct(control), request_id)
+            .await?;
+        let output =
+            super::control::normalized_live_output(settled, /*transient_plaintext*/ None)?;
         crate::native_observability::record_output(request_id, &output);
         Ok(output)
     }
@@ -88,9 +98,11 @@ impl AppServerModelDriver {
         receipt.assert_current(unix_time_ms()?)?;
         let mut resolution = receipt.resolve(&record)?;
         let settled = control.settle_native(request_id, resolution.output)?;
-        resolution.output = settled
-            .observation
-            .ok_or("provider receipt settlement omitted its normalized observation")?;
+        // This synchronous compatibility port cannot publish an owner RPC.
+        // Preserve the durable observation and require asynchronous outbox
+        // reconciliation before returning or capturing a positive outcome.
+        resolution.output =
+            super::control::normalized_live_output(settled, /*transient_plaintext*/ None)?;
         self.capture_material_after_settle(&mut NativeRunControl::Direct(control), request_id)?;
         attempt.complete(
             request_id,

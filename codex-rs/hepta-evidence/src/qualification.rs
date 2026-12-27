@@ -1103,9 +1103,9 @@ async fn load_evidence_by_id(
 }
 
 fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceError> {
-    let envelope_json: String = row.try_get("envelope_json").map_err(classify_sqlx_error)?;
+    let envelope_json: &str = row.try_get("envelope_json").map_err(classify_sqlx_error)?;
     let envelope: QualificationEvidenceEnvelopeV1 =
-        serde_json::from_str(&envelope_json).map_err(|error| {
+        serde_json::from_str(envelope_json).map_err(|error| {
             EvidenceError::Corrupt(format!(
                 "qualification evidence envelope cannot be decoded: {error}"
             ))
@@ -1114,23 +1114,20 @@ fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceEr
         EvidenceError::Corrupt(format!("qualification envelope invalid: {error}"))
     })?;
     let canonical = canonical_json(&envelope)?;
-    if String::from_utf8(canonical.clone())
-        .map_err(|error| EvidenceError::Serialization(error.to_string()))?
-        != envelope_json
-    {
+    if canonical.as_slice() != envelope_json.as_bytes() {
         return Err(EvidenceError::Corrupt(
             "qualification evidence envelope is not canonical JSON".to_string(),
         ));
     }
     let payload_sha256 = Sha256Digest::for_bytes(&canonical_json(&envelope.payload)?);
-    let stored_payload: String = row.try_get("payload_sha256").map_err(classify_sqlx_error)?;
+    let stored_payload: &str = row.try_get("payload_sha256").map_err(classify_sqlx_error)?;
     if payload_sha256.as_str() != stored_payload {
         return Err(EvidenceError::Corrupt(
             "qualification evidence payload digest differs from canonical payload".to_string(),
         ));
     }
     let envelope_sha256 = Sha256Digest::for_bytes(&canonical);
-    let stored_envelope: String = row
+    let stored_envelope: &str = row
         .try_get("envelope_sha256")
         .map_err(classify_sqlx_error)?;
     if envelope_sha256.as_str() != stored_envelope {
@@ -1138,23 +1135,23 @@ fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceEr
             "qualification evidence envelope digest differs from canonical envelope".to_string(),
         ));
     }
-    let row_evidence_id: String = row.try_get("evidence_id").map_err(classify_sqlx_error)?;
+    let row_evidence_id: &str = row.try_get("evidence_id").map_err(classify_sqlx_error)?;
     if row_evidence_id != envelope.evidence_id.as_str() {
         return Err(EvidenceError::Corrupt(
             "qualification evidence row identity differs from envelope".to_string(),
         ));
     }
     let row_schema: i64 = row.try_get("schema_version").map_err(classify_sqlx_error)?;
-    let row_candidate: String = row.try_get("candidate_id").map_err(classify_sqlx_error)?;
-    let row_commit: String = row.try_get("source_commit").map_err(classify_sqlx_error)?;
-    let row_tree: String = row.try_get("source_tree").map_err(classify_sqlx_error)?;
-    let row_claim: String = row.try_get("claim_class").map_err(classify_sqlx_error)?;
-    let row_kind: String = row.try_get("receipt_kind").map_err(classify_sqlx_error)?;
-    let row_role: String = row.try_get("issuer_role").map_err(classify_sqlx_error)?;
-    let row_predecessor: Option<String> = row
+    let row_candidate: &str = row.try_get("candidate_id").map_err(classify_sqlx_error)?;
+    let row_commit: &str = row.try_get("source_commit").map_err(classify_sqlx_error)?;
+    let row_tree: &str = row.try_get("source_tree").map_err(classify_sqlx_error)?;
+    let row_claim: &str = row.try_get("claim_class").map_err(classify_sqlx_error)?;
+    let row_kind: &str = row.try_get("receipt_kind").map_err(classify_sqlx_error)?;
+    let row_role: &str = row.try_get("issuer_role").map_err(classify_sqlx_error)?;
+    let row_predecessor: Option<&str> = row
         .try_get("predecessor_evidence_id")
         .map_err(classify_sqlx_error)?;
-    let row_target: Option<String> = row
+    let row_target: Option<&str> = row
         .try_get("target_evidence_id")
         .map_err(classify_sqlx_error)?;
     let row_observed = read_u64_blob(row, "observed_at_ms")?;

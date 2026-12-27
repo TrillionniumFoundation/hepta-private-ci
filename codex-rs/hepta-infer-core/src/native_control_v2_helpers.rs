@@ -225,6 +225,12 @@ fn apply_observation(
             return Err(Error::Conflict);
         }
         if previous.terminal_observed
+            && previous.stop_reason.is_some()
+            && output.stop_reason.is_none()
+        {
+            return Err(Error::Conflict);
+        }
+        if previous.terminal_observed
             && (previous.status != output.status
                 || previous.boundary_status != output.boundary_status
                 || !output.terminal_observed
@@ -252,12 +258,14 @@ fn apply_observation(
         NativeReservationState::Indeterminate
     };
     record.observation = Some(output);
+    refresh_terminal_publication(record)?;
     Ok(())
 }
 
 fn validate_checkpoint_record(record: &NativeRunRecord) -> Result<(), Error> {
     validate_native_request(&record.request)?;
     validate_owner_state(record)?;
+    validate_terminal_state(record)?;
     if record.revision == 0 {
         return Err(Error::CorruptJournal("native checkpoint revision"));
     }

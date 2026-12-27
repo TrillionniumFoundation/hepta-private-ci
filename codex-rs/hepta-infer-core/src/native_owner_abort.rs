@@ -57,6 +57,10 @@ pub(super) fn prepare_owner_abort(
         || reason.len() > 512
         || reason.contains('\0')
         || record.owner_abort.is_some()
+        || record
+            .terminal_owner
+            .as_ref()
+            .is_some_and(|owner| owner.effect_entered)
         || record.turn_id.is_some()
         || record.observation.is_some()
         || record.dispatch_rejection.is_some()

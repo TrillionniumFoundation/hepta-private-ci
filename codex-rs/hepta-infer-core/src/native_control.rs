@@ -13,6 +13,26 @@ pub use owner_abort::NativeOwnerAbort;
 pub use owner_abort::NativeOwnerBinding;
 use owner_abort::prepare_owner_abort;
 use owner_abort::validate_owner_state;
+#[path = "native_terminal_publication.rs"]
+mod terminal_publication;
+pub use terminal_publication::NativeRetiredTerminalPublication;
+pub use terminal_publication::NativeSupersededTerminalIntent;
+pub use terminal_publication::NativeTerminalOwnerBinding;
+pub use terminal_publication::NativeTerminalOwnerState;
+pub use terminal_publication::NativeTerminalPublication;
+pub use terminal_publication::NativeTerminalPublicationBasis;
+pub use terminal_publication::NativeTerminalPublicationPhase;
+pub use terminal_publication::NativeTerminalStateWinner;
+use terminal_publication::TERMINAL_PUBLICATION_ACK_HEADROOM_BYTES;
+#[cfg(test)]
+use terminal_publication::TERMINAL_STATE_WINNER_HEADROOM_BYTES;
+use terminal_publication::apply_terminal_owner;
+use terminal_publication::apply_terminal_publication_ack;
+use terminal_publication::apply_terminal_publication_failure;
+use terminal_publication::apply_terminal_state_winner;
+use terminal_publication::refresh_terminal_publication;
+use terminal_publication::terminal_publication_headroom;
+use terminal_publication::validate_terminal_state;
 include!("native_liability.rs");
 include!("native_control_v2_control_a.rs");
 include!("native_control_v2_control_b.rs");

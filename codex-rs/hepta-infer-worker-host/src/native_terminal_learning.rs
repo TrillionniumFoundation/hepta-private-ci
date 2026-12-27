@@ -299,6 +299,7 @@ impl AppServerModelDriver {
         let record = control
             .native_record(request_id)
             .ok_or("missing durable native record")?;
+        super::terminal_publication::ensure_capture_qualified(record)?;
         let dispatch = record
             .dispatch
             .as_ref()

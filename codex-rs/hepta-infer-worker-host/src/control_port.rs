@@ -22,6 +22,8 @@ use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunOutput;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalOwnerBinding;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalStateWinner;
 
 #[derive(Debug)]
 pub enum NativeControlPortError {
@@ -72,6 +74,33 @@ mod sealed {
 /// Durable transition port. Each method completes one bounded journal command.
 /// Provider and network awaits occur outside the unique writer actor.
 pub trait NativeControlPort: Send + Sync + sealed::Sealed {
+    fn reconcile_native_terminal_state_winner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        winner: NativeTerminalStateWinner,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
+    fn bind_native_terminal_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeTerminalOwnerBinding,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
+    fn record_native_terminal_publication_failure<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        error_digest: &'a str,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
+    fn acknowledge_native_terminal_publication<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        owner_revision: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
+
     fn bind_native_owner<'a>(
         &'a mut self,
         request_id: &'a str,
@@ -174,6 +203,68 @@ pub trait NativeControlPort: Send + Sync + sealed::Sealed {
 
 #[cfg(test)]
 impl NativeControlPort for DurableInferenceControl {
+    fn reconcile_native_terminal_state_winner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        winner: NativeTerminalStateWinner,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::reconcile_native_terminal_state_winner(
+                self,
+                request_id,
+                publication_digest,
+                winner,
+            )
+            .map_err(Into::into)
+        })
+    }
+
+    fn bind_native_terminal_owner<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        binding: NativeTerminalOwnerBinding,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::bind_native_terminal_owner(self, request_id, binding)
+                .map_err(Into::into)
+        })
+    }
+
+    fn record_native_terminal_publication_failure<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        error_digest: &'a str,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::record_native_terminal_publication_failure(
+                self,
+                request_id,
+                publication_digest,
+                error_digest,
+            )
+            .map_err(Into::into)
+        })
+    }
+
+    fn acknowledge_native_terminal_publication<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        publication_digest: &'a str,
+        owner_revision: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::acknowledge_native_terminal_publication(
+                self,
+                request_id,
+                publication_digest,
+                owner_revision,
+            )
+            .map_err(Into::into)
+        })
+    }
+
     fn bind_native_owner<'a>(
         &'a mut self,
         request_id: &'a str,

@@ -127,6 +127,16 @@ fn abort_is_durable_negative_not_provider_terminal_and_ack_replays_exactly() {
     assert_eq!(terminal.phase, RunPhase::Cancelled);
     assert!(!terminal.terminal_observed);
     assert_eq!(owner.active_run_count(), 0);
+    assert_eq!(owner.unresolved_run_count(), 0);
+    assert_eq!(
+        owner.observe_terminal(
+            "run.1",
+            terminal.revision,
+            RunPhase::Succeeded,
+            /*terminal_observed*/ true,
+        ),
+        Err(AgentRunError::InvalidTransition)
+    );
     drop(owner);
     let mut owner = open(&path);
     let mut expected = receipt;
@@ -182,6 +192,7 @@ fn owner_enter_survives_restart_and_never_issues_a_second_send_permit() {
         )
         .unwrap();
     assert!(!receipt.idempotent);
+    assert_eq!(owner.run("run.1").unwrap().phase, RunPhase::Dispatched);
     drop(owner);
     let mut owner = open(&path);
     let duplicate = owner
@@ -435,9 +446,29 @@ fn actual_process_kill_reopen_preserves_all_owner_decision_cuts() {
                 reached.is_ok(),
                 "native child did not reach {cut}: {status}"
             );
+            // An unpublished neighboring snapshot cannot replace this journal.
+            std::fs::write(
+                path.with_extension("unpublished.tmp"),
+                b"not a committed owner snapshot",
+            )
+            .unwrap_or_else(|error| panic!("write unpublished neighbor: {error}"));
             let mut reopened = open(&path);
             if cut == "owner-before-write" {
                 assert!(!reopened.effects.as_ref().unwrap().contains("run.1"));
+                // Admission and context are durable, but this cut did not
+                // commit an effect decision or manufacture an Enter receipt.
+                let retained = reopened.run("run.1").unwrap();
+                assert_eq!(retained.phase, RunPhase::ContextAttached);
+                assert_eq!(retained.revision, 2);
+                assert_eq!(
+                    reopened.runs.get("run.1").map(|record| &record.snapshot),
+                    Some(&snapshot())
+                );
+                assert_eq!(reopened.codex_effect_status(&binding()), Ok(None));
+                assert_eq!(
+                    reopened.run_observation("run.1"),
+                    Some((snapshot(), 1, retained))
+                );
             } else {
                 let decision = if action == "enter" {
                     CodexEffectDecision::Entered
@@ -456,6 +487,29 @@ fn actual_process_kill_reopen_preserves_all_owner_decision_cuts() {
                 assert!(
                     receipt.idempotent,
                     "reopening never returns a fresh send permit"
+                );
+                let retained = reopened
+                    .run("run.1")
+                    .unwrap_or_else(|| panic!("committed owner disappeared at {cut}"));
+                assert_eq!(
+                    retained.phase,
+                    if action == "enter" {
+                        RunPhase::Dispatched
+                    } else {
+                        RunPhase::Cancelled
+                    }
+                );
+                assert_eq!(retained.revision, receipt.owner_revision);
+                assert!(!retained.terminal_observed);
+                assert_eq!(
+                    reopened.runs.get("run.1").map(|record| &record.snapshot),
+                    Some(&snapshot())
+                );
+                let mut changed_generation = binding();
+                changed_generation.generation += 1;
+                assert_eq!(
+                    reopened.codex_effect_status(&changed_generation),
+                    Err(AgentRunError::Conflict)
                 );
             }
         }
@@ -525,3 +579,9 @@ fn early_admission_abort_is_exact_negative_evidence_not_a_compiled_enter() {
     assert!(owner.start_run(/*now_ms*/ 400, snapshot()).is_err());
     assert_eq!(std::fs::read(&path).unwrap(), bytes);
 }
+
+#[path = "codex_effect_terminal_tests.rs"]
+mod terminal_tests;
+
+#[path = "codex_effect_admission_tests.rs"]
+mod admission_tests;

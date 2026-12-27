@@ -67,6 +67,7 @@ struct NativeRunBoundaries<'a> {
 
 struct NativeRunExecution<'a, 'b> {
     boundaries: NativeRunBoundaries<'a>,
+    execution_deadline: super::deadline::ExecutionDeadline,
     progress: &'b mut NativeRunProgress,
 }
 
@@ -313,6 +314,15 @@ impl AppServerModelDriver {
         boundaries: NativeRunBoundaries<'_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        // Keep this process-local budget separate from the durable request digest.
+        let execution_deadline =
+            super::deadline::ExecutionDeadline::new(super::unix_time_ms()?, self.config.timeout)?;
+        let execution_deadline = match boundaries.original_deadline {
+            Some(original) => {
+                execution_deadline.with_cutoffs(original.wall_ms, original.monotonic)?
+            }
+            None => execution_deadline,
+        };
         let request_id = admission.request_id.clone();
         let mut progress = NativeRunProgress::default();
         let result = self
@@ -323,6 +333,7 @@ impl AppServerModelDriver {
                 context_query,
                 NativeRunExecution {
                     boundaries,
+                    execution_deadline,
                     progress: &mut progress,
                 },
                 cancellation,
@@ -348,6 +359,7 @@ impl AppServerModelDriver {
     ) -> Result<NativeRunOutput> {
         let NativeRunExecution {
             boundaries,
+            execution_deadline,
             progress,
         } = execution;
         let NativeRunBoundaries {
@@ -449,29 +461,36 @@ impl AppServerModelDriver {
             .into());
         }
         if record.state != NativeReservationState::Reserved {
-            if let Some(output) = record
+            let record = self
+                .finish_terminal_publication(control, &record.request.request_id)
+                .await?;
+            if record
                 .observation
                 .as_ref()
-                .filter(|output| output.terminal_observed)
+                .is_some_and(|output| output.terminal_observed)
             {
-                self.capture_material_after_settle(control, &record.request.request_id)?;
-                return Ok(output.clone());
+                let request_id = record.request.request_id.clone();
+                let output = normalized_live_output(record, /*transient_plaintext*/ None)?;
+                self.capture_material_after_settle(control, &request_id)?;
+                return Ok(output);
             }
             // Direct recovery retains the current exact-owner reconciliation.
             // Signed execution requires its independently verified recovery receipt.
             if !control.is_authorized()
                 && let Some(reconciled) = self.reconcile_existing(&record, &prompt).await?
             {
-                let settled = control
+                control
                     .settle_native(&record.request.request_id, reconciled)
                     .await?;
+                let settled = self
+                    .finish_terminal_publication(control, &record.request.request_id)
+                    .await?;
+                let output = normalized_live_output(settled, /*transient_plaintext*/ None)?;
                 self.capture_material_after_settle(control, &record.request.request_id)?;
-                return settled.observation.ok_or_else(|| {
-                    "durable reconciliation omitted its normalized observation".into()
-                });
-            }
-            if let Some(output) = record.observation {
                 return Ok(output);
+            }
+            if record.observation.is_some() {
+                return normalized_live_output(record, /*transient_plaintext*/ None);
             }
             let dispatch = record
                 .dispatch
@@ -494,8 +513,11 @@ impl AppServerModelDriver {
                 ),
                 codex_terminal_correlation_digest: None,
             };
-            let settled = control
+            control
                 .settle_native(&record.request.request_id, output)
+                .await?;
+            let settled = self
+                .finish_terminal_publication(control, &record.request.request_id)
                 .await?;
             return normalized_live_output(settled, /*transient_plaintext*/ None);
         }
@@ -511,7 +533,7 @@ impl AppServerModelDriver {
                         delivery: context_delivery,
                     },
                     intelligence,
-                    original_deadline,
+                    execution_deadline,
                 },
                 cancellation,
                 progress,
@@ -531,6 +553,12 @@ impl AppServerModelDriver {
                     && let Some(thread) = progress.thread.as_mut()
                 {
                     thread.terminal_durable();
+                }
+                let settled = self
+                    .finish_terminal_publication(control, &request_id)
+                    .await?;
+                if progress.capture.is_some() {
+                    super::terminal_publication::ensure_capture_qualified(&settled)?;
                 }
                 let output = normalized_live_output(settled, transient_plaintext)?;
                 if let (Some(owner), Some(pending)) =
@@ -593,6 +621,7 @@ pub(super) fn normalized_live_output(
     record: codex_hepta_infer_core::durable_control::native::NativeRunRecord,
     transient_plaintext: Option<(String, u64)>,
 ) -> Result<NativeRunOutput> {
+    super::terminal_publication::ensure_returnable(&record)?;
     let mut output = record
         .observation
         .ok_or("durable execution settlement omitted its normalized observation")?;

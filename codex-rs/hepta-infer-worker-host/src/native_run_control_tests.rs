@@ -598,3 +598,85 @@ fn unbounded_native_source_digest_keeps_the_existing_domain() {
         request(&driver).payload_digest,
     );
 }
+
+#[cfg(unix)]
+#[tokio::test]
+async fn ordinary_preparation_uses_entry_deadline_and_cannot_replay() {
+    use pretty_assertions::assert_eq;
+    use tokio::net::UnixListener;
+    use tokio::sync::oneshot;
+
+    let temporary = tempfile::tempdir().unwrap();
+    let root = std::fs::canonicalize(temporary.path()).unwrap();
+    let journal = root.join("journal");
+    let socket = root.join("owner.sock");
+    let listener = UnixListener::bind(&socket).unwrap();
+    let (release, mut stopped) = oneshot::channel::<()>();
+    // Accept the real preparation connection but never fabricate an owner reply.
+    let owner = tokio::spawn(async move {
+        tokio::select! {
+            accepted = listener.accept() => {
+                let (stream, _) = accepted?;
+                let _ = stopped.await;
+                drop(stream);
+            }
+            _ = &mut stopped => {}
+        }
+        Ok::<(), std::io::Error>(())
+    });
+    let driver = AppServerModelDriver::new(NativeWorkerConfig {
+        agentd_socket: socket,
+        agent_id: AgentId::parse("00000000-0000-4000-8000-000000000001").unwrap(),
+        generation: 1,
+        model: "model".to_string(),
+        timeout: Duration::from_millis(/*millis*/ 100),
+    })
+    .unwrap();
+    let expected_request = request(&driver);
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    let result = tokio::time::timeout(
+        Duration::from_secs(/*secs*/ 5),
+        driver.run(
+            &mut control,
+            admission(),
+            "prompt".to_string(),
+            /*context_query*/ None,
+            &CancellationToken::new(),
+        ),
+    )
+    .await;
+    let _ = release.send(());
+    owner.await.unwrap().unwrap();
+    let error = result
+        .expect("the entry budget must bound an unresponsive preparation RPC")
+        .expect_err("preparation cannot obtain a new budget after the owner stalls");
+    assert!(error.to_string().contains("execution deadline elapsed"));
+    let recorded = control.native_record("r1").unwrap().clone();
+    assert_eq!(recorded.request, expected_request);
+    assert_eq!(recorded.state, NativeReservationState::Released);
+    assert!(recorded.pre_dispatch_stop.is_some());
+    assert!(recorded.dispatch.is_none());
+    assert!(recorded.turn_id.is_none());
+    assert!(recorded.observation.is_none());
+    drop(control);
+    let before = std::fs::read(&journal).unwrap();
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    let repeated = driver
+        .run(
+            &mut reopened,
+            admission(),
+            "prompt".to_string(),
+            /*context_query*/ None,
+            &CancellationToken::new(),
+        )
+        .await
+        .expect_err("the original stopped request must not reconnect to the owner");
+    assert!(
+        repeated
+            .to_string()
+            .starts_with("request stopped before dispatch:")
+    );
+    assert_eq!(reopened.native_record("r1"), Some(&recorded));
+    drop(reopened);
+    assert_eq!(std::fs::read(&journal).unwrap(), before);
+}

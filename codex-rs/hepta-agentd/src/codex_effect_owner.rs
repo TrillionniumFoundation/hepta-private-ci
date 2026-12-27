@@ -31,7 +31,8 @@ impl AgentRunCoordinator {
     pub(super) fn ensure_effect_frontier(&mut self) -> Result<(), AgentRunError> {
         if self.effects.is_none() {
             if let Some(path) = self.effect_path.as_ref() {
-                self.effects = Some(CodexEffectJournal::open(path, &self.composition.agent_id)?);
+                let journal = CodexEffectJournal::open(path, &self.composition.agent_id)?;
+                self.install_effect_frontier(journal)?;
             }
         }
         if let Some(effects) = &self.effects {
@@ -49,8 +50,37 @@ impl AgentRunCoordinator {
         if self.journal.is_some() {
             return Err(AgentRunError::Conflict);
         }
-        self.effects = Some(CodexEffectJournal::open(path, &self.composition.agent_id)?);
+        let journal = CodexEffectJournal::open(path, &self.composition.agent_id)?;
+        self.install_effect_frontier(journal)?;
         Ok(())
+    }
+
+    /// Reconcile a persisted effect decision through the existing owner.
+    /// None is an unknown observation, never evidence that no Enter occurred.
+    pub(crate) fn codex_effect_status(
+        &mut self,
+        binding: &CodexEffectBinding,
+    ) -> Result<Option<CodexEffectReceipt>, AgentRunError> {
+        binding
+            .validate()
+            .map_err(|_| AgentRunError::InvalidIdentity("Codex effect binding"))?;
+        self.ensure_effect_frontier()?;
+        self.effects
+            .as_ref()
+            .ok_or(AgentRunError::EffectFrontierUnavailable)?
+            .effect_status(binding)
+    }
+
+    pub(crate) fn codex_revision_status(
+        &mut self,
+        binding: &CodexEffectBinding,
+        expected_revision: u64,
+    ) -> Result<Option<crate::codex_effect_journal::SavedRevision>, AgentRunError> {
+        self.ensure_effect_frontier()?;
+        self.effects
+            .as_ref()
+            .ok_or(AgentRunError::EffectFrontierUnavailable)?
+            .revision_status(binding, expected_revision)
     }
 
     pub(crate) fn decide_codex_effect(
@@ -121,7 +151,7 @@ impl AgentRunCoordinator {
             owner_revision: next.revision,
             idempotent: false,
         };
-        effects.commit(&receipt, /*legacy*/ false)?;
+        effects.commit(&receipt, /*legacy*/ false, &next)?;
         // No fallible operation between durable decision and owner publication.
         self.runs.insert(receipt.binding.run_id.clone(), next);
         Ok(receipt)

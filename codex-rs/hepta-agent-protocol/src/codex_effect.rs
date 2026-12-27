@@ -73,3 +73,27 @@ pub struct CodexEffectReceipt {
 #[cfg(test)]
 #[path = "codex_effect_tests.rs"]
 mod tests;
+
+/// An immutable historical CAS winner, not a current-head inference or permit.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct CodexRunRevisionReceipt {
+    pub binding: CodexEffectBinding,
+    pub expected_revision: u64,
+    pub owner: crate::AgentRunSnapshot,
+    pub incarnation: u64,
+    pub receipt: crate::AgentRunReceipt,
+    pub winner: CodexRunRevisionWinner,
+}
+
+/// A State winner did not accept the caller's terminal notice. Only an exact
+/// Observation winner can acknowledge that notice's phase and observed flag.
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum CodexRunRevisionWinner {
+    State,
+    Observation {
+        phase: crate::AgentRunPhase,
+        terminal_observed: bool,
+    },
+}

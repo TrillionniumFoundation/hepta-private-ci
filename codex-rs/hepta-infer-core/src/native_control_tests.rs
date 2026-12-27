@@ -3,6 +3,9 @@ use std::path::PathBuf;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
+#[path = "native_terminal_publication_tests.rs"]
+mod terminal_publication_tests;
+
 #[path = "native_turn_material_tests.rs"]
 mod material_tests;
 

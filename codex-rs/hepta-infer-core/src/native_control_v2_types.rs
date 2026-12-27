@@ -285,6 +285,10 @@ pub struct NativeRunRecord {
     pub owner_binding: Option<NativeOwnerBinding>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner_abort: Option<NativeOwnerAbort>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terminal_owner: Option<NativeTerminalOwnerBinding>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terminal_publication: Option<NativeTerminalPublication>,
     #[serde(default)]
     pub dispatch_rejection: Option<NativeDispatchRejection>,
     pub observation: Option<NativeRunOutput>,
@@ -337,6 +341,25 @@ enum Event {
     BindOwner {
         request_id: String,
         binding: NativeOwnerBinding,
+    },
+    BindTerminalOwner {
+        request_id: String,
+        binding: NativeTerminalOwnerBinding,
+    },
+    TerminalPublicationFailed {
+        request_id: String,
+        publication_digest: String,
+        error_digest: String,
+    },
+    TerminalPublicationAcknowledged {
+        request_id: String,
+        publication_digest: String,
+        owner_revision: u64,
+    },
+    TerminalStateWinner {
+        request_id: String,
+        publication_digest: String,
+        winner: NativeTerminalStateWinner,
     },
     PrepareOwnerAbort {
         request_id: String,

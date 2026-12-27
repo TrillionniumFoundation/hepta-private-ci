@@ -10,7 +10,7 @@ impl NativeJournal {
 }
 
 fn record_headroom(record: &NativeRunRecord) -> u64 {
-    match record.state {
+    let execution = match record.state {
         NativeReservationState::Reserved => TERMINAL_HEADROOM_BYTES,
         NativeReservationState::Dispatching | NativeReservationState::AbortPendingOwner => {
             TERMINAL_HEADROOM_BYTES - 32 * 1024
@@ -30,6 +30,16 @@ fn record_headroom(record: &NativeRunRecord) -> u64 {
                 0
             }
         }
+    };
+    let publication = terminal_publication_headroom(record);
+    if record.state == NativeReservationState::Released {
+        execution + publication
+    } else if record.terminal_publication.is_some() {
+        // Active admission already includes both bounded ACKs. Release only
+        // the part no longer needed by this record, never another family's.
+        execution - 2 * TERMINAL_PUBLICATION_ACK_HEADROOM_BYTES + publication
+    } else {
+        execution
     }
 }
 

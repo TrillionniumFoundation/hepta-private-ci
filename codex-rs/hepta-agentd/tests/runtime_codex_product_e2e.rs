@@ -12,9 +12,14 @@ use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
 use app_test_support::MockResponsesConfig;
+use codex_hepta_agentd::AgentContextAttachment;
+use codex_hepta_agentd::AgentRunPhase;
+use codex_hepta_agentd::AgentRunSnapshot;
+use codex_hepta_agentd::AgentdClient;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseGrant;
 use codex_hepta_contracts::FinalUseRevocations;
+use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig;
@@ -22,6 +27,7 @@ use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
 use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
 use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
 use codex_hepta_infer_worker_host::native_app_server::NativeBoundaryStatus;
+use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
 use codex_hepta_infer_worker_host::native_app_server::NativeRunStatus;
 use codex_hepta_infer_worker_host::native_app_server::NativeWorkerConfig;
 use core_test_support::responses;
@@ -80,6 +86,73 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
         let (_, health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
         ensure!(health.ready && !health.fenced);
 
+        let agentd = AgentdClient::new(
+            agent.layout.agentd_control_socket().to_path_buf(),
+            agent.agent_id.clone(),
+            1,
+        )?;
+        let deadline_ms = u64::try_from(
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis(),
+        )?
+        .checked_add(60_000)
+        .context("runtime.codex product deadline overflow")?;
+        let mut fence = b"hepta:agentd:objective-fence:v1\0".to_vec();
+        fence.extend_from_slice(agent.agent_id.as_str().as_bytes());
+        fence.extend_from_slice(&1_u64.to_be_bytes());
+        fence.extend_from_slice(&1_u64.to_be_bytes());
+        let snapshot = AgentRunSnapshot {
+            run_id: REQUEST_ID.to_string(),
+            request_digest: "1".repeat(64),
+            objective_digest: "2".repeat(64),
+            body_digest: "3".repeat(64),
+            artifact_set_digest: "4".repeat(64),
+            authority_epoch: 9,
+            generation: 1,
+            fence_digest: Sha256Digest::for_bytes(&fence).as_str().to_string(),
+            deadline_ms,
+        };
+        let admitted = agentd.run_start(snapshot.clone()).await?;
+        ensure!(admitted.phase == AgentRunPhase::Admitted);
+        let attached = agentd
+            .run_attach_context(
+                admitted.revision,
+                AgentContextAttachment {
+                    run_id: snapshot.run_id.clone(),
+                    request_digest: snapshot.request_digest.clone(),
+                    objective_digest: snapshot.objective_digest.clone(),
+                    body_digest: snapshot.body_digest.clone(),
+                    artifact_set_digest: snapshot.artifact_set_digest.clone(),
+                    authority_epoch: snapshot.authority_epoch,
+                    generation: snapshot.generation,
+                    fence_digest: snapshot.fence_digest.clone(),
+                    deadline_ms: snapshot.deadline_ms,
+                    context_digest: "6".repeat(64),
+                    compilation_receipt_digest: "7".repeat(64),
+                },
+            )
+            .await?;
+        ensure!(attached.phase == AgentRunPhase::ContextAttached);
+        // Load the binding through the read-only owner API. The worker will
+        // independently revalidate this full handoff before durable Enter.
+        let loaded = agentd
+            .run_status(REQUEST_ID.to_string())
+            .await?
+            .context("Agentd attached run disappeared")?;
+        ensure!(
+            loaded == attached,
+            "read-only Agentd handoff changed the attached owner receipt"
+        );
+        let intelligence = NativeIntelligenceRunBinding {
+            run_id: loaded.run_id,
+            expected_revision: loaded.revision,
+            context_digest: loaded
+                .context_digest
+                .context("Agentd handoff omitted its context digest")?,
+            envelope_digest: loaded
+                .compilation_receipt_digest
+                .context("Agentd handoff omitted its compilation receipt digest")?,
+        };
+
         let authority_root = tempfile::tempdir()?;
         std::fs::set_permissions(
             authority_root.path(),
@@ -122,7 +195,7 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
         let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
         let cancellation = CancellationToken::new();
         let output = driver
-            .run(
+            .run_intelligence(
                 &mut control,
                 NativeAdmission {
                     request_id: REQUEST_ID.to_string(),
@@ -130,6 +203,7 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
                 },
                 "Return the exact phrase runtime codex e2e.".to_string(),
                 None,
+                intelligence,
                 &cancellation,
             )
             .await
@@ -142,6 +216,12 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
         ensure!(output.status == NativeRunStatus::Completed);
         ensure!(output.boundary_status == NativeBoundaryStatus::Succeeded);
         ensure!(output.terminal_observed);
+        let owner_terminal = agentd
+            .run_status(REQUEST_ID.to_string())
+            .await?
+            .context("Agentd terminal record disappeared")?;
+        ensure!(owner_terminal.phase == AgentRunPhase::Succeeded);
+        ensure!(owner_terminal.terminal_observed);
         ensure!(
             output
                 .codex_terminal_correlation_digest

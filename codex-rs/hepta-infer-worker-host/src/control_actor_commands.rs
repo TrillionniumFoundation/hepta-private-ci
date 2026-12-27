@@ -26,6 +26,30 @@ impl WriterClock {
 }
 
 pub(super) enum Command {
+    TerminalStateWinner {
+        request_id: String,
+        publication_digest: String,
+        winner: NativeTerminalStateWinner,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
+    BindTerminalOwner {
+        request_id: String,
+        binding: NativeTerminalOwnerBinding,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
+    TerminalPublicationFailed {
+        request_id: String,
+        publication_digest: String,
+        error_digest: String,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
+    TerminalPublicationAcknowledged {
+        request_id: String,
+        publication_digest: String,
+        owner_revision: u64,
+        reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
+    },
+
     BindOwner {
         request_id: String,
         binding: NativeOwnerBinding,
@@ -143,6 +167,10 @@ pub(super) struct AppliedCommand {
 impl Command {
     pub(super) fn is_terminal_transition(&self) -> bool {
         match self {
+            Self::BindTerminalOwner { binding, .. } => binding.effect_entered,
+            Self::TerminalStateWinner { .. }
+            | Self::TerminalPublicationFailed { .. }
+            | Self::TerminalPublicationAcknowledged { .. } => true,
             #[cfg(test)]
             Self::TestPause { .. } => false,
             Self::StopWithOwner { .. }
@@ -176,6 +204,58 @@ impl Command {
         clock: &WriterClock,
     ) -> AppliedCommand {
         let successful_reply_lost = match self {
+            Self::TerminalStateWinner {
+                request_id,
+                publication_digest,
+                winner,
+                reply,
+            } => send_record_result(
+                reply,
+                control.reconcile_native_terminal_state_winner(
+                    &request_id,
+                    &publication_digest,
+                    winner,
+                ),
+                record_observations,
+            ),
+            Self::BindTerminalOwner {
+                request_id,
+                binding,
+                reply,
+            } => send_record_result(
+                reply,
+                control.bind_native_terminal_owner(&request_id, binding),
+                record_observations,
+            ),
+            Self::TerminalPublicationFailed {
+                request_id,
+                publication_digest,
+                error_digest,
+                reply,
+            } => send_record_result(
+                reply,
+                control.record_native_terminal_publication_failure(
+                    &request_id,
+                    &publication_digest,
+                    &error_digest,
+                ),
+                record_observations,
+            ),
+            Self::TerminalPublicationAcknowledged {
+                request_id,
+                publication_digest,
+                owner_revision,
+                reply,
+            } => send_record_result(
+                reply,
+                control.acknowledge_native_terminal_publication(
+                    &request_id,
+                    &publication_digest,
+                    owner_revision,
+                ),
+                record_observations,
+            ),
+
             Self::BindOwner {
                 request_id,
                 binding,

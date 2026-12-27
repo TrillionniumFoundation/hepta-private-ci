@@ -365,3 +365,107 @@ fn durable_effect_reply_drift_and_idempotence_never_issue_a_send_permit() {
         assert_eq!(candidate, retained);
     }
 }
+
+fn prepared_terminal_owner_fixture()
+-> (RetainedIntelligenceRun, NativeOwnerBinding, AgentRunReceipt) {
+    let (config, expected, receipt) = handoff();
+    let mut retained =
+        RetainedIntelligenceRun::from_handoff(&config, &expected, receipt.clone()).unwrap();
+    let owner = retained.owner_binding(Digest32::of_bytes(b"terminal-owner-request").to_string());
+    let prepared = retained.prepare_terminal_owner(&owner).unwrap();
+    assert_eq!(prepared.owner, owner);
+    assert_eq!(prepared.owner_revision, owner.expected_revision);
+    assert_eq!(prepared.authority_epoch, receipt.authority_epoch);
+    assert_eq!(prepared.fence_digest, receipt.fence_digest);
+    assert_eq!(prepared.deadline_ms, receipt.deadline_ms);
+    assert!(!prepared.effect_entered);
+    assert!(retained.entered_terminal_owner().is_err());
+    (retained, owner, receipt)
+}
+
+fn enter_prepared_terminal_owner(
+    retained: &mut RetainedIntelligenceRun,
+    owner: &NativeOwnerBinding,
+) {
+    retained
+        .accept_effect_dispatch(
+            owner,
+            &CodexEffectReceipt {
+                binding: super::super::pre_effect::wire_binding(owner),
+                decision: CodexEffectDecision::Entered,
+                reason: None,
+                owner_revision: owner.expected_revision + 1,
+                idempotent: false,
+            },
+        )
+        .unwrap();
+}
+
+#[test]
+fn terminal_owner_retains_original_entry_identity_across_verified_cancellation() {
+    use pretty_assertions::assert_eq;
+    let (mut retained, owner, mut receipt) = prepared_terminal_owner_fixture();
+    enter_prepared_terminal_owner(&mut retained, &owner);
+    let entered = retained.entered_terminal_owner().unwrap();
+    assert_eq!(entered.owner, owner);
+    assert_eq!(entered.owner_revision, owner.expected_revision + 1);
+    assert!(entered.effect_entered);
+    receipt.phase = AgentRunPhase::Cancelling;
+    receipt.revision = entered.owner_revision + 1;
+    receipt.cancel_reason = Some("operator cancellation".to_string());
+    receipt.cancel_ack_deadline_ms = Some(23_000);
+    assert_eq!(
+        retained.observe(Some(receipt.clone())),
+        Ok(RunObservation::Cancelling)
+    );
+    let cancelled = retained.entered_terminal_owner().unwrap();
+    assert_eq!(cancelled.owner, owner);
+    assert_eq!(cancelled.owner_revision, entered.owner_revision);
+    assert_eq!(retained.revision(), receipt.revision);
+    assert_eq!(cancelled.authority_epoch, entered.authority_epoch);
+    assert_eq!(cancelled.fence_digest, entered.fence_digest);
+    assert_eq!(cancelled.deadline_ms, entered.deadline_ms);
+    assert!(cancelled.effect_entered);
+}
+
+#[test]
+fn terminal_receipt_never_rebases_the_pending_terminal_compare_and_swap() {
+    use pretty_assertions::assert_eq;
+    let (mut retained, owner, mut receipt) = prepared_terminal_owner_fixture();
+    enter_prepared_terminal_owner(&mut retained, &owner);
+    let entered = retained.entered_terminal_owner().unwrap();
+    receipt.phase = AgentRunPhase::Succeeded;
+    receipt.revision = entered.owner_revision + 1;
+    receipt.terminal_observed = true;
+    retained
+        .accept_cancellation(&AgentRunCancellation {
+            disposition: AgentCancellationDisposition::AlreadyTerminal,
+            receipt: receipt.clone(),
+        })
+        .unwrap();
+    assert_eq!(retained.revision(), receipt.revision);
+    assert_eq!(retained.entered_terminal_owner().unwrap(), entered);
+}
+
+#[test]
+fn prepared_terminal_owner_cannot_be_replaced_or_entered_for_another_request() {
+    use pretty_assertions::assert_eq;
+    let (mut retained, owner, _receipt) = prepared_terminal_owner_fixture();
+    let before = retained.clone();
+    let mut other = owner.clone();
+    other.request_digest = Digest32::of_bytes(b"other-terminal-owner-request").to_string();
+    assert!(retained.prepare_terminal_owner(&other).is_err());
+    assert_eq!(retained, before);
+    let entered = CodexEffectReceipt {
+        binding: super::super::pre_effect::wire_binding(&other),
+        decision: CodexEffectDecision::Entered,
+        reason: None,
+        owner_revision: other.expected_revision + 1,
+        idempotent: false,
+    };
+    assert!(retained.accept_effect_dispatch(&other, &entered).is_err());
+    assert_eq!(retained, before);
+    enter_prepared_terminal_owner(&mut retained, &owner);
+    assert!(retained.prepare_terminal_owner(&owner).is_err());
+    assert_eq!(retained.entered_terminal_owner().unwrap().owner, owner);
+}

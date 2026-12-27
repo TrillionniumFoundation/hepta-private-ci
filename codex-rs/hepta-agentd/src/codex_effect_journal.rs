@@ -1,4 +1,4 @@
-//! The run owner's bounded append-only Abort/Enter frontier.
+//! The run owner's bounded append-only effect and lifecycle frontier.
 //!
 //! No new authority or execution owner is introduced. The existing coordinator
 //! holds this file under its mutex. Decisions are persisted before publication;
@@ -6,6 +6,7 @@
 //! and torn tails fail closed, and are never silently discarded on recovery.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Read;
@@ -22,6 +23,16 @@ use serde::Serialize;
 
 use crate::AgentRunError;
 use crate::codex_effect_file::CodexEffectFile;
+use crate::lane_b_runtime::RunRecord;
+
+#[path = "codex_effect_lifecycle.rs"]
+mod lifecycle;
+pub(crate) use lifecycle::SavedRevision;
+
+#[derive(Deserialize)]
+struct EnvelopeVersion {
+    schema: u32,
+}
 
 const MAX_FRAME: usize = 4096;
 const MAX_BYTES: u64 = 32 * 1024 * 1024;
@@ -44,6 +55,13 @@ pub(crate) struct CodexEffectJournal {
     predecessor: String,
     bytes: u64,
     records: BTreeMap<String, Frame>,
+    owners: BTreeMap<String, RunRecord>,
+    released: BTreeMap<String, RunRecord>,
+    revisions: BTreeMap<(String, u64), SavedRevision>,
+    decision_owners: BTreeMap<String, RunRecord>,
+    reopened: BTreeSet<String>,
+    incarnations: BTreeSet<u64>,
+    maximum_incarnation: u64,
     failed: bool,
 }
 
@@ -59,6 +77,13 @@ impl CodexEffectJournal {
             predecessor: "0".repeat(/*n*/ 64),
             bytes: 0,
             records: BTreeMap::new(),
+            owners: BTreeMap::new(),
+            released: BTreeMap::new(),
+            revisions: BTreeMap::new(),
+            decision_owners: BTreeMap::new(),
+            reopened: BTreeSet::new(),
+            incarnations: BTreeSet::new(),
+            maximum_incarnation: 0,
             failed: false,
         };
         result.file.validate(None)?;
@@ -77,25 +102,39 @@ impl CodexEffectJournal {
                 return Err(AgentRunError::EffectFrontierCorrupt);
             }
             result.bytes += count as u64;
-            if result.bytes > MAX_BYTES || result.records.len() >= MAX_RECORDS {
+            if result.bytes > MAX_BYTES {
                 return Err(AgentRunError::CapacityExceeded);
             }
-            let frame: Frame =
+            let version: EnvelopeVersion =
                 serde_json::from_slice(&bytes).map_err(|_| AgentRunError::EffectFrontierCorrupt)?;
-            validate_frame(&frame)?;
-            if frame.agent_id != result.agent_id
-                || frame.predecessor != result.predecessor
-                || result.records.contains_key(&frame.receipt.binding.run_id)
-            {
-                return Err(AgentRunError::EffectFrontierCorrupt);
+            match version.schema {
+                1 => {
+                    let frame: Frame = serde_json::from_slice(&bytes)
+                        .map_err(|_| AgentRunError::EffectFrontierCorrupt)?;
+                    validate_frame(&frame)?;
+                    if frame.agent_id != result.agent_id
+                        || frame.predecessor != result.predecessor
+                        || result.records.contains_key(&frame.receipt.binding.run_id)
+                        || result.owners.contains_key(&frame.receipt.binding.run_id)
+                        || result.released.contains_key(&frame.receipt.binding.run_id)
+                    {
+                        return Err(AgentRunError::EffectFrontierCorrupt);
+                    }
+                    if result.retained_run_count() >= MAX_RECORDS {
+                        return Err(AgentRunError::CapacityExceeded);
+                    }
+                    result
+                        .records
+                        .insert(frame.receipt.binding.run_id.clone(), frame);
+                }
+                2 | 3 => result.replay_owner_frame(&bytes)?,
+                _ => return Err(AgentRunError::EffectFrontierCorrupt),
             }
             result.predecessor = Digest32::of_bytes(&bytes).to_string();
-            result
-                .records
-                .insert(frame.receipt.binding.run_id.clone(), frame);
         }
         // A new directory entry and all replayed bytes must be durable before
         // this owner can acknowledge any decision.
+        result.reopened = result.records.keys().cloned().collect();
         result.file.sync()?;
         result.file.sync_directory()?;
         result.validate_current()?;
@@ -115,6 +154,50 @@ impl CodexEffectJournal {
 
     pub(crate) fn contains(&self, run_id: &str) -> bool {
         self.records.contains_key(run_id)
+    }
+
+    pub(crate) fn has_retained_run_identity(&self, run_id: &str) -> bool {
+        self.contains(run_id)
+            || self.owners.contains_key(run_id)
+            || self.released.contains_key(run_id)
+    }
+
+    fn retained_run_count(&self) -> usize {
+        self.records.len()
+            + self
+                .owners
+                .keys()
+                .filter(|run| !self.records.contains_key(*run))
+                .count()
+            + self
+                .released
+                .keys()
+                .filter(|run| !self.records.contains_key(*run))
+                .count()
+    }
+
+    pub(crate) fn released_run(&self, run_id: &str) -> Option<&RunRecord> {
+        self.released.get(run_id)
+    }
+
+    /// Observe an exact previously committed decision without issuing a permit.
+    pub(crate) fn effect_status(
+        &self,
+        binding: &CodexEffectBinding,
+    ) -> Result<Option<CodexEffectReceipt>, AgentRunError> {
+        binding
+            .validate()
+            .map_err(|_| AgentRunError::InvalidIdentity("Codex effect binding"))?;
+        self.validate_current()?;
+        let Some(frame) = self.records.get(&binding.run_id) else {
+            return Ok(None);
+        };
+        if frame.legacy || &frame.receipt.binding != binding {
+            return Err(AgentRunError::Conflict);
+        }
+        let mut receipt = frame.receipt.clone();
+        receipt.idempotent = true;
+        Ok(Some(receipt))
     }
 
     pub(crate) fn replay(
@@ -140,54 +223,6 @@ impl CodexEffectJournal {
         let mut receipt = frame.receipt.clone();
         receipt.idempotent = true;
         Ok(Some(receipt))
-    }
-
-    pub(crate) fn commit(
-        &mut self,
-        receipt: &CodexEffectReceipt,
-        legacy: bool,
-    ) -> Result<(), AgentRunError> {
-        if self.failed {
-            return Err(AgentRunError::EffectFrontierUnavailable);
-        }
-        self.validate_path()?;
-        if self.records.contains_key(&receipt.binding.run_id) {
-            return Err(AgentRunError::Conflict);
-        }
-        if self.records.len() >= MAX_RECORDS {
-            return Err(AgentRunError::CapacityExceeded);
-        }
-        let frame = Frame {
-            schema: 1,
-            agent_id: self.agent_id.clone(),
-            predecessor: self.predecessor.clone(),
-            receipt: receipt.clone(),
-            legacy,
-        };
-        validate_frame(&frame)?;
-        let mut bytes =
-            serde_json::to_vec(&frame).map_err(|_| AgentRunError::EffectFrontierCorrupt)?;
-        bytes.push(b'\n');
-        if bytes.len() > MAX_FRAME || self.bytes + bytes.len() as u64 > MAX_BYTES {
-            return Err(AgentRunError::CapacityExceeded);
-        }
-        // Poison BEFORE attempting the write: after write/fsync uncertainty no
-        // mutation, duplicate acknowledgement or new Enter is permitted here.
-        self.failed = true;
-        #[cfg(test)]
-        crash_cut("owner-before-write");
-        self.file.write(&bytes)?;
-        #[cfg(test)]
-        crash_cut("owner-after-write");
-        self.file.sync()?;
-        #[cfg(test)]
-        crash_cut("owner-after-fsync");
-        self.file.validate(Some(self.bytes + bytes.len() as u64))?;
-        self.bytes += bytes.len() as u64;
-        self.predecessor = Digest32::of_bytes(&bytes).to_string();
-        self.records.insert(receipt.binding.run_id.clone(), frame);
-        self.failed = false;
-        Ok(())
     }
 }
 

@@ -10,6 +10,8 @@ pub use codex_effect::CODEX_EFFECT_BOUNDARY_CAPABILITY;
 pub use codex_effect::CodexEffectBinding;
 pub use codex_effect::CodexEffectDecision;
 pub use codex_effect::CodexEffectReceipt;
+pub use codex_effect::CodexRunRevisionReceipt;
+pub use codex_effect::CodexRunRevisionWinner;
 mod episodic;
 mod evidence;
 mod inventory_cells;
@@ -757,6 +759,13 @@ pub enum AgentdMethod {
         run_id: String,
         expected_revision: u64,
     },
+    RunEffectStatus {
+        binding: CodexEffectBinding,
+    },
+    RunRevisionStatus {
+        binding: CodexEffectBinding,
+        expected_revision: u64,
+    },
     RunEnterEffect {
         binding: CodexEffectBinding,
     },
@@ -976,6 +985,12 @@ pub enum AgentdPayload {
     Events(EventBatch),
     RunReceipt(AgentRunReceipt),
     CodexEffect(CodexEffectReceipt),
+    CodexEffectStatus {
+        receipt: Option<CodexEffectReceipt>,
+    },
+    CodexRevisionStatus {
+        revision: Option<CodexRunRevisionReceipt>,
+    },
     RunCancellation(AgentRunCancellation),
     RunStatus {
         run: Option<AgentRunReceipt>,

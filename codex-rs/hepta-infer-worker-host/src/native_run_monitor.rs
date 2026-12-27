@@ -12,6 +12,7 @@ use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::CodexEffectDecision;
 use codex_hepta_agentd::CodexEffectReceipt;
 use codex_hepta_infer_core::durable_control::native::NativeOwnerBinding;
+use codex_hepta_infer_core::durable_control::native::NativeTerminalOwnerBinding;
 use codex_hepta_types::Digest32;
 use std::str::FromStr;
 
@@ -33,6 +34,7 @@ struct RunBinding {
 pub(super) struct RetainedIntelligenceRun {
     binding: RunBinding,
     revision: u64,
+    terminal_owner: Option<NativeTerminalOwnerBinding>,
 }
 
 pub(super) struct OwnerRunObservation<'a> {
@@ -118,6 +120,7 @@ impl RetainedIntelligenceRun {
                 deadline_ms: receipt.deadline_ms,
             },
             revision: receipt.revision,
+            terminal_owner: None,
         })
     }
 
@@ -178,6 +181,43 @@ impl RetainedIntelligenceRun {
         }
     }
 
+    /// Retain the complete owner before Enter can commit without a reply.
+    pub(super) fn prepare_terminal_owner(
+        &mut self,
+        owner: &NativeOwnerBinding,
+    ) -> Result<NativeTerminalOwnerBinding, String> {
+        if *owner != self.owner_binding(owner.request_digest.clone()) {
+            return Err("terminal owner does not match the original handoff".to_string());
+        }
+        let prepared = NativeTerminalOwnerBinding {
+            owner: owner.clone(),
+            owner_revision: self.revision,
+            authority_epoch: self.binding.authority_epoch,
+            fence_digest: self.binding.fence_digest.clone(),
+            deadline_ms: self.binding.deadline_ms,
+            effect_entered: false,
+        };
+        if let Some(current) = &self.terminal_owner
+            && current != &prepared
+        {
+            return Err(
+                "terminal owner preparation cannot replace its retained identity".to_string(),
+            );
+        }
+        self.terminal_owner = Some(prepared.clone());
+        Ok(prepared)
+    }
+
+    /// The original Enter revision is retained even after cancellation. The
+    /// durable writer advances only from an exact journaled State winner.
+    pub(super) fn entered_terminal_owner(&self) -> Result<NativeTerminalOwnerBinding, String> {
+        self.terminal_owner
+            .as_ref()
+            .filter(|owner| owner.effect_entered)
+            .cloned()
+            .ok_or_else(|| "terminal owner has no verified effect entry".to_string())
+    }
+
     pub(super) fn accept_effect_dispatch(
         &mut self,
         binding: &NativeOwnerBinding,
@@ -190,10 +230,19 @@ impl RetainedIntelligenceRun {
             || receipt.reason.is_some()
             || receipt.idempotent
             || self.revision.checked_add(/*rhs*/ 1) != Some(receipt.owner_revision)
+            || self.terminal_owner.as_ref().is_some_and(|owner| {
+                owner.owner != *binding
+                    || owner.effect_entered
+                    || owner.owner_revision != self.revision
+            })
         {
             return Err("Agentd did not newly commit this exact durable effect entry".to_string());
         }
         self.revision = receipt.owner_revision;
+        if let Some(owner) = self.terminal_owner.as_mut() {
+            owner.owner_revision = receipt.owner_revision;
+            owner.effect_entered = true;
+        }
         Ok(())
     }
 

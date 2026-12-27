@@ -51,6 +51,8 @@ impl NativeJournal {
                 pre_dispatch_stop: None,
                 owner_binding: None,
                 owner_abort: None,
+                terminal_owner: None,
+                terminal_publication: None,
                 dispatch_rejection: None,
                 observation: None,
                 execution_binding: None,
@@ -79,6 +81,10 @@ impl NativeJournal {
             }
             Event::BindExecution { request_id, .. }
             | Event::BindOwner { request_id, .. }
+            | Event::BindTerminalOwner { request_id, .. }
+            | Event::TerminalPublicationFailed { request_id, .. }
+            | Event::TerminalPublicationAcknowledged { request_id, .. }
+            | Event::TerminalStateWinner { request_id, .. }
             | Event::PrepareOwnerAbort { request_id, .. }
             | Event::AcknowledgeOwnerAbort { request_id, .. }
             | Event::Dispatch { request_id, .. }
@@ -117,6 +123,30 @@ impl NativeJournal {
                 }
                 binding.validate()?;
                 record.owner_binding = Some(binding);
+            }
+            Event::BindTerminalOwner { binding, .. } => {
+                apply_terminal_owner(record, binding)?;
+            }
+            Event::TerminalPublicationFailed {
+                publication_digest,
+                error_digest,
+                ..
+            } => {
+                apply_terminal_publication_failure(record, &publication_digest, &error_digest)?;
+            }
+            Event::TerminalPublicationAcknowledged {
+                publication_digest,
+                owner_revision,
+                ..
+            } => {
+                apply_terminal_publication_ack(record, &publication_digest, owner_revision)?;
+            }
+            Event::TerminalStateWinner {
+                publication_digest,
+                winner,
+                ..
+            } => {
+                apply_terminal_state_winner(record, &publication_digest, winner)?;
             }
             Event::PrepareOwnerAbort {
                 binding, reason, ..
@@ -342,6 +372,7 @@ impl NativeJournal {
             }
         }
         validate_owner_state(record)?;
+        validate_terminal_state(record)?;
         record.revision = record
             .revision
             .checked_add(1)

@@ -105,6 +105,8 @@ impl DurableInferenceControl {
             && previous.turn_id == updated.turn_id
             && previous.observation == updated.observation
             && previous.protected_output == updated.protected_output
+            && previous.terminal_owner == updated.terminal_owner
+            && previous.terminal_publication == updated.terminal_publication
         {
             return Ok(previous.clone());
         }

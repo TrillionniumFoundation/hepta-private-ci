@@ -136,6 +136,15 @@ impl NativeIntelligenceClosedLoopHostV1 {
             };
             result.map_err(|e| run.fail(e))?
         };
+        let journal = control.journal_mut().map_err(|error| run.fail(error))?;
+        let current = journal
+            .native_record(&handoff.run_id)
+            .ok_or_else(|| run.fail("original native terminal record is absent"))?;
+        // Returning a conservative provider fact does not certify a terminal
+        // Agentd outcome. Recheck the exact current outbox ACK before evidence
+        // or learning can treat that fact as a committed owner outcome.
+        super::terminal_publication::ensure_outcome_qualified(current)
+            .map_err(|error| run.fail(error))?;
         drop(control);
         // Reuse the actual driver's normalized authority/correlation check.
         // A late provider Completed cannot erase cancellation or owner loss.
