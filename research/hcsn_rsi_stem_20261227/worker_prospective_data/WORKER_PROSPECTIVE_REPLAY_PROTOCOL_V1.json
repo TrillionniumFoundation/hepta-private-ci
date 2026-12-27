@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.worker.prospective-observation-replay.v1",
+  "status": "preregister_before_new_window_outcomes",
+  "capture_job": "1a2b761e2ad-d253-3d7c2",
+  "capture_dir": "/home/alex/hcsn_stem49878/worker_observer_v1/capture_20261227_60m",
+  "collector_sha256": "c576d99b54b548e7ff96764bf1441c86c2d296a1fcbdc65c95a1c1f456b5f661",
+  "freeze_rule": "First fsync this exact protocol and directory, then record same-host monotonic cutoff in an immutable freeze receipt. Every included execution's first START observation must have sequence > frozen prefix sequence AND monotonic time > that post-protocol-fsync cutoff.",
+  "already_exposed_minimum_exclusion": {"observer_records":44,"terminal_results":10,"all_earlier_than_actual_freeze_also_excluded":true},
+  "models_frozen_before_cutoff": {
+    "worker100M": {"path":"/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_transfer/worker_cost_model.pt","sha256":"99ad509432a551ecd55e5c8aa7f637a566666578f62b645e4af8f0dcb96f70de"},
+    "metadata_head": {"path":"/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/head_patch.npz","sha256":"4d5c3ee98f2b5638e8cd051c72632bf8be525009c0c39498a5810e36e3e3a4d1"},
+    "metadata_selection": {"path":"/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/selection.json","sha256":"81de305f04ebfb49aa5d129266535fef9cfb8c2e86285805dfb5ddee87e1353e"},
+    "normalization_plan": {"path":"/home/alex/hcsn_stem49878/worker_cost_phase_v1/plan.json","sha256":"f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393"}
+  },
+  "normalization": "Use frozen plan.final.normalization only. Worker runtime consumes features_raw. Metadata baseline consumes normalize(raw,norm)[0], the unclipped normalized values. No future-window refit or calibration.",
+  "source_finalization": "Require final summary and source hash-chain. Primary evaluation masks require gap_free_duration_complete=true; source failure is reported, never silently repaired.",
+  "physical_rows": "One row per execution identity whose first observed START is strictly after both cutoffs. Reject duplicate/inconsistent identity; no row from the already exposed prefix.",
+  "input_schema": {
+    "features_raw":"float64[N,16]",
+    "feature_mask":"bool[N,16]",
+    "features_fixed":"float32[N,16], deterministic v1 unit transforms only",
+    "columns":["exe_python","exe_shell","exe_build_tool","exe_repository_tool","exe_filesystem_inspection","exe_system_tool","exe_other_language_runtime","exe_hepta_binary","timeout_seconds","cpu_quota_percent","memory_max_bytes","nice","present_timeout_seconds","present_cpu_quota_percent","present_memory_max_bytes","present_nice"],
+    "availability":"Only fields in that immutable START observation. No ending state, duration, future outcome, queue-load guess or inferred resource consumption in input.",
+    "presence":"Archived scalar field available, not necessarily explicitly supplied by the user. Missing resource zero placeholder has false mask and presence=0.",
+    "validation":"Exact known executable class and v1 resource ranges; invalid input remains flagged, never repaired using terminal metadata."
+  },
+  "targets": {
+    "duration_ms":"float64, same authoritative uncensored supervisor wall elapsed; unknown/censored NaN",
+    "log_duration":"float64 log1p(duration_ms/1000), normal qualified outcomes only",
+    "exit_nonzero":"int8 0/1 for qualified normal exit; otherwise -1",
+    "label_available_at":"terminal_observed sequence and observer monotonic/wall time, strictly after target START and first terminal-presence record",
+    "censoring":"Timeout/cancel/signal/launch failure/unknown/pending remain separate dispositions. No zero fill, ordinary negative label or inferred survival bound.",
+    "horizon":"No terminal observed by capture end means label_not_observed_by_horizon, not exact duration or known task failure."
+  },
+  "cohorts": {
+    "primary_all_future":"After-cutoff new physical executions with collector candidate=true, valid input/identity, witnessed normal qualified outcome, consistent receipt interval, and complete gap-free capture.",
+    "secondary_new_group_relative_to_checked_history":"Primary rows whose request group was absent from checked historical TRAIN/development and all pre-freeze observer STARTs. If empty, report empty without relaxing rules.",
+    "interpretation":"Primary is future physical-execution replay, not unseen-request-type or unseen-task-family validation. Repeat groups retain each execution's outcome and are separately group-weighted."
+  },
+  "historical_overlap": {
+    "source_npz":"/home/alex/hcsn_stem49878/rsi_worker_cost/hepta_worker_cost_v1.npz",
+    "sha256":"cefbf1043cd34b9a2b269b6039197a98eacfd98f6b381f5e55cbb56f91148405",
+    "read_scope":"train_indices and development_indices, then request_group_id/source_id at those rows only; no old test arrays, features or labels; no historical target values",
+    "group_mapping":"sha256(UTF8('pocket4:' + observer request_digest)) to match historical request_group_id",
+    "flags":["historical_train_group_overlap","historical_development_group_overlap","prefreeze_observer_group_overlap","historical_train_or_development_execution_overlap"],
+    "old_test_overlap":"not inspected / unknown, never encoded as false",
+    "semantic_task_family_overlap":"unknown"
+  },
+  "fixed_metrics_for_root_ABI": ["log_MSE","log_MAE","Brier","binary_log_loss_nats","request_group_mean_log_MSE","request_group_mean_Brier","raw_backtransformed_log_location_MAE_ms"],
+  "metric_scope":"Report paired fixed-model and fixed-metadata-baseline errors on identical masks; counts/group counts and censoring always accompany metrics. Empty cohorts stay unavailable. No post-outcome threshold/alpha/checkpoint/normalizer/cohort tuning.",
+  "provenance_arrays":["source_id","request_group_id","start_sequence","first_terminal_presence_sequence","label_sequence","start_observed_monotonic_ns","label_observed_monotonic_ns","start_observed_wall_unix_ns","label_observed_wall_unix_ns","source_start_record_sha256","source_terminal_record_sha256","disposition","input_valid","duration_mask","exit_nonzero_mask","primary_indices","new_group_indices"],
+  "no_online_prediction":true,
+  "not_prelaunch_decision":true,
+  "no_T1_trade_or_collector_changes":true,
+  "output_dir":"/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1"
+}

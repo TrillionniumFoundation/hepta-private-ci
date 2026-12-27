@@ -1,0 +1,32 @@
+{
+  "source_hashes": {
+    "export_worker_prospective_replay_v1.py": "c831263692b8751cc2828f869db8a7bcbbe805bdd8589090455a0ee981e4c036",
+    "verify_worker_prospective_replay_v1.py": "33cf7d622c530ba718855eea221dae65e6cf0706bcc32e0c998680750e6f8b04",
+    "qualify_worker_prospective_replay_v1.py": "21d93c6acaf9f0345fac6e7281547eeca9491d4c50281f0ab15f7114be1d9fdb"
+  },
+  "started_wall_ns": 1798375085219702606,
+  "steps": [
+    {
+      "script": "qualify_worker_prospective_replay_v1.py",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"scope\": \"synthetic qualification only, no real future outcomes read\", \"checks\": {\"strict_both_cutoffs\": true, \"all_pre_cutoff_and_equal_boundary_rows_excluded\": true, \"new_normal_execution_primary_and_secondary\": true, \"repeated_group_preserves_physical_primary_but_not_novel\": true, \"censored_and_pending_labels_are_unknown\": true, \"completed_short_job_not_scored\": true, \"invalid_input_not_repaired_or_scored\": true, \"historical_physical_execution_excluded\": true, \"missing_resource_has_zero_false_mask_and_presence\": true, \"missing_start_time_has_explicit_sentinel_and_no_label\": true, \"all_unknown_log_targets_are_nan\": true, \"old_test_overlap_stays_unknown\": true, \"duration_units_and_transform\": true, \"numeric_arrays_have_no_object_dtype\": true, \"incomplete_capture_not_promoted_to_primary\": true, \"independent_identity_and_membership_verification\": true, \"reject_poisoned_source_id\": true, \"reject_poisoned_request_group_id\": true, \"reject_poisoned_execution_id\": true, \"reject_poisoned_historical_train_group_overlap\": true, \"reject_poisoned_prefreeze_observer_group_overlap\": true, \"historical_reader_opens_no_test_or_target_members\": true, \"historical_selected_rows_only\": true, \"independent_historical_reader_only_train_dev_metadata\": true}, \"exporter_sha256\": \"c831263692b8751cc2828f869db8a7bcbbe805bdd8589090455a0ee981e4c036\", \"verification_script_sha256\": \"33cf7d622c530ba718855eea221dae65e6cf0706bcc32e0c998680750e6f8b04\", \"qualification_script_sha256\": \"21d93c6acaf9f0345fac6e7281547eeca9491d4c50281f0ab15f7114be1d9fdb\", \"old_worker_test_accessed\": false, \"gpu_used\": false}\n",
+      "stderr": ""
+    },
+    {
+      "script": "export_worker_prospective_replay_v1.py",
+      "returncode": 0,
+      "stdout": "{\"dataset_path\": \"/home/alex/hcsn_stem49878/worker_observer_v1/replay_20261227_v1/worker_prospective_replay_v1.npz\", \"dataset_sha256\": \"224a1edf83d5783e8c57f1b0dd0d9f8d36cd926cc41a0c494e703e53c502c79e\", \"rows\": 214, \"primary_labeled_executions\": 207, \"new_group_labeled_executions\": 206, \"capture_complete\": true}\n",
+      "stderr": ""
+    },
+    {
+      "script": "verify_worker_prospective_replay_v1.py",
+      "returncode": 0,
+      "stdout": "{\"verified\": true, \"dataset_sha256\": \"224a1edf83d5783e8c57f1b0dd0d9f8d36cd926cc41a0c494e703e53c502c79e\", \"rows\": 214, \"primary_labeled_executions\": 207, \"new_group_labeled_executions\": 206, \"excluded_prefix_and_cutoff_verified\": true, \"raw_inputs_exactly_equal_first_seen_START\": true, \"label_availability_and_units_verified\": true, \"censored_unknown_masking_verified\": true, \"new_group_mask_formula_verified\": true, \"opaque_id_mappings_independently_reconstructed\": true, \"historical_and_prefreeze_memberships_independently_recomputed\": true, \"historical_metadata_read_audit\": [{\"member\": \"train_indices.npy\", \"rows\": 39974}, {\"member\": \"request_group_id.npy\", \"selected_partition\": \"train\", \"rows\": 39974}, {\"member\": \"source_id.npy\", \"selected_partition\": \"train\", \"rows\": 39974}, {\"member\": \"development_indices.npy\", \"rows\": 6682}, {\"member\": \"request_group_id.npy\", \"selected_partition\": \"development\", \"rows\": 6682}, {\"member\": \"source_id.npy\", \"selected_partition\": \"development\", \"rows\": 6682}], \"old_worker_test_read\": false, \"models_run\": 0, \"verification_script_sha256\": \"33cf7d622c530ba718855eea221dae65e6cf0706bcc32e0c998680750e6f8b04\"}\n",
+      "stderr": ""
+    }
+  ],
+  "models_run": 0,
+  "protocol_changed": false,
+  "completed": true,
+  "finished_wall_ns": 1798376582031998298
+}

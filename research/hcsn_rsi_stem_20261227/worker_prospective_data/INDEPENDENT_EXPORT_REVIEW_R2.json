@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.worker.prospective-source-independent-review.v2",
+  "verdict": "Identified exporter robustness and independent-verification gaps closed on pinned r2 sources.",
+  "source_bindings": {
+    "export_worker_prospective_replay_v1.py": "c831263692b8751cc2828f869db8a7bcbbe805bdd8589090455a0ee981e4c036",
+    "verify_worker_prospective_replay_v1.py": "33cf7d622c530ba718855eea221dae65e6cf0706bcc32e0c998680750e6f8b04",
+    "qualify_worker_prospective_replay_v1.py": "21d93c6acaf9f0345fac6e7281547eeca9491d4c50281f0ab15f7114be1d9fdb"
+  },
+  "prior_review_sha256": "44bfd5b735e5cd9bfb50463a0e23f113267636aa00077ec5207b916ebb6d0aa6",
+  "observer_17_checks_reused_with_unchanged_source": true,
+  "changed_export_verifier_checks": {
+    "strict_both_cutoffs": true,
+    "all_pre_cutoff_and_equal_boundary_rows_excluded": true,
+    "new_normal_execution_primary_and_secondary": true,
+    "repeated_group_preserves_physical_primary_but_not_novel": true,
+    "censored_and_pending_labels_are_unknown": true,
+    "completed_short_job_not_scored": true,
+    "invalid_input_not_repaired_or_scored": true,
+    "historical_physical_execution_excluded": true,
+    "missing_resource_has_zero_false_mask_and_presence": true,
+    "missing_start_time_has_explicit_sentinel_and_no_label": true,
+    "all_unknown_log_targets_are_nan": true,
+    "old_test_overlap_stays_unknown": true,
+    "duration_units_and_transform": true,
+    "numeric_arrays_have_no_object_dtype": true,
+    "incomplete_capture_not_promoted_to_primary": true,
+    "independent_identity_and_membership_verification": true,
+    "reject_poisoned_source_id": true,
+    "reject_poisoned_request_group_id": true,
+    "reject_poisoned_execution_id": true,
+    "reject_poisoned_historical_train_group_overlap": true,
+    "reject_poisoned_prefreeze_observer_group_overlap": true,
+    "historical_reader_opens_no_test_or_target_members": true,
+    "historical_selected_rows_only": true,
+    "independent_historical_reader_only_train_dev_metadata": true
+  },
+  "unchanged_protocol_sha256": "d644659cbff07546a43ee21eeebee605734f0810d0b58de89894be1551d1727f",
+  "cutoff_sequence_exclusive": 260,
+  "cutoff_monotonic_exclusive": 36733712809418,
+  "resolved": [
+    "Missing producer START retains non-supervised row with -1 timestamp.",
+    "Three identity digests and TRAIN/dev/prefreeze overlap independently recomputed.",
+    "Poisoned identity/overlap fixtures rejected.",
+    "All unmeasured log_duration targets remain NaN."
+  ],
+  "reviewed_directory_modified": false,
+  "prospective_capture_or_export_targets_read": false,
+  "old_test_arrays_or_labels_read": false,
+  "gpu_used": false,
+  "operational_note_from_data_owner": "Old exporter was staged, never launched. R2 uses a separate code_r2 directory.",
+  "limitation": "No actual future cohort support or metrics assessed. Separate training-job operational monitoring continues."
+}
