@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 pairlog
+exports(log_lower)
+fn log_lower(gross:u64) -> (u64) effects(trap) entry(entry)
+block entry(gross:u64)
+  smallest:u64 = const() {"value":10000000}
+  largest:u64 = const() {"value":200000000}
+  a:bool = compare.ge(gross,smallest)
+  b:bool = compare.le(gross,largest)
+  valid:bool = bool.and(a,b)
+  branch valid price(gross) invalid()
+block price(g:u64)
+  scale:u64 = const() {"value":100000000}
+  carry:u64 = const() {"value":900000000}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  below:bool = compare.lt(g,scale)
+  small:u64 = select(below,g,scale)
+  big:u64 = select(below,scale,g)
+  magnitude:u64 = int.sub.checked(big,small)
+  square:u64 = int.mul.checked(magnitude,magnitude)
+  denom:u64 = int.mul.checked(two,small)
+  offset:u64 = int.sub.checked(denom,one)
+  numerator:u64 = int.add.checked(square,offset)
+  penalty:u64 = int.div.checked(numerator,denom)
+  shifted:u64 = int.add.checked(carry,g)
+  result:u64 = int.sub.checked(shifted,penalty)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
