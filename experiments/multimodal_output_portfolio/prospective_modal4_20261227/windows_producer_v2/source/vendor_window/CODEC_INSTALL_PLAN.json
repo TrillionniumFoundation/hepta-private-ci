@@ -1,0 +1,77 @@
+{
+  "schema": "natural400.minimal-codec-install-plan.v1",
+  "profile": "independent offline codec environment; not the full39-package encoder environment",
+  "base_python": {
+    "path": "/usr/bin/python3.12",
+    "version": "3.12.3",
+    "bytes": 8014048,
+    "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+  },
+  "venv_module": {
+    "path": "/usr/lib/python3.12/venv/__init__.py",
+    "bytes": 26491,
+    "sha256": "cddaaaf2e6c4251f0235dbdbad6bb76e79240008dce0015ac69d689f2db61420"
+  },
+  "packages": {
+    "av": "19.1.0",
+    "numpy": "2.4.6",
+    "pip": "24.0"
+  },
+  "wheels": [
+    {
+      "name": "pip",
+      "version": "24.0",
+      "filename": "pip-24.0-py3-none-any.whl",
+      "path": "/usr/share/python-wheels/pip-24.0-py3-none-any.whl",
+      "bytes": 1756974,
+      "sha256": "e995a37590643450898cfa5bd5113831a547506cd545c335a409339d0c1e87ab",
+      "provenance": "existing OS distribution wheel; NOT the missing PyPI ba0d wheel"
+    },
+    {
+      "name": "av",
+      "version": "19.1.0",
+      "filename": "av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/wheelhouse/av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl",
+      "bytes": 29627860,
+      "sha256": "11b038fd6a842030fb7d2bc9bb43c1fe3fe57009f98fe7c9ac9a5c26e1c4c190",
+      "provenance": "complete V2 wheel retained before later Pillow failure"
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.6",
+      "filename": "numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/wheelhouse/numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 16645538,
+      "sha256": "90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853",
+      "provenance": "complete V2 wheel retained before later Pillow failure"
+    }
+  ],
+  "installation": {
+    "create_only_venv": true,
+    "system_site_packages": false,
+    "with_pip": false,
+    "copies": true,
+    "local_pip_wheel_bootstrap": true,
+    "no_index": true,
+    "no_dependencies": true,
+    "require_hashes": true,
+    "no_cache": true,
+    "no_compile": true,
+    "normal_network_calls": 0
+  },
+  "limits": {
+    "normal_seconds": 420,
+    "child_seconds": {
+      "venv": 60,
+      "pip": 180,
+      "probe": 60
+    },
+    "cpu_percent": 100,
+    "nice": 15,
+    "memory_bytes": 2147483648,
+    "output_tree_bytes": 536870912,
+    "output_files": 14000,
+    "archive_bytes": 268435456,
+    "min_free_bytes": 1073741824
+  }
+}

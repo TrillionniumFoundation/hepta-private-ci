@@ -1,0 +1,56 @@
+{
+  "candidate_imports": 0,
+  "decision": "NO_DEFINITE_MATHEMATICAL_BLOCKER_IN_STATED_REAL_SPD_RADIAL_SCOPE",
+  "full_text_read": [
+    "THEORY_ZH.md",
+    "exact_checks.py",
+    "EXACT_CHECKS.json"
+  ],
+  "independent_review_method": "Direct algebraic proof audit plus full static source/output inspection; JSON identity/count checks only.",
+  "narrative": {
+    "bytes": 7649,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_covariance_canonical_stencil_peer_v1/REVIEW_ZH.md",
+    "sha256": "366706e2340be1d3fbc8241f7dcb7b1abb536c41bb37d07bec3adc881a813055"
+  },
+  "new_scientific_model_native_GPU_target_calls": 0,
+  "nonblocking_scope_clarifications": [
+    "Matrix G_C uses full symmetric Frobenius coordinates; packed-triangle parameterization requires combining off-diagonal entries.",
+    "Proposition5 dimension refers to the support ambient space, not automatically the original Brownian m when canonical nodes live in R^d.",
+    "Uniform Taylor constants need the relevant lower derivative and coefficient bounds on the comparison domain."
+  ],
+  "not_proved_or_checked": [
+    "General DPP/viscosity comparison or arbitrary admissible strong-control equivalence",
+    "IEEE bitwise covariance identity or floating Cholesky/root/gradient stability",
+    "GPU/native implementation, global training optimization, or current four-modal experiment convergence"
+  ],
+  "originals_unchanged": true,
+  "saved_author_checks": 154,
+  "saved_author_checks_reexecuted": false,
+  "schema": "repo_audit.covariance-canonical-stencil-math-peer.v1",
+  "source_pins": {
+    "EXACT_CHECKS.json": {
+      "bytes": 15477,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_covariance_canonical_stencil_v1/EXACT_CHECKS.json",
+      "sha256": "dee587832c6c42166cfe1e9de1b568f2185c604faf207399593230a8a225cd50"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 6492,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_covariance_canonical_stencil_v1/THEORY_ZH.md",
+      "sha256": "e76bcfa80d389dedfd25e2f0416dfbfbf94f918a2629a2d0180e416bf61acedb"
+    },
+    "exact_checks.py": {
+      "bytes": 7254,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_covariance_canonical_stencil_v1/exact_checks.py",
+      "sha256": "f2c55bad75b470dc38e4278012380682bf64692ca18761943521ce67c7407e2f"
+    }
+  },
+  "verified_claims": [
+    "Positive-definite covariance gives unique positive-diagonal lower factor and identical ordered nodes under right orthogonal factor changes.",
+    "Node denominator 2 sqrt(dh) and covariance hC are paired correctly.",
+    "CFL 16 d nu^2 h <= 27 gives nonnegative partials and sup Lipschitz factor 1/(1+beta h).",
+    "Phi lower/half-diagonal followed by symmetric projection gives the full Frobenius adjoint; G_Sigma=2 G_C Sigma.",
+    "Output-to-node-to-factor chain has correct signs and sqrt(dh) scale.",
+    "Factor and output perturbation coefficients are valid along the uniformly SPD comparison segment.",
+    "Finite nonzero-support measures in ambient dimension >=2 cannot have full orthogonal invariance."
+  ]
+}
