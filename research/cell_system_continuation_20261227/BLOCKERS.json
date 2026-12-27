@@ -78,7 +78,7 @@
       "source_commit": "ac7392bcb1ea30c990759778b4f0715e89fc894f",
       "evidence": "t4/RESULTS.zh-CN.md",
       "result": "Local frozen v2 completed: 9216 actual native calls, 4608 curve rows, 96 parameter chains; independent record reconstruction and assessment residual <=1.39e-17.",
-      "scope": "Unit propagation beats correct recursive gradient in all 24 families under frozen raw learning rate. Direction-versus-magnitude confound requires a new frozen experiment; no superiority claim."
+      "scope": "Raw unit propagation wins all 24 families. The new source-frozen T5 equal-step comparison is now executed separately and does not establish stable recursive-credit superiority; T4 source and negative outcome retained."
     },
     {
       "id": "worker-neuron-owner-publication",
@@ -89,10 +89,19 @@
     },
     {
       "id": "T5-equal-step-source-freeze",
-      "status": "source_frozen_execution_requested",
+      "status": "verified_with_stated_scope",
       "commit": "781f9b6a390f4c5bef07219d1363055d9b66efc8",
-      "result": "New 24 families, raw and normalized optimizer groups, exact integer norm gate; 20 actual preparatory native calls passed. Frozen source submitted to Colab after explicit resource discovery.",
-      "scope": "No T5 learning outcome yet. The current-point first-order theorem does not imply finite-trajectory or assessment superiority."
+      "result": "Completed and released owned Colab runtime; 18,432 native calls, 192 parameter chains, 4,608 normalized integer-step gates and six bootstrap summaries independently checked. Primary mean +7.18116e-5, 16 wins/8 losses; 95% descriptive interval includes zero.",
+      "scope": "Known finite-model development comparison; no stable superiority, learned PRED, production adoption or complete lifetime net-benefit claim.",
+      "evidence": "t5/RESULTS.zh-CN.md"
+    },
+    {
+      "id": "estimated-model-credit-bounds",
+      "status": "verified_with_stated_scope",
+      "source_commit": "79396c9c5dbb388902a2b6a002d5dd70be391d30",
+      "evidence": "estimated_model_credit/RESULTS.zh-CN.md",
+      "result": "Deterministic value/gradient/Hessian and actual finite-step bounds; 162 exact model comparisons, 324 second-order Jet comparisons, 1296 requested/actual increments, four omitted-term negative controls.",
+      "scope": "Fixed two-state PRED model while editing policy head; finite exact checks do not validate actual data's Markov assumptions or statistical confidence calibration."
     }
   ],
   "open_items": [
@@ -115,14 +124,14 @@
       "description": "Relevant representation, memory and calibrated future prediction",
       "acceptance": "Independent complete task streams improve prediction and utility at matched budget.",
       "status": "open",
-      "current_remaining": "Learned and calibrated PRED channel, useful representation and memory, independently evaluated complete task streams."
+      "current_remaining": "Actual learned and calibrated PRED from observed trajectories, relevant representation and useful memory. Error propagation and finite-step contracts are derived; no real feedback or model-estimation experiment yet."
     },
     {
       "id": "credit-feedback",
       "description": "Grounded NDU modulation, eligibility and behavior propensity",
       "acceptance": "Trace real feedback; compare reference and local updates under valid data support.",
       "status": "open",
-      "current_remaining": "Actual behavior propensity, delayed feedback provenance and estimated q/k remain. T4 completed; source-frozen T5 completed on Colab, was collected and its owned runtime released. Independent result verification is in progress."
+      "current_remaining": "Actual propensity, delayed feedback provenance and estimated PRED q/k remain. T4/T5 known-model experiments and model-error/finite-step derivations are complete in scope; actual learned-model trajectory evaluation is next."
     },
     {
       "id": "native-generator-integration",
