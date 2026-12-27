@@ -1,0 +1,88 @@
+hia-asm.v1 hepta.hia.program.v8 hour
+exports(day_quota,cache_risk,accumulate)
+fn day_quota(prev:u64,after:u64,total:u64,cap:u64) -> (u64) effects(trap) entry(entry)
+block entry(prev:u64,after:u64,total:u64,cap:u64)
+  empty:u64 = const() {"value":0}
+  bound:u64 = const() {"value":3000}
+  a:bool = compare.le(prev,after)
+  b:bool = compare.le(after,total)
+  c:bool = compare.le(cap,total)
+  d:bool = compare.gt(total,empty)
+  e:bool = compare.le(total,bound)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,e)
+  branch valid daily(prev,after,total,cap) bad()
+block daily(start:u64,stop:u64,size:u64,budget:u64)
+  hours:u64 = const() {"value":24}
+  count:u64 = int.sub.checked(stop,start)
+  ok:bool = compare.le(count,hours)
+  branch ok take(start,stop,size,budget) bad()
+block take(first:u64,last:u64,n:u64,q:u64)
+  bot:u64 = int.mul.checked(first,q)
+  top:u64 = int.mul.checked(last,q)
+  low:u64 = int.div.checked(bot,n)
+  high:u64 = int.div.checked(top,n)
+  delta:u64 = int.sub.checked(high,low)
+  ret(delta)
+block bad()
+  refused:u64 = const() {"value":18446744073709551615}
+  ret(refused)
+end
+fn cache_risk(cached:u64,deviation:u64,count:u64,prior:u64) -> (u64) effects(trap) entry(entry)
+block entry(cached:u64,deviation:u64,count:u64,prior:u64)
+  limit:u64 = const() {"value":1000000}
+  days:u64 = const() {"value":28}
+  unit:u64 = const() {"value":1}
+  strength:u64 = const() {"value":256}
+  x:bool = compare.le(cached,limit)
+  n:bool = compare.le(count,days)
+  lo:bool = compare.ge(prior,unit)
+  hi:bool = compare.le(prior,strength)
+  xn:bool = bool.and(x,n)
+  w:bool = bool.and(lo,hi)
+  valid:bool = bool.and(xn,w)
+  branch valid cap(cached,deviation,count,prior,limit) bad()
+block cap(cache:u64,dev:u64,m:u64,p:u64,maxval:u64)
+  largest:u64 = int.mul.checked(m,maxval)
+  within:bool = compare.le(dev,largest)
+  branch within score(cache,dev,m,p) bad()
+block score(load:u64,d:u64,k:u64,a:u64)
+  price:u64 = const() {"value":20}
+  scale:u64 = const() {"value":1024}
+  four:u64 = const() {"value":4}
+  shifted:u64 = int.add.checked(load,price)
+  prior_mass:u64 = int.mul.checked(a,shifted)
+  error_mass:u64 = int.mul.checked(d,four)
+  mass:u64 = int.add.checked(prior_mass,error_mass)
+  top:u64 = int.mul.checked(mass,scale)
+  bottom:u64 = int.add.checked(k,a)
+  key:u64 = int.div.checked(top,bottom)
+  ret(key)
+block bad()
+  refused:u64 = const() {"value":18446744073709551615}
+  ret(refused)
+end
+fn accumulate(current:u64,score:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(current:u64,score:u64,weight:u64)
+  mass:u64 = const() {"value":4096}
+  maximum:u64 = const() {"value":4096000000}
+  limit:u64 = const() {"value":16777216000000}
+  a:bool = compare.le(weight,mass)
+  b:bool = compare.le(score,maximum)
+  c:bool = compare.le(current,limit)
+  ab:bool = bool.and(a,b)
+  good:bool = bool.and(ab,c)
+  branch good step(current,score,weight,limit) bad()
+block step(existing:u64,risk:u64,w:u64,threshold:u64)
+  term:u64 = int.mul.checked(risk,w)
+  value:u64 = int.add.checked(existing,term)
+  legal:bool = compare.le(value,threshold)
+  branch legal ok(value) bad()
+block ok(out:u64)
+  ret(out)
+block bad()
+  refused:u64 = const() {"value":18446744073709551615}
+  ret(refused)
+end
