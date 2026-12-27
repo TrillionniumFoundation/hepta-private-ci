@@ -85,7 +85,9 @@ async fn compaction_runtime_preserves_distinct_authenticated_process_and_writer_
     let state = AgentdState::new(identity, registry, /*event_capacity*/ 128)?;
     owner.reconcile_once(&state).await?;
     assert_eq!(bound.recovery_anchor().await?, before);
-    fixture.live.store(false, std::sync::atomic::Ordering::SeqCst);
+    fixture
+        .live
+        .store(false, std::sync::atomic::Ordering::SeqCst);
     assert!(matches!(
         owner.reconcile_once(&state).await,
         Err(AgentdError::ProductionWriter(

@@ -8,6 +8,8 @@ The current candidate has three separate surfaces:
 2. `DurableOperationStore` in that crate is a standalone SQLite operation/outbox owner, with a separate destination transaction dedupe primitive. A product must explicitly compose this owner; it is not the Agentd default.
 3. The integrated durable owner reuses the existing per-Agent CognitiveStore SQLite owner in `codex-rs/hepta-memory`; it does not create a second operation database or execution spine.
 
+One logical operation selects exactly one persistence owner. There is no implicit conversion or dual-write bridge between `DurableOperationIntentV1` and the product path; migration must enter a canonical `OperationIntentV1` as an explicit new migration operation.
+
 The reference and integrated-owner authority-free contract is `OperationIntentV1`. Its semantic digest binds operation id, subject id, destination id, exact payload digest, scope digest, policy generation and optional expected predecessor. Exact semantic replay is idempotent; reusing an operation id with changed semantics conflicts.
 
 ## Public symbols and source bindings
@@ -35,6 +37,8 @@ a substitute for semantic identity. The two intent types are not interchangeable
 
 - immutable operation schema: `codex-rs/hepta-memory/migrations/0011_kernel_operations.sql`;
 - durable dispatch-claim schema: `codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql`;
+- immutable destination terminal-proof schema: `codex-rs/hepta-memory/migrations/0017_kernel_operation_destination_terminal.sql`;
+- full proof-identity no-reinsert guard: `codex-rs/hepta-memory/migrations/0025_kernel_operation_destination_insert_guard.sql`;
 - atomic operation/event/outbox publication and journal recovery: `codex-rs/hepta-memory/src/local_lease_outbox.rs`;
 - bounded durable claim lease/attempt/backoff/takeover: `codex-rs/hepta-memory/src/operation_claims.rs`;
 - production writer and final-use dispatch: `codex-rs/hepta-memory/src/production_writer.rs`;
@@ -77,11 +81,25 @@ SQLite is required to be WAL with `synchronous=FULL`. Source tests cover atomic 
 
 `ProductionDispatchRequest` carries operation subject, destination, scope digest, policy generation, complete `OperationIntentV1` semantic digest, optional expected predecessor, exact payload digest and operation idempotency identity. `ProductionFinalUseOutboxDispatcher` consumes `kernel.authority` final-use authority immediately before target entry. The legacy direct dispatcher is crate-private and is not a product API.
 
-`CognitiveSourceOutboxTarget` reconstructs `OperationIntentV1`, verifies its semantic digest, begins a destination-owned `BEGIN IMMEDIATE` transaction, checks predecessor/CAS inside that transaction, and returns deterministic `NotApplied` for a mismatch. Queue or transport acknowledgement never proves terminal success. Lost acknowledgement is reconciled through the destination-owned observer without redispatch.
+The existing compatibility `dispatch_verified` implementation retains
+`with_verified_use_async(...).await` across the target future, including
+completion, cancellation and unwind. Managed production owners retain their
+concrete sealed protected-entry path and its synchronous effect boundary;
+source composition alone does not qualify a physical target. The async caller
+remains explicitly registered in `CALLERS.toml` and
+`KERNEL_AUTHORITY_BOUNDARIES.json`. A pre-entry authority error does not
+permit an uncertain entered effect to be reclassified or resent.
+
+`CognitiveSourceOutboxTarget` reconstructs `OperationIntentV1`, verifies its semantic digest, begins a destination-owned `BEGIN IMMEDIATE` transaction, and checks predecessor/CAS inside that transaction. Success commits an operation-bound `Applied` proof with the source row; a deterministic predecessor mismatch commits an operation-bound `NotApplied` proof. Migration `0017` binds each proof to destination, scope and operation and rejects updates and deletes. The observer first reads this proof. For compatibility with an existing source row, it can also return `Applied` after an exact match of owner, scope, kind, content, content digest and observation time. No proof and no matching source identity remains `Indeterminate`; conflicting semantics is `Quarantined`, and read errors remain `Unavailable`. Mere absence never proves `NotApplied`. Queue or transport acknowledgement never proves terminal success. Migration `0025_kernel_operation_destination_insert_guard.sql` additionally rejects reinsertion of an existing full proof identity. It is included in the embedded migration sequence; the schema oracle and ordered migration expectation include its additional trigger.
+
+The destination row and terminal proof use the same actual write transaction.
+Its transition-attempt owner is acknowledged only after the real commit or
+rollback returns successfully. Cancellation or failed settlement retains the
+store fence; it does not manufacture a terminal proof.
 
 Current-main `automation.taskflow` is a second producer-owned `OperationIntentV1` / final-use consumer with its own durable effect-dispatch lineage. It is not folded into the CognitiveStore transaction and does not make `kernel.operations` the owner of Automation facts.
 
-`AgentdProductionWriterHost` is final-use-only. Targets are attached with a `FinalUseAuthority`, and product dispatch requires either an externally supplied signed grant or an `AgentdFinalUseGrantProvider` that receives the exact derived `FinalUseBinding`. The Agentd lifecycle accepts `AgentdProductionOperationRuntimeConfig` through `AgentdConfig::with_production_operations(...)`. Runtime construction attaches that configuration to the already recovered writer owner and its live verifier, retaining the same store fence and writer generation. It retains the host in `AgentdState` and registers the observer-only reconciler as a required `RuntimeTasks` task. Daemon shutdown cancels and joins the task, and required-task failure remains visible. Default process-environment startup supplies no production-operation configuration and never synthesizes authority, signing keys or a grant source.
+`AgentdProductionWriterHost` is final-use-only. Targets are attached with a `FinalUseAuthority`, and product dispatch requires either an externally supplied signed grant or an `AgentdFinalUseGrantProvider` that receives the exact derived `FinalUseBinding`. The Agentd lifecycle accepts `AgentdProductionOperationRuntimeConfig` through `AgentdConfig::with_production_operations(...)`. Runtime construction attaches that configuration to the already recovered writer owner and its live verifier, retaining the same store fence and writer generation. It retains the host in `AgentdState` and registers the bounded operation reconciler as a required `RuntimeTasks` task. Each pass calls `reauthorize_pending(256)` before `reconcile(256)`. Reauthorization discovers only internally proved pre-boundary rejections and requests a fresh independently supplied grant; an issuer refusal does not fabricate authority or erase the original proof. Unknown entered outcomes never enter that retry path. `reconcile` itself only observes terminal state, preserving the Notes/Calculator old-destination selectors and bounded fair progress. Daemon shutdown cancels and joins the task, and required-task failure remains visible. Default process-environment startup supplies no production-operation configuration and never synthesizes authority, signing keys or a grant source.
 
 Source composition is implemented; activation remains false until the separately governed authority, host and qualification gates are satisfied.
 
@@ -109,7 +127,7 @@ Compensation is a new authorized operation. Rollback never rewrites an observed 
 
 ## Verification
 
-Current source test identities cover:
+Current source test identities cover the retained boundaries below. They are not execution receipts:
 
 - exact `OperationIntentV1` semantic binding and drift rejection;
 - operation/event/outbox atomic rollback across every injected prepare cut;
@@ -117,7 +135,7 @@ Current source test identities cover:
 - deterministic `SQLITE_FULL` rollback and clean reopen;
 - durable claim attempt/expiry/renewal/takeover semantics;
 - destination semantic-digest reconstruction;
-- predecessor mismatch -> deterministic `NotApplied`;
+- predecessor mismatch -> destination-owned immutable `NotApplied` proof;
 - final-use binding mismatch before target entry;
 - lost acknowledgement -> indeterminate -> observer-only terminal reconciliation;
 - concurrent dispatch exclusion and owner-generation handoff;
@@ -127,6 +145,8 @@ Current source test identities cover:
 - standalone intent/outbox atomicity, safe lease takeover and indeterminate recovery;
 - destination-domain write and dedupe receipt commit/rollback together;
 - standalone migration checksum rejection, terminal tombstones and no resurrection.
+
+The integrated Memory changes require final-candidate verification of the async active-effect fence and the full-identity no-reinsert trigger. The required revocation boundary is zero target entries before admission, and `DispatchInProgress` while an admitted effect is still active. Terminal observation must preserve the exact-row compatibility path and must not infer rejection from absence. These requirements are not new pass receipts.
 
 Exact-head and deterministic synthetic-merge execution receipts remain separate evidence and must be current for the final PR head.
 

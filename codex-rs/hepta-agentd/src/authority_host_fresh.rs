@@ -89,10 +89,10 @@ impl FreshHostCognitiveState {
         &self._writer_lock
     }
 
-    pub(super) fn current_cut(
-        &self,
-        identity: &AgentdIdentity,
-    ) -> io::Result<&CognitiveRecoveryAnchor> {
+    /// Read the captured cut only after checking the exact original identity and
+    /// current Registry Starting record. The returned data grants no publication
+    /// authority and the original writer lock remains retained by this value.
+    pub fn current_cut(&self, identity: &AgentdIdentity) -> io::Result<&CognitiveRecoveryAnchor> {
         if identity.agent_id != self.identity.agent_id
             || identity.spawn_generation != self.identity.spawn_generation
             || identity.fleet_root != self.identity.fleet_root

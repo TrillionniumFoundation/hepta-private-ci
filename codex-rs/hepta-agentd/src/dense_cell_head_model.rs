@@ -237,13 +237,11 @@ impl AgentdSharedReplayHostV1 {
         let current = state.current(&source, owner, || {
             SharedTerminalClockV1::NativeMilliseconds.now()
         })?;
-        let output = state
-            .cache
-            .with_current(
-                current,
-                SharedTerminalClockV1::NativeMilliseconds.now()?,
-                |_| state.artifact.head().evaluate(batch),
-            )??;
+        let output = state.cache.with_current(
+            current,
+            SharedTerminalClockV1::NativeMilliseconds.now()?,
+            |_| state.artifact.head().evaluate(batch),
+        )??;
         let prediction = DenseCellHeadPredictionV1 {
             artifact_id: state.manifest.manifest.artifact_id.clone(),
             manifest_digest: state.manifest.manifest_digest,

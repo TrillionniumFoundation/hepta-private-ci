@@ -221,6 +221,27 @@ generation from that anchor. Cross-host deployment of this backend additionally
 requires a shared filesystem with qualified linearizable lock and fsync
 semantics.
 
+On Unix, both `LockedFileFinalHoldoutCasStoreV1::{create,recover}` and
+`DurableFinalHoldoutJournalV1::{create,recover}` take sole cooperative
+**lock-management authority** over the supplied already-authorized regular file.
+Externally prelocked files and active aliases that lock, unlock, write or act as
+owners are unsupported. Passive descriptor references are supported: they do
+not extend the owner's lock lifetime. After successful acquisition, constructor
+errors and final store destruction explicitly attempt to release the lock.
+This contract does not detect unknown external open-file-description locks.
+A shared process-local device/inode lease registry rejects duplicate library
+owners across both backends; it does not coordinate separately linked copies
+of the library. Unlock failure or registry poisoning quarantines ownership
+rather than permitting unsafe takeover.
+
+Fork-inherited stores cannot perform operations, including external-authority
+CAS. Cached anchor getters are not evidence of current ownership. If the
+registry was initialized before fork, a child must exec before creating new
+stores; child cleanup never explicitly unlocks the parent's lock or accesses
+an inherited registry mutex. Non-Unix owners also explicitly unlock on drop,
+but do not use the Unix process-local alias registry or fork-origin guard.
+No file format, durability ordering or authority requirement changes.
+
 The evaluated-shadow caller now consumes only the sealed `ProductQualificationReceiptV1`, rechecks current trust/dataset/candidate bindings and never re-runs low-level signed admission. This leaves one repository-controlled product qualification spine.
 
 ## 7. Runtime, concurrency and transaction model
@@ -609,7 +630,7 @@ independent resource observer. It requires utility, retention, task coverage,
 negative transfer, latency, memory, communication, training cost, failure and
 rollback metric roles. `CellSplitLifecycleJournalV1` records the bounded
 proposal/evaluation/canary/retention/quarantine/retirement state machine and
-rejects replay after terminal retire or rollback. These APIs produce evidence
+rejects further lifecycle transitions after terminal retire or rollback. These APIs produce evidence
 only; artifact install, CNS route mutation, selection and activation remain
 owned by their respective modules.
 
@@ -629,6 +650,30 @@ ordered producer, qualification and evaluation calls.
 source-simulation fixture for restart, rollback, no-resurrection, dispatch
 fence and resource-budget checks. Its origin and production flags are fixed to
 source simulation; it cannot be used as a target-host or production receipt.
+
+The original `evaluate_cell_split_long_horizon_v1` observation profile uses
+`cell_split_resource_observation_signing_payload_v2`: the resource observer
+attests the joint sealed temporal execution, complete metric vector, ordered
+metric roles and timing. It retains the estimator's independent support domains.
+A signature over the standalone resource receipt is not interchangeable with
+this V2 attestation. The separately named
+`evaluate_cell_split_long_horizon_with_standalone_resource_v1` retains the
+current standalone-resource profile and its own binding checks. The public
+product-owner resource producer above remains a separate explicit entry; neither
+profile is a fallback for the other's failed authentication or validation.
+
+`run_cell_split_automation_v1` and `CellSplitAutomationExecutorV1` retain the
+original bounded observation contract. The separate
+`run_cell_split_dispatch_automation_v1` and `CellSplitDispatchAutomationExecutorV1`
+require typed effect completion observations and preserve unconfirmed recovery
+states instead of repeating an unknown dispatch. Their persistence entries are
+also explicit: `CellSplitTaskFlowJournalOwnerV1` retains the original observation
+journal, while `CellSplitTaskFlowEvidenceJournalOwnerV1` owns the current
+WaitWithEvidence route. Neither decoder is an implicit conversion or fallback.
+Lifecycle terminal data is not an external-effect completion acknowledgement;
+replaying valid terminal history does not permit another lifecycle transition.
+The listed control sources are retained source evidence, not an assertion that
+all historical controls ran on this candidate.
 
 ## 17. Source implementation receipt
 

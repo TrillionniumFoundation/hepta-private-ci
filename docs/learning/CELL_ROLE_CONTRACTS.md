@@ -1,5 +1,14 @@
 # Cell role contracts and staged implementation
 
+The role DTOs now live in `codex-rs/hepta-types`, and the current
+`codex-rs/hepta-cell-roles` crate supplies adapters and typed owner interfaces.
+Keep those implementations when restoring the surrounding owners. Its current
+MemoryRead adapter projects the predecessor state without claiming a new
+commit; the durable state owner still checks the step and persisted bytes.
+Control and learned-runtime interfaces retain their explicit host/backend
+contracts. An adapter result, local record or digest does not establish an
+external effect or grant production authority.
+
 **Status:** design and source-qualification boundary  
 **Scope:** `neuron.runtime`, `memory.retrieval`, `learning.operator`,
 `utility.ndu`, `intuition.policy`, `automation.taskflow`,
@@ -223,8 +232,9 @@ result is a valid terminal outcome when an independent evaluator attests it.
 ## 7. P5: role-specific split and production activation
 
 Do not extend `codex-rs/hepta-types::CellSplitV1` in place with a role field.
-That contract is the existing DecisionCell split semantics and its content
-digest/replay behavior is already qualified. Use `CellDefinitionV2` and bind
+That contract defines the existing DecisionCell split semantics. Preserve its
+content digest and replay behavior; qualification remains bound to the actual
+source and recorded checks. Use `CellDefinitionV2` and bind
 its digest from a versioned split or transition contract. A cross-role split
 must name the parent and child roles, compatibility contract, state transform,
 port transition, objective and evaluation policy.
@@ -272,7 +282,7 @@ These are separate states:
 
 | State | What it proves | What it does not prove |
 | --- | --- | --- |
-| Source qualification | contracts, validators, golden vectors, deterministic replay and negative paths exist in the repository | a target device loaded the artifact, switched routes or improved long term |
+| Source qualification | recorded gates and selected controls passed for an identified source tree and scope | every preserved historical control ran, or a target device loaded the artifact, switched routes or improved long term |
 | Host qualification | a named target host produced signed artifact, route, restart, power-loss, rollback, tombstone and hardware receipts | independent future-window retention or fleet-wide generality |
 | Production activation | host and observer evidence, registry/CAS/route replay, learning-ledger witness and future-window evaluator all pass clean-room replay | biological equivalence or unrestricted general intelligence |
 

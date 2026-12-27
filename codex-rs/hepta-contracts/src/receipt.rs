@@ -27,12 +27,16 @@ impl Sha256Digest {
         // implementation. Encode its exact bytes without a formatter call
         // for each byte; full row and chain verification remains unchanged.
         const HEX: &[u8; 16] = b"0123456789abcdef";
-        let mut encoded = String::with_capacity(64);
-        for byte in output {
-            encoded.push(char::from(HEX[usize::from(byte >> 4)]));
-            encoded.push(char::from(HEX[usize::from(byte & 0x0f)]));
+        // Fill the fixed-width ASCII bytes before constructing the String.
+        let mut encoded = vec![0_u8; 64];
+        for (pair, &byte) in encoded
+            .chunks_exact_mut(/*chunk_size*/ 2)
+            .zip(output.iter())
+        {
+            pair[0] = HEX[usize::from(byte >> 4)];
+            pair[1] = HEX[usize::from(byte & 0x0f)];
         }
-        Self(encoded)
+        Self(String::from_utf8(encoded).expect("hexadecimal digest output is ASCII"))
     }
 
     pub fn parse(value: impl Into<String>) -> Result<Self, String> {

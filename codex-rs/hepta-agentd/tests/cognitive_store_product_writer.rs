@@ -181,7 +181,9 @@ async fn recover_exact_cut_into_fenced_writer_generation(
     let temp = TempDir::new()?;
     let root = temp.path().canonicalize()?;
     let publication = if guarded_publication {
-        Some(recovery_publication::PublicationFixture::new(&root.join("recovery-owner"))?)
+        Some(recovery_publication::PublicationFixture::new(
+            &root.join("recovery-owner"),
+        )?)
     } else {
         None
     };

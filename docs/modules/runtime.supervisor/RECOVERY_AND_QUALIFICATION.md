@@ -11,11 +11,16 @@ The native supervisor bounds restarts for the main agent process and the optiona
 - exponential delay: 250 ms, 500 ms, 1 s for attempts 1-3;
 - a fourth restart request inside the active window is not executed. The main-agent path emits one `AutomaticRestartBudgetExhausted { attempts }` and returns `SupervisorError::RestartBudgetExhausted(agent_id)`, which `tick()` reports as an `AgentFault` and records as `DriverFault` with the same error message. Matrix records `MatrixRestartBudgetExhausted` and remains degraded;
 - an automatic main-agent restart claim emits one `AutomaticRestartQueued { attempt }` and retains the legacy `RestartQueued` notification. The attempt count and pending intent are owned by the durable main budget; notifications do not create or reset that budget;
-- explicit main-agent restart consumes the same durable budget. Starting a process or changing release does not erase consumed main-agent attempts; the next claim resets the count only after the configured recovery window expires;
+- explicit main-agent restart consumes the same durable budget. Starting a process or changing release does not erase consumed main-agent attempts. An unfinished claim is reused before considering window expiry; only a completed claim's expired window may be replenished by a later claim;
 - explicit stop/kill never schedules an automatic restart;
 - an unexpected main-process exit schedules a fresh automatic claim when the runtime is Running, is not fenced, and has no release transition or restart already pending. Startup and health-deadline failures do not independently enter this Running-exit path;
 - daemon recovery restores an already published pending main claim. A missing runtime is queued against that same attempt; an adopted replacement satisfies the existing claim without another spawn;
 - Matrix readiness recovery does not immediately zero the flap counter, preventing short healthy intervals from bypassing the fixed budget.
+
+The main owner's validated `SupervisorConfig` controls its budget, window and
+checked exponential delay. Matrix uses the separate fixed policy, including
+its 30-second backoff cap. Matching local defaults do not make these owners
+or recovery protocols interchangeable.
 
 The durable main-agent budget and fault semantics originated with behavior tests in commit [`de9a048d87d2`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/de9a048d87d2252ae2230784c75a79549d9e1653). The crash-boundary ordering was tightened in [`f73a1e308dbd`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f73a1e308dbd00a410d5be6edc30db3a5769f194). Qualification observes the durable counter, pending state, process count and complete error outcome, together with the exact typed notification count. An event alone does not establish a durable claim or healthy recovery.
 
@@ -28,10 +33,11 @@ The restart counter is persisted in the agent run root as `supervisor-restart-bu
 - stores `main.attempts`, `main.pending` and the wall-clock `main.next_eligible_unix_ms` deadline. A successful claim is published before lifecycle/lease exit finalization, and healthy completion clears pending state without resetting the attempt count;
 - is bounded in size and digest-protected;
 - is written to a same-directory staging file, file-synchronized, and atomically published with a durable same-directory replacement;
+- performs the required file and parent synchronization even on an unchanged-byte retry; visibility alone is not a durable acknowledgement;
 - restores a pending main claim with its remaining delay. Replaying that claim consumes no additional attempt, and recovery of a healthy replacement preserves the completed attempt count for its next failure;
 - does not let a companion release change overwrite the main budget;
 - treats wall-clock rollback conservatively: a new main claim fails if the clock precedes its recorded window origin; companion recovery restores the affected window as exhausted;
-- fails safe on journal persistence failure: the automatic retry is disabled/exhausted rather than proceeding without a durable counter witness.
+- returns persistence errors or disables the affected retry path rather than proceeding without a durable counter witness. No error is a successful durable receipt or proof that process effects and journal publication were atomic.
 
 The restart-attempt count and pending eligibility deadline therefore survive supervisord process restart. Recovery reconstructs a monotonic deadline from the persisted wall-clock deadline; it does not promise an identical elapsed delay if the wall clock changes. The shared record and preservation rules were consolidated in commit [`ba97f175566c`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ba97f175566cdb0d31b0b5fe034ca0e98d8ba969). Target-host SIGKILL/fault-injection evidence is still required before claiming this behavior is deployment-qualified.
 
@@ -78,21 +84,78 @@ For a recovery decision, also retain the exact release transaction digest, regis
 
 ### 3.2 Obtain an independently signed recovery decision
 
-Production recovery uses a `ProductionRecoveryDecision` from the independently controlled signer accepted by the daemon's externally pinned verifier. The decision binds the Agent, grant, intent, release transaction, observed release bytes, lifecycle generation, daemon authority epoch and validity window. Its supported terminal outcomes are `Committed` and `RolledBack`, with the expected release determined by the original upgrade or rollback transition.
+Production recovery uses a `ProductionRecoveryDecision` from the independently controlled signer accepted by the daemon's externally pinned verifier. The decision binds the Agent, grant, intent, observed release bytes, lifecycle generation, current daemon authority epoch and validity window. The existing external `hepta-authority-signer` requires an explicit `--sign`, an external key source and the complete typed request; the recovery CLI has no signing-key input and does not issue decisions.
+
+There are two distinct signed contracts:
+
+- The schema-1 terminal-recovery decision binds an existing `RecoveryRequired` release transaction. `Committed` or `RolledBack` records the outcome already established by the exact durable release state and immutable admitted release binding.
+- Schema 2 in `hepta:production:recovery:abandon-unknown:v2` uses `AbandonUnknown`, the explicit absent-transaction digest and a source observation. It requires no release transaction, no main or Matrix runtime or lease, and completed/startable independent process journals. The lifecycle must be `Failed` or `Stopped`. The current source release, release-state generation and complete Fleet admission frontier must match the signed observation. It records the unknown effects and terminalizes the grant without certifying successful execution or rollback.
 
 `hepta-supervisor-intent-recovery abort <agent-run-root> <intent-sha256>` is a legacy command and rejects an unresolved intent even when its digest matches. It does not publish a directive or change the intent. A digest-bound `supervisor-signed-intent-recovery.json` file left by older software or published through the legacy library API is not a production recovery authorization and does not clear `RecoveryRequired`, including after daemon restart. The digest identifies intent bytes; it does not supply the independent signer or current release/control bindings.
 
 ### 3.3 Submit through the existing recovery boundary
 
-Submit the decision with the current `SupervisordControlFence` through `SupervisordClient::resolve_production_recovery`, which invokes `ResolveProductionRecovery`. This daemon path requires a build with production authority enabled and an externally pinned production grant verifier.
+Submit the decision with the current `SupervisordControlFence` through `SupervisordClient::resolve_production_recovery`, which invokes `ResolveProductionRecovery`. The explicit CLI adapter is:
 
-Before terminalization, supervisord:
+```text
+hepta-supervisor-intent-recovery resolve-signed --socket ABSOLUTE_SOCKET --request ABSOLUTE_JSON
+```
+
+The request is a bounded regular non-symlink JSON file with exactly two required
+members, `fence` and `decision`, containing those complete existing typed
+objects. Copy the independent signer's decision without modifying its fields;
+obtain the fence from the current daemon snapshot. Both paths must be absolute.
+The adapter preserves the existing RPC timeouts and sends the values once. It
+prints the returned `ProductionMutationState` only on success. It does not
+refresh a stale fence, retry a request, publish a local directive, select a
+release or sign an alternative decision. This daemon path still requires a
+build with production authority enabled and an externally pinned production
+grant verifier; forwarding a request does not enable that authority.
+
+For schema-1 terminal recovery, supervisord:
 
 - validates the current control fence and requires the matching intent and release transaction to be recovery-required;
 - requires any ambiguous runtime to be fenced or absent;
 - re-resolves the expected release through Fleet and checks immutable program/manifest bytes and the complete admission frontier against the durable transaction;
 - verifies the independent signature, signer identity and epoch, decision validity window, exact transaction/intent/grant bindings, lifecycle generation and current daemon authority epoch;
 - persists the terminal release transaction with the recovery decision digest and the matching signed-intent outcome.
+
+| Admitted transition | Signed recovery outcome | Required durable current release |
+| --- | --- | --- |
+| Upgrade | `Committed` | Intent target |
+| Upgrade | `RolledBack` | Intent source |
+| Rollback | `RolledBack` | Intent target |
+
+A rollback cannot be resolved as a committed upgrade. Recovery does not install
+or select a release. The registered manifest, Agentd executable, optional
+Matrix executable and admission-frontier digests must still match the recorded
+transaction. The existing verifier also checks decision shape, exact bindings,
+signer identity/epoch, current lifecycle and authority epochs, validity window
+and the canonical signature. Matching a digest is not a substitute.
+
+For schema-2 `AbandonUnknown`, the same control-fenced owner and externally
+pinned verifier check the absent-transaction/source contract above. Immediately
+before publication the owner repeats the current lifecycle/release, admission,
+intent, lease and independent-journal checks. A single intent publication
+records the signed unknown-effect disposition; existing unknown history is
+retained, with the existing bound of 32 dispositions. It does not create a
+transaction, promote a release or clear the durable restart budget, including
+an already pending claim. Normal future lifecycle admission remains required.
+
+These contracts are an explicit change from the historical exact-digest abort:
+that older path could abort a matching unresolved transaction and clear a
+pending main restart before terminalizing the intent. The current schema-2
+path requires transaction absence and retains the budget. It is not an
+equivalent transaction-abort or budget-clear operation. No signed counterpart
+for that old transaction-abort behavior is asserted here.
+
+A stale control fence is refused before entering recovery. Once the owner is
+entered, an error is returned as `operation_indeterminate`, even when a specific
+fixture can independently show that nothing was written. Transaction/intent
+publication and the response are not one atomic operation. After any response
+or transport failure, refresh the production mutation and release-selection
+status and durable evidence before deciding what to do next. Do not reinterpret
+an error as safe rejection or automatically replay the ambiguous grant.
 
 If any binding or authority prerequisite is unavailable, the Agent remains quarantined. Do not delete intent, transaction or lease files to bypass the recovery fence, and do not blindly replay the ambiguous grant. A later release change requires a fresh independently authorized transition.
 
@@ -120,7 +183,7 @@ The following are required target-host tests. Source/unit tests are not substitu
 | atomic rename/replace failure | prior valid journal remains authoritative or startup/retry fails closed |
 | supervisord SIGKILL | process/lease/release/intent/restart-budget reconciliation satisfies the same invariants after daemon restart |
 | repeated child flapping | no more than three automatic restarts per recovery window, including across supervisord SIGKILL/restart |
-| wall-clock rollback | rollback never yields a fresh restart budget; the window is conservatively exhausted |
+| wall-clock rollback | rollback never yields a fresh restart budget; main claim/recovery rejects a clock before its window origin, while companion restoration conservatively exhausts its window |
 
 Each receipt must include commit SHA, binary digest, target host identity, OS/kernel/runtime versions, exact fault injection point, before/after durable files, lifecycle/release generations, process identity, restart-journal contents, elapsed timings and final operator-visible outcome.
 
@@ -158,6 +221,7 @@ Repository-controlled verification for this change includes at least:
 - `tests/restart_budget.rs` for supervisor crash/restart scheduling with a controlled process driver inside one daemon lifetime: exact durable attempts and pending state, 250/500/1000 ms backoff, four total spawns and the complete budget-exhaustion fault;
 - `tests/restart_budget_recovery.rs` for the same budget and timing invariants across three daemon recoveries around an admitted release and adopted live children;
 - `tests/signed_intent_recovery.rs` for reachable recovery status, inactive Agent quarantine, current CLI rejection without durable writes, and rejection of a legacy unsigned digest-only directive as production recovery authority;
+- the explicit `production-authority` integration target `unknown_recovery_signer`, including `recovery_cli`, for the real external signer, CLI, Unix daemon and current owner. Its success case checks retained unknown history, absent transaction, unchanged source and pending budget, and cold readback. Wrong-signature, expired-decision and stale-fence cases observe exact refusal classes and unchanged durable bytes before the same valid owner accepts an independent current decision. These new cases require native execution; source review is not a passing receipt;
 - the existing release-transition, Matrix companion, lease/adoption, daemon protocol and production-authority tests.
 
 These are test identities, not target-host deployment receipts. CI must pass on the final source commit, and the target-host matrix in section 4 remains required.

@@ -73,7 +73,22 @@ impl OperationIntentV1 {
 
     /// Domain-separated canonical semantic identity for cross-owner use.
     pub fn semantic_digest(&self) -> Digest32 {
-        let mut bytes = b"hepta.kernel.operations.operation-intent.v1\0".to_vec();
+        let domain = b"hepta.kernel.operations.operation-intent.v1\0";
+        let capacity = domain.len()
+            + 3 * std::mem::size_of::<u32>()
+            + self.operation_id.as_str().len()
+            + self.subject_id.as_str().len()
+            + self.destination_id.as_str().len()
+            + self.payload_digest.as_array().len()
+            + self.scope_digest.as_array().len()
+            + std::mem::size_of::<u64>()
+            + 1
+            + self
+                .expected_predecessor
+                .as_ref()
+                .map_or(/*default*/ 0, |digest| digest.as_array().len());
+        let mut bytes = Vec::with_capacity(capacity);
+        bytes.extend_from_slice(domain);
         push_stable_id(&mut bytes, &self.operation_id);
         push_stable_id(&mut bytes, &self.subject_id);
         push_stable_id(&mut bytes, &self.destination_id);

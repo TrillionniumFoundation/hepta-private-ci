@@ -4650,7 +4650,7 @@ async fn verify_event_chain(
         let previous_sha256 = row_digest::checked_digest_from_row(
             row,
             previous_sha256_column,
-            previous.clone(),
+            previous,
             "event previous digest mismatch",
         )?;
         let event_sha256 = row_digest::checked_digest_from_row(
@@ -4666,7 +4666,7 @@ async fn verify_event_chain(
                 &fencing_token,
                 &kind,
                 &payload_sha256,
-                &previous,
+                &previous_sha256,
             ),
             "event digest mismatch",
         )?;
@@ -5004,7 +5004,7 @@ async fn verify_outbox_chain(
         let previous_sha256 = row_digest::checked_digest_from_row(
             row,
             previous_sha256_column,
-            previous.clone(),
+            previous,
             "outbox previous digest mismatch",
         )?;
         let outbox_sha256 = row_digest::checked_digest_from_row(
@@ -5021,7 +5021,7 @@ async fn verify_outbox_chain(
                 &fencing_token,
                 &topic,
                 &payload_sha256,
-                &previous,
+                &previous_sha256,
             ),
             "outbox digest mismatch",
         )?;

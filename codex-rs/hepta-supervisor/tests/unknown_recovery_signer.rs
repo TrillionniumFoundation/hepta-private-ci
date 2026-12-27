@@ -116,3 +116,7 @@ fn explicit_external_signer_emits_bound_unknown_decision_and_refuses_implicit_si
             .is_err()
     );
 }
+
+#[cfg(unix)]
+#[path = "unknown_recovery_signer/recovery_cli_tests.rs"]
+mod recovery_cli;

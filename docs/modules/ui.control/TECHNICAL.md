@@ -292,3 +292,30 @@ NotAttached observations never establish live chat or current authority.
 Production principal/signing/Agentd dispatch, actual attached-owner composition,
 physical IME/accessibility and installed/native product qualification remain
 distinct work. Send and mutation controls stay disabled.
+
+### Historical source-retention boundary
+
+The original `85c03628f108290a02ae1ee48a6b5711352cbc38` source-selection
+record and its reported 212 changed paths remain historical retention inputs.
+Its parent edge, imported source inventory and old browser/SDK results are
+separate from qualification of the current source. The complete earlier record
+is retained in
+[history/814/MAIN_INTEGRATION.md](../../../apps/hepta-control-ui/history/814/MAIN_INTEGRATION.md);
+its old toolchain, counts and pending statuses do not replace the live recipe.
+Source selection alone does not establish branch ancestry, retirement or a
+current test result.
+
+The shared `robrix_chat` export aliases the actual current chat module. It
+retains the incoming presentation namespace and accepted-navigation regression
+alongside the current Objective/native-presentation owners. Optional gateway
+assets and owner-status reads do not replace the authenticated DOM session or
+mutation APIs, create an owner or signer, or supply FinalUse authority. The
+current compatibility core, authenticated-session ticket, shared chat transport,
+DOM application and canonical registry identities remain authoritative for their
+existing routes. The original no-bundle read-only root entry is retained as
+described above.
+
+Dependency resolution on the selected pins, generated-source closure, explicit
+CI selection and exact source/merge execution require their own current
+receipts. Source reading and per-path retention do not establish installed
+product acceptance, activation, promotion or release.

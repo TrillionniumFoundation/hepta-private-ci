@@ -434,11 +434,8 @@ impl RuntimeFixture {
         let live = Arc::new(AtomicBool::new(true));
         let retained_verifier = verifier(Arc::clone(&live));
         let config = fleet.config()?;
-        let lease = authority_for_generation(
-            config.identity().agent_id.clone(),
-            now,
-            lease_generation,
-        )?;
+        let lease =
+            authority_for_generation(config.identity().agent_id.clone(), now, lease_generation)?;
         let store = DurableCognitiveStore::open(&config.identity().layout).await?;
         // Advance the actual lease CAS through exact released predecessors.
         // No lease table, token, owner epoch or generation is patched by this fixture.

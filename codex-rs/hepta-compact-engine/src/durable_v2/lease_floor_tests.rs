@@ -45,7 +45,7 @@ async fn business_rows(pool: &SqlitePool) -> Vec<(String, Vec<String>)> {
             "SELECT {expression} FROM \"{}\" ORDER BY 1",
             table.replace('"', "\"\"")
         );
-        let rows = sqlx::query_scalar(&query)
+        let rows = sqlx::query_scalar(sqlx::AssertSqlSafe(query))
             .fetch_all(pool)
             .await
             .expect("complete physical rows including mutation and recovery journals");
