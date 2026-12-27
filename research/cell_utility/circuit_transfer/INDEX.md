@@ -250,6 +250,8 @@
 
 [两端从原文独立重建](TALK_MACHINE.md)后，特征和标签相同，两个 zlib 版本在 42 个方案上的流量记录相同。另见 [Chain 的 677 种分组](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/RELAY_GAME.md)。
 
+[真实 HIA 打分和精确排序](TALK_HIA.md)中 737,900 个分数逐项相等。Q24 十个未决选择只需重算 446 个乘积。原生八列路径目前慢于稀疏数值库。
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。
