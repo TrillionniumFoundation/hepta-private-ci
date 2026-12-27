@@ -1,0 +1,28 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "from pathlib import Path; import json; p=Path('/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1'); p.mkdir(mode=0o700,exist_ok=False); print(json.dumps({'created':str(p),'source_or_scientific_execution':0}))"
+    ],
+    "cwd": "/home/qian-qi/work",
+    "idempotency_key": "ndu-saturated-clock-root-directory-29c21622-v1",
+    "timeout_seconds": 30,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "executable `python3` must be an absolute path without parent traversal"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  }
+}

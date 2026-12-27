@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--request-id",
+    "ndu-saturated-clock-risk-public-29c21622-v1",
+    "--source",
+    "/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1/single_file_entry.py",
+    "--artifact",
+    "risk_bounds_first_v1.original.zip",
+    "--artifact",
+    "risk_bounds_first_v1.RECEIPT.json",
+    "--colab-resource-profile",
+    "public-ml-600s-work1g-art32m-v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1",
+  "idempotency_key": "ndu-saturated-clock-colab-plan-29c21622-v1",
+  "timeout_seconds": 120,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15
+}

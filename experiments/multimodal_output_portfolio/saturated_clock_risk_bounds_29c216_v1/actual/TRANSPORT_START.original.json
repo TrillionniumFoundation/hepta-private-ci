@@ -1,0 +1,27 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-B",
+      "-c",
+      "import gzip,hashlib,json,os,resource\nfrom pathlib import Path\nresource.setrlimit(resource.RLIMIT_CPU,(20,25))\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\nresource.setrlimit(resource.RLIMIT_FSIZE,(16777216,16777216))\nbase=Path(\"/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1\")\nsrc=base/\"risk_bounds_first_v1.original.zip\"\ndst=base/\"risk_bounds_first_v1.original.zip.transport.gz\"\nbefore=src.stat()\nraw=src.read_bytes()\nassert len(raw)==7286965\ndigest=hashlib.sha256(raw).hexdigest()\nassert digest==\"4cdc951b6756738617ac595233ddf50fe71f8788f2da228e38952513e2c71a4d\"\nassert src.stat()==before\nwith dst.open(\"xb\") as out:\n    with gzip.GzipFile(filename=\"\",mode=\"wb\",fileobj=out,mtime=0,compresslevel=6) as g:\n        g.write(raw)\n    out.flush();os.fsync(out.fileno())\nwith gzip.open(dst,\"rb\") as g:\n    restored=g.read(7286966)\nassert restored==raw\npacked=dst.read_bytes()\nassert src.read_bytes()==raw and src.stat()==before\nprint(json.dumps({\"schema\":\"ndu.lossless-original-transport.v1\",\"source\":{\"path\":str(src),\"bytes\":len(raw),\"sha256\":digest},\"transport\":{\"path\":str(dst),\"bytes\":len(packed),\"sha256\":hashlib.sha256(packed).hexdigest()},\"roundtrip_full_bytes_equal\":True,\"science_calls\":0}))\n"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1",
+    "idempotency_key": "ndu-saturated-clock-original-transport-29c21622-v1",
+    "timeout_seconds": 45,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import gzip,hashlib,json,os,resource\\nfrom pathlib import Path\\nresource.setrlimit(resource.RLIMIT_CPU,(20,25))\\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\\nresource.setrlimit(resource.RLIMIT_FSIZE,(16777216,16777216))\\nbase=Path(\\\"/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1\\\")\\nsrc=base/\\\"risk_bounds_first_v1.original.zip\\\"\\ndst=base/\\\"risk_bounds_first_v1.original.zip.transport.gz\\\"\\nbefore=src.stat()\\nraw=src.read_bytes()\\nassert len(raw)==7286965\\ndigest=hashlib.sha256(raw).hexdigest()\\nassert digest==\\\"4cdc951b6756738617ac595233ddf50fe71f8788f2da228e38952513e2c71a4d\\\"\\nassert src.stat()==before\\nwith dst.open(\\\"xb\\\") as out:\\n    with gzip.GzipFile(filename=\\\"\\\",mode=\\\"wb\\\",fileobj=out,mtime=0,compresslevel=6) as g:\\n        g.write(raw)\\n    out.flush();os.fsync(out.fileno())\\nwith gzip.open(dst,\\\"rb\\\") as g:\\n    restored=g.read(7286966)\\nassert restored==raw\\npacked=dst.read_bytes()\\nassert src.read_bytes()==raw and src.stat()==before\\nprint(json.dumps({\\\"schema\\\":\\\"ndu.lossless-original-transport.v1\\\",\\\"source\\\":{\\\"path\\\":str(src),\\\"bytes\\\":len(raw),\\\"sha256\\\":digest},\\\"transport\\\":{\\\"path\\\":str(dst),\\\"bytes\\\":len(packed),\\\"sha256\\\":hashlib.sha256(packed).hexdigest()},\\\"roundtrip_full_bytes_equal\\\":True,\\\"science_calls\\\":0}))\\n\"\n    ],\n    \"created_unix_ms\": 1798403966120,\n    \"cwd\": \"/home/qian-qi/work/ndu-saturated-clock-risk-29c21622-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b93ac4a8-49c7-1206\",\n    \"idempotency_key\": \"ndu-saturated-clock-original-transport-29c21622-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b93ac4a8-49c7-1206\",\n    \"request_digest\": \"bdc622cb5afc799ffa4004f78040871453f265dbba9f99d98dca9a5854169e59\",\n    \"request_fingerprint\": 13674655575357290911,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b93ac4a8-49c7-1206\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b93ac4a8-49c7-1206\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

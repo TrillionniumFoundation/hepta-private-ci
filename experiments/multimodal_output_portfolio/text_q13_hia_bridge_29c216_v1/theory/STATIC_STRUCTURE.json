@@ -1,0 +1,57 @@
+{
+  "schema": "ndu.text-q13.design-static.v1",
+  "source_only": true,
+  "method": "JSON syntax, ordered symbol/type shape and instruction counting only; no opcode interpretation or arithmetic execution",
+  "plan": {
+    "path": "/workspace/scratch/29c21622cfa1/ndu_text_q13_hia_bridge_v1/source_design/OPERATION_PLAN.json",
+    "bytes": 13950,
+    "sha256": "d36e09f210edaaf79fa04c0e627ad9ed79f6eae1a5a28c914122f5d717224735"
+  },
+  "functions": [
+    {
+      "function": "sum4",
+      "parameters": 2,
+      "operations": 37,
+      "opcode_counts": {
+        "const": 11,
+        "bit.and": 7,
+        "int.shr.checked": 3,
+        "int.sub.wrap": 5,
+        "compare.ne": 4,
+        "select": 4,
+        "int.add.wrap": 3
+      },
+      "calls": [],
+      "ordered_lexical_names_and_design_types_checked": true
+    },
+    {
+      "function": "main",
+      "parameters": 6,
+      "operations": 26,
+      "opcode_counts": {
+        "const": 8,
+        "int.shr.checked": 4,
+        "call": 4,
+        "int.add.wrap": 4,
+        "bit.and": 2,
+        "bit.xor": 1,
+        "int.sub.wrap": 1,
+        "int.mul.wrap": 2
+      },
+      "calls": [
+        "sum4",
+        "sum4",
+        "sum4",
+        "sum4"
+      ],
+      "ordered_lexical_names_and_design_types_checked": true
+    }
+  ],
+  "source_total": 63,
+  "expanded_including_calls_conservative": 174,
+  "formal_HIA_admission": null,
+  "numeric_input_gate_checks": 0,
+  "quantizer_or_scalar_function_calls": 0,
+  "H_or_model_or_target_or_Git_calls": 0,
+  "source_scope": "ConstructV2 source/protocol and already-retained HIA metadata only"
+}
