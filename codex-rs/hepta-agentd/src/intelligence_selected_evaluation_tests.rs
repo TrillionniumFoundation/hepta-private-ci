@@ -161,7 +161,16 @@ struct ObservedRun {
     checkpoints: Vec<CellWitnessedCheckpointV1>,
 }
 
+enum PolicySlot {
+    Legacy,
+    BoundDecision,
+}
+
 async fn run(observation: u8, mode: Option<ReturnMode>) -> ObservedRun {
+    run_slot(observation, mode, PolicySlot::Legacy).await
+}
+
+async fn run_slot(observation: u8, mode: Option<ReturnMode>, slot: PolicySlot) -> ObservedRun {
     let mut value = two_actions();
     assert_eq!(
         decide_calibrated_v2(value.inputs.intuition_request.clone())
@@ -208,7 +217,11 @@ async fn run(observation: u8, mode: Option<ReturnMode>) -> ObservedRun {
         .expect("independently activated trust");
     let record = cell::live_record(&value);
     let checkpoints = Arc::new(Mutex::new(Vec::new()));
-    let cell = stage(
+    let create = match slot {
+        PolicySlot::Legacy => stage,
+        PolicySlot::BoundDecision => super::cell::support::role::decision,
+    };
+    let cell = create(
         directory.path(),
         &value,
         observation,
@@ -301,4 +314,63 @@ async fn legacy_prebuilt_a_stays_valid_for_a_and_cannot_follow_cell_selection_to
         alternate.result,
         Err(AgentdIntelligenceProductError::Canonical(_))
     ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn bound_decision_reaches_signed_evaluation_for_both_choices_and_keeps_failures() {
+    for observation in [3, 1] {
+        let run = run_slot(
+            observation,
+            Some(ReturnMode::Exact),
+            PolicySlot::BoundDecision,
+        )
+        .await;
+        assert_eq!(run.observed, vec![run.expected_binding.clone()]);
+        assert_eq!(run.checkpoints.len(), 1);
+        let Ok(complete) = run.result else {
+            panic!("bound decision product")
+        };
+        let checkpoint = &run.checkpoints[0];
+        assert_eq!(
+            complete.policy.request.state_digest,
+            checkpoint.receipt.checkpoint_after
+        );
+        assert_eq!(
+            checkpoint.activation_q24().and_then(|x| x.first()).copied(),
+            Some(i64::from(observation) * Q24 / 4)
+        );
+        let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = complete.outcome else {
+            panic!("ready")
+        };
+        assert_eq!(
+            prepared.envelope.decision.decision,
+            AdvisoryDecisionV1::Selected {
+                candidate_id: run.expected_binding.selected_candidate_id,
+                propensity: ProbabilityQ32::ONE,
+            }
+        );
+        assert_eq!(
+            prepared.envelope.context_receipt_digest,
+            run.expected_binding.context_receipt_digest
+        );
+        assert!(!prepared.envelope.evaluation_receipt_digest.is_zero());
+    }
+    for mode in [
+        ReturnMode::WrongCandidate,
+        ReturnMode::OldContext,
+        ReturnMode::Rejected,
+    ] {
+        let outcome = run_slot(
+            /*observation*/ 1,
+            Some(mode),
+            PolicySlot::BoundDecision,
+        )
+        .await;
+        assert_eq!(outcome.observed, vec![outcome.expected_binding]);
+        assert_eq!(outcome.checkpoints.len(), 1);
+        assert!(matches!(
+            outcome.result,
+            Err(AgentdIntelligenceProductError::Canonical(_))
+        ));
+    }
 }

@@ -73,6 +73,10 @@ pub struct RoleSeal {
 }
 
 impl RoleSeal {
+    pub(crate) fn classification(&self) -> (CellFamilyV1, CellRoleV1) {
+        (self.family, self.role.role)
+    }
+
     pub(crate) fn check_scope(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
         if self.role.scope_digest != scope.digest() {
             return Err(CellExecutionError::ScopeMismatch);

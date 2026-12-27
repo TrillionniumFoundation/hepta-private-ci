@@ -15,6 +15,7 @@ use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellInferenceReadbackPortV1;
 use codex_hepta_neuron::CellInputEncoderV1;
+use codex_hepta_neuron::CellKernelV1;
 use codex_hepta_neuron::CellPopulationRunV1;
 use codex_hepta_neuron::CellScopeV1;
 use codex_hepta_neuron::CellStepInputV1;
@@ -35,11 +36,25 @@ pub use execution::AgentdCellStageExecutionV1;
 /// Actual values from the current witnessed commit, not a proposed checkpoint.
 /// Only the Cell population adapter can construct this token.
 pub struct AgentdCommittedCellFeaturesV1 {
+    role: Option<(
+        codex_hepta_neuron::CellFamilyV1,
+        codex_hepta_types::CellRoleV1,
+    )>,
     checkpoint: CellWitnessedCheckpointV1,
     feature_snapshot_digest: Digest32,
 }
 
 impl AgentdCommittedCellFeaturesV1 {
+    /// Legacy tables carry no role. Typed policy slots must be Control/Decision.
+    pub fn role(
+        &self,
+    ) -> Option<(
+        codex_hepta_neuron::CellFamilyV1,
+        codex_hepta_types::CellRoleV1,
+    )> {
+        self.role
+    }
+
     pub fn checkpoint(&self) -> &CellWitnessedCheckpointV1 {
         &self.checkpoint
     }
@@ -189,8 +204,15 @@ pub trait AgentdCellStageV1: Send {
 /// One persistent slot with its original inference/readback port. Reopen must
 /// preserve journal, witness, fixed table and Cell clock epoch. No caller drive
 /// vectors, replacement cohort or caller checkpoint enter this adapter.
-pub struct AgentdCellPopulationStageV1<W: AnchorWitnessStore, E, C, K, S> {
-    run: CellPopulationRunV1<W>,
+pub struct AgentdCellPopulationStageV1<
+    W: AnchorWitnessStore,
+    E,
+    C,
+    K,
+    S,
+    N: CellKernelV1 = codex_hepta_neuron::SparseConfig,
+> {
+    run: CellPopulationRunV1<W, N>,
     encoder: E,
     control: C,
     clock: K,
@@ -198,9 +220,17 @@ pub struct AgentdCellPopulationStageV1<W: AnchorWitnessStore, E, C, K, S> {
     scorer: S,
 }
 
-impl<W: AnchorWitnessStore, E, C, K, S> AgentdCellPopulationStageV1<W, E, C, K, S> {
+impl<
+    W: AnchorWitnessStore,
+    E,
+    C,
+    K,
+    S,
+    N: CellKernelV1<Checkpoint = codex_hepta_neuron::SparseCheckpoint>,
+> AgentdCellPopulationStageV1<W, E, C, K, S, N>
+{
     pub fn new(
-        run: CellPopulationRunV1<W>,
+        run: CellPopulationRunV1<W, N>,
         encoder: E,
         control: C,
         clock: K,
@@ -210,6 +240,7 @@ impl<W: AnchorWitnessStore, E, C, K, S> AgentdCellPopulationStageV1<W, E, C, K, 
         if run.version_vector().len() != 1 {
             return Err(CellExecutionError::ScopeMismatch);
         }
+        completion::policy_role(&run, &step.scope)?;
         run.snapshot(&step.scope)?;
         Ok(Self {
             run,
@@ -222,10 +253,11 @@ impl<W: AnchorWitnessStore, E, C, K, S> AgentdCellPopulationStageV1<W, E, C, K, 
     }
 }
 
-impl<W, E, C, K, S> AgentdCellStageV1 for AgentdCellPopulationStageV1<W, E, C, K, S>
+impl<W, E, C, K, S, N> AgentdCellStageV1 for AgentdCellPopulationStageV1<W, E, C, K, S, N>
 where
     W: AnchorWitnessStore + Send,
-    E: CellInputEncoderV1 + Send,
+    N: CellKernelV1<Checkpoint = codex_hepta_neuron::SparseCheckpoint> + Send,
+    E: CellInputEncoderV1<N> + Send,
     C: NeuronInferenceControlPort + CellInferenceReadbackPortV1 + Send,
     K: FnMut() -> u64 + Send,
     S: AgentdCellScoringPortV1,

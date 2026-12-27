@@ -22,24 +22,70 @@ use codex_hepta_neuron::CellDeferredPreparationV1;
 use codex_hepta_neuron::CellEncodedInputV1;
 use codex_hepta_neuron::CellEncodingRequestV1;
 use codex_hepta_neuron::CellExecutionError;
+use codex_hepta_neuron::CellFamilyV1;
 use codex_hepta_neuron::CellInputEncoderV1;
+use codex_hepta_neuron::CellKernelV1;
 use codex_hepta_neuron::CellPopulationRunV1;
 use codex_hepta_neuron::CellStepInputV1;
+use codex_hepta_neuron::CellWitnessedCheckpointV1;
+use codex_hepta_neuron::SparseCheckpoint;
+use codex_hepta_types::CellRoleV1;
 use codex_hepta_types::Digest32;
+
+/// Only this product's existing decision slot can produce the final policy.
+/// An untyped table continues to use the legacy admission contract.
+pub(super) fn policy_role<W: AnchorWitnessStore, N: CellKernelV1>(
+    run: &CellPopulationRunV1<W, N>,
+    scope: &codex_hepta_neuron::CellScopeV1,
+) -> Result<Option<(CellFamilyV1, CellRoleV1)>, CellExecutionError> {
+    let role = run.role_for(scope)?;
+    match role {
+        None | Some((CellFamilyV1::Control, CellRoleV1::Decision)) => Ok(role),
+        Some(_) => Err(CellExecutionError::InvalidDefinition),
+    }
+}
+
+/// Only the numerical checkpoint type is projected to the scorer's existing
+/// Sparse interface. Preserve the complete admitted definition identity.
+fn sparse_view<N: CellKernelV1<Checkpoint = SparseCheckpoint>>(
+    input: CellWitnessedCheckpointV1<N>,
+) -> CellWitnessedCheckpointV1 {
+    let snapshot = input.partition_snapshot;
+    CellWitnessedCheckpointV1 {
+        journal_header_digest: input.journal_header_digest,
+        shared_frame_anchor: input.shared_frame_anchor,
+        partition_snapshot: codex_hepta_neuron::CellOwnerSnapshotV1 {
+            scope: snapshot.scope,
+            definition_digest: snapshot.definition_digest,
+            source_frontier: snapshot.source_frontier,
+            writer_epoch: snapshot.writer_epoch,
+            revision: snapshot.revision,
+            checkpoint: snapshot.checkpoint,
+        },
+        receipt: input.receipt,
+    }
+}
 
 /// Original canonical context/template and original Cell step. This is not an
 /// execution grant. Completion still reads the same population's durable state.
-pub struct AgentdCellStepBindingV1<'a, W: AnchorWitnessStore> {
-    run: &'a mut CellPopulationRunV1<W>,
+pub struct AgentdCellStepBindingV1<
+    'a,
+    W: AnchorWitnessStore,
+    N: CellKernelV1 = codex_hepta_neuron::SparseConfig,
+> {
+    definition_digest: Digest32,
+    run: &'a mut CellPopulationRunV1<W, N>,
     input: CanonicalPortInputV1,
     step: CellStepInputV1,
     template: CalibratedDecisionRequestV1,
     template_digest: Digest32,
 }
 
-impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
+impl<'a, W: AnchorWitnessStore, N: CellKernelV1<Checkpoint = SparseCheckpoint>>
+    AgentdCellStepBindingV1<'a, W, N>
+{
     pub fn new(
-        run: &'a mut CellPopulationRunV1<W>,
+        run: &'a mut CellPopulationRunV1<W, N>,
         input: &CanonicalPortInputV1,
         step: &CellStepInputV1,
         template: CalibratedDecisionRequestV1,
@@ -62,7 +108,15 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
                 CanonicalPortFailureClassV1::Rejected,
             ));
         }
+        policy_role(run, &step.scope).map_err(cell_failure)?;
+        let definition_digest = run
+            .version_vector()
+            .iter()
+            .find(|(id, _)| id == &step.scope.cell_id)
+            .map(|(_, digest)| *digest)
+            .ok_or_else(|| cell_failure(CellExecutionError::ScopeMismatch))?;
         Ok(Self {
+            definition_digest,
             run,
             input: input.clone(),
             step: step.clone(),
@@ -73,7 +127,7 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
 
     /// Borrow the same original population for deferred dispatch/readback.
     /// Its original files, definition table and witness must remain installed.
-    pub fn population(&mut self) -> &mut CellPopulationRunV1<W> {
+    pub fn population(&mut self) -> &mut CellPopulationRunV1<W, N> {
         self.run
     }
 
@@ -125,7 +179,13 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
                 CanonicalPortFailureClassV1::Indeterminate,
             ));
         }
+        if checkpoint.partition_snapshot.definition_digest != self.definition_digest {
+            return Err(cell_failure(CellExecutionError::IncompatibleBundle));
+        }
+        let role = policy_role(self.run, &receipt.scope).map_err(cell_failure)?;
+        let checkpoint = sparse_view(checkpoint);
         let features = AgentdCommittedCellFeaturesV1 {
+            role,
             feature_snapshot_digest: feature_digest(&self.input, &checkpoint),
             checkpoint,
         };
@@ -165,10 +225,10 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
 
 /// A completion check cannot encode a new input, admit work or dispatch.
 struct CommittedOnlyEncoder;
-impl CellInputEncoderV1 for CommittedOnlyEncoder {
+impl<N: CellKernelV1> CellInputEncoderV1<N> for CommittedOnlyEncoder {
     fn encode(
         &self,
-        _: &CellEncodingRequestV1<'_>,
+        _: &CellEncodingRequestV1<'_, N>,
     ) -> Result<CellEncodedInputV1, CellExecutionError> {
         Err(CellExecutionError::InferenceNotAdmitted)
     }

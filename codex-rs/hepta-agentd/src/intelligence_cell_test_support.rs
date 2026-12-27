@@ -106,55 +106,10 @@ pub(in crate::intelligence_product::tests) fn stage_for_agent(
     capture: Arc<Mutex<Vec<CellWitnessedCheckpointV1>>>,
     agent_id: &str,
 ) -> Box<dyn AgentdCellStageV1> {
-    let definition = definition(fixture);
-    let scope = CellScopeV1 {
-        agent_id: id(agent_id),
-        cell_id: definition.cell_id.clone(),
-        run_id: fixture.request.run_id.clone(),
-        principal_digest: fixture.inputs.objective_profile.principal_scope_digest,
-    };
-    let operation_id =
-        canonical_agentd_cell_operation_id_v1(&neural_input(fixture), &scope, digest("source"))
-            .expect("bound operation");
-    let step = CellStepInputV1 {
-        operation_id,
-        scope: scope.clone(),
-        source_frontier: digest("source"),
-        objective_digest: fixture.request.snapshot.objective_digest(),
-        ndu_snapshot_digest: fixture.inputs.neural_tick.ndu_digest,
-        monotonic_micros: 10,
-        deadline_micros: 1000,
-        observation: vec![observation],
-        candidates: definition
-            .candidates
-            .iter()
-            .map(|candidate| CellCandidateMaskV1 {
-                candidate_id: candidate.candidate_id.clone(),
-                allowed: true,
-            })
-            .collect(),
-    };
-    let open = |name| {
-        OpenOptions::new()
-            .create(true)
-            .truncate(false)
-            .read(true)
-            .write(true)
-            .open(path.join(name))
-            .expect("file")
-    };
-    let witness = FileAnchorWitnessStore::open(
-        open("witness"),
-        JournalScope {
-            scope_digest: scope.digest(),
-            objective_digest: step.objective_digest,
-        },
-        definition.native.generation,
-        /*max_records*/ 32,
-    )
-    .expect("witness");
+    let (step, definition, file, witness) = components(path, fixture, observation, agent_id);
+    let scope = step.scope.clone();
     let run = CellPopulationRunV1::open(
-        open("journal"),
+        file,
         witness,
         vec![CellJournalPartitionV1 {
             scope,
@@ -217,3 +172,67 @@ pub(in crate::intelligence_product::tests) fn produce_in_owner(
     let proposed = decide_cell(inferred, /*now_micros*/ 12).expect("actual Sparse transition");
     commit_cell_step(journal, proposed, /*now_micros*/ 13).expect("actual Sparse commit")
 }
+
+fn components(
+    path: &Path,
+    fixture: &Fixture,
+    observation: u8,
+    agent_id: &str,
+) -> (
+    CellStepInputV1,
+    CellDefinitionV1,
+    std::fs::File,
+    FileAnchorWitnessStore,
+) {
+    let definition = definition(fixture);
+    let scope = CellScopeV1 {
+        agent_id: id(agent_id),
+        cell_id: definition.cell_id.clone(),
+        run_id: fixture.request.run_id.clone(),
+        principal_digest: fixture.inputs.objective_profile.principal_scope_digest,
+    };
+    let operation_id =
+        canonical_agentd_cell_operation_id_v1(&neural_input(fixture), &scope, digest("source"))
+            .expect("bound operation");
+    let step = CellStepInputV1 {
+        operation_id,
+        scope: scope.clone(),
+        source_frontier: digest("source"),
+        objective_digest: fixture.request.snapshot.objective_digest(),
+        ndu_snapshot_digest: fixture.inputs.neural_tick.ndu_digest,
+        monotonic_micros: 10,
+        deadline_micros: 1000,
+        observation: vec![observation],
+        candidates: definition
+            .candidates
+            .iter()
+            .map(|candidate| CellCandidateMaskV1 {
+                candidate_id: candidate.candidate_id.clone(),
+                allowed: true,
+            })
+            .collect(),
+    };
+    let open = |name| {
+        OpenOptions::new()
+            .create(true)
+            .truncate(false)
+            .read(true)
+            .write(true)
+            .open(path.join(name))
+            .expect("file")
+    };
+    let witness = FileAnchorWitnessStore::open(
+        open("witness"),
+        JournalScope {
+            scope_digest: scope.digest(),
+            objective_digest: step.objective_digest,
+        },
+        definition.native.generation,
+        /*max_records*/ 32,
+    )
+    .expect("witness");
+    (step, definition, open("journal"), witness)
+}
+
+#[path = "intelligence_cell_role_tests.rs"]
+pub(in crate::intelligence_product::tests) mod role;

@@ -388,3 +388,6 @@ fn pending_recovery_cannot_change_the_communication_family_or_reissue() {
         matches!(checked(enter_cell_step(&config,&owner,&encoder,step,/*now_micros*/ 110)),CellStepEntryV1::Replayed(r) if *r==committed)
     );
 }
+
+#[path = "cell_role_population_tests.rs"]
+mod population;
