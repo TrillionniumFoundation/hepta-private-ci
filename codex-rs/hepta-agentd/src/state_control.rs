@@ -340,7 +340,7 @@ impl AgentdState {
                         request_id,
                         current_generation,
                         host,
-                        &store,
+                        store.read_store.as_ref(),
                         request,
                         memory,
                     )
@@ -419,7 +419,7 @@ impl AgentdState {
                 return self
                     .objective_candidates_response(
                         request_id,
-                        &store,
+                        store.read_store.as_ref(),
                         &objective_id,
                         objective_revision,
                         publication_digest.as_deref(),

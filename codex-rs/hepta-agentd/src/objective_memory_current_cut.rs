@@ -32,7 +32,7 @@ impl AgentdOwnedMemoryCandidatesV1 {
             .lock()
             .map_err(|_| unavailable("the attached CognitiveStore slot is poisoned"))?
             .as_ref()
-            .cloned()
+            .map(|attached| Arc::clone(&attached.read_store))
             .ok_or_else(|| unavailable("the original CognitiveStore is unavailable"))?;
         if store.owner_agent_id() != self.source.expected.owner() {
             return Err(unavailable("the attached CognitiveStore owner changed"));
@@ -102,7 +102,7 @@ impl AgentdOwnedMemoryCandidatesV1 {
             .map_err(|_| unavailable("the attached CognitiveStore slot is poisoned"))?;
         if !attached
             .as_ref()
-            .is_some_and(|current| Arc::ptr_eq(current, &store))
+            .is_some_and(|current| Arc::ptr_eq(&current.read_store, &store))
         {
             return Err(unavailable(
                 "the original CognitiveStore attachment retired",

@@ -282,6 +282,7 @@ async fn owner_engram_receipt_corruption_keeps_the_original_storage_dispatch() {
             .lock()
             .expect("owner lock")
             .as_ref()
+            .map(|attached| &attached.read_store)
             .expect("attached"),
         &store
     ));
