@@ -1,6 +1,7 @@
 #![cfg(test)]
 
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn attachment(value: &RunSnapshot) -> ContextAttachment {
     ContextAttachment {

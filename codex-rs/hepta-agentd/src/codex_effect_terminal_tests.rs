@@ -1,6 +1,8 @@
 #![cfg(test)]
 
 use super::*;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 fn entered(path: &Path) -> AgentRunCoordinator {
     let mut owner = admitted(path);

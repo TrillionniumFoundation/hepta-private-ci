@@ -4,6 +4,7 @@
 
 use super::*;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 use std::sync::Arc;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
