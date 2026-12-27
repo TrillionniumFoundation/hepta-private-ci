@@ -11,7 +11,7 @@ Root全文读取三个新Python模块、launcher、三个原ELF模块、合同�
 原三模块的bytes/SHA及九字段metadata与已接受BOOTSTRAP逐项一致。
 原Core/object/ELF、解释器与cfg均绑定原实际身份；181项证明原结果不重跑。
 目标是ET_DYN x86_64共享库的k256_j(u64,u64)，动态地址5319，不是进程入口。
-参数为l+8Q、r+8Q；返回-J最近偶数舍入公式的二补码，完整公式与原88记录核同。
+参数为l+8Q、r+8Q；返回J=-RNE[7(l+8192)(r+8192)/2^17]的二补码，完整公式与原88记录核同。
 本对象不实现F32量化、HEAD投影、完整actor或Cell；本次不计这些调用。
 
 完整REQUEST的args/launcher、642029B stdin、六源和完整552838B原fixture均逐字联接。
