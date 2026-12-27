@@ -1,0 +1,37 @@
+module.exports = function(){
+ const c=eval("("+load("rootCodec85")+")")(),J=JSON.stringify,eq=(a,b)=>J(a)===J(b),counts={},failures=[];
+ const ck=(k,v)=>{counts[k]=(counts[k]||0)+1;if(!v)failures.push(k)};
+ const files=load("root191_transport_rog_originals"),o=Object.fromEntries(Object.entries(files).map(([n,f])=>[n,c.parse(f.utf8)]));
+ const mf=o["OUTPUT_MANIFEST.json"],a=o["ADAPTER_RESULT.json"],result=o["RESULT.json"],summary=o["SUMMARY.json"],science=o["SCIENCE_STATE.json"],intent=o["INVOCATION_INTENT.json"];
+ const status=load("root190_risk4_science_status"),job=load("root190_risk4_science_job"),terminal=c.parse(load("root190_risk4_science_stdout"));
+ ck("original_H_identity",job.id==="1a2b66f1425-d253-3b5d6"&&job.host==="rog"&&job.request_digest==="04a0279b015b0ce832be296c1c2b4829316421707e9fdefc9c6532e578b264b9"&&status.job_id===job.id);
+ ck("H0_durable_terminal",status.state==="succeeded"&&status.exit_code===0&&status.output_complete&&status.output_durable&&status.terminal_publication_confirmed&&!status.timed_out&&!status.cancelled&&!status.automatic_retry);
+ ck("original_stdout_complete",load("root190_risk4_science_stdout_verified")?.bytes===940&&status.log_bytes.stdout.seen===940&&status.log_bytes.stdout.stored===940&&status.log_bytes.stderr.seen===0&&status.log_bytes.stderr.stored===0&&Object.values(load("root190_risk4_science_stdout_pages")).every(p=>p.stdout.eof&&p.stderr.eof));
+ ck("terminal_success",terminal.passed&&terminal.first_error===null&&terminal.late_output_error===null&&terminal.cleanup_errors.length===0&&terminal.complete_outputs===12);
+ let outputBytes=0;ck("whole12_manifest",Object.keys(files).length===12&&Object.keys(mf.members).length===11&&mf.incomplete_names.length===0&&mf.unobserved_names.length===0);
+ for(const[n,f]of Object.entries(files)){const bytes=c.enc(f.utf8);outputBytes+=bytes.length;ck("whole_original_file_pin",bytes.length===f.bytes&&c.sha(bytes)===f.sha256);if(n!=="OUTPUT_MANIFEST.json")ck("original_manifest_join",eq(mf.members[n],{bytes:f.bytes,sha256:f.sha256}));}
+ ck("whole_original_bytes",outputBytes===7009305);
+ ck("one_wrapper_four_oracles",terminal.adapter_attempts===1&&terminal.adapter_returns===1&&terminal.oracle_attempts===4&&terminal.oracle_returns===4&&a.oracle_attempts===4&&a.oracle_returns===4&&science.attempts===1&&science.returns===1&&science.complete&&science.partial_adapter===null);
+ ck("original_precall_intent",intent.wrapper_attempts_observed_at_write===0&&intent.planned_wrapper_calls===1&&intent.planned_oracle_calls===4&&intent.phase==="ready_before_call"&&intent.seed_by_gid===null&&intent.total_flow_cap===16384);
+ ck("no_errors",result.passed&&result.first_error===null&&result.late_output_error===null&&result.cleanup_errors.length===0&&result.errors.length===0&&!result.runtime_changed);
+ ck("science_original_join",eq(result.science,Object.fromEntries(Object.entries(science).filter(([k])=>k!=="partial_adapter")))&&eq(science.summary,summary));
+ for(const k of ["CALTEST_rows","constructor_calls","encoder_calls","fits","installs","network_requests","neural_rollouts","new_labels","retries","subprocesses","teacher_calls"])ck("zero_hidden_science",result[k]===0);
+ ck("negative_retained",result.original_negative_quality_preserved&&summary.original_negative_quality_preserved&&result.accepted_original.quality_improved===false&&!result.production_adopted&&!a.deployment_adopted&&result.known_unrealizable_table_not_fitted);
+ for(const n of ["source","saved_inputs","original_evidence","parent_sidecars"])ck("original_input_before_after",eq(result[n+"_before"],result[n+"_after"]));
+ ck("original_authority_before_after",eq(result.authority_before,result.authority_after)&&eq(result.authority_before.pin,load("root190_risk4_AUTH_pin")));
+ const sources=load("root190_risk4_sources");ck("twelve_source_members",Object.keys(sources).length===12&&Object.keys(result.source_before).length===12);
+ for(const[n,raw]of Object.entries(sources))ck("whole_source_pin",eq(result.source_before[n].pin,{bytes:c.enc(raw).length,sha256:c.sha(c.enc(raw))}));
+ const pair=o["RUNTIME_OBSERVATIONS.json"];ck("same_runtime_pair",pair.same&&pair.before.complete&&pair.after.complete&&eq(pair.before,o["RUNTIME_BEFORE.json"])&&!pair.prior_MiniLM_catalog_admitted);
+ for(const k of ["executable","version","byteorder","nice","isolated","no_site","dont_write_bytecode","path","modules","existing_cached","mapped_files","files","file_bytes"])ck("runtime_stable_field",eq(pair.before[k],pair.after[k]));
+ for(const[n,row]of Object.entries(result.output_prefix)){ck("complete_written_output",row.complete&&row.created&&eq(row.intended,{bytes:files[n].bytes,sha256:files[n].sha256})&&eq(row.actual.pin,row.intended)&&eq(row.actual,row.final_observation));}
+ const graph=load("root191_risk4_graph_bound_review"),selected=load("root191_selected_graph_reviews");
+ ck("independent_graph_bound_checks",graph.accepted&&graph.failures.length===0&&selected.every(s=>s.failures.length===0));
+ for(const[n,v]of Object.entries(graph.counts))counts["graph_"+n]=v;
+ for(const s of selected)for(const[n,v]of Object.entries(s.counts))counts["selected_"+n]=(counts["selected_"+n]||0)+v;
+ for(let i=0;i<4;i++){const record=graph.branches[i].record,file=files["BRANCH_0"+i+".json"];ck("branch_record_full_pin",record.bytes===file.bytes&&record.sha256===file.sha256);}
+ ck("actual_full_flow_totals",a.total_flow_calls===9640&&summary.total_flow_calls===9640&&terminal.total_flow_calls===9640&&a.total_exp_terms===462720&&terminal.total_exp_terms===462720);
+ ck("native_max_upper_join",eq(a.native_upper_bound,summary.native_upper_bound)&&eq(summary.native_upper_bound,graph.native_upper)&&a.native_cover_verified&&summary.native_cover_verified&&!a.native_lower_proved&&!summary.native_lower_proved);
+ const io=terminal.io_after_all_output_readbacks;ck("actual_closed_IO",io.opens===260&&io.closes===260&&io.write_bytes===outputBytes&&io.fsync_calls===25&&io.read_calls===540);
+ const report={schema:"hepta.root.four-forbidden-branches-actual-review.v1",accepted:failures.length===0,check_categories:counts,check_count:Object.values(counts).reduce((s,n)=>s+n,0),failures,H:{host:job.host,job_id:job.id,request_digest:job.request_digest,exit_code:status.exit_code,complete:status.output_complete,durable:status.output_durable,terminal_confirmed:status.terminal_publication_confirmed},source_publication:result.source_publication,dispatch_publication:load("root190_risk4_science_dispatch_publication")?.commit,output_count:12,output_bytes:outputBytes,branches:graph.branches,total_flow_calls:9640,total_exp_terms:462720,native_upper:graph.native_upper,old_unrestricted_lower:graph.old_unrestricted_lower,strict_unrestricted_native_gap_lower:graph.strict_unrestricted_native_gap_lower,actual_native_model_realized:false,exact_argmax_proved:false,new_fits:0,new_models:0,production_adopted:false,proof_scope:"Original deterministic queried critic: fixed zero query/key, paired value/local, shared original800 inputs/four columns/C, original Q24 RNE/clip/tie3, frozen FIT64 EP11 graph/law and dual risks. Each branch upper uses the previously qualified unchanged finite oracle.",review_scope:"Whole original H/all12 raw outputs and source/input/runtime pins; independent restricted table/original forced pre-choice closure; selected original atoms and dual-risk conservation; exact rational bound joins. No new flow replay or model execution."};
+ store("root191_risk4_actual_review",report);return report;
+};
