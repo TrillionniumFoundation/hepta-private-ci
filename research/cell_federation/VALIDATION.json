@@ -3,6 +3,12 @@
     "transport-unit-tests-v2",
     "transport-synthetic-qualification-v2"
   ],
+  "affine_admission_package": {
+    "manifest": "circuit_admission/INTEGRATION_MANIFEST.json",
+    "manifest_sha256": "57de00ede40143aea523fb02ed7af838ed04591fb2ed3ff125466f23f8a756a1",
+    "original_payload_unchanged": true,
+    "payload_files": 16
+  },
   "chain_publication_receipt": "chain_publication_receipt.json",
   "chain_validation_manifest": "CHAIN_VALIDATION.json",
   "compact_recheck_independent_review": {
@@ -14,10 +20,11 @@
   },
   "execution_class": "Previously executed local observations; packaging does not claim a new test run.",
   "final_main_review": {
-    "head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+    "head": "0ee2e903989acacb471fdb183b163f6d6208fd88",
     "new_tests_executed": 0,
-    "scope": "Direct-stem published source and archived 3-scale functional qualification; metadata/parameter/hash consistency only. No new model run or large-array rehash.",
-    "source": "main_increment_5e69c9d7/FINAL_MAIN_READBACK.json"
+    "scope": "Source and retained execution review: 0.1B three-process CPU continuation and bounded two-state native update. 30 actual Git blob checks, 16 session source pins and decoded ELF identity. No new model/native run or raw-trace replay.",
+    "source": "main_increment_0ee2e903/READBACK.json",
+    "source_sha256": "917174f0976634521c4708f8fd6a607596fa868b1eb3f1403c144e18d113d3fd"
   },
   "final_theory_text_review": {
     "applied_clarifications": [
@@ -65,6 +72,12 @@
     "v1_source_code_and_independent_findings_retained": true
   },
   "previous_validation": "VALIDATION.v1.json",
+  "prior_final_main_review": {
+    "head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+    "new_tests_executed": 0,
+    "scope": "Direct-stem published source and archived 3-scale functional qualification; metadata/parameter/hash consistency only. No new model run or large-array rehash.",
+    "source": "main_increment_5e69c9d7/FINAL_MAIN_READBACK.json"
+  },
   "runs": [
     {
       "command": "python3 -m unittest test_editing test_artifacts -v",
@@ -558,6 +571,48 @@
       "receipt_sha256": "529c67bfeb5d2d3786ecac308c89fa68001c17e456e583e3c95ec744197dac1e",
       "scope": "One fixed bounded signed Q24 affine row, not arbitrary transport, Q96/Q72 statistics, ridge or foundation learning.",
       "speedup_claim": false
+    },
+    {
+      "author_replay": "circuit_tracking/EXACT_REPLAY_CHECK.json",
+      "author_replay_assertions": 1989,
+      "author_replay_is_independent_author": false,
+      "id": "bounded-drift-circuit-tracking",
+      "independent_proof_checks": 12,
+      "independent_replay_performed": false,
+      "independent_review": "circuit_tracking/INDEPENDENT_REVIEW.json",
+      "independent_review_sha256": "09c9c424859552a448c8ed41b876c9c6dda8b3946639fe85e55893451f20629d",
+      "intentionally_invalid_constructions": 3,
+      "native_execution": false,
+      "new_model_execution": false,
+      "new_training": false,
+      "receipt": "circuit_tracking/results_mac_v1/RUN.json",
+      "receipt_sha256": "8e6cb35cefc506c68f94c1cd9d573c6e333e623bdd942233afb8afcb131cf677",
+      "scope": "Conditional exact moving-map proof and constructed trajectories. No real-user, model, native, useful-work or BP performance execution.",
+      "source": "circuit_tracking/README.md",
+      "source_run_id": "f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048",
+      "stale_parameter_corollary_executed": false,
+      "state_rows": 240,
+      "transitions": 232,
+      "valid_constructions": 5
+    },
+    {
+      "author_check_groups": 22,
+      "author_failures": 0,
+      "author_result": "circuit_admission/results_mac_v1/RESULTS.json",
+      "author_result_sha256": "bcb5c43e533315a4636c80b1f280d1e8aa8dc008e5c1477e36517ae5e453e389",
+      "author_run_id": "f83-affine-admission-mac-20261227T192629613563Z-e2bbbec7",
+      "id": "bounded-affine-edit-admission",
+      "native_execution": false,
+      "new_training": false,
+      "production_adoption": false,
+      "root_python_optimize": 0,
+      "root_review": "circuit_admission/root_review/ROOT_REVIEW.json",
+      "root_review_sha256": "33642f63fd5773a852e7ce28720cb01b83a0e870bb1f7ece1fc5dd0b2933c298",
+      "root_saved_verdicts_recomputed": 23,
+      "root_vertices_enumerated": 48,
+      "scope": "Fixed finite scalar affine maps under a shared declared contract. Exact advisory admission, not actual runtime adoption, scheduling, task utility or HCSN/native integration.",
+      "source": "circuit_admission/affine_admission.py",
+      "source_sha256": "6c6db5e367939692becc91626d12e9a89f4d4895137f6e1832575449c0029d98"
     }
   ],
   "schema": "hepta.cell-federation.validation.v3",
@@ -566,5 +621,13 @@
     "new_tests_executed": 0,
     "scope": "Reads retained native phase, compact and control artifacts; not new execution.",
     "source": "main_increment_f28e1197/hepta_main_c185339_to_f28e1197_review.json"
-  }
+  },
+  "tracking_package": {
+    "manifest": "circuit_tracking/INTEGRATION_MANIFEST.json",
+    "manifest_sha256": "2347f4dcac14e659262a2000e5bb460e89891ec1e20350aaf2a8d839a2afaead",
+    "payload_files": 20,
+    "root_archive_and_byte_checks": true,
+    "source_payload_unchanged": true
+  },
+  "tracking_packaged_utc": "2026-12-27T19:21:39.155970+00:00"
 }

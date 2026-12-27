@@ -21,7 +21,8 @@
 | Hepta 初始 main | `52232ed6968dfb1ab94af122ea11f635ae7b2725` | 21,817 路径；初次审计与22项原始测试的基线 |
 | Hepta 首批交付基线 main | `c185339f0bdc1cfcd72ea3b63c2d217d32781984` | 21,858 路径；新增七提交、42个变更文件；本轮分支已快进到此版本 |
 | Hepta 后续只读补审 main | `f28e1197b52d6351b4fd90cd3e5409912c761b93` | 较 c185339 新增10提交、104个变更路径；本轮对此增量读取源码与归档，未新增运行其模型测试 |
-| Hepta 最终固定 main 回读 | `5e69c9d713231f8183bcbe9a71bac6103880fcf4` | 较 f28e1197 再新增12提交、46个变更路径；direct-stem程序和三档功能资格已入树，本轮只读并核对归档 |
+| Hepta direct-stem 发布回读 | `5e69c9d713231f8183bcbe9a71bac6103880fcf4` | 较 f28e1197 再新增12提交、46个变更路径；direct-stem程序和三档功能资格已入树，本轮只读并核对归档 |
+| Hepta 最新固定 main 回读 | `0ee2e903989acacb471fdb183b163f6d6208fd88` | 较 5e69c9d7 再新增10提交、63个路径；0.1B会话续算和HIA两状态更新已入树，本轮核对30个源对象身份 |
 | Hepta 远端 native 研究分支 | `5bea41b8d28afd51d25f4b23acca6108fb9d12d5` | PR #8817；闭式读出、轨迹和原生 Circuit 研究 |
 | Hepta 本地 native 候选 | `8dc6df7b96685a56e9d7d95039458ccce7897680` | 另有 typed exact patch；读取时不能当作已推送 |
 | Chain main | `660e56ddb933c9a30740599d86ea932d07dc6f5e` | 41,872 路径；主线停在12月24日 |
@@ -95,6 +96,16 @@ Circuit 在 MASSIVE 派生面板上真正省略80%的 child 调用；learned rou
 构造器和消费者已实际发布，采用DCT基、固定排列/缩放、解析偏置与坐标探针生成和消费完整F32权重。冻结输入为4×6×32的数值序列，七个四维head是坐标探针。三份报告均为 `semantic_quality_claim=false`、`NDU_quality_claim=false`、`calibration_claim=false`、`production_admission=false`。因此功能程序和有限数值资格的缺口已关闭；语义、全费用收益、长期记忆及生产采用仍按对应任务验证。这组直接赋权事件制品、下节原RSI训练制品、四维数值格点分别保留身份。
 
 三档历史GPU记录绑定v1资格器。当前v2新增失败收尾和原始数组保留，归档记录12项测试通过、真实CPU smoke成功，以及完成前向后注入异常的失败结果；失败保持 `failed/false` 并保留traceback和已有raw数组记录。它没有把历史GPU运行重新标成v2，本轮也没有重新执行这些测试。
+
+### 最新 main 增量：会话续算与两状态原生转移
+
+最终回读 main 为 `0ee2e903989acacb471fdb183b163f6d6208fd88`，较 `5e69c9d7` 又增加 10 个提交、63 个路径，全部位于 HCSN 研究或 direct-stem 工具目录。新增情况及本轮 30 个 Git blob、16 项 session 源码绑定核对保存在 [main_increment_0ee2e903/README.md](main_increment_0ee2e903/README.md)。
+
+0.1B 直接赋权事件骨干现在有版本 1.2 的本地续算归档：同一 Pocket4 CPU profile、3+4 个数值事件、三个独立消费者进程，恢复后的 hidden、七类 head、b 与 ready 共 10 类输出记录为 dtype/shape/C-order 字节完全一致。16 项原始测试通过，10 类身份或游标变更被拒绝；198,326 字节状态快照绑定模型、consumer、head、generation、编码与数值配置。当前 v1.2 明确绑定 reporting-v2 的完整 11 项源码；此前 v1/v1.1 原件和缺陷修正记录仍保留。它支持同一数值 profile 的研究本地状态续算，未验证编辑后 head、0.5B/1B 重启、GPU 恢复、分布式 owner/fencing 或长期语义记忆。
+
+新增 HIA 模块执行原两状态 event-stem 的有界 Q24 仿射更新 \(b'=d_b b+g a+r_b,\ a'=d_a a+r_a\)。已保存资格记录覆盖 12×512=6,144 个状态步、12,852 次原生标量调用，整数参考逐步相等；两状态对 Float64 递推的最大误差约为 \(1.33835\times10^{-6}\) 和 \(1.27452\times10^{-6}\)，低于源特定统一界 \(8.69234\times10^{-6}\)。本轮重新解码并核对了 13,800 字节 ELF 的身份，核对当前 Python qualifier 已使用显式检查且没有 assert AST 节点，并读回优化模式与旧输出覆盖的两项拒绝记录。
+
+这一模块与本轮跨表示运输使用的固定 signed Q24 仿射行是不同制品；也不同于三状态 phase 的 MovingImplicit profile。主分支仍在外部完成 dense matrix、normalization、通道、gate 与 head，service 的 baseline/candidate 相同且 outcome=unchanged。上述数字来自固定 main 的已保存执行，本轮只做源码、身份、记录一致性和误差常数核对，没有重新执行这些模型或原生轨迹。production provider/owner 接线及三档语义/NDU 资格状态未由这 10 个提交改变。
 
 ### 共享骨干的固定分支补审
 
@@ -224,6 +235,46 @@ R(\widehat\pi)-R_{\rm cond}^{*}
 完整推导、7项针对性测试及独立审阅见 [circuit_stability/THEORY.md](circuit_stability/THEORY.md)。检查器验证声明的组合代数，真实Cell的增益、不变域和调度条件须另行建立。HCSN跨阈值reset以及模式切换需要单独的hybrid论证；共享收缩度量本身不足以保证共同固定点。文档保留两个1/2收缩映射交替产生二周期的精确反例。
 
 任务互补优势、反馈稳定性、通信与计算成本共同决定一条边是否值得接入。
+
+### 持续编辑下的移动工作点与误差预算
+
+固定参数的收敛结果不足以描述在线学习。本轮新增 [circuit_tracking/README.md](circuit_tracking/README.md) 的完整推导：固定有限槽位、共同闭合不变乘积域及同一增益界 \(\alpha<1\) 下，允许映射序列 \(F_t\) 随已采用的权重、输入或拓扑变化。令 \(p_t\) 为当前映射的唯一固定点，若 \(\|p_{t+1}-p_t\|_w\le\delta\)，任意 \(H\) 次 transition 覆盖全部坐标，旧状态读取至多落后 \(D\) 步，更新误差至多 \(\varepsilon\)，则对 \(L=H+D,\ t\ge L\)，
+
+\[
+e_t=\|x_t-p_t\|_w
+\le\alpha\max_{t-L\le s<t}e_s+(H+\alpha D)\delta+\varepsilon.
+\]
+
+每个坐标最近更新时刻落在 \([t-H,t-1]\)，所有 mixed reads 落在 \([t-L,t-1]\)。因此启动历史不需要负时间固定点；乘积域保证各时刻读取的坐标能合法组合。系数是 \(H\)，同步执行 \(F_k\) 后也要与 \(p_{k+1}\) 比较。
+
+令 \(c=((H+\alpha D)\delta+\varepsilon)/(1-\alpha)\)。滚动正超额包络 \(M_t=\max_{t-L+1\le s\le t}(e_s-c)_+\) 满足 \(M_{t+L}\le\alpha M_t\)，从而 \(\limsup e_t\le c\)。这不是单点 \(e_{t+L}\le\alpha e_t\)；交付保留一个满足全部假设、却违反该单点表述的精确延迟反例。若对共同域还证明 \(\sup_x\|F_{t+1}(x)-F_t(x)\|_w\le\nu\)，可取 \(\delta=\nu/(1-\alpha)\)。读取旧参数 \(F_{k-r}\)、\(r\le P\) 时，沿同一已定义映射序列的逐步 sup 界另产生 \(P\nu\) 的有效误差；版本延迟推论已证明，本轮轨迹没有执行这一情形。
+
+本轮新运行保留 5 个符合假设的构造和 3 个违反公平性、有限延迟或有界漂移条件的反例，共 232 次 transition、240 行完整状态。同一作者的另一实现从保存的矩阵、索引和状态回放，1,989 项精确算术与一致性断言全部通过；[独立审阅](circuit_tracking/INDEPENDENT_REVIEW.json)另核对 12 项证明要点和制品来源，未重跑轨迹或模型。这些构造不是独立用户样本。
+
+\(p_t\) 是所声明动力系统的工作点，不自动等同任务最优策略或 NDU 最优解。实际接入仍须核验真实 Cell 增益、域不变性、调度、坐标语义及全路径漂移界。HCSN 阈值 reset、任务突变与无限扩容需要另外的模型；当前结论给出了持续编辑的充分约束，没有证明真实任务净收益或 BP 速度优势。
+
+### 可执行的仿射编辑预算
+
+[有界仿射编辑准入器](circuit_admission/README.md)已将上述条件转成精确有理数实现。对固定盒域 \(C=\prod_i[-Rw_i,Rw_i]\)、同一共同增益上界、源与候选仿射映射 \(F(x)=Bx+b\)，全域变化量可精确计算为
+
+\[
+\nu_{\rm pair}
+=\max_i\frac{|\Delta b_i|+\sum_j|\Delta B_{ij}|Rw_j}{w_i}.
+\]
+
+若目标长期状态误差为 \(E\)，状态读取延迟为 \(D\)、映射版本延迟为 \(P\)，相应的充分预算为
+
+\[
+\nu_{\max}
+=\frac{(1-\alpha)^2E-(1-\alpha)\varepsilon}
+{H+\alpha D+P(1-\alpha)}.
+\]
+
+分子为负时拒绝；非负时要求 \(\nu_{\rm pair}\le\nu_{\max}\)。实现同时核验源和候选的共同增益、普通盒域不变性，以及真实 \(\varepsilon\) 扰动下的盒域不变性；精确等号可通过。版本比较项 \(P\nu\) 不被误算成额外物理扰动。输入限定 1–64 个明确坐标、256 位以内的规范化有理数，拒绝隐式浮点、bool、未知/重排坐标、维度与合同不符。
+
+作者新执行的 22 个有限检查组通过并完整保留；根线程另从保存输入枚举盒角点，独立重算 23 份实际准入结果、48 个角点及数据身份、余量与拒绝条件。最终回放显式拒绝 Python 优化模式；原先未记录运行优化标志的回放也保留，不把两次算术检查算成两个训练实验。
+
+一个关键反例是：两次各为 \(1/4\) 的微编辑分别过关，但若都发生在同一次状态转移之间，实际暴露的 \(1/2\) 聚合变化必须拒绝。真实 parent/CAS、调度和历史版本管理仍需运行系统执行；检查器返回建议及不可变输入快照，始终保持 production_adoption=false。它已解决已知有界仿射模块的可计算准入条件，尚未连接真实 Cell/HCSN 或 HIA 路径。
 
 ## 7. PoUW：同源闭包与重复收益复核
 
