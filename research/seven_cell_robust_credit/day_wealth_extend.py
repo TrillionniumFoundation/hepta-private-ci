@@ -17,8 +17,11 @@ from delay_stream import Kernel, check, fingerprint, inputs, wire
 
 
 def endpoints(source,s,y):
+    return mask(source,s,y,read("delay_ab.json"))
+
+
+def mask(source,s,y,pins):
     name=f"{s}-{y+1}A"
-    pins=read("delay_ab.json")
     path=source/(name+".csv")
     if name not in pins:
         check(not path.exists())
